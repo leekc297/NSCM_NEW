@@ -6,7 +6,7 @@ import * as path from 'node:path';
 //   규칙 목록은 AS-IS 원문 순서대로 적용한 마지막 상태가 정답(기본 = 편집 가능). 한 규칙이라도 RAW 를 평가해야 결론이 갈리면 '평가 불가'.
 //   화면 리터럴 없음 — GROUP 은 계정 속성(plan.json accounts: admin·groups·tobeGroups), DIV 는 조회 요청의 divisionId, COL 은 그 행의 dataItem.
 export type Rule = { g: string; lock: 'Y' | 'N'; ref: string };
-export type CondCtx = { group: string[]; admin: boolean; div: string; col: (name: string) => string | null; self: string; /** 2026-11-12 T264: 이 계정이 이 화면의 편집 권한자인가(모르면 생략 → AUTH 는 평가 불가) */ auth?: boolean; /** 지금 재는 그리드의 시트 이름(모르면 생략 → SHEET 는 평가 불가) */ sheet?: string; /** 2026-11-18 SCP0111 H2: 조회 결과 전체 행(EXISTS 원자 — AS-IS DBUtils.Filter(조회 결과 전체, …) 존재 검사) · 모르면 생략 → 평가 불가 */ rows?: Record<string, unknown>[]; /** 2026-11-18: 공통 코드 값(lookups.json types — INLOOKUP 원자) · 모르면 생략 → 평가 불가 */ lookups?: Record<string, Record<string, string[]>>; /** 2026-11-26 T673: 조회 요청 본문(평평한 키 → 값) · 모르면 생략 → SRCH 는 평가 불가 */ search?: Record<string, unknown>; /** SRCH 상수 집합(evalRules 가 규칙 목록에서 채움) */ srchLits?: Map<string, Set<string>> };
+export type CondCtx = { group: string[]; admin: boolean; div: string; col: (name: string) => string | null; self: string; /** 2026-11-12 T264: 이 계정이 이 화면의 편집 권한자인가(모르면 생략 → AUTH 는 평가 불가) */ auth?: boolean; /** 지금 재는 그리드의 시트 이름(모르면 생략 → SHEET 는 평가 불가) */ sheet?: string; /** 2026-11-18 SCP0111 H2: 조회 결과 전체 행(EXISTS 원자 — AS-IS DBUtils.Filter(조회 결과 전체, …) 존재 검사) · 모르면 생략 → 평가 불가 */ rows?: Record<string, unknown>[]; /** 2026-11-18: 공통 코드 값(lookups.json types — INLOOKUP 원자) · 모르면 생략 → 평가 불가 */ lookups?: Record<string, Record<string, string[]>>; /** 2026-11-26 T673: 조회 요청 본문(평평한 키 → 값) · 모르면 생략 → SRCH 는 평가 불가 */ search?: Record<string, unknown>; /** 2026-11-29 T746: 오늘 날짜(YYYYMMDD · 시험용) · 생략하면 실행 PC 날짜 */ today?: string; /** SRCH 상수 집합(evalRules 가 규칙 목록에서 채움) */ srchLits?: Map<string, Set<string>> };
 export type EvalResult = { editable: boolean; by: string } | { error: string };
 
 const nrm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -61,6 +61,30 @@ function evalAtom(a: string, ctx: CondCtx): boolean {
     if (lits && lits.size && ![...lits].some(l => nrm(l) === nrm(v))) throw new Unknown(`SRCH(${mq[1]}) — TO-BE 값 '${v}' 가 AS-IS 상수(${[...lits].join(',')})에 없음`);
     const same = nrm(v) === nrm(mq[3]);
     return mq[2] === '==' ? same : !same;
+  }
+  // 2026-11-29 T738 DATE(SELF)>=DATE(SRCH(키)) = 지금 평가 중인 기간 칸(D_20261130) 이름의 날짜 ↔ 조회 요청 본문의 YYYYMMDD 값(SSP0060 EditButton:2777 curPlanDate).
+  //   칸 이름이 '영문 1자_숫자 8자리'가 아니거나 조회 요청·키가 없거나 값이 숫자 8자리가 아니면 평가 불가
+  const mdt = /^DATE\(SELF\)(>=|>|<=|<)DATE\(SRCH\((\w+)\)\)$/.exec(a);
+  if (mdt) {
+    const ms8 = /^[A-Z]_(\d{8})$/.exec(ctx.self || '');
+    if (!ms8) throw new Unknown(`${a} — 칸 이름 '${ctx.self}' 에 날짜 8자리 없음`);
+    if (!ctx.search) throw new Unknown(`${a} — 조회 요청 문맥 없음`);
+    const key = Object.keys(ctx.search).find(k => nrm(k) === nrm(mdt[2]));
+    if (key === undefined) throw new Unknown(`${a} — 조회 요청에 '${mdt[2]}' 키 없음`);
+    const v = String(ctx.search[key] ?? '');
+    if (!/^\d{8}$/.test(v)) throw new Unknown(`${a} — 조회 값 '${v}' 이 8자리 숫자가 아님`);
+    return mdt[1] === '>=' ? ms8[1] >= v : mdt[1] === '>' ? ms8[1] > v : mdt[1] === '<=' ? ms8[1] <= v : ms8[1] < v;
+  }
+  // 2026-11-29 T746 DATE(SELF)<DATE(WEEKMON) = 기간 칸 이름의 날짜 < 이번 주 월요일(DMF0003_MktFcst.cs:953 Today.AddDays(Monday - Today.DayOfWeek) · 일요일은 요일 0 이라 다음 날).
+  //   칸 이름이 '영문 1자_숫자 8자리'가 아니거나 오늘 값이 숫자 8자리가 아니면 평가 불가
+  if (a === 'DATE(SELF)<DATE(WEEKMON)') {
+    const ms8 = /^[A-Z]_(\d{8})$/.exec(ctx.self || '');
+    if (!ms8) throw new Unknown(`${a} — 칸 이름 '${ctx.self}' 에 날짜 8자리 없음`);
+    const ymd = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const td = /^(\d{4})(\d{2})(\d{2})$/.exec(ctx.today ?? ymd(new Date()));
+    if (!td) throw new Unknown(`${a} — 오늘 값 '${ctx.today}' 이 8자리 숫자가 아님`);
+    const t = new Date(Number(td[1]), Number(td[2]) - 1, Number(td[3]));
+    return ms8[1] < ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1 - t.getDay()));
   }
   // SHEET=="이름" = AS-IS 다중 시트 컨트롤의 활성 시트 조건 — 지금 재는 시트를 알 때만 평가(공백·기호 무시 비교)
   const msh = /^SHEET\s*(==|!=)\s*"([^"]*)"$/.exec(a);

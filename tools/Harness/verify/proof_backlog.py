@@ -105,6 +105,10 @@ def rd(p):
 
 def main():
     a = sys.argv[1:]
+    # 2026-11-29 R281(개선안 20261129070320_SELF): '-' 로 시작하는 인자는 --selftest 만 허용(그 밖 = 화면 ID). 종전엔 버려서 화면 목록이 비고 전 화면을 다시 집계해 결과 파일을 덮어씀
+    bad = {x for x in a if x.startswith('-')} - {'--selftest'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     if '--selftest' in a:
         return selftest()
     mids = [x.upper().strip('/') for x in a if not x.startswith('--')]

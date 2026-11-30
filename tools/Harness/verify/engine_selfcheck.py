@@ -99,6 +99,20 @@ def undefined_names(src, filename='<src>'):
     return out
 
 
+def par_run(items, one, n=None):
+    """2026-11-30 사용자 지시(속도 저하 원인 보완): 서로 독립인 점검 명령을 동시에 돌린다. one(항목) → 실패 문구 또는 ''.
+    동시 실행에서 실패한 항목은 혼자 한 번 더 돌려 그 결과를 쓴다(같이 돌아서 생긴 실패를 검사기 결함으로 올리지 않음). 순서 = items 순.
+    동시 수 = 환경변수 VM_SELFCHECK_PAR(기본 4, 1 = 차례)"""
+    from concurrent.futures import ThreadPoolExecutor
+    try:
+        n = n or max(1, int(os.environ.get('VM_SELFCHECK_PAR') or 4))
+    except ValueError:
+        n = 4
+    with ThreadPoolExecutor(n) as ex:
+        res = list(ex.map(one, items))
+    return [r for r in ((one(x) if (r and n > 1) else r) for x, r in zip(items, res)) if r]
+
+
 def chk_py():
     comp, undef = [], []
     for p in files(PY_GLOBS):
@@ -126,13 +140,13 @@ def chk_ctrl():
 
 
 def chk_js():
-    out = []
-    for p in files(JS_GLOBS):
+    def one(p):
         r = subprocess.run(['node', '--check', p], capture_output=True, text=True, encoding='utf-8', errors='replace')
-        if r.returncode:
-            msg = next((l for l in (r.stderr or '').split('\n') if 'Error' in l), (r.stderr or '').strip().split('\n')[-1] if r.stderr else '')
-            out.append(f"{rel(p)} {msg[:120]}")
-    return out
+        if not r.returncode:
+            return ''
+        msg = next((l for l in (r.stderr or '').split('\n') if 'Error' in l), (r.stderr or '').strip().split('\n')[-1] if r.stderr else '')
+        return f"{rel(p)} {msg[:120]}"
+    return par_run(list(files(JS_GLOBS)), one)
 
 
 def chk_spec_size(prev):
@@ -160,17 +174,17 @@ def chk_tsc():
 
 
 def chk_selftest_js():
-    out, n = [], 0
-    for p in sorted(glob.glob(os.path.join(E2E, 'lib', '*.selftest.js'))):
-        n += 1
+    def one(p):
         try:
             r = subprocess.run(['node', p], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300, cwd=E2E)
             if r.returncode:
                 tail = [l for l in ((r.stdout or '') + (r.stderr or '')).strip().split('\n') if l.strip()][-1:] or ['']
-                out.append(f"{os.path.basename(p)} exit {r.returncode} · {tail[0][:100]}")
+                return f"{os.path.basename(p)} exit {r.returncode} · {tail[0][:100]}"
         except subprocess.TimeoutExpired:
-            out.append(f"{os.path.basename(p)} 300초 초과")
-    return out, n
+            return f"{os.path.basename(p)} 300초 초과"
+        return ''
+    ps = sorted(glob.glob(os.path.join(E2E, 'lib', '*.selftest.js')))
+    return par_run(ps, one), len(ps)
 
 
 GEN_SMOKE = os.path.join(ROOT, 'tools', 'Harness', 'test', 't_gen_check_smoke.js')
@@ -195,7 +209,7 @@ def chk_gen_smoke():
 
 def chk_selftest_py():
     """--selftest 를 __main__ 에서 받는 순수 판정 selftest 만(DB 접속 없이 끝나는 것). DB 가 필요한 것은 실행하지 않고 목록에 '미실행'으로 남긴다."""
-    out, ran, skipped = [], 0, []
+    todo, skipped = [], []
     for p in files(['tools/Harness/verify/*.py']):
         src = read(p)
         if not re.search(r"sys\.argv\[1\]\s*==\s*'--selftest'|'--selftest'\s+in\s+sys\.argv|'--selftest'\s+in\s+a", src) or os.path.abspath(p) == os.path.abspath(__file__):
@@ -203,15 +217,18 @@ def chk_selftest_py():
         m = re.search(r'def selftest\(\)[\s\S]*?(?=\ndef |\nif __name__)', src)
         if not m or re.search(r'\bconnect\(', m.group(0)):
             skipped.append(os.path.basename(p)); continue
-        ran += 1
+        todo.append(p)
+
+    def one(p):
         try:
             r = subprocess.run([sys.executable, p, '--selftest'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300, cwd=ROOT)
             if r.returncode:
                 tail = [l for l in ((r.stdout or '') + (r.stderr or '')).strip().split('\n') if l.strip()][-1:] or ['']
-                out.append(f"{os.path.basename(p)} exit {r.returncode} · {tail[0][:100]}")
+                return f"{os.path.basename(p)} exit {r.returncode} · {tail[0][:100]}"
         except subprocess.TimeoutExpired:
-            out.append(f"{os.path.basename(p)} 300초 초과")
-    return out, ran, skipped
+            return f"{os.path.basename(p)} 300초 초과"
+        return ''
+    return par_run(todo, one), len(todo), skipped
 
 
 def chk_rule_registry():
@@ -263,14 +280,38 @@ def selftest():
     f, _ = chk_spec_size({SPEC_WATCH[0]: 10 ** 9})
     c2 = any(SPEC_WATCH[0] in x for x in f)
     print(f"{'OK ' if c2 else 'NG '} 크기 급감 검출"); bad += 0 if c2 else 1
-    print(f"{len(cases) + 2 - bad}/{len(cases) + 2}")
+    seen = []
+    def one(x):
+        seen.append(x)
+        return '' if x == 'a' or (x == 'b' and seen.count('b') == 2) else x
+    c3 = par_run(['a', 'b', 'c'], one, 3) == ['c'] and seen.count('a') == 1 and seen.count('b') == 2 and seen.count('c') == 2
+    print(f"{'OK ' if c3 else 'NG '} 동시 점검: 실패만 혼자 다시, 다시 통과하면 실패 아님, 계속 실패하면 실패"); bad += 0 if c3 else 1
+    print(f"{len(cases) + 3 - bad}/{len(cases) + 3}")
     return 1 if bad else 0
+
+
+def low_priority():
+    """2026-11-29 사용자 지시(속도 저하 원인 보완): 여러 세션이 점검을 같이 돌리는 동안 CheckList E2E 가 CPU 를 먼저 쓰게 '보통 이하' 우선순위로 낮춘다(자식 프로세스도 물려받음).
+    점검 내용·판정은 그대로. 끄기 = 환경변수 VM_TEST_PRIORITY=normal"""
+    if os.name != 'nt' or os.environ.get('VM_TEST_PRIORITY') == 'normal':
+        return False
+    try:
+        import ctypes
+        k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        return bool(k.SetPriorityClass(k.GetCurrentProcess(), 0x4000))
+    except Exception:
+        return False
 
 
 def main():
     a = set(sys.argv[1:])
+    # 2026-11-29 R281(개선안 20261129070319_SELF): 목록에 없는 인자(--help, 오타)면 사용법만 찍고 끝냄. 종전엔 전체 점검 뒤 OUT 을 덮어씀. 호출 인자 = run_verify.py --if-changed, engine_gate.py 와 VM engGate 인자 없음
+    bad = a - {'--selftest', '--quick', '--if-changed', '--update-baseline'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     if '--selftest' in a:
         return selftest()
+    low_priority()
     prev = load(OUT, {})
     base = load(BASELINE, {})
     fp = fingerprint()

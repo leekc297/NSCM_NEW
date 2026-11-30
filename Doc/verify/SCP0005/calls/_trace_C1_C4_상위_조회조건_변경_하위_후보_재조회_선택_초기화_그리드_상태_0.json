@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1709,
-  "at": "2026-11-25T16:21:31.560Z",
-  "user": "donghoon.lee",
+  "dur": 1987,
+  "at": "2026-11-27T02:09:06.801Z",
+  "user": "bindy122678",
   "test": "C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1933,
-  "at": "2026-11-25T16:21:41.308Z",
-  "user": "donghoon.lee",
+  "dur": 1998,
+  "at": "2026-11-27T02:09:18.214Z",
+  "user": "bindy122678",
   "test": "C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1841,
-  "at": "2026-11-25T16:21:50.000Z",
-  "user": "donghoon.lee",
+  "dur": 1951,
+  "at": "2026-11-27T02:09:27.038Z",
+  "user": "bindy122678",
   "test": "C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태"
  },
  {
@@ -45,10 +45,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1272,
-  "at": "2026-11-25T16:21:54.923Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 702,
+  "at": "2026-11-27T02:09:30.682Z",
+  "user": "bindy122678",
   "test": "C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태"
  }
 ]

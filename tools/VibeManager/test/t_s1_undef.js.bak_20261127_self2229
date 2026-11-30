@@ -1,0 +1,30 @@
+// 자가진단 S1 정의 안 된 이름 검사(2026-11-27 09:50 창 다시 로드 뒤 workbench.postVision 'p is not defined' 보완)
+//   임시 VM 폴더와 임시 .vibe 에서만 실행. eslint 는 저장소 nscm-fe/node_modules 것을 씀(없으면 건너뜀 확인)
+//   사용: node test/t_s1_undef.js <VibeManager 폴더>
+const Module = require('module'); const path = require('path'); const fs = require('fs'); const os = require('os');
+const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? new Proxy({}, { get: () => function () { } }) : orig.call(this, r, ...a); };
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const realRoot = path.resolve(dir, '..', '..');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's1u-')); const vmd = path.join(tmp, 'vm');
+const mk = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s, 'utf8'); }; const NL = String.fromCharCode(10);
+mk(path.join(vmd, 'a.js'), ['const fs = require(\'fs\');', 'function f() { return visionHistory(p); }', 'function visionHistory(x) { return x; }', 'module.exports = { f, fs };'].join(NL));
+mk(path.join(vmd, 'b.js'), ['const html = () => { document.body.innerHTML = window.name; const v = acquireVsCodeApi(); return v; };', 'module.exports = { html, t: setTimeout, b: Buffer, d: __dirname };'].join(NL));
+mk(path.join(vmd, 'c.js'), ['{ const orchState = 1; }', 'function g() { return orchState; }', 'module.exports = g;'].join(NL));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+const sc = require(path.join(dir, 'orch-selfcheck'));
+const hasEslint = fs.existsSync(path.join(realRoot, 'nscm-fe', 'node_modules', 'eslint', 'lib', 'api.js'));
+sc.init({ paths: () => ({ root: realRoot, vibeDir: path.join(tmp, '.vibe') }), vmDir: vmd, timer: false, incidents: false, undefCheck: true }); // 기본은 꺼짐(selfUndefCheck false) · 시험만 켬
+sc.run(['S1'], '시험').then(r => {
+  const c = r.checks.S1; const keys = c.items.map(i => i.key);
+  if (!hasEslint) { chk('eslint 없음 = 검사 건너뜀 표시', /eslint 없음/.test(String(c.info.undef))); }
+  else {
+    chk("a.js 정의 안 된 이름 'p' = 실패 항목", keys.includes('S1|undef|a.js|p') && c.status === 'fail', JSON.stringify(keys));
+    chk('함수 선언과 require 는 항목 아님', !keys.some(k => /visionHistory|require/.test(k)));
+    chk('웹뷰 이름(document, window, acquireVsCodeApi)과 node 전역(setTimeout, Buffer, __dirname) = 항목 없음', !keys.some(k => /\|b\.js\|/.test(k)), JSON.stringify(keys));
+    chk("블록 밖에서 쓴 블록 안 const(orchState) = 항목", keys.includes('S1|undef|c.js|orchState'));
+    chk('info.undef 에 건수와 ms', /^\d+건 · \d+ms$/.test(String(c.info.undef)), String(c.info.undef));
+    chk('결과는 임시 .vibe 에만 씀', fs.existsSync(path.join(tmp, '.vibe', 'orch', 'selfcheck', 'result.json')));
+  }
+  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+}).catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

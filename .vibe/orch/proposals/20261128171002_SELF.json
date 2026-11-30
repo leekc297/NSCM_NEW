@@ -1,0 +1,145 @@
+{
+  "id": "20261128171002_SELF",
+  "at": "2026-11-28T17:10:02+09:00",
+  "ms": 1795853402952,
+  "source": "self",
+  "status": "applied",
+  "sig": "웹서비스 n n 폴더를 의미 분석 경로 semanticalwayspaths 에 넣어 sql 클래스 호출이 framework datanosql datasql 로 잘못 전파되는 것을 막음",
+  "title": "웹서비스 21·22 폴더를 의미 분석 경로(semanticAlwaysPaths)에 넣어 Sql 클래스 호출이 Framework DataNoSql·DataSql 로 잘못 전파되는 것을 막음",
+  "evidence": "입력 key 5개, 샘플 22.UIWebService/WebService/Client/CallClient.cs:1232(sql.ExcuteProcedure(\"dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD\"), Sql = GSCM_WEBSERVICE.Sql, 21.WebService/WebService/Extention/Sql.cs:14). endpoint_usage.csv:26039 via = DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure 후보 {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD(DataNoSql 생성자 인자, DataSql.cs:148). Semantic.cs:754 InScope = 화면ID 접두 또는 semanticAlwaysPaths, :813 SemTarget 은 범위 안 호출만 설정. 대조: 화면ID 접두로 범위 안인 GSD0039.asmx.cs:57/75/92 = Sql.ExcuteProcedure NOT_IN_FOXQUERY 3행, DataNoSql 행 0. README.md:41 '같은 이름 메서드가 여럿이면 의미 모델이 고른 메서드로만 전파'. 세션 0cf35cb6 요청 '사람이 진행한 … 작업 … VMO 가 자발적으로 도출해서 보완'. 새 T번호 = T715(_checker_defects.md 마지막 T714).",
+  "targets": [
+    "tools/AsisFacts/asisfacts.json",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: semanticAlwaysPaths = [01.Framework\\, 03.BIZ\\, 06.UIL\\]. 21·22 웹서비스 행 = UNRESOLVED 58(DataNoSql 52 + DataSql.ExcuteQuery 6), 가짜 BIZ_MATCH 52, NOT_IN_FOXQUERY via DataSql 98. 후: 배열 끝에 \"21.WebService\\\\\", \"22.UIWebService\\\\\" 추가(근거 주석은 README 의미 분석 절 한 줄로 남김, JSON 은 주석 불가). 후 수치 미측정.",
+  "verify": "1) run.ps1 재추출 2회 대조(ASIS_SEM_OFF=1 끔, 켬) 후 endpoint_usage.csv 21·22 행 상태·via 집계 전후 비교, 바뀐 행이 21.WebService·22.UIWebService 밖에 있으면 그 행 원문 확인 2) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 3) python tools/Harness/verify/facts_scan.py 로 묶음 U|31cd07b0·U|4bd2255c·U|9e9f6dcd·U|26f3155c 건수 감소 확인, U|f34ea63e 는 via 가 Sql.ExcuteQuery 로 바뀌는지와 남는 건수 기록 4) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "asisfacts.json 에서 두 경로 항목 삭제 후 run.ps1 재추출. 효과 0 이면 같은 방법으로 되돌리고 README 에 효과 0 기록.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T17:10:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T17:15:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1710"
+    },
+    {
+      "at": "2026-11-28T17:15:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T17:26:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T17:26:26+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v1 1) run.ps1 재추출 2회 대조(ASIS_SEM_OFF=1 끔, 켬) 후 endpoint_usage.csv 21·22 행 상태·via 집계 전후 비교, 바뀐 행이 21.WebService·22.UIWebServ (재추출 명령 'powershell.exe -File tools/AsisFacts/run.ps1 -SkipBu) / v3 3) python tools/Harness/verify/facts_scan.py 로 묶음 U|31cd07b0·U|4bd2255c·U|9e9f6dcd·U|26f3155c 건수 감소 확인, U|f34ea63e 는 via (python tools/Harness/verify/facts_scan.py --top 500: 반영 전 'U)"
+    },
+    {
+      "at": "2026-11-28T17:26:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 2건. 2026-11-28 17:15~17:21. 반영 뒤 asisfacts.json 읽기 확인 semanticAlwaysPaths = ['01.Framework\\\\', '03.BIZ\\\\', '06.UIL\\\\', '21.WebService\\\\', '22.UIWebService\\\\']. facts_scan --selftest ALL PASS → ALL PASS. facts_scan UNRESOLVED 151 → 151(재추출 차단으로 입력 동일). engine_selfcheck PASS(111.3초) → PASS(80.2초, 신규 0). 재 · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-28T17-15-18_claude_orch.log",
+      "sec": 373,
+      "costUsd": 1.6294799000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/AsisFacts/asisfacts.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|31cd07b0+U|4bd2255c+U|9e9f6dcd+U|26f3155c+U|f34ea63e",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795853409306,
+  "autoFp": "ef25c23501",
+  "applyStartMs": 1795853717283,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "1) run.ps1 재추출 2회 대조(ASIS_SEM_OFF=1 끔, 켬) 후 endpoint_usage.csv 21·22 행 상태·via 집계 전후 비교, 바뀐 행이 21.WebService·22.UIWebService 밖에 있으면 그 행 원문 확인",
+      "why": "재추출 명령 'powershell.exe -File tools/AsisFacts/run.ps1 -SkipBuild' 와 'dotnet _bin/AsisFacts.dll scan --config asisfacts.json' 2건 모두 'This command requires approval' 로 권한 차단(비대화 세션). 반영 전 값만 측정: python .",
+      "status": "open",
+      "at": "2026-11-28T17:21:37+09:00"
+    },
+    {
+      "n": 3,
+      "text": "3) python tools/Harness/verify/facts_scan.py 로 묶음 U|31cd07b0·U|4bd2255c·U|9e9f6dcd·U|26f3155c 건수 감소 확인, U|f34ea63e 는 via 가 Sql.ExcuteQuery 로 바뀌는지와 남는 건수 기록",
+      "why": "python tools/Harness/verify/facts_scan.py --top 500: 반영 전 'UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 묶음 73개 · 예외 15', 묶음 31cd07b0 4, 4bd2255c 4, 9e9f6dcd 4, 26",
+      "status": "open",
+      "at": "2026-11-28T17:21:37+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-28T17:21:37+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795854386134,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "재추출 명령 'powershell.exe -File tools/AsisFacts/run.ps1 -SkipBuild' 와 'dotnet _bin/AsisFacts.dll scan --config asisfacts.json' 2건 모두 'This command requires approval' 로 권한 차단(비대화 세션). 반영 전 값만 측정: python .vibe/orch/sem2122_agg.py Doc/asisfacts/endpoint_usage.csv(11-26 18:57 추출본, 같은 DLL 11-26 16:54, 설정 11-26 15:47) → 21·22 행 TEMPLATE 6, NOT_IN_FOXQUERY 117(DataSql.ExcuteProcedure 52, DataSql.ExcuteProcedureToDataSet 46, Sql.ExcuteProcedure 19), UNRESOLVED 58(DataNoSql.ExcuteProcedure 52, DataSql.ExcuteQuery 6), BIZ_MATCH 52(DataNoSql.ExcuteProcedure). 반영 전 사본 .vibe/orch/sem2122_endpoint_usage_before.csv 저장. 반영 뒤 미측정"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --selftest: 반영 전 ALL PASS(15항목) → 반영 뒤 ALL PASS(15항목)"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "python tools/Harness/verify/facts_scan.py --top 500: 반영 전 'UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 묶음 73개 · 예외 15', 묶음 31cd07b0 4, 4bd2255c 4, 9e9f6dcd 4, 26f3155c 3, f34ea63e 6. 반영 뒤 같은 값(입력 endpoint_usage.csv 가 재추출 권한 차단으로 그대로). 감소와 f34ea63e via 변화는 재추출 뒤에만 확인할 수 있음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 '[selfcheck] full · 111.3초 ... 신규 0 ... PASS' → 반영 뒤 '[selfcheck] full · 80.2초 · PY_COMPILE 0(신규 0) ... GEN_SMOKE 0(신규 0) · selftest JS 40개·PY 84개 실행(DB 필요 3개 미실행) / [selfcheck] PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisFacts/asisfacts.json",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-28 17:15~17:21. 반영 뒤 asisfacts.json 읽기 확인 semanticAlwaysPaths = ['01.Framework\\\\', '03.BIZ\\\\', '06.UIL\\\\', '21.WebService\\\\', '22.UIWebService\\\\']. facts_scan --selftest ALL PASS → ALL PASS. facts_scan UNRESOLVED 151 → 151(재추출 차단으로 입력 동일). engine_selfcheck PASS(111.3초) → PASS(80.2초, 신규 0). 재추출 대조(1번)와 묶음 감소(3번)는 권한 차단으로 미측정",
+    "note": "재추출이 권한 승인 대기로 차단되어 효과 수치는 미측정임. 남은 일: 승인된 세션에서 tools/AsisFacts/run.ps1 -SkipBuild 실행 후 python .vibe/orch/sem2122_agg.py .vibe/orch/sem2122_endpoint_usage_before.csv Doc/asisfacts/endpoint_usage.csv 로 21·22 집계와 그 밖 바뀐 행 확인, facts_scan 으로 묶음 5개 건수 확인. 빌드 생략 이유: 다른 세션이 11-28 16:36 Link.cs, Program.cs, Semantic.cs 를 고쳐 빌드하면 설정 효과와 섞임. 효과 0 이면 개선안 rollback 대로 되돌림. 임시 파일 .vibe/orch/sem2122_agg.py, .vibe/orch/sem2122_endpoint_usage_before.csv(7.3MB)는 남은 대조용으로 둠"
+  },
+  "snap": "prop_20261128171002_SELF"
+}

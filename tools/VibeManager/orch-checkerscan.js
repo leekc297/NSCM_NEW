@@ -16,15 +16,19 @@ const selfDir = () => path.join(P().vibeDir, 'orch', 'selfcheck');
 const outFile = () => path.join(selfDir(), 'checker_scan.json');
 const metaFile = () => path.join(selfDir(), 'checker_diag.json');
 const SCRIPT = 'tools/Harness/verify/checker_defect_scan.py';
+// 2026-11-27 사용자 지시('사람이 진행한 데스크톱·VS Code 보완을 VMO 가 자발적으로 도출해서 보완'): 작업 영역 탐지기(잠금 사실 해석 LOCKFACTS 등)와
+//   사람 세션 작업 이어받기는 orch-sessionwork.js 가 맡고, 이 모듈의 check()·maybeDiagnose() 가 같이 부른다(S16 항목 S16|A|… · S16|W|…).
+let sessWork = null; try { sessWork = require('./orch-sessionwork'); } catch (e) { errlog.note('orch-checkerscan', 'require orch-sessionwork', e); }
+function sw() { if (sessWork && !sessWork.ready() && getPaths) sessWork.init({ paths: getPaths }); return sessWork; }
 
 function init(o) { getPaths = o.paths; }
 function ready() { return !!getPaths; }
 
-function runScan(timeoutSec) {
+function runScan(timeoutSec, script, outPath) {
   return new Promise(resolve => {
     let out = ''; let done = false;
     const fin = code => { if (done) return; done = true; clearTimeout(t); resolve({ code, out }); };
-    let ch; try { ch = spawn('python', [path.join(P().root, SCRIPT), '--if-changed', '--out', outFile()], { cwd: P().root, windowsHide: true }); } catch (e) { resolve({ code: -1, out: String(e.message || e) }); return; }
+    let ch; try { ch = spawn('python', [path.join(P().root, script || SCRIPT), '--if-changed', '--out', outPath || outFile()], { cwd: P().root, windowsHide: true }); } catch (e) { resolve({ code: -1, out: String(e.message || e) }); return; }
     ch.stdout.on('data', d => { out += d; }); ch.stderr.on('data', d => { out += d; });
     ch.on('error', e => fin(-1, out += String(e.message || e))); ch.on('close', c => fin(c));
     const t = setTimeout(() => { try { ch.kill(); } catch { } fin(-2); }, (timeoutSec || 600) * 1000);
@@ -45,13 +49,28 @@ function itemsFrom(j) {
   return items;
 }
 
+/** 2026-11-29 개선안 20261129210410_VISION: 보완한 검사기로 다시 잴 화면 순서 1줄(사람이 CheckList 를 돌릴 화면 고르는 근거).
+ *  itemsFrom() 에 넣지 않음 = 검사기 결함 진단(Claude) 입력에 안 들어감. 자동 실행 없음. 대기 0행이면 null */
+function rerunItem(j) {
+  const ro = (j && j.rerun_order) || []; const rows = ro.reduce((a, x) => a + (x.rows || 0), 0);
+  if (!rows) return null;
+  const top = ro.slice(0, 8).map(x => `${x.screen} ${x.rows}행(${x.kind}, 측정 ${x.measured_at || '미확인'}) ${Object.entries(x.defects || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+  return { level: 'warn', key: 'S16|RERUN', rows, what: `검사기 보완 뒤 재측정 대기 ${rows}행/${ro.length}화면`, detail: top.join(' | ') + (ro.length > 8 ? ` | 그 밖 ${ro.length - 8}화면(python ${SCRIPT} --rerun-list)` : '') };
+}
+
 async function check() {
   if (!getPaths) return { skip: '초기화 전', items: [], info: {} };
   const r = await runScan(600);
   if (r.code !== 0) return { skip: `checker_defect_scan.py exit ${r.code} · ${String(r.out).slice(-200)}`, items: [], info: {} };
   const j = readJson(outFile(), null);
   if (!j) return { skip: 'checker_scan.json 없음', items: [], info: {} };
-  return { items: itemsFrom(j), info: { at: j.at, ledgers: j.ledgers, rows: j.rows, ignored: Object.values(j.ignored || {}).reduce((a, b) => a + b, 0), out: path.relative(P().root, outFile()).replace(/\\/g, '/') } };
+  const info = { at: j.at, ledgers: j.ledgers, rows: j.rows, ignored: Object.values(j.ignored || {}).reduce((a, b) => a + b, 0), out: path.relative(P().root, outFile()).replace(/\\/g, '/') };
+  let items = itemsFrom(j);
+  const ri = rerunItem(j); if (ri) items.push(ri);
+  // 2026-11-27 작업 영역 탐지기 + 사람 세션 작업(orch-sessionwork.js) — 같은 S16 항목으로 상황판에 보인다
+  const m = sw();
+  if (m) { try { const r2 = await m.check(); items = items.concat(r2.items || []); info.sessionWork = r2.info; } catch (e) { errlog.note('orch-checkerscan', 'sessionwork.check', e); info.sessionWork = { error: e.message }; } }
+  return { items, info };
 }
 
 /** 진단할 항목 = 지난 진단 뒤 새로 생겼거나 행 수가 늘어난 항목 */
@@ -76,7 +95,7 @@ function diagPrompt(rel) {
 }
 
 /** o = { agent, imp, cfg, notify }, 반환 { skipped|busy|ok, added } */
-async function maybeDiagnose(o) {
+async function diagLedger(o) {
   o = o || {}; const c = o.cfg || {};
   if (!getPaths || c.checkerScanEnabled === false) return { skipped: true, why: '꺼짐' };
   const agent = o.agent; const imp = o.imp; if (!agent || !imp) return { skipped: true, why: '모듈 없음' };
@@ -105,4 +124,14 @@ async function maybeDiagnose(o) {
   return { ok: !!out, added, dups };
 }
 
-module.exports = { init, ready, check, maybeDiagnose, itemsFrom, newItems, diagPrompt };
+/** S16 진단 = 원장 판정 결함 + 작업 영역·세션 작업 이어받기(orch-sessionwork) — 둘 다 돌고 결과를 합친다(호출부 반환 모양 유지) */
+async function maybeDiagnose(o) {
+  const a = await diagLedger(o);
+  let b = { skipped: true, why: '모듈 없음' };
+  const m = sw();
+  if (m) { try { b = await m.maybeDiagnose(o || {}); } catch (e) { errlog.note('orch-checkerscan', 'sessionwork.maybeDiagnose', e); b = { error: e.message }; } }
+  const added = (a.added || 0) + (b.added || 0);
+  return Object.assign({}, a, { added, dups: (a.dups || 0) + (b.dups || 0), ledger: a, sessionWork: b, ok: !!(a.ok || b.added), skipped: !!(a.skipped && !b.added), busy: !!a.busy });
+}
+
+module.exports = { init, ready, check, maybeDiagnose, diagLedger, itemsFrom, rerunItem, newItems, diagPrompt };

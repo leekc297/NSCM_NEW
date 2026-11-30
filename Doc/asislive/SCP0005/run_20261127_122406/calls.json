@@ -1,0 +1,352 @@
+{
+ "id": "SCP0005",
+ "window": [
+  "2026-11-27 12:24:06.979",
+  "2026-11-27 12:24:45.935"
+ ],
+ "source": "DbProfile_*.log (GSCM/_asis_local/04.WSL)",
+ "note": "시간 구간으로 자름 — 같은 시간대에 다른 AS-IS 사용자가 있으면 섞일 수 있음",
+ "mixed_risk": false,
+ "other_launchers": [],
+ "calls": [
+  {
+   "at": "2026-11-27 12:24:08.407",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 249,
+   "rows_kind": "DataSet rows",
+   "ms": 841.23,
+   "params": {
+    "Code": "COUNTRY_MST",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='COUNTRY_MST', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:08.428",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 249,
+   "rows_kind": "DataSet rows",
+   "ms": 6.24,
+   "params": {
+    "Code": "COUNTRY_MST",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='COUNTRY_MST', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:08.689",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 5,
+   "rows_kind": "DataSet rows",
+   "ms": 245.3,
+   "params": {
+    "Code": "LookupCommon",
+    "Param1": "TRANSPORT_MODE_CODE",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='LookupCommon', @Param1='TRANSPORT_MODE_CODE', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:10.095",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_GetGSCMSecurityACL",
+   "sp": "UP_FX_GetGSCMSecurityACL",
+   "caller": "GSCM.App.Common.DLL.UserInfo::GetSecurityACL",
+   "exec_type": "ExecuteDataSet",
+   "rows": 1,
+   "rows_kind": "DataSet rows",
+   "ms": 855.38,
+   "params": {
+    "GroupID": "SCM PI Admin",
+    "UserID": "jaeuk.shin",
+    "MenuID": "SCP0005"
+   },
+   "inline": "EXEC UP_FX_GetGSCMSecurityACL @GroupID='SCM PI Admin', @UserID='jaeuk.shin', @MenuID='SCP0005'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:10.278",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "",
+   "sp": "SELECT *",
+   "caller": "GSCM.Common.DLL.AppServiceSupport::GeneralExecuteQueryDataSet",
+   "exec_type": "ExecuteDataSet",
+   "rows": 874,
+   "rows_kind": "DataSet rows",
+   "ms": 168.52,
+   "params": {
+    "USER_ID": ""
+   },
+   "inline": "SELECT *  \n     FROM   SCM_CODE_LOOKUP_VALUE A WITH(NOLOCK)",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:10.781",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 39,
+   "rows_kind": "DataSet rows",
+   "ms": 246.99,
+   "params": {
+    "p_program_id": "SCP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Distribution Route"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SCP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Distribution Route'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:10.918",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 3,
+   "rows_kind": "DataSet rows",
+   "ms": 120.98,
+   "params": {
+    "Code": "LookupCommon",
+    "Param1": "LT_TYPE",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='LookupCommon', @Param1='LT_TYPE', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:10.937",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 5,
+   "rows_kind": "DataSet rows",
+   "ms": 4.03,
+   "params": {
+    "Code": "LookupCommon",
+    "Param1": "TRANSPORT_MODE_CODE",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='LookupCommon', @Param1='TRANSPORT_MODE_CODE', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:12.538",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuConnect",
+   "sp": "UP_FX_SaveMenuConnect",
+   "caller": "GSCM.App.Common.DLL.UserInfo::SaveMenuConnect",
+   "exec_type": "ExecuteNonQuery",
+   "rows": -1,
+   "rows_kind": "Affected rows",
+   "ms": 1434.82,
+   "params": {
+    "MenuID": "Distribution Route",
+    "CnntCode": "0104001",
+    "UserID": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuConnect @MenuID='Distribution Route', @CnntCode='0104001', @UserID='jaeuk.shin'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:12.852",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_GetSearchCondition",
+   "sp": "UP_FX_GetSearchCondition",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 172.88,
+   "params": {
+    "GroupID": "SCM PI Admin",
+    "UserID": "jaeuk.shin",
+    "MenuID": "SCP0005"
+   },
+   "inline": "EXEC UP_FX_GetSearchCondition @GroupID='SCM PI Admin', @UserID='jaeuk.shin', @MenuID='SCP0005'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-11-27 12:24:20.663",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 39,
+   "rows_kind": "DataSet rows",
+   "ms": 7.99,
+   "params": {
+    "p_program_id": "SCP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Distribution Route"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SCP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Distribution Route'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-11-27 12:24:20.680",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 3,
+   "rows_kind": "DataSet rows",
+   "ms": 4.1,
+   "params": {
+    "Code": "LookupCommon",
+    "Param1": "LT_TYPE",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='LookupCommon', @Param1='LT_TYPE', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-11-27 12:24:20.691",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 5,
+   "rows_kind": "DataSet rows",
+   "ms": 3.6,
+   "params": {
+    "Code": "LookupCommon",
+    "Param1": "TRANSPORT_MODE_CODE",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='LookupCommon', @Param1='TRANSPORT_MODE_CODE', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-11-27 12:24:21.531",
+   "service": "GSCM.SCP.Master.WSL",
+   "foxquery_id": "SCP.SCP0005_GET_COUNTRY_CITY",
+   "sp": "SCP0005_GET_COUNTRY_CITY",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 89417,
+   "rows_kind": "DataSet rows",
+   "ms": 607.6,
+   "params": {
+    "p_country": "",
+    "p_city": "",
+    "p_city_name": "",
+    "debug_mode": "F"
+   },
+   "inline": "EXEC SCP0005_GET_COUNTRY_CITY @p_country='', @p_city='', @p_city_name='', @debug_mode='F'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-11-27 12:24:21.569",
+   "service": "GSCM.SCP.Master.WSL",
+   "foxquery_id": "SCP.SCP0005_GET_DISTRIBUTION_ROUTE",
+   "sp": "SCP0005_GET_DISTRIBUTION_ROUTE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 8076,
+   "rows_kind": "DataSet rows",
+   "ms": 699.6,
+   "params": {
+    "p_from_country": "",
+    "p_from_city": "",
+    "p_to_country": "",
+    "p_to_city": "",
+    "p_transport_mode": "",
+    "p_valid_yn": ""
+   },
+   "inline": "EXEC SCP0005_GET_DISTRIBUTION_ROUTE @p_from_country='', @p_from_city='', @p_to_country='', @p_to_city='', @p_transport_mode='', @p_valid_yn=''",
+   "phase": "find"
+  },
+  {
+   "at": "2026-11-27 12:24:37.586",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuExecutionLog",
+   "sp": "UP_FX_SaveMenuExecutionLog",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 37.98,
+   "params": {
+    "p_menu_id": "SCP0005",
+    "p_log_type": "FIND",
+    "p_log_cnt": "8076",
+    "p_db_time": "1.419",
+    "p_ui_time": "15.371",
+    "p_user_id": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuExecutionLog @p_menu_id='SCP0005', @p_log_type='FIND', @p_log_cnt='8076', @p_db_time='1.419', @p_ui_time='15.371', @p_user_id='jaeuk.shin'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-11-27 12:24:43.792",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuConnect",
+   "sp": "UP_FX_SaveMenuConnect",
+   "caller": "GSCM.App.Common.DLL.UserInfo::SaveMenuConnect",
+   "exec_type": "ExecuteNonQuery",
+   "rows": -1,
+   "rows_kind": "Affected rows",
+   "ms": 6.21,
+   "params": {
+    "MenuID": "Distribution Route",
+    "CnntCode": "0104002",
+    "UserID": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuConnect @MenuID='Distribution Route', @CnntCode='0104002', @UserID='jaeuk.shin'",
+   "phase": "find"
+  }
+ ]
+}

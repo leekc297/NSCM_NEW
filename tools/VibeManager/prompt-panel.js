@@ -140,6 +140,7 @@ class _LegacyPromptViewProvider {
     return `<!doctype html><html><head><meta charset="utf-8"><style>
 :root{--fg:var(--vscode-editor-foreground,#ccc);--g1:color-mix(in srgb,var(--fg) 5%,transparent);--g2:color-mix(in srgb,var(--fg) 9%,transparent);--gb:color-mix(in srgb,var(--fg) 14%,transparent);--acc:var(--vscode-charts-blue,#3794ff);--acc2:var(--vscode-charts-purple,#a371f7)}
 body{font:12px var(--vscode-font-family);color:var(--vscode-foreground);padding:6px 8px;margin:0}
+body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
 .glass{background:var(--g1);border:1px solid var(--gb);border-radius:12px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 6px 22px rgba(0,0,0,.16)}
 @media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vscode-editor-background)}}
 .box{padding:6px;margin:4px 0}.row.glass,.grp.glass{padding:4px 6px}.grp.glass .gt{margin-top:0}

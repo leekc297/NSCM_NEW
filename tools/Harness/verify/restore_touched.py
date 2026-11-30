@@ -315,6 +315,10 @@ def main(mid):
 
 
 if __name__ == '__main__':
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 틀린 옵션이 save_trace.json 삭제와 사내 DB 복원으로 감
+    bad = {x for x in sys.argv[1:] if x.startswith('-')} - {'--keep-trace', '--selftest'}
+    if bad:
+        print(__doc__); sys.exit(0 if bad <= {'-h', '--help'} else 2)
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(2)
     sys.exit(selftest() if sys.argv[1] == '--selftest' else main(sys.argv[1].upper()))

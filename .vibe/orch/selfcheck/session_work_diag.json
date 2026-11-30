@@ -1,0 +1,60 @@
+{
+ "seen": {
+  "S16|W|W|VERIFY": {
+   "rows": 24,
+   "at": "2026-11-30 09:25:36"
+  },
+  "S16|W|G|VM": {
+   "rows": 277,
+   "at": "2026-11-30 09:25:36"
+  },
+  "S16|W|W|ANALYSIS": {
+   "rows": 79,
+   "at": "2026-11-27 20:41:46"
+  },
+  "S16|W|W|ASISLIVE": {
+   "rows": 70,
+   "at": "2026-11-28 03:16:14"
+  },
+  "S16|W|W|FACTS": {
+   "rows": 25,
+   "at": "2026-11-28 09:20:04"
+  },
+  "S16|W|G|CHECKER": {
+   "rows": 282,
+   "at": "2026-11-28 09:20:04"
+  },
+  "S16|W|W|DOCS_TOOL": {
+   "rows": 23,
+   "at": "2026-11-28 15:33:37"
+  },
+  "S16|W|W|OTHER:tools/Harness": {
+   "rows": 18,
+   "at": "2026-11-28 21:40:52"
+  },
+  "S16|W|W|RULES": {
+   "rows": 8,
+   "at": "2026-11-29 04:34:31"
+  },
+  "S16|W|G|FORMSCEN": {
+   "rows": 90,
+   "at": "2026-11-29 04:34:31"
+  },
+  "S16|W|W|HARNESS": {
+   "rows": 3,
+   "at": "2026-11-29 10:45:37"
+  },
+  "S16|W|G|DISCOVER": {
+   "rows": 6,
+   "at": "2026-11-29 10:45:37"
+  },
+  "S16|W|G|LOCKFACTS": {
+   "rows": 6,
+   "at": "2026-11-29 17:01:51"
+  }
+ },
+ "lastMs": 1795998336510,
+ "lastAt": "2026-11-30 09:25:36",
+ "lastResult": "개선안 2건",
+ "summary": "W VERIFY 24회: 10회 = VMO 개선안 반영분(8b406c0a R281 5회, 8a8d6c8b set_auto_improve_scope.py 4회, 28b90713 judge_lockfile_selftest.py 1회). 나머지 14회 = e2e_shard 4, asis_sem 3, row_run 2, row_probe, grid_absent_guard, sheet_nav_gen, dup_audit, checklist_run 각 1. 새 탐지기 없이 개선안 1건(오집계 수정 + 영역 배정). 파일별 세션 귀속 중 asis_sem, checklist_run 은 편집 본문 미확인. G VM 277회: 놓친 유형 1건 확인 = FE 5173 개발 서버 CPU 반복 사용(0af975be 11-30 08:50 요청 '다른 속도 저하 원인도 계속 찾아서 보완해줘', tools/VibeManager js 에 storm 검색 0건) = 개선안 1건. server-service.js 25회 중 11-26 17:02~17:10 편집은 개선안 20261126164445_VISION_2 반영분(대상 정정)이라 새로 올리지 않음. orch-usercheck.js 26회,"
+}

@@ -123,6 +123,9 @@ function stageStatus(p, id) {
 }
 const SYM = { ok: '●', warn: '◐', bad: '✖', none: '○' };
 const CLS = { ok: 'ok', warn: 'warn', bad: 'bad', none: 'none' };
+const STN = { ok: ['완료', 'Done'], warn: ['부분/확인', 'Partial / check'], bad: ['실패', 'Failed'], none: ['없음', 'None'] }; // 칸 aria-label 상태 이름(범례와 같은 말)
+// 2026-11-29 개선안 20261129140136_VISION: 칸에서 Enter, Space = 클릭과 같은 처리. 독립 패널과 Workbench Flow 탭이 같은 body() 를 쓰므로 칸 속성으로 둠(두 곳의 td.onclick 이 그대로 실행됨). 누르고 있으면 1번만
+const FC_KEY = "if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();if(!event.repeat)this.click();}";
 
 // ───────────────────────── FLOW 표 열 (표시 전용 묶음) ─────────────────────────
 //   parts = 묶는 판정 키. 묶음 상태 = 전부 ok → ok · 하나라도 bad → bad · 전부 none → none · 그 외 warn.
@@ -201,6 +204,7 @@ display:flex;flex-direction:column;height:100%;min-height:0;font:12px/1.4 var(--
 .flow-tbl .sub{font-size:10.5px;font-weight:400;color:var(--fd)}
 .flow-tbl td.fc{text-align:center;cursor:pointer;width:64px;padding:5px 4px}
 .flow-tbl td.fc:hover{background:color-mix(in srgb,var(--fa) 14%,transparent)}
+.flow-tbl td.fc:focus-visible{outline:2px solid var(--vscode-focusBorder);outline-offset:-2px} /* 2026-11-29 개선안 20261129140136_VISION */
 .flow-tbl td.fc .n{font-size:10px;color:var(--fd);font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.1}
 .flow-tbl td.fc.bad .n{color:var(--fbad)}.flow-tbl td.fc.warn .n{color:var(--fwarn)}
 .flow-tbl .pl{white-space:nowrap;font-size:10.5px;color:var(--fd);font-variant-numeric:tabular-nums}
@@ -248,7 +252,7 @@ function body(p, rows, filter, opts) {
   const calc = rows.map(r => ({ r, cs: COLS.map(c => cell(c, r.s, en)) }));
   const total = rows.length; const done = calc.filter(x => x.cs.every(c => c.v === 'ok')).length; const pct = total ? Math.round(done * 100 / total) : 0;
   const per = COLS.map((c, i) => ({ c, n: calc.filter(x => x.cs[i].v === 'ok').length }));
-  const trs = calc.map(({ r, cs }) => `<tr data-id="${esc(r.id)}"><td class="id">${esc(r.id)}${r.asis && r.asis !== r.id ? `<div class="sub">As-is ${esc(r.asis)}</div>` : ''}</td><td class="t">${esc(r.title)}<div class="sub">${esc(r.status)}</div></td>${COLS.map((c, i) => { const x = cs[i]; const name = c.en; return `<td class="fc c ${CLS[x.v]}" title="${esc(name)}${x.tip ? ' — ' + esc(x.tip) : ''} — ${L('클릭', 'click')}: ${esc(x.task)}" data-task="${esc(x.task)}" data-id="${esc(r.id)}"><span class="dot ${CLS[x.v]}"></span>${x.n ? `<div class="n">${esc(x.n)}</div>` : ''}</td>`; }).join('')}<td class="fact act"><button class="fbtn${dbMode ? ' off' : ''}" data-act="pipeline" data-id="${esc(r.id)}" title="${dbMode ? L('DB MODE 에서는 실행하지 않습니다. 환경설정에서 작업 모드를 UI/DB MODE 로 바꾸세요', 'Not run in DB MODE — switch Work Mode to UI/DB MODE in Settings') : L('일괄 작업. 페이지가 있으면 자동 보완, 테스트, 문서까지. 없으면 새 화면 전체', 'Batch run — existing page → auto fix → tests & docs / none → whole new-screen flow')}">${IC.play}Batch Run</button></td></tr>`).join('');
+  const trs = calc.map(({ r, cs }) => `<tr data-id="${esc(r.id)}"><td class="id">${esc(r.id)}${r.asis && r.asis !== r.id ? `<div class="sub">As-is ${esc(r.asis)}</div>` : ''}</td><td class="t">${esc(r.title)}<div class="sub">${esc(r.status)}</div></td>${COLS.map((c, i) => { const x = cs[i]; const name = c.en; return `<td class="fc c ${CLS[x.v]}" tabindex="0" role="button" onkeydown="${FC_KEY}" aria-label="${esc(r.id)} ${esc(name)} ${STN[x.v][en ? 1 : 0]}${x.n ? ' ' + esc(x.n) : ''}" title="${esc(name)}${x.tip ? ' — ' + esc(x.tip) : ''} — ${L('클릭', 'click')}: ${esc(x.task)}" data-task="${esc(x.task)}" data-id="${esc(r.id)}"><span class="dot ${CLS[x.v]}"></span>${x.n ? `<div class="n">${esc(x.n)}</div>` : ''}</td>`; }).join('')}<td class="fact act"><button class="fbtn${dbMode ? ' off' : ''}" data-act="pipeline" data-id="${esc(r.id)}" title="${dbMode ? L('DB MODE 에서는 실행하지 않습니다. 환경설정에서 작업 모드를 UI/DB MODE 로 바꾸세요', 'Not run in DB MODE — switch Work Mode to UI/DB MODE in Settings') : L('일괄 작업. 페이지가 있으면 자동 보완, 테스트, 문서까지. 없으면 새 화면 전체', 'Batch run — existing page → auto fix → tests & docs / none → whole new-screen flow')}">${IC.play}Batch Run</button></td></tr>`).join('');
   return `<div class="flow-root">
   <div class="fl-head">
     <div class="fl-top"><h3>NSCM Migration Flow</h3><span class="fl-meta">${L('화면', 'Screens')} <b>${total}</b> · ${L('전 단계 완료', 'All stages done')} <b>${done}</b> (${pct}%)</span><span class="fl-sp"></span>
@@ -270,6 +274,7 @@ function loadRows(p, filter) {
 function html(p, rows, filter) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{height:100%}body{margin:0;padding:0;background:var(--vscode-editor-background);overflow-x:hidden;overflow-y:auto}
+body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
 ${FLOW_CSS}body{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--vscode-editor-background) 92%,#24304d),var(--vscode-editor-background) 70%)}
 .vmo-aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .vmo-aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.24;animation:vmoDrift 30s ease-in-out infinite alternate}
@@ -289,6 +294,12 @@ document.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>vscode.po
 document.getElementById('flow-rf').onclick=()=>vscode.postMessage({type:'refresh',filter:document.getElementById('flow-f').value});
 document.getElementById('flow-csv').onclick=()=>vscode.postMessage({type:'csv'});
 document.getElementById('flow-f').addEventListener('keydown',e=>{if(e.key==='Enter')vscode.postMessage({type:'refresh',filter:e.target.value});});
+// 새로고침으로 다시 그려도 초점이 있던 칸(화면 ID, 열 순서)이나 단추, 찾기 칸에 초점을 다시 둠. 창에 초점이 없으면 초점이 돌아올 때 1번
+const fKey=e=>!e||!e.closest?'':e.id?'#'+e.id:e.matches('td.fc')?e.dataset.id+'|'+[...e.parentNode.children].indexOf(e):e.matches('button[data-act]')?e.dataset.id+'|act':'';
+const fSaved=(vscode.getState()||{}).focus||'';
+document.addEventListener('focusin',e=>vscode.setState({focus:fKey(e.target)}));
+function fRestore(){if(!fSaved||(document.activeElement&&document.activeElement!==document.body))return;const t=[...document.querySelectorAll('td.fc,button[data-act],#flow-f,#flow-rf,#flow-csv')].find(x=>fKey(x)===fSaved);if(t)t.focus();}
+if(document.hasFocus())fRestore();else window.addEventListener('focus',fRestore,{once:true});
 </script></body></html>`;
 }
 
@@ -316,4 +327,4 @@ function refresh() { if (panel) open._api && open(open._api); }
 // 워크벤치 내부 탭용: 전체 HTML 문서가 아닌 콘텐츠 영역만 반환
 function innerHtml(p, filter) { return body(p, loadRows(p, filter), filter, {}); }
 
-module.exports = { open, refresh, STAGES, COLS, stageStatus, targets, innerHtml, FLOW_CSS };
+module.exports = { open, html, refresh, STAGES, COLS, stageStatus, targets, innerHtml, FLOW_CSS };

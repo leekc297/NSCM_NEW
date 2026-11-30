@@ -1,0 +1,3 @@
+﻿method,line,api,columns,expand,color_edit,color_view,cond,ref,raw
+Draw,1365,SetBGColor,DMS_SALES;DMS_CUSTOMER;KWH_CELL;KWH_MODULE;KWH_PACK;AS_FROM_SITE;CELL_NICKNAME;PRODUCT_LEVEL1;PRODUCT_LEVEL2;PRODUCT_LEVEL3,LOOP,Gainsboro,Gainsboro,RAW(chkColor.Checked == true),DMF0035_MktFcstWaterfall:1365,"siMain.SetBGColor(i, iStartCol, i, iResultCol, Color.Gainsboro)"
+Draw,1370,SetBGColor,<DYNAMIC:LOOP>,LOOP,White,White,RAW(chkColor.Checked == true),DMF0035_MktFcstWaterfall:1370,"siMain.SetBGColor(i, iResultMonth, i, iResultMonth, Color.White)"

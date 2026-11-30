@@ -14,6 +14,9 @@
 ## 2. 기능 흐름 (진입점 → 메서드 → 엔드포인트)
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
+| button:FindButton | FindButton > FindData > FindDataMain > SetQueryInfoGet | 587 | SCP.SCP0104_GET_CAPA_VERSION | NOT_IN_FOXQUERY |  |
+| button:SaveButton | SaveButton > SaveData > SaveDataMain > SetQueryInfoGet | 587 | SCP.SCP0104_GET_CAPA_VERSION | NOT_IN_FOXQUERY |  |
+| button:SaveButton | SaveButton > SaveData > SaveDataMain > SetQueryInfoSave | 612 | SCP.SCP0109_SAVE_CAPA_VERSION | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | <field:dtYesOrNo> | 43 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | CheckNameOnDummyCodeDB | 353 | SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE |
 
@@ -22,6 +25,8 @@
 |---|---|---:|---|---|---|
 | biz:CommonData.YesOrNo | BIZ_MATCH | 1 |  |  |  |
 | SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE | MATCH | 1 | SP SCP0104_CHECK_NAME_ON_DUMMY_CODE | EXEC:SCP0104_CHECK_NAME_ON_DUMMY_CODE, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:SCP_MST_CAPA_DUMMY_CODE, SELECT:SCP_MST_CAPA_DUMMY_CODE, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP.SCP0104_GET_CAPA_VERSION | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| SCP.SCP0109_SAVE_CAPA_VERSION | NOT_IN_FOXQUERY | 1 |  |  | DB 객체 존재(P) → FoxQuery 없이 직접 호출: EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0109_RAW, SELECT:SCP_MST_CAPA_VERSION, REF:SCM_ARR_SPL_VAL, DELETE:#T_SCP0109_RAW, SELECT:#T_SCP0109_RAW, MERGE:SCP_MST_CAPA_VERISON, INSERT:SCM_SYS_LOG_BATCH |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -57,9 +62,11 @@
 | FpSpread | 1 | spdMain |
 | SheetView | 1 | spdMain_Sheet1 |
 
-## 7. 확인 필요 (0건)
+## 7. 확인 필요 (2건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
+| 587 | SetQueryInfoGet | SCP.SCP0104_GET_CAPA_VERSION | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
+| 612 | SetQueryInfoSave | SCP.SCP0109_SAVE_CAPA_VERSION | NOT_IN_FOXQUERY | DB 객체 존재(P) → FoxQuery 없이 직접 호출: EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, INSERT:#T_SCP0109_RAW, SELECT:SCP_MST_CAPA_VERSION, REF:SCM_ARR_SPL_VAL, DELETE:#T_SCP0109_RAW, SELECT:#T_SCP0109_RAW, MERGE:SCP_MST_CAPA_VERISON, INSERT:SCM_SYS_LOG_BATCH · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

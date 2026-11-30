@@ -1,0 +1,143 @@
+{
+  "id": "20261130063647_SELF",
+  "at": "2026-11-30T06:36:47+09:00",
+  "ms": 1795988207249,
+  "source": "self",
+  "status": "applied",
+  "sig": "changelog filelist last marker",
+  "title": "변경 기록 파일 목록 해석: 변경 설명 속 '. 파일 ' 문구부터 잘라 앞 문장이 파일 이름으로 들어가는 결함",
+  "evidence": "orch-history.js:105, :153 정규식 /\\.\\s파일 (.+?)\\.(?:\\s대상 밖 변경|\\s*$)/ 가 첫 '. 파일 ' 부터 잡음. CHANGELOG.md:253 '파일 줄바꿈 LF 유지.. 파일 tools/Harness/rules/facts_scan_ignore.csv, …', CHANGELOG.md:340 본문 인용 \"'. 파일 <목록>.'\" 때문. worklog.jsonl files 첫 값 = '줄바꿈 LF 유지.. 파일 tools/Harness/rules/facts_scan_ignore.csv', '<목록>.\\' 해석이 깨져 … 파일 tools/VibeManager/orch-improve.js'(grep 실측 2건). 경로가 깨져 test/, Doc/verify/ 경로 판정(orch-history.js:351, :353)을 받지 못함",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: 줄의 첫 '. 파일 ' 부터 목록으로 봄. 변경 후: 두 곳 모두 줄의 마지막 '. 파일 ' 부터 목록으로 봄(/^.*\\.\\s파일 (.+?)\\.(?:\\s대상 밖 변경|\\s*$)/). 표시 없는 줄과 '파일 없음.' 은 종전대로",
+  "verify": "1) t_orch_history_kind.js 시험 2건 추가 통과(CHANGELOG.md:253, :340 줄 원문 = files 첫 값이 tools/ 로 시작), 종전 시험 유지 (반영 전 시험 결과 미측정) 2) parseChangelog(CHANGELOG.md) 의 files 중 '파일 ' 이 들어간 값: 반영 전 worklog.jsonl 2건 → 반영 뒤 0건",
+  "rollback": "개선안 탭 되돌리기 또는 대상 2개 파일의 반영 전 사본 복원",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "정규식 1개 형태(2곳). 사례 2절, 경로 앞부분만 깨지고 파일 이름(basename)은 맞아 반복 집계 건수에는 영향 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T06:56:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T07:02:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2392, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self0656"
+    },
+    {
+      "at": "2026-11-30T07:02:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T07:09:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2394, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T07:09:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-30 07:02:56~07:03:36. v1 종전 시험 ALL PASS → 추가 2건 FAIL(코드 수정 전) → PASS 31줄 ALL PASS. v2 'sections 757 bad 2' → 'sections 757 bad 0', diff 2. node --check orch-history.js 오류 없음. doc_style.py orch-history.js --quiet: '문장 43 | 위반 0' → '문장 43 | 위반 0'. 두 파일 CR 0 → 0. run_all.js 미실행(출력 파일 쓰기 승인 필요,  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-11-30T07-02-32_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.8632486999999999,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history_kind.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S9",
+  "selfKey": "S9|file|facts_scan_ignore.csv",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795989396498,
+  "autoFp": "645c1f4084",
+  "applyStartMs": 1795989751793,
+  "verifyJudge": {
+    "at": "2026-11-30T07:03:54+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2394, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self0656",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1795990169036,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history_kind.js tools/VibeManager. 반영 전: 종전 시험 ALL PASS. 시험 2건만 추가하고 코드 수정 전: 2건 FAIL, SOME FAIL. 코드 수정 뒤: PASS 31줄, ALL PASS. 추가 2건의 files 첫 값 = tools/Harness/rules/facts_scan_ignore.csv, tools/VibeManager/orch-improve.js"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "parseChangelog(CHANGELOG.md) 757절의 files 중 '파일 ' 이 들어간 값 2건 → 0건. 순서 기준 비교에서 바뀐 절 2건(38번 SCP0039 예외 등록, 50번 S-Y)뿐임. worklog.jsonl 기존 행은 재집계하지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "2026-11-30 07:02:56~07:03:36. v1 종전 시험 ALL PASS → 추가 2건 FAIL(코드 수정 전) → PASS 31줄 ALL PASS. v2 'sections 757 bad 2' → 'sections 757 bad 0', diff 2. node --check orch-history.js 오류 없음. doc_style.py orch-history.js --quiet: '문장 43 | 위반 0' → '문장 43 | 위반 0'. 두 파일 CR 0 → 0. run_all.js 미실행(출력 파일 쓰기 승인 필요, S2 게이트가 실행)",
+    "note": "targets 의 나머지 시험 9개는 before_after 에 변경 내용이 없어 고치지 않았고 통과 여부 미확인. 개선안의 CHANGELOG.md 줄 253, 340 은 현재 276, 363. git diff --stat 의 줄 수에는 이번 수정 외에 커밋되지 않은 이전 변경이 포함됨"
+  },
+  "snap": "prop_20261130063647_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

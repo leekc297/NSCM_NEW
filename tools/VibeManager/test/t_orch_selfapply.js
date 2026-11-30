@@ -22,6 +22,7 @@ const fs=require('fs'),path=require('path');let inp='';let done=false;process.st
 function go(){if(done)return;done=true;fs.writeFileSync(path.join('.vibe','last_prompt.txt'),inp);const mode=fs.readFileSync(path.join('.vibe','mode.txt'),'utf8').trim();const out=o=>console.log(JSON.stringify(o));
  if(inp.includes('반영 실패한 개선안의 실패 원인 진단')){ const dec=fs.readFileSync(path.join('.vibe','repair.txt'),'utf8').trim(); fs.appendFileSync(path.join('.vibe','calls.txt'),'repair|'+dec+'\\n'); const j={decision:dec,cause:'tools/VibeManager/test/t_a.js:1 value 양수 기대',reason:dec==='stop'?'사람 판단 필요':'',proposal:dec==='revise'?{title:'a.js 값 7 로(고친 안)',evidence:'t_a.js 기대 양수',targets:['tools/VibeManager/a.js'],before_after:'value -5 -> 7',verify:'',rollback:'',sig:'a-neg-fix'}:{}}; out({type:'system',subtype:'init',session_id:'s'}); out({type:'assistant',message:{content:[{type:'text',text:'\`\`\`json\\n'+JSON.stringify(j)+'\\n\`\`\`'}]}}); out({type:'result',is_error:false,num_turns:1,duration_ms:5,total_cost_usd:0.01,session_id:'s'}); setTimeout(()=>process.exit(0),50); return; }
  fs.appendFileSync(path.join('.vibe','calls.txt'),mode+'|'+(/백업\\(\\.bak\\)은 VMO 가 이미/.test(inp)?'selfprompt':'plain')+'\\n');
+ if(mode==='hang'){ fs.writeFileSync(path.join('tools','VibeManager','a.js'),'module.exports = { value: 9 };\\n'); out({type:'system',subtype:'init',session_id:'s'}); out({type:'assistant',message:{content:[{type:'tool_use',name:'Edit',input:{file_path:'tools/VibeManager/a.js',old_string:'value: 1',new_string:'value: 9'}}]}}); setTimeout(()=>process.exit(0),60000); return; }
  fs.writeFileSync(path.join('tools','VibeManager','a.js'), mode==='good7' ? 'module.exports = { value: 7 };\\n' : mode==='good' ? 'module.exports = { value: 2 };\\n' : 'module.exports = { value: -5 };\\n');
  const j={applied:true,verified:true,changed_files:['tools/VibeManager/a.js'],verify_result:'확인 명령 없음',note:''};
  out({type:'system',subtype:'init',session_id:'s'});
@@ -76,7 +77,9 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
   chk('자동 반영 1건째 = 가장 먼저 올라온 코드 안 · 반영 완료 · 승인자 VMO 자동', au.id === a.id && au.ok === true && pa.status === 'applied' && pa.auto === true && pa.history.some(h => /^VMO 자동/.test(h.by) && h.what === '승인') && /value: 2/.test(fs.readFileSync(path.join(inst, 'a.js'), 'utf8')), JSON.stringify(au));
   chk('생성물 삭제: 8일 된 로그만 삭제 · 새 로그는 남김 · 대기 기록', !fs.existsSync(oldLog) && fs.existsSync(newLog) && p1.status === 'pending' && /7일 기준 대기 1개/.test(p1.waitNote) && p1.autoWaitMs > Date.now() && p1.history.some(h => /삭제 1개 1,000바이트/.test(h.what)), JSON.stringify([p1.waitNote, p1.history.map(h => h.what)]));
   const dl = fs.readFileSync(path.join(vibeDir, 'orch', 'selfcheck', 'delete_log.jsonl'), 'utf8').trim().split(NL).map(x => JSON.parse(x));
-  chk('삭제 기록: 목록 · 크기 · 남긴 이유', dl.length === 1 && dl[0].deleted[0].file === '.vibe/logs/old.log' && dl[0].deleted[0].bytes === 1000 && dl[0].bytes === 1000 && /7일 미만/.test(dl[0].kept[0].why), JSON.stringify(dl[0]));
+  { const df = require(path.join(dir, 'date-fmt')).fmtDT; const del = (p1.history.find(h => /^삭제 1개/.test(h.what)) || {}).what || ''; // 개선안 20261130071226_SELF(사용자 지시 R27)
+    chk('R27: 대기 문구, 삭제 이력, 남긴 이유의 일자 = date-fmt fmtDT · 저장 값(at, 삭제 기록 mtime)은 ISO', p1.waitNote.endsWith(`다음 삭제 가능 ${df(p1.autoWaitMs)}`) && del.includes(`마지막 수정 ${df(days(8).getTime())}`.slice(0, 18)) && !/마지막 수정 [^,)]*T\d\d:/.test(del) && dl[0].kept[0].why === `마지막 수정 ${df(p1.autoWaitMs - 7 * 86400000)}, 7일 미만` &&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(dl[0].deleted[0].mtime) && /^\d{4}-\d\d-\d\dT/.test(dl[0].at), JSON.stringify([p1.waitNote, del, dl[0].kept[0].why, dl[0].deleted[0].mtime])); }
+  chk('삭제 기록: 목록 · 크기 · 남긴 이유',dl.length === 1 && dl[0].deleted[0].file === '.vibe/logs/old.log' && dl[0].deleted[0].bytes === 1000 && dl[0].bytes === 1000 && /7일 미만/.test(dl[0].kept[0].why), JSON.stringify(dl[0]));
   chk('승인 대상(설정 파일) = 승인 대기 · 사유 · 업무 말 설명 보관', im.get(c2.id).status === 'pending' && /설정 파일/.test(im.get(c2.id).needsApproval) && im.get(c2.id).plain.risk === '여러 화면 작업이 늦게 끝남');
   setMode('bad'); au = await sc.autoApplyNext(false); let p3 = im.get(c3.id);
   chk('사건에서 나온 코드 안도 자동 · 게이트 실패 → 되돌림', au.id === c3.id && au.ok === false && p3.status === 'apply-failed' && p3.gated === true && p3.gate && p3.gate.ok === false && p3.autoTries === 1 && /value: 2/.test(R('tools/VibeManager/a.js')), JSON.stringify([au, p3.autoTries]));
@@ -166,6 +169,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
   // ⑪-2 개선안 20261126183411_SELF(단계 7): 반영 전 준비 확인. 대상 없음, 보류 사유가 대상 밖 = Claude 없이 반영 실패(준비 확인) · 동시 편집 = 다음 차례 · 신규 표시 = 통과
   { for (const x of im.list()) if (x.status === 'pending' || x.status === 'apply-failed') { x.reason = '시험 정리'; x.status = 'rejected'; im.save(x); }
     chk('준비 확인: 대상 파일 없음(20261124012049_SELF_5 형) = retarget', sc.preflight({ targets: ['tools/VibeManager/CLAUDE.md'] }).kind === 'retarget');
+    chk('준비 확인: 삭제 안(생성물 대상, 제목 묶음 표기)의 이미 없는 대상 = retarget 아님', sc.preflight({ title: 'BE 로그 백업 사본 삭제(nscm-be/logs *.log.bak_*)', targets: ['nscm-be/logs/gone.log.bak_20261123_self1121'] }).kind !== 'retarget');
     chk('준비 확인: 보류 사유가 대상 밖 파일(20261126153056_SELF 형) = retarget', sc.preflight({ targets: ['tools/VibeManager/a.js'], needsApproval: '사람 판단 필요: 고칠 곳이 targets(a.js) 밖인 facts_lockrules.py 임' }).kind === 'retarget');
     chk('준비 확인: 동시 편집 파일 입력(20261124014508_SELF_3 형) = next · 시험 파일만 겹치면 통과', sc.preflight({ targets: ['tools/VibeManager/a.js'] }, { busyFiles: ['tools/VibeManager/a.js'] }).kind === 'next' && sc.preflight({ targets: ['tools/VibeManager/a.js', 'tools/VibeManager/test/t_a.js'] }, { busyFiles: ['tools/VibeManager/test/t_a.js'] }).ok);
     chk('준비 확인: 신규 표시 대상·있는 파일 = 통과(게이트 되돌림 안 20261125005937_SELF 형)', sc.preflight({ targets: ['tools/VibeManager/a.js', 'tools/VibeManager/new_mod.js(신규)'] }).ok && sc.preflight({ targets: ['tools/VibeManager/b.js'], before_after: 'b.js 신규 모듈' }).ok);
@@ -175,7 +179,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     const m2 = im.add({ title: '다른 세션 맡은 파일 시험', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'pf-busy' }, 'self'); const o2 = im.add({ title: '세션이 맡은 안', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'pf-claimed' }, 'self'); { const q = im.get(o2.id); q.claimedBy = 'S-X'; q.autoWaitMs = Date.now() + 3600000; im.save(q); }
     const n2 = callsN(); await sc.autoApplyNext(false); const x2 = im.get(m2.id);
     chk('준비 확인 next(다른 세션이 맡은 안과 같은 파일) = 반영 안 함 · 시도로 세지 않음 · 대기 사유', callsN() === n2 && x2.status === 'pending' && !x2.autoTried && /^준비 확인: 다른 세션이 같은 파일을 고치는 중/.test(x2.waitNote || ''), JSON.stringify([x2.status, x2.waitNote]));
-    for (const id of [m2.id, o2.id]) { const q = im.get(id); q.reason = '시험 정리'; q.status = 'rejected'; im.save(q); } }
+    for (const id of [m2.id, o2.id]) { const q = im.get(id); q.reason = '시험 정리'; q.status = 'rejected'; delete q.claimedBy; q.autoWaitMs = 0; im.save(q); } } // 개선안 20261127190517_VISION: 승인 반영도 준비 확인을 거치므로 맡음 표시를 풀어 뒤 시험(창 종료 끊김)이 next 로 넘어가지 않게 함
   // ⑫ 개선안 20261126163554_SELF: 반영 지시문의 반영 뒤 검사 목록 = gateSpec · 대상 VM .js 면 문장 규칙(S11) 명령과 반영 전 위반 수
   { const realT = ['tools/VibeManager/orch-watch.js', 'tools/VibeManager/orch-dict.js', 'tools/VibeManager/history.js', 'tools/VibeManager/orch-ladder.js']; // 실패 안 20261124064956_SELF_3, 064957_SELF_3, 064958_SELF_3, 20261125005937_SELF 의 대상
     const specs = realT.map(t => sc.gateSpec([t])); const s11 = specs.filter(L => L.some(x => x.id === 'S11' && /doc_style\.py/.test(x.cmd)));
@@ -204,12 +208,55 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     chk('self, gated 아닌 안 = 등록 때 더하지 않음', im.get(j5.id).targets.length === 1);
     for (const id of [j1.id, j2.id, j3.id, j4.id, j5.id]) { const x = im.get(id); x.reason = '시험 정리'; x.status = 'rejected'; im.save(x); }
     for (const f of made) fs.rmSync(path.join(tdir, f), { force: true }); }
+  // ⑮ S-Z 17차: 반영 중 창 종료(stoppedBy 'VS Code 종료') = 반영 실패 아님, AI 편집 되돌리고 다시 대기 · .claude/hooks, settings 대상 = 세션 반영 필요(사용자 승인)
+  { const sleep = ms => new Promise(x => setTimeout(x, ms)); let calls0 = 0;
+    for (const x of im.list()) if (x.status === 'pending' || x.status === 'apply-failed') { x.reason = '시험 정리'; x.status = 'rejected'; im.save(x); }
+    fs.writeFileSync(path.join(root, 'tools', 'VibeManager', 'a.js'), A0);
+    const h1 = im.add({ title: 'a.js 값 바꿈(창 종료 시험)', evidence: 'x', targets: ['tools/VibeManager/a.js'], before_after: '1 → 9', sig: 'hang-test' }, 'review');
+    setMode('hang'); const pr1 = im.approve(h1.id, '사용자'); await sleep(2500); agent.stop('VS Code 종료'); const r1 = await pr1; const x1 = im.get(h1.id);
+    const aNow = fs.readFileSync(path.join(root, 'tools', 'VibeManager', 'a.js'), 'utf8');
+    chk('창 종료 끊김: 상태 pending · 끊김 기록 · 반영 실패 기록 없음 · 승인 유지(approvedWait)', r1.interrupted === true && x1.status === 'pending' && x1.history.some(h => /창 종료로 끊김/.test(h.what)) && !x1.history.some(h => /^반영 실패/.test(h.what)) && !!x1.approvedWait, JSON.stringify({ r1, st: x1.status, last: x1.history.slice(-2).map(h => h.what.slice(0, 80)) }));
+    chk('창 종료 끊김: AI 편집(value 9) 되돌림 = 반영 전 내용', aNow === A0, JSON.stringify(aNow));
+    x1.reason = '시험 정리'; x1.status = 'rejected'; delete x1.approvedWait; im.save(x1);
+    const T172 = ['tools/VibeManager/orch-ladder.js', '.claude/hooks/check-vm-doc-style(신규 실행 hook, 승인)', '.claude/settings.json(hook 등록, 승인)'];
+    chk('준비 확인: 20261126172039_SELF 대상(.claude/hooks, settings 괄호 표기) = session', sc.preflight({ targets: T172 }).kind === 'session' && sc.sessionOnly({ targets: T172 }).join() === '.claude/hooks/check-vm-doc-style,.claude/settings.json', JSON.stringify(sc.sessionOnly({ targets: T172 })));
+    const s1 = im.add({ title: 'hook 등록 시험', evidence: 'x', targets: T172, before_after: 'b', sig: 'session-test' }, 'review'); calls0 = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    const rs1 = await im.approve(s1.id, '사용자'); const y1 = im.get(s1.id); const calls1 = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    chk('승인 경로: hook, settings 대상 = Claude 호출 없음 · userHold · 세션 반영 필요 · 반영 실패 아님', rs1.session === true && calls1 === calls0 && y1.userHold === true && /세션 반영 필요/.test(y1.needsApproval || '') && y1.status === 'pending' && !y1.history.some(h => /^반영 실패/.test(h.what)), JSON.stringify({ rs1, st: y1.status }));
+    y1.reason = '시험 정리'; y1.status = 'rejected'; im.save(y1);
+    // S-Z 20차: DB MODE 에서 nscm-be 대상 승인 = Claude 호출 없음 · 반영 전 사본(snap) 없음 · userHold · UI/DB MODE 면 막지 않음
+    const hjF = path.join(root, 'tools', 'Harness', 'harness.json'); const hj0 = fs.readFileSync(hjF, 'utf8'); const hj = JSON.parse(hj0); hj.repairScope = 'DB_ONLY'; fs.writeFileSync(hjF, JSON.stringify(hj));
+    W('nscm-be/logs/z.log.bak_20261123_self1121', 'Z');
+    const m1 = im.add({ title: 'BE 로그 백업 사본 삭제(nscm-be/logs *.log.bak_*)', evidence: 'S10', targets: ['nscm-be/logs/z.log.bak_20261123_self1121'], before_after: 'b', sig: 'mode-test' }, 'self');
+    const c0m = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    const rm1 = await im.approve(m1.id, '사용자'); const z1 = im.get(m1.id); const c1m = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    chk('DB MODE + nscm-be 대상 승인 = Claude 호출 없음 · snap 없음 · userHold · 반영 대기(작업 모드) 표시 · 반영 실패 아님', rm1.mode === true && c1m === c0m && !fs.existsSync(path.join(vibeDir, 'orch', 'snap', `prop_${m1.id}`)) && z1.userHold === true && /^반영 대기\(작업 모드\)/.test(z1.needsApproval || '') && !z1.history.some(h => /^반영 실패/.test(h.what)), JSON.stringify({ rm1, st: z1.status }));
+    // 개선안 20261127190517_VISION 표본 3건 + 승인 유지, 이력 1회, 승인 대기열 건너뜀
+    chk('준비 확인: DB_ONLY + nscm-be 대상 = kind mode', sc.preflight({ targets: ['nscm-be/src/A.java'] }).kind === 'mode' && /^반영 대기\(작업 모드\): DB MODE 라 FE·BE 파일은 실행 hook 이 막음/.test(sc.preflight({ targets: ['nscm-fe/a.ts'] }).why), JSON.stringify(sc.preflight({ targets: ['nscm-be/src/A.java'] })));
+    await im.approve(m1.id, '사용자'); const z2 = im.get(m1.id);
+    chk('DB MODE 재승인 = 반영 대기(작업 모드) 이력 1회 · 승인 유지(approvedWait) · 상태 pending · snap 없음', z2.history.filter(h => /^반영 대기\(작업 모드\)/.test(h.what)).length === 1 && !!z2.approvedWait && z2.status === 'pending' && !fs.existsSync(path.join(vibeDir, 'orch', 'snap', `prop_${m1.id}`)), JSON.stringify({ st: z2.status, aw: z2.approvedWait, h: z2.history.slice(-3).map(h => h.what.slice(0, 60)) }));
+    const c2m = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0; const pid = await im.pumpApprovals(); const c3m = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    chk('승인 대기열: 작업 모드에 막힌 승인은 고르지 않음(Claude 호출 없음)', pid !== m1.id && c3m === c2m, JSON.stringify({ pid }));
+    // 승인 반영(approveHeld)이 준비 확인에서 막히면 backupTargets 미호출: 대상 파일 없음(retarget)은 approve 앞 검사가 없어 approveHeld 첫 줄에서 막힘
+    const m2 = im.add({ title: '없는 파일 고침', evidence: 'x', targets: ['tools/VibeManager/missing_zz.js'], before_after: 'b', sig: 'held-retarget-test' }, 'self');
+    const c4m = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    const rm2 = await im.approve(m2.id, '사용자'); const z3 = im.get(m2.id); const c5m = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
+    chk('승인 반영이 준비 확인에 막힘 = backupTargets 미호출(snap 없음) · Claude 호출 없음 · 반영 대기(준비 확인) · 승인 유지', rm2.held === true && rm2.retarget === true && c5m === c4m && !fs.existsSync(path.join(vibeDir, 'orch', 'snap', `prop_${m2.id}`)) && /^반영 대기\(준비 확인\)/.test(z3.needsApproval || '') && !!z3.approvedWait && !z3.history.some(h => /^반영 실패/.test(h.what)), JSON.stringify({ rm2, st: z3.status }));
+    z3.reason = '시험 정리'; z3.status = 'rejected'; delete z3.approvedWait; im.save(z3);
+    hj.repairScope = 'DB_FE'; fs.writeFileSync(hjF, JSON.stringify(hj)); chk('UI/DB MODE = modeBlocked 없음', sc.modeBlocked({ targets: ['nscm-be/logs/z.log'] }).length === 0);
+    chk('준비 확인: DB_FE + nscm-be 대상 = ok', sc.preflight({ targets: ['nscm-be/logs/z.log.bak_20261123_self1121'] }).ok === true, JSON.stringify(sc.preflight({ targets: ['nscm-be/logs/z.log.bak_20261123_self1121'] })));
+    fs.writeFileSync(hjF, hj0); const z4 = im.get(m1.id); z4.reason = '시험 정리'; z4.status = 'rejected'; delete z4.approvedWait; im.save(z4); }
   // ⑭ 개선안 20261126223019_SELF: 삭제 안의 생성물 대상 = 반영 전 사본(스냅샷, .bak_) 없음 · 코드 파일 삭제 안 = 사본 1개
   { for (const x of im.list()) if (x.status === 'pending' || x.status === 'apply-failed') { x.reason = '시험 정리'; x.status = 'rejected'; im.save(x); }
     const walk = d => { try { return fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]); } catch { return []; } };
     const snapFiles = id => walk(path.join(vibeDir, 'orch', 'snap', `prop_${id}`, 'files'));
     const logRel = 'nscm-be/logs/a.log.bak_20261123_self1121'; W(logRel, 'L'.repeat(100));
     chk('deleteNoCopy: 로그 백업 삭제 안 = 그 경로 · 코드 파일 삭제 안, 고치는 안 = 없음', sc.deleteNoCopy({ title: 'a.log.bak_20261123_self1121 파일 삭제', targets: [logRel] }).join() === logRel && sc.deleteNoCopy({ title: 'x.js 파일 삭제', targets: ['tools/VibeManager/x.js'] }).length === 0 && sc.deleteNoCopy({ title: '로그 문구 고침', targets: [logRel] }).length === 0);
+    // S-Z 15차: 20261126223020_SELF_2 실제 제목, 대상(제목이 묶음 표기 '*.log.bak_20261123_self*') = 5개 모두 사본 없음 · 코드가 섞이면 종전(파일 이름 있어야 삭제 안)
+    { const T5 = ['nscm-be/logs/nscm.20261114.log.bak_20261123_self1121', 'nscm-be/logs/nscm.20261114.log.bak_20261123_self1129', 'nscm-be/logs/nscm.20261115.log.bak_20261123_self1121', 'nscm-be/logs/nscm.20261115.log.bak_20261123_self1129', '.vibe/orch/snap/prop_20261122230716_SELF_2'];
+      const t5 = 'BE 로그 백업 사본 4개 삭제(nscm-be/logs *.log.bak_20261123_self*, 54.9GB)와 스냅샷 사본 폴더 삭제';
+      chk('deleteNoCopy: 223020_SELF_2 실제 제목, 대상 5개 = 5개 모두', sc.deleteNoCopy({ title: t5, targets: T5 }).length === 5, JSON.stringify(sc.deleteNoCopy({ title: t5, targets: T5 })));
+      chk('deleteNoCopy: 같은 제목 + 코드 대상 섞임 = 없음 · 삭제 낱말 없는 제목 + 생성물 대상 = 없음', sc.deleteNoCopy({ title: t5, targets: T5.concat(['tools/VibeManager/orch-ladder.js']) }).length === 0 && sc.deleteNoCopy({ title: 'BE 로그 백업 사본 정리 기준', targets: T5 }).length === 0); }
     const d1 = im.add({ title: 'a.log.bak_20261123_self1121 파일 삭제', evidence: 'S10', targets: [logRel], sig: 'del-nocopy' }, 'self');
     setMode('good'); await im.approve(d1.id, '사용자'); const x1 = im.get(d1.id);
     const bakN = baks(path.join(root, 'nscm-be', 'logs'), /^a\.log\.bak_20261123_self1121\.bak_/).length;

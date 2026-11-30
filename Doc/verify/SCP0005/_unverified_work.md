@@ -181,3 +181,28 @@
 - 새 도구 proc_errmsg.py → inventory_check --write-registry 23:20
 - 마무리: pending_recheck --mark 23:36, unverified_resolve --no-rerun 23:36
 - 추가 확인 후보: crud.ts 화면 삭제 단계 행 첫 칸 클릭 시간 초과(매회), TO-BE 이력 표 신규 저장 행 ROUTE_ID 0 기록(AS-IS 이력 SP 비교 미확인), tools/Harness/_verify_next/eg_ingest.py 사본은 고치지 않음
+
+## 라운드 8 (2026-11-27 12:42 ~ 13:4x · 행 단위 해소)
+
+- 입력: 해소 원장 unverified_worklist.csv(기준 10:42:30, 생성 12:39:22) 열림 15행(검사기 11, AI후보 4), 집계 4행. 조치표 _unverified_plan.md(15행, 빠진 행 0)
+- 하위 에이전트 안 씀(R8-1, R8-2 가 같은 _trace.spec.ts, R8-4 는 파일 1개). 다른 세션이 같은 시각 _trace.spec.ts 에 T690(D3 시트 조건)을 고침. 덮지 않았는지 백업 대비 diff 로 확인
+- 판정은 row_run 출력과 해소 원장으로만 봄. 원장, e2e_results.json 손으로 고치지 않음. 해소 원장 3행은 T707 수정 뒤 13:10 row_run 기록(row_run.jsonl)을 도구 함수로 다시 반영함
+
+| 묶음 | 행 | 원인(실측 근거) | 고친 파일 | 재측정(row_run) | 결과 |
+|---|---|---|---|---|---|
+| R8-1 저장 검증 위반 입력 | T-a696588b, T-d5588785, V-6221c680, T-6263a42c, T-135e62f0, V-6fa3501a, T-3be03b11, T-9cd41abc, T-b0d11ff7 | 증거 '변수→컬럼 {}'. 원문 cs:1268·1288·1290(intPRIORITY), cs:1270·1301(strFromCity), cs:684(strDAYS_MON +=) 대입을 못 따라감. 'x < 1', 대문자 String.IsNullOrEmpty, 7칸 모두 빈값 규칙 없음. 원장 가드 '…' 잘림. City Name 은 AS-IS 잠금(cs:322)이라 City 를 거쳐야 하는데 '' 로 비우면 Country 까지 비어 필수 검사(cs:653)가 먼저 막음(T700) | Doc/e2e/specs/_trace.spec.ts asisVarCol, fullGuard, emptyEquiv, ASIS_REQ, clearDerived, planViolation, E4 항목 구성 | 13:02(RR20261127130214) | 위반 입력 생성됨. 9행 모두 신규행 Save 알림 '[L/T Type] 값은 필수 입력 항목입니다'. ASIS 3행이 이 알림으로 통과 처리됨(T703 거짓 통과) |
+| R8-1 판정 보완 | 같은 9행 + V-c683c022 | 기대 문구 빈 ASIS 행이 어떤 알림이든 통과. 다른 빈 필수 칸 알림을 위반 응답으로 봄(T703) | _trace.spec.ts E4 판정(기대 문구 3원천, [머리글] 빈 칸 = 측정 전제 미충족, 다른 알림 = FAIL) | 13:10(RR20261127131033) | 거짓 통과 3행 → 미검증. 10행 '측정 전제 미충족(빈 칸 LT_TYPE)'. 시도 2회 참 → 결정 R8-D1 |
+| R8-1 전제 데이터 | 같은 10행 | 신규행이 0번 행으로 들어가 기존 행(ex.row 0)과 번호가 겹쳐 기존 행 재시도 없음. 선행 칸 채우기에 L/T Type 없음(T704) | _trace.spec.ts 막은 빈 칸을 후보 첫 값으로 채우고 같은 행 다시(3회) | 미측정(행 시도 2회 참) | 다음 CheckList 에서 측정 |
+| R8-2 H2 편집색 범위 | V-0810a59e, V-c099fa4f | cs:1278·1279 UnLockColor 범위(City Name~City) 안 City Name 은 AS-IS 늘 잠금(edit_expect existing_row N). 입력 불가 칸 흰색(CR-016)인데 편집색 기대(T701) | _trace.spec.ts ASIS_LOCKED_EXISTING, H2 일반 판정 | 13:16(시험 건너뜀, T705), 13:19(RR20261127131919) | FAIL → 통과 |
+| R8-2 H2 오류색 | V-17e451a7, V-e63ff383 | City 를 '' 로 비워 '[Country] 값은 필수…' 에서 멈춤(T700) | _trace.spec.ts h2PremiseEdit → clearDerived | 13:19 | 조건 도달(City 'CAWND'→'ZZZZZ', City Name 빈 값, Country 'CA' 되돌림). 화면이 막지 않고 저장 요청(시험 도구가 차단), 오류색 없음 → FAIL 유지(화면 결함). FE 가이드 G2, 결정 R8-D2 |
+| R8-3 메시지 ID | V-c683c022 | judge MS1 이 같은 메시지 ASIS E4 판정을 따름. E4 미검증 | 고칠 곳 없음 | 13:02 통과(거짓), 13:10 미검증 | 결정 R8-D1 에 묶음 |
+| R8-4 조회조건 팝업 | T-50c6a15b | To Country 'E2E_ZZZ' 를 남긴 채 To City 팝업을 열어 0행(T702). row_run 이 스모크 출처 행을 스모크 재실행으로 보내지 않음(T706) | tools/E2E/lib/smoke-extra.ts conditionCycle, tools/Harness/verify/row_run.py SMOKE_SRC | 13:24(미측정, T705 가 잡음), 13:26 | 오류 → 통과(To Country 비운 뒤 'ADALV' 선택) |
+| 도구 | - | row_run 이 시험을 건너뛴 행을 FAIL 그대로 닫힘으로 적음, @trace 묶음이 ASIS 행만 고르면 통째로 건너뜀(T705). 해소 원장이 다시 열린 행을 닫힘으로 둠(T707) | row_run.py, _trace.spec.ts test.skip, unverified_resolve.py worklist_update | 13:19, 13:26 | 확인 |
+
+- 점검: engine_selfcheck PASS 8회(13:00, 13:10, 13:16, 13:19, 13:26, 13:30, 13:32 등 · 마지막 TSC 0, selftest JS 40·PY 79). 13:08 1회 FAIL(TS1002, 파이썬 치환 따옴표 누락) → 고친 뒤 PASS. 줄바꿈 유지(_trace.spec.ts CRLF 3691/3691, smoke-extra.ts 1012/1012, row_run.py CRLF, unverified_resolve.py LF 유지)
+- 백업 *.bak_20261127_scp05u8(_trace.spec.ts 2벌 u8·u8b, smoke-extra.ts, row_run.py, unverified_resolve.py, fixlist.csv, _checker_defects.md)
+- 새 도구 파일 없음(함수 추가만) → inventory_check 등록부 갱신 안 함
+- DB: 쓰기 없음. 저장 시험은 쓰기 요청 차단(서버 미전송)
+- FE 가이드: FE_GUIDE_20261127_1324.md G2 1항목(doc_style 위반 0). fixlist FX-SCP0005-017, 018 status 보류(가이드)
+- 측정하지 못한 보완: T704(빈 필수 칸 채움), smoke-extra 다시 열기 결과 문구(isVisible → waitFor) 는 고친 뒤 재측정 안 함
+- 추가 확인 후보: E4 신규행 선행 칸 사실(prereq)에 L/T Type 이 빠진 원인, 스모크 H6 판정이 팝업 열림·선택만 재는 범위(No. 칸·건수·단추 순서는 EG 팝업 행이 잼)

@@ -1,0 +1,247 @@
+{
+  "id": "20261129213255_SELF",
+  "at": "2026-11-29T21:32:55+09:00",
+  "ms": 1795955575235,
+  "source": "self",
+  "status": "applied",
+  "sig": "컨설팅 반영 전 게이트 시험 결과 sn 재사용 t_gate_reuse 신규 표시와 vm 밖 파일 지문 rn",
+  "title": "컨설팅: 반영 전 게이트가 같은 파일 상태에서 통과한 시험 결과(S2)를 다시 씀, t_gate_reuse.js(신규) 추가",
+  "evidence": "orch-improve.js:609 반영 전 게이트와 :676 반영 뒤 게이트가 gate()(orch-selfcheck.js:612)를 부르고 :614 에서 S1, S2, S4 를 매번 새로 실행함. history.jsonl 11-29 17:08:01~19:26:37 '개선안 반영 게이트' 14회가 각 327.7~369.7초. result.json: S1 잰 시각 21:21:52, S2 잰 시각 21:27:24 로 시간의 대부분이 S2. 원래 안 20261129210406_VISION 은 새 시험 파일 표시가 없어 21:04:23 준비 확인에서 막힘. 같은 지문으로 겹친 회차 수는 history.jsonl 에 지문이 없어 미확인. VM 밖 파일을 읽는 시험(소스 확인): t_auto_improve_stop.js:6 .claude/hooks/auto-improve-on-stop.js, t_chain_loop.js:94 tools/Harness/verify/checklist_run.py, t_unv_gate.js:5 tools/Harness/verify/test_unverified_gate.py, t_orch_dict.js:4 저장소 루트(mapping_checkdefs.csv 등), t_cloud_reveal.js:24 _artifacts/_deploy_packages 와 :56 tools/CloudPkg/cloud_pkg.py, t_lk_job.js:24 tools/Analysis/lookup_migrate, t_perf_job.js:24 tools/Analysis/perf_check, t_ops_struct.js:6 과 t_vm_intro.js:6 tools/Docs, t_orch_selfcheck.js:115 tools/Docs, t_s1_undef.js:7 저장소 루트, t_wb_late.js:9 nscm-fe/node_modules/jsdom. (반영 실패한 20261129210406_VISION 를 고친 안 · 원인 새로 만들 시험 파일 tools/VibeManager/test/t_gate_reuse.js 가 targets 에 '(신규)' 표시 없이 적혀 21:04:23 준비 확인에서 막힘(proposals/20261129210406_VISION.json preflight, '대상 파일 없음'. Claude 호출 없음, gate 와 result 는 null). 저장소 orch-selfcheck.js:794~826(newFileTarget, 21:29:21 저장)에 같은 사례 보완이 있으나 설치본 orch-selfcheck.js(14:28:44 저장)에는 newFileTarget 이 0건이고, orch-selfcheck.js 는 바로 적용 목록 HOT_MODULES(:31)에 없음. 같은 안을 다시 시도하면 설치본 준비 확인에서 같은 사유로 막힘. 설치본 newMark(:779)는 targets 의 '신규' 표시를 새 파일로 인정함. 같은 표시를 쓴 20261129140130_VISION, 20261129140131_VISION ",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_gate_reuse.js (신규)",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "전: gate() 는 호출마다 S1, S2, S4 를 실행함(orch-selfcheck.js:614). 후: (1) orch-improve.js:609 반영 전 게이트만 gate({ targets, baseline: true }) 로 부름. :676 과 :678 의 반영 뒤 게이트는 baseline 을 주지 않아 종전대로 매번 전부 실행. (2) baseline 이고 orch.gateReuse 가 false 가 아니며(키가 없으면 켬, harness.json 은 고치지 않음) 아래 조건이 다 맞으면 run(['S1','S4']) 만 실행하고 S2 는 result.json 의 저장 결과를 씀. S1, S4, 문장 규칙, 화면 게이트, 엔진 자기점검 기준선은 종전대로 실행. 조건: S2.status 가 ok, S2.fp 가 지금 fingerprint() 와 같음, S2 에 같이 저장한 VM 밖 지문(extFp)이 지금 값과 같음, S2.at 이 120분 안, S2 에 stale 표시가 없음, S1 과 S4 실행 뒤에도 지문이 같음. 하나라도 다르거나 저장 값(extFp)이 없으면 종전 3개 실행. (3) run() 이 S2 를 재면 시작 때 구한 extFp 를 r.extFp 로 저장하고, 끝난 뒤 지문이나 extFp 가 시작 때와 다르면 그 회차 S2 에 r.stale = true 를 저장(뒤 회차가 res.stale 을 덮어써도 남음). (4) extFp = tools/Harness, tools/Docs, tools/CloudPkg, tools/Analysis, .claude/hooks 아래 .py .js .json .csv .ps1 파일과 _artifacts/_deploy_packages 폴더 이름 목록과 각 00_README.md 의 크기와 수정 시각. 파일 이름에 .bak_ 가 있는 것과 __pycache__ 는 뺌. 목록을 읽다 오류가 나면 '' 를 돌려주고 재사용하지 않음. nscm-fe/node_modules 는 넣지 않음. (5) 게이트 문구 시험 항목 뒤에 '(반영 전 시험 결과 재사용, 잰 시각 HH:MM:SS)' 를 붙이고 history.jsonl 해당 줄에 fp 와 reused: ['S2'] 를 남김. (6) t_gate_reuse.js(신규) 는 t_engine_gate.js 처럼 임시 폴더로 시험함: 같은 지문이면 S2 실행 0회, VM .js 변경이면 실행, VM 밖 파일 변경이면 실행, S2 실패 저장이면 실행, 120분 지남이면 실행, 저장 stale 이면 실행, 반영 뒤 게이트(baseline 없음)는 같은 지문에도 실행, orch.gateReuse false 면 실행.",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager --only t_gate_reuse: 반영 전 파일 없음(0개) → 반영 뒤 1개 통과, PASS 8건. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_engine_gate: 반영 전 미측정 → 반영 뒤 PASS 줄 수가 반영 직전과 같음. Grep 'gateReuse' tools/VibeManager/orch-selfcheck.js: 반영 전 0건 → 반영 뒤 1건 이상. 반영 뒤 확인: VS Code 창 다시 로드 뒤 첫 반영 전 게이트의 history.jsonl 줄에 fp 가 있고, 조건이 맞은 회차에 reused S2 가 있음(반영 전 reused 필드 없음).",
+  "rollback": "orch-selfcheck.js, orch-improve.js 를 백업으로 복원하고 t_gate_reuse.js 를 지움. 바로 끄기는 harness.json orch.gateReuse false.",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T21:50:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T21:56:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 131/131개 파일 통과(PASS 2338, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261129_self2150"
+    },
+    {
+      "at": "2026-11-29T21:56:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T22:05:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2346, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-29T22:05:17+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 반영 뒤 확인: VS Code 창 다시 로드 뒤 첫 반영 전 게이트의 history.jsonl 줄에 fp 가 있고, 조건이 맞은 회차에 reused S2 가 있음(반영 전 reused 필드 없음). (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-11-29T22:05:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 반영 뒤 확인 1건. 반영 전 2026-11-29 21:56:42~21:56:44, 반영 뒤 21:58:27~21:59:23. t_gate_reuse 파일 0/0 → PASS 8. t_engine_gate PASS 13 → PASS 13('ALL OK 파일 2/2 PASS 21 FAIL 0'). gateReuse 0 → 2줄. node --check 2개 파일 출력 없음. 문장 규칙 'orch-selfcheck.js | 문장 310 | 위반 0', 'orch-improve.js | 문장 172 | 위반 0'(반영 전 0, 0). 관련 시험 17개 'AL · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/test/t_gate_reuse.js",
+      "log": ".vibe\\logs\\2026-11-29T21-56-28_claude_orch.log",
+      "sec": 189,
+      "costUsd": 1.4836808000000001,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_gate_reuse.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "repairOf": "20261129210406_VISION",
+  "repairRoot": "20261129210406_VISION",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795956640243,
+  "autoFp": "66d4bc3036",
+  "applyStartMs": 1795956987341,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "반영 뒤 확인: VS Code 창 다시 로드 뒤 첫 반영 전 게이트의 history.jsonl 줄에 fp 가 있고, 조건이 맞은 회차에 reused S2 가 있음(반영 전 reused 필드 없음).",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-11-29T21:59:44+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T21:59:44+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2346, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261129_self2150",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1795957517590,
+  "synced": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "run_all.js --only t_gate_reuse,t_engine_gate 로 함께 실행. 반영 전(t_gate_reuse 단독) 파일 0/0 PASS 0 → 반영 뒤 OK t_gate_reuse.js PASS 8, FAIL 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "run_all.js --only t_engine_gate 반영 전 PASS 13 → 반영 뒤 같은 묶음 실행에서 OK t_engine_gate.js PASS 13"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "grep -c gateReuse orch-selfcheck.js 반영 전 0 → 반영 뒤 2줄"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_gate_reuse.js"
+    ],
+    "verify_result": "반영 전 2026-11-29 21:56:42~21:56:44, 반영 뒤 21:58:27~21:59:23. t_gate_reuse 파일 0/0 → PASS 8. t_engine_gate PASS 13 → PASS 13('ALL OK 파일 2/2 PASS 21 FAIL 0'). gateReuse 0 → 2줄. node --check 2개 파일 출력 없음. 문장 규칙 'orch-selfcheck.js | 문장 310 | 위반 0', 'orch-improve.js | 문장 172 | 위반 0'(반영 전 0, 0). 관련 시험 17개 'ALL OK 파일 17/17 PASS 346 FAIL 0'(반영 전 미측정). extFp 저장소 실측 12~23ms, 빈 값 없음. 줄 끝 orch-selfcheck.js CR 1180/LF 1180, orch-improve.js CR 0",
+    "note": "v4 는 창 다시 로드 뒤 확인. 전체 시험은 미실행(VMO 게이트 몫). fp 는 반영 전, 반영 뒤 게이트 회차에 남김. targets 의 나머지 시험 파일은 변경 없음. 추가 확인 후보: run() 이 실행 중인 다른 회차 결과를 돌려줘 반영 뒤 게이트가 이전 S2 를 읽는 종전 경로(범위 밖)."
+  },
+  "snap": "prop_20261129213255_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

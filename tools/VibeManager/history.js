@@ -53,11 +53,11 @@ function begin(p, id, taskId, note, scopeOverride, extra = {}) {
   let user = ''; try { user = os.userInfo().username; } catch { }
   const meta = { id: sid || NOID, task: taskId, scope, note: note || '', start: nowLocal(), end: null, exit: null, sources: srcs.map(s => ({ name: s.name, dir: s.dir, files: s.rels.length })),
     source: extra.source || (taskId === 'claude' ? 'prompt' : 'task'), label: extra.label || '', text: String(extra.text || '').slice(0, 20000), user, host: os.hostname(), job: extra.job || '' }; // job = 업무 작업 번호(업무 작업창에서 실행한 기록 · 2026-11-20)
-  fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); return dir;
+  require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); return dir;
 }
 // 즉시 끝나는 메뉴(터미널·서버·Git 등) — 실행 사실만 기록
 function event(p, id, taskId, label, extra = {}) {
-  try { const dir = begin(p, id, taskId, label, 'none', Object.assign({ source: 'menu', label }, extra)); const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); m.end = m.start; m.exit = 'event'; m.afterMode = 'end'; m.changed = []; fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(m, null, 2), 'utf8'); return dir; } catch { return null; }
+  try { const dir = begin(p, id, taskId, label, 'none', Object.assign({ source: 'menu', label }, extra)); const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); m.end = m.start; m.exit = 'event'; m.afterMode = 'end'; m.changed = []; require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(m, null, 2), 'utf8'); return dir; } catch { return null; }
 }
 // 1.8.0: afterMode — 'end'(작업 종료 시점 = 진짜 수정후) / 'view'(작업후 미기록이라 열람 시점의 현재 상태로 대체).
 //   사용자 지적(2026-10-20): 열람 시점 스냅샷을 '작업후'처럼 보여주면 수정후가 아니라 '현재'와 비교하게 된다 → 모드를 기록하고 UI/diff 제목에 구분 표시.
@@ -68,12 +68,12 @@ function finish(p, dir, exit, afterMode) {
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
   const mode = afterMode || 'end';
   if (mode === 'view' && meta.afterMode === 'end') return;
-  if (meta.scope === 'none') { if (mode === 'end') { meta.end = nowLocal(); meta.exit = exit; } meta.afterMode = 'end'; meta.changed = []; fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); return; }
+  if (meta.scope === 'none') { if (mode === 'end') { meta.end = nowLocal(); meta.exit = exit; } meta.afterMode = 'end'; meta.changed = []; require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); return; }
   const after = path.join(dir, 'after'); fs.rmSync(after, { recursive: true, force: true }); fs.mkdirSync(after, { recursive: true });
   for (const s of sources(p, meta.id, meta.scope)) copyTree(s.dir, path.join(after, s.name), s.rels);
   if (mode === 'end') { meta.end = nowLocal(); meta.exit = exit; }
   meta.afterMode = mode; meta.afterAt = nowLocal(); meta.changed = changedFiles(dir);
-  fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8');
+  require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8');
 }
 const afterLabel = meta => meta && meta.afterMode === 'view' ? `열람시점 현재(${fmtLocal(meta.afterAt, 16)}) · 작업후 미기록` : '작업후';
 function changedFiles(dir) {
@@ -83,7 +83,7 @@ function changedFiles(dir) {
 }
 // 2026-11-24 사용자: Task History = 그 실행의 Console 내용. 실행이 만든 Console 로그(.vibe/logs/*.log)를 이력에 연결(실행 중인 이력에만)
 function addLog(dir, file) {
-  try { if (!dir || !file) return; const f = path.join(dir, 'meta.json'); const m = JSON.parse(fs.readFileSync(f, 'utf8')); if (m.end && m.exit !== null) return; m.logs = Array.from(new Set([...(m.logs || []), file])); fs.writeFileSync(f, JSON.stringify(m, null, 2), 'utf8'); } catch { }
+  try { if (!dir || !file) return; const f = path.join(dir, 'meta.json'); const m = JSON.parse(fs.readFileSync(f, 'utf8')); if (m.end && m.exit !== null) return; m.logs = Array.from(new Set([...(m.logs || []), file])); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(m, null, 2), 'utf8'); } catch { }
 }
 const LOG_TS = /^(\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d)/;
 /** 이력의 Console 로그 = 연결된 로그. 연결 기록이 없는 예전 이력은 실행 시각(시작 3초 전 ~ 끝 3초 뒤)에 만들어진 로그 */
@@ -187,25 +187,28 @@ function html(items, mode, sel) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const groups = {}; for (const it of items) { const k = mode === 'date' ? it.date : it.id; (groups[k] = groups[k] || []).push(it); }
   const keys = Object.keys(groups).sort((a, b) => mode === 'date' ? b.localeCompare(a) : a.localeCompare(b));
-  const row = it => `<div class="it${it.dir === sel ? ' sel' : ''}" data-dir="${esc(it.dir)}"><b>${esc(it.id)}</b> <span class="task">${esc(it.task)}</span> <span class="when">${esc(fmtLocal(it.start))}</span> <span class="st ${it.exit === 0 ? 'ok' : it.end ? 'bad' : 'run'}">${it.exit === 0 ? '✓' : it.end ? `exit ${esc(it.exit)}` : '진행중/미종료'}</span> <span class="n">${it.changed ? `변경 ${it.changed.length}` : ''}</span>${it.id && it.id !== NOID ? ` <a class="wb" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기">↗</a>` : ''}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>`; // 2026-11-26 R151: 화면 ID 행 오른쪽 ↗ = 그 화면 Workbench(jobs.js openWb 와 같은 경로)
+  const row = it => `<div class="it${it.dir === sel ? ' sel' : ''}" tabindex="0" data-dir="${esc(it.dir)}"><b>${esc(it.id)}</b> <span class="task">${esc(it.task)}</span> <span class="when">${esc(fmtLocal(it.start))}</span> <span class="st ${it.exit === 0 ? 'ok' : it.end ? 'bad' : 'run'}">${it.exit === 0 ? '✓' : it.end ? `exit ${esc(it.exit)}` : '진행중/미종료'}</span> <span class="n">${it.changed ? `변경 ${it.changed.length}` : ''}</span>${it.id && it.id !== NOID ? ` <a class="wb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기">↗</a>` : ''}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>`; // 2026-11-26 R151: 화면 ID 행 오른쪽 ↗ = 그 화면 Workbench(jobs.js openWb 와 같은 경로)
   const left = keys.map(k => `<details open><summary>${esc(k)} <span class="n">(${groups[k].length})</span></summary>${groups[k].map(row).join('')}</details>`).join('');
   const cur = items.find(i => i.dir === sel); let right = '<div class="hint">왼쪽에서 이력을 선택하면 변경 파일 목록이 나옵니다. 파일 클릭 = 작업전 ↔ 작업후 diff.</div>';
   if (cur) {
     const ch = cur.changed || []; const by = { fe: [], db: [], docs: [], gap: [] }; for (const c of ch) (by[c.file.split(/[\\/]/)[0]] = by[c.file.split(/[\\/]/)[0]] || []).push(c);
-    const sect = (name, label) => (by[name] || []).length ? `<h4>${label} (${by[name].length})</h4>${by[name].map(c => `<div class="f ${c.kind}" data-file="${esc(c.file)}"><span class="k">${c.kind === 'added' ? '＋' : c.kind === 'deleted' ? '－' : '±'}</span> ${esc(c.file.split(/[\\/]/).slice(1).join('/'))} <button class="sec live" data-file="${esc(c.file)}">현재와</button></div>`).join('')}` : '';
+    const sect = (name, label) => (by[name] || []).length ? `<h4>${label} (${by[name].length})</h4>${by[name].map(c => `<div class="f ${c.kind}" tabindex="0" data-file="${esc(c.file)}"><span class="k">${c.kind === 'added' ? '＋' : c.kind === 'deleted' ? '－' : '±'}</span> ${esc(c.file.split(/[\\/]/).slice(1).join('/'))} <button class="sec live" data-file="${esc(c.file)}">현재와</button></div>`).join('')}` : '';
     right = `<h3>${esc(cur.id)} · ${esc(cur.task)} · ${esc(fmtLocal(cur.start))}${cur.end ? ` → ${esc(fmtTime(cur.end))}` : ''}</h3><div class="row"><button class="sec" id="od">폴더 열기</button><button class="sec" id="del">이력 삭제</button></div>${ch.length ? sect('fe', 'FE 페이지') + sect('db', 'DB 객체 (PKG, 등록, 되돌리기 SQL)') + sect('docs', '문서') + sect('gap', 'GAP') : '<div class="hint">변경 없음</div>'}`;
   }
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${GLASS_CSS}
+:root{--ok:var(--vscode-testing-iconPassed,#3fb950);--warn:var(--vscode-editorWarning-foreground,#d29922);--bad:var(--vscode-errorForeground,#f85149)}
+.it:focus-visible,.f:focus-visible,a.wb:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}
 body{font:12px var(--vscode-font-family);color:var(--vscode-foreground);margin:0;display:flex;height:100vh}
 #l{width:46%;overflow:auto;padding:8px 10px;border-right:1px solid var(--vscode-editorWidget-border,#444)}#r{flex:1;overflow:auto;padding:8px 12px}
 .it{padding:4px 6px;border-radius:3px;cursor:pointer;margin:2px 0}.it:hover{background:var(--vscode-list-hoverBackground)}.it.sel{background:var(--vscode-list-activeSelectionBackground);color:var(--vscode-list-activeSelectionForeground)}.wb{cursor:pointer;text-decoration:none;margin-left:4px;opacity:.8}.wb:hover{opacity:1}
 .task{opacity:.8}.when{opacity:.6;font-size:11px}.n{opacity:.6;font-size:11px}.note{font-size:11px;opacity:.7}
-.st.ok{color:#3fb950}.st.bad{color:#f85149}.st.run{color:#d29922}
-.f{padding:2px 4px;cursor:pointer}.f:hover{background:var(--vscode-list-hoverBackground)}.f .k{display:inline-block;width:14px}.f.added .k{color:#3fb950}.f.deleted .k{color:#f85149}.f.modified .k{color:#d29922}
+.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.run{color:var(--warn)}
+.f{padding:2px 4px;cursor:pointer}.f:hover{background:var(--vscode-list-hoverBackground)}.f .k{display:inline-block;width:14px}.f.added .k{color:var(--ok)}.f.deleted .k{color:var(--bad)}.f.modified .k{color:var(--warn)}
 button{background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:0;padding:2px 7px;margin:1px;cursor:pointer;border-radius:2px;font-size:11px}button.sec{background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground)}
 .hq{background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border,#555);padding:1px 5px;font-size:11px;width:150px;border-radius:2px}.tabs button.on{outline:1px solid var(--vscode-focusBorder)}summary{cursor:pointer;font-weight:600;margin-top:6px}.hint{opacity:.6}h3{margin:4px 0}h4{margin:10px 0 4px 0}
 #ex{display:none;margin-bottom:6px}body.collapsed #l,body.collapsed .tabs,body.collapsed #sp{display:none}body.collapsed #ex{display:inline-block}
+body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
 #l{flex:none;min-width:120px;box-sizing:border-box}#sp{flex:none;width:5px;cursor:col-resize;background:transparent}#sp:hover,#sp.drag{background:var(--vscode-focusBorder)}body.resizing{cursor:col-resize;user-select:none}
 body{padding:8px;box-sizing:border-box}#l.glass{border-right:1px solid var(--gb)}#r.glass{min-width:0;box-sizing:border-box}
 </style></head><body><div id="l" class="glass"><div class="tabs"><button class="sec${mode === 'screen' ? ' on' : ''}" data-m="screen">화면별</button><button class="sec${mode === 'date' ? ' on' : ''}" data-m="date">일자별</button><button class="sec" id="rf">새로고침</button><button class="sec" id="cl" title="왼쪽 목록을 숨깁니다">목록 접기</button> <input class="hq" id="hq" placeholder="검색(띄어쓰기로 단어를 나눔)" title="화면 ID, 작업, 일시, 메모에서 찾습니다. 대소문자 무시"> <span class="n" id="hn">${items.length}건 · .vibe/history</span></div>${left || '<div class="hint">이력 없음. 파이프라인/수선/PKG/등록 작업을 실행하면 작업 전·후 스냅샷이 쌓입니다.</div>'}</div><div id="sp" title="끌어서 왼쪽 목록 너비를 바꿉니다"></div><div id="r" class="glass"><button class="sec" id="ex" title="왼쪽 목록을 다시 보입니다">목록 펴기</button>${right}</div>
@@ -221,6 +224,7 @@ document.getElementById('rf').onclick=()=>vscode.postMessage({type:'refresh'});
 document.querySelectorAll('.it').forEach(e=>e.onclick=ev=>{const w=ev.target.closest('a.wb');if(w){ev.stopPropagation();vscode.postMessage({type:'openWb',screen:w.dataset.wb});return;}vscode.postMessage({type:'select',dir:e.dataset.dir});});
 document.querySelectorAll('.f').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('live'))return;vscode.postMessage({type:'diff',dir:SEL,file:e.dataset.file});});
 document.querySelectorAll('.live').forEach(b=>b.onclick=ev=>{ev.stopPropagation();vscode.postMessage({type:'diffLive',dir:SEL,file:b.dataset.file});});
+document.querySelectorAll('.it,.f,a.wb').forEach(e=>e.addEventListener('keydown',ev=>{if(ev.target!==e||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();ev.stopPropagation();e.click();})); // 2026-11-28 개선안 20261128200412_VISION: Tab 으로 고른 행, 링크를 Enter, Space 로 엶(안의 단추는 단추 자체 동작)
 const od=document.getElementById('od');if(od)od.onclick=()=>vscode.postMessage({type:'openDir',dir:SEL});
 const del=document.getElementById('del');if(del)del.onclick=()=>vscode.postMessage({type:'delete',dir:SEL});
 </script></body></html>`;
@@ -239,7 +243,7 @@ function innerHtml(p, mode, sel, src, view) {
   const row = it => { const [ic] = SRC[srcOf(it)] || ['•']; const [sc, sl] = stOf(it); const title = it.label || (srcOf(it) === 'prompt' ? (it.text || it.note || '').replace(/\s+/g, ' ').slice(0, 70) : it.task);
     // 2026-11-17 사용자: 검색 — 행 검색 문자열(data-s) = 화면 ID · 메뉴 이름 · 작업 · 프롬프트 원문 · 메모 · 출처 · 시각 · 상태 · 변경 파일 경로 (소문자)
     const hs = [it.id === NOID ? '' : it.id, it.label, it.task, it.text, it.note, it.job ? `업무 작업 ${it.job}` : '', (SRC[srcOf(it)] || [, ''])[1], fmtLocal(it.start), sl, ...(it.changed || []).map(c => c.file)].filter(Boolean).join(' ').replace(/\s+/g, ' ').toLowerCase();
-    return `<div class="hit${it.dir === sel ? ' hsel' : ''}" data-dir="${esc(it.dir)}" data-s="${esc(hs)}"><span title="${esc((SRC[srcOf(it)] || [, ''])[1])}">${ic}</span> <span class="when">${esc(mode === 'date' ? fmtTime(it.start) : fmtLocal(it.start))}</span> <b>${esc(it.id === NOID ? '' : it.id)}</b> <span class="task">${esc(title)}</span>${it.job ? ` <span class="n" title="업무 작업 ${esc(it.job)} 에서 실행">업무 작업</span>` : ''} <span class="st ${sc}">${esc(sl)}</span> <span class="n">${durOf(it)}${it.changed && it.changed.length ? ` · 변경 ${it.changed.length}` : ''}${it.afterMode === 'view' ? ' · 작업후 미기록(열람시점 비교)' : ''}</span>${it.id && it.id !== NOID ? ` <a class="lk hwb" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기" onclick="event.stopPropagation();vscode.postMessage({type:'orch:openWb',screen:this.dataset.wb})">↗</a>` : ''}</div>`; };
+    return `<div class="hit${it.dir === sel ? ' hsel' : ''}" tabindex="0" data-dir="${esc(it.dir)}" data-s="${esc(hs)}"><span title="${esc((SRC[srcOf(it)] || [, ''])[1])}">${ic}</span> <span class="when">${esc(mode === 'date' ? fmtTime(it.start) : fmtLocal(it.start))}</span> <b>${esc(it.id === NOID ? '' : it.id)}</b> <span class="task">${esc(title)}</span>${it.job ? ` <span class="n" title="업무 작업 ${esc(it.job)} 에서 실행">업무 작업</span>` : ''} <span class="st ${sc}">${esc(sl)}</span> <span class="n">${durOf(it)}${it.changed && it.changed.length ? ` · 변경 ${it.changed.length}` : ''}${it.afterMode === 'view' ? ' · 작업후 미기록(열람시점 비교)' : ''}</span>${it.id && it.id !== NOID ? ` <a class="lk hwb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click();}" onclick="event.stopPropagation();vscode.postMessage({type:'orch:openWb',screen:this.dataset.wb})">↗</a>` : ''}</div>`; };
     // 2026-11-26 R151: Workbench History 탭 행 ↗ = workbench.js 'orch:openWb' → openForScreen(jobs.js:114 와 같은 함수). 행 선택(.hit 클릭)으로 번지지 않게 stopPropagation
   const left = keys.map(k => `<details open><summary>${mode === 'date' ? '📅' : '🎯'} ${esc(k === NOID ? '(화면 ID 없음)' : k)} <span class="n">(${groups[k].length})</span></summary>${groups[k].map(row).join('')}</details>`).join('');
   const cur = items.find(i => i.dir === sel);
@@ -249,9 +253,9 @@ function innerHtml(p, mode, sel, src, view) {
   if (cur) {
     const ch = cur.changed || []; const by = { fe: [], db: [], docs: [], gap: [] };
     for (const c of ch) { const k = c.file.split(/[\\/]/)[0]; (by[k] = by[k] || []).push(c); }
-    const sect = (name, label) => (by[name] || []).length ? `<h4>${label} (${by[name].length})</h4>${by[name].map(c => `<div class="hf ${c.kind}" data-file="${esc(c.file)}" data-dir="${esc(cur.dir)}" title="클릭 = 수정전 ↔ 수정후"><span class="k">${c.kind === 'added' ? '＋' : c.kind === 'deleted' ? '－' : '±'}</span> ${esc(c.file.split(/[\\/]/).slice(1).join('/'))} <button class="sec hlive" data-file="${esc(c.file)}" data-dir="${esc(cur.dir)}" title="수정후 ↔ 현재 파일">현재와</button></div>`).join('')}` : '';
+    const sect = (name, label) => (by[name] || []).length ? `<h4>${label} (${by[name].length})</h4>${by[name].map(c => `<div class="hf ${c.kind}" tabindex="0" data-file="${esc(c.file)}" data-dir="${esc(cur.dir)}" title="클릭 = 수정전 ↔ 수정후"><span class="k">${c.kind === 'added' ? '＋' : c.kind === 'deleted' ? '－' : '±'}</span> ${esc(c.file.split(/[\\/]/).slice(1).join('/'))} <button class="sec hlive" data-file="${esc(c.file)}" data-dir="${esc(cur.dir)}" title="수정후 ↔ 현재 파일">현재와</button></div>`).join('')}` : '';
     const afterInfo = cur.afterMode === 'view'
-      ? `<div class="hint" style="color:#d29922">이 이력은 작업 종료 시점의 '수정후' 가 기록되지 않아 <b>열람 시점(${esc(fmtLocal(cur.afterAt, 16))}) 의 현재 상태</b>와 비교 중입니다. 그 사이 다른 작업의 변경이 섞여 있으면 구분하지 못합니다.</div>`
+      ? `<div class="hint" style="color:var(--warn)">이 이력은 작업 종료 시점의 '수정후' 가 기록되지 않아 <b>열람 시점(${esc(fmtLocal(cur.afterAt, 16))}) 의 현재 상태</b>와 비교 중입니다. 그 사이 다른 작업의 변경이 섞여 있으면 구분하지 못합니다.</div>`
       : `<div class="hint">수정전 = ${esc(fmtLocal(cur.start))} 작업 시작 직전 · 수정후 = ${esc(fmtLocal(cur.end))} 작업 종료 시점 (로컬 시간)</div>`;
     const [sic, slb] = SRC[srcOf(cur)] || ['•', srcOf(cur)];
     const runInfo = `<table class="hkv"><tr><td>출처</td><td>${sic} ${esc(slb)}${cur.label ? ` · <b>${esc(cur.label)}</b>` : ''}</td></tr><tr><td>화면</td><td>${esc(cur.id === NOID ? '(없음)' : cur.id)}</td></tr><tr><td>작업</td><td>${esc(cur.task)}${cur.note && cur.note !== cur.label ? ` — ${esc(cur.note)}` : ''}</td></tr><tr><td>시각</td><td>${esc(fmtLocal(cur.start))}${cur.end ? ` → ${esc(fmtTime(cur.end))} (${durOf(cur)})` : ' (진행중)'}</td></tr><tr><td>결과</td><td>${cur.exit === 'event' ? '실행(즉시 종료 메뉴)' : cur.exit === 0 ? '✓ 성공' : cur.end ? `✖ exit ${esc(cur.exit)}` : '진행중'}</td></tr>${cur.user ? `<tr><td>사용자</td><td>${esc(cur.user)}${cur.host ? ' @ ' + esc(cur.host) : ''}</td></tr>` : ''}</table>${cur.text ? `<details${srcOf(cur) === 'prompt' ? ' open' : ''}><summary>${srcOf(cur) === 'prompt' ? '💬 프롬프트 원문' : '📝 전송 프롬프트'}</summary><pre class="hpre">${esc(cur.text)}</pre></details>` : ''}`;

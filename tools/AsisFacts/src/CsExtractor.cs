@@ -113,6 +113,17 @@ public sealed class CsExtractor
 
     public static long Next() => Interlocked.Increment(ref _seq);
 
+    /// <summary>병렬 추출 중 매긴 번호를 파일 순서대로 다시 매긴다(파일 안 순서는 그대로). 2026-11-30</summary>
+    public static long Renumber(FileFacts ff, long seq)
+    {
+        foreach (var (_, site, call) in ff.Sites.Select(s => (s.Seq, s, (CallRec)null)).Concat(ff.Calls.Select(c => (c.Seq, (Site)null, c))).OrderBy(x => x.Item1).ToList())
+        {
+            seq++;
+            if (site != null) { site.Seq = seq; site.OriginSeq = seq; } else call.Seq = seq;
+        }
+        return seq;
+    }
+
     public FileFacts Extract(SyntaxTree tree, string rel)
     {
         var ff = new FileFacts();
@@ -274,7 +285,8 @@ public sealed class CsExtractor
         var c = new CallRec
         {
             Seq = Next(), File = rel, ClassSimple = CsIndex.ClassSimpleOf(n), Member = MemberName(n), MemberLine = mem != null ? Line(mem) + lineOffset : 0,
-            Line = Line(n) + lineOffset, Callee = callee, Receiver = receiver, IsCtor = isCtor
+            Line = Line(n) + lineOffset, Callee = callee, Receiver = receiver, IsCtor = isCtor,
+            ReceiverType = isCtor ? null : DeclaredTypeOf(n, receiver)
         };
         var texts = new List<string>();
         if (args != null)
@@ -292,6 +304,35 @@ public sealed class CsExtractor
         // 해석 가능한 인자가 하나도 없으면 인자 목록을 비워 메모리 절감 (개수는 유지)
         if (c.Args.All(x => x == null)) { var cnt = c.Args.Count; c.Args = Enumerable.Repeat<List<string>>(null, cnt).ToList(); }
         return c;
+    }
+
+    /// <summary>2026-11-29 T730(개선안 20261128235138_SELF 2단계): 수신 변수가 같은 메서드 안 지역·using 선언이면 그 형식 이름. 가장 안쪽 블록의 선언.
+    ///   예 CallSapPi.cs:119 using (Sql sql = new Sql(Source)) → :122 sql.ExcuteProcedure 의 수신 형식 = Sql. 못 정하면 null</summary>
+    static string DeclaredTypeOf(SyntaxNode call, string receiver)
+    {
+        if (string.IsNullOrEmpty(receiver) || !Regex.IsMatch(receiver, @"^[A-Za-z_]\w*$") || receiver is "this" or "base") return null;
+        foreach (var a in call.Ancestors())
+        {
+            if (a is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax or AnonymousFunctionExpressionSyntax or TypeDeclarationSyntax) return null;
+            IEnumerable<VariableDeclarationSyntax> decls = a switch
+            {
+                UsingStatementSyntax u when u.Declaration != null => new[] { u.Declaration },
+                ForStatementSyntax f when f.Declaration != null => new[] { f.Declaration },
+                BlockSyntax b => b.Statements.OfType<LocalDeclarationStatementSyntax>().Where(s => s.SpanStart < call.SpanStart).Select(s => s.Declaration),
+                SwitchSectionSyntax ss => ss.Statements.OfType<LocalDeclarationStatementSyntax>().Where(s => s.SpanStart < call.SpanStart).Select(s => s.Declaration),
+                _ => null
+            };
+            if (a is ForEachStatementSyntax fe && fe.Identifier.Text == receiver) return fe.Type.IsVar ? null : TypeSimple(fe.Type);
+            if (decls == null) continue;
+            foreach (var d in decls)
+                foreach (var v in d.Variables)
+                {
+                    if (v.Identifier.Text != receiver) continue;
+                    if (!d.Type.IsVar) return TypeSimple(d.Type);
+                    return v.Initializer?.Value is ObjectCreationExpressionSyntax oc ? TypeSimple(oc.Type) : null;
+                }
+        }
+        return null;
     }
 
     /// <summary>문자열로 해석할 가치가 있는 식인가 (람다/new 객체 등은 제외해 비용을 줄인다)</summary>

@@ -1,0 +1,3 @@
+﻿method,line,api,columns,expand,color_edit,color_view,cond,ref,raw
+FindData,902,SetBGColor,<DYNAMIC:LOOP>,LOOP,Gainsboro,Gainsboro,,DMF0040_MktFcst_Comparison:902,"siMain.SetBGColor(i, iStartCol, i, iResultCol, Color.Gainsboro)"
+FindData,907,SetBGColor,<DYNAMIC:LOOP>,LOOP,White,White,,DMF0040_MktFcst_Comparison:907,"siMain.SetBGColor(i, iResultMonth, i, iResultMonth, Color.White)"

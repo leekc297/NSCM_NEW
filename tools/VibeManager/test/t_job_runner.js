@@ -65,6 +65,10 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
   const jf = path.join(vibeDir, 'jobs', j3.id, 'job.json'); const raw = JSON.parse(fs.readFileSync(jf, 'utf8')); raw.status = 'running'; raw.screens[1].status = 'run'; fs.writeFileSync(jf, JSON.stringify(raw));
   const jr2 = reload(); const d0 = jr2.get(j3.id);
   chk('다시 읽으면 중단됨 · 실행 중이던 화면은 대기로', d0.status === 'interrupted' && st(d0) === 'TST0021:done TST0022:wait TST0023:wait', d0.status + ' ' + st(d0));
+  // 11-27 S13|U13|nolog|J20261127_103949: 이전 호스트가 dispose 없이 끝난 작업을 새로 읽으면 job.cut 1줄(끊긴 화면 TST0022, 마지막 저장 시각)
+  { const evc = R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l)).filter(e => e.type === 'job.cut' && e.job === j3.id);
+    chk('창 다시 로드 흉내 = job.cut 1줄 · screens [TST0022] · was running · lastSaved', evc.length === 1 && JSON.stringify(evc[0].screens) === '["TST0022"]' && evc[0].was === 'running' && !!evc[0].lastSaved, JSON.stringify(evc));
+    jr2.get(j3.id); jr2.list(); chk('같은 호스트에서 다시 읽어도 job.cut 추가 없음', R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l)).filter(e => e.type === 'job.cut' && e.job === j3.id).length === 1); }
   chk('최근 작업 목록', jr2.list().length === 3 && jr2.list()[0].id === j3.id && jr2.list()[0].total === 3);
   fs.writeFileSync(path.join(root, 'order.txt'), ''); jr2.start(j3.id); await sleep(300);
   // 6) 중지: 실행 중 화면도 중지
@@ -98,6 +102,25 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
     const r10 = await waitEnd(j10.id); const done = JSON.parse(R('.vibe/orch/stop_requests/a1.done.json')); const ev10 = R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l));
     chk('요청 화면만 중지(cancel · 사유) · 다른 화면 완료 · user.stop · 결과 파일', r10.screens[0].status === 'cancel' && /에이전트 대화/.test(r10.screens[0].summary) && r10.screens[1].status === 'done' && done.job === j10.id && ev10.some(x => x.type === 'user.stop' && x.wb === `${j10.id}:TST0041`), JSON.stringify([st(r10), r10.screens[0].summary, done]));
     W('.vibe/orch/stop_requests/a2.json', JSON.stringify({ screen: 'TST0099' })); jr2.pollRequests(); chk('실행 중 아닌 화면 = 안 함 사유', /실행 중인 VMW 작업 없음/.test(JSON.parse(R('.vibe/orch/stop_requests/a2.done.json')).none)); }
+  // 2026-11-27 개선안 20261127114237_VISION: CheckList 1판 목표(checklistTargetMin) 대비 경과 표시 — 계산(webview-kit kitClTarget), VMW 카드(jobs.js clLine), Workbench 판(workbench.js paintCl)
+  { const kit = require(path.join(dir, 'webview-kit.js')); const T0 = Date.parse('2026-11-27T10:00:00+09:00');
+    const ov = kit.kitClTarget({ tgtMin: 30, startMs: T0, nowMs: T0 + 45 * 60000, steps: [{ name: 'CheckList 측정', sec: 1800 }, { name: '미검증 해소', sec: 600 }, { name: '문서 Excel', startMs: T0 + 40 * 60000 }] });
+    chk('1판 목표: 45분 경과 / 목표 30분 = 넘음(over), 100%, 가장 오래 걸린 단계 = CheckList 측정 1800초', ov && ov.over === true && ov.min === 45 && ov.pct === 100 && ov.longest && ov.longest.name === 'CheckList 측정' && ov.longest.sec === 1800, JSON.stringify(ov));
+    const ok1 = kit.kitClTarget({ tgtMin: 30, startMs: T0, nowMs: T0 + 50 * 60000, endMs: T0 + 20 * 60000, steps: [] });
+    chk('1판 목표: 1판 끝(첫 문서 단계 끝) 20분 = 목표 안, 67%(뒤 경과는 1판에 넣지 않음)', ok1 && ok1.over === false && ok1.min === 20 && ok1.pct === 67, JSON.stringify(ok1));
+    chk('1판 목표: 시작 시각 없음 = 표시 안 함(null)', kit.kitClTarget({ tgtMin: 30, startMs: 0 }) === null);
+    chk('1판 끝 판정 단계 이름 = 문서, Excel, docs', kit.kitClDocStep('문서 Excel') && kit.kitClDocStep('S3.xlsx docs') && !kit.kitClDocStep('CheckList 재검증 1회'));
+    const js = fs.readFileSync(path.join(dir, 'jobs.js'), 'utf8'); const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    chk('VMW 카드 clLine + 목표 = harness.json orch.checklistTargetMin(cfg clTargetMin) · Workbench 판 paintCl + CL_TGT', /function clLine\(s,j\)/.test(js) && /clTargetMin: clTargetMin\(p\)/.test(js) && /\+clLine\(s,j\)\+/.test(js) && /function paintCl\(f\)/.test(wb) && /const CL_TGT=\$\{clTargetMinWb\(p\)\}/.test(wb) && /checklistTargetMin/.test(js) && /checklistTargetMin/.test(wb));
+    // VMW 카드 그림: 목표 넘은 CheckList 화면 카드 = 경고 클래스(over) + 가장 오래 걸린 단계 이름 · CheckList 아닌 업무 = 표시 없음
+    const vm = require('vm'); const m = js.match(/function clLine\(s,j\)\{[\s\S]*?<\/div><\/div>'; \}/);
+    const ctx = vm.createContext({ KO: true, CFG: { clTargetMin: 30 }, Date, String, Math, Number, esc: s => String(s), sec: n => Math.round(n) + '초' });
+    vm.runInContext(kit.script(['cl']) + '\n' + (m ? m[0] : ''), ctx);
+    const scr = { status: 'run', startedAt: new Date(Date.now() - 50 * 60000).toISOString(), flow: { steps: [{ name: 'CheckList 측정', st: 'ok', sec: 2400 }, { name: '미검증 해소', st: 'run', start: new Date(Date.now() - 5 * 60000).toISOString() }] } };
+    const h1 = m ? vm.runInContext('clLine(S,J)', Object.assign(ctx, { S: scr, J: { itemLabel: '🔎 CheckList 전체기능 재점검' } })) : '';
+    chk('VMW 카드: 목표 넘음 = class over, "1판 목표 30분 중 50분", 가장 오래 걸린 단계 CheckList 측정', /class="clt over"/.test(h1) && /1판 목표 30분 중 50분/.test(h1) && /가장 오래: CheckList 측정 2400초/.test(h1), h1.slice(0, 200));
+    const h2 = m ? vm.runInContext('clLine(S,J)', Object.assign(ctx, { J: { itemLabel: '📘 사용자 매뉴얼' } })) : 'x';
+    chk('VMW 카드: CheckList 아닌 업무 = 표시 없음', h2 === ''); }
   await sleep(600); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

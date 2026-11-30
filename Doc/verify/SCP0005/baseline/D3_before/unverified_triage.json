@@ -1,0 +1,104 @@
+{
+ "menu_id": "SCP0005",
+ "at": "2026-11-27 13:33:22",
+ "round": 1,
+ "ledger": "Doc\\verify\\SCP0005\\verify_ledger.csv",
+ "before": {
+  "total": 35,
+  "by_actor": {
+   "엔진": 24,
+   "사람": 2,
+   "판단": 4,
+   "집계": 5
+  },
+  "by_class": {
+   "검사기공백": 14,
+   "실저장필요": 1,
+   "데이터전제": 9,
+   "미분류": 1,
+   "판단": 4,
+   "집계": 5,
+   "스냅샷승인": 1
+  },
+  "actionable": 28,
+  "ai_review": 0,
+  "human": 2,
+  "aggregate": 5,
+  "blocked": 0,
+  "guide": 0,
+  "decide": 0
+ },
+ "after": {
+  "total": 35,
+  "by_actor": {
+   "결정": 31,
+   "집계": 3,
+   "판단": 1
+  },
+  "by_class": {
+   "검사기공백": 14,
+   "실저장필요": 1,
+   "데이터전제": 9,
+   "미분류": 1,
+   "판단": 4,
+   "집계": 5,
+   "스냅샷승인": 1
+  },
+  "actionable": 5,
+  "ai_review": 4,
+  "human": 0,
+  "aggregate": 3,
+  "blocked": 0,
+  "guide": 0,
+  "decide": 31,
+  "recommended": 0
+ },
+ "worklist": {
+  "base": "2026-11-27 12:39:37",
+  "created": "2026-11-27 13:33:22",
+  "round": 0,
+  "closed_seen": 22,
+  "menu_id": "SCP0005",
+  "at": "2026-11-27 13:33:22",
+  "total": 39,
+  "open": 10,
+  "open_ai": 4,
+  "by_kind": {
+   "데이터전제": 9,
+   "검사기": 1
+  },
+  "closed": 22
+ },
+ "actionable": 5,
+ "human": 0,
+ "rerun": null,
+ "unverified_sheet": 458,
+ "ledger_mtime": 1795753754.038,
+ "prev_actionable": 15,
+ "continue": 1,
+ "stalled": false,
+ "resolved_actionable": [
+  "T-135e62f0",
+  "T-3be03b11",
+  "T-50c6a15b",
+  "T-6263a42c",
+  "T-9cd41abc",
+  "T-a696588b",
+  "T-b0d11ff7",
+  "T-d5588785",
+  "V-6221c680",
+  "V-6fa3501a",
+  "V-c683c022"
+ ],
+ "new_actionable": [
+  "T-fd52bd41"
+ ],
+ "pending_recheck": {
+  "fixed_at": "2026-11-27 13:33",
+  "ledger_at": "2026-11-27 13:29",
+  "note": "미검증 해소 보완 2026-11-27 13:33 · CheckList 재수행 전(보완 전 건수는 표시하지 않음, 재수행 뒤 표시)"
+ },
+ "prev_fix_failed": 0,
+ "deferred_ai": 0,
+ "note": "미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치. 처리 대상은 원장 ERROR 행"
+}

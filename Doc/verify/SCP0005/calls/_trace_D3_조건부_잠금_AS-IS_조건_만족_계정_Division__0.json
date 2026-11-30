@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1620,
-  "at": "2026-11-25T16:24:32.810Z",
-  "user": "bindy122678",
+  "dur": 2575,
+  "at": "2026-11-27T02:15:08.665Z",
+  "user": "brightboy",
   "test": "D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 687,
-  "at": "2026-11-25T16:24:35.157Z",
-  "user": "bindy122678",
+  "rows": 8081,
+  "dur": 1545,
+  "at": "2026-11-27T02:15:11.573Z",
+  "user": "brightboy",
   "test": "D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"
  }
 ]

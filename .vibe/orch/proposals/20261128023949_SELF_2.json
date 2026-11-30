@@ -1,0 +1,40 @@
+{
+  "id": "20261128023949_SELF_2",
+  "at": "2026-11-28T02:39:49+09:00",
+  "ms": 1795801189879,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn 수정 단추 권한 값 기간 칸 머리 값 예외 등록",
+  "title": "DMF0021 수정 단추 권한 값, 기간 칸 머리 값 예외 등록",
+  "evidence": "입력 항목 key L2|bEDIT_AUTH_SalesAmt_LOC(26) · L2|sValue.IndexOf(\"M_\") == N(23) · L2|sValue.IndexOf(\"W_\") == N(23) · DMF0021_SalesPlan.cs:942~953 bEDIT_AUTH_* = dsMain.Tables[2] EDIT_AUTH_* 값 · :978~987 sValue = GetColumnTag(list_EDIT_Month[0] 또는 list_EDIT_Week[0]) · list_EDIT_* = :760~820(조회 결과 기간 칸, this_YYYYMM, this_YYYYMMWW 위치, sPeriod) · :912~918 · 기존 예외 행 DMF0021 i_EditStartCol > 0(11-27 21:02, 같은 블록 :957)",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv"
+  ],
+  "before_after": "변경 전 DMF0021 EditButton 예외 = i_EditStartCol > 0 1개 · 변경 후 행 추가: DMF0021,EditButton:\\d+,bEDIT_AUTH_(SalesAmt_LOC|RTF_SYS_RP)|sValue\\.IndexOf\\(\"[WM]_\"\\),수정 가능 권한 = 조회 결과 3번째 표 EDIT_AUTH 값(DMF0021_SalesPlan.cs:942~953) · sValue = 조회 결과 기간 칸 목록(cs:760~820 · 912~918) 첫 칸 머리 값 · 평가 재료 없음,<date 실행값>,VMO 원문 확인",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py 로 세 묶음 26, 23, 23 → 0, 예외 건수 72 증가 확인 2) 다른 화면 묶음 건수 변화 0 확인(예외 행 화면 = DMF0021 고정)",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T02:55:27+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T02:57:44+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · S-C"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|bEDIT_AUTH_SalesAmt_LOC",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795802264801
+}

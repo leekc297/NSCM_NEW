@@ -9,7 +9,7 @@
   "diff": "",
   "lines": 0,
   "detail": "골든 Doc\\verify\\SCP0005\\snap\\golden\\조회조건_Div_40.aria.yml 와 일치 · 조회영역 aria(18줄 · formItem 공통 조상) · 시각 순서 6칸",
-  "at": "2026-11-25T16:25:26.720Z"
+  "at": "2026-11-27T02:13:57.216Z"
  },
  {
   "key": "버튼_Div_40",
@@ -20,8 +20,8 @@
   "received": "Doc\\verify\\SCP0005\\snap\\received\\버튼_Div_40.aria.yml",
   "diff": "",
   "lines": 12,
-  "detail": "골든 없음 — 수신본 Doc\\verify\\SCP0005\\snap\\received\\버튼_Div_40.aria.yml 를 snap_validate.py 로 AS-IS 기대와 대조한 뒤 snap_approve.py 로 승인 · 버튼 바 aria(13줄) · 보이는 버튼 KOR,정 정창래,Home,Distribution Route,Scroll tabs left,Scroll tabs right,Close others,Close All,Full screen,Open,Search(F5),Excel Form,Excel Upload,Insert(F8),Delete(F9),Save(F7),Sort(F3),Filter(F4),Condition(F6),Reset Condition(F10),Excel,Toggle Calendar,Toggle Time List",
-  "at": "2026-11-25T16:25:26.846Z"
+  "detail": "골든 없음 — 수신본 Doc\\verify\\SCP0005\\snap\\received\\버튼_Div_40.aria.yml 를 snap_validate.py 로 AS-IS 기대와 대조한 뒤 snap_approve.py 로 승인 · 버튼 바 aria(13줄) · 보이는 버튼 KOR,최 최상민,Home,Distribution Route,Scroll tabs left,Scroll tabs right,Close others,Close All,Full screen,Open,Search(F5),Excel Form,Excel Upload,Insert(F8),Delete(F9),Save(F7),Sort(F3),Filter(F4),Condition(F6),Reset Condition(F10),Excel,Toggle Calendar,Toggle Time List",
+  "at": "2026-11-27T02:13:57.505Z"
  },
  {
   "key": "헤더_Distribution_Route",
@@ -33,7 +33,7 @@
   "diff": "",
   "lines": 0,
   "detail": "골든 Doc\\verify\\SCP0005\\snap\\golden\\헤더_Distribution_Route.txt 와 일치 · 헤더 2행 · 칸 39",
-  "at": "2026-11-25T16:25:03.190Z"
+  "at": "2026-11-27T02:13:55.630Z"
  },
  {
   "key": "팝업_From_City",
@@ -45,7 +45,7 @@
   "diff": "",
   "lines": 0,
   "detail": "골든 Doc\\verify\\SCP0005\\snap\\golden\\팝업_From_City.aria.yml 와 일치 · 팝업 aria(25줄)",
-  "at": "2026-11-25T16:24:37.073Z"
+  "at": "2026-11-27T02:14:57.097Z"
  },
  {
   "key": "팝업_To_City",
@@ -57,7 +57,7 @@
   "diff": "",
   "lines": 0,
   "detail": "골든 Doc\\verify\\SCP0005\\snap\\golden\\팝업_To_City.aria.yml 와 일치 · 팝업 aria(25줄)",
-  "at": "2026-11-25T16:24:38.505Z"
+  "at": "2026-11-27T02:14:58.622Z"
  },
  {
   "key": "화면샷_1920",
@@ -68,7 +68,7 @@
   "received": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
   "diff": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
   "lines": 1,
-  "detail": "화면샷 차이 — Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed 7223 pixels (ratio 0.02 of all image pixels) are different. Snapshot: SCP0005\\snap\\golden\\ · actual/diff: C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
+  "detail": "화면샷 차이 — Error: expect(page).toHaveScreenshot(expected) failed 7223 pixels (ratio 0.02 of all image pixels) are different. Snapshot: SCP0005\\snap\\golden\\ · actual/diff: C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
   "at": ""
  },
  {
@@ -80,7 +80,7 @@
   "received": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
   "diff": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
   "lines": 1,
-  "detail": "화면샷 차이 — Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveScreenshot\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed 5949 pixels (ratio 0.02 of all image pixels) are different. Snapshot: SCP0005\\snap\\golden\\ · actual/diff: C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
+  "detail": "화면샷 차이 — Error: expect(page).toHaveScreenshot(expected) failed 5949 pixels (ratio 0.02 of all image pixels) are different. Snapshot: SCP0005\\snap\\golden\\ · actual/diff: C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium",
   "at": ""
  }
 ]

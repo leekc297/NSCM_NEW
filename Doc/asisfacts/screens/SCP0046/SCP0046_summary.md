@@ -18,7 +18,7 @@
 | button:InsertButton | InsertButton > GetAllPrjRouteModelDivision | 381 | SCP.SCP0046_GET_AllInputModelAllocation_EX | MATCH | SP SCP0046_GET_AllInputModelAllocation_EX |
 | button:SaveButton | SaveButton > SaveData_Main > FindData_Main | 729 | SCP.SCP0046_GET_MODEL_ALLOCATION | MATCH | SP SCP0046_GET_MODEL_ALLOCATION |
 | button:SaveButton | SaveButton > SaveData_Main | 877 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveModelAllocation] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > SaveData_Main | 877 | SCP\Master\SCP0046_ModelAllocation#SaveModelAllocation | MATCH_PATTERN | SP SCP0046_SAVE_MODEL_ALLOCATION_DATASET |
+| button:SaveButton | SaveButton > SaveData_Main | 877 | SCP\Master\SCP0046_ModelAllocation#SaveModelAllocation | MATCH | SP SCP0046_SAVE_MODEL_ALLOCATION_DATASET |
 | button:SaveButton | SaveButton > SaveData_Main > FindData_Main > InitSpread > GetSpdTitle | 1005 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
 | button:SaveButton | SaveButton > SaveData_Main > SCM_SYS_LOG_BATCH | 1022 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
 | event:this.Load | Form_Load > CreateSpread > GetDayRange | 988 | SCM.SCM0001_GET_WEEK_MONDAY_PERIOD | MATCH | SP SCM0001_GET_WEEK_MONDAY_PERIOD |
@@ -37,7 +37,7 @@
 | SCP.SCP0046_GET_AllInputModelAllocation | MATCH | 1 | SP SCP0046_GET_AllInputModelAllocation | EXEC:SCP0046_GET_ALLINPUTMODELALLOCATION, INSERT:#TMP_LIST, SELECT:SCM_MST_SITE_ITEM_PRIORITY, SELECT:SCM_MST_SITE, SELECT:#TMP_LIST, SELECT:SCM_MST_LINE_SN |  |
 | SCP.SCP0046_GET_AllInputModelAllocation_EX | MATCH | 1 | SP SCP0046_GET_AllInputModelAllocation_EX | EXEC:SCP0046_GET_ALLINPUTMODELALLOCATION_EX, INSERT:#TMP_LIST, SELECT:SCM_MST_SITE_ITEM_PRIORITY, SELECT:SCM_MST_SITE, INSERT:#TMP_LINE, SELECT:SCM_MST_LINE_SN, SELECT:#TMP_LIST, SELECT:#TMP_LINE |  |
 | SCP.SCP0046_GET_MODEL_ALLOCATION | MATCH | 1 | SP SCP0046_GET_MODEL_ALLOCATION | EXEC:SCP0046_GET_MODEL_ALLOCATION, INSERT:#TBLDYNAMIC_BASE_ROW, SELECT:SCP_MST_MODEL_ALLOCATION, SELECT:SCM_MST_ITEM_SN, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@SCP0046_GET_MODEL_ALLOCATION |  |
-| SCP\Master\SCP0046_ModelAllocation#SaveModelAllocation | MATCH_PATTERN | 1 | SP SCP0046_SAVE_MODEL_ALLOCATION_DATASET | EXEC:SCP0046_SAVE_MODEL_ALLOCATION_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, SELECT:SCP_MST_MODEL_ALLOCATION, UPDATE:A, INSERT:SCP_MST_MODEL_ALLOCATION, INSERT:SCP_MST_MODEL_ALLOCATION_H, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP\Master\SCP0046_ModelAllocation#SaveModelAllocation | MATCH | 1 | SP SCP0046_SAVE_MODEL_ALLOCATION_DATASET | EXEC:SCP0046_SAVE_MODEL_ALLOCATION_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, SELECT:SCP_MST_MODEL_ALLOCATION, UPDATE:A, INSERT:SCP_MST_MODEL_ALLOCATION, INSERT:SCP_MST_MODEL_ALLOCATION_H, INSERT:SCM_SYS_LOG_BATCH |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -101,10 +101,9 @@
 | SheetView | 1 | spdMain_Sheet1 |
 | ImageList | 1 | imageList1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 877 | SaveData_Main | {?definition_path}#SaveModelAllocation | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

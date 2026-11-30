@@ -24,7 +24,7 @@
     ".vibe/orch/vision/plans.json"
    ],
    "rollback": "harness.json orch.l4PlanEnabled false 로 지금 방식 복귀. 단계마다 반영 백업 태그와 .bak_<날짜>_concept 백업으로 파일 복원. plans.json 은 삭제해도 개선안 원본에 영향 없음",
-   "status": "open",
+   "status": "done",
    "at": "2026-11-24T09:29:44+09:00",
    "ms": 1795480184751,
    "by": "VMO 반영(20261124000718_VISION)",
@@ -100,6 +100,15 @@
      "at": "2026-11-26T18:54:11+09:00",
      "what": "단계 7 applied(20261126183411_SELF applied)",
      "step": 7
+    },
+    {
+     "at": "2026-11-27T17:30:58+09:00",
+     "what": "단계 5 관찰 판정: fail 0건",
+     "step": 5
+    },
+    {
+     "at": "2026-11-27T17:31:58+09:00",
+     "what": "전 단계 끝. 원장 닫음"
     }
    ],
    "steps": [
@@ -204,15 +213,20 @@
      "change": "관찰",
      "check": "효력 시작 뒤 observeHours 동안 S13|U3|idleInc 0건, S13|U3|stuckProp 시한 초과 0건.",
      "observe": true,
-     "status": "observing",
+     "status": "done",
      "proposal": "",
      "readyMs": 1795677323845,
      "startMs": 1795681843079,
      "hours": 24,
-     "endMs": 1795768243079
+     "endMs": 1795768243079,
+     "observed": {
+      "at": "2026-11-27T17:30:58+09:00",
+      "n": 0
+     }
     }
    ],
-   "lastSeenAt": "2026-11-26T10:58:10+09:00"
+   "lastSeenAt": "2026-11-26T10:58:10+09:00",
+   "doneAt": "2026-11-27T17:31:58+09:00"
   },
   "20261125000616_VISION": {
    "id": "20261125000616_VISION",
@@ -234,7 +248,7 @@
     ".claude/settings.json(hook 등록, 승인)"
    ],
    "rollback": "단계마다 .bak_<날짜>_concept 백업과 VMO 개선안 탭 되돌리기를 씀. hook 은 .claude/settings.json 등록 줄을 삭제함. 효력 필터와 L1 정리는 harness.json orch 설정 키를 false 로 둠. plans.json 항목 삭제는 개선안 원본에 영향 없음.",
-   "status": "open",
+   "status": "done",
    "at": "2026-11-25T00:55:14+09:00",
    "ms": 1795535714168,
    "by": "사용자",
@@ -281,6 +295,25 @@
      "at": "2026-11-26T17:20:40+09:00",
      "what": "VMO 원장 진행: 단계 3 하위 안 20261126172039_SELF 등록",
      "step": 3
+    },
+    {
+     "at": "2026-11-27T10:39:43+09:00",
+     "what": "단계 3 applied(20261126172039_SELF applied)",
+     "step": 3
+    },
+    {
+     "at": "2026-11-27T10:39:44+09:00",
+     "what": "VMO 원장 진행: 단계 4 하위 안 20261127103943_SELF 등록",
+     "step": 4
+    },
+    {
+     "at": "2026-11-27T11:34:33+09:00",
+     "what": "단계 4 applied(20261127103943_SELF applied)",
+     "step": 4
+    },
+    {
+     "at": "2026-11-27T11:34:33+09:00",
+     "what": "전 단계 끝. 원장 닫음"
     }
    ],
    "steps": [
@@ -314,10 +347,11 @@
      "change": "Write, Edit 뒤 tools/VibeManager/*.js 이면 그 파일 doc_style.py 전후 비교 결과를 출력함. 차단하지 않음",
      "check": "'—' 를 넣은 Edit 1건에서 경고 출력, 위반 없는 Edit 에서는 출력 없음.",
      "observe": false,
-     "status": "proposed",
+     "status": "applied",
      "proposal": "20261126172039_SELF",
      "readyMs": 1795681239681,
-     "proposedAt": "2026-11-26T17:20:40+09:00"
+     "proposedAt": "2026-11-26T17:20:40+09:00",
+     "effMs": 1795742910944
     },
     {
      "n": 4,
@@ -325,11 +359,15 @@
      "change": "Overall Review 지시문을 '효력 뒤 잔량 0, 새어 든 위반 24시간 안 정리'로 바꿈",
      "check": "다음 Overall Review 의 이 목적 근거에 효력 시각, 잔량, 정리 소요 시간이 들어 있음.",
      "observe": false,
-     "status": "todo",
-     "proposal": ""
+     "status": "applied",
+     "proposal": "20261127103943_SELF",
+     "readyMs": 1795743583466,
+     "proposedAt": "2026-11-27T10:39:44+09:00",
+     "effMs": 1795744595202
     }
    ],
-   "lastSeenAt": "2026-11-26T10:58:10+09:00"
+   "lastSeenAt": "2026-11-26T10:58:10+09:00",
+   "doneAt": "2026-11-27T11:34:33+09:00"
   },
   "20261125000242_VISION": {
    "id": "20261125000242_VISION",
@@ -349,7 +387,7 @@
     ".vibe/orch/vision/plans.json"
    ],
    "rollback": "harness.json orch.l4PlanEnabled false 로 단계 원장 끔. 단계마다 반영 백업과 .bak_<날짜>_concept 사본으로 orch-ladder.js, orch-vision.js, orchestra.js, 시험 파일 복원. VMO 개선안 탭 되돌리기. plans.json 원장 삭제는 개선안 원본에 영향 없음",
-   "status": "open",
+   "status": "done",
    "at": "2026-11-26T12:30:15+09:00",
    "ms": 1795663815583,
    "by": "VMO 자동(게이트 통과 조건)",
@@ -424,6 +462,15 @@
      "at": "2026-11-26T17:44:43+09:00",
      "what": "단계 5 관찰 시작(24시간, 2026-11-27T17:44 까지)",
      "step": 5
+    },
+    {
+     "at": "2026-11-27T17:44:59+09:00",
+     "what": "단계 5 관찰 판정: 판정할 점검 key 없음(관찰 기간 끝)",
+     "step": 5
+    },
+    {
+     "at": "2026-11-27T17:45:58+09:00",
+     "what": "전 단계 끝. 원장 닫음"
     }
    ],
    "steps": [
@@ -503,14 +550,19 @@
      "change": "다음 CheckList 1회 뒤 Overall Review 판정이 firstDocMin 으로 나왔는지 vision 판정 JSON 의 evidence 로 확인. 30분을 넘으면 plan_20261123000419_VISION.md 3단계(1차 측정 동시 실행, ledger_diff.py 차이 0건 조건)로 감",
      "check": "",
      "observe": true,
-     "status": "observing",
+     "status": "done",
      "proposal": "",
      "readyMs": 1795682683921,
      "startMs": 1795682683921,
      "hours": 24,
-     "endMs": 1795769083921
+     "endMs": 1795769083921,
+     "observed": {
+      "at": "2026-11-27T17:44:59+09:00",
+      "n": null
+     }
     }
-   ]
+   ],
+   "doneAt": "2026-11-27T17:45:58+09:00"
   },
   "20261126001222_VISION": {
    "id": "20261126001222_VISION",
@@ -531,7 +583,7 @@
     "tools/Harness/harness.json"
    ],
    "rollback": "harness.json orch.purposeLedger false 로 원장 판정 끔(종전 axisProps 판정). 반영 백업 사본으로 orch-ladder.js, orch-usercheck.js, plan_state.py, orchestra.js, t_orch_ladder.js 복원. .vibe/orch/purpose_ledger.json 삭제. VMO 개선안 탭 되돌리기",
-   "status": "open",
+   "status": "done",
    "at": "2026-11-26T16:50:31+09:00",
    "ms": 1795679431757,
    "by": "VMO 자동(게이트 통과 조건)",
@@ -598,6 +650,15 @@
      "at": "2026-11-26T18:23:11+09:00",
      "what": "단계 6 관찰 시작(24시간, 2026-11-27T18:23 까지)",
      "step": 6
+    },
+    {
+     "at": "2026-11-27T18:23:58+09:00",
+     "what": "단계 6 관찰 판정: 판정할 점검 key 없음(관찰 기간 끝)",
+     "step": 6
+    },
+    {
+     "at": "2026-11-27T18:24:58+09:00",
+     "what": "전 단계 끝. 원장 닫음"
     }
    ],
    "steps": [
@@ -667,14 +728,19 @@
      "change": "D2~D4 구현이 끝나고 plan_state 남은 항목 0 이 된 뒤 다음 CheckList 1회. 그 1판 소요로 판정이 나오는지 사다리 카드로 확인",
      "check": "",
      "observe": true,
-     "status": "observing",
+     "status": "done",
      "proposal": "",
      "readyMs": 1795684991173,
      "startMs": 1795684991173,
      "hours": 24,
-     "endMs": 1795771391173
+     "endMs": 1795771391173,
+     "observed": {
+      "at": "2026-11-27T18:23:58+09:00",
+      "n": null
+     }
     }
-   ]
+   ],
+   "doneAt": "2026-11-27T18:24:58+09:00"
   },
   "20261126001528_VISION": {
    "id": "20261126001528_VISION",
@@ -694,7 +760,7 @@
     "tools/VibeManager/test/t_orch_history.js"
    ],
    "rollback": "orch-history.js, orch-ladder.js, orch-improve.js .bak 복원. 또는 harness.json orch 파일 단위 L4 설정을 켜서 종전 올림으로 되돌림. 개선안 JSON 의 recurSig 필드는 남아도 종전 코드가 읽지 않음",
-   "status": "open",
+   "status": "done",
    "at": "2026-11-27T09:50:33+09:00",
    "ms": 1795740633568,
    "by": "VMO",
@@ -709,6 +775,35 @@
      "at": "2026-11-27T09:50:35+09:00",
      "what": "VMO 원장 진행: 단계 1 하위 안 20261127095034_SELF 등록",
      "step": 1
+    },
+    {
+     "at": "2026-11-27T10:23:22+09:00",
+     "what": "단계 1 applied(20261127095034_SELF applied)",
+     "step": 1
+    },
+    {
+     "at": "2026-11-27T10:23:24+09:00",
+     "what": "VMO 원장 진행: 단계 2 하위 안 20261127102322_SELF 등록",
+     "step": 2
+    },
+    {
+     "at": "2026-11-27T10:39:44+09:00",
+     "what": "단계 2 applied(20261127102322_SELF applied)",
+     "step": 2
+    },
+    {
+     "at": "2026-11-27T10:39:45+09:00",
+     "what": "VMO 원장 진행: 단계 3 하위 안 20261127103944_SELF 등록",
+     "step": 3
+    },
+    {
+     "at": "2026-11-27T10:47:57+09:00",
+     "what": "단계 3 applied(20261127103944_SELF applied)",
+     "step": 3
+    },
+    {
+     "at": "2026-11-27T10:47:57+09:00",
+     "what": "전 단계 끝. 원장 닫음"
     }
    ],
    "steps": [
@@ -718,10 +813,11 @@
      "change": "절 종류에 propagate 추가, 고친 파일 구분",
      "check": "이번 CHANGELOG 11-24~11-26 절 21개 직접 분류와 대조(propagate 17, 결함 4)",
      "observe": false,
-     "status": "proposed",
+     "status": "applied",
      "proposal": "20261127095034_SELF",
      "readyMs": 1795740634340,
-     "proposedAt": "2026-11-27T09:50:35+09:00"
+     "proposedAt": "2026-11-27T09:50:35+09:00",
+     "effMs": 1795742381816
     },
     {
      "n": 2,
@@ -729,8 +825,11 @@
      "change": "개선안 recurSig 저장. 20261122000646_SELF 에 서명 소급(endRun 대상 7곳, R14, R11, R5, user.stop runId 없음 + 실행 중)",
      "check": "t_run_end.js 사례 10건을 서명으로 다시 판정",
      "observe": false,
-     "status": "todo",
-     "proposal": ""
+     "status": "applied",
+     "proposal": "20261127102322_SELF",
+     "readyMs": 1795742602020,
+     "proposedAt": "2026-11-27T10:23:24+09:00",
+     "effMs": 1795743276026
     },
     {
      "n": 3,
@@ -738,10 +837,14 @@
      "change": "L4 edits 길 교체",
      "check": "stats.json, events.jsonl 사본으로 ladder scan 재실행. L4|struct|edits|workbench.js 미올림, 서명 재발 사본을 넣으면 올림",
      "observe": false,
-     "status": "todo",
-     "proposal": ""
+     "status": "applied",
+     "proposal": "20261127103944_SELF",
+     "readyMs": 1795743583466,
+     "proposedAt": "2026-11-27T10:39:45+09:00",
+     "effMs": 1795744076504
     }
-   ]
+   ],
+   "doneAt": "2026-11-27T10:47:57+09:00"
   }
  }
 }

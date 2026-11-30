@@ -1,0 +1,270 @@
+# -*- coding: utf-8 -*-
+"""improve_discover.py — VMO 보완 대상 발굴(2026-11-27 사용자 지시 '현재 작업을 이어받는 것만이 아니고, 보완 대상을 도출하는 기능을 폭넓게 VMO 기능으로')
+
+VM 의 파싱 → 분석 → 개발 → 보완 → 시험 → CheckList 산출물과 기록에서 '아직 안 끝났거나 고장 난 곳'을 코드로 찾아 묶는다. 파일을 고치지 않는다(읽기만).
+VMO 작업 영역 DISCOVER(tools/Harness/rules/vmo_work_areas.csv)로 등록돼 orch-sessionwork.js 가 돌리고, 새 묶음을 진단(tools/Harness/prompts/vmo_work_discover.md)해 개선안으로 올린다.
+
+발굴 원천(묶음 key = D#|원천)
+  D1 기록 문서의 남은 일       Doc/verify/_ENGINE_MASTER.md 최근 줄 · tools/VibeManager/CHANGELOG.md 최근 절의 '미확인·남은·다음 CheckList' 문장
+  D2 실행 로그 오류            .vibe/logs/*.log·*.txt (최근 days 일) 의 Python Traceback · node Error 를 (스크립트, 오류 종류)로 묶음
+  D3 코드의 미완 표시          tools/Harness/verify/*.py · tools/E2E/lib/*.ts · tools/VibeManager/*.js 의 TODO·FIXME·미구현·임시 처리 표시
+  D4 자가 시험 없는 도구       tools/Harness/verify/*.py 중 main 이 있는데 --selftest 가 없는 파일(최근 days 일 안에 바뀐 것)
+  D5 AS-IS 사실 결손           Doc/asisfacts/screens/<ID> 중 원장(Doc/verify/<ID>/verify_ledger.csv)이 있는데 잠금 사실(lock_rules.csv)이 없는 화면 · files.csv parse_errors > 0
+  D6 근거 없는 예외 등록       tools/Harness/rules/*ignore*.csv 의 reason 빈 행
+  D7 사람 세션이 남긴 미확인   .vibe/orch/selfcheck/session_work.json open_items(session_work_scan.py 가 데스크톱·VS Code 세션 답변에서 모음)
+예외 = tools/Harness/rules/improve_discover_ignore.csv(source 정규식, pattern 정규식, reason)
+
+  python tools/Harness/verify/improve_discover.py [--out <json>] [--days 3] [--if-changed]
+  python tools/Harness/verify/improve_discover.py --selftest
+"""
+import collections, csv, datetime, glob, hashlib, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_DISCOVER.json')
+IGN = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'improve_discover_ignore.csv')
+SW = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'session_work.json')
+RX_OPEN = re.compile(r'미확인|확인되지 않|확인 안 됨|다음 CheckList 실행|다음 실행 뒤|남은 UNKNOWN|남은 것|남은 일|미완료|미구현|창을? 다시 로드')
+RX_TODO = re.compile(r'(?:#|//)\s*(?:TODO|FIXME|XXX|HACK)\b|(?:#|//).*(?:임시 처리|임시로 (?:막|끔|건너)|나중에 고칠)')  # 주석 안 표시만('미구현'은 대조표 업무 용어라 뺌)
+RX_NOT_OPEN = re.compile(r'커밋(?:은)? 하지 않|force-push|푸시(?:는)? 하지 않|이관하지 않았|더 진행하지 않았|추측으로 고치지 않')  # 평상 보고 문장
+RX_TB = re.compile(r'Traceback \(most recent call last\):')
+RX_TB_FILE = re.compile(r'File "([^"]+\.py)", line (\d+)')
+RX_TB_ERR = re.compile(r'^(\w+(?:Error|Exception))\b[:\s]?(.*)$', re.M)
+RX_NODE_ERR = re.compile(r'^\s*(?:Uncaught )?(TypeError|ReferenceError|SyntaxError|RangeError|Error): (.{0,120})$', re.M)
+csv.field_size_limit(10 ** 9)
+
+
+def now():
+    return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+
+def rd(p):
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def relp(p):
+    return os.path.relpath(p, ROOT).replace('\\', '/')
+
+
+def recent(p, days):
+    try:
+        return os.path.getmtime(p) >= datetime.datetime.now().timestamp() - days * 86400
+    except OSError:
+        return False
+
+
+def ignores():
+    out = []
+    for r in rd(IGN):
+        try:
+            out.append((re.compile(r.get('source') or '.*'), re.compile(r.get('pattern') or '.*'), r.get('reason', '')))
+        except re.error:
+            pass
+    return out
+
+
+class Acc:
+    def __init__(self, ign):
+        self.cl = {}; self.ign = ign; self.ignored = collections.Counter()
+
+    def add(self, kind, source, what, ref, text, n=1):
+        for s_, p_, why in self.ign:
+            if s_.search(source) and p_.search(text or what):
+                self.ignored[(why or '예외')[:60]] += n; return
+        k = f'{kind}|{source}'[:120]
+        c = self.cl.setdefault(k, {'key': k, 'kind': kind, 'what': what[:200], 'count': 0, 'screens': [], 'refs': [], 'samples': []})
+        c['count'] += n
+        if ref and ref not in c['refs'] and len(c['refs']) < 10:
+            c['refs'].append(ref)
+        if len(c['samples']) < 6 and text:
+            c['samples'].append({'ref': ref, 'text': text[:300]})
+
+
+def d1_records(acc, days):
+    """기록 문서의 남은 일: _ENGINE_MASTER 끝 150줄 · CHANGELOG 앞 12절"""
+    p = os.path.join(ROOT, 'Doc', 'verify', '_ENGINE_MASTER.md')
+    if os.path.exists(p):
+        ls = open(p, encoding='utf-8', errors='replace').read().splitlines()
+        base = max(0, len(ls) - 150)
+        for i, l in enumerate(ls[base:], base + 1):
+            for sent in re.split(r'(?<=[.다])\s+|\s·\s', l):
+                if RX_OPEN.search(sent) and len(sent) > 10:
+                    acc.add('D1', 'ENGINE_MASTER', '진행 기록의 남은 일·미확인', f'Doc/verify/_ENGINE_MASTER.md:{i}', sent.strip(' -'))
+    p = os.path.join(ROOT, 'tools', 'VibeManager', 'CHANGELOG.md')
+    if os.path.exists(p):
+        ls = open(p, encoding='utf-8', errors='replace').read().splitlines(); sec = 0; head = ''
+        for i, l in enumerate(ls, 1):
+            if l.startswith('## '):
+                sec += 1; head = l[3:80]
+                if sec > 12:
+                    break
+                continue
+            if l.startswith('- 미확인') or (l.startswith('- ') and RX_OPEN.search(l) and '미확인' in l):
+                acc.add('D1', 'CHANGELOG', 'VM CHANGELOG 의 미확인 항목', f'tools/VibeManager/CHANGELOG.md:{i}', f'[{head}] {l[2:]}')
+
+
+def d2_logs(acc, days):
+    seen = collections.Counter()
+    for p in glob.glob(os.path.join(ROOT, '.vibe', 'logs', '*')):
+        if not os.path.isfile(p) or not recent(p, days) or os.path.getsize(p) > 30 * 1024 * 1024:
+            continue
+        try:
+            t = open(p, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        for m in RX_TB.finditer(t):
+            seg = t[m.end():m.end() + 6000]
+            fs = [f for f in RX_TB_FILE.findall(seg) if 'site-packages' not in f[0] and 'Python3' not in f[0]]
+            er = RX_TB_ERR.search(seg)
+            if not er:
+                continue
+            src = os.path.basename(fs[-1][0]) if fs else '?'
+            line = fs[-1][1] if fs else ''
+            sig = f'{src}:{er.group(1)}'
+            seen[sig] += 1
+            acc.add('D2', sig, f'실행 로그 Python 오류 {src} {er.group(1)}', f'{relp(p)}', f'{src}:{line} {er.group(1)}: {er.group(2)[:160]}')
+        for m in RX_NODE_ERR.finditer(t):
+            if 'claude_orch' in p or 'Traceback' in m.group(0):
+                continue
+            sig = f'node:{m.group(1)}:{re.sub(r"[0-9]+", "N", m.group(2))[:40]}'
+            acc.add('D2', sig, f'실행 로그 JS 오류 {m.group(1)}', relp(p), m.group(0).strip()[:200])
+
+
+def d3_todo(acc, days):
+    pats = [('tools/Harness/verify', '*.py'), ('tools/E2E/lib', '*.ts'), ('tools/VibeManager', '*.js')]
+    for d, g in pats:
+        for p in glob.glob(os.path.join(ROOT, d, g)):
+            if '.bak_' in p or not recent(p, max(days, 7)):
+                continue
+            try:
+                ls = open(p, encoding='utf-8', errors='replace').read().splitlines()
+            except OSError:
+                continue
+            for i, l in enumerate(ls, 1):
+                if RX_TODO.search(l) and 'RX_TODO' not in l:
+                    acc.add('D3', relp(p), f'코드의 미완 표시 {os.path.basename(p)}', f'{relp(p)}:{i}', l.strip()[:200])
+
+
+def d4_selftest(acc, days):
+    for p in glob.glob(os.path.join(ROOT, 'tools', 'Harness', 'verify', '*.py')):
+        if '.bak_' in p or not recent(p, days):
+            continue
+        t = open(p, encoding='utf-8', errors='replace').read()
+        if "__name__ == '__main__'" in t and '--selftest' not in t and len(t) > 3000:
+            acc.add('D4', 'selftest', '자가 시험 없는 검증 도구(최근 바뀜)', relp(p), f'{relp(p)} {t.count(chr(10))}줄 · --selftest 없음')
+
+
+def d5_facts(acc, days):
+    scr = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens')
+    for led in glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', 'verify_ledger.csv')):
+        sid = os.path.basename(os.path.dirname(led))
+        sd = os.path.join(scr, sid)
+        if not os.path.isdir(sd):
+            continue
+        if os.path.exists(os.path.join(sd, 'actions.csv')) and not os.path.exists(os.path.join(sd, 'lock_rules.csv')):
+            acc.add('D5', 'lock_rules', '원장은 있는데 잠금 사실(lock_rules.csv) 없는 화면', sid, f'{sid}: Doc/verify/{sid}/verify_ledger.csv 있음 · Doc/asisfacts/screens/{sid}/lock_rules.csv 없음')
+        pe = sum(int(r.get('parse_errors') or 0) for r in rd(os.path.join(sd, 'files.csv')) if r.get('variant') == 'current')
+        if pe:
+            acc.add('D5', 'parse_errors', 'AS-IS 원문 파싱 오류가 있는 화면', sid, f'{sid}: files.csv current parse_errors 합 {pe}', pe)
+
+
+def d6_ignores(acc, days):
+    for p in glob.glob(os.path.join(ROOT, 'tools', 'Harness', 'rules', '*ignore*.csv')):
+        if os.path.abspath(p) == os.path.abspath(IGN):
+            continue
+        for i, r in enumerate(rd(p), 2):
+            if not (r.get('reason') or '').strip():
+                acc.add('D6', os.path.basename(p), '근거 없는 예외 등록', f'{relp(p)}:{i}', json.dumps(r, ensure_ascii=False)[:200])
+
+
+def d7_sessions(acc, days):
+    try:
+        j = json.load(open(SW, encoding='utf-8'))
+    except (OSError, ValueError):
+        return
+    for o in j.get('open_items') or []:
+        if not RX_OPEN.search(o.get('text', '')) or RX_NOT_OPEN.search(o.get('text', '')):
+            continue
+        acc.add('D7', f"session:{o.get('session')}", f"사람 세션 미확인·남은 일 {o.get('session')} {o.get('title', '')[:40]}", f"세션 {o.get('session')} {o.get('at')}", o.get('text', ''))
+
+
+DETECTORS = (d1_records, d2_logs, d3_todo, d4_selftest, d5_facts, d6_ignores, d7_sessions)
+
+
+def fingerprint(days):
+    h = hashlib.sha1()
+    srcs = [os.path.join(ROOT, 'Doc', 'verify', '_ENGINE_MASTER.md'), os.path.join(ROOT, 'tools', 'VibeManager', 'CHANGELOG.md'), SW, IGN]
+    srcs += [p for p in glob.glob(os.path.join(ROOT, '.vibe', 'logs', '*')) if recent(p, days)]
+    for d, g in (('tools/Harness/verify', '*.py'), ('tools/E2E/lib', '*.ts'), ('tools/VibeManager', '*.js'), ('tools/Harness/rules', '*ignore*.csv')):
+        srcs += glob.glob(os.path.join(ROOT, d, g))
+    srcs += glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', 'verify_ledger.csv'))
+    for p in sorted(srcs):
+        try:
+            st = os.stat(p); h.update(f'{p}:{st.st_size}:{int(st.st_mtime)}'.encode())
+        except OSError:
+            pass
+    return h.hexdigest()
+
+
+def scan(days=3):
+    acc = Acc(ignores()); errs = []
+    for d in DETECTORS:
+        try:
+            d(acc, days)
+        except Exception as e:  # 원천 하나가 깨져도 나머지는 센다
+            errs.append(f'{d.__name__}: {e}')
+    cls = sorted(acc.cl.values(), key=lambda c: (c['kind'], -c['count']))
+    tot = collections.Counter(c['kind'] for c in cls)
+    return {'at': now(), 'days': days, 'totals': dict(tot), 'clusters': cls, 'cluster_count': len(cls), 'ignored': dict(acc.ignored), 'errors': errs,
+            'tool': 'tools/Harness/verify/improve_discover.py'}
+
+
+def selftest():
+    ok = True
+
+    def chk(n, c):
+        nonlocal ok
+        ok &= bool(c); print(('PASS ' if c else 'FAIL ') + n)
+    a = Acc([(re.compile('^D?CHANGELOG$'), re.compile('창 다시 로드'), '실화면 확인은 사람')])
+    a.add('D1', 'CHANGELOG', 'x', 'r1', '미확인: 창 다시 로드 뒤 실화면')
+    a.add('D1', 'CHANGELOG', 'x', 'r2', '미확인: 원장 반영')
+    chk('예외 일치는 빼고 셈', a.cl['D1|CHANGELOG']['count'] == 1 and sum(a.ignored.values()) == 1)
+    seg = 'Traceback (most recent call last):\n  File "C:\\\\x\\\\judge.py", line 12, in f\nKeyError: \'A\'\n'
+    m = RX_TB.search(seg); fs = RX_TB_FILE.findall(seg[m.end():]); er = RX_TB_ERR.search(seg[m.end():])
+    chk('Traceback 파일·줄·오류', fs and fs[-1][1] == '12' and er.group(1) == 'KeyError')
+    chk('미완 표시 = 주석만', bool(RX_TODO.search('# TODO: 고칠 것')) and not RX_TODO.search('todo_list = []') and not RX_TODO.search("RX = re.compile(r'대조표 상태 미구현')"))
+    chk('평상 보고 문장 제외', bool(RX_NOT_OPEN.search('커밋은 하지 않았습니다.')))
+    chk('남은 일 문장', bool(RX_OPEN.search('원장 반영은 다음 CheckList 실행 뒤 확인')) and not RX_OPEN.search('PASS 입니다'))
+    r = scan(3)
+    chk('실제 스캔 실행(원천 오류 0)', not r['errors'])
+    print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
+
+
+def main():
+    a = sys.argv
+    if '--selftest' in a:
+        return selftest()
+    out = a[a.index('--out') + 1] if '--out' in a else OUT_DEF
+    days = float(a[a.index('--days') + 1]) if '--days' in a else 3
+    fp = fingerprint(days)
+    if '--if-changed' in a and os.path.exists(out):
+        try:
+            prev = json.load(open(out, encoding='utf-8'))
+            if prev.get('fingerprint') == fp:
+                print(f"[discover] 원천 변화 없음 · 지난 결과 유지({prev.get('at')})"); return 0
+        except (OSError, ValueError):
+            pass
+    r = scan(days); r['fingerprint'] = fp
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
+    print(f"[discover] 최근 {days:g}일 · " + ' · '.join(f'{k} {v}묶음' for k, v in sorted(r['totals'].items())) + f" · 예외 {sum(r['ignored'].values())} · 원천 오류 {len(r['errors'])} → {relp(out)}")
+    for e in r['errors']:
+        print('  !', e)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -74,6 +74,10 @@ def selftest():
 
 
 def main():
+    # 2026-11-29 R281(개선안 20261129070320_SELF): 목록에 없는 인자(--help, 오타)면 사용법만 찍고 끝냄. 종전엔 유형 묶기로 가서 결과 파일을 덮어씀
+    bad = set(sys.argv[1:]) - {'--selftest'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     if '--selftest' in sys.argv:
         return selftest()
     src = os.path.join(VD, '_proof_backlog_detail.csv')

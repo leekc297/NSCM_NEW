@@ -1,0 +1,61 @@
+{
+ "proposal": {
+  "id": "20261128023949_SELF",
+  "title": "신규 행 해제 판단에 프레임워크 Insert2(int) 포함",
+  "evidence": "입력 항목 key L1|DMF0020 new_row(28칸) · DMF0020_SalesFuturePrice.cs:836~843 InsertButton → InsertRow · :1997 siMain.Insert2(dtMeasureCount.Rows.Count) · Doc/asisfacts/screens/DMF0020/actions.csv:727 CALL_EXT siMain.Insert2 · SpreadInfo.cs:8917~9004 Insert2(int) 활성 셀 있음 경로 :8994~8998 range2 = Cells[xRow1, xCol1+1, xRow2+iAddRows-1, ColumnCount-1], Locked=false · Insert() :8570~8574 와 같은 범위 · facts_lockrules.py:1045 정규식 \\.Insert\\s*$ 가 Insert2 불일치 · 화면 원장 Insert2 CALL_EXT = DMF0020 1건 · 세션 요청 = VMO 작업 영역 LOCKFACTS 진단 지시(T678~T686 이관) · 선례 T682(화면 자체 Insert 본문 판단)",
+  "targets": [
+   "tools/Harness/verify/facts_lockrules.py",
+   "Doc/verify/_checker_defects.md",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전 facts_lockrules.py:1045 re.search(r'\\.Insert\\s*$', x['target'] or '') → 변경 후 re.search(r'\\.Insert2?\\s*$', x['target'] or '') 와 주석 '# T번호(DMF0020 InsertRow:1997 siMain.Insert2(n)): SpreadInfo.cs:8994~8998 Insert2(int) 가 Insert():8570~8574 와 같은 범위를 Locked=false 로 풂'. 정규식을 모듈 상수 RX_FW_INSERT 로 빼고 selftest() 에 'siMain.Insert2' 일치, 'siMain.Insert' 일치, 'siMain.InsertRow' 불일치 3건 추가. _checker_defects.md 표 끝 새 T번호 행(결함 = Insert2 미인식 · 원인 = 정규식 · 수정 · 검증 수치), _ENGINE_MASTER.md '- HH:MM 추가:' 한 줄(date 실행값).",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS 2) python tools/Harness/verify/lockfacts_scan.py --regen-compare 실패 0 · 행 수 차이 0 · 바뀐 칸이 DMF0020 신규 행에만 있고 값이 InsertRow:2049~2092 LockRange2 결과(DIVISION_ID 잠금 · DIVISION_ID+1~MEASURE 해제 · PROJECT_NAME, ProjectStatus 잠금)와 일치 3) python tools/Harness/verify/engine_selfcheck.py PASS 4) python tools/Harness/verify/lockfacts_scan.py 로 L1 DMF0020 new_row 28 → 0 확인",
+  "sig": "신규 행 해제 판단에 프레임워크 insertn int 포함",
+  "check": "S16",
+  "selfKey": "L1|DMF0020 new_row InsertButton 경로에 siMain.Insert() 없음"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS T710 siMain.Insert2 = 신규 행 해제 · PASS T710 siMain.Insert = 신규 행 해제 · PASS T710 siMain.InsertRow = 해제 아님 추가)"
+   },
+   {
+    "n": 2,
+    "result": "fail",
+    "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare: 반영 전 '[lockfacts_regen] 51화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 0 {} · UNKNOWN 239 → 239' → 반영 뒤 '51화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 28 {'DMF0020': 28} · UNKNOWN 239 → 239 · 28 UNKNOWN/UNKNOWN → UNKNOWN/UNKNOWN'. 실패 0, 행 수 차이 0, DMF0020 신규 행에만 변화는 맞음. 값은 기대(DIVISION_ID 잠금 · DIVISION_ID+1~MEASURE 해제 · PROJECT_NAME, ProjectStatus 잠금)와 다름. edit_expect.csv 28칸 new_row 전부 UNKNOWN, 사유 '해석 못 한 잠금: InsertRow:2165 siMain.LockRange2(siMain.ActiveRowIndex + i, ... GetColumnIndex(\"W_\" + sLastWeek), true)'(lock_rules expand=UNRESOLVED)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 '[selfcheck] PASS'(141.9초, 전 항목 0) → 반영 뒤 '[selfcheck] PASS'(79.3초, 전 항목 0, 02:56:01)"
+   },
+   {
+    "n": 4,
+    "result": "fail",
+    "note": "python tools/Harness/verify/lockfacts_scan.py: 반영 전 '28 L1|DMF0020 new_row InsertButton 경로에 siMain.Insert() 없음' → 반영 뒤(02:54:22) '28 L1|DMF0020 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRangeN(siMain.ActiveRowIndex + …' (ref DMF0020 InsertRow:2165). 28 → 28, 기대 0 아님. totals L1 344 → 344"
+   }
+  ],
+  "changed_files": [
+   "tools/Harness/verify/facts_lockrules.py",
+   "Doc/verify/_checker_defects.md",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "verify_result": "2026-11-28 02:45~02:56. v1 ALL PASS → ALL PASS(3건 추가). v2 반영 전 바뀐 칸 0 → 반영 뒤 바뀐 칸 28(DMF0020 만, 실패 0, 행 수 차이 0, UNKNOWN 239 → 239), 값 UNKNOWN 유지라 기대 불일치. v3 PASS → PASS(02:56:01). v4 L1 DMF0020 new_row 28 → 28(사유만 'Insert() 없음' → 'InsertRow:2165 해석 못 한 잠금'). 반영 전 재생성 결과 .vibe/orch/selfcheck/lockfacts_regen_before_0239.json, 반영 뒤 .vibe/orch/selfcheck/lockfacts_regen.json",
+  "note": "Insert2 인식은 반영됨(신규 행 해제 판단 통과). DMF0020 신규 행 28칸은 같은 InsertRow 안 :2165 LockRange2 끝 칸 GetColumnIndex(\"W_\" + sLastWeek) 미해석(cond: else of LOOKUP_CODE != LOC && sThisWeek != sLastWeek)으로 UNKNOWN 유지. 2165 해석은 승인 범위 밖이라 고치지 않음(개선안 후보, _checker_defects.md T710 행과 _ENGINE_MASTER.md 02:54 줄에 기록). RX_FW_INSERT 는 :1045 와 같은 정규식을 쓰던 :1760 시트별 Insert 대상 판단에도 적용함. DMF0020 edit_expect_sheets.csv 는 머리글뿐이라 영향 0이고 재생성 비교 행 수 차이 0. facts_lockrules.py CRLF 유지(CR 2026), 제어 문자 0."
+ },
+ "gate": null,
+ "history": [
+  "02:41:30 VMO 자동(게이트 통과 조건): 승인",
+  "02:46:37 VMO: 반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self0241",
+  "02:46:44 VMO: 반영 시작",
+  "02:56:47 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 2건(v2, v4). 2026-11-28 02:45~02:56. v1 ALL PASS → ALL PASS(3건 추가). v2 반영 전 바뀐 칸 0 → 반영 뒤 바뀐 칸 28(DMF0020 만, 실패 0, 행 수 차이 0, UNKNOWN 239 → 239), 값 UNKNOWN 유지라 기대 불일치. v3 PASS → PASS(02:56:01). v4 L1 DMF0020 new_ro · 대상 파일 3개 복원(facts_lockrules.py AI 편집 4건만 되돌림(반영 전과 같음) / _checker_defects.md AI 편집 1건만 되돌림(반영 전과 같음) / _ENGINE_MASTER.md AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0042/lock_rules.csv, Doc/asisfacts/screens/DMF0044/lock_rules.csv, Doc/asisfacts/screens/DMF0082/lock_rules.csv, Doc/asisfacts/screens/SCP0005/lock_rules.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261128023949_SELF"
+}

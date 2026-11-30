@@ -1,0 +1,45 @@
+{
+  "id": "20261128162905_SELF",
+  "at": "2026-11-28T16:29:05+09:00",
+  "ms": 1795850945864,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/set_live_view.py|키가없을때asis기본값을창띄우기로표시함n행설명도window기본",
+  "title": "사용자 지시 R270 같은 문제: tools/Harness/verify/set_live_view.py:29 키가 없을 때 AS-IS 기본값을 창 띄우기로 표시함. 11행 설명도 'window … 기본'",
+  "evidence": "규칙 R270 \"실측 브라우저와 런처 표시 방식은 기능에 지장 없는 가장 가벼운 방식(창 없이 실행하고 필요한 시점만 캡처)을 기본값으로 함\" (원래 지시 2026-11-26 16:45 \"VM AS-IS 실측 시 필요한 지금은 녹화모드 입니다. 캡쳐만으로도 기능에 지장이 없으면 캡쳐로 변경해주세요. 기능에 지장이 있으면 지장없는 범위내의 가벼운 행위로 변경해주세요. 눈에 보이게 기동시키는 것도 현재는 필요 없어 보이니, BACKGROUND에서 실행하고 필요한 부분을 캡쳐\") · tools/Harness/verify/set_live_view.py:29 KEYS = {'ASIS': ('asisLiveView', 'window', 'AS-IS 실측'), 'TOBE': ('e2eView', 'hidden', 'TO-BE 실측')}",
+  "targets": [
+    "tools/Harness/verify/set_live_view.py"
+  ],
+  "before_after": "ASIS 기본값을 'capture' 로 바꾸고 11행 '(종전 · 기본)' 을 지움",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/set_live_view.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T16:31:32+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T16:42:30+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · set_live_view.py ASIS 기본 capture · 11행 문구 정리 · selftest OK · run_all PASS · engine_selfcheck PASS"
+    }
+  ],
+  "plain": {
+    "what": "실측 브라우저와 런처 표시 방식은 기능에 지장 없는 가장 가벼운 방식(창 없이 실행하고 필요한 시점만 캡처)을 기본값으로 함 규칙을 tools/Harness/verify/set_live_view.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R270|tools/Harness/verify/set_live_view.py",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795851750389
+}

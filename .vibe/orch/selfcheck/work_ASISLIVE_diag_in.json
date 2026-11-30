@@ -1,0 +1,89 @@
+{
+ "at": "2026-11-28 09:56:44",
+ "area": {
+  "area": "ASISLIVE",
+  "name": "AS-IS 실측(런처)",
+  "path_regex": "^tools/AsisLive/",
+  "status": "covered",
+  "detector": "AS-IS 실측 실패 묶음(asislive_scan.py A1~A6)",
+  "scan_cmd": "tools/Harness/verify/asislive_scan.py",
+  "hint": "tools/Harness/prompts/vmo_work_asislive.md",
+  "note": "2026-11-28 세션 0af975be(11-14~15 잠금 갱신·cT/cF·수정 모드 셀 클릭), fb1fbaaf(11-26 메뉴 0건 warm_menu) 이관"
+ },
+ "scanAt": "2026-11-28 03:26:45",
+ "totals": {
+  "A1": 33,
+  "A2": 210,
+  "A3": 9,
+  "A4": 45,
+  "A5": 1,
+  "A6": 1
+ },
+ "ignored": {
+  "동작 실행 동작 0건 · 오류 없음(판정 안 함)": 145
+ },
+ "items": [
+  {
+   "key": "A5|조건 설정 실패(dCalendar): InvalidOperationException: property not",
+   "what": "조건 설정 실패(dCalendar): InvalidOperationException: property not writable: ControlValues",
+   "kind": "A5",
+   "count": 1,
+   "screens": [
+    "SCP0041"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "SCP0041",
+     "runs": [
+      "run_20261113_052947"
+     ],
+     "ok_at": "2026-11-13 05:30:48"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SCP0041/run_20261113_052947/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0041",
+     "ref": "Doc/asislive/SCP0041/run_20261113_052947/run.json",
+     "at": "2026-11-13 05:29:47",
+     "text": "조건 설정 실패(dCalendar): InvalidOperationException: property not writable: ControlValues"
+    }
+   ]
+  },
+  {
+   "key": "A6|메인 화면 대기 실패: host exited (code N)",
+   "what": "호스트 종료: 메인 화면 대기 실패: host exited (code 1)",
+   "kind": "A6",
+   "count": 1,
+   "screens": [
+    "SSP0015"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "SSP0015",
+     "runs": [
+      "run_20261114_231403"
+     ],
+     "ok_at": "2026-11-14 23:18:32"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SSP0015/run_20261114_231403/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SSP0015",
+     "ref": "Doc/asislive/SSP0015/run_20261114_231403/run.json",
+     "at": "2026-11-14 23:14:03",
+     "text": "메인 화면 대기 실패: host exited (code 1)"
+    }
+   ]
+  }
+ ]
+}

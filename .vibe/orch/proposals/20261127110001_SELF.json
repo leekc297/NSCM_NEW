@@ -1,0 +1,114 @@
+{
+  "id": "20261127110001_SELF",
+  "at": "2026-11-27T11:00:01+09:00",
+  "ms": 1795744801495,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn ln|lglpeglafi",
+  "title": "VM 고정 문구 문장 규칙 위반 정리 9건(orch-checkerscan.js)",
+  "evidence": "S11 점검 2026-11-27T10:59:05+09:00 · 기준선 .vibe/orch/selfcheck/style_base.json · 보고 .vibe/orch/selfcheck/doc_style/<파일>.style.csv · orch-checkerscan.js: L136 기호, L136 기호, L140 기호, L140 기호, L140 기호, L144 번역투, L146 기호, L147 기호",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "before_after": "문장 규칙 위반 orch-checkerscan.js 9건 → 0건. 보고 csv 의 '고치는 법' 대로 문구만 고침. 줄 머리 상태 표지, 메뉴 이름 인용, 사용자 인용 원문, 코드 식별자는 고치지 않음",
+  "verify": "python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet 문장 위반 9 → 0, exit 0",
+  "rollback": "개선안 탭 되돌리기",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "S11 기준선보다 늘어난 문장 위반 9건. 문구 수정만",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T11:00:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T11:23:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2071, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 백업 태그 20261127_self1100"
+    },
+    {
+      "at": "2026-11-27T11:23:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T11:24:26+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: orch-checkerscan.js 는 지금 128줄이라 보고 csv 의 L136~L147 이 없고, 지적 문구(lock_rules.csv · edit_expect.csv, 결함 · 원인 · 수정 · 검증, ~의 경우)도 파일에 없음. git diff 기준으로 잠금 사실 진단 부분은 다른 작업이 orch-sessionwork.js 로 옮김. '결함 · 원인). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-11-27T11:34:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2078, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T11:34:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet → 'orch-checkerscan.js | 문장 20 | 위반 0 |' exit 0. 반영 뒤 2026-11-27T11:24:10+0900 같은 명령 → '문장 20 | 위반 0 |' exit 0. 0 → 0, 기준선 0 대비 증가 없음 · 변경 3개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-11-27T11-23-36_claude_orch.log",
+      "sec": 45,
+      "costUsd": 0.5259859,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S11",
+  "selfKey": "S11|L1",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795744806376,
+  "autoFp": "de82844532",
+  "applyStartMs": 1795746214379,
+  "verifyJudge": {
+    "at": "2026-11-27T11:24:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2078, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261127_self1100",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795746867907,
+  "synced": [
+    "CHANGELOG.md"
+  ],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet → 'orch-checkerscan.js | 문장 20 | 위반 0 |' exit 0. 반영 전 0, 반영 뒤 0. 개선안 기준 9건은 다른 작업이 문구를 옮겨 이미 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전: python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet → 'orch-checkerscan.js | 문장 20 | 위반 0 |' exit 0. 반영 뒤 2026-11-27T11:24:10+0900 같은 명령 → '문장 20 | 위반 0 |' exit 0. 0 → 0, 기준선 0 대비 증가 없음",
+    "note": "orch-checkerscan.js 는 지금 128줄이라 보고 csv 의 L136~L147 이 없고, 지적 문구(lock_rules.csv · edit_expect.csv, 결함 · 원인 · 수정 · 검증, ~의 경우)도 파일에 없음. git diff 기준으로 잠금 사실 진단 부분은 다른 작업이 orch-sessionwork.js 로 옮김. '결함 · 원인 · 수정 · 검증' 은 tools/VibeManager 아래 *.js 에서 0건. 테스트 3개 파일은 고칠 문구가 없어 수정 안 함. 보고 csv(.vibe/orch/selfcheck/doc_style/orch-checkerscan.js.style.csv)는 옮기기 전 내용이라 다음 S11 점검 때 갱신 확인 필요. 걸린 시간 미측정"
+  },
+  "snap": "prop_20261127110001_SELF"
+}

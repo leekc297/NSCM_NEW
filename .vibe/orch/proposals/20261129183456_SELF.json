@@ -1,0 +1,129 @@
+{
+  "id": "20261129183456_SELF",
+  "at": "2026-11-29T18:34:56+09:00",
+  "ms": 1795944896608,
+  "source": "self",
+  "status": "applied",
+  "sig": "fpn sql 실행 팝업의 사용자 입력 sql n행을 facts_scan 예외로 등록",
+  "title": "FP01991 SQL 실행 팝업의 사용자 입력 SQL 1행을 facts_scan 예외로 등록",
+  "evidence": "항목 U|94ff0496 1행(FP01991, endpoint_usage.csv 4826행). FP01991_ConfigSetting_SqlPopup.cs:193 sqlComm.CommandText = rtxtSQL.Text. rtxtSQL 은 RichTextBox(designer.cs:34, 초기값 빈 문자열 :113)이고 ReadOnly, Enabled 대입 없음. 코드에서 값을 넣는 곳은 :133 processDataset 1곳인데 FP01991_ConfigSetting 폴더 검색에서 processDataset 호출 0건, OnSql 연결은 FP01991_ConfigSetting.cs:868 이 주석. 팝업 생성은 FP01991_ConfigSetting.cs:866(단추 SuperRoleSQL, Designer.cs:209 Visible = false). SQL 은 화면 입력값이라 원문으로 정할 수 없음. level L1. levelWhy: 예외 행 1건 추가, 같은 서명 재발 0건",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 묶음 94ff0496 1건. 후: 0건, 예외 1 증가. 추가 행 = UNRESOLVED,FP01991,^\\{\\?rtxtSQL\\.Text\\} .*FP01991_ConfigSetting_SqlPopup\\.cs ,SQL = 팝업 RichTextBox 사용자 입력(FP01991_ConfigSetting_SqlPopup.cs:193 · designer.cs:34 · :133 processDataset 호출 0건) · 원문으로 값 결정 불가,<date 실행값>,VMO 원문 확인. 추출기와 다른 화면 결과는 바뀌지 않음",
+  "verify": "1) 고친 추출기 없음 2) facts_scan.py 전후 실행: 묶음 94ff0496 1 → 0, ignored 1 증가, 예외로 빠진 행이 FP01991 btnSave_Click:193 1행인지 확인, 다른 묶음 건수 같음 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 5) python tools/Harness/verify/engine_selfcheck.py PASS. _checker_defects.md 는 마지막 번호 다음 T번호로 행 추가, README 의미 분석 절 예외 줄 추가, _ENGINE_MASTER.md 한 줄(시각은 date 실행값)",
+  "rollback": "facts_scan_ignore.csv 에 더한 행과 기록 3곳의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "예외 행 1건 추가, 같은 서명 재발 0건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T18:35:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T18:40:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1835"
+    },
+    {
+      "at": "2026-11-29T18:41:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T18:53:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T18:53:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. facts_scan.py 묶음 20 → 19, 94ff0496 1 → 0, 예외 27 → 28, UNRESOLVED 55 → 55(18:41 → 18:43). facts_scan.py --selftest ALL PASS → ALL PASS. engine_selfcheck.py 'PASS → Doc/verify/_engine_selfcheck.json' 신규 0 → 신규 0(18:43:30 → 18:47:17). 예외 CSV 전 행 6열 · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T18-41-07_claude_orch.log",
+      "sec": 384,
+      "costUsd": 1.1004242,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|94ff0496|fox 후보식 {?rtxtSQL.Text}",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795944918292,
+  "autoFp": "c2eb25c3bb",
+  "applyStartMs": 1795945266842,
+  "verifyJudge": {
+    "at": "2026-11-29T18:47:38+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1835",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795945988333,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "추출기는 고치지 않음. 수정 파일은 예외 CSV 1개와 기록 문서 3개"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "facts_scan.py --top 999 --out 전후 대조(18:41, 18:43): 묶음 94ff0496 1 → 0, 예외 합계 27 → 28, 사라진 묶음은 FP01991 btnSave_Click:193 1건뿐, 나머지 19묶음 건수와 refs 같음, totals 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "facts_scan.py --selftest: 반영 뒤 PASS 18줄 + ALL PASS. 반영 전은 grep -c PASS 19줄"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "facts_scan.py 기본 실행: UNRESOLVED 55 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 묶음 19개 · 예외 28 · INPUT_MIXED 0 · INPUT_STALE 6"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "engine_selfcheck.py PASS 신규 0: 반영 전 18:43:30(102.0초), 예외 반영 뒤 18:45:24(97.2초), 기록 반영 뒤 18:47:17(96.3초). T742 행 1건, README 예외 줄 1건, _ENGINE_MASTER.md 1건 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "facts_scan.py 묶음 20 → 19, 94ff0496 1 → 0, 예외 27 → 28, UNRESOLVED 55 → 55(18:41 → 18:43). facts_scan.py --selftest ALL PASS → ALL PASS. engine_selfcheck.py 'PASS → Doc/verify/_engine_selfcheck.json' 신규 0 → 신규 0(18:43:30 → 18:47:17). 예외 CSV 전 행 6열",
+    "note": "INPUT_STALE 6 은 반영 전후 같은 값(재추출은 범위 밖). engine_selfcheck 는 DB 필요 3개를 실행하지 않음. 임시 파일 fs_before.json, fs_after.json 은 삭제 승인이 필요해 C:/Users/LG/AppData/Local/Temp 에 남음"
+  },
+  "snap": "prop_20261129183456_SELF"
+}

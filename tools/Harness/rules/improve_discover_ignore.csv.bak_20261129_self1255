@@ -1,0 +1,6 @@
+source,pattern,reason,decided_at,by
+^unverified_resolve\.py:KeyError$,KeyError: +'order',unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:2x --selftest OK(S-C 확인),2026-11-27,VMO 확인
+^tools/Harness/verify/mapping_trace\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인
+^session:e0c530f6$,hold 안이 VMO 자동 반영 대상,claim_proposal.js:45 autoWaitMs(2026-11-26 16:05) + orch-selfcheck.js:909 pend0 제외로 해소,2026-11-28,VMO 확인
+^ENGINE_MASTER$,미구현: 데이터전제 행 1단계 재측정,row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소,2026-11-29,VMO 확인
+^ENGINE_MASTER$,spdMain_ClipboardPasted:6556·6577·6582 묶음 2개 5건,lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52),2026-11-29,VMO 확인

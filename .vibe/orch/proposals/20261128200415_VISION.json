@@ -1,0 +1,110 @@
+{
+  "id": "20261128200415_VISION",
+  "at": "2026-11-28T20:04:15+09:00",
+  "ms": 1795863855059,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한 usetabbtnpermissions hasbutton 생성과 검사 추가",
+  "title": "컨설팅: 신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한(useTabBtnPermissions, hasButton) 생성과 검사 추가",
+  "evidence": "tools/Harness/templates.js, check.js, gen.js 의 useTabBtnPermissions, hasButton 0건(Grep 2026-11-28 20:0x). 같은 때 nscm-fe/features 화면 122파일이 useTabBtnPermissions 256곳을 씀(예 features/supply/src/pages/production-plan-line/ProductionPlanLine.tsx). CLAUDE.md §3 신규/수정 화면 필수 3종에 menu-button-dynamic-fetch 가 있음. 11-28 12:06 큰 그림 점검 안(templates.js:292 hotkeyConfig 고정값, gen-register-sql.js:82, 85 DB 등록만 있음)은 결과 JSON 해석 실패로 미등록. 이 두 줄 번호는 이번에 다시 확인하지 못함(미확인).",
+  "targets": [
+    "tools/Harness/templates.js",
+    "tools/Harness/check.js",
+    "tools/Harness/test/t_gen_check_smoke.js"
+  ],
+  "before_after": "생성 화면의 버튼이 메뉴 권한과 상관없이 고정 표시되고, 화면 게이트는 버튼 권한을 보지 않음 → templates.js 가 기준 화면(DMF0004~0006) 패턴대로 useTabBtnPermissions 와 hasButton(버튼 ID) 조건을 생성함. check.js 는 버튼을 그리는데 버튼 권한 조회가 없는 화면을 BLOCK 으로 냄.",
+  "verify": "반영 때: node tools/Harness/test/t_gen_check_smoke.js(생성 결과에 useTabBtnPermissions 포함, 권한 조회를 지운 사본에서 check.js BLOCK 1건), node tools/VibeManager/test/run_all.js, python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 기존 화면 122파일에 check.js --final 을 돌려 새로 BLOCK 된 화면 수 기록(반영 전 미측정)",
+  "rollback": "templates.js, check.js, t_gen_check_smoke.js 반영 백업으로 복원",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T21:04:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T21:09:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2193, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self2104"
+    },
+    {
+      "at": "2026-11-28T21:09:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T21:25:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2193, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T21:25:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤. 편집 전 측정 미실행. 편집 전 Grep 21:09 기준 templates.js, check.js 의 useTabBtnPermissions 0건 → 생성 결과 hasButton 8곳. 권한 조회를 지운 사본 B28 BLOCK 없음(검사 없음) → 1건. node --check 3파일 통과. smoke ALL PASS 13항목. run_all 126/126 PASS 2193 FAIL 0(2026-11-28T12:14:58Z). engine_selfcheck 전 항목 0(신규 0). 기존 화면 B28 0 → 31 · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-11-28T21-09-39_claude_orch.log",
+      "sec": 668,
+      "costUsd": 2.2983916,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/check.js",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/templates.js",
+        "tools/Harness/test/t_gen_check_smoke.js"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795867478026,
+  "autoFp": "99f9b2fb97",
+  "testsChecked": true,
+  "applyStartMs": 1795867778455,
+  "verifyJudge": {
+    "at": "2026-11-28T21:20:57+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2193, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self2104",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795868754216,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "2026-11-28 21:1x 실행. node tools/Harness/test/t_gen_check_smoke.js 13항목 PASS, ALL PASS. 기준 화면 DMF0005, 생성 결과 hasButton 8곳, 원본 B28 0건, 권한 조회를 지운 사본 check.js --final --no-static B28 BLOCK 1건(exit 2). node tools/VibeManager/test/run_all.js ALL OK 126/126, PASS 2193, FAIL 0, 303.6s. python tools/Harness/verify/engine_selfcheck.py 151.0초, PY_COMPILE, JS_SYNTAX, TSC, SELFTEST_JS, SELFTEST_PY, GEN_SMOKE 등 전 항목 0(신규 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기존 화면 페이지 폴더 148개에 check.js 실행(임시 genOutDir). --final 은 화면마다 타입 검사, 린트, 정적 게이트를 돌려 쓰지 않고 평소 검사로 B28 지적 화면을 셈(--final 이면 BLOCK). json 148, 실패 0, B28 31화면(SYS0001~0010, SYS0015~0017, SCM0007, SCM0016, SYS0011, SYS0012, DMF0022, DMF0035, DMF0035_01, DMF0040, DMF0052, DMF0053, SDM1010, SDM2010, SCP0016, SCP0017, SCP0018, SCP0020, SCP0055, SCP0134). 반영 전 0(B28 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/templates.js",
+      "tools/Harness/check.js",
+      "tools/Harness/test/t_gen_check_smoke.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 편집 전 측정 미실행. 편집 전 Grep 21:09 기준 templates.js, check.js 의 useTabBtnPermissions 0건 → 생성 결과 hasButton 8곳. 권한 조회를 지운 사본 B28 BLOCK 없음(검사 없음) → 1건. node --check 3파일 통과. smoke ALL PASS 13항목. run_all 126/126 PASS 2193 FAIL 0(2026-11-28T12:14:58Z). engine_selfcheck 전 항목 0(신규 0). 기존 화면 B28 0 → 31/148(--final 이면 BLOCK). 2026-11-28 21:20",
+    "note": "B25 정규식이 hasButton(...) ? fn : false 형태에서 fn 을 읽도록 같이 고침(빈 저장 함수 검사 건너뜀 방지). 화면 고유 버튼은 버튼 코드를 자료에서 알 수 없어 TODO(이식) 주석만 생성. --final 기준 새 BLOCK 31화면 중 관리, 권한 화면 17개(SYS*, SCM0007, SCM0016)가 버튼 권한 제외 대상인지 미확인(추가 확인 후보). 작업 모드 DB_ONLY 이지만 대상이 tools/Harness 라 수정 차단 없음."
+  },
+  "snap": "prop_20261128200415_VISION"
+}

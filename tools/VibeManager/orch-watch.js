@@ -8,6 +8,7 @@
 //     R9  죽은 잠금(주인 프로세스 없음)           R10 CheckList 판정 정체(연속 2회 FAIL·미검증 행 집합 같음)
 //     R11 Claude 없이 끝난 체인에 FAIL·미검증 남음
 //     R14 중지 뒤 계속 실행(2026-11-20 사용자 지적: 업무 작업 중지 09:57 뒤에도 4화면이 다음 단계를 띄움) · 업무 작업 기록은 중지인데 화면 체인이 stopLeakSec 넘게 살아 있음
+//     R16 FE 개발 서버 CPU 높음(실행 중 체인이 없는데 5173 이 코어 90% 이상 두 번) 알림만
 //   기준값: tools/Harness/harness.json 의 orch 절(없으면 아래 DEF). 같은 사건(규칙+서명+화면)은 dedupeMin 분 안에는 새로 만들지 않고 횟수만 올린다.
 'use strict';
 const fs = require('fs');
@@ -16,9 +17,9 @@ let errlog = { note() { return null; }, init() { return ''; } }; try { errlog = 
 const state = require('./orch-state');
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 
-const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60 };
+const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60, feCpuWatch: true, feCpuMin: 30 };
 const LG = () => { try { const l = require('./orch-ledger'); if (!l.ready() && root) l.init({ paths: () => ({ root, vibeDir: path.dirname(orchDir) }) }); return l; } catch (e) { return { note() { return ''; }, observing() { return false; } }; } }; // 2026-11-20 개입 장부
-const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행' }; // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
+const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음' }; // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
 
 let root = '', orchDir = '', incDir = '', started = false, timer = null, serverSvc = null;
 let cfg = Object.assign({}, DEF);
@@ -30,6 +31,13 @@ const runStopped = ev => !!(ev && ev.runId && stoppedRuns.has(ev.runId));
 const stopWatch = new Map();        // R14: wb → { ms, screen, job, runId, leaks[] } 중지 때 살아 있던 체인. 같은 체인이 새 단계·프로세스·Claude 를 띄우면 사건
 let lastTcpInc = 0;
 let lastTickMs = 0;                // 자가진단 S7: 감시기 tick 이 도는지 확인하는 값
+// 2026-11-27 S-Y: 감시기가 멈춘 구간(PC 절전, 확장 호스트 정지). tick 간격이 max(120초, tickSec x 4)를 넘으면 [앞 tick + tickSec, 이번 tick] 을 남김(최근 24시간).
+//   R4 대기 시간과 R5 무출력 시간에서 이 구간을 뺌. 절전 중에는 실행 프로세스도 멈춰 로그가 안 바뀌는데, 깨어난 첫 tick 이 절전 전 수정 시각으로 '진행 없음'을 올리던 것을 막음
+const suspends = [];
+function noteSuspend(fromMs, toMs) { if (!(toMs > fromMs)) return; suspends.push({ from: fromMs, to: toMs }); const cut = toMs - 86400000; while (suspends.length && suspends[0].to < cut) suspends.shift(); try { if (orchEv) orchEv.emit('watch.suspend', { from_ms: fromMs, to_ms: toMs, sec: Math.round((toMs - fromMs) / 1000) }); } catch { /* 기록 실패는 판정에 영향 없음 */ } }
+const sleptMs = (fromMs, toMs) => suspends.reduce((n, s) => { const a = Math.max(fromMs, s.from), b = Math.min(toMs, s.to); return b > a ? n + (b - a) : n; }, 0);
+/** fromMs 부터 nowMs 까지 감시기가 깨어 있던 초(멈춘 구간 뺌) */
+const awakeSec = (fromMs, nowMs) => Math.max(0, (nowMs - fromMs - sleptMs(fromMs, nowMs)) / 1000);
 let initMs = 0;                    // 감시기 init 시각. 이보다 이른 사건은 R1, R2, R7, R11 판정에서 뺀다(개선안 20261120005059_INC)
 
 const two = n => String(n).padStart(2, '0');
@@ -174,7 +182,7 @@ function median(a) { const s = [...a].sort((x, y) => x - y); const m = Math.floo
 //   화면 없는 종전 키는 그대로 두며, 화면별 표본이 stepSlowMinSamples 개 쌓일 때까지 R3 를 올리지 않는다
 function noteStep(ev) {
   // 개선안 20261122130655_REVIEW_3: stepKey(task + 고정 인자, 예 S8.checklistRun:--docs)를 먼저 쓴다. 옛 기록은 종전 키
-  const base = ev.stepKey || ev.task || ev.name; if (!base || !ev.ms_run) return;
+  const base = require('./orch-evkind').stepBase(ev); if (!base || !ev.ms_run) return;
   const key = ev.screen ? `${base}|${ev.screen}` : base;
   const st = readJson(statFile(), {}); const arr = st[key] || [];
   if (arr.length >= cfg.stepSlowMinSamples) {
@@ -350,9 +358,40 @@ function pageDirOf(root, screen) {
   try { for (const ft of fs.readdirSync(base)) { const pg = path.join(base, ft, 'src', 'pages'); let ds = []; try { ds = fs.readdirSync(pg, { withFileTypes: true }); } catch { continue; } for (const d of ds) { if (!d.isDirectory()) continue; for (const fn of fs.readdirSync(path.join(pg, d.name))) { if (!/constants\.ts$/.test(fn)) continue; if (re.test(fs.readFileSync(path.join(pg, d.name, fn), 'utf8'))) { found = path.join(pg, d.name); break; } } if (found) break; } if (found) break; } } catch (e) { errlog.note('orch-watch', 'pageDirOf', e); }
   pageDirMemo.set(screen, found); return found;
 }
+// ── R16 FE 개발 서버 CPU(개선안 20261130092537_SELF) ──
+//   실행 중 체인, 프로세스, Claude 가 없고 5173 이 up 일 때 feCpuMin(30)분마다 server_guard.py --storm(6초 측정)을 자식 프로세스로 1회 실행.
+//   종료 코드 2(코어 90% 이상)가 5분 간격 두 번 이어지면 알림 1건, 같은 상태는 24시간에 1건. 서버는 건드리지 않음(R6 을 쓰면 VMW 작업이 멈춤)
+const fe = { busy: false, nextAt: 0, hits: 0, run: null };
+const FE_GAP_MS = 5 * 60000, FE_DAY_MS = 24 * 3600000;
+function feStormRun() {
+  return new Promise(resolve => {
+    const f = path.join(root, 'tools', 'Harness', 'verify', 'server_guard.py'); if (!fs.existsSync(f)) { resolve({ code: -1, out: '' }); return; }
+    require('child_process').execFile(process.env.VM_PYTHON || 'python', [f, '--storm'], { cwd: root, windowsHide: true, timeout: 60000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
+      const code = !e ? 0 : (!e.killed && typeof e.code === 'number' ? e.code : -1); // 60초 초과, 실행 실패 = -1(측정 못 함)
+      resolve({ code, out: String(so || '') });
+    });
+  });
+}
+const feIdle = snap => !(snap.chains || []).length && !(snap.procs || []).length && !(snap.claudes || []).length && !!serverSvc && serverSvc.stateList().some(s => s.port === 5173 && s.state === 'up');
+async function feCpuCheck(snap, nowMs) {
+  const now = nowMs || Date.now();
+  if (cfg.feCpuWatch === false || fe.busy || now < fe.nextAt) return;
+  if (!feIdle(snap)) { fe.hits = 0; return; }
+  fe.busy = true; fe.nextAt = now + Math.max(5, cfg.feCpuMin || 30) * 60000;
+  try {
+    const r = await (fe.run || feStormRun)();
+    if (r.code !== 2 || !feIdle(state.snapshot())) { fe.hits = 0; return; } // 재는 동안 실행이 시작됐으면 그 값은 쓰지 않음
+    fe.hits++;
+    if (fe.hits < 2) { fe.nextAt = now + FE_GAP_MS; return; }
+    fe.hits = 0;
+    const sig = 'R16|fecpu'; if (list(1000).some(x => x.sig === sig && now - (x.ms || 0) < FE_DAY_MS)) return;
+    const m = /코어 ([\d.]+)% \(pid (\d+)\)/.exec(r.out) || [];
+    raise('R16', { notice: true, screen: '', sig, title: `FE 개발 서버 CPU 높음. 5173 코어 ${m[1] || '90 이상'}%`, detail: '실행 중 체인이 없는데 5분 간격 두 번 코어 90% 이상. 파일 감시 알림 반복 가능(감시 중인 폴더가 지워짐). 환경설정에서 FE 재기동 또는 감시 폴더 확인', evidence: { port: 5173, pid: m[2] ? Number(m[2]) : null, core_pct: m[1] ? Number(m[1]) : null } });
+  } catch (ex) { errlog.note('orch-watch', 'feCpuCheck', ex); } finally { fe.busy = false; }
+}
 function tick() {
   try {
-    lastTickMs = Date.now();
+    { const now = Date.now(); const ts = Math.max(5, cfg.tickSec || 30) * 1000; if (lastTickMs && now - lastTickMs > Math.max(120000, ts * 4)) noteSuspend(lastTickMs + ts, now); lastTickMs = now; }
     loadCfg();
     // 2026-11-19 18:2x 정정: 주인 프로세스가 없어진 항목을 먼저 정리한 뒤 판정한다. 종전에는 판정 → 정리 순서라, 끝 사건 없이 종료된 run_verify 의 대기가
     //   '대기 지연(R4)'으로 올라갔다(실제 사건 20261119_181812_R4_DMF0042: 대기 PID 28056 은 이미 없었음 · Claude 호출 1회 1.60 USD 소모)
@@ -363,7 +402,8 @@ function tick() {
     if (cfg.enabled === false) return; // VMO 꺼짐 = 상태 정리만 하고 판정하지 않는다
     const snap = state.snapshot();
     stopRecordCheck(snap);
-    for (const w of snap.waits) { const k = `R4|${w.kind}|${w.screen}`; if (w.sec > cfg.waitMaxSec) { if (!seenOnce.has(k)) { seenOnce.add(k); raise('R4', { screen: w.screen, sig: k, title: `대기 지연. ${w.screen} ${w.kind} ${Math.round(w.sec / 60)}분째`, detail: w.why || '', evidence: { kind: w.kind, sec: w.sec, max_sec: w.max_sec, blocker_pid: w.blocker_pid, locks: snap.locks.filter(l => !w.screen || l.file.includes(w.screen)) } }); } } else seenOnce.delete(k); }
+    feCpuCheck(snap);
+    for (const w of snap.waits) { const k = `R4|${w.kind}|${w.screen}`; const wSec = awakeSec(Date.now() - w.sec * 1000, Date.now()); if (wSec > cfg.waitMaxSec) { if (!seenOnce.has(k)) { seenOnce.add(k); raise('R4', { screen: w.screen, sig: k, title: `대기 지연. ${w.screen} ${w.kind} ${Math.round(wSec / 60)}분째${wSec < w.sec ? `(멈춘 구간 ${Math.round((w.sec - wSec) / 60)}분 뺌)` : ''}`, detail: w.why || '', evidence: { kind: w.kind, sec: w.sec, max_sec: w.max_sec, blocker_pid: w.blocker_pid, locks: snap.locks.filter(l => !w.screen || l.file.includes(w.screen)) } }); } } else seenOnce.delete(k); }
     // R13(2026-11-20 사용자 지적 'VMO 가 이를 확인해서 오류를 조치했어야'): SCP0028, SSP0014 CheckList 가 화면을 열지 못한 채 시험 80개와 AI 판정 검토까지 2시간 반 돌았는데 사건이 없었다.
     //   실행 중 로그 끝에서 화면 진입 실패 줄을 세어 openFailRepeat(5)회 이상이면 사건으로 올린다. FE 개발 서버가 내는 변환 오류(없는 import 등)를 같이 확인해 원인을 사건에 담는다
     for (const pr of snap.procs) {
@@ -375,11 +415,11 @@ ${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으�
     }
     for (const pr of snap.procs) {
       if (pr.sec < cfg.stallSec || !pr.log) continue;
-      let quiet = null; try { quiet = (Date.now() - fs.statSync(path.join(root, pr.log)).mtimeMs) / 1000; } catch { quiet = null; }
+      let quiet = null; try { quiet = awakeSec(fs.statSync(path.join(root, pr.log)).mtimeMs, Date.now()); } catch { quiet = null; }
       const k = `R5|${pr.log}`;
       if (quiet == null || quiet <= cfg.stallSec || seenOnce.has(k)) continue;
       // 개선안 20261119205920_INC: 화면 ID 가 있는 실행은 E2E 추적 파일 수정 시각도 본다. list 리포터는 테스트 종료 때만 로그를 써서 상한 20~30분 테스트 중에는 로그가 멈춘다
-      const logQuiet = quiet; const tr = e2eTraceMs(pr.screen); const traceQuiet = tr ? (Date.now() - tr) / 1000 : null;
+      const logQuiet = quiet; const tr = e2eTraceMs(pr.screen); const traceQuiet = tr ? awakeSec(tr, Date.now()) : null;
       if (traceQuiet != null && traceQuiet < quiet) quiet = traceQuiet;
       if (quiet <= cfg.stallSec) continue;
       seenOnce.add(k); raise('R5', { screen: pr.screen, sig: `R5|${pr.label}`, title: `진행 없음. ${pr.label} 로그 ${Math.round(logQuiet / 60)}분 무출력`, detail: `PID ${pr.pid} · 실행 ${Math.round(pr.sec / 60)}분째${traceQuiet != null ? ` · E2E 추적 파일 ${Math.round(traceQuiet / 60)}분 무변경` : ''}`, evidence: { log: pr.log, pid: pr.pid, quiet_sec: Math.round(quiet), log_quiet_sec: Math.round(logQuiet), trace_quiet_sec: traceQuiet != null ? Math.round(traceQuiet) : null, waits: snap.waits.filter(w => w.screen === pr.screen) } });
@@ -538,4 +578,4 @@ function dispose() { if (timer) { clearInterval(timer); timer = null; } started 
 
 function health() { return { started, lastTickMs, initMs, tickSec: Math.max(5, cfg.tickSec) }; }
 
-module.exports = { _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, get, update, raise, tick, onEvent, health, TITLE, DEF };
+module.exports = { _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, get, update, raise, tick, onEvent, health, TITLE, DEF };

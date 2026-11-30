@@ -22,5 +22,8 @@ chk('② 열기 경로 = 결과, 개념, 플랜 문서만', R.test('.vibe/orch/v
 const html = require(path.join(dir, 'orchestra.js')).html({ root, vibeDir: path.join(root, '.vibe'), extDir: dir, language: 'ko' }, { tab: '' });
 chk('③ 웹뷰: vsHist, vsHistBind, paintVision 연결, orch:visionOpen', /function vsHist\(h\)/.test(html) && /function vsHistBind\(\)/.test(html) && /\+vsHist\(m\.history\)/.test(html) && /csBind\(\); vsHistBind\(\);/.test(html) && /type:'orch:visionOpen'/.test(html));
 chk("③ 개선안 이동 = prQ 'id:' 필터", /prQ='id:'\+b\.dataset\.vsids/.test(html) && /\/\^id:\/\.test\(ql\)/.test(html));
+// 2026-11-27 09:50 창 다시 로드 뒤 wb.postVision 'p is not defined': postVision 은 그 자리에서 정의된 경로(wb.api.paths())로 visionHistory 를 부름
+{ const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const line = (wsrc.split(/\r?\n/).find(l => /wb\.postVision = \(\) =>/.test(l)) || '');
+  chk('④ postVision 이 visionHistory(wb.api.paths()) 를 부름(정의 안 된 p 아님)', line.includes('visionHistory(wb.api.paths())') && !/visionHistory\(p\)/.test(line), line.slice(0, 160)); }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

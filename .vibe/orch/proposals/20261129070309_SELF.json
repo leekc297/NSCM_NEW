@@ -1,0 +1,45 @@
+{
+  "id": "20261129070309_SELF",
+  "at": "2026-11-29T07:03:09+09:00",
+  "ms": 1795903389494,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/rules/checker_scan_ignore.csv|사유에근거파일줄이없고by가세션임사용자결정아님결정시각도nx",
+  "title": "사용자 지시 R278 같은 문제: tools/Harness/rules/checker_scan_ignore.csv:4 사유에 근거 파일:줄이 없고 by 가 세션임(사용자 결정 아님). 결정 시각도 '16:2x'",
+  "evidence": "규칙 R278 \"발굴, 탐지 예외 목록에는 소스나 기록에서 해소를 확인한 항목과 사용자 결정만 넣고 실행 대기, 승인 대기, 미확인 항목은 넣지 않으며 사유에 근거 파일:줄을 적음\" (원래 지시 2026-11-29 06:42 \"20261129062612_SELF 도 S-Z 가 맡아서 진행해줘\") · tools/Harness/rules/checker_scan_ignore.csv:4 대조표 기록 보강 대상(화면 오류 아님),대조표(__asis-mapping__.md) 서술 보강 항목 — 검사기 판정 결함 아님(문서 작성 대상),2026-11-26 16:2x,세션 4ec206",
+  "targets": [
+    "tools/Harness/rules/checker_scan_ignore.csv"
+  ],
+  "before_after": "그 문구를 만드는 검사기 줄(파일:줄)을 확인해 사유에 적음. 확인되지 않으면 행을 삭제해 탐지 대상으로 되돌림",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/rules/checker_scan_ignore.csv.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:12:27+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T07:30:49+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · checker_scan_ignore.csv 4행 근거 mapping_trace.py:1391 기입 · 스캔 전후 같음 · engine_selfcheck PASS"
+    }
+  ],
+  "plain": {
+    "what": "발굴, 탐지 예외 목록에는 소스나 기록에서 해소를 확인한 항목과 사용자 결정만 넣고 실행 대기, 승인 대기, 미확인 항목은 넣지 않으며 사유에 근거 파일:줄을 적음 규칙을 tools/Harness/rules/checker_scan_ignore.csv 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R278|tools/Harness/rules/checker_scan_ignore.csv",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795905049671
+}

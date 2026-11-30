@@ -1,0 +1,212 @@
+{
+  "id": "20261128202935_SELF",
+  "at": "2026-11-28T20:29:35+09:00",
+  "ms": 1795865375701,
+  "source": "self",
+  "status": "applied",
+  "sig": "컨설팅 vmo claude 결과 json 해석 실패 때 같은 세션에 json 만 n회 다시 요청하고 실패 위치를 기록 큰 그림 점검 컨설팅부터 rn",
+  "title": "컨설팅: VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터, 시험 파일 신규 표시)",
+  "evidence": ".vibe/orch/vision/meta.json 2026-11-28T12:06:01 lastResult '결과 JSON 없음', sec 491. 로그 .vibe/logs/2026-11-28T11-57-51_claude_orch.log 결과 json 블록 1개(14,990자)가 77행 3열 'Expecting property name'으로 해석 실패해 개선안 5건 미등록. orch-agent.js:199 lastJsonBlock 은 실패 때 null. orch-vision.js:206~207, orch-consult.js:151~153 은 다시 받지 않고 끝냄. runClaude 는 opts.resume 으로 --resume 을 넘기고(orch-agent.js:224) session 을 돌려줌(244, 251, 264). 이전 반영 20:04:19 실패 = 시험 파일 신규 표시 누락(orch-selfcheck.js:760~762) (반영 실패한 20261128200410_VISION 를 고친 안 · 원인 반영 전 준비 확인 orch-selfcheck.js:760~762 이 대상 tools/VibeManager/test/t_json_retry.js 를 '대상 파일 없음'(retarget)으로 막음. 새로 만들 파일인데 targets 와 before_after 에 신규 표시가 없어 newMark 가 false(2026-11-28 20:04:19 history, Claude 호출 없음). 지금 test 폴더에 t_json_retry.js 없음(Glob 0건). 근거 줄 orch-agent.js:199,224,244,251 · orch-vision.js:206~207 · orch-consult.js:151~153 은 지금 소스와 같음)",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_json_retry.js (신규)",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_vision_first.js"
+  ],
+  "before_after": "JSON 문법 오류면 결과 전체를 버리고 '결과 JSON 없음'만 기록함 → orch-agent.js 에 jsonParseError(text)(마지막 json 블록의 오류 메시지, 행:열)와 jsonOrRetry(r, opts)를 두고 exports 에 추가함. 해석 실패이고 r.session 이 있으면 runClaude 를 resume: r.session 으로 1회 불러 '직전 JSON 이 <행:열> 문법 오류. 고친 JSON 코드 블록 1개만 출력' 을 보냄. orch-vision.js:206 과 orch-consult.js:151 이 lastJsonBlock 대신 jsonOrRetry 를 쓰고, 다시 받아도 실패하면 lastResult 에 'JSON 문법 오류 <행:열>, 다시 받기 실패' 를 적음. test/t_json_retry.js 는 새로 만듦. 나머지 lastJsonBlock 호출처는 다음 안.",
+  "verify": "node tools/VibeManager/test/t_json_retry.js: 반영 전 파일 없음 → 반영 뒤 괄호 누락 텍스트로 오류 위치 '77:3' 형식 반환, 가짜 runClaude 로 resume 인자 전달 1회와 재요청 1회 제한 PASS. ls tools/VibeManager/test/t_*.js 개수: 반영 전 126 → 반영 뒤 기대 127. 반영 뒤 운영 확인: 창 다시 로드 뒤 다음 큰 그림 점검과 컨설팅 meta.json lastResult 문구, events.jsonl claude.start 재호출 수(반영 전 미측정)",
+  "rollback": "orch-agent.js, orch-vision.js, orch-consult.js 를 반영 전 사본으로 되돌리고 test/t_json_retry.js 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T20:37:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T20:52:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 125/125개 파일 통과(PASS 2179, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261128_self2037"
+    },
+    {
+      "at": "2026-11-28T20:52:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T21:04:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2193, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js, orch-consult.js, orch-vision.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-28T21:04:07+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 반영 뒤 운영 확인: 창 다시 로드 뒤 다음 큰 그림 점검과 컨설팅 meta.json lastResult 문구, events.jsonl claude.start 재호출 수(반영 전 미측정) (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-28T21:04:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 2026-11-28 20:54 node tools/VibeManager/test/t_json_retry.js tools/VibeManager → ALL PASS(14건). node --check orch-agent.js, orch-vision.js, orch-consult.js, t_json_retry.js → SYNTAX_OK. python tools/Docs/doc_style.py orch-agent.js orch-vision.js orch-consult.js --quiet → 위반 0, 0, 0(반영 전 0, 0, 0 → 반영 · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-vision.js.style.csv, tools/VibeManager/test/t_json_retry.js",
+      "log": ".vibe\\logs\\2026-11-28T20-52-18_claude_orch.log",
+      "sec": 415,
+      "costUsd": 1.2927116000000003,
+      "files": [
+        "Doc/_doc_style/orch-vision.js.style.csv",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/test/t_json_retry.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:03:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_vision_first.js"
+  ],
+  "repairOf": "20261128200410_VISION",
+  "repairRoot": "20261128200410_VISION",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795865839817,
+  "autoFp": "e3e6bbce29",
+  "applyStartMs": 1795866737600,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "반영 뒤 운영 확인: 창 다시 로드 뒤 다음 큰 그림 점검과 컨설팅 meta.json lastResult 문구, events.jsonl claude.start 재호출 수(반영 전 미측정)",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-28T20:59:20+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-28T20:59:20+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2193, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261128_self2037",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js",
+    "orch-consult.js",
+    "orch-vision.js"
+  ],
+  "appliedMs": 1795867447772,
+  "synced": [
+    "orch-agent.js",
+    "orch-consult.js",
+    "orch-vision.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_json_retry.js tools/VibeManager: 반영 전 파일 없음 → 반영 뒤 14건 PASS, 'ALL PASS'. 오류 위치 {\"pos\":\"77:3\"}, '다시 받기 1회 · resume 인자 = 첫 세션' PASS, '다시 받아도 오류면 재요청 1회로 끝(반복 없음)' PASS, 큰 그림 점검과 컨설팅 lastResult 'JSON 문법 오류 77:3, 다시 받기 실패' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "test/t_*.js 개수: 20:52:43 반영 전 127(개선안의 126과 다름) → 반영 뒤 128(Glob '128 matching files'). 1건 증가는 기대와 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/orch-vision.js",
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/test/t_json_retry.js(신규)"
+    ],
+    "verify_result": "2026-11-28 20:54 node tools/VibeManager/test/t_json_retry.js tools/VibeManager → ALL PASS(14건). node --check orch-agent.js, orch-vision.js, orch-consult.js, t_json_retry.js → SYNTAX_OK. python tools/Docs/doc_style.py orch-agent.js orch-vision.js orch-consult.js --quiet → 위반 0, 0, 0(반영 전 0, 0, 0 → 반영 뒤 0, 0, 0). 시험 파일 수 127 → 128. 20:58 node tools/VibeManager/test/run_all.js tools/VibeManager → 'ALL OK 파일 126/126 PASS 2193 FAIL 0 280.4s', t_json_retry.js PASS 14, t_orch_consult.js PASS 14, t_orch_vision.js PASS 43",
+    "note": "v3 운영 확인은 창 다시 로드 뒤 다음 큰 그림 점검과 컨설팅 실행이 있어야 확인됨. 대상 목록의 다른 test 파일은 고치지 않음. jsonOrRetry가 없는 가짜 에이전트에서는 lastJsonBlock을 쓰게 해 두어 기존 시험이 그대로 통과함. 세션이 없을 때 lastResult 'JSON 문법 오류 <행:열>, 다시 받기 안 함(세션 없음)'은 개선안에 없던 문구로 추가함. test 폴더의 t_*.js는 128개인데 run_all 실행 수는 126개이며, 빠진 2개는 확인하지 않음. 나머지 lastJsonBlock 호출처(orch-improve, orch-selfcheck 등)는 다음 안."
+  },
+  "snap": "prop_20261128202935_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

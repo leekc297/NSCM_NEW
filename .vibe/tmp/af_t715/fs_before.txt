@@ -1,0 +1,1 @@
+[facts_scan] UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 72개 · 예외 18 → .vibe\orch\selfcheck\work_FACTS.json

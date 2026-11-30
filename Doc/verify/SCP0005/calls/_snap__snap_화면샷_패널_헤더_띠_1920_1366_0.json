@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1849,
-  "at": "2026-11-25T16:24:45.500Z",
-  "user": "brightboy",
+  "dur": 2741,
+  "at": "2026-11-27T02:15:18.289Z",
+  "user": "bindy122678",
   "test": "@snap 화면샷 패널+헤더 띠 1920/1366"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 508,
-  "at": "2026-11-25T16:24:48.108Z",
-  "user": "brightboy",
+  "rows": 8081,
+  "dur": 1370,
+  "at": "2026-11-27T02:15:21.350Z",
+  "user": "bindy122678",
   "test": "@snap 화면샷 패널+헤더 띠 1920/1366"
  }
 ]

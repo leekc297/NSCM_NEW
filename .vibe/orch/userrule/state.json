@@ -1,8 +1,8 @@
 {
- "lastMs": 1795688556201,
- "lastAt": "2026-11-26T19:22:36+09:00",
- "log": ".vibe\\logs\\2026-11-26T19-18-41_claude_orch.log",
- "sec": 235,
+ "lastMs": 1795990340638,
+ "lastAt": "2026-11-30T07:12:20+09:00",
+ "log": ".vibe\\logs\\2026-11-30T07-09-38_claude_orch.log",
+ "sec": 162,
  "rules": [
   "R1",
   "R2",
@@ -261,34 +261,57 @@
   "R255",
   "R256",
   "R257",
-  "R258"
+  "R258",
+  "R259",
+  "R260",
+  "R261",
+  "R262",
+  "R263",
+  "R264",
+  "R265",
+  "R266",
+  "R267",
+  "R268",
+  "R269",
+  "R270",
+  "R271",
+  "R272",
+  "R273",
+  "R274",
+  "R275",
+  "R276",
+  "R277",
+  "R278",
+  "R279",
+  "R280",
+  "R281"
  ],
  "found": [
   {
-   "rule": "R256",
+   "rule": "R2",
+   "file": "tools/VibeManager/jobs.js",
+   "line": 255,
+   "what": "VMW 왼쪽 영역이 화면 단위 업무에서 잘림. .side 는 overflow:hidden(287행)이고 스크롤은 .list(200행)와 #modSec(170행)뿐임. 폭 760px 이하 max-height 55% 또는 낮은 창에서 업무, 실행, 화면 구역과 .list min-height 80px 를 뺀 높이가 모자라면 맨 아래 .go(화면 ID 붙여넣기, "
+  },
+  {
+   "rule": "R179",
+   "file": "tools/VibeManager/jobs.js",
+   "line": 301,
+   "what": "VMW 오른쪽이 화면 카드(.grid), 상세(.detail), 로그(.logwrap) 상하로 나뉘는데 로그 높이가 30% 고정이고 경계 막대가 없음. jobs.js 의 경계 막대는 좌우(#split) 1개뿐이고 row-resize 0건. workbench.js:1951, orchestra.js:168 에는 상하 경계 막대가 있음"
+  },
+  {
+   "rule": "R8",
    "file": "tools/VibeManager/workbench.js",
-   "line": 3397,
-   "what": "VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시가 없음(drain 이 busy 면 조용히 return). propApprove(3407)는 why 'busy' 만 안내하고 '개선안 없음', '상태 …', 보호 파일, '원장 쓰기 실패'와 예외는 표시 없음. propReview(3423 'req"
+   "line": 2543,
+   "what": "Console AI 작업 판의 단계 이름(.sttl, 2048행 max-width:55% 말줄임)과 판 제목(.btitle, 2023행 말줄임, 2598행)에 title 이 없어 잘린 이름을 볼 수 없음. 체인 판은 2693행 .btitle 과 2710행 summary 에 title 을 둠"
   },
   {
-   "rule": "R257",
-   "file": "tools/VibeManager/quick.json",
-   "line": 2657,
-   "what": "VM 환경설정 그룹에 orch.autoImproveOnStop(작업 종료 뒤 대기 개선안 이어 진행)과 orch.autoImproveScope 를 켜고 끄는 항목이 없음(quick.json autoImprove 0건). 값은 harness.json 98행을 직접 고쳐야만 바뀜"
-  },
-  {
-   "rule": "R258",
-   "file": "tools/VibeManager/orch-consult.js",
-   "line": 59,
-   "what": "DB 역할 기본 스킬 'db' 는 ~/.claude/skills, .claude/skills 어디에도 SKILL.md 가 없음(두 폴더에 있는 것은 frontend-design, csharp-expert, winforms-expert, vercel-react-best-practices, java-springboot). skillInstalled('db') "
-  },
-  {
-   "rule": "R258",
-   "file": ".claude/agents/vm-orchestra.md",
-   "line": 16,
-   "what": "에이전트 지시문의 컨설팅 설명에 주제별 전문가 역할(DB, UI/UX, C#.NET, React, Spring)과 역할 스킬 사용이 없음. 수석 엔지니어 한 사람 기준만 적혀 있음"
+   "rule": "R27",
+   "file": "tools/VibeManager/orch-selfcheck.js",
+   "line": 956,
+   "what": "화면에 보이는 문구의 일자를 잘라 만듦. waitNote 는 VMO 개선안 상세 '대기' 줄(orchestra.js:798)에 그대로 나오고 orch-events.js:17 nowLocal 이 'YYYY-MM-DDTHH:mm' 이라 T 가 보임. 같은 방식 = 303행 창 로드 기록, 351행 개선안 반영 시각, 367행 가장 오래된 반영, 943행 삭제 "
   }
  ],
- "lastResult": "규칙 3개 점검: 남은 곳 4, 개선안 4, 이미 올라간 안 0",
+ "lastResult": "규칙 281개 점검: 남은 곳 4, 개선안 4, 이미 올라간 안 0",
  "skipped": []
 }

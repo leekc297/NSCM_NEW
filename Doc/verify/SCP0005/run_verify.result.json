@@ -1,25 +1,13 @@
 {
  "schema": "vibe-result/1",
- "ts": "2026-11-26T02:41:17+09:00",
+ "ts": "2026-11-27T12:41:21+09:00",
  "producer": "run_verify",
  "id": "SCP0005",
  "skip_e2e": false,
- "started": "2026-11-26 01:11:56",
+ "started": "2026-11-27 10:39:51",
  "state": "completed",
  "verdict": "fail",
  "issues": [
-  {
-   "id": "V-2ca073e5",
-   "class": "N1",
-   "msg": "SCP0005 센티널 표시",
-   "evidence": [
-    {
-     "kind": "exec",
-     "ref": "E2E @verify 표시 @11-26 02:39"
-    }
-   ],
-   "grade": "hard"
-  },
   {
    "id": "V-087d756b",
    "class": "E3",
@@ -27,7 +15,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify Excel @11-26 02:39"
+     "ref": "E2E @verify Excel @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -39,7 +27,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify 저장 세부 @11-26 02:39"
+     "ref": "E2E @verify 저장 세부 @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -51,7 +39,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -63,7 +51,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -75,7 +63,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -87,7 +75,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -99,7 +87,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -147,7 +135,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-26 02:39"
+     "ref": "E2E @verify @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -195,7 +183,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-26 02:39"
+     "ref": "E2E @verify @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -423,7 +411,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "T-f048d4a9",
+   "class": "E4",
+   "msg": "MSG00043",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "대표 측정(T-ece1c98b)"
     }
    ],
    "grade": "hard"
@@ -471,7 +471,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "T-e19b6757",
+   "class": "E4",
+   "msg": "MSG00265",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "대표 측정(T-2c4e7c8a)"
     }
    ],
    "grade": "hard"
@@ -519,7 +531,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-26 02:39"
+     "ref": "E2E @trace @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -639,7 +651,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-26 02:39"
+     "ref": "E2E @eg-popup @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -663,7 +675,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-26 02:39"
+     "ref": "E2E @eg-popup @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -699,7 +711,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-26 02:39"
+     "ref": "E2E @eg-popup @11-27 12:39"
     }
    ],
    "grade": "hard"
@@ -707,33 +719,33 @@
  ],
  "warnings": [],
  "summary": {
-  "rows": 2275,
-  "PASS": 1312,
-  "FAIL": 58,
-  "판정필요": 30,
-  "미검증": 4,
-  "해당없음": 871,
+  "rows": 2281,
+  "PASS": 1320,
+  "FAIL": 59,
+  "판정필요": 29,
+  "미검증": 15,
+  "해당없음": 858,
   "AI판단만_강등": 0,
   "grade": {
    "기계": 1816,
    "사람": 2,
-   "없음(판정 대기)": 30,
-   "기계(상속·집계)": 410,
-   "없음(미검증)": 4,
-   "출처 미기록": 13
+   "없음(판정 대기)": 29,
+   "없음(미검증)": 15,
+   "기계(상속·집계)": 407,
+   "출처 미기록": 12
   },
-  "fail_listed": 58,
+  "fail_listed": 59,
   "coverage": {
    "rules": 91,
-   "measured": 1071,
-   "not_run_error": 24,
-   "na": 319,
+   "measured": 1080,
+   "not_run_error": 34,
+   "na": 303,
    "suspect_na100": []
   }
  },
  "docs": {
-  "CheckList": "Doc/UI_CHECKLIST/SCP0005_DistributionRoute_CheckList_v13.xlsx",
-  "ActionItemList": "Doc/UI_CHECKLIST/SCP0005_DistributionRoute_ActionItemList_v13.xlsx"
+  "CheckList": "Doc/UI_CHECKLIST/SCP0005_DistributionRoute_CheckList_v14.xlsx",
+  "ActionItemList": "Doc/UI_CHECKLIST/SCP0005_DistributionRoute_ActionItemList_v14.xlsx"
  },
  "evidence": [
   {
@@ -745,5 +757,5 @@
    "ref": "Doc/verify/SCP0005/e2e_results.json"
   }
  ],
- "note": "문서 단계 재개(--resume-docs 2026-11-26 02:40:04) — E2E·판정은 원 실행 2026-11-26 01:11:56 결과"
+ "note": "문서 단계 재개(--resume-docs 2026-11-27 12:39:23) — E2E·판정은 원 실행 2026-11-27 10:39:51 결과"
 }

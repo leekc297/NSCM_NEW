@@ -50,6 +50,12 @@ public sealed class CallRec
     public bool IsCtor;
     // 2026-11-25 Roslyn 의미 분석: 의미 모델이 특정한 호출 대상 메서드 선언 위치 '파일|줄'(소스 메서드일 때만, 없으면 null = 종전 이름 기준)
     public string SemTarget;
+    // 2026-11-29 T730: 수신 변수의 선언 형식 이름(같은 메서드 안 지역·using 선언, 'var' 는 new 형식). 의미 모델이 대상을 못 정한 호출의 수신 확인에만 씀
+    public string ReceiverType;
+    // 2026-11-29 T730: 인자 번호 → 인스턴스 자리표시자({p:this:형식.생성자인자})로 푼 값. 파생 사이트에 메서드 매개변수가 남을 때만 Args 대신 씀
+    public Dictionary<int, List<string>> InstArgs;
+    // 2026-11-29 T730: 이 호출의 수신 객체를 만든 생성자 인자 값(자리표시자 이름 → 값). null = 어느 인스턴스인지 모름
+    public Dictionary<string, List<string>> RecvInst;
     public int GuardIdx = -1;
     public string GuardName;
     public List<string> GuardLabels;

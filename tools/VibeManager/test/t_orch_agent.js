@@ -18,7 +18,7 @@ function go(){if(done)return;done=true;const mode=fs.existsSync(path.join('.vibe
  fs.mkdirSync('.vibe',{recursive:true});fs.appendFileSync(path.join('.vibe','calls.txt'),mode+'\\n');
  if(mode==='edit'||mode==='outside'){fs.writeFileSync(path.join('tools','Harness','verify','sort_check.py'),'FIXED\\n');fs.writeFileSync(path.join('tools','Harness','verify','new_helper.py'),'NEW\\n');}
  if(mode==='outside')fs.writeFileSync(path.join('nscm-fe','src','x.ts'),'FE CHANGED\\n');
- out({type:'assistant',message:{content:[{type:'tool_use',name:(mode==='edit'||mode==='outside')?'Edit':'Read',input:{file_path:'a.log'}},{type:'text',text:'원인 확인.\\n\`\`\`json\\n'+JSON.stringify({cause_class:'engine',cause:'sort_check.py:1 정렬 키 비교 결함',actions:[{grade:'B',what:'수정',result:'ok'}],changed_files:['tools/Harness/verify/sort_check.py'],verify:'selftest OK',status:mode==='prop'?'proposal':'resolved',next_for_user:'',proposal:mode==='prop'?{title:'FE 정렬 기준 변경',evidence:'e',targets:['nscm-fe/src/x.ts'],before_after:'a→b',verify:'v',rollback:'r'}:null})+'\\n\`\`\`'}]}});
+ out({type:'assistant',message:{content:[{type:'tool_use',name:(mode==='edit'||mode==='outside')?'Edit':'Read',input:{file_path:'a.log'}},{type:'text',text:'원인 확인.\\n\`\`\`json\\n'+JSON.stringify({cause_class:'engine',cause:'sort_check.py:1 정렬 키 비교 결함',actions:[{grade:'B',what:'수정',result:'ok'}],changed_files:['tools/Harness/verify/sort_check.py'],verify:'selftest OK',status:/^prop/.test(mode)?'proposal':'resolved',next_for_user:'',proposal:mode==='prop'?{title:'FE 정렬 기준 변경',evidence:'e',targets:['nscm-fe/src/x.ts'],before_after:'a→b',verify:'v',rollback:'r'}:mode==='propauto'?{title:'정렬 검사 도구 보완',evidence:'e',targets:['tools/Harness/verify/sort_check.py'],before_after:'a→b',verify:'v',rollback:'r'}:null})+'\\n\`\`\`'}]}});
  if(mode==='noresult'){setTimeout(()=>process.exit(1),50);return;} // 결과 JSON 은 냈지만 result 줄 없이 exit 1(종료 단계에서 끊긴 경우)
  out({type:'result',is_error:false,num_turns:2,duration_ms:10,total_cost_usd:0.01,session_id:'sess-1'});setTimeout(()=>process.exit(0),50);}
 `);
@@ -61,6 +61,17 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
   await waitFor(() => watch.get(i3.id).agent);
   const g3 = watch.get(i3.id); const pf = g3.proposal ? path.join(vibeDir, 'orch', 'proposals', g3.proposal + '.json') : '';
   chk('개선안 등록', g3.status === 'need-user' && pf && fs.existsSync(pf) && JSON.parse(fs.readFileSync(pf, 'utf8')).status === 'pending', g3.proposal);
+  chk('자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요', /개선안 등록 \S+\(승인 대기/.test(g3.actions[g3.actions.length - 1].what) && !g3.handler, g3.actions[g3.actions.length - 1].what.slice(0, 200));
+  // 4-2) 개선안 20261128162907_SELF: orch.autoApplyAll true + 자동 반영 기준 통과(tools/ 대상) = 자동 반영 순서 대기 · 사건은 조치 중(담당 autoapply)
+  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1, autoApplyAll: true } }));
+  require(path.join(dir, 'orch-selfcheck')).init({ paths: () => p, timer: false });
+  setMode('propauto');
+  const i3b = watch.raise('R10', { screen: 'TST0004', sig: 'R10|TST0004', title: 'CheckList 판정 정체', evidence: {} });
+  await waitFor(() => watch.get(i3b.id).agent);
+  const g3b = watch.get(i3b.id); const w3b = g3b.actions[g3b.actions.length - 1].what;
+  chk('자동 반영 기준 통과 개선안 = 자동 반영 순서 대기 · 조치 중', g3b.status === 'acting' && g3b.proposal && g3b.handler && g3b.handler.by === 'autoapply' && g3b.handler.ref === g3b.proposal && !!g3b.progressAt && /개선안 등록 \S+\(자동 반영 순서 대기\)/.test(w3b) && !/승인 대기/.test(w3b), `${g3b.status} ${JSON.stringify(g3b.handler)} ${w3b.slice(0, 200)}`);
+  watch.update(i3b.id, { status: 'closed' });
+  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1 } }));
   // 5) 같은 서명 3번째 = 자동 조치 중단(Claude 호출 없음)
   setMode('ok'); const c0 = calls();
   watch.update(i1.id, { status: 'closed' });

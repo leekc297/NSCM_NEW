@@ -12,13 +12,13 @@
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
 | event:this.btnClose.Click | btnClose_Click | 369 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_memo] | BIZ_MATCH |  |
-| event:this.btnClose.Click | btnClose_Click | 369 | FP\Common\AmendMemo#delete_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql |
+| event:this.btnClose.Click | btnClose_Click | 369 | FP\Common\AmendMemo#delete_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql |
 | event:this.btnSave.Click | btnSave_Click | 335 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 335 | FP\Common\AmendMemo#save_memo | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | btnSave_Click | 335 | FP\Common\AmendMemo#save_memo | MATCH | [update-batch]  |
 | event:this.btnSave.Click | btnSave_Click | 346 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_SetupColor] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 346 | FP\Common\AmendMemo#save_SetupColor | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | btnSave_Click | 346 | FP\Common\AmendMemo#save_SetupColor | MATCH | [update-batch]  |
 | event:this.Load | Form_Load > InitControls | 167 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 167 | FP\Common\AmendMemo#find_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
+| event:this.Load | Form_Load > InitControls | 167 | FP\Common\AmendMemo#find_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
 | event:this.Load | Form_Load > InitControls | 197 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls | 205 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls | 266 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
@@ -32,10 +32,10 @@
 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_SetupColor] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH | 1 |  |  |  |
 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | 4 | SP PR_UI_FP_PLAN_FORM_CODE | EXEC:PR_UI_FP_PLAN_FORM_CODE | ⚠ DB에 SP 없음 |
-| FP\Common\AmendMemo#delete_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#find_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#save_memo | MATCH_PATTERN | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#save_SetupColor | MATCH_PATTERN | 1 | [update-batch]  | MERGE:FP_AMEND_SETUP_COLOR_M, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M |  |
+| FP\Common\AmendMemo#delete_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#find_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#save_memo | MATCH | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#save_SetupColor | MATCH | 1 | [update-batch]  | MERGE:FP_AMEND_SETUP_COLOR_M, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -75,13 +75,9 @@
 | UsrTextBox | 1 | usrTextBox1 |
 | UsrCombo | 1 | cbo_Color |
 
-## 7. 확인 필요 (4건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 335 | btnSave_Click | FP\{?default:part_service}\AmendMemo#save_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 346 | btnSave_Click | FP\{?default:part_service}\AmendMemo#save_SetupColor | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 369 | btnClose_Click | FP\{?default:part_service}\AmendMemo#delete_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 167 | InitControls | FP\{?default:part_service}\AmendMemo#find_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

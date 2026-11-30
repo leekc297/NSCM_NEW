@@ -7,6 +7,8 @@ const { evalRules } = m.exports;
 const base = { group: ['SSP Planner'], admin: false, div: '81', self: 'QTY', col: n => ({ ERP_STATUS: 'C', SHIPMENT_STATUS: 'C' })[n] ?? null };
 const show = r => ('error' in r ? 'ERR' : r.editable ? 'EDIT' : 'LOCK');
 const R = (g, lock = 'Y') => [{ g, lock, ref: 't:1' }];
+const T738 = [{ g: '', lock: 'Y', ref: 'a' }, { g: 'DATE(SELF)>=DATE(SRCH(plan_start_yyyymmdd))', lock: 'N', ref: 'b' }];
+const T738R = [{ g: '', lock: 'Y', ref: 'a' }, { g: 'RAW(h != "SUM") && SELF~"^D_" && DATE(SELF)>=DATE(SRCH(plan_start_yyyymmdd)) && RAW(x)', lock: 'N', ref: 'b' }];
 const cases = [
   ['조건 없는 잠금', show(evalRules(R(''), base)), 'LOCK'],
   ['COL 조건 참 → 잠금', show(evalRules(R('COL(ERP_STATUS)=="C"'), base)), 'LOCK'],
@@ -29,6 +31,25 @@ const cases = [
   ['T301 특정 그룹만 해제하는 규칙: 그 그룹을 가지면 편집', show(evalRules([{ g: '', lock: 'Y', ref: 'a' }, { g: 'GROUP=="ADMIN"', lock: 'N', ref: 'b' }], { ...base, group: ['SSP Planner', 'ADMIN'] })), 'EDIT'],
   ['T301 편집 가능한 그룹이 없고 평가 불가가 있으면 평가 불가', show(evalRules(R('GROUP=="A" || RAW(x)'), { ...base, group: ['A', 'B'] })), 'ERR'],
   ['SHEET && COL 복합', show(evalRules(R('SHEET=="Shipment Plan Detail" && COL(ERP_STATUS)=="C"'), { ...base, sheet: 'Shipment Plan Detail' })), 'LOCK'],
+  // 2026-11-29 T738 기간 칸 날짜 ↔ 조회 요청 날짜(SSP0060 EditButton:2777)
+  ...[['이전', 'D_20261129', 'LOCK'], ['같은 날', 'D_20261130', 'EDIT'], ['이후', 'D_20261201', 'EDIT'], ['W_ 칸 6자리 = 평가 불가', 'W_202648', 'ERR'], ['M_ 칸 6자리 = 평가 불가', 'M_202611', 'ERR'], ['이름에 날짜 없음 = 평가 불가', 'QTY', 'ERR']]
+    .map(([n, self, want]) => [`T738 DATE >= ${n}`, show(evalRules(T738, { ...base, self, search: { planStartYyyymmdd: '20261130' } })), want]),
+  ...[['>', 'D_20261130', 'LOCK'], ['<=', 'D_20261130', 'EDIT'], ['<=', 'D_20261201', 'LOCK'], ['<', 'D_20261129', 'EDIT'], ['<', 'D_20261130', 'LOCK']]
+    .map(([op, self, want]) => [`T738 DATE ${op} ${self}`, show(evalRules([{ g: '', lock: 'Y', ref: 'a' }, { g: `DATE(SELF)${op}DATE(SRCH(plan_start_yyyymmdd))`, lock: 'N', ref: 'b' }], { ...base, self, search: { planStartYyyymmdd: '20261130' } })), want]),
+  ['T738 조회 요청 없음 = 평가 불가', show(evalRules(T738, { ...base, self: 'D_20261130' })), 'ERR'],
+  ['T738 조회 키 없음 = 평가 불가', show(evalRules(T738, { ...base, self: 'D_20261130', search: { planDate: '20261130' } })), 'ERR'],
+  ['T738 조회 값이 8자리 숫자가 아님 = 평가 불가', show(evalRules(T738, { ...base, self: 'D_20261130', search: { planStartYyyymmdd: '2026-11-30' } })), 'ERR'],
+  ['T738 SSP0060 이전 칸 = 남은 RAW 가 있어도 잠금 확정', show(evalRules(T738R, { ...base, self: 'D_20261129', search: { planStartYyyymmdd: '20261130' } })), 'LOCK'],
+  ['T738 SSP0060 이후 칸 = 남은 RAW 때문에 평가 불가', show(evalRules(T738R, { ...base, self: 'D_20261201', search: { planStartYyyymmdd: '20261130' } })), 'ERR'],
+  ['T738 잠금 Y 뒤 해제 조건 거짓 = 잠금(W_ 칸은 접두 조건에서 거짓)', show(evalRules(T738R, { ...base, self: 'W_202648', search: { planStartYyyymmdd: '20261130' } })), 'LOCK'],
+  // 2026-11-29 T746 기간 칸 날짜 ↔ 이번 주 월요일(DMF0003 EditButton:969·1067). 2026-11-29 = 일요일 → 기준 2026-11-30
+  ...[['일요일 → 다음 날 기준, 앞 칸 참', 'D_20261129', '20261129', 'LOCK'], ['일요일 → 다음 날 기준, 같은 칸 거짓', 'D_20261130', '20261129', 'EDIT'],
+    ['월요일 = 당일 기준, 앞 칸 참', 'D_20261129', '20261130', 'LOCK'], ['월요일 = 당일 기준, 같은 칸 거짓', 'D_20261130', '20261130', 'EDIT'],
+    ['토요일 = 그 주 월요일 기준(달 넘김), 앞 칸 참', 'D_20261129', '20261205', 'LOCK'], ['토요일, 같은 칸 거짓', 'D_20261130', '20261205', 'EDIT'],
+    ['해 넘김 2027-01-01 금요일 → 2026-12-28, 앞 칸 참', 'D_20261227', '20270101', 'LOCK'], ['해 넘김, 같은 칸 거짓', 'D_20261228', '20270101', 'EDIT'],
+    ['W_ 6자리 = 평가 불가', 'W_202648', '20261129', 'ERR'], ['M_ 6자리 = 평가 불가', 'M_202611', '20261129', 'ERR'], ['이름에 날짜 없음 = 평가 불가', 'QTY', '20261129', 'ERR'],
+    ['오늘 값이 8자리 아님 = 평가 불가', 'D_20261129', '2026-11-29', 'ERR'], ['오늘 생략 = 실행 PC 날짜, 옛 칸 참', 'D_20000101', undefined, 'LOCK'], ['오늘 생략, 먼 뒤 칸 거짓', 'D_29991231', undefined, 'EDIT']]
+    .map(([n, self, today, want]) => [`T746 WEEKMON ${n}`, show(evalRules(R('DATE(SELF)<DATE(WEEKMON)'), { ...base, self, today })), want]),
 ];
 let bad = 0; for (const [n, got, want] of cases) { const ok = got === want; if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'} ${n}${ok ? '' : ` → ${got} (기대 ${want})`}`); }
 console.log(`selftest ${cases.length - bad}/${cases.length}`); process.exit(bad ? 1 : 0);

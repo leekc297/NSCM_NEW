@@ -1,0 +1,45 @@
+{
+  "id": "20261129070321_SELF",
+  "at": "2026-11-29T07:03:21+09:00",
+  "ms": 1795903401199,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/trace_all.py|옵션검사없음help나틀린옵션이면syncheckpyalldb접속과전화면ma",
+  "title": "사용자 지시 R281 같은 문제: tools/Harness/verify/trace_all.py:35 옵션 검사 없음. --help 나 틀린 옵션이면 syn_check.py --all(DB 접속)과 전 화면 mapping_trace, impl_engine 을 돌리",
+  "evidence": "규칙 R281 \"결과 파일을 쓰는 도구는 목록에 없는 옵션을 받으면 사용법만 찍고 끝내며(--help, -h 종료 코드 0, 그 밖 2) 스캔, 측정을 하지 않고 결과 파일을 덮어쓰지 않음\" (원래 지시 2026-11-29 06:50 \"계속 개선항목 찾아서 진행\") · tools/Harness/verify/trace_all.py:35 if '--no-syn' not in sys.argv:",
+  "targets": [
+    "tools/Harness/verify/trace_all.py"
+  ],
+  "before_after": "main 첫 줄에서 --no-syn 밖의 옵션이면 __doc__ 만 찍고 끝냄(-h, --help 0, 그 밖 2). DB 접속과 화면 순회 앞에 둠",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/trace_all.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:12:28+09:00",
+      "by": "S-B",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T07:30:56+09:00",
+      "by": "S-B",
+      "what": "반영 완료(세션 직접 보완) · trace_all.py:35-38 옵션 검사(syn_check 앞). 가짜 syn_check 사본 시험: --help 때 호출 0, 새 파일 0. engine_selfcheck PASS, run_all FAIL 0. 실제 실행 안 함. 2026-11-29 07:30:56"
+    }
+  ],
+  "plain": {
+    "what": "결과 파일을 쓰는 도구는 목록에 없는 옵션을 받으면 사용법만 찍고 끝내며(--help, -h 종료 코드 0, 그 밖 2) 스캔, 측정을 하지 않고 결과 파일을 덮어쓰지 않음 규칙을 tools/Harness/verify/trace_all.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R281|tools/Harness/verify/trace_all.py",
+  "kind": "fix",
+  "claimedBy": "S-B",
+  "waitNote": "",
+  "appliedMs": 1795905056635
+}

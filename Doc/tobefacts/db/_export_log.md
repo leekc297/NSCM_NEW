@@ -3881,3 +3881,47 @@
 - btn_auth.csv 15153행
 - user_group_user.csv 13090행
 - user_group_menu.csv 2228행
+
+## 2026-11-27 10:43:27
+- proc_meta.csv 1560행
+- proc_params.csv 8812행
+- sheet_columns.csv 17288행
+- sheet_measures.csv 1763행
+- combo_sql.csv 747행
+- menu.csv 219행
+- msg_master.csv 5255행
+- btn_auth.csv 15153행
+- user_group.csv 23행
+- user_group_user.csv 13090행
+- user_group_menu.csv 2228행
+- users.csv 8613행
+- division.csv 14행
+- unit_auth.csv 25062행
+- tables.csv 6145행
+- columns.csv 18867행
+- procs_catalog.csv 2106행
+
+## 2026-11-27 10:43:39
+- btn_auth.csv 15153행
+- user_group_user.csv 13090행
+- user_group_menu.csv 2228행
+
+## 2026-11-27 10:45:49
+- btn_auth.csv 15153행
+- user_group_user.csv 13090행
+- user_group_menu.csv 2228행
+
+## 2026-11-27 10:47:30
+- btn_auth.csv 15153행
+- user_group_user.csv 13090행
+- user_group_menu.csv 2228행
+
+## 2026-11-27 10:48:13
+- btn_auth.csv 15153행
+- user_group_user.csv 13090행
+- user_group_menu.csv 2228행
+
+## 2026-11-27 13:26:32
+- btn_auth.csv 15153행
+- user_group_user.csv 13090행
+- user_group_menu.csv 2228행

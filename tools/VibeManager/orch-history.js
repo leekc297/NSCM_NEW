@@ -22,7 +22,7 @@ const two = n => String(n).padStart(2, '0');
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch { return d; } };
 function replaceFile(tmp, f) { for (let i = 0; i < 3; i++) { try { fs.renameSync(tmp, f); return; } catch (e) { if (i === 2 || !/EPERM|EBUSY|EACCES/.test(e.code || '')) { fs.copyFileSync(tmp, f); try { fs.unlinkSync(tmp); } catch { } return; } const t = Date.now() + 40 * (i + 1); while (Date.now() < t) { /* 짧게 기다림 */ } } } } // Windows 에서 다른 프로세스가 대상 파일을 잠깐 쥐면 rename 이 EPERM(2026-11-19 21:27 실측) → 재시도 뒤 복사
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.t', JSON.stringify(v), 'utf8'); replaceFile(f + '.t', f); return true; } catch (e) { errlog.note('orch-history', 'writeJson', e); return false; } };
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v), 'utf8'); replaceFile(f + '.t', f); return true; } catch (e) { errlog.note('orch-history', 'writeJson', e); return false; } };
 const readText = f => { try { return fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''); } catch { return ''; } };
 const lsDir = d => { try { return fs.readdirSync(d, { withFileTypes: true }); } catch { return []; } };
 const localDT = ms => { const d = new Date(ms); return { date: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, time: `${two(d.getHours())}:${two(d.getMinutes())}` }; };
@@ -72,8 +72,11 @@ const screensOf = s => [...new Set(String(s || '').match(SCREEN_RE) || [])].slic
 // 미확인 문장 판별(2026-11-19 SELF_2): 낱말이 기능 이름이나 동작 설명에 쓰인 자리는 세지 않는다.
 //   제외 자리 = 낱말 바로 뒤가 '원장', '이면', 가운뎃점, 쉼표 / 낱말 바로 앞이 가운뎃점. 예: '미확인 원장', '확인·미확인·되돌리기', '검증 미실행이면'
 //   한 문장에 낱말이 여러 번 나오면 제외 자리가 아닌 것이 1개라도 있을 때 미확인 문장이다.
+// 2026-11-30 S-Z 31차: 세 낱말을 쉼표로 이어 적은 이름 나열('미실행, 미측정, 미확인')도 지움
+// 2026-11-29 개선안 20261129070312_SELF(R279): 설명 속 건수 변화('미확인 4건으로', '미확인 6건 → 3건', '미확인 788 → 774'), '미확인으로 ', '미확인 문구', '미확인 줄' 은 낱말 판정 앞에서 지움(improve_discover.py RX_DESC 에 남김 예외를 더한 식). '미확인 3건 남음', '미확인으로 남김' 은 그대로 셈
+const RX_DESC = /(?:미확인|미실행|미측정)(?:\s*,\s*(?:미확인|미실행|미측정)){2,}|미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:김|음|아|았|습))|→)|미확인으로\s+(?!남(?:김|음|아|았|습))|미확인\s*(?:문구|줄)/g;
 function isUnverifiedSentence(seg) {
-  const s = String(seg || '');
+  const s = String(seg || '').replace(RX_DESC, ' ');
   for (const m of s.matchAll(/미확인|미실행|미측정/g)) {
     if (/^\s*(?:원장|이면|[·,])/.test(s.slice(m.index + m[0].length)) || /·\s*$/.test(s.slice(0, m.index))) continue;
     return true;
@@ -81,29 +84,53 @@ function isUnverifiedSentence(seg) {
   return false;
 }
 
+// 2026-11-30 S-Z 31차: 미확인 줄 나누기 = 마침표 뒤 공백, ' · '. 괄호 안에서는 나누지 않음(실측 '8화면(SCP0041 · SCP0096 · …) 재측정' 1건이 8건이 됨). 닫히지 않은 괄호(길이 제한으로 잘린 줄)는 괄호로 보지 않음
+function splitUnv(s) {
+  const t = String(s || ''); const inside = new Uint8Array(t.length); const open = [];
+  for (let i = 0; i < t.length; i++) { if (t[i] === '(') open.push(i); else if (t[i] === ')' && open.length) inside.fill(1, open.pop(), i); }
+  const out = []; let from = 0;
+  for (const m of t.matchAll(/(?<=[.。])\s+|\s+·\s+/g)) if (!inside[m.index]) { out.push(t.slice(from, m.index)); from = m.index + m[0].length; }
+  out.push(t.slice(from)); return out;
+}
+// 2026-11-30 S-Z 31차: 반영 뒤 게이트(run_all, test/ 의 t_*.js 포함)가 실패 0 으로 통과한 절에서 run_all.js, t_webview_syntax.js 실행만 남았다고 적은 조각은 세지 않음. 다른 할 일이 섞이면 그대로 셈
+const RX_GATE_OK = /시험 (\d+)\/\1개 파일 통과\(PASS \d+, FAIL 0\)/;
+const onlyRunAll = seg => /run_all\.js|t_webview_syntax\.js/.test(seg) && !/[A-Za-z0-9가-힣]/.test(String(seg)
+  .replace(/(?:node\s+)?(?:tools\/VibeManager\/)?(?:test\/)?(?:run_all|t_webview_syntax)\.js/g, ' ').replace(/반영 뒤 확인 \d+건\s*:|개선안 확인\s*:|웹뷰 파일이면|반영 전|반영 뒤/g, ' ')
+  .replace(/미실행|미측정|권한 차단|출력 파일 쓰기 승인 필요/g, ' ').replace(/\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}(?::\d{2})?|이후/g, ' '));
+
 // 변경 절 종류(개선안 20261122000646_SELF_2): 반복 수정 집계(S9)와 L3 올림은 결함 수정 절만 셈
 //   style  = S11 근거 절(본문에 'S11|<파일>' 근거 키, 또는 제목이 고정 문구, 알림 문구 정리, 문구에서 줄표)
 //   defect = 제목에 결함, 오판, 사고, 오류 / 본문에 '- 원인' 줄 / 승인한 개선안 id 가 INC, SELF('개선안 <id> 승인')
 //   request = 나머지(사용자 지시 인용만 있고 원인 줄이 없는 절)
 //   본문에 지나가며 적힌 개선안 id 는 근거로 보지 않음(CHANGELOG.md 2026-11-19 'VMO 자동 반영 기준을 출처에서 대상으로' 절의 확인 줄 INC id 가 오분류된 실측)
 //   제목의 '원인' 은 세지 않음('같은 원인 묶음' 처럼 기능 이름에 쓰임). 원인은 '- 원인' 줄로만 셈
-const FIX_KINDS = ['defect', 'request', 'style'];
+//   propagate = 사용자 지시를 같은 방식으로 다른 곳에 반영한 절(개선안 20261127095034_SELF, L4 원장 20261126001528_VISION 단계 1).
+//     제목 '사용자 지시 R<번호> 같은 문제' 또는 본문 'S13|R<번호>|' 근거 키. '- 원인' 줄이 있으면 defect. 반복 수정 L3, L4 올림은 defect 만 셈
+const FIX_KINDS = ['defect', 'request', 'style', 'propagate'];
 function fixKindOf(title, bodyLines) {
   const body = (bodyLines || []).join('\n'); const t = String(title || '');
   if (/S11\|/.test(body) || /고정 문구|알림 문구 정리|문구에서 줄표/.test(t)) return 'style';
+  if (/사용자 지시 R\d+ 같은 문제/.test(t) && !/^\s*- 원인\s*[:：(]/m.test(body)) return 'propagate';
   // 2026-11-26 개선안 20261126164321_SELF, 20261126164550_SELF, 20261126164030_SELF: S13 사용자 지시 규칙을 다른 파일에 적용한 절('S13|R<번호>|' 근거 키)은 결함 수정이 아니라 요청 반영. 제목에 결함, 오판, 사고, 오류가 있거나 '- 원인' 줄이 있으면 종전대로 defect
-  if (/S13\|R\d+\|/.test(body) && !/결함|오판|사고|오류/.test(t) && !/^\s*- 원인\s*[:：(]/m.test(body)) return 'request';
+  if (/S13\|R\d+\|/.test(body) && !/결함|오판|사고|오류/.test(t) && !/^\s*- 원인\s*[:：(]/m.test(body)) return 'propagate';
   // 2026-11-26 개선안 20261126183040_SELF: 사용자 지적 감지기 추가 절 = 요청(감시 시작점). 감지기 '추가' 표시(제목 '사용자 지적 감지기 추가' 또는 '- 변경: DETECTORS 에 <이름> 없음 → 추가')가 있고
   //   '- 변경: … 파일 <목록>.' 이 없거나 감지기 파일(orch-usercheck.js, user_checks.json, test/)뿐이면 승인 문구보다 먼저 request. 제목은 사용자 지적 문구('… 오류 발생')를 담으므로 결함 낱말은 보지 않고 '- 원인' 줄만 봄.
   //   파일 목록만으로는 판정하지 않음(감지기 판정 로직을 고친 결함 절 'U3 조치 없는 열린 사건 판정에서 …' 까지 요청이 됨)
   if ((/사용자 지적 감지기 추가/.test(t) || /DETECTORS 에 \S+ 없음 → 추가/.test(body)) && !/^\s*- 원인\s*[:：(]/m.test(body)) {
-    const mk = (bodyLines || []).map(l => /^\s*- 변경\s*:/.test(l) ? /\.\s파일 (.+?)\.(?:\s대상 밖 변경|\s*$)/.exec(l) : null).filter(Boolean).pop();
+    const mk = (bodyLines || []).map(l => /^\s*- 변경\s*:/.test(l) ? /^.*\.\s파일(.+?)\.(?:\s대상 밖 변경|\s*$)/.exec(l) : null).filter(Boolean).pop();
     const fl = mk && mk[1].trim() !== '없음' ? mk[1].split(/,\s*/).map(x => x.trim().replace(/\\/g, '/')).filter(Boolean) : [];
     const detFile = f => /(^|\/)orch-usercheck\.js$/.test(f) || /(^|\/)user_checks\.json$/.test(f) || /(^|\/)test\//.test(f);
     if (!fl.length || fl.every(detFile)) return 'request';
   }
   if (/결함|오판|사고|오류/.test(t) || /^\s*- 원인\s*[:：(]/m.test(body) || /개선안 \d{14}_(?:INC|SELF)(?:_\d+)? 승인/.test(body)) return 'defect';
   return 'request';
+}
+
+// 개선안 20261130090916_SELF: 승인 줄 '개선안 <id> 승인' 의 안이 사용자 지적 감지기 추가(sig sn|newdet)이고 절에 '- 원인' 줄이 없으면 defect → request.
+//   fixKindOf 는 절의 파일 목록에 감지기 밖 파일(등록부 등)이 있으면 defect 로 둠(2026-11-20 U13, U14, U15, U16, U18, U19, U21, U22 8절). 기록이 없거나 읽지 못하면 fixKindOf 값 그대로. 감지기 판정 수정 안도 종류가 detector 라 proposalKind 는 쓰지 않음
+function applyProposalKind(changes, readProposal) {
+  for (const c of changes || []) { if (!c || c.fix !== 'defect' || !c.approveId || c.hasCause) continue; let p = null; try { p = readProposal(c.approveId); } catch { p = null; } if (p && /^sn\|newdet(\||$)/.test(String(p.sig || ''))) c.fix = 'request'; }
+  return changes;
 }
 
 // ── H1: CHANGELOG.md ──
@@ -127,24 +154,49 @@ function finishSection(c) {
   for (const b of bullets) if (RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) ruleAsk.push(x.slice(1, -1)); }
   const asks = []; for (const b of bullets) if (/^사용자/.test(b) && !RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) asks.push(x.slice(1, -1)); else asks.push(b.replace(/^사용자[^:]*:\s*/, '').slice(0, 300)); }
   const confirmed = bullets.filter(b => /^확인/.test(b)).map(b => b.slice(0, 400));
-  const unverified = [];
+  const unverified = []; const gateOk = confirmed.some(b => RX_GATE_OK.test(b)); const addU = seg => { const t = seg.trim(); if (t && !(gateOk && onlyRunAll(t))) unverified.push(t.slice(0, 240)); };
+  // 2026-11-30 S-Y: VMO 자동 절(orch-improve.js changelogSelf)의 승인 줄 = 개선안 evidence, '- 변경' 줄 = before_after 를 옮긴 글(반영 전 상태와 계획)이라 남은 일로 세지 않음. 남은 일은 '- 미확인' 줄에 있음. 사람이 쓴 절은 종전대로 셈
+  const AUTO_LOG = /^사용자\([^)]*\):\s*개선안 \S+ 승인\(VM 자가진단 .*?\)\. 근거 = /;
+  const autoSec = /^VMO 자가 보완/.test(title) && bullets.some(b => AUTO_LOG.test(b));
   for (const b of bullets) {
     if (!/미확인|미실행|미측정/.test(b)) continue;
-    if (/^미확인\s*:/.test(b)) { for (const seg of b.replace(/^미확인\s*:\s*/, '').split(/(?<=[.。])\s+|\s+·\s+/)) if (seg.trim()) unverified.push(seg.trim().slice(0, 240)); continue; } // 2026-11-19 SELF_2: 마침표 뒤 공백으로도 나눔(한 줄에 문장 5개 = 5건)
+    if (autoSec && (AUTO_LOG.test(b) || /^변경\s*:/.test(b))) continue;
+    if (/^미확인\s*:/.test(b)) { // 2026-11-19 SELF_2: 마침표 뒤 공백으로도 나눔(한 줄에 문장 5개 = 5건)
+      // 2026-11-29 개선안 20261129062848_SELF: '반영 뒤 확인 N건:' 부터 줄 끝까지는 orch-improve 가 ' / ' 로 이어 쓴 묶음이라 나누지 않고 1건
+      const rest = b.replace(/^미확인\s*:\s*/, ''); const bi = rest.search(/반영 뒤 확인 \d+건\s*:/);
+      for (const seg of splitUnv(bi >= 0 ? rest.slice(0, bi) : rest)) addU(seg);
+      if (bi >= 0) addU(rest.slice(bi));
+      continue;
+    }
     // 2026-11-21 20261121225944_SELF_3: 따옴표 구간('…', "…", ‘…’, “…”)은 원문 인용이라 지운 뒤 나눠 판정함
     const unq = b.replace(/'[^']*'|"[^"]*"|‘[^’]*’|“[^”]*”/g, ' ');
-    for (const seg of unq.split(/(?<=[.。])\s+|\s+·\s+/)) if (isUnverifiedSentence(seg)) unverified.push(seg.trim().slice(0, 240));
+    for (const seg of splitUnv(unq)) if (isUnverifiedSentence(seg)) addU(seg);
   }
   const baks = [...new Set((body.match(/\.bak_\d{8}(?:_[A-Za-z0-9]+)?/g) || []).map(x => x.slice(5)))];
   // 2026-11-20 20261120182700_SELF: 확인·사용자·되돌리기·미확인·시험·node 명령 줄과 줄 가운데 '· 확인:' 뒤 부분은 변경 파일 집계에서 뺌
   const fileBody = c.body.filter(l => !/^\s*- (?:확인|사용자|되돌리기|미확인|시험|node )/.test(l)).map(l => l.replace(/\s*·\s*확인\s*:.*$/, '')).join('\n');
   // 2026-11-26 개선안 20261126164033_SELF: VMO 자가 보완 절은 '- 변경: … 파일 <목록>.' 표시가 있음. 있으면 그 목록만 고친 파일(설명 문장 속 파일 이름, '대상 밖 변경 N개' 는 뺌). 표시가 없는 옛 절은 종전 방식
-  const mark = c.body.map(l => /^\s*- 변경\s*:/.test(l) ? /\.\s파일 (.+?)\.(?:\s대상 밖 변경|\s*$)/.exec(l) : null).filter(Boolean).pop();
+  // 2026-11-30 개선안 20261130063647_SELF: 설명 문장 속 '. 파일 ' 을 피하려고 줄의 마지막 '. 파일 ' 부터 목록으로 봄
+  const mark = c.body.map(l => /^\s*- 변경\s*:/.test(l) ? /^.*\.\s파일(.+?)\.(?:\s대상 밖 변경|\s*$)/.exec(l) : null).filter(Boolean).pop();
   const markFiles = mark ? (mark[1].trim() === '없음' ? [] : mark[1].split(/,\s*/).map(x => x.trim().replace(/\\/g, '/').replace(/^\.\//, '')).filter(x => /\.[A-Za-z0-9]+$/.test(x))) : null;
-  const files = markFiles ? [...new Set(markFiles)].slice(0, 40) : [...new Set((fileBody.replace(/\S*\.bak_\S*/g, ' ').match(/[A-Za-z0-9_./\\-]+\.(?:js|json|py|ps1|md|svg|cmd|ts|tsx|csv|sql)\b/g) || []).map(x => x.replace(/\\/g, '/').replace(/^\.\//, '')))].slice(0, 40);
+  const fixKind = fixKindOf(title, c.body);
+  const FILE_RE = /[A-Za-z0-9_./\\-]+\.(?:js|json|py|ps1|md|svg|cmd|ts|tsx|csv|sql)\b/g;
+  const namesIn = s => [...new Set((String(s).replace(/\S*\.bak_\S*/g, ' ').match(FILE_RE) || []).map(x => x.replace(/\\/g, '/').replace(/^\.\//, '')))];
+  // 개선안 20261127095034_SELF(L4 원장 20261126001528_VISION 단계 1): 표시 없는 절은 '- 변경', '- 원인' 줄의 파일만 고친 파일. 두 줄이 없으면 종전대로 본문 전체에서 뽑되
+  //   '<파일> 63 → 25' 처럼 이름 바로 뒤에 수치 변화가 붙은 것은 집계 인용이라 뺌. 나머지 이름 = mentioned(표시만, 집계 안 함)
+  //   옛 절의 '- workbench.js: …', '- test/t_x.js …' 처럼 파일 이름으로 시작하는 줄도 변경 줄로 봄(CHANGELOG.md 2026-11-18~11-23 절 6개 실측)
+  const fixLines = c.body.filter(l => /^\s*- (?:변경|원인)[^:：(\n]{0,12}[:：(]/.test(l) || /^\s*- [A-Za-z0-9_./\\-]+\.(?:js|json|py|ps1|md|svg|cmd|ts|tsx|csv|sql)\b/.test(l)).map(l => l.replace(/\s*·\s*확인\s*:.*$/, '')).join('\n');
+  const allNames = namesIn(fileBody);
+  let files;
+  if (markFiles) files = [...new Set(markFiles)];
+  else if (fixKind === 'defect' && c.body.some(l => /^\s*- 변경[^:：(\n]{0,12}[:：(]/.test(l)) && namesIn(fixLines).length) files = namesIn(fixLines); // 결함 절이고 '- 변경' 줄이 있을 때만(L3, L4 올림 재료). 옛 절은 '- 체인 실행기(workbench.js): …' 처럼 줄 머리가 제각각이고, 문구 절은 고친 파일을 '- 근거' 줄에 적어 종전 방식(CHANGELOG.md 2026-11-26 17:34 절)
+  else files = namesIn(fileBody.replace(/[A-Za-z0-9_./\\-]+\.(?:js|json|py|ps1|md|svg|cmd|ts|tsx|csv|sql)\s+\d+\s*→\s*\d+/g, ' ')); // 같은 이름이 수치 없이 다른 곳에도 나오면 남음
+  files = files.slice(0, 40);
+  const mentioned = allNames.filter(f => !files.includes(f)).slice(0, 40);
   const proposal = (/(\d{14}_(?:REVIEW|INC|SELF)(?:_\d+)?)/.exec(body) || [])[1] || '';
   const needsReload = /창 다시 로드|재시작 필요|Reload/i.test(head + body);
-  return { id: `CL:${dm[1] || 'nodate'}:${hash(head)}`, kind: 'change', fix: fixKindOf(title, c.body), date: dm[1] || '', time: (dm[2] || '').replace(/x/g, '0'), timeRaw: dm[2] || '', area: areaOf(title, scope + ' ' + body.slice(0, 1500)), title, ver, scope, ask: asks.map(redact), ruleAsk: ruleAsk.map(redact), files, screens: screensOf(head + ' ' + body), confirmed, unverified, baks, proposal, needsReload, sources: [{ src: 'CHANGELOG.md', line: c.line }] };
+  const approveId = (/^\s*- 사용자[^:\n]*:\s*개선안 (\d{14}_[A-Z]+(?:_\d+)?) 승인/m.exec(body) || [])[1] || ''; const hasCause = /^\s*- 원인\s*[:：(]/m.test(body);
+  return { id: `CL:${dm[1] || 'nodate'}:${hash(head)}`, kind: 'change', fix: fixKind, date: dm[1] || '', time: (dm[2] || '').replace(/x/g, '0'), timeRaw: dm[2] || '', area: areaOf(title, scope + ' ' + body.slice(0, 1500)), title, ver, scope, ask: asks.map(redact), ruleAsk: ruleAsk.map(redact), files, mentioned, screens: screensOf(head + ' ' + body), confirmed, unverified, baks, proposal, approveId, hasCause, needsReload, sources: [{ src: 'CHANGELOG.md', line: c.line }] };
 }
 
 // ── H2: Claude Code 세션 기록(늘어난 부분만) ──
@@ -321,21 +373,26 @@ function buildStats(entries, baks, mems, st) {
   const changes = entries.filter(e => e.kind === 'change'); const sessions = entries.filter(e => e.kind === 'session');
   const byDate = {}; for (const e of entries) { if (!e.date) continue; const d = byDate[e.date] = byDate[e.date] || {}; d[e.kind] = (d[e.kind] || 0) + 1; }
   // 개선안 20261122000646_SELF_2: 절마다 종류(defect, request, style)를 따로 셈. 한 절에 같은 파일 이름이 경로만 달리 여러 번 나와도 1건
-  const newFile = () => ({ changes: 0, edits: 0, withSrc: 0, days: {}, kinds: { defect: 0, request: 0, style: 0 }, kindDays: { defect: {}, request: {}, style: {} } });
+  const newFile = () => ({ changes: 0, edits: 0, withSrc: 0, days: {}, kinds: { defect: 0, request: 0, style: 0, propagate: 0 }, kindDays: { defect: {}, request: {}, style: {}, propagate: {} } });
   // 2026-11-26 개선안 20261126183313_SELF: 시험 파일(test/ 아래)은 같은 절에 원본(test/ 밖 파일)이 있으면 세지 않고 withSrc 만 올림(표시용). 시험 파일만 고친 절은 종전대로 셈
   //   (orch-usercheck.js 와 test/t_orch_usercheck.js 를 함께 고친 절 하나가 두 파일에 결함 1건씩 들어가 L3|edits|t_orch_usercheck.js 묶음이 올라옴)
   const isTestPath = f => /(^|\/)test\//.test(String(f || '').replace(/\\/g, '/'));
   // 2026-11-26 개선안 20261126190703_SELF: 측정 산출물 경로(Doc/verify/, Doc/e2e/results/)는 고친 파일이 아니라 CheckList, E2E 실행 결과라 반복 수정 집계에서 뺌(경로 없는 이름은 종전)
   const isMeasureOut = f => /^(?:\.\/)?Doc\/(?:verify|e2e\/results)\//i.test(String(f || '').replace(/\\/g, '/'));
-  const byFile = {}; for (const c0 of changes) { const c = Object.assign({}, c0, { files: (c0.files || []).filter(f => !isMeasureOut(f)) }); const k = FIX_KINDS.includes(c.fix) ? c.fix : 'request'; const hasSrc = c.files.some(f => !isTestPath(f)); const testOnly = {}; for (const f of c.files) { const n = path.basename(f); testOnly[n] = (testOnly[n] === undefined ? true : testOnly[n]) && isTestPath(f); }
-    for (const n of new Set(c.files.map(f => path.basename(f)))) { const v = byFile[n] = byFile[n] || newFile(); if (hasSrc && testOnly[n]) { v.withSrc++; continue; } v.changes++; v.days[c.date] = (v.days[c.date] || 0) + 1; v.kinds[k]++; v.kindDays[k][c.date] = (v.kindDays[k][c.date] || 0) + 1; } }
+  // 2026-11-30 개선안 20261130063642_SELF: 기록 문서 README.md 는 같은 절에 다른 원본(README.md, test/ 가 아닌 파일)이 있으면 세지 않고 withSrc 만 올림. README.md 만 고친 절은 종전대로 셈
+  const isReadme = f => path.basename(String(f || '').replace(/\\/g, '/')) === 'README.md';
+  const byFile = {}; for (const c0 of changes) { const c = Object.assign({}, c0, { files: (c0.files || []).filter(f => !isMeasureOut(f)) }); const k = FIX_KINDS.includes(c.fix) ? c.fix : 'request'; const hasSrc = c.files.some(f => !isTestPath(f)); const hasNonReadme = c.files.some(f => !isTestPath(f) && !isReadme(f)); const testOnly = {}; for (const f of c.files) { const n = path.basename(f); testOnly[n] = (testOnly[n] === undefined ? true : testOnly[n]) && isTestPath(f); }
+    for (const n of new Set(c.files.map(f => path.basename(f)))) { const v = byFile[n] = byFile[n] || newFile(); if ((hasSrc && testOnly[n]) || (hasNonReadme && isReadme(n))) { v.withSrc++; continue; } v.changes++; v.days[c.date] = (v.days[c.date] || 0) + 1; v.kinds[k]++; v.kindDays[k][c.date] = (v.kindDays[k][c.date] || 0) + 1; } }
   for (const s of sessions) for (const [f, n] of Object.entries(s.fileEdits || {})) { (byFile[f] = byFile[f] || newFile()); byFile[f].edits += n; }
   // S9 재료: 같은 파일이 7일 안 결함 수정 절에 5회 이상 나온 지점 · 같은 지시가 2회 이상 나온 지점
-  //   count, from = 결함(defect) 절 7일 최대 · request, style = 같은 방식의 건수(표시만) · all = 종류 무관 7일 최대(종전 count)
+  //   개선안 20261130090551_SELF: count, defect = 집계 시각 기준 최근 7일(기준 일자와 그 앞 6일) 결함 절 수, from = 구간 시작일 · request, style, propagate, all = 같은 구간의 건수(표시만)
+  //   peak, peakFrom = 전체 기간에서 가장 큰 7일 결함 절 수와 시작일(종전 count, from. 표시만). 기준 시각 = st.refMs(시험용), 없으면 지금
   const win = dm => { const days = Object.keys(dm).sort(); let best = 0, from = ''; for (const d0 of days) { const t0 = Date.parse(d0); let n = 0; for (const d1 of days) { const t1 = Date.parse(d1); if (t1 >= t0 && t1 - t0 < 7 * 86400000) n += dm[d1]; } if (n > best) { best = n; from = d0; } } return { best, from }; };
+  const refD = new Date(Number(st.refMs) || Date.now()); const dayOf = back => { const x = new Date(refD.getFullYear(), refD.getMonth(), refD.getDate() - back); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+  const last7 = [0, 1, 2, 3, 4, 5, 6].map(dayOf); const recent = dm => last7.reduce((n, d) => n + (Number(dm[d]) || 0), 0);
   const repeatFiles = [];
-  for (const [f, v] of Object.entries(byFile)) { const d = win(v.kindDays.defect);
-    if (d.best >= 5) repeatFiles.push({ file: f, count: d.best, from: d.from, defect: d.best, request: win(v.kindDays.request).best, style: win(v.kindDays.style).best, all: win(v.days).best, total: v.changes, kinds: v.kinds, edits: v.edits, withSrc: v.withSrc }); }
+  for (const [f, v] of Object.entries(byFile)) { const n = recent(v.kindDays.defect); if (n < 5) continue; const d = win(v.kindDays.defect);
+    repeatFiles.push({ file: f, count: n, from: last7[6], defect: n, request: recent(v.kindDays.request), style: recent(v.kindDays.style), propagate: recent(v.kindDays.propagate), all: recent(v.days), peak: d.best, peakFrom: d.from, total: v.changes, kinds: v.kinds, edits: v.edits, withSrc: v.withSrc }); }
   repeatFiles.sort((a, b) => b.count - a.count);
   const askMap = {}; for (const c of changes) for (const a of c.ask) { const k = a.replace(/[\s.,·…"'~!?]/g, '').slice(0, 40); if (k.length < 8) continue; (askMap[k] = askMap[k] || { text: a.slice(0, 160), ids: [] }).ids.push(c.id); }
   const repeatAsks = Object.values(askMap).filter(x => new Set(x.ids).size >= 2).map(x => ({ text: x.text, count: new Set(x.ids).size, ids: [...new Set(x.ids)].slice(0, 10) })).sort((a, b) => b.count - a.count);
@@ -355,7 +412,7 @@ function renderMd(entries, st) {
   for (const k of Object.keys(KIND_KO)) L.push(`| ${KIND_KO[k]} | ${st.byKind[k] || 0} |`);
   L.push(`| 세션 중 VM 관련 | ${st.vmSessions} |`, `| 세션의 VM 파일 수정(Edit, Write) | ${st.vmEdits} |`, `| 변경 기록의 미확인 항목 | ${st.unverified} |`, `| 백업 파일(저장소 / 설치 폴더) | ${st.bakRepo} / ${st.bakInstalled} |`, `| 기간 | ${st.firstDate} ~ ${st.lastDate} |`, '');
   L.push('## 영역별(변경, VM 세션)', '', '| 영역 | 건수 |', '|---|---|'); for (const [a, n] of Object.entries(st.byArea).sort((x, y) => y[1] - x[1])) L.push(`| ${a} | ${n} |`); L.push('');
-  if (st.repeatFiles.length) { L.push('## 7일 안 결함 수정 절에 5회 이상 나온 파일', '', '| 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 전체 횟수 | 세션 수정 수 |', '|---|---|---|---|---|---|---|'); for (const r of st.repeatFiles.slice(0, 20)) L.push(`| ${r.file} | ${r.count} | ${r.request || 0} | ${r.style || 0} | ${r.from} | ${r.total} | ${r.edits} |`); L.push(''); }
+  if (st.repeatFiles.length) { L.push('## 최근 7일 결함 수정 절에 5회 이상 나온 파일', '', '| 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 최대(시작일) | 전체 횟수 | 세션 수정 수 |', '|---|---|---|---|---|---|---|---|'); for (const r of st.repeatFiles.slice(0, 20)) L.push(`| ${r.file} | ${r.count} | ${r.request || 0} | ${r.style || 0} | ${r.from} | ${r.peak || 0}(${r.peakFrom || '-'}) | ${r.total} | ${r.edits} |`); L.push(''); }
   if (st.repeatAsks.length) { L.push('## 변경 기록 2건 이상에 나온 같은 지시', '', '| 지시 | 건수 |', '|---|---|'); for (const r of st.repeatAsks.slice(0, 20)) L.push(`| "${q(r.text)}" | ${r.count} |`); L.push(''); }
   const days = [...new Set(entries.map(e => e.date).filter(Boolean))].sort().reverse();
   for (const d of days) {
@@ -380,11 +437,11 @@ function renderMd(entries, st) {
 // ── 수집 실행 ──
 async function collect() {
   if (busy) return { busy: true };
-  busy = true; const t0 = Date.now(); const st = { sources: {} };
+  busy = true; const t0 = Date.now(); const st = { sources: {} }; if (opts.refMs) st.refMs = opts.refMs; // refMs = 최근 7일 집계 기준 시각(시험용)
   try {
     fs.mkdirSync(histDir(), { recursive: true });
     say('progress', prog = { step: '변경 기록', n: 0, total: 0 });
-    const cl = parseChangelog(readText(path.join(vmDir(), 'CHANGELOG.md')));
+    const cl = applyProposalKind(parseChangelog(readText(path.join(vmDir(), 'CHANGELOG.md'))), id => readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null));
     const mems = collectMemories(); const memBySession = {}; for (const m of mems) if (m.session) (memBySession[m.session] = memBySession[m.session] || []).push(m.name || m.file);
     const sessions = (await collectSessions(st)).map(r => sessionEntry(r, memBySession)).filter(Boolean);
     say('progress', prog = { step: 'VM 실행 이력', n: 0, total: 0 });
@@ -394,7 +451,7 @@ async function collect() {
     entries.sort((a, b) => `${b.date} ${b.time || ''}`.localeCompare(`${a.date} ${a.time || ''}`));
     st.sources = { changelog: cl.length, sessions: sessions.length, runs: runs.length, claudeLogs: clogs.length, vmo: vmo.length, baks: baks.length, memories: mems.length, docs: docs.length };
     buildStats(entries, baks, mems, st); st.sec = Math.round((Date.now() - t0) / 100) / 10;
-    const f = path.join(histDir(), 'worklog.jsonl'); fs.writeFileSync(f + '.t', entries.map(e => JSON.stringify(e)).join('\n') + '\n', 'utf8'); replaceFile(f + '.t', f);
+    const f = path.join(histDir(), 'worklog.jsonl'); require('./fs-retry').writeFileSyncRetry(f + '.t', entries.map(e => JSON.stringify(e)).join('\n') + '\n', 'utf8'); replaceFile(f + '.t', f);
     writeJson(path.join(histDir(), 'stats.json'), st);
     if (opts.writeMd !== false && fs.existsSync(vmDir())) { try { require('./fs-retry').writeFileSyncRetry(path.join(vmDir(), 'WORKLOG.md'), renderMd(entries, st), 'utf8'); /* 2026-11-26 WORKLOG.md 쓰기 UNKNOWN 6건/24시간 → 재시도 */ st.md = 'tools/VibeManager/WORKLOG.md'; } catch (e) { errlog.note('orch-history', 'writeMd', e); } }
     cacheEntries = entries; cacheMs = Date.now();
@@ -433,7 +490,7 @@ function setAuto(on) {
   const end = s.indexOf('}', m.index); const block = s.slice(m.index, end); let t;
   if (/"historyAuto"\s*:\s*(true|false)/.test(block)) t = s.slice(0, m.index) + block.replace(/("historyAuto"\s*:\s*)(true|false)/, `$1${v}`) + s.slice(end);
   else { const nl = s.includes('\r\n') ? '\r\n' : '\n'; t = s.slice(0, m.index + m[0].length) + `${nl}    "historyAuto": ${v},` + s.slice(m.index + m[0].length); }
-  try { JSON.parse(t.replace(/^\uFEFF/, '')); fs.writeFileSync(f + '.tmp_hist', t, 'utf8'); replaceFile(f + '.tmp_hist', f); } catch (e) { try { fs.unlinkSync(f + '.tmp_hist'); } catch { /* 임시 파일 없음 */ } errlog.note('orch-history', 'setAuto', e); return { ok: false, why: e.message }; }
+  try { JSON.parse(t.replace(/^\uFEFF/, '')); require('./fs-retry').writeFileSyncRetry(f + '.tmp_hist', t, 'utf8'); replaceFile(f + '.tmp_hist', f); } catch (e) { try { fs.unlinkSync(f + '.tmp_hist'); } catch { /* 임시 파일 없음 */ } errlog.note('orch-history', 'setAuto', e); return { ok: false, why: e.message }; }
   return { ok: true, on: !!on };
 }
 let autoTimer = null;
@@ -484,4 +541,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 /** o = { paths: () => p, sessionDirs?: [폴더], writeMd?: false } */
 function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
 
-module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, isUnverifiedSentence, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };
+module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, isUnverifiedSentence, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };

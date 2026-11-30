@@ -32,13 +32,13 @@
 | event:this.Load | Form_Load > InitControls > SetChangeControl | 214 | biz:FPCommonDataBLL.FPCommonDataList [code=PLANT] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Find_Data_Excel_Execute | 480 | FP_Master.PR_UI_FP02560_SITE_BOD | MATCH | SP PR_UI_FP02560_SITE_BOD |
 | unreached:(진입점 미연결) | FP02560_SaveDataDelegate | 743 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=merge_FP02560] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02560_SaveDataDelegate | 743 | FP\Common\FP02560_Site_Bod#merge_FP02560\|FP\Master\FP02560_Site_Bod#merge_FP02560 | MATCH_PATTERN | [update-batch]  \| [update-batch]  |
+| unreached:(진입점 미연결) | FP02560_SaveDataDelegate | 743 | FP\Common\FP02560_Site_Bod#merge_FP02560 | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 756 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 756 | FP\Common\FP02560_Site_Bod#delete_Excel_buffer\|FP\Master\FP02560_Site_Bod#delete_Excel_buffer | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_delete_Excel_buffer.sql \| [sql] foxquery_sql\FP_Master_FP02560_Site_Bod_delete_Excel_buffer.sql |
+| unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 756 | FP\Common\FP02560_Site_Bod#delete_Excel_buffer | MATCH | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_delete_Excel_buffer.sql |
 | unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 760 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 760 | FP\Common\FP02560_Site_Bod#insert_Excel_buffer\|FP\Master\FP02560_Site_Bod#insert_Excel_buffer | MATCH_PATTERN | [update-batch]  \| [update-batch]  |
+| unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 760 | FP\Common\FP02560_Site_Bod#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 764 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 764 | FP\Common\FP02560_Site_Bod#find_Excel_buffer_validation\|FP\Master\FP02560_Site_Bod#find_Excel_buffer_validation | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_find_Excel_buffer_validation.sql \| [sql] foxquery_sql\FP_Master_FP02560_Site_Bod_find_Excel_buffer_validation.sql |
+| unreached:(진입점 미연결) | FP02560_ValidateDataDelegate | 764 | FP\Common\FP02560_Site_Bod#find_Excel_buffer_validation | MATCH | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_find_Excel_buffer_validation.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -54,10 +54,10 @@
 | biz:FPCommonDataBLL.YesNo | BIZ_MATCH | 1 |  |  |  |
 | FP_Master.PR_UI_FP02560_SAVE | MATCH | 1 | SP PR_UI_FP02560_SAVE | EXEC:PR_UI_FP02560_SAVE | ⚠ DB에 SP 없음 |
 | FP_Master.PR_UI_FP02560_SITE_BOD | MATCH | 2 | SP PR_UI_FP02560_SITE_BOD | EXEC:PR_UI_FP02560_SITE_BOD | ⚠ DB에 SP 없음 |
-| FP\Common\FP02560_Site_Bod#delete_Excel_buffer\|FP\Master\FP02560_Site_Bod#delete_Excel_buffer | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_delete_Excel_buffer.sql \| [sql] foxquery_sql\FP_Master_FP02560_Site_Bod_delete_Excel_buffer.sql | DELETE:BUF_SHIPMENT_M |  |
-| FP\Common\FP02560_Site_Bod#find_Excel_buffer_validation\|FP\Master\FP02560_Site_Bod#find_Excel_buffer_validation | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_find_Excel_buffer_validation.sql \| [sql] foxquery_sql\FP_Master_FP02560_Site_Bod_find_Excel_buffer_validation.sql | SELECT:BUF_SHIPMENT_M, SELECT:SCM_PLANT_M, SELECT:FP_USER_ROLE_INFO_V |  |
-| FP\Common\FP02560_Site_Bod#insert_Excel_buffer\|FP\Master\FP02560_Site_Bod#insert_Excel_buffer | MATCH_PATTERN | 1 | [update-batch]  \| [update-batch]  |  |  |
-| FP\Common\FP02560_Site_Bod#merge_FP02560\|FP\Master\FP02560_Site_Bod#merge_FP02560 | MATCH_PATTERN | 1 | [update-batch]  \| [update-batch]  |  |  |
+| FP\Common\FP02560_Site_Bod#delete_Excel_buffer | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_delete_Excel_buffer.sql | DELETE:BUF_SHIPMENT_M |  |
+| FP\Common\FP02560_Site_Bod#find_Excel_buffer_validation | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP02560_Site_Bod_find_Excel_buffer_validation.sql | SELECT:BUF_SHIPMENT_M, SELECT:SCM_PLANT_M, SELECT:FP_USER_ROLE_INFO_V |  |
+| FP\Common\FP02560_Site_Bod#insert_Excel_buffer | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\FP02560_Site_Bod#merge_FP02560 | MATCH | 1 | [update-batch]  |  |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -103,13 +103,9 @@
 | SheetView | 1 | spdMain_Sheet1 |
 | ImageList | 1 | imgList |
 
-## 7. 확인 필요 (4건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 756 | FP02560_ValidateDataDelegate | FP\{?default:part_service}\FP02560_Site_Bod#delete_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
-| 764 | FP02560_ValidateDataDelegate | FP\{?default:part_service}\FP02560_Site_Bod#find_Excel_buffer_validation | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
-| 760 | FP02560_ValidateDataDelegate | FP\{?default:part_service}\FP02560_Site_Bod#insert_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
-| 743 | FP02560_SaveDataDelegate | FP\{?default:part_service}\FP02560_Site_Bod#merge_FP02560 | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=2 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

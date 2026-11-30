@@ -98,6 +98,9 @@ def build(mid):
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전 화면 시나리오와 요약 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--reset",)]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
     if not ids: ids = [r["id"] for r in rd(P("Doc", "asislive", "_cond_summary.csv")) if r["cond"] == "조건 다름"]
     out = []

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1552,
-  "at": "2026-11-25T16:22:50.473Z",
-  "user": "donghoon.lee",
+  "dur": 2239,
+  "at": "2026-11-27T02:03:49.908Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 755,
-  "at": "2026-11-25T16:22:53.416Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 1273,
+  "at": "2026-11-27T02:03:53.364Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1923,
-  "at": "2026-11-25T16:22:59.312Z",
-  "user": "donghoon.lee",
+  "dur": 3110,
+  "at": "2026-11-27T02:04:02.314Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -45,10 +45,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 773,
-  "at": "2026-11-25T16:23:01.591Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 1127,
+  "at": "2026-11-27T02:04:04.362Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2192,
-  "at": "2026-11-25T16:23:06.903Z",
-  "user": "donghoon.lee",
+  "dur": 112970,
+  "at": "2026-11-27T02:04:11.039Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -71,10 +71,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1135,
-  "at": "2026-11-25T16:23:09.144Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 110007,
+  "at": "2026-11-27T02:04:13.039Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2228,
-  "at": "2026-11-25T16:23:13.945Z",
-  "user": "donghoon.lee",
+  "dur": 3412,
+  "at": "2026-11-27T02:06:10.394Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -97,10 +97,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 680,
-  "at": "2026-11-25T16:23:15.405Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 2186,
+  "at": "2026-11-27T02:06:12.453Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1943,
-  "at": "2026-11-25T16:23:19.376Z",
-  "user": "donghoon.lee",
+  "dur": 2463,
+  "at": "2026-11-27T02:06:18.651Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -123,10 +123,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 826,
-  "at": "2026-11-25T16:23:21.059Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 951,
+  "at": "2026-11-27T02:06:20.957Z",
+  "user": "brightboy",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  }
 ]

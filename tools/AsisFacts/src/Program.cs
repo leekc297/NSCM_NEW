@@ -94,9 +94,9 @@ public static class Scan
         // ── 2. 1차 패스: 색인
         var popt = CsIndex.ParseOptions(cfg);
         var ix = new CsIndex();
-        var files = new ConcurrentBag<SourceFile>();
-        var ixLock = new object();
-        Parallel.ForEach(csFiles, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, f =>
+        // 2026-11-30: 병렬로 읽되 색인 추가와 결과 쓰기는 파일 순서대로(종전엔 끝난 순서라 실행마다 행 순서와 seq 가 달랐음)
+        var files = new List<SourceFile>(csFiles.Count);
+        ForOrdered(csFiles, () => 0, (f, _) =>
         {
             var rel = SourceScan.Rel(root, f);
             var (text, enc) = TextIO.Read(f);
@@ -105,42 +105,55 @@ public static class Scan
                 FullPath = f, RelPath = rel, Layer = rel.Split('\\')[0], Project = SourceScan.NearestProject(projMap, f, root),
                 ScreenId = SourceScan.ScreenIdOf(cfg, rel), Encoding = enc, Sha256 = TextIO.Sha256(f), Lines = text.Count(c => c == '\n') + 1
             };
-            files.Add(sf);
             var tree = CSharpSyntaxTree.ParseText(text, popt, path: rel);
-            lock (ixLock) ix.AddFile(tree, rel);
-        });
+            tree.GetRoot();
+            return (sf, tree);
+        }, r => { files.Add(r.sf); ix.AddFile(r.tree, r.sf.RelPath); });
         Log($"index: methods {ix.MethodsByName.Values.Sum(l => l.Count)}, fields {ix.FieldsByClassField.Count}, biz {ix.BizMethods.Count}");
 
         // ── 3. 2차 패스: 사실 추출 (파일별 즉시 출력)
         var linker = new Linker(ix, cat, cfg.sinks.requestParams);
         var streams = new Streams(outDir, linker);
-        var all = new ConcurrentBag<(SourceFile sf, FileFacts ff)>();
+        var facts = new List<(SourceFile sf, FileFacts ff)>();
+        long seq = 0;
         var fileList = files.Where(f => extractFiles == null || extractFiles.Contains(f.FullPath)).OrderBy(f => f.RelPath, StringComparer.Ordinal).ToList();
-        Parallel.ForEach(fileList, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount },
-            () => new CsExtractor(cfg, ix),
-            (sf, _, ex) =>
+        ForOrdered(fileList, () => new CsExtractor(cfg, ix),
+            (sf, ex) =>
             {
                 var (text, _) = TextIO.Read(sf.FullPath);
                 var tree = CSharpSyntaxTree.ParseText(text, popt, path: sf.RelPath);
-                var ff = ex.Extract(tree, sf.RelPath);
-                streams.Write(sf, ff);
-                all.Add((sf, ff));
-                return ex;
-            }, _ => { });
+                return (sf, ff: ex.Extract(tree, sf.RelPath));
+            },
+            r =>
+            {
+                seq = CsExtractor.Renumber(r.ff, seq);
+                streams.Write(r.sf, r.ff);
+                facts.Add(r);
+            });
         streams.Dispose();
-        var facts = all.OrderBy(x => x.sf.RelPath, StringComparer.Ordinal).ToList();
         var sites = facts.SelectMany(x => x.ff.Sites).ToList();
         var calls = facts.SelectMany(x => x.ff.Calls).ToList();
         Log($"extract: sites {sites.Count} (commented {sites.Count(s => s.Commented)}, inactive {sites.Count(s => !s.Active)}), calls {calls.Count}");
+        // 2026-11-28 R268(개선안 20261128162859_SELF): 모듈별 추출 줄(Semantic.cs 'semantic module' 과 같은 묶음 · ModuleOrder 순서, 0건 모듈도 남김)
+        var screenOfRel = facts.ToDictionary(x => x.sf.RelPath, x => x.sf.ScreenId, StringComparer.OrdinalIgnoreCase);
+        string ModuleOfFile(string rel) => SemanticRefine.ModuleOf(rel != null && screenOfRel.TryGetValue(rel, out var sid) ? sid : null, rel ?? "");
+        var sitesByMod = sites.GroupBy(s => ModuleOfFile(s.File)).ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
+        var callsByMod = calls.GroupBy(c => ModuleOfFile(c.File)).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+        foreach (var mk in SemanticRefine.ModuleOrder.Concat(sitesByMod.Keys.Concat(callsByMod.Keys).Distinct().Except(SemanticRefine.ModuleOrder).OrderBy(k => k, StringComparer.Ordinal)))
+        {
+            var ms = sitesByMod.TryGetValue(mk, out var l) ? l : new List<Site>();
+            Log($"extract module {mk}: sites {ms.Count} (commented {ms.Count(s => s.Commented)}, inactive {ms.Count(s => !s.Active)}), calls {(callsByMod.TryGetValue(mk, out var cn) ? cn : 0)}");
+        }
 
         // ── 3.5 Roslyn 의미 분석으로 덜 풀린 값 보완(2026-11-25 · 범위 = asisfacts.json semanticScreens · semanticAlwaysPaths)
-        SemanticRefine.Run(cfg, root, files.ToList(), sites, calls, log, outDir);
+        SemanticRefine.Run(cfg, root, files, sites, calls, log, outDir);
 
         // ── 4. 결합 + 전파
         Linker.AttachReqParams(sites);
         GC.Collect();
         Log($"memory after extract: {GC.GetTotalMemory(true) / 1024 / 1024} MB");
-        var allSites = linker.Propagate(sites, calls, log);
+        linker.InstUnion = SemanticRefine.InstUnion;   // 2026-11-29 T730
+        var allSites = linker.Propagate(sites, calls, log, ModuleOfFile);
         Log($"sites after propagation: {allSites.Count}");
 
         // ── 5. 출력
@@ -148,6 +161,27 @@ public static class Scan
         File.WriteAllLines(Path.Combine(outDir, "_run.log"), log);
         Log($"done → {outDir}");
         return 0;
+    }
+
+    /// <summary>work 는 병렬, commit 은 items 순서대로 한 번에 하나. 앞 항목을 기다리는 결과는 보관한다.</summary>
+    static void ForOrdered<T, L, R>(IReadOnlyList<T> items, Func<L> local, Func<T, L, R> work, Action<R> commit)
+    {
+        var lk = new object();
+        var pending = new Dictionary<int, R>();
+        int next = 0;
+        Parallel.ForEach(Partitioner.Create(Enumerable.Range(0, items.Count), EnumerablePartitionerOptions.NoBuffering),
+            new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, local,
+            (i, _, l) =>
+            {
+                var r = work(items[i], l);
+                lock (lk)
+                {
+                    pending[i] = r;
+                    while (pending.Remove(next, out var d)) { commit(d); next++; }
+                }
+                return l;
+            }, _ => { });
+        if (next != items.Count) throw new InvalidOperationException($"ForOrdered {next}/{items.Count}");
     }
 
     static void WriteFox(string outDir, List<FoxEndpoint> cat, List<string> errs)

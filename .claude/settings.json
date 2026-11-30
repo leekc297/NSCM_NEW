@@ -79,6 +79,11 @@
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/Projects/NSCM/tools/Harness/hooks/check-asis-harness.ps1",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python C:/Projects/NSCM/.claude/hooks/check-vm-doc-style.py",
+            "timeout": 15
           }
         ]
       }

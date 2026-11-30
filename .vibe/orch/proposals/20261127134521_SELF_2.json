@@ -1,0 +1,134 @@
+{
+  "id": "20261127134521_SELF_2",
+  "at": "2026-11-27T13:45:21+09:00",
+  "ms": 1795754721923,
+  "source": "self",
+  "status": "applied",
+  "sig": "원장 생성과 원천 읽기가 defcolumns 외 상수 defpack 등 와 변수 칸 icol e.column 의 칸 이름을 읽게 함",
+  "title": "원장 생성과 원천 읽기가 DefColumns 외 상수(DefPack 등)와 변수 칸(iCol, e.Column)의 칸 이름을 읽게 함",
+  "evidence": "입력 key S16|C|C3|원천 컬럼 분기 해석 불가. SCP0041 L341~344 V-3ef75a17 등 4행(SCP0041_StockOSP.cs:834 ActiveSheet_CellChanged, SetValue(e.Row, GetColumnIndex(DefPack.DATE_FORECAST_START), …), 대상 'siMain.SetValue'). SCP0020 L926 V-cbf4495c(SCP0020_TactTime.cs:2778 SpdMain_ClipboardPasted, 'iCol== GetColumnIndex(DefColumns.LINE_ID)' 아래 SetValue(iRow, iCol, lineId), 대상 'siMain.SetValue'). DMF0042 L965 V-b3cdb1c2(DMF0042_1_BizPlan.cs:1810 SetValue(e.Row, e.Column, \"0\")), L968 V-53d87686(cs:1852). 대상이 칸 이름이 아닌 ERROR 163행(DMF0042 158, SCP0041 4, SCP0020 1, 원장 검색 실측). 소스: tools/Harness/verify/ledger.py:75 col_from_args 가 'DefColumns\\.' 만 읽음(같은 파일 :775-776 은 Def[A-Z]\\w* 로 읽음). ledger.py:797·799 는 칸 이름이 없으면 대상에 tgt 원문을 넣음. _verify.spec.ts:217·221·225 정규식도 'DefColumns\\.' 만 읽음. 행 ID 는 대상 칸을 포함함(ledger.py:103 key).",
+  "targets": [
+    "tools/Harness/verify/ledger.py",
+    "Doc/e2e/specs/_verify.spec.ts"
+  ],
+  "before_after": "변경 전: DefPack 칸과 변수 칸 대입문의 대상 = 'siMain.SetValue', spec 이 원천과 대상을 못 읽어 판정필요, 이어서 ERROR W7. 변경 후: (1) ledger.py col_from_args 정규식을 Def[A-Z]\\w*\\. 로 바꿈. (2) 대입문 칸 인자가 변수(iCol, e.Column)이면 guard 의 가장 안쪽 비부정 '<같은 변수> == …GetColumnIndex(Def*.X)' 에서 X 를 대상으로 씀. (3) 행 ID 는 종전 대상으로 고정하는 id_target 인자를 add() 에 둠(id_condition 과 같은 방식, :103). (4) spec :217·221·225 정규식을 Def[A-Z]\\w*\\. 로 바꿈. (5) 그래도 대상이 칸 이름이 아니면(DMF0042 e.Column 범위 조건) spec 이 ERROR '[측정 경로 없음] 대상 칸이 변수(e.Column) — 칸 범위 조건 측정 필요' 를 씀. 판정필요 '원천 해석 불가'는 쓰지 않음.",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py PASS. ledger.py 는 --selftest 없음. tools/E2E 에서 VERIFY_ID=SCP0041 npx playwright test _verify.spec.ts --list 로드 정상. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소와 SCP0041 대상 칸 DATE_FORECAST_START 생성 확인.",
+  "rollback": "git checkout -- tools/Harness/verify/ledger.py Doc/e2e/specs/_verify.spec.ts",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T14:08:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T14:12:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self1408"
+    },
+    {
+      "at": "2026-11-27T14:12:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T14:22:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T14:22:12+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v4 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소와 SCP0041 대상 칸 DATE_FORECAST_START 생성 확인. (다음 실행이 있어야 확인) / v3 tools/E2E 에서 VERIFY_ID=SCP0041 npx playwright test _verify.spec.ts --list 로드 정상. (VERIFY_ID=SCP0041 npx playwright test _verify.spec.ts --list)"
+    },
+    {
+      "at": "2026-11-27T14:22:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건. 반영 전 → 반영 뒤. v1 engine_selfcheck: 반영 전 미측정(편집 전 실행 누락, 참고 = 커밋본 Doc/verify/_engine_selfcheck.json 2026-11-27 01:36:57 PASS) → 반영 뒤 PASS(TSC 0·SELFTEST_PY 0·PY_COMPILE 0, 59.5초, 14:15경). v2 py_compile COMPILE_OK + 함수 표본 6건 기대값 일치. v3 권한 차단으로 미실행. 작업 14:12:59~14:17:06 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-27T14-12-50_claude_orch.log",
+      "sec": 284,
+      "costUsd": 2.0196433,
+      "files": [
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/ledger.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C3|칸상수와변수칸",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795756084315,
+  "autoFp": "540a160246",
+  "applyStartMs": 1795756369109,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소와 SCP0041 대상 칸 DATE_FORECAST_START 생성 확인.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-27T14:17:37+09:00"
+    },
+    {
+      "n": 3,
+      "text": "tools/E2E 에서 VERIFY_ID=SCP0041 npx playwright test _verify.spec.ts --list 로드 정상.",
+      "why": "VERIFY_ID=SCP0041 npx playwright test _verify.spec.ts --list 를 Bash(VERIFY_ID=… 접두, env 사용)와 PowerShell($env:VERIFY_ID 설정) 둘 다로 시도했으나 권한 차단('requires approval', 'Command modifies environment variables",
+      "status": "open",
+      "at": "2026-11-27T14:17:37+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-27T14:17:37+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self1408",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795756932638,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py (2026-11-27 14:15경, 종료 0) 출력 '[selfcheck] full · 59.5초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0 · CTRL_CHARS 0 · JS_SYNTAX 0 · SPEC_SIZE 0 · TSC 0 · SELFTEST_JS 0 · SELFTEST_PY 0 · RULE_REGISTRY 0 · GEN_SMOKE 0 · selftest JS 40개·PY 80개 실행(DB 필요 3개 미실행)' '[selfcheck] PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "ledger.py 에 --selftest 없음 확인. 대체로 python -m py_compile tools/Harness/verify/ledger.py → COMPILE_OK, 함수 자기 시험 6건: DefPack 인자 → ['DATE_FORECAST_START'], SCP0020 'iCol== …DefColumns.LINE_ID' → ['LINE_ID'], DMF0042 e.Column(칸 비교 없음) → [], else of 만 → [], 같은 분기 칸 2개 → [], 칸 인자가 GetColumnIndex 호출 → []"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "VERIFY_ID=SCP0041 npx playwright test _verify.spec.ts --list 를 Bash(VERIFY_ID=… 접두, env 사용)와 PowerShell($env:VERIFY_ID 설정) 둘 다로 시도했으나 권한 차단('requires approval', 'Command modifies environment variables'). spec 형식 검사는 v1 의 TSC 0(신규 0)으로만 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/ledger.py",
+      "Doc/e2e/specs/_verify.spec.ts"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1 engine_selfcheck: 반영 전 미측정(편집 전 실행 누락, 참고 = 커밋본 Doc/verify/_engine_selfcheck.json 2026-11-27 01:36:57 PASS) → 반영 뒤 PASS(TSC 0·SELFTEST_PY 0·PY_COMPILE 0, 59.5초, 14:15경). v2 py_compile COMPILE_OK + 함수 표본 6건 기대값 일치. v3 권한 차단으로 미실행. 작업 14:12:59~14:17:06",
+    "note": "ledger.py: col_from_args 정규식 Def[A-Z]\\w*\\. · col_from_args_legacy(행 ID 고정용) · col_from_var(변수 칸 인자 → guard 가장 안쪽 비부정 '<변수> == …GetColumnIndex(Def*.X)', 칸 2개 이상이면 빈 값) · add(id_target) · 대상 원장 행 8곳 id_target 연결. spec: condTruncated·resolveSrc m1·m2 정규식 Def[A-Z]\\w*\\. (condTruncated 는 종전 DefColumns 일치 유지) · targetVarCol 도우미 · C3·C6 에서 대상이 변수 칸이면 ERROR '[측정 경로 없음] 대상 칸이 변수(…) — 칸 범위 조건 측정 필요'. spec 에 다른 작업(20261127134521_SELF)의 커밋 안 된 변경이 이미 있어 필요한 줄만 Edit. 줄 끝 유지(ledger LF, spec CRLF). 남은 항목: v3(권한 필요), v4(다음 CheckList 뒤). 검사 출력 .vibe/orch/selfcheck/_esc_after_SELF_2.txt 남김."
+  },
+  "snap": "prop_20261127134521_SELF_2"
+}

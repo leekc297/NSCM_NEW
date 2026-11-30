@@ -1,0 +1,69 @@
+{
+  "id": "20261127103944_SELF",
+  "at": "2026-11-27T10:39:44+09:00",
+  "ms": 1795743584834,
+  "source": "self",
+  "status": "applied",
+  "sig": "lnplan cacgbbcgaabfci_vision step d",
+  "title": "진단 사다리 반복 수정 묶음을 파일 단위에서 원인 서명 단위로 · 단계 3",
+  "evidence": "L4 단계 원장 20261126001528_VISION 단계 3/3 · 문서 .vibe/orch/vision/concept_20261126_L4_struct_edits_workbench.js.md",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "L4 edits 길 교체 · 상세 = .vibe/orch/vision/concept_20261126_L4_struct_edits_workbench.js.md 전환 절 단계 3",
+  "verify": "stats.json, events.jsonl 사본으로 ladder scan 재실행. L4|struct|edits|workbench.js 미올림, 서명 재발 사본을 넣으면 올림",
+  "rollback": "orch-history.js, orch-ladder.js, orch-improve.js .bak 복원. 또는 harness.json orch 파일 단위 L4 설정을 켜서 종전 올림으로 되돌림. 개선안 JSON 의 recurSig 필드는 남아도 종전 코드가 읽지 않음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "L4 단계 원장 20261126001528_VISION 단계 3",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T10:41:03+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T10:41:14+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T10:47:56+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · orch-ladder.js L3→L4 올림 = 구조 개선안 recurSig 재발 건수(서명 없는 edits 묶음 = L3 재진단, l4ByFileEdits true 종전). .vibe 사본 scan: 새 규칙 L3 유지(서명 재발 0건), 종전 규칙 L4(효력 뒤 근거 8건), 재발 사본 R14 1건 = L4. t_orch_ladder.js ALL PASS 69, run_all 116/116 PASS 1985 FAIL 0(2026-11-27 10:48)"
+    }
+  ],
+  "self": true,
+  "check": "L4plan",
+  "selfKey": "L4plan|20261126001528_VISION|3",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "plan": "20261126001528_VISION",
+  "planStep": 3,
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795744076504
+}

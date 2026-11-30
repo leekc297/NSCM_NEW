@@ -12,11 +12,11 @@
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
 | event:this.Load | Form_Load > InitControls | 158 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 158 | FP\Common\AmendMemo#find_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
+| event:this.Load | Form_Load > InitControls | 158 | FP\Common\AmendMemo#find_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
 | unreached:(진입점 미연결) | btnSave_Click | 199 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnSave_Click | 199 | FP\Common\AmendMemo#save_memo | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | btnSave_Click | 199 | FP\Common\AmendMemo#save_memo | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | btnClose_Click | 221 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_memo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnClose_Click | 221 | FP\Common\AmendMemo#delete_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql |
+| unreached:(진입점 미연결) | btnClose_Click | 221 | FP\Common\AmendMemo#delete_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -24,9 +24,9 @@
 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_memo] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH | 1 |  |  |  |
-| FP\Common\AmendMemo#delete_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#find_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#save_memo | MATCH_PATTERN | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#delete_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#find_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#save_memo | MATCH | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -57,12 +57,9 @@
 | UsrTextBox | 1 | usrTextBox1 |
 | UsrDateRangePicker | 1 | usrDateRangePicker1 |
 
-## 7. 확인 필요 (3건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 199 | btnSave_Click | FP\{?default:part_service}\AmendMemo#save_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 221 | btnClose_Click | FP\{?default:part_service}\AmendMemo#delete_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 158 | InitControls | FP\{?default:part_service}\AmendMemo#find_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

@@ -73,6 +73,12 @@ if (process.argv[3] === '--contract') { // need-user 계약(개선안 2026112610
   const pr = { id: 'P_R5', rule: 'R5', status: 'need-user', ms: T, title: 'p', proposal: '20261124_X_SELF', actions: [], agent: { cause_class: 'engine', cause: 'orch-watch.js', next_for_user: '' } }; incs.push(pr);
   w = WL.build({ now: T, lastDiagMs: 0 }); { const it = w.items.find(i => i.id === 'P_R5'); chk('contract: 개선안 붙은 need-user = VMO, 기다리는 사유 개선안 진행', it.owner === 'vmo' && /개선안 20261124_X_SELF 진행/.test(it.wait)); }
   pr.proposal = '20261120_DONE_INC'; w = WL.build({ now: T, lastDiagMs: 0 }); { const it = w.items.find(i => i.id === 'P_R5'); chk('contract: 붙은 개선안 반영 끝(applied) = VMO, 기다리는 사유 없음, 다음 행동 확인 뒤 닫기', it.owner === 'vmo' && !it.wait && it.next === '개선안 결과 확인 뒤 사건 닫기', JSON.stringify(it)); }
+  { // 개선안 20261128162907_SELF: 자동 반영 대상 개선안이 붙어 조치 중(handler autoapply)인 사건 = 시한이 지나도 '개선안 진행' 대기(에이전트에 다시 넘기지 않음)
+    const aa = { id: 'P_AA', rule: 'R10', status: 'acting', ms: T - 120 * MIN, title: 'aa', proposal: '20261124_X_SELF', handler: { by: 'autoapply', ref: '20261124_X_SELF', at: '' }, actions: [] }; incs.push(aa);
+    const it = WL.build({ now: T, lastDiagMs: 0 }).items.find(i => i.id === 'P_AA');
+    chk('contract: 자동 반영 개선안 붙은 조치 중 사건 = VMO, 기다리는 사유 개선안 진행', it && it.owner === 'vmo' && /개선안 20261124_X_SELF 진행/.test(it.wait), JSON.stringify(it));
+    incs.splice(incs.indexOf(aa), 1);
+  }
   chk('contract: 기록 글의 허용 범위 밖 CHANGELOG.md 부기는 원인으로 읽지 않음(201206 = 사용자)', WL.needUserContract(incs.find(i => i.id === '20261120_201206_R5_SCP0028')).owner === 'user');
   setCfg({ needUserContract: false }); incs.forEach(i => { i.status = 'need-user'; }); o = own(WL.build({ now: T, lastDiagMs: 0 }));
   chk('contract: needUserContract false = 종전(규칙 담당 에이전트, 코드 조치)', o['20261120_094734_R5_SCP0028'] === 'agent' && o['20261120_104237_R7_ALL'] === 'code', JSON.stringify(o));
@@ -102,6 +108,34 @@ if (process.argv[3] === '--drain') { // 실제 orch-watch + orch-agent(R12 는 C
   return;
 }
 
+if (process.argv[3] === '--purpose') { // 목적 원장 남은 구현 → 개선안(개선안 20261129140134_VISION). 개선안 저장은 실제 orch-improve(임시 폴더)
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-purpose-')); const vibeDir = path.join(root, '.vibe'); const W = (f, v) => { const q = path.join(root, f); fs.mkdirSync(path.dirname(q), { recursive: true }); fs.writeFileSync(q, JSON.stringify(v, null, 1)); };
+  W('tools/Harness/harness.json', { orch: {} });
+  const led = { note: 'n', purposes: { checklistTime: { title: 'CheckList 30분', items: ['D2', 'D3', 'D4', 'D9', 'D1'].map(id => ({ id, text: `${id} 구현`, status: id === 'D1' ? 'done' : 'open' })) } } }; const pf = '.vibe/orch/purpose_ledger.json'; W(pf, led);
+  const p = { root, vibeDir, claude: 'none', claudeModel: '' }; require(path.join(dir, 'orch-agent')).init({ paths: () => p, serverSvc: null, loadQuick: () => [], restoreDelayMs: 600000 });
+  const imp = require(path.join(dir, 'orch-improve')); const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => p, mods: { 'orch-watch': { list: () => [] }, 'orch-improve': imp, 'orch-agent': null, 'orch-ledger': null, 'orch-ladder': null } });
+  const cnt = id => imp.list().filter(x => new RegExp(`속도 구현 ${id}:`).test(x.title)).length; const item = id => JSON.parse(fs.readFileSync(path.join(root, pf), 'utf8')).purposes.checklistTime.items.find(i => i.id === id);
+  const r1 = WL.tick({ now: Date.now() });
+  chk('purpose: 첫 점검 = D2, D3, D4 개선안 각 1건, 대상 모르는 D9 와 done 인 D1 은 등록 안 함', r1.purpose.added.length === 3 && ['D2', 'D3', 'D4'].every(i => cnt(i) === 1) && imp.list().length === 3 && r1.purpose.noTarget.join() === 'checklistTime|D9', JSON.stringify(r1.purpose));
+  { const x = imp.list().find(q => /D2:/.test(q.title)); chk('purpose: 대상 E2E, fix, 대조 조건(ledger_diff.py 차이 0건), 측정 없으면 done 안 함', x.targets.includes('tools/E2E/fixtures/test.ts') && x.impact === 'fix' && /ledger_diff\.py 차이 0건/.test(x.before_after) && /측정하지 않으면/.test(x.before_after));
+    const vi = imp.verifyItems(x, { gated: true }); chk('purpose: 검증 항목 = 반영할 때 1건, CheckList 대조는 반영 뒤 확인', vi.gate.length === 1 && vi.items.some(i => i.when === 'later' && /ledger_diff/.test(i.text)), JSON.stringify(vi.items.map(i => i.when))); }
+  for (const x of imp.list()) if (/D3:/.test(x.title)) { x.status = 'apply-failed'; imp.save(x); } else if (/D4:/.test(x.title)) { x.status = 'rejected'; imp.save(x); }
+  const r2 = WL.tick({ now: Date.now() }); chk('purpose: 두 번째 점검 = 늘지 않음(반영 실패, 반려 포함)', imp.list().length === 3 && r2.purpose.added.length === 0 && r2.purpose.waiting.length === 3, JSON.stringify(r2.purpose));
+  const A = Date.parse('2026-11-30T10:00:00'); const x2 = imp.list().find(q => /D2:/.test(q.title)); Object.assign(x2, { status: 'applied', appliedMs: A, needsReload: false }); imp.save(x2);
+  let r = WL.purposeTick(); chk('purpose: 반영했어도 대조 없음 = open', r.done.length === 0 && item('D2').status === 'open' && r.waiting.some(q => /D2$/.test(q.item) && q.why === '전후 원장 대조 없음'));
+  const V = 'Doc/verify/SCP0028/'; const diff = o => W(V + 'ledger_diff.json', Object.assign({ at: '2026-11-30 14:00:00', before: '기준선 D2_before', rows_before: 10, rows_after: 10, same: true }, o)); W(V + 'baseline/D2_before/baseline.json', { at: '2026-11-30 09:00:00' }); W(V + 'run_timing.json', [{ run_at: '2026-11-30 11:00:00', wall_min: 60, stage_min: { e2e: 30 } }]);
+  const still = (n, f) => { f(); const q = WL.purposeTick(); chk(`purpose: ${n} = open`, q.done.length === 0 && item('D2').status === 'open'); };
+  still('차이 있음', () => diff({ same: false })); still('반영 전 대조', () => diff({ at: '2026-11-30 09:30:00' })); still('측정이 끝나기 전 대조', () => diff({ at: '2026-11-30 11:30:00' }));
+  still('원장 0행', () => diff({ rows_before: 0, rows_after: 0 }));
+  still('반영 뒤 만든 기준선', () => { diff({}); W(V + 'baseline/D2_before/baseline.json', { at: '2026-11-30 10:30:00' }); });
+  still('반영 뒤 E2E 측정 없음', () => { W(V + 'baseline/D2_before/baseline.json', { at: '2026-11-30 09:00:00' }); W(V + 'run_timing.json', [{ run_at: '2026-11-30 11:00:00', wall_min: 5, stage_min: { docs: 5 } }]); });
+  W(V + 'run_timing.json', [{ run_at: '2026-11-30 11:00:00', wall_min: 60, stage_min: { e2e: 30 } }]); r = WL.purposeTick();
+  chk('purpose: 반영 뒤 측정과 차이 0건 = D2 만 done, 사유 기록, 다른 항목 그대로', r.done.join() === 'checklistTime|D2' && item('D2').status === 'done' && /SCP0028/.test(item('D2').doneWhy) && item('D3').status === 'open' && item('D4').status === 'open', JSON.stringify(item('D2')));
+  W(pf, led); W('tools/Harness/harness.json', { orch: { purposeItems: false } }); r = WL.purposeTick(); chk('purpose: purposeItems false = 등록, 완료 처리 안 함', r.added.length === 0 && r.done.length === 0 && item('D2').status === 'open');
+  try { require(path.join(dir, 'orch-agent')).dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+}
+
 // drain 은 자식 프로세스로 돌림(실제 모듈 상태를 이 프로세스와 섞지 않음)
 const ch = cp.spawnSync(process.execPath, [__filename, dir, '--drain'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
 for (const ln of String(ch.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
@@ -112,4 +146,7 @@ chk('장부 순환 자식 시험 통과', cy.status === 0, String(cy.stderr || '
 const ct = cp.spawnSync(process.execPath, [__filename, dir, '--contract'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
 for (const ln of String(ct.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
 chk('need-user 계약 자식 시험 통과', ct.status === 0, String(ct.stderr || '').slice(-400));
+const pu = cp.spawnSync(process.execPath, [__filename, dir, '--purpose'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+for (const ln of String(pu.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
+chk('목적 원장 남은 구현 자식 시험 통과', pu.status === 0, String(pu.stderr || '').slice(-400));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

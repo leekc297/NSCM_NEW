@@ -1,0 +1,126 @@
+{
+  "id": "20261128033808_SELF",
+  "at": "2026-11-28T03:38:08+09:00",
+  "ms": 1795804688866,
+  "source": "self",
+  "status": "applied",
+  "sig": "화면 열기 대기 시간 맞춤과 실패 때 열린 창 기록",
+  "title": "화면 열기 대기 시간 맞춤과 실패 때 열린 창 기록",
+  "evidence": "tools/AsisLive/asis_live_run.py:94-111 Host.send 는 첫 인자 timeout 을 파이썬 대기 시간으로만 쓰고 kw 로 호스트 timeout 을 넘길 수 없음(이름 충돌). 호스트 Open(AsisLiveHost.cs:196) 기본 120초 + 자식 창 대기 120초 + OnUi 60초로 최대 약 300초. 파이썬 대기 180초(asis_live_scen_run.py:463 등 9곳)가 먼저 끝나 호스트 응답('UI thread busy'·'screen not opened', dialog_count)을 버림. DMF0081 19회, SCP0095 4회가 'no response within 180s' 로만 남아 원인을 가릴 수 없음(Doc/asislive/DMF0081/run_20261112_214238/run.json 에서 close_screen 때 open_screens 1, 화면은 결국 열림). 같은 구조의 SCP0100 은 호스트 응답이 67초에 와서 'UI thread busy' 를 받음(run_20261113_050656). 이관 세션 0af975be 의 '실측 실패 보완' 범위, T09.",
+  "targets": [
+    "tools/AsisLive/asis_live_run.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: send(cmd, timeout, **kw) 가 kw 만 요청 파일에 씀. open 은 호스트 기본 120초로 돌아 파이썬 180초를 넘김. 실패 뒤 열린 창 목록이 없음. 변경 후: send 에서 kw 'host_timeout' 을 요청 파일의 'timeout=' 줄로 바꿔 씀. cmd=='open' 이고 host_timeout 이 없으면 max(30, (timeout-70)//2)(180초면 55초)를 넣어 호스트 최대 대기(2×55+60=170초)가 파이썬 대기 안에 들게 함. open 결과가 ok 가 아니면 같은 send 안에서 'ping'(10초)과 'dialogs from=0'(10초)을 보내 res['open_diag']={'forms': 열린 폼 이름, 'dialogs': 끝 5건}을 붙임. 주석: '# 2026-11-28 VMO ASISLIVE: DMF0081 run_20261112_214238 no response 원인 미기록'. 호출부 9곳은 그대로 둠. 열기에 성공하는 화면은 결과가 같음. 대기 중 UI 가 풀리면 자식 창 확인 OnUi 가 이어받으므로 170초 안에 끝나는 로드는 지금과 같이 성공함.",
+  "verify": "1) python -m py_compile tools/AsisLive/asis_live_run.py 오류 0. 2) python tools/Harness/verify/asislive_scan.py --selftest ALL PASS. 3) VMO 재수행 요청으로 DMF0081 1화면 재실측. 기대 결과: 실패하면 why 가 'no response' 대신 호스트 오류(UI thread busy 또는 screen not opened)로 바뀌고 open_diag.forms 에 막은 창 이름이 남아 A1 원인을 가릴 수 있음. 열기가 성공하면 python tools/Harness/verify/asislive_scan.py 결과에서 DMF0081 이 remain 에서 resolved 로 옮겨졌는지 확인.",
+  "rollback": "tools/AsisLive/asis_live_run.py 를 반영 직전 사본(asis_live_run.py.bak_20261128_opentimeout)으로 되돌림. 호출부를 바꾸지 않으므로 다른 파일 영향 없음.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T03:38:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T03:43:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self0338"
+    },
+    {
+      "at": "2026-11-28T03:43:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T03:51:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T03:51:15+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 3) VMO 재수행 요청으로 DMF0081 1화면 재실측. 기대 결과: 실패하면 why 가 'no response' 대신 호스트 오류(UI thread busy 또는 screen not opened)로 바뀌고 ope (.vibe/orch/stop_requests/orch_20261128033808_SELF_DMF0081.js)"
+    },
+    {
+      "at": "2026-11-28T03:51:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. py_compile 오류 0 → 오류 0(03:43 → 03:45). asislive_scan --selftest ALL PASS(PASS 22줄) → ALL PASS(PASS 22줄)(03:43 → 03:45). 가짜 호스트 자체 시험(Temp/t_send_fake.py): 'REAL REQ FILE open\\nid=DMF0081\\ntimeout=30\\n', 'FAKE SEND ALL PASS'. open 180초 → 호스트 timeout 55, 실패 때 open_diag forms와 dialogs 끝 5건 붙음, host_tim · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-11-28T03-43-27_claude_orch.log",
+      "sec": 179,
+      "costUsd": 1.2607552,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/AsisLive/asis_live_run.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "A1|화면 열기 실패: no response within Ns (cmd=open)",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795804709390,
+  "autoFp": "35112267f1",
+  "applyStartMs": 1795805006219,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "3) VMO 재수행 요청으로 DMF0081 1화면 재실측. 기대 결과: 실패하면 why 가 'no response' 대신 호스트 오류(UI thread busy 또는 screen not opened)로 바뀌고 open_diag.forms 에 막은 창 이름이 남아 A1 원인을 가릴 수 있음. 열기가 성공하면 python tools/Harness/verify/asislive_scan.py 결과에서 DMF0081 이 remain 에서 resolved 로 옮겨졌는지 확인.",
+      "why": ".vibe/orch/stop_requests/orch_20261128033808_SELF_DMF0081.json rerun 요청, done.json(03:46:01) none='이 화면을 실행 중이거나 실패로 끝난 작업 없음'. DMF0081 실측은 작업 생성 또는 사용자 실행이 필요함",
+      "status": "open",
+      "at": "2026-11-28T03:46:32+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-28T03:46:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self0338",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795805475072,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile tools/AsisLive/asis_live_run.py: 반영 전 03:43 출력 없음(오류 0), 반영 뒤 03:45 COMPILE_OK(오류 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/asislive_scan.py --selftest: 반영 전 03:43 PASS 22줄 ALL PASS, 반영 뒤 03:45 PASS 22줄 ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": ".vibe/orch/stop_requests/orch_20261128033808_SELF_DMF0081.json rerun 요청, done.json(03:46:01) none='이 화면을 실행 중이거나 실패로 끝난 작업 없음'. DMF0081 실측은 작업 생성 또는 사용자 실행이 필요함"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_run.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "py_compile 오류 0 → 오류 0(03:43 → 03:45). asislive_scan --selftest ALL PASS(PASS 22줄) → ALL PASS(PASS 22줄)(03:43 → 03:45). 가짜 호스트 자체 시험(Temp/t_send_fake.py): 'REAL REQ FILE open\\nid=DMF0081\\ntimeout=30\\n', 'FAKE SEND ALL PASS'. open 180초 → 호스트 timeout 55, 실패 때 open_diag forms와 dialogs 끝 5건 붙음, host_timeout → timeout 줄 확인.",
+    "note": "개선안대로 kw['timeout'] 을 넣고 같은 send 함수로 넘기면 파이썬 대기 인자 timeout 과 이름이 겹쳐 TypeError 가 남(가짜 호스트 시험에서 확인). 요청 파일 줄은 _send(cmd, timeout, dict) 로 따로 넘김. 호출부 9곳 변경 없음. DMF0081 재실측 남음, 재수행 요청 결과 대상 작업 없음."
+  },
+  "snap": "prop_20261128033808_SELF"
+}

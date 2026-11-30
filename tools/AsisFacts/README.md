@@ -30,7 +30,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1
 | FoxQuery `.foxml` | `파일명.id` 키 (예: `DM.DMF0052_GET_SPREAD_TITLE`), procedure 텍스트 = 실제 SP |
 | FoxQuery `.xml` (SQLS) | `pagePath#id` 키 (예: `FP\Common\Authority#findInstanceAuthority`), update-batch 하위 insert/update/delete-sql 포함 |
 | 인라인 SQL | ScriptDom → 테이블(SELECT/INSERT/UPDATE/DELETE/MERGE), EXEC, 함수, 임시테이블, 동적SQL |
-| C# sink | `new FoxDataRequest(id)`, `new FoxBizRequest(bll, method)`, `client.ExecuteDataSet("id")`, `DbAccess.CreateCommand("id")`, `.QueryID = "id"`, `request.Parameters["pagePath"/"batchId"/"procedure"/"code"]` |
+| C# sink | `new FoxDataRequest(id)`, `new FoxBizRequest(bll, method)`, `client.ExecuteDataSet("id")`, `DbAccess.CreateCommand("id")`, `.QueryID = "id"`, `.QueryId = "id"`, `request.Parameters["pagePath"/"batchId"/"procedure"/"code"]` |
+| C# sink 속성 이름 | 대소문자 구분 비교(CsExtractor.cs:417). 2026-11-28 `QueryId` 추가(SCP0017_WaterfallProductionPlan.cs:1381 `qi.QueryId`). 전체 재추출은 endpoint_usage.csv 11-29 07:07:23 판에 들어감(`.QueryId` 대입 43줄 UNRESOLVED 0). BaseFormAsync `{?qi.QueryId}` 예외 3건은 2026-11-30 09:06 `tools/Harness/rules/facts_scan_ignore.csv` 에 등록함 |
 | 값 해석 | 리터럴, 상수/정적필드(클래스·조상·중첩 struct), 지역변수 모든 대입 후보, `+`, `$""`, `string.Format/Concat`, `ToUpper()` 등, 삼항 |
 | 래퍼 전파 | sink 값이 메서드 파라미터에 의존하면 그 메서드를 파생 sink로 보고 모든 호출 지점으로 역전파(고정점). 예: `FP_ExecuteProcedure2(sp)`, `UsrComboBox.DataBind(type)` |
 | switch 디스패치 | `switch(param) case X:` 안의 sink에는 가드가 붙고, 호출 인자가 case와 일치할 때만 연결. 예: `Data.Common(Data.Type.YesOrNo)` → `CommonData.YesOrNo` |
@@ -46,6 +47,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1
 - DM 44화면 전후(2026-11-25): BIZ_MATCH 3,167 → 869(가짜 PseudoDataClient 연결 2,296 제거), WRAPS_FOX_REQUEST 1,166 → 0, UNRESOLVED 8 → 1, MATCH 1,168 그대로. 대조 = `Doc/asisfacts_cmp/compare.py`
 - 범위 확대(2026-11-25 18:53): `semanticScreens` = DMF·SCP·SSP. SCP·SSP 전후 BIZ_MATCH 3,809 → 1,021, WRAPS_FOX_REQUEST 1,686 → 184, UNRESOLVED 18 → 2, NOT_IN_FOXQUERY 58 → 31, MATCH 1,509 그대로. BIZ 후보가 하나로 정해진 PseudoDataClient 지점 180곳 모두 쿼리 ID 접두(fp) 규칙과 일치
 - 요청 파라미터 대입 `req.Parameters["pagePath"] = request.QueryId`: request 가 요청 객체 매개변수이고 속성이 생성자 인자로 정해지면 매개변수 자리표시자로 둠 → 전파 때 호출자의 요청 객체로 바뀜(WRAPS_FOX_REQUEST)
+- 매개변수 호출 지점(2026-11-28, T712): 선언 컴파일 안 호출이 0건이면 선언 어셈블리를 ProjectReference 로 거는 다른 csproj 컴파일의 호출까지 찾음(`SemanticHost.ReferencingCompilations`). 예 FPC0100_ExcelImportPopup.cs:392 ← FP00100_Line.cs:1788. 반영 전 UNRESOLVED 151 · facts_scan 묶음 89e96eee 10(FPC0100). 반영 뒤 수치 미측정(빌드·재추출 권한 차단)
+- 웹서비스 경로(2026-11-28, T715): `semanticAlwaysPaths` 에 `21.WebService\`, `22.UIWebService\` 추가. 22.UIWebService/WebService/Client/CallClient.cs:1232 `sql.ExcuteProcedure(...)` 의 `Sql` = GSCM_WEBSERVICE.Sql(21.WebService/WebService/Extention/Sql.cs:14)인데, 화면ID 접두가 없어 범위 밖이었고(Semantic.cs:754 InScope) 같은 이름 메서드인 Framework DataNoSql·DataSql 로 전파됨. 반영 전 21·22 행 UNRESOLVED 58(DataNoSql 52 · DataSql.ExcuteQuery 6) · BIZ_MATCH 52(DataNoSql) · NOT_IN_FOXQUERY via DataSql 98 · Sql 19. 반영 뒤 수치 미측정(재추출 권한 차단)
+
+- 생략한 선택 매개변수(2026-11-29, T727): 호출에서 빠진 인자를 선언의 문자열 리터럴 기본값으로 풂(`MethodInfo.ParamDefaults`, Link.cs). 숫자, null, 상수식 기본값은 종전 `{?default:이름}`. 예 FP02602_Production_Result.cs:634 `part_service` ← DataService.cs:1680 `"Common"`. 반영 전 `{?default:part_service}` 983행(MATCH_PATTERN 957, UNRESOLVED 26), facts_scan 묶음 2bcf4e21 2. 함정 시험 T_ACTIVE_8 추가. 빌드, 함정 시험, 축소 스캔은 세션 권한 차단으로 미실행. 정본 수치 미측정
+- PseudoDataClient 의 procedure(2026-11-29, T728): BIZ 메서드가 PseudoDataClient 뿐이면 pagePath 만 쿼리 ID 로 해석하고 procedure(serviceUri)를 붙이지 않음(Link.cs Resolve). 근거 AppServiceSupport.cs:2090-2103, 2237. `{?new FoxDataRequest(` 값은 종전과 같은 WRAPS_FOX_REQUEST 행. 정본(11-26 18:57 추출) 반영 전: PseudoDataClient 지점 743, 쿼리 ID 행 UNRESOLVED 10, WRAPS_FOX_REQUEST 733, facts_scan 묶음 6753fe69 2. dotnet 실행이 세션 권한에 막혀 빌드, 함정 시험, 축소 스캔 미실행, 컴파일 미확인, 반영 뒤 수치 미측정. 정본 수치 미측정
+- 인스턴스 필드(2026-11-29, T730): private 필드가 생성자 1개의 인자 대입 1건으로만 정해지면, 메서드 매개변수와 같이 쓰이는 값은 호출 지점의 수신 객체를 만든 생성자 인자로 풂(`CallRec.InstArgs` · `RecvInst`, `_run.log` 의 `semantic instance fields` 줄). 어느 인스턴스인지 모르면 `{?this.인자}`. 매개변수 없이 끝나는 지점(여러 화면이 여는 팝업)은 종전대로 모든 생성 지점 값. 예 SCP0099_Business_Plan_LongTerm.cs:815 ← :810 new DataNoSql("SCP\\Analysis\\SCP0099_Business_Plan_LongTerm"). 조건에 안 맞는 필드(생성자 2개 이상, 대입 2건 이상, private 아님)는 종전 합집합
+- 수신 형식(2026-11-29, T730, 개선안 20261128235138_SELF 2단계): 의미 모델이 대상을 못 정한 호출은 수신 변수의 지역 · using 선언 형식이 저장소 클래스일 때 그 형식의 상속 관계에 있는 메서드로만 전파(`CallRec.ReceiverType`). 예 CallSapPi.cs:119 · :122. 작은 root(cs 1,554) 전후: via DataNoSql 지점 74 → 29, NOT_IN_FOXQUERY 1,453 → 156, 의미 분석 527.7초 → 578.6초. 정본(2026-11-30 09:31 판) 전후: NOT_IN_FOXQUERY 1,082 → 451, via DataNoSql 37 → 29지점, 의미 분석 1,347.5초 → 1,239.0초
 
 ### 의미 분석 일괄 조회 `resolve` (2026-11-25, 검사 하네스용)
 `dotnet _bin/AsisFacts.dll resolve --config asisfacts.json --in 요청.csv --result 결과.csv`
@@ -62,6 +70,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1
   - `facts_popup.py` 연결: 팝업 클래스의 `FoxDataRequest(변수)` SP 이름을 `asis_sem.fox_endpoints` 로 확정. 팝업·Framework 비리터럴 110곳 중 82곳 확정. 208화면 SP 칸 1,756 → 1,876(86화면 223칸 변경). 인자 원천 종류도 popup_args 와 같이 바뀜
   - `gen_param_map.py`: 팝업·Framework 변수 SP 이름 보조 조회를 붙였으나 sp_pair 249·param_map 2,243 행 변화 0 이라 되돌림
   - 연결 안 함(측정 근거): `facts_gridcols` 미확정 123칸 = 런타임 값 · `facts_cellrules` Def* 참조 955 중 못 찾음 0 · `facts_sortrules` 코드 정렬 누락 = SQL 문자열·LINQ(SQL 정렬은 이미 의미 분석 엔드포인트로 읽음)
+  - 예외(`tools/Harness/rules/facts_scan_ignore.csv`): 생성 호출 없는 엑셀 가져오기 팝업 3종(FPC0001_ExcelImportPopup · FP00180_MaterialImportPopup · FP00100_LineImportPopup) SP 이름 `{?pServiceCallName}` 15행 = 원문으로 값 결정 불가(2026-11-28, T713)
+  - 예외: 저장소에 클래스가 없는 QACommonDataBLL 대상 QA 일괄 저장 3메서드(DataService.cs QAUpdateBatch · QAUpdaetBatch2 · QAUpdaetBatch3, 화면 호출 0건) BLL 메서드 없음 3행 = 원문으로 BLL 결정 불가(2026-11-28, T718)
+  - 예외: SCP0039 조회 SP 이름 `{?arg:pProcedureNm}` 2행(SCP0039_ValidationMaster.cs:556 · :990) = 공통코드 MASTER_VALIDATION 조회 결과 SEGMENT5, 원문으로 값 결정 불가(2026-11-29, T735)
+  - 예외: 저장소에 클래스가 없는 QACommonDataBLL 대상 `_qainnerRunProcedureCustomTable`(DataService.cs:2648, 호출 0건) BLL 메서드 없음 1행(DataService.cs:2711) = 원문으로 BLL 결정 불가(2026-11-29, T736 · T718 과 같은 종류)
+  - 예외: 예제 프로젝트 06.Sample Minisoft.Windows.Sample 의 `SampleOrders.GetCustomerId`(Form1.cs:103) BLL 메서드 없음 1행 = SampleOrders 클래스 소스가 저장소에 없음, 원문으로 BLL 결정 불가(2026-11-29, T737)
+  - 예외: FP01991 SQL 실행 팝업 `{?rtxtSQL.Text}` 1행(FP01991_ConfigSetting_SqlPopup.cs:193) = RichTextBox 사용자 입력 SQL(값을 넣는 processDataset 호출 0건), 원문으로 값 결정 불가(2026-11-29, T742)
+  - 예외: 엑셀 업로드 팝업 ExcelUploadForm2 저장 SP 이름 `{?string.Empty}{?dt.Rows[0]["storage_sql_id"]}` 1행(ExcelUploadForm2.cs:261) = PR_SCM_ADM_GET_UPLOAD_INFO 조회 결과 storage_sql_id(:446 · :459), 원문으로 값 결정 불가(2026-11-29, T743)
+  - 예외: 생성 호출 0건인 Cut-Off 팝업 2종(DM0021_SalesPlanVersionCutOffPopUp, DMF0044_MDFVersionPopUp) `{?클래스명.sFoxData}` 2행(SaveData:327) = LoadData 매개변수(:115 → :122), 초기값 :47 은 MATCH 행으로 있음, 원문으로 값 결정 불가(2026-11-29, T744 · T713 과 같은 종류)
 
 ## 출력 (outDir)
 | 파일 | 내용 |

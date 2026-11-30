@@ -1,0 +1,152 @@
+{
+  "id": "20261128125456_SELF",
+  "at": "2026-11-28T12:54:56+09:00",
+  "ms": 1795838096635,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmo상황판이일자를문자열로잘라보임n줄다시로드대기시각n줄string",
+  "title": "사용자 지시 R27 같은 문제: tools/VibeManager/orchestra.js:837 VMO 상황판이 일자를 문자열로 잘라 보임. 837줄 다시 로드 대기 시각, 831줄 String(r.at||'').slice(5,16).replace('T','",
+  "evidence": "규칙 R27 \"VM 화면, 알림, 결과 요약, 생성 문서에 보이는 일자는 Windows 짧은 날짜 형식(date-fmt.js fmtDate, fmtDT, 웹뷰 fmtD)으로 보임. 저장 값은 바꾸지 않음\" (원래 지시 2026-11-23 17:55 \"VM의 모든 일자는 윈도우의 일자 FORMAT 에 맞도록 해주세요. 현재 윈도우는 YYYY-MM-DD 로 표기하고 있습니다.\") · tools/VibeManager/orchestra.js:837 (m.ladder.reload.oldestAt?' ('+esc(String(m.ladder.reload.oldestAt).slice(5,16).replace('T',' '))+(KO?' 부터':' since')+')':'')",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "같은 웹뷰에 들어 있는 fmtD(611줄 date-fmt snippet)로 바꿈. 831, 837줄은 fmtD(시각, 'MM-DD HH:mm' 대신 짧은 날짜+시각 형식), 659줄은 fmtD(l.started) 로 바꿈. 저장 값은 그대로 둠",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T12:55:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T13:00:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2157, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261128_self1255"
+    },
+    {
+      "at": "2026-11-28T13:00:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T13:21:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-28T13:21:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-11-28 13:01): node --check 통과 · run_all 'ALL OK 파일 124/124 PASS 2157 FAIL 0' · t_webview_syntax 'ALL PASS'(19) · doc_style 'orchestra.js | 문장 86 | 위반 0'. 첫 반영 뒤(13:11): run_all 'SOME FAIL 파일 123/124' t_orch_ladder_card.js ReferenceError: fmtD is not defined(시험이 clEffRows 를 date-fmt snippet · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-28T13-00-59_claude_orch.log",
+      "sec": 928,
+      "costUsd": 0.9496565000000001,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_ladder_card.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:03:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VM 화면, 알림, 결과 요약, 생성 문서에 보이는 일자는 Windows 짧은 날짜 형식(date-fmt.js fmtDate, fmtDT, 웹뷰 fmtD)으로 보임. 저장 값은 바꾸지 않음 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R27|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795838144127,
+  "autoFp": "e0ef82b8c1",
+  "applyStartMs": 1795838458558,
+  "verifyJudge": {
+    "at": "2026-11-28T13:16:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261128_self1255",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1795839678732,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js 오류 없음 · node tools/VibeManager/test/run_all.js tools/VibeManager 'ALL OK 파일 124/124 PASS 2159 FAIL 0 재실행 0 삭제 0 279s' · node tools/VibeManager/test/t_webview_syntax.js 19 PASS 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_ladder_card.js"
+    ],
+    "verify_result": "반영 전(2026-11-28 13:01): node --check 통과 · run_all 'ALL OK 파일 124/124 PASS 2157 FAIL 0' · t_webview_syntax 'ALL PASS'(19) · doc_style 'orchestra.js | 문장 86 | 위반 0'. 첫 반영 뒤(13:11): run_all 'SOME FAIL 파일 123/124' t_orch_ladder_card.js ReferenceError: fmtD is not defined(시험이 clEffRows 를 date-fmt snippet 없이 꺼내 실행함) → 시험 파일에 snippet 추가. 반영 뒤(2026-11-28 13:16): node --check orchestra.js, t_orch_ladder_card.js 통과 · run_all 'ALL OK 파일 124/124 PASS 2159 FAIL 0 재실행 0 삭제 0 279s' · t_orch_ladder_card 'PASS 24'(22 → 24) · t_webview_syntax 'ALL PASS'(19) · doc_style 'orchestra.js | 문장 86 | 위반 0'(0 → 0)",
+    "note": "orchestra.js 659줄 String(l.started).replace('T',' ').slice(0,19) → fmtD(l.started,true)(초 표시 유지), 831줄 String(r.at||'').slice(5,16).replace('T',' ') → fmtD(r.at||''), 837줄 String(m.ladder.reload.oldestAt).slice(5,16).replace('T',' ') → fmtD(m.ladder.reload.oldestAt). 저장 값 변경 없음. t_orch_ladder_card.js 는 clEffRows 실행 때 date-fmt webviewSnippet 을 함께 넣고 실행 시각 fmtD 형식 확인 2건(ko, en)을 추가함. 설치 폴더와 CHANGELOG 는 건드리지 않음. 걸린 시간 12:56~13:16, 가장 오래 걸린 단계 = run_all 3회(1회 약 280초)."
+  },
+  "snap": "prop_20261128125456_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

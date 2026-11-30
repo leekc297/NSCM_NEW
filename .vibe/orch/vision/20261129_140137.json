@@ -1,0 +1,80 @@
+{
+ "at": "2026-11-29T14:01:37+09:00",
+ "summary": "CheckList 시간 목적은 DMF0042 1판 418.2분으로 어긋남이고 속도 구현 D2~D4 3건을 맡은 개선안이 없음. 시간 초과로 끝난 반영 세션이 남긴 계획 기록 4건이 plan_state.json 에 있어 CheckList 체인과 VMO 재수행이 시작되지 않는 상태임(2026-11-29 13:58 조회). 7일 Claude 시간 초과 2건은 둘 다 33분 걸리는 AS-IS 재추출을 30분 제한 반영 세션 안에서 돌린 것임.",
+ "purposes": [
+  {
+   "purpose": "CheckList 화면 1개 10분, 길어야 30분",
+   "source": "memory/feedback_checklist_speed_accuracy_first_20261120.md, user_checks.json U2",
+   "verdict": "어긋남",
+   "evidence": "effAt 2026-11-23T15:58:21, runsAfter 10건. 판정에 쓴 실행 = DMF0042 direct(runId 없음) 2026-11-26 17:39:50 firstDocMin 418.2(단계 밖 3.3분, 0.8%) > 30. 상위 단계 e2e 155.2, eg 79.2, diff 61.7분, 동시 실행 0, budget null. 귀속 부족 미확인 4건: SCP0005_1795535760277 113.6(밖 53.8분, 47.4%), SSP0014_1795535760369 83.6(25분, 29.9%), SCP0028_1795535760315 79.7(37.9분, 47.5%), SCP0005_1795608394751 94(51분, 54.2%). openChain direct 3건(11-25 03:29, 06:12, 11-27 10:39)은 표시만. SSP0005_1795535760347 은 stopNoDoc 표시만. SCP0005_1795544667372 는 1판 없이 chainMin 2. 11-27 판정은 미확인이라 3회 연속 어긋남 아님"
+  },
+  {
+   "purpose": "VM 고정 문구가 문장 규칙을 지킴(S11)",
+   "source": "memory/feedback_sentence_rule_3_20261113.md",
+   "verdict": "맞음",
+   "evidence": "effAt 2026-11-27T10:28:30(20261125000616_VISION), remain 0(remainAt 2026-11-29T07:39:00), measured7d 129. 효력 뒤 증가 1건 11-27 11:00:03 0→9, 12:41:41 정리(cleanMin 102, 기준 24시간). openAfterEff 0, overdueAfterEff 0"
+  },
+  {
+   "purpose": "실행 중 문제를 감지, 원인, 해결, 확인, 다시 실행까지 VMO 가 닫음",
+   "source": "memory/feedback_vmo_self_heal_restart_20261120.md",
+   "verdict": "맞음",
+   "evidence": "incidents7d 207건이 resolved 또는 closed(R12 183, R9 12, R5 5, R6 4, R1 2, R7 1), R13 과 R14 0건. interventions7d 291건 중 오판 0, 기한 넘김 0. 다시 실행 경로는 아래 계획 기록 항목에서 막힌 상태"
+  },
+  {
+   "purpose": "계획 구현을 끝낸 뒤 시험하되 남은 계획이 없으면 측정이 시작됨",
+   "source": "memory/feedback_plan_complete_before_test_20261125.md, user_checks.json U31",
+   "verdict": "어긋남",
+   "evidence": "python tools/Harness/plan_state.py status(11-29 13:58): 계획 20261128171003_SELF 남은 항목 4개. 이 안은 11-28 18:03:24 시간 초과로 되돌린 뒤 superseded(20261128180902_SELF)됨. 막는 곳 = workbench.js:1265-1266, job-runner.js:293, .claude/hooks/check-plan-before-test.ps1. 아직 시도한 실행이 없어 events.jsonl chain.block 0건. orch-*.js 에서 plan_state 를 정리하는 코드 0건(Grep)"
+  },
+  {
+   "purpose": "VMO 개선안 승인 최소화(autoApplyAll)와 반영 완결",
+   "source": "memory/feedback_vmo_approval_core_only_20261120.md(2026-11-26 갱신)",
+   "verdict": "맞음",
+   "evidence": "harness.json autoApplyAll, coreAutoApply, visionAutoApply true. self applied 432, vision 42, review 27, incident 18. apply-failed 2, pending 1. apply-failed 중 20261128235138_SELF 는 11-29 07:07 재추출 결과 via DataNoSql 703행 중 UNRESOLVED 0행(원래 52건)이고 tools/AsisFacts/README.md:56 에 2단계 T730 기록이 있음"
+  },
+  {
+   "purpose": "자가 보완이 반영 뒤 효력을 가짐",
+   "source": "memory/feedback_vmo_self_repair_auto_20261119.md",
+   "verdict": "어긋남",
+   "evidence": "마지막 창 로드 2026-11-27T12:57:42(activations.jsonl). staleFiles 13, waitingReload 13, 가장 오래된 대기 11-27 19:21. 바로 다시 읽는 파일은 orch-selfcheck.js:31 HOT_MODULES 6개와 :35 HOT_REINIT 2개. 다시 로드 대기 경고(11-28 20:48 절)도 orch-selfcheck.js 안이라 로드 전에는 돌지 않음. 효력 시점 L4 안은 superseded 라 새로 올리지 않음"
+  },
+  {
+   "purpose": "사용자 지적 재발 감시(S13)와 프롬프트 수정 규칙화",
+   "source": "memory/feedback_vmo_user_issue_selfcheck_20261120.md, feedback_vmo_user_fix_rules_20261123.md",
+   "verdict": "맞음",
+   "evidence": "interventions7d S13 148건 중 ok 147, noeffect 1. userLearn 2026-11-29T06:54:50 새 프롬프트 7건에서 규칙 5건, userPromptsPending 0. S13 warn 1건(U11)"
+  },
+  {
+   "purpose": "AI 주간 한도는 다 쓴 때만 멈춤, 보완 뒤 재수행 2번까지",
+   "source": "memory/feedback_vmo_ai_weekly_limit_stop_20261124.md, feedback_vmo_rerun_after_fix_20261120.md",
+   "verdict": "맞음",
+   "evidence": "harness.json aiWeeklyStopPct 100, rerunAfterFix rerun, rerunMax 2(11-29 13:58 조회). 재수행 실동작 건수는 미확인"
+  },
+  {
+   "purpose": "체인 실행 중에도 감시, 진단 계속",
+   "source": "user_checks.json U5",
+   "verdict": "미확인",
+   "evidence": "체인 구간과 자가진단 기록 시각을 이번에 대조하지 않음. 측정 방법 = events.jsonl chain.start~chain.end 구간 안 selfcheck 기록 수"
+  },
+  {
+   "purpose": "차주 UI/DB MODE 화면 전환이 누락 없이 끝까지 돎",
+   "source": "memory/feedback_vmo_purpose_unlimited_20261126.md, CLAUDE.md 3절",
+   "verdict": "어긋남",
+   "evidence": "자동 보완 체인 quick.json:2133-2152 = 오류분 자동 보완(Claude) 다음 CheckList 재판정이고 화면 최종 게이트 단계 없음. S5.final 은 quick.json 0건(steps.json:1536 정의만). 종료 전 hook(harness-stop-gate.ps1)은 :11 재개된 턴이면 통과, :57-59 MENU_ID 상수나 Doc/gen/<ID> 없는 기존 화면이면 건너뜀. 버튼 권한 생성과 검사는 11-28 21:25 반영됨"
+  },
+  {
+   "purpose": "VMO 가 검사기 결함과 미검증을 먼저 찾아 줄임, UI/UX 관행 준수",
+   "source": "memory/feedback_vmo_purpose_unlimited_20261126.md",
+   "verdict": "미확인",
+   "evidence": "S16 warn 89건(D1 ERROR 687행/4화면, X-LOC 293행/12화면). interventions7d S16 43건 ok 43. T691 보완 뒤 해당 화면 재판정 기록을 이번에 확인하지 않아 잔량이 결함인지 옛 측정인지 미확인. UI/UX 는 jobs.js, flow-panel.js tabindex 0건(개선안 5)"
+  }
+ ],
+ "proposals": [
+  "20261129140130_VISION",
+  "20261129140131_VISION",
+  "20261129140132_VISION",
+  "20261129140134_VISION",
+  "20261129140136_VISION"
+ ],
+ "log": ".vibe\\logs\\2026-11-29T13-57-54_claude_orch.log"
+}

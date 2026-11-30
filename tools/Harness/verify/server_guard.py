@@ -170,6 +170,30 @@ def ensure(port, items, check_only=False):
         drop_lock(port)
 
 
+def cpu_sec(pid):
+    """프로세스 누적 CPU 초. 못 읽으면 None"""
+    try:
+        o = subprocess.run(['powershell', '-NoProfile', '-Command', f'[string]((Get-Process -Id {int(pid)}).TotalProcessorTime.TotalSeconds).ToString([Globalization.CultureInfo]::InvariantCulture)'],
+                           capture_output=True, text=True, timeout=60, creationflags=NOWIN).stdout.strip()
+        return float(o)
+    except Exception:
+        return None
+
+
+def core_pct(c0, c1, sec):
+    return None if c0 is None or c1 is None or sec <= 0 else round((c1 - c0) / sec * 100, 1)
+
+
+def fe_storm(port=5173, sec=6, limit=90):
+    """2026-11-30 사용자 지시(속도 저하 원인 보완): FE 개발 서버가 쉬는 동안에도 CPU 를 코어 limit% 이상 쓰는가. 반환 (pid, 코어 %) 또는 None.
+    원인 실측: 감시 중인 폴더가 지워지면 파일 감시 알림이 반복됨(public/locales 4초 20,579번, 코어 180.4%, 감시기를 닫은 뒤 0.1%)"""
+    o = owner(port)
+    if not o:
+        return None
+    t0 = time.time(); c0 = cpu_sec(o[0]); time.sleep(sec); c1 = cpu_sec(o[0]); v = core_pct(c0, c1, time.time() - t0)
+    return (o[0], v) if v is not None and v >= limit else None
+
+
 def selftest():
     bad = []
     if alive(1, timeout=2): bad.append('닫힌 포트를 살아 있다고 판정')
@@ -177,6 +201,7 @@ def selftest():
     if 8080 not in it or 5173 not in it: bad.append(f'quick.json 서버 항목 못 찾음: {sorted(it)}')
     if not PROTECTED.match('F5FltSrv.exe') or KILLABLE.match('F5FltSrv.exe'): bad.append('보호 프로세스 판정 오류')
     if not KILLABLE.match('java.exe') or not KILLABLE.match('node.exe'): bad.append('종료 대상 판정 오류')
+    if core_pct(10.0, 19.0, 10) != 90.0 or core_pct(None, 1, 1) is not None: bad.append('코어 사용률 계산 오류')
     return bad
 
 
@@ -185,9 +210,12 @@ def main():
     ap.add_argument('--ports', default='8080,5173')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--storm', action='store_true', help='FE 개발 서버 CPU 측정만(6초)')
     a = ap.parse_args()
     if a.selftest:
         b = selftest(); print('selftest', 'OK' if not b else 'FAIL', *b, sep='\n'); return 1 if b else 0
+    if a.storm:
+        s = fe_storm(); print(f'FE 5173 CPU 코어 {s[1]}% (pid {s[0]}), 쉬는 상태면 FE 재기동 필요' if s else 'FE 5173 CPU 코어 90% 미만'); return 2 if s else 0
     if os.environ.get('VERIFY_SERVER_GUARD', '').lower() == 'off':
         return 0
     items = server_items(); ports = [int(x) for x in a.ports.split(',') if x.strip().isdigit()]

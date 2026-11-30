@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1415,
-  "at": "2026-11-25T17:06:05.143Z",
+  "dur": 1938,
+  "at": "2026-11-27T03:15:15.521Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID"
  },
@@ -19,9 +19,9 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 695,
-  "at": "2026-11-25T17:06:09.046Z",
+  "rows": 8081,
+  "dur": 862,
+  "at": "2026-11-27T03:15:19.303Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID"
  }

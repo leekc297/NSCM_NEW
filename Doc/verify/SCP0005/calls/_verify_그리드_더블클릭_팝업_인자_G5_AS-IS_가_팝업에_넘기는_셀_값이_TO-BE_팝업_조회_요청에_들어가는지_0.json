@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1621,
-  "at": "2026-11-25T16:24:43.005Z",
-  "user": "bindy122678",
+  "dur": 1929,
+  "at": "2026-11-27T02:09:26.015Z",
+  "user": "minyonglee1",
   "test": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 685,
-  "at": "2026-11-25T16:24:45.517Z",
-  "user": "bindy122678",
+  "rows": 8081,
+  "dur": 712,
+  "at": "2026-11-27T02:09:28.679Z",
+  "user": "minyonglee1",
   "test": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2034,
-  "at": "2026-11-25T16:24:55.037Z",
-  "user": "bindy122678",
+  "dur": 3246,
+  "at": "2026-11-27T02:09:39.176Z",
+  "user": "minyonglee1",
   "test": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 104,
-  "at": "2026-11-25T16:24:56.832Z",
-  "user": "bindy122678",
+  "dur": 147,
+  "at": "2026-11-27T02:09:40.199Z",
+  "user": "minyonglee1",
   "test": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1812,
-  "at": "2026-11-25T16:24:59.111Z",
-  "user": "bindy122678",
+  "dur": 2421,
+  "at": "2026-11-27T02:09:43.137Z",
+  "user": "minyonglee1",
   "test": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 99,
-  "at": "2026-11-25T16:25:00.753Z",
-  "user": "bindy122678",
+  "dur": 130,
+  "at": "2026-11-27T02:09:45.725Z",
+  "user": "minyonglee1",
   "test": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지"
  }
 ]

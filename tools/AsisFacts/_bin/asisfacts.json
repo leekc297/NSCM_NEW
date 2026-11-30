@@ -6,7 +6,7 @@
     "TRACE"
   ],
   "semanticScreens": [ "DMF", "SCPF", "DM", "SCP", "SSP", "SCM", "FPC", "FP", "NSD", "NMM", "NPP", "NLE", "NEIF", "GSD", "FDM", "FM", "MM" ],
-  "semanticAlwaysPaths": [ "01.Framework\\", "03.BIZ\\", "06.UIL\\" ],
+  "semanticAlwaysPaths": [ "01.Framework\\", "03.BIZ\\", "06.UIL\\", "21.WebService\\", "22.UIWebService\\" ],
   "semanticRequestTypes": [ "FoxDataRequest" ],
   "excludeDirs": [
     "bin",
@@ -104,6 +104,10 @@
     "propertyAssign": [
       {
         "property": "QueryID",
+        "kind": "fox"
+      },
+      {
+        "property": "QueryId",
         "kind": "fox"
       },
       {

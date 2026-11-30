@@ -1,0 +1,134 @@
+{
+  "id": "20261129154318_VISION",
+  "at": "2026-11-29T15:43:18+09:00",
+  "ms": 1795934598585,
+  "source": "vision",
+  "status": "applied",
+  "sig": "purposeitem|checklisttime|d_c",
+  "title": "CheckList 속도 구현 D2: 화면 한 번 열고 읽기 시험 여러 개(읽기 시험 세션 공유)",
+  "evidence": ".vibe/orch/purpose_ledger.json checklistTime items D2 status open(memory project_checklist_row_level_resolution_20261125 '11-25 20:28 미착수'. CHANGELOG 에 완료 기록 0건(2026-11-26 17:3x 조회)). 목적 'CheckList 화면 1개 10분, 길어야 30분(정합성 같음)', 대상 단계 E2E. 개선안 20261129140134_VISION 에서 등록",
+  "targets": [
+    "tools/E2E/fixtures/test.ts",
+    "tools/Harness/verify/e2e_shard.py"
+  ],
+  "before_after": "D2 미착수 → 읽기 시험(쓰기 0건)을 묶음마다 한 화면 세션에서 이어 돌림. 로그인, 화면 열기, 첫 조회는 묶음당 1회. 시험 사이에 조회조건, 정렬, 필터, 열린 팝업을 처음 상태로 되돌림. 쓰기 시험, 언어 전환 시험은 종전처럼 시험마다 새 세션. 할 일(시험, 원장 행, 판정)은 빼지 않음. 편집 전에 SCP0005, SCP0028 원장을 기준선으로 보관(python tools/Harness/verify/ledger_diff.py 화면ID --save D2_before). 반영 조건 = 같은 화면 전후 ledger_diff.py 차이 0건. 차이가 난 시험은 종전 방식으로 되돌림. 측정하지 않으면 목적 원장 D2 를 done 으로 바꾸지 않음(done 은 orch-worklist.js purposeTick 이 대조 결과를 읽고 바꿈)",
+  "verify": "① python tools/Harness/verify/engine_selfcheck.py FAIL 수가 반영 전보다 늘지 않음(반영 전 미측정) ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D2_before 차이 0건, run_timing.json e2e 분 전후 기록",
+  "rollback": "대상 파일을 반영 백업으로 복원. 목적 원장 항목은 open 그대로 둠",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "목적 원장 checklistTime 남은 구현 D2",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T15:43:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T15:48:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1543"
+    },
+    {
+      "at": "2026-11-29T15:49:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T16:04:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T16:04:03+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D2_before 차이 0건, run_timing. (CheckList 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-29T16:04:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-11-29 15:49~15:58. engine_selfcheck.py 반영 전 '[selfcheck] full · 165.9초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0)', '[selfcheck] PASS'  · 변경 17개 파일 · 대상 목록 밖 변경 15개: Doc/verify/_engine_selfcheck.json, Doc/verify/SCP0005/baseline/D2_before/_test_timing.jsonl, Doc/verify/SCP0005/baseline/D2_before/baseline.json, Doc/verify/SCP0005/baseline/D2_before/llm_review.csv, Doc/verify/SCP0005/baseline/D2_before/llm_usage.csv, Doc/verify/SCP0005/baseline/D2_before/run_verify.result.json",
+      "log": ".vibe\\logs\\2026-11-29T15-49-07_claude_orch.log",
+      "sec": 560,
+      "costUsd": 3.402928199999999,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/E2E/fixtures/test.ts",
+        "tools/Harness/verify/e2e_shard.py",
+        "Doc/verify/SCP0005/baseline/D2_before/_test_timing.jsonl",
+        "Doc/verify/SCP0005/baseline/D2_before/baseline.json",
+        "Doc/verify/SCP0005/baseline/D2_before/llm_review.csv",
+        "Doc/verify/SCP0005/baseline/D2_before/llm_usage.csv",
+        "Doc/verify/SCP0005/baseline/D2_before/run_verify.result.json",
+        "Doc/verify/SCP0005/baseline/D2_before/unverified_triage.json",
+        "Doc/verify/SCP0005/baseline/D2_before/verify_ledger.csv",
+        "Doc/verify/SCP0028/baseline/D2_before/_test_timing.jsonl",
+        "Doc/verify/SCP0028/baseline/D2_before/baseline.json",
+        "Doc/verify/SCP0028/baseline/D2_before/llm_review.csv",
+        "Doc/verify/SCP0028/baseline/D2_before/llm_usage.csv",
+        "Doc/verify/SCP0028/baseline/D2_before/run_verify.result.json",
+        "Doc/verify/SCP0028/baseline/D2_before/unverified_triage.json",
+        "Doc/verify/SCP0028/baseline/D2_before/verify_ledger.csv"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "CheckList 에서 같은 확인을 다시 하는 시간을 줄임(화면 한 번 열고 읽기 시험 여러 개(읽기 시험 세션 공유))",
+    "risk": "앞 시험의 화면 상태나 앞 측정값이 남아 판정이 달라짐. 같은 화면 전후 판정 대조로 잡음",
+    "undo": "개선안 탭에서 되돌리기"
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795934603452,
+  "autoFp": "1ecf1568b1",
+  "testsChecked": true,
+  "applyStartMs": 1795934947050,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D2_before 차이 0건, run_timing.json e2e 분 전후 기록",
+      "why": "CheckList 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-29T15:58:34+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T15:58:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1543",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795935843388,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py 전체 검사. 반영 전 FAIL 0줄, 신규 0건, 종료코드 0(165.9초) → 반영 뒤 FAIL 0줄, 신규 0건, PASS(99.9초). 늘지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/fixtures/test.ts",
+      "tools/Harness/verify/e2e_shard.py"
+    ],
+    "verify_result": "2026-11-29 15:49~15:58. engine_selfcheck.py 반영 전 '[selfcheck] full · 165.9초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0)', '[selfcheck] PASS' → 반영 뒤 '[selfcheck] full · 99.9초' 같은 항목 전부 0(신규 0), '[selfcheck] PASS', FAIL 0줄. selftest JS 40개, PY 85개 실행, DB 필요 3개 미실행. 편집 전 기준선: ledger_diff.py --save D2_before SCP0005 2280행(ERROR 35, FAIL 55, NA 861, PASS 1320, 판정필요 9), SCP0028 1416행(ERROR 105, FAIL 3, NA 27, NOT_RUN 1174, PASS 83, 판정필요 24). e2e_shard.py --selftest ALL PASS(세션 공유 3건 추가). 이 실행은 마지막 수정(통과 못 한 공유 시험을 차례 실행에서 다시 돌리는 부분) 앞이고, 그 수정 뒤 확인은 engine_selfcheck 반영 뒤 실행(SELFTEST_PY 0, TSC 0)임",
+    "note": "브라우저 실동작과 시간 단축은 미측정(v2 는 CheckList 실행 필요). 목적 원장 D2 는 open 그대로 둠. 화면 열기 1회는 다시 연 화면 지문이 처음과 같을 때만이고 다르면 주소로 다시 엶(로그인은 1회). 묶음 = 일(Playwright 실행 1회). SCP0028 기준선은 NOT_RUN 1174행이라 대조 전에 종전 방식(e2eReadShare false) 전체 실행 뒤 다시 보관 필요. 차이가 난 시험은 Doc/verify/<ID>/session_share_off.json 에 제목을 적음. 범위 밖 발견: tools/E2E/lib/nscm.ts:222 로그인 재사용이 data.userId 를 읽음(FE 코드는 result.userId), SCP0005 11-27 실행 재사용 실패 57건·성공 0건. plan_state.json 의 20261128171003_SELF 남은 항목 4개는 건드리지 않음"
+  },
+  "snap": "prop_20261129154318_VISION"
+}

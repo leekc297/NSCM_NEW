@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1448,
-  "at": "2026-11-25T16:26:31.356Z",
-  "user": "cnsytchoi",
+  "dur": 3137,
+  "at": "2026-11-27T02:19:01.371Z",
+  "user": "candoism",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 489,
-  "at": "2026-11-25T16:26:34.029Z",
-  "user": "cnsytchoi",
+  "rows": 8081,
+  "dur": 1074,
+  "at": "2026-11-27T02:19:03.575Z",
+  "user": "candoism",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  }
 ]

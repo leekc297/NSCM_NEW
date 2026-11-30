@@ -1,0 +1,122 @@
+{
+  "id": "20261127190519_VISION",
+  "at": "2026-11-27T19:05:19+09:00",
+  "ms": 1795773919618,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 ene 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록",
+  "title": "컨설팅: E2E 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록",
+  "evidence": "Doc/verify/SCP0005/run_timing.json 2026-11-27 10:39:51: wall 119.4분, e2e 76.0분(115건), 단계 밖 4.0분. 로그 .vibe/logs/2026-11-27T10-39-50_SCP0005_1_CheckList...log:346 '읽기 작업자 최대 10개 = min(설정 e2eReadPar 10, 계정 10개, 묶음 59개)', :350~435 '[부하 조절] 작업자 1~3개 유지 · CPU 79.5~95.8% · 여유 메모리 1204~3703MB'. 기준 e2e_shard.py:24, 55. run_verify.py:330 기록 칸은 e2e_tests, e2e_retries 뿐임. vision/meta.json 11:42 CheckList 시간 목적은 귀속 부족으로 미확인",
+  "targets": [
+    "tools/Harness/verify/e2e_shard.py",
+    "tools/Harness/verify/run_verify.py",
+    "tools/Harness/verify/timing_report.py"
+  ],
+  "before_after": "전: 부하 조절 결과는 실행 로그 줄로만 남고 run_timing.json 에는 없음. 후: e2e_shard.run 이 끝날 때 out_dir/e2e_shard_stats.json 을 씀. 칸은 set_max, acct_n, workers_max, workers_avg(시간 가중), hold_n, hold_cpu_n, hold_mem_n, read_min, seq_min(차례 작업자). run_verify.py:330 이 이 파일을 읽어 run_timing 행에 e2e_workers 로 붙이고, timing_report.py:60 줄에 '작업자 최대 n/설정 m · 유지 k회(메모리 a, CPU b)'를 덧붙임. 판정과 부하 기준값은 바꾸지 않음",
+  "verify": "반영할 때: python tools/Harness/verify/e2e_shard.py --selftest(통계 계산 표본 추가: 작업자 1→2→3 변화와 유지 사유 집계), python tools/Harness/verify/run_verify.py --selftest, python tools/Harness/verify/engine_selfcheck.py. 반영 뒤 확인: 사용자가 실행한 다음 CheckList 의 run_timing.json 최신 행에 e2e_workers 칸이 있는지(VMO 는 CheckList 를 돌리지 않음)",
+  "rollback": "세 파일 .bak_<태그> 복원. e2e_shard_stats.json 은 읽지 않으면 영향 없음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T19:48:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T19:53:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 122/122개 파일 통과(PASS 2114, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self1948"
+    },
+    {
+      "at": "2026-11-27T19:53:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T20:09:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2134, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T20:09:14+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 뒤 확인: 사용자가 실행한 다음 CheckList 의 run_timing.json 최신 행에 e2e_workers 칸이 있는지(VMO 는 CheckList 를 돌리지 않음) (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-27T20:09:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-11-27 19:54~19:59. e2e_shard --selftest ALL PASS 19 → 23. run_verify --selftest OK 4 → 6. engine_selfcheck PASS(오류 0, 신규 0) → PASS(오류 0, 신규 0). timing_report.workers_text 출력 ' · 작업자 최대 3/설정 10 · 유지 4회(메모리 2, CPU 2)', 칸 없음은 빈 문자열 · 변경 8개 파일 · 대상 목록 밖 변경 5개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/VibeManager/job-runner.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_s4_registry.js",
+      "log": ".vibe\\logs\\2026-11-27T19-53-25_claude_orch.log",
+      "sec": 363,
+      "costUsd": 1.4015664000000003,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_s4_registry.js"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795776508486,
+  "autoFp": "beeea133b5",
+  "testsChecked": true,
+  "applyStartMs": 1795776804162,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤 확인: 사용자가 실행한 다음 CheckList 의 run_timing.json 최신 행에 e2e_workers 칸이 있는지(VMO 는 CheckList 를 돌리지 않음)",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-27T19:59:33+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-27T19:59:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2134, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self1948",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795777754410,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/e2e_shard.py --selftest: 반영 전 PASS 19건 ALL PASS → 반영 뒤 PASS 23건 ALL PASS(추가: 작업자 시간 가중 평균 1→2→3 = 2.25, 평균 표본 없음 None, 유지 사유 CPU 2·메모리 2·전체 4, 통계 파일 기록). python tools/Harness/verify/run_verify.py --selftest: 반영 전 PASS 4건 selftest OK → 반영 뒤 PASS 6건 selftest OK(추가: 통계 파일 없음 None, 정한 칸 9개만 옮김). python tools/Harness/verify/engine_selfcheck.py: 반영 전 19:54:16 full 139.3초 PY_COMPILE 0·PY_UNDEF 0·SELFTEST_PY 0 PASS → 반영 뒤 19:57:49 full 81.8초 전 항목 0(신규 0) PASS, selftest JS 40개·PY 80개"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/e2e_shard.py",
+      "tools/Harness/verify/run_verify.py",
+      "tools/Harness/verify/timing_report.py"
+    ],
+    "verify_result": "2026-11-27 19:54~19:59. e2e_shard --selftest ALL PASS 19 → 23. run_verify --selftest OK 4 → 6. engine_selfcheck PASS(오류 0, 신규 0) → PASS(오류 0, 신규 0). timing_report.workers_text 출력 ' · 작업자 최대 3/설정 10 · 유지 4회(메모리 2, CPU 2)', 칸 없음은 빈 문자열",
+    "note": "유지 1회 = 작업자 자리가 비고 늘린 뒤 대기가 지났는데 새로 잰 부하(10초마다)가 기준을 넘어 늘리지 않은 측정 1회. 미측정은 hold_n 에만 셈. 통계 파일에 workers_cap, seq_workers, seq_tests 를 더 적고 run_timing 에는 정한 9칸만 옮김. 판정과 부하 기준값 변경 없음. 반영 뒤 확인(v2)은 사용자가 CheckList 를 실행한 뒤 확인함"
+  },
+  "snap": "prop_20261127190519_VISION"
+}

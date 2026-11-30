@@ -7,6 +7,7 @@ const path = require('path');
 let errlog = { note() { return null; }, init() { return ''; } }; try { errlog = require('./orch-errlog'); } catch { } // 2026-11-19 자가진단 Q1: 삼키던 오류를 .vibe/orch/vm_errors.jsonl 에 남긴다
 const os = require('os');
 const cp = require('child_process');
+const EK = require('./orch-evkind'); // 2026-11-27 개선안 20261127104156_SELF: 실행 기록 짝 맞춤 공용 함수
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 
 const procs = new Map();    // key → { label, screen, wb, stream, pid, t0, log, server }
@@ -29,7 +30,7 @@ const kClaude = ev => `${ev.pid}:${ev.wb != null ? ev.wb : ''}:${ev.job || ''}:$
 const screenFromCmd = cmd => { const m = /(?:^|\s)["']?([A-Z]{2,4}\d{4}[A-Z]?)["']?\s*$/.exec(String(cmd || '').trim()); return m ? m[1] : ''; };
 const lastStart = new Map(); // `${screen}|${label}` → 가장 늦은 proc.start ms
 function laterStart(screen, label, ms) { const v = lastStart.get(`${String(screen || '').toUpperCase()}|${label || ''}`) || 0; return v > (ms || 0) ? v : 0; }
-function apply(ev) {
+function apply(ev, quiet) { // quiet = 시작 때 기록 재생(상태만 넣고 최근 사건, 구독자 알림 없음)
   if (!ev || !ev.type) return;
   const t = ev.type;
   if (t === 'proc.start' && !ev.screen) { const s = screenFromCmd(ev.cmd); if (s) ev.screen = s; }
@@ -51,15 +52,17 @@ function apply(ev) {
   else if (t === 'wait.end') waits.delete(kWait(ev));
   // 개선안 20261121100244_REVIEW: 기록을 다시 읽을 때 wait.gone(kind, screen, waiter_pid 일치 대기) · proc.gone(screen, start_ms 일치 실행)을 목록에서 지운다.
   //   종전 = 지우지 않아 새 VM 의 sweep 이 같은 죽은 대기·실행을 다시 꺼내 같은 기록을 또 씀(실측: events.jsonl wait.gone 21줄 중 고유 4개 · proc.gone 37줄 중 고유 7개)
-  else if (t === 'wait.gone') { for (const [k, v] of waits) if (v.kind === ev.kind && (v.screen || '') === (ev.screen || '') && v.pid === ev.waiter_pid) waits.delete(k); }
-  else if (t === 'proc.gone') { for (const [k, v] of procs) if (String(v.screen || '').toUpperCase() === String(ev.screen || '').toUpperCase() && v.t0 === ev.start_ms) procs.delete(k); }
+  // 개선안 20261127104156_SELF: 짝 맞춤 규칙은 orch-evkind.js 공용 함수(orch-improve.js digest 와 같은 규칙)
+  else if (t === 'wait.gone') { for (const [k, v] of waits) if (EK.waitGoneMatch(v, ev)) waits.delete(k); }
+  else if (t === 'proc.gone') { for (const [k, v] of procs) if (EK.procGoneMatch(v, ev)) procs.delete(k); }
   // 개선안 20261126214604_REVIEW: 창 다시 로드로 끊긴 실행 기록(run.cut)을 받으면 같은 주인(owner)·시작 시각(t0) 항목을 지운다.
   //   종전 = 지우는 기록이 proc.gone 뿐이라 기록을 다시 읽을 때 체인, Claude 가 되살아나 같은 알림이 VM 시작마다 다시 남(사건 8건 · 주인 36504)
-  else if (t === 'run.cut') { for (const r of (Array.isArray(ev.runs) ? ev.runs : [])) { const own = r.owner != null ? r.owner : ev.owner; const m = v => v.owner === own && v.t0 === r.t0; const map = r.what === 'chain' ? chains : r.what === 'claude' ? claudes : r.what === 'proc' ? procs : null; if (!map) continue; if (r.what === 'chain' && r.runId && map.has(r.runId) && m(map.get(r.runId))) { map.delete(r.runId); continue; } for (const [k, v] of map) if (m(v)) map.delete(k); } }
+  else if (t === 'run.cut') { for (const r of EK.cutRuns(ev)) { const m = v => EK.cutMatch(v, r, ev); const map = r.what === 'chain' ? chains : r.what === 'claude' ? claudes : r.what === 'proc' ? procs : null; if (!map) continue; if (r.what === 'chain' && r.runId && map.has(r.runId) && m(map.get(r.runId))) { map.delete(r.runId); continue; } for (const [k, v] of map) if (m(v)) map.delete(k); } }
   else if (t === 'job.start') jobs.set(ev.job, { label: ev.label || '', total: ev.total || 0, done: 0, running: 0, t0: ev.ms, owner: ev.pid });
   else if (t === 'job.item.start') { const j = jobs.get(ev.job); if (j) j.running++; }
   else if (t === 'job.item.end') { const j = jobs.get(ev.job); if (j) { j.running = Math.max(0, j.running - 1); j.done++; } }
   else if (t === 'job.end') jobs.delete(ev.job);
+  if (quiet === true) return;
   recent.push(ev); if (recent.length > 200) recent.shift();
   for (const fn of listeners) { try { fn(ev); } catch (ex) { errlog.note('orch-state', 'listener', ex); } }
 }
@@ -159,10 +162,26 @@ function snapshot() {
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function recentEvents(n) { return recent.slice(-(n || 50)); }
 
+// 개선안 20261127201413_SELF: 새 VM 시작 때 사건 기록 끝(8MB) 중 24시간 안 줄을 구독자 알림 없이 상태에만 넣는다.
+//   종전 = tailPos 를 파일 크기로 시작해 이전 창이 끝 기록 없이 남긴 체인, Claude 호출, 프로세스가 상태에 없어 sweep 이 못 봄
+//   (실측: 체인 SCP0005_1795743589336 주인 22584 · chain.end, run.cut 없음 · events.jsonl run.cut 0줄).
+//   다음 sweep 이 주인 PID 없는 항목을 gone 으로 내면 orch-watch 가 알림 1건과 run.cut 1줄을 쓴다. 이미 run.cut 이 있는 항목은 apply 의 run.cut 이 지운다.
+//   24시간 넘은 줄은 넣지 않는다(11-20 주인 36504 체인 등 옛 열린 체인 12건이 첫 시작 때 한꺼번에 알림으로 나오지 않게 함)
+const REPLAY_BYTES = 8 * 1024 * 1024, REPLAY_MS = 24 * 3600 * 1000;
+function replayRecent(f, size) {
+  if (!f || !size) return 0;
+  const n = Math.min(size, REPLAY_BYTES); const buf = Buffer.alloc(n);
+  try { const fd = fs.openSync(f, 'r'); try { fs.readSync(fd, buf, 0, n, size - n); } finally { fs.closeSync(fd); } } catch (ex) { errlog.note('orch-state', 'replay', ex); return 0; }
+  const lines = buf.toString('utf8').split(/\r?\n/); if (n < size) lines.shift();
+  const from = Date.now() - REPLAY_MS; let k = 0;
+  for (const ln of lines) { if (!ln.trim()) continue; let ev; try { ev = JSON.parse(ln); } catch { continue; } if (!ev || !(ev.ms >= from)) continue; apply(ev, true); k++; }
+  return k;
+}
+
 function init(p) {
   if (started || !p || !p.root) return;
   started = true; root = p.root; vibeDir = p.vibeDir || path.join(p.root, '.vibe');
-  if (orchEv) { orchEv.init(vibeDir); orchEv.on(apply); try { tailPos = fs.statSync(orchEv.file()).size; } catch { tailPos = 0; } }
+  if (orchEv) { orchEv.init(vibeDir); try { tailPos = fs.statSync(orchEv.file()).size; } catch { tailPos = 0; } replayRecent(orchEv.file(), tailPos); orchEv.on(apply); }
   sampleCpu();
   tailTimer = setInterval(() => { tailTick(); sampleCpu(); sampleTcp(); touchWaits(); }, 2000);
   try { if (!p.noUsageApi) require('./claude-usage').start(vibeDir); } catch { } // 2026-11-24 사용자(B): AI 주간 한도 = 사용량 조회(1분 주기는 429 → 10분 주기)

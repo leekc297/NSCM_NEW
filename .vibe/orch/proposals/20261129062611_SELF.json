@@ -1,0 +1,123 @@
+{
+  "id": "20261129062611_SELF",
+  "at": "2026-11-29T06:26:11+09:00",
+  "ms": 1795901171116,
+  "source": "self",
+  "status": "applied",
+  "sig": "facts_scan.py 에 추출 결과 섞임 추출기 소스보다 오래된 결과 건수를 넣고 facts 진단 지시에 처리 조건 추가",
+  "title": "facts_scan.py 에 추출 결과 섞임, 추출기 소스보다 오래된 결과 건수를 넣고 FACTS 진단 지시에 처리 조건 추가",
+  "evidence": "입력 D1|ENGINE_MASTER samples 1933·1934. 20261128235138_SELF history 11-29 00:29:51 '반영 실패 시간 초과', 00:31:55 '11-26판과 11-29판으로 섞여 있어'. 파일 시각(06:24 ls): Doc/asisfacts/endpoint_usage.csv 2026-11-26 18:57:19, sites.csv 11-26 18:57:18, calls·controls·events·files·grid_code·literals·members·meta_reads·props·trivia_fragments.csv 11-29 00:02:25, foxquery_endpoints·foxquery_params·foxquery_sql_refs.csv 11-29 00:01:21. Program.cs 순서: 추출 스트림 출력(:116-130) → 의미 분석(:147) → Output.Write(:157). 정상 실행이면 위 13개가 endpoint_usage.csv 보다 앞섬. 추출기 소스 CsIndex.cs 11-29 06:02:04, Link.cs 06:16:09, Program.cs 11-28 16:36:22, Semantic.cs 11-28 16:36:18, asisfacts.json 11-28 18:16 이 endpoint_usage.csv 보다 새것. facts_scan.py:70-78 지문과 :122 읽기는 endpoint_usage.csv 와 combo_src.csv 만 봄. orch-sessionwork.js:146 이 진단 입력에 totals 를 넘김. 미측정 기록 T712(_ENGINE_MASTER.md:1908), T715(:1920), T716(CHANGELOG.md:130), T727(:1933), T728(:1934)",
+  "targets": [
+    "tools/Harness/verify/facts_scan.py",
+    "tools/Harness/prompts/vmo_work_facts.md",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 중간에 끊긴 재추출과 추출기 소스보다 오래된 결과가 facts_scan 출력에 없음. 후: totals 에 INPUT_MIXED(위 13개 csv 중 endpoint_usage.csv 보다 새 파일 수)와 INPUT_STALE(tools/AsisFacts/src/*.cs 와 asisfacts.json 중 endpoint_usage.csv 보다 새 파일 수)을 넣고 출력 줄 끝에 값과 'run.ps1 전체 실행 대기 또는 재추출 중'을 찍음. 묶음(clusters)으로는 올리지 않음(사람 확인 대상이라 되풀이 진단을 만들지 않음). 기존 4종 totals 와 묶음 계산은 그대로. 머리말 totals 설명에 INPUT_* 는 endpoint_usage_summary.txt 와 무관하다고 적음. 지문(fingerprint)에 13개 csv 와 추출기 소스의 크기, 시각을 더함. 소스 폴더는 scan 인자로 바꿀 수 있게 함(시험용). vmo_work_facts.md 입력 절에 두 값을 설명하고, 할 일 절에 'INPUT_STALE 또는 INPUT_MIXED 가 1 이상이면 tools/AsisFacts/src 를 고치는 (가) 안은 올리지 않고 원인과 원문 줄을 summary 에 적음. facts_*.py 보완과 (나) 예외는 그대로 올림' 한 줄 추가",
+  "verify": "python tools/Harness/verify/facts_scan.py --selftest ALL PASS(시험 추가 3개: 13개 csv 가 앞선 시각이면 INPUT_MIXED 0, calls.csv 만 새것이면 1, 소스가 새것이면 INPUT_STALE 증가하고 지문 바뀜) · python tools/Harness/verify/facts_scan.py --out <임시 json> 에서 INPUT_MIXED 13, INPUT_STALE 5(run.ps1 을 그 사이 실행했거나 소스가 더 바뀌면 그때의 파일 시각과 대조), UNRESOLVED 와 나머지 totals, 묶음 수가 고치기 전과 같음 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "facts_scan.py 와 vmo_work_facts.md 를 VMO 백업으로 되돌림. Doc/asisfacts 는 건드리지 않음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(추출기 수정 뒤 재추출 미실행)의 미측정 5건(T712, T715, T716, T727, T728)과 재추출 중단에 따른 결과 섞임 1건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T06:28:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T06:43:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2216, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self0629"
+    },
+    {
+      "at": "2026-11-29T06:43:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T06:53:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2216, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T06:53:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-29 반영 전(06:44:16) facts_scan --selftest ALL PASS(15줄), '[facts_scan] UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 71개 · 예외 23'(INPUT_* 없음), engine_selfcheck(06:46 이전 종료) '[selfcheck] full · 82.7초 … PASS' → 반영 뒤(06:46:46) --selftest ALL PASS( · 변경 19개 파일 · 대상 목록 밖 변경 15개: Doc/asisfacts/controls.csv, Doc/asisfacts/events.csv, Doc/asisfacts/files.csv, Doc/asisfacts/grid_code.csv, Doc/asisfacts/literals.csv, Doc/asisfacts/members.csv",
+      "log": ".vibe\\logs\\2026-11-29T06-43-53_claude_orch.log",
+      "sec": 268,
+      "costUsd": 1.1347676,
+      "files": [
+        "Doc/asisfacts/controls.csv",
+        "Doc/asisfacts/events.csv",
+        "Doc/asisfacts/files.csv",
+        "Doc/asisfacts/grid_code.csv",
+        "Doc/asisfacts/literals.csv",
+        "Doc/asisfacts/members.csv",
+        "Doc/asisfacts/meta_reads.csv",
+        "Doc/asisfacts/trivia_fragments.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/harness.json",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/Harness/verify/improve_discover.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D1|ENGINE_MASTER",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795901333982,
+  "autoFp": "9e3fc607ac",
+  "applyStartMs": 1795902233402,
+  "verifyJudge": {
+    "at": "2026-11-29T06:48:29+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2216, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self0629",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795902800483,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "facts_scan.py --selftest PASS 줄 15 → 18 ALL PASS(추가 3건 PASS). facts_scan.py --out C:/Users/LG/AppData/Local/Temp/facts_after.json: INPUT_MIXED 13, INPUT_STALE 5. 반영 전후 JSON 대조: UNRESOLVED 151, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120, COMBO_UNRESOLVED 61, 묶음 수 71, clusters, ignored, 콤보 16화면 같음. engine_selfcheck.py PASS → PASS(신규 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_scan.py",
+      "tools/Harness/prompts/vmo_work_facts.md",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-29 반영 전(06:44:16) facts_scan --selftest ALL PASS(15줄), '[facts_scan] UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 71개 · 예외 23'(INPUT_* 없음), engine_selfcheck(06:46 이전 종료) '[selfcheck] full · 82.7초 … PASS' → 반영 뒤(06:46:46) --selftest ALL PASS(18줄), 'UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 71개 · 예외 23 … · INPUT_MIXED 13 · INPUT_STALE 5 · run.ps1 전체 실행 대기 또는 재추출 중', engine_selfcheck(06:47:56) '[selfcheck] full · 68.4초 … 신규 0', '[selfcheck] PASS'. 문서 2개 기록은 06:48 이고 검증 뒤에 씀",
+    "note": "파일 시각 대조: 13종 csv 06:43:31~06:44:49, endpoint_usage.csv 2026-11-26 18:57:19(06:46 ls). 추출 주체 미확인. run.ps1 전체 실행이 끝난 뒤 INPUT_MIXED 0, INPUT_STALE 0 확인 남음. 임시 파일 facts_before.json, facts_after.json 이 사용자 Temp 에 남음. 세션 폴더 밖 출력 리다이렉트가 막혀 Edit 도구로 수정함"
+  },
+  "snap": "prop_20261129062611_SELF"
+}

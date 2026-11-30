@@ -17,6 +17,13 @@ chk('② 행 수 같으면 새 항목 아님 · 늘면 새 항목', cs.newItems(
 const dp = cs.diagPrompt('.vibe/orch/selfcheck/checker_diag_in.json');
 chk('③ 지시문 = 읽기 전용 · 사용자 결정 예외 · 미검증 원칙 · engine_selfcheck', /고치지 않는다/.test(dp) && /checker_scan_ignore\.csv/.test(dp) && /미검증\(ERROR\)/.test(dp) && /engine_selfcheck\.py/.test(dp));
 
+// 2026-11-29 개선안 20261129210410_VISION: 재측정 대기 화면 순서 1줄
+const jr = Object.assign({}, j, { rerun_order: Array.from({ length: 10 }, (_, i) => ({ screen: 'S' + i, rows: 20 - i, defects: { T652: 15 - i, T657: 5 }, kind: i ? '다시 잼' : '판정만 다시', measured_at: '2026-11-14 23:43', judged_at: '2026-11-15 08:58' })) });
+const ri = cs.rerunItem(jr);
+chk('⑤ 재측정 대기 항목 1개 = 행·화면 합, 상세 앞 8화면', ri && ri.key === 'S16|RERUN' && ri.level === 'warn' && ri.rows === 155 && /155행\/10화면/.test(ri.what) && ri.detail.split(' | ').length === 9 && /S0 20행\(판정만 다시, 측정 2026-11-14 23:43\) T652 15, T657 5/.test(ri.detail) && /그 밖 2화면/.test(ri.detail), ri && ri.what);
+chk('⑤ 대기 0행·키 없음(종전 결과 파일) = 항목 없음', cs.rerunItem({ rerun_order: [] }) === null && cs.rerunItem(j) === null && cs.rerunItem(null) === null);
+chk('⑤ 진단 입력(itemsFrom)에 안 들어감', !cs.itemsFrom(jr).some(x => /RERUN/.test(x.key)) && cs.itemsFrom(jr).length === it.length);
+
 // ④ 자동 반영 대상
 const mk = scope => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'chkscan-')); const vibeDir = path.join(root, '.vibe');

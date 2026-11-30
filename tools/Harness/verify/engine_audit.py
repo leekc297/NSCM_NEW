@@ -6,7 +6,7 @@
   판정 문구(put): 측정 코드가 PASS/FAIL 을 낼 수 있는가(put·add 등) — 탐지는 문자열 패턴이라 '없음' 은 사람이 확인한다
   python tools/Harness/verify/engine_audit.py → Doc/verify/_engine_audit.csv · 콘솔
 """
-import collections, csv, glob, os, re
+import collections, csv, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 
 
@@ -23,6 +23,10 @@ def txt(p):
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 _engine_audit.csv 를 다시 씀
+    bad = set(sys.argv[1:])
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     defs = rd(os.path.join(HERE, 'mapping_checkdefs.csv'))
     refs = collections.Counter()
     for r in rd(os.path.join(ROOT, 'Doc', 'verify', 'defects_classified.csv')):
@@ -69,4 +73,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

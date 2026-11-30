@@ -1,0 +1,65 @@
+{
+ "menu_id": "SCP0028",
+ "at": "2026-11-25 02:29:52",
+ "round": 1,
+ "ledger": "Doc\\verify\\SCP0028\\verify_ledger.csv",
+ "before": {
+  "total": 71,
+  "by_actor": {
+   "엔진": 64,
+   "집계": 6,
+   "판단": 1
+  },
+  "by_class": {
+   "검사기공백": 4,
+   "집계": 6,
+   "차등짝": 60,
+   "판단": 1
+  },
+  "actionable": 65,
+  "ai_review": 0,
+  "human": 0,
+  "aggregate": 6,
+  "blocked": 0,
+  "guide": 0,
+  "decide": 0
+ },
+ "after": {
+  "total": 71,
+  "by_actor": {
+   "엔진": 64,
+   "집계": 6,
+   "결정": 1
+  },
+  "by_class": {
+   "검사기공백": 4,
+   "집계": 6,
+   "차등짝": 60,
+   "판단": 1
+  },
+  "actionable": 66,
+  "ai_review": 2,
+  "human": 0,
+  "aggregate": 6,
+  "blocked": 0,
+  "guide": 0,
+  "decide": 1,
+  "recommended": 0
+ },
+ "actionable": 66,
+ "human": 0,
+ "rerun": null,
+ "unverified_sheet": 461,
+ "ledger_mtime": 1795540234.426,
+ "prev_actionable": 66,
+ "continue": 1,
+ "stalled": false,
+ "resolved_actionable": [],
+ "new_actionable": [],
+ "pending_recheck": {
+  "fixed_at": "2026-11-25 02:29",
+  "ledger_at": "2026-11-25 02:10",
+  "note": "미검증 해소 보완 2026-11-25 02:29 · CheckList 재수행 전(보완 전 건수는 표시하지 않음, 재수행 뒤 표시)"
+ },
+ "note": "미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치. 처리 대상은 원장 ERROR 행"
+}

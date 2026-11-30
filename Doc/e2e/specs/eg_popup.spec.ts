@@ -43,7 +43,8 @@ const PLAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'D
 
 type Row = { screen: string; call: number; cls: string; trig: string; check: string; egs: string[]; result: 'PASS' | 'FAIL' | 'ERROR' | 'NA' | '판정필요'; expected: string; actual: string; basis: string; mctx?: { calls: number; rows: number; req: number }; at: string; mut: string };
 const results: Row[] = [];
-const rowsets: { call: number; cls: string; trig: string; account: string; rows: number; body: string; url: string; title: string; buttons: string[]; columns: string[]; sample: string[] }[] = [];
+type PopDisp = { headers: string[]; rows: string[][] };
+const rowsets: { call: number; cls: string; trig: string; account: string; rows: number; body: string; url: string; title: string; buttons: string[]; columns: string[]; sample: string[]; run?: number; at?: string; label?: string; display?: PopDisp | null }[] = [];
 function flush() {
   fs.mkdirSync(OUTDIR, { recursive: true });
   const p = path.join(OUTDIR, 'popup_results.json');
@@ -52,6 +53,18 @@ function flush() {
   const q = path.join(OUTDIR, 'popup_rowsets.json');
   const pv = fs.existsSync(q) ? JSON.parse(fs.readFileSync(q, 'utf8')) : [];
   fs.writeFileSync(q, JSON.stringify([...pv, ...rowsets.splice(0)], null, 1), 'utf8');
+}
+// D4 같은 팝업은 한 번만(2026-11-29 개선안 20261129154320_VISION) — TEXT 시험의 첫 열기는 입력할 값을 고르려고 목록을 읽기만 한다. 같은 실행의 MAIN 시험이 연 같은 팝업 관측(popup_rowsets.json display)을 읽고, 값 전달 확인(조작)만 팝업을 연다.
+//   조건: 같은 Playwright 실행(POP_RUN = 실행기 프로세스), 같은 호출 번호와 팝업과 트리거와 계정, 60분 이내, 필수 칸을 채우지 않고 나온 목록. 어긋나거나 판정이 PASS 가 아니면 종전대로 팝업을 열어 잰다. 끄기 = EG_POP_REUSE=0
+const POP_RUN = process.ppid;
+function popObs(i: number, c: Call): { label: string; display: PopDisp } | null {
+  if (process.env.EG_POP_REUSE === '0' || POPMUT.length || process.env.CL_MUTATE) return null;
+  try {
+    const trig = `${c.trigger.kind}:${c.trigger.column || c.trigger.control}`;
+    const hit = (JSON.parse(fs.readFileSync(path.join(OUTDIR, 'popup_rowsets.json'), 'utf8')) as typeof rowsets).filter(r => r.call === i && r.run === POP_RUN).pop();
+    if (!hit || hit.cls !== c.cls || hit.trig !== trig || hit.account !== ACCOUNT || !(Date.now() - Date.parse(hit.at || '') < 3_600_000)) return null;
+    return hit.label && hit.display && hit.display.rows.length ? { label: hit.label, display: hit.display } : null;
+  } catch { return null; }
 }
 const nrm = (s: string) => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
 const ACCOUNT = (process.env.E2E_ACCOUNT || CFG.defaultAccount || '').toLowerCase();
@@ -626,7 +639,8 @@ async function runCall(nscm: Nscm, net: PopNet, state: { popup: boolean }, i: nu
   if (n <= 0) { const s = await popSearch(p, o.dlg, net, 60_000); n = await waitPopRows(p, TAG, 5_000); sNote += ` · Search ${s.clicked ? s.recs.length + '건' : '버튼 없음'}${s.timedOut ? '(시간 초과)' : ''}`; bad.push(...s.recs.filter(r => r.status >= 400)); if (s.timedOut) put('LOAD', [], 'ERROR', '팝업 Search 응답', `60초 안에 응답 없음 — 부하 가능(측정 불가)`, ''); }
   // 2026-11-20 T510(SCP0028 H6 EG-6cc339e1 · M3 EG-273588ca '자동 조회 6건 · Search 0건 · 행 0 · 알림 From Site value is required'): 0행 + 필수 알림이면
   //   알림을 닫고 popk3run.fillPopRows(다시 Search → 알림이 가리킨 팝업 콤보 후보를 차례로 골라 Search, 최대 6개)로 행을 만든 뒤 잰다. AS-IS 도 'I' 진입 자동 조회 없음 · From Site 필수(사용자 입력 전제)
-  if (n <= 0) { const al0 = await takePopAlert(p, TAG); if (al0) { const m1 = net.mark(); const f = await withLimit(fillPopRows(p, o.dlg, TAG, net), 240_000, { rows: 0, fill: '필수 칸 채우기 시간 초과(240초)' }); n = f.rows > 0 ? f.rows : await waitPopRows(p, TAG, 3_000); bad.push(...net.since(m1).filter(r => r.status >= 400)); sNote += ` · 필수 알림 '${al0.slice(0, 60)}' → ${f.fill || '채움 없음'}`; } }
+  let filled = false;  // D4: 필수 칸을 채워 나온 목록은 TEXT 시험이 쓰지 않음
+  if (n <= 0) { const al0 = await takePopAlert(p, TAG); if (al0) { filled = true; const m1 = net.mark(); const f = await withLimit(fillPopRows(p, o.dlg, TAG, net), 240_000, { rows: 0, fill: '필수 칸 채우기 시간 초과(240초)' }); n = f.rows > 0 ? f.rows : await waitPopRows(p, TAG, 3_000); bad.push(...net.since(m1).filter(r => r.status >= 400)); sNote += ` · 필수 알림 '${al0.slice(0, 60)}' → ${f.fill || '채움 없음'}`; } }
   await applyPopDomMutations(p, TAG);
   const al = await dlg_alert(nscm);
   const noPerm = /no permission|권한이 없|권한없/i.test(al) || au.recs.some(r => /no permission/i.test(JSON.stringify(r.rows || '')));
@@ -637,7 +651,8 @@ async function runCall(nscm: Nscm, net: PopNet, state: { popup: boolean }, i: nu
   checkConds(put, m, c, k, mainDiv);
   checkPeriod(put, m, c, mainPer);
   const rows = n > 0 ? await popRows(p, TAG) : [];
-  rowsets.push({ call: i, cls: c.cls, trig: `${c.trigger.kind}:${c.trigger.column || c.trigger.control}`, account: ACCOUNT, rows: n, body: au.recs.filter(r => r.rows && r.rows.length === n).map(r => r.body).pop() || au.recs.map(r => r.body).pop() || '', url: au.recs.filter(r => r.rows && r.rows.length === n).map(r => r.url).pop() || '', title: m.title, buttons: m.buttons.map(b => b.text).filter(t => !/^(Open|calendar)$/i.test(t)), columns: rows && rows[0] ? Object.keys(rows[0]).slice(0, 60) : [], sample: (rows || []).slice(0, 3000).map(r => JSON.stringify(Object.fromEntries(Object.entries(r).slice(0, 12)))) });
+  const display = c.trigger.kind === 'COND' && o.label && n > 0 && !filled ? await popDisplay(p, TAG, 200).catch(() => null) : null;  // D4
+  rowsets.push({ run: POP_RUN, at: new Date().toISOString(), label: o.label, display, call: i, cls: c.cls, trig: `${c.trigger.kind}:${c.trigger.column || c.trigger.control}`, account: ACCOUNT, rows: n, body: au.recs.filter(r => r.rows && r.rows.length === n).map(r => r.body).pop() || au.recs.map(r => r.body).pop() || '', url: au.recs.filter(r => r.rows && r.rows.length === n).map(r => r.url).pop() || '', title: m.title, buttons: m.buttons.map(b => b.text).filter(t => !/^(Open|calendar)$/i.test(t)), columns: rows && rows[0] ? Object.keys(rows[0]).slice(0, 60) : [], sample: (rows || []).slice(0, 3000).map(r => JSON.stringify(Object.fromEntries(Object.entries(r).slice(0, 12)))) });
   const dataRes: Row['result'] = bad.length || noPerm ? 'FAIL' : !m.grids.length ? 'NA' : n > 0 ? 'PASS' : '판정필요';
   put('DATA', ['EG441', 'EG440', 'EG370'], dataRes, '팝업 조회 오류 없음 · 데이터 있음(No Permission 0)', `${sNote} · 행 ${n} · 오류 ${bad.map(r => `${r.url} ${r.status}`).join(',') || '없음'} · 알림 '${al.slice(0, 100)}'`, bad.length || noPerm ? `${c.asis_ref} · 문서 SSP45-5·DM-156` : '');
   checkOrder(put, rows, k);
@@ -838,13 +853,32 @@ async function runCorners(nscm: Nscm, state: { popup: boolean }, i: number, c: C
 
 // ─── 메인 텍스트 → 팝업 조건 전달 ───
 async function runTextPass(nscm: Nscm, net: PopNet, state: { popup: boolean }, i: number, c: Call) {
-  const put = makePut(i, c); const p = nscm.page; const pr = await prepare(nscm, c);
+  const put = makePut(i, c); const ob = c.trigger.kind === 'COND' ? popObs(i, c) : null;
+  if (ob) {  // D4: 두 판정(입력 칸, 값 전달)이 다 PASS 일 때만 채택
+    const held: Parameters<typeof put>[] = [];
+    await textPass(nscm, net, state, c, (...a) => { held.push(a); }, ob).catch(() => { held.length = 0; });
+    if (held.length === 2 && held.every(a => a[2] === 'PASS')) { for (const a of held) put(...a); return; }
+    test.setTimeout(test.info().timeout + 240_000); state.popup = false;
+    await nscm.clearDialogs().catch(() => undefined);
+    console.log(`[${TAG}] TEXT #${i}: MAIN 팝업 관측으로 PASS 아님 → 팝업을 열어 다시 잼`);
+  }
+  await textPass(nscm, net, state, c, put, null);
+}
+async function textPass(nscm: Nscm, net: PopNet, state: { popup: boolean }, c: Call, put: ReturnType<typeof makePut>, ob: { label: string; display: PopDisp } | null) {
+  const p = nscm.page; const pr = await prepare(nscm, c);
   if (!pr.ok) { put('TEXT_PASS', ['EG288', 'EG137'], 'ERROR', '메인 텍스트 전달', pr.why, ''); return; }
   if (c.trigger.kind !== 'COND') { put('TEXT_PASS', ['EG288'], 'NA', '메인 텍스트 → 팝업 조건', `트리거 ${c.trigger.kind}`, ''); return; }
-  const m0 = net.mark(); const o = await openPopup(nscm, c, state);
-  if (!o.dlg || o.condIdx == null) { put('TEXT_PASS', ['EG288', 'EG137'], 'ERROR', '메인 텍스트 전달', `${o.how}: ${o.why || '안 열림'}`, ''); return; }
-  await settle(p, net, m0, 30_000); if ((await waitPopRows(p, TAG, 4_000)) <= 0) { await popSearch(p, o.dlg, net, 60_000); await waitPopRows(p, TAG, 5_000); }
-  const d = await popDisplay(p, TAG, 200); await closePopup(p, o.dlg).catch(() => false); await nscm.clearDialogs().catch(() => undefined);
+  let o: { condIdx?: number; label?: string }; let d: PopDisp | null;
+  if (ob) {
+    const hits = (await mainPopupConds(nscm)).filter(x => x.label === ob.label); if (hits.length !== 1) return;
+    o = { condIdx: hits[0].idx, label: ob.label }; d = ob.display;
+  } else {
+    const m0 = net.mark(); const op = await openPopup(nscm, c, state); o = op;
+    if (!op.dlg || op.condIdx == null) { put('TEXT_PASS', ['EG288', 'EG137'], 'ERROR', '메인 텍스트 전달', `${op.how}: ${op.why || '안 열림'}`, ''); return; }
+    await settle(p, net, m0, 30_000); if ((await waitPopRows(p, TAG, 4_000)) <= 0) { await popSearch(p, op.dlg, net, 60_000); await waitPopRows(p, TAG, 5_000); }
+    d = await popDisplay(p, TAG, 200); await closePopup(p, op.dlg).catch(() => false); await nscm.clearDialogs().catch(() => undefined);
+  }
+  if (o.condIdx == null) return;
   const inp = mainPopRoot(p, o.condIdx).locator('input:not([type="hidden"]), textarea').first();
   const editable = await inp.isEditable().catch(() => false);
   put('TEXT_INPUT', ['EG137'], editable ? 'PASS' : 'FAIL', '텍스트 입력 + 아이콘 팝업 공통 입력 칸', `입력 가능 ${editable} · 칸 '${o.label}'`, '문서 GAPPI-1·GAPPI-16');
@@ -863,7 +897,7 @@ async function runTextPass(nscm: Nscm, net: PopNet, state: { popup: boolean }, i
   const d3 = n > 0 ? await popDisplay(p, TAG, 200) : null; const allHas = d3 ? d3.rows.every(r => r.some(x => x.includes(v))) : false;
   const asisPass = c.args.some(a => a.kind === 'CONTROL' && new RegExp((c.trigger.input || '').replace(/^txt/i, ''), 'i').test(a.arg + a.param));
   const ok = (inPop.length || carried) && (n === 0 || allHas || carried);
-  put('TEXT_PASS', ['EG288'], ok ? 'PASS' : asisPass ? 'FAIL' : '판정필요', `메인 입력 '${v}' → 팝업 조건·요청 전달 · 그 기준 조회`, `팝업 조건 표시 [${inPop.join(',')}] · 요청 포함 ${carried} · 행 ${n} · 전행 포함 ${allHas} · 본문 ${recs.map(r => r.body).join(' ').slice(0, 200)} · AS-IS 인자 [${c.args.map(a => `${a.param}=${a.kind}`).join(',')}]`, asisPass ? c.asis_ref : '문서 DM-C5·SSP45REQ-6');
+  put('TEXT_PASS', ['EG288'], ok ? 'PASS' : asisPass ? 'FAIL' : '판정필요', `메인 입력 '${v}' → 팝업 조건·요청 전달 · 그 기준 조회`, `${ob ? '입력값 = 같은 실행 MAIN 팝업 관측(popup_rowsets.json) · ' : ''}팝업 조건 표시 [${inPop.join(',')}] · 요청 포함 ${carried} · 행 ${n} · 전행 포함 ${allHas} · 본문 ${recs.map(r => r.body).join(' ').slice(0, 200)} · AS-IS 인자 [${c.args.map(a => `${a.param}=${a.kind}`).join(',')}]`, asisPass ? c.asis_ref : '문서 DM-C5·SSP45REQ-6');
   state.popup = false; await closePopup(p, d2).catch(() => false);
 }
 

@@ -1,0 +1,130 @@
+{
+ "at": "2026-11-29 18:34:29",
+ "area": {
+  "area": "FACTS",
+  "name": "AS-IS 사실 추출기(잠금 외)",
+  "path_regex": "^tools/Harness/verify/facts_\\w+\\.py$|^tools/AsisFacts/|^tools/Harness/rules/facts_scan_ignore\\.csv$|^tools/Harness/prompts/vmo_work_facts\\.md$",
+  "status": "covered",
+  "detector": "AS-IS 사실 미해결 묶음(facts_scan.py)",
+  "scan_cmd": "tools/Harness/verify/facts_scan.py",
+  "hint": "tools/Harness/prompts/vmo_work_facts.md",
+  "note": "2026-11-28 VMO 개선안 20261128093534_SELF(세션 2 · 편집 25 반복 이관)",
+  "since": "2026-11-28 09:48"
+ },
+ "scanAt": "2026-11-29 12:44:00",
+ "totals": {
+  "UNRESOLVED": 55,
+  "WRAPS_FOX_REQUEST": 733,
+  "BIZ_NOT_FOUND": 120,
+  "COMBO_UNRESOLVED": 61,
+  "INPUT_MIXED": 0,
+  "INPUT_STALE": 6
+ },
+ "ignored": {
+  "QACommonDataBLL 클래스 저장소 소스 없음(DataService.cs:593 상수만) · QAUp": 3,
+  "QACommonDataBLL 클래스 저장소 소스 없음(DataService.cs:593 상수만) · _qai": 1,
+  "SP 이름 = 정의 XML 을 호출자 매개변수 page_path·procedureId 로 찾은 값(AppSe": 3,
+  "예제 프로젝트 06.Sample Form1.cs:103 · SampleOrders 클래스 저장소 소스 없음(": 1,
+  "SP 이름 = 생성자 인자 pServiceCallName인데 활성 생성 호출 0건(FPC0001_ExcelI": 15,
+  "SP 이름 = 공통코드 MASTER_VALIDATION 조회 결과 SEGMENT5(SCP0039_Valida": 2,
+  "시퀀스 이름 = SEQ1_ + 실행 인자 프로그램명(Program.cs:73 args[0] · Program": 2
+ },
+ "items": [
+  {
+   "key": "U|5f747d56|fox 후보식 {?lstSQL[jdx]}",
+   "what": "fox 후보식 {?lstSQL[jdx]}",
+   "kind": "UNRESOLVED",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "(공통) excuteQuryException:306"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "excuteQuryException:306",
+     "file": "GSCM/20.RFC/SAPRFC_Batch_NERP/Library/DBWork.cs",
+     "text": "DBWork.excuteQuryException {?lstSQL[jdx]}"
+    }
+   ]
+  },
+  {
+   "key": "U|94ff0496|fox 후보식 {?rtxtSQL.Text}",
+   "what": "fox 후보식 {?rtxtSQL.Text}",
+   "kind": "UNRESOLVED",
+   "count": 1,
+   "screens": [
+    "FP01991"
+   ],
+   "refs": [
+    "FP01991 btnSave_Click:193"
+   ],
+   "samples": [
+    {
+     "screen": "FP01991",
+     "ref": "btnSave_Click:193",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP01991_ConfigSetting/FP01991_ConfigSetting_SqlPopup.cs",
+     "text": "FP01991_ConfigSetting_SqlPopup.btnSave_Click {?rtxtSQL.Text}"
+    }
+   ]
+  },
+  {
+   "key": "U|d4de1bf6|fox 후보식 {?string.Empty}{?dt.Rows[N][\"…\"]}",
+   "what": "fox 후보식 {?string.Empty}{?dt.Rows[N][\"…\"]}",
+   "kind": "UNRESOLVED",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "(공통) OnSave_Click:261"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "OnSave_Click:261",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
+     "text": "ExcelUploadForm2.OnSave_Click {?string.Empty}{?dt.Rows[0][\"storage_sql_id\"]}"
+    }
+   ]
+  },
+  {
+   "key": "U|e1061bc5|fox 후보식 {?DMN_SalesPlanVersionCutOffPopUp.sFoxData",
+   "what": "fox 후보식 {?DMN_SalesPlanVersionCutOffPopUp.sFoxData}",
+   "kind": "UNRESOLVED",
+   "count": 1,
+   "screens": [
+    "DM0021"
+   ],
+   "refs": [
+    "DM0021 SaveData:327"
+   ],
+   "samples": [
+    {
+     "screen": "DM0021",
+     "ref": "SaveData:327",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/POPUP/DM0021_SalesPlanVersionCutOffPopUp.cs",
+     "text": "DM0021_SalesPlanVersionCutOffPopUp.SaveData {?DM0021_SalesPlanVersionCutOffPopUp.sFoxData}"
+    }
+   ]
+  },
+  {
+   "key": "U|e730e757|fox 후보식 {?DMFN_MDFVersionPopUp.sFoxData}",
+   "what": "fox 후보식 {?DMFN_MDFVersionPopUp.sFoxData}",
+   "kind": "UNRESOLVED",
+   "count": 1,
+   "screens": [
+    "DMF0044"
+   ],
+   "refs": [
+    "DMF0044 SaveData:327"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0044",
+     "ref": "SaveData:327",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/POPUP/DMF0044_MDFVersionPopUp.cs",
+     "text": "DMF0044_MDFVersionPopUp.SaveData {?DMF0044_MDFVersionPopUp.sFoxData}"
+    }
+   ]
+  }
+ ]
+}

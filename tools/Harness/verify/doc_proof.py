@@ -12,7 +12,7 @@
 
   python tools/Harness/verify/doc_proof.py   → Doc/verify/_doc_proof.csv · _doc_proof_rows.csv · 콘솔 요약
 """
-import collections, csv, datetime, glob, json, os, re
+import collections, csv, datetime, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 V = os.path.join(ROOT, 'Doc', 'verify')
 TARGET = {'DEFECT', '', 'REQ', 'OPEN'}
@@ -106,6 +106,10 @@ def c_reasons(V, rules, refs):
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 _doc_proof.csv, _doc_proof_rows.csv 를 다시 씀
+    bad = set(sys.argv[1:])
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     D = rd(os.path.join(V, 'defects_classified.csv')); T = [r for r in D if r['status'] in TARGET]
     defs = {d['check']: d for d in rd(os.path.join(HERE, 'mapping_checkdefs.csv'))}
     leds = sorted(glob.glob(os.path.join(V, '*', 'verify_ledger.csv')))
@@ -200,4 +204,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

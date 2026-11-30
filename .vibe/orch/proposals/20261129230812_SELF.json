@@ -1,0 +1,250 @@
+{
+  "id": "20261129230812_SELF",
+  "at": "2026-11-29T23:08:12+09:00",
+  "ms": 1795961292508,
+  "source": "self",
+  "status": "applied",
+  "sig": "lock_rules.csv file 칸이 클래스를 보지 않고 메서드 줄 만으로 정해져 다른 파일을 가리킴 n행 잠금을 계산한 클래스의 파일을 먼저 씀",
+  "title": "lock_rules.csv file 칸이 클래스를 보지 않고 (메서드, 줄)만으로 정해져 다른 파일을 가리킴(104행): 잠금을 계산한 클래스의 파일을 먼저 씀",
+  "evidence": "입력 key L2|93bd0e11 samples 는 EditButton:1067 을 DMF0003_MktFcst.cs, 969 를 DMF0003_T_MktFcst.cs 로 안내함. 원문은 다름. DMF0003_MktFcst.cs:1067 은 Monthly M_ 잠금이고 Daily D_ 잠금은 DMF0003_1_MktFcst.cs:1067. DMF0003_T_MktFcst.cs:969 는 'iResultCol2 = iCol' 이고 Daily D_ 잠금은 DMF0003_MktFcst.cs:969. 원인 코드: facts_lockrules.py:1726 _fof = {(method, line): file} 에 클래스 조건이 없어 뒤에 나온 파일이 남음, :1727 fbase, :1729 l['file'] = fbase(l). 측정(2026-11-29 23:06 이후, 읽기 전용 스크립트): lock_rules.csv 1,415행 중 file 칸 파일에 그 (메서드, 줄) GRID_LOCK 이 actions.csv 에 없는 행 104건(DMF0003 17, DMF0005 17, DMF0020 9, DMF0042 61). 그 중 97건은 GRID_LOCK 파일 후보가 1개. 두 파일에 같은 줄 잠금이 있어 표시만 바뀐 행은 이 수치에 없음(미측정). 소비처: Doc/e2e/specs/_trace.spec.ts:2468 condOfLine 과 :3531~3533 ASIS D3 행이 asis_ref 파일 이름과 l.file 을 맞춰 규칙을 찾고, 다르면 규칙 없음으로 처리함. 소비처의 실제 화면 결과 영향 건수는 미측정",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: _fof 를 전체 acts 의 (메서드, 줄)로 만들어 마지막 파일이 남음. 후: 같은 (메서드, 줄) 표를 순서대로 덮음. ① 종전 전체 acts ② class == main_cls ③ class == main_cls 이고 kind == GRID_LOCK. 다른 클래스는 --class 하위 실행마다 main_cls 가 그 클래스라 같은 규칙이 적용됨. fbase 를 쓰는 편집 기대 ref, 색 규칙 ref 도 같은 표를 씀. 덮는 순서를 함수(예 file_of(acts, cls))로 빼서 selftest 로 시험하고 주석에 DMF0003_1_MktFcst EditButton:1067, DMF0003_MktFcst EditButton:969 를 근거로 적음. cond, columns, expand, locked 계산은 바꾸지 않음",
+  "verify": "① python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS(추가 시험: 같은 메서드·줄이 두 클래스에 있으면 main_cls 파일, main_cls 에 없으면 종전 파일) ② lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸이 file 과 ref 뿐이고 cond·columns·locked·expand·new_row·existing_row 0건. 바뀐 화면을 목록으로 적고 화면마다 1행 이상 원문 줄에 잠금 문장이 있는지 확인 ③ engine_selfcheck.py PASS ④ 위 측정 재실행: file 칸 파일에 GRID_LOCK 없는 행 104 → 0(0이 아니면 남은 행 목록 기록) ⑤ lockfacts_scan.py 의 EditButton:1067 samples.file 이 DMF0003_1_MktFcst.cs, 969 가 DMF0003_MktFcst.cs",
+  "rollback": "facts_lockrules.py 의 _fof 만드는 부분을 종전 한 줄로 되돌리고 화면 사실 다시 생성",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(메서드, 줄만으로 파일을 고름) 2건째. T733 = lockfacts_scan src_map, 이번 = facts_lockrules _fof. T733 은 file 칸을 믿고 맞추게 고쳤으나 file 칸 값 자체가 틀림",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T23:08:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T23:14:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2349, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self2308"
+    },
+    {
+      "at": "2026-11-29T23:14:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T23:27:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2349, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T23:27:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건. 2026-11-29 23:14:50~23:21:15. selftest PASS 65 → 68 ALL PASS. regen-compare 51화면 실패 0 → 0, 행 수 차이 0 → 0, 바뀐 칸 0 → 0. file 칸 어긋난 행 104 → 0(1,415행). lock_rules 170행 file 칸, edit_expect 166행 ref 칸만 바뀜(DMF0003, DMF0005, DMF0020, DMF0042). EditButton:1067 samples DMF0003_MktFcst.cs → DMF0003_1_MktFcst.cs · 변경 112개 파일 · 대상 목록 밖 변경 109개: Doc/asisfacts/screens/DMF0003/color_rules.csv, Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+      "log": ".vibe\\logs\\2026-11-29T23-14-34_claude_orch.log",
+      "sec": 420,
+      "costUsd": 1.3453863,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0082/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0005/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0007/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0016/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0028/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0033/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0037/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0041/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0084/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0096/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0100/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0104/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0108/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0111/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0122/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0125/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0127/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0131/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0003/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0005/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0014/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0023/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0024/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0025/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0200/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/facts_lockrules.py",
+        "Doc/asisfacts/screens/DMF0004/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0004/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0004/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0004/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0006/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0008/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0008/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0008/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0008/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0014/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0035/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0035/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0035/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0035/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0040/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0040/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0040/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0040/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0048/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0048/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0048/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0048/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0053/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0053/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0053/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0053/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0068/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0068/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0068/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0068/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0072/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0072/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0072/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0072/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0074/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0074/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0074/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0074/lock_rules.csv",
+        "Doc/asisfacts/screens/SCM0007/color_rules.csv",
+        "Doc/asisfacts/screens/SCM0007/edit_expect.csv",
+        "Doc/asisfacts/screens/SCM0007/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SCM0007/lock_rules.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|93bd0e11|int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol).Replace(\"D_\", \"\"))",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "facts_lockrules.py",
+        "fn": "main"
+      }
+    ],
+    "events": [
+      {
+        "type": "lock_rules",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795961320719,
+  "autoFp": "74814d1ffe",
+  "applyStartMs": 1795961673818,
+  "verifyJudge": {
+    "at": "2026-11-29T23:21:41+09:00",
+    "verified": true,
+    "text": "실행 통과 5건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2349, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self2308",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795962437052,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 PASS 65줄 ALL PASS → 반영 뒤 PASS 68, FAIL 0, rc 0, ALL PASS. 추가 3건(T745): 같은 메서드·줄이 두 클래스 = 그 클래스 파일, 클래스에 없는 줄 = 종전 파일, 같은 클래스 두 파일 = 잠금 문장 파일. 종전 코드에서 새 시험이 실패하는지는 실행하지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "lockfacts_scan.py --regen-compare 51화면: 반영 전 실패 0, 행 수 차이 0, 바뀐 칸 0 → 반영 뒤 실패 0, 행 수 차이 0, 바뀐 칸 0(UNKNOWN 239, RAW 규칙 215, RAW 원자 783, 근사 범위 24, 칸 미해석 27 전후 같음). 사진(lockfacts_snap/20261129_231720)과 전체 칸 대조: lock_rules 170행 file 만, edit_expect 166행 ref 만, edit_expect_sheets 0행. 그 밖의 칸 변경 0건. 바뀐 화면 lock_rules: DMF0003 22, DMF0005 50, DMF0020 14, DMF0042 84. 원문 줄에 잠금 문장이 있는 행 전 → 후: DMF0003 5 → 22/22, DMF0005 35 → 50/50, DMF0020 5 → 14/14, DMF0042 23 → 84/84"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 뒤 [selfcheck] PASS, 10종 0(신규 0), 106.1초. DB 필요 selftest 3개 미실행. 반영 전 값은 이번에 실행하지 않음(직전 기록 11-29 19:20 PASS 신규 0)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "측정 스크립트: 반영 전 rows 1415 bad 104(DMF0003 17, DMF0005 17, DMF0020 9, DMF0042 61) → 반영 뒤 rows 1415 bad 0"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "lockfacts_scan.scan(0) samples.file: EditButton:1067 DMF0003_MktFcst.cs → DMF0003_1_MktFcst.cs, EditButton:969 DMF0003_T_MktFcst.cs → DMF0003_MktFcst.cs. totals L1 344 L2 121 L3 21 L4 27 L5 0, 묶음 107, 예외 677 전후 같음. 결과 파일 lockfacts_scan.json 은 다시 쓰지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-29 23:14:50~23:21:15. selftest PASS 65 → 68 ALL PASS. regen-compare 51화면 실패 0 → 0, 행 수 차이 0 → 0, 바뀐 칸 0 → 0. file 칸 어긋난 행 104 → 0(1,415행). lock_rules 170행 file 칸, edit_expect 166행 ref 칸만 바뀜(DMF0003, DMF0005, DMF0020, DMF0042). EditButton:1067 samples DMF0003_MktFcst.cs → DMF0003_1_MktFcst.cs, 969 DMF0003_T_MktFcst.cs → DMF0003_MktFcst.cs. engine_selfcheck 반영 전 미실행 → 반영 뒤 '[selfcheck] PASS' 신규 0(106.1초)",
+    "note": "검증 2번 실행이 Doc/asisfacts/screens 51화면 사실 파일을 다시 생성함. 되돌릴 때는 코드를 되돌린 뒤 사실도 다시 생성해야 함. 임시 비교 결과 lockfacts_regen_2308_before.json, lockfacts_regen_2308_after.json 은 지움. 측정 스크립트는 저장소 밖(사용자 Temp 폴더 vmo2308)에 남음. 미측정: 4화면 ASIS D3 행 판정 변화 건수, 색 규칙 ref 변화 건수"
+  },
+  "snap": "prop_20261129230812_SELF"
+}

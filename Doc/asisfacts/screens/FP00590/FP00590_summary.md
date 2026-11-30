@@ -240,7 +240,7 @@
 | event:this.Load | Form_Load > InitControls | 242 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls > SetControlByCurrStageInfo | 267 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls | 325 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_LookUp_AllData] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 325 | FP\Common\XpCommonAmend#find_LookUp_AllData | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_LookUp_AllData.sql |
+| event:this.Load | Form_Load > InitControls | 325 | FP\Common\XpCommonAmend#find_LookUp_AllData | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_LookUp_AllData.sql |
 | event:this.Load | Form_Load > InitControls | 359 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls | 399 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls | 404 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
@@ -298,7 +298,7 @@
 | FP_Planning.PR_UI_FP00590_PLAN_CONTROL_RELEASE | MATCH | 24 | SP PR_UI_FP00590_PLAN_CONTROL_RELEASE | EXEC:PR_UI_FP00590_PLAN_CONTROL_RELEASE | ⚠ DB에 SP 없음 |
 | FP_Planning.PR_UI_FP00590_PLAN_CONTROL_WOWSTATUS | MATCH | 5 | SP PR_UI_FP00590_PLAN_CONTROL_WOWSTATUS | EXEC:PR_UI_FP00590_PLAN_CONTROL_WOWSTATUS | ⚠ DB에 SP 없음 |
 | FP_Planning.PR_UI_FP00590_REPLAN_POPUP | MATCH | 5 | SP PR_UI_FP00590_REPLAN_POPUP | EXEC:PR_UI_FP00590_REPLAN_POPUP | ⚠ DB에 SP 없음 |
-| FP\Common\XpCommonAmend#find_LookUp_AllData | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_LookUp_AllData.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\XpCommonAmend#find_LookUp_AllData | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_LookUp_AllData.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
 | FP\Planning\FP00590_RELEASE_P#update_MRP_Transit | MATCH | 2 | [sql] foxquery_sql\FP_Planning_FP00590_RELEASE_P_update_MRP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
 | FP\Planning\FP00591#findIsTotalInstance | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP00591_findIsTotalInstance.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
 
@@ -400,32 +400,14 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetCheckedListValue | InitControls:217, InitControls:223, SetChangedControl:268, SetChangedControl:273, FindData_Main:519, FindData_Main:520, btnFind_Click:1076, dtpPlanDate_ValueChanged:1189 | CString.GetCheckedListValue | CODE |
+| GetCheckedListValue | Save_Data_PlanInfo:281, btnCreatePlan_ClickAsync:706, SetDsinDataByControl:1020, SetDsinDataByControl:1023, cboPlanID_SelectedIndexChanged:1824, cboOperation_SelectedIndexChanged:2048, chkStatus_Click:2114, SetPreFixDate:2317 | CString.GetCheckedListValue | CODE |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
 | this | Load | Form_Load | .ctor:112 |
-| this.spdMain | CellClick | SpdMain_CellClick | InitializeComponent:123 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:124 |
-| this.spdMain | ComboSelChange | SpdMain_ComboSelChange | InitializeComponent:125 |
-| this.btnWowStatus | Click | btnWowStatus_Click | InitializeComponent:224 |
-| this.dtpPlanDate | ValueChanged | dtpPlanDate_ValueChanged | InitializeComponent:262 |
-| this.btnSql | Click | btnSql_Click | InitializeComponent:358 |
-| this.btnPlanInfo | Click | btnPlanInfo_Click | InitializeComponent:690 |
-| this.chkStatus | CheckedChanged | chkStatus_CheckedChanged | InitializeComponent:764 |
-| this.btnFind | Click | btnFind_Click | InitializeComponent:803 |
-| this | Activated | FP00590_Plan_Control_Activated | InitializeComponent:916 |
-| this | Deactivate | FP00590_Plan_Control_Deactivate | InitializeComponent:917 |
-| this | FormClosing | FP00590_Plan_Control_FormClosing | InitializeComponent:918 |
 | this.btnRelease | Click | btnRelease_Click | InitializeComponent:314 |
 | this.btnCancel | Click | btnCancel_Click | InitializeComponent:351 |
-| this | Load | Form_Load | .ctor:152 |
-| cboPlanGroup | SelectedIndexChanged | CboPlanGroup_SelectedIndexChanged | InitEvent:173 |
-| cboSite | SelectedIndexChanged | CboSite_SelectedIndexChanged | InitEvent:174 |
-| this | Deactivate | FP00590_Plan_Control_Deactivate | InitEvent:176 |
-| popSql | OnSql | RunSqlSource | btnSql_Click:1176 |
-| this | _DoEngineRunSelectEvent1 | DisplayEngineRunData | ChartThread_Start:1305 |
 | this.btnSql | Click | btnSql_Click | InitializeComponent:191 |
 | this.btnClose | Click | btnClose_Click | InitializeComponent:495 |
 | this.btnSave | Click | btnRelease_Click | InitializeComponent:532 |
@@ -497,36 +479,53 @@
 | this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:799 |
 | this | Load | Form_Load | .ctor:175 |
 | popSql | OnSql | RunSqlSource | btnSql_Click:905 |
+| this.spdMain | CellClick | SpdMain_CellClick | InitializeComponent:123 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:124 |
+| this.spdMain | ComboSelChange | SpdMain_ComboSelChange | InitializeComponent:125 |
+| this.btnWowStatus | Click | btnWowStatus_Click | InitializeComponent:224 |
+| this.dtpPlanDate | ValueChanged | dtpPlanDate_ValueChanged | InitializeComponent:262 |
+| this.btnSql | Click | btnSql_Click | InitializeComponent:358 |
+| this.btnPlanInfo | Click | btnPlanInfo_Click | InitializeComponent:690 |
+| this.chkStatus | CheckedChanged | chkStatus_CheckedChanged | InitializeComponent:764 |
+| this.btnFind | Click | btnFind_Click | InitializeComponent:803 |
+| this | Activated | FP00590_Plan_Control_Activated | InitializeComponent:916 |
+| this | Deactivate | FP00590_Plan_Control_Deactivate | InitializeComponent:917 |
+| this | FormClosing | FP00590_Plan_Control_FormClosing | InitializeComponent:918 |
+| this | Load | Form_Load | .ctor:152 |
+| cboPlanGroup | SelectedIndexChanged | CboPlanGroup_SelectedIndexChanged | InitEvent:173 |
+| cboSite | SelectedIndexChanged | CboSite_SelectedIndexChanged | InitEvent:174 |
+| this | Deactivate | FP00590_Plan_Control_Deactivate | InitEvent:176 |
+| popSql | OnSql | RunSqlSource | btnSql_Click:1176 |
+| this | _DoEngineRunSelectEvent1 | DisplayEngineRunData | ChartThread_Start:1305 |
 
 ## 6. 컨트롤 (373개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 142 | lblSql, layoutControlItem8, lblSite, layoutControlItem2, layoutControlItem9, layoutControlItem5, layoutControlItem1, layoutControlItem6, layoutControlItem7, layoutControlItem3, layoutControlItem7, layoutControlItem1, layoutControlItem2, layoutControlItem6, layoutControlItem4 … |
-| UsrLabel | 53 | usrLabel2, usrLabel1, lblTitle, usrLabel4, usrLabel3, usrLabel1, usrLabel2, lblTitle, usrLabel11, usrLabel10, usrLabel9, usrLabel8, usrLabel7, usrLabel6, usrLabel4 … |
-| UsrButton | 35 | btnWowStatus, btnSql, btnPlanInfo, btnFind, btnRelease, btnCancel, btnSql, btnClose, btnSave, btnFind, btnOK, btnExport, btnClose, btnFind, btnSql … |
-| UsrLayoutControl | 20 | usrLayoutControl1, usrLayoutControl3, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl3, usrLayoutControl1, usrLayoutControl3, usrLayoutControl1 … |
-| LayoutControlGroup | 20 | layoutControlGroup1, layoutControlGroup3, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup3, layoutControlGroup1, layoutControlGroup3, layoutControlGroup1 … |
+| LayoutControlItem | 142 | layoutControlItem7, layoutControlItem1, layoutControlItem2, layoutControlItem6, layoutControlItem4, layoutControlItem3, layoutControlItem8, layoutControlItem9, layoutControlItem10, layoutControlItem1, layoutControlItem2, layoutControlItem5, lblSql, layoutControlItem11, layoutControlItem7 … |
+| UsrLabel | 53 | lblTitle, usrLabel4, usrLabel3, usrLabel1, usrLabel2, lblTitle, usrLabel11, usrLabel10, usrLabel9, usrLabel8, usrLabel7, usrLabel6, usrLabel4, usrLabel2, usrLabel1 … |
+| UsrButton | 35 | btnRelease, btnCancel, btnSql, btnClose, btnSave, btnFind, btnOK, btnExport, btnClose, btnFind, btnSql, btnClose, btnSave, btnClose, btnNoFixDate2 … |
+| UsrLayoutControl | 20 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl3, usrLayoutControl1, usrLayoutControl3, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1 … |
+| LayoutControlGroup | 20 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup3, layoutControlGroup1, layoutControlGroup3, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1 … |
 | UsrTextBox | 16 | txtFixDate, txtPlanHorizon, txtBasisPlan, txtEndDate, txtPlanType, txtFixOption, txtStartDate, txtAmendFixDate, txtDemandHorizon, txtConfigSet, txtPlanGroup, txtSite, txtBasePlanID, txtPlanID, txtPlanGroup … |
-| UsrConditionPanel | 12 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel2, usrConditionPanel1, usrConditionPanel2, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
-| FpSpread | 10 | spdMain, spdSub, spdMain, spdMain, spdMain, spdSub, spdSub, spdMain, spdMain, spdMain |
-| SheetView | 10 | spdMain_Sheet1, spdSub_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdSub_Sheet1, spdSub_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
+| UsrConditionPanel | 12 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel2, usrConditionPanel1, usrConditionPanel2, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
 | ImageList | 10 | imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1 |
-| UsrCombo | 8 | cboPlanGroup, cboSite, cboPlanID, cboOperation, cboBasePlanID, cboPlanID, cboSyncPlanID, cboDraftPlanID |
-| UsrCheckBox | 7 | chkStatus, chk_MRP, chkPreFix2, chkPreFix, chkStatus, chkStatus, chk_MRP |
+| FpSpread | 10 | spdMain, spdMain, spdMain, spdSub, spdSub, spdMain, spdMain, spdMain, spdMain, spdSub |
+| SheetView | 10 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdSub_Sheet1, spdSub_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdSub_Sheet1 |
+| UsrCombo | 8 | cboPlanID, cboOperation, cboBasePlanID, cboPlanID, cboSyncPlanID, cboDraftPlanID, cboPlanGroup, cboSite |
 | UsrMultiLineEditor | 7 | txtPlanGroup, txtDescription, txtPlanID, txtPlanGroup, txtDescription, txtPlanID, txtTargetTime |
+| UsrCheckBox | 7 | chk_MRP, chkPreFix2, chkPreFix, chkStatus, chkStatus, chk_MRP, chkStatus |
 | DateTimePicker | 5 | dtpFixDate1, dtpFixDate2, dtp_MstChk_EndDate, dtpFixDate1, dtpFixDate2 |
 | RadioGroup | 5 | rdoGroup3, rdoGroup2, rdoGroup1, rdoGroup2, rdoGroup1 |
+| TextBox | 3 | txtDescription, txtDescription, txtSCPTargetID |
 | EmptySpaceItem | 3 | emptySpaceItem7, emptySpaceItem7, emptySpaceItem7 |
 | Panel | 3 | StockPanel, StockPanel, StockPanel |
-| TextBox | 3 | txtDescription, txtDescription, txtSCPTargetID |
 | UsrDateRangePicker2 | 2 | drpPeriod, drpPeriod |
 | UsrDatePicker2 | 1 | dtpPlanDate |
 | Splitter | 1 | splitter1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 325 | InitControls | FP\{?default:part_service}\XpCommonAmend#find_LookUp_AllData | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |
@@ -565,8 +564,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: {?sSheetName}, PlanControl, EngineRun, ReleaseTotalPoup || ReleaseGroupTotalPopup, ReleaseTotalPoup || ReleaseTotalPopup, WoWStatusPopup
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:188, SetSheetHeaderColumn_FP@InitSpread:324, SetSheetHeaderColumn_FP@InitSpread:363, SetSheetHeaderColumn_FP@SetSpreadInit:303, SetSheetHeaderColumn_FP@InitSpread:615, SetSheetHeaderColumn_FP@InitSpread:497, SetSheetHeaderColumn_FP@SetSpreadInit:199
+- 코드에서 생성하는 시트: {?sSheetName}, ReleaseTotalPoup || ReleaseGroupTotalPopup, EngineRun, ReleaseTotalPoup || ReleaseTotalPopup, WoWStatusPopup, PlanControl
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:188, SetSheetHeaderColumn_FP@SetSpreadInit:303, SetSheetHeaderColumn_FP@InitSpread:615, SetSheetHeaderColumn_FP@InitSpread:497, SetSheetHeaderColumn_FP@SetSpreadInit:199, SetSheetHeaderColumn_FP@InitSpread:324, SetSheetHeaderColumn_FP@InitSpread:363
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
 |---|---|---:|---|---|---|---|---|

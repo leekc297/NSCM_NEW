@@ -38,7 +38,7 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   ev.emit('step.end', { task: 'S8.checklistRun', name: 'CheckList', actor: 'script', status: 'OK', ms_run: 600000 });
   ev.emit('step.end', { task: 'S8.checklistRun', name: 'CheckList', actor: 'script', status: 'FAIL', ms_run: 200000 });
   ev.emit('chain.end', { chain: 'checklist', chainLabel: 'CheckList', ok: false, ms_run: 800000, claudeRan: 0, claudeSkipped: 1 });
-  ev.emit('claude.end', { exit: 0, ms_run: 30000, costUsd: 0.5 });
+  ev.emit('claude.start', { wb: 0, source: 'orch' }); ev.emit('claude.end', { exit: 0, ms_run: 30000, costUsd: 0.5 }); // 짝 맞춤 집계(개선안 20261130010108_REVIEW)라 시작을 끝 앞에 넣음
   watch.raise('R4', { screen: 'TST0001', sig: 'R4|admit|TST0001', title: '대기 지연', evidence: {} });
   await sleep(300); watch.update(watch.list()[0].id, { status: 'closed' });
   const d = im.digest(7);
@@ -50,11 +50,24 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   // 끝 사건 없는 대기 2건(없는 PID) · wait.gone 1건 · 끝 사건 없는 Claude 호출 1건 → 집계에 unfinished 로 나온다(개선안 20261119193539_REVIEW_4)
   ev.emit('wait.start', { kind: 'dbwin', screen: 'TST0091', pid: 999991, src: 'py' }); ev.emit('wait.start', { kind: 'dbwin', screen: 'TST0092', pid: 999992, src: 'py' });
   ev.emit('wait.start', { kind: 'dbwin', screen: 'TST0093', pid: 999993, src: 'py' }); ev.emit('wait.end', { kind: 'dbwin', screen: 'TST0093', pid: 999993, src: 'py', sec_wait: 30, gave_up: false });
-  ev.emit('wait.gone', { kind: 'dbwin', screen: 'TST0091', waiter_pid: 999991, sec_wait: 1749 }); for (let i = 0; i < 3; i++) ev.emit('claude.start', { wb: 0, source: 'orch' }); ev.emit('claude.end', { exit: 0, ms_run: 1000 }); // 시작 3 · 끝 2(앞에서 넣은 끝 1건 포함) = 끝 사건 없는 호출 1
+  ev.emit('wait.gone', { kind: 'dbwin', screen: 'TST0091', waiter_pid: 999991, sec_wait: 1749 }); ev.emit('claude.start', { wb: 0, source: 'orch', childPid: 880001 });
+  const openLabel = '끝 기록 없는 호출 '.repeat(20); const t108 = Date.now() - 300000; ev.emit('claude.start', { ms: t108, pid: 999994, wb: 1, screen: 'TSTK001', source: 'chain', label: openLabel, childPid: 880002 });
+  ev.emit('claude.end', { exit: 0, ms_run: 1000, childPid: 880001 }); // 시작 3 · 끝 2(앞에서 넣은 시작, 끝 1쌍 포함) = 끝 사건 없는 호출 1(TSTK001)
   { const d2 = im.digest(7); const wd = d2.waits.find(x => x.kind === 'dbwin'); const wa2 = d2.waits.find(x => x.kind === 'admit');
     chk('집계: 끝 사건 없는 대기 1건(사라진 대기 1건 제외) · 화면 목록 · 사라진 대기 1건', wd && wd.started === 3 && wd.unfinished === 1 && wd.unfinishedLive === 0 && wd.unfinishedScreens.join(',') === 'TST0092' && wd.gone === 1 && wd.goneSec === 1749 && wd.n === 1 && wd.totalSec === 30, JSON.stringify(wd));
     chk('집계: 기존 항목은 그대로(admit 3건 1500초)', wa2 && wa2.n === 3 && wa2.totalSec === 1500 && wa2.unfinished === 0);
-    chk('집계: 끝 사건 없는 Claude 호출 1건', d2.claude.started === 3 && d2.claude.calls === 2 && d2.claude.unfinished === 1, JSON.stringify(d2.claude)); }
+    chk('집계: 끝 사건 없는 Claude 호출 1건', d2.claude.started === 3 && d2.claude.calls === 2 && d2.claude.unfinished === 1, JSON.stringify(d2.claude));
+    // 개선안 20261128230405_REVIEW: claude.end 3건, 용도 2종 → byPurpose 2행, n 합 = calls
+    const bp = im.claudeByPurpose([{ type: 'claude.end', source: 'orch', label: '개선안 반영 R1 같은 문제', exit: 0, ms_run: 5000 }, { type: 'claude.end', source: 'orch', label: '개선안 반영 R2', exit: 1, ms_run: 3000 }, { type: 'claude.end', source: 'prompt', label: '', exit: 0, ms_run: 1000, timedOut: true }]);
+    const bpa = bp.find(x => x.purpose === '개선안 반영'); const bpp = bp.find(x => x.purpose === '프롬프트');
+    chk('집계: Claude 용도별 3건 → 2행 · n 합 3 · 소요 큰 순 · 실패 1 · 시간 초과 1', bp.length === 2 && bp.reduce((a, x) => a + x.n, 0) === 3 && bp[0].key === 'orch 개선안 반영' && bpa.n === 2 && bpa.sec === 8 && bpa.fail === 1 && bpp.n === 1 && bpp.timedOut === 1, JSON.stringify(bp));
+    const db = d2.claude.byPurpose; chk('집계: digest claude.byPurpose n 합 = calls', Array.isArray(db) && db.reduce((a, x) => a + x.n, 0) === d2.claude.calls, JSON.stringify(db)); }
+  // 개선안 20261130010108_REVIEW: 끝 기록 없는 호출 1건(TSTK001) + run.cut(what claude)로 끊긴 호출 1건(TSTK002) → unfinished 1, unfinishedRows 1행, cutByReload 1. 주인 PID 가 다른 run.cut 항목은 맞추지 않음
+  { ev.emit('claude.start', { ms: t108 + 1000, pid: 999995, wb: 2, screen: 'TSTK002', source: 'chain', label: '끊긴 호출', childPid: 880003 });
+    ev.emit('run.cut', { owner: 999995, runs: [{ what: 'claude', owner: 999996, screen: 'TSTK001', t0: t108 }, { what: 'claude', owner: 999995, screen: 'TSTK002', label: '끊긴 호출', t0: t108 + 1000 }] });
+    const c8 = im.digest(7).claude; const rw = c8.unfinishedRows || []; const r0 = rw[0] || {};
+    chk('집계: 끝 기록 없는 Claude 호출 목록 1행(화면, 출처, 라벨 80자, pid, childPid, 주인 생존 false)', rw.length === 1 && r0.screen === 'TSTK001' && r0.source === 'chain' && r0.label === openLabel.slice(0, 80) && r0.pid === 999994 && r0.childPid === 880002 && r0.live === false && !!r0.at, JSON.stringify(rw));
+    chk('집계: run.cut 으로 끊긴 Claude 호출 = unfinished 에서 빼고 cutByReload 1, started 4, calls 2 그대로', c8.unfinished === 1 && c8.cutByReload === 1 && c8.started === 4 && c8.calls === 2, JSON.stringify({ u: c8.unfinished, cut: c8.cutByReload, s: c8.started, n: c8.calls })); }
   // 개선안 20261120115806_VISION: 끊긴 체인 끝 기록에 실행 단계 수 · chain.start 뒤 chain.end 없는 체인 = 끝 기록 없음
   { const Module = require('module'); const vs = new Proxy({}, { get: (t, k) => { if (k === 'window') return new Proxy({}, { get: () => () => Promise.resolve(undefined) }); if (k === 'commands') return { executeCommand: () => Promise.resolve(), registerCommand: () => ({ dispose() { } }) }; if (k === 'workspace') return { getConfiguration: () => ({ get: () => undefined }), workspaceFolders: [] }; if (k === 'Uri') return { file: f => ({ fsPath: f }), parse: s => s }; return function () { }; } });
     const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? vs : orig.call(this, r, ...a); };
@@ -93,6 +106,36 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('집계: CANCEL stopped true = stopped 1, stoppedBy 1, fail 0', sc4 && sc4.n === 3 && sc4.stopped === 1 && Object.values(sc4.stoppedBy).reduce((a, b) => a + b, 0) === 1 && sc4.fail === 0, JSON.stringify(sc4));
     chk('집계: 중지 원인 other 경로 기록(개선안 20261126214605_REVIEW) = stoppedOther 길이 = stoppedBy.other, 경로 표시만 있음', sc4 && Array.isArray(sc4.stoppedOther) && sc4.stoppedOther.length === sc4.stoppedBy.other && sc4.stoppedOther.length === 1 && sc4.stoppedOther[0].path === '표시만 있음' && sc4.stoppedOther[0].screen === 'TSTC002' && Array.isArray(sc4.stoppedNoBy), JSON.stringify(sc4 && { o: sc4.stoppedOther, b: sc4.stoppedBy }));
     chk('집계: CANCEL stopped false = cancel 1, 취소 소요는 중앙값과 p90 에서 빠짐(1초), cancelSec 14000', sc4 && sc4.cancel === 1 && sc4.medianSec === 1 && sc4.p90Sec === 1 && sc4.cancelSec === 14000, JSON.stringify(sc4)); }
+  // 개선안 20261128230404_REVIEW: 체인 실패 표본(chain.end ok false 1건, 중지 기록 없음) → fail 1, failRows 1행(runId, screen, failNo, 실패 단계 task, why 앞 120자)
+  { const why = '[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행\nKeyError: \'order\'' + 'x'.repeat(200);
+    ev.emit('step.end', { task: 'S8.failTest', actor: 'script', status: 'FAIL', ms_run: 1000, screen: 'TSTF001', runId: 'TSTF001_1', why });
+    ev.emit('chain.end', { chain: 'failtest', chainLabel: 'CheckList', ok: false, failNo: 1, ms_run: 1000, screen: 'TSTF001', runId: 'TSTF001_1', stopped: false, rows: [{ no: 1, task: 'S8.failTest', actor: 'script', status: 'FAIL', exit: 3 }, { no: 2, task: 'S8.engineGate', actor: 'script', status: 'NOT_RUN' }] });
+    const cf = im.digest(7).chains.find(x => x.chain === 'failtest'); const fr = cf && cf.failRows && cf.failRows[0];
+    chk('집계: 체인 실패 표본 = fail 1, stopped 0, failRows 1행(runId, screen, failNo, task, why 120자)', cf && cf.n === 1 && cf.ok === 0 && cf.fail === 1 && cf.stopped === 0 && cf.failRows.length === 1 && fr.runId === 'TSTF001_1' && fr.screen === 'TSTF001' && fr.failNo === 1 && fr.task === 'S8.failTest' && fr.why.length === 120 && fr.why.startsWith('[FAIL] 엔진 변경 게이트 실패') && !/\n/.test(fr.why), JSON.stringify(cf)); }
+  // 개선안 20261128230406_REVIEW: 같은 job user.stop 4줄 21초 안(by 사용자) → stopActions 1건, screens 4, 중지로 센 단계 소요 합 = cancelSec. 다른 job 중지 1줄 = 따로 1건
+  { const t0 = Date.now() - 120000; const scr = ['TSTU001', 'TSTU002', 'TSTU003', 'TSTU004']; const off = [0, 12000, 17000, 21000];
+    scr.forEach((s, i) => ev.emit('user.stop', { ms: t0 + off[i], wb: `JTST_STOP:${s}`, screen: s, job: 'JTST_STOP', runId: `${s}_1`, by: '사용자', why: 'Workbench 창에서 중지' }));
+    ev.emit('user.stop', { ms: t0 + 5000, wb: 'JTST_OTHER:TSTU009', screen: 'TSTU009', job: 'JTST_OTHER', runId: 'TSTU009_1', by: '사용자', why: 'Workbench 창에서 중지' });
+    ev.emit('step.end', { ms: t0 + 1000, task: 'S8.stopActTest', actor: 'script', status: 'CANCEL', stopped: true, ms_run: 100000, screen: 'TSTU001', runId: 'TSTU001_1' });
+    ev.emit('step.end', { ms: t0 + 13000, task: 'S8.stopActTest', actor: 'script', status: 'FAIL', ms_run: 50000, screen: 'TSTU002', runId: 'TSTU002_1' });
+    const sa = im.digest(7).stopActions || []; const a1 = sa.filter(x => x.job === 'JTST_STOP'); const a2 = sa.filter(x => x.job === 'JTST_OTHER');
+    chk('집계: 같은 job 중지 4줄 21초 안 → stopActions 1건, screens 4, stops 4, cancelSec 150 · 다른 job 1건 따로', a1.length === 1 && a1[0].screens.length === 4 && a1[0].screens.join(',') === scr.join(',') && a1[0].stops === 4 && a1[0].by === '사용자' && a1[0].why === 'Workbench 창에서 중지' && a1[0].cancelSec === 150 && a2.length === 1 && a2[0].stops === 1 && a2[0].cancelSec === 0, JSON.stringify(sa.filter(x => /^JTST_/.test(x.job)))); }
+  // 개선안 20261130010106_REVIEW: claude.result costUsd 는 세션 누적값 → 세션별 증가분만 더함. 값이 줄면 0 을 더하고 새 기준. 창 앞 마지막 값이 첫 기준(옮겨 둔 events_*.jsonl 포함)
+  { const DAY = 86400000; const step = fn => { const a = im.digest(7).claude; fn(); const b = im.digest(7).claude; return { usd: Math.round((b.costUsd - a.costUsd) * 1000) / 1000, n: b.costCounted - a.costCounted, sess: (b.costSessions || 0) - (a.costSessions || 0), all: b.costSessions }; };
+    const res = (session, costUsd, ms) => ev.emit('claude.result', Object.assign({ session, isError: false, turns: 1, costUsd }, ms ? { ms } : {}));
+    const t0 = Date.now() - 600000;
+    const r1 = step(() => { for (let i = 0; i < 3; i++) res('sess-same', 58.4618406, t0 + i * 1000); });
+    chk('비용: 같은 세션 같은 값 3줄 → 58.462 한 번, costCounted 3, costSessions 1', r1.usd === 58.462 && r1.n === 3 && r1.sess === 1 && r1.all === 1, JSON.stringify(r1));
+    const r2 = step(() => { [1.237, 0, 0.313].forEach((v, i) => res('sess-down', v, t0 + i * 1000)); });
+    chk('비용: 값이 줄어드는 1.237 → 0 → 0.313 = 1.55, costSessions 1', r2.usd === 1.55 && r2.n === 3 && r2.sess === 1, JSON.stringify(r2));
+    const r3 = step(() => { res('sess-x', 10, t0); res('sess-y', 4, t0 + 1000); res('sess-x', 12, t0 + 2000); res('sess-y', 5, t0 + 3000); });
+    chk('비용: 두 세션이 섞여도 세션별 증가분(12 + 5 = 17), costSessions 2', r3.usd === 17 && r3.n === 4 && r3.sess === 2, JSON.stringify(r3));
+    const r4 = step(() => { res('sess-old', 40, Date.now() - 9 * DAY); res('sess-old', 50, Date.now() - 8 * DAY); res('sess-old', 53, t0); });
+    chk('비용: 집계 창 앞 마지막 값 50 이 첫 기준 → 53 은 3, costCounted 1', r4.usd === 3 && r4.n === 1 && r4.sess === 1, JSON.stringify(r4));
+    const r5 = step(() => { const of = path.join(vibeDir, 'orch', 'events_20260101_000000.jsonl'); const oms = Date.now() - 10 * DAY; fs.writeFileSync(of, JSON.stringify({ ms: oms, type: 'claude.result', session: 'sess-rot', costUsd: 20 }) + '\n'); fs.utimesSync(of, new Date(oms), new Date(oms)); res('sess-rot', 21.5, t0); });
+    chk('비용: 옮겨 둔 사건 파일(수정 시각이 창 앞)의 마지막 값 20 이 첫 기준 → 21.5 는 1.5', r5.usd === 1.5 && r5.n === 1 && r5.sess === 1, JSON.stringify(r5));
+    const r6 = step(() => { res('', 2, t0); res('', 2, t0 + 1000); });
+    chk('비용: 세션 이름 없는 줄은 종전대로 값을 더함(세션 수에 안 셈)', r6.usd === 4 && r6.n === 2 && r6.sess === 0, JSON.stringify(r6)); }
   chk('분석 예정 판단(이력 없음 = 예정)', im.reviewDue() === true);
   // 개선안 20261122000421_SELF: verify 작성 규칙 공용 상수(VERIFY_RULE)가 지시문 5종에 들어가고, 반영 지시에 '편집 전에' 반영 전 값 재기가 들어감
   const prompts = []; const origRun = agent.runClaude; agent.runClaude = (pr, o) => { prompts.push({ label: (o && o.label) || '', pr: String(pr) }); return origRun(pr, o); };
@@ -185,11 +228,25 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   const again = im.add({ title: '입장 간격 120초 → 60초', evidence: 'x', sig: 'admit ramp' }, 'review');
   chk('반려 사유 기록 · 같은 서명 재등록 불가', im.get(id).status === 'rejected' && im.get(id).reason.includes('BE 풀') && again.dup === id && again.status === 'rejected');
   // 개선안 20261120181921_SELF_2: 반영 중 다른 작업이 바꾼 파일(Doc/verify CheckList 결과)은 CHANGELOG 파일 목록·되돌리기 줄에 없고 개수만
-  { W('tools/VibeManager/CHANGELOG.md', '# CHANGELOG\n'); W('tools/VibeManager/orch-x.js', 'x\n'); W('tools/VibeManager/orch-x.js.bak_20261120_self1548', 'x\n'); W('tools/VibeManager/orch-y.js', 'y\n');
+  { W('tools/VibeManager/CHANGELOG.md', '# CHANGELOG\n'); W('tools/VibeManager/orch-x.js', 'x\n'); W('tools/VibeManager/orch-x.js.bak_20261120_self1548', 'x0\n'); W('tools/VibeManager/orch-y.js', 'y\n'); // 2026-11-29: 사본과 같으면 목록에서 빠지므로 사본 내용을 다르게
     const okCl = im.changelogSelf({ id: 'T_SELF', title: '시험', evidence: 'e', before_after: 'b' }, { verify_result: 'ALL PASS' }, ['tools/VibeManager/orch-x.js', 'tools/VibeManager/orch-y.js', 'tools/VibeManager/test/t_x.js', 'Doc/verify/SCP0028/e2e_results.json', 'Doc/verify/SCP0028/fixlist.csv'], { text: 'OK' }, { copied: [] }, '20261120_self1548', false, { kept: ['tools/VibeManager/orch-x.js', 'tools/VibeManager/orch-y.js'], ai: ['tools/vibemanager/orch-x.js', 'tools/VibeManager/test/t_x.js'] });
     const sec = R('tools/VibeManager/CHANGELOG.md').split('# CHANGELOG')[0]; const chg = (sec.match(/^- 변경:.*$/m) || [''])[0]; const back = (sec.match(/^- 되돌리기:.*$/m) || [''])[0];
     chk('CHANGELOG: 대상 밖 Doc/verify 파일 → 파일 목록·되돌리기 줄에 없음 · 개수 2개만', okCl && !/Doc\/verify/.test(sec) && /orch-x\.js, tools\/VibeManager\/orch-y\.js, tools\/VibeManager\/test\/t_x\.js\./.test(chg) && /대상 밖 변경 2개\(다른 작업\)/.test(chg), chg);
     chk('CHANGELOG: 되돌리기 줄 = .bak_ 사본 있는 대상만', back.includes('orch-x.js.bak_20261120_self1548') && !back.includes('orch-y.js.bak_') && !back.includes('t_x.js.bak_'), back); }
+  // 개선안 20261129062847_SELF: 사본과 바이트가 같은 대상은 파일 목록·되돌리기 줄에서 빠지고 개수만 · 사본 없는 대상(orch-y.js)은 남음
+  { W('tools/VibeManager/CHANGELOG.md', '# CHANGELOG\n'); W('tools/VibeManager/orch-x.js', 'x\n'); W('tools/VibeManager/orch-x.js.bak_t29', 'x0\n'); W('tools/VibeManager/test/t_same.js', 's\n'); W('tools/VibeManager/test/t_same.js.bak_t29', 's\n'); W('tools/VibeManager/orch-y.js', 'y\n');
+    const okS = im.changelogSelf({ id: 'T_SAME', title: '같은 대상', evidence: 'e', before_after: 'b' }, null, ['tools/VibeManager/orch-x.js'], { text: 'OK' }, { copied: ['orch-x.js'] }, 't29', false, { kept: ['tools/VibeManager/orch-x.js', 'tools/VibeManager/test/t_same.js', 'tools/VibeManager/orch-y.js'], ai: [] });
+    const sec = R('tools/VibeManager/CHANGELOG.md').split('# CHANGELOG')[0]; const chg = (sec.match(/^- 변경:.*$/m) || [''])[0]; const back = (sec.match(/^- 되돌리기:.*$/m) || [''])[0];
+    let hf = null; try { const ps = require('../orch-history').parseChangelog(sec); hf = ps && ps[0] ? ps[0].files : null; } catch { hf = null; }
+    chk('CHANGELOG: 사본과 같은 대상 1개 → 변경 줄·되돌리기 줄에 없음 · 바꾸지 않은 대상 1개 · 사본 없는 대상은 남음', okS && /파일 tools\/VibeManager\/orch-x\.js, tools\/VibeManager\/orch-y\.js\.$/.test(chg) && !/t_same/.test(chg) && !/t_same/.test(back) && back.includes('orch-x.js.bak_t29') && /^- 바꾸지 않은 대상 1개\(/m.test(sec), `${chg} | ${back}`);
+    chk('CHANGELOG: orch-history 고친 파일 해석 = 변경 줄 목록 2개 그대로', JSON.stringify(hf) === JSON.stringify(['tools/VibeManager/orch-x.js', 'tools/VibeManager/orch-y.js']), JSON.stringify(hf)); }
+  // 개선안 20261129062846_SELF: '창 다시 로드 필요'는 test/ 밖 파일을 복사했을 때만 · 적을 것이 없으면 '- 미확인:' 줄 없음
+  { const run = (sy, extra) => { W('tools/VibeManager/CHANGELOG.md', '# CHANGELOG\n'); im.changelogSelf(Object.assign({ id: 'T_RL', title: '창 로드', evidence: 'e', before_after: 'b' }, extra || {}), null, ['tools/VibeManager/orch-x.js'], { text: 'OK' }, sy, 'trl', false); return R('tools/VibeManager/CHANGELOG.md').split('# CHANGELOG')[0]; };
+    const s0 = run({ copied: [] }); const s1 = run({ copied: ['orch-x.js'] }); const s2 = run({ copied: ['test/t_x.js'] }); const s3 = run({ copied: [] }, { postChecks: [{ text: '다음 자가진단 S6 건수' }] }); const s4 = run({ copied: [], fail: ['orch-x.js: EBUSY'] });
+    chk('CHANGELOG: 복사 0개 → 실화면 문구·미확인 줄 없음', !/실화면/.test(s0) && !/^- 미확인:/m.test(s0), s0);
+    chk('CHANGELOG: test/ 밖 파일 복사 → 미확인 VS Code 실화면(창 다시 로드 필요)', /^- 미확인: VS Code 실화면\(창 다시 로드 필요\)\.$/m.test(s1), s1);
+    chk('CHANGELOG: test/ 파일만 복사 → 실화면 문구 없음', !/실화면/.test(s2) && !/^- 미확인:/m.test(s2), s2);
+    chk('CHANGELOG: 반영 뒤 확인만 있음 → 미확인 줄에 그 문장만 · 복사 실패 → 실화면 + 복사 실패', /^- 미확인: 반영 뒤 확인 1건: 다음 자가진단 S6 건수\.$/m.test(s3) && /^- 미확인: VS Code 실화면\(창 다시 로드 필요\)\. 설치 폴더 복사 실패 1개\.$/m.test(s4), `${s3} | ${s4}`); }
   // 개선안 20261127005352_SELF: CHANGELOG 쓰기 실패 주입 → 대기 파일 1줄 → 다음 호출 때 두 절 모두 쓰고 대기 파일 0줄
   { const fr = require('../fs-retry'); const orig = fr.writeFileSyncRetry; const pf = path.join(vibeDir, 'orch', 'changelog_pending.jsonl');
     const cnt = () => { try { return fs.readFileSync(pf, 'utf8').split(/\r?\n/).filter(Boolean).length; } catch { return 0; } };
@@ -199,6 +256,16 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const n1 = cnt(); const ok2 = im.changelogSelf({ id: 'T_OK2', title: '성공 절', evidence: 'e', before_after: 'b' }, null, ['tools/VibeManager/orch-x.js'], { text: 'OK' }, { copied: [] }, 't2', false);
     const n2 = cnt(); const cl = R('tools/VibeManager/CHANGELOG.md');
     chk('CHANGELOG 쓰기 실패 → 대기 파일 1줄 → 다음 호출 뒤 0줄 · 두 절 모두 있음', ok1 === false && n1 === 1 && ok2 === true && n2 === 0 && cl.includes('개선안 T_FAIL1 승인') && cl.includes('개선안 T_OK2 승인') && cl.indexOf('# CHANGELOG') > cl.indexOf('T_FAIL1'), `ok1=${ok1} n1=${n1} ok2=${ok2} n2=${n2}`); }
+  // 개선안 20261127104158_SELF: 반영 파일 집합 1회 계산(applySet)
+  { const snap = { kept: ['tools/VibeManager/orch-a.js', 'tools/VibeManager/test/t_a.js'], absent: ['tools/VibeManager/orch-new.js'], skipped: ['nscm-be/logs/x.log.bak_20261123_self1121'] };
+    const files = ['tools/VibeManager/orch-a.js', 'tools/VibeManager/orch-new.js', 'tools/VibeManager/workbench.js', 'tools/VibeManager/orch-helper.js', 'Doc/verify/X/result.json'];
+    const info = { ok: true, ops: [{ file: 'tools/VibeManager/orch-a.js', kind: 'edit' }, { file: 'TOOLS/VibeManager/Orch-Helper.js', kind: 'write' }] };
+    const s = im._applySet(snap, files, '', info);
+    chk('applySet: 반영 중 다른 작업이 바꾼 VM 파일(workbench.js) = foreign · 설치 폴더 복사 목록과 CHANGELOG 파일 목록(ai)에 없음', s.foreign.join() === 'tools/VibeManager/workbench.js' && !s.vmCopy.includes('workbench.js') && !s.ai.some(f => /workbench/.test(f)), JSON.stringify({ foreign: s.foreign, vmCopy: s.vmCopy, ai: s.ai }));
+    chk('applySet: AI 가 새로 만든 대상 밖 파일(orch-helper.js, 대소문자 달라도) = aiNew(되돌리기 대상) · 복사 목록 = 대상 3개 + AI 편집 1개', s.aiNew.join() === 'tools/VibeManager/orch-helper.js' && s.vmCopy.sort().join() === ['orch-a.js', 'orch-helper.js', 'orch-new.js', 'test/t_a.js'].sort().join(), JSON.stringify({ aiNew: s.aiNew, vmCopy: s.vmCopy }));
+    chk('applySet: 삭제 안 로그 대상 = skipped(백업 안 함) · outside = 대상 밖 변경 3개(측정 산출물 포함)', s.skipped.join() === 'nscm-be/logs/x.log.bak_20261123_self1121' && s.outside.length === 3, JSON.stringify({ skipped: s.skipped, outside: s.outside }));
+    const s0 = im._applySet(snap, null, '', info); chk('applySet: 변경 감지 미실행(files null) = 복사 목록은 대상만', s0.vmCopy.sort().join() === 'orch-a.js,test/t_a.js' && s0.outside.length === 0, JSON.stringify(s0.vmCopy));
+    chk("applySet: orch-improve.js 의 readOps( 호출 1곳", (fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8').match(/readOps\(/g) || []).length === 1); }
   const m = im.meta(); chk('상태 조회', m.enabled === true && m.pending === 0 && !!m.lastAt, JSON.stringify(m).slice(0, 160));
   im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

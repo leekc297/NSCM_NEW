@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """AS-IS 실측 화면 방식 — 창 없이 실행 · 창 띄우기 · 녹화 (2026-11-20 사용자 지시 'AS-IS·TO-BE 실측을 설정으로 창 없이 실행/창 띄우기/녹화')
 
-  값: tools/Harness/harness.json "asisLiveView" = "hidden" | "window" | "record"  (없으면 window · 실행 한 번만 바꾸기 = 환경변수 ASIS_LIVE_VIEW)
+  값: tools/Harness/harness.json "asisLiveView" = "hidden" | "window" | "record" | "capture"  (없거나 잘못된 값이면 capture · 실행 한 번만 바꾸기 = 환경변수 ASIS_LIVE_VIEW)
+      2026-11-28 R270(개선안 20261128162904_SELF): 기본값 window → capture(기능에 지장 없는 가장 가벼운 방식 = 창 없이 실행 + 필요한 때만 캡처)
     window  종전과 같음. 런처 창이 화면에 보인다.
     hidden  창 없이 실행. 실행기(AsisLive.Host.exe)의 창(로그인 · 메인 · 팝업 · 메시지 창)을 투명(1/255)하게 하고 클릭이 통과하게 한다.
             조작은 창 메시지(PostMessage)·화면 안 조작이라 같다. 화면 사진(PrintWindow)도 그대로 찍힌다.
@@ -30,14 +31,17 @@ NAMES = {'hidden': '창 없이 실행', 'window': '창 띄우기', 'record': '�
 CAP_MAX = 300
 
 
-def mode():
+DEFAULT = 'capture'   # harness.json asisLiveView 가 없거나 잘못된 값일 때(R270)
+
+
+def mode(cfg_path=None):
     v = (os.environ.get('ASIS_LIVE_VIEW') or '').strip().lower()
     if v not in MODES:
         try:
-            v = str(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('asisLiveView') or 'window').strip().lower()
+            v = str(json.load(open(cfg_path or os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('asisLiveView') or DEFAULT).strip().lower()
         except (OSError, ValueError):
-            v = 'window'
-    return v if v in MODES else 'window'
+            v = DEFAULT
+    return v if v in MODES else DEFAULT
 
 
 def ffmpeg_path():
@@ -407,6 +411,17 @@ def selftest():
     os.environ['ASIS_LIVE_VIEW'] = 'record'; chk('값 — 환경변수 우선', mode() == 'record')
     os.environ['ASIS_LIVE_VIEW'] = 'xx'; chk('값 — 모르는 값 = 설정 파일 값', mode() in MODES)
     os.environ.pop('ASIS_LIVE_VIEW', None)
+    import tempfile   # R270: 설정 파일이 없거나 값이 없거나 잘못되면 capture
+    td = tempfile.mkdtemp(prefix='asisview-')
+    for nm, body in (('없는 파일', None), ('값 없음', {}), ('잘못된 값', {'asisLiveView': 'zz'}), ('JSON 아님', 'x{')):
+        fp = os.path.join(td, 'h.json')
+        if os.path.exists(fp): os.remove(fp)
+        if body is not None:
+            with open(fp, 'w', encoding='utf-8') as f: f.write(body if isinstance(body, str) else json.dumps(body))
+        chk(f'기본값 — {nm} = capture', mode(fp) == 'capture')
+    with open(os.path.join(td, 'h.json'), 'w', encoding='utf-8') as f: f.write(json.dumps({'asisLiveView': 'window'}))
+    chk('설정 값 window 는 그대로', mode(os.path.join(td, 'h.json')) == 'window')
+    chk('저장소 harness.json 값과 기본값 일치(capture)', mode() == 'capture')
     chk('녹화 경로 — 실행 폴더', gif_path(os.path.join(ROOT, 'Doc', 'asislive', 'X', 'run_1', '_cmd')).endswith(os.path.join('run_1', 'record.gif')))
     os.environ['ASIS_LIVE_VIEW'] = 'capture'; chk('값 — capture', mode() == 'capture'); os.environ.pop('ASIS_LIVE_VIEW', None)
     chk('캡처 경로 — 실행 폴더', cap_dir(os.path.join(ROOT, 'Doc', 'asislive', 'X', 'run_1', '_cmd')).endswith(os.path.join('run_1', 'captures')))

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1954,
-  "at": "2026-11-25T16:22:44.854Z",
-  "user": "fran.d.k",
+  "dur": 3019,
+  "at": "2026-11-27T02:07:01.923Z",
+  "user": "brightboy",
   "test": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 816,
-  "at": "2026-11-25T16:22:47.725Z",
-  "user": "fran.d.k",
+  "rows": 8081,
+  "dur": 2346,
+  "at": "2026-11-27T02:07:04.966Z",
+  "user": "brightboy",
   "test": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1632,
-  "at": "2026-11-25T16:23:00.568Z",
-  "user": "fran.d.k",
+  "dur": 5201,
+  "at": "2026-11-27T02:07:30.212Z",
+  "user": "brightboy",
   "test": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)"
  },
  {
@@ -45,10 +45,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1105,
-  "at": "2026-11-25T16:23:02.846Z",
-  "user": "fran.d.k",
+  "rows": 8081,
+  "dur": 1829,
+  "at": "2026-11-27T02:07:30.610Z",
+  "user": "brightboy",
   "test": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1924,
-  "at": "2026-11-25T16:23:10.260Z",
-  "user": "fran.d.k",
+  "dur": 2507,
+  "at": "2026-11-27T02:07:42.118Z",
+  "user": "brightboy",
   "test": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)"
  },
  {
@@ -71,10 +71,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1158,
-  "at": "2026-11-25T16:23:12.322Z",
-  "user": "fran.d.k",
+  "rows": 8081,
+  "dur": 847,
+  "at": "2026-11-27T02:07:44.389Z",
+  "user": "brightboy",
   "test": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)"
  }
 ]

@@ -15,7 +15,7 @@
 | button:FindButton | FindButton > FindData_Main | 216 | SCP.SCP0087_GET_MDM_CLASS_MASTER | MATCH | SP SCP0087_GET_MDM_CLASS_MASTER |
 | button:SaveButton | SaveButton > SaveData_Main > FindData_Main | 216 | SCP.SCP0087_GET_MDM_CLASS_MASTER | MATCH | SP SCP0087_GET_MDM_CLASS_MASTER |
 | button:SaveButton | SaveButton > SaveData_Main | 330 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveMDMClassMaster] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > SaveData_Main | 330 | SCP\Master\SCP0087_MDMClassMaster#SaveMDMClassMaster | MATCH_PATTERN | SP SCP0087_SAVE_MDM_CLASS_MASTER_ROW_DATASET |
+| button:SaveButton | SaveButton > SaveData_Main | 330 | SCP\Master\SCP0087_MDMClassMaster#SaveMDMClassMaster | MATCH | SP SCP0087_SAVE_MDM_CLASS_MASTER_ROW_DATASET |
 | button:SaveButton | SaveButton > SaveData_Main > SCM_SYS_LOG_BATCH | 395 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
 | event:this.Load | Form_Load > InitControls | 113 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 
@@ -26,7 +26,7 @@
 | biz:CommonData.YesOrNo | BIZ_MATCH | 1 |  |  |  |
 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 1 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
 | SCP.SCP0087_GET_MDM_CLASS_MASTER | MATCH | 1 | SP SCP0087_GET_MDM_CLASS_MASTER | EXEC:SCP0087_GET_MDM_CLASS_MASTER, INSERT:SCM_MST_ITEM_CLASS_M, SELECT:SCM_MST_ITEM_CLASS_SN, SELECT:SCM_MST_ITEM_CLASS_M |  |
-| SCP\Master\SCP0087_MDMClassMaster#SaveMDMClassMaster | MATCH_PATTERN | 1 | SP SCP0087_SAVE_MDM_CLASS_MASTER_ROW_DATASET | EXEC:SCP0087_SAVE_MDM_CLASS_MASTER_ROW_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, UPDATE:A, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP\Master\SCP0087_MDMClassMaster#SaveMDMClassMaster | MATCH | 1 | SP SCP0087_SAVE_MDM_CLASS_MASTER_ROW_DATASET | EXEC:SCP0087_SAVE_MDM_CLASS_MASTER_ROW_DATASET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, UPDATE:A, SELECT:SCM_MST_ITEM_CLASS_M, INSERT:SCM_SYS_LOG_BATCH |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -59,10 +59,9 @@
 | SheetView | 1 | spdMain_Sheet1 |
 | ImageList | 1 | imageList1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 330 | SaveData_Main | {?definition_path}#SaveMDMClassMaster | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

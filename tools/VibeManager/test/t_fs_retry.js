@@ -18,5 +18,21 @@ try {
 { const origR = fs.renameSync; let n = 0; const t1 = f + '.t'; fs.writeFileSync(t1, 'r');
   try { fs.renameSync = (...a) => { if (++n < 2) { const e = new Error('EPERM'); e.code = 'EPERM'; throw e; } return origR(...a); }; r.renameSyncRetry(t1, f); } finally { fs.renameSync = origR; }
   chk('renameSyncRetry: EPERM 1번 뒤 성공', n === 2 && fs.readFileSync(f, 'utf8') === 'r', `시도 ${n}`); }
-for (const m of ['orch-improve.js', 'orch-history.js', 'orch-watch.js', 'orch-ladder.js', 'orch-usercheck.js', 'orch-userrule.js', 'orch-checkerscan.js', 'orch-consult.js', 'orch-worklist.js']) chk(`${m} 가 재시도 쓰기를 씀`, fs.readFileSync(path.join(dir, m), 'utf8').includes("require('./fs-retry').writeFileSyncRetry"));
+// 2026-11-27 개선안 20261127222932_SELF: 파일 안 어딘가에 재시도 문자열이 있는지만 보던 것을 쓰기 함수(writeJson, writeText, writeAll) 정의 줄 검사로 바꿈, orch-selfcheck.js 추가
+for (const m of ['orch-improve.js', 'orch-history.js', 'orch-watch.js', 'orch-ladder.js', 'orch-usercheck.js', 'orch-userrule.js', 'orch-checkerscan.js', 'orch-consult.js', 'orch-worklist.js', 'orch-agent.js', 'history.js', 'workbench.js', 'orch-vision.js', 'orch-ledger.js', 'orch-selfcheck.js']) {
+  const src = fs.readFileSync(path.join(dir, m), 'utf8');
+  const defs = src.split(/\r?\n/).filter(l => /^\s*(const|function)\s+(writeJson|writeText|writeAll)\b/.test(l));
+  const direct = defs.filter(l => /\bfs\.writeFileSync\(/.test(l));
+  chk(`${m} 가 재시도 쓰기를 씀`, src.includes("require('./fs-retry').writeFileSyncRetry") && direct.length === 0, `쓰기 함수 정의 ${defs.length}줄${direct.length ? ' · fs.writeFileSync 바로 씀 ' + direct.length + '줄' : ''}`);
+}
+{ // 2026-11-27 개선안 20261127212408_SELF: orch-*.js 'const writeJson =' 정의 본문이 대상 파일을 fs.writeFileSync 로 바로 쓰면 FAIL(임시 '.t' 파일 쓰기 뒤 바꾸기는 허용)
+  const bad = []; let seen = 0;
+  for (const m of fs.readdirSync(dir).filter(x => /^orch-.*\.js$/.test(x)).sort()) {
+    for (const ln of fs.readFileSync(path.join(dir, m), 'utf8').split(/\r?\n/).filter(l => /const writeJson\s*=/.test(l))) {
+      seen++; const re = /fs\.writeFileSync\(([^,]+),/g; let mm;
+      while ((mm = re.exec(ln))) if (!/\+\s*'\.t'\s*$/.test(mm[1].trim())) bad.push(`${m}: ${mm[1].trim()}`);
+    }
+  }
+  chk('orch-*.js writeJson 정의가 대상 파일을 바로 쓰지 않음', seen > 0 && bad.length === 0, `정의 ${seen}개${bad.length ? ' · 바로 쓰기 ' + bad.join(', ') : ''}`);
+}
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

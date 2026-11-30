@@ -10,6 +10,7 @@ public sealed class MethodInfo
     public string ClassSimple;
     public string Name;
     public List<string> ParamNames = new();
+    public List<string> ParamDefaults = new();   // ParamNames 와 같은 순서. 문자열 리터럴 기본값만, 그 밖은 null
     public int RequiredParams;
     public bool IsStatic;
     public string File;
@@ -88,6 +89,8 @@ public sealed class CsIndex
             foreach (var p in m.ParameterList.Parameters)
             {
                 mi.ParamNames.Add(p.Identifier.Text);
+                // 2026-11-29 T727(개선안 20261129055511_SELF): 선택 매개변수의 문자열 기본값 보관(예 DataService.cs:1680 part_service = "Common")
+                mi.ParamDefaults.Add(p.Default?.Value is LiteralExpressionSyntax dl && dl.IsKind(SyntaxKind.StringLiteralExpression) ? dl.Token.ValueText : null);
                 if (p.Default == null && !p.Modifiers.Any(SyntaxKind.ParamsKeyword)) mi.RequiredParams++;
             }
             foreach (var a in m.AttributeLists.SelectMany(l => l.Attributes))

@@ -21,6 +21,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # 2026-11-09 T174: python -I 실행 시에도 같은 폴더 asis_variant 를 찾도록(import 보다 먼저)
 from asis_variant import is_main, is_cur  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
+from facts_lockrules import meta_new_row  # 2026-11-30 T755
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,8 +72,31 @@ def rid(*parts):
 
 
 def col_from_args(value):
-    """GetColumnIndex(DefColumns.X) 인자에서 컬럼명 목록"""
+    """GetColumnIndex(Def*.X) 인자에서 컬럼명 목록
+    2026-11-27 개선안 20261127134521_SELF_2: 종전엔 DefColumns 만 읽어 DefPack 등 다른 상수 칸 대입(SCP0041 cs:834 DefPack.DATE_FORECAST_START)의 대상이 'siMain.SetValue' 로 남았다"""
+    return re.findall(r'Def[A-Z]\w*\.([A-Z0-9_]+)(?![a-z])', value or '')
+
+
+def col_from_args_legacy(value):
+    """종전 col_from_args(DefColumns 만) — 행 ID 를 종전 대상으로 고정할 때만 쓴다(20261127134521_SELF_2)"""
     return re.findall(r'DefColumns\.([A-Z0-9_]+)(?![a-z])', value or '')
+
+
+def col_from_var(value, guard):
+    """대입문 칸 인자가 변수(iCol, e.Column)이면 guard 의 가장 안쪽 비부정 '<같은 변수> == …GetColumnIndex(Def*.X)' 에서 X
+    (20261127134521_SELF_2 · SCP0020 cs:2778 'iCol== siMain.GetColumnIndex(DefColumns.LINE_ID)' 아래 SetValue(iRow, iCol, lineId))
+    같은 분기 문구에 그 변수 비교 칸이 2개 이상이면 칸을 하나로 정하지 못해 빈 목록(추측 금지)"""
+    m = re.match(r'\s*\(\s*[^,()]+,\s*([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\s*,', value or '')
+    if not m:
+        return []
+    v = m.group(1)
+    for seg in reversed([s.strip() for s in (guard or '').split('▸')]):
+        if seg.startswith('else of'):
+            continue
+        hit = re.findall(r'(?<![\w.])' + re.escape(v) + r'\s*==\s*\w+(?:\.\w+)*\.GetColumnIndex\(\s*Def[A-Z]\w*\.([A-Z0-9_]+)(?![a-z])', seg)
+        if hit:
+            return [hit[0]] if len(set(hit)) == 1 else []
+    return []
 
 
 def main():
@@ -95,12 +119,13 @@ def main():
     rows = []
     seen = set()
 
-    def add(source, rule_id, target, condition='', expected='', asis_ref='', area='', oracle='', method='', defect_ref='', note='', family='', id_condition=None):
+    def add(source, rule_id, target, condition='', expected='', asis_ref='', area='', oracle='', method='', defect_ref='', note='', family='', id_condition=None, id_target=None):
         if note == '전용' and not asis_ref:  # 전용 검사는 3개 문서 결함 유형(_engine_gap.csv)에서 나왔다 — FAIL 계약의 기대값 출처(2026-11-02 근거 없어 FAIL 이 ERROR 로 내려감)
             asis_ref = '결함원장 유형(Doc/verify/_engine_gap.csv)'
         r = rules.get(rule_id, {})
         fam = family or r.get('family', rule_id[:1])
-        key = (source, rule_id, target, condition if id_condition is None else id_condition, asis_ref, defect_ref)  # 2026-11-25 T579-b: id_condition = 행 ID 고정용(종전 조건)
+        # 2026-11-25 T579-b: id_condition = 행 ID 고정용(종전 조건) · 2026-11-27 20261127134521_SELF_2: id_target = 행 ID 고정용(종전 대상)
+        key = (source, rule_id, target if id_target is None else id_target, condition if id_condition is None else id_condition, asis_ref, defect_ref)
         if key in seen:
             return
         seen.add(key)
@@ -468,8 +493,9 @@ def main():
         if r.get('control'):
             ee_ctl.setdefault(r['column'], {})[r['control']] = r
 
-    # 2026-11-16 SCP0104: AS-IS 잠금 원문을 사람이 읽어 적은 편집 기대(Doc/verify/<ID>/edit_expect_manual.csv · 시트+컬럼 키) — 자동 해석(edit_expect.csv)이 '해석 못 한 잠금'·시트 누락으로 남긴 칸을 원문 근거로 채운다. 있으면 자동 해석보다 우선
-    ee_manual = {(re.sub(r'[^a-z0-9]', '', (r.get('sheet') or '').lower()), (r.get('column') or '').upper()): dict(r, asis_visible='', ambiguous='', control='') for r in read_csv(P('Doc', 'verify', mid, 'edit_expect_manual.csv'))}
+    # 2026-11-30 T755(개선안 20261126153056_SELF, 사용자 지시 '네, 진행'): 사람이 적은 edit_expect_manual.csv(SCP0104)를 읽지 않음. 편집 기대 = facts_lockrules 자동 해석(전 화면)
+    #   수작업 139행은 facts_lockrules --selftest 의 대조 입력으로만 남김. 사용자가 신규 행 편집을 TO-BE 메타 INPUT_TP_CD 로 정한 시트 = tools/Harness/rules/edit_meta_rule.csv
+    meta_rule = {re.sub(r'[^a-z0-9]', '', (r.get('sheet_name') or '').lower()): r for r in read_csv(P('tools', 'Harness', 'rules', 'edit_meta_rule.csv')) if (r.get('menu_id') or '').upper() == mid}
     # 2026-11-26 T658: 메인 밖 시트의 편집 기대(facts_lockrules edit_expect_sheets.csv · 그 시트 컨트롤의 잠금 문장 · SHEET 조건을 그 시트로 접음)
     #   종전엔 메인 밖 시트 칸이 전부 'AS-IS 편집 기대 없음'(판정필요 → 미검증)이었다(다중 시트 10화면 D1 455행)
     ee_sheet = {(re.sub(r'[^a-z0-9]', '', (r.get('sheet') or '').lower()), (r.get('column') or '').upper()): r for r in read_csv(os.path.join(sdir, 'edit_expect_sheets.csv'))}
@@ -495,8 +521,6 @@ def main():
     def ee_for(col, sheet):
         """시트별 편집 기대 — 잠금 문장의 스프레드 컨트롤(siMain·siExcept…) 토큰과 TO-BE 시트명을 맞춘다
         (2026-10-29: SCP0020 siExcept 의 LINE_ID 신규행 잠금이 Plant/Packer/Tact Time 시트 D1 에 적용돼 허위 FAIL). 컨트롤 분리 정보가 없으면 통합 기대"""
-        _m = ee_manual.get((re.sub(r'[^a-z0-9]', '', (sheet or '').lower()), (col or '').upper()))
-        if _m: return _m
         _as = asis_sheet(sheet)  # T658
         _s = ee_sheet.get((_as, (col or '').upper()))
         if _s: return _s
@@ -650,6 +674,9 @@ def main():
         ctl = c.get('cell_control_object_type_code', '')
         itp = c.get('input_tp_cd', '')
         e = ee_for(col.upper(), sheet)
+        _mr = meta_rule.get(re.sub(r'[^a-z0-9]', '', (sheet or '').lower())); _mn = meta_new_row(itp) if _mr else ''
+        if e and _mn:  # T755
+            e = dict(e, new_row=_mn, new_row_cond=f"{'해제' if _mn == 'Y' else '잠금'} — TO-BE 룰: 메타 INPUT_TP_CD={itp} 가 정본({_mr.get('decided_by')} {_mr.get('decided_at')} · {_mr.get('ref')})")
         rule = _cr_of(sheet, col)  # T579-a
         tobe = f"TO-BE SHEET_COLUMNS {sheet}.{col} VISIBLE={c.get('visible_flag')} INPUT_TP_CD={itp or '-'} CELL={ctl or '-'}"
         if e.get('asis_visible') and e['asis_visible'] != c.get('visible_flag'):
@@ -774,31 +801,42 @@ def main():
         #   종전엔 대상이 원문 그대로('dt.Rows[nRow][DefColumns.LT_SUM]') 남아 C3 '원천 컬럼 분기 해석 불가'·C6 '대상 값을 채우지 못해' 로 끝났다(SCP0005·SCP0007 8문장)
         if not cnames and k == 'GRID_SET' and re.search(r'\]\s*\[\s*Def[A-Z]\w*\.[A-Z0-9_]+\s*\]$', tgt or ''):
             cnames = re.findall(r'Def[A-Z]\w*\.([A-Z0-9_]+)(?![A-Za-z0-9_…])', tgt)
+        # 2026-11-27 20261127134521_SELF_2: 칸 인자가 변수(iCol, e.Column)면 guard 의 '<같은 변수> == …GetColumnIndex(Def*.X)' 에서 X
+        if not cnames and k == 'GRID_SET':
+            cnames = col_from_var(val, guard)
+        # 행 ID 는 종전 대상(DefColumns 만 · 변수 칸 미해석)으로 고정 — 종전 판정·코멘트 행과 이어지게
+        old_cn = col_from_args_legacy(val)
+        if not old_cn and k == 'GRID_SET' and re.search(r'\]\s*\[\s*Def[A-Z]\w*\.[A-Z0-9_]+\s*\]$', tgt or ''):
+            old_cn = re.findall(r'Def[A-Z]\w*\.([A-Z0-9_]+)(?![A-Za-z0-9_…])', tgt)
+        ctgt = ','.join(cnames) or tgt
+        idt = (','.join(old_cn) or tgt) if (','.join(old_cn) or tgt) != ctgt else None
+        ttgt = ','.join(col_from_args(tgt)) or tgt  # H2·A5(대상 쪽 칸)
+        idtt = (','.join(col_from_args_legacy(tgt)) or tgt) if (','.join(col_from_args_legacy(tgt)) or tgt) != ttgt else None
         popup_cls = 'Popup' in cls
         area = '팝업' if popup_cls else '그리드'
         if k == 'GRID_LOCK':
             rule_id = 'D4' if m == 'InsertButton' else ('D3' if re.search(r'\bif\b|for \(', guard) else 'D1')
-            add('ASIS', rule_id, ','.join(cnames) or tgt, condition=guard[:600], expected=f"{tgt}{val[:160]} 와 같은 잠금", asis_ref=loc, area=area)
+            add('ASIS', rule_id, ctgt, condition=guard[:600], expected=f"{tgt}{val[:160]} 와 같은 잠금", asis_ref=loc, area=area, id_target=idt)
         elif k == 'GRID_COMBO':
             rule_id = 'D4' if m == 'InsertButton' else 'C2'
-            add('ASIS', rule_id, ','.join(cnames) or tgt, condition=guard[:600], expected=f"셀 콤보 후보 = AS-IS {val[:160]}", asis_ref=loc, area=area)
+            add('ASIS', rule_id, ctgt, condition=guard[:600], expected=f"셀 콤보 후보 = AS-IS {val[:160]}", asis_ref=loc, area=area, id_target=idt)
             if 'Clipboard' in m:
-                add('ASIS', 'F3', ','.join(cnames) or tgt, condition=guard[:600], expected='붙여넣기 입력에도 같은 콤보·CASCADE 적용', asis_ref=loc, area=area)
+                add('ASIS', 'F3', ctgt, condition=guard[:600], expected='붙여넣기 입력에도 같은 콤보·CASCADE 적용', asis_ref=loc, area=area, id_target=idt)
         elif k == 'GRID_SET' and re.search(r'ComboSel|Changed|Clipboard|SetCityCode|EditChange', m) and re.search(r'[.](ForeColor|BackColor|Border)$', tgt):
             # 2026-11-11 T247: 값 변경 핸들러 안의 '셀 색·테두리' 대입은 값 연쇄(C3·C6)가 아니라 표시 규칙(H2 배경·글자색) — 종전엔 C3 로 넣어 '원천 컬럼 분기 해석 불가' 판정필요로 남았다(전 화면 76행)
-            add('ASIS', 'H2', ','.join(col_from_args(tgt)) or tgt, condition=guard[:600], expected=f"조건 충족 시 셀 표시(색·테두리) {tgt.split('.')[-1]} = {val[:160]}", asis_ref=loc, area=area)
+            add('ASIS', 'H2', ttgt, condition=guard[:600], expected=f"조건 충족 시 셀 표시(색·테두리) {tgt.split('.')[-1]} = {val[:160]}", asis_ref=loc, area=area, id_target=idtt)
         elif k == 'GRID_SET' and re.search(r'ComboSel|Changed|Clipboard|SetCityCode|EditChange', m) and re.search(r'Columns\[.*\][.]Visible$', tgt):
             # 2026-11-11 T247: 값 변경(라디오·콤보)으로 '컬럼 표시 여부'를 바꾸는 문장 = 조건별 표시 컬럼 구성(A5) — 값 연쇄가 아니다(전 화면 70행 · 예 SSP0023 rdButton_Changed)
-            add('ASIS', 'A5', ','.join(col_from_args(tgt)) or tgt, condition=guard[:600], expected=f"조건 충족 시 컬럼 표시 여부 = {val[:80]}", asis_ref=loc, area=area)
+            add('ASIS', 'A5', ttgt, condition=guard[:600], expected=f"조건 충족 시 컬럼 표시 여부 = {val[:80]}", asis_ref=loc, area=area, id_target=idtt)
         elif k == 'GRID_SET' and re.search(r'ComboSel|Changed|Clipboard|SetCityCode|EditChange', m):
             # 빈 값 대입은 '채움' 이 아니다(EG085 — 초기화 판정은 cell_clear 전용 행) · 2026-11-01 이전에는 비워야 정상인 칸을 '대상 빈 값' FAIL 로 보았다
             # 2026-11-25 T579-b(U1 · SCP0005 C3 V-eab82e73 LT_VOYAGE): guard 625자(cs:1027)를 600자로 잘라 가장 안쪽 'if (e.Column == …' 조각이 빠졌고,
             #   _verify resolveSrc 가 바깥 if 의 첫 칸(LT_ARRIVAL_INLAND)을 원천으로 잡았다 → C3·C6 조건은 자르지 않는다. 행 ID 는 종전 600자 조건으로 유지
-            if not re.search(r',\s*(""|string\.Empty|String\.Empty|null)\s*\)\s*$', val): add('ASIS', 'C3', ','.join(cnames) or tgt, condition=guard, id_condition=guard[:600], expected=f"CASCADE 자동 채움 {tgt}{val[:160]}", asis_ref=loc, area=area)
+            if not re.search(r',\s*(""|string\.Empty|String\.Empty|null)\s*\)\s*$', val): add('ASIS', 'C3', ctgt, condition=guard, id_condition=guard[:600], id_target=idt, expected=f"CASCADE 자동 채움 {tgt}{val[:160]}", asis_ref=loc, area=area)
             # 연쇄는 '값 변경' 때만 — 원천 편집기를 열었다 그냥 닫아도 대상이 초기화되면 결함(2026-10-23 SCP0007 From Site Esc → To Site 공란 실측)
-            add('ASIS', 'C6', ','.join(cnames) or tgt, condition=guard, id_condition=guard[:600], expected='원천 셀을 값 변경 없이 편집 종료(Esc·Tab)하면 대상 셀 값 유지', asis_ref=loc, area=area)  # T579-b
+            add('ASIS', 'C6', ctgt, condition=guard, id_condition=guard[:600], id_target=idt, expected='원천 셀을 값 변경 없이 편집 종료(Esc·Tab)하면 대상 셀 값 유지', asis_ref=loc, area=area)  # T579-b
         elif k == 'GRID_SET' and m == 'InsertButton':
-            add('ASIS', 'D4', ','.join(cnames) or tgt, condition=guard[:600], expected=f"신규행 기본값 {val[:160]}", asis_ref=loc, area=area)
+            add('ASIS', 'D4', ctgt, condition=guard[:600], expected=f"신규행 기본값 {val[:160]}", asis_ref=loc, area=area, id_target=idt)
         elif k == 'MESSAGE':
             msg = (re.findall(r'MSG\d{5}', val) or ['(동적 메시지)'])[0]
             rule_id = 'D4' if m == 'InsertButton' else ('E4' if 'Save' in m else 'G1' if 'Find' in m else 'E4')
@@ -816,7 +854,7 @@ def main():
             rule_id = 'E3' if 'Required' in tgt else ('J1' if 'Auth' in tgt else 'E4')
             add('ASIS', rule_id, tgt, condition=guard[:600], expected=f"{tgt}{val[:120]} 와 같은 검증", asis_ref=loc, area='검증')
         elif k == 'GRID_STYLE':
-            add('ASIS', 'H2', ','.join(cnames) or tgt, condition=guard[:600], expected=f"{tgt}{val[:160]} 와 같은 색 규칙", asis_ref=loc, area=area)
+            add('ASIS', 'H2', ctgt, condition=guard[:600], expected=f"{tgt}{val[:160]} 와 같은 색 규칙", asis_ref=loc, area=area, id_target=idt)
 
     # 4-a) 저장 전 필수 검증(E3) — AS-IS checkRequiredOfSpread 가 있거나 필수 표시('*') 컬럼이 있으면, 필수 공란 저장 시도는 저장 요청 전에 막혀야 한다
     req_cols = [c['column_name'] for c in cols if c.get('visible_flag') == 'Y' and (c.get('column_label_name', '').endswith('*') or c.get('input_tp_cd') in ('M', 'IM'))]

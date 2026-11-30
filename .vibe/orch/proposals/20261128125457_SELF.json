@@ -1,0 +1,118 @@
+{
+  "id": "20261128125457_SELF",
+  "at": "2026-11-28T12:54:57+09:00",
+  "ms": 1795838097793,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/commonsync/common_sync.py|sourcedownloadmergefebe의fetch가원격이름common",
+  "title": "사용자 지시 R10 같은 문제: tools/CommonSync/common_sync.py:446 Source Download & Merge(FE, BE)의 fetch 가 원격 이름(common)만 쓰고 계정을 지정하지 않아 PC 전역 자격증명 사용자에 기댐.",
+  "evidence": "규칙 R10 \"VM 의 Git 작업은 작업 종류마다 지정한 계정과 원격 주소를 명시해 실행하고 PC 전역 git 설정에 기대지 않음\" (원래 지시 2026-11-05 19:15 \"하나만더 할게요.. VM 에서 backup 시에는 Github leekc297 계정을 사용합니다. Source Download & Merge, Source Upload 시에는 gyucheollee297 계정으로 https://github.com/eunjoo-hwang/nscm-fe.gi\") · tools/CommonSync/common_sync.py:446 r = git.run('fetch', a.remote, check=False); print(text(r.stdout + r.stderr).strip())",
+  "targets": [
+    "tools/CommonSync/common_sync.py"
+  ],
+  "before_after": "fetch 를 git -c credential.https://github.com.username=gyucheollee297 fetch https://github.com/eunjoo-hwang/nscm-fe.git +refs/heads/main:refs/remotes/common/main 형태로 바꿈. 계정과 URL 은 workbench.js git-common-sync 분기에서 quick.json 항목(credUser, url) 값을 --cred-user, --url 인자로 넘겨 받음. 원격 설정과 전역 설정은 바꾸지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/CommonSync/common_sync.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T13:21:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T13:26:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1322"
+    },
+    {
+      "at": "2026-11-28T13:26:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T13:32:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T13:32:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js tools/VibeManager 실행이)"
+    },
+    {
+      "at": "2026-11-28T13:32:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 검증 명령 미실행(권한 승인 대기로 막힘). 반영 전 → 반영 뒤 값 미측정. python -m py_compile 구문 검사도 같은 사유로 미실행. 2026-11-28 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-11-28T13-26-53_claude_orch.log",
+      "sec": 60,
+      "costUsd": 0.6341462000000001,
+      "files": [
+        "tools/CommonSync/common_sync.py"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "VM 의 Git 작업은 작업 종류마다 지정한 계정과 원격 주소를 명시해 실행하고 PC 전역 git 설정에 기대지 않음 규칙을 tools/CommonSync/common_sync.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R10|tools/CommonSync/common_sync.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795839713273,
+  "autoFp": "bd02ac0d00",
+  "applyStartMs": 1795840012253,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js tools/VibeManager 실행이 4회 모두 권한 승인 대기로 막힘(PowerShell, Bash). 반영 전 값, 반영 뒤 값 모두 미측정. 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 대상 아님",
+      "status": "open",
+      "at": "2026-11-28T13:27:58+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-28T13:27:58+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self1322",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795840363842,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager 실행이 4회 모두 권한 승인 대기로 막힘(PowerShell, Bash). 반영 전 값, 반영 뒤 값 모두 미측정. 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 대상 아님"
+      }
+    ],
+    "changed_files": [
+      "tools/CommonSync/common_sync.py"
+    ],
+    "verify_result": "검증 명령 미실행(권한 승인 대기로 막힘). 반영 전 → 반영 뒤 값 미측정. python -m py_compile 구문 검사도 같은 사유로 미실행. 2026-11-28",
+    "note": "fetch 를 git -c credential.https://github.com.username=<--cred-user, 기본 gyucheollee297> fetch <--url, 없으면 remote.<remote>.url> +refs/heads/<branch>:refs/remotes/<remote>/<branch> 로 바꿈. 주소가 없으면 종료코드 2. 원격 설정, 전역 설정 변경 없음. workbench.js 에서 quick.json credUser, url 을 --cred-user, --url 로 넘기는 부분은 targets 밖이라 고치지 않음(추가 확인 후보). verified 는 실행한 검증이 없어 false 로 냄. VMO 반영 뒤 게이트 검사(S1, S2) 결과로 판정 필요"
+  },
+  "snap": "prop_20261128125457_SELF"
+}

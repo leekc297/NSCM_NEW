@@ -21,6 +21,8 @@ public sealed class Linker
     readonly Dictionary<string, List<FoxEndpoint>> _commentedByKey = new(StringComparer.OrdinalIgnoreCase);
     public const int MaxDepth = 8;
     int _lastReport;
+    /// <summary>2026-11-29 T730: 인스턴스 자리표시자 이름 → 모든 생성 지점 값. 호출자에 묶이지 않고 끝나는 사이트에만 씀</summary>
+    public Dictionary<string, List<string>> InstUnion = new(StringComparer.Ordinal);
 
     readonly HashSet<string> _keyParams;
     public Linker(CsIndex ix, List<FoxEndpoint> cat, IEnumerable<string> keyParams = null)
@@ -65,8 +67,10 @@ public sealed class Linker
     /// 파라미터 자리표시자를 가진 sink 를 '파생 sink' 로 만들어 호출자 쪽으로 전파한다.
     /// biz 요청은 [FoxBizMethod] 메서드로 이어서, 그 안의 sink 를 요청 파라미터 이름으로 치환한다.
     /// </summary>
-    public List<Site> Propagate(List<Site> baseSites, List<CallRec> calls, List<string> log)
+    public List<Site> Propagate(List<Site> baseSites, List<CallRec> calls, List<string> log, Func<string, string> moduleOfFile = null)
     {
+        // 2026-11-28 R268(개선안 20261128162900_SELF): 전파로 만든 사이트 수를 모듈별로도 남김(moduleOfFile = 파일 → 모듈, Program.cs 가 넘김)
+        var createdByMod = new Dictionary<string, int>(StringComparer.Ordinal);
         var all = new List<Site>(baseSites);
         var callsByCallee = calls.GroupBy(c => c.Callee).ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
         var methodsAt = new Dictionary<(string, int), MethodInfo>();
@@ -74,6 +78,7 @@ public sealed class Linker
         var sitesByMethod = baseSites.Where(s => s.Active && !s.Commented).GroupBy(s => (s.File, s.MemberLine)).ToDictionary(g => g.Key, g => g.ToList());
         var seen = new HashSet<string>(StringComparer.Ordinal);
 
+        foreach (var b in baseSites) EndInst(b);
         var work = new Queue<Site>(baseSites.Where(s => s.Active && !s.Commented && s.SiteKind != "reqparam"));
         int created = 0;
         while (work.Count > 0)
@@ -150,23 +155,65 @@ public sealed class Linker
                         }
                     }
                 }
-                var d = Derive(s, caller, (idx, name) =>
+                // 2026-11-29 T730: inst = true 면 인스턴스 필드 인자를 자리표시자로 넘김
+                Site Make(bool inst) => Derive(s, caller, (idx, name) =>
                 {
+                    if (name.StartsWith(Val.InstPrefix, StringComparison.Ordinal))
+                    {
+                        var iname = name[Val.InstPrefix.Length..];
+                        if (c.Receiver is null or "" or "this" or "base") return null;     // 같은 인스턴스 = 자리표시자 유지
+                        return c.RecvInst != null && c.RecvInst.TryGetValue(iname, out var rvals) ? rvals : new List<string> { SemResolver.InstUnknown(iname) };
+                    }
+                    if (inst)
+                    {
+                        var pos = c.ArgNames.IndexOf(name); if (pos < 0 && idx < c.Args.Count && c.ArgNames[idx] == "") pos = idx;
+                        if (pos >= 0 && c.InstArgs.TryGetValue(pos, out var ivals)) return ivals;
+                    }
                     // 이름 지정 인자 우선
                     var ni = c.ArgNames.IndexOf(name);
                     if (ni >= 0) return c.Args[ni] ?? new List<string> { Val.Unknown("arg:" + name) };
                     if (idx < c.Args.Count && c.ArgNames[idx] == "") return c.Args[idx] ?? new List<string> { Val.Unknown("arg:" + name) };
+                    // 2026-11-29 T727(개선안 20261129055511_SELF): 생략한 선택 매개변수는 선언의 문자열 기본값으로 푼다
+                    //   (FP02602_Production_Result.cs:634 FP_UpdateBatch 호출에서 part_service 생략 → DataService.cs:1680 "Common")
+                    var dv = idx < mi.ParamNames.Count && mi.ParamNames[idx] == name ? mi.ParamDefaults[idx] : null;
+                    if (dv != null) return new List<string> { dv };
                     return new List<string> { Val.Unknown("default:" + name) };
                 }, $"{mi.ClassSimple}.{mi.Name}" + (s.GuardIdx >= 0 ? $"[case {(guardHit ?? "param")}:{string.Join("/", s.GuardLabels)}]" : ""));
+                var d = Make(false);
                 if (d == null) continue;
+                // 2026-11-29 T730: 인스턴스 필드 인자와 이 메서드의 매개변수가 같이 남으면 값이 호출자(인스턴스)마다 달라짐
+                //   모든 생성 지점 값과 곱하지 않고 자리표시자로 넘겨 호출 지점의 수신 객체로 풂
+                //   (DataSql.cs:168 CommonRunProcedure(DefintionPath, procedureName, ..) ← SCP0099_Business_Plan_LongTerm.cs:810 new DataNoSql("SCP\\Analysis\\SCP0099_..") :815)
+                if (c.InstArgs != null && (KeyVals(d).Any(Val.HasMethodParam) || newGuardIdx >= 0 || c.GuardIdx >= 0)) d = Make(true);
+                EndInst(d);
                 d.GuardIdx = newGuardIdx; d.GuardName = newGuardName; d.GuardLabels = newGuardIdx >= 0 ? s.GuardLabels : null;
                 // 호출 지점 자체가 switch(param) case 안이면 그 가드를 이어받는다 (예: Data.Common(Type) → CallBizCommonData("코드"))
                 if (d.GuardIdx < 0 && c.GuardIdx >= 0) { d.GuardIdx = c.GuardIdx; d.GuardName = c.GuardName; d.GuardLabels = c.GuardLabels; }
-                if (seen.Add(Sig(d))) { all.Add(d); work.Enqueue(d); created++; }
+                if (seen.Add(Sig(d)))
+                {
+                    all.Add(d); work.Enqueue(d); created++;
+                    if (moduleOfFile != null) { var mk = moduleOfFile(d.File); createdByMod[mk] = (createdByMod.TryGetValue(mk, out var n0) ? n0 : 0) + 1; }
+                }
             }
         }
         log.Add($"derived sites: {created}");
+        if (moduleOfFile != null)
+            foreach (var mk in SemanticRefine.ModuleOrder.Concat(createdByMod.Keys.Except(SemanticRefine.ModuleOrder).OrderBy(k => k, StringComparer.Ordinal)))
+                log.Add($"derived module {mk}: {(createdByMod.TryGetValue(mk, out var n1) ? n1 : 0)}");
         return all;
+    }
+
+    IEnumerable<string> KeyVals(Site s) => s.Values.Concat(s.Values2).Concat(s.ReqParams.Where(k => _keyParams.Contains(k.Key)).SelectMany(k => k.Value));
+
+    /// <summary>2026-11-29 T730: 메서드 매개변수 없이 인스턴스 자리표시자만 남은 사이트 = 호출자에 따라 값이 바뀌지 않음 → 모든 생성 지점 값으로 끝냄(여러 화면이 여는 팝업)</summary>
+    void EndInst(Site s)
+    {
+        if (!KeyVals(s).Any(Val.HasInst) || KeyVals(s).Any(Val.HasMethodParam)) return;
+        List<string> Sub(int idx, string name) => !name.StartsWith(Val.InstPrefix, StringComparison.Ordinal) ? null
+            : InstUnion.TryGetValue(name[Val.InstPrefix.Length..], out var u) && u.Count > 0 ? u : new List<string> { SemResolver.InstUnknown(name[Val.InstPrefix.Length..]) };
+        List<string> All(List<string> l) => l.SelectMany(v => Val.Substitute(v, Sub)).Distinct().Take(Val.MaxCandidates).ToList();
+        s.Values = All(s.Values); s.Values2 = All(s.Values2);
+        foreach (var k in s.ReqParams.Keys.ToList()) s.ReqParams[k] = All(s.ReqParams[k]);
     }
 
     bool ReceiverCompatible(CallRec c, MethodInfo mi)
@@ -183,6 +230,11 @@ public sealed class Linker
         // 정적 호출: 수신자가 타입명
         var last = r.Split('.').Last();
         if (_ix.ClassSimpleNames.Contains(last)) return _ix.SelfAndBases(last).Contains(mi.ClassSimple);
+        // 2026-11-29 T730(개선안 20261128235138_SELF 2단계): 의미 모델이 대상을 못 정한 호출은 수신 변수의 선언 형식으로 거른다.
+        //   선언 형식이 저장소 클래스일 때만: 그 형식·조상의 메서드(상속)이거나 그 형식을 상속한 클래스의 메서드(재정의)면 통과. 정적(확장) 메서드는 거르지 않음
+        //   근거 CallSapPi.cs:119 using (Sql sql = new Sql(Source)) :122 sql.ExcuteProcedure → DataNoSql.ExcuteProcedure 아님
+        if (c.SemTarget == null && c.ReceiverType != null && !mi.IsStatic && _ix.ClassSimpleNames.Contains(c.ReceiverType))
+            return _ix.SelfAndBases(c.ReceiverType).Contains(mi.ClassSimple) || _ix.SelfAndBases(mi.ClassSimple).Contains(c.ReceiverType);
         return true; // 인스턴스 변수 수신 → 타입 미상, 후보로 유지
     }
 
@@ -262,6 +314,22 @@ public sealed class Linker
                 var ids = new List<string>();
                 foreach (var k in new[] { "batchId", "procedure", "sqlId", "queryId" })
                     if (s.ReqParams.TryGetValue(k, out var l)) ids.AddRange(l);
+                // 2026-11-29 T728(개선안 20261129055512_SELF): PseudoDataClient 는 pagePath 만 쿼리 ID 로 봄
+                //   AppServiceSupport.cs:2090-2103 이 page_path 를 '.' 로 잘라 정의를 찾고, procedure(serviceUri)는 로그 문구(:2237)에만 씀
+                if (s.Values2.Count > 0 && s.Values2.All(m => m == "PseudoDataClient"))
+                {
+                    foreach (var p in pages)
+                    {
+                        // 요청 객체 전달 값은 종전과 같은 후보식의 WRAPS_FOX_REQUEST 행을 냄
+                        if (IsFoxRequestWrap(p))
+                        {
+                            foreach (var id in ids.DefaultIfEmpty(""))
+                                foreach (var u in ResolveSqls(s, p, id)) yield return u;
+                        }
+                        else yield return ResolveFox(s, p);
+                    }
+                    yield break;
+                }
                 foreach (var p in pages) foreach (var id in ids.DefaultIfEmpty(""))
                         foreach (var u in ResolveSqls(s, p, id)) yield return u;
             }
@@ -276,10 +344,12 @@ public sealed class Linker
         foreach (var v in s.Values) yield return ResolveFox(s, v);
     }
 
+    static bool IsFoxRequestWrap(string page) => !Val.IsLiteral(page) && Val.Show(page).StartsWith("{?new FoxDataRequest(");
+
     IEnumerable<Usage> ResolveSqls(Site s, string page, string id)
     {
         var cand = Val.Show(page) + "#" + Val.Show(id);
-        if (!Val.IsLiteral(page) && Val.Show(page).StartsWith("{?new FoxDataRequest("))
+        if (IsFoxRequestWrap(page))
         { yield return new Usage { Site = s, Candidate = cand, Key = "", Status = "WRAPS_FOX_REQUEST", Detail = "요청 객체 전달 — 원 FoxDataRequest 생성 지점에서 해석됨" }; yield break; }
         if ((Val.HasParam(page) || Val.HasParam(id)) && NoUnknown(page) && NoUnknown(id))
         { yield return new Usage { Site = s, Candidate = cand, Key = "", Status = "TEMPLATE", Detail = "파라미터 의존 — 호출 지점(derived)에서 해석됨" }; yield break; }

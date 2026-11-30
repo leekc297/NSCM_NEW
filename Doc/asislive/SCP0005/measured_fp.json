@@ -5,8 +5,36 @@
   "ref": "asis_live_run"
  },
  "bundle": {
-  "fp": "33a4c4316c7e68e0",
-  "at": "2026-11-26 02:34:35",
+  "fp": "d69b6aeb69f3deec",
+  "parts": {
+   "T|A": "29d4263d4f926e96",
+   "T|B": "3fa36e8718fcbc72",
+   "T|C": "264d44f1ea31972e",
+   "T|D": "ae5311eed22b2a91",
+   "T|E": "dc92b673adb61a72",
+   "T|F": "07e2ac8a33f06ded",
+   "T|G": "1ad6871346ade1fe",
+   "T|H": "f79676b665ea745d",
+   "T|K": "605ff1f8e9e23bf9",
+   "T|M": "86d89df5c308b744",
+   "T|X": "ab25d8bf421e7725",
+   "V|A": "7b5885127826fabe",
+   "V|B": "6dd448f114f20119",
+   "V|C": "64901d08d6dfd158",
+   "V|D": "6e3556f0af8cf277",
+   "V|E": "6ee8dc0e6bba6f20",
+   "V|F": "91e676c90cd05255",
+   "V|G": "4db822f1c84f6c4e",
+   "V|H": "8b8d64c4ddda4f37",
+   "V|I": "124831776eab8fec",
+   "V|J": "45a1abe51564e4aa",
+   "V|K": "55221f823be6585d",
+   "V|L": "b834e4e9dcaf8d98",
+   "V|M": "4788c0d7237024d7",
+   "V|N": "e9b051f57ebb4350",
+   "V|S": "d14bb07873d7d400"
+  },
+  "at": "2026-11-27 12:33:02",
   "ref": "screen_bundle"
  }
 }

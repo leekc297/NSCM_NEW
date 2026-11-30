@@ -160,6 +160,9 @@ def one(mid, repin):
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전 화면 대조와 요약 파일 쓰기를 했음
+    bad = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--repin",)]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]; repin = "--repin" in sys.argv; ALL = not ids
     if not ids:
         ids = sorted({os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(P("Doc", "verify", "*", "calls", "*.json"))})

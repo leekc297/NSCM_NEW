@@ -1,10 +1,10 @@
 {
- "lastMs": 1795716938440,
- "lastAt": "2026-11-27T03:15:38+09:00",
+ "lastMs": 1795988202546,
+ "lastAt": "2026-11-30T06:36:42+09:00",
  "manual": false,
- "log": ".vibe\\logs\\2026-11-27T03-12-49_claude_orch.log",
- "sec": 169,
- "costUsd": 2.1236163,
- "lastResult": "개선안 0건 등록",
- "summary": "입력의 실패 항목(S13 U11·U21, 열린 사건 20261127_002648_R12_ALL)은 저장소와 설치 폴더에 이미 수정이 있음(orch-usercheck.js:224, :497). VM 마지막 기동이 11-26 18:20 이라 실행 중 코드가 수정 전이고 창 다시 로드 뒤 확인 대상임. 오류 기록 서명 중 job-runner.listener(jobs.js:83), orch-state Invalid time value 는 고친 뒤 재발 0건이고, 파일 쓰기 UNKNOWN 은 재시도 도입 뒤 3건(마지막 11-26 20:35)이며 재시도 정보 기록이 로드 전이라 원인 미측정이어서 올리지 않음. 반복 수정 파일은 CHANGELOG 절을 from 일자부터 대조함(workbench.js 170절, orch-usercheck.js 51절, orch-improve.js 46절, orch-watch.js 34절, job-runner.js 33절, orch-history.js 12절). 대부분 서로 다른 사용자 요청과 감지기 추가이고, 같은 원인 묶음(고정 문구 문장 규칙, 창 다시 로드 뒤 중지 기록)은 개념 재정립과 반영 지시문 수정(orch-improve.j"
+ "log": ".vibe\\logs\\2026-11-30T06-32-32_claude_orch.log",
+ "sec": 250,
+ "costUsd": 2.4693889,
+ "lastResult": "개선안 4건 등록",
+ "summary": "S9 에서 집계 오판 3종(기록 문서 README.md 결함 13건, 상위 3개 밖 묶음 거짓 해결, '. 파일 ' 목록 해석)과 S6 미확인에 잘못 쌓이는 검증 조각 1종을 확인해 개선안 4건을 올림. 여러 번 고친 파일은 README.md 만 worklog.jsonl 파일 목록으로 대조했고, 나머지 파일의 CHANGELOG 절은 전부 읽지 못함(facts_lockrules.py 는 변경 줄 앞부분만, workbench.js 와 orch-usercheck.js 는 ladder.json 진단 요약만). 같은 원인으로 묶지 못한 이유는 절 원문 대조 미완료이며 미확인으로 둠. S4(REGISTRY)는 autoRegistry 코드가 저장소와 설치본에 있고 마지막 창 로드(11-27 12:57)가 그 반영 전이라 창 다시 로드 대기(환경), S10 BE 로그 사본(nscm-be/logs *.log.bak_* 11개, 합계 약 152GB)은 대기 중인 20261126223020_SELF_2 와 같은 내용, 실패 2건(20261128235138_SELF, 20261126153056_SELF)은 사용자 판단 대상이라 올리지 않음."
 }

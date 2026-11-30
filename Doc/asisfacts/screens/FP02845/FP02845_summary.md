@@ -56,7 +56,7 @@
 | event:this.btnCatagory.Click | btnCatagory_Click > UIFindData > Find_Data_Amend > ApplyAmendCalendarCondition > lfn_setReleaseProcess | 1016 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.btnMRP2.Click | btnMRP_Click | 2221 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.btnMRP2.Click | btnMRP_Click | 2249 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=saveAll_MRP_Transit] | BIZ_MATCH |  |
-| event:this.btnMRP2.Click | btnMRP_Click | 2249 | FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql |
+| event:this.btnMRP2.Click | btnMRP_Click | 2249 | FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql |
 | event:this.chk_includeSubOp.CheckedChanged | chk_includeSubOp_onchanged > SetOperation | 3335 | biz:FPCommonDataBLL.FPCommonDataList [code=OPERATION] | BIZ_MATCH |  |
 | event:this.Load | MeasureSetForm_Load > InitControl | 157 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls > SetChangeControl > SetDivision | 3273 | biz:FPCommonDataBLL.FPCommonDataList [code=DIVISION] | BIZ_MATCH |  |
@@ -95,7 +95,7 @@
 | FP_Planning.PR_UI_FP02845_AMEND_LINE_SAVE | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
 | FP_Planning.PR_UI_FP02845_AMEND_SAVE | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
 | FP_Planning.PR_UI_FP02845_PLAN_RESULT_ELEC_POST_SHIFT | MATCH | 1 | SP PR_UI_FP02845_PLAN_RESULT_ELEC_POST_SHIFT | EXEC:PR_UI_FP02845_PLAN_RESULT_ELEC_POST_SHIFT | ⚠ DB에 SP 없음 |
-| FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
+| FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -285,13 +285,12 @@
 | TextBox | 1 | tbLog |
 | DataGridView | 1 | dgEdit |
 
-## 7. 확인 필요 (4건)
+## 7. 확인 필요 (3건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
 | 1621 | Find_Save_Valid | FP_Planning.PR_UI_FP02845_AMEND_LINE | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 1741 | Save_Data_Amend | FP_Planning.PR_UI_FP02845_AMEND_SAVE | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 1794 | Exec_Procedure | FP_Planning.PR_UI_FP02845_AMEND_LINE_SAVE | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
-| 2249 | btnMRP_Click | FP\{?default:part_service}\XpCommonAmend#saveAll_MRP_Transit | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

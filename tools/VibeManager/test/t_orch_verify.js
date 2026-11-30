@@ -34,6 +34,18 @@ chk('시험 파일을 함께 적은 항목은 게이트 판정으로 빼지 않�
 chk('반영 뒤, 삭제 뒤 같은 말은 반영할 때 실행', whens('반영 뒤 grep 결과 0건. 삭제 뒤 두 파일 없음') === 'apply,apply');
 chk('빈 글 = 항목 없음', v.items('').length === 0 && v.items(null).length === 0);
 
+// 개선안 20261130063644_SELF: 'date 실행값' 은 다음 실행이 아님, '미실행.' 단독 조각은 항목이 아님. 표본 = 반영된 개선안 verify 원문
+const V457 = '1) 고친 추출기 없음 2) facts_scan.py 전후 실행: 묶음 d4de1bf6 1 → 0, ignored 1 증가, 예외로 빠진 행이 ExcelUploadForm2 OnSave_Click:261 1행인지 확인, 다른 묶음 건수 같음 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 5) python tools/Harness/verify/engine_selfcheck.py PASS. 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가';
+const V758 = 'facts_lockrules.py --selftest ALL PASS → lockfacts_scan.py --selftest ALL PASS → lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0(예외 행만 추가한 경우 바뀐 칸 0) → engine_selfcheck.py PASS → lockfacts_scan.py 로 이 묶음 6 → 0, 예외 +6. CSV 파싱 열 수 6, CR 수 반영 전후 비교. 미실행.';
+{ const a = v.items(V457, { gated: true }); const r = a.find(x => /기록 3곳은/.test(x.text));
+  chk('20261129183457_SELF: date 실행값 문장 = 반영할 때 실행', !!r && r.when === 'apply' && a.every(x => x.when !== 'later'), JSON.stringify(a.map(x => [x.when, x.text.slice(0, 30)]))); }
+{ const a = v.items(V758, { gated: true }); chk("20261129165758_SELF: '미실행.' 조각이 항목에 없음, 앞 확인은 남음", a.length >= 1 && !a.some(x => /^미실행/.test(x.text)) && /selftest ALL PASS/.test(a[0].text) && a.some(x => /CR 수 반영 전후 비교/.test(x.text)), JSON.stringify(a.map(x => x.text.slice(-40)))); }
+for (const t of ['다음 CheckList 실행 뒤 건수 확인', '다음 정기 점검에서 0건', '다음 실행값이 5건인지 확인', '다음 정기 실행값 대조', '다음 실행 기록에 date 실행값이 있음', '다음 update 실행값 대조']) chk('반영 뒤 확인 유지: ' + t, whens(t) === 'later', whens(t));
+for (const f of ['미실행.', '미측정', '반영 전 미측정.', '(반영 전 미확인)']) { const a = v.items(`node a.js PASS. ${f}`); chk('조각은 항목에서 뺌: ' + f, a.length === 1 && a[0].n === 1 && a[0].text === 'node a.js PASS.', JSON.stringify(a)); }
+chk('번호 붙은 조각도 뺌, 뒤 항목 번호는 이어짐', JSON.stringify(v.items('1) node a.js PASS 2) 미실행. 3) node b.js PASS').map(x => [x.n, x.text])) === JSON.stringify([[1, '1) node a.js PASS'], [2, '3) node b.js PASS']]));
+for (const t of ['미실행 0건.', '미측정 행 0건 확인.', '미확인 항목 3 → 0.', 'run_all 미실행.', '시험 전체 미실행.', '반영 전 PASS 미측정 → 반영 전 + 1', '집계기 실행값은 반영 전 미측정).']) { const a = v.items(`node a.js PASS. ${t}`); chk('조각이 아닌 확인은 남김: ' + t, a.length === 2 && a[1].text === t, JSON.stringify(a)); }
+chk("글이 '미실행.' 뿐이면 항목을 남김(verified 값만으로 합격하지 않음)", v.items('미실행.').length === 1 && v.judge(v.items('미실행.'), { applied: true, verified: true, verify_items: [{ n: 1, result: 'blocked' }] }, { gated: false }).verified === false);
+
 // 판정
 const L419 = v.items(V419);
 { const j = v.judge(L419, { applied: true, verified: false, verify_items: [{ n: 1, result: 'pass' }, { n: 2, result: 'pass' }, { n: 4, result: 'blocked', note: 'CheckList 실행(사용자 실행)이 필요' }] }, { gated: false });

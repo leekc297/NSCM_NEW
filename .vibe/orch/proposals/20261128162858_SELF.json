@@ -1,0 +1,45 @@
+{
+  "id": "20261128162858_SELF",
+  "at": "2026-11-28T16:28:58+09:00",
+  "ms": 1795850938842,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/gen_expect.py|신규행필수칸inputtpcdmim중팝업칸fptextmodal은라벨칸일때만",
+  "title": "사용자 지시 R265 같은 문제: tools/Harness/verify/gen_expect.py:665 신규 행 필수 칸(INPUT_TP_CD M/IM) 중 팝업 칸(FPTextModal)은 라벨 '*' 칸일 때만 팝업 선택(popcell)이고 나머지는 'E2E_S",
+  "evidence": "규칙 R265 \"실측 시나리오는 조회조건 값이 팝업 선택 항목이면 팝업을 띄워 목록에서 값을 골라 넣고 칸에 값을 직접 넣지 않음\" (원래 지시 2026-11-17 17:03 \"팝업의 경우 팝업을 기동해서 선택하도록 기능 추가 안되나요?\") · tools/Harness/verify/gen_expect.py:665 fill.append(f'type:{col}=@cand:1' if k == 'combo' else f'type:{col}=1' if k == 'number' else f'type:{col}=20991231' if k == 'date' else f'popcell:{col}=' if k == 'popup' and col in star_cols else f'ty",
+  "targets": [
+    "tools/Harness/verify/gen_expect.py"
+  ],
+  "before_after": "조건에서 'and col in star_cols' 를 빼서 k == 'popup' 이면 항상 popcell:{col}= 로 채움. P23 시나리오 selftest 에 M 팝업 칸 사례 추가",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/gen_expect.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T16:31:32+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T16:42:30+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · gen_expect.py:665 팝업 칸 = popcell(라벨 * 무관) · gen_expect --selftest P23 2건 ALL PASS(고치기 전 NG 2) · run_all 124/124 PASS 2164 · engine_selfcheck PASS 16:42"
+    }
+  ],
+  "plain": {
+    "what": "실측 시나리오는 조회조건 값이 팝업 선택 항목이면 팝업을 띄워 목록에서 값을 골라 넣고 칸에 값을 직접 넣지 않음 규칙을 tools/Harness/verify/gen_expect.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R265|tools/Harness/verify/gen_expect.py",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795851750008
+}

@@ -212,7 +212,7 @@ import { useEffect, useRef } from 'react';
 
 import type { HotkeyConfig, PageProps } from '@foundation/models';
 import { MainTitle, SubTitle } from '@shared/components';
-import { ${hasSave ? 'useProcMutation, useSaveWithValidation, ' : ''}useTabProcQuery } from '@shared/hooks';${(cb.InsertButton || cb.DeleteButton) ? "\nimport { GridAction } from '@foundation/utils';" : ''}${multiGrid ? `\nimport { Panel, PanelGroup, PanelSeparator } from '@shared/panel';` : ''}
+import { ${hasSave ? 'useProcMutation, useSaveWithValidation, ' : ''}useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';${(cb.InsertButton || cb.DeleteButton) ? "\nimport { GridAction } from '@foundation/utils';" : ''}${multiGrid ? `\nimport { Panel, PanelGroup, PanelSeparator } from '@shared/panel';` : ''}
 
 import { ${c.Page}Form } from './components/${c.Page}Form';
 ${G.map(g => `import { ${g.comp} } from './components/${g.comp}';`).join('\n')}${(c.popupClasses || []).map(cls => `\nimport { ${modalName(cls, c.ID)} } from './components/modals/${modalName(cls, c.ID)}';`).join('')}
@@ -233,6 +233,8 @@ ${G.map(g => `  const ${g.ref} = useRef<FlexGrid<ResponseData<MENU_ID, SHEETS.${
   const setOpenSearchArea = use${c.Page}Store(state => state.setOpenSearchArea);
 ${(c.popupClasses || []).map(cls => { const k = modalName(cls, c.ID).replace(/Modal$/, ''); return `  const open${k}Modal = use${c.Page}Store(state => state.open${k}Modal);\n  const setOpen${k}Modal = use${c.Page}Store(state => state.setOpen${k}Modal);`; }).join('\n')}${G.filter(g => g.sheets.length > 1).map(g => `
   const activeSheet${g.suffix} = use${c.Page}Store(state => state.activeSheet${g.suffix});`).join('')}
+  // 메뉴 버튼 권한(menu-button-dynamic-fetch, 기준 화면 DMF0004~0006 패턴) — 메뉴 버튼 USE_YN + 사용자 그룹 권한. hasButton(BTN_CD) false 면 버튼 숨김
+  const { hasButton } = useTabBtnPermissions({ menuId: MENU_ID });
 ${hasSave ? `  const { saveWithValidation } = useSaveWithValidation();\n` : ''}
 ${G.map(g => `  // ${g.name} ← 시트 ${g.sheets.map(s => `'${s.name}'`).join(' / ')}${g.sheets.length > 1 ? ' (activeSheet 전환)' : ''}. As-is 조회 SP: ${c.procs.filter(p => p.btn === 'SEARCH' && g.sheets.some(s => s.name === p.sheet)).map(p => p.asis_sp).join(', ') || '(Fact Pack endpoints 참조)'}
   const { data: ${g.dataVar} } = useTabProcQuery<MENU_ID>({
@@ -289,17 +291,19 @@ ${cb.InsertButton ? `  // AS-IS InsertButton ${cbWhere(cb.InsertButton)} → 행
 ` : ''}${cb.EditButton ? `  // AS-IS EditButton ${cbWhere(cb.EditButton)} — hotkeyConfig 미지원: customButtons 의 편집 토글(IsReadOnly) 로 — TODO(이식)
 ` : ''}
 ${emptyOverrides.length ? `  // AS-IS 빈 override(기능 비활성으로 해석 → false): ${emptyOverrides.join(', ')}\n` : ''}  // 공통 버튼 — As-is BaseForm override 근거(members.csv). 룰 25 §1.5.1/§1.5.3: 정의 없는 키는 false 명시(silent omit 금지), UsrConditionPanel 없으면 condition/resetCondition false
+  // 버튼 권한: 핸들러가 있는 키는 hasButton(BTN_CD) ? 핸들러 : false (기준 화면 패턴). BTN_CD 는 메뉴 버튼 메타(SEARCH/SAVE/INSERT/DELETE/EXCEL/UPLOAD)와 같아야 함
   const hotkeyConfig: HotkeyConfig = {
-    search: setFilters, // AS-IS FindButton${cb.FindButton ? ` (${cbWhere(cb.FindButton)})` : ' 미정의 — BaseForm 기본 조회'}
-    save: ${hasSave ? 'onSave' : cb.SaveButton ? 'handleSave' : 'false'}, // AS-IS SaveButton ${cb.SaveButton ? cbWhere(cb.SaveButton) : '미정의'}${hasSave && !cb.SaveButton ? ' / 저장 SP 있음' : ''}
-    insert: ${cb.InsertButton ? 'handleInsertRow' : 'false'}, // AS-IS InsertButton ${cb.InsertButton ? cbWhere(cb.InsertButton) : '미정의'}
-    delete: ${cb.DeleteButton ? 'handleDeleteRow' : 'false'}, // AS-IS DeleteButton ${cb.DeleteButton ? cbWhere(cb.DeleteButton) : '미정의'}
-    ${cb.ExcelButton ? '// excel: (생략 = 기본 활성) AS-IS ExcelButton ' + cbWhere(cb.ExcelButton) : 'excel: false, // AS-IS ExcelButton 미정의'}
-    upload: ${cb.UploadButton || cb.ImportButton ? 'handleUpload' : 'false'}, // AS-IS ${cb.UploadButton ? 'UploadButton ' + cbWhere(cb.UploadButton) : cb.ImportButton ? 'ImportButton ' + cbWhere(cb.ImportButton) : 'Upload/ImportButton 미정의'}
+    search: hasButton('SEARCH') ? setFilters : false, // AS-IS FindButton${cb.FindButton ? ` (${cbWhere(cb.FindButton)})` : ' 미정의 — BaseForm 기본 조회'}
+    save: ${hasSave ? "hasButton('SAVE') ? onSave : false" : cb.SaveButton ? "hasButton('SAVE') ? handleSave : false" : 'false'}, // AS-IS SaveButton ${cb.SaveButton ? cbWhere(cb.SaveButton) : '미정의'}${hasSave && !cb.SaveButton ? ' / 저장 SP 있음' : ''}
+    insert: ${cb.InsertButton ? "hasButton('INSERT') ? handleInsertRow : false" : 'false'}, // AS-IS InsertButton ${cb.InsertButton ? cbWhere(cb.InsertButton) : '미정의'}
+    delete: ${cb.DeleteButton ? "hasButton('DELETE') ? handleDeleteRow : false" : 'false'}, // AS-IS DeleteButton ${cb.DeleteButton ? cbWhere(cb.DeleteButton) : '미정의'}
+    ${cb.ExcelButton ? "...(hasButton('EXCEL') ? {} : { excel: false as const }), // excel 권한 있으면 기본 활성 · AS-IS ExcelButton " + cbWhere(cb.ExcelButton) : 'excel: false, // AS-IS ExcelButton 미정의'}
+    upload: ${cb.UploadButton || cb.ImportButton ? "hasButton('UPLOAD') ? handleUpload : false" : 'false'}, // AS-IS ${cb.UploadButton ? 'UploadButton ' + cbWhere(cb.UploadButton) : cb.ImportButton ? 'ImportButton ' + cbWhere(cb.ImportButton) : 'Upload/ImportButton 미정의'}
     manual: false,${c.hasConditionPanel ? '\n    // condition/resetCondition: (생략 = 기본 활성) AS-IS UsrConditionPanel 있음' : '\n    condition: false, // AS-IS UsrConditionPanel 없음 (룰 25 §1.5.3)\n    resetCondition: false,'}
   };
 
 ${custom.length ? `  // As-is 화면 버튼 → SubTitle customButtons (dmf0045 선례). 라벨은 LBL 코드, 동작은 위 핸들러
+  // TODO(이식): 화면 버튼도 메뉴 버튼 메타 BTN_CD 로 hasButton('<BTN_CD>') 조건을 붙임(기준 화면 ContributeMain customButtons 패턴)
   const customButtons = [
 ${custom.map(b => `    { label: t('${b.lbl || 'LBL?????'}', '_${b.label}'), action: ${handlerFor(b) ? handlerFor(b).name : `() => { /* TODO(이식): As-is ${b.c.name} Click — events.csv 에 핸들러 없음 */ }`} }, // AS-IS ${b.c.name}`).join('\n')}
   ];

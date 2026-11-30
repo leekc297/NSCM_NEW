@@ -315,6 +315,10 @@ def selftest():
 
 def main():
     a = set(sys.argv[1:])
+    # 2026-11-29 R281(개선안 20261129070318_SELF): 목록에 없는 인자(--help, 오타)면 사용법만 찍고 끝냄. 종전엔 build 뒤 원장 CSV 와 문서 쓰기로 감. --build 는 사용법에 있는 옵션이라 허용
+    bad = a - {'--selftest', '--build', '--check'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     if '--selftest' in a:
         return selftest()
     rows, orphan, hits, nfiles = build()

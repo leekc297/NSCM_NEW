@@ -12,7 +12,14 @@ for r in sites:
 exp = {
  'T_ACTIVE_1': {'active'}, 'T_ACTIVE_2': {'active'}, 'T_ACTIVE_3': {'active'}, 'T_ACTIVE_4': {'active'},
  'T_ACTIVE_5': {'active'}, 'T_ACTIVE_6': {'active'}, 'T_ACTIVE_7': {'active'},
+ 'T_ACTIVE_8': {'active'},
  'T_COMMENT_1': {'commented'}, 'T_COMMENT_2': {'commented'}, 'T_COMMENT_3': {'commented'},
+ # 2026-11-29 T730 인스턴스 필드(생성자 인자): 그 인스턴스의 값만. 다른 생성 지점 값이 곱해지면 unexpected 로 FAIL
+ 'T_IA_T_ONE': {'active'}, 'T_IA_T_CHAIN': {'active'}, 'T_IA_T_ALIAS': {'active'}, 'T_IA_T_SINK': {'active'}, 'T_IC_T_THREE': {'active'},
+ 'T_IF_T_FLD': {'active'}, 'T_ID_T_DIRECT': {'active'}, 'T_IB_T_TWO': {'active'}, 'T_IX_T_MULTI': {'active'}, 'T_IY_T_MULTI': {'active'},
+ 'T_IV_T_VIA': {'active'}, 'T_IL_T_OK': {'active'}, '{?this.definition_path}T_FACTORY': {'active'},
+ 'T_PA_T_LOAD': {'active'}, 'T_PB_T_LOAD': {'active'}, 'T_PA_T_HELP': {'active'}, 'T_PB_T_HELP': {'active'},
+ 'T_TN_T_T': {'active'}, 'T_TS_T_T': {'active'},
  'T_COMMENT_4': {'commented'}, 'T_COMMENT_5': {'commented'}, 'T_INACTIVE_1': {'inactive'},
 }
 fail = 0
@@ -20,7 +27,7 @@ for k, v in exp.items():
     ok = got.get(k) == v
     fail += not ok
     print(('OK  ' if ok else 'FAIL'), k, 'expected', v, 'got', got.get(k))
-extra = set(got) - set(exp) - {'{p:id}'}
+extra = set(got) - set(exp) - {'{p:id}', '{p:p}T_VIA'}   # 호출 지점에서 풀리기 전 TEMPLATE 행
 if extra: print('FAIL unexpected:', extra); fail += 1
 refs = rd('foxquery_sql_refs.csv')
 names = {(r['key'], r['name']) for r in refs}

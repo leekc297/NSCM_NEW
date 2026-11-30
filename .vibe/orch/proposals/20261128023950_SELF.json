@@ -1,0 +1,40 @@
+{
+  "id": "20261128023950_SELF",
+  "at": "2026-11-28T02:39:50+09:00",
+  "ms": 1795801190780,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn dmfn 콤보 변경 칸 검사 예외 등록",
+  "title": "DMF0020, DMF0021 콤보 변경 칸 검사 예외 등록",
+  "evidence": "입력 항목 key L2|e.Column == …DIVISION_ID(24, DMF0020, DMF0021) · …MEASURE(22) · …DEPT_ID(20) · …END_CUSTOMER(20) · DMF0020_SalesFuturePrice.cs:2603 spdMain_ComboSelChange(EditorNotifyEventArgs e) · :2612~2780 e.Column == 분기 사슬 · DMF0021_SalesPlan.cs:4530 같은 이벤트 · :4540~4814 e.Column == 분기 사슬 · 기존 예외 행 DMF0003|DMF0082|SSP0200 e.Column == DIVISION_ID(11-27 13:18, 사유 = 사용자가 방금 바꾼 칸)",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv"
+  ],
+  "before_after": "변경 전 DMF0020, DMF0021 콤보 변경 칸 검사 예외 없음 · 변경 후 행 추가: DMF0020|DMF0021,[Ss]pdMain_ComboSelChange:\\d+,e\\.Column\\s*==\\s*siMain\\.GetColumnIndex\\(DefColumns\\.\\w+,콤보 변경 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸) · 조회 뒤 화면 값으로 평가 재료 없음(DMF0020_SalesFuturePrice.cs:2612~2780 · DMF0021_SalesPlan.cs:4540~4814),<date 실행값>,VMO 원문 확인",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py 로 입력 4개 묶음 24, 22, 20, 20 → 0 확인 2) 예외에 잡힌 행이 DMF0020, DMF0021 의 spdMain_ComboSelChange 줄에만 있는지 출력 refs 로 확인 3) 4개 칸 말고 다른 칸 이름 묶음이 줄어든 건수 기록",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T02:55:27+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T02:57:44+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · S-C"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|e.Column == siMain.GetColumnIndex(DefColumns.DIVISION_ID",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795802264891
+}

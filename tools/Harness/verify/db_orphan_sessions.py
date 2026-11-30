@@ -13,6 +13,7 @@
                                                                           기록 Doc/verify/_db_watch.log (알림·종료만 · 한 세션당 경고 1회)
   python tools/Harness/verify/db_orphan_sessions.py --selftest           선별 규칙 변이 입증
 
+  목록에 없는 옵션, 값 없는 옵션, 정수가 아닌 시간 값은 조회도 종료도 하지 않고 종료코드 3(2026-11-30 R281: --min-sec 를 잘못 쓰면 기본 1800초로 종료하던 결함. --help, -h 는 0)
   종료 대상(모두 만족할 때만 · 하나라도 아니면 목록에 '제외 사유' 를 적고 건드리지 않는다):
     ① 접속 PC = 이 PC(v$session.machine 의 마지막 마디 = hostname)   — 다른 사람 PC 세션은 절대 건드리지 않는다
     ② 접속 계정 = BE 앱 계정(기본 SCMP_APP · --user)               — 도구·DBeaver(SCM_MGR·system) 세션 제외
@@ -102,10 +103,37 @@ def kill_order(rows):
     return sorted(rows, key=lambda r: 0 if str(r['sid']) in blockers else 1)
 
 
+INT_OPTS = ('--min-sec', '--pid', '--except-pid', '--interval', '--warn-sec', '--kill-sec')
+FLAG_OPTS = ('--selftest', '--ensure-watch', '--stop-watch', '--watch', '--kill', '--all', '--once')
+
+
+def arg_error(a):
+    """인자 오류 문장('' = 정상)"""
+    i = 0
+    while i < len(a):
+        x = a[i]
+        if x in INT_OPTS or x == '--user':
+            v = a[i + 1] if i + 1 < len(a) else ''
+            if x == '--user' and (not v.strip() or v.startswith('-')):
+                return '--user 값 없음'
+            if x in INT_OPTS and not (v.isascii() and v.isdigit()):
+                return f'{x} 값은 0 이상 정수 (입력: {v})'
+            i += 1
+        elif x.startswith('-') and x not in FLAG_OPTS:
+            return f'목록에 없는 옵션 {x}'
+        i += 1
+    return ''
+
+
 def selftest():
     base = dict(sid=1, serial=2, username='SCMP_APP', machine='LEE-03', status='ACTIVE', last_call_et=21000, pkg='PKG_SCP0111', blocking_session=None, osuser=ME)
     P = {'PKG_SCP0111'}
     t = []
+    for n, a, want in (('인자: 종료 = 통과', ['SCP0104', '--kill'], True), ('인자: 감시 끄기 = 통과', ['--stop-watch', '--pid', '12', '--except-pid', '34'], True),
+                       ('인자: 기준 초, 계정 = 통과', ['SCP0104', '--min-sec', '7200', '--user', 'SCMP_APP'], True), ('인자: --min-sec 오타 = 막음', ['SCP0104', '--kill', '--min-sce', '7200'], False),
+                       ('인자: --min-sec=7200 = 막음', ['SCP0104', '--kill', '--min-sec=7200'], False), ('인자: 시간 값 글자 = 막음', ['SCP0104', '--min-sec', 'abc'], False),
+                       ('인자: 시간 값 없음 = 막음', ['--watch', '--kill-sec'], False), ('인자: 시간 값 자리에 옵션 = 막음', ['SCP0104', '--min-sec', '--kill'], False), ('인자: 계정 값 없음 = 막음', ['SCP0104', '--user'], False)):
+        t.append((n, (arg_error(a) == '') == want))
     t.append(('정상 대상 = KILL', decide(base, 'lee-03', P, 'SCMP_APP', 1800)[0] == 'KILL'))
     t.append(('다른 PC = KEEP', decide(dict(base, machine='DESKTOP-FD2Q1OT'), 'LEE-03', P, 'SCMP_APP', 1800)[0] == 'KEEP'))
     t.append(('도메인 붙은 같은 PC = KILL', decide(dict(base, machine='CORP\\LEE-03'), 'LEE-03', P, 'SCMP_APP', 1800)[0] == 'KILL'))
@@ -323,6 +351,11 @@ def main():
         sys.stdout.reconfigure(errors='replace')  # run-e2e.cmd(cp949 명령창)에서 '·'·'—' 출력이 예외로 끝나지 않게
     except Exception:
         pass
+    if set(a) & {'--help', '-h'}:
+        print(__doc__); return 0 if len(a) == 1 else 3
+    err = arg_error(a)
+    if err:
+        print(f'[ERROR] 인자 오류: {err}. 조회, 종료하지 않음'); print(__doc__); return 3
     if '--selftest' in a:
         return selftest()
     if '--ensure-watch' in a:

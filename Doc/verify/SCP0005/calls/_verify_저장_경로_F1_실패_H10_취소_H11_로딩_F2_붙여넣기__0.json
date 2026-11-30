@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1986,
-  "at": "2026-11-25T16:22:42.273Z",
-  "user": "crjung",
+  "dur": 2617,
+  "at": "2026-11-27T02:04:03.650Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 698,
-  "at": "2026-11-25T16:22:45.067Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 115870,
+  "at": "2026-11-27T02:04:07.326Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 108,
-  "at": "2026-11-25T16:22:53.544Z",
-  "user": "crjung",
+  "dur": 271,
+  "at": "2026-11-27T02:06:14.120Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -45,10 +45,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 780,
-  "at": "2026-11-25T16:22:54.896Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 1269,
+  "at": "2026-11-27T02:06:16.530Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -58,10 +58,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1032,
-  "at": "2026-11-25T16:23:06.747Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 4126,
+  "at": "2026-11-27T02:06:33.203Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -71,10 +71,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 862,
-  "at": "2026-11-25T16:23:11.336Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 3701,
+  "at": "2026-11-27T02:06:43.908Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -84,10 +84,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1104,
-  "at": "2026-11-25T16:23:13.020Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 2202,
+  "at": "2026-11-27T02:06:48.250Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -97,10 +97,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 2162,
-  "at": "2026-11-25T16:23:16.931Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 3228,
+  "at": "2026-11-27T02:06:54.414Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -110,10 +110,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1560,
-  "at": "2026-11-25T16:23:19.503Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 2080,
+  "at": "2026-11-27T02:06:59.784Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -123,10 +123,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 737,
-  "at": "2026-11-25T16:23:22.546Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 1626,
+  "at": "2026-11-27T02:07:05.554Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -136,10 +136,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 811,
-  "at": "2026-11-25T16:23:25.444Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 1611,
+  "at": "2026-11-27T02:07:10.220Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -149,10 +149,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 584,
-  "at": "2026-11-25T16:23:29.154Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 2409,
+  "at": "2026-11-27T02:07:18.030Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -162,10 +162,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 979,
-  "at": "2026-11-25T16:23:30.948Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 1720,
+  "at": "2026-11-27T02:07:21.522Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  },
  {
@@ -175,10 +175,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 647,
-  "at": "2026-11-25T16:23:33.220Z",
-  "user": "crjung",
+  "rows": 8081,
+  "dur": 3443,
+  "at": "2026-11-27T02:07:27.519Z",
+  "user": "bindy122678",
   "test": "저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)"
  }
 ]

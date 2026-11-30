@@ -1,0 +1,4 @@
+<Project ToolsVersion="4.0">
+  <PropertyGroup><AssemblyName>TrapInst</AssemblyName><TargetFrameworkVersion>v4.8</TargetFrameworkVersion></PropertyGroup>
+  <ItemGroup><Compile Include="TrapInst.cs" /></ItemGroup>
+</Project>

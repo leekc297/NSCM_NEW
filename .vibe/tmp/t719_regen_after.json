@@ -1,0 +1,27 @@
+{
+ "at": "2026-11-28 21:53:40",
+ "screens": 51,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261128_215200",
+ "fail": [],
+ "changed_cells": 1,
+ "changed_by_screen": {
+  "SCM0007": 1
+ },
+ "transitions": {
+  "Y/COND → Y/N": 1
+ },
+ "row_diff": [],
+ "examples": [
+  "SCM0007 .CATEGORY_ID: RULES:[{\"g\": \"!(RAW(fps.Name == SpdSheet.siCategory)) && !(RAW(fps.Name == SpdSheet.siMessage)) && ! → 잠금 (EditButton:312)"
+ ],
+ "unknown_before": 239,
+ "raw_rules_before": 230,
+ "raw_atoms_before": 841,
+ "loop_approx_before": 26,
+ "unresolved_before": 27,
+ "unknown_after": 239,
+ "raw_rules_after": 226,
+ "raw_atoms_after": 832,
+ "loop_approx_after": 26,
+ "unresolved_after": 27
+}

@@ -149,6 +149,36 @@ public sealed class SemanticHost
     }
 
     public SemanticModel ModelFor(Compilation comp, SyntaxTree t) => comp.GetSemanticModel(t);
+
+    Dictionary<string, List<string>> _refIx;   // 참조되는 csproj 파일 이름(확장자 없음) → 그 csproj 를 ProjectReference 로 거는 csproj 상대경로
+
+    /// <summary>2026-11-28 개선안 20261128095642_SELF(T712): 어셈블리 asmName 을 프로젝트 참조로 거는 다른 컴파일 목록.
+    ///   csproj 의 ProjectReference 로 찾아 아직 안 만든 컴파일도 만든다(스캔 순서와 무관하게 같은 결과) + 이미 만든 컴파일(_comp 값) 중 그 이름을 참조하는 것.
+    ///   예: FPC0100_ExcelImportPopup.cs:392 ← FP00100_Line.cs:1788(GSCM.FP.Master.UIL.csproj:720 ProjectReference GSCM.FP.Common.UIL)</summary>
+    public List<Compilation> ReferencingCompilations(string asmName)
+    {
+        if (string.IsNullOrEmpty(asmName)) return new List<Compilation>();
+        lock (_comp)
+            if (_refIx == null)
+            {
+                _refIx = new(StringComparer.OrdinalIgnoreCase);
+                foreach (var cp in Directory.EnumerateFiles(_root, "*.csproj", SearchOption.AllDirectories))
+                    foreach (Match mm in Regex.Matches(File.ReadAllText(cp), "<ProjectReference\\s+Include=\"([^\"]+)\""))
+                    {
+                        var n = Path.GetFileNameWithoutExtension(mm.Groups[1].Value.Replace('\\', '/').Split('/').Last());
+                        if (!_refIx.TryGetValue(n, out var l)) _refIx[n] = l = new();
+                        l.Add(SourceScan.Rel(_root, cp));
+                    }
+            }
+        List<string> projs;
+        lock (_comp) projs = _refIx.TryGetValue(asmName, out var l0) ? l0.ToList() : new List<string>();
+        foreach (var p in projs) Compilation(p);
+        List<Compilation> outs;
+        lock (_comp) outs = _comp.Values.Where(c => c != null && !string.Equals(c.AssemblyName, asmName, StringComparison.OrdinalIgnoreCase)
+                                && c.References.OfType<CompilationReference>().Any(r => string.Equals(r.Compilation.AssemblyName, asmName, StringComparison.OrdinalIgnoreCase)))
+                                .Cast<Compilation>().ToList();
+        return outs;   // 빌드에서 빠진 사본(loose_ 단독 컴파일)은 넣지 않음: ModelOf 호출 순서에 따라 생기고 실행되지 않는 원문
+    }
 }
 
 /// <summary>값 후보 + 그 값이 나오는 조건(매개변수 판정 연언, 없으면 무조건)</summary>
@@ -220,15 +250,106 @@ public sealed class SemResolver
 {
     readonly HashSet<string> _requestTypes;
     readonly Dictionary<Compilation, Dictionary<ISymbol, List<(ExpressionSyntax rhs, SyntaxTree t)>>> _assignIx = new();
-    public SemResolver(IEnumerable<string> requestTypes) { _requestTypes = new HashSet<string>(requestTypes, StringComparer.Ordinal); }
+    readonly Func<string, List<Compilation>> _referencing;   // 어셈블리 이름 → 그 어셈블리를 프로젝트 참조로 거는 다른 컴파일(SemanticHost.ReferencingCompilations)
+    readonly Dictionary<string, List<(SyntaxNode inv, SemanticModel m)>> _xCalls = new(StringComparer.Ordinal);   // 다른 컴파일 호출 지점 캐시(target 별)
+    public SemResolver(IEnumerable<string> requestTypes, Func<string, List<Compilation>> referencing = null)
+    {
+        _requestTypes = new HashSet<string>(requestTypes, StringComparer.Ordinal);
+        _referencing = referencing;
+    }
 
     sealed class Ctx
     {
         public Dictionary<IParameterSymbol, (ExpressionSyntax e, SemanticModel m, Ctx c)> Bind = new(SymbolEqualityComparer.Default);
         public HashSet<string> Seen = new(StringComparer.Ordinal);
+        public bool Inst;   // 2026-11-29 T730: 생성자 인자로만 정해지는 필드를 인스턴스 자리표시자로 둠
     }
 
     public List<SemVal> Resolve(ExpressionSyntax e, SemanticModel m) => R(e, m, new Ctx(), 0, top: true);
+
+    // ───── 2026-11-29 T730: 인스턴스 필드(생성자 인자) ─────
+    /// <summary>자리표시자 이름 → 모든 생성 지점 값(호출자에 묶이지 않고 끝나는 지점, 예: 여러 화면이 여는 팝업)</summary>
+    public readonly Dictionary<string, List<string>> InstUnion = new(StringComparer.Ordinal);
+    readonly Dictionary<ISymbol, IParameterSymbol> _instFields = new(SymbolEqualityComparer.Default);   // 필드 → 값을 주는 생성자 매개변수(대상 아니면 null)
+
+    /// <summary>필드·자동 속성 값이 그 형식의 생성자 인자 하나로만 정해지면 그 매개변수.
+    ///   조건 = private 인스턴스 멤버(속성은 private 설정자) · 명시 생성자 1개(this(...) 없음) · 컴파일 전체 대입 1건 = 그 생성자 본문 바로 아래 '멤버 = 매개변수'.
+    ///   하나라도 어긋나면 null(종전 합집합)</summary>
+    IParameterSymbol InstParam(ISymbol f, Compilation comp)
+    {
+        if (f is not (IFieldSymbol or IPropertySymbol) || f.IsStatic || f.ContainingType == null) return null;
+        if (_instFields.TryGetValue(f, out var hit)) return hit;
+        IParameterSymbol r = null;
+        bool closed = f is IFieldSymbol ? f.DeclaredAccessibility == Accessibility.Private
+                                        : f is IPropertySymbol p0 && (p0.SetMethod == null || p0.SetMethod.DeclaredAccessibility == Accessibility.Private);
+        var ctors = f.ContainingType.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared).ToList();
+        if (closed && ctors.Count == 1)
+        {
+            var asg = Assigns(comp, f);
+            if (asg.Count == 1 && asg[0].rhs.Parent is AssignmentExpressionSyntax a && a.Parent is ExpressionStatementSyntax st
+                && st.Parent?.Parent is ConstructorDeclarationSyntax cd && (cd.Initializer == null || !cd.Initializer.IsKind(SyntaxKind.ThisConstructorInitializer)))
+            {
+                var am = comp.GetSemanticModel(asg[0].t);
+                if (am.GetSymbolInfo(asg[0].rhs).Symbol is IParameterSymbol ps && SymbolEqualityComparer.Default.Equals(ps.ContainingSymbol, ctors[0])
+                    && !cd.DescendantNodes().OfType<AssignmentExpressionSyntax>().Any(x => SymbolEqualityComparer.Default.Equals(am.GetSymbolInfo(x.Left).Symbol, ps))) r = ps;
+            }
+        }
+        return _instFields[f] = r;
+    }
+
+    static string InstName(IParameterSymbol p) => p.ContainingType.ToDisplayString() + "." + p.Name;
+
+    /// <summary>식이 인스턴스 필드(생성자 인자)를 쓰는가. 지역변수는 정의를 따라감</summary>
+    public bool UsesInst(ExpressionSyntax e, SemanticModel m, int depth = 0)
+    {
+        if (e == null || depth > 4) return false;
+        foreach (var id in e.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>())
+        {
+            var s = m.GetSymbolInfo(id).Symbol;
+            if (s is IFieldSymbol or IPropertySymbol)
+            {
+                if (id.Parent is MemberAccessExpressionSyntax ma && ma.Name == id && ma.Expression is not ThisExpressionSyntax) continue;
+                if (InstParam(s, m.Compilation) != null) return true;
+            }
+            else if (s is ILocalSymbol l && LocalDefs(id, l, m).Any(d => UsesInst(d.rhs, m, depth + 1))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>인스턴스 필드를 자리표시자로 둔 해석. 처음 보는 자리표시자는 모든 생성 지점 값(InstUnion)도 남김</summary>
+    public List<SemVal> ResolveInst(ExpressionSyntax e, SemanticModel m) => R(e, m, new Ctx { Inst = true }, 0, top: true);
+
+    /// <summary>수신 식이 만들어진 생성자 호출의 인자 값. names = 이 형식의 자리표시자 이름. 어느 인스턴스인지 모르는 정의가 섞이면 그 몫은 미해결 값</summary>
+    public Dictionary<string, List<string>> RecvInst(ExpressionSyntax recv, SemanticModel m, HashSet<string> names)
+    {
+        while (recv is ParenthesizedExpressionSyntax pe) recv = pe.Expression;
+        var outs = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        var defs = recv is ObjectCreationExpressionSyntax ? new List<ExpressionSyntax> { recv }
+                 : m.GetSymbolInfo(recv).Symbol is ILocalSymbol or IFieldSymbol or IPropertySymbol ? Defs(recv, m).Select(d => d.rhs).ToList() : new();
+        defs = defs.Where(d => !d.IsKind(SyntaxKind.NullLiteralExpression)).ToList();
+        if (defs.Count == 0) return null;
+        foreach (var d0 in defs)
+        {
+            var d = d0; while (d is ParenthesizedExpressionSyntax pd) d = pd.Expression;
+            var dm = m.SyntaxTree == d.SyntaxTree ? m : m.Compilation.ContainsSyntaxTree(d.SyntaxTree) ? m.Compilation.GetSemanticModel(d.SyntaxTree) : null;
+            var ctor = d is ObjectCreationExpressionSyntax && dm != null ? dm.GetSymbolInfo(d).Symbol as IMethodSymbol : null;
+            foreach (var name in names)
+            {
+                if (!outs.TryGetValue(name, out var l)) outs[name] = l = new();
+                var p = ctor?.Parameters.FirstOrDefault(x => InstName(x) == name);
+                if (p == null) { l.Add(InstUnknown(name)); continue; }
+                var arg = ArgFor(d, p);
+                if (arg == null) { l.Add(p.HasExplicitDefaultValue && p.ExplicitDefaultValue is string dv ? dv : InstUnknown(name)); continue; }
+                // 다른 멤버(필드 초기값 등)에서 온 인자의 매개변수는 이 호출 메서드의 매개변수가 아니므로 미해결로 둠
+                bool sameMember = arg.SyntaxTree == recv.SyntaxTree && arg.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault() == recv.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault();
+                foreach (var v in R(arg, dm, new Ctx { Inst = sameMember }, 0)) l.Add(!sameMember && Val.HasParam(v.Value) ? Val.Unknown(arg.ToString()) : v.Value);
+            }
+        }
+        foreach (var k in outs.Keys.ToList()) outs[k] = outs[k].Distinct().Take(Val.MaxCandidates).ToList();
+        return outs;
+    }
+
+    public static string InstUnknown(string name) => Val.Unknown("this." + name[(name.LastIndexOf('.') + 1)..]);
 
     /// <summary>2026-11-25 정의 찾기(검사 하네스 resolve kind=defs): 식이 가리키는 변수·필드·속성·매개변수에 값을 넣는 오른쪽 식 전부.
     ///   지역변수 = 사용 지점에 닿는 정의 · 필드/속성 = 선언 초기값 + 이 컴파일 전체 대입 · 매개변수 = 호출 지점 인자</summary>
@@ -408,6 +529,13 @@ public sealed class SemResolver
     /// <summary>필드·자동 속성: 선언 초기값 + 컴파일 전체 대입(생성자 매개변수에서 온 값은 그 생성자 호출 지점까지)</summary>
     List<SemVal> Member(ExpressionSyntax e, ISymbol f, SemanticModel m, Ctx ctx, int depth)
     {
+        if (ctx.Inst && m.Compilation.SyntaxTrees.Any() && InstParam(f, m.Compilation) is IParameterSymbol ip)
+        {
+            var nm = InstName(ip);
+            if (!InstUnion.ContainsKey(nm))
+                InstUnion[nm] = Member(e, f, m, new Ctx(), depth + 1).Select(v => Val.HasParam(v.Value) ? InstUnknown(nm) : v.Value).Distinct().ToList();
+            return One(Val.Inst(ip.Ordinal, ip.ContainingType.ToDisplayString(), ip.Name));
+        }
         var key = "F:" + f.ToDisplayString();
         if (!ctx.Seen.Add(key)) return Unk(e);
         var outs = new List<SemVal>();
@@ -457,6 +585,46 @@ public sealed class SemResolver
                 if (SymbolEqualityComparer.Default.Equals((sm.GetSymbolInfo(n).Symbol as IMethodSymbol)?.OriginalDefinition, target.OriginalDefinition)) outs.Add((n, sm));
             }
         }
+        if (outs.Count == 0 && _referencing != null) outs.AddRange(CrossCallSites(comp, target));
+        return outs;
+    }
+
+    /// <summary>2026-11-28 개선안 20261128095642_SELF(T712): 선언 컴파일 안 호출이 0건이면 선언 어셈블리를 프로젝트 참조로 거는 다른 컴파일의 호출 지점.
+    ///   근거 FPC0100_ExcelImportPopup.cs:392 ← FP00100_Line.cs:1788(다른 csproj). 다른 컴파일의 심볼은 CompilationReference 재대상 심볼일 수 있어
+    ///   OriginalDefinition.ToDisplayString() + ContainingAssembly.Name 으로 비교한다</summary>
+    List<(SyntaxNode inv, SemanticModel m)> CrossCallSites(Compilation comp, IMethodSymbol target)
+    {
+        var od = target.OriginalDefinition;
+        var asm = od.ContainingAssembly?.Name ?? comp.AssemblyName;
+        var sig = od.ToDisplayString();
+        var key = asm + "|" + sig;
+        lock (_xCalls) if (_xCalls.TryGetValue(key, out var hit)) return hit;
+        var outs = new List<(SyntaxNode, SemanticModel)>();
+        var typeName = od.ContainingType?.Name ?? "";
+        foreach (var oc in _referencing(asm))
+            foreach (var t in oc.SyntaxTrees)
+            {
+                SemanticModel sm = null;
+                foreach (var n in t.GetRoot().DescendantNodes().Where(n => n is InvocationExpressionSyntax || n is ObjectCreationExpressionSyntax))
+                {
+                    if (od.MethodKind == MethodKind.Constructor)
+                    {
+                        // 생성자: 'new 형식이름(...)' 의 형식 이름이 같은 것만 의미 모델 조회
+                        if (n is not ObjectCreationExpressionSyntax o) continue;
+                        var tn = o.Type is QualifiedNameSyntax q ? q.Right.Identifier.Text : o.Type is GenericNameSyntax gn ? gn.Identifier.Text : o.Type.ToString();
+                        if (tn != typeName) continue;
+                    }
+                    else
+                    {
+                        var name = n is InvocationExpressionSyntax iv ? (iv.Expression is MemberAccessExpressionSyntax ma ? ma.Name.Identifier.Text : iv.Expression is IdentifierNameSyntax id ? id.Identifier.Text : "") : "";
+                        if (name != od.Name) continue;
+                    }
+                    sm ??= oc.GetSemanticModel(t);
+                    var s = (sm.GetSymbolInfo(n).Symbol as IMethodSymbol)?.OriginalDefinition;
+                    if (s != null && s.ToDisplayString() == sig && string.Equals(s.ContainingAssembly?.Name, asm, StringComparison.OrdinalIgnoreCase)) outs.Add((n, sm));
+                }
+            }
+        lock (_xCalls) _xCalls[key] = outs;
         return outs;
     }
 
@@ -651,9 +819,13 @@ public static class SemanticRefine
 {
     static int Unknowns(IEnumerable<string> vals) => vals.Count(Val.HasUnknown);
 
+    /// <summary>2026-11-29 T730: 마지막 Run 의 인스턴스 자리표시자 → 모든 생성 지점 값(Program.cs 가 Linker 에 넘김)</summary>
+    public static Dictionary<string, List<string>> InstUnion = new(StringComparer.Ordinal);
+
     // 모듈 = 화면ID 접두(compare.py 와 같은 묶음). 화면ID 없는 파일은 01.Framework\ = Framework, 나머지 = Common
-    static readonly string[] ModuleOrder = { "DM", "SCP", "SSP", "FP", "SCM", "Common", "Framework" };
-    static string ModuleOf(string screenId, string rel)
+    // 2026-11-28 R268(개선안 20261128162859_SELF·162900_SELF): Program.cs 추출 로그·Link.cs 전파 로그도 같은 모듈 묶음을 쓰도록 internal
+    internal static readonly string[] ModuleOrder = { "DM", "SCP", "SSP", "FP", "SCM", "Common", "Framework" };
+    internal static string ModuleOf(string screenId, string rel)
     {
         var p = new string((screenId ?? "").TakeWhile(char.IsLetter).ToArray()).ToUpperInvariant();
         return p switch
@@ -676,8 +848,8 @@ public static class SemanticRefine
         var byRel = files.ToDictionary(f => f.RelPath, StringComparer.OrdinalIgnoreCase);
         bool InScope(string rel) => byRel.TryGetValue(rel, out var sf) && (scope.Any(p => (sf.ScreenId ?? "").StartsWith(p, StringComparison.OrdinalIgnoreCase)) || always.Any(p => rel.StartsWith(p, StringComparison.OrdinalIgnoreCase)));
         var host = new SemanticHost(root, CsIndex.ParseOptions(cfg));
-        var rv = new SemResolver(cfg.semanticRequestTypes ?? new List<string> { "FoxDataRequest" });
-        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var rv = new SemResolver(cfg.semanticRequestTypes ?? new List<string> { "FoxDataRequest" }, host.ReferencingCompilations);
+        var sw =System.Diagnostics.Stopwatch.StartNew();
         var rep = new List<string[]>();
         int tried = 0, improved = 0, guarded = 0, noModel = 0, noNode = 0;
         // 2026-11-26 R228(개선안 20261125173941_SELF): 모듈별 의미 분석 시도·개선 건수. [0] sink 시도 [1] sink 개선 [2] 호출 인자 시도 [3] 호출 인자 개선
@@ -725,6 +897,18 @@ public static class SemanticRefine
                 changed = true;
             }
             if (v2 != null && Unknowns(v2.Select(x => x.Value)) < Unknowns(s.Values2)) { s.Values2 = v2.Select(x => x.Value).Distinct().ToList(); changed = true; }
+            // 2026-11-29 T730: 인스턴스 필드와 메서드 매개변수가 같이 든 값은 자리표시자로 두고 호출 지점의 수신 객체로 푼다
+            if (changed && s.SiteKind != "reqparam" && (rv.UsesInst(e1, m) || (e2 != null && rv.UsesInst(e2, m))))
+            {
+                var i1 = Safe(() => rv.ResolveInst(e1, m)); var i2 = e2 != null ? Safe(() => rv.ResolveInst(e2, m)) : null;
+                var all = (i1 ?? new()).Concat(i2 ?? new()).Select(x => x.Value).ToList();
+                if (i1 != null && all.Any(Val.HasInst) && all.Any(Val.HasMethodParam))
+                {
+                    s.Values = i1.Select(x => x.Value).Distinct().ToList();
+                    s.ValueConds = null;
+                    if (i2 != null) s.Values2 = i2.Select(x => x.Value).Distinct().ToList();
+                }
+            }
             if (changed) { improved++; Mod(s.File, 1); }
             rep.Add(new[] { s.Seq.ToString(), s.File, s.Line.ToString(), s.Member, s.Kind, s.Target, before,
                 Val.Join(s.Values) + (s.Values2.Count > 0 ? " ¦ " + Val.Join(s.Values2) : ""),
@@ -771,9 +955,32 @@ public static class SemanticRefine
                 if (v == null) continue;
                 var nv = v.Select(x => x.Value).Distinct().ToList();
                 if (Unknowns(nv) < Unknowns(c.Args[i]) || (nv.Count > c.Args[i].Count && Unknowns(nv) <= Unknowns(c.Args[i]) && nv.Any(x => x.Contains("(\"")))) { c.Args[i] = nv; ch = true; }
+                // 2026-11-29 T730: 인스턴스 필드 인자는 자리표시자 값도 남김(파생 사이트에 메서드 매개변수가 남을 때 Linker 가 이 값을 씀)
+                if (ch && rv.UsesInst(al.Arguments[i].Expression, m))
+                {
+                    var iv = Safe(() => rv.ResolveInst(al.Arguments[i].Expression, m))?.Select(x => x.Value).Distinct().ToList();
+                    if (iv != null && iv.Any(Val.HasInst)) (c.InstArgs ??= new())[i] = iv;
+                }
             }
             if (ch) { cImproved++; Mod(c.File, 3); }
         }
+        // (3) 2026-11-29 T730: 자리표시자가 생긴 형식의 메서드를 인스턴스로 부르는 호출 → 그 인스턴스를 만든 생성자 인자 값
+        int instCalls = 0, instUnknown = 0;
+        var instByType = rv.InstUnion.Keys.GroupBy(k => k[..k.LastIndexOf('.')]).ToDictionary(g => g.Key, g => new HashSet<string>(g, StringComparer.Ordinal), StringComparer.Ordinal);
+        if (instByType.Count > 0)
+            foreach (var c in calls.Where(c => !c.IsCtor && c.SemTarget != null && c.Receiver is not (null or "" or "this" or "base") && InScope(c.File)))
+            {
+                var sig = c.SemTarget.Split('|', 4)[3]; var sl = sig.IndexOf('/'); var dot = sl < 0 ? -1 : sig.LastIndexOf('.', sl);
+                if (dot < 0 || !instByType.TryGetValue(sig[..dot], out var names)) continue;
+                var (m, t) = host.ModelOf(c.File, byRel[c.File].Project);
+                var inv = t?.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().FirstOrDefault(n => LineOf(n) == c.Line && CalleeName(n) == c.Callee && n.ArgumentList.Arguments.Count == c.Args.Count);
+                if (m == null || inv?.Expression is not MemberAccessExpressionSyntax ma) continue;
+                try { c.RecvInst = rv.RecvInst(ma.Expression, m, names); } catch { c.RecvInst = null; }
+                if (c.RecvInst == null) instUnknown++; else instCalls++;
+            }
+        InstUnion = rv.InstUnion;
+        log.Add($"semantic instance fields: {rv.InstUnion.Count} (types {instByType.Count}), calls with receiver instance {instCalls}, unknown receiver {instUnknown}");
+        Console.WriteLine(log[^1]);
         log.Add($"semantic: projects {host.ProjectStats.Count}, sink tried {tried}, improved {improved}, value guards {guarded}, no model {noModel}, node not found {noNode}, call targets {targeted}(external {targetedMeta}), call args tried {cTried}, improved {cImproved}, {sw.Elapsed.TotalSeconds:0.0}s");
         Console.WriteLine(log[^1]);
         foreach (var mk in ModuleOrder.Concat(byMod.Keys.Except(ModuleOrder)))
@@ -839,7 +1046,7 @@ public static class ResolveCmd
         var csprojs = SourceScan.Enumerate(cfg, root, ".csproj");
         var projMap = SourceScan.ProjectMap(root, csprojs);
         var host = new SemanticHost(root, CsIndex.ParseOptions(cfg));
-        var rv = new SemResolver(cfg.semanticRequestTypes ?? new List<string> { "FoxDataRequest" });
+        var rv = new SemResolver(cfg.semanticRequestTypes ?? new List<string> { "FoxDataRequest" }, host.ReferencingCompilations);
         var reqs = CsvIn.Read(inCsv).ToList();
         int ok = 0;
         using var w = new CsvOut(outCsv, "id", "file", "line", "expr", "status", "values", "unknowns", "conds", "def_file", "def_line", "def_how");

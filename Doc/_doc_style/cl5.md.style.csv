@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L5,수식어,대상 5개 모두. 시험:,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 확인(10:58~11:06 실행): 실제 20261126223020_SELF_2 JSON 으로 deleteNoCopy = 대상 5개 모두. 시험: 실제 제목, 대상 5개 = 5개, 같은 제목에 코드 대상이 섞이면 0개, 삭제 낱말 없는 제목 = 0개, 삭제 안의 없는 대상 = retarget 아님. t_orch_selfapply.js ALL PASS 64, t_orch_selfcheck.js, t_orch_selfcheck_eligible.js, t_orch_s10_belog.js, t_s10_grow.js ALL PASS. run_all.js 'SOME FAIL 파일 119/120 PASS 2039 FAIL 0', 실패 1개 t_claude_usage.js(PASS 6, 0.1초)는 단독 재실행 ALL PASS(이번 변경 파일 아님). doc_style.py orch-selfcheck.js 위반 0 → 0.",문장

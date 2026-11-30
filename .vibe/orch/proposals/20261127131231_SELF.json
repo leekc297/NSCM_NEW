@@ -1,0 +1,56 @@
+{
+  "id": "20261127131231_SELF",
+  "at": "2026-11-27T13:12:31+09:00",
+  "ms": 1795752751890,
+  "source": "self",
+  "status": "superseded",
+  "sig": "폼 저장형 생성 시나리오 영역 formscen 신설 탐지기 formscen_scan.py 진단 지시 vmo_work_formscen.md 영역 행 covered",
+  "title": "폼 저장형 생성 시나리오 영역 FORMSCEN 신설: 탐지기 formscen_scan.py, 진단 지시 vmo_work_formscen.md, 영역 행 covered",
+  "evidence": "입력 항목 S16|W|W|VERIFY files 'tools/Harness/verify/form_scen_gen.py': 69(session_work_diag_in.json:454) · 세션 28b90713 기록에서 form_scen_gen.py 편집·쓰기 137회(11-26 15:54~17:23 = 1~7차 보류·측정 보류·맡김·TO-BE 미구현 해소, form_scen_gen.py:17~35 주석) · 요청 'DMF0042 CheckList 돌려서 생성 시나리오 확인해줘'(11-26 17:39) → 보고 'ERROR 15 조회 검사 MSG00097, MSG00108, MSG00276(G16~G34) 조회영역 칸 Division 을 못 찾음' → 생성기·실행기 5곳 보완(CHANGELOG S-C 8차, form_scen_gen.py·formscen.ts 수정 11-27 00:43) · 지금도 Doc/verify/DMF0042/form_scen_results.json(11-26 18:44)에 ERROR 15건 '[측정 경로 없음] …: 조회영역 칸 Division 없음' 남음(수정보다 오래돼 재실행 대기) · SSP0020 form_scen_results.json FAIL 1 · 생성 결과는 CheckList 사실 단계(run_verify.py:1039~1041)에서 화면마다 Doc/verify/<ID>/form_scen_gen.json(counts pending·blocked·delegated·tobe_missing·out_of_scope)에 남음 · 영역 판정은 vmo_work_areas.csv 순서상 처음 맞는 행(session_work_scan.py:68~73)",
+  "targets": [
+    "tools/Harness/verify/formscen_scan.py",
+    "tools/Harness/prompts/vmo_work_formscen.md",
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: form_scen_gen.py 편집이 VERIFY(uncovered)로 잡혀 사람이 --all 건수와 CheckList 결과를 손으로 보고 고침. 후: ① formscen_scan.py(읽기만, lockfacts_scan.py 계약과 같음: --if-changed --out <json> · --selftest · 출력 {at, totals, clusters:[{key, kind, what, count, screens, refs, samples}], cluster_count, ignored, fingerprint}) 묶음 F1 = Doc/verify/*/form_scen_results.json 의 result 가 PASS·NA 아닌 행을 why 정규화(시나리오 ID·MSG번호·cs:줄 → #)로 묶음, samples 에 화면·id·msg·meth·why. 결과 파일이 form_scen_gen.py·tools/E2E/lib/formscen.ts 보다 오래되면 kind=awaiting_rerun(이미 고친 것, 사용자 CheckList 뒤 다시 봄). F2 = Doc/verify/*/form_scen_gen.json 의 _pending·_blocked·_delegated·_tobe_missing 항목을 why 앞부분으로 묶음. fingerprint = 두 파일과 생성기·실행기의 mtime·크기. 생성기는 실행하지 않음(사내 TO-BE 메뉴 조회 회피). selftest = DMF0042 모양 예시 ERROR 15행 → F1 1묶음 count 15 · 수정보다 오래된 결과 → awaiting_rerun · pending 예시 → F2 · PASS·NA 만 있으면 0묶음. ② vmo_work_formscen.md: 입력(묶음, samples) · 할 일(AS-IS 원문 GSCM/ 줄과 앞뒤 40줄 읽기 → (가) 생성 패턴 부족이면 form_scen_gen.py 를 고침, 실행 단계 실패면 formscen.ts 를 고침 (나) 화면 문구·동작이 AS-IS 와 다르면 화면 결함이라 화면 보완 메뉴 대상, 고치지 않음 (다) TO-BE 미구현·범위 밖은 form_scen_scope.csv 가 사용자 확정 원장이라 쓰지 않고 need-user) · 고칠 때 조건(다른 화면 시나리오 수 변화는 근거 화면 외 0 · 고친 곳에 화면 메서드:줄 주석 · form_scen_gen.py selftest 에 시험 추가 · CRLF 유지) · verify 순서(form_scen_gen.py --selftest → form_scen_gen.py <ID> --dry 로 영향 화면 건수 비교 → engine_selfcheck.py PASS → formscen_scan.py 묶음 감소 또는 awaiting_rerun) · 기록(_checker_defects.md 새 T번호 행 · _ENGINE_MASTER.md '- HH:MM 추가:' 1줄). ③ vmo_work_areas.csv: CHECKER 행 앞에 'FORMSCEN,폼 저장형 생성 시나리오,^tools/Harness/verify/form_scen_gen\\.py$|^tools/E2E/lib/formscen\\.ts$|^tools/Harness/rules/form_scen_scope\\.csv$,covered,폼 저장 생성 시나리오(formscen_scan.py F1·F2),tools/Harness/verify/formscen_scan.py,tools/Harness/prompts/vmo_work_formscen.md,2026-11-27 세션 28b90713 form_scen_gen 1~8차 이관' 추가(CHECKER 앞이라 formscen.ts 도 이 영역으로 셈).",
+  "verify": "python tools/Harness/verify/formscen_scan.py --selftest ALL PASS · python tools/Harness/verify/formscen_scan.py --out .vibe/orch/selfcheck/work_FORMSCEN.json 이 JSON 을 만들고 DMF0042 '조회영역 칸 Division 없음' 묶음 count 15 kind awaiting_rerun(세션이 고친 결함을 다시 찾음), SSP0020 FAIL 1 묶음 있음 · python tools/Harness/verify/session_work_scan.py 에서 FORMSCEN 이 covered 이고 VERIFY 편집 수가 140 → 71(form_scen_gen.py 69회가 빠짐) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md 삭제 · vmo_work_areas.csv 에서 FORMSCEN 행 삭제 · .vibe/orch/selfcheck/work_FORMSCEN*.json 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:12:50+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-11-27T13:27:43+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261127132743_SELF 로 다시 올림(자동 반영). 원인 tools/VibeManager/orch-selfcheck.js:725-727 준비 확인이 대상 중 저장소에 없는 파일을 '대상 파일 없음'으로 막음. 새 파일 표시는 대상 경로의 '신규' 문구, 또는 before_after 의 파일명 뒤 24자 안 '신규·새로 만듦·새 파일' 문구만 인정함. 이번 안의 targets tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md 두 파일은 저장소에 없고 표시도 없음(before_after 는 'formscen_scan.py(읽기만, …', 'vmo_work_formscen.md: 입력…'). 기록 13:12:50 '반영 실패(준비 확인): 대상 파일 없음 … Claude 호출 없음'. 같은 동작의 시험 test/t_orch_selfapply.js:169"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|VERIFY",
+  "kind": "fix",
+  "autoTried": true,
+  "autoFp": "a0b30e91b4",
+  "preflight": {
+    "at": "2026-11-27T13:12:50+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md"
+  },
+  "repair": {
+    "at": "2026-11-27T13:27:43+09:00",
+    "decision": "revise",
+    "cause": "tools/VibeManager/orch-selfcheck.js:725-727 준비 확인이 대상 중 저장소에 없는 파일을 '대상 파일 없음'으로 막음. 새 파일 표시는 대상 경로의 '신규' 문구, 또는 before_after 의 파일명 뒤 24자 안 '신규·새로 만듦·새 파일' 문구만 인정함. 이번 안의 targets tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md 두 파일은 저장소에 없고 표시도 없음(before_after 는 'formscen_scan.py(읽기만, …', 'vmo_work_formscen.md: 입력…'). 기록 13:12:50 '반영 실패(준비 확인): 대상 파일 없음 … Claude 호출 없음'. 같은 동작의 시험 test/t_orch_selfapply.js:169",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-11-27T13-26-01_claude_orch.log",
+    "costUsd": 0.7242564,
+    "sec": 101
+  },
+  "supersededBy": "20261127132743_SELF"
+}

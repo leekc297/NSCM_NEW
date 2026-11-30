@@ -1,0 +1,40 @@
+{
+  "id": "20261127130848_SELF",
+  "at": "2026-11-27T13:08:48+09:00",
+  "ms": 1795752528105,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py vmo 진단 지시문으로 시작한 데스크톱 세션을 사람 세션에서 뺌",
+  "title": "session_work_scan.py: VMO 진단 지시문으로 시작한 데스크톱 세션을 사람 세션에서 뺌",
+  "evidence": "~/.claude/projects/c--Projects-NSCM/f44cf808-7bc7-4233-9cd2-cebd6848f3a3.jsonl 4~6줄 entrypoint claude-desktop, 4줄 첫 요청 '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 파일을 고치지 않는다(읽기만).' 이후 DISCOVER 지시. session_work.json:4681~ open_items 에 그 세션 답변('파일을 잡은 프로세스는 미확인이라 원인 단정 안 함.', 개선안 JSON 조각)이 들어 있음. session_work_scan.py:26 HUMAN, :235 entry 만으로 거름.",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "변경 전: build() 235줄 human = entry 가 HUMAN 인 세션 전부. 변경 후: feed() 116~126줄 사용자 요청 처리에서 첫 요청 문장이 'vm-orchestra.md 의 지킬 것을 따른다'(VMO 진단 지시 머리말)로 시작하면 rec['vmo']=True, build() 235줄에 'and not r.get(\"vmo\")' 추가. selftest 에 '진단 지시문 세션 제외' 사례 1건 추가(claude-desktop + 머리말 요청 → sessions_human 에서 빠짐).",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS, python tools/Harness/verify/engine_selfcheck.py PASS, python tools/Harness/verify/improve_discover.py 에서 D7|session:f44cf808 묶음 사라짐",
+  "rollback": "feed() 의 vmo 표시 줄과 build() 235줄 조건, selftest 사례 1건 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:18:11+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T13:22:00+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · selftest PASS · 임시 실행 f44cf808 없음 · D7 묶음 제거는 다음 VMO 실행 뒤 확인 · engine_selfcheck PASS 13:21:36"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:f44cf808",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795753320087
+}

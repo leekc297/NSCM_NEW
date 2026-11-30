@@ -65,6 +65,13 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   const u0 = unv(DESC); chk('기능 설명 4개 문장 = 미확인 0건', u0.length === 0, JSON.stringify(u0));
   const u5 = unv(['- 미확인: VS Code 실화면(창 다시 로드 필요). 가동 중 주기 점검(시작 45초 뒤 첫 실행, 10분 주기)과 첫 이력 수집 자동 실행. 실제 Claude 로 자가 보완 반영(가짜 claude 로만 확인). 주제별 정리 실제 Claude 호출. 사건 R12 가 실제 VMO 사건 탭에 올라오는 모습.']);
   chk("'미확인:' 줄 문장 5개 = 5건", u5.length === 5 && u5[0] === 'VS Code 실화면(창 다시 로드 필요).' && /^사건 R12/.test(u5[4]), JSON.stringify(u5));
+  const ub = unv(['- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 2건: 1) a. b / 2) c · d.']); // 개선안 20261129062848_SELF
+  chk("'반영 뒤 확인 N건:' 묶음 = 1건(앞 문장 1건 + 묶음 1건)", ub.length === 2 && ub[0] === 'VS Code 실화면(창 다시 로드 필요).' && ub[1] === '반영 뒤 확인 2건: 1) a. b / 2) c · d.', JSON.stringify(ub));
+  // 개선안 20261129070312_SELF(R279): 설명 줄의 건수 변화, 문구·줄 이름은 세지 않고, 남은 일과 '- 미확인:' 줄은 셈
+  const ud = unv(['- 변경: 미확인으로 적을 것이 없으면 줄을 뺌.', '- 근거: 묶음 1개가 미확인 4건으로 나뉨.', '- 확인: 미확인 6건 → 3건, 전체 미확인 788 → 774.', '- 변경 파일: x.js(미확인 줄), y.js(미확인 문구)']);
+  chk('설명 줄의 건수 변화, 줄 이름 = 0건', ud.length === 0, JSON.stringify(ud));
+  const uo = unv(['- 확인: 미확인 3건 남음.', '- 원인: 경위는 미확인으로 남김.', '- 확인: 미확인 2건으로 남음.', '- 확인: 미확인 788 → 774. VS Code 실화면 미확인(창 다시 로드 필요).', '- 확인: 미측정 → 미측정.', '- 미확인: 미확인 5건 → 3건 줄의 화면 표시.']);
+  chk("남은 일 5건과 '- 미확인:' 줄 1건 = 6건", uo.length === 6 && uo[5] === '미확인 5건 → 3건 줄의 화면 표시.', JSON.stringify(uo));
   const u1 = unv(['- 확인: node --check. VS Code 실화면 미확인(창 다시 로드 필요).']); chk('확인 줄의 미확인 문장 = 1건', u1.length === 1 && u1[0] === 'VS Code 실화면 미확인(창 다시 로드 필요).', JSON.stringify(u1));
   chk('제외 자리와 미확인이 함께 있는 문장 = 미확인', h.isUnverifiedSentence('미확인 원장 표시는 VS Code 화면 미확인.') && !h.isUnverifiedSentence('미확인 원장 표시') && h.isUnverifiedSentence('실행 시간 증가 미측정.') && h.isUnverifiedSentence('플랜 7절 검증 13·14 미실행'));
   // 따옴표 인용 제외(2026-11-21 20261121225944_SELF_3): 원문 = CHANGELOG.md 의 workbench.js 고정 문구 정리 3차 절 '- 변경:' 줄, 변경 파일 집계 절 '- 변경:' 줄, U25 절 '- 변경:' 줄
@@ -74,6 +81,27 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   chk("변경 줄 따옴표 안 '- 미확인' = 0건", q2.length === 0, JSON.stringify(q2));
   const q3 = unv([`- 변경: DETECTORS 에 partialRemeasureSlow 없음 → 추가. 판정: 같은 화면, 같은 체인에서 부분 재측정 단계 소요(종료-시작)가 1차 checklistRun 측정 단계 소요 이상이면 issue · 읽을 기록: .vibe/history/<ID>/*_S8.checklistRun/meta.json (시작, 종료 시각), 같은 체인의 부분 재측정 단계 meta.json (시작, 종료 시각, 대상 행 수. 파일명과 필드명 미확인), Doc/verify/<ID>/run_verify.result.json (started, ts). user_checks.json U25 status pending-detector → active.`]);
   chk('따옴표 없는 미확인 = 1건', q3.length === 1 && /파일명과 필드명 미확인/.test(q3[0]), JSON.stringify(q3));
+  // 2026-11-30 S-Z 31차: 괄호 안에서 나누지 않음, 게이트 통과 절의 run_all 미실행 조각, 세 낱말 나열
+  const p1 = unv(['- 미확인: 8화면(SCP0041 · SCP0096 · SSP0060) 재측정 뒤 원장 문구. CheckList 실행은 사용자 몫. 실제 동작(창 다시 로드 필요. 체인 끝난 뒤 로드) · 둘째 항목']);
+  chk('괄호 안 · 와 마침표는 나누지 않음 = 4건', p1.length === 4 && p1[0] === '8화면(SCP0041 · SCP0096 · SSP0060) 재측정 뒤 원장 문구.' && p1[2] === '실제 동작(창 다시 로드 필요. 체인 끝난 뒤 로드)' && p1[3] === '둘째 항목', JSON.stringify(p1));
+  const p2 = unv(['- 미확인: 가(나 · 다. 라(마 · 바) · 사']); chk('닫히지 않은 괄호 = 괄호로 보지 않음, 안쪽 닫힌 괄호는 나누지 않음 = 4건', p2.length === 4 && p2[2] === '라(마 · 바)', JSON.stringify(p2));
+  const GATE = n => '- 확인(07:09 실행): 구문 검사 50개 파일 통과, 시험 132/' + n + '개 파일 통과(PASS 2394, FAIL 0), 정의 정합 통과. 개선안 확인: run_all.js: 반영 전 미실행(권한 차단) → 반영 뒤 미실행(권한 차단). run_all.js 미실행(출력 파일 쓰기 승인 필요, ';
+  const RUN = '- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.';
+  const g1 = unv([GATE(132), RUN]); chk('게이트 통과 절 = run_all 조각 3건 빠지고 실화면 1건', g1.length === 1 && /^VS Code 실화면/.test(g1[0]), JSON.stringify(g1));
+  const g2 = unv([GATE(133), RUN]); chk('게이트 일부 파일만 통과한 절 = 종전대로 4건', g2.length === 4, JSON.stringify(g2));
+  const g3 = unv([RUN]); chk('게이트 기록 없는 절 = 2건', g3.length === 2, JSON.stringify(g3));
+  const g4 = unv([GATE(132).split(' 개선안 확인')[0], '- 미확인: node tools/VibeManager/test/run_all.js 뒤 DMF0042 CheckList D3 결과. 반영 뒤 확인 1건: python tools/Harness/verify/facts_scan.py.']);
+  chk('다른 할 일이 섞인 조각 = 남김 2건', g4.length === 2, JSON.stringify(g4));
+  const e1 = unv(['- 변경: 번호를 뗀 글이 미실행, 미측정, 미확인(앞에 반영 전 가능) 뿐인 조각은 항목에서 뺌.', '- 확인: 축소 스캔 미실행, 컴파일 미확인.']);
+  chk('세 낱말 나열 = 0건, 대상이 붙은 나열 = 1건', e1.length === 1 && /축소 스캔/.test(e1[0]), JSON.stringify(e1));
+  // 2026-11-30 S-Y: VMO 자동 절의 승인 줄(evidence)과 변경 줄(before_after)은 남은 일로 세지 않음. 원문 = CHANGELOG.md 2026-11-30 01:53, 2026-11-28 18:36 절
+  { const au = (head, body) => h.parseChangelog(['## (판 번호 없음, VM 저장소 + 설치 폴더) ' + head + ' (2026-11-30 01:53)', ...body].join(String.fromCharCode(10)))[0].unverified;
+    const OKL = '- 사용자(2026-11-30): 개선안 20261130010108_REVIEW 승인(VM 자가진단  ). 근거 = 집계 claude.started 632. 다른 1건은 집계에 화면과 라벨이 없어 찾지 못함(미확인). 끝'; const CHG = '- 변경: 예외 건수 15 → 18 예상치는 미측정.. 파일 a.csv.';
+    const a1 = au('VMO 자가 보완: 측정 추가', [OKL, CHG, '- 확인(01:53 실행): 시험 통과. 화면 2종은 미확인.', '- 미확인: VS Code 실화면(창 다시 로드 필요).']);
+    chk('VMO 자동 절: 승인 줄, 변경 줄은 빼고 확인 줄 1 + 미확인 줄 1 = 2건', a1.length === 2 && /화면 2종은 미확인/.test(a1[0]) && /VS Code 실화면/.test(a1[1]), JSON.stringify(a1));
+    const a2 = au('S-Y 세션: 표시 보완', [OKL, CHG]); chk('사람이 쓴 절: 승인 문구가 있어도 종전대로 2건', a2.length === 2, JSON.stringify(a2));
+    const a3 = au('VMO 자가 보완: 표시 보완', ['- 사용자(2026-11-30): "표시를 고쳐 주세요". 원인은 미확인.', CHG]); chk('자동 승인 줄이 없는 절: 종전대로 2건', a3.length === 2, JSON.stringify(a3));
+    const a4 = au('VMO 자가 보완: 되돌림', ['- 사용자(2026-11-30): 개선안 20261130010108_REVIEW 되돌리기 실행. 되돌린 이유는 미확인.', '- 변경: 원인 미확인.']); chk('되돌리기 줄: 종전대로 2건', a4.length === 2, JSON.stringify(a4)); }
   // 변경 파일 집계 제외 줄(2026-11-20 20261120182700_SELF): 원문 = CHANGELOG.md :27 '- 시험:', :79·:104 '- node test/run_all.js', :458 '· 확인: node test/run_all.js'
   const fl = body => h.parseChangelog(['## (판 번호 없음, VM 저장소) 시험 (2026-11-20 18:30)'].concat(body).join(NL))[0].files;
   const f1 = fl(['- 변경 없음', '- 확인: node test/run_all.js FAIL 0']); chk('확인 줄에만 run_all.js = files 에 없음', !f1.includes('test/run_all.js') && !f1.some(x => /run_all\.js/.test(x)), JSON.stringify(f1));
@@ -88,12 +116,28 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
     && fk('VMO 자가 보완: 로그 이름', ['- 사용자(11-20): 개선안 20261120064043_SELF 승인(VM 자가진단  ). 근거 = x']) === 'defect'
     && fk('자동 반영 기준', ['- 사용자(11-19): "권장대로"', '- 확인: 20261119205920_INC(R5 판정) 반영 271초']) === 'request'
     && fk('자동 보완 = 같은 원인 묶음', ['- 사용자(11-18): "추천안으로"']) === 'request' && fk('탭 순서 변경', ['- 사용자(11-18): "순서 변경"']) === 'request');
+  // 개선안 20261127095034_SELF(L4 원장 20261126001528_VISION 단계 1): 같은 방식 반영(propagate) · 결함 절 고친 파일 구분
+  chk('종류: 제목 사용자 지시 R## 같은 문제 = propagate(승인 문구 있어도) · S13|R 근거 키 = propagate · 원인 줄 있으면 defect',
+    fk('VMO 자가 보완: 사용자 지시 R130 같은 문제: workbench.js:1494 판정 오류 표시', ['- 사용자(11-26): 개선안 20261126023001_SELF 승인(VM 자가진단 S13 S13|R130|workbench.js)']) === 'propagate'
+    && fk('탭 순서', ['- 근거: S13|R138|workbench.js']) === 'propagate'
+    && fk('VMO 자가 보완: 사용자 지시 R1 같은 문제: x', ['- 원인: y']) === 'defect', '');
+  { const sec = (t, b) => h.parseChangelog([`## (판 번호 없음, VM 저장소) ${t} (2026-11-26 10:00)`].concat(b).join(NL))[0];
+    const d1 = sec('집계 결함 정정', ['- 사용자(11-26): "고쳐줘". 하위 세션 S-W 4건(workbench.js, orchestra.js)', '- 원인: orch-ladder.js:55 가 파일 이름을 모두 셈', '- 변경: orch-history.js finishSection', '- 근거: result.json, workbench.js 참고']);
+    chk('결함 절 + 변경 줄 = 변경, 원인 줄 파일만 files · 나머지 = mentioned', d1.fix === 'defect' && JSON.stringify(d1.files.sort()) === JSON.stringify(['orch-history.js', 'orch-ladder.js']) && d1.mentioned.includes('result.json') && d1.mentioned.includes('workbench.js'), JSON.stringify([d1.files, d1.mentioned]));
+    const d2 = sec('반복 수정 집계 오판 보완', ['- 20261126164321_SELF: 실 CHANGELOG defect: workbench.js 63 → 25, orchestra.js 29 → 10', '- 20261126164033_SELF: orch-history.js 표시 목록']);
+    chk("변경 줄 없는 결함 절 = 종전 방식, 'workbench.js 63 → 25' 수치 인용만 뺌", d2.fix === 'defect' && d2.files.includes('orch-history.js') && !d2.files.includes('workbench.js') && d2.mentioned.includes('workbench.js'), JSON.stringify([d2.files, d2.mentioned]));
+    const r1 = sec('문구 정리 3파일', ['- 근거: S11 a.js 21건, b.js 5건', '- 변경: 가운뎃점 → 쉼표. a.js meta']);
+    chk('결함 아닌 절 = 종전 방식(근거 줄에 적은 고친 파일 유지)', r1.files.includes('a.js') && r1.files.includes('b.js'), JSON.stringify(r1.files)); }
+  { const realR = fs.existsSync(path.join(dir, 'CHANGELOG.md')) ? h.parseChangelog(fs.readFileSync(path.join(dir, 'CHANGELOG.md'), 'utf8')).filter(c => /사용자 지시 R\d+ 같은 문제/.test(c.title) && c.date >= '2026-11-24' && c.date <= '2026-11-26') : [];
+    const bad = realR.filter(c => c.fix !== 'propagate' && !c.unverified.length && !/원인/.test(c.title));
+    console.log(`  실 CHANGELOG 11-24~11-26 '사용자 지시 R## 같은 문제' 절 ${realR.length}개 · propagate ${realR.filter(c => c.fix === 'propagate').length}개`);
+    chk('실 CHANGELOG 지시 같은 방식 반영 절 = 원인 줄 없는 것 전부 propagate', !realR.length || realR.filter(c => c.fix !== 'propagate').every(c => c.fix === 'defect'), bad.map(c => c.sources[0].line).join(',')); }
   // 실 CHANGELOG.md 의 workbench.js 절 직접 분류(2026-11-23 17:0x, 절 제목 · 사용자 줄 · 원인 줄을 읽고 판정) d 결함, r 요청, s 문구. 키 = 절 제목 앞부분
   const MAN = { d: ["파일 탭 Ctrl+A 보완: VS Code 본체", "프롬프트 붙여넣기 가로 스크롤 제거", "VMO 자가 보완: 단계 소요 통계 키에", "VMO 자가 보완: 실행 끝 기록 단일화", "VMO 자가 보완: 창 종료로 멈춘 실행이", "VMO 자가 보완: 감지기 판정 자료의", "VMO 자가 보완: 재개 기록(chain_pro", "창 다시 로드 뒤 남은 실행 정리 ·", "작업창 체인 보드 — 단계 카드 밖으", "VMO R14 오판으로 재개된 CheckL", "VMO 자가 보완: 중지되거나 끊긴 체인", "VMO 자가 보완: 잠금 파일 시각(at)", "Workbench 에서 재개한 VMW 작업이", "VMO 되돌림 = AI 가 한 편집만 거꾸", "VMO 자가 보완: 체인 끝 기록(step.", "VMO 자가 보완: VMO Events 탭에", "VMO BE · FE Log 켜고 끄기(기본", "VMO 자가 보완: 사용자 지적 감지기 추", "VMO 자가 보완: 하위 프로세스 소멸 뒤", "업무 작업 중지 뒤 체인이 다음 단계를", "VMO 자가 보완: VM 창이 끝날 때 jo", "VMO 자가 보완: VM 작업 로그 이름에", "VMO 자가 보완: R11·R10 사건이 지난", "서버 상태 측정: 측정 중 재호출 때 옛", "VMO 자가 보완: workbench.js 웹뷰", "단계 안 작업 = 하위 단계 표시 · 🧪", "숫자 답 현황판을 턴마다 표시", "단계 수선(🧪 미검증 해소 등) Clau", "Console 탭 HTML 틀 = VS Code", "건수 현황 질문 = VM 이 현황판 HTM", "Source Backup — 폴더 묶음별 add", "Source Backup 실패 보완, 남은 in"],
     s: ["VMO 자가 보완: workbench.js L3222", "VMO 자가 보완: workbench.js L715", "VMO 자가 보완: doc_style.py JS", "VMO 자가 보완: workbench.js L106", "VMO 자가 보완: workbench.js 592", "VMO 자가 보완: workbench.js 83~"],
     r: ["ID 입력칸 = 한글 입력 상태에서도", "파일 탭 보기 모드 Ctrl+A = 그", "실행 룰 A-13(누락 0 안에서", "룰 A-12 검증 쿼리: DB 조회", "작업 중 입력한 프롬프트: 같은 안건", "VMO 창 제목 줄에 VM 사이드바", "프롬프트 여러 줄 입력 자동 줄바꿈", "최종보고 전 쓰지 않는 백그라운드", "VMW 화면 카드에 미검증 건수 표기", "VMO 실행 카드에 미검증 건수 표기", "CheckList 검사기 보완 회차에 미검", "FLOW 글래스모피즘 화면", "Workbench 글래스모피즘 화면", "작업 재개 때 VMO 실행 카드에 전체", "재개 표시: 인자에 따라 단계 안 재개", "작업 재개 = 끊긴 지점부터(R1 VM", "중단된 작업 자동 삭제(설정 vibeMa", "실행 주체 표시 'Claude' → 'AI", "CheckList 한 번 실행으로 미검증 해", "VMO · VMW 에서 화면을 누르면 같은", "창 다시 로드 뒤 작업 재개(VMW · W", "Health 탭 C 안(점검표 + 상세) ·", "VMO 사용자 지적 자가진단(S13) · 중", "VMO 자가 보완: 측정 추가: 에이전트", "VMO 자가 보완: 측정 추가: 7일 집계", "VMO 상황판 '지금 실행 중' 카드에", "업무 작업 내용을 같은 화면 ID 의 W", "VMO 사건: 창 다시 로드로 생긴 사건을", "상황판 A 관제실 · 하단 시간별 흐름", "VMO 자동 반영 하루 상한 해제 · 건너", "VMO 자동 반영 기준을 출처에서 대상으", "VMO 자가 보완 자동 반영 전환 · Cla", "VMO 작업 이력 취합 · VM 자가진단 S", "VMO 창: 명칭 VMO · 반투명 대시보드", "오케스트라 P9·P10: 업무 작업 동시", "오케스트라 P7: 창 없는 체인 실행기", "오케스트라 P4: 에이전트 조치", "오케스트라 P0~P3: 사건 기록 · 서버", "체인 조건부 단계 = 실행이 정해질 때", "실행 중 프롬프트 = 중지 없이 진행 중", "🔎 CheckList 체인 = 1. CheckL", "미검증 해소 = 전체 목록 → 일괄 보완", "Console 탭 HTML 표시, 화면 건수", "CheckList 뒤 미검증 자동 해소", "Status E2E 4종 타일 삭제", "Status · Flow 단계를 파싱부터 완료", "Workbench 상단 탭 순서 Console", "자동 보완 = CheckList 기준으로만:", "DB MODE FE 가이드 = 문장 규칙 19", "Workbench Revision · Task Hi", "Workbench Log·Task Log 탭 통합", "Workbench 탭 이름 Revision His", "Console 보드 반투명", "CheckList 폴더 Doc/CheckList", "AS-IS 실측 메뉴 26개 → 1개", "문장 규칙 3개 — 수식어 금지 · 아는", "사이드바 메뉴 = 모바일 홈 화면형 · 프", "+ 생성·보완 ↔ 정합검증 연결 · 메뉴"] };
   const KN = { d: 'defect', r: 'request', s: 'style' }; const manOf = t => { for (const [k, arr] of Object.entries(MAN)) if (arr.some(p => t.startsWith(p))) return KN[k]; return ''; };
-  const realCl = fs.existsSync(path.join(dir, 'CHANGELOG.md')) ? h.parseChangelog(fs.readFileSync(path.join(dir, 'CHANGELOG.md'), 'utf8')).filter(c => c.files.some(f => path.basename(f) === 'workbench.js')) : [];
+  const realCl = fs.existsSync(path.join(dir, 'CHANGELOG.md')) ? h.parseChangelog(fs.readFileSync(path.join(dir, 'CHANGELOG.md'), 'utf8')).filter(c => (!c.date || c.date <= '2026-11-26') && c.files.some(f => path.basename(f) === 'workbench.js')) : [];
   const cmp = { man: { defect: 0, request: 0, style: 0 }, auto: { defect: 0, request: 0, style: 0 }, labeled: 0, unlabeled: 0, miss: [] };
   for (const c of realCl) { const m = manOf(c.title); if (!m) { cmp.unlabeled++; continue; } cmp.labeled++; cmp.man[m]++; cmp.auto[c.fix]++; if (m !== c.fix) cmp.miss.push(`CHANGELOG.md:${c.sources[0].line} 직접 ${m} / 분류 ${c.fix} ${c.title.slice(0, 50)}`); }
   console.log(`  workbench.js 절 ${realCl.length}개 · 직접 분류 표본 ${cmp.labeled}개(표본 밖 ${cmp.unlabeled}) · 직접 ${JSON.stringify(cmp.man)} · 분류 ${JSON.stringify(cmp.auto)} · 어긋남 ${cmp.miss.length}절`);
@@ -108,10 +152,10 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
     secs.push(sec(1, 'w.js 고정 문구 정리', ['- 사용자: 개선안 20261122230716_SELF 승인(VM 자가진단 S11 S11|w.js)', '- 변경: w.js']));
     for (let i = 0; i < 4; i++) secs.push(sec(i, `결함 ${i} 정정 q`, ['- 원인: y', '- 변경: q.js']));
     mk(path.join(vm2, 'CHANGELOG.md'), secs.join(NL + NL));
-    h.init({ paths: () => ({ root: r2, vibeDir: path.join(r2, '.vibe'), extDir: vm2 }), sessionDirs: [], timer: false }); const s2 = await h.collect();
+    h.init({ paths: () => ({ root: r2, vibeDir: path.join(r2, '.vibe'), extDir: vm2 }), sessionDirs: [], timer: false, refMs: new Date(2026, 10, 23, 12).getTime() }); const s2 = await h.collect();
     const rw = s2.repeatFiles.find(r => r.file === 'w.js');
     chk('집계: w.js 결함 5(경로 중복 1건) · 요청 6 · 문구 1 · count = 결함 · 요청만 6건인 r.js, 결함 4건 q.js 는 없음', rw && rw.count === 5 && rw.defect === 5 && rw.request === 6 && rw.style === 1 && rw.total === 12 && !s2.repeatFiles.some(r => r.file === 'r.js' || r.file === 'q.js'), JSON.stringify(s2.repeatFiles));
-    const md2 = fs.readFileSync(path.join(vm2, 'WORKLOG.md'), 'utf8'); chk('정리본: 결함, 요청, 문구 열', /\| w\.js \| 5 \| 6 \| 1 \|/.test(md2), (md2.match(/^\| w\.js.*$/m) || [''])[0]);
+    const md2 = fs.readFileSync(path.join(vm2, 'WORKLOG.md'), 'utf8'); chk('정리본: 결함, 요청, 문구 열', /\| w\.js \| 5 \| 6 \| 1 \| 2026-11-17 \| 5\(2026-11-20\) \|/.test(md2) && /최대\(시작일\)/.test(md2), (md2.match(/^\| w\.js.*$/m) || [''])[0]);
     try { fs.rmSync(r2, { recursive: true, force: true }); } catch { } }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -1,7 +1,7 @@
 {
   "id": "SCP0005",
   "mode": "admin",
-  "modeSource": "--mode",
+  "modeSource": "users.json screens",
   "menuId": "SCP0005",
   "divCascade": [],
   "divLabels": [

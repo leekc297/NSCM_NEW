@@ -1,0 +1,40 @@
+{
+  "id": "20261127204147_SELF",
+  "at": "2026-11-27T20:41:47+09:00",
+  "ms": 1795779707517,
+  "source": "self",
+  "status": "applied",
+  "sig": "영역 목록 analysis 행 human 사용자 요청별 업무 산출물 반복 생성기 결함은 sn 사용자 규칙이 맡음",
+  "title": "영역 목록 ANALYSIS 행 = human(사용자 요청별 업무 산출물) · 반복 생성기 결함은 S13 사용자 규칙이 맡음",
+  "evidence": "세션 a18c192b(SSP FLOW 최신 프로세스 HTML) tools/Analysis 편집 26개 파일: 요청 2026-11-23 14:03 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항, 기준정보 확인… 시나리오 제시해주세요' · 11-25 11:46 '디비버에서 동일 오류 계속 발생합니다.' · 11-25 13:29 'VMW 에 LOOKUP 이관(MSSQL>>ORACLE) 을 신규 작업으로 추가해주세요' · 11-25 13:54 'VMW 에… 1. 클라우드에서 BATCHJOB 속도 점검 쿼리 제공 2. 클라우드에서 UI 속도 점검 쿼리 제공'. 세션 25875bb6 11-23 13:10 'SSP_FLOW.html 에 대해서 보완 요청 합니다. 지금은 보기가 쉽지 않습니다.' 세션 8b406c0a 편집 18회는 VMO 개선안 20261125150348_SELF(R226, perf_check.py:182), 20261125102947_SELF_3(R221, scn_rows.py:31), 20261125125006_SELF(R225, lookup_merge_gen.py:72) 반영이고 세 안 모두 check S13. 사용자 지적이 규칙이 된 뒤의 반복 결함은 S13 이 다른 파일에서도 찾음.",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: ANALYSIS,분석 도구,^tools/Analysis/,uncovered,,,, · 후: ANALYSIS,분석 도구,^tools/Analysis/,human,,,,사용자 요청별 업무 산출물(세션 a18c192b 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항… 제시해주세요' · 25875bb6 'SSP_FLOW.html… 보기가 쉽지 않습니다') · 생성 쿼리 반복 결함은 S13 사용자 규칙 R221·R225·R226 이 맡음(VMO 진단 2026-11-27)",
+  "verify": "python tools/Harness/verify/session_work_scan.py 결과 clusters 에 W|ANALYSIS 0건 · python tools/Harness/verify/session_work_scan.py --selftest ALL PASS(영역 목록 읽기) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "vmo_work_areas.csv ANALYSIS 행의 status 를 uncovered, note 를 빈 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T20:59:29+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T21:02:53+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · vmo_work_areas.csv ANALYSIS uncovered → human(note 세션 a18c192b·25875bb6 · S13 R221·R225·R226) · session_work_scan selftest ANALYSIS=human PASS · 실세션 재생 clusters W|ANALYSIS 0 · engine_selfcheck PASS · 2026-11-27 21:02"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|ANALYSIS",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795780973510
+}

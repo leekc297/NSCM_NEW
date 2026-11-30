@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1605,
-  "at": "2026-11-25T16:24:33.558Z",
-  "user": "brightboy",
+  "dur": 3235,
+  "at": "2026-11-27T02:14:53.590Z",
+  "user": "bindy122678",
   "test": "@snap 조회조건 팝업 정적 aria"
  },
  {
@@ -20,9 +20,22 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1649,
-  "at": "2026-11-25T16:24:37.562Z",
-  "user": "brightboy",
+  "dur": 2772,
+  "at": "2026-11-27T02:14:58.479Z",
+  "user": "bindy122678",
+  "test": "@snap 조회조건 팝업 정적 aria"
+ },
+ {
+  "menu": "COM0001",
+  "sheet": "region",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0001/region/SEARCH/call-proc",
+  "postData": "{\"country\":\"\",\"city\":\"\"}",
+  "status": 200,
+  "rows": null,
+  "dur": null,
+  "at": "2026-11-27T02:15:00.299Z",
+  "user": "bindy122678",
   "test": "@snap 조회조건 팝업 정적 aria"
  }
 ]

@@ -1,0 +1,40 @@
+{
+  "id": "20261128214053_SELF",
+  "at": "2026-11-28T21:40:53+09:00",
+  "ms": 1795869653717,
+  "source": "self",
+  "status": "applied",
+  "sig": "영역 목록에 검증 도구 사본 _verify_next 을 human 으로 하네스 시험 tools/harness/test 을 harness 행에 넣음",
+  "title": "영역 목록에 검증 도구 사본(_verify_next)을 human 으로, 하네스 시험(tools/Harness/test)을 HARNESS 행에 넣음",
+  "evidence": "세션 0af975be 2026-11-20 09:37 사용자 요청 '어떤 부분에 AI 를 적용해서 일을 시킬지에 대한 플랜을 고민해서 수립해달라', 09:34 'AS-IS 파싱 과 AS-IS 실측에 대한 목록 정리에 AI 사용하고 TO-BE RULE 과 결합해서'. 같은 세션이 09:52~10:11 에 _verify_next/_patch 11개 파일을 1회 작성함(편집 직전 답변: '중복 정리 AI 호출을 줄이는 패치', '사본 기준 엔진 빠른 점검은 PASS'). tools/VibeManager/*.js, tools/Harness/*.py, *.json 에서 _verify_next 참조 0건. _verify_next/judge.py 11-20 10:06, verify/judge.py 11-28 18:13. tools/Harness/test/t_gen_check_smoke.js 는 개선안 20261126164445_VISION_4, 20261128024110_SELF, 20261128200415_VISION 대상이고 하네스 생성기(templates.js, check.js)의 시험임. vmo_work_areas.csv:19 HARNESS 행 path_regex '^tools/Harness/[^/]+$' 는 하위 폴더를 못 잡아 OTHER 로 빠짐",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: tools/Harness/_verify_next/ 와 tools/Harness/test/ 편집이 영역 목록에 없어 '그 밖(tools/Harness)' uncovered 로 묶임. 후: 행 추가 'HARNESS_NEXT,검증 도구 사본(11-20 AI 적용 지점 반영),^tools/Harness/_verify_next/,human,,,,\"사용자 플랜 요청 작업의 사본·일회성 패치(세션 0af975be 2026-11-20 09:37 '어떤 부분에 AI 를 적용해서 일을 시킬지에 대한 플랜을 고민해서 수립해달라' · _patch 11개 09:52~10:11 1회 작성 · VM·하네스 참조 0건 · VMO 진단 2026-11-28)\"'. HARNESS 행 path_regex '^tools/Harness/[^/]+$' → '^tools/Harness/[^/]+$|^tools/Harness/test/'",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS. python tools/Harness/verify/session_work_scan.py --out <임시 json> 결과에 OTHER:tools/Harness 영역이 없고 HARNESS_NEXT 가 status human 으로 나옴(W 에서 빠짐). python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "vmo_work_areas.csv 에서 HARNESS_NEXT 행을 지우고 HARNESS 행 path_regex 를 '^tools/Harness/[^/]+$' 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T21:44:14+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T21:49:48+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · HARNESS_NEXT human 행 추가, HARNESS 에 tools/Harness/test 추가, --out 임시 경로 OTHER:tools/Harness 영역 없음·HARNESS_NEXT human, selftest·engine_selfcheck PASS(21:49)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|OTHER:tools/Harness",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795870188310
+}

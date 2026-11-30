@@ -20,12 +20,16 @@ const okJs = W('tools/t/ok.js', "const fs=require('fs'),path=require('path');con
 const badJs = W('tools/t/bad.js', "console.log('[FAIL] 선행 자료 없음: files.csv');process.exit(6);");
 const fake = W('.vibe/fake_claude.js', `
 const fs=require('fs'),path=require('path');let inp='';let done=false;process.stdin.on('data',d=>{inp+=d;if(inp.includes('\\n'))go();});
-function go(){if(done)return;done=true;const out=o=>console.log(JSON.stringify(o));fs.appendFileSync(path.join('.vibe','calls.txt'),'call\\n');
+function go(){if(done)return;done=true;const out=o=>console.log(JSON.stringify(o));fs.appendFileSync(path.join('.vibe','calls.txt'),'call\\n');fs.appendFileSync(path.join('.vibe','seq.txt'),'claude\\n');fs.appendFileSync(path.join('.vibe','prompts.txt'),inp);
  out({type:'system',subtype:'init',session_id:'s1'});out({type:'assistant',message:{content:[{type:'text',text:'보완 완료'}]}});
  out({type:'result',is_error:false,num_turns:1,duration_ms:5,total_cost_usd:0.01,session_id:'s1'});}
 `);
 const fakeCmd = W('.vibe/fake_claude.cmd', `@node "${fake}" %*\r\n`);
+const gateJs = W('tools/t/gate.js', "const fs=require('fs'),path=require('path');const V=f=>path.join('.vibe',f);const rd=(f,d)=>{try{return fs.readFileSync(V(f),'utf8').trim();}catch{return d;}};fs.appendFileSync(V('seq.txt'),'gate\\n');const n=Number(rd('gate_n.txt','0'));fs.writeFileSync(V('gate_n.txt'),String(n+1));const bad=n<Number(rd('gate_block.txt','0'));const id=process.argv[3];const d=path.join('Doc','gen',id);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'CHECK.result.json'),JSON.stringify({final:true,verdict:bad?'fail':'pass',issues:bad?[{id:'B99',msg:'막힘 시험 항목',where:'a.tsx:3'}]:[]}));process.exit(bad?2:fs.existsSync(process.argv[2])?0:9);");
+const verJs = W('tools/t/verify.js', "require('fs').appendFileSync(require('path').join('.vibe','seq.txt'),'verify\\n');");
 const tasks = {
+  'S5.finalId': { id: 'S5.finalId', title: '화면 최종 게이트', kind: 'node', script: gateJs, args: ['${input:dir}', '${input:id}'], cwd: root },
+  'S8.verify': { id: 'S8.verify', title: 'CheckList', kind: 'node', script: verJs, args: [], cwd: root },
   'T.ok': { id: 'T.ok', title: '산출물 만들기', kind: 'node', script: okJs, args: ['${input:id}'], cwd: root },
   'T.bad': { id: 'T.bad', title: '실패하는 작업', kind: 'node', script: badJs, args: [], cwd: root },
 };
@@ -90,6 +94,29 @@ const calls = () => { try { return R('.vibe/calls.txt').trim().split('\n').lengt
   const [h, i] = await Promise.all([r5.run(chain), r6.run(chain)]);
   chk('실행기 2개 동시 실행', h.ok && i.ok && R('out/TST0005.txt') === 'made' && R('out/TST0006.txt') === 'made' && /TST0005/.test(R('Doc/gen/TST0005/FULLRUN.md')) && /TST0006/.test(R('Doc/gen/TST0006/FULLRUN.md')));
   r5.dispose(); r6.dispose();
+  // 9) 개선안 20261129140132_VISION: 보완 단계 게이트(st.gate)
+  const seq = () => { try { return R('.vibe/seq.txt').trim().split('\n'); } catch { return []; } };
+  const prompts = () => { try { return R('.vibe/prompts.txt'); } catch { return ''; } };
+  const resetG = () => { for (const f of ['.vibe/seq.txt', '.vibe/prompts.txt', '.vibe/gate_n.txt']) try { fs.unlinkSync(path.join(root, f)); } catch { } };
+  const mode = s => W('tools/Harness/harness.json', JSON.stringify({ repairScope: s, llmReview: false }));
+  const gateChain = { kind: 'chain', label: '게이트 체인', chainId: 'tgate', steps: [{ claude: '화면 ${id} 보완 지시', title: '오류분 자동 보완', gate: { task: 'S5.finalId', rounds: 2 } }, { task: 'S8.verify', title: 'CheckList 재판정' }] };
+  const runG = async id => { resetG(); W(`nscm-fe/features/x/src/pages/${id.toLowerCase()}/__asis-mapping__.md`, `# ${id}\n`); const r = new ChainRunner(api, { id }); const o = await r.run(gateChain); r.dispose(); return o; };
+  mode('DB_FE'); W('.vibe/gate_block.txt', '0');
+  const g1 = await runG('TST0011');
+  chk('자동 보완 뒤 게이트가 S8.verify 앞', g1.ok && seq().join(',') === 'claude,gate,verify' && g1.steps.map(s => s.status).join(',') === 'OK,OK' && /통과/.test(g1.steps[0].note), `${seq().join(',')} / ${g1.steps[0].note}`);
+  mode('DB_ONLY');
+  const g2 = await runG('TST0012');
+  chk('DB_ONLY = 게이트 건너뜀, 건너뜀 기록, 재판정은 진행', g2.ok && seq().join(',') === 'claude,verify' && /게이트 건너뜀\(DB MODE\)/.test(g2.steps[0].note), `${seq().join(',')} / ${g2.steps[0].note}`);
+  mode('DB_FE'); W('.vibe/gate_block.txt', '1');
+  const g3 = await runG('TST0013');
+  chk('게이트 실패 항목이 보완 입력으로 감(원래 보완 지시 포함), 다시 게이트 통과', g3.ok && seq().join(',') === 'claude,gate,claude,gate,verify' && /B99 막힘 시험 항목 @a\.tsx:3/.test(prompts()) && (prompts().match(/화면 TST0013 보완 지시/g) || []).length === 2 && g3.steps[0].status === 'OK', seq().join(','));
+  W('.vibe/gate_block.txt', '9');
+  const g4 = await runG('TST0014');
+  chk('보완 2회 뒤에도 막히면 경고로 남기고 재판정 진행', seq().join(',') === 'claude,gate,claude,gate,claude,gate,verify' && g4.ok && g4.steps.map(s => s.status).join(',') === 'WARN,OK' && /막힘 1건/.test(g4.steps[0].note), `${seq().join(',')} / ${g4.steps[0].note}`);
+  resetG(); const rn = new ChainRunner(api, { id: 'TST0015' }); const g5 = await rn.run(gateChain); rn.dispose();
+  chk('페이지 폴더 없음 = 통과로 보지 않고 미판정 경고, 재판정 진행', seq().join(',') === 'claude,verify' && g5.steps[0].status === 'WARN' && /미판정\(페이지 폴더 없음\)/.test(g5.steps[0].note), `${seq().join(',')} / ${g5.steps[0].note}`);
+  const qj = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8').replace(/^﻿/, '')); const af = qj.groups.flatMap(x => x.items).find(x => x.chainId === 'autofix-full'); const gi = af.steps.findIndex(s => s.gate && s.gate.task === 'S5.finalId');
+  chk('quick.json 자동보완 체인: 게이트 있는 보완 단계 바로 뒤 = S8.verify', gi >= 0 && !!af.steps[gi].claudeOf && af.steps[gi + 1].task === 'S8.verify', `${gi}`);
   await new Promise(r => setTimeout(r, 700));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

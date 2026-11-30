@@ -39,7 +39,17 @@ def runs(since):
 
 
 def main():
-    av = sys.argv[1:]; since = av[av.index("--since") + 1] if "--since" in av else "20261112"
+    av = sys.argv[1:]
+    # 2026-11-30 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전체를 다시 재고 _overlap_runs.csv 를 덮어썼음
+    i, bad = 0, []
+    while i < len(av):
+        if av[i] in ("--since",):
+            i += 1
+            if i >= len(av) or not av[i].strip() or av[i].startswith("--"): bad.append(av[i - 1] + " 값 없음")
+        elif av[i].startswith("-"): bad.append(av[i])
+        i += 1
+    if bad: print(__doc__); print("인자 오류: " + ", ".join(bad)); return 0 if set(bad) <= {"-h", "--help"} else 2
+    since = av[av.index("--since") + 1] if "--since" in av else "20261112"
     rs = runs(since); hit = {}
     for i, a in enumerate(rs):
         for b in rs[i + 1:]:

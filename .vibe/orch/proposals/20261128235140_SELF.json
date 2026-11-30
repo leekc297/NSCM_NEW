@@ -1,0 +1,42 @@
+{
+  "id": "20261128235140_SELF",
+  "at": "2026-11-28T23:51:40+09:00",
+  "ms": 1795877500625,
+  "source": "self",
+  "status": "applied",
+  "sig": "bll 공용 실행 메서드 안의 sp 이름 정의 xml 조회 값 n건을 탐지 예외로 등록",
+  "title": "BLL 공용 실행 메서드 안의 SP 이름(정의 XML 조회 값) 3건을 탐지 예외로 등록",
+  "evidence": "AppServiceSupport.cs:852 server_defined_procedure_raw = DataBaseUtil.GetProcedureDefinition(page_path, procedureId), :859 procedureName = server_defined_procedure_raw.Name, :940 CommandText = procedureName. page_path·procedureId = 메서드 매개변수(:837). FPCommonDataDLL.cs:1655·:1662·:1678, :1725·:1731·:1804 같은 구조. 호출 지점은 이미 해석됨: endpoint_usage.csv:75 DataService.cs:1576 TEMPLATE '{p:_sql_define_page}#{p:procedure_name}' '파라미터 의존 — 호출 지점(derived)에서 해석됨', :83 DataService.cs:2167, :4645 FP UIL DataService.cs:1112.",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전 = 묶음 U|e46441a4 3건. 후 = facts_scan_ignore.csv 행 추가: UNRESOLVED,,^\\{\\?server_defined_procedure_raw\\.Name\\} 03\\.BIZ\\\\GSCM\\.(Common|FP\\.Common)\\\\DLL\\\\(AppServiceSupport|FPCommonDataDLL)\\.cs,SP 이름 = 정의 XML 을 호출자 매개변수 page_path·procedureId 로 찾은 값(AppServiceSupport.cs:852·:859 · FPCommonDataDLL.cs:1655·:1725) · 호출 지점 DataService.cs:1576·:2167 행에서 해석됨,<date 실행값>,VMO 원문 확인. 묶음 0건, 예외 3건 증가",
+  "verify": "1) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 2) python tools/Harness/verify/facts_scan.py 에서 묶음 U|e46441a4 사라짐, ignored 에 새 사유 3건, totals UNRESOLVED 151 그대로 3) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "facts_scan_ignore.csv 에서 추가한 행 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T00:16:14+09:00",
+      "by": "3acd3c",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T00:34:26+09:00",
+      "by": "3acd3c",
+      "what": "반영 완료(세션 직접 보완) · facts_scan_ignore.csv 예외 추가, 묶음 감소 확인, UNRESOLVED 151 유지, facts_scan selftest ALL PASS, engine_selfcheck PASS, 기록 T722·T723"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|e46441a4|fox 후보식 {?server_defined_procedure_raw.Name}",
+  "kind": "fix",
+  "claimedBy": "3acd3c",
+  "waitNote": "",
+  "appliedMs": 1795880066650
+}

@@ -1,0 +1,14 @@
+source,pattern,reason,decided_at,by
+^unverified_resolve\.py:KeyError$,KeyError: +'order',unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:2x --selftest OK(S-C 확인),2026-11-27,VMO 확인
+^tools/Harness/verify/mapping_trace\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인
+^CHANGELOG$,미확인: VS Code 실화면,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(CHANGELOG.md:6·14·30·40),2026-11-27,VMO 확인
+^ENGINE_MASTER$,다음 CheckList 실행|사용자가 다시 측정,사람 확인 대상: CheckList 실행 뒤 확인(_ENGINE_MASTER.md:1776·1784·1803·1886 · CheckList 실행은 사용자 몫),2026-11-27,VMO 확인
+^session:,창을? 다시 로드|VS Code 실화면|실제 화면은 아직,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(세션 dd2cfcda 11:33·8a8d6c8b 14:06·d1e7f3cd 12:08 외 9건),2026-11-27,VMO 확인
+^session:,사내 ZIOUI1|클라우드|SQL Developer|MSSQL 실행,사람 확인 대상: 사내·클라우드 DB 실행 결과 확인(세션 a18c192b 17:46·acd09f74 14:23·8b406c0a 16:14 외 1건),2026-11-27,VMO 확인
+^session:,사용자 판단|사용자 정리|백업 사본,사람 확인 대상: 보류 개선안 판단과 BE 로그 사본 정리(세션 d1e7f3cd 11:29·12:08·13:29),2026-11-27,VMO 확인
+^session:,다음 CheckList 실행|다시 잰 뒤|재판정은 돌리지,사람 확인 대상: CheckList 실행·원장 재측정 뒤 확인(세션 d1e7f3cd 12:53·28b90713 16:31·16:38 · CheckList 실행은 사용자 몫),2026-11-27,VMO 확인
+^session:e0c530f6$,hold 안이 VMO 자동 반영 대상,claim_proposal.js:45 autoWaitMs(2026-11-26 16:05) + orch-selfcheck.js:909 pend0 제외로 해소,2026-11-28,VMO 확인
+^session:,원래 로직은 미확인|별도 배치나 스케줄러에서 부르는지,사람 확인 대상: DB 원래 로직 업무 판단과 사내 배치 호출 여부 조회(세션 15549a92 11:42 · 9f1ccceb 10:13),2026-11-28,VMO 확인
+^ENGINE_MASTER$,미구현: 데이터전제 행 1단계 재측정,row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소,2026-11-29,VMO 확인
+^ENGINE_MASTER$,spdMain_ClipboardPasted:6556·6577·6582 묶음 2개 5건,lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52),2026-11-29,VMO 확인
+^ENGINE_MASTER$,run\.ps1 실행\(-SkipBuild 없이\)|dotnet 실행이 세션 권한에 막혀,사람 확인 대상: dotnet 실행 승인과 tools/AsisFacts/run.ps1 전체 실행(_ENGINE_MASTER.md:1933·1934),2026-11-29,VMO 확인

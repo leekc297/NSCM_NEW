@@ -14,6 +14,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FE = os.path.join(ROOT, 'nscm-fe')
 LOCAL = 'http://127.0.0.1:8080/admin/message'
 LOC = os.path.join(FE, 'public', 'locales')
+KEEP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keep_locales_dir.cjs')
 
 
 def keys():
@@ -42,7 +43,8 @@ def main():
     print(f'로컬 메시지 {n}건 확인 · 실행 전 키 수 {before}', flush=True)
     for name, script in (('gen:icons', 'scripts/generate-icons.mjs'), ('gen:i18n', 'scripts/sync-i18n.mjs')):
         print(f'\n$ node {script}   ({name})', flush=True)
-        rc = subprocess.call(['node', script], cwd=FE, env=dict(os.environ, NSCM_I18N_API=LOCAL))
+        # 2026-11-30: locales 폴더째 지우면 FE 감시기가 rename 알림을 반복해 Vite CPU 가 코어 180.4% 로 남음 → 폴더는 두고 내용만 지움(keep_locales_dir.cjs)
+        rc = subprocess.call(['node', '--require', KEEP, script], cwd=FE, env=dict(os.environ, NSCM_I18N_API=LOCAL, KEEP_DIR=LOC))
         if rc:
             print(f'[FAIL] {name} 종료코드 {rc} — 중단 (실행 전 키 수 {before} · 현재 {keys()})')
             return rc

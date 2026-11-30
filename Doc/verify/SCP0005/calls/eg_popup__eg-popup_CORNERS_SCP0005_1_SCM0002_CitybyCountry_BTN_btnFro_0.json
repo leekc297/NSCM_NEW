@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1498,
-  "at": "2026-11-25T17:02:45.621Z",
+  "dur": 1999,
+  "at": "2026-11-27T03:11:10.978Z",
   "user": "minyonglee1",
   "test": "@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1701,
-  "at": "2026-11-25T17:02:49.936Z",
+  "dur": 2056,
+  "at": "2026-11-27T03:11:15.901Z",
   "user": "minyonglee1",
   "test": "@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch"
  },
@@ -33,8 +33,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1536,
-  "at": "2026-11-25T17:02:51.355Z",
+  "dur": 2167,
+  "at": "2026-11-27T03:11:17.387Z",
   "user": "minyonglee1",
   "test": "@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch"
  },
@@ -46,8 +46,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1558,
-  "at": "2026-11-25T17:02:52.728Z",
+  "dur": 2375,
+  "at": "2026-11-27T03:11:19.799Z",
   "user": "minyonglee1",
   "test": "@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch"
  },
@@ -59,8 +59,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1468,
-  "at": "2026-11-25T17:02:54.796Z",
+  "dur": 2269,
+  "at": "2026-11-27T03:11:21.832Z",
   "user": "minyonglee1",
   "test": "@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch"
  },
@@ -72,8 +72,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": null,
-  "dur": 1557,
-  "at": "2026-11-25T17:02:56.155Z",
+  "dur": 2140,
+  "at": "2026-11-27T03:11:24.205Z",
   "user": "minyonglee1",
   "test": "@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch"
  }

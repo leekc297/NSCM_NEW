@@ -28,7 +28,7 @@ const watchM = () => D.watch || mod('orch-watch'); const stateM = () => D.state 
 function init(o) { if (o.paths) getPaths = o.paths; for (const k of ['watch', 'state', 'improve', 'jobRunner', 'serverSvc', 'events']) if (o[k]) D[k] = o[k]; if (o.reset) D = {}; modeCache = null; modeMt = -1; } // 여러 모듈이 불러도 먼저 준 의존 값은 유지
 const ready = () => !!getPaths;
 function readAll() { const out = []; try { for (const ln of fs.readFileSync(file(), 'utf8').split(/\r?\n/)) { if (!ln.trim()) continue; try { out.push(JSON.parse(ln)); } catch { /* 깨진 줄 건너뜀 */ } } } catch { /* 장부 없음 */ } return out; }
-function writeAll(rows) { const keep = Date.now() - cfg().ledgerKeepDays * 86400000; const txt = rows.filter(r => (r.ms || 0) >= keep).map(r => JSON.stringify(r)).join('\n'); try { fs.mkdirSync(orchDir(), { recursive: true }); fs.writeFileSync(file(), txt ? txt + '\n' : '', 'utf8'); } catch (e) { errlog.note('orch-ledger', 'writeAll', e); } }
+function writeAll(rows) { const keep = Date.now() - cfg().ledgerKeepDays * 86400000; const txt = rows.filter(r => (r.ms || 0) >= keep).map(r => JSON.stringify(r)).join('\n'); try { fs.mkdirSync(orchDir(), { recursive: true }); require('./fs-retry').writeFileSyncRetry(file(), txt ? txt + '\n' : '', 'utf8'); } catch (e) { errlog.note('orch-ledger', 'writeAll', e); } } // 2026-11-27 개선안 20261127212408_SELF: 쓰기 일시 실패 재시도(fs-retry.js)
 
 /** 2026-11-20 사용자 지시 'vmo 가 보완 후 작업재개 나 재실행을 하지 않는 것이 기본 · 환경설정에서 재수행여부 · default 수행없음':
  *  harness.json orch.rerunAfterFix = 'none'(기본 · 보완까지만) | 'rerun'(보완 뒤 작업 재개 또는 재실행). VM 환경설정 🔁 VMO 보완 뒤 재수행 이 바꾼다. 부를 때마다 읽는다 */
@@ -94,7 +94,7 @@ const CHECKERS = {
 function modes() { try { const mt = fs.statSync(modeFile()).mtimeMs; if (mt !== modeMt) { modeCache = readJson(modeFile(), {}); modeMt = mt; } } catch { modeCache = {}; modeMt = -1; } return modeCache || {}; }
 /** 그 규칙이 관찰 모드인가(사건은 올리되 자가 복구 · 에이전트 · 작업 일시 중지 같은 개입을 하지 않음) */
 function observing(rule) { try { if (!ready() || !rule) return false; const m = modes()[rule]; return !!(m && m.mode === 'observe'); } catch { return false; } }
-function setMode(rule, o) { const m = Object.assign({}, modes()); if (o) m[rule] = o; else delete m[rule]; try { fs.mkdirSync(orchDir(), { recursive: true }); fs.writeFileSync(modeFile(), JSON.stringify(m, null, 1), 'utf8'); } catch (e) { errlog.note('orch-ledger', 'setMode', e); } modeCache = m; try { modeMt = fs.statSync(modeFile()).mtimeMs; } catch { modeMt = -1; } }
+function setMode(rule, o) { const m = Object.assign({}, modes()); if (o) m[rule] = o; else delete m[rule]; try { fs.mkdirSync(orchDir(), { recursive: true }); require('./fs-retry').writeFileSyncRetry(modeFile(), JSON.stringify(m, null, 1), 'utf8'); } catch (e) { errlog.note('orch-ledger', 'setMode', e); } modeCache = m; try { modeMt = fs.statSync(modeFile()).mtimeMs; } catch { modeMt = -1; } }
 /** 관찰 모드 해제. by = '사용자' 또는 'VMO(개선안 반영 완료)' */
 function release(rule, by) { const m = modes()[rule]; if (!m) return false; setMode(rule, null); if (orchEv) { try { orchEv.emit('vmo.rulemode', { rule, mode: 'active', by: by || '' }); } catch { /* 기록만 */ } } return true; }
 
@@ -115,7 +115,7 @@ function onFalse(row) {
     const u = row.undo || {};
     if (u.how === 'resume' && u.prog && u.prog.runId) {
       const pf = path.join(orchDir(), 'chain_progress', `${u.prog.runId}.json`);
-      if (!fs.existsSync(pf)) { const rec = Object.assign({}, u.prog, { interruptedAt: nowLocal(), resumeFrom: (u.prog.cur || 0) + 1, updatedMs: Date.now(), why: `VMO ${row.rule} 오판으로 중지됨(${row.inc || row.id}). ${(u.prog.cur || 0) + 1}단계부터 재개 가능` }); fs.mkdirSync(path.dirname(pf), { recursive: true }); fs.writeFileSync(pf, JSON.stringify(rec), 'utf8'); done.push(`재개 기록 되살림(${(u.prog.cur || 0) + 1}단계부터)`); }
+      if (!fs.existsSync(pf)) { const rec = Object.assign({}, u.prog, { interruptedAt: nowLocal(), resumeFrom: (u.prog.cur || 0) + 1, updatedMs: Date.now(), why: `VMO ${row.rule} 오판으로 중지됨(${row.inc || row.id}). ${(u.prog.cur || 0) + 1}단계부터 재개 가능` }); fs.mkdirSync(path.dirname(pf), { recursive: true }); require('./fs-retry').writeFileSyncRetry(pf, JSON.stringify(rec), 'utf8'); done.push(`재개 기록 되살림(${(u.prog.cur || 0) + 1}단계부터)`); }
       if (row.job) { const jr = D.jobRunner || mod('job-runner'); if (jr && jr.restoreInterrupted && jr.restoreInterrupted(row.job, row.screen, `VMO 오판(${row.rule})으로 중지됨. ${(u.prog.cur || 0) + 1}단계부터 재개 가능`)) { done.push(`VMW 작업 ${row.job} 재개 가능으로 되돌림`); if (rerunAllowed()) { const hz = jr.healCount ? jr.healCount(row.job, row.screen) : 0; if (hz >= rerunMax()) done.push(`재수행 한도 ${rerunMax()}회 도달. 재개는 사용자`); else if (jr.start && (jr.noteHeal ? jr.noteHeal(row.job, row.screen) : true) && jr.start(row.job)) done.push(`작업 재개 시작(재수행 ${hz + 1}/${rerunMax()})`); } else done.push(`재개는 사용자(${RERUN_NOTE})`); } }
     } else if (u.how === 'reopen' && row.inc && w) { w.update(row.inc, { status: u.status || 'open', notice: false, reload: '' }, { by: 'VMO 사후 검증', what: '오판으로 닫은 사건 다시 열림' }); done.push('사건 다시 열림'); }
     else done.push('되돌릴 수 있는 것 없음(기록만)');

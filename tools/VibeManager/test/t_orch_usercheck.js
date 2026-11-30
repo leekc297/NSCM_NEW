@@ -163,6 +163,41 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   chk('U13 실제 기록(11-20 묶음) = fail 0건, 옛 기록 warn 1건(003352, 054831, 060728)', u13r.length === 1 && u13r[0].level === 'warn' && /3건/.test(u13r[0].detail) && /J20261120_003352/.test(u13r[0].detail) && !/J20261120_115055/.test(u13r[0].detail), JSON.stringify(u13r));
   EV = REAL_EV.filter(e => e.ln < 993).map(mv);
   { const f = run().filter(i => i.uid === 'U13' && i.level === 'fail'); chk('U13 실제 기록에서 14:00:47 재실행 줄 빼면 J20261120_115055 중단 = fail 1건(key 중단 runId)', f.length === 1 && f[0].key === 'S13|U13|SCP0028_1795143055371', JSON.stringify(f)); }
+  //   ①-2 개선안 20261127190518_VISION_2: 중단 사건 줄 없는 중단 작업을 기준 시각(events 첫 chain.end aborted, user.stop vscode.dispose = 970 줄)으로 나눔
+  //        기준 앞 시작 J20261120_013000 = 옛 기록 warn · 기준 뒤 시작 J20261127_103949(11-27 실제 형태: 마지막 줄 step.start 4 미검증 보완, interruptedAt 13:03:41) = fail+작업ID
+  {
+    const b13 = REAL_EV.find(e => e.ln === 970).ms + shift;
+    W('.vibe/jobs/J20261120_013000/job.json', { id: 'J20261120_013000', status: 'interrupted', screens: [{ id: 'SSP0005', status: 'wait' }] });
+    // interruptedAt 은 지금 기준 상대 시각(KST 표기). 고정 시각이면 24시간 지난 뒤 warn 으로 바뀜(개선안 20261128055552_SELF)
+    const kst = ms => `${new Date(ms + 9 * 3600000).toISOString().slice(0, 19)}+09:00`; const ia3 = kst(now - 180 * M);
+    const J49 = ia => W('.vibe/jobs/J20261127_103949/job.json', { id: 'J20261127_103949', status: 'interrupted', interruptedAt: ia, screens: [{ id: 'SCP0005', status: 'wait' }] });
+    J49(ia3);
+    EV = REAL_EV.map(mv).concat([{ type: 'job.start', job: 'J20261120_013000', ms: b13 - 60 * M }, { type: 'job.start', job: 'J20261127_103949', ms: b13 + 60 * M }, { type: 'step.start', job: 'J20261127_103949', screen: 'SCP0005', no: 4, name: '4. 미검증 보완', ms: b13 + 120 * M }]);
+    const u = run().filter(i => i.uid === 'U13');
+    const w = u.filter(i => i.level === 'warn'); const f = u.filter(i => i.level === 'fail');
+    chk('U13 기준 시각 앞에 시작한 중단 작업 = 옛 기록 warn(4건, 기준 뒤 작업 제외)', w.length === 1 && w[0].key === 'S13|U13|old' && /4건/.test(w[0].detail) && /J20261120_013000/.test(w[0].detail) && !/J20261127_103949/.test(w[0].detail), JSON.stringify(w));
+    chk('U13 기준 시각 뒤에 시작한 중단 작업 = fail+작업ID · 마지막 단계 줄, interruptedAt, 화면ID', f.length === 1 && f[0].key === 'S13|U13|nolog|J20261127_103949' && /J20261127_103949/.test(f[0].what) && /step\.start 4 4\. 미검증 보완/.test(f[0].detail) && f[0].detail.includes(ia3) && /화면 SCP0005/.test(f[0].detail), JSON.stringify(f));
+    // 개선안 20261128055552_SELF: interruptedAt 25시간 전 = nolog fail 없음, nolog-late warn 1건 · 2시간 전 = fail 유지
+    J49(kst(now - 25 * 60 * M));
+    { const v = run().filter(i => i.uid === 'U13'); const lw = v.filter(i => i.key === 'S13|U13|nolog-late');
+      chk('U13 중단 기록 빠짐 interruptedAt 25시간 전 = fail 없음, nolog-late warn 1건(작업ID)', v.filter(i => i.level === 'fail').length === 0 && lw.length === 1 && lw[0].level === 'warn' && /24시간 지남/.test(lw[0].what) && /J20261127_103949/.test(lw[0].detail), JSON.stringify(v)); }
+    J49(kst(now - 2 * 60 * M));
+    { const v = run().filter(i => i.uid === 'U13'); const f2 = v.filter(i => i.level === 'fail');
+      chk('U13 중단 기록 빠짐 interruptedAt 2시간 전 = fail 유지(key nolog), nolog-late 없음', f2.length === 1 && f2[0].key === 'S13|U13|nolog|J20261127_103949' && !v.some(i => i.key === 'S13|U13|nolog-late'), JSON.stringify(v)); }
+    J49(ia3);
+    // 11-27 보완: 새 호스트 job-runner adopt 가 남긴 job.cut(13:03:41 형태) 이 있으면 nolog fail 없음 · 30분 넘게 재실행 없으면 '재실행 없음' fail(key 작업:화면@cut) · 재실행 있으면 없음
+    { const base0 = EV.slice(); const cutMs = now - 40 * M;
+      EV = base0.concat([{ type: 'job.cut', job: 'J20261127_103949', screens: ['SCP0005'], was: 'running', lastSaved: '2026-11-27T12:41:23+09:00', ms: cutMs }]);
+      let v = run().filter(i => i.uid === 'U13' && i.level === 'fail');
+      chk('U13 job.cut 있음 = nolog fail 없음 · 40분 재실행 없음 fail 1건(key J20261127_103949:SCP0005@cut)', v.length === 1 && v[0].key === 'S13|U13|J20261127_103949:SCP0005@cut' && /재실행 없음 SCP0005/.test(v[0].what) && /job\.cut/.test(v[0].detail), JSON.stringify(v));
+      EV = base0.concat([{ type: 'job.cut', job: 'J20261127_103949', screens: ['SCP0005'], ms: cutMs }, { type: 'job.start', job: 'J20261127_103949', ms: cutMs + 5 * M }]);
+      chk('U13 job.cut 뒤 같은 작업 job.start = fail 없음', run().filter(i => i.uid === 'U13' && i.level === 'fail').length === 0);
+      EV = base0.concat([{ type: 'job.cut', job: 'J20261127_103949', screens: ['SCP0005'], ms: now - 10 * M }]);
+      chk('U13 job.cut 10분(30분 안) = fail 없음', run().filter(i => i.uid === 'U13' && i.level === 'fail').length === 0);
+      EV = base0; }
+    EV = []; chk('U13 중단 사건 줄이 하나도 없음 = 기준 없음, 전부 옛 기록 warn', (() => { const v = run().filter(i => i.uid === 'U13'); return v.length === 1 && v[0].level === 'warn' && /J20261127_103949/.test(v[0].detail); })());
+    for (const id of ['J20261120_013000', 'J20261127_103949']) fs.rmSync(path.join(vibeDir, 'jobs', id), { recursive: true });
+  }
   for (const j of REAL_JOBS) fs.rmSync(path.join(vibeDir, 'jobs', j.id), { recursive: true });
   //   ② 양성 표본: chain.end aborted + 남은 화면 + 40분째 같은 화면 실행 없음 = fail 1건 · 같은 중단 R5 사건 2건이어도 key 1개
   const j13 = W('.vibe/jobs/J13/job.json', { id: 'J13', status: 'interrupted', note: 'VS Code 종료로 중단됨', screens: [{ id: 'SSP0014', status: 'wait' }, { id: 'SCP0005', status: 'done' }] }); age(j13, 1);
@@ -338,6 +373,21 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   PROP[2].status = 'applied'; PROP.push({ id: 'AF2', status: 'apply-failed', title: '실패 안 2', history: [{ at: at(30), what: '반영 실패. 검증 실패' }] });
   r = run(); const it4 = r.find(i => i.uid === 'U21' && /24시간/.test(i.what));
   chk('U21 detail 에 고친 안 반영 완료 제외 건수', !!it4 && /24시간 3건/.test(it4.what) && /고친 안 반영 완료 1건 제외/.test(it4.detail), JSON.stringify(it4));
+  // 2026-11-27 사건 20261127_104631_R12_ALL: 실패 뒤 같은 안이 반영 완료(applied) = 그 실패는 셈에서 뺌(172039_SELF, 095034_SELF 실례)
+  PROP = [{ id: 'P1', status: 'applied', title: '나중에 반영', history: [{ at: at(60), what: '반영 실패. 반영 안 됨: 권한 확인이 .claude/hooks 새 파일 쓰기를 막음' }, { at: at(20), what: '반영 완료(세션 직접 보완)' }] }, { id: 'P2', status: 'applied', title: '끊긴 뒤 반영', history: [{ at: at(50), what: '반영 실패. Claude exit 1' }] }];
+  chk('U21 실패 뒤 같은 안 반영 완료 2건 = 건수 실패 아님', !has(run(), 'U21', /24시간/), JSON.stringify(run().filter(i => i.uid === 'U21')));
+  PROP[1].status = 'apply-failed'; PROP.push({ id: 'P3', status: 'apply-failed', title: '실패 안', history: [{ at: at(40), what: '반영 실패. 검증 실패' }] });
+  r = run(); const it5 = r.find(i => i.uid === 'U21' && /24시간/.test(i.what));
+  chk('U21 반영 완료 1건만 빼고 나머지 2건 = 실패, 제외 1건 표시', !!it5 && /24시간 2건/.test(it5.what) && /반영 완료 1건 제외/.test(it5.detail), JSON.stringify(it5));
+  // 개선안 20261130090917_SELF: 사람 판단 대기(userHold, 재진단 stop) 안의 실패는 U21 에서 빼고 U11 경고로만 봄. 표본 = 사건 20261126_182210, 20261127_104631
+  { const fl = [{ at: at(8 * 60), what: '반영 실패. 검증 실패' }]; const f24 = () => run().filter(i => i.uid === 'U21' && /24시간/.test(i.what));
+    PROP = [1, 2, 3, 4, 5].map(n => ({ id: 'Q' + n, status: 'superseded', supersededBy: 'QZ', title: '대체 ' + n, history: fl })).concat([{ id: 'QZ', status: 'applied', title: '고친 안', history: [] }, { id: 'QH', status: 'apply-failed', userHold: true, title: '사람 판단', history: fl }]);
+    chk('U21 182210 재현(대체 안 반영 완료 5건, userHold 1건) = 0건', f24().length === 0, JSON.stringify(f24()));
+    PROP = ['a', 'b'].map(n => ({ id: 'Q' + n, status: 'applied', title: '반영 ' + n, history: fl })); chk('U21 104631 재현(applied 2건) = 0건', f24().length === 0);
+    PROP = ['a', 'b'].map(n => ({ id: 'Q' + n, status: 'apply-failed', userHold: true, title: '사람 판단 ' + n, history: fl })); r = run();
+    chk('U21 userHold 2건 = 0건, U11 사람 판단 대기 경고 2건', !r.some(i => i.uid === 'U21') && r.some(i => i.uid === 'U11' && i.level === 'warn' && /사람 판단 대기 2건/.test(i.what)), JSON.stringify(r.filter(i => i.uid === 'U21' || i.uid === 'U11')));
+    PROP = ['a', 'b'].map(n => ({ id: 'Q' + n, status: 'apply-failed', title: '실패 ' + n, history: fl })).concat([{ id: 'Qs', status: 'apply-failed', title: '재진단 stop', history: fl, repair: { at: at(7 * 60), decision: 'stop' } }]);
+    chk('U21 미처리 2건 = 24시간 2건 실패, 사람 판단 대기 1건 제외 표시', f24().length === 1 && /24시간 2건/.test(f24()[0].what) && /사람 판단 대기 1건 제외/.test(f24()[0].detail), JSON.stringify(f24())); }
   PROP = [{ id: 'D21', title: '원인 라', selfKey: 'S2|t_x.js', history: [{ at: at(50), what: '반영 실패 exit 1' }] }, { id: 'E21', title: '원인 마', incident: 'I_E', history: [{ at: at(50), what: '반영 실패 exit 1' }] }];
   EV = [{ type: 'incident', id: 'I_E', rule: 'R1', screen: 'SCP0028', sig: 'R1|SCP0028|x', ms: now - 70 * M },
     { type: 'incident', id: 'I_D2', rule: 'R12', sig: 'R12|S2|t_x.js', title: 'S2 시험 실패', ms: now - 20 * M },
@@ -450,6 +500,16 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     meta30('d_S8.checklistRun', { task: 'S8.checklistRun', start: iso(200), end: iso(150) });
     W(`${v24}unverified_history.csv`, `${hdr}${loc(239)},1,80,80,23,0,57,,\n${loc(149)},1,80,80,23,0,57,,\n`);
     let r30 = u30(); chk('U30 측정 2회 사이 해소 단계 없음 + 미검증 80 → 80 = 실패', r30.length === 1 && r30[0].level === 'fail' && /SCP0028 미검증 80 → 80/.test(r30[0].what) && /해소 단계 기록 없음/.test(r30[0].detail) && r30[0].key === 'S13|U30|SCP0028|d_S8.checklistRun', JSON.stringify(r30));
+    // 11-27 실례(S13|U30|SCP0005|20261127_123923_S8.checklistRun): 2번째 S8.checklistRun 이 note '--docs'(문서 1판) = 측정 아님 = 판정 안 함
+    meta30('b_S8.checklistRun', { task: 'S8.checklistRun', note: 'checklist_run.py SCP0028 --no-docs', start: iso(299), end: iso(240) });
+    meta30('d_S8.checklistRun', { task: 'S8.checklistRun', note: 'checklist_run.py SCP0028 --docs', start: iso(200), end: iso(150) });
+    chk('U30 2번째 단계 note --docs(문서 1판) = 측정 1회 = 판정 안 함', u30().length === 0, JSON.stringify(u30()));
+    meta30('d_S8.checklistRun', { task: 'S8.checklistRun', args: ['SCP0028', '--docs'], start: iso(200), end: iso(150) });
+    chk('U30 2번째 단계 args --docs = 판정 안 함', u30().length === 0);
+    meta30('d_S8.checklistRun', { task: 'S8.checklistRun', note: 'checklist_run.py SCP0028 --no-docs', start: iso(200), end: iso(150) });
+    r30 = u30(); chk('U30 2번째 단계 note --no-docs(측정) = 종전대로 실패', r30.length === 1 && r30[0].key === 'S13|U30|SCP0028|d_S8.checklistRun', JSON.stringify(r30));
+    meta30('b_S8.checklistRun', { task: 'S8.checklistRun', start: iso(299), end: iso(240) });
+    meta30('d_S8.checklistRun', { task: 'S8.checklistRun', start: iso(200), end: iso(150) });
     meta30('c_claude', { task: 'claude', label: '[4/4] 4. 미검증 보완 (열린 행 → 원인 · 검사기 수정)', start: iso(238), end: iso(210) });
     chk('U30 두 측정 사이 해소 단계 있음(처리 행 기록 없음) = 아님', u30().length === 0);
     meta30('c_claude', { task: 'claude', label: '[4/4] 4. 미검증 보완', start: iso(238), end: iso(210), processed: 0 });
@@ -488,8 +548,19 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   r = run(); chk('U27 lastTry > lastOk + err 있음 = 실패(마지막 조회 실패)', r.some(i => i.uid === 'U27' && i.level === 'fail' && /마지막 조회 실패/.test(i.what) && /HTTP 429/.test(i.detail) && i.key === 'S13|U27|aiUsage|err'), JSON.stringify(r.filter(i => i.uid === 'U27')));
   ai({ lastTry: now - 2 * M, lastOk: now - 12 * M, err: '', nextMs: now + 8 * M });
   chk('U27 lastTry > lastOk 이지만 err 빔 · 12분(기준 20분 안) = 아님', !has(run(), 'U27'));
+  // 2026-11-28 개선안 20261128055551_SELF: 토큰 만료 = 경고 1건(key token), fail 없음 · HTTP 429 + 25분 오래됨 = fail 유지
+  ai({ lastTry: now - 1 * M, lastOk: now - 25 * M, err: '로그인 토큰 만료(Claude Code 를 쓰면 갱신)', nextMs: now + 9 * M });
+  r = run(); chk('U27 토큰 만료 + 25분 오래됨 = 경고 1건, 실패 없음', r.filter(i => i.uid === 'U27').length === 1 && r.some(i => i.uid === 'U27' && i.level === 'warn' && i.key === 'S13|U27|aiUsage|token' && /로그인 토큰 만료/.test(i.what)) && !r.some(i => i.uid === 'U27' && i.level === 'fail'), JSON.stringify(r.filter(i => i.uid === 'U27')));
+  ai({ lastTry: now - 1 * M, lastOk: now - 25 * M, err: 'HTTP 429', nextMs: now + 9 * M });
+  r = run(); chk('U27 HTTP 429 + 25분 오래됨 = 실패 유지', r.some(i => i.uid === 'U27' && i.level === 'fail' && i.key === 'S13|U27|aiUsage|stale' && /HTTP 429/.test(i.detail)) && !r.some(i => i.uid === 'U27' && i.key === 'S13|U27|aiUsage|token'), JSON.stringify(r.filter(i => i.uid === 'U27')));
   ai({ lastTry: now - 60 * M, lastOk: now - 60 * M, err: '', nextMs: now - 50 * M, pid: 2147483646 });
   chk('U27 기록한 프로세스 없음(VS Code 꺼짐) = 판정 안 함', !has(run(), 'U27'));
+  // 2026-11-27 S-Y: 감시 자신이 20분(selfLightMin 10 x 2) 넘게 돌지 않음(PC 절전) = 이번 회차 판정 안 함, 다음 회차부터 판정. 근거 사건 20261126_214226_R12_ALL
+  { const stF = path.join(vibeDir, 'orch', 'usercheck', 'state.json'); const setSeen = ms => { const s = JSON.parse(fs.readFileSync(stF, 'utf8')); s.u27Seen = ms; fs.writeFileSync(stF, JSON.stringify(s)); };
+    ai({ lastTry: now - 37 * M, lastOk: now - 37 * M + 400, err: '', nextMs: now - 27 * M });
+    setSeen(Date.now() - 37 * M); chk('U27 점검 37분 공백 뒤 첫 회차(절전에서 깨어남) = 판정 안 함', !has(run(), 'U27'));
+    chk('U27 바로 다음 회차 = 오래됨 실패', run().some(i => i.uid === 'U27' && /값 오래됨 37분/.test(i.what)));
+    setSeen(Date.now() - 15 * M); chk('U27 점검 15분 공백(20분 안) = 그대로 판정', run().some(i => i.uid === 'U27' && /값 오래됨/.test(i.what))); }
   { const L27 = JSON.parse(fs.readFileSync(path.join(dir, 'user_checks.json'), 'utf8')); const u27 = (L27.items || []).find(u => u.id === 'U27'); chk('원장 U27 aiUsageStale active · DETECTORS 에 있음', !!u27 && u27.detector === 'aiUsageStale' && u27.status === 'active' && typeof uc.DETECTORS.aiUsageStale === 'function'); }
   fs.rmSync(path.join(root, aiF));
   // U29 AS-IS 실측 로그인 계정 오류(개선안 20261124230634_SELF_2): Doc/asislive/<ID>/latest.json → run.json user_id, main.user, main.menu_count · 기준 harness.json asisLiveUser(없으면 jaeuk.shin)
@@ -570,6 +641,16 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   chk('개선안: source self · 대상 orch-usercheck.js · selfKey S13', proposalsAdded.length === 1 && proposalsAdded[0].src === 'self' && proposalsAdded[0].o.targets.includes('tools/VibeManager/orch-usercheck.js') && /^S13\|/.test(proposalsAdded[0].o.selfKey));
   chk('학습 뒤 새 프롬프트 0건(coveredUntil 이동)', uc.pendingPrompts().length === 0);
   chk('pending-detector 는 실행 대상 아님(감지기 없음 실패 안 냄)', !run().some(i => /logSize/.test(i.detail || '')));
+  // 개선안 20261128153338_SELF: 데스크톱 앱 연결 세션 = 첫 text 블록 '<system-reminder>' 안내, 사람 글은 둘째 블록
+  fs.writeFileSync(path.join(sess, 'rem.jsonl'), [
+    { type: 'user', entrypoint: 'claude-desktop', timestamp: ts(10), message: { content: [{ type: 'text', text: '<system-reminder>\nLinked sessions now available</system-reminder>' }, { type: 'text', text: '컨설팅 단추가 보이지 않습니다' }] } },
+    { type: 'user', entrypoint: 'claude-desktop', timestamp: ts(11), message: { content: [{ type: 'text', text: '<system-reminder>\n안내만 있음</system-reminder>' }] } },
+  ].map(x => JSON.stringify(x)).join('\n') + '\n');
+  { const pr = uc.pendingPrompts();
+    chk('안내 블록 뒤 사람 글 = 1건 · 컨설팅으로 시작 · rem true(안내만 있는 줄 제외)', pr.length === 1 && pr[0].text.startsWith('컨설팅') && pr[0].rem === true, JSON.stringify(pr));
+    const rb = await uc.remBackfill(true); const lj = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'usercheck', 'learn.json'), 'utf8'));
+    chk('rem 소급 = 1건 처리 · learn.json remBackfill untilMs 기록 · done · coveredUntil 그대로', lj.remBackfill && lj.remBackfill.n === 1 && lj.remBackfill.untilMs === pr[0].ms && lj.remBackfill.done === true && uc.pendingPrompts().length === 1, JSON.stringify({ rb: rb.remBackfill, lj: lj.remBackfill })); }
+  fs.unlinkSync(path.join(sess, 'rem.jsonl'));
   // 개선안 20261125000907_VISION 재개 원장: U13(화면 ID 빈 기록) · U16(VMW 카드 보고) · U23(WORKBENCH 재개 띠 보고)을 같은 원장(chain_progress cut)으로 대조
   { EV = []; const cutIso = new Date(now - 10 * M).toISOString(); const rA = 'SCP0028_1795600000101'; const rB = 'WB1_1795427182442_ai'; const jA = 'J20261126_120000';
     W(`.vibe/orch/chain_progress/${rA}.json`, { runId: rA, screen: 'SCP0028', job: jA, wb: `${jA}:SCP0028`, label: 'CheckList', steps: 8, cur: 3, resumeFrom: 4, interruptedAt: cutIso, updatedMs: now - 10 * M, state: 'cut' });

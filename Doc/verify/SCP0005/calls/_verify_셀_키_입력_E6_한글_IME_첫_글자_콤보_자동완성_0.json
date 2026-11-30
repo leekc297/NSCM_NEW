@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1516,
-  "at": "2026-11-25T16:23:24.846Z",
-  "user": "fran.d.k",
+  "dur": 1703,
+  "at": "2026-11-27T02:07:58.751Z",
+  "user": "brightboy",
   "test": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 565,
-  "at": "2026-11-25T16:23:27.774Z",
-  "user": "fran.d.k",
+  "rows": 8081,
+  "dur": 821,
+  "at": "2026-11-27T02:08:01.349Z",
+  "user": "brightboy",
   "test": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성"
  }
 ]

@@ -7,7 +7,7 @@
 //      L4 개념 재정립(AI 읽기 전용, Skill vmo-concept-review) → 문서 .vibe/orch/vision/concept_<날짜>_<key>.md + 개선안 1건(core, level L4)
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
-const fs = require('fs'); const path = require('path');
+const fs = require('fs'); const path = require('path'); const propState = require('./orch-propstate');
 let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'); } catch { /* 오류 기록 모듈 없음 */ }
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 const DEF = { ladderEnabled: true, l3RepeatMin: 2, l3FileEditsMin: 4, l3FileTop: 3, l3FalseMin: 2, l3ApplyFailMin: 2, structWatchDays: 3, l4MisalignRuns: 3, l4UserAxisMin: 3, ladderMaxPerDay: 0, ladderDayGapHours: 24 }; // ladderMaxPerDay 0 = 하루 진단 수 상한 없음(R140)
@@ -35,6 +35,11 @@ const fileOf = t =>String(t || '').replace(/\\/g, '/').split('/').pop();
 const DET_TARGET = t => { const s = String(t || '').replace(/\\/g, '/'); return /(^|\/)orch-usercheck\.js$/.test(s) || /(^|\/)user_checks\.json$/.test(s) || /(^|\/)test\//.test(s); };
 function proposalKind(p) { if (!p) return 'fix'; if (p.kind === 'detector' || p.kind === 'fix') return p.kind; if (/^sn\|newdet(\||$)/.test(String(p.sig || ''))) return 'detector'; const t = (p.targets || []).filter(Boolean); return t.length > 0 && t.every(DET_TARGET) ? 'detector' : 'fix'; }
 
+/** 이력 집계의 파일별 값(byFile). 없으면 빈 객체 */
+function byFileOf() { try { const h = D.history || mod('orch-history'); const st = h && h.stats ? h.stats() : null; return (st && st.byFile) || {}; } catch { return {}; } }
+/** eff 일자 다음 날부터의 변경 기록 수(일 단위). 개선안 20261122000646_SELF_2: 결함 절 일자별 건수(kindDays.defect)가 있으면 그것만 셈 */
+function editsAfterOf(v, eff) { if (!v || !v.days) return 0; const d0 = nowLocal(eff).slice(0, 10); const dd = (v.kindDays && v.kindDays.defect) || v.days; return Object.entries(dd).reduce((n, [d, k]) => (d > d0 ? n + (Number(k) || 0) : n), 0); }
+
 /** 묶음 후보. 반환 [{ key, level, kind, title, evidence: [...], why }] */
 function scan() {
   const c = cfg(); const out = []; const now = Date.now();
@@ -52,17 +57,23 @@ function scan() {
   //   개선안 20261122000646_SELF_2: 올림 건수 = 결함 수정 절(defect) 7일 건수. 이력 집계(.vibe/orch/history/stats.json repeatFiles)의 defect 를 쓰고, 없으면 S9 항목 건수
   //   요청(request), 문구(style) 건수는 근거와 제목에 표시만 함
   const rf = {}; for (const r of ((readJson(path.join(orchDir(), 'history', 'stats.json'), null) || {}).repeatFiles || [])) if (r && r.file) rf[r.file] = r;
-  const s9 = ((res.checks.S9 || {}).items || []).filter(it => /^S9\|file\|/.test(it.key || '')).map(it => { const file = String(it.key).split('|')[2]; const r = rf[file]; const hasKind = r && Number.isFinite(Number(r.defect));
-    return { file, n: hasKind ? Number(r.defect) : (Number((/(\d+)건/.exec(it.what || '') || [])[1]) || 0), req: hasKind ? Number(r.request) || 0 : null, sty: hasKind ? Number(r.style) || 0 : null, what: it.what, detail: it.detail }; }).filter(x => x.n >= c.l3FileEditsMin).sort((a, b) => b.n - a.n).slice(0, c.l3FileTop);
-  for (const x of s9) { const extra = x.req == null ? '' : ` · 요청 ${x.req}건, 문구 ${x.sty}건(표시만)`;
-    out.push({ key: `L3|edits|${x.file}`, level: 'L3', kind: 'edits', file: x.file, title: `${x.file} 7일 결함 수정 ${x.n}건${extra}`, evidence: [{ src: 'S9', what: x.what, detail: x.detail, defect: x.n, request: x.req, style: x.sty }], why: `결함 수정 ${x.n}건 ≥ ${c.l3FileEditsMin}(상위 ${c.l3FileTop}개)${extra}` }); }
+  const s9All = ((res.checks.S9 || {}).items || []).filter(it => /^S9\|file\|/.test(it.key || '')).map(it => { const file = String(it.key).split('|')[2]; const r = rf[file]; const hasKind = r && Number.isFinite(Number(r.defect));
+    return { file, n: hasKind ? Number(r.defect) : (Number((/(\d+)건/.exec(it.what || '') || [])[1]) || 0), req: hasKind ? Number(r.request) || 0 : null, sty: hasKind ? Number(r.style) || 0 : null, prop: hasKind ? Number(r.propagate) || 0 : null, what: it.what, detail: it.detail }; }).filter(x => x.n >= c.l3FileEditsMin).sort((a, b) => b.n - a.n);
+  const s9 = s9All.slice(0, c.l3FileTop);
+  //   개선안 20261130063643_SELF: 원장에 open, wait 로 있는 파일이 상위 l3FileTop 개 밖으로 밀리면 대기 후보(wait)로 냄(종전 = 후보에서 빠져 resolved). 진단, L4 올림 대상 아님
+  //   S9 항목은 12개까지라 그 밖의 파일은 이력 집계(repeatFiles)의 defect 로 봄. 결함 수가 기준 아래거나 원장에 없던 파일은 후보를 만들지 않음
+  if (res.checks.S9) { const top = new Set(s9.map(x => x.file)); const rest = {}; for (const r of Object.values(rf)) if (Number(r.defect) >= c.l3FileEditsMin) rest[r.file] = { n: Number(r.defect), what: `${r.file} 7일 결함 수정 ${r.defect}건` }; for (const x of s9All) rest[x.file] = x;
+    for (const b of Object.values(readLadder().bundles)) { const m = /^(L3|L4\|struct)\|edits\|(.+)$/.exec(b.key || ''); if (!m || (b.status !== 'open' && b.status !== 'wait') || top.has(m[2])) continue; const x = rest[m[2]]; if (!x) continue;
+      out.push({ key: b.key, level: m[1] === 'L3' ? 'L3' : 'L4', kind: 'edits', file: m[2], wait: true, waitLabel: `상위 ${c.l3FileTop}개 밖`, title: `${m[2]} 7일 결함 수정 ${x.n}건, 상위 ${c.l3FileTop}개 밖`, evidence: [{ src: 'S9', what: x.what, detail: x.detail, defect: x.n }], why: `결함 수정 ${x.n}건 ≥ ${c.l3FileEditsMin}, 상위 ${c.l3FileTop}개 밖이라 진단 안 함` }); } }
+  for (const x of s9) { const extra = x.req == null ? '' : ` · 요청 ${x.req}건, 문구 ${x.sty}건${x.prop ? `, 지시 같은 방식 반영 ${x.prop}건` : ''}(표시만)`;
+    out.push({ key: `L3|edits|${x.file}`, level: 'L3', kind: 'edits', file: x.file, title: `${x.file} 7일 결함 수정 ${x.n}건${extra}`, evidence: [{ src: 'S9', what: x.what, detail: x.detail, defect: x.n, request: x.req, style: x.sty, propagate: x.prop }], why: `결함 수정 ${x.n}건 ≥ ${c.l3FileEditsMin}(상위 ${c.l3FileTop}개)${extra}` }); }
   // L3-3 오판(개입 장부)
   const lg = D.ledger || mod('orch-ledger'); let st = null; try { if (lg && !lg.ready()) lg.init({ paths: getPaths }); st = lg ? lg.stats(7) : null; } catch { st = null; }
   if (st) { const byRule = {}; for (const f of st.falses || []) (byRule[f.rule] || (byRule[f.rule] = [])).push({ src: 'S14', what: `${f.at} ${f.rule} ${f.kind} ${f.screen || ''}`, detail: f.why, entry: f.id, ms: Number(f.ms) || Date.parse(String(f.at || '').replace(' ', 'T')) || 0 }); for (const [r, ev] of Object.entries(byRule)) if (ev.length >= c.l3FalseMin) out.push({ key: `L3|false|${r}`, level: 'L3', kind: 'false', title: `${r} 개입 오판 ${ev.length}건`, evidence: ev, why: `오판 ${ev.length}건 ≥ ${c.l3FalseMin}` }); }
   // L3-4 반영 실패(같은 첫 대상 파일, 7일)
   const ENV_FAIL = /다시 시작됨|창 다시 로드|VS Code 종료|VS Code 가 닫힘|환경 문제/; // 2026-11-20 실측: 끊긴 반영·환경 원인 실패를 세면 묶음이 넓어짐
   // 개선안 20261122000421_SELF_2: 고친 안으로 대체(superseded)된 안은 supersededBy 를 따라간 마지막 안이 반영 완료면 건너뜀
-  const lastOf = p => { let q = p; const seen = new Set(); while (q && q.status === 'superseded' && q.supersededBy && !seen.has(q.id)) { seen.add(q.id); q = byId(q.supersededBy); } return q; };
+  const lastOf = p => propState.lastOf(p, byId);
   const doneByChain = p => { if (p.status !== 'superseded') return false; const q = lastOf(p); return !!q && q !== p && q.status === 'applied'; };
   const fails = {}; for (const p of props) { if (p.status === 'applied' || doneByChain(p)) continue; for (const h of p.history || []) { const t = Date.parse(h.at); if (!Number.isFinite(t) || now - t > 7 * DAY || !/^반영 실패\./.test(String(h.what || '')) || ENV_FAIL.test(String(h.what || ''))) continue; const f = fileOf((p.targets || [])[0] || 'unknown'); (fails[f] || (fails[f] = [])).push({ src: 'apply', what: `${p.id} ${String(p.title).slice(0, 60)}`, detail: String(h.what).slice(0, 300), proposal: p.id, ms: t }); } }
   for (const [f, ev] of Object.entries(fails)) if (ev.length >= c.l3ApplyFailMin) out.push({ key: `L3|applyfail|${f}`, level: 'L3', kind: 'applyfail', title: `${f} 대상 개선안 반영 실패 ${ev.length}건(7일)`, evidence: ev, why: `반영 실패 ${ev.length}건 ≥ ${c.l3ApplyFailMin}` });
@@ -174,12 +185,26 @@ function scan() {
   //   효력 뒤 근거가 L3 기준 수 미만이면 L3 로 두고 why 에 '효력 전' 또는 '효력 뒤 재발 없음'을 남긴다
   const minOf = k => ({ recur: c.l3RepeatMin, applyfail: c.l3ApplyFailMin, nodata: c.l3ApplyFailMin, false: c.l3FalseMin, edits: c.l3FileEditsMin }[k] || 1);
   const evAfter = (e, eff) => (Number(e.ms) > eff) || (!Number(e.ms) && Number(e.floorMs) > eff);
-  let byFileDays = null; const editsAfter = (f, eff) => { if (byFileDays == null) { byFileDays = {}; try { const h = D.history || mod('orch-history'); const st = h && h.stats ? h.stats() : null; byFileDays = (st && st.byFile) || {}; } catch { byFileDays = {}; } } const v = byFileDays[f]; if (!v || !v.days) return 0; const d0 = nowLocal(eff).slice(0, 10); /* 개선안 20261122000646_SELF_2: 결함 절 일자별 건수(kindDays.defect)가 있으면 그것만 셈 */ const dd = (v.kindDays && v.kindDays.defect) || v.days; return Object.entries(dd).reduce((n, [d, k]) => (d > d0 ? n + (Number(k) || 0) : n), 0); };
-  for (const b of out.filter(x => x.level === 'L3')) { const prev = lad.bundles[b.key]; const linked = prev && (prev.runs || []).map(r => r.proposal).filter(Boolean).map(byId).filter(p => p && p.status === 'applied'); const ap = linked && linked.length ? linked[linked.length - 1] : null; const apMs = ap ? appliedMsOf(ap) : 0;
+  const byFileDays = byFileOf(); const editsAfter = (f, eff) => editsAfterOf(byFileDays[f], eff);
+  // 개선안 L4 원장 20261126001528_VISION 단계 3: 구조 개선안에 재발 서명(recurSig)이 있으면 효력 뒤 재발 = 그 서명 건수(orch-recursig.js hits). 묶음 종류 무관
+  //   서명 없는 옛 구조 개선안의 edits 묶음 = 파일 결함 절 수로 L4 올리지 않고 L3 재진단 대상으로 둠(why 에 표시). 종전 동작 = harness.json orch.l4ByFileEdits true
+  let sigSrc = null; const sigInputs = () => { if (sigSrc) return sigSrc; const evs = readEventsTail(6 * 1024 * 1024); const incs = []; const dI = path.join(orchDir(), 'incidents');
+    try { for (const n of fs.readdirSync(dI)) { if (!n.endsWith('.json')) continue; try { incs.push(JSON.parse(fs.readFileSync(path.join(dI, n), 'utf8'))); } catch { /* 깨진 파일 건너뜀 */ } } } catch { /* 폴더 없음 */ }
+    const first = evs.length ? Number(evs[0].ms) || 0 : 0; sigSrc = { evs, incs, first }; return sigSrc; };
+  const recurOf = (ap, eff) => { const rs = require('./orch-recursig'); if (!rs.norm(ap.recurSig)) return null; const s = sigInputs(); const h = rs.hits(ap.recurSig, { incidents: s.incs, events: s.evs, sinceMs: eff });
+    const cut = s.first && s.first > eff ? ` · events.jsonl 앞부분 잘림(첫 줄 ${hmL(s.first)}), 그 전 이벤트 조건 미확인` : '';
+    return { n: h.n, h, cut, what: `서명 재발 ${h.n}건(${Object.entries(h.rules).map(([r, k]) => `${r} ${k}`).concat(h.events ? [`이벤트 ${h.events}`] : []).join(', ') || '없음'})${cut}` }; };
+  for (const b of out.filter(x => x.level === 'L3' && !x.wait)) { const prev = lad.bundles[b.key]; const linked = prev && (prev.runs || []).map(r => r.proposal).filter(Boolean).map(byId).filter(p => p && p.status === 'applied'); const withSig = linked ? linked.filter(x => x.recurSig) : []; const ap = withSig.length ? withSig[withSig.length - 1] : linked && linked.length ? linked[linked.length - 1] : null; /* 단계 3: 서명 있는 구조 개선안 먼저(묶음 runs 의 마지막이 서명 없는 L3 안일 수 있음, ladder.json L3|edits|workbench.js runs 000646_SELF, 164030_SELF) */ const apMs = ap ? appliedMsOf(ap) : 0;
     if (!(ap && apMs)) continue;
     const eff = effMsOf(ap); const min = minOf(b.kind);
     if (eff == null) { b.why = `${b.why} · 구조 개선안 ${ap.id} 반영(${hmL(apMs)}) 효력 전(반영 뒤 창 로드 없음), L4 올림 보류`; continue; }
     if (now - eff > c.structWatchDays * DAY) continue; // 개선안 20261123000946_VISION: 관찰 기간 structWatchDays 는 효력 시각부터 셈(종전 = 반영 시각부터)
+    let rc = null; if (!c.l4ByFileEdits) { try { rc = recurOf(ap, eff); } catch (e) { errlog.note('orch-ladder', 'recurSig', e); } } // l4ByFileEdits true = 종전 동작 전체(서명 안 봄)
+    if (rc) { // 서명 기준
+      if (rc.n < 1) { b.why = `${b.why} · 구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${rc.what}, L4 올림 보류(같은 파일의 다른 결함은 L3 로 남김)`; continue; }
+      b.level = 'L4'; b.key = b.key.replace(/^L3\|/, 'L4|struct|'); b.why = `구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${rc.what} · ${b.why}`;
+      b.evidence = rc.h.items.slice(0, 15).map(it => ({ src: 'recur', what: it.kind === 'incident' ? `사건 ${it.id} ${it.rule}` : `${it.type} ${it.screen || ''} wb ${it.wb} runId 없음 실행 중`, ms: it.ms })).concat([{ src: 'struct', what: `${ap.id} ${String(ap.title).slice(0, 60)} 효력 ${hmL(eff)}`, proposal: ap.id }]); continue; }
+    if (b.kind === 'edits' && !c.l4ByFileEdits) { b.why = `${b.why} · 구조 개선안 ${ap.id} 에 재발 서명 없음 = 파일 결함 절 수로 L4 올리지 않음, L3 재진단 대상`; continue; }
     const evNew = b.kind === 'edits' ? null : b.evidence.filter(e => evAfter(e, eff)); const nAfter = b.kind === 'edits' ? editsAfter(b.file || String(b.key).split('|')[2], eff) : evNew.length;
     if (nAfter < min) { b.why = `${b.why} · 구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 재발 없음(효력 뒤 근거 ${nAfter}건 < ${min}), L4 올림 보류`; continue; }
     b.level = 'L4'; b.key = b.key.replace(/^L3\|/, 'L4|struct|'); b.why = `구조 개선안 ${ap.id} 효력(${hmL(eff)}) 뒤 ${c.structWatchDays}일 안에 같은 묶음 다시 참 · 효력 뒤 근거 ${nAfter}건 ≥ ${min} · ${b.why}`; b.evidence = (evNew || b.evidence).concat([{ src: 'struct', what: `${ap.id} ${String(ap.title).slice(0, 60)} 효력 ${hmL(eff)}`, proposal: ap.id }]); }
@@ -197,14 +222,18 @@ const rank = b => (b.level === 'L4' ? 0 : 10) + (KIND_ORDER[b.kind] != null ? KI
 function readLadder() { const l = readJson(ledgerFile(), null); return l && l.bundles ? l : { bundles: {}, day: '', dayRuns: 0 }; }
 /** 원장 갱신: 후보를 넣고, 사라진 묶음은 resolved. 반환 { ladder, fresh(진단할 묶음) } */
 function update(cands) {
-  const c = cfg(); const lad = readLadder(); const now = Date.now(); const keys = new Set(cands.map(x => x.key)); const fresh = [];
+  const c = cfg(); const lad = readLadder(); const now = Date.now(); const keys = new Set(cands.map(x => x.key)); const fresh = []; let bf = null;
   for (const cd of cands) {
     const b = lad.bundles[cd.key] || (lad.bundles[cd.key] = { key: cd.key, firstAt: nowLocal(now), runs: [] });
     Object.assign(b, { level: cd.level, kind: cd.kind, title: cd.title, why: cd.why, evidence: cd.evidence.slice(0, 12), lastSeenAt: nowLocal(now), lastSeenMs: now, status: 'open' });
     delete b.statusLabel; delete b.goneAt; delete b.goneFiles; delete b.waitAt;
     // 개선안 20261124000457_VISION: 효력 뒤 근거 미달 묶음 = status wait · '실측 대기'/'효력 대기' 표시 · 진단 대상(fresh) 아님
     if (cd.wait) { b.status = 'wait'; b.statusLabel = cd.waitLabel || '실측 대기'; b.waitAt = nowLocal(now); continue; }
-    const last = (b.runs || []).slice(-1)[0]; if (!last || now - (last.ms || 0) >= c.ladderDayGapHours * 3600000) fresh.push(b);
+    const last = (b.runs || []).slice(-1)[0];
+    // 개선안 20261130090553_SELF: L3 반복 수정 묶음은 앞선 진단 일자 다음 날부터의 결함 절이 l3FileEditsMin 이상일 때만 다시 진단. 미만 = 대기 표시. 파일의 결함 절 일자 집계(kindDays.defect)가 없으면 종전대로 진단
+    if (last && last.ms && cd.level === 'L3' && cd.kind === 'edits') { if (!bf) bf = byFileOf(); const v = bf[cd.file || String(cd.key).split('|')[2]];
+      if (v && v.days && v.kindDays && v.kindDays.defect) { const n = editsAfterOf(v, last.ms); if (n < c.l3FileEditsMin) { b.status = 'wait'; b.statusLabel = `새 결함 ${n}건(기준 ${c.l3FileEditsMin})`; b.waitAt = nowLocal(now); continue; } } }
+    if (!last || now - (last.ms || 0) >= c.ladderDayGapHours * 3600000) fresh.push(b);
   }
   //   개선안 20261123112024_SELF: 사라진 묶음의 S13 근거 파일(.vibe/jobs/<job>/<화면>.log)이 없으면 resolved 대신 '근거 삭제'(status gone)
   const ucm = mod('orch-usercheck'); const vd = P().vibeDir;
@@ -213,11 +242,12 @@ function update(cands) {
   writeJson(ledgerFile(), lad); return { ladder: lad, fresh };
 }
 
-const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "before_after": "", "verify": "", "rollback": "", "sig": "", "plain": { "what": "", "risk": "", "undo": "" } } ] }';
+const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": ["user.stop runId 없음 실행 중"] }, "plain": { "what": "", "risk": "", "undo": "" } } ] }';
 function structPrompt(b) {
   return ['.claude/agents/vm-orchestra.md 의 지킬 것과 "진단 사다리" 절을 따른다. 이번 일은 L3 구조 진단이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 L3 구조 진단 방법을 따른다. 원인 찾기는 systematic-debugging 을 불러 근본 원인 단계를 따른다.',
     '아래 묶음은 같은 종류 결함이 되풀이된 것이다. 사례들이 공유하는 공통 원인(설계)을 찾아 없애는 구조 개선안을 1~2건 낸다. 사례 하나만 막는 안은 내지 않는다. 공통 원인 후보마다 반증 시도를 적는다.',
+    '개선안마다 recurSig(재발 서명)를 적는다. rules = 이 원인이 다시 나면 올라올 사건 규칙, funcs = 고치는 함수 "파일:함수", events = 다시 나면 남을 이벤트 조건. 효력 뒤 재발은 이 서명으로만 센다. 모르면 빈 배열.',
     '근거는 소스 파일:줄, .vibe/orch/events.jsonl, .vibe/orch/incidents, .vibe/orch/interventions.jsonl, tools/VibeManager/CHANGELOG.md 에서 이번에 읽은 것만 쓴다. 못 확인했으면 미확인.',
     require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', OUT_FMT, '```', '', '[묶음]', JSON.stringify(b, null, 1)].join('\n');
 }
@@ -351,7 +381,7 @@ function parseSteps(text) {
     out.push({ n: Number(m[1]), text: body.slice(0, 1200), change: (i >= 0 ? body.slice(0, i) : body).replace(/[.\s]+$/, '').slice(0, 800), check: i >= 0 ? body.slice(i).replace(/^확인\s*=\s*/, '').slice(0, 800) : '', observe: /^관찰/.test(body) || /관찰/.test(m[2] || '') }); }
   return out.sort((a, b) => a.n - b.n);
 }
-const lastOfP = (imp, p) => { let q = p; const seen = new Set(); while (q && q.status === 'superseded' && q.supersededBy && !seen.has(q.id)) { seen.add(q.id); const nx = imp.get(q.supersededBy); if (!nx) break; q = nx; } return q; };
+const lastOfP = (imp, p) => propState.lastOf(p, id => imp.get(id), true);
 function planLog(pl, what, n) { (pl.history || (pl.history = [])).push({ at: nowLocal(), what: String(what).slice(0, 400), step: n || undefined }); if (pl.history.length > 80) pl.history = pl.history.slice(-80); }
 /** 같은 축 열린 원장. b = { key, proposals?, targets? } */
 function openPlanFor(b, plans) {

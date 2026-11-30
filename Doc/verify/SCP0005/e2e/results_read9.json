@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0005\\ @verify\\ 셀\\ 편집\\ 표시·값\\ 유지\\(A2·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회조건\\ 겹침\\(H4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 레이아웃·조회\\ 묶음\\(H4·N1·G1·L2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회조건\\ 콤보\\ 후보\\ 품질\\(B1·B2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Sort\\(F3\\)·Filter\\(F4\\)\\ 버튼·단축키\\(K1\\)\\ —\\ 정렬\\ 3단\\ 토글·필터\\ UI·적용/해제\\ 행수(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0005\\ @verify\\ 그리드\\ 더블클릭\\ 팝업\\ 인자\\(G5\\)\\ —\\ AS\\-IS\\ 가\\ 팝업에\\ 넘기는\\ 셀\\ 값이\\ TO\\-BE\\ 팝업\\ 조회\\ 요청에\\ 들어가는지(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회조건\\ 콤보\\ 후보\\ 품질\\(B1·B2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Sort\\(F3\\)·Filter\\(F4\\)\\ 버튼·단축키\\(K1\\)\\ —\\ 정렬\\ 3단\\ 토글·필터\\ UI·적용/해제\\ 행수(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 셀\\ 편집\\ 표시·값\\ 유지\\(A2·F6\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -122,18 +122,18 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 306,
           "column": 6,
           "specs": [
             {
-              "title": "조회조건 겹침(H4)",
+              "title": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 240000,
+                  "timeout": 600000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,18 +143,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7351,
+                      "duration": 24032,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:22:28.958Z",
+                      "startTime": "2026-11-27T02:09:19.672Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0005-verify-조회조건-겹침-H4--chromium\\video.webm"
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0005-verif-d4ddd--셀-값이-TO-BE-팝업-조회-요청에-들어가는지-chromium\\video.webm"
                         }
                       ]
                     }
@@ -162,51 +162,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-1b552597844e111207dc",
+              "id": "d557cdbda6ec1bc6afb1-ef1d56b7d889de734572",
               "file": "_verify.spec.ts",
-              "line": 2343,
-              "column": 7
-            },
-            {
-              "title": "레이아웃·조회 묶음(H4·N1·G1·L2)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 420000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 15554,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T16:22:41.305Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0005-verify-레이아웃·조회-묶음-H4·N1·G1·L2--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-0220a7c005a117639e24",
-              "file": "_verify.spec.ts",
-              "line": 2704,
+              "line": 1024,
               "column": 7
             },
             {
@@ -227,12 +185,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 19496,
+                      "duration": 26903,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:23:00.938Z",
+                      "startTime": "2026-11-27T02:09:47.236Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -248,7 +206,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-68289da7a31e2f5477af",
               "file": "_verify.spec.ts",
-              "line": 3198,
+              "line": 3234,
               "column": 7
             },
             {
@@ -269,12 +227,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 22102,
+                      "duration": 45746,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:23:24.839Z",
+                      "startTime": "2026-11-27T02:10:20.442Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -290,7 +248,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-69cbac0e4274a58dcbe9",
               "file": "_verify.spec.ts",
-              "line": 4132,
+              "line": 4168,
               "column": 7
             },
             {
@@ -311,12 +269,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 21553,
+                      "duration": 27736,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:23:50.224Z",
+                      "startTime": "2026-11-27T02:11:10.981Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -332,7 +290,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-8dae277cd2c3b266d8eb",
               "file": "_verify.spec.ts",
-              "line": 4375,
+              "line": 4412,
               "column": 7
             }
           ]
@@ -342,9 +300,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:22:27.403Z",
-    "duration": 108122.368,
-    "expected": 5,
+    "startTime": "2026-11-27T02:09:18.346Z",
+    "duration": 148025.424,
+    "expected": 4,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

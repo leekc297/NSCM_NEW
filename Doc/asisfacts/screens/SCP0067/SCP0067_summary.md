@@ -21,7 +21,7 @@
 | button:FindButton | FindButton > FindData_Main > InitSpread > GetSpdTitle | 1493 | SCP.SCP0067_GET_SPREAD_TITLE | MATCH | SP SCP0067_GET_SPREAD_TITLE |
 | button:SaveButton | SaveButton > SaveData_Main > FindData_Main | 436 | SCP.SCP0067_GET_GLOBAL_PSI | MATCH | SP SCP0067_GET_GLOBAL_PSI |
 | button:SaveButton | SaveButton > SaveData_Main | 597 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveGlobalPSIRow] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > SaveData_Main | 597 | SCP\Analysis\SCP0067_GlobalPSI#SaveGlobalPSIRow | MATCH_PATTERN | SP SCP0067_SAVE_GLOBAL_PSI_ROW_DATASET |
+| button:SaveButton | SaveButton > SaveData_Main | 597 | SCP\Analysis\SCP0067_GlobalPSI#SaveGlobalPSIRow | MATCH | SP SCP0067_SAVE_GLOBAL_PSI_ROW_DATASET |
 | button:SaveButton | SaveButton > SaveData_Main > SCM_SYS_LOG_BATCH | 1461 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
 | button:SaveButton | SaveButton > SaveData_Main > FindData_Main > InitSpread > GetSpdTitle | 1493 | SCP.SCP0067_GET_SPREAD_TITLE | MATCH | SP SCP0067_GET_SPREAD_TITLE |
 | event:this.Load | Form_Load > InitControls > SetChangedControl | 280 | biz:CommonData.CommonDataList [code=FromSiteByDivision] | BIZ_MATCH |  |
@@ -43,7 +43,7 @@
 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 1 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
 | SCP.SCP0067_GET_GLOBAL_PSI | MATCH | 1 | SP SCP0067_GET_GLOBAL_PSI | EXEC:SCP0067_GET_GLOBAL_PSI, SELECT:SCP_XLS_PSI_GLOBAL, INSERT:#TMP_SCP0067_FILTER_ITEM, REF:STRING_SPLIT, INSERT:#TMP_SCP0067_MEASURE, SELECT:SCM_MST_SHEET_MEASURE, INSERT:#TMP_SCP0067_DAILY, SELECT:#TMP_SCP0067_MEASURE, SELECT:#TMP_SCP0067_FILTER_ITEM, INSERT:#TMP_SCP0067_WEEKLY, SELECT:#TMP_SCP0067_DAILY, SELECT:SCM_SYS_CALENDAR_M, UPDATE:X, SELECT:#TMP_SCP0067_WEEKLY, DYNAMIC@SCP0067_GET_GLOBAL_PSI |  |
 | SCP.SCP0067_GET_SPREAD_TITLE | MATCH | 1 | SP SCP0067_GET_SPREAD_TITLE | EXEC:SCP0067_GET_SPREAD_TITLE, SELECT:SCP_XLS_PSI_GLOBAL, SELECT:SCM_SYS_CALENDAR_M |  |
-| SCP\Analysis\SCP0067_GlobalPSI#SaveGlobalPSIRow | MATCH_PATTERN | 1 | SP SCP0067_SAVE_GLOBAL_PSI_ROW_DATASET | EXEC:SCP0067_SAVE_GLOBAL_PSI_ROW_DATASET | ⚠ DB에 SP 없음 |
+| SCP\Analysis\SCP0067_GlobalPSI#SaveGlobalPSIRow | MATCH | 1 | SP SCP0067_SAVE_GLOBAL_PSI_ROW_DATASET | EXEC:SCP0067_SAVE_GLOBAL_PSI_ROW_DATASET | ⚠ DB에 SP 없음 |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -111,10 +111,9 @@
 | FpSpread | 1 | spdMain |
 | UsrDateRangePicker3 | 1 | dCalendar |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 597 | SaveData_Main | {?definition_path}#SaveGlobalPSIRow | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

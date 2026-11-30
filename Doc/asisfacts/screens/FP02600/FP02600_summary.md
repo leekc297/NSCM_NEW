@@ -34,20 +34,20 @@
 | event:this.Load | Form_Load > InitControls > mcbo_plant_changed | 3448 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
 | unreached:(진입점 미연결) | <field:dtYesOrNo> | 113 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | SetReleaseProcess | 2428 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_isCurrWeek] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | SetReleaseProcess | 2428 | FP\Common\XpCommonAmend#find_isCurrWeek | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql |
+| unreached:(진입점 미연결) | SetReleaseProcess | 2428 | FP\Common\XpCommonAmend#find_isCurrWeek | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql |
 | unreached:(진입점 미연결) | GetSite | 2620 | biz:FPCommonDataBLL.FPCommonDataList [code=SITE] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | GetPlant | 2627 | biz:FPCommonDataBLL.FPCommonDataList [code=PLANT] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | GetFactory | 2636 | biz:FPCommonDataBLL.FPCommonDataList [code=FACTORY_CODE] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | GetOperation | 2655 | biz:FPCommonDataBLL.FPCommonDataList [code=OPERATION] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | GetLine | 2670 | biz:FPCommonDataBLL.FPCommonDataList [code=LINE] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2884 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_WeekCnt] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2884 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
+| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2884 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
 | unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2885 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_DateMap] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2885 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
+| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2885 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
 | unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2886 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_MonthCnt] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2886 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
+| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2886 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
 | unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2887 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_bukInfo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2887 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
+| unreached:(진입점 미연결) | ApplyAmendCalendarCondition | 2887 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
 | unreached:(진입점 미연결) | SaveExcelRows | 3269 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | SaveExcelRows | 3269 | FP\Planning\FP02600_PRODUCTION_RESULT_WO_MES#delete_Excel_buffer | MATCH | [sql] foxquery_sql\FP_Planning_FP02600_Production_Result_WO_MES_delete_excel_buffer.sql |
 | unreached:(진입점 미연결) | SaveExcelRows | 3274 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_FP02600] | BIZ_MATCH |  |
@@ -77,11 +77,11 @@
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH | 2 |  |  |  |
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_FP02600] | BIZ_MATCH | 1 |  |  |  |
 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\XpCommonAmend#find_isCurrWeek | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql | REF:FN_SITE_TIME, SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_RELEASE_PLAN_INFO_H |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\XpCommonAmend#find_isCurrWeek | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql | REF:FN_SITE_TIME, SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_RELEASE_PLAN_INFO_H |  |
 | FP\Planning\FP02600_PRODUCTION_RESULT_WO_MES#delete_Excel_buffer | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP02600_Production_Result_WO_MES_delete_excel_buffer.sql | DELETE:BUF_MES_WORK_ORDER_STATUS_H |  |
 | FP\Planning\FP02600_PRODUCTION_RESULT_WO_MES#find_Excel_buffer_validation | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP02600_Production_Result_WO_MES_find_Excel_buffer_validation.sql | SELECT:BUF_MES_WORK_ORDER_STATUS_H, SELECT:SCM_ITEM_M, SELECT:SCM_ITEM_CLASS_M, SELECT:SCM_FACTORY_M, SELECT:TH_UIS_CAL |  |
 | FP\Planning\FP02600_PRODUCTION_RESULT_WO_MES#merge_FP02600 | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP02600_Production_Result_WO_MES_merge_FP02600.sql | MERGE:FP_MES_WORK_ORDER_STATUS_H, REF:SYSDATE1, INSERT:HIS_MES_WORK_ORDER_STATUS_H, SELECT:FP_MES_WORK_ORDER_STATUS_H |  |
@@ -207,14 +207,9 @@
 | UsrDatePickerWtWeek | 1 | sCalendar_planday |
 | UsrTextBox | 1 | edt_item |
 
-## 7. 확인 필요 (5건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 2428 | SetReleaseProcess | FP\{?default:part_service}\XpCommonAmend#find_isCurrWeek | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2884 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2885 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2886 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2887 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

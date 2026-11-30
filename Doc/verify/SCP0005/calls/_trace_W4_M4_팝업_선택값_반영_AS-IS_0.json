@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2542,
-  "at": "2026-11-25T16:22:09.196Z",
-  "user": "donghoon.lee",
+  "dur": 2087,
+  "at": "2026-11-27T02:03:10.677Z",
+  "user": "bindy122678",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 731,
-  "at": "2026-11-25T16:22:13.245Z",
-  "user": "donghoon.lee",
+  "rows": 8081,
+  "dur": 1179,
+  "at": "2026-11-27T02:03:15.946Z",
+  "user": "bindy122678",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2238,
-  "at": "2026-11-25T16:22:38.477Z",
-  "user": "donghoon.lee",
+  "dur": 3181,
+  "at": "2026-11-27T02:03:43.430Z",
+  "user": "bindy122678",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2419,
-  "at": "2026-11-25T16:22:38.670Z",
-  "user": "donghoon.lee",
+  "dur": 3515,
+  "at": "2026-11-27T02:03:44.021Z",
+  "user": "bindy122678",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  }
 ]

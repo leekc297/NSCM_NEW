@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2362,
-  "at": "2026-11-25T16:25:24.665Z",
-  "user": "crjung",
+  "dur": 4188,
+  "at": "2026-11-27T02:13:54.445Z",
+  "user": "candoism",
   "test": "@snap 조회조건 패널·버튼 바 aria ×Div"
  }
 ]

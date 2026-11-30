@@ -104,6 +104,9 @@ function get(id) { const h = jobs.get(id); if (h) return decorate(h.job); const 
 // 파일에서 읽은 작업을 메모리에 올린다. 실행 중으로 적혀 있으면 이 프로세스가 돌리던 것이 아니므로 '중단됨'으로 바꾼다
 function adopt(job) {
   if (jobs.has(job.id)) return jobs.get(job.id).job;
+  // 2026-11-27 S13|U13|nolog|J20261127_103949: 이전 확장 호스트(pid 22584)가 12:50:24 응답 없음 → 12:57:12 종료되어 dispose 가 돌지 못해 chain.end(aborted), user.stop 줄이 없음.
+  //   새 호스트가 '실행 중' 작업을 중단으로 바꿀 때 job.cut 1줄(작업, 끊긴 화면, job.json 마지막 저장 시각)을 남겨 U13 이 중단 기록으로 셈
+  if (/^(running|pausing)$/.test(job.status)) { let lastMs = 0; try { lastMs = fs.statSync(path.join(jobDir(job.id), 'job.json')).mtimeMs; } catch { } const cutScr = job.screens.filter(s => !DONE.has(s.status) && /^(run|admit|busy)$/.test(s.status)).map(s => s.id); evt('job.cut', { job: job.id, screens: cutScr.length ? cutScr : job.screens.filter(s => !DONE.has(s.status)).map(s => s.id), was: job.status, lastSaved: lastMs ? nowLocal(lastMs) : '', why: '이전 VS Code 창이 중단 기록 없이 끝남(다시 로드, 응답 없음, 강제 종료)' }); }
   if (/^(running|pausing)$/.test(job.status)) { job.status = 'interrupted'; job.interruptedAt = nowLocal(); job.note = 'VS Code 창을 닫거나 다시 로드해 중단됨. 이어서 실행으로 남은 화면을 실행'; for (const s of job.screens) if (!DONE.has(s.status)) { if (s.status === 'run' || s.status === 'admit' || s.status === 'busy') { if (s.flow) for (const f of s.flow.steps || []) if (f.st === 'run' || f.st === 'repair') f.st = 'cut'; s.status = 'wait'; s.step = ''; s.summary = '중단됨. 다시 실행 대상'; } } }
   // 2026-11-20 S13 U9 실측: 창 다시 로드(dispose)는 작업 상태만 '중단됨'으로 바꾸고 화면 7개(J20261120_003352·054831·060728)를 '실행 중'으로 남겼다 → 불러올 때 화면 상태도 맞춘다
   let fixed = false; if (/^(interrupted|stopped|done)$/.test(job.status)) for (const s of job.screens) if (s.status === 'run' || s.status === 'admit' || s.status === 'busy') { const st = job.status === 'stopped'; s.status = st ? 'cancel' : 'wait'; s.step = ''; s.prog = ''; s.actor = ''; s.summary = st ? '중지됨' : '중단됨. 다시 실행 대상'; fixed = true; }
@@ -112,9 +115,24 @@ function adopt(job) {
   return job;
 }
 /** 최근 작업 목록(파일 기준, 최신 먼저) */
+// 2026-11-27 사용자 지적 U17 후속(조정 세션 3acd3c, 감지기 orch-usercheck jobListShown): 종전에는 최신 limit 개 폴더 중 job.json 을 읽지 못한 작업을 말없이 뺐고,
+//   limit 밖 실행 중 작업은 VMW 목록에서 고를 수 없었음. → 읽지 못한 작업 = '기록 깨짐' 항목(status broken)으로 보이고 vm_errors 에 1번 기록,
+//   limit 밖이라도 running, interrupted, pausing, paused 작업은 목록 끝에 포함
+const LIST_ACTIVE_RE = /^(running|interrupted|pausing|paused)$/;
+const brokenNoted = new Set();
 function list(limit) {
+  const lim = limit || 30;
   let names = []; try { names = fs.readdirSync(jobsDir()).filter(n => /^J\d{8}_\d{6}/.test(n)).sort().reverse(); } catch { }
-  const out = []; for (const n of names.slice(0, limit || 30)) { const j = get(n); if (j) out.push(summaryOf(j)); }
+  const out = [];
+  names.forEach((n, i) => {
+    if (i >= lim) { const h = jobs.get(n); const raw = h ? h.job : readJson(path.join(jobDir(n), 'job.json'), null); if (!raw || !LIST_ACTIVE_RE.test(String(raw.status || ''))) return; }
+    const j = get(n);
+    if (j) { out.push(summaryOf(j)); return; }
+    if (i >= lim) return;
+    let why = 'job.json 없음'; try { const t = fs.readFileSync(path.join(jobDir(n), 'job.json'), 'utf8'); try { JSON.parse(t.replace(/^﻿/, '')); why = 'job.json 읽기 실패'; } catch { why = 'job.json JSON 깨짐'; } } catch { /* 파일 없음 */ }
+    if (!brokenNoted.has(n)) { brokenNoted.add(n); errlog.note('job-runner', 'list', `${n} ${why}: VMW 목록에 '기록 깨짐'으로 표시`); }
+    out.push({ id: n, itemLabel: `기록 깨짐(${why})`, status: 'broken', createdAt: '', startedAt: '', endedAt: '', total: 0, counts: {}, note: why });
+  });
   return out;
 }
 function summaryOf(job) { const c = {}; for (const s of job.screens) c[s.status] = (c[s.status] || 0) + 1; return { id: job.id, itemLabel: job.itemLabel, status: job.status, createdAt: job.createdAt, startedAt: job.startedAt, endedAt: job.endedAt, total: job.screens.length, counts: c, note: job.note || '' }; }

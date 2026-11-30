@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1541,
-  "at": "2026-11-25T16:44:01.374Z",
+  "dur": 2026,
+  "at": "2026-11-27T02:45:11.536Z",
   "user": "minyonglee1",
   "test": "Excel 2단계 차단(M1)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1312,
-  "at": "2026-11-25T16:44:06.615Z",
+  "dur": 1980,
+  "at": "2026-11-27T02:45:19.431Z",
   "user": "minyonglee1",
   "test": "Excel 2단계 차단(M1)"
  }

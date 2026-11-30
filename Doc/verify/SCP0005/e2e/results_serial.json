@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )검증엔진\\ SCP0005\\ @trace\\ W4\\ E4\\ 업무\\ 검증\\ 메시지\\ =\\ AS\\-IS\\(저장\\ 차단\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ H2\\ 조건부\\ 배경색\\ =\\ AS\\-IS\\ 행\\ 조건\\(color_rules\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ CRUD\\ —\\ 필수\\ 공란\\ 실제\\ 저장\\ 시도\\(E3\\)\\ →\\ 필수\\ 채워\\ 실제\\ 저장·재조회·값\\ 보존·정리\\(F1·F2·F4·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 저장\\ 세부\\(F1·F6\\)\\ —\\ 컬럼별\\ 왕복·0\\ 값\\ 저장(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 신규행\\ 검증\\(E3\\ 컬럼별\\ 필수·E4\\ 키\\ 중복\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 입력\\ 검증\\ 저장\\(E1\\ 음수·소수·E2\\ 날짜·E5\\ 콤보\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Excel\\ 2단계\\ 차단\\(M1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Excel\\ 양식·업로드\\(M1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 언어\\ 전환\\ 문구\\ 덤프\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 시나리오(?: @\\S+)*$)",
+      "(?:(?:^| )검증엔진\\ SCP0005\\ @trace\\ W4\\ E4\\ 업무\\ 검증\\ 메시지\\ =\\ AS\\-IS\\(저장\\ 차단\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ H2\\ 조건부\\ 배경색\\ =\\ AS\\-IS\\ 행\\ 조건\\(color_rules\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ CRUD\\ —\\ 필수\\ 공란\\ 실제\\ 저장\\ 시도\\(E3\\)\\ →\\ 필수\\ 채워\\ 실제\\ 저장·재조회·값\\ 보존·정리\\(F1·F2·F4·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 저장\\ 세부\\(F1·F6\\)\\ —\\ 컬럼별\\ 왕복·0\\ 값\\ 저장(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 신규행\\ 검증\\(E3\\ 컬럼별\\ 필수·E4\\ 키\\ 중복\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 입력\\ 검증\\ 저장\\(E1\\ 음수·소수·E2\\ 날짜·E5\\ 콤보\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Excel\\ 2단계\\ 차단\\(M1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Excel\\ 양식·업로드\\(M1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 언어\\ 전환\\ 문구\\ 덤프\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 시나리오\\ 1/4(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 시나리오\\ 2/4(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 시나리오\\ 3/4(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 시나리오\\ 4/4(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -122,7 +122,7 @@
         {
           "title": "검증엔진 SCP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 625,
+          "line": 638,
           "column": 6,
           "specs": [
             {
@@ -143,12 +143,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 86525,
+                      "duration": 127195,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:26:58.038Z",
+                      "startTime": "2026-11-27T02:20:08.465Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -164,7 +164,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-2d50c20a5f9538e04d93",
               "file": "_trace.spec.ts",
-              "line": 1336,
+              "line": 1350,
               "column": 7
             },
             {
@@ -185,12 +185,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 186496,
+                      "duration": 251706,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:28:27.237Z",
+                      "startTime": "2026-11-27T02:22:19.439Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -206,7 +206,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-45862216e52b3b85184e",
               "file": "_trace.spec.ts",
-              "line": 3211,
+              "line": 3227,
               "column": 7
             }
           ]
@@ -223,7 +223,7 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 306,
           "column": 6,
           "specs": [
             {
@@ -238,7 +238,7 @@
                   "annotations": [
                     {
                       "type": "crud",
-                      "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 수정 저장 경로 강제(edit-save) · 팝업 입력 칸 FROM_COUNTRY: 다른 행 실제 값 'CN' 로 시험 · [1s] 수정 입력 완료 · [3s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"routeId\":\"9917\",\"fromCountry\":\"CN\",\"fromCity\":\"CAWND\",\"fromCityName\":\"WINDSOR, CANADA\",\"transportMode\":\"TRK\",\"priority\":\"1\",\"daysMon\":\"Y\",\"daysTue\":\"Y\",\"daysWed\" 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"MSG\":\"SUCCESS\",\"RESULT_CNT\":1,\"CODE\":\"0\",\"RESULT_CODE\":\"S | SEARCH:200 알림=성공적으로 저장되었습니다. · [4s] 재조회 · 행 식별 정확 일치 0 → 근접 일치 r20(저장으로 함께 바뀐 칸: FROM_CITY_NAME 'WINDSOR, CANADA'→'') · [5s] 행 찾기 20 · 행 [9917|AVERAGE|WINDSOR, CANADA] FROM_COUNTRY: 'CA' → 'CN' 저장 성공 · 재조회 값 'CN' 반영 확인 · [8s] 원복 입력 · [10s] 원복 저장 응답 · 원복 'CA' 저장 성공 · 재조회 값 'CA' 복원 확인"
+                      "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 수정 저장 경로 강제(edit-save) · 팝업 입력 칸 FROM_COUNTRY: 다른 행 실제 값 'CN' 로 시험 · [2s] 수정 입력 완료 · [5s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"routeId\":\"9917\",\"fromCountry\":\"CN\",\"fromCity\":\"CAWND\",\"fromCityName\":\"WINDSOR, CANADA\",\"transportMode\":\"TRK\",\"priority\":\"1\",\"daysMon\":\"Y\",\"daysTue\":\"Y\",\"daysWed\" 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"MSG\":\"SUCCESS\",\"RESULT_CNT\":1,\"CODE\":\"0\",\"RESULT_CODE\":\"S | SEARCH:200 알림=성공적으로 저장되었습니다. · [8s] 재조회 · 행 식별 정확 일치 0 → 근접 일치 r21(저장으로 함께 바뀐 칸: FROM_CITY_NAME 'WINDSOR, CANADA'→'') · [9s] 행 찾기 21 · 행 [9917|AVERAGE|WINDSOR, CANADA] FROM_COUNTRY: 'CA' → 'CN' 저장 성공 · 재조회 값 'CN' 반영 확인 · [12s] 원복 입력 · [15s] 원복 저장 응답 · 원복 'CA' 저장 성공 · 재조회 값 'CA' 복원 확인"
                     }
                   ],
                   "expectedStatus": "passed",
@@ -249,7 +249,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 51284,
+                      "duration": 75985,
                       "errors": [],
                       "stdout": [
                         {
@@ -258,11 +258,11 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:31:36.540Z",
+                      "startTime": "2026-11-27T02:26:36.010Z",
                       "annotations": [
                         {
                           "type": "crud",
-                          "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 수정 저장 경로 강제(edit-save) · 팝업 입력 칸 FROM_COUNTRY: 다른 행 실제 값 'CN' 로 시험 · [1s] 수정 입력 완료 · [3s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"routeId\":\"9917\",\"fromCountry\":\"CN\",\"fromCity\":\"CAWND\",\"fromCityName\":\"WINDSOR, CANADA\",\"transportMode\":\"TRK\",\"priority\":\"1\",\"daysMon\":\"Y\",\"daysTue\":\"Y\",\"daysWed\" 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"MSG\":\"SUCCESS\",\"RESULT_CNT\":1,\"CODE\":\"0\",\"RESULT_CODE\":\"S | SEARCH:200 알림=성공적으로 저장되었습니다. · [4s] 재조회 · 행 식별 정확 일치 0 → 근접 일치 r20(저장으로 함께 바뀐 칸: FROM_CITY_NAME 'WINDSOR, CANADA'→'') · [5s] 행 찾기 20 · 행 [9917|AVERAGE|WINDSOR, CANADA] FROM_COUNTRY: 'CA' → 'CN' 저장 성공 · 재조회 값 'CN' 반영 확인 · [8s] 원복 입력 · [10s] 원복 저장 응답 · 원복 'CA' 저장 성공 · 재조회 값 'CA' 복원 확인"
+                          "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 수정 저장 경로 강제(edit-save) · 팝업 입력 칸 FROM_COUNTRY: 다른 행 실제 값 'CN' 로 시험 · [2s] 수정 입력 완료 · [5s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"routeId\":\"9917\",\"fromCountry\":\"CN\",\"fromCity\":\"CAWND\",\"fromCityName\":\"WINDSOR, CANADA\",\"transportMode\":\"TRK\",\"priority\":\"1\",\"daysMon\":\"Y\",\"daysTue\":\"Y\",\"daysWed\" 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"MSG\":\"SUCCESS\",\"RESULT_CNT\":1,\"CODE\":\"0\",\"RESULT_CODE\":\"S | SEARCH:200 알림=성공적으로 저장되었습니다. · [8s] 재조회 · 행 식별 정확 일치 0 → 근접 일치 r21(저장으로 함께 바뀐 칸: FROM_CITY_NAME 'WINDSOR, CANADA'→'') · [9s] 행 찾기 21 · 행 [9917|AVERAGE|WINDSOR, CANADA] FROM_COUNTRY: 'CA' → 'CN' 저장 성공 · 재조회 값 'CN' 반영 확인 · [12s] 원복 입력 · [15s] 원복 저장 응답 · 원복 'CA' 저장 성공 · 재조회 값 'CA' 복원 확인"
                         }
                       ],
                       "attachments": [
@@ -279,7 +279,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-650ae1269b4794d7e7ab",
               "file": "_verify.spec.ts",
-              "line": 1073,
+              "line": 1103,
               "column": 7
             },
             {
@@ -300,7 +300,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 440802,
+                      "duration": 676858,
                       "errors": [],
                       "stdout": [
                         {
@@ -310,196 +310,196 @@
                           "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
                         },
                         {
-                          "text": "[저장 세부] 16:33:34 LT_TYPE r10 시작\n"
+                          "text": "[저장 세부] 02:29:04 LT_TYPE r11 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:33:43 LT_TYPE 끝\n"
+                          "text": "[저장 세부] 02:29:19 LT_TYPE 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:33:44 FROM_COUNTRY r363 시작\n"
+                          "text": "[저장 세부] 02:29:21 FROM_COUNTRY r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:33:58 FROM_COUNTRY 끝\n"
+                          "text": "[저장 세부] 02:29:42 FROM_COUNTRY 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:33:59 FROM_CITY r363 시작\n"
+                          "text": "[저장 세부] 02:29:43 FROM_CITY r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:34:14 FROM_CITY 끝\n"
+                          "text": "[저장 세부] 02:30:05 FROM_CITY 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:34:14 TRANSPORT_MODE r363 시작\n"
+                          "text": "[저장 세부] 02:30:06 TRANSPORT_MODE r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:34:23 TRANSPORT_MODE 끝\n"
+                          "text": "[저장 세부] 02:30:21 TRANSPORT_MODE 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:34:23 PRIORITY r363 시작\n"
-                        },
-                        {
-                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:34:34 PRIORITY 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:34:35 DAYS_MON r7 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:34:43 DAYS_MON 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:34:44 DAYS_TUE r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:34:53 DAYS_TUE 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:34:53 DAYS_WED r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:03 DAYS_WED 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:03 DAYS_THU r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:12 DAYS_THU 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:13 DAYS_FRI r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:22 DAYS_FRI 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:22 DAYS_SAT r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:31 DAYS_SAT 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:31 DAYS_SUN r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:40 DAYS_SUN 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:41 D_PORT_NAME r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:52 D_PORT_NAME 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:53 D_COUNTRY r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:55 D_COUNTRY 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:55 D_PORT_CODE r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:58 D_PORT_CODE 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:35:58 A_PORT_NAME r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:10 A_PORT_NAME 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:11 A_COUNTRY r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:13 A_COUNTRY 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:13 A_PORT_CODE r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:15 A_PORT_CODE 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:16 SHIPPING_COMPANY r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:27 SHIPPING_COMPANY 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:28 TO_COUNTRY r363 시작\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:42 TO_COUNTRY 끝\n"
-                        },
-                        {
-                          "text": "[저장 세부] 16:36:42 TO_CITY r363 시작\n"
+                          "text": "[저장 세부] 02:30:22 PRIORITY r364 시작\n"
                         },
                         {
                           "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
                         },
                         {
-                          "text": "[저장 세부] 16:36:54 TO_CITY 끝\n"
+                          "text": "[저장 세부] 02:30:40 PRIORITY 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:36:55 SHIP_DOC_PREPARATION_DATE r387 시작\n"
+                          "text": "[저장 세부] 02:30:41 DAYS_MON r11 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:06 SHIP_DOC_PREPARATION_DATE 끝\n"
+                          "text": "[저장 세부] 02:30:56 DAYS_MON 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:07 LT_DEPARTURE_INLAND r363 시작\n"
+                          "text": "[저장 세부] 02:30:57 DAYS_TUE r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:18 LT_DEPARTURE_INLAND 끝\n"
+                          "text": "[저장 세부] 02:31:12 DAYS_TUE 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:18 LT_WAIT_SHIPPING r363 시작\n"
+                          "text": "[저장 세부] 02:31:13 DAYS_WED r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:29 LT_WAIT_SHIPPING 끝\n"
+                          "text": "[저장 세부] 02:31:28 DAYS_WED 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:30 LT_VOYAGE r363 시작\n"
+                          "text": "[저장 세부] 02:31:29 DAYS_THU r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:40 LT_VOYAGE 끝\n"
+                          "text": "[저장 세부] 02:31:45 DAYS_THU 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:41 LT_LAY_OFF_CLEARANCE r363 시작\n"
+                          "text": "[저장 세부] 02:31:45 DAYS_FRI r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:52 LT_LAY_OFF_CLEARANCE 끝\n"
+                          "text": "[저장 세부] 02:32:00 DAYS_FRI 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:37:52 LT_ARRIVAL_INLAND r363 시작\n"
+                          "text": "[저장 세부] 02:32:01 DAYS_SAT r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:03 LT_ARRIVAL_INLAND 끝\n"
+                          "text": "[저장 세부] 02:32:17 DAYS_SAT 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:03 One_SEGMENT_COST r3078 시작\n"
+                          "text": "[저장 세부] 02:32:17 DAYS_SUN r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:14 One_SEGMENT_COST 끝\n"
+                          "text": "[저장 세부] 02:32:33 DAYS_SUN 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:14 Two_SEGMENT_COST r3078 시작\n"
+                          "text": "[저장 세부] 02:32:34 D_PORT_NAME r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:25 Two_SEGMENT_COST 끝\n"
+                          "text": "[저장 세부] 02:32:53 D_PORT_NAME 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:25 Three_SEGMENT_COST r3078 시작\n"
+                          "text": "[저장 세부] 02:32:53 D_COUNTRY r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:35 Three_SEGMENT_COST 끝\n"
+                          "text": "[저장 세부] 02:32:57 D_COUNTRY 끝\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:36 VALID_YN r363 시작\n"
+                          "text": "[저장 세부] 02:32:57 D_PORT_CODE r364 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:38:44 VALID_YN 끝\n"
+                          "text": "[저장 세부] 02:33:01 D_PORT_CODE 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:01 A_PORT_NAME r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:19 A_PORT_NAME 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:20 A_COUNTRY r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:24 A_COUNTRY 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:24 A_PORT_CODE r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:28 A_PORT_CODE 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:28 SHIPPING_COMPANY r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:47 SHIPPING_COMPANY 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:33:48 TO_COUNTRY r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:34:10 TO_COUNTRY 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:34:11 TO_CITY r364 시작\n"
+                        },
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:34:31 TO_CITY 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:34:34 SHIP_DOC_PREPARATION_DATE r0 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:34:51 SHIP_DOC_PREPARATION_DATE 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:34:52 LT_DEPARTURE_INLAND r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:35:09 LT_DEPARTURE_INLAND 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:35:09 LT_WAIT_SHIPPING r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:35:27 LT_WAIT_SHIPPING 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:35:28 LT_VOYAGE r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:35:45 LT_VOYAGE 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:35:46 LT_LAY_OFF_CLEARANCE r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:02 LT_LAY_OFF_CLEARANCE 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:03 LT_ARRIVAL_INLAND r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:19 LT_ARRIVAL_INLAND 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:20 One_SEGMENT_COST r3079 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:36 One_SEGMENT_COST 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:36 Two_SEGMENT_COST r3079 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:52 Two_SEGMENT_COST 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:36:52 Three_SEGMENT_COST r3079 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:37:08 Three_SEGMENT_COST 끝\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:37:09 VALID_YN r364 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 02:37:23 VALID_YN 끝\n"
                         },
                         {
                           "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
@@ -510,7 +510,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:32:30.601Z",
+                      "startTime": "2026-11-27T02:27:55.344Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -526,7 +526,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-e05c861fe17ae16ba7e7",
               "file": "_verify.spec.ts",
-              "line": 1759,
+              "line": 1789,
               "column": 7
             },
             {
@@ -547,12 +547,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 37314,
+                      "duration": 58611,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:39:53.823Z",
+                      "startTime": "2026-11-27T02:39:15.440Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -568,7 +568,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-5972143c8757aa8973dd",
               "file": "_verify.spec.ts",
-              "line": 2038,
+              "line": 2068,
               "column": 7
             },
             {
@@ -589,9 +589,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 200829,
+                      "duration": 284722,
                       "errors": [],
                       "stdout": [
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
+                        },
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
+                        },
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
+                        },
                         {
                           "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
                         },
@@ -604,7 +613,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:40:33.625Z",
+                      "startTime": "2026-11-27T02:40:17.227Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -620,7 +629,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-9b5a74a8b0faa5a4f2e1",
               "file": "_verify.spec.ts",
-              "line": 2206,
+              "line": 2236,
               "column": 7
             },
             {
@@ -641,16 +650,16 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 24020,
+                      "duration": 29267,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[excel_stage_clean] SCP0005: 2026-11-26 01:42:59 이후 4행 중 표식 4건 → 삭제 4건 · IDs [1360695, 1360696, 1360697, 1360698]\n"
+                          "text": "[excel_stage_clean] SCP0005: 2026-11-27 11:44:08 이후 4행 중 표식 4건 → 삭제 4건 · IDs [1360725, 1360726, 1360727, 1360728]\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:43:57.020Z",
+                      "startTime": "2026-11-27T02:45:05.108Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -666,7 +675,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-74794d86324616679f4c",
               "file": "_verify.spec.ts",
-              "line": 2356,
+              "line": 2387,
               "column": 7
             },
             {
@@ -692,22 +701,22 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 58822,
+                      "duration": 71146,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[excel_stage_clean] SCP0005: 2026-11-26 01:43:25 이후 0행 중 표식 0건 → 삭제 0건 · IDs []\n"
+                          "text": "[excel_stage_clean] SCP0005: 2026-11-27 11:44:40 이후 0행 중 표식 0건 → 삭제 0건 · IDs []\n"
                         },
                         {
-                          "text": "[excel_stage_clean] SCP0005: 2026-11-26 01:43:25 이후 4행 중 표식 4건 → 삭제 4건 · IDs [1360699, 1360700, 1360701, 1360702]\n"
+                          "text": "[excel_stage_clean] SCP0005: 2026-11-27 11:44:40 이후 4행 중 표식 4건 → 삭제 4건 · IDs [1360729, 1360730, 1360731, 1360732]\n"
                         },
                         {
-                          "text": "[excel_stage_clean] SCP0005: 2026-11-26 01:43:25 이후 22행 중 표식 0건 → 삭제 0건 · IDs []\n"
+                          "text": "[excel_stage_clean] SCP0005: 2026-11-27 11:44:40 이후 22행 중 표식 0건 → 삭제 0건 · IDs []\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:44:23.270Z",
+                      "startTime": "2026-11-27T02:45:37.310Z",
                       "annotations": [
                         {
                           "type": "dberr",
@@ -728,7 +737,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-3c39c5a9c1cd98687edc",
               "file": "_verify.spec.ts",
-              "line": 2370,
+              "line": 2401,
               "column": 7
             },
             {
@@ -749,7 +758,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 24563,
+                      "duration": 37164,
                       "errors": [],
                       "stdout": [
                         {
@@ -758,7 +767,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:45:24.353Z",
+                      "startTime": "2026-11-27T02:46:51.438Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -774,11 +783,11 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-6c68821371791660a305",
               "file": "_verify.spec.ts",
-              "line": 2595,
+              "line": 2626,
               "column": 7
             },
             {
-              "title": "문서 시나리오",
+              "title": "문서 시나리오 1/4",
               "ok": true,
               "tags": [
                 "verify"
@@ -795,247 +804,79 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 895918,
+                      "duration": 321582,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[시나리오] SCP0005 '[자동] KO 언어 · 변경 없이 저장 → KO 수정사항 없음 알림' 시작 01:45:53\n"
+                          "text": "[시나리오] SCP0005 '[자동] KO 언어 · 변경 없이 저장 → KO 수정사항 없음 알림' 시작 11:47:34\n"
                         },
                         {
                           "text": "[langacct] SCP0005 시나리오 [자동] KO 언어 · 변경 없이 저장 → KO 수정사항 없음 알림: 언어 시험 계정 bindy122678 로 로그인(다른 화면 대기 없음)\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] CN 언어 조회 건수 총/건 표기' 시작 01:46:15\n"
+                          "text": "[시나리오] SCP0005 '[자동] 선택 행 위로 Insert' 시작 11:48:16\n"
                         },
                         {
-                          "text": "[langacct] SCP0005 시나리오 [자동] CN 언어 조회 건수 총/건 표기: 언어 시험 계정 bindy122678 로 로그인(다른 화면 대기 없음)\n"
+                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 11:48:29\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] 조회 중 Loading 토스트 없음' 시작 01:46:33\n"
+                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 11:48:44\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] Excel Form 동작(CR-095)' 시작 01:46:40\n"
+                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 11:48:59\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] 선택 행 위로 Insert' 시작 01:46:45\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 11:49:14\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 셀 콤보 후보 = 서버 콤보 LookupCommon' 시작 01:46:54\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 11:49:29\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:47:05\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 11:49:45\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:47:16\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 11:50:00\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:47:27\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 11:50:15\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:47:38\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 11:50:30\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:47:49\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 11:50:46\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 셀 콤보 후보 = 서버 콤보 LookupCommon' 시작 01:48:03\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 11:51:00\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:48:14\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 11:51:16\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:48:25\n"
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 11:51:32\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:48:36\n"
+                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 11:51:47\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:48:46\n"
+                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 11:52:03\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:48:57\n"
+                          "text": "[시나리오] SCP0005 '[자동] SHIP_DOC_PREPARATION_DATE 없는 날짜 저장 차단' 시작 11:52:18\n"
                         },
                         {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:49:08\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:49:19\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:49:30\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:49:41\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:49:52\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:50:03\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:50:14\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:50:24\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:50:35\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:50:46\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:50:57\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:51:08\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:51:19\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:51:29\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:51:40\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:51:52\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:52:02\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:52:13\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:52:24\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:52:35\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:52:46\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:52:57\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:53:08\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:53:19\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:53:30\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:53:40\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:53:52\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:54:03\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:54:13\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:54:25\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:54:36\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:54:47\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:54:58\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:55:09\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:55:19\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:55:31\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:55:42\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:55:53\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:56:05\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:56:16\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:56:26\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:56:38\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:56:49\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:56:59\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:57:10\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:57:22\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:57:32\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:57:43\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] 기존 행 PRIORITY 수정 저장 → 입력된 필수 칸 오탐 없음' 시작 01:57:54\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] 빈 신규 행 저장 → 필수 안내·저장 요청 0' 시작 01:58:05\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] 조회조건 콤보 2종 = 콤보' 시작 01:58:19\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] SHIP_DOC_PREPARATION_DATE 없는 날짜 저장 차단' 시작 01:58:24\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] 기존행 수정 + 신규행 동시 Save 1회 → 요청에 M·I' 시작 01:58:37\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] FROM_CITY 팝업 선택 → FROM_CITY_NAME, FROM_COUNTRY 채움' 시작 01:59:45\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] FROM_COUNTRY 팝업 선택 → FROM_CITY, FROM_CITY_NAME 채움' 시작 02:00:01\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] TO_CITY 팝업 선택 → TO_CITY_NAME, TO_COUNTRY 채움' 시작 02:00:17\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0005 '[자동] TO_COUNTRY 팝업 선택 → TO_CITY, TO_CITY_NAME 채움' 시작 02:00:33\n"
+                          "text": "[시나리오] SCP0005 '[자동] TO_CITY 팝업 선택 → TO_CITY_NAME, TO_COUNTRY 채움' 시작 11:52:34\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:45:51.284Z",
+                      "startTime": "2026-11-27T02:47:31.834Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0005-verify-문서-시나리오-chromium\\video.webm"
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0005-verify-문서-시나리오-1-4-chromium\\video.webm"
                         }
                       ]
                     }
@@ -1043,10 +884,337 @@
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-4b9be5defbfce227fd04",
+              "id": "d557cdbda6ec1bc6afb1-554ff84d1fd431fbe6a6",
               "file": "_verify.spec.ts",
-              "line": 2931,
-              "column": 7
+              "line": 2965,
+              "column": 47
+            },
+            {
+              "title": "문서 시나리오 2/4",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 11100000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 383821,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] CN 언어 조회 건수 총/건 표기' 시작 11:53:00\n"
+                        },
+                        {
+                          "text": "[langacct] SCP0005 시나리오 [자동] CN 언어 조회 건수 총/건 표기: 언어 시험 계정 bindy122678 로 로그인(다른 화면 대기 없음)\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 셀 콤보 후보 = 서버 콤보 LookupCommon' 시작 11:53:24\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 11:53:39\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 11:53:54\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 11:54:10\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 11:54:24\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 11:54:39\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 11:54:55\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 11:55:09\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 11:55:25\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 11:55:40\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 11:55:55\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 11:56:11\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 11:56:26\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 11:56:41\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 11:56:56\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] 기존 행 PRIORITY 수정 저장 → 입력된 필수 칸 오탐 없음' 시작 11:57:12\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] 기존행 수정 + 신규행 동시 Save 1회 → 요청에 M·I' 시작 11:57:27\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] TO_COUNTRY 팝업 선택 → TO_CITY, TO_CITY_NAME 채움' 시작 11:59:00\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T02:52:56.656Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0005-verify-문서-시나리오-2-4-chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-1f1502de4d42247a81fc",
+              "file": "_verify.spec.ts",
+              "line": 2965,
+              "column": 47
+            },
+            {
+              "title": "문서 시나리오 3/4",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 11100000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 282359,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] 조회 중 Loading 토스트 없음' 시작 11:59:27\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 11:59:38\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 11:59:53\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 12:00:12\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 12:00:26\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 12:00:41\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 12:00:57\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 12:01:12\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 12:01:27\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 12:01:43\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 12:01:58\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 12:02:13\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 12:02:28\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 12:02:43\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 12:02:59\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 12:03:14\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] 빈 신규 행 저장 → 필수 안내·저장 요청 0' 시작 12:03:29\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] FROM_CITY 팝업 선택 → FROM_CITY_NAME, FROM_COUNTRY 채움' 시작 12:03:47\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T02:59:23.995Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0005-verify-문서-시나리오-3-4-chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-6c6aa7b0fc95d64794e9",
+              "file": "_verify.spec.ts",
+              "line": 2965,
+              "column": 47
+            },
+            {
+              "title": "문서 시나리오 4/4",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 11100000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 261521,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] Excel Form 동작(CR-095)' 시작 12:04:12\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] LT_TYPE 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 12:04:21\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 셀 콤보 후보 = 서버 콤보 LookupCommon' 시작 12:04:36\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] TRANSPORT_MODE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 12:04:50\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_MON 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 12:05:05\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 12:05:20\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_TUE 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 12:05:35\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_WED 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 12:05:50\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 12:06:06\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_THU 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 12:06:20\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_FRI 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 12:06:35\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 12:06:50\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SAT 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 12:07:05\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] DAYS_SUN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 12:07:20\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 12:07:35\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 12:07:50\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] 조회조건 콤보 2종 = 콤보' 시작 12:08:05\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0005 '[자동] FROM_COUNTRY 팝업 선택 → FROM_CITY, FROM_CITY_NAME 채움' 시작 12:08:11\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T03:04:09.821Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0005-verify-문서-시나리오-4-4-chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-3840e75299f94d9de437",
+              "file": "_verify.spec.ts",
+              "line": 2965,
+              "column": 47
             }
           ]
         }
@@ -1055,9 +1223,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:26:56.831Z",
-    "duration": 2037063.2840000002,
-    "expected": 10,
+    "startTime": "2026-11-27T02:20:05.484Z",
+    "duration": 2921668.9669999997,
+    "expected": 13,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

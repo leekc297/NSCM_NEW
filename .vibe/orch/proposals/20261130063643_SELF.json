@@ -1,0 +1,66 @@
+{
+  "id": "20261130063643_SELF",
+  "at": "2026-11-30T06:36:43+09:00",
+  "ms": 1795988203874,
+  "source": "self",
+  "status": "applied",
+  "sig": "ladder topn false resolved",
+  "title": "진단 사다리: 상위 3개 밖으로 밀린 반복 수정 묶음을 resolved(해결)로 닫지 않고 대기로 둠",
+  "evidence": "orch-ladder.js:56 이 .slice(0, c.l3FileTop)(기본 3, :13)으로 자른 뒤 :226 이 후보에 없는 open 묶음을 resolved 로 닫음. ladder.json L3|edits|facts_lockrules.py: firstAt 2026-11-29T18:06:15, resolvedAt 2026-11-29T19:29:21, 지금 status open, 결함 14건, runs 0. 같은 시각 L3|edits|README.md firstAt 19:29:21, resolvedAt 23:49:52. 결함 건수가 기준 4 아래로 내려간 기록 없이 순위 교체 시각과 해결 시각이 초까지 같음",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "변경 전: 상위 3개 밖 파일은 후보에서 사라져 update() 가 resolved, resolvedAt 기록. 변경 후: 결함 수 ≥ l3FileEditsMin 이고 원장에 status open 또는 wait 로 있던 파일은 상위 3개 밖이어도 wait:true, waitLabel '상위 3개 밖' 후보로 내보냄. 이 대기 후보는 진단 대상(fresh)과 L4 올림 대상에서 뺌. 원장에 없던 파일은 종전처럼 후보로 만들지 않음. 결함 수가 기준 아래로 내려가면 종전처럼 resolved",
+  "verify": "1) t_orch_ladder.js 시험 3건 추가 통과: 상위 3개에 있던 파일이 4위로 밀림 = status wait, resolvedAt 새로 쓰지 않음, fresh 에 없음 / 결함 수 기준 미만 = resolved / 원장에 없던 4위 파일 = 묶음 없음 (반영 전 시험 결과 미측정)",
+  "rollback": "개선안 탭 되돌리기 또는 대상 2개 파일의 반영 전 사본 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "거짓 해결 1건 확인(facts_lockrules.py, 2026-11-29 19:29:21). 같은 규칙의 다른 파일 사례는 시각 대조를 하지 못해 L3 로 올리지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T06:47:30+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T06:56:45+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · t_orch_ladder.js ALL PASS(더한 시험 9건, 반영 전 5건 FAIL), run_all 132/132 PASS 2392 FAIL 0(06:54:39), 설치 폴더 cmp 일치(06:56:17). VS Code 다시 로드 뒤 동작 미확인"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S15",
+  "selfKey": "S15|wait|L3|edits|facts_lockrules.py",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795989405195
+}

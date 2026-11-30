@@ -1,0 +1,104 @@
+{
+  "id": "20261128171003_SELF",
+  "at": "2026-11-28T17:10:03+09:00",
+  "ms": 1795853403958,
+  "source": "self",
+  "status": "superseded",
+  "sig": "쿼리 id 속성 대입 sink 에 queryid 대소문자 다름 추가 scp n화면 qi.queryid 대입 n곳을 호출 사실로 수집",
+  "title": "쿼리 ID 속성 대입 sink 에 QueryId(대소문자 다름) 추가, SCP 18화면 qi.QueryId 대입 43곳을 호출 사실로 수집",
+  "evidence": "입력 key U|2ea80226 샘플 06.UIL/GSCM.SystemMgmt.UIL/BaseFormAsync.cs:95, 123, 313(new FoxDataRequest(qi.QueryId), QueryInfo.QueryId 속성 :39). 값은 화면이 대입함: SCP0017_WaterfallProductionPlan.cs:1381 qi.QueryId = \"SCP.SCP0017_GET_PRODUCTION_PLAN_MODEL_WATERFALL\" → :1401 QueryDics 등록 → :1409 ExecuteSQL. CsExtractor.cs:417 x.property == prop(대소문자 구분), asisfacts.json sinks.propertyAssign = QueryID·InsertQueryId 등, QueryId 없음. 실측: GSCM 전체 '.QueryId =' 43줄(06.Sample 제외) 중 endpoint_usage 행 0, 쿼리 ID 40개가 endpoint_usage 어디에도 없음(SCP0104_CAPA_Line_Assign.cs:4608 SCP.SCP0104_ADD_CAPA_NEW_VERSION, SCP0080_GroupCodeManagement.cs:1063 SCP.SCP0080_SAVE_GROUP_CODE_MANAGEMENT 등). SCP0017 actions.csv:565 는 UI_PROP 으로만 있고 endpoint 빈칸. 영향 화면 SCM0002, SCP0006, SCP0017, SCP0027, SCP0080, SCP0081, SCP0092, SCP0094, SCP0095, SCP0100, SCP0103, SCP0104, SCP0105, SCP0106, SCP0107, SCP0108, SCP0109, SCP0116. T번호 = T716.",
+  "targets": [
+    "tools/AsisFacts/asisfacts.json",
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: propertyAssign 에 QueryId 없음, endpoint_usage 에서 qi.QueryId 대입 43줄 0행, BaseFormAsync {?qi.QueryId} UNRESOLVED 3. 후: propertyAssign 에 {\"property\": \"QueryId\", \"kind\": \"fox\"} 추가. 문자열 리터럴 30곳은 쿼리 ID 행, string.Format 13곳(SCP0104_CAPA_Line.cs:826 등)은 {?_sheet_name} 같은 미정 행으로 들어감. 재추출 후 BaseFormAsync 3행을 facts_scan_ignore.csv 에 등록: UNRESOLVED,,BaseFormAsync\\.ExecuteSQL(Sync|Async),값 = 화면 qi.QueryId 대입 지점이 사실 행으로 기록(SCP0017_WaterfallProductionPlan.cs:1381·BaseFormAsync.cs:295 QueryDics 경유),<date 실행값>,VMO 원문 확인. 후 수치 미측정.",
+  "verify": "1) run.ps1 재추출 끔/켬 대조 후 43줄 중 endpoint_usage 행 수, 새 MATCH·NOT_IN_FOXQUERY·UNRESOLVED 건수와 바뀐 행 화면 목록(위 18화면 밖이면 원문 확인) 2) 다른 클래스의 QueryId 속성 대입이 잡혔는지 receiver 별 집계 3) facts_scan.py --selftest ALL PASS 4) facts_scan.py 로 U|2ea80226 예외 3건, UNRESOLVED 변화 기록 5) engine_selfcheck.py PASS",
+  "rollback": "asisfacts.json propertyAssign 에서 QueryId 항목 삭제, facts_scan_ignore.csv 해당 행 삭제 후 run.ps1 재추출.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T17:28:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T17:33:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1728"
+    },
+    {
+      "at": "2026-11-28T17:33:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T18:03:24+09:00",
+      "by": "VMO",
+      "what": "반영 실패. Claude exit 1 (시간 초과) · 대상 파일 5개 복원(asisfacts.json AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/asisfacts/controls.csv, Doc/asisfacts/events.csv, Doc/asisfacts/files.csv, Doc/asisfacts/grid_code.csv, Doc/asisfacts/literals.csv, Doc/asisfacts/members.csv 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-11-28T17-33-11_claude_orch.log",
+      "sec": 1800,
+      "costUsd": 2.1480128,
+      "files": [
+        "Doc/asisfacts/controls.csv",
+        "Doc/asisfacts/events.csv",
+        "Doc/asisfacts/files.csv",
+        "Doc/asisfacts/grid_code.csv",
+        "Doc/asisfacts/literals.csv",
+        "Doc/asisfacts/members.csv",
+        "Doc/asisfacts/meta_reads.csv",
+        "Doc/asisfacts/trivia_fragments.csv",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/_bin/AsisFacts.dll",
+        "tools/AsisFacts/_bin/AsisFacts.exe",
+        "tools/AsisFacts/_bin/AsisFacts.pdb",
+        "tools/AsisFacts/_bin/asisfacts.json",
+        "tools/AsisFacts/asisfacts.json",
+        "tools/AsisFacts/obj/Release/net9.0/AsisFacts.AssemblyInfo.cs",
+        "tools/AsisFacts/obj/Release/net9.0/AsisFacts.AssemblyInfoInputs.cache",
+        "tools/AsisFacts/obj/Release/net9.0/AsisFacts.dll",
+        "tools/AsisFacts/obj/Release/net9.0/AsisFacts.pdb",
+        "tools/AsisFacts/obj/Release/net9.0/AsisFacts.sourcelink.json",
+        "tools/AsisFacts/obj/Release/net9.0/apphost.exe",
+        "tools/AsisFacts/obj/Release/net9.0/ref/AsisFacts.dll",
+        "tools/AsisFacts/obj/Release/net9.0/refint/AsisFacts.dll",
+        "tools/AsisFacts/run-log.txt",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json"
+      ]
+    },
+    {
+      "at": "2026-11-28T18:09:03+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261128180902_SELF 로 다시 올림(자동 반영). 원인 검증 1번이 run.ps1 전체 재추출(끔/켬 대조)을 요구함. 직전 전체 추출의 의미 분석 단계 1982.6초(Doc/asisfacts/_run.log:5)가 반영 시간 30분(17:33:10 시작, 18:03:24 시간 초과)보다 김. 반영 로그 .vibe/logs/2026-11-28T17-33-11_claude_orch.log 238~244줄에서 run.ps1 실행, 331줄에 '의미 분석 단계(약 33분)', 362줄에서 완료 대기 중 exit 1. 17:38~17:39 Doc/asisfacts 의 calls, props, members 등 12개 csv 만 새로 쓰였고 sites.csv, endpoint_usage.csv 는 11-26 18:57 그대로임. 기준 소스 CsExtractor.cs:417 x.property == prop(대소문자 구분), 지금 sites.csv 대입 행에 QueryId 0건."
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|2ea80226",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795854487860,
+  "autoFp": "ef25c23501",
+  "applyStartMs": 1795854790687,
+  "result": null,
+  "repair": {
+    "at": "2026-11-28T18:09:02+09:00",
+    "decision": "revise",
+    "cause": "검증 1번이 run.ps1 전체 재추출(끔/켬 대조)을 요구함. 직전 전체 추출의 의미 분석 단계 1982.6초(Doc/asisfacts/_run.log:5)가 반영 시간 30분(17:33:10 시작, 18:03:24 시간 초과)보다 김. 반영 로그 .vibe/logs/2026-11-28T17-33-11_claude_orch.log 238~244줄에서 run.ps1 실행, 331줄에 '의미 분석 단계(약 33분)', 362줄에서 완료 대기 중 exit 1. 17:38~17:39 Doc/asisfacts 의 calls, props, members 등 12개 csv 만 새로 쓰였고 sites.csv, endpoint_usage.csv 는 11-26 18:57 그대로임. 기준 소스 CsExtractor.cs:417 x.property == prop(대소문자 구분), 지금 sites.csv 대입 행에 QueryId 0건.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-11-28T18-07-13_claude_orch.log",
+    "costUsd": 0.9031044,
+    "sec": 108
+  },
+  "supersededBy": "20261128180902_SELF"
+}

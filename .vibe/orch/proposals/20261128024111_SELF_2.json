@@ -1,0 +1,40 @@
+{
+  "id": "20261128024111_SELF_2",
+  "at": "2026-11-28T02:41:11+09:00",
+  "ms": 1795801271957,
+  "source": "self",
+  "status": "applied",
+  "sig": "db 원래 로직과 배치 호출 여부 미확인을 사람 확인 대상으로 등록",
+  "title": "DB 원래 로직과 배치 호출 여부 미확인을 사람 확인 대상으로 등록",
+  "evidence": "세션 15549a92 2026-11-26 11:42 '원래 로직은 미확인입니다.' (제목 DMF0045와 SSP0046 DB 소스 차이), 세션 9f1ccceb 2026-11-26 10:13 '별도 배치나 스케줄러에서 부르는지는 미확인입니다.' (제목 SSP 일마감 FP 목표송신 순서). 두 건 모두 업무 판단 또는 사내 DB 스케줄러 조회가 필요하고, 코드와 저장소만으로 끝낼 수 없음",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "변경 전: 행 없음. 변경 후: 행 1개 추가 = source '^session:', pattern '원래 로직은 미확인|별도 배치나 스케줄러에서 부르는지', reason '사람 확인 대상: DB 원래 로직 업무 판단과 사내 배치 호출 여부 조회(세션 15549a92 11:42 · 9f1ccceb 10:13)', decided_at 2026-11-28, by 'VMO 확인'",
+  "verify": "python tools/Harness/verify/improve_discover.py 에서 D7|session:15549a92, 9f1ccceb 묶음이 예외로 빠짐 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "improve_discover_ignore.csv 에서 추가한 1행을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T02:55:27+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T02:58:14+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · improve_discover_ignore.csv 1행 추가, --out 임시 경로 D7|session:15549a92·9f1ccceb 예외로 빠짐, selftest·engine_selfcheck PASS(02:57)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:15549a92, D7|session:9f1ccceb",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795802294280
+}

@@ -43,7 +43,7 @@
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 2482 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_BukInfo] | BIZ_MATCH |  |
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 2482 | FP\Planning\FP00609_Pancake_Simul_By_Bld_Elec#find_BukInfo | MATCH | [sql] foxquery_sql\FP_Planning_FP00609_Pancake_Simul_By_Bld_Elec_find_BukInfo.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1428 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > Save_Data | 1428 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| button:SaveButton | SaveButton > UISaveData > Save_Data | 1428 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1449 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=merge_data] | BIZ_MATCH |  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1449 | FP\Planning\FP00609_Pancake_Simul_By_Bld_Elec#merge_data | MATCH | [update-batch]  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1458 | biz:FPCommonDataBLL.GeneralRunProcedure [procedure=execute_psiCalcul] | BIZ_MATCH |  |
@@ -94,7 +94,7 @@
 | biz:FPCommonDataBLL.GeneralRunProcedure [procedure=execute_psiCalcul] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralRunProcedure [procedure=execute_version] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=merge_data] | BIZ_MATCH | 1 |  |  |  |
-| FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql | SELECT:FP_PLAN_STATUS_H, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_FP_PLAN_GROUP_DETAIL_H, SELECT:FP_RELEASE_CALCULATION_STATUS_H |  |
+| FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql | SELECT:FP_PLAN_STATUS_H, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_FP_PLAN_GROUP_DETAIL_H, SELECT:FP_RELEASE_CALCULATION_STATUS_H |  |
 | FP\Planning\FP00609_Pancake_Simul_By_Bld_Elec#execute_confirm | MATCH | 1 | SP PR_SCM_OF_CELL_DELIVERY_PLAN_FIX | EXEC:PR_SCM_OF_CELL_DELIVERY_PLAN_FIX | ⚠ DB에 SP 없음 |
 | FP\Planning\FP00609_Pancake_Simul_By_Bld_Elec#execute_planSend | MATCH | 1 | SP PR_SCM_INHOUSE_MOVING_PLAN_SEND | EXEC:PR_SCM_INHOUSE_MOVING_PLAN_SEND | ⚠ DB에 SP 없음 |
 | FP\Planning\FP00609_Pancake_Simul_By_Bld_Elec#execute_psiCalcul | MATCH | 1 | SP PR_SCM_OF_INSTANCE_CALL_DAILY_AMEND_UI | EXEC:PR_SCM_OF_INSTANCE_CALL_DAILY_AMEND_UI | ⚠ DB에 SP 없음 |
@@ -280,10 +280,9 @@
 | TextBox | 1 | tbLog |
 | DataGridView | 1 | dgEdit |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1428 | Save_Data | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

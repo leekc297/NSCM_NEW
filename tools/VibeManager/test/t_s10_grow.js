@@ -25,6 +25,15 @@ chk('기본 selfLogGrowGBh 2', sc.DEF.selfLogGrowGBh === 2);
   // 5분 안 다시 재면 판정 안 함
   W('.vibe/logs/be.log', 4000000); r = await sc.run(['S10'], '시험'); it = (r.checks.S10 || {}).items || [];
   chk('5분 안 재측정 = 증가 판정 안 함', !it.some(i => /be\.log.*증가/.test(i.what)));
+  // S-Z 19차: 크기 상한(serverLogMaxMB)을 넘었는데 분할 파일(_partN) 없음 = 상한 없이 쓰는 파일 표시 · 분할 파일 있으면 표시 없음 · 상한 0(끔)이면 표시 없음
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { selfLogBigGB: 0.001, selfLogGrowGBh: 100, serverLogMaxMB: 1 } }));
+  W('.vibe/logs/2026-11-23T11-24-48_NSCM_BE.log', 2 * 1048576); W('.vibe/logs/2026-11-27T10-00-00_NSCM_FE.log', 2 * 1048576); W('.vibe/logs/2026-11-27T10-00-00_NSCM_FE_part1.log', 1048576);
+  r = await sc.run(['S10'], '시험'); it = (r.checks.S10 || {}).items || [];
+  const be = it.find(i => i.key === 'S10|log|2026-11-23T11-24-48_NSCM_BE.log'); const fe = it.find(i => i.key === 'S10|log|2026-11-27T10-00-00_NSCM_FE.log');
+  chk('상한 1MB 넘고 분할 파일 없음 = noCap, 상세에 재시작 안내 · 분할 파일 있음 = 표시 없음', be && be.noCap === true && /분할 파일\(_partN\) 없음/.test(be.detail) && /재시작은 사용자 판단/.test(be.detail) && fe && !fe.noCap, JSON.stringify({ be: be && be.detail, fe: fe && fe.noCap }));
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { selfLogBigGB: 0.001, selfLogGrowGBh: 100, serverLogMaxMB: 0 } }));
+  r = await sc.run(['S10'], '시험'); it = (r.checks.S10 || {}).items || [];
+  chk('상한 끔(serverLogMaxMB 0) = noCap 표시 없음', !it.some(i => i.noCap));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

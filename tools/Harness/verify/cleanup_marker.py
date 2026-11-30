@@ -25,6 +25,10 @@ E2E_CFG = os.path.join(ROOT, 'tools', 'E2E', 'e2e.config.json')
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 --dry-run 오타가 사내 DB 행 삭제로 감
+    bad = {x for x in sys.argv[1:] if x.startswith('-')} - {'--dry-run'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__)

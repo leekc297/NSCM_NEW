@@ -2348,7 +2348,7 @@ def engine_condition(d, rmap):
     # W4(2026-10-26) 신규 검사기 입력 — D3 행 조건 잠금 · E4 업무 검증 메시지 · M4 팝업 선택값 반영
     if c == 'D3' and d['et'] in ('COL', 'PCOL', 'LEDGER'):
         col = d['name'].split(',')[0]
-        j['d3'] = [{'meth': r['method'], 'line': r['line'], 'locked': r['locked'], 'guard': r['guard'][:400], 'cols': r['columns']} for r in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'lock_rules.csv')) if r.get('scope') == 'ROW_COND' and col in (r.get('columns') or '').split(';')][:8]
+        j['d3'] = [{'meth': r['method'], 'line': r['line'], 'locked': r['locked'], 'guard': r['guard'][:400], 'cols': r['columns']} for r in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'lock_rules.csv')) if r.get('scope') == 'ROW_COND' and r.get('variant') != 'Y' and col in (r.get('columns') or '').split(';')][:8]  # T688 variant 행(다른 본체 클래스)은 ASIS 행 평가용
         j['d3None'] = not j['d3']  # 이 컬럼에 행 조건 잠금 규칙 없음 → D3 해당없음(D1 이 판정)
     if c == 'E4':
         acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))

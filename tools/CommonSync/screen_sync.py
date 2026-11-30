@@ -71,6 +71,10 @@ def fetch_shared_deps(mid, pdir, fe, tip, py, cs, env):
 def main():
     if len(sys.argv) < 2:
         print(__doc__); return 2
+    # 2026-11-30 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --deps-only 를 잘못 쓰면 화면 폴더까지 받고, --help 를 화면 ID 로 보았음
+    bad = [x for x in sys.argv[1:] if x.startswith('-') and x != '--deps-only']
+    if bad or sys.argv[1].startswith('-'):
+        print(__doc__); return 0 if bad and set(sys.argv[1:]) <= {'-h', '--help'} else 2
     mid = sys.argv[1].upper(); deps_only = '--deps-only' in sys.argv[2:]
     vd = os.path.join(ROOT, 'Doc', 'verify', mid); os.makedirs(vd, exist_ok=True)
     out_p = os.path.join(vd, 'screen_sync.json')

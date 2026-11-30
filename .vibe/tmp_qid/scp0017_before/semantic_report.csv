@@ -1,0 +1,2 @@
+﻿"seq","file","line","member","kind","target","before","after","value_conds","result"
+"939","06.UIL\GSCM.SCP.Forms.UIL\Analysis\SCP0017_WaterfallProductionPlan\SCP0017_WaterfallProductionPlan.cs","2518","GetSpdTitle","fox","FoxDataRequest","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO || SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN_ISO || SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN","","unchanged"

@@ -1,0 +1,21 @@
+{
+ "at": "2026-11-28 21:51:36",
+ "screens": 51,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261128_214947",
+ "fail": [],
+ "changed_cells": 0,
+ "changed_by_screen": {},
+ "transitions": {},
+ "row_diff": [],
+ "examples": [],
+ "unknown_before": 239,
+ "raw_rules_before": 230,
+ "raw_atoms_before": 841,
+ "loop_approx_before": 26,
+ "unresolved_before": 27,
+ "unknown_after": 239,
+ "raw_rules_after": 230,
+ "raw_atoms_after": 841,
+ "loop_approx_after": 26,
+ "unresolved_after": 27
+}

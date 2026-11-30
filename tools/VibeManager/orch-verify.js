@@ -9,7 +9,8 @@
 const CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 // 반영 시점에 잴 수 없는 항목. 근거 사례는 test/t_orch_verify.js 에 원문으로 있다
 const LATER = [
-  [/다음(?:\s+\S+){0,3}?\s+(?:CheckList|체인|실행|점검|진단|Overall Review)/, '다음 실행이 있어야 확인'],
+  // 'date 실행값'(시각 기록 규칙 문구)의 실행은 다음 실행이 아니다. '다음 실행값' 은 종전대로 반영 뒤 확인(개선안 20261130063644_SELF, 사례 20261129183457_SELF)
+  [/다음(?:\s+\S+){0,3}?\s+(?:CheckList|체인|(?!(?<=\bdate\s+)실행값)실행|점검|진단|Overall Review)/, '다음 실행이 있어야 확인'],
   [/CheckList(?:\s*전체)?\s*(?:동시\s*)?(?:실행|시작|재수행|수행)\s*(?:뒤|후|에서)/, 'CheckList 실행이 있어야 확인'],
   [/(?:창|VS ?Code)\s*(?:창\s*)?다시\s*로드\s*(?:뒤|후|하면)/, '창 다시 로드 뒤 확인'],
   [/실가동|실제 가동/, '실가동 기록이 있어야 확인'],
@@ -20,6 +21,9 @@ const LATER = [
 // VMO 게이트가 반영 전후로 재는 항목. 게이트를 돌리는 안에서만 gate 로 분류한다
 const GATE = [/run_all(?:\.js)?/, /구문 검사/, /정의 정합/];
 const GATE_ONLY = /^(?:node\s+)?(?:tools\/VibeManager\/)?(?:test\/)?run_all(?:\.js)?(?:\s+\S+)?\s*(?:전체\s*)?(?:통과|PASS|FAIL 0|ALL PASS)?[\s.,]*$/;
+
+// 확인할 내용이 없는 조각. 앞 문장을 안 돌렸다는 표시뿐이라 항목으로 세지 않는다(개선안 20261130063644_SELF, 사례 20261129165758_SELF verify 끝 '미실행.')
+const FRAGMENT = new RegExp(`^(?:(?:[${CIRC}]|\\(?\\d{1,2}\\)|단계\\s*\\d+\\s*:)\\s*)?\\(?(?:반영 전\\s*)?(?:미실행|미측정|미확인)\\)?[\\s.,]*$`);
 
 const one = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 
@@ -60,7 +64,9 @@ function classify(text, opt) {
 function items(verify, opt) {
   const out = [];
   for (const part of splitText(verify)) for (const text of splitMixed(part)) out.push(text);
-  return out.map((text, i) => Object.assign({ n: i + 1, text: text.slice(0, 600) }, classify(text, opt)));
+  // 조각뿐인 글은 항목을 남긴다(빼면 항목 0건 = verified 값만으로 합격)
+  const kept = out.filter(t => !FRAGMENT.test(one(t)));
+  return (kept.length ? kept : out).map((text, i) => Object.assign({ n: i + 1, text: text.slice(0, 600) }, classify(text, opt)));
 }
 const laterAt = t => { let at = -1; for (const [re] of LATER) { const m = re.exec(t); if (m && (at < 0 || m.index < at)) at = m.index; } return at; };
 /** 한 항목 안에 지금 잴 수 있는 확인과 반영 뒤 확인이 섞여 있으면 나눈다(지금 잴 수 있는 부분을 반영 뒤 확인으로 넘기지 않으려고).

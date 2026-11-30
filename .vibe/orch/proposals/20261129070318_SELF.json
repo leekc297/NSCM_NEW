@@ -1,0 +1,45 @@
+{
+  "id": "20261129070318_SELF",
+  "at": "2026-11-29T07:03:18+09:00",
+  "ms": 1795903398250,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/tobe_rule_registry.py|옵션검사없음help나check오타가build뒤outn행mdn행ki",
+  "title": "사용자 지시 R281 같은 문제: tools/Harness/verify/tobe_rule_registry.py:317 옵션 검사 없음. --help 나 --check 오타가 build 뒤 OUT(329행), MD(333행), KIND_FILE(193행), 취합 문서 2개(268,",
+  "evidence": "규칙 R281 \"결과 파일을 쓰는 도구는 목록에 없는 옵션을 받으면 사용법만 찍고 끝내며(--help, -h 종료 코드 0, 그 밖 2) 스캔, 측정을 하지 않고 결과 파일을 덮어쓰지 않음\" (원래 지시 2026-11-29 06:50 \"계속 개선항목 찾아서 진행\") · tools/Harness/verify/tobe_rule_registry.py:317 a = set(sys.argv[1:])",
+  "targets": [
+    "tools/Harness/verify/tobe_rule_registry.py"
+  ],
+  "before_after": "--selftest, --check 밖의 옵션이면 __doc__ 만 찍고 끝냄(-h, --help 0, 그 밖 2). engine_selfcheck 의 호출 인자를 확인해 허용 목록에 넣음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/tobe_rule_registry.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:12:27+09:00",
+      "by": "S-Y",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T07:16:38+09:00",
+      "by": "S-Y",
+      "what": "반영 완료(세션 직접 보완) · tobe_rule_registry.py:318~321 옵션 검사(--build 도 허용). 임시 사본에서 --help, -h 종료 0, 오타 2, 새 파일 0, --build 정상. selftest 11/11, engine_selfcheck PASS(2026-11-29 07:16). VM 코드 변경 없어 run_all 미실행. 백업 .bak_20261129_sy"
+    }
+  ],
+  "plain": {
+    "what": "결과 파일을 쓰는 도구는 목록에 없는 옵션을 받으면 사용법만 찍고 끝내며(--help, -h 종료 코드 0, 그 밖 2) 스캔, 측정을 하지 않고 결과 파일을 덮어쓰지 않음 규칙을 tools/Harness/verify/tobe_rule_registry.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R281|tools/Harness/verify/tobe_rule_registry.py",
+  "kind": "fix",
+  "claimedBy": "S-Y",
+  "waitNote": "",
+  "appliedMs": 1795904198166
+}

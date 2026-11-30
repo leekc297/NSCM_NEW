@@ -1,0 +1,127 @@
+{
+  "id": "20261129104537_SELF",
+  "at": "2026-11-29T10:45:37+09:00",
+  "ms": 1795916737621,
+  "source": "self",
+  "status": "applied",
+  "sig": "작업 영역 목록 계획 기록 plan_state 과 하네스 readme 를 human 행 harness_doc 으로 나누고 생성기 점검 도구는 harness 에 남김",
+  "title": "작업 영역 목록: 계획 기록(plan_state)과 하네스 README 를 human 행(HARNESS_DOC)으로 나누고 생성기, 점검 도구는 HARNESS 에 남김",
+  "evidence": "입력 key S16|W|W|HARNESS(세션 2, 편집 3, 파일 2). (1) 세션 1a09d305 2026-11-25 20:30 요청 '필요한 작업이 있으면 먼저 전체를 진행하고 테스트를 진행하도록 하게 해주세요. 이부분은 RULE, HOOK, 하네스에도 등록해서' → 20:31:00 plan_state.py 새로 씀(check-plan-before-test hook 이 읽는 기록 도구). (2) 세션 4f30164e 2026-11-26 18:29:15 README.md 에 hooks/vmo-continue-stop.js 등록 행, 18:37:33 같은 행을 '미등록(18:33 해제)'으로 고침. 실행 hook 은 승인 대상(vmo_work_areas.csv HOOKS 행 human). 결함 찾기, 원인, 고침, 검증이 되풀이된 기록 없음(두 세션 trows 빈 값). HARNESS 정규식은 ^tools/Harness/[^/]+$ 라 check.js, gen.js, repair-loop.js 도 들어 있음(7일 밖 repair-loop.js 편집 8회, 세션 6e60eaba 11-20). 행 전체를 human 으로 두면 이 도구의 반복 수정이 오르지 않아 두 종류 파일만 나눔.",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "변경 전: HARNESS,하네스 공통 도구,^tools/Harness/[^/]+$|^tools/Harness/test/,uncovered 1행. 변경 후: HARNESS 행 바로 위에 HARNESS_DOC,계획 기록과 하네스 README,^tools/Harness/(README\\.md|plan_state\\.(py|json))$,human 행 추가. detector, scan_cmd, hint, since 는 빈 값. note = '사용자 지시로 만든 계획 기록 도구(세션 1a09d305 2026-11-25 20:30 요청, 필요한 작업이 있으면 먼저 전체를 진행하고 테스트)와 실행 hook 등록 기록(세션 4f30164e README 18:29 등록, 18:37 해제). VMO 진단 2026-11-29'. HARNESS 행은 그대로. 열 9개, 줄 끝 CRLF 유지(지금 CR 23개 → 24개), 쉼표가 든 note 는 따옴표로 감쌈.",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS. python tools/Harness/verify/session_work_scan.py 실행 결과 .vibe/orch/selfcheck/session_work.json 생성, clusters 에 W|HARNESS 없음(진단 모의 10:45:00: 6묶음 → 5묶음, 빠진 것은 W|HARNESS 1개). areas 에 HARNESS_DOC status human. area_of 로 tools/Harness/check.js = HARNESS uncovered, tools/Harness/harness.json = RULES. node tools/VibeManager/test/run_all.js FAIL 0. python tools/Harness/verify/engine_selfcheck.py PASS. CSV CR 24개.",
+  "rollback": "추가한 HARNESS_DOC 1행 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "영역 목록 분류 1행. 결함 재발 사례 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T10:46:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T10:51:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1046"
+    },
+    {
+      "at": "2026-11-29T10:51:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T11:10:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T11:10:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. session_work_scan.py --selftest 'ALL PASS' → 'ALL PASS'. session_work_scan.py 'W 2개 · G 4개' → 'W 1개 · G 4개', W|HARNESS 있음 → 없음. run_all.js 'ALL OK 파일 127/127 PASS 2218 FAIL 0' → 같음. engine_selfcheck.py '[selfcheck] PASS' → '[selfcheck] PASS'. CR 23 → 24. 검증 끝 2026-11-29 11:04:55(date 출력) · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-11-29T10-51-22_claude_orch.log",
+      "sec": 828,
+      "costUsd": 0.9377626000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/vmo_work_areas.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|HARNESS",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795916763580,
+  "autoFp": "aba9e6a018",
+  "applyStartMs": 1795917081103,
+  "verifyJudge": {
+    "at": "2026-11-29T11:05:16+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1046",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795918210700,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --selftest: ALL PASS → ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py: W 2개, G 4개(uncovered HARNESS 세션 2, 편집 3 반복) → W 1개, G 4개. session_work.json at 2026-11-29 10:58:21, clusters 5개 = G|VM, G|CHECKER, W|VERIFY, G|DISCOVER, G|LOCKFACTS, W|HARNESS 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "session_work.json areas: 행 없음 → HARNESS_DOC human 편집 3(HARNESS uncovered 편집 0)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "area_of 실행(반영 뒤만, 반영 전 미측정): tools/Harness/check.js = HARNESS uncovered, harness.json = RULES human. README.md, plan_state.py, plan_state.json = HARNESS_DOC human, repair-loop.js = HARNESS uncovered"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager: 127/127 PASS 2218 FAIL 0 → 127/127 PASS 2218 FAIL 0. python tools/Harness/verify/engine_selfcheck.py: PASS → PASS(신규 0)"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "CR 23 → 24, LF 24, CR 없는 LF 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "session_work_scan.py --selftest 'ALL PASS' → 'ALL PASS'. session_work_scan.py 'W 2개 · G 4개' → 'W 1개 · G 4개', W|HARNESS 있음 → 없음. run_all.js 'ALL OK 파일 127/127 PASS 2218 FAIL 0' → 같음. engine_selfcheck.py '[selfcheck] PASS' → '[selfcheck] PASS'. CR 23 → 24. 검증 끝 2026-11-29 11:04:55(date 출력)",
+    "note": "HARNESS_DOC 행 9칸. 기존 HARNESS 행은 변경 없음. 엔진 점검의 DB 필요 자기 시험 3개는 도구가 실행하지 않음."
+  },
+  "snap": "prop_20261129104537_SELF"
+}

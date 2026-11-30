@@ -23,6 +23,12 @@ public static class Val
 
     static readonly Regex Ph = new("\u0001(P(\\d+):([^\u0001]*)|\\?[^\u0001]*)\u0001");
 
+    // 2026-11-29 T730: 인스턴스 자리표시자 = 이 객체를 만든 생성자 인자. 메서드 매개변수와 같은 표기에 번호 9000 이상, 이름 'this:형식.인자'
+    public const string InstPrefix = "this:";
+    public static string Inst(int ordinal, string typeName, string param) => Param(9000 + ordinal, InstPrefix + typeName + "." + param);
+    public static bool HasInst(string v) => v.Contains(":" + InstPrefix) && Params(v).Any(p => p.name.StartsWith(InstPrefix, StringComparison.Ordinal));
+    public static bool HasMethodParam(string v) => Params(v).Any(p => !p.name.StartsWith(InstPrefix, StringComparison.Ordinal));
+
     public static IEnumerable<(int idx, string name)> Params(string v)
     {
         foreach (Match m in Ph.Matches(v)) if (m.Groups[2].Success) yield return (int.Parse(m.Groups[2].Value), m.Groups[3].Value);

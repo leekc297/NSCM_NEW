@@ -29,7 +29,7 @@
 | event:this.btnCopyData.Click | btnCopyData_Click > FindData_Main > InitSpread > SetSpreadInit > GetSpdTitle | 3040 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
 | event:this.btnCopyData.Click | btnCopyData_Click > SCM_SYS_LOG_BATCH | 3336 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
 | event:this.btnCopyData.Click | btnCopyData_Click | 3762 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SCP0098_COPY_MONTH_WEEK] | BIZ_MATCH |  |
-| event:this.btnCopyData.Click | btnCopyData_Click | 3762 | SCP\Master\SCP0098_CAPAReprotSmall#SCP0098_COPY_MONTH_WEEK | MATCH_PATTERN | SP SCP0098_COPY_MONTH_WEEK |
+| event:this.btnCopyData.Click | btnCopyData_Click | 3762 | SCP\Master\SCP0098_CAPAReprotSmall#SCP0098_COPY_MONTH_WEEK | MATCH | SP SCP0098_COPY_MONTH_WEEK |
 | event:this.btnMeasure.Click | BtnMeasure_Click > InitSpread > SetSpreadInit > GetSpdTitle | 3040 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
 | event:this.cboBucketType.SelectedIndexChanged | cboBucketType_SelectedIndexChanged > InitSpread > SetSpreadInit > GetSpdTitle | 3040 | SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN | MATCH | SP SCP0009_GET_SHEET_CALENDAR_3SPAN |
 | event:this.Load | Form_Load > InitControls > SetChangedControl | 1874 | biz:CommonData.CommonDataList [code=PlantByDivisionOperation] | BIZ_MATCH |  |
@@ -62,7 +62,7 @@
 | SCP.SCP0098_SAVE_SCP_CAPA | MATCH | 2 | SP SCP0098_SAVE_SCP_CAPA | EXEC:SCP0098_SAVE_SCP_CAPA, REF:SCM_ARR_SPL_CNT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_VAL, MERGE:SCP_MST_CAPA, INSERT:SCM_SYS_LOG_BATCH |  |
 | SCP.SCP0098_SAVE_SCP_CAPA_PRODUCT_RATE | MATCH | 3 | SP SCP0098_SAVE_SCP_CAPA_PRODUCT_RATE | EXEC:SCP0098_SAVE_SCP_CAPA_PRODUCT_RATE, REF:SCM_ARR_SPL_CNT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_VAL, MERGE:SCP_MST_CAPA_WORK, INSERT:SCM_SYS_LOG_BATCH |  |
 | SCP.SCP0098_SAVE_SCP_CAPA_WORK | MATCH | 2 | SP SCP0098_SAVE_SCP_CAPA_WORK | EXEC:SCP0098_SAVE_SCP_CAPA_WORK, REF:SCM_ARR_SPL_CNT, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_VAL, MERGE:SCP_MST_CAPA_WORK, INSERT:SCM_SYS_LOG_BATCH |  |
-| SCP\Master\SCP0098_CAPAReprotSmall#SCP0098_COPY_MONTH_WEEK | MATCH_PATTERN | 1 | SP SCP0098_COPY_MONTH_WEEK | EXEC:SCP0098_COPY_MONTH_WEEK, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCP_MST_CAPA_WORK, SELECT:SCP_MST_CAPA_WORK, MERGE:SCP_MST_CAPA, SELECT:SCP_MST_CAPA, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP\Master\SCP0098_CAPAReprotSmall#SCP0098_COPY_MONTH_WEEK | MATCH | 1 | SP SCP0098_COPY_MONTH_WEEK | EXEC:SCP0098_COPY_MONTH_WEEK, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, SELECT:SCM_SYS_CALENDAR_M, MERGE:SCP_MST_CAPA_WORK, SELECT:SCP_MST_CAPA_WORK, MERGE:SCP_MST_CAPA, SELECT:SCP_MST_CAPA, INSERT:SCM_SYS_LOG_BATCH |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -125,10 +125,9 @@
 | FpSpread | 1 | spdMain |
 | SheetView | 1 | spdMain_Sheet1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 3762 | btnCopyData_Click | {?definition_path}#SCP0098_COPY_MONTH_WEEK | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

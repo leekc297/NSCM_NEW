@@ -22,6 +22,8 @@
 | `check-ui-gates.ps1` | **PostToolUse** | 페이지 ts/tsx G-A~G-G (자체 행상태 / call-proc 무판정 / 감사키 빈값 / util 미배선 / 모달 확정버튼 / 콤보 빈 catch / 콤보 quoting) | 2 / 1 |
 | `check-meta-sql.ps1` | **PostToolUse** | `SHEET_COLUMNS` INSERT/UPDATE 값 단언 (CTRL 화이트리스트 / INPUT_TP_CD / 전면 IM) | 2 / 1 |
 | `check-db-fresh-source.ps1` | **PostToolUse** | `_artifacts/**/*.sql` DDL `SOURCE-FRESH` 24h / `*.py` DB 재조회+`FRESH-GATE` (hook #152) | 2 |
+| `auto-improve-on-stop.js`(settings.local.json) | **Stop** | 개선 세션 턴 종료 때 맡은 세션 없는 VMO 대기 개선안과(2026-11-27 개선안 20261127105120_SELF 추가) 개선안 없는 자가진단 실패(열린 R12 사건)가 있으면 이어서 진행하게 함. 같은 후보 2번이면 멈춤 허용 | block |
+| `check-vm-doc-style.py` | **PostToolUse (Write/Edit/MultiEdit)** | 2026-11-27 신설(사용자 승인 10:26, 개선안 20261126172039_SELF). `tools/VibeManager/*.js` 편집 직전과 직후의 문장 규칙 위반(`tools/Docs/doc_style.py` scan)을 비교해 새 위반을 추가 컨텍스트로 알림. 막지 않음 | 0 |
 | `tools/Harness/hooks/check-asis-harness.ps1` | **PostToolUse (Write/Edit/MultiEdit)** | 하네스 게이트 — 저장 즉시 `check.js`; BLOCK 은 차단, WARN 은 추가 컨텍스트 (상세 `tools/Harness/README.md`) | 2 |
 | `tools/Harness/hooks/harness-gen-context.ps1` | **UserPromptSubmit** | (차단 없음) 화면ID + 생성 의도면 하네스 절차·GEN_NOTES 첨부 | 0 |
 | `tools/Harness/hooks/harness-stop-gate.ps1` | **Stop** | 바뀐 화면 폴더에 `--final`(미구현 0) 요구 — 아니면 종료 차단. DB MODE 는 건너뜀(2026-11-19 · 기준선 `tools/Harness/gate_baseline.tsv`) | 2 |

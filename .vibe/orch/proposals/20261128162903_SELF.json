@@ -1,0 +1,45 @@
+{
+  "id": "20261128162903_SELF",
+  "at": "2026-11-28T16:29:03+09:00",
+  "ms": 1795850943047,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/harness.json|tobe실측playwright기본표시방식이녹화시험마다webmffmpeg임",
+  "title": "사용자 지시 R270 같은 문제: tools/Harness/harness.json:18 TO-BE 실측(Playwright) 기본 표시 방식이 녹화(시험마다 webm, ffmpeg)임",
+  "evidence": "규칙 R270 \"실측 브라우저와 런처 표시 방식은 기능에 지장 없는 가장 가벼운 방식(창 없이 실행하고 필요한 시점만 캡처)을 기본값으로 함\" (원래 지시 2026-11-26 16:45 \"VM AS-IS 실측 시 필요한 지금은 녹화모드 입니다. 캡쳐만으로도 기능에 지장이 없으면 캡쳐로 변경해주세요. 기능에 지장이 있으면 지장없는 범위내의 가벼운 행위로 변경해주세요. 눈에 보이게 기동시키는 것도 현재는 필요 없어 보이니, BACKGROUND에서 실행하고 필요한 부분을 캡쳐\") · tools/Harness/harness.json:18   \"e2eView\": \"record\",",
+  "targets": [
+    "tools/Harness/harness.json"
+  ],
+  "before_after": "\"e2eView\": \"hidden\" 으로 바꿈. FAIL 캡처(screenshot only-on-failure)와 trace 는 그대로 둠",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/harness.json.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T16:31:33+09:00",
+      "by": "3acd3c",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T16:38:59+09:00",
+      "by": "3acd3c",
+      "what": "반영 완료(세션 직접 보완) · harness.json e2eView hidden, 실패 캡처·trace 유지, set_live_view selftest OK, run_all 124/124 PASS"
+    }
+  ],
+  "plain": {
+    "what": "실측 브라우저와 런처 표시 방식은 기능에 지장 없는 가장 가벼운 방식(창 없이 실행하고 필요한 시점만 캡처)을 기본값으로 함 규칙을 tools/Harness/harness.json 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R270|tools/Harness/harness.json",
+  "kind": "fix",
+  "claimedBy": "3acd3c",
+  "waitNote": "",
+  "appliedMs": 1795851539448
+}

@@ -12,28 +12,28 @@
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
 | event:dsdmMain.Changed | SpdMain_Changed | 1011 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=get_userinfo] | BIZ_MATCH |  |
-| event:dsdmMain.Changed | SpdMain_Changed | 1011 | FP\Common\PICAlarm#get_userinfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql |
+| event:dsdmMain.Changed | SpdMain_Changed | 1011 | FP\Common\PICAlarm#get_userinfo | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql |
 | button:FindButton | FindButton > FindData | 728 | FP_Common.PR_UI_COMMON_POPUP | MATCH | SP PR_UI_COMMON_POPUP |
 | event:this.btnSave.Click | btnSave_Click | 1078 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=max_pic_ref] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 1078 | FP\Common\PICAlarm#max_pic_ref | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql |
+| event:this.btnSave.Click | btnSave_Click | 1078 | FP\Common\PICAlarm#max_pic_ref | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql |
 | event:this.btnSave.Click | btnSave_Click | 1154 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=save_alarm] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 1154 | FP\Common\PICAlarm#save_alarm | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | btnSave_Click | 1154 | FP\Common\PICAlarm#save_alarm | MATCH | [update-batch]  |
 | event:this.btnSave.Click | btnSave_Click | 1158 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_pic_memo] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 1158 | FP\Common\PICAlarm#save_pic_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_save_pic_memo.sql |
+| event:this.btnSave.Click | btnSave_Click | 1158 | FP\Common\PICAlarm#save_pic_memo | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_save_pic_memo.sql |
 | event:this.btnSave.Click | btnSave_Click | 1166 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_pic_memo] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 1166 | FP\Common\PICAlarm#save_pic_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_save_pic_memo.sql |
+| event:this.btnSave.Click | btnSave_Click | 1166 | FP\Common\PICAlarm#save_pic_memo | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_save_pic_memo.sql |
 | event:this.Load | Form_Load > InitControls | 246 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_color_memo] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 246 | FP\Common\PICAlarm#find_color_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_color_memo.sql |
+| event:this.Load | Form_Load > InitControls | 246 | FP\Common\PICAlarm#find_color_memo | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_color_memo.sql |
 | event:this.Load | Form_Load > InitControls | 298 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_alarm] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 298 | FP\Common\PICAlarm#find_alarm | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
+| event:this.Load | Form_Load > InitControls | 298 | FP\Common\PICAlarm#find_alarm | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
 | event:this.Load | Form_Load > InitControls | 361 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls > RefreshCateCombo | 425 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Category] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls > RefreshCateCombo | 425 | FP\Common\PICAlarm#find_Category | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql |
+| event:this.Load | Form_Load > InitControls > RefreshCateCombo | 425 | FP\Common\PICAlarm#find_Category | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql |
 | event:this.Load | Form_Load > InitControls > RefreshCateCombo | 426 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Category_Color] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls > RefreshCateCombo | 426 | FP\Common\PICAlarm#find_Category_Color | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql |
+| event:this.Load | Form_Load > InitControls > RefreshCateCombo | 426 | FP\Common\PICAlarm#find_Category_Color | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql |
 | event:this.Load | Form_Load > InitControls > RefreshColorCombo | 592 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.usrButton2.Click | usrButton2_Click | 1230 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_alarm] | BIZ_MATCH |  |
-| event:this.usrButton2.Click | usrButton2_Click | 1230 | FP\Common\PICAlarm#find_alarm | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
+| event:this.usrButton2.Click | usrButton2_Click | 1230 | FP\Common\PICAlarm#find_alarm | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -48,14 +48,14 @@
 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=save_alarm] | BIZ_MATCH | 1 |  |  |  |
 | FP_Common.PR_UI_COMMON_POPUP | MATCH | 1 | SP PR_UI_COMMON_POPUP | EXEC:PR_UI_COMMON_POPUP | ⚠ DB에 SP 없음 |
 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | 2 | SP PR_UI_FP_PLAN_FORM_CODE | EXEC:PR_UI_FP_PLAN_FORM_CODE | ⚠ DB에 SP 없음 |
-| FP\Common\PICAlarm#find_alarm | MATCH_PATTERN | 2 | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql | SELECT:FP_AMEND_PIC_ALARM |  |
-| FP\Common\PICAlarm#find_Category | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
-| FP\Common\PICAlarm#find_Category_Color | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
-| FP\Common\PICAlarm#find_color_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_color_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\PICAlarm#get_userinfo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql | SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_GROUPINFO, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_USER |  |
-| FP\Common\PICAlarm#max_pic_ref | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\PICAlarm#save_alarm | MATCH_PATTERN | 1 | [update-batch]  |  |  |
-| FP\Common\PICAlarm#save_pic_memo | MATCH_PATTERN | 2 | [sql] foxquery_sql\FP_Common_PICAlarm_save_pic_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\PICAlarm#find_alarm | MATCH | 2 | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql | SELECT:FP_AMEND_PIC_ALARM |  |
+| FP\Common\PICAlarm#find_Category | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\PICAlarm#find_Category_Color | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\PICAlarm#find_color_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_color_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\PICAlarm#get_userinfo | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql | SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_GROUPINFO, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_USER |  |
+| FP\Common\PICAlarm#max_pic_ref | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\PICAlarm#save_alarm | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\PICAlarm#save_pic_memo | MATCH | 2 | [sql] foxquery_sql\FP_Common_PICAlarm_save_pic_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -144,19 +144,9 @@
 | RichTextBox | 1 | txtMemo |
 | SplitContainer | 1 | splitContainer1 |
 
-## 7. 확인 필요 (10건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1154 | btnSave_Click | FP\{?default:part_service}\PICAlarm#save_alarm | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1158 | btnSave_Click | FP\{?default:part_service}\PICAlarm#save_pic_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1166 | btnSave_Click | FP\{?default:part_service}\PICAlarm#save_pic_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 246 | InitControls | FP\{?default:part_service}\PICAlarm#find_color_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 298 | InitControls | FP\{?default:part_service}\PICAlarm#find_alarm | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1078 | btnSave_Click | FP\{?default:part_service}\PICAlarm#max_pic_ref | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1230 | usrButton2_Click | FP\{?default:part_service}\PICAlarm#find_alarm | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 425 | RefreshCateCombo | FP\{?default:part_service}\PICAlarm#find_Category | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 426 | RefreshCateCombo | FP\{?default:part_service}\PICAlarm#find_Category_Color | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1011 | SpdMain_Changed | FP\{?default:part_service}\PICAlarm#get_userinfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

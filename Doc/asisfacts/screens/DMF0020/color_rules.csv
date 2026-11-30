@@ -1,0 +1,6 @@
+﻿method,line,api,columns,expand,color_edit,color_view,cond,ref,raw
+EditButton,1214,SetBGColor2,<DYNAMIC:LOOP>,LOOP~,Gainsboro,Gainsboro,RAW(siMain.GetMaxRowIndex() != -1) && RAW(iResultCol > iStartCol),DMF0020_SalesFuturePrice:1214,"siMain.SetBGColor2(0, iStartCol, siMain.GetMaxRowIndex(), iResultCol, Color.Gainsboro)"
+EditButton,1215,SetBGColor2,<DYNAMIC:LOOP>,LOOP~,White,White,RAW(siMain.GetMaxRowIndex() != -1) && RAW(iResultCol > iStartCol),DMF0020_SalesFuturePrice:1215,"siMain.SetBGColor2(0, iResultMonth, siMain.GetMaxRowIndex(), iResultMonth, Color.White)"
+FindData,1444,SetBGColor2,<DYNAMIC:LOOP>,LOOP~,Gainsboro,Gainsboro,RAW(siMain.GetMaxRowIndex() >= 0) && RAW(iResultCol > iStartCol),DMF0020_SalesFuturePrice:1444,"siMain.SetBGColor2(0, iStartCol, siMain.GetMaxRowIndex(), iResultCol, Color.Gainsboro)"
+FindData,1445,SetBGColor2,<DYNAMIC:LOOP>,LOOP~,White,White,RAW(siMain.GetMaxRowIndex() >= 0) && RAW(iResultCol > iStartCol),DMF0020_SalesFuturePrice:1445,"siMain.SetBGColor2(0, iResultMonth, siMain.GetMaxRowIndex(), iResultMonth, Color.White)"
+FindData,1485,SetBGColor2,,UNRESOLVED,Pink,Pink,"!(COL(COL_LIST)=="""")",DMF0020_SalesFuturePrice:1485,"siMain.SetBGColor2(iRow, iResultCol, iRow, iResultCol, Color.Pink)"

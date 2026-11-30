@@ -23,6 +23,7 @@ csv.field_size_limit(10 ** 8)
 PY = sys.executable
 SMOKE_RULES = {'SC1', 'SC2', 'G3', 'K1', 'K2', 'K4', 'H7', 'J1', 'J2', 'C1', 'I2', 'A5'}   # run_verify.py 와 같은 표: smoke/auth 요약으로 판정
 SNAP_RULES = {'H4', 'A5', 'G4', 'K4', 'H6'}
+SMOKE_SRC = re.compile(r'E2E smoke (?:cond|common)\b')   # T706: mapping_trace ev_e2e 가 붙이는 스모크 요약 출처 표지
 ES_KIND = re.compile(r'E2E (authcrud|crud|auth)\b|\b(authcrud|crud|auth)\.spec')
 # 사후 정적 검사 묶음(run_verify stage_post 의 DB, 정적 검사. 화면 조작 없음)
 POST_STATIC = ['save_audit.py', 'menu_auth_sync.py', 'sp_branch_check.py', 'a1_live.py', 'asis_live_rows.py', 'sp_dml_check.py', 'i18n_static.py', 'lookup_check.py', 'sort_ci_check.py',
@@ -79,6 +80,9 @@ def pick_tests(rows, res, own):
         rid = r['row_id']; rule = (r.get('rule_id') or '').upper(); tg = r.get('target') or ''
         if rule in SMOKE_RULES:
             kinds |= {'smoke'} | ({'auth', 'authcrud'} if rule in ('J1', 'J2', 'C1') else set())
+        # T706(2026-11-27 SCP0005 T-50c6a15b H6 '증거 E2E smoke cond popup' · row_run 13:24 규칙 소유 시험만 골라 미측정): 판정 출처가 스모크 요약(mapping_trace ev_e2e)인 행은 규칙과 관계없이 스모크 재실행
+        if SMOKE_SRC.search(' '.join(str(r.get(k) or '') for k in ('evidence', 'tobe_ref', 'note'))):
+            kinds.add('smoke'); continue
         if rule in SNAP_RULES and '스냅샷' in tg:
             snap = True
         if ' 시나리오 ' in tg and tg.partition(' 시나리오 ')[2]:
@@ -288,6 +292,19 @@ def main(argv):
         subprocess.run(['node', 'runlock.js', 'release', 'verify', mid], cwd=E2E, capture_output=True)
     after_led = {r['row_id']: r for r in _read(os.path.join(vd, 'verify_ledger.csv'))}
     fc = {r.get('fact_id'): r for r in _read(os.path.join(vd, 'llm_facts.csv'))}
+    # T705(2026-11-27 SCP0005 H2 V-0810a59e 등 4행 row_run 13:16 '1 skipped' 인데 FAIL 그대로 닫힘): Playwright 묶음 행은 이번 실행이 그 행 결과를 새로 썼을 때만 닫는다.
+    #   e2e_results.json 행 항목(run 값·판정·증거)이 실행 전과 같으면 시험이 건너뛰어졌거나 그 행을 재지 않은 것 = 미측정 → 열림
+    try:
+        res_after = {x['row_id']: x for x in json.load(open(os.path.join(vd, 'e2e_results.json'), encoding='utf-8'))}
+    except (OSError, ValueError):
+        res_after = {}
+    unmeasured = set()
+    for r in groups.get('e2e', []):
+        i = r['row_id']; b0, a0 = res.get(i), res_after.get(i)
+        if SMOKE_SRC.search(' '.join(str(r.get(k) or '') for k in ('evidence', 'tobe_ref', 'note'))):
+            continue   # T706: 스모크 요약 출처 행은 e2e_results.json 이 아니라 스모크 요약으로 판정(원장 판정으로 봄)
+        if a0 is None or (b0 is not None and (b0.get('run'), b0.get('result'), b0.get('evidence')) == (a0.get('run'), a0.get('result'), a0.get('evidence'))):
+            unmeasured.add(i)
     out, opened = [], 0
     print(f'[행별 결과] {(time.time() - t0) / 60:.1f}분', flush=True)
     for i in ids:
@@ -298,6 +315,8 @@ def main(argv):
         else:
             res_ = a['result'] if a else '(원장에 없음)'
             st = '열림' if res_ in ('ERROR', '(원장에 없음)') else '닫힘'
+            if i in unmeasured:   # T705
+                st = '열림'; res_ = f'{res_}(이번 실행 미측정)'
         opened += st == '열림'
         ev = ' '.join(((a or {}).get('evidence') or '').split())[:140]
         print(f"  {st} {i}: {before.get(i) or '-'} → {res_} · {ev}", flush=True)

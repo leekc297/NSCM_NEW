@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+TypeError: 'int' object is not iterable
+['at', 'screens', 'snapshot', 'fail', 'changed_cells', 'changed_by_screen', 'transitions', 'row_diff', 'examples', 'unknown_before', 'raw_rules_before', 'raw_atoms_before', 'loop_approx_before', 'unresolved_before', 'unknown_after', 'raw_rules_after', 'raw_atoms_after', 'loop_approx_after', 'unresolved_after']

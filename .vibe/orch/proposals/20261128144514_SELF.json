@@ -1,0 +1,112 @@
+{
+  "id": "20261128144514_SELF",
+  "at": "2026-11-28T14:45:14+09:00",
+  "ms": 1795844714751,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn as 사이트 fcst type 다른 표 조회 조건 예외 목록 등록",
+  "title": "DMF0003 AS 사이트·FCST TYPE 다른 표 조회 조건 = 예외 목록 등록",
+  "evidence": "입력 묶음 L2 6건(DMF0003 spdMain_ComboSelChange:3482·3502·3507·3573·3588·3598)과 'L2|dtAsFcstType.Select(…' 4건(:3502·3507·3573·3588). 원문 GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs:3452~3456 dtAsSalesSite = Data.Common(Data.Type.AS_FROM_SITE, …Division…), dtAsFcstType = GetLookupValues(\"FCST_TYPE\",\"DM Planner (W/S)\",…). :3465 dtAsSalesSite.Select(\"Name = '…ScmSiteId…'\").Length > 0, :3500 dtAsFcstType.Select(\"Code = '…FcstType…'\").Length > 0, :3559~3568 같은 조회와 비교. 두 표는 화면 그리드 밖 공통코드·LOOKUP 조회 결과라 평가기 원자(GROUP·DIV·COL·SRCH·SHEET·EXISTS·AUTH)로 평가할 재료가 없음. 같은 종류 선례: 예외 목록 4행 SCP0007 strTO_SITE_TYPE(다른 표 조회).",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: 예외 목록에 이 조건 행이 없어 묶음 2개(합계 10건)가 매번 보완 대상으로 다시 뜸. 변경 후: 끝에 1행 추가. screen=DMF0003, ref=[Ss]pdMain_ComboSelChange:\\d+, pattern=dtAs(?:SalesSite|FcstType)\\.Select\\(, reason=\"다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE · dtAsFcstType = GetLookupValues FCST_TYPE 'DM Planner (W/S)') 결과에 그리드 칸 값이 있는지 검사(DMF0003_MktFcst.cs:3452~3456 · 3465 · 3500 · 3559~3568) · 평가 재료 없음\", decided_at=반영 시각 date 실행값, by=VMO 원문 확인. 진행 기록에 '- HH:MM 추가:' 1줄.",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py 로 두 묶음(dtAsSalesSite 6건 · dtAsFcstType 4건)이 items 에서 빠지고 ignored 에 새 사유가 생겼는지 확인 2) 같은 실행에서 DMF0003 외 화면 건수 변화 0 확인 3) lockfacts_scan.py 자체 시험(예외 일치) PASS.",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 1행을 지우고 lockfacts_scan.py 재실행으로 두 묶음 복귀를 확인함.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T15:06:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T15:10:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1506"
+    },
+    {
+      "at": "2026-11-28T15:11:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T15:17:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T15:17:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-11-28 15:11 반영 전 '[lockfacts_scan] 51화면 · L1 344 · L2 226 · L3 24 · L4 27 · 묶음 140개 · 예외 627' → 15:12 반영 뒤 '[lockfacts_scan] 51화면 · L1 344 · L2 216 · L3 24 · L4 27 · 묶음 138개 · 예외 637'. 대상 묶음 6 · 4 → 0, DMF0003 외 묶음 건수 553 → 553, --selftest ALL PASS → ALL PASS · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-11-28T15-11-06_claude_orch.log",
+      "sec": 103,
+      "costUsd": 1.0278131000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|dtAsSalesSite.Select(\"Name = '\" + (siMain.GetValue(e.Row, siMain.GetColumnIndex(",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795845964386,
+  "autoFp": "0161d2803a",
+  "applyStartMs": 1795846265348,
+  "verifyJudge": {
+    "at": "2026-11-28T15:12:55+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self1506",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795846662387,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py --out <임시> --top 500 반영 전·뒤 비교. 묶음 GONE: L2 dtAsSalesSite.Select(e.Row…) 6건, L2 dtAsFcstType.Select(e.Row…) 4건. ignored 새 사유 '다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE · dtAsFcstT…' None → 10"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행 비교. DMF0003 외 묶음 건수 합 553 → 553, 새 묶음 0, 건수 바뀐 묶음 0, L1 344·L3 24·L4 27 유지"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --selftest: PASS 예외 일치 · PASS 예외 화면 다름 · ALL PASS(반영 전·뒤 같음)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-28 15:11 반영 전 '[lockfacts_scan] 51화면 · L1 344 · L2 226 · L3 24 · L4 27 · 묶음 140개 · 예외 627' → 15:12 반영 뒤 '[lockfacts_scan] 51화면 · L1 344 · L2 216 · L3 24 · L4 27 · 묶음 138개 · 예외 637'. 대상 묶음 6 · 4 → 0, DMF0003 외 묶음 건수 553 → 553, --selftest ALL PASS → ALL PASS",
+    "note": "예외 1행 decided_at 2026-11-28 15:12(date 실행값). 원문 DMF0003_MktFcst.cs:3452~3456 · 3558~3562 확인. 범위 밖으로 남긴 것: DMF0003 spdMain_ClipboardPasted:6556·6577·6582 같은 조회 묶음 2개 5건(cs:6530 FCST_TYPE 'EDIT_MODE' 조회, 원문 미확인) = 다음 개선안 후보. 스캔 출력은 .vibe/orch/selfcheck 아래 임시 파일로 받고 비교 뒤 삭제(기본 lockfacts_scan.json 미변경)."
+  },
+  "snap": "prop_20261128144514_SELF"
+}

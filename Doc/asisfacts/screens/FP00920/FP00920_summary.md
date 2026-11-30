@@ -23,13 +23,13 @@
 | unreached:(진입점 미연결) | FindAttribute | 673 | FP_Master.PR_UI_FP00180_FINDATTRIBUTE | MATCH | SP PR_UI_FP00180_FINDATTRIBUTE |
 | unreached:(진입점 미연결) | FindFormAttribute | 693 | FP_Master.PR_UI_FP00180_FINDFORMATTRIBUTE | MATCH | SP PR_UI_FP00180_FINDFORMATTRIBUTE |
 | unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 749 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=FP00920_Shipping_Result_EXCEL_UPDATE_BATCH] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 749 | FP\{?default:part_service}\FP00920_Shipping_Result#FP00920_Shipping_Result_EXCEL_UPDATE_BATCH | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 749 | FP\Common\FP00920_Shipping_Result#FP00920_Shipping_Result_EXCEL_UPDATE_BATCH | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 760 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 760 | FP\{?default:part_service}\FP00920_Shipping_Result#delete_Excel_buffer | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 760 | FP\Common\FP00920_Shipping_Result#delete_Excel_buffer | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 764 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 764 | FP\{?default:part_service}\FP00920_Shipping_Result#insert_Excel_buffer | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 764 | FP\Common\FP00920_Shipping_Result#insert_Excel_buffer | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 768 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 768 | FP\{?default:part_service}\FP00920_Shipping_Result#find_Excel_buffer_validation | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 768 | FP\Common\FP00920_Shipping_Result#find_Excel_buffer_validation | NOT_IN_FOXQUERY |  |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -47,10 +47,10 @@
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH | 1 |  |  |  |
 | FP_Master.PR_UI_FP00180_FINDATTRIBUTE | MATCH | 1 | SP PR_UI_FP00180_FINDATTRIBUTE | EXEC:PR_UI_FP00180_FINDATTRIBUTE | ⚠ DB에 SP 없음 |
 | FP_Master.PR_UI_FP00180_FINDFORMATTRIBUTE | MATCH | 1 | SP PR_UI_FP00180_FINDFORMATTRIBUTE | EXEC:PR_UI_FP00180_FINDFORMATTRIBUTE | ⚠ DB에 SP 없음 |
-| FP\{?default:part_service}\FP00920_Shipping_Result#delete_Excel_buffer | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\FP00920_Shipping_Result#find_Excel_buffer_validation | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\FP00920_Shipping_Result#FP00920_Shipping_Result_EXCEL_UPDATE_BATCH | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\FP00920_Shipping_Result#insert_Excel_buffer | UNRESOLVED | 1 |  |  |  |
+| FP\Common\FP00920_Shipping_Result#delete_Excel_buffer | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\FP00920_Shipping_Result#find_Excel_buffer_validation | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\FP00920_Shipping_Result#FP00920_Shipping_Result_EXCEL_UPDATE_BATCH | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\FP00920_Shipping_Result#insert_Excel_buffer | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -118,10 +118,10 @@
 ## 7. 확인 필요 (4건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 760 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP00920_Shipping_Result#delete_Excel_buffer | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 768 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP00920_Shipping_Result#find_Excel_buffer_validation | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 749 | FP00180_SaveDataDelegate | FP\{?default:part_service}\FP00920_Shipping_Result#FP00920_Shipping_Result_EXCEL_UPDATE_BATCH | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 764 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP00920_Shipping_Result#insert_Excel_buffer | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
+| 760 | FP00180_ValidateDataDelegate | FP\Common\FP00920_Shipping_Result#delete_Excel_buffer | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 768 | FP00180_ValidateDataDelegate | FP\Common\FP00920_Shipping_Result#find_Excel_buffer_validation | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 749 | FP00180_SaveDataDelegate | FP\Common\FP00920_Shipping_Result#FP00920_Shipping_Result_EXCEL_UPDATE_BATCH | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 764 | FP00180_ValidateDataDelegate | FP\Common\FP00920_Shipping_Result#insert_Excel_buffer | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

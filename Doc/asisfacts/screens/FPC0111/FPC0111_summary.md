@@ -14,35 +14,35 @@
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
 | event:dsdmMain.Changed | SpdMain_Changed | 604 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=get_userinfo] | BIZ_MATCH |  |
-| event:dsdmMain.Changed | SpdMain_Changed | 604 | FP\{?default:part_service}\AmendMemo#get_userinfo | UNRESOLVED |  |
+| event:dsdmMain.Changed | SpdMain_Changed | 604 | FP\Common\AmendMemo#get_userinfo | NOT_IN_FOXQUERY |  |
 | event:dsdmMain.Changed | SpdMain_Changed | 708 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=get_userinfo] | BIZ_MATCH |  |
-| event:dsdmMain.Changed | SpdMain_Changed | 708 | FP\Common\PICAlarm#get_userinfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql |
+| event:dsdmMain.Changed | SpdMain_Changed | 708 | FP\Common\PICAlarm#get_userinfo | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql |
 | button:FindButton | FindButton > FindData | 391 | FP_Common.PR_UI_COMMON_POPUP | MATCH | SP PR_UI_COMMON_POPUP |
 | button:FindButton | FindButton > FindData | 425 | FP_Common.PR_UI_COMMON_POPUP | MATCH | SP PR_UI_COMMON_POPUP |
 | event:this.btnSave.Click | usrButton3_Click | 766 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=max_pic_ref] | BIZ_MATCH |  |
-| event:this.btnSave.Click | usrButton3_Click | 766 | FP\Common\PICAlarm#max_pic_ref | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql |
+| event:this.btnSave.Click | usrButton3_Click | 766 | FP\Common\PICAlarm#max_pic_ref | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql |
 | event:this.btnSave.Click | usrButton3_Click | 809 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=save_alarm] | BIZ_MATCH |  |
-| event:this.btnSave.Click | usrButton3_Click | 809 | FP\Common\PICAlarm#save_alarm | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | usrButton3_Click | 809 | FP\Common\PICAlarm#save_alarm | MATCH | [update-batch]  |
 | event:this.btnSave.Click | usrButton3_Click | 813 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH |  |
-| event:this.btnSave.Click | usrButton3_Click | 813 | FP\Common\PICAlarm#save_memo | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | usrButton3_Click | 813 | FP\Common\PICAlarm#save_memo | MATCH | [update-batch]  |
 | event:this.btnSave.Click | usrButton3_Click | 821 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH |  |
-| event:this.btnSave.Click | usrButton3_Click | 821 | FP\Common\PICAlarm#save_memo | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | usrButton3_Click | 821 | FP\Common\PICAlarm#save_memo | MATCH | [update-batch]  |
 | event:this.Load | Form_Load > InitControls | 229 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 229 | FP\Common\AmendMemo#find_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
+| event:this.Load | Form_Load > InitControls | 229 | FP\Common\AmendMemo#find_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
 | event:this.Load | Form_Load > InitControls | 245 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 245 | FP\Common\PICAlarm#find_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_memo.sql |
+| event:this.Load | Form_Load > InitControls | 245 | FP\Common\PICAlarm#find_memo | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_memo.sql |
 | event:this.Load | Form_Load > InitControls | 245 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_alarm] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 245 | FP\{?default:part_service}\AmendMemo#find_alarm | UNRESOLVED |  |
+| event:this.Load | Form_Load > InitControls | 245 | FP\Common\AmendMemo#find_alarm | NOT_IN_FOXQUERY |  |
 | event:this.Load | Form_Load > InitControls | 279 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_alarm] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 279 | FP\Common\PICAlarm#find_alarm | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
+| event:this.Load | Form_Load > InitControls | 279 | FP\Common\PICAlarm#find_alarm | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
 | event:this.usrButton2.Click | usrButton2_Click | 885 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_alarm] | BIZ_MATCH |  |
-| event:this.usrButton2.Click | usrButton2_Click | 885 | FP\Common\PICAlarm#find_alarm | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
+| event:this.usrButton2.Click | usrButton2_Click | 885 | FP\Common\PICAlarm#find_alarm | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql |
 | event:this.usrButton3.Click | usrButton3_Click | 757 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=max_pic_ref] | BIZ_MATCH |  |
-| event:this.usrButton3.Click | usrButton3_Click | 757 | FP\{?default:part_service}\AmendMemo#max_pic_ref | UNRESOLVED |  |
+| event:this.usrButton3.Click | usrButton3_Click | 757 | FP\Common\AmendMemo#max_pic_ref | NOT_IN_FOXQUERY |  |
 | event:this.usrButton3.Click | usrButton3_Click | 789 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=save_alarm] | BIZ_MATCH |  |
-| event:this.usrButton3.Click | usrButton3_Click | 789 | FP\{?default:part_service}\AmendMemo#save_alarm | UNRESOLVED |  |
+| event:this.usrButton3.Click | usrButton3_Click | 789 | FP\Common\AmendMemo#save_alarm | NOT_IN_FOXQUERY |  |
 | event:this.usrButton3.Click | usrButton3_Click | 791 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH |  |
-| event:this.usrButton3.Click | usrButton3_Click | 791 | FP\Common\AmendMemo#save_memo | MATCH_PATTERN | [update-batch]  |
+| event:this.usrButton3.Click | usrButton3_Click | 791 | FP\Common\AmendMemo#save_memo | MATCH | [update-batch]  |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -54,18 +54,18 @@
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=max_pic_ref] | BIZ_MATCH | 2 |  |  |  |
 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=save_alarm] | BIZ_MATCH | 2 |  |  |  |
 | FP_Common.PR_UI_COMMON_POPUP | MATCH | 2 | SP PR_UI_COMMON_POPUP | EXEC:PR_UI_COMMON_POPUP | ⚠ DB에 SP 없음 |
-| FP\{?default:part_service}\AmendMemo#find_alarm | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\AmendMemo#get_userinfo | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\AmendMemo#max_pic_ref | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\AmendMemo#save_alarm | UNRESOLVED | 1 |  |  |  |
-| FP\Common\AmendMemo#find_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#save_memo | MATCH_PATTERN | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\PICAlarm#find_alarm | MATCH_PATTERN | 2 | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql | SELECT:FP_AMEND_PIC_ALARM |  |
-| FP\Common\PICAlarm#find_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\PICAlarm#get_userinfo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql | SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_GROUPINFO, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_USER |  |
-| FP\Common\PICAlarm#max_pic_ref | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\PICAlarm#save_alarm | MATCH_PATTERN | 1 | [update-batch]  |  |  |
-| FP\Common\PICAlarm#save_memo | MATCH_PATTERN | 2 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#find_alarm | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\AmendMemo#find_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#get_userinfo | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\AmendMemo#max_pic_ref | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\AmendMemo#save_alarm | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\AmendMemo#save_memo | MATCH | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\PICAlarm#find_alarm | MATCH | 2 | [sql] foxquery_sql\FP_Common_PICAlarm_find_alarm.sql | SELECT:FP_AMEND_PIC_ALARM |  |
+| FP\Common\PICAlarm#find_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\PICAlarm#get_userinfo | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_get_userinfo.sql | SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_GROUPINFO, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_USER |  |
+| FP\Common\PICAlarm#max_pic_ref | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_max_pic_ref.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\PICAlarm#save_alarm | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\PICAlarm#save_memo | MATCH | 2 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -149,23 +149,13 @@
 | SplitContainer | 2 | splitContainer1, splitContainer1 |
 | TextBox | 1 | txtAlarm |
 
-## 7. 확인 필요 (14건)
+## 7. 확인 필요 (4건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 809 | usrButton3_Click | FP\{?default:part_service}\PICAlarm#save_alarm | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 789 | usrButton3_Click | FP\{?default:part_service}\AmendMemo#save_alarm | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 813 | usrButton3_Click | FP\{?default:part_service}\PICAlarm#save_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 821 | usrButton3_Click | FP\{?default:part_service}\PICAlarm#save_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 791 | usrButton3_Click | FP\{?default:part_service}\AmendMemo#save_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 245 | InitControls | FP\{?default:part_service}\PICAlarm#find_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 279 | InitControls | FP\{?default:part_service}\PICAlarm#find_alarm | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 766 | usrButton3_Click | FP\{?default:part_service}\PICAlarm#max_pic_ref | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 885 | usrButton2_Click | FP\{?default:part_service}\PICAlarm#find_alarm | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 229 | InitControls | FP\{?default:part_service}\AmendMemo#find_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 245 | InitControls | FP\{?default:part_service}\AmendMemo#find_alarm | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 757 | usrButton3_Click | FP\{?default:part_service}\AmendMemo#max_pic_ref | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 708 | SpdMain_Changed | FP\{?default:part_service}\PICAlarm#get_userinfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 604 | SpdMain_Changed | FP\{?default:part_service}\AmendMemo#get_userinfo | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
+| 789 | usrButton3_Click | FP\Common\AmendMemo#save_alarm | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 245 | InitControls | FP\Common\AmendMemo#find_alarm | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 757 | usrButton3_Click | FP\Common\AmendMemo#max_pic_ref | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 604 | SpdMain_Changed | FP\Common\AmendMemo#get_userinfo | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

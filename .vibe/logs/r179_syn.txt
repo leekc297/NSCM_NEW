@@ -1,0 +1,45 @@
+PASS orchestra(ko): 스크립트 1개 구문 
+PASS orchestra(ko): 같은 이름 함수 선언 없음 
+PASS orchestra: 오류 보고 코드 포함 
+PASS orchestra: 자가진단 · 이력 탭 함수 
+PASS jobs(ko): 스크립트 1개 구문 
+PASS jobs(ko): 같은 이름 함수 선언 없음 
+PASS jobs: 오류 보고 코드 포함 
+PASS workbench(ko): 스크립트 1개 구문 
+PASS workbench(ko): 같은 이름 함수 선언 없음 
+PASS orchestra(en): 스크립트 1개 구문 
+PASS orchestra(en): 같은 이름 함수 선언 없음 
+PASS jobs(en): 스크립트 1개 구문 
+PASS jobs(en): 같은 이름 함수 선언 없음 
+PASS workbench(en): 스크립트 1개 구문 
+PASS workbench(en): 같은 이름 함수 선언 없음 
+PASS flow(ko): 스크립트 1개 구문 
+PASS flow(ko): 같은 이름 함수 선언 없음 
+PASS flow: 칸마다 tabindex, role, onkeydown, aria-label 11
+PASS flow: aria-label = 화면 ID, 단계, 상태 
+PASS flow: 칸 onkeydown 구문 
+PASS flow: :focus-visible 테두리 
+PASS jobs: 화면 카드 tabindex, role, aria-label, onkeydown 
+PASS jobs: 카드 안 링크 tabindex 
+PASS jobs: 카드 :focus-visible 테두리 
+PASS jobs: 다시 그린 뒤 초점 되돌림 
+PASS orchestra: 탭 순서(Overview · Events · Fixes · Health · History · Agent · Dictionary · Logs) · 기능 탭 없음(2026-11-20 Dictionary 추가) board,inc,prop,self,hist,agent,dict,log
+PASS orchestra: Log 하위 탭 BE · FE · Task Log 
+PASS orchestra: 탭마다 패널 있음 
+PASS orchestra: 스크립트가 찾는 id 가 HTML 에 있음 
+PASS history.js: 고정 상태색 0줄 
+PASS workbench.js: 고정 상태색 0줄 
+PASS history.js: 목록 행과 링크 tabindex 1건 이상 
+PASS history.js: Enter, Space 로 열기 keydown 1건 이상 
+PASS history.js: :focus-visible 테두리 
+PASS workbench R8: 새 단계 이름 = title 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 | 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다
+PASS workbench R8: 판 제목 = title 1. 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다
+PASS workbench R8: 이름 없는 단계 = 준비 준비 | 준비
+PASS workbench R8: 첫 글로 이름을 정할 때 title 도 바뀜 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 | 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다
+PASS workbench R8: 준비 단계로 되돌릴 때 title 도 준비 준비 | 준비
+PASS workbench R8: 할 일 단계 이름과 판 제목 title 1. 할 일 1
+PASS jobs R2: .side 세로 스크롤, 세로 잘림 없음 width:300px;min-width:260px;border-right:1px solid var(--b);display:flex;flex-direction:column;min-height:0;background:var(--side);flex:0 0 auto;max-height:80%;width:auto !important;border-right:none;border-bottom:1px solid var(--b);border-radius:16px;overflow-x:hidden;overflow-y:auto;border-radius:14px
+PASS jobs R2: 시작 단추 줄 아래 고정, 불투명 배경 position:sticky;bottom:0;z-index:1;background:var(--vscode-editor-background)
+PASS jobs R2: 좁은 창 .side 높이 80% 하나 
+PASS jobs R2: 목록과 모듈 영역 안쪽 스크롤 유지 
+ALL PASS

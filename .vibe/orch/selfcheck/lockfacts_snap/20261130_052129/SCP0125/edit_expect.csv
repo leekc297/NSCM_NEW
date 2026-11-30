@@ -1,0 +1,27 @@
+﻿column,asis_visible,new_row,existing_row,new_row_cond,existing_cond,ambiguous,ref,control,sheet
+DIVISION_ID,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn | 신규행 SCP0125_Workbench:748 LockRange | 신규행 SCP0125_Workbench:780 LockRange | 신규행 SCP0125_Workbench:797 LockRange | 신규행 SCP0125_Workbench:828 LockRange,,MKT FCST
+VERSION_NO,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn | 신규행 SCP0125_Workbench:748 LockRange,,MKT FCST
+CUTOFF_YYYYMMDD,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+PROJECT_CODE,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+PROJECT_CODE_40,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+SCM_SITE_ID,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+NICK_NAME,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn | 신규행 SCP0125_Workbench:749 LockRange | 신규행 SCP0125_Workbench:782 LockRange | 신규행 SCP0125_Workbench:798 LockRange | 신규행 SCP0125_Workbench:829 LockRange,,MKT FCST
+ITEM_ID,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+FCST_TYPE,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn | 신규행 SCP0125_Workbench:750 LockRange,,MKT FCST
+FCST_TYPE_NAME,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+INCOTERMS,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+PLANT_SITE_ID,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+CELL_PROD_SITE_ID,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn | 신규행 SCP0125_Workbench:738 LockRange,,MKT FCST
+DUE_DATE,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn,,MKT FCST
+QTY,Y,Y,N,,잠금 (EditButton:518),,기존행 SCP0125_Workbench:518 LockColumn | 신규행 SCP0125_Workbench:751 LockRange | 신규행 SCP0125_Workbench:783 LockRange | 신규행 SCP0125_Workbench:799 LockRange | 신규행 SCP0125_Workbench:831 LockRange,,MKT FCST
+CHG_QTY,Y,Y,Y,,,,,,MKT FCST
+CHG_RSN,Y,Y,Y,,,,,,MKT FCST
+CHG_TYPE,Y,Y,N,,잠금 (EditButton:519),,기존행 SCP0125_Workbench:519 LockColumn | 신규행 SCP0125_Workbench:752 LockRange | 신규행 SCP0125_Workbench:784 LockRange | 신규행 SCP0125_Workbench:800 LockRange | 신규행 SCP0125_Workbench:832 LockRange,,MKT FCST
+LAST_UPDATED_BY,Y,Y,N,,잠금 (EditButton:519),,기존행 SCP0125_Workbench:519 LockColumn | 신규행 SCP0125_Workbench:752 LockRange | 신규행 SCP0125_Workbench:784 LockRange | 신규행 SCP0125_Workbench:800 LockRange | 신규행 SCP0125_Workbench:832 LockRange,,MKT FCST
+LAST_UPDATE_DATE,Y,Y,N,,잠금 (EditButton:519),,기존행 SCP0125_Workbench:519 LockColumn | 신규행 SCP0125_Workbench:752 LockRange | 신규행 SCP0125_Workbench:784 LockRange | 신규행 SCP0125_Workbench:800 LockRange | 신규행 SCP0125_Workbench:832 LockRange,,MKT FCST
+PRE_CHG_QTY,Y,Y,Y,,,,,,MKT FCST
+PRE_CHG_RSN,Y,Y,Y,,,,,,MKT FCST
+STOCK_TYPE,,Y,Y,,,,신규행 SCP0125_Workbench:781 LockRange | 신규행 SCP0125_Workbench:828 LockRange,,MKT FCST
+SEQ,,Y,Y,,,,신규행 SCP0125_Workbench:797 LockRange,,MKT FCST
+OPERATION_ID,,Y,Y,,,,신규행 SCP0125_Workbench:798 LockRange,,MKT FCST
+OPERATION_NAME,,Y,Y,,,,신규행 SCP0125_Workbench:830 LockRange,,MKT FCST

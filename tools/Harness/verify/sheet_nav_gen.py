@@ -317,6 +317,10 @@ def selftest():
 
 
 if __name__ == '__main__':
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 --dry 오타가 sheet_nav.json 덮어쓰기로 감
+    bad = {x for x in sys.argv[1:] if x.startswith('-')} - {'--selftest', '--dry', '--asis'}
+    if bad:
+        print(__doc__); sys.exit(0 if bad <= {'-h', '--help'} else 2)
     if '--selftest' in sys.argv:
         sys.exit(selftest())
     a = [x for x in sys.argv[1:] if not x.startswith('--')]

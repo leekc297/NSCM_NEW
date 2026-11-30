@@ -1,0 +1,43 @@
+{
+  "id": "20261127190521_VISION",
+  "at": "2026-11-27T19:05:21+09:00",
+  "ms": 1795773921495,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 자가진단 sn 가 도구 등록부 미등록만 찾았을 때 inventory_check.py write registry 로 tools/harness/readme.md 등록부를 갱신",
+  "title": "컨설팅: 자가진단 S4 가 도구 등록부 미등록만 찾았을 때 inventory_check.py --write-registry 로 tools/Harness/README.md 등록부를 갱신",
+  "evidence": "S4 2026-11-27 14:40 warn 'inventory_check REGISTRY 도구 287 · 등록부에 없는 도구 4 · 파일 없는 것 0 → --write-registry 로 갱신 · (미등록) formscen_scan.py, improve_discover.py, lockfacts_scan.py'. 3개 모두 VMO 반영 안이 11-26~27 에 만든 도구임(FORMSCEN 신설, LOCKFACTS). orch-selfcheck.js:234~239 는 보고만 함. scripts/rules/inventory_check.py:6, 361 write_registry 있음. 기록 문서 자동 갱신 선례는 result.json autoSyncDocs 2026-11-27 16:41",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_s4_registry.js (신규)"
+  ],
+  "before_after": "전: 미등록 도구가 생기면 S4 warn 이 사람이 갱신할 때까지 남음. 후: inventory_check 출력의 어긋남이 REGISTRY 하나이고 '파일 없음'이 0일 때만 python scripts/rules/inventory_check.py --write-registry 를 1회 실행함. 다시 잰 뒤 REGISTRY 가 사라지면 item 을 빼고 result.json autoRegistry {at, added:[파일]} 을 남김. 다른 어긋남이 같이 있거나 실행이 실패하면 지금처럼 warn 을 남김. 끄기 = harness.json orch.autoRegistry false",
+  "verify": "반영할 때: node tools/VibeManager/test/t_s4_registry.js. 가짜 inventory 출력으로 REGISTRY 단독이면 실행, 파일 없음 포함이면 미실행, 다른 항목이 같이 있으면 미실행. 이어서 node tools/VibeManager/test/run_all.js. 반영 뒤 확인: 다음 자가진단에서 S4 count 0, tools/Harness/README.md TOOL-REGISTRY 구간에 3개 도구 행, result.json autoRegistry",
+  "rollback": "orch-selfcheck.js .bak_<태그> 복원, README.md 등록부 구간은 git checkout 으로 이전 판 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T19:57:22+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T19:57:52+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T20:04:51+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · S-Z"
+    }
+  ],
+  "kind": "fix",
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795777491957
+}

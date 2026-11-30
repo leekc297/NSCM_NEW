@@ -1,0 +1,119 @@
+{
+  "id": "20261127220209_REVIEW",
+  "at": "2026-11-27T22:02:09+09:00",
+  "ms": 1795784529412,
+  "source": "review",
+  "status": "applied",
+  "sig": "saveprobe_phase_timing",
+  "title": "저장 세부 시험의 칸별 왕복 시간을 입력, 저장 응답, 재조회, 원복 저장 구간으로 나눠 기록",
+  "evidence": ".vibe/logs/2026-11-27T10-39-50_SCP0005_1_CheckList...log: E2E 75.9분 = 동시 읽기 27.1분 + 순서대로 실행 48.8분(시험 13개). 순서대로 실행 중 '저장 세부(F1·F6)' 11.3분(줄 591). 칸마다 [저장 세부] 시작~끝 15~22초(줄 525~555, LT_TYPE 15초, FROM_COUNTRY 21초, FROM_CITY 22초). 칸 안 어느 구간(입력, 저장 응답, 재조회, 원복)이 시간을 쓰는지 기록 없음. Doc/verify/SCP0005/run_timing.json 2026-11-27 10:39:51 실행 119.4분 중 e2e 76.0분(CheckList 목표 30분)",
+  "targets": [
+    "tools/E2E/lib/saveprobe.ts",
+    "Doc/e2e/specs/_verify.spec.ts"
+  ],
+  "before_after": "cellRoundTrip(saveprobe.ts:190)이 결과만 반환하고 spec 의 stamp 는 칸 시작과 끝만 찍음 → cellRoundTrip 이 phaseMs{edit, save, requery, restore}를 같이 반환. _verify.spec.ts 저장 세부 시험의 '[저장 세부] <칸> 끝' 줄에 구간별 초를 붙이고, 시험이 끝날 때 칸 전체의 구간 합계를 1줄로 출력",
+  "verify": "tools/E2E/lib/saveprobe.ts 안 'phaseMs' 수: 반영 전 0 → 반영 뒤 1 이상. 다음 SCP0005 CheckList 로그에서 구간 초가 붙은 '[저장 세부] … 끝' 줄 수: 반영 전 0 → 반영 뒤 왕복한 칸 수(반영 전 미측정)",
+  "rollback": "VMO 반영 백업으로 saveprobe.ts, _verify.spec.ts 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "측정 추가. 판정과 시험 순서는 그대로이고 로그와 시간 기록 칸만 늘어남",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T22:14:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T22:19:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self2214"
+    },
+    {
+      "at": "2026-11-27T22:19:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T22:26:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T22:26:42+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 다음 SCP0005 CheckList 로그에서 구간 초가 붙은 '[저장 세부] … 끝' 줄 수: 반영 전 0 → 반영 뒤 왕복한 칸 수(반영 전 미측정) (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-27T22:26:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-11-27 22:21 기준. v1 saveprobe.ts 'phaseMs' 수 0 → 3(pass). tsc --noEmit 출력 없음, 오류 0. v2 는 다음 SCP0005 CheckList 로그가 필요해 반영 뒤 확인으로 남김 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-11-27T22-19-33_claude_orch.log",
+      "sec": 139,
+      "costUsd": 1.1443558000000003,
+      "files": [
+        "Doc/e2e/specs/_verify.spec.ts",
+        "tools/E2E/lib/saveprobe.ts"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "저장 확인 시험에서 칸 하나에 걸린 시간을 입력, 저장, 다시 조회, 원래 값 복원으로 나눠 로그에 남깁니다.",
+    "risk": "잘못되면 저장 확인 시험 로그 줄이 늘거나 시험이 시작하지 못하고 오류로 끝납니다.",
+    "undo": "반영 전 백업 파일 2개로 되돌립니다."
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795785275014,
+  "autoFp": "2467932a33",
+  "testsChecked": true,
+  "applyStartMs": 1795785572878,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "다음 SCP0005 CheckList 로그에서 구간 초가 붙은 '[저장 세부] … 끝' 줄 수: 반영 전 0 → 반영 뒤 왕복한 칸 수(반영 전 미측정)",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-27T22:21:57+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-27T22:21:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self2214",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795786002506,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep count 'phaseMs' in tools/E2E/lib/saveprobe.ts: 반영 전 0 → 반영 뒤 3. 자기 시험 node tools/E2E/node_modules/typescript/bin/tsc --noEmit -p tools/E2E/tsconfig.json --pretty false 출력 없음(오류 0, Doc/e2e/specs 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/saveprobe.ts",
+      "Doc/e2e/specs/_verify.spec.ts"
+    ],
+    "verify_result": "2026-11-27 22:21 기준. v1 saveprobe.ts 'phaseMs' 수 0 → 3(pass). tsc --noEmit 출력 없음, 오류 0. v2 는 다음 SCP0005 CheckList 로그가 필요해 반영 뒤 확인으로 남김",
+    "note": "cellRoundTrip 을 구간 시계 래퍼 + cellRoundTrip0 으로 나눔. saveReload 에 mark 인자를 추가해 저장 응답과 재조회 경계를 찍음. phaseMs = {edit, save, requery, restore, snap}. snap 은 afterSave DB 스냅샷 시간이며 재조회와 분리함. spec 은 칸별 재시도 합산값을 '[저장 세부] <칸> 끝 · 입력 x초 · 저장 응답 x초 · 재조회 x초 · 원복 x초' 로 찍고, 루프 뒤 '구간 합계 N칸' 1줄을 출력함. 결정 목록 기록과 git diff 줄 끝 확인은 미실행(diff 명령 승인 거절)"
+  },
+  "snap": "prop_20261127220209_REVIEW"
+}

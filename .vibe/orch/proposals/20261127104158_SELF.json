@@ -1,0 +1,129 @@
+{
+  "id": "20261127104158_SELF",
+  "at": "2026-11-27T10:41:58+09:00",
+  "ms": 1795743718792,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|applyset|approveheld",
+  "title": "반영 파일 집합 1회 계산: 백업, 되돌리기, 겹침 판정, CHANGELOG 목록, 설치 폴더 복사가 같은 집합을 씀",
+  "evidence": "orch-improve.js:339, 371, 443, 475, 485, 502, 510, 517, 524, 525, CHANGELOG L2435, L2428, L1831, L98 · 진단 사다리 묶음 L3|edits|orch-improve.js",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "변경 전: approveHeld 가 snap.kept, files, aiFiles(소문자), aiEd(원래 이름), outside, foreign, vmRel 을 쓰는 자리마다 따로 계산하고 readOps 를 4곳에서 부름. 변경 후: Claude 실행 직후 applySet(pr, snap, r) 를 1회 불러 { kept, absent, skipped, ai, aiNew, foreign, outside } 를 같은 정규화(win32 소문자 비교, 원래 이름 보관)로 만들고 restoreTargets, revertOutside, 겹침 판정(:510), changelogSelf(:525), 설치 폴더 복사 목록(:517)이 이 객체만 씀. 설치 폴더 복사 목록 = kept 와 ai 중 tools/VibeManager 파일(다른 작업이 바꾼 foreign 은 뺌)",
+  "verify": "1) grep -c 'readOps(' tools/VibeManager/orch-improve.js: 반영 전 4 → 반영 뒤 기대 1. 2) t_orch_improve.js 에 사례 재현 시험 추가: 반영 중 다른 작업이 바꾼 VM 파일 1개가 있을 때 changelogSelf 파일 목록과 설치 폴더 복사 목록에 없음, AI 가 새로 만든 대상 밖 파일은 되돌리기 대상에 있음, 삭제 안 로그 대상은 백업 안 함. 반영 전 미측정 → 반영 뒤 기대 시험 3건 PASS",
+  "rollback": "orch-improve.js, test/t_orch_improve.js 의 .bak_<태그> 복원",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인 사례 4절(L2435, L2428, L1831, L98). 고친 자리가 절마다 다르고 지금도 readOps 호출 4곳과 파일 이름 정규화 2종이 남음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T10:44:30+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T10:44:30+09:00",
+      "by": "S-Z",
+      "what": "경고: 대상 파일 겹침 tools/VibeManager/orch-improve.js (3acd3c 20261127104156_SELF), tools/VibeManager/test/t_claim_overlap.js (3acd3c 20261127104156_SELF), tools/VibeManager/test/t_fs_retry.js (3acd3c 20261127104156_SELF), tools/VibeManager/test/t_impact_rule.js (3acd3c 20261127104156_SELF), tools/VibeManager/test/t_incident_handler.js (3acd3c 20261127104156_SELF), tools/VibeManager/test/t_orch_afterwork.js (3acd3c 20261127104156_SELF) 외 21"
+    },
+    {
+      "at": "2026-11-27T11:17:03+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · orch-improve.js aiOps, applySet 1회 계산(restoreTargets, revertOutside, foreign, outside, CHANGELOG ai, 설치 복사 vmCopy). readOps( 4 → 1. t_orch_improve.js 사례 5건 ALL PASS, run_all 121/121 PASS 2069 FAIL 0(2026-11-27 11:16)"
+    }
+  ],
+  "plain": {
+    "what": "개선안을 반영할 때 어떤 파일이 이번 반영 것인지 한 번만 정해, 되돌리기와 기록과 설치 폴더 복사가 같은 목록을 쓰게 함",
+    "risk": "목록 기준이 하나로 바뀌어 설치 폴더 복사 파일 수가 지금과 달라질 수 있음. 다른 작업이 바꾼 VM 파일은 더 이상 복사되지 않음",
+    "undo": "VMO 창 개선안 탭의 되돌리기 버튼 또는 .bak_ 사본 복원"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-improve.js",
+        "fn": "approveHeld"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "applySet"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "restoreTargets"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "revertOutside"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "changelogSelf"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795745823200
+}

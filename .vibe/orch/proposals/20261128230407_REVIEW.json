@@ -1,0 +1,42 @@
+{
+  "id": "20261128230407_REVIEW",
+  "at": "2026-11-28T23:04:07+09:00",
+  "ms": 1795874647267,
+  "source": "review",
+  "status": "applied",
+  "sig": "asislive|basic fail note",
+  "title": "AS-IS 실측 기본 실측 실패 문구에 일괄 표의 사유(대상 화면 수, 계정, why, opened)를 넣음",
+  "evidence": "events.jsonl 4123행 S1.liveScreen FAIL exit 3, DMF0082, 2026-11-24T18:45:58, why '[ERROR] 기본 실측 실패(rc 0) — 화면을 열지 못했거나 환경 미비'. 같은 실행 로그 .vibe/logs/2026-11-24T18-45-24_wb2_3_AS-IS…log 9행 '메뉴 화면 2개(프로그램 경로 있음) · 이번 대상 0개 · 계정 WJDF' 가 실제 사유인데 15행 오류 문구에 빠짐. 원인 = tools/AsisLive/asis_live_screen.py:272~273 이 rc_b 0 이고 opened 거짓일 때 out['basic'] 의 status, why 를 note 에 넣지 않음",
+  "targets": [
+    "tools/AsisLive/asis_live_screen.py"
+  ],
+  "before_after": "note '기본 실측 실패(rc 0) — 화면을 열지 못했거나 환경 미비' → rc 0 이고 opened 거짓이면 '기본 실측 실패: 화면 안 열림(일괄 표 status …, why …, measured_at …)', 일괄 표에 이 화면 행이 없으면 '기본 실측 대상 0개(계정 …)' 로 씀. rc 3, 5 문구는 그대로 둠",
+  "verify": "Grep '기본 실측 실패\\(rc %s\\)' tools/AsisLive/asis_live_screen.py: 반영 전 1 → 반영 뒤 0. Grep '대상 0개' tools/AsisLive/asis_live_screen.py: 반영 전 0 → 반영 뒤 1 이상. python -m py_compile tools/AsisLive/asis_live_screen.py 반영 뒤 오류 없음",
+  "rollback": "asis_live_screen.py 를 반영 전 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "문구 결함 1건: 종료코드 0 으로 끝났는데 '기본 실측 실패(rc 0)'만 남아 실패 사유가 단계 기록과 사건에 안 보임",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T23:45:17+09:00",
+      "by": "S-A",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T23:47:53+09:00",
+      "by": "S-A",
+      "what": "반영 완료(세션 직접 보완) · tools/AsisLive/asis_live_screen.py step() 이 일괄 실측 '이번 대상 N개 · 계정 X' 줄을 plan 으로 남기고 basic_fail_note() 가 rc 0 안 열림 문구를 만듦(이번 실행 행 있음 = 일괄 표 status, why, opened, measured_at / 대상 0개 = '기본 실측 대상 0개(계정 X, 메뉴 화면 N개)' / 행 없음 = 대상 수, 계정, 마지막 행). rc 3, 5 문구는 지시대로 그대로라 verify grep '기본 실측 실패(rc %s)' 는 1 유지, '대상 0개' 1. py_compile OK, 단위 확인 10/10(11-24 DMF0082 실제 로그 줄 포함), engine_selfcheck PASS 23:46:37~23:47:45, 런처 실측 미실행. 백업 .bak_20261128_sa. 2026-11-28 23:47:53"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "claimedBy": "S-A",
+  "waitNote": "",
+  "appliedMs": 1795877273131
+}

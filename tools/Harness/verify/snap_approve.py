@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """스냅샷 승인 = 골든(2026-11-06 플랜 3-4) — 수신본을 골든으로 올리고 사용자 판정 회귀 오라클(_user_verdicts_direct.csv)에 기록한다.
   python tools/Harness/verify/snap_approve.py <ID> [--item <key>] --by <이름> --opinion <사유> [--force] [--no-verdict]
+  --selftest: 인자 검사 변이 입증(파일 무변경). 목록에 없는 옵션, 값 없는 옵션, 남는 낱말은 승인하지 않고 종료 코드 2(2026-11-30 R281: --item 을 잘못 쓰면 그 화면 전체가 승인되던 결함)
   --no-verdict: 골든 승격·manifest 만 하고 사용자 판정 파일(_user_verdicts_direct.csv)에는 쓰지 않는다 — 검증엔진 PoC·임시 승인용(사용자 승인이 아니므로 회귀 오라클에 넣지 않는다)
 조건: snap_validate.csv 의 그 키가 OK 또는 NA(사람 확인 종류) — MISMATCH 는 --force 와 사유가 있어야 승인(사유는 manifest·판정 파일에 남는다)
 하는 일: received/<key>.* → golden/<key>.* 복사(화면샷은 Playwright 가 첫 실행에 만든 golden png 또는 artifacts 의 *-actual.png) · snap/manifest.json(sha8·승인자·시각·사유) ·
@@ -25,10 +26,53 @@ def rd(p):
 def nrm(s): return re.sub(r'[^a-z0-9가-힣]', '', str(s or '').lower())
 
 
+VAL_OPTS, FLAG_OPTS = ('--item', '--by', '--opinion'), ('--force', '--no-verdict')
+
+
+def arg_error(a):
+    """인자 오류 문장('' = 정상). 첫 인자 = 화면 ID, 나머지 = 목록의 옵션과 그 값"""
+    if not a or not re.fullmatch(r'[A-Za-z0-9_]+', a[0]):
+        return f'첫 인자는 화면 ID (입력: {a[0] if a else ""})'
+    i, seen = 1, set()
+    while i < len(a):
+        x = a[i]
+        if x not in VAL_OPTS and x not in FLAG_OPTS:
+            return f'목록에 없는 인자 {x}'
+        if x in seen:
+            return f'{x} 중복'
+        seen.add(x)
+        if x in VAL_OPTS:
+            if i + 1 >= len(a) or not a[i + 1].strip() or a[i + 1].startswith('--'):
+                return f'{x} 값 없음'
+            i += 1
+        i += 1
+    return ''
+
+
+def selftest():
+    ok = ['SCP0104', '--by', 'x', '--opinion', 'CheckList 자동 승인: snap_validate OK·NA 수신본']
+    t = [('정상 = 통과', ok, True), ('키 지정, 강제, 임시 승인 = 통과', ok + ['--item', 'k1', '--force', '--no-verdict'], True),
+         ('--item 오타 = 막음', ok + ['--itme', 'k1'], False), ('--item=k1 꼴 = 막음', ok + ['--item=k1'], False), ('--item 빈 값 = 막음', ok + ['--item', ''], False),
+         ('--item 값 없음 = 막음', ok + ['--item'], False), ('--by 값 자리에 옵션 = 막음', ['SCP0104', '--by', '--force'], False),
+         ('따옴표 없는 사유(남는 낱말) = 막음', ['SCP0104', '--by', 'x', '--opinion', '사유', '두번째'], False), ('같은 옵션 2번 = 막음', ok + ['--by', 'y'], False),
+         ('--help = 막음', ['--help'], False), ('화면 ID 뒤 -h = 막음', ok + ['-h'], False), ('경로 조각 = 막음', ['SCP0104/', '--by', 'x'], False)]
+    bad = [n for n, a, want in t if (arg_error(a) == '') != want]
+    for n, a, want in t:
+        print('PASS' if n not in bad else 'FAIL', n)
+    print('ALL PASS' if not bad else 'SOME FAIL'); return 1 if bad else 0
+
+
 def main():
     a = sys.argv[1:]
     if not a:
         print(__doc__); return 2
+    if a == ['--selftest']:
+        return selftest()
+    if set(a) & {'--help', '-h'}:
+        print(__doc__); return 0 if len(a) == 1 else 2
+    err = arg_error(a)
+    if err:
+        print(f'[snap_approve] 인자 오류: {err}. 승인하지 않음'); print(__doc__); return 2
     mid = a[0].upper()
     opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else ''
     item, by, opinion, force = opt('--item'), opt('--by'), opt('--opinion'), '--force' in a

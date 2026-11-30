@@ -1,22 +1,21 @@
 {
  "ok": true,
- "mode": "apply",
- "stamp": "20261126_180312",
+ "mode": "dry-run",
+ "stamp": "20261127_104232",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "b9a122af90960a1066a6ee653d444118ddb53148",
- "tip_info": "b9a122af9 2026-11-26 17:35 BeomJu fix: dm고도화 메뉴id변경 관련 수정사항",
+ "tip": "b90ce33881e65dcd715823e684f15b5fd1ba0ffa",
+ "tip_info": "b90ce3388 2026-11-27 09:45 BeomJu fix(DMF0003): prod country 관련 수정사항 반영",
  "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
  "ancestor": true,
- "commits": 11,
- "changed": 1,
+ "commits": 15,
+ "changed": 0,
  "counts": {
-  "동일": 17,
-  "공통 변경분 — 공통 원문 적용(로컬 보호 안 함)": 1
+  "동일": 18
  },
  "actions": {
-  "none": 17,
-  "write": 1,
+  "none": 18,
+  "write": 0,
   "merge": 0,
   "delete": 0,
   "keep": 0
@@ -25,10 +24,9 @@
  "areas": {
   "fe": {
    "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
-   "changed": 1,
+   "changed": 0,
    "actions": {
-    "none": 17,
-    "write": 1
+    "none": 18
    },
    "pending": 0,
    "local_only": 0,
@@ -37,13 +35,5 @@
  },
  "overwrite_local": true,
  "local_only": 0,
- "report": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261126_180312\\README.md",
- "backup": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261126_180312",
- "verify": [
-  "공통 원문 적용 1건 — 개행 정규화 후 공통 원문과 불일치 0건",
-  "적용 파일 충돌 마커 잔존 0건",
-  "삭제 0건 — 잔존 0",
-  "procedures.d.ts `declare global` 1건(기대 1)"
- ],
- "paths": "features/shipping/src/pages/distribution-route"
+ "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261127_104232.md"
 }

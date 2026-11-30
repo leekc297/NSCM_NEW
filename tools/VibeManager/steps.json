@@ -1552,6 +1552,32 @@
           "title_en": "Final gate (--final, zero unimplemented)"
         },
         {
+          "id": "S5.finalId",
+          "title": "화면 최종 게이트 — 화면ID (check.js --final, 자동 보완 체인)",
+          "kind": "node",
+          "script": "${harnessDir}/check.js",
+          "args": [
+            "--page",
+            "${input:dir}",
+            "--id",
+            "${input:id}",
+            "--final"
+          ],
+          "inputs": [
+            {
+              "name": "id",
+              "prompt": "화면ID",
+              "default": "DMF0052"
+            },
+            {
+              "name": "dir",
+              "prompt": "nscm-fe 페이지 폴더 절대경로",
+              "default": "C:\\Projects\\NSCM\\nscm-fe\\features\\demand\\src\\pages\\edi-summary"
+            }
+          ],
+          "title_en": "Screen final gate — ID (check.js --final, auto fix chain)"
+        },
+        {
           "id": "S5.tsc",
           "title": "컴파일·린트 게이트 — 화면 폴더 (check.js --tsc --lint)",
           "kind": "node",
@@ -2620,6 +2646,26 @@
               "options": [
                 { "value": "ON", "description": "켜기(기본) — 대기 개선안이 있으면 이어 진행(세션마다 상한 orch.autoImproveMaxPerSession)" },
                 { "value": "OFF", "description": "끄기 — 작업 턴이 끝나면 그대로 멈춤" },
+                { "value": "STATUS", "description": "현재 값만 표시" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S8.autoImproveScope",
+          "title": "작업 종료 뒤 개선안 이어 진행 대상 (개선 세션만 / 전체 세션 · harness.json orch.autoImproveScope)",
+          "title_en": "Sessions that continue VMO proposals after a turn ends",
+          "kind": "python",
+          "script": "${harnessDir}/verify/set_auto_improve_scope.py",
+          "splitArgs": true,
+          "args": ["${input:scope}"],
+          "inputs": [
+            {
+              "name": "scope",
+              "prompt": "작업 종료 뒤 개선안 이어 진행 대상 — 어느 Claude Code 세션의 턴이 끝날 때 대기 개선안을 이어서 진행할지",
+              "options": [
+                { "value": "IMPROVE", "description": "개선 세션만(기본) — 세션 기록에 claim_proposal.js claim, done, hold, release 가 있는 세션만" },
+                { "value": "ALL", "description": "전체 세션 — Claude Code 데스크톱 세션 전부" },
                 { "value": "STATUS", "description": "현재 값만 표시" }
               ]
             }

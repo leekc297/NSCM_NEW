@@ -132,7 +132,12 @@
               "tests": [
                 {
                   "timeout": 900000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -141,7 +146,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5263,
+                      "duration": 7964,
                       "errors": [],
                       "stdout": [
                         {
@@ -150,8 +155,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:01:07.193Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:09:13.885Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -178,7 +188,12 @@
               "tests": [
                 {
                   "timeout": 1500000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -187,59 +202,59 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 79230,
+                      "duration": 117521,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[eg_auth] SCP/40/SCP Planner 8s\n"
+                          "text": "[eg_auth] SCP/40/SCP Planner 11s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/40/SCP Tester 9s\n"
+                          "text": "[eg_auth] SCP/40/SCP Tester 13s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/40/SCM Viewer 9s\n"
+                          "text": "[eg_auth] SCP/40/SCM Viewer 14s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/40/ADMIN 9s\n"
+                          "text": "[eg_auth] SCP/40/ADMIN 13s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/40/SCM PI Admin 9s\n"
+                          "text": "[eg_auth] SCP/40/SCM PI Admin 13s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/81/SCP Planner 9s\n"
+                          "text": "[eg_auth] SCP/81/SCP Planner 13s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/81/SCM Viewer 9s\n"
+                          "text": "[eg_auth] SCP/81/SCM Viewer 14s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/81/SCM PI Admin 8s\n"
+                          "text": "[eg_auth] SCP/81/SCM PI Admin 13s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
                         },
                         {
-                          "text": "[eg_auth] SCP/82/SCM Viewer 9s\n"
+                          "text": "[eg_auth] SCP/82/SCM Viewer 13s\n"
                         },
                         {
                           "text": "[eg_auth] SCP0005 {\"EG382 PASS\":1,\"EG366 NA\":1,\"EG374 PASS\":3,\"EG411 PASS\":3}\n"
@@ -250,8 +265,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:01:16.610Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:09:27.052Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -278,7 +298,12 @@
               "tests": [
                 {
                   "timeout": 1200000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -287,7 +312,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5307,
+                      "duration": 7055,
                       "errors": [],
                       "stdout": [
                         {
@@ -296,8 +321,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:02:38.805Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:11:28.948Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -324,7 +354,12 @@
               "tests": [
                 {
                   "timeout": 900000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -333,7 +368,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 21135,
+                      "duration": 28490,
                       "errors": [],
                       "stdout": [
                         {
@@ -345,8 +380,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:02:47.059Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:11:40.712Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -373,7 +413,12 @@
               "tests": [
                 {
                   "timeout": 1800000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -382,7 +427,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 281,
+                      "duration": 535,
                       "errors": [],
                       "stdout": [
                         {
@@ -391,8 +436,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:03:11.038Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:12:13.435Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -419,7 +469,12 @@
               "tests": [
                 {
                   "timeout": 420000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -428,7 +483,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6457,
+                      "duration": 9523,
                       "errors": [],
                       "stdout": [
                         {
@@ -437,8 +492,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:03:14.290Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:12:18.060Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -465,7 +525,12 @@
               "tests": [
                 {
                   "timeout": 480000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -474,7 +539,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 265,
+                      "duration": 513,
                       "errors": [],
                       "stdout": [
                         {
@@ -483,8 +548,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:03:23.531Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:12:31.854Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -511,7 +581,12 @@
               "tests": [
                 {
                   "timeout": 300000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -520,7 +595,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6450,
+                      "duration": 9391,
                       "errors": [],
                       "stdout": [
                         {
@@ -529,8 +604,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:03:26.606Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:12:36.379Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -557,7 +637,12 @@
               "tests": [
                 {
                   "timeout": 180000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -566,7 +651,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7819,
+                      "duration": 10640,
                       "errors": [],
                       "stdout": [
                         {
@@ -578,8 +663,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T17:03:35.848Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T03:12:50.243Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
@@ -604,8 +694,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T17:01:06.415Z",
-    "duration": 160328.79400000002,
+    "startTime": "2026-11-27T03:09:12.820Z",
+    "duration": 233379.421,
     "expected": 9,
     "skipped": 0,
     "unexpected": 0,

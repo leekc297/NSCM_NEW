@@ -1,0 +1,9 @@
+source,pattern,reason,decided_at,by
+^unverified_resolve\.py:KeyError$,KeyError: +'order',unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:2x --selftest OK(S-C 확인),2026-11-27,VMO 확인
+^tools/Harness/verify/mapping_trace\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인
+^CHANGELOG$,미확인: VS Code 실화면,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(CHANGELOG.md:6·14·30·40),2026-11-27,VMO 확인
+^ENGINE_MASTER$,다음 CheckList 실행|사용자가 다시 측정,사람 확인 대상: CheckList 실행 뒤 확인(_ENGINE_MASTER.md:1776·1784·1803·1886 · CheckList 실행은 사용자 몫),2026-11-27,VMO 확인
+^session:,창을? 다시 로드|VS Code 실화면|실제 화면은 아직,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(세션 dd2cfcda 11:33·8a8d6c8b 14:06·d1e7f3cd 12:08 외 9건),2026-11-27,VMO 확인
+^session:,사내 ZIOUI1|클라우드|SQL Developer|MSSQL 실행,사람 확인 대상: 사내·클라우드 DB 실행 결과 확인(세션 a18c192b 17:46·acd09f74 14:23·8b406c0a 16:14 외 1건),2026-11-27,VMO 확인
+^session:,사용자 판단|사용자 정리|백업 사본,사람 확인 대상: 보류 개선안 판단과 BE 로그 사본 정리(세션 d1e7f3cd 11:29·12:08·13:29),2026-11-27,VMO 확인
+^session:,다음 CheckList 실행|다시 잰 뒤|재판정은 돌리지,사람 확인 대상: CheckList 실행·원장 재측정 뒤 확인(세션 d1e7f3cd 12:53·28b90713 16:31·16:38 · CheckList 실행은 사용자 몫),2026-11-27,VMO 확인

@@ -1,0 +1,84 @@
+{
+  "id": "20261128162908_SELF",
+  "at": "2026-11-28T16:29:08+09:00",
+  "ms": 1795850948319,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|지금올림점검vslad단추처리기가vsfix단추를누를때만연결됨n행에서다시",
+  "title": "사용자 지시 R273 같은 문제: tools/VibeManager/orchestra.js:854 '지금 올림 점검'(vsLad) 단추 처리기가 vsFix 단추를 누를 때만 연결됨. 837행에서 다시 그리면 연결이 사라져 단추를 눌러도 orch:ladder 가",
+  "evidence": "규칙 R273 \"VMO 에 새 기능을 추가하면 웹뷰 단추와 메시지 처리기를 같이 등록하고 창 다시 로드 뒤 단추가 보이는지 확인함\" (원래 지시 2026-11-26 17:54 \"창 다시 로드했어요 확인해줘 컨설팅 단추가 보이지 않습니다.\") · tools/VibeManager/orchestra.js:854 $('vsFix').onclick=()=>{ prMode='vision'; paintProp(); show('prop');   { const lb=$('vsLad'); if(lb) lb.onclick=function(){ lb.disabled=true; vscode.postMessage({type:'orch:ladder'}); }; }",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "vsLad 연결을 vsFix 처리기 밖으로 빼서 837행 HTML 을 그린 직후(vsHistBind 와 같은 자리)에 매번 연결함. workbench.js 3461 case 'orch:ladder' 는 그대로",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T16:31:33+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T16:31:33+09:00",
+      "by": "S-W",
+      "what": "경고: 대상 파일 겹침 tools/VibeManager/test/t_orch_history_kind.js (S-Y 20261128162907_SELF), tools/VibeManager/test/t_orch_plans.js (S-Y 20261128162907_SELF), tools/VibeManager/test/t_orch_usercheck.js (S-Y 20261128162907_SELF), tools/VibeManager/test/t_orch_userrule.js (S-Y 20261128162907_SELF)"
+    },
+    {
+      "at": "2026-11-28T16:41:24+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · vsLadBind() 를 paintVision 끝에서 매번 부르고 vsFix 처리기의 연결 코드를 뺌, run_all 124/124 PASS 2164, t_webview_syntax PASS, 설치 폴더 복사(16:41)"
+    }
+  ],
+  "plain": {
+    "what": "VMO 에 새 기능을 추가하면 웹뷰 단추와 메시지 처리기를 같이 등록하고 창 다시 로드 뒤 단추가 보이는지 확인함 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R273|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795851684044
+}

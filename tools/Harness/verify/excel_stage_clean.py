@@ -60,6 +60,10 @@ def main(mid, since):
 
 
 if __name__ == '__main__':
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 틀린 옵션을 무시하고 사내 DB 행을 지움
+    bad = {x for x in sys.argv[1:] if x.startswith('-')} - {'--selftest'}
+    if bad:
+        print(__doc__); sys.exit(0 if bad <= {'-h', '--help'} else 2)
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest':
         sys.exit(selftest())
     if len(sys.argv) < 3:

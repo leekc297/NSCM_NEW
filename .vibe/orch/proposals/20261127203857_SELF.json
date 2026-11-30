@@ -1,0 +1,40 @@
+{
+  "id": "20261127203857_SELF",
+  "at": "2026-11-27T20:38:57+09:00",
+  "ms": 1795779537075,
+  "source": "self",
+  "status": "applied",
+  "sig": "improve_discover_ignore.csv 에 dn 사람 확인 대상 n행 추가",
+  "title": "improve_discover_ignore.csv 에 D7 사람 확인 대상 4행 추가",
+  "evidence": "VS Code 실화면 12건: dd2cfcda 11:33·11:54·12:39 '실화면은 VS Code 창을 다시 로드하기 전이라 미확인', 8a8d6c8b 14:06·20:05, d1e7f3cd 12:08 외. 사내·클라우드 DB 4건: a18c192b 17:46 '클라우드 실행 결과는 미확인', acd09f74 14:23·14:52, 8b406c0a 16:14 '사내 ZIOUI1, MSSQL 실행 … 미확인'. 사용자 판단과 정리: d1e7f3cd 12:08 '보류 2건(153056_SELF, 223020_SELF_2)', 11:29 'nscm-be/logs 백업 사본 7개(107.9GB)', 13:29 '사용자 정리가 남은 것'. CheckList·재측정: d1e7f3cd 12:53 '다음 CheckList 실행 뒤 확인', 28b90713 16:31 'SCP0041 외 7화면 다시 잰 뒤의 원장 문구', 16:38 'judge.py 재판정은 돌리지 않았습니다'. 기존 예외 4·5행(CHANGELOG·ENGINE_MASTER)과 같은 종류인데 source 가 session: 이라 걸리지 않음(improve_discover.py:74-76).",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "변경 전: 예외 4행이고 session: 원천 행은 없음. 변경 후: 끝에 4행 추가. ^session:,창을? 다시 로드|VS Code 실화면|실제 화면은 아직,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(세션 dd2cfcda 11:33·8a8d6c8b 14:06·d1e7f3cd 12:08 외 9건),2026-11-27,VMO 확인 / ^session:,사내 ZIOUI1|클라우드|SQL Developer|MSSQL 실행,사람 확인 대상: 사내·클라우드 DB 실행 결과 확인(세션 a18c192b 17:46·acd09f74 14:23·8b406c0a 16:14 외 1건),2026-11-27,VMO 확인 / ^session:,사용자 판단|사용자 정리|백업 사본,사람 확인 대상: 보류 개선안 판단과 BE 로그 사본 정리(세션 d1e7f3cd 11:29·12:08·13:29),2026-11-27,VMO 확인 / ^session:,다음 CheckList 실행|다시 잰 뒤|재판정은 돌리지,사람 확인 대상: CheckList 실행·원장 재측정 뒤 확인(세션 d1e7f3cd 12:53·28b90713 16:31·16:38 · CheckList 실행은 사용자 몫),2026-11-27,VMO 확인. reason 에 쉼표 없음. 반영 직전 파일을 다시 읽고 끝에만 추가함.",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS(파일 읽기 정상, 원천 오류 0). python tools/Harness/verify/engine_selfcheck.py PASS. python tools/Harness/verify/improve_discover.py 결과 ignored 에 '사람 확인 대상: VS Code 창 다시 로드 뒤 실화면…' 외 3개 사유가 생기고, D7 묶음 건수가 줄었는지 확인함(20:38 계산: 21건 빠짐).",
+  "rollback": "improve_discover_ignore.csv 에서 source 가 ^session: 인 4행을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T20:59:29+09:00",
+      "by": "S-Y",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T21:02:27+09:00",
+      "by": "S-Y",
+      "what": "반영 완료(세션 직접 보완) · improve_discover_ignore.csv 6~9행 ^session: 4행 추가 · --selftest ALL PASS · 임시 경로 실행 ignored 에 세션 사유 4종(13·4·3·3건) 생김 · engine_selfcheck PASS · 2026-11-27 21:00 S-Y"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:d1e7f3cd · D7|session:dd2cfcda · D7|session:8a8d6c8b · D7|session:8b406c0a · D7|session:a18c192b · D7|session:acd09f74 · D7|session:28b90713",
+  "kind": "fix",
+  "claimedBy": "S-Y",
+  "waitNote": "",
+  "appliedMs": 1795780947041
+}

@@ -1,0 +1,100 @@
+{
+  "id": "20261128153337_SELF",
+  "at": "2026-11-28T15:33:37+09:00",
+  "ms": 1795847617448,
+  "source": "self",
+  "status": "applied",
+  "sig": "문서 생성 도구 영역을 사람 판단 영역 human 으로 등록",
+  "title": "문서 생성 도구 영역을 사람 판단 영역(human)으로 등록",
+  "evidence": "입력 항목 S16|W|W|DOCS_TOOL(편집 23 · 파일 9). 세션 1a09d305 편집 21회 = jsonl 2077~10262행 user_manual.py, ops_manual.py, ops_struct.py, ops_draw.py, ops_tobe.py, vm_intro.py Write/Edit. 직전 요청: 1831행(11-23) 'VMW 에 새로운 업무 기능 추가 해주세요. 사용자 메뉴얼 작업.' · 6097행 'VMW 기능에 운영자메뉴얼 추가 해주세요.' · 9804행 '근거 표기 문구는 다 삭제해주세요.' · 10460행 'VM 솔루션 관련 소개자료 생성시에는 MARISOFT를 문서 작성자로 해주세요.' T번호 행 없음. 반복 규칙은 tools/VibeManager/user_rules.json 2444~2662행(R190~R210, scope tools/Docs/*) 에 등록돼 S13 이 점검. 0af975be 의 doc_style.py 2회(jsonl 40712·40738행)는 S11 검사 도구 수정",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "18행 DOCS_TOOL status uncovered, note 빈 값 → status human, note '사용자 요청별 문서 기능(세션 1a09d305 11-23 사용자 매뉴얼 작업, 11-24 운영자메뉴얼 추가, 근거 표기 문구 삭제, MARISOFT 작성자) · 반복 규칙은 user_rules.json R190~R210(S13) · doc_style.py 는 S11 검사 도구(VMO 진단 2026-11-28)'. 다른 열과 행은 그대로",
+  "verify": "python tools/Harness/verify/session_work_scan.py 실행 결과에서 DOCS_TOOL 이 W 에서 빠짐(human) · python tools/Harness/verify/session_work_scan.py --selftest ALL PASS · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "vmo_work_areas.csv 18행을 'DOCS_TOOL,문서 생성 도구,^tools/Docs/,uncovered,,,,' 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T15:33:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T15:38:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1534"
+    },
+    {
+      "at": "2026-11-28T15:38:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T15:45:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T15:45:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-28 15:40:56 기준. session_work_scan.py: DOCS_TOOL uncovered → human, W 5 → 4. --selftest: ALL PASS → ALL PASS. engine_selfcheck.py: PASS(반영 뒤 1회 실행) · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-28T15-38-50_claude_orch.log",
+      "sec": 135,
+      "costUsd": 0.6062379,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/rules/vmo_work_areas.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|DOCS_TOOL",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795847632981,
+  "autoFp": "0161d2803a",
+  "applyStartMs": 1795847929763,
+  "verifyJudge": {
+    "at": "2026-11-28T15:41:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self1534",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795848356637,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py: 반영 전 'uncovered DOCS_TOOL 세션 2 · 편집 23 · 반복', 이어받을 작업(W) 5개 → 반영 뒤 'human DOCS_TOOL 세션 2 · 편집 23 · 반복', W 4개, session_work.json 에서 DOCS_TOOL 은 영역 목록 1곳에만 나옴 · --selftest: 반영 전 ALL PASS(24항목) → 반영 뒤 ALL PASS · engine_selfcheck.py: 반영 뒤 '[selfcheck] PASS → Doc/verify/_engine_selfcheck.json'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-11-28 15:40:56 기준. session_work_scan.py: DOCS_TOOL uncovered → human, W 5 → 4. --selftest: ALL PASS → ALL PASS. engine_selfcheck.py: PASS(반영 뒤 1회 실행)",
+    "note": "18행 status 를 human 으로 바꾸고 note 를 적음. 개선안 note 원문의 쉼표 구분은 CSV 열을 늘리므로 가운뎃점(·)으로 바꿈. 다른 열과 행은 바꾸지 않음. 임시 출력 파일 5개는 삭제함."
+  },
+  "snap": "prop_20261128153337_SELF"
+}

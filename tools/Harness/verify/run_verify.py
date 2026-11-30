@@ -87,7 +87,8 @@ def stage(key, note='', m=None):
     mm = STAGES[i - 1][2] if m is None else m
     _PG.update(i=i, j=0, m=mm or 0)
     _TM.update(stage=key, stage_t0=time.time())
-    print(f"\n[단계 {i}/{len(STAGES)}] {STAGES[i - 1][1]}" + (f" — 세부 {mm}개" if mm else '') + (f" · {note}" if note else ''), flush=True)
+    load_phase(key)
+    print(f"\n[단계{i}/{len(STAGES)}] {STAGES[i - 1][1]}" + (f" — 세부 {mm}개" if mm else '') + (f" · {note}" if note else ''), flush=True)
 
 
 def stage_end():
@@ -98,6 +99,40 @@ def stage_end():
     if _PG['m'] and _PG['j'] != _PG['m']:
         print(f"[WARN] 진행 표시 — 단계 {_PG['i']} 세부 실행 {_PG['j']} ≠ 예정 {_PG['m']} (run_verify.py STAGES 예정 수 갱신 필요 · 판정 영향 없음)", flush=True)
     _PG['m'] = 0
+
+
+# 2026-11-29 개선안 20261129070307_SELF(R277): 부하 기록을 E2E 단계에서 실행 전체로 넓힘(eg_chain 4748.7초 등 E2E 밖 단계는 소요만 남고 부하 값이 없었음).
+#   phase 칸 = 단계 이름(_timing.csv stage 와 같음), workers 1. E2E 시험 구간은 e2e_shard 가 종전처럼 '읽기', '차례' 와 작업자 수를 적음. 간격 e2eLoadSampleSec(0 = 끔). 판정 영향 없음
+_LS = {'s': None}
+
+
+def load_phase(phase, workers=1):
+    """부하 표본의 단계 칸. 부하 기록을 시작하지 않은 실행이면 아무것도 하지 않음"""
+    if _LS['s']:
+        import e2e_shard
+        e2e_shard.STATE.update(phase=phase, workers=workers)
+
+
+def load_start(out_dir, append, phase, **kw):
+    """실행 전체 부하 기록 시작(<out_dir>/e2e/load_samples.csv). append = 앞 기록에 이어 씀. 실패 = WARN 뒤 기록 없이 계속"""
+    if _LS['s']:
+        return
+    try:
+        import e2e_shard
+        e2e_shard.STATE.update(phase=phase, workers=1)
+        _LS['s'] = e2e_shard.LoadSampler(out_dir, append=append, **kw).start()
+    except Exception as _e:
+        print(f'[WARN] 부하 기록 시작 실패({type(_e).__name__}: {str(_e)[:120]})', flush=True); _LS['s'] = None
+
+
+def load_stop():
+    """부하 기록 정리와 요약 줄. 정상, 오류 종료 모두 1회"""
+    s, _LS['s'] = _LS['s'], None
+    if s:
+        try:
+            return s.stop()
+        except Exception as _e:
+            print(f'[WARN] 부하 기록 정리 실패({type(_e).__name__})', flush=True)
 
 
 def llm_on(kind):
@@ -265,6 +300,88 @@ def timing_add(name, t0, rc=''):
     sec = time.time() - t0
     _TM['rows'].append((_TM['stage'], name, time.strftime('%H:%M:%S', time.localtime(t0)), round(sec, 1), rc))
     print(f"[시간] {name} · 시작 {time.strftime('%H:%M:%S', time.localtime(t0))} · {sec:.1f}s · rc={rc}", flush=True)
+    if _TM['mid']:
+        timing_live_write(os.path.join(ROOT, 'Doc', 'verify', _TM['mid']))
+
+
+# 2026-11-27 개선안 20261127220208_REVIEW: 중지 버튼으로 프로세스가 끝나면 메모리 행(_TM['rows'])이 사라져 중지된 실행의 단계 시간이 남지 않았음
+#   (11-25 SSP0005 143.3분, SCP0028 48.5분, SSP0014 23.1분). 도구가 끝날 때마다 _timing_live.json 을 덮어쓰고, 다음 실행 시작 때 남은 파일을 옮긴다.
+TIMING_LIVE = '_timing_live.json'
+
+
+def timing_live_write(d):
+    """도구 1개가 끝날 때마다 Doc/verify/<ID>/_timing_live.json(run_at, t0, rows)을 덮어씀. 실패해도 판정 영향 없음"""
+    try:
+        os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, TIMING_LIVE); tmp = p + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump({'run_at': _TM['run_at'], 't0': _TM.get('t0'), 'last_at': time.time(), 'rows': [list(r) for r in _TM['rows']]}, f, ensure_ascii=False)
+        os.replace(tmp, p)
+    except OSError as e:
+        print(f'[WARN] {TIMING_LIVE} 기록 실패({e}) — 판정 영향 없음', flush=True)
+
+
+def timing_live_clear(d):
+    try:
+        os.remove(os.path.join(d, TIMING_LIVE))
+    except OSError:
+        pass
+
+
+def timing_live_recover(d, run_at):
+    """실행 시작 때 run_at 이 다른 _timing_live.json 이 남아 있으면(앞 실행이 중지됨) 그 행을 _timing.csv 에 붙이고
+    run_timing.json 에 stopped true 1건(wall_min = 마지막 행 끝 - t0, stage_min 합계)을 넣은 뒤 지운다. 옮긴 행 수를 돌려줌"""
+    p = os.path.join(d, TIMING_LIVE)
+    try:
+        j = json.load(open(p, encoding='utf-8'))
+    except (OSError, ValueError):
+        return 0
+    if not isinstance(j, dict) or j.get('run_at') == run_at:
+        return 0
+    rows = [r for r in (j.get('rows') or []) if isinstance(r, list) and len(r) == 5]
+    if rows:
+        try:
+            cp = os.path.join(d, '_timing.csv'); new = not os.path.exists(cp)
+            with open(cp, 'a', encoding='utf-8-sig' if new else 'utf-8', newline='') as f:
+                w = csv.writer(f)
+                if new:
+                    w.writerow(['run_at', 'stage', 'tool', 'start', 'sec', 'rc'])
+                for r in rows:
+                    w.writerow([j.get('run_at') or '', *r])
+            tot = {}
+            for st, _n, _s, sec, _rc in rows:
+                tot[st] = tot.get(st, 0) + float(sec or 0)
+            t0 = j.get('t0'); last_end = None
+            if t0:   # 마지막 행 끝 = 행 시작 시각(HH:MM:SS, t0 날짜 기준 · 자정 넘김 보정) + sec
+                base = time.localtime(t0)
+                for st, _n, s, sec, _rc in rows:
+                    try:
+                        hh, mm, ss = (int(x) for x in str(s).split(':'))
+                    except ValueError:
+                        continue
+                    st_ep = time.mktime((base.tm_year, base.tm_mon, base.tm_mday, hh, mm, ss, 0, 0, -1))
+                    while st_ep < t0 - 60:
+                        st_ep += 86400
+                    e = st_ep + float(sec or 0)
+                    last_end = e if last_end is None or e > last_end else last_end
+            wall = round((last_end - t0) / 60, 1) if (t0 and last_end) else None
+            ssum = round(sum(tot.values()) / 60, 1)
+            rp = os.path.join(d, 'run_timing.json')
+            try: hist = json.load(open(rp, encoding='utf-8'))
+            except (OSError, ValueError): hist = []
+            if not isinstance(hist, list):
+                hist = []
+            hist.append({'run_at': j.get('run_at') or '', 'stopped': True, 'wall_min': wall, 'stage_sum_min': ssum,
+                         'unattributed_min': round(wall - ssum, 1) if wall is not None else None,
+                         'stage_min': {k or '-': round(v / 60, 1) for k, v in tot.items()},
+                         'top': [{'stage': r[0], 'tool': r[1], 'start': r[2], 'min': round(float(r[3] or 0) / 60, 1)} for r in sorted(rows, key=lambda x: -float(x[3] or 0))[:10]]})
+            json.dump(hist[-20:], open(rp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print(f"[시간] 중지된 앞 실행({j.get('run_at')}) 도구 행 {len(rows)}건 → _timing.csv, run_timing.json(stopped)", flush=True)
+        except OSError as e:
+            print(f'[WARN] 중지된 실행 시간 옮기기 실패({e}) — 판정 영향 없음', flush=True)
+            return 0
+    timing_live_clear(d)
+    return len(rows)
 
 
 def timing_gaps(rec):
@@ -276,14 +393,80 @@ def timing_gaps(rec):
     return out
 
 
+E2E_WORKER_KEYS = ('set_max', 'acct_n', 'workers_max', 'workers_avg', 'hold_n', 'hold_cpu_n', 'hold_mem_n', 'read_min', 'seq_min')
+
+
+def e2e_stats_load(p):
+    """e2e_shard.run 이 쓴 e2e_shard_stats.json → run_timing.json e2e_workers 칸(2026-11-27 개선안 20261127190519_VISION). 파일 없음 = None(나눠 실행 안 함)"""
+    try:
+        j = json.load(open(p, encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(j, dict):
+        return None
+    return {k: j.get(k) for k in E2E_WORKER_KEYS}
+
+
 def selftest():
     ok = True
     def chk(n, c):
         nonlocal ok
         print('PASS' if c else 'FAIL', n); ok &= bool(c)
+    import tempfile, shutil
+    _d = tempfile.mkdtemp()
+    try:
+        _p = os.path.join(_d, 'e2e_shard_stats.json')
+        chk('e2e_workers: 통계 파일 없음 = None', e2e_stats_load(_p) is None)
+        json.dump({'set_max': 10, 'acct_n': 10, 'workers_max': 3, 'workers_avg': 2.25, 'hold_n': 4, 'hold_cpu_n': 2, 'hold_mem_n': 2, 'read_min': 40.1, 'seq_min': 30.2, 'extra': 1}, open(_p, 'w', encoding='utf-8'))
+        _w = e2e_stats_load(_p)
+        chk('e2e_workers: 정한 칸 9개만 옮김', _w is not None and set(_w) == set(E2E_WORKER_KEYS) and _w['workers_max'] == 3 and _w['hold_mem_n'] == 2)
+    finally:
+        shutil.rmtree(_d, ignore_errors=True)
     chk('11-25 SCP0028 표본(e2e_tests 97, e2e 키 없음) = 빈틈 1건', len(timing_gaps({'e2e_tests': 97, 'stage_min': {'pre': 10.2, 'post': 8.1}, 'unattributed_min': 37.9})) == 1)
     chk('e2e 키 있음 = 빈틈 0건', timing_gaps({'e2e_tests': 97, 'stage_min': {'e2e': 41.2}}) == [])
     chk('E2E 시험 0건 = 빈틈 0건', timing_gaps({'e2e_tests': 0, 'stage_min': {}}) == [])
+    # 2026-11-27 개선안 20261127220208_REVIEW: 도구 끝마다 live 파일 갱신, 남은 live 파일 → stopped 1건
+    _d = tempfile.mkdtemp(); _sv = (_TM['run_at'], _TM['rows'], _TM['t0'])
+    try:
+        _TM['run_at'] = '2026-11-25 01:00:00'; _TM['t0'] = time.mktime((2026, 11, 25, 1, 0, 0, 0, 0, -1)); _TM['rows'] = [('pre', 'a', '01:00:00', 60.0, 0)]
+        timing_live_write(_d)
+        _TM['rows'].append(('e2e', 'b', '01:01:00', 120.0, 0)); timing_live_write(_d)
+        _j = json.load(open(os.path.join(_d, TIMING_LIVE), encoding='utf-8'))
+        chk('도구 끝마다 _timing_live.json 갱신(행 2건)', _j.get('run_at') == '2026-11-25 01:00:00' and len(_j.get('rows') or []) == 2)
+        _n = timing_live_recover(_d, '2026-11-27 09:00:00')
+        _h = json.load(open(os.path.join(_d, 'run_timing.json'), encoding='utf-8'))
+        _c = open(os.path.join(_d, '_timing.csv'), encoding='utf-8-sig').read().splitlines()
+        chk('남은 live 파일 → run_timing.json stopped 1건(wall 3.0분, e2e 2.0분), csv 2행, live 삭제',
+            _n == 2 and len(_h) == 1 and _h[0].get('stopped') is True and _h[0].get('wall_min') == 3.0 and _h[0]['stage_min'].get('e2e') == 2.0
+            and len(_c) == 3 and not os.path.exists(os.path.join(_d, TIMING_LIVE)))
+    finally:
+        _TM['run_at'], _TM['rows'], _TM['t0'] = _sv
+        shutil.rmtree(_d, ignore_errors=True)
+    # 2026-11-29 개선안 20261129070307_SELF: 실행 전체 부하 기록. 단계가 바뀌면 phase 칸도 바뀜, 이어 쓰기, 끔, 시작 실패
+    import contextlib, io
+    _d = tempfile.mkdtemp(); _tm = dict(_TM); _pg = dict(_PG); _fake = lambda: {'cpu': 10.0, 'mem': 5000}
+    import e2e_shard as _es
+    _st = dict(_es.STATE); _lp = os.path.join(_d, 'e2e', _es.LOAD_NAME)
+    _rd = lambda: list(csv.DictReader(open(_lp, encoding='utf-8-sig')))
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as _o:
+            load_start(_d, False, 'docs', sec=1, sampler=_fake, mem_min=3072); time.sleep(0.3)
+            stage('eg'); time.sleep(1.2); stage('diff', m=0); time.sleep(1.2); load_stop()
+        _r = _rd(); _ph = [x['phase'] for x in _r]
+        chk("부하 기록: 단계 이름이 phase 칸에 남고 작업자 1(docs → eg → diff)", _ph == sorted(_ph, key=['docs', 'eg', 'diff'].index) and set(_ph) == {'docs', 'eg', 'diff'} and {x['workers'] for x in _r} == {'1'})
+        chk('부하 기록: 끝에 요약 줄, 정리 뒤 기록 없음', '[부하 기록 요약]' in _o.getvalue() and _LS['s'] is None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            load_start(_d, True, 'post', sec=1, sampler=_fake, mem_min=3072); load_stop()
+        _r2 = _rd()
+        chk('부하 기록: 재개는 같은 파일에 이어 씀', len(_r2) == len(_r) + 1 and _r2[-1]['phase'] == 'post')
+        with contextlib.redirect_stdout(io.StringIO()):
+            load_start(os.path.join(_d, 'off'), False, 'docs', sec=0); load_stop()
+        chk('부하 기록: 간격 0 = 끔(파일 없음)', not os.path.exists(os.path.join(_d, 'off')))
+        with contextlib.redirect_stdout(io.StringIO()) as _o:
+            load_start(_d, True, 'docs', bad=1); load_phase('eg'); load_stop()
+        chk('부하 기록: 시작 실패 = WARN 뒤 계속', '[WARN] 부하 기록 시작 실패' in _o.getvalue() and _LS['s'] is None)
+    finally:
+        _es.STATE.clear(); _es.STATE.update(_st); _TM.clear(); _TM.update(_tm); _PG.update(_pg); shutil.rmtree(_d, ignore_errors=True)
     src = open(os.path.abspath(__file__), encoding='utf-8').read()
     chk('E2E 차례 실행도 timing_add 로 기록', "timing_add('playwright (E2E 차례 실행)'" in src and "timing_add('e2e_shard (E2E 나눠 실행)'" in src)
     print('selftest', 'OK' if ok else 'FAIL'); return 0 if ok else 1
@@ -330,6 +513,8 @@ def timing_write():
             _hist.append({'run_at': _TM['run_at'], 'wall_min': _wall, 'stage_sum_min': _sum, 'unattributed_min': _un, 'e2e_tests': _nt, 'e2e_retries': _nr,
                           'stage_min': {k or '-': round(v / 60, 1) for k, v in tot.items()},
                           'top': [{'stage': r[0], 'tool': r[1], 'start': r[2], 'min': round(r[3] / 60, 1)} for r in sorted(_TM['rows'], key=lambda x: -x[3])[:10]]})
+            if _TM.get('e2e_workers'):   # 2026-11-27 개선안 20261127190519_VISION: E2E 나눠 실행 작업자 수, 부하 조절 유지 횟수(e2e_shard_stats.json)
+                _hist[-1]['e2e_workers'] = _TM['e2e_workers']
             _gp = timing_gaps(_hist[-1])   # 2026-11-26 개선안 20261126173842_SELF: 귀속 빈틈을 기록하고 알림
             if _gp:
                 _hist[-1]['gaps'] = _gp
@@ -339,6 +524,7 @@ def timing_write():
             print(f'[WARN] run_timing.json 기록 실패({_e})', flush=True)
         print('[시간] 단계별 도구 시간 합 — ' + ' · '.join(f"{k or '-'} {v / 60:.1f}분" for k, v in tot.items())
               + f" · 전체 {sum(tot.values()) / 60:.1f}분 → {os.path.relpath(p, ROOT)}", flush=True)
+        timing_live_clear(d)   # 2026-11-27 개선안 20261127220208_REVIEW: 정상 기록 뒤 live 파일 삭제
         _w = round((time.time() - _TM['t0']) / 60, 1) if _TM.get('t0') else None
         if _w is not None:
             _sw = _TM.get('stage_wall') or {}
@@ -471,7 +657,7 @@ def dbwin_release():
 #   잠금(시험 데이터 구간, 화면 E2E, 슬롯)은 다시 잡는다. 정상 종료(rc 0) 때 _resume/ 삭제
 RS_ORDER = ['pre', 'facts', 'static', 'e2e', 'eg', 'diff', 'post', 'docs']
 RS_SKIP_DIRS = {'_resume', '_resume_keep', 'e2e', 'calls', 'baseline', 'ui_test_backup'}   # e2e, calls = 시험 단위 재개 대상(되돌리지 않음), baseline, ui_test_backup = 보관본
-RS_SKIP_FILES = {'_timing.csv', '_test_timing.jsonl', 'e2e_test_kind.jsonl', 'llm_usage.csv', 'llm_cache.json', 'llm_rowcache.json', 'llm_effect.csv', 'run_timing.json', '_cl_resume.json'}  # 누적 기록, AI 응답 기억(되돌리면 끝난 기록, 호출이 사라짐)
+RS_SKIP_FILES = {'_timing.csv', '_test_timing.jsonl', 'e2e_test_kind.jsonl', 'llm_usage.csv', 'llm_cache.json', 'llm_rowcache.json', 'llm_effect.csv', 'run_timing.json', '_cl_resume.json', '_timing_live.json'}  # 누적 기록, AI 응답 기억(되돌리면 끝난 기록, 호출이 사라짐)
 RS = {'on': False, 'mid': '', 'p': {}, 'why': '', 'quiet': False}
 
 
@@ -830,6 +1016,7 @@ def rs_skip(st, m=None):
     """끝난 단계 표시 줄, '[이어서] 단계 i/8 이름 · 지난 실행 결과 사용'
        2026-11-23 개선안 20261123162019_SELF: 종전 '[단계 i/8] … 이어서' 줄은 재개 감시(U18)와 진행 표시가 '1/8단계부터 다시'로 읽었다. 건너뛴 단계는 '[단계' 로 시작하지 않는다"""
     stage_end()
+    load_phase(st)
     i = [s[0] for s in STAGES].index(st) + 1
     print(f"\n[이어서] 단계 {i}/{len(STAGES)} {STAGES[i - 1][1]} · 지난 실행 결과 사용", flush=True)
 
@@ -851,7 +1038,8 @@ def main():
     # 2026-11-11 EN-00 엔진 변경 게이트: 검증 도구가 마지막 전체 통과 뒤 바뀌었으면 전체 검사(tsc·selftest), 아니면 빠른 검사 —
     #   미정의 이름·문법 오류·제어 문자·스펙 파일 급감을 E2E 를 띄우기 전에 잡는다(11-10 --only 3건이 E2E 직전 NameError 로 중단 · T220).
     #   실패하면 실행하지 않는다(run_mode·결과 봉투 기록 전에 검사). 우회는 VERIFY_SKIP_SELFCHECK=1(사유를 로그에 남김)
-    _sc = subprocess.run([sys.executable, os.path.join(HERE, 'engine_selfcheck.py'), '--if-changed'], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    _sc = subprocess.run([sys.executable, os.path.join(HERE, 'engine_selfcheck.py'), '--if-changed'], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                         env=dict(os.environ, VM_TEST_PRIORITY='normal'))   # 2026-11-30: CheckList 가 이 점검을 기다리므로 우선순위를 낮추지 않음(세션이 따로 돌리는 점검만 낮춤)
     print((_sc.stdout or '').rstrip())
     if _sc.returncode:
         if os.environ.get('VERIFY_SKIP_SELFCHECK') == '1':
@@ -886,7 +1074,8 @@ def main():
         pass
     mid = a.menu_id.upper()
     _TM['mid'] = mid
-    asis = (a.asis or asis_of(mid)).upper()
+    timing_live_recover(os.path.join(ROOT, 'Doc', 'verify', mid), _TM['run_at'])   # 2026-11-27 개선안 20261127220208_REVIEW: 중지된 앞 실행 시간 옮기기
+    asis =(a.asis or asis_of(mid)).upper()
     py = sys.executable
     print(f'== UI CheckList {mid} (AS-IS {asis}) ==')
 
@@ -898,6 +1087,7 @@ def main():
                 print(f'[FAIL] --resume-docs: Doc/verify/{mid}/{need} 없음 — 처음부터 실행(run_verify.py {mid})')
                 return 3
         print('[INFO] --resume-docs — 판정·추적 산출물은 그대로, 문서 생성(make_verify_docs)·회귀 게이트(regress)만 다시 실행')
+        load_start(vdir, True, 'docs')
         stage('docs', '--resume-docs(앞 단계는 지난 실행 결과 사용)')
         cmd = [py, os.path.join(HERE, 'make_verify_docs.py'), mid] + (['--scope', a.scope] if a.scope else [])
         if docs_once(py, mid, cmd):   # 2026-11-20 A6: 설명 문장 작성 뒤 문서 1회
@@ -952,6 +1142,8 @@ def main():
             rs_refuse(mid, a, only, f'소스 지문이 다름(바뀐 파일 {rs_short(_ch)})', 'source_fp', _ch)
         elif _st:
             rs_rewind(mid, _st, _ch)
+    # 2026-11-29 개선안 20261129070307_SELF: 실행 전체 부하 기록. 이어 쓰기 = 재개 실행, E2E 를 돌리지 않는 실행(--static, --skip-e2e)은 앞 측정 기록을 지우지 않음
+    load_start(os.path.join(ROOT, 'Doc', 'verify', mid), bool(RS['on'] or a.static or a.skip_e2e), '진입 확인')
     # 2026-11-20 A1 진입 확인 선행 — 화면이 열리지 않으면 측정(사전 작업 · E2E 80개 · AI 검토)을 시작하지 않는다. 끄기 = VERIFY_PREFLIGHT=off
     if not only and not a.static and os.environ.get('VERIFY_PREFLIGHT', 'on') != 'off':
         try:
@@ -972,6 +1164,17 @@ def main():
         _watch_pid = int(_m.group(1)) if _m else 0
     except Exception as e_w:
         print(f'[WARN] DB 감시 기동 실패(미기동): {str(e_w)[:120]}')
+
+    def _fe_storm():   # 2026-11-30: FE 개발 서버 CPU 점검(6초, 다른 단계를 기다리게 하지 않음). E2E 전이라 화면 요청이 적은 때
+        try:
+            import server_guard as _sg
+            s = _sg.fe_storm()
+            if s:
+                print(f'[WARN] FE 5173 개발 서버(pid {s[0]})가 CPU 코어 {s[1]}% 사용. 다른 화면 실행이 없다면 파일 감시 알림 반복 상태(감시 중인 폴더가 지워짐), VM FE 재기동으로 풀림', flush=True)
+        except Exception as e_s:
+            print(f'[WARN] FE CPU 점검 못 함: {str(e_s)[:100]}', flush=True)
+    import threading as _thr
+    _thr.Thread(target=_fe_storm, daemon=True).start()
     try:
         rc = stage_pre(py, mid, asis, a, only)
         if rc:
@@ -1389,15 +1592,23 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
                 import e2e_shard
             except Exception as _e:
                 print(f'[WARN] e2e_shard 가져오기 실패({type(_e).__name__}), 차례 실행, 재개 불가', flush=True); e2e_shard = None
+            _sp = os.path.join(out_dir, 'e2e_shard_stats.json')   # 2026-11-27 개선안 20261127190519_VISION: 나눠 실행 작업자 수, 부하 조절 유지 횟수 → run_timing.json e2e_workers
             if e2e_done:
-                pass
+                _TM['e2e_workers'] = e2e_stats_load(_sp)   # 같은 실행의 앞 프로세스가 남긴 값(이번 실행 E2E 단계 시작 때 지운 뒤 쓴 것)
             else:
                 _t_sh = time.time()   # 2026-11-26 시간 기록: E2E 나눠 실행(SCP0005 41.2분)이 _timing.csv 에 없어 run_timing.json stage_min 에 e2e 가 빠지던 것
+                try:
+                    os.remove(_sp)   # 지난 실행 값이 이번 행에 붙지 않게
+                except OSError:
+                    pass
+                # 2026-11-29 부하 기록은 실행 전체(load_start)가 맡음. 나눠 실행은 e2e_shard.run 이 '읽기' → '차례' 로 바꿈, 차례 실행은 여기서 적은 '차례' 그대로
+                load_phase('차례')
                 if e2e_shard:
                     try:
                         rc = e2e_shard.run(mid, env, spec_files, tier_args, out_dir, E2E, resume=e2e_resume)
                     except Exception as _e:
                         print(f'[WARN] E2E 나눠 실행 준비 실패({type(_e).__name__}: {str(_e)[:160]}), 차례 실행', flush=True); rc = None
+                _TM['e2e_workers'] = e2e_stats_load(_sp)
                 if rc is None and e2e_resume and e2e_shard:
                     rc = e2e_shard.run_serial_resume(mid, env, spec_files, tier_args, out_dir, E2E)   # 남은 시험만, results_carry.json 과 합침
                 if rc is not None:
@@ -2009,7 +2220,10 @@ if __name__ == '__main__':
     import datetime
     STARTED = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     os.environ['LLM_RUN_START'] = STARTED  # 2026-11-19 AI 검토 비용 상한(harness.json llmReviewBudgetUsd)은 이 실행이 쓴 합으로 센다(llm_call.spent)
-    rc = main()
+    try:
+        rc = main()
+    finally:
+        load_stop()
     stage_end()
     timing_write()
     if rc == 0 and RS['mid']:

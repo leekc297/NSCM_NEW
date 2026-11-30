@@ -10,6 +10,8 @@
 //   호출(개선안 20261124093730_SELF, L4 단계 원장 20261124000718_VISION 단계 3): orch-selfcheck.js worklistCycle 이 selfLightMin 분마다와 새 사건이 생긴 tick 에 tick 을 부르고,
 //     diagIds 가 있으면 자가진단 진단 1회 뒤 noteDiag 로 사건마다 조치 기록 1건을 남긴다. 장부가 켜져 있으면 새 사건 진단(selfDiagOnFail)도 이 경로만 쓴다
 //   끄기: harness.json orch.worklistEnabled false = 종전 반응 경로(새 사건 + 반영 1건 뒤 tick 종료)
+//   목적 원장 남은 구현(개선안 20261129140134_VISION): tick 마다 purposeTick 이 .vibe/orch/purpose_ledger.json 의 open 항목마다 개선안 1건을 한 번만 등록하고,
+//     반영 뒤 같은 화면 전후 원장 대조(ledger_diff.json 차이 0건)가 있으면 그 항목을 done 으로 바꾼다. 끄기 = orch.purposeItems false 또는 orch.purposeLedger false
 //   기록: .vibe/orch/worklist.json(최근 장부 · 화면 표시) · handoff 횟수는 같은 파일 handoffs
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
@@ -72,7 +74,8 @@ function build(x) {
     if (!inc || inc.notice || !/^(open|acting|need-user)$/.test(inc.status || '')) continue;
     let owner = ownerOfIncident(inc, c); const acts = inc.actions || []; const last = Math.max(inc.ms || 0, lastAt(acts));
     let wait = ''; let next = ''; let contract = '';
-    if (inc.status === 'need-user' && c.needUserContract !== false) { const k = needUserContract(inc, id => (imp && imp.get ? imp.get(id) : null)); owner = k.owner; wait = k.wait; next = k.next; contract = k.why; }
+    // 개선안 20261128162907_SELF: 자동 반영 대상 개선안이 붙어 조치 중(handler autoapply)인 사건도 같은 계약으로 '개선안 진행' 대기(시한 넘겨 에이전트에 다시 넘기지 않음)
+    if ((inc.status === 'need-user' || (inc.proposal && inc.handler && inc.handler.by === 'autoapply')) && c.needUserContract !== false) { const k = needUserContract(inc, id => (imp && imp.get ? imp.get(id) : null)); owner = k.owner; wait = k.wait; next = k.next; contract = k.why; }
     else if (inc.status === 'need-user') wait = '사용자 확인';
     else if (owner === 'agent' || owner === 'code') {
       if (ag.unavailable) wait = '에이전트 준비 전';
@@ -138,11 +141,74 @@ function planTick(x) {
   return { items, acted, stuck };
 }
 
+// ── 목적 원장 남은 구현 → 개선안(개선안 20261129140134_VISION) ──
+//   종전: 원장 checklistTime 의 D2, D3, D4 가 open 인데 맡은 개선안 0건(2026-11-29 조회). 대상 파일 = 사용자 승인 플랜 linked-leaping-melody D2~D4 절
+//   서명은 한 번만 등록하는 열쇠. orch-improve add 가 서명의 숫자를 지워(D2, D3, D4 가 같은 서명이 됨) 항목 id 의 숫자를 글자로 바꿔 씀
+const PURPOSE_SPEC = {
+  'checklistTime|D2': { targets: ['tools/E2E/fixtures/test.ts', 'tools/Harness/verify/e2e_shard.py'], how: '읽기 시험(쓰기 0건)을 묶음마다 한 화면 세션에서 이어 돌림. 로그인, 화면 열기, 첫 조회는 묶음당 1회. 시험 사이에 조회조건, 정렬, 필터, 열린 팝업을 처음 상태로 되돌림. 쓰기 시험, 언어 전환 시험은 종전처럼 시험마다 새 세션' },
+  'checklistTime|D3': { targets: ['Doc/e2e/specs/_verify.spec.ts', 'tools/Harness/verify/judge.py'], how: '화면 조작 없이 응답 데이터만 보는 확인(행 순서, 결과 컬럼 집합, 건수)은 calls/_grid_main.json 에 남은 조회 응답을 읽음' },
+  'checklistTime|D4': { targets: ['Doc/e2e/specs/_verify.spec.ts', 'Doc/e2e/specs/_trace.spec.ts', 'Doc/e2e/specs/eg_popup.spec.ts', 'tools/E2E/lib/crud.ts'], how: '같은 계정, 같은 방식의 저장 왕복은 한쪽 결과를 다른 쪽이 읽음. 팝업 제목, 단추, 컬럼 확인은 eg_popup 관측(popup_rowsets.json)을 읽고, 선택값 반영처럼 조작이 필요한 확인만 팝업을 다시 엶. 컬럼별 저장 세부는 그대로 둠' },
+};
+const CONTRAST_SCREENS = ['SCP0005', 'SCP0028']; // 플랜 원칙 4 의 대조 화면
+const purposeFile = () => path.join(P().vibeDir, 'orch', 'purpose_ledger.json');
+const purposeSig = (key, id) => `purposeitem|${key}|${String(id).replace(/\d/g, d => `_${String.fromCharCode(97 + Number(d))}`)}`.toLowerCase();
+const localMs = s => { const v = Date.parse(String(s || '').trim().replace(' ', 'T')); return Number.isFinite(v) ? v : 0; };
+/** 원장 항목 1건 → 개선안 입력. 대상 파일을 모르면 null */
+function purposeProposal(key, v, it) {
+  const sp = PURPOSE_SPEC[`${key}|${it.id}`] || (Array.isArray(it.targets) && it.targets.length ? { targets: it.targets.map(String), how: String(it.text || '') } : null); if (!sp) return null;
+  const scr = CONTRAST_SCREENS.join(', '); const base = `${it.id}_before`;
+  return { title: `CheckList 속도 구현 ${it.id}: ${String(it.text || '').slice(0, 120)}`, impact: 'fix', level: 'L2', levelWhy: `목적 원장 ${key} 남은 구현 ${it.id}`, sig: purposeSig(key, it.id), gated: true,
+    evidence: `.vibe/orch/purpose_ledger.json ${key} items ${it.id} status open(${String(it.why || '').slice(0, 200)}). 목적 '${v.title || key}', 대상 단계 E2E. 개선안 20261129140134_VISION 에서 등록`,
+    targets: sp.targets.slice(),
+    before_after: `${it.id} 미착수 → ${sp.how}. 할 일(시험, 원장 행, 판정)은 빼지 않음. 편집 전에 ${scr} 원장을 기준선으로 보관(python tools/Harness/verify/ledger_diff.py 화면ID --save ${base}). 반영 조건 = 같은 화면 전후 ledger_diff.py 차이 0건. 차이가 난 시험은 종전 방식으로 되돌림. 측정하지 않으면 목적 원장 ${it.id} 를 done 으로 바꾸지 않음(done 은 orch-worklist.js purposeTick 이 대조 결과를 읽고 바꿈)`,
+    verify: `① python tools/Harness/verify/engine_selfcheck.py FAIL 수가 반영 전보다 늘지 않음(반영 전 미측정) ② CheckList 실행 뒤 ${scr} 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base ${base} 차이 0건, run_timing.json e2e 분 전후 기록`,
+    rollback: '대상 파일을 반영 백업으로 복원. 목적 원장 항목은 open 그대로 둠',
+    plain: { what: `CheckList 에서 같은 확인을 다시 하는 시간을 줄임(${String(it.text || '').slice(0, 80)})`, risk: '앞 시험의 화면 상태나 앞 측정값이 남아 판정이 달라짐. 같은 화면 전후 판정 대조로 잡음', undo: '개선안 탭에서 되돌리기' } };
+}
+/** 반영 뒤 같은 화면 전후 원장 대조 증거. 기준선은 반영 전, E2E 측정은 반영 뒤, 대조는 그 측정이 끝난 뒤여야 함. 반환 { screen, base, at } 또는 null */
+function purposeContrast(appliedMs) {
+  if (!appliedMs) return null; const vd = path.join(P().root, 'Doc', 'verify'); let dirs = []; try { dirs = fs.readdirSync(vd); } catch { return null; }
+  for (const scr of dirs) {
+    const d = readJson(path.join(vd, scr, 'ledger_diff.json'), null); if (!d || d.same !== true || !(d.rows_before > 0) || !(d.rows_after > 0)) continue;
+    const at = localMs(d.at); if (!(at > appliedMs)) continue;
+    const m = /^기준선\s+([^\s\\/]+)$/.exec(String(d.before || '')); if (!m) continue;
+    const bAt = localMs((readJson(path.join(vd, scr, 'baseline', m[1], 'baseline.json'), {}) || {}).at); if (!bAt || !(bAt < appliedMs)) continue;
+    const tm = readJson(path.join(vd, scr, 'run_timing.json'), []);
+    const run = (Array.isArray(tm) ? tm : []).some(r => { const s = localMs(r && r.run_at); return s > appliedMs && r.stage_min && Number(r.stage_min.e2e) > 0 && s + (Number(r.wall_min) || 0) * 60000 <= at; });
+    if (run) return { screen: scr, base: m[1], at: d.at };
+  }
+  return null;
+}
+/** 목적 원장 open 항목마다 개선안 1건을 한 번만 등록하고, 반영과 대조가 끝난 항목을 done 으로 바꾼다. 반환 { added, waiting, done, noTarget } */
+function purposeTick() {
+  const c = cfg(); const out = { added: [], waiting: [], done: [], noTarget: [] }; if (c.purposeItems === false || c.purposeLedger === false) return out;
+  const led = readJson(purposeFile(), null); if (!led || !led.purposes) return out;
+  const imp = mod('orch-improve'); if (!imp || typeof imp.list !== 'function' || typeof imp.add !== 'function') return out;
+  const props = imp.list() || []; const doneNow = [];
+  for (const [key, v] of Object.entries(led.purposes)) for (const it of (v && v.items) || []) {
+    if (!it || !it.id || String(it.status || 'open') !== 'open') continue; const tag = `${key}|${it.id}`; const sig = purposeSig(key, it.id);
+    const mine = props.filter(p => p && p.sig === sig); // 상태와 상관없이 등록된 적이 있으면 다시 등록하지 않음(반려, 반영 실패 포함)
+    if (!mine.length) { const o = purposeProposal(key, v, it); if (!o) { out.noTarget.push(tag); continue; } const a = imp.add(o, 'vision') || {}; if (a.id) out.added.push({ item: tag, id: a.id }); continue; }
+    // 고쳐서 새로 올린 안(supersededBy)까지 따라가 반영 완료 안을 찾음
+    const p = require('./orch-propstate').lastOf(mine.find(x => x.status === 'applied') || mine[0], id => props.find(x => x && x.id === id));
+    const ms = p && p.status === 'applied' ? (imp.effectiveMsOf ? imp.effectiveMsOf(p) : Number(p.appliedMs) || 0) : 0; const ct = purposeContrast(ms);
+    if (ct) doneNow.push({ key, id: it.id, p, ct }); else out.waiting.push({ item: tag, id: p ? p.id : mine[0].id, why: ms ? '전후 원장 대조 없음' : `개선안 ${p ? p.status : '없음'}` });
+  }
+  if (doneNow.length) { // 쓰기 직전에 다시 읽어 그 항목만 바꿈
+    const cur = readJson(purposeFile(), null); const at = nowLocal();
+    for (const d of doneNow) { const it = cur && cur.purposes && cur.purposes[d.key] && (cur.purposes[d.key].items || []).find(i => i.id === d.id && String(i.status || 'open') === 'open'); if (!it) continue; it.status = 'done'; it.doneAt = at; it.doneWhy = `개선안 ${d.p.id} 반영 뒤 ${d.ct.screen} 기준선 ${d.ct.base} 대조 차이 0건(Doc/verify/${d.ct.screen}/ledger_diff.json ${d.ct.at})`; out.done.push(`${d.key}|${d.id}`); }
+    if (out.done.length && !writeJson(purposeFile(), cur)) out.done = [];
+  }
+  if (orchEv && (out.added.length || out.done.length)) { try { orchEv.emit('worklist.purpose', { added: out.added.length, done: out.done.length }); } catch { /* 기록만 */ } }
+  return out;
+}
+
 /** 10분 주기에서 부른다. 시한을 넘기고 기다리는 사유가 없는 일을 담당에게 다시 넘긴다.
  *  반환 { off } | { items, diagIds: [자가진단 진단에 넘길 사건 id], handed: [{id, owner}], stuck: [{id, why}] }
  *  자가진단 진단 호출은 부르는 쪽(orch-selfcheck tick)이 diagIds 가 있을 때 1회 하고 noteDiag 로 사건마다 기록 1건을 남긴다 */
 function tick(x) {
   const c = cfg(); if (c.worklistEnabled === false) return { off: true };
+  let purpose = null; try { purpose = purposeTick(); } catch (e) { errlog.note('orch-worklist', 'purposeTick', e); } // 개선안 20261129140134_VISION
   const now = (x && x.now) || Date.now(); const w = build(Object.assign({}, x, { now }));
   const prev = readJson(file(), {}); const hand = Object.assign({}, prev.handoffs || {}); const live = new Set(w.items.map(i => i.id));
   for (const k of Object.keys(hand)) if (!live.has(k)) delete hand[k];
@@ -175,7 +241,7 @@ function tick(x) {
   const counts = { open: w.items.length, overdue: w.items.filter(i => i.overdue).length, waiting: w.items.filter(i => i.wait).length, handed: handed.length + diagIds.length, stuck: stuck.length };
   writeJson(file(), Object.assign({}, w, { handoffs: hand, counts, lastHand: handed.length || diagIds.length ? nowLocal(now) : (prev.lastHand || '') }));
   if (orchEv && (counts.handed || counts.stuck)) { try { orchEv.emit('worklist', counts); } catch { /* 기록만 */ } }
-  return { items: w.items, diagIds, handed, stuck, counts };
+  return { items: w.items, diagIds, handed, stuck, counts, purpose };
 }
 
 /** 자가진단 진단을 부른 뒤 넘긴 사건마다 조치 기록 1건을 남긴다. text = 진단 결과 요약 */
@@ -195,4 +261,4 @@ function ready() { return !!getPaths; }
 /** o = { paths: () => ({ root, vibeDir }), mods?: { 'orch-watch', 'orch-improve', 'orch-agent', 'orch-ledger' } } */
 function init(o) { getPaths = o.paths; opts = o || {}; }
 // 개선안 20261126162524_SELF: _initOpts = 반영 즉시 다시 읽은 뒤 같은 인자로 init(orch-selfcheck.js hotReload HOT_REINIT)
-module.exports = { _initOpts: () => (getPaths ? opts : null), init, ready, build, tick, noteDiag, summary, ownerOfIncident, needUserContract, planItems, planTick, OWNER_KO, DEF, TAG, CONTRACT_NOTE };
+module.exports = { _initOpts: () => (getPaths ? opts : null), init, ready, build, tick, noteDiag, summary, ownerOfIncident, needUserContract, planItems, planTick, purposeTick, purposeSig, OWNER_KO, DEF, TAG, CONTRACT_NOTE };

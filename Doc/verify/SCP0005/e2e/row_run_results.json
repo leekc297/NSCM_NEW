@@ -7,7 +7,7 @@
       "_verify",
       "_trace",
       "--grep",
-      "W4\\ E4\\ 업무\\ 검증\\ 메시지\\ =\\ AS\\-IS\\(저장\\ 차단\\)",
+      "H2\\ 조건부\\ 배경색\\ =\\ AS\\-IS\\ 행\\ 조건\\(color_rules\\)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -121,11 +121,11 @@
         {
           "title": "검증엔진 SCP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 625,
+          "line": 707,
           "column": 6,
           "specs": [
             {
-              "title": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)",
+              "title": "H2 조건부 배경색 = AS-IS 행 조건(color_rules)",
               "ok": true,
               "tags": [
                 "trace"
@@ -133,7 +133,12 @@
               "tests": [
                 {
                   "timeout": 900000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -142,18 +147,23 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 69371,
+                      "duration": 204201,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T14:21:49.319Z",
-                      "annotations": [],
+                      "startTime": "2026-11-27T04:19:22.731Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\artifacts\\_trace-검증엔진-SCP0005-trace-W4-E4-업무-검증-메시지-AS-IS-저장-차단--chromium\\video.webm"
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\artifacts\\_trace-검증엔진-SCP0005-trace-H2-조건부-배경색-AS-IS-행-조건-color-rules--chromium\\video.webm"
                         }
                       ]
                     }
@@ -161,9 +171,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "61ae7fb993b6ecef23da-2d50c20a5f9538e04d93",
+              "id": "61ae7fb993b6ecef23da-45862216e52b3b85184e",
               "file": "_trace.spec.ts",
-              "line": 1336,
+              "line": 3373,
               "column": 7
             }
           ]
@@ -173,8 +183,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T14:21:45.483Z",
-    "duration": 77356.43000000001,
+    "startTime": "2026-11-27T04:19:20.470Z",
+    "duration": 209960.168,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,

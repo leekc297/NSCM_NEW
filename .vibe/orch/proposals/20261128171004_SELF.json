@@ -1,0 +1,119 @@
+{
+  "id": "20261128171004_SELF",
+  "at": "2026-11-28T17:10:04+09:00",
+  "ms": 1795853404881,
+  "source": "self",
+  "status": "applied",
+  "sig": "저장소에 없는 qacommondatabll 대상 qa 일괄 저장 n메서드 호출자 n건 를 facts_scan 예외로 등록",
+  "title": "저장소에 없는 QACommonDataBLL 대상 QA 일괄 저장 3메서드(호출자 0건)를 facts_scan 예외로 등록",
+  "evidence": "입력 key B|6d7766ff 샘플 01.Framework/GSCM.Windows.Forms/Service/DataService.cs:2436, 2477, 2519. DataService.cs:593 private const string QASERVICE = \"QACommonDataBLL\" 이고, Grep(GSCM 전체 *.cs) 결과 QACommonDataBLL·QAUpdateBatch·QAUpdaetBatch 는 DataService.cs 1파일 8곳뿐(정의·내부 호출). 03.BIZ 에 GeneralUpdateBatch 는 AppService.cs:51 만 있고 QACommonDataBLL 클래스는 없음. 원문으로 BLL 을 정할 수 없고 화면 호출 경로도 0건. T번호 = T717.",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: BIZ_NOT_FOUND 묶음 B|6d7766ff 3건. 후: facts_scan_ignore.csv 에 행 추가 BIZ_NOT_FOUND,,QACommonDataBLL\\.GeneralUpdateBatch.*DataService\\.QAUpda,QACommonDataBLL 클래스 저장소 소스 없음(DataService.cs:593 상수만) · QAUpdateBatch·QAUpdaetBatch2·QAUpdaetBatch3 호출 = DataService.cs 안 8곳뿐 · 원문으로 BLL 결정 불가 · T717,<date 실행값>,VMO 원문 확인. 예외 건수 15 → 18 예상치는 미측정.",
+  "verify": "1) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 2) python tools/Harness/verify/facts_scan.py 로 B|6d7766ff 묶음이 빠지고 ignored 에 새 사유 3건, totals.BIZ_NOT_FOUND 120 그대로(예외 적용 전 기준) 3) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "facts_scan_ignore.csv 에서 해당 행 삭제.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T18:23:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T18:28:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1823"
+    },
+    {
+      "at": "2026-11-28T18:28:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T18:36:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T18:36:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-11-28 18:28~18:31. facts_scan --selftest ALL PASS → ALL PASS. facts_scan '[facts_scan] UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 73개 · 예외 15' → '… BIZ_NOT_FOUND 120 … 묶음 72개 · 예외 18', B|6d7766ff 묶음 없음. engine_selfcheck 미측정 → PASS 신규 0(77.6초) · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-28T18-28-29_claude_orch.log",
+      "sec": 195,
+      "costUsd": 1.0806818,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "B|6d7766ff",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795857805430,
+  "autoFp": "ef25c23501",
+  "applyStartMs": 1795858108355,
+  "verifyJudge": {
+    "at": "2026-11-28T18:31:50+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2164, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self1823",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795858597943,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --selftest: 반영 전 ALL PASS(15개 PASS) → 반영 뒤 ALL PASS(15개 PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py: 반영 전 '묶음 73개 · 예외 15', clusters 에 B|6d7766ff 3건 → 반영 뒤 '묶음 72개 · 예외 18', 6d7766ff left: [], ignored 'QACommonDataBLL 클래스 저장소 소스 없음(DataService.cs:593 상수만) · QAUp': 3, totals BIZ_NOT_FOUND 120 → 120"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 미측정(시작 때 명령이 확인 요청에 걸려 실행 안 됨, 그 사이 예외 행이 먼저 들어감) → 반영 뒤 '[selfcheck] full · 77.6초 · PY_COMPILE 0(신규 0) … GEN_SMOKE 0(신규 0)', '[selfcheck] PASS → Doc/verify/_engine_selfcheck.json'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-28 18:28~18:31. facts_scan --selftest ALL PASS → ALL PASS. facts_scan '[facts_scan] UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 73개 · 예외 15' → '… BIZ_NOT_FOUND 120 … 묶음 72개 · 예외 18', B|6d7766ff 묶음 없음. engine_selfcheck 미측정 → PASS 신규 0(77.6초). 줄 끝 유지: _checker_defects.md CRLF 912/912, README.md LF 169, _ENGINE_MASTER.md LF 1922, facts_scan_ignore.csv LF 4.",
+    "note": "개선안 표기 T717 은 Doc/verify/_checker_defects.md:911 사용자판정 겹 결함(VMO 20261128180645_SELF)이 이미 써서 T718 로 등록함. 예외 행 사유와 문서 3곳에 같은 번호로 적음. 되돌리는 방법 = 4파일의 T718 행 삭제. 결정 목록(Doc/verify/_TWO_SCREENS_DECISIONS.md)은 승인 범위 밖이라 기록 안 함. GSCM *.cs 검색 결과 QACommonDataBLL·QAUpdateBatch·QAUpdaetBatch = DataService.cs 1파일 8곳(개선안 근거와 일치)."
+  },
+  "snap": "prop_20261128171004_SELF"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "20261129183458_SELF",
+  "at": "2026-11-29T18:34:58+09:00",
+  "ms": 1795944898763,
+  "source": "self",
+  "status": "applied",
+  "sig": "생성 호출이 없는 dmn dmfn cut off 팝업의 sfoxdata n행을 facts_scan 예외로 등록",
+  "title": "생성 호출이 없는 DM0021, DMF0044 Cut-Off 팝업의 sFoxData 2행을 facts_scan 예외로 등록",
+  "evidence": "항목 U|e1061bc5 1행(DM0021 SaveData:327), U|e730e757 1행(DMF0044 SaveData:327). 두 파일의 sFoxData 구조가 같음: 필드 초기값 :47 DM_H.PR_DM_PLN_SALES_PLAN_CUTOFF, 대입 :122 this.sFoxData = sFoxData(LoadData 매개변수, :115), 사용 :327. 초기값 행은 endpoint_usage.csv 3428, 3581행에 MATCH 로 있음. 미해결은 LoadData 인자 몫인데 클래스 이름 DM0021_SalesPlanVersionCutOffPopUp, DMF0044_MDFVersionPopUp 은 GSCM .cs 검색에서 자기 파일과 Designer 에만 있음(new 생성 0건, DM0021 팝업은 GSCM.DM.Plan.UIL.csproj:467 에 컴파일됨). 외부에서 .sFoxData 에 대입하는 곳 검색 결과 0건. DM0021_SalesPlan.cs:2927 은 다른 클래스 VersionCutOffPopUp 을 생성함. 화면 예외 선례 T713. 두 묶음은 원인과 파일 구조가 같아 예외 행 1건으로 올림. 리플렉션 생성은 01.Framework 과 DM.Plan.UIL 의 CreateInstance, Type.GetType 검색 앞 20행에서 해당 없음, 그 밖은 미확인. level L2. levelWhy: 같은 종류 예외 선례 1건(T713), 재발 0건",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 묶음 e1061bc5 1건, e730e757 1건. 후: 0건, 예외 2 증가. 추가 행 = UNRESOLVED,DM0021|DMF0044,^\\{\\?(DM0021_SalesPlanVersionCutOffPopUp|DMF0044_MDFVersionPopUp)\\.sFoxData\\} .*POPUP\\\\(DM0021_SalesPlanVersionCutOffPopUp|DMF0044_MDFVersionPopUp)\\.cs ,sFoxData = LoadData 매개변수(:115 → :122)인데 활성 생성 호출 0건(초기값 :47 은 MATCH 행으로 있음) · T713 과 같은 종류 · 원문으로 값 결정 불가,<date 실행값>,VMO 원문 확인. 095cfd9c(VersionCutOffPopUp BP_Cutoff:288)는 생성 호출이 있어 걸리지 않음",
+  "verify": "1) 고친 추출기 없음 2) facts_scan.py 전후 실행: 묶음 e1061bc5, e730e757 각 1 → 0, ignored 2 증가, 예외로 빠진 행이 DM0021, DMF0044 SaveData:327 2행인지 확인, 095cfd9c 는 1 그대로인지 확인 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 5) python tools/Harness/verify/engine_selfcheck.py PASS. 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가",
+  "rollback": "facts_scan_ignore.csv 에 더한 행과 기록 3곳의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 종류 예외 선례 1건(T713), 재발 0건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T19:10:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T19:16:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1910"
+    },
+    {
+      "at": "2026-11-29T19:16:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T19:26:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T19:26:37+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-29T19:26:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 반영 뒤 확인 1건. 반영 전(19:16): 묶음 18개, 예외 29, e1061bc5 1, e730e757 1, 095cfd9c 1, UNRESOLVED 55. 반영 뒤(19:20): '묶음 16개 · 예외 31', e1061bc5 0, e730e757 0, 095cfd9c 1, UNRESOLVED 55. --selftest 'ALL PASS'. engine_selfcheck 반영 전 '[selfcheck] PASS' 100.2초 → 반영 뒤 '[selfcheck] PASS' 96.4초(신규 0). facts_scan 출력 중 INPUT_STALE 6 · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-11-29T19-16-16_claude_orch.log",
+      "sec": 286,
+      "costUsd": 1.0964196,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|e1061bc5|fox 후보식 {?DMN_SalesPlanVersionCutOffPopUp.sFoxData} + U|e730e757|fox 후보식 {?DMFN_MDFVersionPopUp.sFoxData}",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795947030741,
+  "autoFp": "c2eb25c3bb",
+  "applyStartMs": 1795947375844,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-29T19:21:09+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T19:21:09+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1910",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795947997950,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "추출기(tools/AsisFacts/src), facts_scan.py 를 편집하지 않음. 이번 편집은 targets 4개 파일. tools/AsisFacts 의 git diff 는 이번 편집 전부터 있던 미커밋 변경과 README 추가 1줄"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_scan.py 전후: 묶음 e1061bc5 1 → 0, e730e757 1 → 0, 095cfd9c 1 → 1, 묶음 18 → 16, 예외 29 → 31. 새 예외 사유 건수 2. 빠진 행은 endpoint_usage.csv 의 sFoxData 미해결 행 중 3429(DM0021 SaveData:327), 3582(DMF0044 SaveData:327). 나머지 묶음 16개 건수 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_scan.py --selftest → PASS 18줄, ALL PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_scan.py → UNRESOLVED 55 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 묶음 16개 · 예외 31 · INPUT_MIXED 0 · INPUT_STALE 6(전후 같음)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py → 반영 전 PASS(100.2초, 신규 0), 반영 뒤 PASS(96.4초, 신규 0). DB 필요 3개 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전(19:16): 묶음 18개, 예외 29, e1061bc5 1, e730e757 1, 095cfd9c 1, UNRESOLVED 55. 반영 뒤(19:20): '묶음 16개 · 예외 31', e1061bc5 0, e730e757 0, 095cfd9c 1, UNRESOLVED 55. --selftest 'ALL PASS'. engine_selfcheck 반영 전 '[selfcheck] PASS' 100.2초 → 반영 뒤 '[selfcheck] PASS' 96.4초(신규 0). facts_scan 출력 중 INPUT_STALE 6 은 전후 같음. engine_selfcheck 는 기록 3곳 편집 전에 실행했고 그 뒤 .md 3개만 편집함",
+    "note": "T번호 T744. 예외 행 decided_at 2026-11-29 19:18. 리플렉션 생성 여부는 개선안 근거를 옮긴 것이고 추가 확인하지 않음"
+  },
+  "snap": "prop_20261129183458_SELF"
+}

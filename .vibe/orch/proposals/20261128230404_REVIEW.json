@@ -1,0 +1,184 @@
+{
+  "id": "20261128230404_REVIEW",
+  "at": "2026-11-28T23:04:04+09:00",
+  "ms": 1795874644392,
+  "source": "review",
+  "status": "applied",
+  "sig": "digest|chains|fail",
+  "title": "상시 분석 집계의 체인 칸에 실패 횟수와 실패 행(실행ID, 화면, 단계, 사유)을 넣음",
+  "evidence": "집계 chains.checklist n 6, ok 1, stopped 4 (실패 칸 없음). 빠진 1건 = events.jsonl chain.end runId SCP0005_1795544667372, 2026-11-25T03:26:05, ok false, failNo 1, 사유 '[FAIL] 엔진 변경 게이트 실패 … KeyError: order'. chains.asislive n 1, ok 0, stopped 0 → 빠진 1건 = events.jsonl 4123행 S1.liveScreen FAIL exit 3 DMF0082 2026-11-24T18:45:58. 원인 = tools/VibeManager/orch-improve.js:183 chOf 에 fail 칸이 없고, 232행이 ok 와 stopped 만 셈",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "chains[] = n, ok, stopped … (실패 수 없음) → chains[] 에 fail(ok false 이면서 중지 아님) 수와 failRows(runId, screen, failNo, 실패 단계 task, why 앞 120자, 최대 10건) 추가. chain.end rows 에서 status FAIL 인 첫 행을 실패 단계로 씀",
+  "verify": "Grep 'failRows' tools/VibeManager/orch-improve.js: 반영 전 0 → 반영 뒤 1 이상. node tools/VibeManager/test/t_orch_improve.js 의 체인 실패 표본 시험(chain.end ok false 1건, 중지 기록 없음 → fail 1, failRows 1행): 반영 전 0건 → 반영 뒤 1건 PASS",
+  "rollback": "orch-improve.js, t_orch_improve.js 를 반영 전 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 결함 1건: 체인 실패가 어느 칸에도 안 보임. checklist 체인 n 6 = 성공 1 + 중지 4 + 보이지 않는 실패 1, asislive 체인 n 1 = 성공 0 + 중지 0 + 보이지 않는 실패 1",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T23:04:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T23:04:28+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 28개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js"
+    },
+    {
+      "at": "2026-11-28T23:09:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2193, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261128_self2304"
+    },
+    {
+      "at": "2026-11-28T23:09:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T23:16:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2194, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-28T23:16:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-28 23:10:43 실행. node --check tools/VibeManager/orch-improve.js → CHECK_OK. node tools/VibeManager/test/t_orch_improve.js → PASS 62줄, 'ALL PASS', FAIL 줄 0건, 신규 'PASS 집계: 체인 실패 표본 …' 1건(반영 전 0건 → 반영 뒤 1건). Grep failRows orch-improve.js 반영 전 0 → 반영 뒤 4. python tools/Docs/doc_style.py tools/Vibe · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-11-28T23-09-31_claude_orch.log",
+      "sec": 108,
+      "costUsd": 1.1599799,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795874667024,
+  "autoFp": "99f9b2fb97",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "applyStartMs": 1795874970840,
+  "verifyJudge": {
+    "at": "2026-11-28T23:11:26+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2194, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261128_self2304",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1795875375168,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 'failRows' tools/VibeManager/orch-improve.js: 반영 전 0건(No matches) → 반영 뒤 4건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_improve.js: 반영 전 체인 실패 표본 시험 0건 → 반영 뒤 'PASS 집계: 체인 실패 표본 = fail 1, stopped 0, failRows 1행(runId, screen, failNo, task, why 120자)' 1건, 전체 PASS 62줄, 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "2026-11-28 23:10:43 실행. node --check tools/VibeManager/orch-improve.js → CHECK_OK. node tools/VibeManager/test/t_orch_improve.js → PASS 62줄, 'ALL PASS', FAIL 줄 0건, 신규 'PASS 집계: 체인 실패 표본 …' 1건(반영 전 0건 → 반영 뒤 1건). Grep failRows orch-improve.js 반영 전 0 → 반영 뒤 4. python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet → 'orch-improve.js | 문장 155 | 위반 0 |' (반영 전 0 → 반영 뒤 0)",
+    "note": "chains[] 에 fail, failRows(runId, screen, failNo, task, why 앞 120자, 최대 10건) 추가. 실패 단계 = chain.end rows 중 status FAIL 인 첫 행. chain.end 에 why 칸이 없어(실데이터 SCP0005_1795544667372 확인) 같은 runId 의 첫 step.end FAIL why 로 보충함. 대상 목록의 나머지 시험 파일 28개는 이번 변경과 관계없어 고치지 않음. git diff 의 orch-improve.js 142줄은 이번 작업 전 미커밋 변경 포함, 이번 수정은 4곳."
+  },
+  "snap": "prop_20261128230404_REVIEW",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

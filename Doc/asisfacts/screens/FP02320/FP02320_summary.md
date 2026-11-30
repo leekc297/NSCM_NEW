@@ -27,7 +27,7 @@
 | event:popSql.OnSql | RunSqlSource > Find_Data_Execute | 633 | FP_Master.PR_UI_FP02320_PANCAKE_MASTER | MATCH | SP PR_UI_FP02320_PANCAKE_MASTER |
 | button:SaveButton | SaveButton > Save_Data > Find_Data > Find_Data_Execute | 633 | FP_Master.PR_UI_FP02320_PANCAKE_MASTER | MATCH | SP PR_UI_FP02320_PANCAKE_MASTER |
 | button:SaveButton | SaveButton > Save_Data | 820 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_insertValid] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > Save_Data | 820 | FP\Common\FP02320_Pancake_Master#find_insertValid | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_insertValid.sql |
+| button:SaveButton | SaveButton > Save_Data | 820 | FP\Common\FP02320_PANCAKE_MASTER#find_insertValid | MATCH | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_insertValid.sql |
 | button:SaveButton | SaveButton > Save_Data > Save_Data_Execute | 977 | FP_Master.PR_UI_FP02320_SAVE | MATCH | SP PR_UI_FP02320_SAVE |
 | event:this.Load | Form_Load > InitControls | 216 | biz:FPCommonDataBLL.YesNo | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 219 | biz:FPCommonDataBLL.FPCommonDataList [code=CONVERSION_TYPE] | BIZ_MATCH |  |
@@ -39,13 +39,13 @@
 | event:this.Load | Form_Load > InitControls > ClbFactpry_SelectedIndexChanged > SetChangeControl | 1574 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
 | unreached:(진입점 미연결) | Find_Data_Excel_Execute | 698 | FP_Master.PR_UI_FP02320_PANCAKE_MASTER | MATCH | SP PR_UI_FP02320_PANCAKE_MASTER |
 | unreached:(진입점 미연결) | FP02320_SaveDataDelegate | 1071 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=merge_FP02320] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02320_SaveDataDelegate | 1071 | FP\Common\FP02320_Pancake_Master#merge_FP02320 | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | FP02320_SaveDataDelegate | 1071 | FP\Common\FP02320_PANCAKE_MASTER#merge_FP02320 | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1085 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1085 | FP\Common\FP02320_Pancake_Master#delete_Excel_buffer | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_delete_Excel_buffer.sql |
+| unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1085 | FP\Common\FP02320_PANCAKE_MASTER#delete_Excel_buffer | MATCH | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_delete_Excel_buffer.sql |
 | unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1089 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1089 | FP\Common\FP02320_Pancake_Master#insert_Excel_buffer | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1089 | FP\Common\FP02320_PANCAKE_MASTER#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1093 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1093 | FP\Common\FP02320_Pancake_Master#find_Excel_buffer_validation | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_Excel_buffer_validation.sql |
+| unreached:(진입점 미연결) | FP02320_ValidateDataDelegate | 1093 | FP\Common\FP02320_PANCAKE_MASTER#find_Excel_buffer_validation | MATCH | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_Excel_buffer_validation.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -63,11 +63,11 @@
 | FP_Master.PR_UI_FP02320_PANCAKE_MASTER | MATCH | 2 | SP PR_UI_FP02320_PANCAKE_MASTER | EXEC:PR_UI_FP02320_PANCAKE_MASTER | ⚠ DB에 SP 없음 |
 | FP_Master.PR_UI_FP02320_SAVE | MATCH | 1 | SP PR_UI_FP02320_SAVE | EXEC:PR_UI_FP02320_SAVE | ⚠ DB에 SP 없음 |
 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
-| FP\Common\FP02320_Pancake_Master#delete_Excel_buffer | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_delete_Excel_buffer.sql | DELETE:BUF_ITEM_LANE_M |  |
-| FP\Common\FP02320_Pancake_Master#find_Excel_buffer_validation | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_Excel_buffer_validation.sql | SELECT:BUF_ITEM_LANE_M, SELECT:SCM_ITEM_M, SELECT:SCM_ITEM_CLASS_M, SELECT:SCM_FACTORY_M, SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_USER_ROLE_INFO_V |  |
-| FP\Common\FP02320_Pancake_Master#find_insertValid | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_insertValid.sql | SELECT:SCM_ITEM_LANE_M |  |
-| FP\Common\FP02320_Pancake_Master#insert_Excel_buffer | MATCH_PATTERN | 1 | [update-batch]  |  |  |
-| FP\Common\FP02320_Pancake_Master#merge_FP02320 | MATCH_PATTERN | 1 | [update-batch]  |  |  |
+| FP\Common\FP02320_PANCAKE_MASTER#delete_Excel_buffer | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_delete_Excel_buffer.sql | DELETE:BUF_ITEM_LANE_M |  |
+| FP\Common\FP02320_PANCAKE_MASTER#find_Excel_buffer_validation | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_Excel_buffer_validation.sql | SELECT:BUF_ITEM_LANE_M, SELECT:SCM_ITEM_M, SELECT:SCM_ITEM_CLASS_M, SELECT:SCM_FACTORY_M, SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_USER_ROLE_INFO_V |  |
+| FP\Common\FP02320_PANCAKE_MASTER#find_insertValid | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP02320_Pancake_Master_find_insertValid.sql | SELECT:SCM_ITEM_LANE_M |  |
+| FP\Common\FP02320_PANCAKE_MASTER#insert_Excel_buffer | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\FP02320_PANCAKE_MASTER#merge_FP02320 | MATCH | 1 | [update-batch]  |  |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -126,14 +126,9 @@
 | SheetView | 1 | spdMain_Sheet1 |
 | ImageList | 1 | imgList |
 
-## 7. 확인 필요 (5건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1085 | FP02320_ValidateDataDelegate | FP\{?default:part_service}\FP02320_PANCAKE_MASTER#delete_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 820 | Save_Data | FP\{?default:part_service}\FP02320_PANCAKE_MASTER#find_insertValid | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1093 | FP02320_ValidateDataDelegate | FP\{?default:part_service}\FP02320_PANCAKE_MASTER#find_Excel_buffer_validation | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1089 | FP02320_ValidateDataDelegate | FP\{?default:part_service}\FP02320_PANCAKE_MASTER#insert_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1071 | FP02320_SaveDataDelegate | FP\{?default:part_service}\FP02320_PANCAKE_MASTER#merge_FP02320 | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

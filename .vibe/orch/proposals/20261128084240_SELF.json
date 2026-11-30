@@ -1,0 +1,41 @@
+{
+  "id": "20261128084240_SELF",
+  "at": "2026-11-28T08:42:40+09:00",
+  "ms": 1795822960577,
+  "source": "self",
+  "status": "applied",
+  "sig": "평가 재료 없는 원자 n종 예외 등록 dmfn 편집 시작 칸 위치 비교 dmfn 정비 표 더블클릭 행 사업부",
+  "title": "평가 재료 없는 원자 2종 예외 등록(DMF0021 편집 시작 칸 위치 비교 · DMF0008 정비 표 더블클릭 행 사업부)",
+  "evidence": "DMF0021_SalesPlan.cs:3271, 3289 'i_EditStartCol > 0 && siMain.GetColumnIndex(DefColumns.MEASURE) + 1 < / == i_EditStartCol' · i_EditStartCol 대입 cs:3213~3257, 4822~4900 = 이번 달·이번 주 칸 위치 또는 0(조회 결과 기간 칸으로 정해짐) · 기존 예외 9행 'i_EditStartCol\\s*>\\s*0' 은 이 원자를 잡지 못함(lockfacts_scan.py:66~68 pattern.search) · 24원자 · DMF0008_ErpEdiMaster.cs:101 'string cDivision = String.Empty;' · :1959~1960 'sDivision = siRepair.GetText(e.Row, siRepair.GetColumnIndex(DefColumns.Division)); cDivision = sDivision;' 대입은 이 2곳뿐 · 가드 :699, :713 · 14원자 · 세션 요청 2026-11-27 동일",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: 두 묶음 38원자가 해석 못 한 원자로 셈에 들어감. 변경 후: 표 끝에 2행 추가. (1) DMF0021,InsertRow:\\d+|spdMain_ComboSelChange:\\d+,\"GetColumnIndex\\(DefColumns\\.MEASURE\\)\\s*\\+\\s*\\d+\\s*(?:<|==)\\s*i_EditStartCol\",편집 시작 칸 i_EditStartCol = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(DMF0021_SalesPlan.cs:3213~3257 · 4822~4900) · 측정 칸 다음 칸과 위치 비교(cs:3271 · 3289 · 5047~5070) · 평가 재료 없음,<date 실행값>,VMO 원문 확인 (2) DMF0008,EditButton:\\d+,cDivision\\s*==,cDivision = 정비 표(siRepair) 더블클릭 행 Division 칸 값(DMF0008_ErpEdiMaster.cs:1959~1960 · 초기값 :101 빈 값) · 다른 표 값 · 평가 재료 없음,<date 실행값>,VMO 원문 확인. 잠금 사실 파일은 바뀌지 않고 셈에서만 빠짐.",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py --selftest(예외 일치 시험) 통과 2) python tools/Harness/verify/lockfacts_scan.py 에서 세 묶음 16 → 0, 8 → 0, 14 → 0 확인. 다른 화면 예외 수 변화 0 3) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 2행을 지우고 lockfacts_scan.py 로 건수가 돌아왔는지 확인함",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T08:53:13+09:00",
+      "by": "3acd3c",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T08:55:19+09:00",
+      "by": "3acd3c",
+      "what": "반영 완료(세션 직접 보완) · lockfacts_scan_ignore.csv 10→12행(DMF0021 MEASURE+N < / == i_EditStartCol, DMF0008 cDivision ==). 임시 경로 스캔 L2 271→233, 세 묶음 16·8·14→0, 예외 589→627, L1·L3·L4 변화 없음. lockfacts_scan --selftest ALL PASS, engine_selfcheck PASS(08:55). _ENGINE_MASTER.md 기록"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|siMain.GetColumnIndex(DefColumns.MEASURE) + N < i_EditStartCol · L2|siMain.GetColumnIndex(DefColumns.MEASURE) + N == i_EditStartCol · L2|cDivision == \"N\"",
+  "kind": "fix",
+  "claimedBy": "3acd3c",
+  "waitNote": "",
+  "appliedMs": 1795823719037
+}

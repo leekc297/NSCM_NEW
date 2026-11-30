@@ -257,6 +257,97 @@ def kinds(mid):
     return out
 
 
+# 2026-11-29 사용자 지시(속도 저하 원인 보완): 이 화면 기록이 없는 시험은 차례 실행이 기본이나, 아래 둘이면 동시 실행(쓰기 차단 보호 아래)에 먼저 넣는다.
+#   (가) 같은 파일·제목이 다른 화면 2개 이상에 기록 있고 전부 읽기(11-29 06:5x 실측: 다른 화면 2개 이상 전부 읽기 402건 중 395건이 실제 읽기)
+#   (나) 'N/M' 으로 나눈 시험인데 나누기 전 제목의 기록이 이 화면에 있음(문서 시나리오, SCP0005 11-27 나눈 4개 중 3개 읽기)
+#   정합: 쓰기 요청은 서버로 보내지 않고 끊김(writeguard). 끊긴 시험, 이번 실행 기록이 없는 시험, 통과하지 못한 시험은 차례 실행에서 다시 돌아 그 결과가 남는다.
+#   끄기 = harness.json e2eReadPredict false
+def predict_on():
+    return _json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json')).get('e2eReadPredict', True) is not False
+
+
+def other_kinds(mid):
+    """다른 화면들의 kinds() 목록"""
+    out = []
+    base = os.path.join(ROOT, 'Doc', 'verify')
+    try:
+        names = os.listdir(base)
+    except OSError:
+        return out
+    for n in names:
+        if n.upper() != mid.upper() and os.path.isfile(os.path.join(base, n, 'e2e_test_kind.jsonl')):
+            k = kinds(n)
+            if k:
+                out.append(k)
+    return out
+
+
+SHARD_RX = re.compile(r'^(.*\S)\s+\d+/\d+$')
+
+
+def predict_read(key, kd, others):
+    """이 화면 기록이 없는 시험 key=(파일, 제목) 을 동시 실행에 먼저 넣을 근거 문구 · 아니면 '' """
+    if key in kd:
+        return ''
+    o = [k[key] for k in others if key in k]
+    if len(o) >= 2 and all(v == 'read' for v in o):
+        return f'다른 화면 {len(o)}개 전부 읽기'
+    if any(v == 'write' for v in o):
+        return ''
+    m = SHARD_RX.match(key[1])
+    if m and (key[0], m.group(1)) in kd:
+        return '나누기 전 시험 기록 있음'
+    return ''
+
+
+def report_ok(paths):
+    """Playwright JSON 보고서들 → {(파일, 제목): 통과했는가}"""
+    out = {}
+
+    def walk(s, file_):
+        file_ = s.get('file') or file_
+        for sp in s.get('specs', []):
+            out[(os.path.basename(sp.get('file') or file_ or ''), sp.get('title', ''))] = bool(sp.get('ok'))
+        for c in s.get('suites', []):
+            walk(c, file_)
+    for p in paths:
+        try:
+            j = json.load(open(p, encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        for s in j.get('suites', []):
+            walk(s, '')
+    return out
+
+
+def predict_redo(pred, ran, ok):
+    """예측으로 동시 실행한 시험 중 차례 실행에서 다시 돌릴 것: 이번 실행 기록 없음, 통과 못 함"""
+    return [t for t in pred if (t[0], t[2]) not in ran or not ok.get((t[0], t[2]))]
+
+
+# 2026-11-29 개선안 20261129154318_VISION(D2): 읽기 시험 세션 공유. 일(Playwright 실행 1회)마다 대상 시험 목록을 e2e/share_read<N>.json 에 쓰고 E2E_SHARE_LIST 로 넘긴다(tools/E2E/fixtures/test.ts 가 읽음).
+#   대상 = 이 화면 차례 실행 기록이 읽기인 시험. 뺌 = 처음 보는 시험(예측 실행), 화면 진입 자체·언어·권한 계정을 재는 시험(SHARE_NOT), 차이가 난 시험 목록
+#   차이가 난 시험 = Doc/verify/<ID>/session_share_off.json ["시험 제목", …]. 원장 전후 대조에서 차이가 난 시험을 적으면 다음 실행부터 종전 방식(시험마다 새 세션)
+#   끄기 = harness.json e2eReadShare false. 녹화(e2eView record)는 시험마다 동영상이 필요해 공유하지 않음. 쓰기·차례 실행 단계에는 목록을 주지 않음
+SHARE_NOT = re.compile(r'다국어|언어|권한별|REOPEN|화면 틀|메뉴 오픈|재진입|조회 전|초기값|로드 문장|화면샷')
+
+
+def share_on(env):
+    h = _json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'))
+    return h.get('e2eReadShare', True) is not False and str(env.get('E2E_VIEW') or h.get('e2eView') or '').lower() != 'record'
+
+
+def share_off_titles(mid):
+    v = _json(os.path.join(ROOT, 'Doc', 'verify', mid, 'session_share_off.json'))
+    return {str(x) for x in v} if isinstance(v, list) else set()
+
+
+def share_tests(job, kd, off):
+    """일 하나에서 세션을 이어 쓸 시험 [(파일, 전체 제목)], 2개 미만이면 []"""
+    out = [(t[0], t[1]) for t in job if kd.get((t[0], t[2])) == 'read' and t[2] not in off and not SHARE_NOT.search(t[2] or '')]
+    return out if len(out) >= 2 else []
+
+
 def durations(mid):
     """{title: 지난 실행 소요 ms} — _test_timing.jsonl 마지막 값"""
     p = os.path.join(ROOT, 'Doc', 'verify', mid, '_test_timing.jsonl'); out = {}
@@ -508,6 +599,145 @@ def rec_report(e2e_out):
     del REC_LINKS[:]
 
 
+# 2026-11-27 개선안 20261127190519_VISION: 부하 조절 결과를 out_dir/e2e_shard_stats.json 에 남김(run_verify 가 run_timing.json e2e_workers 로 붙임)
+#   유지 1회 = 작업자 자리가 비어 있고 늘린 뒤 대기가 지났는데 새로 잰 부하가 기준을 넘어 늘리지 않은 측정 1회(부하 측정은 10초마다 새로 잼)
+#   유지 사유는 CPU 이상, 메모리 미달을 각각 셈(둘 다면 둘 다 1). 미측정은 hold_n 에만 셈. 판정과 부하 기준값은 바꾸지 않음
+STATS_NAME = 'e2e_shard_stats.json'
+
+
+def worker_avg(samples, t_end):
+    """[(시각, 작업자 수)] 바뀐 시점 목록 → 시간 가중 평균. 구간이 0초면 None"""
+    if not samples:
+        return None
+    span = t_end - samples[0][0]
+    if span <= 0:
+        return None
+    acc = 0.0
+    for i, (t, n) in enumerate(samples):
+        nxt = samples[i + 1][0] if i + 1 < len(samples) else t_end
+        acc += max(0.0, nxt - t) * n
+    return round(acc / span, 2)
+
+
+def hold_add(h, cpu, mem, cpu_max, mem_min):
+    """늘리지 않은 측정 1회를 사유별로 셈"""
+    h['hold_n'] += 1
+    if cpu is not None and cpu >= cpu_max:
+        h['hold_cpu_n'] += 1
+    if mem is not None and mem < mem_min:
+        h['hold_mem_n'] += 1
+
+
+def write_stats(out_dir, st):
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        json.dump(st, open(os.path.join(out_dir, STATS_NAME), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except OSError as e:
+        print(f'[WARN] {STATS_NAME} 기록 실패({e})', flush=True)
+
+
+# 2026-11-29 사용자 지시(11-27 SCP0005 1차 CheckList 119.4분 원인 확인 뒤): E2E 중 30초마다 부하 기록. 같은 시험이 11-26 대비 1.80배 느렸는데
+#   부하 값은 작업자를 못 늘릴 때만 남아 PC 부하인지 서버 응답인지 구분 못 함 → CPU · 여유 메모리 · claude/node/브라우저/java 프로세스 수·메모리를 표본으로 남김.
+#   기록 = <out_dir>/e2e/load_samples.csv + 실행 로그 '[부하 기록]' 줄 · 끝에 '[부하 기록 요약]'. 간격 harness.json e2eLoadSampleSec(기본 30, 0 = 끔). 판정·작업자 기준은 바꾸지 않음
+LOAD_NAME = 'load_samples.csv'
+LOAD_COLS = ['at', 'phase', 'workers', 'cpu', 'mem_free_mb', 'claude_n', 'claude_mb', 'node_n', 'node_mb', 'browser_n', 'browser_mb', 'java_n', 'java_mb']
+STATE = {'phase': '차례', 'workers': 1}   # run() 이 읽기 단계·작업자 수를 적고 표본이 읽음
+_PS_LOAD = (r"try { $c=[math]::Round(((Get-Counter '\Processor(_Total)\% Processor Time' -SampleInterval 1 -MaxSamples 3 -ErrorAction Stop).CounterSamples | Measure-Object -Property CookedValue -Average).Average,1) }"
+            r" catch { $c=(Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average };"
+            r" $o=Get-CimInstance Win32_OperatingSystem; $r=@{cpu=$c; mem=[int]($o.FreePhysicalMemory/1024)};"
+            r" foreach($g in @(@('claude','claude'),@('node','node'),@('browser','chrome','msedge','chromium','headless_shell'),@('java','java'))){"
+            r" $p=@(Get-Process -Name $g[1..($g.Count-1)] -ErrorAction SilentlyContinue); $r[$g[0]+'_n']=$p.Count;"
+            r" $r[$g[0]+'_mb']=[int](($p | Measure-Object WorkingSet64 -Sum).Sum/1MB) }; $r | ConvertTo-Json -Compress")
+
+
+def load_sample():
+    """실측 1회 {'cpu','mem','claude_n','claude_mb','node_n','node_mb','browser_n','browser_mb','java_n','java_mb'} · 실패 None"""
+    try:
+        o = subprocess.run(['powershell', '-NoProfile', '-Command', _PS_LOAD], capture_output=True, text=True, timeout=60, errors='replace').stdout.strip()
+        return json.loads(o.splitlines()[-1]) if o else None
+    except Exception:
+        return None
+
+
+def cfg_sample_sec():
+    try:
+        return int(_json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json')).get('e2eLoadSampleSec', 30))
+    except (ValueError, TypeError):
+        return 30
+
+
+def load_row(s, phase, workers, at):
+    s = s or {}
+    g = lambda k: '' if s.get(k) is None else s.get(k)
+    return {'at': at, 'phase': phase, 'workers': workers, 'cpu': g('cpu'), 'mem_free_mb': g('mem'), **{k: g(k) for k in LOAD_COLS[5:]}}
+
+
+def load_summary(rows, mem_min, sec, path=''):
+    """표본 목록 → 요약 한 줄(미측정 표본은 건수만)"""
+    import statistics as _st
+    ok = [r for r in rows if r['cpu'] != '' and r['mem_free_mb'] != '']
+    if not ok:
+        return f"[부하 기록 요약] 표본 {len(rows)}개 · 측정값 없음(미측정)"
+    cpu = [float(r['cpu']) for r in ok]; mem = [int(r['mem_free_mb']) for r in ok]
+    cl = [r for r in ok if r.get('claude_n') != '']
+    low = sum(1 for m in mem if m < mem_min)
+    s = (f"[부하 기록 요약] 표본 {len(rows)}개({sec}초마다, 미측정 {len(rows) - len(ok)}개) · CPU 중앙값 {round(_st.median(cpu), 1)}% 최대 {max(cpu)}%"
+         f" · 여유 메모리 최소 {min(mem)}MB 중앙값 {int(_st.median(mem))}MB · {mem_min}MB 미만 표본 {low}개")
+    if cl:
+        s += f" · claude 최대 {max(int(r['claude_n']) for r in cl)}개 {max(int(r['claude_mb'] or 0) for r in cl)}MB"
+    return s + (f" · 기록 {os.path.relpath(path, ROOT)}" if path else '')
+
+
+class LoadSampler:
+    """E2E 단계 동안 sec 초마다 load_sample → csv 한 행 + 로그 한 줄. stop() 에서 요약 줄"""
+
+    def __init__(self, out_dir, sec=None, sampler=load_sample, append=False, mem_min=None):
+        self.sec = cfg_sample_sec() if sec is None else sec; self.sampler = sampler; self.rows = []
+        self.path = os.path.join(out_dir, 'e2e', LOAD_NAME); self.append = append
+        self.mem_min = cfg_load()[1] if mem_min is None else mem_min
+        self.ev = threading.Event(); self.th = None; self.f = None; self.w = None
+
+    def start(self):
+        if self.sec <= 0:
+            print('[부하 기록] 끔(harness.json e2eLoadSampleSec 0)', flush=True); return self
+        try:
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            new = not (self.append and os.path.exists(self.path))
+            self.f = open(self.path, 'a' if not new else 'w', encoding='utf-8-sig' if new else 'utf-8', newline='')
+            self.w = csv.DictWriter(self.f, fieldnames=LOAD_COLS)
+            if new:
+                self.w.writeheader()
+        except OSError as e:
+            print(f'[WARN] {LOAD_NAME} 열기 실패({e}), 로그에만 기록', flush=True); self.f = self.w = None
+        self.th = threading.Thread(target=self._loop, daemon=True); self.th.start(); return self
+
+    def _loop(self):
+        while True:
+            t = time.time(); s = self.sampler()
+            r = load_row(s, STATE.get('phase', ''), STATE.get('workers', ''), time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t))); self.rows.append(r)
+            try:
+                if self.w:
+                    self.w.writerow(r); self.f.flush()
+            except Exception:
+                pass
+            v = lambda k, u='': (f"{r[k]}{u}" if r[k] != '' else '미측정')
+            print(f"[부하 기록] {r['at'][11:]} {r['phase']} 작업자 {r['workers']} · CPU {v('cpu', '%')} · 여유 메모리 {v('mem_free_mb', 'MB')}"
+                  f" · claude {v('claude_n', '개')} {v('claude_mb', 'MB')} · node {v('node_n', '개')} · 브라우저 {v('browser_n', '개')} {v('browser_mb', 'MB')} · java {v('java_mb', 'MB')}", flush=True)
+            if self.ev.wait(max(1.0, self.sec - (time.time() - t))):
+                return
+
+    def stop(self):
+        if not self.th:
+            return None
+        self.ev.set(); self.th.join(timeout=90); self.th = None
+        try:
+            if self.f:
+                self.f.close()
+        except Exception:
+            pass
+        s = load_summary(self.rows, self.mem_min, self.sec, self.path if self.w else ''); print(s, flush=True); return s
+
+
 def _pump(proc, tag, counter, lock, logf):
     for raw in iter(proc.stdout.readline, b''):
         ln = raw.decode('utf-8', 'replace').rstrip('\r\n')
@@ -539,7 +769,13 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
             merge_reports(carry, os.path.join(out_dir, 'e2e', 'results.json'))
             print(f'[재개] 시험 {all_n}개 모두 끝남, Playwright 실행 없음', flush=True); return 0
     kd = kinds(mid)
-    read = [t for t in tests if kd.get((t[0], t[2])) == 'read']; serial = [t for t in tests if t not in read]
+    pred = []
+    if predict_on():
+        oth = other_kinds(mid); pw = {t: predict_read((t[0], t[2]), kd, oth) for t in tests}
+        pred = [t for t in tests if pw[t]]
+        if pred:
+            print(f'[INFO] 처음 보는 시험 중 동시 실행 예측 {len(pred)}개(쓰기 차단 보호, 통과 못 하면 차례 실행에서 다시): ' + ' | '.join(f'{t[2]}({pw[t]})' for t in pred)[:600], flush=True)
+    ps = set(pred); read = [t for t in tests if kd.get((t[0], t[2])) == 'read' or t in ps]; serial = [t for t in tests if t not in read]
     if len(read) < 2:
         print(f'[INFO] 나눠 실행 안 함: 지난 차례 실행 기록으로 확인된 읽기 시험 {len(read)}개(시험 {len(tests)}개) → 차례 실행(이번 실행이 시험 종류를 기록)', flush=True); return None
     dur = durations(mid); tier_inv = tier_invert(tier_args)
@@ -553,10 +789,14 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
           f" · 늘리는 기준 CPU < {cpu_max:g}%, 여유 메모리 >= {mem_min}MB, 늘린 뒤 {ramp}초 대기", flush=True)
     print(f"Running {len(tests)} tests using up to {maxw} workers(읽기) + 1 worker(차례)", flush=True)
     counter = [0]; lock = threading.Lock(); reports = list(carry); rc_all = 0; t0 = time.time()
-    queue = list(grp); slots = {}; runs = [0]; peak = 0; last_up = 0.0; lc = {'at': 0.0, 'v': (None, None), 'said': 0.0}; busy_s = {}
+    s_on = share_on(env); s_off = share_off_titles(mid) if s_on else set(); s_all = set()
+    queue = list(grp); slots = {}; runs = [0]; peak = 0; last_up = 0.0; lc = {'at': 0.0, 'v': (None, None), 'said': 0.0, 'fresh': False}; busy_s = {}
+    hold = {'hold_n': 0, 'hold_cpu_n': 0, 'hold_mem_n': 0}; wsamp = []   # 2026-11-27 부하 조절 통계(e2e_shard_stats.json)
 
     def load_ok():
+        lc['fresh'] = False
         if time.time() - lc['at'] > 10:
+            lc['fresh'] = True
             try:
                 if HERE not in sys.path:
                     sys.path.insert(0, HERE)
@@ -576,6 +816,12 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
         except OSError:
             pass
         e = dict(env, E2E_PHASE='read', E2E_SHARD=f'read{n}', E2E_RESULTS=os.path.join(e2e_out, f'read{n}'), PLAYWRIGHT_JSON_OUTPUT_NAME=rp)
+        e.pop('E2E_SHARE_LIST', None); sh = share_tests(job, kd, s_off) if s_on else []
+        if sh:
+            sp = os.path.join(e2e_out, f'share_read{n}.json')
+            with open(sp, 'w', encoding='utf-8') as f:
+                json.dump({'share': sh}, f, ensure_ascii=False)
+            e['E2E_SHARE_LIST'] = sp; s_all.update(sh)
         if acct:
             e['E2E_ACCOUNT'] = acct
         cmd = ['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *spec_files, '--grep', grep_of(job), *tier_inv, '--workers', '1', '--reporter=list,json']
@@ -584,10 +830,12 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
         th = threading.Thread(target=_pump, args=(p, f'작업자 {k} {acct}', counter, lock, logf), daemon=True); th.start()
         slots[k] = (p, th, logf, time.time())
         with lock:
-            print(f"[작업자 {k} · 계정 {acct or '-'}] 일 {n}: 시험 {len(job)}개 · 지난 소요 합 {round(ms / 60000, 1)}분 · 남은 묶음 {len(queue)}개", flush=True)
+            print(f"[작업자 {k} · 계정 {acct or '-'}] 일 {n}: 시험 {len(job)}개(세션 공유 {len(sh)}개) · 지난 소요 합 {round(ms / 60000, 1)}분 · 남은 묶음 {len(queue)}개", flush=True)
 
+    STATE.update(phase='읽기', workers=0)
     try:
         while queue or slots:
+            STATE['workers'] = len(slots)
             for k in list(slots):                                   # 끝난 일 거두기
                 p, th, logf, st = slots[k]
                 if p.poll() is not None:
@@ -600,11 +848,15 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
                     ok, cpu, mem = load_ok()
                     if ok:
                         launch(idle[0], accts[idle[0] - 1]); last_up = time.time(); lc['at'] = 0.0
-                    elif time.time() - lc['said'] > 120:
+                    elif lc['fresh']:
+                        hold_add(hold, cpu, mem, cpu_max, mem_min)
+                    if not ok and time.time() - lc['said'] > 120:
                         lc['said'] = time.time()
                         with lock:
                             print(f"[부하 조절] 작업자 {len(slots)}개 유지 · CPU {cpu if cpu is not None else '미측정'}% · 여유 메모리 {mem if mem is not None else '미측정'}MB (늘리는 기준 CPU < {cpu_max:g}%, 메모리 >= {mem_min}MB)", flush=True)
             peak = max(peak, len(slots))
+            if not wsamp or wsamp[-1][1] != len(slots):
+                wsamp.append((time.time(), len(slots)))
             time.sleep(2)
     finally:
         for k, (p, th, logf, st) in list(slots.items()):
@@ -617,16 +869,19 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
             except Exception:
                 pass
         release_accounts(accts[1:])
+        STATE.update(phase='차례', workers=1)
     t1 = time.time()
     print(f"[시간] 읽기 {round((t1 - t0) / 60, 1)}분 · 실행 {runs[0]}회 · 동시 최대 {peak}개 · 작업자별 일한 시간 " + ', '.join(f"{(accts[k - 1] if accts else k)} {round(v / 60, 1)}분" for k, v in sorted(busy_s.items())), flush=True)
     # 동시 실행 단계 위반(쓰기 요청을 끊은 시험) → 차례 실행에 더함
-    viol = set()
+    viol = set(); ran = set()
     try:
         for ln in open(os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e_test_kind.jsonl'), encoding='utf-8'):
             try:
                 x = json.loads(ln)
             except ValueError:
                 continue
+            if x.get('run') == env.get('VERIFY_RUN_ID') and x.get('phase') == 'read':
+                ran.add((x.get('file', ''), x.get('title', '')))
             if x.get('run') == env.get('VERIFY_RUN_ID') and x.get('blocked'):
                 viol.add((x.get('file', ''), x.get('title', '')))
     except OSError:
@@ -634,6 +889,14 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
     redo = [t for t in read if (t[0], t[2]) in viol]
     if redo:
         print(f"[INFO] 동시 실행 단계에서 쓰기 요청이 나온 시험 {len(redo)}개 → 차례 실행에서 다시: " + ' | '.join(t[2] for t in redo)[:300], flush=True)
+    if pred:
+        rp2 = [t for t in predict_redo(pred, ran, report_ok(reports)) if t not in redo]
+        print(f'[INFO] 동시 실행 예측 {len(pred)}개 · 통과 {len(pred) - len(rp2) - len([t for t in pred if t in redo])} · 쓰기 요청 {len([t for t in pred if t in redo])} · 통과 못 함 또는 기록 없음 {len(rp2)}', flush=True)
+        redo = redo + rp2
+    if s_all:   # D2: 세션을 이어 쓴 시험이 통과하지 못했거나 이번 실행 기록이 없으면 차례 실행에서 새 세션으로 다시(그 결과가 남음)
+        rs = [t for t in predict_redo([t for t in read if (t[0], t[1]) in s_all], ran, report_ok(reports)) if t not in redo]
+        print(f'[INFO] 세션 공유 시험 {len(s_all)}개 · 통과 못 함 또는 기록 없음 {len(rs)}개 → 차례 실행에서 새 세션으로 다시' + (': ' + ' | '.join(t[2] for t in rs)[:300] if rs else ''), flush=True)
+        redo = redo + rs
     todo = serial + redo
     if todo:
         rp = os.path.join(e2e_out, 'results_serial.json'); reports.append(rp)
@@ -641,7 +904,7 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
             os.remove(rp)
         except OSError:
             pass
-        e = dict(env, E2E_SHARD='serial', E2E_RESULTS=os.path.join(e2e_out, 'serial'), PLAYWRIGHT_JSON_OUTPUT_NAME=rp); e.pop('E2E_PHASE', None)
+        e = dict(env, E2E_SHARD='serial', E2E_RESULTS=os.path.join(e2e_out, 'serial'), PLAYWRIGHT_JSON_OUTPUT_NAME=rp); e.pop('E2E_PHASE', None); e.pop('E2E_SHARE_LIST', None)
         cmd = ['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *spec_files, '--grep', grep_of(todo), *tier_inv, '--workers', '1', '--reporter=list,json']
         logf = open(os.path.join(e2e_out, 'serial.log'), 'w', encoding='utf-8')
         p = subprocess.Popen(cmd, cwd=e2e_dir, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -651,6 +914,8 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
     rec_report(e2e_out)
     # 필수 조건 자동 채움 행 확정(finalize_req_notes)은 run_verify 가 E2E 뒤 한 번 한다(2026-11-20: 여기서도 부르면 기록 파일이 지워진 뒤 두 번째 호출이 0건 PASS 로 덮었다)
     print(f"[시간] E2E 나눠 실행 · 읽기 {round((t1 - t0) / 60, 1)}분(작업자 동시 최대 {peak}) · 차례 {round((time.time() - t1) / 60, 1)}분(시험 {len(todo)}) · 합계 {round((time.time() - t0) / 60, 1)}분", flush=True)
+    write_stats(out_dir, dict({'set_max': par, 'acct_n': len(accts), 'workers_max': peak, 'workers_cap': maxw, 'workers_avg': worker_avg(wsamp, t1)}, **hold,
+                              read_min=round((t1 - t0) / 60, 1), seq_min=round((time.time() - t1) / 60, 1), seq_workers=1 if todo else 0, seq_tests=len(todo)))
     return rc_all
 
 
@@ -745,6 +1010,61 @@ def selftest():
         chk('합치기 건수 다시 셈: expected 1, unexpected 2, flaky 1', m['stats']['expected'] == 1 and m['stats']['unexpected'] == 2 and m['stats']['flaky'] == 1 and m['stats']['duration'] == 10)
     finally:
         g['ROOT'] = root0; shutil.rmtree(d, ignore_errors=True)
+    # 2026-11-27 개선안 20261127190519_VISION: 부하 조절 통계(작업자 1 → 2 → 3, 유지 사유)
+    chk('작업자 시간 가중 평균: 1개 60초, 2개 60초, 3개 120초 = 2.25', worker_avg([(0, 1), (60, 2), (120, 3)], 240) == 2.25)
+    chk('작업자 평균: 표본 없음, 구간 0초 = None', worker_avg([], 10) is None and worker_avg([(5, 1)], 5) is None)
+    hh = {'hold_n': 0, 'hold_cpu_n': 0, 'hold_mem_n': 0}
+    for c_, m_ in [(95.8, 3703), (79.5, 1204), (90.0, 1500), (None, None)]:
+        hold_add(hh, c_, m_, 80.0, 3072)
+    chk('유지 사유: CPU 이상 2, 메모리 미달 2(둘 다 1회 포함), 미측정은 전체에만 = 4', hh == {'hold_n': 4, 'hold_cpu_n': 2, 'hold_mem_n': 2})
+    d = tempfile.mkdtemp()
+    try:
+        write_stats(d, dict({'set_max': 10, 'acct_n': 10, 'workers_max': 3, 'workers_avg': 2.25}, **hh))
+        sj = json.load(open(os.path.join(d, STATS_NAME), encoding='utf-8'))
+        chk('통계 파일 기록: e2e_shard_stats.json 칸', sj['workers_max'] == 3 and sj['set_max'] == 10 and sj['hold_mem_n'] == 2)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    # 2026-11-29 처음 보는 시험 예측
+    A = ('_verify.spec.ts', 'a'); W = ('_verify.spec.ts', 'w'); S1 = ('_verify.spec.ts', '문서 시나리오 1/4')
+    chk('예측: 다른 화면 2개 전부 읽기 = 동시 실행', predict_read(A, {}, [{A: 'read'}, {A: 'read'}]))
+    chk('예측 안 함: 다른 화면 1개, 쓰기 섞임, 기록 없음', not predict_read(A, {}, [{A: 'read'}]) and not predict_read(A, {}, [{A: 'read'}, {A: 'read'}, {A: 'write'}]) and not predict_read(A, {}, []))
+    chk('예측 안 함: 이 화면 기록이 있으면 그 값(쓰기)', not predict_read(W, {W: 'write'}, [{W: 'read'}, {W: 'read'}]))
+    chk('예측: 나눈 시험은 나누기 전 기록이 있을 때만', predict_read(S1, {('_verify.spec.ts', '문서 시나리오'): 'write'}, []) and not predict_read(S1, {}, []))
+    # 2026-11-29 D2 세션 공유 대상
+    sj = [('f.ts', 'D p', 'p'), ('f.ts', 'D q', 'q'), ('f.ts', 'D w', 'w'), ('f.ts', 'D n', 'n'), ('f.ts', 'D x', '언어 전환(I2)'), ('f.ts', 'D o', 'o')]
+    sk = {('f.ts', 'p'): 'read', ('f.ts', 'q'): 'read', ('f.ts', 'w'): 'write', ('f.ts', '언어 전환(I2)'): 'read', ('f.ts', 'o'): 'read'}
+    chk('세션 공유: 읽기 기록만, 쓰기·처음 보는 시험·언어 시험·차이 난 시험은 뺌', share_tests(sj, sk, {'o'}) == [('f.ts', 'D p'), ('f.ts', 'D q')])
+    chk('세션 공유: 대상 1개면 종전 방식', share_tests(sj[:1], sk, set()) == [])
+    chk('세션 공유: 녹화면 끔', share_on({'E2E_VIEW': 'record'}) is False)
+    pt = [('f.ts', 'D p', 'p'), ('f.ts', 'D q', 'q'), ('f.ts', 'D r', 'r')]
+    chk('예측 다시 돌림: 실패 q, 기록 없는 r', [t[2] for t in predict_redo(pt, {('f.ts', 'p'), ('f.ts', 'q')}, {('f.ts', 'p'): True, ('f.ts', 'q'): False, ('f.ts', 'r'): True})] == ['q', 'r'])
+    dd = tempfile.mkdtemp()
+    try:
+        json.dump({'suites': [{'file': 'x/f.ts', 'suites': [{'title': 'D', 'specs': [{'title': 'p', 'ok': True}, {'title': 'q', 'ok': False}]}]}]}, open(os.path.join(dd, 'r.json'), 'w', encoding='utf-8'))
+        chk('보고서 통과 읽기: 파일 이름 물려받음, 없는 파일 무시', report_ok([os.path.join(dd, 'r.json'), os.path.join(dd, 'none.json')]) == {('f.ts', 'p'): True, ('f.ts', 'q'): False})
+    finally:
+        shutil.rmtree(dd, ignore_errors=True)
+    # 2026-11-29 부하 기록(30초 표본): 가짜 표본기로 행 기록, 단계·작업자 칸, 미측정 표본, 요약, 끔, 이어 쓰기
+    d = tempfile.mkdtemp(); st0 = dict(STATE)
+    try:
+        seq = [{'cpu': 95.8, 'mem': 1204, 'claude_n': 26, 'claude_mb': 4531, 'node_n': 3, 'node_mb': 850, 'browser_n': 12, 'browser_mb': 502, 'java_n': 4, 'java_mb': 3419}, None,
+               {'cpu': 58.7, 'mem': 3703, 'claude_n': 20, 'claude_mb': 3000, 'node_n': 2, 'node_mb': 400, 'browser_n': 6, 'browser_mb': 300, 'java_n': 4, 'java_mb': 3400}]
+        it = iter(seq + [None] * 50)
+        STATE.update(phase='읽기', workers=3)
+        ls = LoadSampler(d, sec=1, sampler=lambda: next(it), mem_min=3072).start(); time.sleep(2.6); sm = ls.stop()
+        rr = list(csv.DictReader(open(os.path.join(d, 'e2e', LOAD_NAME), encoding='utf-8-sig')))
+        chk('부하 기록: 표본 3개 이상 · 칸 순서 · 단계·작업자 칸', len(rr) >= 3 and list(rr[0]) == LOAD_COLS and rr[0]['phase'] == '읽기' and rr[0]['workers'] == '3' and rr[0]['claude_n'] == '26')
+        chk('부하 기록: 실패 표본 = 빈 칸(미측정)', rr[1]['cpu'] == '' and rr[1]['mem_free_mb'] == '')
+        chk('부하 요약: 미측정 제외 CPU 중앙값·최대, 메모리 최소·기준 미만 수, claude 최대', '최대 95.8%' in sm and '최소 1204MB' in sm and '3072MB 미만 표본 1개' in sm and 'claude 최대 26개 4531MB' in sm and f'미측정 {len(rr) - 2}개' in sm)
+        chk('부하 요약: 측정값 없음 = 미측정', '미측정' in load_summary([load_row(None, '차례', 1, 'x')], 3072, 30))
+        chk('부하 기록 끔(0초) = 스레드 없음, 파일 없음', LoadSampler(os.path.join(d, 'off'), sec=0).start().stop() is None and not os.path.exists(os.path.join(d, 'off', 'e2e', LOAD_NAME)))
+        it2 = iter([seq[0]] + [None] * 50)
+        LoadSampler(d, sec=1, sampler=lambda: next(it2), append=True, mem_min=3072).start().stop()
+        rr2 = list(csv.DictReader(open(os.path.join(d, 'e2e', LOAD_NAME), encoding='utf-8-sig')))
+        chk('부하 기록 이어 쓰기(재개): 머리글 1번, 행 더함', len(rr2) == len(rr) + 1 and list(rr2[0]) == LOAD_COLS)
+        chk('부하 측정 명령: 프로세스 묶음 4종 · CPU 성능 카운터', all(x in _PS_LOAD for x in ("'claude'", "'node'", "'chrome'", "'java'", 'Processor(_Total)')))
+    finally:
+        STATE.clear(); STATE.update(st0); shutil.rmtree(d, ignore_errors=True)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 

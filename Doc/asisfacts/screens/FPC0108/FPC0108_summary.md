@@ -12,15 +12,15 @@
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
 | button:FindButton | FindButton > FindData | 253 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_SetupColor_P] | BIZ_MATCH |  |
-| button:FindButton | FindButton > FindData | 253 | FP\Common\AmendMemo#find_SetupColor_P | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_find_SetupColor_P.sql |
+| button:FindButton | FindButton > FindData | 253 | FP\Common\AmendMemo#find_SetupColor_P | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_find_SetupColor_P.sql |
 | event:this.Load | Form_Load > FindData | 253 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_SetupColor_P] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > FindData | 253 | FP\Common\AmendMemo#find_SetupColor_P | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_find_SetupColor_P.sql |
+| event:this.Load | Form_Load > FindData | 253 | FP\Common\AmendMemo#find_SetupColor_P | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_find_SetupColor_P.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
 |---|---|---:|---|---|---|
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_SetupColor_P] | BIZ_MATCH | 1 |  |  |  |
-| FP\Common\AmendMemo#find_SetupColor_P | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_SetupColor_P.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\AmendMemo#find_SetupColor_P | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_SetupColor_P.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -48,10 +48,9 @@
 | FpSpread | 1 | spdMain |
 | SheetView | 1 | spdMain_Sheet1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 253 | FindData | FP\{?default:part_service}\AmendMemo#find_SetupColor_P | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

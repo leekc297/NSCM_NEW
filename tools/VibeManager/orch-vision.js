@@ -17,7 +17,7 @@ const P = () => getPaths();
 const vDir = () => path.join(P().vibeDir, 'orch', 'vision');
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const readText = (f, max) => { try { const t = fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); return max ? t.slice(0, max) : t; } catch { return ''; } };
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-vision', 'writeJson', e); return false; } };
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-vision', 'writeJson', e); return false; } }; // 2026-11-27 개선안 20261127212408_SELF: 쓰기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const two = n => String(n).padStart(2, '0');
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
@@ -52,16 +52,42 @@ function purposeDocs() {
 //   효력 시각 뒤에 끝난 CheckList 체인의 1판 소요. 효력 전 자료(checklistTiming, digest7d)로 어긋남을 연속으로 내던 것(Overall Review 11-22, 11-23)을 막는다.
 //   1판 계산 = orch-usercheck.js chainTarget 과 같음(같은 runId 의 첫 성공 step.end 중 stepKey ':--docs', 옛 기록은 S8.checklistRun 이면서 이름에 '문서')
 //   기준 안 바꾸기 = harness.json orch.checklistEffectProposal
+// 개선안 20261129140134_VISION: 효력 시각 = 기준 안 효력과 목적 원장(orch-ladder.js purposeLedger checklistTime) 효력 중 늦은 쪽. 원장 효력 전이면 effAt 빈 값.
+//   남은 구현(remaining = 원장 open 항목)은 자료에 표시만 하고 판정은 그대로 냄. 원장 끄기 = harness.json orch.purposeLedger false(기준 안 효력만)
+function checklistLedger() { try { const l = mod('orch-ladder'); if (!l || typeof l.purposeLedger !== 'function') return null; if (l.ready && !l.ready()) l.init({ paths: () => P() }); return l.purposeLedger().checklistTime || null; } catch (e) { errlog.note('orch-vision', 'checklistLedger', e); return null; } }
+// 개선안 20261127103943_SELF(L4 원장 20261125000616_VISION 단계 4): 문장 규칙 목적 판정 = 효력 뒤 잔량 0, 새로 생긴 위반은 limitH(기본 24시간) 안에 정리.
+//   rows = selfcheck/history.jsonl 의 S11 위반 수 시계열 { ms, at, n }. 효력 뒤 증가(앞 행보다 큼)마다 그 앞 값 이하로 돌아온 첫 행까지 분 = 정리 소요. 안 돌아왔으면 open
+function styleEffect(rows, o) {
+  const lim = (Number(o && o.limitH) || 24) * 3600000; const eff = o && o.effMs; const now = (o && o.now) || Date.now(); const out = { rises: [], open: 0, overdue: 0, maxCleanMin: null, limitH: lim / 3600000 };
+  if (!eff) return out; const rs = (rows || []).slice().sort((a, b) => a.ms - b.ms);
+  for (let i = 1; i < rs.length; i++) { if (rs[i].ms < eff || !(rs[i].n > rs[i - 1].n)) continue; const base = rs[i - 1].n; let j = i + 1; while (j < rs.length && rs[j].n > base) j++;
+    const cleaned = j < rs.length; const ms = (cleaned ? rs[j].ms : now) - rs[i].ms; const r = { at: rs[i].at || nowLocal(rs[i].ms), from: base, to: rs[i].n, cleanedAt: cleaned ? (rs[j].at || nowLocal(rs[j].ms)) : '', cleanMin: cleaned ? Math.round(ms / 60000) : null, openMin: cleaned ? null : Math.round(ms / 60000), overdue: ms > lim };
+    out.rises.push(r); if (!cleaned) out.open++; if (r.overdue) out.overdue++; if (cleaned && (out.maxCleanMin == null || r.cleanMin > out.maxCleanMin)) out.maxCleanMin = r.cleanMin; }
+  return out;
+}
+/** 문장 규칙 목적 효력 시각. 원장(harness orch.styleEffectPlan, 기본 20261125000616_VISION)의 판정 단계(마지막 단계) 전 단계 중 반영 완료 안의 가장 늦은 효력. 안 끝난 단계가 있으면 note */
+function styleEffMs(c) {
+  const id = String((c && c.styleEffectPlan) || '20261125000616_VISION'); const out = { plan: id, ms: null, note: '' };
+  const pl = ((readJson(path.join(P().vibeDir, 'orch', 'vision', 'plans.json'), {}) || {}).plans || {})[id]; if (!pl) { out.note = '원장 없음'; return out; }
+  const imp = mod('orch-improve'); const steps = (pl.steps || []).slice(0, -1); const wait = [];
+  for (const s of steps) { const p = s.proposal && imp && imp.get ? imp.get(s.proposal) : null;
+    if (!p || p.status !== 'applied') { if (s.status === 'applied') continue; /* 원장 단계 완료, 개선안은 superseded 등(20261125005937_SELF) = 대기 아님, 효력 시각 없음 */ if (!s.observe) wait.push(`단계 ${s.n}`); continue; }
+    let e = null; try { e = imp.effectiveMsOf ? imp.effectiveMsOf(p) : (Number(p.appliedMs) || null); } catch { e = null; } if (!e) { wait.push(`단계 ${s.n} 효력 전`); continue; } if (out.ms == null || e > out.ms) out.ms = e; }
+  if (wait.length) { out.note = `구현 대기: ${wait.join(', ')}`; out.ms = null; }
+  return out;
+}
 const isCLChain = e => /^checklist/i.test(e.chain || '') || /CheckList/i.test(e.chainLabel || e.label || '');
 const isDocStep = s => (s.stepKey ? /:--docs(:|$)/.test(s.stepKey) : (s.task === 'S8.checklistRun' && /문서/.test(s.name || '')));
-/** 반환 { proposal, effAt, targetMin, runsAfter: [{ runId, screen, at, firstDocMin, chainMin }], note } */
+/** 반환 { proposal, effAt, effFrom: 'proposal'|'ledger'|'', remaining: [원장 남은 구현 id], targetMin, runsAfter: [{ runId, screen, at, firstDocMin, chainMin }], note } */
 function checklistEffect(c) {
   const id = String((c && c.checklistEffectProposal) || '20261123000419_VISION'); const targetMin = Number(c && c.checklistTargetMin) || 30;
-  const out = { proposal: id, effAt: '', targetMin, runsAfter: [], note: '' };
+  const led = checklistLedger(); const out = { proposal: id, effAt: '', effFrom: '', remaining: led ? led.remaining.slice() : [], targetMin, runsAfter: [], note: '' };
   const imp = mod('orch-improve'); let p = null; try { p = imp && imp.get ? imp.get(id) : null; } catch { p = null; }
   if (!p) { out.note = '기준 개선안 없음'; return out; }
   let eff = null; try { eff = imp.effectiveMsOf ? imp.effectiveMsOf(p) : (Number(p.appliedMs) || null); } catch { eff = null; }
   if (!eff) { out.note = p.status === 'applied' ? '반영 완료, 효력 전(창 다시 로드 대기)' : `기준 개선안 상태 ${p.status}`; return out; }
+  if (led && led.effMs == null) { out.note = '목적 원장 효력 전(창 다시 로드 대기)'; return out; }
+  out.effFrom = 'proposal'; if (led && led.effMs > eff) { eff = led.effMs; out.effFrom = 'ledger'; }
   out.effAt = nowLocal(eff);
   const evs = opts.events ? opts.events() : (orchEv && orchEv.tail ? orchEv.tail(8 * 1024 * 1024) : []);
   for (const e of evs) {
@@ -69,6 +95,8 @@ function checklistEffect(c) {
     const t0 = (e.ms || 0) - (e.ms_run || 0); let best = null;
     if (e.runId) for (const s of evs) if (s.type === 'step.end' && s.runId === e.runId && /^(OK|WARN)$/.test(s.status || '') && isDocStep(s) && (best == null || s.ms < best)) best = s.ms;
     const row = { runId: e.runId || '', screen: e.screen || '', at: e.at || nowLocal(e.ms), firstDocMin: best == null ? null : Math.round((best - t0) / 6000) / 10, chainMin: Math.round((e.ms_run || 0) / 60000) };
+    // 개선안 20261127114235_VISION: 1판 전 사용자 중지(chain.end stopped) 또는 창 다시 로드로 끊긴(aborted) 실행 = stopNoDoc, 판정에 쓰지 않음(orch-ladder.js stopNoDoc 과 같은 뜻, aborted 도 포함)
+    if (best == null && (e.stopped || e.aborted)) { row.stopNoDoc = true; row.stopBy = e.aborted ? '창 다시 로드' : String(e.stopBy || '중지'); }
     // 개선안 20261126173842_SELF(단계 6, 흡수 20261126000934_VISION 단계 3): 1판 단계별 분과 단계 밖 분. run_timing.json 중 run_at 이 1판 구간(체인 시작 ~ 첫 문서 단계 끝, 1판 없으면 체인 끝) 안인 기록
     //   측정 기록(docs 외 단계)의 unattributed_min 합 = 단계 밖 분, docs 만 있는 기록 = 문서 1판 분(1판 길이로 읽지 않음). 동시 실행 = 구간이 겹친 다른 CheckList 체인 수
     try {
@@ -85,6 +113,25 @@ function checklistEffect(c) {
     } catch (ex) { errlog.note('orch-vision', 'checklistStages', ex); }
     out.runsAfter.push(row);
   }
+  // 개선안 20261127114236_VISION: VM 체인 밖에서 돈 CheckList(Doc/verify/<화면>/run_timing.json 만 있음) = source 'direct' 행. 효력 뒤 측정 기록(docs 외 단계 있음) 중
+  //   같은 화면 CheckList chain.end 구간(시작 1분 전 ~ 끝) 안에 들지 않는 것. firstDocMin = wall_min, 단계 밖 분 = unattributed_min. 실례 DMF0042 2026-11-26 17:39:50 wall 418.2분, events 에 체인 기록 0건
+  try {
+    const bud = (c && c.checklistStageBudget && typeof c.checklistStageBudget === 'object') ? c.checklistStageBudget : null;
+    const spans = evs.filter(e => e.type === 'chain.end' && isCLChain(e)).map(e => ({ screen: String(e.screen || '').toUpperCase(), t0: (e.ms || 0) - (e.ms_run || 0) - 60000, t1: e.ms || 0 }));
+    // 끝 기록(chain.end) 없이 시작만 있는 CheckList 체인 = 그 화면 다음 체인 시작(없으면 24시간)까지를 그 체인 구간으로 봄. 그 안의 기록은 direct 행에 openChain(runId)을 붙임
+    //   실례 SCP0005_1795544944003(2026-11-25 03:29:04 시작, 끝 기록 없음) 안의 run_timing 03:29:05, 06:12:20
+    const ended = new Set(evs.filter(e => e.type === 'chain.end' && e.runId).map(e => e.runId)); const starts = evs.filter(e => e.type === 'chain.start' && isCLChain(e)).sort((a, b) => (a.ms || 0) - (b.ms || 0));
+    const opens = starts.filter(s => s.runId && !ended.has(s.runId)).map(s => { const nx = starts.find(o => o !== s && String(o.screen || '').toUpperCase() === String(s.screen || '').toUpperCase() && (o.ms || 0) > (s.ms || 0)); return { runId: s.runId, screen: String(s.screen || '').toUpperCase(), t0: (s.ms || 0) - 60000, t1: nx ? nx.ms : (s.ms || 0) + 86400000 }; });
+    const vd = path.join(P().root, 'Doc', 'verify'); let dirs = []; try { dirs = fs.readdirSync(vd, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name); } catch { dirs = []; }
+    for (const scr of dirs) { const f = path.join(vd, scr, 'run_timing.json'); if (!fs.existsSync(f)) continue; const tm = readJson(f, []);
+      for (const r of Array.isArray(tm) ? tm : []) { const at = Date.parse(String((r && r.run_at) || '').replace(' ', 'T')); if (!Number.isFinite(at) || at < eff) continue;
+        const sm = (r && r.stage_min) || {}; const keys = Object.keys(sm); if (!keys.length || keys.every(k => k === 'docs')) continue;
+        if (spans.some(s => s.screen === scr.toUpperCase() && at >= s.t0 && at <= s.t1)) continue;
+        const wall = Number(r.wall_min) || 0; const outMin = Math.round((Number(r.unattributed_min) || 0) * 10) / 10; const stage = {}; for (const k of keys) stage[k] = Math.round(Number(sm[k] || 0) * 10) / 10;
+        const oc = opens.find(s => s.screen === scr.toUpperCase() && at >= s.t0 && at < s.t1);
+        out.runsAfter.push({ runId: '', screen: scr, at: nowLocal(at), source: 'direct', ...(oc ? { openChain: oc.runId } : {}), firstDocMin: Math.round(wall * 10) / 10, chainMin: null, stageMin: stage, timingRecords: 1, outsideMin: outMin, docsMin: 0, outsidePct: wall > 0 ? Math.round(outMin / wall * 1000) / 10 : null, concurrent: 0, overBudget: bud ? keys.filter(k => Number(bud[k]) > 0 && stage[k] > Number(bud[k])).sort((x, y) => (stage[y] - bud[y]) - (stage[x] - bud[x])).slice(0, 3) : [] }); } }
+    out.runsAfter.sort((a, b) => Date.parse(String(a.at).replace(' ', 'T')) - Date.parse(String(b.at).replace(' ', 'T')));
+  } catch (ex) { errlog.note('orch-vision', 'checklistDirect', ex); }
   out.budget = (c && c.checklistStageBudget && typeof c.checklistStageBudget === 'object') ? c.checklistStageBudget : null; // 단계 예산(분). 값은 첫 실측 뒤 사용자 판정 대상이라 기본값 없음
   out.runsAfter = out.runsAfter.slice(-20); if (!out.runsAfter.length) out.note = '실측 대기: 효력 뒤 CheckList 0건';
   return out;
@@ -106,6 +153,9 @@ function stateDocs() {
     const rises = []; for (let i = 1; i < rows.length; i++) if (rows[i].ms >= cut && rows[i].n > rows[i - 1].n) rises.push({ at: rows[i].at, from: rows[i - 1].n, to: rows[i].n });
     const ps = mod('orch-improve') ? mod('orch-improve').list() : []; const blocked = ps.filter(p => p.gate && (p.gate.newBad || []).some(x => /^S11 /.test(x)) && (p.autoMs || p.applyStartMs || 0) >= cut).length;
     o.styleRule = { remain: s11 && s11.status !== 'skip' ? (s11.status === 'ok' ? 0 : s11.count) : null, remainAt: s11 ? s11.at || '' : '', newSum7d: rises.reduce((a, x) => a + x.to - x.from, 0), rises7d: rises.slice(-10), gateBlocked7d: blocked, measured7d: rows.filter(x => x.ms >= cut).length };
+    // 개선안 20261127103943_SELF(L4 원장 20261125000616_VISION 단계 4): 효력 시각 = 원장 판정 단계 전 단계 개선안 중 마지막 효력. 효력 뒤 증가마다 정리 소요(분)와 24시간 초과 여부
+    try { const ef = styleEffMs(cfg()); const se = styleEffect(rows, { effMs: ef.ms, now: Date.now(), limitH: Number(cfg().styleCleanHours) || 24 });
+      Object.assign(o.styleRule, { effAt: ef.ms ? nowLocal(ef.ms) : '', effNote: ef.note, effPlan: ef.plan, risesAfterEff: se.rises.slice(-10), openAfterEff: se.open, overdueAfterEff: se.overdue, maxCleanMin: se.maxCleanMin, limitH: se.limitH }); } catch (e) { errlog.note('orch-vision', 'styleEffect', e); }
   } catch (e) { errlog.note('orch-vision', 'styleRule', e); }
   try { o.checklistEffect = checklistEffect(cfg()); } catch (e) { errlog.note('orch-vision', 'checklistEffect', e); }
   try { const uc = mod('orch-usercheck'); const lj = readJson(path.join(P().vibeDir, 'orch', 'usercheck', 'learn.json'), {}); o.userLearn = { lastAt: lj.lastAt || '', lastResult: lj.lastResult || '', excluded: (lj.excluded || []).slice(-10) }; if (uc && uc.pendingPrompts) o.userPromptsPending = uc.pendingPrompts().length; } catch (e) { errlog.note('orch-vision', 'usercheck', e); }
@@ -121,8 +171,8 @@ function buildPrompt(c) {
     '',
     '할 일',
     '1. [목적] 에서 사용자가 요구한 목적을 항목으로 뽑고, 항목마다 지금 상태가 맞음/어긋남/미확인 인지 [실행 상태] 수치와 소스를 근거로 판단한다.',
-    '1-1. 목적 "VM 고정 문구가 문장 규칙을 지킴"(S11)은 [실행 상태] styleRule 의 두 수치로 판정한다. 새로 생긴 위반 = newSum7d(7일 안 점검 사이 증가 합), 대상 문장 잔량 = remain. 둘 다 0 이면 맞음, 하나라도 0 보다 크면 어긋남, remain 이 null 이거나 measured7d 가 0 이면 미확인. evidence 에 두 수치와 remainAt 시각을 적는다. 줄 머리 상태 표지와 메뉴 이름 인용은 doc_style.py 가 문장에서 빼므로 위반으로 세지 않는다.',
-    '1-2. 목적 "CheckList 화면 1개 10분, 길어야 30분"은 [실행 상태] checklistEffect 로만 판정한다. effAt(같은 목적 L4 안 proposal 의 효력 시각)이 비었거나 runsAfter(효력 뒤 끝난 CheckList 체인)가 0건이면 미확인(사유 "실측 대기: 효력 뒤 CheckList 0건" 또는 note). runsAfter 중 firstDocMin(측정 1회와 문서 1판 소요)이 targetMin 보다 큰 건이 1건 이상이면 어긋남, 0건이면 맞음. firstDocMin 이 null(1판 없음)인 건은 chainMin 으로 판정하고, 1판이 있으면 chainMin 은 표시만 한다. 효력 전 자료(checklistTiming, digest7d)로 이 목적을 어긋남으로 판정하지 않는다. 판정에 쓴 실행의 outsidePct(1판 구간 중 단계 밖 시간 비율)가 10 보다 크면 그 실행은 미확인(귀속 부족)으로 두고 단계 밖 분을 적는다. 어긋남이면 stageMin 상위 3단계(budget 이 있으면 overBudget 단계)와 concurrent(동시 실행 체인 수)를 근거로 적고, 속도 개선안은 그 단계에만 판정 결과가 같은 대체안(ledger_diff.py 차이 0건 조건)으로 낸다. evidence 에 effAt, runsAfter 건수, 판정에 쓴 runId 와 firstDocMin 을 적는다.',
+    '1-1. 목적 "VM 고정 문구가 문장 규칙을 지킴"(S11)은 [실행 상태] styleRule 의 효력 뒤 수치로 판정한다. effAt(전환 원장 effPlan 의 효력 시각)이 비었으면 미확인(사유 effNote). remain(점검 시점 잔량)이 0 이고 overdueAfterEff(효력 뒤 새로 생긴 위반 중 limitH 시간 안에 정리 안 된 것)가 0 이면 맞음. remain 이 0 보다 크거나 overdueAfterEff 가 1 이상이면 어긋남. 아직 limitH 안인 열린 위반(openAfterEff)만 있으면 맞음으로 두고 남은 시간을 적는다. remain 이 null 이거나 measured7d 가 0 이면 미확인. 효력 전 증가(newSum7d 중 effAt 전)로 어긋남을 내지 않는다. evidence 에 effAt, remain, remainAt, 효력 뒤 증가마다 정리 소요(cleanMin) 또는 열린 시간(openMin)을 적는다. 줄 머리 상태 표지와 메뉴 이름 인용은 doc_style.py 가 문장에서 빼므로 위반으로 세지 않는다.',
+    '1-2. 목적 "CheckList 화면 1개 10분, 길어야 30분"은 [실행 상태] checklistEffect 로만 판정한다. effAt(같은 목적 L4 안 proposal 효력과 목적 원장 효력 중 늦은 시각, effFrom 이 어느 쪽인지 표시)이 비었거나 runsAfter(효력 뒤 끝난 CheckList 체인)가 0건이면 미확인(사유 "실측 대기: 효력 뒤 CheckList 0건" 또는 note). runsAfter 중 firstDocMin(측정 1회와 문서 1판 소요)이 targetMin 보다 큰 건이 1건 이상이면 어긋남, 0건이면 맞음. firstDocMin 이 null(1판 없음)인 건은 chainMin 으로 판정하고, 1판이 있으면 chainMin 은 표시만 한다. 효력 전 자료(checklistTiming, digest7d)로 이 목적을 어긋남으로 판정하지 않는다. stopNoDoc 이 true 인 행(1판 전 중지, 창 다시 로드로 끊김)은 판정에 쓰지 않고 표시만 한다. source 가 direct 인 행(VM 체인 밖에서 돈 CheckList, run_timing.json 기록)은 firstDocMin 으로 같은 기준을 쓴다. openChain 이 있는 direct 행(끝 기록 없는 체인 안의 측정)은 1판 경계를 알 수 없어 미확인으로 두고 표시만 한다. 판정에 쓴 실행의 outsidePct(1판 구간 중 단계 밖 시간 비율)가 10 보다 크면 그 실행은 미확인(귀속 부족)으로 두고 단계 밖 분을 적는다. 어긋남이면 stageMin 상위 3단계(budget 이 있으면 overBudget 단계)와 concurrent(동시 실행 체인 수)를 근거로 적고, 속도 개선안은 그 단계에만 판정 결과가 같은 대체안(ledger_diff.py 차이 0건 조건)으로 낸다. remaining(목적 원장에 남은 구현)이 있어도 판정은 같은 기준으로 내고, 남은 구현 항목은 VMO 가 개선안으로 등록하므로(orch-worklist.js purposeTick) 같은 내용의 안을 새로 올리지 않는다. evidence 에 effAt, remaining, runsAfter 건수, 판정에 쓴 runId 와 firstDocMin 을 적는다.',
     '2. 어긋난 항목은 원인(어느 파일, 어느 함수, 어느 설정)을 소스에서 확인한다. tools/VibeManager, tools/Harness, tools/E2E 를 읽는다.',
     '3. 구조 문제(감시 빈틈, 목적과 다른 동작, 반복되는 사용자 지적, CheckList 판정 결과가 AS-IS 와 달라지는 위험)를 개선 방향으로 올린다.',
     `4. 개선안은 최대 ${c.visionMaxPerRun}건. 근거 수치와 출처가 없으면 올리지 않는다. 이미 올라온 안(아래 목록), 반려된 안과 같은 내용은 올리지 않는다.`,
@@ -156,10 +206,14 @@ async function run(manual) {
   running = (async () => {
     const t0 = Date.now(); say('start', { manual: !!manual });
     const prompt = buildPrompt(c);
-    const r = await agent.withLock('vision', async () => { agent.say('start', { id: 'vision', text: '큰 그림 점검. VM, VMO 가 목적에 맞는지 판단' }); return agent.runClaude(prompt, { label: '큰 그림 점검', permissionMode: 'default', allowedTools: READ_TOOLS }); });
+    const r = await agent.withLock('vision', async () => { agent.say('start', { id: 'vision', text: '큰 그림 점검. VM, VMO 가 목적에 맞는지 판단' }); const r0 = await agent.runClaude(prompt, { label: '큰 그림 점검', permissionMode: 'default', allowedTools: READ_TOOLS });
+      // 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션에 고친 JSON 만 1회 다시 요청함(자리를 쥔 채)
+      if (r0 && r0.ok && agent.jsonOrRetry) r0.jr = await agent.jsonOrRetry(r0, { label: '큰 그림 점검', permissionMode: 'default', allowedTools: READ_TOOLS });
+      return r0; });
     if (r && r.busy) { say('end', { ok: false, why: '에이전트 사용 중' }); return { skipped: '에이전트 사용 중' }; }
-    const out = agent.lastJsonBlock(r.text); const m = { lastMs: Date.now(), lastAt: nowLocal(), manual: !!manual, sec: Math.round((Date.now() - t0) / 1000), log: r.log || '' };
-    if (!r.ok || !out) { m.lastResult = !r.ok ? `점검 실패 exit ${r.code}${r.timedOut ? ' (시간 초과)' : ''}` : '결과 JSON 없음'; writeJson(path.join(vDir(), 'meta.json'), m); agent.say('end', { id: 'vision', ok: false, text: `큰 그림 점검 ${m.lastResult}` }); say('end', { ok: false, why: m.lastResult }); return { ok: false, why: m.lastResult }; }
+    const jr = r.jr || null; const out = jr ? jr.out : agent.lastJsonBlock(r.text); const m = { lastMs: Date.now(), lastAt: nowLocal(), manual: !!manual, sec: Math.round((Date.now() - t0) / 1000), log: r.log || '' };
+    if (jr && jr.r2) m.retryLog = jr.r2.log || '';
+    if (!r.ok || !out) { m.lastResult = !r.ok ? `점검 실패 exit ${r.code}${r.timedOut ? ' (시간 초과)' : ''}` : (jr && jr.err) ? `JSON 문법 오류 ${jr.err.pos || '위치 미확인'}, ${jr.retried ? '다시 받기 실패' : '다시 받기 안 함(세션 없음)'}` : '결과 JSON 없음'; writeJson(path.join(vDir(), 'meta.json'), m); agent.say('end', { id: 'vision', ok: false, text: `큰 그림 점검 ${m.lastResult}` }); say('end', { ok: false, why: m.lastResult }); return { ok: false, why: m.lastResult }; }
     const imp = mod('orch-improve'); let added = 0, dups = 0; const ids = [];
     for (const o of (Array.isArray(out.proposals) ? out.proposals : []).slice(0, c.visionMaxPerRun)) { if (!o || !o.title || !o.evidence) continue; const a = imp ? imp.add(o, 'vision') : {}; if (a.id) { added++; ids.push(a.id); } else dups++; }
     const file = path.join(vDir(), `${stamp()}.json`); writeJson(file, { at: nowLocal(), summary: String(out.summary || ''), purposes: Array.isArray(out.purposes) ? out.purposes.slice(0, 40) : [], proposals: ids, log: r.log || '' });
@@ -185,4 +239,4 @@ function init(o) {
   const first = setTimeout(() => { try { if (due()) run(false); } catch (e) { errlog.note('orch-vision', 'first', e); } }, firstDelayMs()); if (first.unref) first.unref();
 }
 function dispose() { try { require('./orch-consult').dispose(); } catch { /* 없음 */ } try { require('./orch-afterwork').dispose(); } catch { /* 없음 */ } if (timer) { clearInterval(timer); timer = null; } }
-module.exports = { firstDelayMs, init, dispose, on, run, due, meta, buildPrompt, purposeDocs, stateDocs, checklistEffect, DEF };
+module.exports = { firstDelayMs, init, dispose, on, run, due, meta, buildPrompt, purposeDocs, stateDocs, checklistEffect, styleEffect, styleEffMs, DEF };

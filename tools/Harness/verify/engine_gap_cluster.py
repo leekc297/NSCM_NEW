@@ -23,6 +23,10 @@ G = [('E01 Excel 업로드·양식', r'Excel|엑셀|업로드|Upload|양식'),
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 _engine_gap.csv 를 다시 씀
+    bad = {x for x in sys.argv[1:] if x.startswith('-')}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     with open(F, encoding='utf-8-sig', newline='') as fh:
         R = list(csv.DictReader(fh))
     for r in R:
@@ -46,4 +50,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

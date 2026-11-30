@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2171,
-  "at": "2026-11-25T16:23:08.931Z",
-  "user": "brightboy",
+  "dur": 3638,
+  "at": "2026-11-27T02:09:59.887Z",
+  "user": "minyonglee1",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 861,
-  "at": "2026-11-25T16:23:11.325Z",
-  "user": "brightboy",
+  "rows": 8081,
+  "dur": 1030,
+  "at": "2026-11-27T02:10:02.505Z",
+  "user": "minyonglee1",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  }
 ]

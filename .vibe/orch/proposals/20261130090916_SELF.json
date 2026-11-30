@@ -1,0 +1,80 @@
+{
+  "id": "20261130090916_SELF",
+  "at": "2026-11-30T09:09:16+09:00",
+  "ms": 1795997356128,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|orch usercheck.js|newdet by proposal sig",
+  "title": "변경 기록의 감지기 추가 절은 승인된 개선안의 서명(sn|newdet)으로 요청 처리",
+  "evidence": "orch-history.js:104~108, :174, :412~427, worklog.jsonl 2899, 2902, 2913, 2945, 2951, 3070, 3080, 3087 행, CHANGELOG.md:3599, :3606, :3641, :3704, :3717, :3888, :3903, :3921, stats.json 2026-11-30 08:34:50 · 진단 사다리 묶음 L3|edits|orch-usercheck.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: fixKindOf 가 절의 파일 목록에 감지기 밖 파일이 있으면 감지기 추가 절도 defect 로 둠. 변경 후: collect() 가 parseChangelog 결과에 applyProposalKind(changes, readProposal)를 한 번 적용함. 절 본문의 승인 줄 '개선안 <id> 승인'의 id 로 .vibe/orch/proposals/<id>.json 을 읽어 sig 가 sn|newdet 로 시작하고 절에 '- 원인' 줄이 없으면 fix 를 request 로 바꿈. 승인 줄 id 와 원인 줄 유무는 finishSection 이 필드로 남김(body 는 그대로 둠). 기록이 없거나 읽지 못하면 종전 fixKindOf 값을 씀. proposalKind 는 쓰지 않음(감지기 판정 수정 안도 detector 라 결함이 빠짐). fixKindOf, 파일 집계, 7일 창은 바꾸지 않음",
+  "verify": "1) 이력 다시 집계 뒤 .vibe/orch/history/stats.json 에서 orch-usercheck.js kindDays.defect 11-20 을 읽음: 반영 전 13 → 반영 뒤 기대 5. 합계 defect 반영 전 22 → 기대 14, 7일 최대(11-20 부터) 반영 전 17 → 기대 9. 반영 전에 20261130090551_SELF 가 먼저 반영되면 repeatFiles 값 대신 kindDays 로 봄. 이 사이 새 결함 절이 붙으면 11-20 값으로만 봄. 2) user_checks.json 결함 8건(11-20)이 빠짐: 반영 전 8 → 기대 0. 3) t_orch_history_kind.js 에 추가: 가짜 readProposal 로 U13, U14, U15, U16, U18, U19, U21, U22 실제 절 8건이 request(반영 전 시험 미측정, worklog.jsonl 값은 8건 defect). 20261128055551_SELF 절(kind detector, sig 'un token expired warn')은 defect 유지. 기록 없음 = 종전 값. '- 원인' 줄이 있는 sn|newdet 절 = defect. node 실행을 하지 않아 시험 실행값은 반영 전 미측정",
+  "rollback": "orch-history.js, test/t_orch_history_kind.js 를 반영 때 만든 .bak_ 로 되돌린 뒤 이력 다시 집계",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "20261126183040_SELF 반영 뒤에도 같은 오분류 8건이 남음(기대 9건, 실측 17건). 결함 17건 중 8건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T09:09:28+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T09:18:27+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · applyProposalKind. 11-20 결함 orch-usercheck.js 13 → 5, user_checks.json 8 → 0(09:12:00). run_all 133/133 PASS 2465 FAIL 0 339.2초(09:11:57~09:17:37). 설치 폴더 복사 cmp 일치(09:17:54). CHANGELOG S-Z 32차"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 요청한 점검 추가 8건이 고장 수정으로 잘못 세어지던 것을 요청으로 셈",
+    "risk": "개선안 기록 파일이 지워진 절은 종전처럼 고장 수정으로 세어짐",
+    "undo": "VMO 개선안 탭의 되돌리기 단추를 누르고 이력을 다시 집계함"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "applyProposalKind"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "collect"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795997907010
+}

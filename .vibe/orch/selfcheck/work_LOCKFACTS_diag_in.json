@@ -1,0 +1,262 @@
+{
+ "at": "2026-11-30 05:10:25",
+ "area": {
+  "area": "LOCKFACTS",
+  "name": "AS-IS 잠금 사실 해석",
+  "path_regex": "^tools/Harness/verify/facts_lockrules\\.py$|^tools/E2E/lib/condeval\\.ts$|^tools/Harness/rules/lockfacts_scan_ignore\\.csv$|^tools/Harness/verify/lockfacts_scan\\.py$|^tools/Harness/prompts/vmo_work_lockfacts\\.md$",
+  "status": "covered",
+  "detector": "S16 잠금 해석(lockfacts_scan.py)",
+  "scan_cmd": "tools/Harness/verify/lockfacts_scan.py",
+  "hint": "tools/Harness/prompts/vmo_work_lockfacts.md",
+  "note": "2026-11-27 세션 T678~T686 이관",
+  "since": "2026-11-27 11:01"
+ },
+ "scanAt": "2026-11-30 00:09:04",
+ "totals": {
+  "L5": 0,
+  "L1": 344,
+  "L2": 109,
+  "L3": 21,
+  "L4": 27
+ },
+ "ignored": {
+  "기준 월 stdDT = 조회 결과 2번째 표 dt8Week 첫 행 MONTH_NAME(DMF0003_MktF": 8,
+  "끝 칸 iResultCol = 실적 일자(sResultYYYYMMDD) 이전 마지막 D_ 칸 · 조회 값으로": 5,
+  "콤보 변경 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸) · 조회 뒤 화면 값으로 평가": 158,
+  "끝 칸 iResultCol2 = 조회 기간 칸 목록에서 이번 주 월요일(sResultYYYYMMDD)보다 앞": 2,
+  "콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸, iCol = 붙여넣은": 9,
+  "다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE · dtAsFcstT": 10,
+  "다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE, dtAsFcstTy": 5,
+  "cDivision = 정비 표(siRepair) 더블클릭 행 Division 칸 값(DMF0008_ErpEd": 14,
+  "편집 시작 칸 = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(DMF0021_SalesPl": 36,
+  "수정 가능 권한 = 조회 결과 3번째 표 EDIT_AUTH 값(DMF0021_SalesPlan.cs:942~": 91,
+  "기간 칸 머리 yyyyMM 과 오늘+3개월 비교(DMF0021_SalesPlan.cs:977~993 · 49": 12,
+  "편집 시작 칸 i_EditStartCol = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(": 24,
+  "조회 결과 2번째 표 첫 행 값 ds.Tables[1].Rows[0](DMF0042_BizPlan.cs:83": 105,
+  "입력 행 측정 코드(sMeasure = dtMeasure CODE · 칸 값은 NAME, DMF0042_Bi": 148,
+  "허용 측정 sEditMeasure = 공통 조회 DM_LOOKUP_DIV DM_SR_ETC_CURRENCY ": 4,
+  "화면 자체 Insert():9303 활성 셀 없으면 행 전체 해제, 그 밖은 Draw:1812 열 잠금 상속": 36,
+  "다른 표 조회 건수(drsTo = dtCountryCity.Select, SCP0007_BOD.cs:473~": 2,
+  "다른 표 조회(dtCountryCity SITE_TYPE, SCP0007_BOD.cs:626·637 조회 S": 6,
+  "머리글 2단 \"SUM\" 칸 = 제목 SP 결과(dsSpdTitle.Tables[0]) 주·월 묶음 첫 칸(S": 6
+ },
+ "items": [
+  {
+   "key": "L2|e.Column == siMain.GetColumnIndex(DefColumns.FROM_SITE_CODE)",
+   "what": "e.Column == siMain.GetColumnIndex(DefColumns.FROM_SITE_CODE)",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "SCP0007"
+   ],
+   "refs": [
+    "SCP0007 SpdMain_ComboSelChange:1184",
+    "SCP0007 SpdMain_ComboSelChange:1186"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ComboSelChange:1184",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), false)"
+    },
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ComboSelChange:1186",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|e.Column == siMain.GetColumnIndex(DefColumns.TO_SITE_CODE)",
+   "what": "e.Column == siMain.GetColumnIndex(DefColumns.TO_SITE_CODE)",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "SCP0007"
+   ],
+   "refs": [
+    "SCP0007 SpdMain_ComboSelChange:1184",
+    "SCP0007 SpdMain_ComboSelChange:1186"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ComboSelChange:1184",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), false)"
+    },
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ComboSelChange:1186",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|e.Column == siMain.GetColumnIndex(DefColumns.VMI_YN)",
+   "what": "e.Column == siMain.GetColumnIndex(DefColumns.VMI_YN)",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "SCP0007"
+   ],
+   "refs": [
+    "SCP0007 SpdMain_ComboSelChange:1184",
+    "SCP0007 SpdMain_ComboSelChange:1186"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ComboSelChange:1184",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), false)"
+    },
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ComboSelChange:1186",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), e.Row, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iCol == siMain.GetColumnIndex(DefColumns.FROM_SITE_CODE)",
+   "what": "iCol == siMain.GetColumnIndex(DefColumns.FROM_SITE_CODE)",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "SCP0007"
+   ],
+   "refs": [
+    "SCP0007 SpdMain_ClipboardPasted:1263",
+    "SCP0007 SpdMain_ClipboardPasted:1265"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ClipboardPasted:1263",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), false)"
+    },
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ClipboardPasted:1265",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iCol == siMain.GetColumnIndex(DefColumns.TO_SITE_CODE)",
+   "what": "iCol == siMain.GetColumnIndex(DefColumns.TO_SITE_CODE)",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "SCP0007"
+   ],
+   "refs": [
+    "SCP0007 SpdMain_ClipboardPasted:1263",
+    "SCP0007 SpdMain_ClipboardPasted:1265"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ClipboardPasted:1263",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), false)"
+    },
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ClipboardPasted:1265",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iCol == siMain.GetColumnIndex(DefColumns.VMI_YN)",
+   "what": "iCol == siMain.GetColumnIndex(DefColumns.VMI_YN)",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "SCP0007"
+   ],
+   "refs": [
+    "SCP0007 SpdMain_ClipboardPasted:1263",
+    "SCP0007 SpdMain_ClipboardPasted:1265"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ClipboardPasted:1263",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), false)"
+    },
+    {
+     "screen": "SCP0007",
+     "ref": "SpdMain_ClipboardPasted:1265",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0007_BOD/SCP0007_BOD.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), iRow, siMain.GetColumnIndex(DefColumns.SAFETY_STOCK), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iResultCol > iStartCol",
+   "what": "iResultCol > iStartCol",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "DMF0003",
+    "DMF0045"
+   ],
+   "refs": [
+    "DMF0003 InsertRow:2808",
+    "DMF0045 InsertRow:1042"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "InsertRow:2808",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, iStartCol, iRow, iResultCol, true)"
+    },
+    {
+     "screen": "DMF0045",
+     "ref": "InsertRow:1042",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
+     "text": "siMain.LockRange(iRow, iStartCol, iRow, iResultCol, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|6a47126b|int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol + N).Replace(\"D_",
+   "what": "int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol + N).Replace(\"D_\", \"\"))",
+   "kind": "L2",
+   "count": 2,
+   "screens": [
+    "DMF0003"
+   ],
+   "refs": [
+    "DMF0003 InsertRow:2149",
+    "DMF0003 InsertRow:2886"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "InsertRow:2149",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_1_MktFcst/DMF0003_1_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, iCol, iRow, iCol, true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "InsertRow:2886",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, iCol, iRow, iCol, true)"
+    }
+   ]
+  }
+ ]
+}

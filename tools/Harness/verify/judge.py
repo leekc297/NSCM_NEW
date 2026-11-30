@@ -71,6 +71,32 @@ def read_csv(p):
         return list(csv.DictReader(f))
 
 
+def strip_user_layers(ev):
+    """앞 판의 사용자판정·사용자의견 머리말 겹을 전부 벗긴 실측 본문(R276 · 판을 반복해도 머리말 1겹).
+    2026-11-27 T709: mapping_trace 가 '실측[T-…]: [사용자판정] … — 실측: …' 로 감싸 넘기는 겹까지 벗김.
+    2026-11-28 VMO 20261128180645_SELF: 판마다 [:700]·[:1500] 으로 잘려 끝 구분자('— 실측: ')가 없어진 마지막 겹은
+    위 정규식이 못 벗겨 2겹으로 남았음(SCP0111 T-34703d0c) → 벗긴 뒤에도 사용자판정 머리말로 시작하면 잘린 겹이라 비움"""
+    b = re.sub(r'^(\[사용자(판정|의견)[^\]]*\].*?(— 실측: |\] ))+', '', ev or '', flags=re.S)  # 판정 문구에 줄바꿈이 있어도 접두를 전부 벗긴다(2026-10-27 11중 중첩 실측)
+    b = re.sub(r'^((?:실측\[[A-Z]+-[0-9a-f]+\]:\s*)?\[사용자(판정|의견)[^\]]*\].*?(— 실측: |\] ))+', '', b, flags=re.S)
+    b = re.sub(r'^(?:실측\[[A-Z]+-[0-9a-f]+\]:\s*)+$', '', b)
+    if re.match(r'^(?:실측\[[A-Z]+-[0-9a-f]+\]:\s*)?\[사용자(판정|의견)', b):
+        b = ''
+    return b
+
+
+def lock_rule_file_ok(l, asis_ref):
+    """2026-11-28 VMO 20261128162910_SELF(R275 · T688 소비처 일치): lock_rules.csv 행을 줄 번호로 찾을 때 파일까지 맞춤.
+    _trace.spec.ts:3537~3540 ASIS 행과 같은 규칙 — asis_ref '<파일>.cs:<줄>' 파일 이름과 file 칸이 둘 다 있으면 같아야 함(variant=Y 행도 그 파일 규칙이면 씀).
+    asis_ref 에 파일 이름이 없으면 메뉴 기준 클래스 규칙(variant != 'Y')만. file 칸이 빈 옛 원장은 줄 번호만"""
+    fm = re.search(r'([\w.]+)\.cs:\d+', asis_ref or '')
+    af, lf = (fm.group(1) if fm else ''), (l.get('file') or '')
+    if af and lf:
+        return lf == af
+    if not af:
+        return l.get('variant') != 'Y'
+    return True
+
+
 def test_ownership(spec_paths):
     """T61(2026-11-06): 스펙 본문이 실제로 고르는 행 — {(runner, 테스트 제목): {'sources': {...}, 'rules': {...}}} + 키 '_tmpl' = 템플릿 제목 목록.
     test('제목', …) / test(`템플릿`, async …) 부터 다음 test( 전까지에서 `source === 'X'` · `rule_id === 'Y'` 비교를 모은다.
@@ -2255,7 +2281,8 @@ def main():
         u = uv.get(r['row_id']); n = un.get(r['row_id'])
         if not u and not n: continue
         r['note'] = re.sub(r'\s*\|\s*(사용자판정|사용자의견|원판정):[^|]*', '', r.get('note') or '')[:200] + (f' | 사용자판정: {u[:160]}' if u else '') + (f' | 사용자의견: {n[:160]}' if n else '')  # 이전 실행분 제거 후 1회만(누적 금지 · 2026-10-30)
-        base_ev = re.sub(r'^(\[사용자(판정|의견)[^\]]*\].*?(— 실측: |\] ))+', '', r.get('evidence') or '', flags=re.S)  # 판정 문구에 줄바꿈이 있어도 접두를 전부 벗긴다(2026-10-27 11중 중첩 실측)
+        # 2026-11-27 T709(SCP0104 T-25489c40 K2) · 2026-11-28 VMO 20261128180645_SELF(잘린 마지막 겹): strip_user_layers 참고
+        base_ev = strip_user_layers(r.get('evidence') or '')
         for (rid_, tg), txt in EXPLAIN.items():
             if r['source'] == 'ASIS' and r['rule_id'] == rid_ and tg in (r.get('target') or ''): base_ev = txt + ' · 실측: ' + base_ev[:300]
         res = next((val for rx, val in MAP if re.search(rx, u or '', re.I)), None) if u else None
@@ -3385,7 +3412,7 @@ def main():
     # T78 TO-BE 룰 CR-093(사용자 결정 2026-10-30, 2026-11-06 재확인 SCP0037): EditButton(SwitchLock) 화면도 TO-BE 는 진입 즉시 편집 모드 —
     #   AS-IS 조회 직후 '전 컬럼 잠금' 문장(LockColumn(0, GetMaxColumnIndex(), true))은 편집 모드 이전 상태라 비교 대상이 아니다. 편집 기대 = EditButton 뒤 상태(D1 컬럼 행)
     asis_sd = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', mid)
-    toggle = any((l.get('locked') or '').upper() == 'TOGGLE' for l in read_csv(os.path.join(asis_sd, 'lock_rules.csv')))
+    toggle = any((l.get('locked') or '').upper() == 'TOGGLE' and l.get('variant') != 'Y' for l in read_csv(os.path.join(asis_sd, 'lock_rules.csv')))  # T688
     if toggle:
         for r in rows:
             if r['source'] == 'ASIS' and r['rule_id'] == 'D1' and r['result'] in ('FAIL', 'NOT_RUN', '판정필요', 'ERROR') and re.search(r'LockColumn\(\s*0\s*,\s*\w+\.GetMaxColumnIndex\(\)\s*,\s*true\s*\)', r.get('expected') or ''):
@@ -3424,7 +3451,8 @@ def main():
             # 대상에 컬럼이 없는 잠금 문장(siMain.LockColumn 범위형) — lock_rules.csv 의 같은 줄(line) 컬럼 목록을 쓴다
             m = re.search(r'\.cs:(\d+)', r.get('asis_ref', ''))
             if m:
-                lr = next((l for l in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'lock_rules.csv')) if l.get('line') == m.group(1) and l.get('columns')), None)
+                lr = next((l for l in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'lock_rules.csv')) if l.get('line') == m.group(1) and l.get('columns')
+                           and lock_rule_file_ok(l, r.get('asis_ref', ''))), None)
                 if lr: cols = [c for c in lr['columns'].split(';') if c]
         if not cols and r['rule_id'] == 'H2' and re.search(r'SetFGColor', r['target'] + r['expected']) and 'Set_ValidTextColor' in (r.get('asis_ref') or ''):
             cols = ['ROUTE_ID', 'TRANSPORT_MODE', 'DIS_TOTAL_LEAD_TIME']  # Set_ValidTextColor: ROUTE_VALID='N' 행의 Trans Mode~Distribution Total 글자색 · ROUTE_CHK 에 따른 Route Id 글자색

@@ -122,7 +122,7 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 306,
           "column": 6,
           "specs": [
             {
@@ -143,62 +143,62 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 184520,
+                      "duration": 279301,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[lap] 기존행 편집(D1) 6s\n"
+                          "text": "[lap] 기존행 편집(D1) 7s\n"
                         },
                         {
-                          "text": "[lap] 신규행 11s\n"
+                          "text": "[lap] 신규행 16s\n"
                         },
                         {
                           "text": "[Insert 전제] 시트 'Distribution Route' 선택(InsertRow:944 · shtMain=\"Distribution Route\")\n"
                         },
                         {
-                          "text": "[lap] 입력 프로브 행 37s\n"
+                          "text": "[lap] 입력 프로브 행 56s\n"
                         },
                         {
-                          "text": "[lap] 연쇄 프로브 행 37s\n"
+                          "text": "[lap] 연쇄 프로브 행 56s\n"
                         },
                         {
-                          "text": "[lap] 콤보 후보+재편집 42s\n"
+                          "text": "[lap] 콤보 후보+재편집 73s\n"
                         },
                         {
-                          "text": "[lap] E1 64s\n"
+                          "text": "[lap] E1 105s\n"
                         },
                         {
-                          "text": "[lap] H13 133s\n"
+                          "text": "[lap] H13 210s\n"
                         },
                         {
-                          "text": "[lap] E2 133s\n"
+                          "text": "[lap] E2 210s\n"
                         },
                         {
-                          "text": "[lap] C3 145s\n"
+                          "text": "[lap] C3 223s\n"
                         },
                         {
-                          "text": "[lap] D5 157s\n"
+                          "text": "[lap] D5 238s\n"
                         },
                         {
-                          "text": "[lap] K5 157s\n"
+                          "text": "[lap] K5 238s\n"
                         },
                         {
-                          "text": "[lap] H2 158s\n"
+                          "text": "[lap] H2 239s\n"
                         },
                         {
-                          "text": "[lap] A2 159s\n"
+                          "text": "[lap] A2 242s\n"
                         },
                         {
-                          "text": "[lap] C2 160s\n"
+                          "text": "[lap] C2 242s\n"
                         },
                         {
-                          "text": "[lap] C6 160s\n"
+                          "text": "[lap] C6 242s\n"
                         },
                         {
-                          "text": "[lap] E5 173s\n"
+                          "text": "[lap] E5 260s\n"
                         },
                         {
-                          "text": "[lap] E7 176s\n"
+                          "text": "[lap] E7 268s\n"
                         }
                       ],
                       "stderr": [
@@ -213,7 +213,7 @@
                         }
                       ],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:19:22.770Z",
+                      "startTime": "2026-11-27T01:54:06.726Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -229,7 +229,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-1349d06b1d6260a7afd5",
               "file": "_verify.spec.ts",
-              "line": 373,
+              "line": 375,
               "column": 65
             },
             {
@@ -250,12 +250,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6746,
+                      "duration": 11030,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:22:30.831Z",
+                      "startTime": "2026-11-27T01:58:49.598Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -271,7 +271,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-4c558c7ecd67651cf96d",
               "file": "_verify.spec.ts",
-              "line": 2306,
+              "line": 2336,
               "column": 7
             }
           ]
@@ -281,8 +281,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:19:21.492Z",
-    "duration": 201953.987,
+    "startTime": "2026-11-27T01:54:05.362Z",
+    "duration": 303514.249,
     "expected": 2,
     "skipped": 0,
     "unexpected": 0,

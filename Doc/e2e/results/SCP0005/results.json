@@ -163,11 +163,15 @@
                     },
                     {
                       "type": "calls",
-                      "description": "[[\"route\",\"SEARCH\",200,8079,2495]]"
+                      "description": "[[\"route\",\"SEARCH\",200,8079,1286]]"
                     },
                     {
                       "type": "i18n",
                       "description": "'_' 노출 0"
+                    },
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 2건 (500 notice/44/attachments | 500 notice/31/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                     }
                   ],
                   "expectedStatus": "passed",
@@ -178,12 +182,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13481,
+                      "duration": 12260,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-26T09:04:33.245Z",
+                      "startTime": "2026-11-27T04:26:33.810Z",
                       "annotations": [
                         {
                           "type": "console",
@@ -207,11 +211,15 @@
                         },
                         {
                           "type": "calls",
-                          "description": "[[\"route\",\"SEARCH\",200,8079,2495]]"
+                          "description": "[[\"route\",\"SEARCH\",200,8079,1286]]"
                         },
                         {
                           "type": "i18n",
                           "description": "'_' 노출 0"
+                        },
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 2건 (500 notice/44/attachments | 500 notice/31/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
                       ],
                       "attachments": [
@@ -259,7 +267,7 @@
                     },
                     {
                       "type": "cond",
-                      "description": "[WARN] From City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 '' — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)"
+                      "description": "[WARN] From City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 '' · 첫 열기 0행 → 앞 조건 시험 글자 비움(From Country) 뒤 다시 열기 여전히 0행 — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)"
                     },
                     {
                       "type": "cond",
@@ -267,11 +275,15 @@
                     },
                     {
                       "type": "cond",
-                      "description": "[WARN] To City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 '' — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)"
+                      "description": "[OK] To City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 'ADALV' · 첫 열기 0행 → 앞 조건 시험 글자 비움(To Country) 뒤 다시 열기 여전히 0행 → 조회 정상 · 조회 인자 변화 있음"
                     },
                     {
                       "type": "condsum",
-                      "description": "5/7 OK · FAIL 0 · WARN 2 · ERROR 0 · NA 0"
+                      "description": "6/7 OK · FAIL 0 · WARN 1 · ERROR 0 · NA 0"
+                    },
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 2건 (500 notice/44/attachments | 500 notice/31/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                     }
                   ],
                   "expectedStatus": "passed",
@@ -282,12 +294,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 27012,
+                      "duration": 41302,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-26T09:04:50.775Z",
+                      "startTime": "2026-11-27T04:26:54.817Z",
                       "annotations": [
                         {
                           "type": "cond",
@@ -307,7 +319,7 @@
                         },
                         {
                           "type": "cond",
-                          "description": "[WARN] From City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 '' — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)"
+                          "description": "[WARN] From City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 '' · 첫 열기 0행 → 앞 조건 시험 글자 비움(From Country) 뒤 다시 열기 여전히 0행 — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)"
                         },
                         {
                           "type": "cond",
@@ -315,11 +327,15 @@
                         },
                         {
                           "type": "cond",
-                          "description": "[WARN] To City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 '' — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)"
+                          "description": "[OK] To City(popup) — 팝업 열림 · 닫히지 않음(Esc) · 값 'ADALV' · 첫 열기 0행 → 앞 조건 시험 글자 비움(To Country) 뒤 다시 열기 여전히 0행 → 조회 정상 · 조회 인자 변화 있음"
                         },
                         {
                           "type": "condsum",
-                          "description": "5/7 OK · FAIL 0 · WARN 2 · ERROR 0 · NA 0"
+                          "description": "6/7 OK · FAIL 0 · WARN 1 · ERROR 0 · NA 0"
+                        },
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 2건 (500 notice/44/attachments | 500 notice/31/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
                       ],
                       "attachments": [
@@ -391,7 +407,7 @@
                     },
                     {
                       "type": "common",
-                      "description": "[OK] Excel 다운로드(common) — 'DistributionRoute_20261126_060551.xlsx' 7314B"
+                      "description": "[OK] Excel 다운로드(common) — 'DistributionRoute_20261127_012816.xlsx' 7314B"
                     },
                     {
                       "type": "common",
@@ -408,6 +424,10 @@
                     {
                       "type": "commonsum",
                       "description": "12/12 OK · FAIL 0 · WARN 0 · ERROR 0 · NA 2"
+                    },
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 2건 (500 notice/44/attachments | 500 notice/31/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                     }
                   ],
                   "expectedStatus": "passed",
@@ -418,12 +438,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 31101,
+                      "duration": 27638,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-26T09:05:20.845Z",
+                      "startTime": "2026-11-27T04:27:43.887Z",
                       "annotations": [
                         {
                           "type": "common",
@@ -467,7 +487,7 @@
                         },
                         {
                           "type": "common",
-                          "description": "[OK] Excel 다운로드(common) — 'DistributionRoute_20261126_060551.xlsx' 7314B"
+                          "description": "[OK] Excel 다운로드(common) — 'DistributionRoute_20261127_012816.xlsx' 7314B"
                         },
                         {
                           "type": "common",
@@ -484,6 +504,10 @@
                         {
                           "type": "commonsum",
                           "description": "12/12 OK · FAIL 0 · WARN 0 · ERROR 0 · NA 2"
+                        },
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 2건 (500 notice/44/attachments | 500 notice/31/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
                       ],
                       "attachments": [
@@ -510,8 +534,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-26T09:04:31.760Z",
-    "duration": 84242.17,
+    "startTime": "2026-11-27T04:26:33.305Z",
+    "duration": 106216.019,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

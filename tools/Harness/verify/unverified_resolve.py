@@ -428,6 +428,9 @@ def worklist_update(mid, results, count=True):
     res = {o['row_id']: o for o in results}
     for w in rows:
         o = res.get(w['row_id'])
+        # T707(2026-11-27 SCP0005 V-6221c680·V-6fa3501a·V-c683c022): 앞 row_run 이 닫은 행이 다음 row_run 에서 미검증(열림)으로 돌아가도 닫힘으로 남았다 → 닫힌 행이 다시 열림이면 열어서 시도 횟수를 센다
+        if o and w['state'] == 'closed' and o.get('state') == '열림':
+            w['state'] = 'open'; w['closed_by'] = ''
         if not o or w['state'] != 'open':
             continue
         w['tries'] = int(w.get('tries') or 0) + (1 if count else 0); w['result'] = o.get('after', ''); w['at'] = now()

@@ -1,0 +1,41 @@
+{
+  "id": "20261128213508_SELF",
+  "at": "2026-11-28T21:35:08+09:00",
+  "ms": 1795869308661,
+  "source": "self",
+  "status": "applied",
+  "sig": "평가 재료 없는 n묶음 dmfn 기준 월 dmfn 허용 측정 dmfn 붙여넣기 as 사이트 을 예외 목록에 넣음",
+  "title": "평가 재료 없는 3묶음(DMF0003 기준 월, DMF0049 허용 측정, DMF0003 붙여넣기 AS 사이트)을 예외 목록에 넣음",
+  "evidence": "① stdDT 8문장: DMF0003_MktFcst.cs:1765~1766 dt8Week = ds.Tables[1](조회 결과 2번째 표), :1075~1077·1100~1102·2970~2971·2993~2994 stdDT = dt8Week.Rows[0][\"MONTH_NAME\"] + \"-01\" 과 기간 칸 머리 비교. DMF0003_1_MktFcst.cs:1536, 1182~1183, 1207~1208, 2233~2234, 2256~2257 같은 구조. ② sEditMeasure 4문장: DMF0049_Sales_ETC_Reports.cs:350~355(EditButton 338~) 와 :951~956(InsertRow 925~) sEditMeasure = Data.Common(DM_LOOKUP_DIV, gsDivision_id, \"DM_SR_ETC_CURRENCY\") 결과 첫 행 첫 값, :433·454·1082·1103 행 MEASURE 칸과 비교. 다른 표 첫 행 값이라 INLOOKUP(포함 여부)과 뜻이 다름. ③ dtAsSalesSite 3문장: DMF0003_MktFcst.cs:6491~6593 spdMain_ClipboardPasted, :6526~6530 dtAsSalesSite = Data.Common(AS_FROM_SITE), dtAsFcstType = GetLookupValues(\"FCST_TYPE\",\"EDIT_MODE\"), :6539·6575 Select 결과 존재 검사. 예외 목록 14행(spdMain_ComboSelChange, 2026-11-28 15:12)과 같은 로직이며 메서드만 다름. 기존 예외 행 형식은 lockfacts_scan_ignore.csv 1~15행을 따름.",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: 3묶음 15문장이 L2 로 남음. 변경 후: lockfacts_scan_ignore.csv 끝에 3행을 더함(decided_at 은 반영 때 date 실행값). (1) DMF0003,EditButton:\\d+|InsertRow:\\d+,stdDT\\s*(?:<|>=)\\s*thisColDt,\"기준 월 stdDT = 조회 결과 2번째 표 dt8Week 첫 행 MONTH_NAME(DMF0003_MktFcst.cs:1766, 1076, 1101, 2970, 2993 / DMF0003_1_MktFcst.cs:1536, 1182, 1207, 2233, 2256) · 평가 재료 없음\",<date>,VMO 원문 확인 (2) DMF0049,EditButton:\\d+|InsertRow:\\d+,!=\\s*sEditMeasure,\"허용 측정 sEditMeasure = 공통 조회 DM_LOOKUP_DIV DM_SR_ETC_CURRENCY 결과 첫 행 값(DMF0049_Sales_ETC_Reports.cs:350~355, 951~956) · 다른 표 값 · 평가 재료 없음\",<date>,VMO 원문 확인 (3) DMF0003,spdMain_ClipboardPasted:\\d+,dtAs(?:SalesSite|FcstType)\\.Select\\(,\"다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE, dtAsFcstType = GetLookupValues FCST_TYPE EDIT_MODE) 결과에 그리드 칸 값이 있는지 검사(DMF0003_MktFcst.cs:6526~6530, 6539, 6575) · 평가 재료 없음\",<date>,VMO 원문 확인",
+  "verify": "1) 예외 목록만 바꾸므로 facts_lockrules.py --selftest 와 --regen-compare 는 값 변화 없음(실패 0, 행 수 차이 0) 2) python tools/Harness/verify/engine_selfcheck.py PASS 3) python tools/Harness/verify/lockfacts_scan.py 에서 key L2|stdDT >= thisColDt 4 → 0, L2|stdDT < thisColDt 4 → 0, L2|siMain.GetValue(iRow, …MEASURE 4 → 0, L2|dtAsSalesSite.Select… 3 → 0, ignored 에 새 사유 3건 표시. 다른 화면 묶음이 줄었으면 ref 정규식을 좁힘",
+  "rollback": "lockfacts_scan_ignore.csv 에 더한 3행을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T21:50:30+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T21:54:43+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · lockfacts_scan_ignore.csv 3행 추가 · 대상 L2 묶음 5개(stdDT 8 · MEASURE 4 · dtAs Select 5) 0 · lockfacts_scan selftest ALL PASS · engine_selfcheck PASS"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|stdDT >= thisColDt · L2|stdDT < thisColDt · L2|siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE · L2|dtAsSalesSite.Select(\"Name = '\" + (siMain.GetValue(iRow, siMain.GetColumnIndex(D",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795870483428
+}

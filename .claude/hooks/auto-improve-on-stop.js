@@ -29,16 +29,34 @@ try {
     cand.push(p);
   }
 } catch { process.exit(0); }
-if (!cand.length) process.exit(0);
+// 2026-11-27 개선안 20261127105120_SELF(규칙 R259, 사용자 승인 11:2x '승인'): 자가진단 실패도 후보. .vibe/orch/selfcheck/raised.json 의 열린 R12 사건 중
+//   result.json 에 지금 걸린 실패 항목(level 이 warn 아님)이고, 그 사건이나 항목 key 를 가리키는 개선안(rejected, superseded 제외)이 없는 것
+const selfItems = [];
+try {
+  const sdir0 = path.join(root, '.vibe', 'orch', 'selfcheck'); const rj = f => JSON.parse(fs.readFileSync(path.join(sdir0, f), 'utf8'));
+  const raised = rj('raised.json'); const res = rj('result.json'); const items = {};
+  for (const [id, c] of Object.entries(res.checks || {})) for (const it of c.items || []) if (it.level !== 'warn' && it.key) items[it.key] = Object.assign({ check: id }, it);
+  const covered = new Set();
+  for (const f of fs.readdirSync(pdir)) { let p; try { p = JSON.parse(fs.readFileSync(path.join(pdir, f), 'utf8')); } catch { continue; } if (!p || /^(rejected|superseded)$/.test(p.status || '')) continue; for (const v of [p.selfKey, p.incident, p.evidence]) if (v) covered.add(String(v)); }
+  const isCovered = (key, inc) => [...covered].some(v => v === key || v === inc || v.includes(inc));
+  for (const [key, inc] of Object.entries(raised || {})) {
+    if (!items[key] || isCovered(key, inc)) continue;
+    let st0 = ''; try { st0 = JSON.parse(fs.readFileSync(path.join(root, '.vibe', 'orch', 'incidents', `${inc}.json`), 'utf8')).status || ''; } catch { st0 = ''; }
+    if (/^(resolved|closed)$/.test(st0)) continue;
+    selfItems.push({ id: inc, key, what: items[key].what || '', detail: items[key].detail || '' });
+  }
+} catch { /* 자가진단 기록 없음 = 개선안 후보만 */ }
+if (!cand.length && !selfItems.length) process.exit(0);
 cand.sort((a, b) => (b.ms || 0) - (a.ms || 0));
 const sid = String(input.session_id || env.CLAUDE_CODE_SESSION_ID || 'nosession').replace(/[^\w-]/g, '_');
 const sdir = path.join(root, '.vibe', 'orch', 'autoimprove'); const sf = path.join(sdir, `${sid}.json`);
 let st = {}; try { st = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch { st = {}; }
-const ids = cand.map(p => p.id).join(',');
+const ids = cand.map(p => p.id).concat(selfItems.map(s => s.key)).join(',');
 const same = st.lastIds === ids; const repeat = same ? (st.repeat || 0) + 1 : 0;
 const save = o => { try { fs.mkdirSync(sdir, { recursive: true }); fs.writeFileSync(sf, JSON.stringify(Object.assign(st, o), null, 1), 'utf8'); } catch { /* 기록 실패 무시 */ } };
-if ((st.n || 0) >= maxN) out({ systemMessage: `자동 개선 이어가기 상한 ${maxN}회에 닿아 멈춤(대기 개선안 ${cand.length}건 남음, harness.json orch.autoImproveMaxPerSession)` });
-if (repeat >= 2) { save({ repeat }); out({ systemMessage: `자동 개선 이어가기: 같은 대기 개선안 ${cand.length}건에 진전이 없어 멈춤(${cand.map(p => p.id).join(', ').slice(0, 200)})` }); }
+if ((st.n || 0) >= maxN) out({ systemMessage: `자동 개선 이어가기 상한 ${maxN}회에 닿아 멈춤(대기 개선안 ${cand.length}건, 자가진단 실패 ${selfItems.length}건 남음, harness.json orch.autoImproveMaxPerSession)` });
+if (repeat >= 2) { save({ repeat }); out({ systemMessage: `자동 개선 이어가기: 같은 후보(대기 개선안 ${cand.length}건, 자가진단 실패 ${selfItems.length}건)에 진전이 없어 멈춤(${ids.slice(0, 200)})` }); }
 save({ n: (st.n || 0) + 1, lastIds: ids, repeat, lastAt: new Date().toISOString() });
 const list = cand.slice(0, 8).map(p => `- ${p.id} [${p.impact || '-'}] ${String(p.title || '').replace(/\s+/g, ' ').slice(0, 110)} · 대상 ${(p.targets || []).slice(0, 3).join(', ').slice(0, 120)}`).join('\n');
-out({ decision: 'block', reason: `[자동 개선 이어가기 ${(st.n || 0)}/${maxN}] 사용자 상시 지시 "작업 종료 시 개선항목 찾아서 진행". 맡은 세션이 없는 VMO 대기 개선안 ${cand.length}건:\n${list}\n진행 방법: 안을 골라 node tools/VibeManager/claim_proposal.js claim <세션 이름> <id> 로 맡고, 개선안 파일(.vibe/orch/proposals/<id>.json)의 title, evidence, targets, before_after, verify 대로 백업 → 수정 → 시험 → claim_proposal.js done. 사람 판단이 필요하면 hold <id> <사유>, 범위 밖이면 release. 다른 세션이 고치는 파일은 피함. 진행할 안이 없다고 판단하면 그 이유를 한 줄로 쓰고 끝내도 됨(같은 목록이 2번 이어지면 멈춤 허용).` });
+const selfList = selfItems.slice(0, 8).map(s => `- 사건 ${s.id} ${String(s.what).replace(/\s+/g, ' ').slice(0, 100)} · key ${s.key.slice(0, 80)}`).join('\n');
+out({ decision: 'block', reason: `[자동 개선 이어가기 ${(st.n || 0)}/${maxN}] 사용자 상시 지시 "작업 종료 시 개선항목 찾아서 진행". 맡은 세션이 없는 VMO 대기 개선안 ${cand.length}건${cand.length ? `:\n${list}` : ''}\n개선안이 없는 자가진단 실패 ${selfItems.length}건${selfItems.length ? `(.vibe/orch/selfcheck/result.json, 사건 .vibe/orch/incidents/<id>.json):\n${selfList}\n자가진단 항목은 원인을 확인해 고치고 CHANGELOG 절에 사건 id 와 key 를 적음(다른 세션이 같은 파일을 고치면 피함)` : ''}\n진행 방법: 안을 골라 node tools/VibeManager/claim_proposal.js claim <세션 이름> <id> 로 맡고, 개선안 파일(.vibe/orch/proposals/<id>.json)의 title, evidence, targets, before_after, verify 대로 백업 → 수정 → 시험 → claim_proposal.js done. 사람 판단이 필요하면 hold <id> <사유>, 범위 밖이면 release. 다른 세션이 고치는 파일은 피함. 진행할 안이 없다고 판단하면 그 이유를 한 줄로 쓰고 끝내도 됨(같은 목록이 2번 이어지면 멈춤 허용).` });

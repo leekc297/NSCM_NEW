@@ -141,16 +141,20 @@ async function run(manual, topic) {
     //   → 자리가 날 때까지 20초마다 다시 시도(최대 orch.consultWaitMin, 기본 60분). 기다리는 동안 meta().runWait 에 사유를 두어 Overall Review 카드가 '대기 중'으로 그림
     const waitEnd = Date.now() + Number(c.consultWaitMin || 60) * 60000; let r;
     for (;;) {
-      r = await agent.withLock('consult', async () => { cev('consult.start', {}); if (agent.say) agent.say('start', { id: 'consult', text: 'VMO 컨설팅 검토. 컨설턴트 겸 수석 엔지니어 입장에서 VM 전체 진단·로드맵·개선안' }); { const rp0 = rolePrompt(c, topic); if (rp0.sk.missing.length && agent.say) agent.say('note', { text: `컨설팅 역할 스킬 못 찾음: ${rp0.sk.missing.join(', ')}(찾는 곳 ~/.claude/skills, .claude/skills, ~/.agents/skills, ~/.claude/plugins). 역할 기준만으로 진단하고 보고서에 적음` }); } return agent.runClaude(buildPrompt(c, known, topic), { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] }); });
+      r = await agent.withLock('consult', async () => { cev('consult.start', {}); if (agent.say) agent.say('start', { id: 'consult', text: 'VMO 컨설팅 검토. 컨설턴트 겸 수석 엔지니어 입장에서 VM 전체 진단·로드맵·개선안' }); { const rp0 = rolePrompt(c, topic); if (rp0.sk.missing.length && agent.say) agent.say('note', { text: `컨설팅 역할 스킬 못 찾음: ${rp0.sk.missing.join(', ')}(찾는 곳 ~/.claude/skills, .claude/skills, ~/.agents/skills, ~/.claude/plugins). 역할 기준만으로 진단하고 보고서에 적음` }); } const r0 = await agent.runClaude(buildPrompt(c, known, topic), { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
+        // 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션에 고친 JSON 만 1회 다시 요청함(자리를 쥔 채)
+        if (r0 && r0.ok && agent.jsonOrRetry) r0.jr = await agent.jsonOrRetry(r0, { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
+        return r0; });
       if (!(r && r.busy) || Date.now() > waitEnd) break;
       runWait = r.limit ? `AI 주간 한도 멈춤(${r.why || ''})` : '에이전트가 다른 일 중'; cev('consult.wait', { why: runWait }); if (onDone) { try { onDone({ waiting: true }); } catch (e) { errlog.note('orch-consult', 'onWait', e); } }
       await new Promise(res => setTimeout(res, 20000));
     }
     runWait = '';
     if (r && r.busy) { const why = `에이전트 자리를 ${Number(c.consultWaitMin || 60)}분 기다려도 나지 않음(${r.limit ? 'AI 주간 한도' : '다른 일 진행 중'})`; cev('consult.end', { ok: false, why }); return { skipped: why }; }
-    const out = agent.lastJsonBlock ? agent.lastJsonBlock(r && r.text) : null;
+    const jr = (r && r.jr) || null; const out = jr ? jr.out : agent.lastJsonBlock ? agent.lastJsonBlock(r && r.text) : null;
     const rp = rolePrompt(c, topic); const m = { lastMs: Date.now(), lastAt: nowLocal(), manual: !!manual, topic, roles: rp.roles, skills: rp.sk.use, skillsMissing: rp.sk.missing, sec: Math.round((Date.now() - t0) / 1000), log: (r && r.log) || '' };
-    if (!out) { m.lastResult = r && r.ok ? '결과 JSON 없음' : `검토 실패 exit ${r && r.code}`; writeText(path.join(cDir(), 'meta.json'), JSON.stringify(m, null, 1)); if (onDone) { try { onDone(m); } catch (e) { errlog.note('orch-consult', 'onDone', e); } } if (agent.say) agent.say('end', { id: 'consult', ok: false, text: `VMO 컨설팅 검토 ${m.lastResult}` }); cev('consult.end', { ok: false, why: m.lastResult, sec: m.sec }); return { ok: false, why: m.lastResult }; }
+    if (jr && jr.r2) m.retryLog = jr.r2.log || '';
+    if (!out) { m.lastResult = !(r && r.ok) ? `검토 실패 exit ${r && r.code}` : (jr && jr.err) ? `JSON 문법 오류 ${jr.err.pos || '위치 미확인'}, ${jr.retried ? '다시 받기 실패' : '다시 받기 안 함(세션 없음)'}` : '결과 JSON 없음'; writeText(path.join(cDir(), 'meta.json'), JSON.stringify(m, null, 1)); if (onDone) { try { onDone(m); } catch (e) { errlog.note('orch-consult', 'onDone', e); } } if (agent.say) agent.say('end', { id: 'consult', ok: false, text: `VMO 컨설팅 검토 ${m.lastResult}` }); cev('consult.end', { ok: false, why: m.lastResult, sec: m.sec }); return { ok: false, why: m.lastResult }; }
     const ids = []; let added = 0, dups = 0;
     for (const o of (Array.isArray(out.proposals) ? out.proposals : []).slice(0, c.consultMaxPerRun)) {
       if (!o || !o.title || !o.evidence) { ids.push(''); continue; }

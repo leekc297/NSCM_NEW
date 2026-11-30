@@ -122,7 +122,7 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 306,
           "column": 6,
           "specs": [
             {
@@ -143,12 +143,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 109465,
+                      "duration": 119342,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:19:47.121Z",
+                      "startTime": "2026-11-27T01:59:37.663Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -164,7 +164,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-f41d24be5b197e7b67f6",
               "file": "_verify.spec.ts",
-              "line": 2728,
+              "line": 2759,
               "column": 7
             },
             {
@@ -185,12 +185,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 10623,
+                      "duration": 13693,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:21:39.921Z",
+                      "startTime": "2026-11-27T02:01:41.650Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -206,7 +206,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-21338f3332ebb6bedc6d",
               "file": "_verify.spec.ts",
-              "line": 2764,
+              "line": 2795,
               "column": 7
             },
             {
@@ -227,12 +227,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 14236,
+                      "duration": 17282,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:21:53.924Z",
+                      "startTime": "2026-11-27T02:02:00.898Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -248,7 +248,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-310de2bde1faec6490dd",
               "file": "_verify.spec.ts",
-              "line": 3398,
+              "line": 3434,
               "column": 7
             }
           ]
@@ -258,8 +258,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:19:45.799Z",
-    "duration": 147391.769,
+    "startTime": "2026-11-27T01:59:36.172Z",
+    "duration": 167536.747,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

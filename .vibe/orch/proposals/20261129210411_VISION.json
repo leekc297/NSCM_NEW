@@ -1,0 +1,38 @@
+{
+  "id": "20261129210411_VISION",
+  "at": "2026-11-29T21:04:11+09:00",
+  "ms": 1795953851586,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 자가진단 sn 미확인 목록에서 같은 문구를 n줄로 묶고 다음 행동 창 다시 로드 n회로 풀리는 건수 을 먼저 표시",
+  "title": "컨설팅: 자가진단 S6 미확인 목록에서 같은 문구를 1줄로 묶고 다음 행동(창 다시 로드 1회로 풀리는 건수)을 먼저 표시",
+  "evidence": "result.json S6 2026-11-29T20:57:22 840건(11-28 컨설팅 757건), 창 로드 대기 107건, 화면 확인만 남음 428건, 확인 처리 0건. orch-selfcheck.js:288 이 open 앞 59건을 1건 1줄로 냄. 표시 59개 중 28개가 'VS Code 실화면(창 다시 로드 필요).' 같은 문구(Grep)라 실측 미실행 53건, 승인 대기 2건이 목록 앞에 오지 않음. 개별 키 S6|<key> 를 읽는 다른 VM 코드는 0건(Grep tools/VibeManager/*.js, test).",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "전: 같은 문구가 절마다 1줄. 후: 묶음 요약 다음에 문구와 창 로드 상태가 같은 항목을 1줄로 묶음('창 로드 대기 N건: VS Code 실화면', 상세에 절 제목 앞 5개와 가장 오래된 날짜, 다음 행동 '창 다시 로드'). 순서 = 승인 대기, 실측 미실행, 그 밖, 창 로드 대기, 화면 확인만 남음. 총 건수, info.total, 묶음별 건수, 확인 처리 방식, 이력 탭 원장은 종전과 같음.",
+  "verify": "반영할 때: node tools/VibeManager/test/run_all.js(t_s6_group.js 시험 4건 추가: 같은 문구 1줄, 다른 문구 유지, 순서, 총 건수 불변). 실제 이력 파일을 읽기만 하는 사본 계산에서 S6 count 전후 같음, 항목 수 반영 전 60 → 반영 뒤 값 기록. 반영 뒤 확인: 창 다시 로드 뒤 자가진단 탭 S6 표시.",
+  "rollback": "대상 2개 파일을 백업으로 복원.",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T21:16:31+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T21:35:38+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · t_s6_group.js ALL PASS 12, t_preflight_newfile.js ALL PASS 14, run_all.js ALL OK 130/130 PASS 2333 FAIL 0, 이력 사본 계산 S6 count 840 전후 같음, 항목 수 60 → 60(묶음 394줄), 설치 폴더 복사, CHANGELOG S-Z 27차"
+    }
+  ],
+  "kind": "fix",
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795955738447
+}

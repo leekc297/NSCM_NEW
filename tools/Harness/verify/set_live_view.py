@@ -8,7 +8,7 @@
 
   AS-IS 실측(런처 실행기 · tools/AsisLive/asis_view.py)
     hidden  실행기 창을 화면 밖으로 옮겨 실행(조작·화면 사진은 같음 · 창이 처음 뜰 때 잠깐 보였다가 옮겨짐)
-    window  창 띄우기(종전 · 기본)
+    window  창 띄우기
     record  창 없이(투명 창) 1초마다 화면을 찍어 동영상 1개로 저장(<실행 폴더>/record.webm · 그 밖 Doc/asislive/_rec/ · ffmpeg 없으면 GIF)
     capture 창 없이(투명 창) 실행하고 새 창이 뜰 때와 끝날 때만 캡처(<실행 폴더>/captures/*.jpg · 2026-11-26 기본)
   TO-BE 실측(Playwright · tools/E2E/playwright.config.ts)
@@ -26,7 +26,7 @@ import re
 import sys
 
 PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
-KEYS = {'ASIS': ('asisLiveView', 'window', 'AS-IS 실측'), 'TOBE': ('e2eView', 'hidden', 'TO-BE 실측')}
+KEYS = {'ASIS': ('asisLiveView', 'capture', 'AS-IS 실측'), 'TOBE': ('e2eView', 'hidden', 'TO-BE 실측')}   # 2026-11-28 VMO 20261128162905_SELF(R270 가장 가벼운 방식 기본): ASIS 키 없을 때 표시 기본 = capture
 NAMES = {'hidden': '창 없이 실행', 'window': '창 띄우기', 'record': '녹화', 'capture': '창 없이 실행 + 캡처'}
 WORDS = {'hidden': 'hidden', '창없이': 'hidden', '창 없이 실행': 'hidden', 'window': 'window', '창띄우기': 'window', '창 띄우기': 'window', 'record': 'record', '녹화': 'record', 'capture': 'capture', '캡처': 'capture', '캡쳐': 'capture'}
 SIDE_MODES = {'ASIS': ('hidden', 'window', 'record', 'capture'), 'TOBE': ('hidden', 'window', 'record')}   # 2026-11-26 capture = AS-IS 만(TO-BE 는 FAIL 행 캡처가 이미 있음)
@@ -79,7 +79,7 @@ def selftest():
     chk('쓰기 — 있으면 값만 바꿈', json.loads(out2)['e2eView'] == 'record' and out2.count('e2eView') == 1)
     out3 = apply_text('{\n  "a": 1\n}\n', 'asisLiveView', 'hidden')
     chk('쓰기 — llmReview 없어도 추가', json.loads(out3)['asisLiveView'] == 'hidden')
-    chk('설명 — TO-BE 기본 = 창 없이 실행', '창 없이 실행' in describe({}, 'TOBE') and '창 띄우기' in describe({}, 'ASIS'))
+    chk('설명 — TO-BE 기본 = 창 없이 실행', '창 없이 실행' in describe({}, 'TOBE') and '창 없이 실행 + 캡처' in describe({}, 'ASIS') and 'asisLiveView=capture' in describe({}, 'ASIS'))
     print('SELFTEST ' + ('OK' if ok else 'FAIL'))
     return 0 if ok else 1
 

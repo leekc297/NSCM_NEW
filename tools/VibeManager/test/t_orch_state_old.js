@@ -7,15 +7,17 @@ fs.mkdirSync(path.join(p.vibeDir, 'orch'), { recursive: true }); fs.mkdirSync(pa
 fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { waitMaxSec: 1 } }));
 const f = path.join(p.vibeDir, 'orch', 'events.jsonl'); const old = Date.now() - 1800000;
 const line = o => JSON.stringify(o) + '\n';
-// 시작 전에 이미 있던 줄: 살아 있는 프로세스의 대기 1건 + 죽은 프로세스의 대기 1건
-fs.writeFileSync(f, line({ at: 'x', ms: old, type: 'wait.start', src: 'py', pid: process.pid, kind: 'dbwin', screen: 'OLD0001', why: 'old alive' }) + line({ at: 'x', ms: old, type: 'wait.start', src: 'py', pid: 999999, kind: 'dbwin', screen: 'OLD0002', why: 'old dead' }));
+// 시작 전에 이미 있던 25시간 전 줄: 살아 있는 프로세스의 대기 1건 + 죽은 프로세스의 대기 1건
+//   개선안 20261127201413_SELF: init 이 24시간 안 줄은 상태에 다시 넣으므로(t_orch_reloadcut.js) 여기서는 24시간 넘은 줄을 읽지 않는지 확인
+const oldDay = Date.now() - 25 * 3600 * 1000;
+fs.writeFileSync(f, line({ at: 'x', ms: oldDay, type: 'wait.start', src: 'py', pid: process.pid, kind: 'dbwin', screen: 'OLD0001', why: 'old alive' }) + line({ at: 'x', ms: oldDay, type: 'wait.start', src: 'py', pid: 999999, kind: 'dbwin', screen: 'OLD0002', why: 'old dead' }));
 const st = require(path.join(dir, 'orch-state')); const w = require(path.join(dir, 'orch-watch'));
 w.init(p, {}); const got = []; w.on((inc, isNew) => { if (isNew) got.push(inc); });
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const sleep = t => new Promise(r => setTimeout(r, t));
 (async () => {
   await sleep(2600);
-  chk('시작 전 줄은 읽지 않음', st.snapshot().waits.length === 0, JSON.stringify(st.snapshot().waits));
+  chk('시작 전 24시간 넘은 줄은 읽지 않음', st.snapshot().waits.length === 0, JSON.stringify(st.snapshot().waits));
   // 시작 뒤에 들어온 줄: 죽은 프로세스의 30분 된 대기(끝 사건 없이 종료) → R4 로 올리지 않는다
   fs.appendFileSync(f, line({ at: 'x', ms: old, type: 'wait.start', src: 'py', pid: 999998, kind: 'dbwin', screen: 'NEW0001', why: 'dead waiter' }));
   // 살아 있는 프로세스의 대기 → R4

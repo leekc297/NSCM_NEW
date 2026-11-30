@@ -741,5 +741,133 @@
     "min": 0.0
    }
   ]
+ },
+ {
+  "run_at": "2026-11-27 10:39:51",
+  "wall_min": 119.4,
+  "stage_sum_min": 115.4,
+  "unattributed_min": 4.0,
+  "e2e_tests": 115,
+  "e2e_retries": 0,
+  "stage_min": {
+   "pre": 7.0,
+   "facts": 1.3,
+   "static": 1.0,
+   "e2e": 76.0,
+   "eg": 12.6,
+   "diff": 11.3,
+   "post": 6.2
+  },
+  "top": [
+   {
+    "stage": "e2e",
+    "tool": "e2e_shard (E2E 나눠 실행)",
+    "start": "10:52:50",
+    "min": 76.0
+   },
+   {
+    "stage": "eg",
+    "tool": "eg_chain.py",
+    "start": "12:08:59",
+    "min": 12.6
+   },
+   {
+    "stage": "diff",
+    "tool": "asis_live_screen.py",
+    "start": "12:22:40",
+    "min": 10.4
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "10:45:34",
+    "min": 4.6
+   },
+   {
+    "stage": "post",
+    "tool": "llm_review.py",
+    "start": "12:36:31",
+    "min": 2.4
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "10:43:07",
+    "min": 2.1
+   },
+   {
+    "stage": "facts",
+    "tool": "llm_facts.py",
+    "start": "10:50:33",
+    "min": 1.1
+   },
+   {
+    "stage": "post",
+    "tool": "master_sweep.py",
+    "start": "12:33:58",
+    "min": 0.9
+   },
+   {
+    "stage": "post",
+    "tool": "sort_ci_check.py",
+    "start": "12:33:17",
+    "min": 0.6
+   },
+   {
+    "stage": "static",
+    "tool": "golden.py",
+    "start": "10:52:05",
+    "min": 0.5
+   }
+  ]
+ },
+ {
+  "run_at": "2026-11-27 12:39:23",
+  "wall_min": 1.9,
+  "stage_sum_min": 1.7,
+  "unattributed_min": 0.2,
+  "e2e_tests": 0,
+  "e2e_retries": 0,
+  "stage_min": {
+   "docs": 1.7
+  },
+  "top": [
+   {
+    "stage": "docs",
+    "tool": "llm_desc.py",
+    "start": "12:39:52",
+    "min": 1.1
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "12:40:56",
+    "min": 0.3
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "12:39:37",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "regress.py",
+    "start": "12:41:16",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "precision.py",
+    "start": "12:41:18",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "checker_regress.py",
+    "start": "12:41:18",
+    "min": 0.0
+   }
+  ]
  }
 ]

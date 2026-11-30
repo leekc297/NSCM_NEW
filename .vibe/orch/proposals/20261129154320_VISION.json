@@ -1,0 +1,140 @@
+{
+  "id": "20261129154320_VISION",
+  "at": "2026-11-29T15:43:20+09:00",
+  "ms": 1795934600291,
+  "source": "vision",
+  "status": "applied",
+  "sig": "purposeitem|checklisttime|d_e",
+  "title": "CheckList 속도 구현 D4: 같은 저장 왕복, 같은 팝업은 한 번만(저장·팝업 관측 공유)",
+  "evidence": ".vibe/orch/purpose_ledger.json checklistTime items D4 status open(같음). 목적 'CheckList 화면 1개 10분, 길어야 30분(정합성 같음)', 대상 단계 E2E. 개선안 20261129140134_VISION 에서 등록",
+  "targets": [
+    "Doc/e2e/specs/_verify.spec.ts",
+    "Doc/e2e/specs/_trace.spec.ts",
+    "Doc/e2e/specs/eg_popup.spec.ts",
+    "tools/E2E/lib/crud.ts"
+  ],
+  "before_after": "D4 미착수 → 같은 계정, 같은 방식의 저장 왕복은 한쪽 결과를 다른 쪽이 읽음. 팝업 제목, 단추, 컬럼 확인은 eg_popup 관측(popup_rowsets.json)을 읽고, 선택값 반영처럼 조작이 필요한 확인만 팝업을 다시 엶. 컬럼별 저장 세부는 그대로 둠. 할 일(시험, 원장 행, 판정)은 빼지 않음. 편집 전에 SCP0005, SCP0028 원장을 기준선으로 보관(python tools/Harness/verify/ledger_diff.py 화면ID --save D4_before). 반영 조건 = 같은 화면 전후 ledger_diff.py 차이 0건. 차이가 난 시험은 종전 방식으로 되돌림. 측정하지 않으면 목적 원장 D4 를 done 으로 바꾸지 않음(done 은 orch-worklist.js purposeTick 이 대조 결과를 읽고 바꿈)",
+  "verify": "① python tools/Harness/verify/engine_selfcheck.py FAIL 수가 반영 전보다 늘지 않음(반영 전 미측정) ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D4_before 차이 0건, run_timing.json e2e 분 전후 기록",
+  "rollback": "대상 파일을 반영 백업으로 복원. 목적 원장 항목은 open 그대로 둠",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "목적 원장 checklistTime 남은 구현 D4",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T16:29:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T16:34:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1629"
+    },
+    {
+      "at": "2026-11-29T16:35:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T16:51:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T16:51:20+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D4_before 차이 0건, run_timing. (CheckList 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-29T16:51:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-11-29 16:35~16:45. engine_selfcheck.py 반영 전(16:35:27~16:37:06) '[selfcheck] full · 98.9초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0)', ' · 변경 19개 파일 · 대상 목록 밖 변경 15개: Doc/verify/_engine_selfcheck.json, Doc/verify/SCP0005/baseline/D4_before/_test_timing.jsonl, Doc/verify/SCP0005/baseline/D4_before/baseline.json, Doc/verify/SCP0005/baseline/D4_before/llm_review.csv, Doc/verify/SCP0005/baseline/D4_before/llm_usage.csv, Doc/verify/SCP0005/baseline/D4_before/run_verify.result.json",
+      "log": ".vibe\\logs\\2026-11-29T16-35-08_claude_orch.log",
+      "sec": 634,
+      "costUsd": 5.238514899999998,
+      "files": [
+        "Doc/e2e/specs/_trace.spec.ts",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/E2E/lib/crud.ts",
+        "Doc/verify/SCP0005/baseline/D4_before/_test_timing.jsonl",
+        "Doc/verify/SCP0005/baseline/D4_before/baseline.json",
+        "Doc/verify/SCP0005/baseline/D4_before/llm_review.csv",
+        "Doc/verify/SCP0005/baseline/D4_before/llm_usage.csv",
+        "Doc/verify/SCP0005/baseline/D4_before/run_verify.result.json",
+        "Doc/verify/SCP0005/baseline/D4_before/unverified_triage.json",
+        "Doc/verify/SCP0005/baseline/D4_before/verify_ledger.csv",
+        "Doc/verify/SCP0028/baseline/D4_before/_test_timing.jsonl",
+        "Doc/verify/SCP0028/baseline/D4_before/baseline.json",
+        "Doc/verify/SCP0028/baseline/D4_before/llm_review.csv",
+        "Doc/verify/SCP0028/baseline/D4_before/llm_usage.csv",
+        "Doc/verify/SCP0028/baseline/D4_before/run_verify.result.json",
+        "Doc/verify/SCP0028/baseline/D4_before/unverified_triage.json",
+        "Doc/verify/SCP0028/baseline/D4_before/verify_ledger.csv"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "CheckList 에서 같은 확인을 다시 하는 시간을 줄임(같은 저장 왕복, 같은 팝업은 한 번만(저장·팝업 관측 공유))",
+    "risk": "앞 시험의 화면 상태나 앞 측정값이 남아 판정이 달라짐. 같은 화면 전후 판정 대조로 잡음",
+    "undo": "개선안 탭에서 되돌리기"
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795937362631,
+  "autoFp": "1ecf1568b1",
+  "testsChecked": true,
+  "applyStartMs": 1795937707695,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D4_before 차이 0건, run_timing.json e2e 분 전후 기록",
+      "why": "CheckList 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-29T16:45:49+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T16:45:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1629",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795938680134,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py 전체 검사. 반영 전 '[selfcheck] PASS' 10개 검사 0(신규 0), 98.9초 → 반영 뒤 '[selfcheck] PASS' 10개 검사 0(신규 0), 100.2초. FAIL 수 0 → 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_verify.spec.ts",
+      "Doc/e2e/specs/_trace.spec.ts",
+      "Doc/e2e/specs/eg_popup.spec.ts",
+      "tools/E2E/lib/crud.ts"
+    ],
+    "verify_result": "2026-11-29 16:35~16:45. engine_selfcheck.py 반영 전(16:35:27~16:37:06) '[selfcheck] full · 98.9초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0)', '[selfcheck] PASS' → 반영 뒤(16:43:25~16:45:05) '[selfcheck] full · 100.2초' 같은 항목 전부 0(신규 0), '[selfcheck] PASS'. selftest JS 40개, PY 85개 실행, DB 필요 3개 미실행. 저장 기록 읽기 조건 단위 확인(node, 모의 자료) 17건 ALL PASS. judge.test_ownership 전후 같음(_verify 58, _trace 19), 시험 제목 전후 같음(_verify 57, _trace 18, eg_popup 2). 줄바꿈 _verify CR 4686 LF 4686, _trace 3726/3726, eg_popup 1164/1164, crud.ts CR 0 LF 497. 편집 전 기준선 ledger_diff.py --save D4_before: SCP0005 2280행(ERROR 35, FAIL 55, NA 861, PASS 1320, 판정필요 9), SCP0028 1416행(ERROR 105, FAIL 3, NA 27, NOT_RUN 1174, PASS 83, 판정필요 24)",
+    "note": "v2 는 CheckList 실행 뒤 확인이라 실행하지 않음. 브라우저 실동작과 시간 단축은 미측정. popup_rowsets.json 은 eg_popup 안 TEXT 시험만 읽음. _verify, _trace 는 eg_popup 보다 앞 단계라 같은 실행 관측이 없어 읽지 않고, _trace 안에서 calls/_pop_obs.json 으로 공유함(실행 순서는 run_verify.py 라 대상 밖). crud 와 authcrud 는 화면 계획 35개 중 같은 계정 0개라 공유하지 않음. 저장 기록은 crud 가 기존 행 수정 방식으로 실행된 화면만 쓰며 SCP0005 는 신규 행 방식이라 쓰지 않음. 저장 기록 조건 = 같은 실행(VERIFY_RUN_ID 시작 시각 뒤), 같은 계정, 같은 조회 본문, 저장 키와 무관한 칸, 왕복 통과, DB 대조 PASS 또는 NA, 2시간 안. crud 수정 저장 시험에 DB 스냅샷 2회(각 30초 상한, 시험 시간 60초 연장)가 늘어남. crud.ts 변경으로 다음 CheckList 에서 crud, auth, authcrud 를 다시 실행함. 나눠 실행에서 기록하는 시험보다 먼저 돈 G4, PCOL 은 종전대로 팝업을 엶. TEXT 는 기록 판정이 PASS 가 아니면 팝업을 열어 다시 재며 그 시험은 시간이 늘어남. G4 기능 버튼은 열림 기록이 있으면 PASS 로 판정함. 끄기 = E2E_SAVE_OBS=0, VERIFY_SAVE_REUSE=0, VERIFY_POP_REUSE=0, EG_POP_REUSE=0. SCP0028 D4_before 는 NOT_RUN 1174행이라 대조 전에 끄기 값으로 전체 실행 뒤 다시 보관 필요. SCP0005 D4_before 는 11-27 실행분이라 D2, D3 변경과 섞임. 목적 원장 D4 는 open 그대로 둠. 임시 로그 .vibe/logs/d4_es_before.txt, d4_es_after.txt 남음. plan_state.json 의 20261128171003_SELF 남은 항목 4개는 건드리지 않음"
+  },
+  "snap": "prop_20261129154320_VISION"
+}

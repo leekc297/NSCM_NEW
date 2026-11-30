@@ -1,0 +1,42 @@
+OK   T_ACTIVE_1 expected {'active'} got {'active'}
+OK   T_ACTIVE_2 expected {'active'} got {'active'}
+OK   T_ACTIVE_3 expected {'active'} got {'active'}
+OK   T_ACTIVE_4 expected {'active'} got {'active'}
+OK   T_ACTIVE_5 expected {'active'} got {'active'}
+OK   T_ACTIVE_6 expected {'active'} got {'active'}
+OK   T_ACTIVE_7 expected {'active'} got {'active'}
+OK   T_COMMENT_1 expected {'commented'} got {'commented'}
+OK   T_COMMENT_2 expected {'commented'} got {'commented'}
+OK   T_COMMENT_3 expected {'commented'} got {'commented'}
+OK   T_COMMENT_4 expected {'commented'} got {'commented'}
+OK   T_COMMENT_5 expected {'commented'} got {'commented'}
+OK   T_INACTIVE_1 expected {'inactive'} got {'inactive'}
+OK   sql ref REAL_TABLE expected True
+OK   sql ref COMMENTED_TABLE expected False
+OK   sql ref DEAD_TABLE expected False
+OK   xml commented endpoint recorded as commented
+OK   event btnOk.Click expected True
+OK   event spdMain.CellClick expected True
+OK   event this.sum_week expected False
+OK   event this.i expected False
+OK   event this.Total expected False
+RESULT PASS
+[00:00] cs files: 3312, csproj: 381
+[00:00] foxquery endpoints: active 3694, commented 0, file errors 0
+[00:23] index: methods 45727, fields 63211, biz 59
+[01:05] extract: sites 48580 (commented 2702, inactive 0), calls 737818
+[01:05] extract module DM: sites 10655 (commented 679, inactive 0), calls 168871
+[01:05] extract module SCP: sites 8561 (commented 469, inactive 0), calls 126089
+[01:05] extract module SSP: sites 9031 (commented 554, inactive 0), calls 85412
+[01:05] extract module FP: sites 15867 (commented 644, inactive 0), calls 269411
+[01:05] extract module SCM: sites 1254 (commented 97, inactive 0), calls 19566
+[01:05] extract module Common: sites 1823 (commented 181, inactive 0), calls 46449
+[01:05] extract module Framework: sites 698 (commented 78, inactive 0), calls 16652
+[01:05] extract module 기타(FDM): sites 274 (commented 0, inactive 0), calls 2238
+[01:05] extract module 기타(FM): sites 417 (commented 0, inactive 0), calls 2415
+[01:05] extract module 기타(GSD): sites 0 (commented 0, inactive 0), calls 186
+[01:05] extract module 기타(MM): sites 0 (commented 0, inactive 0), calls 75
+[01:05] extract module 기타(NLE): sites 0 (commented 0, inactive 0), calls 31
+[01:05] extract module 기타(NMM): sites 0 (commented 0, inactive 0), calls 176
+[01:05] extract module 기타(NPP): sites 0 (commented 0, inactive 0), calls 56
+[01:05] extract module 기타(NSD): sites 0 (commented 0, inactive 0), calls 191

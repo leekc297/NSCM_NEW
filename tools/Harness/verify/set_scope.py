@@ -9,9 +9,12 @@
 공통 컴포넌트(@shared·@foundation)는 어느 값이든 가이드만 — 보완 프롬프트(🛠️·🧯·🩹)와 make_verify_docs.py 가 이 값을 읽는다.
 2026-11-26 개선안 20261126180322_VISION: 값이 바뀌면 .vibe/orch/events.jsonl 에 scope.change 1줄을 남긴다(전환일 기준 시각).
   바꾸는 값이 DB_FE 이면 전환 전 점검 3줄(종료 전 게이트 기준선, 생성기 자체 시험, 자가진단 S2)을 출력한다. 점검 결과로 전환을 막지 않는다.
+2026-11-29 개선안 20261129210407_VISION: harness.json 의 최상위 repairScope 값만 바꾼다(없으면 첫 줄에 넣음). 다른 줄과 줄바꿈(CRLF, LF)은 그대로 둔다.
+  종료 코드 0 · 2 = 값 오류 · 3 = harness.json 쓰기 실패(repairScope 외 값이 달라지는 글이면 쓰지 않음)
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -34,6 +37,44 @@ def append_event(events, before, after):
     rec = {'at': now_local(), 'ms': int(time.time() * 1000), 'type': 'scope.change', 'src': 'set_scope.py', 'before': before, 'after': after, 'by': 'set_scope.py'}
     with open(events, 'a', encoding='utf-8') as f:
         f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+
+
+RX = re.compile(r'("repairScope"\s*:\s*)("(?:[^"\\]|\\.)*"|[^\s,}\]]+)')
+
+
+def apply_text(text, val):
+    """harness.json 원문에서 최상위 repairScope 값만 바꾼 글. repairScope 외 값이 달라지면 None(안쪽 객체의 같은 이름 키는 이 비교로 거른다)"""
+    bom = '﻿' if text.startswith('﻿') else ''
+    body = text[len(bom):]
+    cfg = json.loads(body)
+    want = dict(cfg, repairScope=val)
+    if 'repairScope' in cfg:
+        outs = [body[:m.start(2)] + json.dumps(val) + body[m.end(2):] for m in RX.finditer(body)]
+    else:
+        m = re.match(r'(\s*\{)(\s*)', body)
+        rest = body[m.end():]
+        sep = '' if rest.startswith('}') else ','
+        ws = m.group(2) if '\n' in m.group(2) or not sep else ' '
+        outs = [m.group(1) + m.group(2) + '"repairScope": ' + json.dumps(val) + sep + ws + rest]
+    for out in outs:
+        try:
+            if json.loads(out) == want:
+                return bom + out
+        except ValueError:
+            continue
+    return None
+
+
+def write_replace(path, text):
+    """같은 폴더 임시 파일에 쓰고 os.replace 로 바꾼다(줄바꿈 변환 없음)"""
+    tmp = f'{path}.tmp_{os.getpid()}'
+    try:
+        with open(tmp, 'w', encoding='utf-8', newline='') as f:
+            f.write(text)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def precheck(root):
@@ -67,8 +108,9 @@ def precheck(root):
 
 
 def run(args, path, events, root):
-    with open(path, encoding='utf-8-sig') as f:
-        cfg = json.load(f)
+    with open(path, encoding='utf-8', newline='') as f:
+        text = f.read()
+    cfg = json.loads(text.lstrip('﻿'))
     if not args or not ' '.join(args).strip():
         cur = cfg.get('repairScope', 'DB_ONLY')
         print(f'repairScope = {cur} — {CHOICES.get(cur, "?")}')
@@ -82,10 +124,16 @@ def run(args, path, events, root):
         for ln in precheck(root):
             print('  ' + ln)
     before = cfg.get('repairScope', 'DB_ONLY')
-    cfg['repairScope'] = v
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(cfg, f, ensure_ascii=False, indent=2)
-        f.write('\n')
+    try:
+        new = apply_text(text, v)
+        if new is None:
+            print(f'[FAIL] repairScope 값만 바꿀 수 없어 쓰지 않음 ({path})')
+            return 3
+        if new != text:
+            write_replace(path, new)
+    except (OSError, ValueError) as e:
+        print(f'[FAIL] 쓰기 실패: {e}')
+        return 3
     if before != v:
         append_event(events, before, v)
         print(f'repairScope {before} → {v} — {CHOICES[v]}  ({path}) · 전환 기록 {events}')
@@ -119,6 +167,22 @@ def selftest():
     chk('잘못된 값 = 종료 코드 2, 기록 없음', run(['XX'], hp, ev, d) == 2 and len(lines()) == 2)
     pc = precheck(d)
     chk('점검 3줄(파일 없는 임시 폴더 = 없음 표시)', len(pc) == 3 and all('없음' in x for x in pc), ' / '.join(pc))
+    # 2026-11-29 개선안 20261129210407_VISION: 값만 바꾸고 다른 줄·줄바꿈 유지
+    src = '{\n  "orch": {"repairScope": "DB_ONLY", "x": 1},\n  "repairScope": "DB_ONLY",\n  "kinds": ["a", "b"],\n  "v": "c", "u": {"d": 1}\n}\n'
+
+    def switch(txt):
+        with open(hp, 'wb') as f:
+            f.write(txt.encode('utf-8'))
+        rc = run(['UIDB'], hp, ev, d)
+        with open(hp, 'rb') as f:
+            return rc, f.read()
+    rc, got = switch(src)
+    diff = [(a, b) for a, b in zip(src.split('\n'), got.decode('utf-8').split('\n')) if a != b]
+    chk('한 줄 배열·객체 유지', rc == 0 and b'"kinds": ["a", "b"],\n  "v": "c", "u": {"d": 1}\n' in got)
+    chk('바뀐 줄 1개(최상위 repairScope)', len(got.split(b'\n')) == len(src.split('\n')) and diff == [('  "repairScope": "DB_ONLY",', '  "repairScope": "DB_FE",')], str(diff))
+    rc, crlf = switch(src.replace('\n', '\r\n'))
+    chk('CRLF 파일 줄바꿈 유지', rc == 0 and crlf == got.replace(b'\n', b'\r\n'))
+    chk('LF 파일 줄바꿈 유지', got.count(b'\r') == 0 and got.count(b'\n') == src.count('\n'))
     try:
         for n in os.listdir(d):
             os.remove(os.path.join(d, n))

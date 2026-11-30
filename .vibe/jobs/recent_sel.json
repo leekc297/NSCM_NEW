@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-11-27 10:39",
+  "itemLabel": "🔎 CheckList 전체기능 재점검",
+  "screens": [
+   "SCP0005"
+  ]
+ },
+ {
   "at": "2026-11-25 21:06",
   "itemLabel": "🔎 CheckList 전체기능 재점검 (테스트: E2E 4종 포함 · AS-IS vs TO-BE → CheckList·ActionItemList)",
   "screens": [

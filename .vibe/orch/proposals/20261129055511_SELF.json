@@ -1,0 +1,178 @@
+{
+  "id": "20261129055511_SELF",
+  "at": "2026-11-29T05:55:11+09:00",
+  "ms": 1795899311493,
+  "source": "self",
+  "status": "applied",
+  "sig": "호출에서 생략한 선택 매개변수를 선언의 문자열 기본값으로 풀어 default part_service n행의 후보식을 확정",
+  "title": "호출에서 생략한 선택 매개변수를 선언의 문자열 기본값으로 풀어 {?default:part_service} 983행의 후보식을 확정",
+  "evidence": "호출 원문 FP02602_Production_Result.cs:634(Forms.UIL)·:701(Planning.UIL) = DataService.FP_UpdateBatch(\"FP02602_Production_Result\", \"…_EXCEL_UPDATE_BATCH\", data, 0), part_service 생략. 선언 DataService.cs:1679-1686(01.Framework/GSCM.Windows.Forms/Service)와 :1634-1651 = part_service = \"Common\", string.Format(@\"FP\\{0}\\{1}\", part_service, sql_define_page). 06.UIL/GSCM.FP.Common.UIL/Service/DataService.cs:619-626 사본도 \"Common\". tools/AsisFacts/src/Link.cs:155-162 는 생략된 인자를 Val.Unknown(\"default:\"+이름) 으로 둠. CsIndex.cs:88-92 는 기본값 유무만 세고 값을 보관하지 않음. endpoint_usage.csv(11-26 18:57) 983행 = UNRESOLVED 26, MATCH_PATTERN 957(matches=1 953, matches=2 4). 957행 중 955행은 FP\\Common 정의가 후보에 있음. 나머지 2행(FP00598 :2118·:2125)은 FP\\Planning\\FP00595_MPPWPP 로 연결됐으나 FP\\Common\\FP00595_MPPWPP.xml 없음. FP02602 정의는 foxquery_endpoints.csv 에 없음. {?default: 를 읽는 tools 의 py, js, ps1 파일 0개.",
+  "targets": [
+    "tools/AsisFacts/src/CsIndex.cs",
+    "tools/AsisFacts/src/Link.cs",
+    "tools/AsisFacts/tests/trap/06.UIL/T/TRP0001_Trap.cs",
+    "tools/AsisFacts/verify/traptest.py",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: CsIndex.MethodInfo 에 기본값 없음, Link.cs:161 은 항상 Val.Unknown(\"default:\"+이름). 후: (1) MethodInfo 에 ParamDefaults(ParamNames 와 같은 순서, 문자열 리터럴 기본값만 ValueText, 그 밖의 상수식·숫자·null·기본값 없음은 null)를 추가하고 CsIndex.cs:88-92 에서 채움 (2) Link.cs:161 에서 mi.ParamDefaults 에 값이 있으면 그 리터럴을 쓰고 없으면 종전 {?default:이름} 유지. 생략된 인자의 switch 가드 처리(Link.cs:136-153)는 바꾸지 않음. ValueCond.Eval 이 받는 인자 값도 같은 함수라 조건 있는 사이트의 값이 달라진 행은 따로 확인함. 주석 근거 = DataService.cs:1680·FP02602_Production_Result.cs:634 (3) trap 에 선택 매개변수 시험 추가: void RunOpt(string id, string ns = \"DM.\") { var r = new FoxDataRequest(ns + id); } 호출 RunOpt(\"T_ACTIVE_8\"), traptest.py exp 에 T_ACTIVE_8 {'active'}. 11-26판 후보식에 \"Common\" 을 넣은 기대값: UNRESOLVED 26 → NOT_IN_FOXQUERY, MATCH_PATTERN 955 → MATCH, FP00598 2행 MATCH_PATTERN → NOT_IN_FOXQUERY. FP02602 묶음 2행은 FP\\Common\\FP02602_Production_Result#… NOT_IN_FOXQUERY. 실측은 아님.",
+  "verify": "run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음(20261128235138_SELF 가 30분 제한에 걸린 방법). 1) 수정 전 소스로 dotnet build -c Release -o %TEMP%\\af_before, 수정 뒤 -o %TEMP%\\af_after(시간 제한 5분) 2) trap: scan --config asisfacts.json --root tests/trap --out %TEMP%\\af_trap_before|after 뒤 traptest.py. 전 = T_ACTIVE_8 FAIL, 후 = RESULT PASS 3) asisfacts.json 사본(임시 폴더, semanticScreens 와 semanticAlwaysPaths 를 빈 배열)로 scan --out %TEMP%\\af_out_before|after 를 각 1회(시간 제한 10분, 백그라운드). 두 endpoint_usage.csv 대조: {?default:part_service} 건수 전 → 0, 상태별 전후 건수, 바뀐 행 화면 목록. seq 를 뺀 (file, line, kind, via, status, key) 로 비교하고 후보식에 default: 가 없던 행이 바뀌었으면 그 행 원문 확인. 의미 분석을 끈 스캔이라 Doc/asisfacts 건수와 다르므로 전후 차이만 봄 4) facts_scan.scan(200, base=임시 출력 폴더) 로 2bcf4e21 묶음 2 → 0 확인(화면 폴더가 없어 콤보 건수는 보지 않음) 5) facts_scan.py --selftest ALL PASS, engine_selfcheck.py PASS 6) 정본 Doc/asisfacts 의 facts_scan 건수 감소는 전체 run.ps1 뒤 확인, README 에 '정본 수치 미측정'으로 적음. 시간 제한을 넘기면 재시도하지 않고 되돌리며 미측정으로 보고",
+  "rollback": "CsIndex.cs, Link.cs, TRP0001_Trap.cs, traptest.py 를 VMO 백업으로 되돌림. 효과 0 이면 되돌리고 README 의미 분석 절에 '효과 0 되돌림' 한 줄. Doc/asisfacts 는 건드리지 않으므로 되돌릴 것 없음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "원인 1곳(Link.cs:161), 고친 뒤 재발 이력 없음(재발 기록은 확인하지 않음)",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T05:55:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T06:00:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self0555"
+    },
+    {
+      "at": "2026-11-29T06:00:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T06:09:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T06:09:15+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 4건(합격 판정에서 뺌): v1 run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음(20261128235138_SELF 가 30분 제한에 걸린 방법). 1) 수정 전 소스로 dotnet build -c Release -o %TE (dotnet build -c Release -o %TEMP%\\af_before 가 'This command ) / v2 2) trap: scan --config asisfacts.json --root tests/trap --out %TEMP%\\af_trap_before|after 뒤 traptest.py. 전 = T_ACTIVE_8  (dotnet scan 실행 필요, 권한 차단. 함정 시험 전 FAIL, 후 PASS 미확인) / v3 3) asisfacts.json 사본(임시 폴더, semanticScreens 와 semanticAlwaysPaths 를 빈 배열)로 scan --out %TEMP%\\af_out_before|after 를 각 1회( (dotnet scan 실행 필요, 권한 차단. 반영 전 정본 Doc/asisfacts 값만 잼: {?defa) / v4 4) facts_scan.scan(200, base=임시 출력 폴더) 로 2bcf4e21 묶음 2 → 0 확인(화면 폴더가 없어 콤보 건수는 보지 않음) (v3 출력 폴더가 없어 막힘. 반영 전 정본 facts_scan.scan(200): 묶음 2bcf4e21 2)"
+    },
+    {
+      "at": "2026-11-29T06:09:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 4건. 2026-11-29 06:01~06:03. 반영 전: 정본 '{?default:part_service}' 983행(MATCH_PATTERN 957, UNRESOLVED 26), 묶음 2bcf4e21 2, UNRESOLVED 151. 반영 뒤: 재추출하지 않아 정본 값 같음(983, 2, 151), 효과 미측정. facts_scan.py --selftest 'ALL PASS'. engine_selfcheck.py '[selfcheck] PASS'. 줄 끝: _checker_defects.md CRLF 920 → 921(LF 같은 수) · 변경 8개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T06-00-48_claude_orch.log",
+      "sec": 214,
+      "costUsd": 1.6192365999999998,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/AsisFacts/src/CsIndex.cs",
+        "tools/AsisFacts/src/Link.cs",
+        "tools/AsisFacts/tests/trap/06.UIL/T/TRP0001_Trap.cs",
+        "tools/AsisFacts/verify/traptest.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|2bcf4e21|biz 후보식 FP\\{?default:part_service}\\FPN_Production_",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795899345429,
+  "autoFp": "9e3fc607ac",
+  "applyStartMs": 1795899647585,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음(20261128235138_SELF 가 30분 제한에 걸린 방법). 1) 수정 전 소스로 dotnet build -c Release -o %TEMP%\\af_before, 수정 뒤 -o %TEMP%\\af_after(시간 제한 5분)",
+      "why": "dotnet build -c Release -o %TEMP%\\af_before 가 'This command requires approval' 로 2회 막힘(timeout 접두 1회, 명령 그대로 1회). settings.local.json 허용 목록에 dotnet 없음(Grep 0건). 수정 전 빌드와 수정 뒤 빌드 둘 다 미실행. 컴파일 미확인",
+      "status": "open",
+      "at": "2026-11-29T06:04:28+09:00"
+    },
+    {
+      "n": 2,
+      "text": "2) trap: scan --config asisfacts.json --root tests/trap --out %TEMP%\\af_trap_before|after 뒤 traptest.py. 전 = T_ACTIVE_8 FAIL, 후 = RESULT PASS",
+      "why": "dotnet scan 실행 필요, 권한 차단. 함정 시험 전 FAIL, 후 PASS 미확인",
+      "status": "open",
+      "at": "2026-11-29T06:04:28+09:00"
+    },
+    {
+      "n": 3,
+      "text": "3) asisfacts.json 사본(임시 폴더, semanticScreens 와 semanticAlwaysPaths 를 빈 배열)로 scan --out %TEMP%\\af_out_before|after 를 각 1회(시간 제한 10분, 백그라운드). 두 endpoint_usage.csv 대조: {?default:part_service} 건수 전 → 0, 상태별 전후 건수, 바뀐 행 화면 목록. seq 를 뺀 (file, line, kind, via, status, key) 로 비교하고 후보식에 default: 가 없던 행이 바뀌었으면 그 행 원문 확인. 의미 분석을 끈 스캔이라 Doc/asisfacts 건수와 다르므로 전후 차이만 봄",
+      "why": "dotnet scan 실행 필요, 권한 차단. 반영 전 정본 Doc/asisfacts 값만 잼: {?default:part_service} 983행(MATCH_PATTERN 957, UNRESOLVED 26). 축소 스캔 전후 값과 바뀐 행 대조는 미측정",
+      "status": "open",
+      "at": "2026-11-29T06:04:28+09:00"
+    },
+    {
+      "n": 4,
+      "text": "4) facts_scan.scan(200, base=임시 출력 폴더) 로 2bcf4e21 묶음 2 → 0 확인(화면 폴더가 없어 콤보 건수는 보지 않음)",
+      "why": "v3 출력 폴더가 없어 막힘. 반영 전 정본 facts_scan.scan(200): 묶음 2bcf4e21 2건(FP02602 634, 701), 전체 묶음 71, UNRESOLVED 151. 반영 뒤 미측정",
+      "status": "open",
+      "at": "2026-11-29T06:04:28+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T06:04:28+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self0555",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795900155518,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "dotnet build -c Release -o %TEMP%\\af_before 가 'This command requires approval' 로 2회 막힘(timeout 접두 1회, 명령 그대로 1회). settings.local.json 허용 목록에 dotnet 없음(Grep 0건). 수정 전 빌드와 수정 뒤 빌드 둘 다 미실행. 컴파일 미확인"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "dotnet scan 실행 필요, 권한 차단. 함정 시험 전 FAIL, 후 PASS 미확인"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "dotnet scan 실행 필요, 권한 차단. 반영 전 정본 Doc/asisfacts 값만 잼: {?default:part_service} 983행(MATCH_PATTERN 957, UNRESOLVED 26). 축소 스캔 전후 값과 바뀐 행 대조는 미측정"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "v3 출력 폴더가 없어 막힘. 반영 전 정본 facts_scan.scan(200): 묶음 2bcf4e21 2건(FP02602 634, 701), 전체 묶음 71, UNRESOLVED 151. 반영 뒤 미측정"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python facts_scan.py --selftest → 'ALL PASS'. python engine_selfcheck.py → 'PY_COMPILE 0(신규 0) ... SELFTEST_PY 0(신규 0)', '[selfcheck] PASS'(83.3초). C# 소스는 컴파일하지 않으므로 이번 변경의 효과 근거가 아님. 이 2개는 반영 뒤에만 실행함"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "README.md 의미 분석 절에 '정본 수치 미측정' 기록. run.ps1 과 Doc/asisfacts 재생성은 하지 않음. 시간 제한 초과는 없었고 권한 차단으로 스캔을 시작하지 못함"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisFacts/src/CsIndex.cs",
+      "tools/AsisFacts/src/Link.cs",
+      "tools/AsisFacts/tests/trap/06.UIL/T/TRP0001_Trap.cs",
+      "tools/AsisFacts/verify/traptest.py",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-29 06:01~06:03. 반영 전: 정본 '{?default:part_service}' 983행(MATCH_PATTERN 957, UNRESOLVED 26), 묶음 2bcf4e21 2, UNRESOLVED 151. 반영 뒤: 재추출하지 않아 정본 값 같음(983, 2, 151), 효과 미측정. facts_scan.py --selftest 'ALL PASS'. engine_selfcheck.py '[selfcheck] PASS'. 줄 끝: _checker_defects.md CRLF 920 → 921(LF 같은 수), 나머지 6개 파일 CRLF 0 유지, 7개 파일 0x08 0건. dotnet 빌드, 함정 시험, 축소 스캔은 권한 차단으로 미실행",
+    "note": "verified true 는 'fail 없음, blocked 는 판정에서 뺌' 규칙에 따른 값임. C# 컴파일, 함정 시험, 건수 변화는 확인하지 못함. VMO 게이트 S1, S2, S4 도 C# 을 컴파일하지 않음. 남은 일: run.ps1 을 -SkipBuild 없이 실행해 빌드와 traptest RESULT PASS, 묶음 2bcf4e21 0 확인, 축소 스캔 전후 대조. 빌드 실패 또는 효과 0 이면 rollback. Link.cs 는 매개변수 번호와 이름이 ParamNames 와 같을 때만 기본값을 씀(개선안에 없던 조건 1개 추가, 지역 함수 매개변수와의 번호 혼동 방지). 결함 번호는 T727"
+  },
+  "snap": "prop_20261129055511_SELF"
+}

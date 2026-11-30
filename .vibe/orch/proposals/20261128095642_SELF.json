@@ -1,0 +1,165 @@
+{
+  "id": "20261128095642_SELF",
+  "at": "2026-11-28T09:56:42+09:00",
+  "ms": 1795827402561,
+  "source": "self",
+  "status": "applied",
+  "sig": "의미 분석 호출 지점 검색을 참조하는 다른 프로젝트 컴파일까지 넓혀 fpcn 엑셀 가져오기 팝업 sp 이름 확정",
+  "title": "의미 분석 호출 지점 검색을 참조하는 다른 프로젝트 컴파일까지 넓혀 FPC0100 엑셀 가져오기 팝업 SP 이름 확정",
+  "evidence": "입력 항목 key U|89e96eee(25건) · 원문 GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup.cs:392 new FoxDataRequest(sServiceCallName), 필드 대입은 생성자 매개변수 pServiceCallName · 호출 화면 GSCM/06.UIL/GSCM.FP.Master.UIL/FP00100_Line.cs:1788·:2618(_WIP) 외 8곳 리터럴 · GSCM.FP.Master.UIL.csproj:720 ProjectReference GSCM.FP.Common.UIL · 추출기 tools/AsisFacts/src/Semantic.cs:426 CallSites(m.Compilation, pm) 와 :447-461 이 comp.SyntaxTrees 만 순회 → 호출 0건이면 :427 Val.Unknown · 같은 프로젝트 사본은 풀림(Doc/asisfacts/semantic_report.csv:56-60 ' || FP_Master.PR_UI_FP00100_LINE_EXCEL') · 개선안 20261128093534_SELF 이관 영역 FACTS · T712",
+  "targets": [
+    "tools/AsisFacts/src/Semantic.cs",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: SemResolver.CallSites 가 선언 컴파일 안에서만 생성자·메서드 호출을 찾음. 후: SemanticHost 가 만든 컴파일 목록(_comp 값) 공급자를 SemResolver 에 넘기고, 선언 컴파일에서 호출이 0건이면 References 에 선언 어셈블리 이름(comp.AssemblyName)을 가진 다른 컴파일의 ObjectCreation·Invocation 을 같은 방식으로 훑고 심볼 비교는 OriginalDefinition.ToDisplayString()+ContainingAssembly.Name 으로 함(CompilationReference 재대상 심볼 대비). target 별 결과 캐시. 근거 주석 'FPC0100_ExcelImportPopup.cs:392 ← FP00100_Line.cs:1788(다른 csproj)'. 기대: endpoint_usage.csv 4306~4314·4323~4331 10행 candidate '{?pServiceCallName}' → 호출 화면 리터럴 SP 목록, UNRESOLVED 151 → 141. 바뀌는 행 화면 = FPC0100 만(호출 화면 행은 값 목록이 팝업 행에 붙음). FPC0001·FP00100(LineImportPopup)·FP00180 15행은 호출 0건이라 그대로.",
+  "verify": "1) tools/AsisFacts 빌드 오류 0 · selftest 있으면 ALL PASS 2) 같은 입력 ASIS_SEM_OFF=1 끔 결과와 켬 결과를 tools/AsisFacts/run.ps1 로 만들어 Doc/asisfacts_cmp/compare.py 대조: UNRESOLVED 전 → 후 건수, 상태가 바뀐 행의 화면 목록(FPC0100 외 화면이 바뀌면 그 행 원문 확인, 틀리면 되돌림), MATCH 수 감소 0 확인 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 에서 U|89e96eee 25 → 15 5) python tools/Harness/verify/engine_selfcheck.py PASS · 기록 = _checker_defects.md T712 행, README 의미 분석 절 전후 수치 한 줄, _ENGINE_MASTER.md '- HH:MM 추가:'(date 실행값)",
+  "rollback": "Semantic.cs 의 CallSites 확장 블록과 SemResolver 생성자 인자 추가를 되돌리고 tools/AsisFacts/run.ps1 로 Doc/asisfacts 재생성. 효과 0 이면 같은 방법으로 되돌리고 README 에 '효과 0 되돌림' 기록.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T09:57:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T10:07:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2157, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self0957"
+    },
+    {
+      "at": "2026-11-28T10:07:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T10:18:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2157, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T10:18:11+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 3건(합격 판정에서 뺌): v1 1) tools/AsisFacts 빌드 오류 0 · selftest 있으면 ALL PASS (dotnet build -c Release -o _bin, powershell -File run.ps1 둘 ) / v2 2) 같은 입력 ASIS_SEM_OFF=1 끔 결과와 켬 결과를 tools/AsisFacts/run.ps1 로 만들어 Doc/asisfacts_cmp/compare.py 대조: UNRESOLVED 전 → 후 건수,  (run.ps1 재추출이 권한 차단이라 끔/켬 대조 불가. 반영 전 사본 Doc/asisfacts_cmp/xr) / v4 4) python tools/Harness/verify/facts_scan.py 에서 U|89e96eee 25 → 15 (반영 전 facts_scan 묶음 'U|89e96eee|fox 후보식 {?pServiceCallName}' )"
+    },
+    {
+      "at": "2026-11-28T10:18:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 3건. 2026-11-28 10:12 반영 전 facts_scan 묶음 89e96eee 10, totals UNRESOLVED 151 → 반영 뒤 미측정(빌드·재추출 권한 차단). facts_scan --selftest ALL PASS. engine_selfcheck PASS(78.4초, 신규 0) · 변경 13개 파일 · 대상 목록 밖 변경 9개: Doc/verify/_engine_selfcheck.json, Doc/asisfacts_cmp/xref/engine_selfcheck.txt, Doc/asisfacts_cmp/xref/fs_count.py, Doc/asisfacts_cmp/xref/fs_pre.json, Doc/asisfacts_cmp/xref/fs_pre.txt, Doc/asisfacts_cmp/xref/pre/endpoint_usage.csv",
+      "log": ".vibe\\logs\\2026-11-28T10-07-37_claude_orch.log",
+      "sec": 343,
+      "costUsd": 2.2096539999999996,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/AsisFacts/src/Semantic.cs",
+        "Doc/asisfacts_cmp/xref/engine_selfcheck.txt",
+        "Doc/asisfacts_cmp/xref/fs_count.py",
+        "Doc/asisfacts_cmp/xref/fs_pre.json",
+        "Doc/asisfacts_cmp/xref/fs_pre.txt",
+        "Doc/asisfacts_cmp/xref/pre/endpoint_usage.csv",
+        "Doc/asisfacts_cmp/xref/pre/endpoint_usage_summary.txt",
+        "Doc/asisfacts_cmp/xref/pre/semantic_report.csv",
+        "Doc/asisfacts_cmp/xref/selftest.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|89e96eee",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795827461659,
+  "autoFp": "1f06d9fa3e",
+  "applyStartMs": 1795828056526,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "1) tools/AsisFacts 빌드 오류 0 · selftest 있으면 ALL PASS",
+      "why": "dotnet build -c Release -o _bin, powershell -File run.ps1 둘 다 세션 권한에서 'This command requires approval' 로 거부. 컴파일 오류 0 미확인",
+      "status": "open",
+      "at": "2026-11-28T10:13:25+09:00"
+    },
+    {
+      "n": 2,
+      "text": "2) 같은 입력 ASIS_SEM_OFF=1 끔 결과와 켬 결과를 tools/AsisFacts/run.ps1 로 만들어 Doc/asisfacts_cmp/compare.py 대조: UNRESOLVED 전 → 후 건수, 상태가 바뀐 행의 화면 목록(FPC0100 외 화면이 바뀌면 그 행 원문 확인, 틀리면 되돌림), MATCH 수 감소 0 확인",
+      "why": "run.ps1 재추출이 권한 차단이라 끔/켬 대조 불가. 반영 전 사본 Doc/asisfacts_cmp/xref/pre/endpoint_usage.csv 보관(UNRESOLVED 151)",
+      "status": "open",
+      "at": "2026-11-28T10:13:25+09:00"
+    },
+    {
+      "n": 4,
+      "text": "4) python tools/Harness/verify/facts_scan.py 에서 U|89e96eee 25 → 15",
+      "why": "반영 전 facts_scan 묶음 'U|89e96eee|fox 후보식 {?pServiceCallName}' count 10(원시 25 중 15건은 T713 예외). 반영 뒤 값은 Doc/asisfacts 재생성(run.ps1, 권한 차단) 뒤 측정 가능. 기대 10 → 0",
+      "status": "open",
+      "at": "2026-11-28T10:13:25+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-28T10:13:25+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2157, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self0957",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795828691138,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "dotnet build -c Release -o _bin, powershell -File run.ps1 둘 다 세션 권한에서 'This command requires approval' 로 거부. 컴파일 오류 0 미확인"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "run.ps1 재추출이 권한 차단이라 끔/켬 대조 불가. 반영 전 사본 Doc/asisfacts_cmp/xref/pre/endpoint_usage.csv 보관(UNRESOLVED 151)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --selftest 마지막 줄 'ALL PASS'"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "반영 전 facts_scan 묶음 'U|89e96eee|fox 후보식 {?pServiceCallName}' count 10(원시 25 중 15건은 T713 예외). 반영 뒤 값은 Doc/asisfacts 재생성(run.ps1, 권한 차단) 뒤 측정 가능. 기대 10 → 0"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py '[selfcheck] full · 78.4초 · PY_COMPILE 0(신규 0) ... GEN_SMOKE 0(신규 0)' '[selfcheck] PASS'. 기록 _checker_defects.md T712 행, README 의미 분석 절 한 줄, _ENGINE_MASTER.md '- 11-28 10:12 추가:' 작성"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisFacts/src/Semantic.cs",
+      "Doc/verify/_checker_defects.md",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-28 10:12 반영 전 facts_scan 묶음 89e96eee 10, totals UNRESOLVED 151 → 반영 뒤 미측정(빌드·재추출 권한 차단). facts_scan --selftest ALL PASS. engine_selfcheck PASS(78.4초, 신규 0)",
+    "note": "SemanticHost.ReferencingCompilations(ProjectReference 로 선언 어셈블리를 거는 csproj 컴파일, 안 만든 것도 만듦) 추가. SemResolver 생성자에 공급자 인자를 넣고 Run, ResolveCmd 두 곳에서 넘김. CallSites 0건이면 CrossCallSites(OriginalDefinition.ToDisplayString()+ContainingAssembly.Name 비교, target 별 캐시). 빌드에서 빠진 사본(loose_) 컴파일은 제외. 개선안의 '25 → 15' 는 원시 행 기준이고 facts_scan 묶음 기준 기대값은 10 → 0. 남은 일: 권한 있는 세션에서 run.ps1 실행 후 빌드 오류 0, UNRESOLVED 151 → 141, 바뀐 행 화면 FPC0100 만, MATCH 감소 0 확인. 효과 0 이거나 다른 화면 오류면 rollback 절차 적용"
+  },
+  "snap": "prop_20261128095642_SELF"
+}

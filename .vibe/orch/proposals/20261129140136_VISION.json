@@ -1,0 +1,44 @@
+{
+  "id": "20261129140136_VISION",
+  "at": "2026-11-29T14:01:36+09:00",
+  "ms": 1795928496685,
+  "source": "vision",
+  "status": "applied",
+  "sig": "jobs flow keyboard access",
+  "title": "VMW 화면 카드와 Flow 보드 칸을 키보드(Tab, Enter, Space)로 열 수 있게 하고 초점 테두리 표시",
+  "evidence": "jobs.js:441-450 화면 카드가 div 이고 d.onclick 만 있음. flow-panel.js:251 칸 td.fc, :288 td.onclick 만 있음. tabindex 건수 jobs.js 0, flow-panel.js 0(history.js 는 4). flow-panel.js 에 focus-visible 0건, jobs.js 는 :263 작은 메뉴 1곳. 어긋난 관행 = 마우스로만 되는 조작(키보드 접근성)",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/flow-panel.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "카드와 칸을 마우스로만 엶 → 카드와 td.fc 에 tabindex=0, role=button, 화면 ID 와 상태를 담은 aria-label 을 넣고 Enter, Space 는 클릭과 같은 처리. 카드 안 링크(a.lk)도 키보드로 열림. :focus-visible 테두리는 var(--vscode-focusBorder). 목록을 다시 그려도 초점 화면 유지",
+  "verify": "grep -c tabindex jobs.js 0 → 1 이상, flow-panel.js 0 → 1 이상. grep -c focus-visible flow-panel.js 0 → 1 이상, jobs.js 1 → 2 이상. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager 통과(반영 전 미측정)",
+  "rollback": "대상 파일을 반영 백업으로 복원하고 창을 다시 로드함",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "표시와 조작 빈틈. 파일:줄 근거. History 는 11-28 반영 완료라 남은 두 화면만 대상",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T14:45:23+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T14:57:58+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · run_all 129개 파일 PASS 2284 FAIL 0, t_webview_syntax ALL PASS, 헤드리스 Chrome 키 조작 22건 PASS(Flow 칸, Workbench Flow 탭, VMW 카드와 링크, 다시 그린 뒤 초점). tabindex jobs.js 2 flow-panel.js 1, focus-visible jobs.js 2 flow-panel.js 1. 설치 폴더 복사. 미확인: VS Code 실화면(창 다시 로드 필요). Workbench Flow 탭의 다시 그린 뒤 초점 되돌림은 workbench.js 가 대상 밖이라 미구현"
+    }
+  ],
+  "plain": {
+    "what": "VMW 화면 카드와 Flow 표 칸을 키보드로 고르고 열 수 있음",
+    "risk": "Tab 으로 지나가는 칸이 늘어남",
+    "undo": "두 화면 파일을 이전 사본으로 되돌림"
+  },
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795931878230
+}

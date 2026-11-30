@@ -75,19 +75,19 @@
 | button:FindButton | FindButton > FindData | 346 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_WOData_List] | BIZ_MATCH |  |
 | button:FindButton | FindButton > FindData | 346 | FP\PLANNING\FP01624_MPPWPP#find_WOData_List | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_WOData_List.sql |
 | event:this.btnClose.Click | btnClose_Click | 235 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_memo] | BIZ_MATCH |  |
-| event:this.btnClose.Click | btnClose_Click | 235 | FP\Common\AmendMemo#delete_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql |
+| event:this.btnClose.Click | btnClose_Click | 235 | FP\Common\AmendMemo#delete_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql |
 | event:this.btnExcelImport.Click | btnExcelImport_Click > UIFindData > SetChangeControl | 314 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
 | event:this.btnExcelImport.Click | btnExcelImport_Click > UIFindData > SetChangeControl | 314 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
 | event:this.btnMaterial.Click | btnMaterial_Click > SetValueByPopupData | 559 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.btnReportConfig.Click | btnReportConfig_Click > UIFindData > SetChangeControl | 314 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_release_building] | BIZ_MATCH |  |
 | event:this.btnReportConfig.Click | btnReportConfig_Click > UIFindData > SetChangeControl | 314 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql |
 | event:this.btnSave.Click | btnSave_Click | 212 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=save_memo] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click | 212 | FP\Common\AmendMemo#save_memo | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | btnSave_Click | 212 | FP\Common\AmendMemo#save_memo | MATCH | [update-batch]  |
 | event:this.btnSave.Click | btnSave_Click > Save_Data | 255 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.btnSave.Click | btnSave_Click > Save_Data | 262 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=merge_FP01624_MEMO_P] | BIZ_MATCH |  |
 | event:this.btnSave.Click | btnSave_Click > Save_Data | 262 | FP\Planning\FP01624_MPPWPP#merge_FP01624_MEMO_P | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_merge_FP01624_MEMO_P.sql |
 | event:this.btnSave.Click | btnSave_Click > SaveToDB | 507 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_planAmendMemoP] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click > SaveToDB | 507 | FP\Common\PlanAmendMemo#saveAll_planAmendMemoP | MATCH_PATTERN | [update-batch]  |
+| event:this.btnSave.Click | btnSave_Click > SaveToDB | 507 | FP\Common\PlanAmendMemo#saveAll_planAmendMemoP | MATCH | [update-batch]  |
 | event:this.btnSave.Click | btnSave_Click > SaveToDB > WO_PastDayCheck | 708 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_SiteDate] | BIZ_MATCH |  |
 | event:this.btnSave.Click | btnSave_Click > SaveToDB > WO_PastDayCheck | 708 | FP\Planning\FP01624_MPPWPP#find_SiteDate | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_SiteDate.sql |
 | event:this.btnSave.Click | btnSave_Click > SaveToDB > WO_PastDayCheck | 721 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_SiteDate] | BIZ_MATCH |  |
@@ -96,7 +96,7 @@
 | event:this.Load | Form_Load > InitControls | 135 | biz:FPCommonDataBLL.FPCommonDataList [code=DIVISION_DEMAND_TYPE] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 156 | biz:FPCommonDataBLL.FPCommonDataList [code=DEMAND_MARKET_TYPE] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 165 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_memo] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 165 | FP\Common\AmendMemo#find_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
+| event:this.Load | Form_Load > InitControls | 165 | FP\Common\AmendMemo#find_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql |
 | event:this.Load | Form_Load > InitControls | 189 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_excel_week] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 189 | FP\Planning\FP01624_MPPWPP#find_excel_week | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_excel_week.sql |
 | event:this.Load | Form_Load > InitControls | 197 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_excel_week] | BIZ_MATCH |  |
@@ -125,7 +125,7 @@
 | unreached:(진입점 미연결) | WO_PastDayCheck | 520 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_SiteDate] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | WO_PastDayCheck | 520 | FP\Planning\FP01624_MPPWPP#find_SiteDate | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_SiteDate.sql |
 | unreached:(진입점 미연결) | SaveToDB | 560 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_planAmendMemoP] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | SaveToDB | 560 | FP\Common\PlanAmendMemo#saveAll_planAmendMemoP | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | SaveToDB | 560 | FP\Common\PlanAmendMemo#saveAll_planAmendMemoP | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | Run_getListValidation_LineAssign | 1555 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer_lineAssign] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Run_getListValidation_LineAssign | 1555 | FP\Planning\FP01624_MPPWPP#delete_Excel_buffer_lineAssign | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_delete_Excel_buffer_lineAssign.sql |
 | unreached:(진입점 미연결) | Run_getListValidation_LineAssign | 1567 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer_lineAssign] | BIZ_MATCH |  |
@@ -133,7 +133,7 @@
 | unreached:(진입점 미연결) | Run_getListValidation_LineAssign | 1572 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation_lineAssign] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Run_getListValidation_LineAssign | 1572 | FP\Planning\FP01624_MPPWPP#find_Excel_buffer_validation_lineAssign | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_Excel_buffer_validation_lineAssign.sql |
 | unreached:(진입점 미연결) | Run_setSaveProcess | 2107 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_bukInfo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Run_setSaveProcess | 2107 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
+| unreached:(진입점 미연결) | Run_setSaveProcess | 2107 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
 | unreached:(진입점 미연결) | Run_setSaveProcess | 2137 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_saveConfirm] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Run_setSaveProcess | 2137 | FP\Planning\FP01624_MPPWPP#find_saveConfirm | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_saveConfirm.sql |
 | unreached:(진입점 미연결) | Run_setSaveProcess | 2138 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_saveConfirm_Data] | BIZ_MATCH |  |
@@ -183,7 +183,7 @@
 | unreached:(진입점 미연결) | Run_getListValidation_Apply | 3131 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Run_getListValidation_Apply | 3131 | FP\Planning\FP01624_MPPWPP#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | Run_getListValidation_Apply | 3179 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_bukInfo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Run_getListValidation_Apply | 3179 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
+| unreached:(진입점 미연결) | Run_getListValidation_Apply | 3179 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
 | unreached:(진입점 미연결) | Run_getListValidation_Apply | 3209 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_saveConfirm] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Run_getListValidation_Apply | 3209 | FP\Planning\FP01624_MPPWPP#find_saveConfirm | MATCH | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_find_saveConfirm.sql |
 | unreached:(진입점 미연결) | Run_getListValidation_Apply | 3210 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_saveConfirm_Data] | BIZ_MATCH |  |
@@ -260,12 +260,12 @@
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_planAmendMemoP] | BIZ_MATCH | 2 |  |  |  |
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=update_UOM] | BIZ_MATCH | 1 |  |  |  |
 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | 3 | SP PR_UI_FP_PLAN_FORM_CODE | EXEC:PR_UI_FP_PLAN_FORM_CODE | ⚠ DB에 SP 없음 |
-| FP\Common\AmendMemo#delete_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#find_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#save_memo | MATCH_PATTERN | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#delete_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_delete_memo.sql | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#find_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_find_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#save_memo | MATCH | 1 | [update-batch]  | MERGE:FP_AMEND_MEMO_M, SELECT:TH_UIS_CAL, REF:FN_SITE_TIME, SELECT:SCM_FACTORY_M, INSERT:HIS_AMEND_MEMO_M, SELECT:FP_AMEND_MEMO_M |  |
 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 2 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\PlanAmendMemo#saveAll_planAmendMemoP | MATCH_PATTERN | 2 | [update-batch]  |  |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | 2 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\PlanAmendMemo#saveAll_planAmendMemoP | MATCH | 2 | [update-batch]  |  |  |
 | FP\Planning\FP00590_RELEASE_P#findReleaseValidtion_2 | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP00590_RELEASE_P_findReleaseValidtion_2.sql | SELECT:SCM_ITEM_LINE_ASSIGN_EXCEPT_M, SELECT:FP_PRODUCTION_PLAN_EQUIPMENT_R, SELECT:SCM_BOM_M, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_ITEM_M, SELECT:SCM_ITEM_LINE_ASSIGN_M, SELECT:FP_ORDER_PEGGING_R |  |
 | FP\Planning\FP01624_MPPWPP#delete_Excel_buffer | MATCH | 2 | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_delete_Excel_buffer.sql | DELETE:BUF_MPP_WPP_BASE_PLAN_M |  |
 | FP\Planning\FP01624_MPPWPP#delete_Excel_buffer_lineAssign | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP01624_MPPWPP_delete_Excel_buffer_lineAssign.sql | DELETE:BUF_MPP_WPP_BASE_PLAN_LINEASSIGN_M |  |
@@ -635,18 +635,11 @@
 | TextBox | 1 | tbLog |
 | DataGridView | 1 | dgEdit |
 
-## 7. 확인 필요 (9건)
+## 7. 확인 필요 (2건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
 | 3013 | SaveAll_Past | FP\Planning\FP01624_MPPWPP#excel2_merge_FP01624 | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
 | 3035 | SaveAll_Past | FP\Planning\FP01624_MPPWPP#excel2_merge_FP01624 | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
-| 507 | SaveToDB | FP\{?default:part_service}\PlanAmendMemo#saveAll_planAmendMemoP | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 560 | SaveToDB | FP\{?default:part_service}\PlanAmendMemo#saveAll_planAmendMemoP | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 212 | btnSave_Click | FP\{?default:part_service}\AmendMemo#save_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 235 | btnClose_Click | FP\{?default:part_service}\AmendMemo#delete_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 165 | InitControls | FP\{?default:part_service}\AmendMemo#find_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2107 | Run_setSaveProcess | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3179 | Run_getListValidation_Apply | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

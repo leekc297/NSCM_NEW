@@ -46,13 +46,13 @@
 | unreached:(진입점 미연결) | GetOperation | 255 | biz:FPCommonDataBLL.FPCommonDataList [code=OPERATION] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | GetLine | 263 | biz:FPCommonDataBLL.FPCommonDataList [code=LINE] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | FP00130_SaveDataDelegate | 989 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=merge_FP00130] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00130_SaveDataDelegate | 989 | FP\Common\FP00130_Equipment#merge_FP00130 | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | FP00130_SaveDataDelegate | 989 | FP\Common\FP00130_Equipment#merge_FP00130 | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1009 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1009 | FP\Common\FP00130_Equipment#delete_Excel_buffer | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00130_Equipment_delete_Excel_buffer.sql |
+| unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1009 | FP\Common\FP00130_Equipment#delete_Excel_buffer | MATCH | [sql] foxquery_sql\FP_Common_FP00130_Equipment_delete_Excel_buffer.sql |
 | unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1013 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1013 | FP\Common\FP00130_Equipment#insert_Excel_buffer | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1013 | FP\Common\FP00130_Equipment#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1019 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1019 | FP\Common\FP00130_Equipment#find_Excel_buffer_validation | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00130_Equipment_find_Excel_buffer_validation.sql |
+| unreached:(진입점 미연결) | FP00130_ValidateDataDelegate | 1019 | FP\Common\FP00130_Equipment#find_Excel_buffer_validation | MATCH | [sql] foxquery_sql\FP_Common_FP00130_Equipment_find_Excel_buffer_validation.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -71,10 +71,10 @@
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=merge_FP00130] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_FP00130] | BIZ_MATCH | 1 |  |  |  |
 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
-| FP\Common\FP00130_Equipment#delete_Excel_buffer | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00130_Equipment_delete_Excel_buffer.sql | DELETE:BUF_EQUIPMENT_M |  |
-| FP\Common\FP00130_Equipment#find_Excel_buffer_validation | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00130_Equipment_find_Excel_buffer_validation.sql | SELECT:BUF_EQUIPMENT_M, SELECT:SCM_FACTORY_M, SELECT:SCM_OPERATION_M, SELECT:SCM_LINE_M, SELECT:FP_USER_ROLE_INFO_V |  |
-| FP\Common\FP00130_Equipment#insert_Excel_buffer | MATCH_PATTERN | 1 | [update-batch]  |  |  |
-| FP\Common\FP00130_Equipment#merge_FP00130 | MATCH_PATTERN | 1 | [update-batch]  |  |  |
+| FP\Common\FP00130_Equipment#delete_Excel_buffer | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00130_Equipment_delete_Excel_buffer.sql | DELETE:BUF_EQUIPMENT_M |  |
+| FP\Common\FP00130_Equipment#find_Excel_buffer_validation | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00130_Equipment_find_Excel_buffer_validation.sql | SELECT:BUF_EQUIPMENT_M, SELECT:SCM_FACTORY_M, SELECT:SCM_OPERATION_M, SELECT:SCM_LINE_M, SELECT:FP_USER_ROLE_INFO_V |  |
+| FP\Common\FP00130_Equipment#insert_Excel_buffer | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\FP00130_Equipment#merge_FP00130 | MATCH | 1 | [update-batch]  |  |  |
 | FP\MASTER\FP00130_Equipment#saveAll_FP00130 | MATCH | 1 | [update-batch]  |  |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
@@ -144,13 +144,9 @@
 | Panel | 1 | panel1 |
 | Label | 1 | label1 |
 
-## 7. 확인 필요 (4건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1009 | FP00130_ValidateDataDelegate | FP\{?default:part_service}\FP00130_Equipment#delete_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1019 | FP00130_ValidateDataDelegate | FP\{?default:part_service}\FP00130_Equipment#find_Excel_buffer_validation | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 989 | FP00130_SaveDataDelegate | FP\{?default:part_service}\FP00130_Equipment#merge_FP00130 | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1013 | FP00130_ValidateDataDelegate | FP\{?default:part_service}\FP00130_Equipment#insert_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

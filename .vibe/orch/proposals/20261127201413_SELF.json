@@ -1,0 +1,232 @@
+{
+  "id": "20261127201413_SELF",
+  "at": "2026-11-27T20:14:13+09:00",
+  "ms": 1795778053664,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch state init seed nh",
+  "title": "새 VM 시작 때 사건 기록 끝 24시간을 상태에 다시 넣어 이전 창이 끝 기록 없이 남긴 체인, Claude 호출, 프로세스를 끊김 알림과 끊김 기록(run.cut)으로 처리",
+  "evidence": "orch-state.js:167 init 이 tailPos = 파일 크기로 시작해 이전 기록을 apply 하지 않음. orch-state.js:79 sweep 은 상태에 든 체인만 주인 PID 소멸을 봄. orch-watch.js:405~410 끊김 알림과 run.cut 은 sweep 결과로만 만들어짐. 실측: events.jsonl 2,277,519바이트에 run.cut 0줄, 체인 SCP0005_1795743589336(주인 22584, 11-27 10:39 시작)이 chain.end, run.cut 없이 남음. pid 22584 마지막 줄 12:50:21, 새 pid 49228 첫 줄 13:03:55, 그 사이 user.stop(vscode.dispose), chain.end(aborted) 없음. 사건 20261127_194827_R12_ALL. CHANGELOG 11-27 20:05 절 '남은 일: run.cut 이 이번에 안 남은 원인 미확인'",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_proc_grace.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_state_locks.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_server_service.js"
+  ],
+  "before_after": "전: init 이 events.jsonl 끝부터 읽어서 이전 창의 열린 체인, Claude 호출, 프로세스가 상태에 없음. 창이 dispose 없이 끝나면 끊김 알림과 run.cut 이 남지 않음. → 후: init 때 orchEv.tail(8MB) 중 24시간 안 줄을 구독자 알림 없이 상태에만 넣음(chain.start/end, claude.start/end, proc.start/end, wait.*, run.cut, proc.gone 같은 짝 맞춤 규칙). 다음 sweep 이 주인 PID 가 없는 항목을 gone 으로 내면 기존 경로(orch-watch.js:405~410)가 알림 1건과 run.cut 1줄을 씀. 이미 run.cut 이 있는 항목은 orch-state.js:60 이 지워 다시 알리지 않음. 24시간 넘은 항목은 넣지 않음(11-20 주인 36504 체인 등 옛 열린 체인 12건이 첫 시작 때 한꺼번에 알림으로 나오지 않게 함)",
+  "verify": "node tools/VibeManager/test/t_orch_reloadcut.js tools/VibeManager: 반영 전 미측정(시험 실행 권한 차단, 파일 기준 chk 3개) → 반영 뒤 기대 chk 5개 ALL PASS. 새 시험 2개는 init 전에 임시 events.jsonl 에 죽은 주인의 chain.start 1줄을 써 두고 init, tick 하면 끊김 알림 1건과 run.cut 1줄이 생기는지, 25시간 전 chain.start 는 알림 0건인지 확인함. 실데이터(읽기만): events.jsonl 에서 끝 기록과 run.cut 이 없는 체인 중 24시간 안에 시작한 것은 반영 전 1건(SCP0005_1795743589336)이고, 반영 뒤 창을 다시 로드하면 run.cut 1줄에 이 runId 가 들어감(11-28 10:39 전에 다시 로드했을 때)",
+  "rollback": "tools/VibeManager/orch-state.js, tools/VibeManager/test/t_orch_reloadcut.js 를 반영 전 사본(.bak_)으로 되돌림. 설치 폴더도 같은 태그 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "창 종료, 다시 로드 중단 기록 결함 절이 job-runner.js, orch-watch.js 에서 7일 안 5건 반복됨(CHANGELOG 11-20 06:24 dispose 중지 알림, 11-20 07:47 job 없는 체인 끝 기록, 11-22 00:48 endRun 단일화, 11-26 22:12 끊김 알림 1회, 11-27 20:05 job.cut 보충). 5건 모두 끝 기록을 끝나는 창이 남긴다는 가정에 기대고, 창이 응답 없이 끝나면 새 창이 그 공백을 보지 못함. 공통 원인 = orch-state.js:167 시작 위치",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T20:14:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T20:17:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2134, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261127_self2014"
+    },
+    {
+      "at": "2026-11-27T20:17:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T20:33:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2136, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-27T20:33:46+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 실데이터(읽기만): events.jsonl 에서 끝 기록과 run.cut 이 없는 체인 중 24시간 안에 시작한 것은 반영 전 1건(SCP0005_1795743589336)이고, 반영 뒤 창을 다시 로드하면 run. (반영 전 값 측정(읽기만): events.jsonl 2,279,387바이트 · run.cut 0줄 · 열린 )"
+    },
+    {
+      "at": "2026-11-27T20:33:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-11-27 20:18~20:29. node --check orch-state.js, t_orch_reloadcut.js, t_orch_state_old.js 오류 없음. t_orch_reloadcut.js 반영 전 PASS 3 → 반영 뒤 PASS 5 ALL PASS. run_all.js 첫 실행 'SOME FAIL 파일 122/123 PASS 2134 FAIL 2'(t_orch_state_old.js '시작 전 줄은 읽지 않음' 전제 충돌) → 시험 수정 뒤 'ALL OK 파일 123/123 PASS 2136 FAIL 0 · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-11-27T20-17-17_claude_orch.log",
+      "sec": 699,
+      "costUsd": 1.2422471,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/test/t_orch_reloadcut.js",
+        "tools/VibeManager/test/t_orch_state_old.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:03:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U13|nolog|J20261127_103949",
+  "recurSig": {
+    "rules": [
+      "R5",
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-state.js",
+        "fn": "init"
+      },
+      {
+        "file": "orch-state.js",
+        "fn": "sweep"
+      }
+    ],
+    "events": [
+      {
+        "type": "chain.start",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_proc_grace.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_state_locks.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_server_service.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795778055132,
+  "autoFp": "1533b07066",
+  "applyStartMs": 1795778236569,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "실데이터(읽기만): events.jsonl 에서 끝 기록과 run.cut 이 없는 체인 중 24시간 안에 시작한 것은 반영 전 1건(SCP0005_1795743589336)이고, 반영 뒤 창을 다시 로드하면 run.cut 1줄에 이 runId 가 들어감(11-28 10:39 전에 다시 로드했을 때)",
+      "why": "반영 전 값 측정(읽기만): events.jsonl 2,279,387바이트 · run.cut 0줄 · 열린 체인 13건 · 24시간 안 1건 SCP0005_1795743589336 주인 22584 시작 2026-11-27T10:39:49. 반영 뒤 값은 VS Code 창 다시 로드가 필요해 미측정(11-28 10:39 전 재로드 뒤 run.cut 줄의 ru",
+      "status": "open",
+      "at": "2026-11-27T20:29:01+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-27T20:29:01+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2136, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261127_self2014",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js"
+  ],
+  "appliedMs": 1795779226181,
+  "synced": [
+    "orch-state.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_reloadcut.js tools/VibeManager: 반영 전 PASS 3 ALL PASS(20:1x 실행) → 반영 뒤 PASS 5 ALL PASS(20:18:21)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "새 시험: init 전 죽은 주인(999971) 1시간 전 chain.start → '알림 1 · R5 0 · run.cut 1줄 runId SCP0005_r9' PASS / 25시간 전 → '알림 0 · R5 0 · run.cut 0줄' PASS"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "반영 전 값 측정(읽기만): events.jsonl 2,279,387바이트 · run.cut 0줄 · 열린 체인 13건 · 24시간 안 1건 SCP0005_1795743589336 주인 22584 시작 2026-11-27T10:39:49. 반영 뒤 값은 VS Code 창 다시 로드가 필요해 미측정(11-28 10:39 전 재로드 뒤 run.cut 줄의 runId 확인)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js",
+      "tools/VibeManager/test/t_orch_reloadcut.js",
+      "tools/VibeManager/test/t_orch_state_old.js"
+    ],
+    "verify_result": "2026-11-27 20:18~20:29. node --check orch-state.js, t_orch_reloadcut.js, t_orch_state_old.js 오류 없음. t_orch_reloadcut.js 반영 전 PASS 3 → 반영 뒤 PASS 5 ALL PASS. run_all.js 첫 실행 'SOME FAIL 파일 122/123 PASS 2134 FAIL 2'(t_orch_state_old.js '시작 전 줄은 읽지 않음' 전제 충돌) → 시험 수정 뒤 'ALL OK 파일 123/123 PASS 2136 FAIL 0 277.1s'. doc_style.py orch-state.js --quiet: '문장 2 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "note": "init 이 events.jsonl 끝 8MB 중 24시간 안 줄을 apply(ev, true)로 상태에만 넣음(구독자 알림, 최근 사건 없음). t_orch_state_old.js 는 시작 전 줄을 읽지 않는다는 옛 전제라 targets 범위 안에서 시작 전 줄을 25시간 전으로 옮김. 주인 PID 가 다른 살아 있는 프로세스에 재사용되면 그 항목은 남는 제약 있음(기존과 같음). 임시 확인 스크립트 %TEMP%\\v3_open_chains.js 는 저장소 밖 삭제 승인 필요로 남김"
+  },
+  "snap": "prop_20261127201413_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

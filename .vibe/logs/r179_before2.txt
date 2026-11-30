@@ -1,0 +1,35 @@
+OK   t_resume_inner.js  PASS 21  32.5s
+OK   t_run_all_changed.js  PASS 7  0.6s
+OK   t_run_all_errtail.js  PASS 4  0.5s
+OK   t_run_end.js  PASS 62  2.4s
+OK   t_s10_grow.js  PASS 8  0.2s
+OK   t_s1_ctrl.js  PASS 4  0.1s
+OK   t_s1_undef.js  PASS 6  0.6s
+OK   t_s2_slow.js  PASS 4  0.1s
+OK   t_s4_registry.js  PASS 15  0.4s
+OK   t_s6_group.js  PASS 12  0.2s
+OK   t_s8_reload_wait.js  PASS 11  0.2s
+OK   t_server_belog.js  PASS 11  13.6s
+OK   t_server_service.js  PASS 14  6.9s
+OK   t_spawn_logcap.js  PASS 13  11s
+OK   t_u33_consult.js  PASS 9  0.2s
+OK   t_um_job.js  PASS 16  0.9s
+OK   t_unv_gate.js  PASS 17  0.3s
+OK   t_usercheck_u17_u28.js  PASS 18  0.2s
+OK   t_verify_fresh.js  PASS 4  0.1s
+OK   t_vi_job.js  PASS 6  0.6s
+OK   t_vision_first.js  PASS 3  0.1s
+OK   t_vision_history.js  PASS 7  0.1s
+OK   t_vm_intro.js  PASS 24  1.2s
+OK   t_wb_jobstop.js  PASS 9  2.2s
+OK   t_wb_late.js  PASS 5  1.5s
+OK   t_wb_load.js  PASS 0  0.1s
+OK   t_wb_logname.js  PASS 10  0.3s
+OK   t_wb_openscreen.js  PASS 7  0.1s
+OK   t_wb_resultdone.js  PASS 22  0.4s
+OK   t_wb_stopmark.js  PASS 11  2.1s
+OK   t_webview_kit.js  PASS 30  0.1s
+OK   t_webview_syntax.js  PASS 44  0.2s
+OK   t_webview_theme_sel.js  PASS 16  0.1s
+ALL OK  파일 33/33  PASS 450  FAIL 0  재실행 0  삭제 0  80s
+RESULT {"dir":"C:\\Projects\\NSCM\\tools\\VibeManager","at":"2026-11-29T22:59:10.746Z","files":[{"file":"t_resume_inner.js","ok":true,"code":0,"pass":21,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":32483},{"file":"t_run_all_changed.js","ok":true,"code":0,"pass":7,"fail":0,"failLines":[],"last":"ALL PASS","ms":602},{"file":"t_run_all_errtail.js","ok":true,"code":0,"pass":4,"fail":0,"failLines":[],"last":"ALL PASS","ms":466},{"file":"t_run_end.js","ok":true,"code":0,"pass":62,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":2420},{"file":"t_s10_grow.js","ok":true,"code":0,"pass":8,"fail":0,"failLines":[],"last":"ALL PASS","ms":249},{"file":"t_s1_ctrl.js","ok":true,"code":0,"pass":4,"fail":0,"failLines":[],"last":"ALL PASS","ms":122},{"file":"t_s1_undef.js","ok":true,"code":0,"pass":6,"fail":0,"failLines":[],"last":"ALL PASS","ms":590},{"file":"t_s2_slow.js","ok":true,"code":0,"pass":4,"fail":0,"failLines":[],"last":"ALL PASS","ms":72},{"file":"t_s4_registry.js","ok":true,"code":0,"pass":15,"fail":0,"failLines":[],"last":"ALL PASS","ms":425},{"file":"t_s6_group.js","ok":true,"code":0,"pass":12,"fail":0,"failLines":[],"last":"ALL PASS","ms":162},{"file":"t_s8_reload_wait.js","ok":true,"code":0,"pass":11,"fail":0,"failLines":[],"last":"ALL PASS","ms":222},{"file":"t_server_belog.js","ok":true,"code":0,"pass":11,"fail":0,"failLines":[],"last":"ALL PASS","ms":13602},{"file":"t_server_service.js","ok":true,"code":0,"pass":14,"fail":0,"failLines":[],"last":"ALL PASS","ms":6869},{"file":"t_spawn_logcap.js","ok":true,"code":0,"pass":13,"fail":0,"failLines":[],"last":"ALL PASS","ms":10990},{"file":"t_u33_consult.js","ok":true,"code":0,"pass":9,"fail":0,"failLines":[],"last":"ALL PASS","ms":173},{"file":"t_um_job.js","ok":true,"code":0,"pass":16,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":854},{"file":"t_unv_gate.js","ok":true,"code":0,"pass":17,"fail":0,"failLines":[],"last":"ALL PASS","ms":322},{"file":"t_usercheck_u17_u28.js","ok":true,"code":0,"pass":18,"fail":0,"failLines":[],"last":"ALL PASS","ms":194},{"file":"t_verify_fresh.js","ok":true,"code":0,"pass":4,"fail":0,"failLines":[],"last":"ALL PASS","ms":88},{"file":"t_vi_job.js","ok":true,"code":0,"pass":6,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":550},{"file":"t_vision_first.js","ok":true,"code":0,"pass":3,"fail":0,"failLines":[],"last":"ALL PASS","ms":84},{"file":"t_vision_history.js","ok":true,"code":0,"pass":7,"fail":0,"failLines":[],"last":"ALL PASS","ms":148},{"file":"t_vm_intro.js","ok":true,"code":0,"pass":24,"fail":0,"failLines":[],"last":"ALL PASS","ms":1185},{"file":"t_wb_jobstop.js","ok":true,"code":0,"pass":9,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":2235},{"file":"t_wb_late.js","ok":true,"code":0,"pass":5,"fail":0,"failLines":[],"last":"ALL PASS","ms":1463},{"file":"t_wb_load.js","ok":true,"code":0,"pass":0,"fail":0,"failLines":[],"last":"LOAD_OK extension.js activate,deactivate","ms":106},{"file":"t_wb_logname.js","ok":true,"code":0,"pass":10,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":277},{"file":"t_wb_openscreen.js","ok":true,"code":0,"pass":7,"fail":0,"failLines":[],"last":"ALL PASS","ms":92},{"file":"t_wb_resultdone.js","ok":true,"code":0,"pass":22,"fail":0,"failLines":[],"last":"ALL PASS","ms":361},{"file":"t_wb_stopmark.js","ok":true,"code":0,"pass":11,"fail":0,"failLines":[],"last":"(Use `node --trace-deprecation ...` to show where the warning was created)","ms":2148},{"file":"t_webview_kit.js","ok":true,"code":0,"pass":30,"fail":0,"failLines":[],"last":"ALL PASS","ms":117},{"file":"t_webview_syntax.js","ok":true,"code":0,"pass":44,"fail":0,"failLines":[],"last":"ALL PASS","ms":196},{"file":"t_webview_theme_sel.js","ok":true,"code":0,"pass":16,"fail":0,"failLines":[],"last":"ALL PASS","ms":82}],"pass":450,"fail":0,"skipped":["t_orch_agent_real.js","t_orch_agent_diag.js"],"rerun":[],"removed":[],"sec":80,"ok":true}

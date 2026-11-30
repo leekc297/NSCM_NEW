@@ -1,0 +1,127 @@
+{
+  "id": "20261129210407_VISION",
+  "at": "2026-11-29T21:04:07+09:00",
+  "ms": 1795953847161,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 작업 모드 전환 set_scope.py 이 harness.json 의 repairscope 값만 바꾸고 다른 줄과 줄바꿈을 유지",
+  "title": "컨설팅: 작업 모드 전환(set_scope.py)이 harness.json 의 repairScope 값만 바꾸고 다른 줄과 줄바꿈을 유지",
+  "evidence": "set_scope.py:86-88 은 open(path, 'w') 텍스트 모드와 json.dump(indent=2)로 파일 전체를 다시 씀. harness.json:19 는 키 2개가 한 줄이고 :21, :24, :47 은 한 줄 배열과 객체라 전환 때 여러 줄로 바뀜. 텍스트 모드 쓰기는 Windows 에서 LF 를 CRLF 로 바꿈(메모리 feedback_sed_inplace_strips_crlf_20261127). set_live_view.py:20, set_harness_flag.py:10, set_llm_review.py:11, set_auto_improve_scope.py:12, set_vmo_rerun.py:13 은 '다른 줄은 건드리지 않는다'. 차주 UI/DB MODE 전환 때 첫 사용 예정.",
+  "targets": [
+    "tools/Harness/verify/set_scope.py"
+  ],
+  "before_after": "전: 모드 전환 1회에 harness.json 전체가 다시 쓰임. 후: newline='' 으로 원문을 읽어 최상위 \"repairScope\" 값만 정규식으로 바꾸고, 바꾼 글이 JSON 으로 해석되고 repairScope 외 값이 전부 같은지 확인한 뒤 임시 파일에 쓰고 os.replace 로 바꿈. 키가 없으면 첫 줄에 넣음. 전환 기록과 전환 전 점검 3줄, 종료 코드는 종전과 같음. 쓰기 실패 종료 코드 3 추가.",
+  "verify": "반영할 때: python tools/Harness/verify/set_scope.py --selftest 에 시험 4건 추가(한 줄 배열 유지, 바뀐 줄 1개, CRLF 파일 줄바꿈 유지, LF 파일 줄바꿈 유지) 반영 전 0건 → 4건, 전체 ALL PASS(반영 전 미측정). harness.json 사본에 --path, --events 로 UIDB 전환 뒤 원본과 바뀐 줄 1개 확인(실제 harness.json 은 바꾸지 않음). python tools/Harness/verify/engine_selfcheck.py PASS. 반영 뒤 확인: 사용자가 모드를 전환한 날 harness.json 차이 줄 수 1.",
+  "rollback": "set_scope.py 를 백업으로 복원.",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T21:04:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T21:10:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self2104"
+    },
+    {
+      "at": "2026-11-29T21:10:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T21:27:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2314, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T21:27:24+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 반영 뒤 확인: 사용자가 모드를 전환한 날 harness.json 차이 줄 수 1. (사용자가 작업 모드를 전환한 날 harness.json 차이 줄 수로 확인. 실제 harness.json 은)"
+    },
+    {
+      "at": "2026-11-29T21:27:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건. 2026-11-29 21:10:42~21:15:52. (1) --selftest: 추가 시험 0건, 'ALL PASS' → 4건, 'ALL PASS'. (2) 사본 전환: 'LF exit 0 minus 109 plus 133', 'CRLF exit 0 minus 5 plus 29' → 'LF exit 0 minus 1 plus 1 CR 0 -> 0 LF 109 -> 109', 'CRLF exit 0 minus 1 plus 1 CR 109 -> 109 LF 109 -> 109', 'real harness unchanged True'. · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T21-10-24_claude_orch.log",
+      "sec": 345,
+      "costUsd": 1.0958531000000002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/set_scope.py"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795953864952,
+  "autoFp": "c2eb25c3bb",
+  "testsChecked": true,
+  "applyStartMs": 1795954223312,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "반영 뒤 확인: 사용자가 모드를 전환한 날 harness.json 차이 줄 수 1.",
+      "why": "사용자가 작업 모드를 전환한 날 harness.json 차이 줄 수로 확인. 실제 harness.json 은 이번에 바꾸지 않음",
+      "status": "open",
+      "at": "2026-11-29T21:16:15+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T21:16:15+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2314, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self2104",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795955244188,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/set_scope.py --selftest: 추가 시험 0건 → 4건, 전체 PASS 7건 ALL PASS → 11건 ALL PASS. 추가 4건 = 한 줄 배열·객체 유지, 바뀐 줄 1개(최상위 repairScope), CRLF 파일 줄바꿈 유지, LF 파일 줄바꿈 유지"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "harness.json 사본을 LF, CRLF 2종으로 만들어 UIDB --path --events 실행. 반영 전 CRLF 사본 5줄 → 29줄, LF 사본 109줄 → 133줄. 반영 뒤 2종 다 exit 0, minus 1 plus 1, CR·LF 수 유지, DB_FE, 기록 1줄. 실제 harness.json 은 실행 전후 같음(real harness unchanged True)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS(169.7초) → 반영 뒤 PASS(96.2초), 10개 검사 신규 0, selftest JS 40개·PY 85개 실행(DB 필요 3개 미실행)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "사용자가 작업 모드를 전환한 날 harness.json 차이 줄 수로 확인. 실제 harness.json 은 이번에 바꾸지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/set_scope.py"
+    ],
+    "verify_result": "2026-11-29 21:10:42~21:15:52. (1) --selftest: 추가 시험 0건, 'ALL PASS' → 4건, 'ALL PASS'. (2) 사본 전환: 'LF exit 0 minus 109 plus 133', 'CRLF exit 0 minus 5 plus 29' → 'LF exit 0 minus 1 plus 1 CR 0 -> 0 LF 109 -> 109', 'CRLF exit 0 minus 1 plus 1 CR 109 -> 109 LF 109 -> 109', 'real harness unchanged True'. (3) engine_selfcheck: '[selfcheck] PASS' → '[selfcheck] full · 96.2초 · ... [selfcheck] PASS'. 추가 확인: os.replace 실패를 넣어 'write fail rc 3', 원본 유지, 임시 파일 0개. set_scope.py CR 0, 0x08 0개",
+    "note": "v4 는 사용자 모드 전환 뒤 확인. 같은 값 재지정은 파일을 쓰지 않음. 임시 검증 파일은 %TEMP%/vmo_scope 에 있음. S1, S2, S4 게이트는 VMO 실행 대상이라 실행하지 않음"
+  },
+  "snap": "prop_20261129210407_VISION"
+}

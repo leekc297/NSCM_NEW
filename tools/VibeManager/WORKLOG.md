@@ -1,37 +1,37 @@
 # Vibe_Manager 작업 이력
 
-생성 2026-11-27T09:19:49+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
+생성 2026-11-30T09:35:22+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
 
 ## 건수
 
 | 구분 | 건수 |
 |---|---|
-| 변경 | 603 |
-| 세션 | 763 |
-| VM 실행 | 581 |
-| Claude 호출 | 806 |
-| 사건 | 411 |
-| 개선안 | 420 |
+| 변경 | 766 |
+| 세션 | 954 |
+| VM 실행 | 588 |
+| Claude 호출 | 995 |
+| 사건 | 423 |
+| 개선안 | 609 |
 | 검사기 결함 | 38 |
 | 룰 변경 | 85 |
-| 세션 중 VM 관련 | 605 |
-| 세션의 VM 파일 수정(Edit, Write) | 2354 |
-| 변경 기록의 미확인 항목 | 628 |
-| 백업 파일(저장소 / 설치 폴더) | 1460 / 953 |
-| 기간 | 2026-07-03 ~ 2026-11-27 |
+| 세션 중 VM 관련 | 719 |
+| 세션의 VM 파일 수정(Edit, Write) | 2883 |
+| 변경 기록의 미확인 항목 | 857 |
+| 백업 파일(저장소 / 설치 폴더) | 2432 / 1196 |
+| 기간 | 2026-07-03 ~ 2026-11-30 |
 
 ## 영역별(변경, VM 세션)
 
 | 영역 | 건수 |
 |---|---|
-| VMO | 661 |
-| VM 기타 | 148 |
-| CheckList 엔진 | 122 |
-| Workbench | 112 |
-| 체인·메뉴 | 81 |
-| 업무 작업창 | 23 |
-| 룰·hook | 22 |
-| Git | 21 |
+| VMO | 881 |
+| VM 기타 | 171 |
+| CheckList 엔진 | 139 |
+| Workbench | 117 |
+| 체인·메뉴 | 83 |
+| 룰·hook | 28 |
+| 업무 작업창 | 26 |
+| Git | 22 |
 | 서버 | 10 |
 | 문서 생성 | 8 |
 
@@ -39,77 +39,1092 @@
 
 | 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 전체 횟수 | 세션 수정 수 |
 |---|---|---|---|---|---|---|
-| workbench.js | 31 | 54 | 6 | 2026-11-17 | 132 | 465 |
-| t_orch_usercheck.js | 23 | 5 | 0 | 2026-11-20 | 29 | 64 |
-| orch-usercheck.js | 22 | 18 | 2 | 2026-11-20 | 43 | 108 |
-| user_checks.json | 13 | 6 | 0 | 2026-11-20 | 20 | 26 |
-| orch-improve.js | 12 | 24 | 3 | 2026-11-20 | 48 | 165 |
-| orch-watch.js | 12 | 13 | 2 | 2026-11-20 | 35 | 100 |
-| orchestra.js | 11 | 38 | 2 | 2026-11-20 | 63 | 123 |
-| job-runner.js | 10 | 16 | 1 | 2026-11-20 | 31 | 37 |
-| _test_timing.jsonl | 10 | 3 | 6 | 2026-11-20 | 19 | 0 |
-| orch-ladder.js | 9 | 10 | 3 | 2026-11-20 | 23 | 78 |
-| e2e_results.json | 9 | 2 | 3 | 2026-11-20 | 14 | 0 |
-| orch-history.js | 8 | 2 | 0 | 2026-11-20 | 12 | 37 |
-| orch-selfcheck.js | 8 | 29 | 3 | 2026-11-20 | 49 | 112 |
-| t_orch_ladder.js | 7 | 6 | 2 | 2026-11-22 | 15 | 21 |
-| quick.json | 7 | 37 | 0 | 2026-11-19 | 93 | 73 |
-| t_orch_ladder_recur_time.js | 6 | 1 | 0 | 2026-11-20 | 8 | 9 |
-| t_orch_history.js | 6 | 1 | 0 | 2026-11-20 | 8 | 10 |
-| _llm_usage.csv | 6 | 3 | 0 | 2026-11-20 | 9 | 0 |
-| t_fs_retry.js | 5 | 2 | 0 | 2026-11-26 | 7 | 1 |
-| steps.json | 5 | 14 | 0 | 2026-11-20 | 45 | 7 |
+| workbench.js | 31 | 46 | 6 | 2026-11-17 | 139 | 497 |
+| orch-usercheck.js | 17 | 29 | 2 | 2026-11-20 | 57 | 142 |
+| facts_lockrules.py | 14 | 7 | 0 | 2026-11-27 | 21 | 0 |
+| orch-selfcheck.js | 12 | 32 | 3 | 2026-11-23 | 68 | 171 |
+| orch-improve.js | 12 | 29 | 3 | 2026-11-20 | 66 | 240 |
+| orch-watch.js | 12 | 13 | 2 | 2026-11-20 | 38 | 107 |
+| orch-history.js | 11 | 5 | 0 | 2026-11-26 | 22 | 60 |
+| lockfacts_scan_ignore.csv | 10 | 2 | 0 | 2026-11-27 | 12 | 0 |
+| orchestra.js | 10 | 29 | 2 | 2026-11-20 | 71 | 134 |
+| job-runner.js | 10 | 12 | 1 | 2026-11-20 | 35 | 39 |
+| orch-ladder.js | 9 | 11 | 3 | 2026-11-20 | 28 | 88 |
+| facts_scan_ignore.csv | 8 | 0 | 0 | 2026-11-28 | 8 | 0 |
+| vmo_work_areas.csv | 8 | 2 | 0 | 2026-11-27 | 10 | 0 |
+| user_checks.json | 8 | 11 | 0 | 2026-11-20 | 22 | 26 |
+| checker_defect_scan.py | 7 | 2 | 0 | 2026-11-26 | 9 | 0 |
+| quick.json | 7 | 29 | 0 | 2026-11-19 | 94 | 75 |
+| lockfacts_scan.py | 5 | 2 | 0 | 2026-11-27 | 7 | 0 |
+| orch-vision.js | 5 | 10 | 6 | 2026-11-22 | 23 | 34 |
+| steps.json | 5 | 12 | 0 | 2026-11-20 | 47 | 9 |
+| server-service.js | 5 | 2 | 3 | 2026-11-19 | 12 | 85 |
 
 ## 변경 기록 2건 이상에 나온 같은 지시
 
 | 지시 | 건수 |
 |---|---|
-| "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" | 13 |
-| "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고" | 13 |
 | "계속 개선항목 찾아서 진행해주세요" | 10 |
-| "계속 개선항목 찾아서 진행해줘" | 6 |
-| "사용자에게 주는 산출물(시험 Excel, CheckList)의 시트명, 열 이름은 일반 사용자가 아는 업무 용어(GAP 등)로 쓰고 내부 용어(대조표)를 쓰지 않음" | 5 |
-| "그리고 테스트 SHEET 생성 시 대조표 라는 단어가 일반 사용자들에게는 익숙하지 않아서, GAP분석 대조표의 의미가 AS-IS 와 TO-BE 에 대한 대조라는 의미이면 GAP SHEET 로 대체하고, UI 에 대한 전체 목록이라는 의미이면 일반 사용자들에게 익숙한 다른 용어로 변경했으" | 5 |
-| "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함" | 5 |
-| "SSP0024 CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. 1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontCol" | 5 |
+| "계속 개선항목 찾아서 진행해줘" | 8 |
+| "계속 개선항목 찾아서 진행" | 5 |
 | "작업 종료 시 개선항목 찾아서 진행을 자동으로 진행되도록 해주세요" | 4 |
-| "VMW 도 같은 글래스모피즘으로 적용해주세요" | 4 |
-| "CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀" | 4 |
-| "SCP0104 에 대해서 사용자의견 추가하였습니다. DB 객체에 대해서는 보완 해주세요. 중복제거도 해주세요. 그리고 설명 부분을 조금 더 쉽게 정리해주면 좋을 것 같아요. 먼저, 오류명에 대해서 1차 정의 (현재보다 조금 더 간결하게) 그리고 오류가 정확하게 어떤 항목인지, 조회조건이" | 4 |
-| "VM 웹뷰 탭, 메뉴 이름은 AI 제품명 대신 기능을 나타내는 이름을 씀" | 3 |
-| "Console 이 가장 적당해 보이네요.. 이걸로 변경해주세요." | 3 |
-| "VM 웹뷰(VMO, VMW, WORKBENCH, FLOW 등)는 사용자가 고른 한 가지 디자인 양식(글래스모피즘)을 같게 씀" | 3 |
-| "VMW 에 SPLIT BAR 을 두어서 왼쪽/오른쪽의 사이즈를 조정할 수 있도록 해주세요" | 3 |
-| "VMO 상황판의 지금 실행 중 항목의 오른쪽에 UI 별 작업의 경우 WORKBENCH 연결 아이콘을 추가해주세요." | 3 |
-| "DB MODE 에서는 FE 소스를 변경 대상으로 보지 않아 화면 상태와 종료 전 게이트에서 빼고, UI/DB MODE 에서는 기준선 이후 바뀐 화면만 게이트 대상으로 함" | 3 |
-| "현재는 DB MODE로만 작업을 해서 현재의 소스가 최신 소스이고 변경대상이 아닌것으로 STATUS 변경하고 싶어요. 게이트 대상에서도 제외하고 싶어요. 차후 UI/DB MODE 일때는 게이트 대상이 되면 될 것 같아요." | 3 |
-| "VM 이 띄우는 AI 호출(CheckList AI 검토, VMO 진단 등)은 모델을 따로 고정하지 않고 WORKBENCH 에서 고른 모델을 씀" | 3 |
+| "병렬로 펼쳐서 진행" | 2 |
+| "개선안 1번 승인할게요, 반영해주세요." | 2 |
+
+## 2026-11-30
+
+변경 20, 세션 23, Claude 호출 23, 개선안 25
+
+- 09:18 [VMO] S-Z 세션 32차: 반복 수정 집계와 진단 사다리, 개선안 상태 판정(개선안 4건)
+  - 지시: "계속 개선항목 찾아서 진행해줘"
+  - 파일 10개: tools/VibeManager/orch-history.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-propstate.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-worklist.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_ladder.js 외
+  - 미확인 2건: 다음 이력 수집 뒤 stats.json 값과 S9 표시. / 다음 진단 사다리 회차의 대기 표시.
+  - 되돌리기 태그: 20261130_sz33, 20261130_sz34, 20261130_sz35
+  - 세션: dd2cfcda, 535eb980, ed9beecf
+- 09:18 [VMO] S-Z 세션 31차: 변경 기록의 남은 일 나누기 오판(괄호 안, 게이트 통과 절, 낱말 나열)
+  - 지시: "계속 개선항목 찾아서 진행해줘"
+  - 파일 2개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history.js
+  - 미확인 1건: 다음 이력 수집 뒤 S6 건수.
+  - 되돌리기 태그: 20261130_sz32, 20261130_sz35
+  - 세션: 535eb980, ed9beecf
+- 09:10 [VMO] S-Y 세션: VMO 자동 절의 승인 줄과 변경 줄을 남은 일로 세던 오판
+  - 지시: "계속 개선항목 찾아서 진행"
+  - 파일 2개: orch-history.js, test/t_orch_history.js
+  - 미확인 1건: 열린 VM 창의 이력 수집과 S6 건수(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_sy0905
+  - 세션: 535eb980, ed9beecf
+- 09:10 [업무 작업창] S-W 세션: VMW 상세 칸의 산출물 링크를 키보드로 열기
+  - 파일 2개: jobs.js, test/t_jobs_focus.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_sw0901
+  - 세션: 9bf74e4b, 1a806274
+- 08:12 [VMO] VMO 자가 보완: 사용자 지시 R179 같은 문제: tools/VibeManager/jobs.js:301 VMW 오른쪽이 화면 카드(.grid), 상세(.detail), 로그(.logwrap) 상하로 나뉘는데 로그 높이가 30% 고정
+  - 파일 17개: tools/VibeManager/jobs.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_job_autodel.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_job_resume.js, tools/VibeManager/test/t_job_runner.js, tools/VibeManager/test/t_job_tidy.js, tools/VibeManager/test/t_job_unv.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0747
+  - 세션: 9bf74e4b, 1a806274
+- 07:47 [VMO] VMO 자가 보완: 사용자 지시 R2 같은 문제: tools/VibeManager/jobs.js:255 VMW 왼쪽 영역이 화면 단위 업무에서 잘림. .side 는 overflow:hidden(287행)이고 스크롤은 .list(200행
+  - 파일 17개: tools/VibeManager/jobs.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_job_autodel.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_job_resume.js, tools/VibeManager/test/t_job_runner.js, tools/VibeManager/test/t_job_tidy.js, tools/VibeManager/test/t_job_unv.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0717
+  - 세션: 9bf74e4b, 1a806274
+- 07:27 [VMO] S-Z 세션 30차: 자가진단 항목, 개선안 대기 문구, 삭제 이력에 보이는 일자를 Windows 형식으로
+  - 파일 3개: orch-selfcheck.js, test/t_s8_reload_wait.js, test/t_orch_selfapply.js
+  - 미확인 1건: VS Code 창 다시 로드 뒤 실화면.
+  - 되돌리기 태그: 20261130_sz31
+  - 세션: dd2cfcda
+- 07:25 [Workbench] S-Y 세션: Console AI 작업 판의 단계 이름과 판 제목에 마우스를 올리면 전체 이름 표시
+  - 파일 2개: workbench.js, test/t_webview_syntax.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_sy0720
+  - 세션: 9bf74e4b
+- 07:09 [VMO] VMO 자가 보완: 변경 기록 파일 목록 해석: 변경 설명 속 '. 파일 ' 문구부터 잘라 앞 문장이 파일 이름으로 들어가는 결함
+  - 파일 11개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_histauto.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_orch_ladder_recur_time.js, tools/VibeManager/test/t_orch_selfcheck.js 외
+  - 미확인 2건: run_all.js 미실행(출력 파일 쓰기 승인 필요, / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0656
+  - 세션: 574f8b5f, dbf6c3db, 535eb980, ed9beecf
+- 06:56 [VMO] S-Z 세션 29차: 진단 사다리에서 상위 3개 밖으로 밀린 반복 수정 묶음이 resolved 로 닫히던 결함
+  - 파일 2개: orch-ladder.js, test/t_orch_ladder.js
+  - 미확인 1건: VS Code 창 다시 로드 뒤 동작.
+  - 되돌리기 태그: 20261130_sz30
+  - 세션: dd2cfcda
+- 06:55 [VMO] VMO 자가 보완: 반복 수정 집계가 기록 문서 README.md 를 결함 원본으로 세는 오판: 같은 절에 다른 원본이 있으면 README.md 는 세지 않고 withSrc 만 올림
+  - 파일 11개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_histauto.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_orch_ladder_recur_time.js, tools/VibeManager/test/t_orch_selfcheck.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0637
+  - 세션: 574f8b5f, dbf6c3db, 535eb980, ed9beecf
+- 06:54 [VMO] S-Y 세션: 개선안 검증 항목 분리에서 'date 실행값' 문장과 '미실행.' 조각이 반영 뒤 확인으로 남던 결함
+  - 파일 2개: orch-verify.js, test/t_orch_verify.js
+  - 미확인 1건: 번호를 뗀 글이 미실행, 미측정, 미확인(앞에 가능) 뿐인 조각은 항목에서 뺌.
+  - 되돌리기 태그: 20261130_sy
+- 06:12 [VMO] VMO 자가 보완: DMF0003 InsertRow:2149, 2886 의 다음 칸 날짜 비교(GetColumnTag(iCol + 1)) 2원자를 예외로 등록
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0552
+- 05:51 [VMO] VMO 자가 보완: DMF0003 InsertRow:2808, DMF0045 InsertRow:1042 의 끝 칸 iResultCol 비교와 근사 칸 범위를 예외로 등록
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0531
+- 05:31 [VMO] VMO 자가 보완: SCP0007 콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사 12원자(6묶음)를 예외로 등록
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0511
+- 02:19 [VMO] VMO 자가 보완: improve_discover.py D1: 설치 폴더 복사 0개가 개선안 기록으로 확인된 CHANGELOG 절의 '창 다시 로드 필요' 문구를 남은 일로 세지 않음
+  - 파일 3개: tools/Harness/verify/improve_discover.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0202
+- 01:53 [VMO] VMO 자가 보완: 측정 추가: 끝 기록 없는 AI 호출(claude.unfinished)을 건수만 적지 않고 화면, 라벨, 시작 시각, 주인 생존 여부까지 목록으로 남기고 창 다시 로드로 끊긴 것(run.cut)을 빼 따로 셈
+  - 파일 33개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js 외
+  - 미확인 2건: 다른 1건은 집계에 화면과 라벨이 없어 찾지 못함(미확인). / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0140
+  - 세션: dd2cfcda, 4b257b05, 574f8b5f, dbf6c3db, 535eb980, ed9beecf
+- 01:39 [VMO] VMO 자가 보완: 단계 이름 끝의 미검증 건수와 회차가 통계 키에 들어가 같은 단계가 표본 1건씩 갈라짐: 키에서 ' · 미검증 N건 · 처리 대상 N건', ' · N회차' 를 뗌
+  - 파일 40개: tools/VibeManager/orch-evkind.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_evkind.js, tools/VibeManager/test/t_orch_step_screen.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0121
+  - 세션: dd2cfcda, 4b257b05, 574f8b5f, dbf6c3db, 535eb980, ed9beecf
+- 01:20 [VMO] VMO 자가 보완: 집계의 AI 비용 합계가 같은 세션의 누적값을 거듭 더함: claude.result 는 세션별 증가분만 더하고 표본 수를 세션 수와 나눠 적음
+  - 파일 33개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js 외
+  - 미확인 2건: 자동 반영, 한도 멈춤은 ai_usage 값을 쓰고 이 합계와의 관계는 미확인 / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261130_self0102
+  - 세션: dd2cfcda, 4b257b05, 574f8b5f, dbf6c3db, 535eb980, ed9beecf
+- 00:08 [VMO] VMO 자가 보완: SCP0007 EditButton 다른 표 조회 건수 2건과 DMF0014 콤보 변경 이벤트의 바뀐 칸 검사 2건을 예외로 등록
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self2350
+- 세션 177dd776 "VM 실행 집계 개선안 분석" 00:57~01:01, 지시 1건, 화면 SCP0005, SSP0005, SCP0007, DMF0014, DMF0003, SSP0060
+- 세션 574f8b5f "orch-improve AI 비용 합계 중복 집계" 01:07~01:15, 지시 1건, VM 파일 수정 7건(orch-improve.js 6, t_orch_improve.js 1)
+- 세션 4b257b05 "단계 키 미검증 건수·회차 제거" 01:27~01:33, 지시 1건, VM 파일 수정 6건(orch-evkind.js 2, t_orch_step_screen.js 1, t_orch_evkind.js 1, orch-improve.js 1, orch-watch.js 1), 화면 SCP0028, SSP0014, SCP0005
+- 세션 dbf6c3db "Claude unfinished 호출 목록 측정 추가" 01:46~01:47, 지시 1건, VM 파일 수정 9건(orch-improve.js 6, t_orch_improve.js 3), 화면 SCP0005
+- 세션 d4f6500d "VMO 보완 대상 발굴 진단" 01:54~01:55, 지시 1건
+- 세션 d32f7d90 "improve_discover.py D1 CHANGELOG 미확인 집계 오판" 02:07~02:13, 지시 1건
+- 세션 da6c5d09 "LOCKFACTS 잠금 사실 해석 진단" 05:08~05:10, 지시 1건
+- 세션 ec20e4a9 "lockfacts_scan 예외 등록 SCP0007 콤보 붙여넣기" 05:17~05:25, 지시 1건, 화면 SCP0007
+- 세션 8350060c "DMF0003·DMF0045 InsertRow 예외 등록" 05:37~05:46, 지시 1건, 화면 DMF0003, DMF0045
+- 세션 6a23e458 "DMF0003 InsertRow 날짜 비교 예외 등록" 05:58~06:06, 지시 1건, 화면 DMF0003
+- 세션 8268633c "Vibe_Manager 자가진단" 06:32~06:36, 지시 1건
+- 세션 535eb980 "VM 반복 수정 집계 README.md 오판 수정" 06:43~06:49, 지시 1건, VM 파일 수정 3건(orch-history.js 2, t_orch_history_kind.js 1)
+- 세션 ed9beecf "orch-history 변경 기록 파일 목록 해석 결함" 07:02~07:03, 지시 1건, VM 파일 수정 3건(orch-history.js 2, t_orch_history_kind.js 1)
+- 세션 1286d72d "VM 사용자 지시 규칙 점검" 07:09~07:12, 지시 1건, 화면 SCP0037, SCP0122, SCP0084, SCP0131, SSP0024, SSP0060
+- 세션 9bf74e4b "VMW 왼쪽 패널 잘림 수정" 07:29~07:41, 지시 1건, VM 파일 수정 5건(jobs.js 4, t_webview_syntax.js 1)
+- 세션 1a806274 "VMW 로그 영역 경계 막대 추가" 07:53~08:06, 지시 1건, VM 파일 수정 4건(jobs.js 3, t_webview_kit.js 1)
+- 세션 5fe5884a "VMO 속도 저하 원인 보완" 08:54~08:55, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 b8171d31 "workbench.js 실행 중지 기록 반복 결함" 09:03~09:05, 지시 1건
+- 세션 ebc29cc8 "orch-usercheck.js 결함 수정 집계 불일치" 09:05~09:09, 지시 1건
+- 세션 29fa1620 "facts_lockrules.py 7일 결함 수정 묶음" 09:09~09:14, 지시 1건
+- 세션 55a1a835 "VMO DISCOVER 보완 대상 발굴 진단" 09:19~09:22, 지시 1건
+- 세션 4b50e936 "사람 세션 작업 이어받기 진단" 09:22~09:25, 지시 1건
+- 세션 1a18ef63 "improve_discover.py RX_DESC2 남은 일 거짓 경보 수정" 09:32~09:35, 지시 1건
+- 개선안: 개선안 session_work_scan.py: 명령 글자로 안 보이는 done 과 done 문장에 적힌 새 파일도 VMO 개선안 반영으로 세고, 남은 검증 도구를 맡은 영역에 배정 (pending)
+- 개선안: 개선안 orch-watch.js: 실행 중 체인이 없는데 FE 5173 개발 서버 CPU 가 높은 상태를 VMO 알림으로 올림(지금은 CheckList 로그 WARN 뿐) (pending)
+- 개선안: 개선안 improve_discover.py RX_DESC2: 판정 도구 설명과 끝난 확인 보고 속 '미확인뿐인 조각', '남은 일로 셌', '남은 일이 없음을 확인했', '남은 일은 0건입니다' 를 남은 일로 세는 결함 (applying)
+- 개선안: 개선안 improve_discover_ignore.csv: 세션 4f30164e '새 orch-verify.js 를 다시 읽었는지는 미확인' 을 끝난 일로 등록 (pending)
+- 개선안: 개선안 잠금 문장 식별을 (파일, 줄, 문장)으로 통일: 다른 본체 클래스의 잠금 문장을 줄 번호만 겹쳐도 빼던 처리 제거 (applied)
+- 개선안: 개선안 잠금 조건의 값 출처 추적을 함수 하나로 모으고 비교, null 검사, 포함 검사, 날짜 비교가 같이 씀 (applied)
+- 개선안: 개선안 변경 기록의 감지기 추가 절은 승인된 개선안의 서명(sn/newdet)으로 요청 처리 (applied)
+- 개선안: 개선안 개선안 처리 상태 판정을 함수 하나로 모으고 U11, U21, 진단 사다리, 열린 일 장부가 같이 씀 (applied)
+- 개선안: 개선안 반복 수정 집계(S9, L3 올림 재료)를 전체 기간 7일 최대에서 집계 시각 기준 최근 7일로 변경 (applied)
+- 개선안: 개선안 반복 수정 묶음은 앞선 진단 뒤 새 결함 절이 기준 수 이상일 때만 다시 진단 (applied)
+- 개선안: 개선안 사용자 지시 R2 같은 문제: tools/VibeManager/jobs.js:255 VMW 왼쪽 영역이 화면 단위 업무에서 잘림. .side 는 overflow:hidden(287행)이고 스크롤은 .list(200행)와 #modSec(170행)뿐 (applied)
+- 개선안: 개선안 사용자 지시 R179 같은 문제: tools/VibeManager/jobs.js:301 VMW 오른쪽이 화면 카드(.grid), 상세(.detail), 로그(.logwrap) 상하로 나뉘는데 로그 높이가 30% 고정이고 경계 막대가 없음. jobs. (applied)
+- 개선안: 개선안 사용자 지시 R8 같은 문제: tools/VibeManager/workbench.js:2543 Console AI 작업 판의 단계 이름(.sttl, 2048행 max-width:55% 말줄임)과 판 제목(.btitle, 2023행 말줄임, 2598행)에 t (applied)
+- 개선안: 개선안 사용자 지시 R27 같은 문제: tools/VibeManager/orch-selfcheck.js:956 화면에 보이는 문구의 일자를 잘라 만듦. waitNote 는 VMO 개선안 상세 '대기' 줄(orchestra.js:798)에 그대로 나오고 orch-events (applied)
+- 개선안: 개선안 반복 수정 집계가 기록 문서 README.md 를 결함 원본으로 세는 오판: 같은 절에 다른 원본이 있으면 README.md 는 세지 않고 withSrc 만 올림 (applied)
+- 개선안: 개선안 진단 사다리: 상위 3개 밖으로 밀린 반복 수정 묶음을 resolved(해결)로 닫지 않고 대기로 둠 (applied)
+- 개선안: 개선안 개선안 검증 항목 분리: 검증 글 조각 '미실행.' 과 '다음 번호)와 date 실행값' 이 반영 뒤 확인으로 남아 S6 미확인에 쌓이는 결함 (applied)
+- 개선안: 개선안 변경 기록 파일 목록 해석: 변경 설명 속 '. 파일 ' 문구부터 잘라 앞 문장이 파일 이름으로 들어가는 결함 (applied)
+- 개선안: 개선안 SCP0007 콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사 12원자(6묶음)를 예외로 등록 (applied)
+- 개선안: 개선안 DMF0003 InsertRow:2808, DMF0045 InsertRow:1042 의 끝 칸 iResultCol 비교와 근사 칸 범위를 예외로 등록 (applied)
+- 개선안: 개선안 DMF0003 InsertRow:2149, 2886 의 다음 칸 날짜 비교(GetColumnTag(iCol + 1)) 2원자를 예외로 등록 (applied)
+- 개선안: 개선안 improve_discover.py D1: 설치 폴더 복사 0개가 개선안 기록으로 확인된 CHANGELOG 절의 '창 다시 로드 필요' 문구를 남은 일로 세지 않음 (applied)
+- 개선안: 개선안 집계의 AI 비용 합계가 같은 세션의 누적값을 거듭 더함: claude.result 는 세션별 증가분만 더하고 표본 수를 세션 수와 나눠 적음 (applied)
+- 개선안: 개선안 단계 이름 끝의 미검증 건수와 회차가 통계 키에 들어가 같은 단계가 표본 1건씩 갈라짐: 키에서 ' · 미검증 N건 · 처리 대상 N건', ' · N회차' 를 뗌 (applied)
+- 개선안: 개선안 측정 추가: 끝 기록 없는 AI 호출(claude.unfinished)을 건수만 적지 않고 화면, 라벨, 시작 시각, 주인 생존 여부까지 목록으로 남기고 창 다시 로드로 끊긴 것(run.cut)을 빼 따로 셈 (applied)
+
+## 2026-11-29
+
+변경 49, 세션 59, Claude 호출 59, 개선안 62
+
+- 23:49 [VMO] VMO 자가 보완: DMF0003 이번 주 월요일 날짜 비교 4원자와 if·else 양쪽의 같은 잠금 문장 4원자(SSP0060 2, DMF0008 2) 해석
+  - 파일 5개: tools/Harness/verify/facts_lockrules.py, tools/E2E/lib/condeval.ts, tools/E2E/lib/condeval.selftest.js, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self2328
+- 23:27 [VMO] VMO 자가 보완: lock_rules.csv file 칸이 클래스를 보지 않고 (메서드, 줄)만으로 정해져 다른 파일을 가리킴(104행): 잠금을 계산한 클래스의 파일을 먼저 씀
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self2308
+- 23:02 [VMO] VMO 보완 S-Z 28차: 반영 전 게이트 S2 재사용 지문에 빠진 시험 읽기 파일 추가
+  - 파일 4개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_gate_reuse.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_history_kind.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_sz29
+  - 세션: dd2cfcda, 20ed43c2, 514b3b43, 9612828f
+- 22:05 [VMO] VMO 자가 보완: 컨설팅: 반영 전 게이트가 같은 파일 상태에서 통과한 시험 결과(S2)를 다시 씀, t_gate_reuse.js(신규) 추가
+  - 파일 40개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_engine_gate.js, tools/VibeManager/test/t_fs_retry.js 외
+  - 미확인 3건: 같은 지문으로 겹친 회차 수는 history.jsonl 에 지문이 없어 미확인. / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤 확인: VS Code 창 다시 로드 뒤 첫 반영 전 게이트의 history.jsonl 줄에 fp 가 있고, 조건이 맞은 회차에 reused S2 가 있음(반영 전 reused 필드 없음)..
+  - 되돌리기 태그: 20261129_self2150
+  - 세션: dd2cfcda, 4f30164e, 20ed43c2, 514b3b43, 8dc02b66, 9612828f
+- 21:50 [VMO] VMO 자가 보완: 컨설팅: 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령 plan_release.js(신규) 추가
+  - 파일 2개: tools/Harness/plan_release.js, tools/VibeManager/test/t_plan_release_cli.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 세션: 725517f5
+- 21:35 [VMO] S-Z 27차: 반영 전 준비 확인이 표시 없는 새 파일 대상을 막던 결함 + 자가진단 S6 같은 문구 1줄 묶음
+  - 파일 5개: orch-selfcheck.js, x.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_s6_group.js, tools/VibeManager/test/t_preflight_newfile.js
+  - 미확인 3건: VS Code 실화면 자가진단 탭 S6 표시, VMO 실제 반영에서 새 파일 판별. / orch-selfcheck 는 창 다시 로드 뒤 적용. / 줄 끝(21:35 바이트 측정) orch-selfcheck.js CRLF 1146, LF 만 0(수정 전 CRLF 1093).
+  - 되돌리기 태그: 20261129_sz28
+  - 세션: dd2cfcda, 20ed43c2, 514b3b43, 9612828f
+- 21:29 [VMO] S-C: 검사기 보완 뒤 재측정 대기 = 화면, 대상으로 나눔(T691) + 화면 순서를 자가진단 S16 에 1줄 표시
+  - 파일 3개: checker_scan_fixed.csv, checker_defect_scan.py, orch-checkerscan.js
+  - 미확인 2건: SSP0015, SSP0021, SSP0023, SSP0060 CheckList 뒤 T691 0행. / 창 다시 로드 뒤 자가진단 탭 S16 표시.
+  - 되돌리기 태그: 20261129_sc21
+- 21:27 [VMO] VMO 자가 보완: 컨설팅: 작업 모드 전환(set_scope.py)이 harness.json 의 repairScope 값만 바꾸고 다른 줄과 줄바꿈을 유지
+  - 파일 1개: tools/Harness/verify/set_scope.py
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤 확인: 사용자가 모드를 전환한 날 harness.json 차이 줄 수 1..
+  - 되돌리기 태그: 20261129_self2104
+- 19:26 [VMO] VMO 자가 보완: 생성 호출이 없는 DM0021, DMF0044 Cut-Off 팝업의 sFoxData 2행을 facts_scan 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, tools/AsisFacts/README.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가.
+  - 되돌리기 태그: 20261129_self1910
+- 19:09 [VMO] VMO 자가 보완: ExcelUploadForm2 저장 SP 이름(업로드 설정 조회 결과 storage_sql_id) 1행을 facts_scan 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, tools/AsisFacts/README.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가.
+  - 되돌리기 태그: 20261129_self1853
+- 18:53 [VMO] VMO 자가 보완: FP01991 SQL 실행 팝업의 사용자 입력 SQL 1행을 facts_scan 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, tools/AsisFacts/README.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1835
+- 18:23 [VMO] VMO 자가 보완: lockfacts_scan 에 탐지기 자체 점검 L5 추가: 예외 행 열 밀림·정규식 오류·일치 0건, 짝이 안 맞는 RAW 원자
+  - 파일 4개: tools/Harness/verify/lockfacts_scan.py, tools/Harness/prompts/vmo_work_lockfacts.md, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1806
+- 18:05 [VMO] VMO 자가 보완: lockfacts_scan 20묶음 상한과 탐지기 지문 누락으로 나머지 묶음이 진단에 안 오르는 문제 보완(전체 묶음 출력, 겹친 키 구분, 지문에 탐지기 파일 추가)
+  - 파일 5개: tools/Harness/verify/lockfacts_scan.py, tools/VibeManager/orch-sessionwork.js, tools/VibeManager/test/t_orch_sessionwork.js, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1742
+  - 세션: 1f9e2dcb, 2c7e4cac
+- 17:41 [VMO] VMO 자가 보완: DMF0003·DMF0082 콤보 변경 Division 칸 검사 6행 예외 등록
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 미실행..
+  - 되돌리기 태그: 20261129_self1721
+- 17:21 [VMO] VMO 자가 보완: SSP0060 기간 칸 편집 기대: 편집 버튼 전 칸 잠금 보충 + Plan Date 날짜 비교 평가
+  - 파일 5개: tools/Harness/verify/facts_lockrules.py, tools/E2E/lib/condeval.ts, tools/E2E/lib/condeval.selftest.js, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1702
+- 16:51 [VMO] VMO 자가 보완: CheckList 속도 구현 D4: 같은 저장 왕복, 같은 팝업은 한 번만(저장·팝업 관측 공유)
+  - 파일 4개: Doc/e2e/specs/_verify.spec.ts, Doc/e2e/specs/_trace.spec.ts, Doc/e2e/specs/eg_popup.spec.ts, tools/E2E/lib/crud.ts
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D4_before 차이 0건, run_timing.json e2e 분 전후 기록.
+  - 되돌리기 태그: 20261129_self1629
+- 16:28 [VMO] VMO 자가 보완: CheckList 속도 구현 D3: 같은 조회는 한 번만(조회 응답 재사용)
+  - 파일 2개: Doc/e2e/specs/_verify.spec.ts, tools/Harness/verify/judge.py
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D3_before 차이 0건, run_timing.json e2e 분 전후 기록.
+  - 되돌리기 태그: 20261129_self1610
+- 16:04 [VMO] VMO 자가 보완: CheckList 속도 구현 D2: 화면 한 번 열고 읽기 시험 여러 개(읽기 시험 세션 공유)
+  - 파일 2개: tools/E2E/fixtures/test.ts, tools/Harness/verify/e2e_shard.py
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: ② CheckList 실행 뒤 SCP0005, SCP0028 각각 python tools/Harness/verify/ledger_diff.py 화면ID --base D2_before 차이 0건, run_timing.json e2e 분 전후 기록.
+  - 되돌리기 태그: 20261129_self1543
+- 15:42 [VMO] VMO 자가 보완: CheckList 시간 목적의 효력 시각을 목적 원장과 맞추고, 원장에 남은 속도 구현 D2, D3, D4 를 VMO 가 맡을 개선안으로 등록
+  - 파일 12개: tools/VibeManager/orch-vision.js, tools/VibeManager/orch-worklist.js, tools/VibeManager/test/t_orch_vision.js, tools/VibeManager/test/t_orch_worklist.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_gate_fe_page.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_json_retry.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1515
+  - 세션: 4f30164e, 8dc02b66
+- 15:14 [VMO] VMO 자가 보완: 자동 보완 체인에서 Claude 보완 뒤 CheckList 재판정 전에 화면 최종 게이트(check.js --final) 실행, 기존 화면도 대상, UI/DB MODE 에서만
+  - 파일 40개: tools/VibeManager/quick.json, tools/VibeManager/steps.json, tools/VibeManager/workbench.js, tools/VibeManager/test/t_chain_runner.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_backup_push.js, tools/VibeManager/test/t_chain_abort.js, tools/VibeManager/test/t_chain_loop.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1444
+  - 세션: dd2cfcda, 4f30164e, 31887b6b
+- 14:57 [Workbench] VMW 화면 카드와 Flow 보드 칸을 Tab, Enter, Space 로 열고 초점 테두리 표시 (S-W, 2026-11-29 14:57)
+  - 파일 3개: jobs.js, flow-panel.js, test/t_webview_syntax.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_sw1446
+- 14:43 [VMO] VMO 자가 보완: 30분을 넘는 AS-IS 재추출(run.ps1)을 반영 세션 밖의 VMO 작업으로 돌리고, 끝나면 그 결과를 기다리던 개선안을 다시 확인해 종결하거나 이어 반영
+  - 파일 40개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_engine_gate.js, tools/VibeManager/test/t_fs_retry.js 외
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 2건: 20261128235138_SELF 상태: 반영 전 apply-failed(needsUser true) → 효력 뒤 첫 확인에서 종결 또는 남은 수치가 이력 1줄. / 효력 뒤 AsisFacts 대상 안의 시간 초과: 반영 전 7일 2건 → 관찰 7일 0건.
+  - 되돌리기 태그: 20261129_self1417
+  - 세션: dd2cfcda, 4f30164e, 20ed43c2, 514b3b43, 8dc02b66, 9612828f
+- 14:16 [VMO] VMO 자가 보완: 반영 세션이 남긴 계획 기록(plan_state.json)이 CheckList 와 재수행을 막지 않게, 되돌린 안 또는 대체된 안의 계획은 VMO 가 정리하고 남은 항목을 개선안 이력에 옮김
+  - 파일 40개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/Harness/plan_state.py, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_engine_gate.js 외
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: python tools/Harness/plan_state.py status: 반영 전 '20261128171003_SELF 남은 항목 4개' → 효력 뒤 첫 정기 점검 다음 '남은 항목 0개'..
+  - 되돌리기 태그: 20261129_self1402
+  - 세션: dd2cfcda, 4f30164e, 20ed43c2, 514b3b43, 8dc02b66, 9612828f
+- 13:24 [VMO] VMO 자가 보완: vmo_work_discover.md (다)항의 '사람 확인 대상' 예외 등록 지시를 R278 에 맞게 바꿈(예외 등록 금지, summary 에만 적음)
+  - 파일 2개: tools/Harness/prompts/vmo_work_discover.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 2건: R278(user_rules.json:3517, 2026-11-29 06:42)은 실행 대기, 승인 대기, 미확인 항목을 예외에 넣지 않음. / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1310
+- 13:09 [VMO] VMO 자가 보완: improve_discover_ignore.csv 에 기록으로 해소를 확인한 6행 추가(D1 4행, 세션 4f30164e 2행)
+  - 파일 2개: tools/Harness/rules/improve_discover_ignore.csv, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 2건: (3) ^ENGINE_MASTER$ / 축소 스캔 미실행, 컴파일 미확인, 반영 뒤 수치 미측정/묶음 6753fe69 0 확인 / _ENGINE_MASTER.md:1938 / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1255
+- 12:51 [VMO] VMO 자가 보완: 예제 프로젝트 Minisoft.Windows.Sample 의 SampleOrders BLL 없음 1행을 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md, tools/AsisFacts/README.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1236
+- 12:35 [VMO] VMO 자가 보완: 호출되지 않는 QA 프로시저 실행 메서드(_qainnerRunProcedureCustomTable)의 BLL 없음 1행을 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md, tools/AsisFacts/README.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1218
+- 12:17 [VMO] VMO 자가 보완: SCP0039 조회 프로시저 이름(DB 공통코드 MASTER_VALIDATION 값)을 원문으로 정할 수 없는 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md, tools/AsisFacts/README.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1202
+- 11:10 [VMO] VMO 자가 보완: 작업 영역 목록: 계획 기록(plan_state)과 하네스 README 를 human 행(HARNESS_DOC)으로 나누고 생성기, 점검 도구는 HARNESS 에 남김
+  - 파일 1개: tools/Harness/rules/vmo_work_areas.csv
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1046
+- 10:41 [VMO] VMO 자가 보완: lockfacts_scan.py src_map 이 (메서드, 줄)만으로 첫 파일을 골라 다른 원문 파일을 안내함: lock_rules file 칸으로 맞춤
+  - 파일 3개: tools/Harness/verify/lockfacts_scan.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1026
+- 10:25 [VMO] VMO 자가 보완: 시작 칸 이동 판정(T686 skip_cover)의 줄 수 창 30줄 → 80줄, DMF0003_MktFcst EditButton:1201 은 예외 등록
+  - 파일 4개: tools/Harness/verify/facts_lockrules.py, tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self1005
+- 10:04 [VMO] VMO 자가 보완: IndexOf 원자 2종 해석: 칸 값 ToUpper() 포함 검사, GetColumnTag 를 담은 변수의 접두·포함 검사
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0946
+- 07:31 [VMO] VMO 자가 보완: 사용자 지시 R277 같은 문제: tools/Harness/verify/run_verify.py:1579 부하 표본(LoadSampler, 1532행)이 E2E 단계에만 있음. 소요만 기록하고 부하 표본이 없는 단계
+  - 파일 1개: tools/Harness/verify/run_verify.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0704
+- 07:20 [VMO] S-Z 26차: 변경 기록 설명 줄의 건수 변화와 줄 이름을 미확인으로 세지 않음
+  - 파일 2개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history.js
+  - 미확인 3건: VS Code 실화면과 자가진단 S6, S13 결과. / orch-history 는 창 다시 로드 뒤 적용. / '반영 전 미측정 → 값' 형태는 개선안 범위가 아니라 종전대로 셈.
+  - 되돌리기 태그: 20261129_sz27
+  - 세션: dd2cfcda
+- 07:00 [CheckList 엔진] 시험 실행기 run_all.js CPU 우선순위 낮춤
+  - 지시: "CheckList 속도 저하 원인 보완. 11-27 E2E 시간대 run_all 전체 14회가 겹침."
+  - 파일 2개: tools/VibeManager/test/run_all.js, tools/Harness/verify/engine_selfcheck.py
+  - 되돌리기 태그: 20261129_prio
+- 06:53 [VMO] VMO 자가 보완: facts_scan.py 에 추출 결과 섞임, 추출기 소스보다 오래된 결과 건수를 넣고 FACTS 진단 지시에 처리 조건 추가
+  - 파일 4개: tools/Harness/verify/facts_scan.py, tools/Harness/prompts/vmo_work_facts.md, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0629
+- 06:53 [VMO] S-Y: 탐지기 6개가 모르는 옵션에도 스캔을 돌려 결과 파일을 덮어쓰던 결함
+  - 지시: "계속 개선항목 찾아서 진행"
+  - 파일 5개: lockfacts_scan.py, improve_discover.py, asislive_scan.py, checker_defect_scan.py, formscen_scan.py
+  - 미확인 1건: 같은 결함이 있는지는 미확인.
+  - 되돌리기 태그: 20261129_sy
+- 06:48 [CheckList 엔진] S-Y: 발굴 D1 이 CHANGELOG 설명 줄 속 낱말을 남은 일로 세던 결함
+  - 지시: "계속 개선항목 찾아서 진행"
+  - 파일 1개: tools/Harness/verify/improve_discover.py
+  - 되돌리기 태그: 20261129_sy
+- 06:47 [VMO] S-Z 25차: 진행 기록의 끝난 남은 일 2건과 run.ps1 실행 대기 3건을 발굴 예외로 등록
+  - 지시: "빼기"
+  - 파일 1개: tools/Harness/rules/improve_discover_ignore.csv
+  - 미확인 4건: 1923(G/VM 307 과 5 차이 미확인)은 예외로 넣지 않음. / engine_selfcheck.py 06:46:09 PASS 139.6초 신규 실패 0(selftest JS 40, PY 84 실행, DB 필요 3개 미실행). / VM run_all.js 는 VM 코드를 안 고쳐 실행하지 않음.
+  - 되돌리기 태그: 20261129_sz25, 20261129_sz26
+- 06:40 [VMO] S-Y: 자가 보완 CHANGELOG 절의 창 로드 미확인 문구와 고친 파일 목록 정리
+  - 파일 2개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js
+  - 미확인 1건: VS Code 창 다시 로드 뒤 실제 자가 보완 절.
+  - 되돌리기 태그: 20261129_sy
+  - 세션: 4f30164e, 20ed43c2, 514b3b43, 9612828f
+- 06:39 [VMO] S-Z 24차: 변경 기록 '반영 뒤 확인 N건:' 묶음을 미확인 1건으로 셈
+  - 파일 2개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history.js
+  - 미확인 3건: VS Code 실화면과 자가진단 S6 diag_in.json 의 묶음 건수. / orch-history 는 창 다시 로드 뒤 적용. / 원장 unverified.json 의 종전 조각 열쇠는 열린 채 남음.
+  - 되돌리기 태그: 20261129_sz24
+  - 세션: dd2cfcda
+- 06:23 [VMO] VMO 자가 보완: PseudoDataClient 호출은 pagePath 만 쿼리 ID 로 보고 로그용 procedure(serviceUri)를 정의 키에 붙이지 않음
+  - 파일 4개: tools/AsisFacts/src/Link.cs, tools/AsisFacts/README.md, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 3건: 반영 전 → 반영 뒤: 묶음 6753fe69 2 → 미측정, UNRESOLVED(PseudoDataClient 쿼리 ID 행) 10 → 미측정, WRAPS_FOX_REQUEST 733 → 미측정, facts_scan --selftest → , engine_selfcheck 반영 전 미실행 → 신규 0. / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 6건: run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음. 1) 수정 전·후를 %TEMP% 로 각각 build / 2) traptest.py RESULT PASS(종전 항목) / 3) asisfacts.json 사본에서 semanticScreens 를 빈 배열, semanticAlwaysPaths 를 01.Framework\GSCM.Windows.Forms\Service\PseudoFoxCl
+  - 되돌리기 태그: 20261129_self0610
+- 06:09 [VMO] VMO 자가 보완: 호출에서 생략한 선택 매개변수를 선언의 문자열 기본값으로 풀어 {?default:part_service} 983행의 후보식을 확정
+  - 파일 7개: tools/AsisFacts/src/CsIndex.cs, tools/AsisFacts/src/Link.cs, tools/AsisFacts/tests/trap/06.UIL/T/TRP0001_Trap.cs, tools/AsisFacts/verify/traptest.py, tools/AsisFacts/README.md, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 3건: 반영 뒤: 재추출하지 않아 정본 값 같음(983, 2, 151), 효과 미측정. / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 4건: run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음(20261128235138_SELF 가 30분 제한에 걸린 방법). 1) 수정 전 소스로 dotnet build -c Release -o %TEMP%\af_before, 수정 뒤 -o %TEMP%\af_after(시 / 2) trap: scan --config asisfacts.json --root tests/trap --out %TE
+  - 되돌리기 태그: 20261129_self0555
+- 05:27 [VMO] VMO 자가 보완: orch-sessionwork.js: 세션 작업 항목의 다시 진단 조건을 횟수 증가에서 진단 뒤 새 편집으로 바꿈
+  - 파일 3개: tools/Harness/verify/session_work_scan.py, tools/VibeManager/orch-sessionwork.js, tools/VibeManager/test/t_orch_sessionwork.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0504
+  - 세션: 1f9e2dcb, 2c7e4cac
+- 05:02 [VMO] VMO 자가 보완: session_work_scan.py: 맡은 영역의 G 횟수는 맡은 시각(since) 뒤 편집만 셈
+  - 파일 2개: tools/Harness/rules/vmo_work_areas.csv, tools/Harness/verify/session_work_scan.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0449
+- 04:48 [VMO] VMO 자가 보완: 작업 영역 목록: 맡은 영역의 탐지기, 진단 지시, 원장 파일을 그 영역 행에 넣고 RULES 나머지는 human
+  - 파일 1개: tools/Harness/rules/vmo_work_areas.csv
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0434
+- 04:30 [VMO] VMO 자가 보완: DMF0003 콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(FCST TYPE·Sales Site)를 평가 재료 없음으로 무시 목록 등록(T726)
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0413
+- 04:13 [VMO] VMO 자가 보완: 같은 값의 'X != "" // X != null' 조건을 항상 참으로 접음(T725)
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0355
+- 03:55 [VMO] VMO 자가 보완: 칸 값 대문자 비교(.ToUpper() == "상수")를 칸 값 대소문자 무시 일치 원자로 해석(T724)
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261129_self0338
+- 세션 ea43d4e9 "반영 실패 개선안 원인 진단" 00:30~00:31, 지시 1건
+- 세션 3fefe134 "LOCKFACTS 잠금 사실 해석 결함" 03:35~03:38, 지시 1건
+- 세션 88e99df7 "칸 값 대소문자 무시 비교 원자 해석(T724)" 03:43~03:50, 지시 1건, 화면 DMF0021
+- 세션 87e946e1 "facts_lockrules 항상 참 조건 접기(T725)" 04:00~04:08, 지시 1건, 화면 DMF0006
+- 세션 a0fa1a69 "DMF0003 콤보·붙여넣기 바뀐 칸 검사 무시 목록" 04:18~04:26, 지시 1건, 화면 DMF0003, DMF0020, DMF0021
+- 세션 40222360 "사람 세션 작업 이어받기 진단" 04:31~04:34, 지시 1건
+- 세션 ddd8bb11 "작업 영역 목록 RULES 행 정리" 04:39~04:43, 지시 1건
+- 세션 c963c2a3 "session_work_scan.py since 시각 필터" 04:53~04:58, 지시 1건
+- 세션 1f9e2dcb "orch-sessionwork.js 다시 진단 조건 개선" 05:08~05:22, 지시 1건, VM 파일 수정 5건(orch-sessionwork.js 4, t_orch_sessionwork.js 1)
+- 세션 9b275abe "VMO FACTS AS-IS 사실 추출기 미해결 값 진단" 05:51~05:55, 지시 1건
+- 세션 799d160d "AsisFacts 선택 매개변수 기본값 후보식 확정" 06:00~06:04, 지시 1건, 화면 FP00598, FP02602
+- 세션 cbbf0fa7 "Link.cs PseudoDataClient 쿼리 ID 해석" 06:15~06:18, 지시 1건
+- 세션 1c827d83 "VMO 보완 대상 발굴 진단" 06:24~06:26, 지시 1건
+- 세션 d478e974 "Vibe_Manager 자가진단" 06:26~06:28, 지시 1건
+- 세션 b4db2a6f "facts_scan.py 추출 결과 섞임 진단 추가" 06:43~06:48, 지시 1건
+- 세션 06c56164 "VMO 개선항목 자가 진행 및 부하 샘플링" 06:54~06:54, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 be3c9772 "사용자 지시 규칙 점검" 07:01~07:03, 지시 1건
+- 세션 eb1db422 "run_verify.py 부하 표본 단계 확장" 07:09~07:25, 지시 1건
+- 세션 3b3158ff "LOCKFACTS AS-IS 잠금 사실 해석 진단" 09:39~09:45, 지시 1건
+- 세션 a9ba7942 "IndexOf 원자 해석 개선안 반영" 09:51~09:59, 지시 1건, 화면 DMF0006, DMF0020, DMF0021
+- 세션 8bf2f603 "VM 시작 칸 이동 판정 줄 수 창 조정" 10:10~10:20, 지시 1건, 화면 DMF0003
+- 세션 8de6b1fd "lockfacts_scan.py src_map 파일 매칭 수정" 10:31~10:36, 지시 1건, 화면 DMF0003, DMF0005, DMF0020, DMF0042, DMF0044
+- 세션 16f3b668 "사람 세션 작업 이어받기 진단" 10:42~10:45, 지시 1건
+- 세션 3aedbcda "Vmo 작업 영역 목록 HARNESS_DOC 분리" 10:51~11:05, 지시 1건
+- 세션 2ff1ba25 "VMO FACTS AS-IS 사실 추출기 진단" 11:56~12:01, 지시 1건
+- 세션 0fd429b1 "SCP0039 조회 프로시저 예외 등록" 12:07~12:12, 지시 1건, 화면 SCP0039
+- 세션 b2e6e385 "facts_scan 예외 등록 QACommonDataBLL" 12:23~12:30, 지시 1건
+- 세션 f6bf79e6 "SampleOrders BLL 없음 예외 등록" 12:41~12:46, 지시 1건
+- 세션 3b418cc3 "VMO 보완 대상 발굴 진단" 12:52~12:54, 지시 1건
+- 세션 48cefc6e "improve_discover_ignore.csv 해소 확인 행 추가" 13:00~13:04, 지시 1건, 화면 SCP0005
+- 세션 467d3cc9 "vmo_work_discover.md 사람 확인 대상 예외 지시 수정" 13:15~13:19, 지시 1건
+- 세션 3b942961 "VMO 큰 그림 점검 목적 판정" 13:57~14:01, 지시 1건, 화면 DMF0004, SCP0028, SSP0014, SCP0111, SCP0005, SSP0005
+- 세션 514b3b43 "plan_state.json 계획 기록 정리" 14:07~14:11, 지시 1건, VM 파일 수정 13건(orch-improve.js 9, t_plan_release.js 2, orch-selfcheck.js 2)
+- 세션 20ed43c2 "VMO 재추출 장기 실행 분리 개선안 반영" 14:22~14:38, 지시 1건, VM 파일 수정 19건(orch-longrun.js 7, orch-improve.js 6, orch-selfcheck.js 3, t_orch_longrun.js 3)
+- 세션 31887b6b "자동 보완 체인 화면 최종 게이트 반영" 14:54~15:08, 지시 1건, VM 파일 수정 11건(workbench.js 6, t_chain_runner.js 3, quick.json 1, steps.json 1)
+- 세션 8dc02b66 "Orch-vision checklistEffect 효력 시각 정합" 15:21~15:37, 지시 1건, VM 파일 수정 14건(orch-vision.js 6, orch-worklist.js 5, t_orch_worklist.js 2, t_orch_vision.js 1), 화면 DMF0042
+- 세션 9646e916 "CheckList 읽기 시험 세션 공유" 15:49~15:58, 지시 1건, 화면 SCP0005, SCP0028
+- 세션 c966a036 "CheckList 속도 D3 조회 응답 재사용" 16:15~16:23, 지시 1건, 화면 SCP0005, SCP0028
+- 세션 946a16ab "CheckList 속도 D4 관측 공유" 16:35~16:45, 지시 1건, 화면 SCP0005, SCP0028
+- 세션 7b6db3f6 "LOCKFACTS 잠금 사실 해석 진단" 16:52~16:57, 지시 1건
+- 세션 a4ed0dbb "사람 세션 작업 이어받기 진단" 16:58~17:01, 지시 1건
+- 세션 270f0bc7 "SSP0060 기간 칸 편집 잠금 보충" 17:08~17:15, 지시 1건, 화면 SSP0060
+- 세션 478dfb64 "DMF0003·DMF0082 콤보 Division 칸 검사 예외 등록" 17:27~17:35, 지시 1건, 화면 DMF0003, DMF0082, DMF0020, DMF0021
+- 세션 2c7e4cac "lockfacts_scan 묶음 상한과 지문 보완" 17:48~17:59, 지시 1건, VM 파일 수정 2건(t_orch_sessionwork.js 1, orch-sessionwork.js 1)
+- 세션 b9867012 "lockfacts_scan L5 자체 점검" 18:12~18:18, 지시 1건, 화면 DMF0049
+- 세션 fcc3d264 "VMO FACTS AS-IS 사실 추출기 미해결 진단" 18:29~18:34, 지시 1건
+- 세션 5547c85f "FP01991 SQL 팝업 facts_scan 예외" 18:41~18:47, 지시 1건, 화면 FP01991
+- 세션 b22403da "ExcelUploadForm2 저장 SP 예외 등록" 18:59~19:03, 지시 1건, 화면 SCP0005, SSP0018
+- 세션 3baba10e "facts_scan DM0021 DMF0044 Cut-Off 예외 등록" 19:16~19:21, 지시 1건, 화면 DMF0044
+- 세션 15da63c6 "Vibe_Manager VMO 컨설팅 개선안" 20:57~21:04, 지시 1건, 화면 DMF0044, FP01991, DMF0003, DMF0082, SSP0060, SCP0039
+- 세션 5a11bd20 "set_scope.py 작업 모드 전환 줄 단위 수정" 21:10~21:16, 지시 1건
+- 세션 34461b75 "VISION 개선안 반영 실패 원인 진단" 21:27~21:29, 지시 1건
+- 세션 0782b6af "VISION 개선안 실패 원인 진단" 21:30~21:32, 지시 1건
+- 세션 725517f5 "VM 계획 정리 명령 plan_release.js 추가" 21:43~21:44, 지시 1건, VM 파일 수정 1건(t_plan_release_cli.js 1)
+- 세션 9612828f "orch-selfcheck 게이트 S2 시험 재사용" 21:56~21:59, 지시 1건, VM 파일 수정 14건(orch-selfcheck.js 12, orch-improve.js 1, t_gate_reuse.js 1)
+- 세션 4a5ba417 "LOCKFACTS 잠금 사실 해석 진단" 23:04~23:08, 지시 1건
+- 세션 efa97438 "lock_rules.csv file 칸 클래스별 잠금 파일 수정" 23:14~23:21, 지시 1건, 화면 DMF0003, DMF0005, DMF0020, DMF0042
+- 세션 c7843fd6 "VM 개선안 반영 DMF0003 잠금 원자 해석" 23:33~23:44, 지시 1건, 화면 DMF0003, SSP0060, DMF0008, DMF0020, DMF0042
+- 세션 4d23047a "SCP0007 EditButton 예외 등록 개선안 반영" 23:55~2026-11-30 00:02, 지시 1건, 화면 SCP0007, DMF0014
+- 개선안: 개선안 lock_rules.csv file 칸이 클래스를 보지 않고 (메서드, 줄)만으로 정해져 다른 파일을 가리킴(104행): 잠금을 계산한 클래스의 파일을 먼저 씀 (applied)
+- 개선안: 개선안 DMF0003 이번 주 월요일 날짜 비교 4원자와 if·else 양쪽의 같은 잠금 문장 4원자(SSP0060 2, DMF0008 2) 해석 (applied)
+- 개선안: 개선안 SCP0007 EditButton 다른 표 조회 건수 2건과 DMF0014 콤보 변경 이벤트의 바뀐 칸 검사 2건을 예외로 등록 (applied)
+- 개선안: 개선안 컨설팅: 반영 전 게이트가 같은 파일 상태에서 통과한 시험 결과(S2)를 다시 씀, t_gate_reuse.js(신규) 추가 (applied)
+- 개선안: 개선안 컨설팅: 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령 plan_release.js(신규) 추가 (applied)
+- 개선안: 개선안 컨설팅: 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령(tools/Harness/plan_release.js) 추가와 1회 실행 (superseded)
+- 개선안: 개선안 컨설팅: 반영 전 게이트가 같은 파일 상태에서 이미 통과한 시험 결과(S1, S2, S4)를 기준선으로 다시 씀 (superseded)
+- 개선안: 개선안 컨설팅: 작업 모드 전환(set_scope.py)이 harness.json 의 repairScope 값만 바꾸고 다른 줄과 줄바꿈을 유지 (applied)
+- 개선안: 개선안 컨설팅: checker_scan_fixed.csv 에 화면, 대상 칸을 추가해 T691 보완분을 재측정 대기로 나누고, 읽지 못한 행을 출력에 표시 (applied)
+- 개선안: 개선안 컨설팅: 재측정 대기 화면 순서(화면별 행 수, 측정 시각, 재측정 또는 재판정 구분)를 자가진단 S16 에 1줄로 표시 (applied)
+- 개선안: 개선안 컨설팅: 자가진단 S6 미확인 목록에서 같은 문구를 1줄로 묶고 다음 행동(창 다시 로드 1회로 풀리는 건수)을 먼저 표시 (applied)
+- 개선안: 개선안 FP01991 SQL 실행 팝업의 사용자 입력 SQL 1행을 facts_scan 예외로 등록 (applied)
+- 개선안: 개선안 ExcelUploadForm2 저장 SP 이름(업로드 설정 조회 결과 storage_sql_id) 1행을 facts_scan 예외로 등록 (applied)
+- 개선안: 개선안 생성 호출이 없는 DM0021, DMF0044 Cut-Off 팝업의 sFoxData 2행을 facts_scan 예외로 등록 (applied)
+- 개선안: 개선안 lockfacts_scan 20묶음 상한과 탐지기 지문 누락으로 나머지 묶음이 진단에 안 오르는 문제 보완(전체 묶음 출력, 겹친 키 구분, 지문에 탐지기 파일 추가) (applied)
+- 개선안: 개선안 lockfacts_scan 에 탐지기 자체 점검 L5 추가: 예외 행 열 밀림·정규식 오류·일치 0건, 짝이 안 맞는 RAW 원자 (applied)
+- 개선안: 개선안 SSP0060 기간 칸 편집 기대: 편집 버튼 전 칸 잠금 보충 + Plan Date 날짜 비교 평가 (applied)
+- 개선안: 개선안 DMF0003·DMF0082 콤보 변경 Division 칸 검사 6행 예외 등록 (applied)
+- 개선안: 개선안 CheckList 속도 구현 D2: 화면 한 번 열고 읽기 시험 여러 개(읽기 시험 세션 공유) (applied)
+- 개선안: 개선안 CheckList 속도 구현 D3: 같은 조회는 한 번만(조회 응답 재사용) (applied)
+- 개선안: 개선안 CheckList 속도 구현 D4: 같은 저장 왕복, 같은 팝업은 한 번만(저장·팝업 관측 공유) (applied)
+- 개선안: 개선안 반영 세션이 남긴 계획 기록(plan_state.json)이 CheckList 와 재수행을 막지 않게, 되돌린 안 또는 대체된 안의 계획은 VMO 가 정리하고 남은 항목을 개선안 이력에 옮김 (applied)
+- 개선안: 개선안 30분을 넘는 AS-IS 재추출(run.ps1)을 반영 세션 밖의 VMO 작업으로 돌리고, 끝나면 그 결과를 기다리던 개선안을 다시 확인해 종결하거나 이어 반영 (applied)
+- 개선안: 개선안 자동 보완 체인에서 Claude 보완 뒤 CheckList 재판정 전에 화면 최종 게이트(check.js --final) 실행, 기존 화면도 대상, UI/DB MODE 에서만 (applied)
+- 개선안: 개선안 CheckList 시간 목적의 효력 시각을 목적 원장과 맞추고, 원장에 남은 속도 구현 D2, D3, D4 를 VMO 가 맡을 개선안으로 등록 (applied)
+- 개선안: 개선안 VMW 화면 카드와 Flow 보드 칸을 키보드(Tab, Enter, Space)로 열 수 있게 하고 초점 테두리 표시 (applied)
+- 개선안: 개선안 improve_discover_ignore.csv 에 기록으로 해소를 확인한 6행 추가(D1 4행, 세션 4f30164e 2행) (applied)
+- 개선안: 개선안 vmo_work_discover.md (다)항의 '사람 확인 대상' 예외 등록 지시를 R278 에 맞게 바꿈(예외 등록 금지, summary 에만 적음) (applied)
+- 개선안: 개선안 SCP0039 조회 프로시저 이름(DB 공통코드 MASTER_VALIDATION 값)을 원문으로 정할 수 없는 예외로 등록 (applied)
+- 개선안: 개선안 호출되지 않는 QA 프로시저 실행 메서드(_qainnerRunProcedureCustomTable)의 BLL 없음 1행을 예외로 등록 (applied)
+- 개선안: 개선안 예제 프로젝트 Minisoft.Windows.Sample 의 SampleOrders BLL 없음 1행을 예외로 등록 (applied)
+- 개선안: 개선안 작업 영역 목록: 계획 기록(plan_state)과 하네스 README 를 human 행(HARNESS_DOC)으로 나누고 생성기, 점검 도구는 HARNESS 에 남김 (applied)
+- 개선안: 개선안 improve_discover.py RX_DESC 가 '미확인으로 남김', '미확인 N건으로 남음'을 설명문으로 지우는 결함: orch-history.js 와 같은 남김 예외를 넣고 진행 기록(D1 ENGINE_MASTER)에도 같은 판정을 씀 (applied)
+- 개선안: 개선안 lockfacts_scan.py src_map 이 (메서드, 줄)만으로 첫 파일을 골라 다른 원문 파일을 안내함: lock_rules file 칸으로 맞춤 (applied)
+- 개선안: 개선안 IndexOf 원자 2종 해석: 칸 값 ToUpper() 포함 검사, GetColumnTag 를 담은 변수의 접두·포함 검사 (applied)
+- 개선안: 개선안 시작 칸 이동 판정(T686 skip_cover)의 줄 수 창 30줄 → 80줄, DMF0003_MktFcst EditButton:1201 은 예외 등록 (applied)
+- 개선안: 개선안 사용자 지시 R277 같은 문제: tools/Harness/verify/run_verify.py:1579 부하 표본(LoadSampler, 1532행)이 E2E 단계에만 있음. 소요만 기록하고 부하 표본이 없는 단계: eg_chain.py 4748.7초, asis_l (applied)
+- 개선안: 개선안 사용자 지시 R278 같은 문제: tools/Harness/rules/improve_discover_ignore.csv:4 4~9행, 11행 7건이 해소 확인이나 사용자 결정 없이 '사람 확인 대상'(실화면, CheckList 실행 뒤 확인, DB 실행 결과, 업무 판단) 사유로 등록 (applied)
+- 개선안: 개선안 사용자 지시 R278 같은 문제: tools/Harness/rules/checker_scan_ignore.csv:4 사유에 근거 파일:줄이 없고 by 가 세션임(사용자 결정 아님). 결정 시각도 '16:2x' (applied)
+- 개선안: 개선안 사용자 지시 R278 같은 문제: tools/Harness/rules/lockfacts_scan_ignore.csv:2 2, 3, 4행(DMF0042 2건, SCP0007 1건)의 근거가 '_ENGINE_MASTER 11-26 20:58 기록'뿐이고 AS-IS 원문 파일:줄이 없음 (applied)
+- 개선안: 개선안 사용자 지시 R279 같은 문제: tools/VibeManager/orch-history.js:75 따옴표 인용만 지우고(144행) 나머지는 낱말 '미확인, 미실행, 미측정' 포함으로 셈. 건수 변화와 설명문이 판별식에 걸림. CHANGELOG.md 48행 '묶 (applied)
+- 개선안: 개선안 사용자 지시 R279 같은 문제: tools/Harness/verify/session_work_scan.py:284 세션 답변에서 낱말 포함만으로 남은 일을 모음. 설명문과 건수 표 줄이 open_items 에 들어가 improve_discover.py:202 거름(RX_NOT (applied)
+- 개선안: 개선안 사용자 지시 R280 같은 문제: tools/Harness/verify/eg_chain.py:45 all_read 가 이 화면의 기록만 보고 기록이 없거나(45행) 스펙 1개라도 빠지면(48행) 팝업, 권한 검사기를 차례로 돎(120행). 다른 화면 기록으로  (applied)
+- 개선안: 개선안 사용자 지시 R281 같은 문제: tools/Harness/verify/facts_scan.py:258 옵션 이름 검사 없음. --help 나 틀린 옵션이면 전체 스캔 뒤 기본 결과 파일(OUT_DEF)을 덮어씀(274행). 2026-11-29 06:53 CHANG (applied)
+- 개선안: 개선안 사용자 지시 R281 같은 문제: tools/Harness/verify/guess_scan.py:253 옵션 검사 없음. --help 나 '--chek' 같은 오타가 스캔과 갱신 경로로 가서 원장 저장(save)과 보고서 MD(297행)를 덮어쓰고 코드에서 안 보이 (applied)
+- 개선안: 개선안 사용자 지시 R281 같은 문제: tools/Harness/verify/tobe_rule_registry.py:317 옵션 검사 없음. --help 나 --check 오타가 build 뒤 OUT(329행), MD(333행), KIND_FILE(193행), 취합 문서 2개(268, (applied)
+- 개선안: 개선안 사용자 지시 R281 같은 문제: tools/Harness/verify/engine_selfcheck.py:284 옵션 검사 없음. --help 나 '--quik' 오타가 전체 점검(2026-11-29 기록 70.4~139.6초)을 돌리고 결과 OUT(321행)을 덮어씀 (applied)
+- 개선안: 개선안 사용자 지시 R281 같은 문제: tools/Harness/verify/proof_backlog.py:107 '--' 로 시작하는 인자를 검사 없이 버림. --help 나 틀린 옵션이면 화면 목록이 비어 전 화면을 다시 집계하고 _proof_backlog.csv(155행 (applied)
+- 개선안: 개선안 사용자 지시 R281 같은 문제: tools/Harness/verify/trace_all.py:35 옵션 검사 없음. --help 나 틀린 옵션이면 syn_check.py --all(DB 접속)과 전 화면 mapping_trace, impl_engine 을 돌리 (applied)
+- 개선안: 개선안 자가 보완 CHANGELOG 절의 'VS Code 실화면(창 다시 로드 필요)'를 설치 폴더에 복사한 파일이 있을 때만 적음 (applied)
+- 개선안: 개선안 자가 보완 CHANGELOG 절의 고친 파일 목록에서 반영 뒤에도 내용이 같은 대상 파일을 뺌 (applied)
+- 개선안: 개선안 '반영 뒤 확인 N건:' 묶음을 마침표와 가운뎃점으로 쪼개지 않고 미확인 1건으로 셈 (applied)
+- 개선안: 개선안 facts_scan.py 에 추출 결과 섞임, 추출기 소스보다 오래된 결과 건수를 넣고 FACTS 진단 지시에 처리 조건 추가 (applied)
+- 개선안: 개선안 진행 기록의 끝난 남은 일 2건과 run.ps1 실행 대기 3건을 발굴 예외로 등록 (applied)
+- 개선안: 개선안 호출에서 생략한 선택 매개변수를 선언의 문자열 기본값으로 풀어 {?default:part_service} 983행의 후보식을 확정 (applied)
+- 개선안: 개선안 PseudoDataClient 호출은 pagePath 만 쿼리 ID 로 보고 로그용 procedure(serviceUri)를 정의 키에 붙이지 않음 (applied)
+- 개선안: 개선안 작업 영역 목록: 맡은 영역의 탐지기, 진단 지시, 원장 파일을 그 영역 행에 넣고 RULES 나머지는 human (applied)
+- 개선안: 개선안 session_work_scan.py: 맡은 영역의 G 횟수는 맡은 시각(since) 뒤 편집만 셈 (applied)
+- 개선안: 개선안 orch-sessionwork.js: 세션 작업 항목의 다시 진단 조건을 횟수 증가에서 진단 뒤 새 편집으로 바꿈 (applied)
+- 개선안: 개선안 칸 값 대문자 비교(.ToUpper() == "상수")를 칸 값 대소문자 무시 일치 원자로 해석(T724) (applied)
+- 개선안: 개선안 같은 값의 'X != "" // X != null' 조건을 항상 참으로 접음(T725) (applied)
+- 개선안: 개선안 DMF0003 콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(FCST TYPE·Sales Site)를 평가 재료 없음으로 무시 목록 등록(T726) (applied)
+
+## 2026-11-28
+
+변경 37, 세션 65, Claude 호출 65, 사건 2, 개선안 62
+
+- 23:46 [VMO] VMO 자가 보완: 측정 추가: 같은 작업을 한 번에 멈춘 중지를 중지 조작 1건으로 묶어 집계에 stopActions 로 남김
+  - 파일 30개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self2334
+  - 세션: dd2cfcda, 4f30164e, 2fe3befa, ac823b41, 88037368, f7b030f8, e72426c9, 74bef9e9, fb8fb1e6
+- 23:33 [VMO] VMO 자가 보완: 측정 추가: 상시 분석 집계의 Claude 호출을 용도별(출처, 작업 종류) 횟수와 소요 시간으로 나눔
+  - 파일 30개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self2316
+  - 세션: dd2cfcda, 4f30164e, 2fe3befa, ac823b41, 88037368, f7b030f8, e72426c9, 74bef9e9, fb8fb1e6
+- 23:16 [VMO] VMO 자가 보완: 상시 분석 집계의 체인 칸에 실패 횟수와 실패 행(실행ID, 화면, 단계, 사유)을 넣음
+  - 파일 30개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self2304
+  - 세션: dd2cfcda, 4f30164e, 2fe3befa, ac823b41, 88037368, f7b030f8, e72426c9, 74bef9e9, fb8fb1e6
+- 22:20 [VMO] VMO 자가 보완: 조회 결과 마지막 행 값 존재 가드를 T685 조회 결과 존재 가드에 넣음(같은 가드 안 바인딩 뒤 잠금만)
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self2203
+- 22:01 [VMO] VMO 자가 보완: SCM0007 활성 스프레드 이름과 시트 이름 상수 비교(fps.Name == SpdSheet.siX)를 잠그는 컨트롤 기준으로 접음
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self2141
+- 21:25 [VMO] VMO 자가 보완: 컨설팅: 신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한(useTabBtnPermissions, hasButton) 생성과 검사 추가
+  - 파일 3개: tools/Harness/templates.js, tools/Harness/check.js, tools/Harness/test/t_gen_check_smoke.js
+  - 미확인 2건: 편집 전 측정 미실행. / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self2104
+- 21:04 [VMO] VMO 자가 보완: 컨설팅: VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터, 시험 파일 신규 표시)
+  - 파일 36개: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-vision.js, tools/VibeManager/orch-consult.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_gate_fe_page.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_orch_afterwork.js 외
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤 운영 확인: 창 다시 로드 뒤 다음 큰 그림 점검과 컨설팅 meta.json lastResult 문구, events.jsonl claude.start 재호출 수(반영 전 미측정).
+  - 되돌리기 태그: 20261128_self2037
+  - 세션: 4f30164e, 2fe3befa, ac823b41, 88037368, f7b030f8, e72426c9, 74bef9e9, fb8fb1e6
+- 20:48 [VMO] S-Z 23차: 자가진단 S8 창 다시 로드 대기 경고와 12시간 재알림
+  - 파일 1개: tools/VibeManager/orch-selfcheck.js
+  - 미확인 3건: VS Code 실화면 알림. / orch-selfcheck 는 창 다시 로드 뒤 적용. / targets 의 t_apply_stale_code.js 등 기존 시험은 바꿀 필요 없어 그대로 둠.
+  - 되돌리기 태그: 20261128_sz23
+  - 세션: dd2cfcda
+- 20:27 [VMO] VMO 자가 보완: 컨설팅: Workbench, History 웹뷰 상태색을 VS Code 테마 변수로 모으고 History 목록 행과 링크를 Tab, Enter 로 고를 수 있게 함
+  - 파일 40개: tools/VibeManager/history.js, tools/VibeManager/workbench.js, tools/VibeManager/test/t_webview_syntax.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_backup_push.js, tools/VibeManager/test/t_chain_abort.js, tools/VibeManager/test/t_chain_loop.js, tools/VibeManager/test/t_chain_resume.js 외
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤: 어두운, 밝은, 고대비 테마에서 Workbench 진행 카드와 History 목록 색 확인, Tab 으로 History 행 이동 후 Enter 로 열림 확인.
+  - 되돌리기 태그: 20261128_self2004
+  - 세션: 2fe3befa, ac823b41, 88037368, 49157c3c, e72426c9, 74bef9e9, fb8fb1e6
+- 18:36 [VMO] VMO 자가 보완: 저장소에 없는 QACommonDataBLL 대상 QA 일괄 저장 3메서드(호출자 0건)를 facts_scan 예외로 등록
+  - 파일 4개: tools/Harness/rules/facts_scan_ignore.csv, Doc/verify/_checker_defects.md, tools/AsisFacts/README.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 3건: 예외 건수 15 → 18 예상치는 미측정.. / engine_selfcheck 미측정 → PASS 신규 0(77.6초) / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1823
+- 18:22 [VMO] VMO 자가 보완: 쿼리 ID 속성 대입 목록에 QueryId(대소문자 다름) 추가 1단계: 설정, README, 결함 기록만 반영(전체 재추출과 BaseFormAsync 예외 등록은 2단계)
+  - 파일 3개: tools/AsisFacts/asisfacts.json, tools/AsisFacts/README.md, Doc/verify/_checker_defects.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1809
+- 17:26 [VMO] VMO 자가 보완: 웹서비스 21·22 폴더를 의미 분석 경로(semanticAlwaysPaths)에 넣어 Sql 클래스 호출이 Framework DataNoSql·DataSql 로 잘못 전파되는 것을 막음
+  - 파일 4개: tools/AsisFacts/asisfacts.json, Doc/verify/_checker_defects.md, tools/AsisFacts/README.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 3건: 후 수치 미측정.. / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 2건: 1) run.ps1 재추출 2회 대조(ASIS_SEM_OFF=1 끔, 켬) 후 endpoint_usage.csv 21·22 행 상태·via 집계 전후 비교, 바뀐 행이 21.WebService·22.UIWebService 밖에 있으면 그 행 원문 확인 / 3) python tools/Harness/verify/facts_scan.py 로 묶음 U/31cd07b0·U/4bd2255c·U/9e9f6dcd·U/
+  - 되돌리기 태그: 20261128_self1710
+- 16:56 [VMO] VMO 자가 보완: 사용자 지시 R263 같은 문제: tools/Harness/verify/asis_live_rows.py:109 AS-IS 조회 완료 판단(run.json find.how 가 timeout, timeout_runnin
+  - 파일 1개: tools/Harness/verify/asis_live_rows.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1630
+- 16:42 [VMO] 묶음 S-W: '지금 올림 점검' 단추를 다시 그릴 때마다 연결, 작업 종료 뒤 개선안 이어 진행 대상을 VM 환경설정 항목으로
+  - 파일 7개: orchestra.js, workbench.js, tools/Harness/verify/set_auto_improve_scope.py, harness.json, steps.json, quick.json, auto-improve-on-stop.js
+  - 미확인 1건: VS Code 창 다시 로드 뒤 '지금 올림 점검' 단추 동작과 환경설정 새 항목 표시.
+  - 되돌리기 태그: 20261128_sw1632
+  - 세션: 8a8d6c8b, a812839b, e791879f, 49157c3c
+- 16:41 [VMO] 묶음 S-Y: 사건 개선안이 자동 반영 기준을 통과하면 '자동 반영 순서 대기'로 적고 사건을 조치 중(담당 자동 반영)으로 둠
+  - 파일 2개: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-worklist.js
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 실제 사건에서 acting 으로 바뀐 사례는 아직 없음.
+  - 되돌리기 태그: 20261128_sy
+  - 세션: 4f30164e, f7b030f8
+- 16:22 [VMO] VMO 자가 보완: 사용자 지적 학습이 데스크톱 앱 연결 세션 안내 블록 뒤 사람 프롬프트를 버리는 결함 수정과 소급 학습
+  - 파일 16개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_orch_ccwork.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_ladder.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1547
+  - 세션: 2fe3befa, ac823b41, 88037368
+- 15:45 [VMO] VMO 자가 보완: 문서 생성 도구 영역을 사람 판단 영역(human)으로 등록
+  - 파일 1개: tools/Harness/rules/vmo_work_areas.csv
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1534
+- 15:29 [VMO] VMO 자가 보완: DMF0021 기간 칸 머리 날짜와 오늘+3개월 비교 = 예외 목록 등록
+  - 파일 2개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1518
+- 15:17 [VMO] VMO 자가 보완: DMF0003 AS 사이트·FCST TYPE 다른 표 조회 조건 = 예외 목록 등록
+  - 파일 2개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1506
+- 15:05 [VMO] VMO 자가 보완: 같은 그리드의 SheetName 과 ActiveSheet.SheetName 비교 = 참으로 해석
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1445
+- 13:58 [VMO] VMO 자가 보완: 사용자 지시 R156 같은 문제: tools/VibeManager/orchestra.js:495 VMO 기록 탭이 한글 설정에서 '작업 이력' 으로 보여 WORKBENCH 같은 종류 탭 이름 'History'(wor
+  - 파일 17개: tools/VibeManager/orchestra.js, tools/VibeManager/test/t_claude_usage.js, tools/VibeManager/test/t_orch_ccwork.js, tools/VibeManager/test/t_orch_errlog.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_inc_time.js, tools/VibeManager/test/t_orch_ladder_card.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1338
+  - 세션: 8a8d6c8b, 2fe3befa, ac823b41, a812839b, e791879f, 88037368, 49157c3c
+- 13:32 [VMO] VMO 자가 보완: 사용자 지시 R10 같은 문제: tools/CommonSync/common_sync.py:446 Source Download & Merge(FE, BE)의 fetch 가 원격 이름(common)만 쓰고 계정을 지정하
+  - 파일 1개: tools/CommonSync/common_sync.py
+  - 미확인 5건: 개선안 확인: 검증 명령 미실행(권한 승인 대기로 막힘). / 반영 전 → 반영 뒤 값 미측정. / python -m py_compile 구문 검사도 같은 사유로 미실행.
+  - 되돌리기 태그: 20261128_self1322
+- 13:21 [VMO] VMO 자가 보완: 사용자 지시 R27 같은 문제: tools/VibeManager/orchestra.js:837 VMO 상황판이 일자를 문자열로 잘라 보임. 837줄 다시 로드 대기 시각, 831줄 String(r.at//'').sl
+  - 파일 17개: tools/VibeManager/orchestra.js, tools/VibeManager/test/t_claude_usage.js, tools/VibeManager/test/t_orch_ccwork.js, tools/VibeManager/test/t_orch_errlog.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_inc_time.js, tools/VibeManager/test/t_orch_ladder_card.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self1255
+  - 세션: 8a8d6c8b, 2fe3befa, ac823b41, a812839b, e791879f, 88037368, 49157c3c
+- 10:18 [VMO] VMO 자가 보완: 의미 분석 호출 지점 검색을 참조하는 다른 프로젝트 컴파일까지 넓혀 FPC0100 엑셀 가져오기 팝업 SP 이름 확정
+  - 파일 5개: tools/AsisFacts/src/Semantic.cs, Doc/verify/_checker_defects.md, tools/AsisFacts/README.md, Doc/verify/_ENGINE_MASTER.md, Doc/asisfacts_cmp/xref/fs_count.py
+  - 미확인 3건: 개선안 확인: 2026-11-28 10:12 반영 전 facts_scan 묶음 89e96eee 10, totals UNRESOLVED 151 → 반영 뒤 미측정(빌드·재추출 권한 차단). / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 3건: 1) tools/AsisFacts 빌드 오류 0 · selftest 있으면 ALL PASS / 2) 같은 입력 ASIS_SEM_OFF=1 끔 결과와 켬 결과를 tools/AsisFacts/run.ps1 로 만들어 Doc/asisfacts_cmp/compare.py 대조: UNRESOLVED 전 → 후 건수, 상태가 바뀐 행의 화면 목록(FPC0100 외 화면이 바뀌면 그 행 원문 / 4) python to
+  - 되돌리기 태그: 20261128_self0957
+- 10:05 [룰·hook] S-Z 22차: 대상에 tools/Harness/verify/, tools/Harness/rules/ 가 있는 안은 반영 게이트에 엔진 자기점검(engine_selfcheck.py) 추가
+  - 파일 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js
+  - 미확인 3건: 실제 VMO 반영에서 G-ENG 판정. / orch-selfcheck, orch-improve 는 창 다시 로드 뒤 적용. / Harness 대상 안은 반영 전·후 엔진 자기점검 2회로 게이트가 약 2분 길어짐(61.2초 실측 기준).
+  - 되돌리기 태그: 20261128_sz22
+  - 세션: dd2cfcda, e72426c9, 74bef9e9, fb8fb1e6
+- 10:00 [VMO] 묶음 S-W: session_work_scan.py selftest 를 시험용 영역 목록으로
+  - 파일 2개: vmo_work_areas.csv, tools/Harness/verify/session_work_scan.py
+  - 되돌리기 태그: 20261128_sw0959
+- 09:48 [VMO] VMO 자가 보완: AS-IS 사실 추출기 미해결 값 탐지기(facts_scan.py 신규)와 진단 지시를 만들어 FACTS 영역을 VMO 가 맡음
+  - 파일 4개: tools/Harness/rules/vmo_work_areas.csv, tools/Harness/prompts/vmo_work_facts.md, tools/Harness/rules/facts_scan_ignore.csv, tools/Harness/verify/facts_scan.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0935
+- 09:33 [VMO] VMO 자가 보완: 원장 판정 결함 점검에 K6 추가: 표시 판정이 '표시=Y' 인 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정)
+  - 파일 1개: tools/Harness/verify/checker_defect_scan.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0920
+- 09:01 [VMO] VMO 자가 보완: 사업부 값 앞 두 자리 비교를 DIV[a:b] 로 해석(괄호 감싼 조회조건 컨트롤 · 조회조건을 저장한 필드)
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0843
+- 06:19 [VMO] VMO 자가 보완: 창 다시 로드 중단 기록 빠짐(U13) 판정에 24시간 기간 적용, 지난 건은 경고로 표시
+  - 파일 16개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_orch_ccwork.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_ladder.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0608
+  - 세션: 2fe3befa, ac823b41, 88037368
+- 06:06 [VMO] VMO 자가 보완: AI 주간 한도 조회가 로그인 토큰 만료로 실패하면 사용자 지적 U27 을 사건 대신 경고로 표시
+  - 파일 16개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_orch_ccwork.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_ladder.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0556
+  - 세션: 2fe3befa, ac823b41, 88037368
+- 03:51 [VMO] VMO 자가 보완: 화면 열기 대기 시간 맞춤과 실패 때 열린 창 기록
+  - 파일 2개: tools/AsisLive/asis_live_run.py, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 3) VMO 재수행 요청으로 DMF0081 1화면 재실측. 기대 결과: 실패하면 why 가 'no response' 대신 호스트 오류(UI thread busy 또는 screen not opened)로 바뀌고 open_diag.forms 에 막은 창 이름이 남아 A1 원인을 가릴 수 있.
+  - 되돌리기 태그: 20261128_self0338
+- 03:33 [VMO] VMO 자가 보완: AS-IS 실측(런처) 실패 탐지기 asislive_scan.py, 진단 지시, 영역 목록 covered
+  - 파일 3개: tools/Harness/rules/vmo_work_areas.csv, tools/Harness/prompts/vmo_work_asislive.md, tools/Harness/verify/asislive_scan.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0316
+- 03:11 [VMO] VMO 자가 보완: 신규 행 해제 판단에 프레임워크 Insert2(int) 포함(1조각: Insert2 인식만, 2165줄 W_ 주차 칸 해석은 다음 안)
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261128_self0259
+- 02:58 [VMO] 묶음 S-W: 보완 대상 발굴 예외 2행(끝난 미확인, DB 원래 로직·배치 호출 사람 확인)
+  - 파일 3개: tools/Harness/rules/improve_discover_ignore.csv, claim_proposal.js, orch-selfcheck.js
+  - 되돌리기 태그: 20261128_sw0256
+  - 세션: dd2cfcda
+- 02:57 [VMO] 묶음 S-Y: 보완 대상 발굴 D7 제외 조건에 탐지기 설명문 인용과 개선안 변경 전/후 문장 추가
+  - 파일 1개: tools/Harness/verify/improve_discover.py
+  - 되돌리기 태그: 20261128_sy
+- 02:57 [VMO] S-C 18차: DMF0021 수정 단추 권한·기간 칸 머리 값, DMF0020·DMF0021 콤보 변경 칸 검사 예외
+  - 파일 2개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: 남은 것: DMF0021 sValue.IndexOf( ) 2묶음 5건(InsertRow:3315, spdMain_ComboSelChange:4966·4970·5079·5115) 개선안 범위 밖, 원문 미확인.
+  - 되돌리기 태그: 20261128_sc15
+- 세션 4cc164f5 "VMO LOCKFACTS AS-IS 잠금 사실 해석 진단" 02:37~02:39, 지시 1건
+- 세션 4598600a "VMO DISCOVER 보완 대상" 02:39~02:41, 지시 1건
+- 세션 bf086c96 "LockFacts Insert2 신규 행 해제 판단" 02:46~02:56, 지시 1건, 화면 DMF0020
+- 세션 899444fa "반영 실패 개선안 원인 진단" 02:57~02:58, 지시 1건
+- 세션 f0ed1b96 "Facts_lockrules Insert2 인식 반영" 03:04~03:07, 지시 1건, 화면 DMF0020
+- 세션 29dd19e5 "사람 세션 작업 이어받기 진단" 03:12~03:16, 지시 1건
+- 세션 3dc0270e "Asislive_scan.py 실측 실패 탐지기" 03:21~03:28, 지시 1건, 화면 DMF0081, SCP0095, SCP0100, SSP0020, FP88888, FP06969
+- 세션 613db371 "ASISLIVE AS-IS 실측 실패 진단" 03:33~03:38, 지시 1건, 화면 SSP0020
+- 세션 7795f717 "AsisLive 화면 열기 대기 시간 맞춤" 03:43~03:46, 지시 1건, 화면 DMF0081, SCP0095, SCP0100
+- 세션 9d268ef7 "Vibe_Manager 자가진단" 05:51~05:55, 지시 1건
+- 세션 2fe3befa "U27 AI 주간 한도 토큰 만료 경고 표시" 06:00~06:02, 지시 1건, VM 파일 수정 2건(orch-usercheck.js 1, t_orch_usercheck.js 1)
+- 세션 ac823b41 "U13 중단 기록 24시간 기간 적용" 06:12~06:14, 지시 1건, VM 파일 수정 6건(orch-usercheck.js 4, t_orch_usercheck.js 2)
+- 세션 07bccf7f "LOCKFACTS 잠금 사실 해석 결함 진단" 08:40~08:42, 지시 1건
+- 세션 ad1903f8 "사업부 DIV 앞 두 자리 비교 개선안 반영" 08:48~08:56, 지시 1건, 화면 DMF0021, DMF0049
+- 세션 1f4600f7 "사람 세션 작업 이어받기 진단" 09:16~09:20, 지시 1건
+- 세션 9c3eb794 "원장 판정 결함 점검 K6 추가" 09:25~09:29, 지시 1건, 화면 SSP0003, SSP0060, SSP0021, SCP0020, SSP0015, SSP0200
+- 세션 9375a938 "repair_20261128092004 개선안 실패 원인 진단" 09:34~09:35, 지시 1건
+- 세션 ae485019 "AS-IS 사실 미해결 값 탐지기 facts_scan.py 추가" 09:40~09:44, 지시 1건
+- 세션 757fd179 "VMO 자가진단 S16 검사기 판정 결함 진단" 09:49~09:54, 지시 1건
+- 세션 2bed314c "VMO FACTS AS-IS 사실 추출기 미해결 값 진단" 09:54~09:56, 지시 1건
+- 세션 b44cd693 "AS-IS 실측 런처 실패 진단" 09:56~09:57, 지시 1건, 화면 SSP0020
+- 세션 b2ee98ea "FPC0100 엑셀 가져오기 SP 이름 확정" 10:07~10:13, 지시 1건, 화면 FP00100, FP00180
+- 세션 63bce195 "VMO 큰 그림 점검 일일 보고" 11:57~12:06, 지시 1건, 화면 DMF0004, SCP0028, SSP0014, SCP0111, SCP0005, SSP0005
+- 세션 27a02f0f "VM 사용자 지시 규칙 점검" 12:50~12:54, 지시 1건, 화면 SCP0037, SCP0122, SCP0084, SCP0131, SSP0024, SSP0060
+- 세션 a812839b "VMO 상황판 일자 표시 형식" 13:01~13:16, 지시 1건, VM 파일 수정 5건(orchestra.js 3, t_orch_ladder_card.js 2)
+- 세션 f96eeff2 "common_sync.py fetch 계정 지정" 13:26~13:27, 지시 1건
+- 세션 e791879f "VMO 기록 탭 이름 History 통일" 13:43~13:53, 지시 1건, VM 파일 수정 2건(orchestra.js 2)
+- 세션 8b5f7841 "LOCKFACTS 잠금 사실 해석 진단" 14:42~14:45, 지시 1건
+- 세션 9d0da4cb "SheetName ActiveSheet 같은 그리드 비교 참 해석" 14:51~15:00, 지시 1건, 화면 DMF0045, DMF0066, SSP0046
+- 세션 cafd6239 "DMF0003 다른 표 조회 예외 목록 등록" 15:11~15:12, 지시 1건, 화면 DMF0003, SCP0007
+- 세션 b22aca47 "DMF0021 기간 칸 예외 목록 등록" 15:23~15:24, 지시 1건, 화면 DMF0021
+- 세션 51a957d4 "사람 세션 작업 이어받기 진단" 15:30~15:33, 지시 1건
+- 세션 3c2275b9 "문서 생성 도구 human 영역 등록" 15:38~15:41, 지시 1건
+- 세션 88037368 "orch-usercheck 시스템 리마인더 블록 학습 결함 수정" 15:52~16:07, 지시 1건, VM 파일 수정 11건(orch-usercheck.js 10, t_orch_usercheck.js 1)
+- 세션 7f5490a4 "VMO 사용자 지적 학습 분류" 16:00~16:01, 지시 1건, 화면 SCP0028, SCP0005, SCP0016
+- 세션 ea101eff "VM 검증 학습 세션 지적 분석" 16:01~16:02, 지시 1건, 화면 SCP0028, SCP0005, SSP0020
+- 세션 339d114e "VMO 개선안과 sqllog_calls 소요" 16:02~16:04, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 49b1de22 "VMO 컨설팅 결과 확인과 개선항목 학습" 16:04~16:06, 지시 1건, 화면 SCP0028, SCP0005, DMF0042
+- 세션 eaa333af "VMO 개선항목 자율 진행 학습" 16:06~16:07, 지시 1건, 화면 SCP0028, SCP0005, DMF0008
+- 세션 4dccebd5 "VM 사용자 지시 규칙 점검" 16:23~16:28, 지시 1건
+- 세션 0b7b7417 "asis_live_rows.py AS-IS 시간 초과 판정 보완" 16:40~16:51, 지시 1건
+- 세션 0cf35cb6 "VMO FACTS AS-IS 사실 추출기 진단" 16:57~17:10, 지시 1건
+- 세션 cf2b8f88 "웹서비스 21·22 의미 분석 경로 추가" 17:15~17:21, 지시 1건
+- 세션 122d7001 "VMO 개선항목 진행 및 K2·K3 미검증 보완" 17:27~17:27, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 ffcbb3fd "QueryId 속성 대입 sink 추가" 17:33~17:40, 지시 1건, 화면 SCP0017, SCM0002, SCP0006, SCP0027, SCP0080, SCP0081
+- 세션 e1e22b0e "사용자 지시 규칙 점검 R276 누락" 18:04~18:06, 지시 1건
+- 세션 2615edb4 "반영 실패 개선안 원인 진단" 18:07~18:09, 지시 1건
+- 세션 a21287d6 "QueryId 속성 대입 추출 추가" 18:14~18:17, 지시 1건
+- 세션 cab0762a "facts_scan 예외 등록 QACommonDataBLL" 18:28~18:31, 지시 1건
+- 세션 b4f9111d "VMO 컨설팅 검토" 19:57~20:04, 지시 1건, 화면 SCP0111, DMF0021, DMF0003, FP00180, FP00100, DMF0008
+- 세션 49157c3c "Workbench, History 웹뷰 상태색 테마 변수화" 20:09~20:22, 지시 1건, VM 파일 수정 26건(workbench.js 14, history.js 11, t_webview_syntax.js 1)
+- 세션 0b1a3a9e "VISION 개선안 반영 실패 원인 진단" 20:28~20:29, 지시 1건
+- 세션 6b29570b "VISION 개선안 반영 실패 원인 진단" 20:35~20:36, 지시 1건
+- 세션 f7b030f8 "VMO 결과 JSON 해석 실패 재요청 개선안" 20:52~20:59, 지시 1건, VM 파일 수정 6건(orch-agent.js 2, orch-consult.js 2, orch-vision.js 1, t_json_retry.js 1)
+- 세션 7777fe24 "신규 화면 생성기 메뉴 버튼 권한 추가" 21:09~21:20, 지시 1건, 화면 DMF0004
+- 세션 c9dd8309 "VMO LOCKFACTS AS-IS 잠금 사실 해석 진단" 21:31~21:35, 지시 1건
+- 세션 64fba24f "사람 세션 작업 이어받기 진단" 21:35~21:40, 지시 1건
+- 세션 e7a5b733 "SCM0007 스프레드 이름 상수 비교 잠금 개선" 21:46~21:56, 지시 1건, 화면 SCM0007
+- 세션 ba1343dd "T720 조회 결과 존재 가드 잠금 규칙" 22:07~22:15, 지시 1건, 화면 DMF0020, DMF0021, DMF0048
+- 세션 775c1596 "VM 7일 실행 집계 상시 분석" 22:57~23:04, 지시 1건, 화면 SCP0005, SSP0005, DMF0003, DMF0049, SCM0007, SCP0111
+- 세션 e72426c9 "orch-improve 체인 실패 집계 추가" 23:09~23:11, 지시 1건, VM 파일 수정 5건(orch-improve.js 4, t_orch_improve.js 1), 화면 DMF0082
+- 세션 74bef9e9 "orch-improve Claude 호출 용도별 집계" 23:21~23:28, 지시 1건, VM 파일 수정 6건(orch-improve.js 5, t_orch_improve.js 1)
+- 세션 fb8fb1e6 "orch-improve stopActions 중지 묶음 집계" 23:39~23:41, 지시 1건, VM 파일 수정 4건(orch-improve.js 3, t_orch_improve.js 1), 화면 SCP0005, SSP0005, SSP0014, SCP0028
+- 세션 6e87cd8e "VMO FACTS AS-IS 사실 추출기 진단" 23:47~23:51, 지시 1건
+- 세션 a0bd8f16 "AsisFacts 수신 변수 형식 미해결 호출 개선" 23:59~2026-11-29 00:04, 지시 1건
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 30분 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 마지막 조회 실패 (resolved)
+- 개선안: 개선안 웹서비스 Sql.ExcuteProcedure 호출이 DataNoSql 로 이어진 미해결 행: T715 재추출 측정 뒤 남은 건수만 수신 변수 선언 형식 대조로 막음 (applied)
+- 개선안: 개선안 SAPRFC 배치 시퀀스 이름(SEQ1_ + 실행 인자 프로그램명) 2건을 탐지 예외로 등록 (applied)
+- 개선안: 개선안 BLL 공용 실행 메서드 안의 SP 이름(정의 XML 조회 값) 3건을 탐지 예외로 등록 (applied)
+- 개선안: 개선안 상시 분석 집계의 체인 칸에 실패 횟수와 실패 행(실행ID, 화면, 단계, 사유)을 넣음 (applied)
+- 개선안: 개선안 측정 추가: 상시 분석 집계의 Claude 호출을 용도별(출처, 작업 종류) 횟수와 소요 시간으로 나눔 (applied)
+- 개선안: 개선안 측정 추가: 같은 작업을 한 번에 멈춘 중지를 중지 조작 1건으로 묶어 집계에 stopActions 로 남김 (applied)
+- 개선안: 개선안 AS-IS 실측 기본 실측 실패 문구에 일괄 표의 사유(대상 화면 수, 계정, why, opened)를 넣음 (applied)
+- 개선안: 개선안 session_work_scan.py 가 7일 범위 밖 편집과 VMO 개선안 반영 편집을 사람 작업 횟수에서 뺌 (applied)
+- 개선안: 개선안 영역 목록에 검증 도구 사본(_verify_next)을 human 으로, 하네스 시험(tools/Harness/test)을 HARNESS 행에 넣음 (applied)
+- 개선안: 개선안 SCM0007 활성 스프레드 이름과 시트 이름 상수 비교(fps.Name == SpdSheet.siX)를 잠그는 컨트롤 기준으로 접음 (applied)
+- 개선안: 개선안 조회 결과 마지막 행 값 존재 가드를 T685 조회 결과 존재 가드에 넣음(같은 가드 안 바인딩 뒤 잠금만) (applied)
+- 개선안: 개선안 평가 재료 없는 3묶음(DMF0003 기준 월, DMF0049 허용 측정, DMF0003 붙여넣기 AS 사이트)을 예외 목록에 넣음 (applied)
+- 개선안: 개선안 컨설팅: 자가진단 S8 에 창 다시 로드 대기 오래됨 경고(대기 개선안, 가장 오래된 반영 시각)를 넣고, 다시 로드 알림을 대기가 남아 있으면 다시 띄움 (applied)
+- 개선안: 개선안 컨설팅: VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터, 시험 파일 신규 표시) (applied)
+- 개선안: 개선안 컨설팅: VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터) (superseded)
+- 개선안: 개선안 컨설팅: 자가진단 S8 에 창 다시 로드 대기 오래됨 경고(대기 개선안, 가장 오래된 반영 시각)를 넣고, 다시 로드 알림을 대기가 남아 있으면 다시 띄움 (superseded)
+- 개선안: 개선안 컨설팅: Workbench, History 웹뷰 상태색을 VS Code 테마 변수로 모으고 History 목록 행과 링크를 Tab, Enter 로 고를 수 있게 함 (applied)
+- 개선안: 개선안 컨설팅: 신규 화면 생성기와 화면 게이트에 메뉴 버튼 권한(useTabBtnPermissions, hasButton) 생성과 검사 추가 (applied)
+- 개선안: 개선안 쿼리 ID 속성 대입 목록에 QueryId(대소문자 다름) 추가 1단계: 설정, README, 결함 기록만 반영(전체 재추출과 BaseFormAsync 예외 등록은 2단계) (applied)
+- 개선안: 개선안 사용자 지시 R276 같은 문제: tools/Harness/verify/judge.py:2275 판마다 [:700]·[:1500] 으로 잘려 끝 구분자 '— 실측: ' 이 없어진 마지막 사용자판정 겹은 2271·2274 정규식이 벗기지 못해 2겹으로 남음(S (applied)
+- 개선안: 개선안 사용자 지시 R276 같은 문제: Doc/verify/SCP0111/verify_ledger.csv:1385 증거 칸에 '[사용자판정] … — 실측: 실측[T-34703d0c]: [사용자판정] …' 가 3겹 남음(11-19 13:16 저장, 11-27 수정 전 판). S (applied)
+- 개선안: 개선안 웹서비스 21·22 폴더를 의미 분석 경로(semanticAlwaysPaths)에 넣어 Sql 클래스 호출이 Framework DataNoSql·DataSql 로 잘못 전파되는 것을 막음 (applied)
+- 개선안: 개선안 쿼리 ID 속성 대입 sink 에 QueryId(대소문자 다름) 추가, SCP 18화면 qi.QueryId 대입 43곳을 호출 사실로 수집 (superseded)
+- 개선안: 개선안 저장소에 없는 QACommonDataBLL 대상 QA 일괄 저장 3메서드(호출자 0건)를 facts_scan 예외로 등록 (applied)
+- 개선안: 개선안 사용자 지시 R268 같은 문제: tools/AsisFacts/src/Link.cs:168 전파로 만든 사이트 수를 합계로만 남겨 모듈별 결과를 볼 수 없음 (applied)
+- 개선안: 개선안 사용자 지시 R270 같은 문제: tools/Harness/harness.json:18 TO-BE 실측(Playwright) 기본 표시 방식이 녹화(시험마다 webm, ffmpeg)임 (applied)
+- 개선안: 개선안 사용자 지시 R270 같은 문제: tools/AsisLive/asis_view.py:40 harness.json 에 asisLiveView 가 없거나 값이 잘못되면 창 띄우기로 돌아감(37, 39행도 'window'). 4행 설명도 '없으면 windo (applied)
+- 개선안: 개선안 사용자 지시 R270 같은 문제: tools/Harness/verify/set_live_view.py:29 키가 없을 때 AS-IS 기본값을 창 띄우기로 표시함. 11행 설명도 'window … 기본' (applied)
+- 개선안: 개선안 사용자 지시 R271 같은 문제: tools/VibeManager/orch-agent.js:307 orch.autoApplyAll true 여도 사건 개선안을 '승인 대기'로 적고, 313행이 사건 상태를 need-user(사용자 확인 필요)로 둠 (applied)
+- 개선안: 개선안 사용자 지시 R273 같은 문제: tools/VibeManager/orchestra.js:854 '지금 올림 점검'(vsLad) 단추 처리기가 vsFix 단추를 누를 때만 연결됨. 837행에서 다시 그리면 연결이 사라져 단추를 눌러도 orch:ladder 가 (applied)
+- 개선안: 개선안 사용자 지시 R274 같은 문제: tools/VibeManager/quick.json:2661 세션 범위 orch.autoImproveScope 를 hook(auto-improve-on-stop.js 19행)만 읽음. VM 환경설정 항목(quick.json (applied)
+- 개선안: 개선안 사용자 지시 R275 같은 문제: tools/Harness/verify/judge.py:3431 lock_rules.csv 를 줄 번호만으로 찾고 T688 에서 추가한 file 칸과 variant 칸을 보지 않아 다른 파일의 같은 줄 잠금 규칙 컬럼을 가져감 (applied)
+- 개선안: 개선안 사용자 지시 R263 같은 문제: tools/Harness/verify/asis_live_rows.py:109 AS-IS 조회 완료 판단(run.json find.how 가 timeout, timeout_running, host_exited)이나 호출 오류 표시(asis_ (applied)
+- 개선안: 개선안 사용자 지시 R265 같은 문제: tools/Harness/verify/gen_expect.py:665 신규 행 필수 칸(INPUT_TP_CD M/IM) 중 팝업 칸(FPTextModal)은 라벨 '*' 칸일 때만 팝업 선택(popcell)이고 나머지는 'E2E_S (applied)
+- 개선안: 개선안 사용자 지시 R268 같은 문제: tools/AsisFacts/src/Program.cs:134 추출 결과 로그가 전체 합계 한 줄뿐이고 DM, SCP, SSP, FP, Common 모듈별 줄이 없음(Semantic.cs 858행은 모듈별) (applied)
+- 개선안: 개선안 문서 생성 도구 영역을 사람 판단 영역(human)으로 등록 (applied)
+- 개선안: 개선안 사용자 지적 학습이 데스크톱 앱 연결 세션 안내 블록 뒤 사람 프롬프트를 버리는 결함 수정과 소급 학습 (applied)
+- 개선안: 개선안 같은 그리드의 SheetName 과 ActiveSheet.SheetName 비교 = 참으로 해석 (applied)
+- 개선안: 개선안 DMF0003 AS 사이트·FCST TYPE 다른 표 조회 조건 = 예외 목록 등록 (applied)
+- 개선안: 개선안 DMF0021 기간 칸 머리 날짜와 오늘+3개월 비교 = 예외 목록 등록 (applied)
+- 개선안: 개선안 사용자 지시 R27 같은 문제: tools/VibeManager/orchestra.js:837 VMO 상황판이 일자를 문자열로 잘라 보임. 837줄 다시 로드 대기 시각, 831줄 String(r.at//'').slice(5,16).replace('T',' (applied)
+- 개선안: 개선안 사용자 지시 R10 같은 문제: tools/CommonSync/common_sync.py:446 Source Download & Merge(FE, BE)의 fetch 가 원격 이름(common)만 쓰고 계정을 지정하지 않아 PC 전역 자격증명 사용자에 기댐. (applied)
+- 개선안: 개선안 사용자 지시 R156 같은 문제: tools/VibeManager/orchestra.js:495 VMO 기록 탭이 한글 설정에서 '작업 이력' 으로 보여 WORKBENCH 같은 종류 탭 이름 'History'(workbench.js 2273줄)와 다름. 49 (applied)
+- 개선안: 개선안 의미 분석 호출 지점 검색을 참조하는 다른 프로젝트 컴파일까지 넓혀 FPC0100 엑셀 가져오기 팝업 SP 이름 확정 (applied)
+- 개선안: 개선안 생성자 호출 지점이 없는 엑셀 가져오기 팝업 3종(FPC0001·FP00180·FP00100 LineImportPopup) 15행 예외 등록 (applied)
+- 개선안: 개선안 표시 칸 '현재 그리드에 없음' 해당없음 탐지에서 판정 보정 도입 전 측정분을 재측정 대기로 분리 (applied)
+- 개선안: 개선안 AS-IS 사실 추출기 미해결 값 탐지기(facts_scan.py 신규)와 진단 지시를 만들어 FACTS 영역을 VMO 가 맡음 (applied)
+- 개선안: 개선안 AS-IS 사실 추출기 미해결 값 탐지기(facts_scan.py)와 진단 지시를 만들어 FACTS 영역을 VMO 가 맡음 (superseded)
+- 개선안: 개선안 원장 판정 결함 점검에 K6 추가: 표시 판정이 '표시=Y' 인 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정) (applied)
+- 개선안: 개선안 사업부 값 앞 두 자리 비교를 DIV[a:b] 로 해석(괄호 감싼 조회조건 컨트롤 · 조회조건을 저장한 필드) (applied)
+- 개선안: 개선안 평가 재료 없는 원자 2종 예외 등록(DMF0021 편집 시작 칸 위치 비교 · DMF0008 정비 표 더블클릭 행 사업부) (applied)
+- 개선안: 개선안 AI 주간 한도 조회가 로그인 토큰 만료로 실패하면 사용자 지적 U27 을 사건 대신 경고로 표시 (applied)
+- 개선안: 개선안 창 다시 로드 중단 기록 빠짐(U13) 판정에 24시간 기간 적용, 지난 건은 경고로 표시 (applied)
+- 개선안: 개선안 화면 열기 대기 시간 맞춤과 실패 때 열린 창 기록 (applied)
+- 개선안: 개선안 AS-IS 실측(런처) 실패 탐지기 asislive_scan.py, 진단 지시, 영역 목록 covered (applied)
+- 개선안: 개선안 신규 행 해제 판단에 프레임워크 Insert2(int) 포함(1조각: Insert2 인식만, 2165줄 W_ 주차 칸 해석은 다음 안) (applied)
+- 개선안: 개선안 D7 제외 조건에 탐지기 설명문 인용과 개선안 '변경 전/후' 문장 추가 (applied)
+- 개선안: 개선안 끝난 미확인(보류 안의 자동 반영 제외)을 발굴 예외로 등록 (applied)
+- 개선안: 개선안 DB 원래 로직과 배치 호출 여부 미확인을 사람 확인 대상으로 등록 (applied)
+- 개선안: 개선안 신규 행 해제 판단에 프레임워크 Insert2(int) 포함 (superseded)
+- 개선안: 개선안 DMF0021 수정 단추 권한 값, 기간 칸 머리 값 예외 등록 (applied)
+- 개선안: 개선안 DMF0020, DMF0021 콤보 변경 칸 검사 예외 등록 (applied)
 
 ## 2026-11-27
 
-변경 6, 세션 8, Claude 호출 8, 사건 3, 개선안 4
+변경 63, 세션 52, VM 실행 7, Claude 호출 50, 사건 13, 개선안 44
 
+- 22:40 [VMO] VMO 자가 보완: orch-history.js, orch-selfcheck.js 상태 파일 쓰기 함수에 일시 실패 재시도 적용과 시험이 쓰기 함수 정의 줄을 검사하게 함
+  - 파일 40개: tools/VibeManager/orch-history.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_gate_fe_page.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self2229
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, e2b32fca, 28d7a88a, 391009a2, 98ce2a67, a998972c, dbdb5a78
+- 22:26 [VMO] VMO 자가 보완: 저장 세부 시험의 칸별 왕복 시간을 입력, 저장 응답, 재조회, 원복 저장 구간으로 나눠 기록
+  - 파일 2개: tools/E2E/lib/saveprobe.ts, Doc/e2e/specs/_verify.spec.ts
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 다음 SCP0005 CheckList 로그에서 구간 초가 붙은 '[저장 세부] … 끝' 줄 수: 반영 전 0 → 반영 뒤 왕복한 칸 수(반영 전 미측정).
+  - 되돌리기 태그: 20261127_self2214
+- 22:13 [VMO] VMO 자가 보완: CheckList 실행 중 도구가 끝날 때마다 단계 시간을 파일에 남겨 중지된 실행도 단계별 시간이 남게 함
+  - 파일 1개: tools/Harness/verify/run_verify.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self2202
+- 21:39 [VMO] VMO 자가 보완: VM 상태 파일 쓰기 재시도 누락 4곳(orch-vision writeJson, orch-ledger writeAll·setMode·재개 기록) 보완과 시험이 모듈별 쓰기 함수 정의를 검사하게 함
+  - 파일 11개: tools/VibeManager/orch-vision.js, tools/VibeManager/orch-ledger.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_gate_fe_page.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_orch_ledger.js, tools/VibeManager/test/t_orch_plans.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self2124
+  - 세션: dd2cfcda, 4f30164e, e2b32fca, a998972c, dbdb5a78
+- 21:04 [VMO] S-C 17차: DMF0021 편집 시작 칸 조건 평가 재료 없음 예외
+  - 파일 4개: tools/Harness/rules/lockfacts_scan_ignore.csv, facts_lockrules.py, lockfacts_scan.py, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: 미실행: --regen-compare(실파일 재생성
+  - 되돌리기 태그: 20261127_sc14
+- 21:02 [VMO] 사람 세션 작업 수집: 결함 기록에 없는 T번호 제외, T번호를 고친 곳 영역에만 붙임 · ANALYSIS 영역 = human
+  - 파일 3개: session_work_scan.py, _checker_defects.md, vmo_work_areas.csv
+  - 되돌리기 태그: 20261127_sw2041
+- 21:02 [VMO] 묶음 S-Y: 보완 대상 발굴 D7 기간 적용, 끝난 보고와 탐지기 설명문 제외, 사람 확인 대상 예외 4행
+  - 파일 2개: tools/Harness/verify/improve_discover.py, tools/Harness/rules/improve_discover_ignore.csv
+  - 되돌리기 태그: 20261127_sy
+- 21:01 [VMO] VMO 자가 보완: 화면 본체와 같은 클래스인데 csproj 에 없는 공용 프로젝트 사본 파일의 메서드를 잠금 사실에서 뺌
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self2042
+- 20:33 [VMO] VMO 자가 보완: 새 VM 시작 때 사건 기록 끝 24시간을 상태에 다시 넣어 이전 창이 끝 기록 없이 남긴 체인, Claude 호출, 프로세스를 끊김 알림과 끊김 기록(run.cut)으로 처리
+  - 파일 33개: tools/VibeManager/orch-state.js, tools/VibeManager/test/t_orch_reloadcut.js, tools/VibeManager/test/t_chain_abort.js, tools/VibeManager/test/t_chain_resume.js, tools/VibeManager/test/t_claude_usage.js, tools/VibeManager/test/t_job_par.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_orch_agent.js 외
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 실데이터(읽기만): events.jsonl 에서 끝 기록과 run.cut 이 없는 체인 중 24시간 안에 시작한 것은 반영 전 1건(SCP0005_1795743589336)이고, 반영 뒤 창을 다시 로드하면 run.cut 1줄에 이 runId 가 들어감(11-28 10:39 전에 다시 .
+  - 되돌리기 태그: 20261127_self2014
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, e2b32fca, 28d7a88a, 98ce2a67, dae7943d
+- 20:09 [VMO] VMO 자가 보완: 컨설팅: E2E 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록
+  - 파일 3개: tools/Harness/verify/e2e_shard.py, tools/Harness/verify/run_verify.py, tools/Harness/verify/timing_report.py
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤 확인: 사용자가 실행한 다음 CheckList 의 run_timing.json 최신 행에 e2e_workers 칸이 있는지(VMO 는 CheckList 를 돌리지 않음).
+  - 되돌리기 태그: 20261127_self1948
+- 20:05 [VMO] 창 응답 없음으로 끝난 작업의 중단 기록 보충(job.cut), U13 이 그 줄을 중단으로 셈
+  - 파일 3개: job-runner.js, job.json, orch-usercheck.js
+  - 미확인 2건: 남은 일: 호스트가 12:50:21 부터 멈춘 원인 미확인(같은 시각 selfcheck 282초 끝, CPU 프로파일 파일 미발견). / run.cut 이 이번에 안 남은 원인(orch-watch, S-Y/S-Z 몫) 미확인.
+  - 되돌리기 태그: 20261127_sw
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 20:04 [VMO] S-Z 21차: 자가진단 S4 가 도구 등록부 미등록만 찾으면 inventory_check.py --write-registry 로 등록부 갱신
+  - 파일 1개: tools/VibeManager/orch-selfcheck.js
+  - 미확인 3건: 실제 tools/Harness/README.md 갱신과 다음 자가진단 S4 count 0. / 이 세션은 README 를 바꾸지 않았음. / orch-selfcheck 는 창 다시 로드 뒤 적용.
+  - 되돌리기 태그: 20261127_sz21
+  - 세션: d1e7f3cd, dd2cfcda, 28d7a88a, dbdb5a78
+- 19:47 [VMO] VMO 자가 보완: 컨설팅: 사용자 지적 U13 '판정 근거 없음' 경고를 기록 시각으로 나눠 옛 기록과 창 다시 로드 중단 기록 빠짐을 구분
+  - 파일 16개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_job_list.js, tools/VibeManager/test/t_orch_ccwork.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_orch_ladder.js 외
+  - 미확인 3건: 빠진 원인은 미확인(workbench.js:177~183 기록 경로) / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤 확인: 다음 S13 에서 J20261127_103949 가 fail 로 바뀌는지, 그 사건이 진단으로 넘어가는지.
+  - 되돌리기 태그: 20261127_self1935
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, 98ce2a67, a998972c, dbdb5a78
+- 19:34 [VMO] VMO 자가 보완: 컨설팅: 삭제 안은 반영 경로 코드(orch-improve.js, orch-selfcheck.js)가 창 로드 뒤 바뀌었으면 창 다시 로드 뒤로 반영을 미룸
+  - 파일 29개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_orch_apply_recover.js, tools/VibeManager/test/t_orch_applyfail.js 외
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 뒤 확인: 다음 삭제 안 반영 때 snap/prop_<id> 에 대상 사본이 없는지와 이력 줄.
+  - 되돌리기 태그: 20261127_self1921
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, e2b32fca, 28d7a88a, 391009a2, 98ce2a67, a998972c, dbdb5a78
+- 19:21 [VMO] VMO 자가 보완: 컨설팅: 사용자 승인 반영(approveHeld)에도 반영 전 준비 확인 적용, DB MODE 에서 nscm-fe·nscm-be 대상이면 반영을 시작하지 않음
+  - 파일 40개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfapply.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_gate_fe_page.js 외
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1029, 20261127_self1245, 20261127_self1906
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, e2b32fca, 28d7a88a, 391009a2, 98ce2a67, a998972c, dbdb5a78
+- 16:38 [CheckList 엔진] S-C 16차: K2 남은 5행(T709)
+  - 지시: "K2 남은 5행도 보완해줘"
+  - 파일 7개: checker_defect_scan.py, mapping_trace.py, judge.py, checker_scan_fixed.csv, tools/Harness/verify/checker_defect_scan.py, tools/Harness/verify/judge.py, tools/Harness/rules/checker_scan_fixed.csv
+  - 미확인 2건: judge.py 는 실원장에만 써서 실원장 재판정은 하지 않음. / SCP0104·SCP0111·SSP0023 다음 판정 때 문구 확인.
+  - 되돌리기 태그: 20261127_sc13
+- 16:30 [CheckList 엔진] S-C 15차: K3 남은 25행 문구(T708)
+  - 지시: "K3 남은 25행 문구도 보완해줘"
+  - 파일 4개: savecheck.ts, tools/E2E/lib/savecheck.ts, savecheck.selftest.js, tools/Harness/rules/checker_scan_fixed.csv
+  - 미확인 9건: 8화면(SCP0041 / SCP0096 / SCP0104
+  - 되돌리기 태그: 20261127_sc12
+- 14:40 [VMO] VMO 자가 보완: resolveSrc 가 같은 메서드의 '다른 칸이면 return' 문장에서 원천 칸을 읽게 함
+  - 파일 1개: Doc/e2e/specs/_verify.spec.ts
+  - 미확인 3건: playwright --list 는 권한 차단으로 미실행 / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 2건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 SCP0020 해당 탐지 행 수 감소 확인. / tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.spec.ts --list 로드 정상..
+  - 되돌리기 태그: 20261127_self1427
+- 14:22 [VMO] VMO 자가 보완: 원장 생성과 원천 읽기가 DefColumns 외 상수(DefPack 등)와 변수 칸(iCol, e.Column)의 칸 이름을 읽게 함
+  - 파일 2개: tools/Harness/verify/ledger.py, Doc/e2e/specs/_verify.spec.ts
+  - 미확인 4건: v1 engine_selfcheck: 반영 전 미측정(편집 전 실행 누락, 참고 = 커밋본 Doc/verify/_engine_selfcheck.json 2026-11-27 01:36:57 PASS) → 반영 뒤 PASS(TSC 0·SELFTEST_PY 0·PY_COMPILE 0, 59.5초, 14:15경). / v3 권한 차단으로 미실행. / VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1408
+- 14:07 [VMO] VMO 자가 보완: 연쇄 자동 채움과 값 변경 없이 편집 종료 행에서 대상이 원천 칸 자신이면 같은 칸 다른 행 전파를 재고, 못 재면 사유를 구분해 ERROR 로 씀
+  - 파일 1개: Doc/e2e/specs/_verify.spec.ts
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '원천 컬럼 분기 해석 불가' 탐지 행 수 감소 확인..
+  - 되돌리기 태그: 20261127_self1346
+- 14:06 [CheckList 엔진] U30 미검증 해소 없이 재측정 감지기: 체인 '문서 1판' 단계(--docs)를 측정에서 뺌
+  - 파일 2개: checklist_run.py, orch-usercheck.js
+  - 되돌리기 태그: 20261127_sw
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 13:39 [VMO] VMO 자가 보완: 폼 저장형 생성 시나리오 영역 FORMSCEN 신설: 탐지기 formscen_scan.py(신규), 진단 지시 vmo_work_formscen.md(신규), 영역 행 covered
+  - 파일 3개: tools/Harness/rules/vmo_work_areas.csv, tools/Harness/prompts/vmo_work_formscen.md, tools/Harness/verify/formscen_scan.py
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1327
+- 13:25 [VMO] VMO 자가 보완: Division 콤보 변경 이벤트의 바뀐 칸 검사(e.Column) 8원자를 평가 재료 없음 예외로 등록
+  - 파일 3개: tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1312
+- 13:25 [VMO] S-C 14차: VMO 개선안 20261127130848_SELF_3 발굴 예외 4행
+  - 지시: "unverified_resolve.py:38 utf-8-sig · --selftest OK, mapping_trace.py:2591 문자열."
+  - 되돌리기 태그: 20261127_sc11
+- 13:22 [VMO] S-C 13차: VMO 개선안 3건(17화면 잠금 사실 · session_work_scan 2건)
+  - 지시: "20261127130848_SELF_2, 20261127131232_SELF, 20261127130848_SELF 맡음(claim S-C)."
+  - 파일 5개: facts_lockrules.py, session_work_scan.py, _checker_defects.md, vm-orchestra.md, .vibe/orch/selfcheck/session_work_state.json
+  - 미확인 1건: improve_discover D7 session:f44cf808 묶음 사라짐(실제 session_work.json 은 다음 VMO 실행 때 갱신).
+  - 되돌리기 태그: 20261127_sc10
+- 13:17 [VMO] S-C 12차: VMO 개선안 2건 잠금 원자 해석(T693·T694)
+  - 지시: "맡은 세션 없는 대기 개선안 8건 중 facts_lockrules.py 대상 2건을 맡음(claim S-C). 20261127130639_SELF 는 상태 approved 라 맡기 거부(SKIP)."
+  - 파일 3개: tools/Harness/verify/facts_lockrules.py, lockfacts_scan.py, .vibe/orch/selfcheck/lockfacts_scan.json
+  - 되돌리기 태그: 20261127_sc9
+- 13:12 [CheckList 엔진] S-C 11차: 검사기 판정 결함 묶음 K5·D1 신규행·K2·K3 (T690·T691·T692)
+  - 지시: "54, 조정 세션 전달 '계속 개선항목 찾아서 진행'): S16 checker_scan.json(12:41) 묶음 ① K5 199행 ② D1 신규행 없음 687행 ③ K2 1,050행·K3 1,013행."
+  - 파일 5개: Doc/e2e/specs/_trace.spec.ts, tools/E2E/lib/insertpre.ts, Doc/e2e/specs/_verify.spec.ts, tools/Harness/rules/checker_scan_fixed.csv, tools/Harness/verify/checker_defect_scan.py
+  - 미확인 3건: 실화면 효과(T690·T691)는 다음 CheckList 뒤. / .vibe/orch/selfcheck/checker_scan.json 은 다음 S16 실행 때 새 결과로 바뀜(awaiting_rerun 키 추가 / orch-checkerscan.js 표시 연결은 안 함).
+  - 되돌리기 태그: 20261127_sc8
+- 13:02 [VMO] S-Z 20차: DB MODE 에서 nscm-fe, nscm-be 대상 안은 승인해도 반영 전 사본 없이 멈춤
+  - 파일 3개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfapply.js
+  - 미확인 2건: VS Code 실화면. / 이 수정은 13:02 설치 폴더 복사라 12:57 로드된 VMO 에는 아직 없음(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1245, 20261127_self1029, 20261127_sz20, 20261127_sz19
+  - 세션: d1e7f3cd, dd2cfcda, e2b32fca, 28d7a88a, 391009a2, dbdb5a78
+- 12:39 [VMO] S-Z 19차: 자가진단 S10 이 크기 상한 없이 쓰는 서버 로그를 알려 줌
+  - 파일 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_s10_grow.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_sz19
+  - 세션: d1e7f3cd, dd2cfcda, 28d7a88a, dbdb5a78
+- 12:36 [Git] S-C 10차: _trace.spec.ts 잠금 규칙 파일 이름 일치 · T688·T689 켬
+  - 지시: "3x): _trace.spec.ts 파일 일치 보완 진행."
+  - 파일 3개: Doc/e2e/specs/_trace.spec.ts, edit_expect.csv, lock_rules.csv
+  - 미확인 1건: DMF0042 CheckList D3 결과(사용자 실행 몫).
+  - 되돌리기 태그: 20261127_sc7
+- 12:30 [VMO] VMO 자가 보완: VM 고정 문구 문장 규칙 위반 정리 2건(orch-sessionwork.js)
+  - 파일 1개: tools/VibeManager/orch-sessionwork.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1143
+  - 세션: 0af975be, a50f23cb
+- 12:05 [CheckList 엔진] 묶음 S-W: VMW, Workbench CheckList 진행에 1판 목표 대비 경과 막대
+  - 파일 4개: webview-kit.js, jobs.js, harness.json, workbench.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 뒤 CheckList 실행 중 카드와 Workbench 판 막대).
+  - 되돌리기 태그: 20261127_sw, 20261127_sw2, 20261127_sw4
+  - 세션: 8a8d6c8b, 4f30164e
+- 11:54 [CheckList 엔진] S-Z 18차: CheckList 시간 효과 집계에 1판 전 중지 표시, VM 체인 밖 CheckList 포함
+  - 파일 4개: orch-vision.js, /run_timing.json, tools/VibeManager/orch-vision.js, tools/VibeManager/test/t_orch_vision.js
+  - 미확인 3건: 지시문 1-2 = stopNoDoc 행은 판정 제외, direct 행은 같은 기준, openChain 행은 미확인. / VS Code 실화면(창 다시 로드 필요). / 다음 Overall Review 가 새 규칙으로 판정하는지.
+  - 되돌리기 태그: 20261127_sz18
+  - 세션: dd2cfcda, a998972c
+- 11:34 [VMO] VMO 자가 보완: VM 고정 문구 문장 규칙 위반 정리 9건(orch-checkerscan.js)
+  - 파일 4개: tools/VibeManager/orch-checkerscan.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_afterwork.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_self1100
+  - 세션: 0af975be, 4f30164e, a998972c, dbdb5a78
+- 11:33 [룰·hook] S-Z 17차: 창 종료로 끊긴 반영은 다시 대기, hook·settings 대상은 세션 반영 필요로 돌림
+  - 파일 6개: orch-improve.js, .claude/settings.json, orch-selfcheck.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfapply.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261127_sz17
+  - 세션: d1e7f3cd, dd2cfcda, e2b32fca, 28d7a88a, 391009a2, dbdb5a78
+- 11:25 [VMO] VMO S16 보완 대상 발굴 확장: 작업 영역 엔진 · 사람 세션 작업 이어받기 · 발굴 D1~D7
+  - 지시: "사람이 진행한 데스크톱 작업과 VS Code 에서 보완한 것을 VMO 가 자발적으로 도출해서 보완 · 이어받기에 더해 보완 대상 도출을 폭넓게 VMO 기능으로."
+  - 파일 11개: tools/VibeManager/orch-sessionwork.js, tools/Harness/rules/vmo_work_areas.csv, tools/Harness/verify/session_work_scan.py, tools/Harness/verify/improve_discover.py, tools/Harness/rules/improve_discover_ignore.csv, tools/Harness/prompts/vmo_work_discover.md, tools/VibeManager/orch-checkerscan.js, tools/Harness/prompts/vmo_work_lockfacts.md 외
+  - 미확인 2건: D7 사람 세션 미확인 문장. / 실제 VMO 안에서 진단 → 개선안 등록 → 자동 반영은 VS Code 창 다시 로드 뒤 S16 점검 또는 작업 종료 뒤에 돎.
+  - 되돌리기 태그: 20261127_sesswork
+  - 세션: 0af975be, d1e7f3cd, dd2cfcda, a50f23cb, 28d7a88a, dbdb5a78
+- 11:24 [VMO] U21 반영 실패 집계에서 같은 안이 나중에 반영 완료된 실패 제외
+  - 파일 1개: orch-usercheck.js
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 11:18 [VMO] 작업 종료 이어가기 후보에 자가진단 실패 추가
+  - 파일 4개: .claude/hooks/auto-improve-on-stop.js, .vibe/orch/selfcheck/raised.json, result.json, claim_proposal.js
+  - 되돌리기 태그: 20261127_3acd3c
+- 11:16 [VMO] S-Z 16차: 반영 파일 집합 1회 계산(applySet), 설치 폴더 복사에서 다른 작업 변경 뺌
+  - 파일 2개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js
+  - 미확인 3건: t_orch_improve.js 사례 5건(다른 작업이 바꾼 workbench.js = foreign, 복사 목록과 CHANGELOG 목록에 없음, AI 가 새로 만든 대상 밖 orch-helper.js = aiNew, 대소문자 달라도 맞춤, 삭제 안 로그 대상 = skipped, 변경 감지 미실행 = 대상만 복사, readOps 1곳) ALL PASS. / VS Code 실화면(창 다시 로드 필요). / 실제 VMO 반영 1회에서 복사 목록이 줄었는지는 다음 자가 보완 반영 기록에서 확인.
+  - 되돌리기 태그: 20261127_sz16
+  - 세션: d1e7f3cd, dd2cfcda, e2b32fca, 28d7a88a, 391009a2
+- 11:14 [VMO] 묶음 S-W: user_checks.json U12, U26 고친 기록과 화면 확인 표시
+  - 파일 3개: t_webview_theme_sel.js, orch-usercheck.js, orchestra.js
+  - 되돌리기 태그: 20261127_sw2
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 11:14 [VMO] 시험 전체 실행기: 예외로 끝난 시험의 stderr 끝부분 기록
+  - 파일 2개: t_claude_usage.js, test/run_all.js
+  - 미확인 2건: run_all 11:00~11:06 에서 t_claude_usage.js 가 PASS 6 뒤 예외로 끝났는데 결과에 마지막 줄만 남아 원인 미확인(11-26 3파일도 같은 모양) / run_all 을 background 로 띄웠을 때 2번 중간에 끊긴 원인(S-Y 10:43, 11:00 보고)
+  - 세션: d1e7f3cd
+- 11:13 [VMO] 묶음 S-W: VMW 작업 목록 '기록 깨짐' 상태 글자, 열기 알림
+  - 파일 7개: jobs.js, job.json, job-runner.js, orchestra.js, orch-usercheck.js, user_checks.json, result.json
+  - 되돌리기 태그: 20261127_sw, 20261127_sw3
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 11:06 [CheckList 엔진] S-Z 15차: 묶음 표기 제목의 삭제 안도 삭제 안으로 판정, 삭제 안의 없는 대상은 준비 실패 아님
+  - 파일 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfapply.js
+  - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
+  - 되돌리기 태그: 20261123_self, 20261123_self11, 20261127_self1029, 20261127_sz15
+  - 세션: d1e7f3cd, dd2cfcda, 28d7a88a, dbdb5a78
+- 11:05 [VMO] 묶음 S-W 후속: VMW 작업 목록 누락 보완, 상황판 AI 한도 표시값 보고
+  - 파일 7개: job-runner.js, orchestra.js, job.json, orch-usercheck.js, test/t_job_list.js, ui.json, jobs.js
+  - 되돌리기 태그: 20261127_sw, 20261127_sw2
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 11:01 [VMO] VMO S16 잠금 사실 해석 결함 탐지·진단 추가
+  - 지시: "세션이 손으로 하던 VMO 보완(AS-IS 잠금 사실 해석 결함 T678~T686)을 VMO 가 찾아서 하도록 기능 추가."
+  - 파일 7개: tools/VibeManager/orch-checkerscan.js, lockfacts_scan.py, facts_lockrules.py, _checker_defects.md, _ENGINE_MASTER.md, orch-afterwork.js, orch-selfcheck.js
+  - 미확인 1건: 실제 VMO 진단(Claude 호출)과 개선안 자동 반영은 창 다시 로드 뒤 다음 S16 점검 또는 작업 종료 뒤에 돎.
+  - 되돌리기 태그: 20261127_lockfacts
+  - 세션: 0af975be, d1e7f3cd, dd2cfcda, 28d7a88a, dbdb5a78
+- 10:56 [CheckList 엔진] S-Z 14차: Overall Review 문장 규칙 판정 = 효력 뒤 잔량 0, 새 위반 24시간 안 정리
+  - 파일 2개: tools/VibeManager/orch-vision.js, tools/VibeManager/test/t_orch_vision.js
+  - 미확인 2건: 다음 Overall Review 결과에 효력 시각, 잔량, 정리 소요가 들어가는지(창 다시 로드 뒤 다음 점검). / 단계 3 hook, settings.json 등록은 이 안에서 손대지 않음.
+  - 되돌리기 태그: 20261127_sz14
+  - 세션: dd2cfcda, a998972c
+- 10:55 [VMO] S-C 9차: 본체 파일이 여럿인 화면 잠금 규칙(T688·T689) · 시험 파일 보완 전까지 꺼 둠
+  - 지시: "37, 조정 세션 전달): 하위 세션에서 개선 항목을 찾아 보완. 맡은 영역 tools/E2E, tools/Harness/verify."
+  - 파일 9개: claim_proposal.js, checker_scan.json, judge.py, tools/Harness/verify/facts_lockrules.py, lock_rules.csv, mapping_trace.py, coverage.py, feature_inventory.py 외
+  - 미확인 2건: 켜짐 뒤 DMF0042 D3 결과. / 시험 파일(_trace.spec.ts :2306 condOfLine, :2328 TRACE d3, :3384 D3 조건부 잠금 시험) 보완은 담당 세션 몫.
+  - 되돌리기 태그: 20261127_sc6
+- 10:54 [VMO] 묶음 S-W: 사용자 지적 감지기 U17 jobListShown, U28 aiUsageShown
+  - 파일 7개: user_checks.json, orch-usercheck.js, job.json, jobs.js, job-runner.js, ai_usage_state.json, orchestra.js
+  - 되돌리기 태그: 20261127_sw
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
+- 10:53 [VMO] 실행 기록 해석 공용 모듈 orch-evkind.js
+  - 파일 5개: orch-improve.js, orch-state.js, orch-evkind.js, orch-usercheck.js, orch-watch.js
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, e2b32fca, 28d7a88a, 391009a2, 98ce2a67, dae7943d
+- 10:50 [Workbench] 묶음 S-Y 2차: 절전 뒤 거짓 사건(U27, R4, R5), History 칸 테마 색(U12), 파일 탭 Ctrl+A 범위(U26)
+  - 파일 15개: orch-usercheck.js, state.json, orch-watch.js, orchestra.js, workbench.js, history.js, flow-panel.js, menu-view.js 외
+  - 미확인 3건: VS Code 실화면(창 다시 로드 필요). / U12 색, U26 Ctrl+A 는 사용자 화면 확인 필요. / user_checks.json U12, U26 상태(no-detector)는 파일 소유가 S-W 로 넘어가 고치지 않음.
+  - 되돌리기 태그: 20261127_sy
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67, a998972c, dbdb5a78
+- 10:48 [VMO] S-Z 13차: 구조 개선 뒤 L4 올림을 재발 서명 기준으로 교체
+  - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 실제 VMO 에서 structWatchDays 기본 3일이라 20261122000646_SELF 묶음은 관찰 기간이 지나 이번 판정 대상 아님.
+  - 되돌리기 태그: 20261127_sz13
+  - 세션: dd2cfcda
+- 10:34 [VMO] S-Z 12차: 구조 개선안 재발 서명(recurSig) 저장과 소급
+  - 파일 5개: tools/VibeManager/orch-recursig.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-ladder.js, .claude/skills/vmo-diagnosis-ladder/SKILL.md, tools/VibeManager/test/t_run_end.js
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / funcs 를 결함 절과 대조하는 판정과 L4 올림 교체는 단계 3.
+  - 되돌리기 태그: 20261127_sz12
+  - 세션: d1e7f3cd, dd2cfcda, e2b32fca, 28d7a88a, 391009a2
+- 10:28 [룰·hook] VM 고정 문구 쓰기 시점 문장 규칙 경고 hook
+  - 파일 4개: .claude/hooks/check-vm-doc-style.py, tools/Docs/doc_style.py, .claude/settings.json, .claude/hooks/README.md
+  - 미확인 1건: 다음 Claude Code 세션부터 hook 이 실제로 불리는지(설정 변경은 세션 시작 때 읽힘)
+- 10:19 [VMO] S-Z 11차: 변경 절 종류에 같은 방식 반영(propagate) 추가, 결함 절 고친 파일 구분
+  - 파일 5개: tools/VibeManager/orch-history.js, tools/VibeManager/orch-ladder.js, .claude/skills/vmo-diagnosis-ladder/SKILL.md, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_history_kind.js
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / L4 올림 변경은 단계 3, recurSig 저장은 단계 2.
+  - 되돌리기 태그: 20261127_sz11
+  - 세션: dd2cfcda, dbdb5a78
+- 10:18 [VM 기타] S1 정의 안 된 이름 검사 켬
+  - 지시: "18 "켬"): tools/Harness/harness.json orch.selfUndefCheck true"
+- 10:16 [VMO] 타임라인 분 단추 오류, S1 정의 안 된 이름 검사(기본 꺼짐)
+  - 파일 4개: workbench.js, orchestra.js, orch-selfcheck.js, harness.json
+  - 미확인 2건: vm_errors.jsonl 기록 0건이라 실제로 눌렸는지는 미확인 / VMO 상황판 타임라인 단추 동작(창 다시 로드 필요)
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, 28d7a88a, dbdb5a78
+- 10:04 [VMO] VMO Overall Review 카드 갱신 오류 'p is not defined'
+  - 파일 1개: workbench.js
+  - 미확인 1건: VMO 화면 Overall Review 카드의 지난 결과 목록 표시(창 다시 로드 필요)
+  - 세션: 8a8d6c8b, 4f30164e
 - 01:42 [VMO] VMO 자가 보완: 설계 결정 해당없음이 코드·메타 문자열 부분 일치로 무관 행까지 덮음
-  - 지시: "개선안 20261127011427_SELF 승인(VM 자가진단 S16 S16/K3). 근거 = 입력 S16/K3. tools/Harness/verify/judge.py:2995 대조 범위 = target + condition[:600] + expected[:200], :3005 'any(t.upper() in hay …)' 부분 일치. DMF0042 원장 "
   - 파일 2개: tools/Harness/verify/judge.py, Doc/verify/_checker_defects.md
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 DMF0042, DMF0005 재지 못한 해당없음(설계 결정) 행 수 감소 확인, Doc/verify/<ID>/design_decisions_applied.csv 적용 행 수 비교..
   - 되돌리기 태그: 20261127_self0128
 - 01:27 [VMO] VMO 자가 보완: 조회조건 라벨 못 찾음(H5) 머리말이 판정마다 앞에 쌓임
-  - 지시: "개선안 20261127011426_SELF 승인(VM 자가진단 S16 S16/K2). 근거 = 입력 S16/K2. Doc/verify/DMF0042/verify_ledger.csv 273행 V-96012b16, 277행 V-359ec6f9 에 같은 머리말 '[측정 경로 없음] AS-IS 라벨 … 기준표 행 0 · ' 이 6번 있음. 원장 시각 11-27 0"
   - 파일 1개: tools/Harness/verify/judge.py
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 DMF0042 H5 같은 문구 반복 8행 → 0행 확인..
   - 되돌리기 태그: 20261127_self0114
 - 01:20 [CheckList 엔진] 검사기 결함 탐지기 오탐 2종: 다른 행 인용 묶음, '검사기 한계 아님'
-  - 파일 2개: tools/Harness/verify/checker_defect_scan.py, .vibe/orch/selfcheck/checker_scan.json
+  - 파일 1개: tools/Harness/verify/checker_defect_scan.py
 - 01:05 [VMO] VMO 자가 보완: 반영 뒤 CHANGELOG.md 쓰기가 실패한 자가 보완 절을 대기 파일에 남기고 다음 기록 때 다시 씀
-  - 지시: "개선안 20261127005352_SELF 승인(VM 자가진단 errors orch-improve.changelogSelf / UNKNOWN: unknown error, open '<path>'). 근거 = 오류 서명 orch-improve.changelogSelf UNKNOWN 9건(11-23 18:54 ~ 11-26 16:15). tools/VibeMa"
   - 파일 27개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_orch_apply_recover.js 외
   - 미확인 2건: 개선안 확인: 2026-11-27 00:59:14 반영 전: node tools/VibeManager/test/t_orch_improve.js → ALL PASS, PASS 55건, 쓰기 실패 주입 시험 없음(미측정). / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261127_self0054
-  - 세션: e2b32fca
+  - 세션: d1e7f3cd, 8a8d6c8b, dd2cfcda, 4f30164e, e2b32fca, 28d7a88a, 391009a2, 98ce2a67, a998972c, dbdb5a78
 - 00:47 [CheckList 엔진] U11 반영 실패 방치 판정에서 사용자 판단 대기 안 제외
   - 파일 1개: orch-usercheck.js
   - 미확인 1건: 실행 중 VMO 판정(창 다시 로드 뒤 S13 에서 U11 fail 사라지는지 확인)
+  - 세션: d1e7f3cd, 8a8d6c8b, 4f30164e, 98ce2a67
 - 00:44 [CheckList 엔진] S-C 8차: DMF0042 CheckList 결과로 폼 저장형 생성기·실행기 보완
   - 파일 2개: form_scen_gen.py, formscen.ts
   - 미확인 2건: 변경 2~4 의 화면 동작(G16 NA, G17·G18 MSG00108·MSG00276 문구). / 다음 DMF0042 CheckList 실행 때 확인.
@@ -122,9 +1137,104 @@
 - 세션 38fabe78 "설계 결정 해당없음 부분 일치 판정 수정" 01:33~01:37, 지시 1건, 화면 DMF0042, DMF0005
 - 세션 27924622 "Vibe_Manager 자가진단" 02:02~02:06, 지시 1건
 - 세션 d8f2b395 "Vibe_Manager 자가진단" 03:12~03:15, 지시 1건
+- 세션 d26cfbe4 "진단 사다리 원인 서명 묶음 개선" 10:06~10:06, 지시 1건
+- 세션 6d118628 "VM 고정 문구 문장 규칙 2차 반영" 10:22~10:24, 지시 1건
+- 세션 23e1a3f7 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:39~10:41, 지시 1건
+- 세션 f292b0ac "VMO 개선항목 하위 세션 병렬화" 10:46~10:47, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 4949247d "하위 세션 개선안 자동 할당 점검" 10:50~10:51, 지시 1건
+- 세션 902958b3 ".claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 파일을 고치지 않는다(읽기만)" 11:11~11:12, 지시 1건
+- 세션 f44cf808 ".claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 파일을 고치지 않는다(읽기만)" 11:21~11:23, 지시 1건
+- 세션 e272cdb5 "VM 고정 문구 문장 규칙 위반 정리" 11:23~11:24, 지시 1건
+- 세션 3cc27e4b "VMO 큰 그림 점검 목적 대조" 11:38~11:42, 지시 1건, 화면 DMF0004, SCP0028, SSP0014, SCP0111, SCP0005, SSP0005
+- 세션 a50f23cb "VM 고정 문구 문장 규칙 정리" 11:58~11:59, 지시 1건, VM 파일 수정 1건(orch-sessionwork.js 1)
+- 세션 f3e0c56c "VMO 작업 영역 DISCOVER 보완 대상" 12:30~12:31, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 ce0c4dac "DMF0082 화면 CheckList 건수현황" 12:40~12:41, 지시 1건, 화면 DMF0082
+- 세션 007683c3 "VMO 세션 작업 도출 규칙 점검" 12:41~12:42, 지시 1건
+- 세션 661da06f "SCP0005 CheckList 미검증 해소" 12:41~13:33, 지시 1건, 화면 SCP0005
+- 세션 28e59e10 "LOCKFACTS 잠금 사실 해석 진단" 13:03~13:06, 지시 1건
+- 세션 87ab7004 "VMO DISCOVER 보완 대상 발굴" 13:06~13:08, 지시 1건
+- 세션 d7308a95 "사람 세션 작업 이어받기 진단" 13:08~13:12, 지시 1건
+- 세션 c5eb3847 "Division 콤보 e.Column 검사 예외 등록" 13:17~13:20, 지시 1건, 화면 DMF0003, DMF0082, SSP0200
+- 세션 26c4c977 "개선안 반영 실패 원인 진단" 13:26~13:27, 지시 1건
+- 세션 0e4e4009 "formscen_scan.py 폼 저장형 시나리오 영역" 13:32~13:35, 지시 1건, 화면 DMF0042, SSP0020
+- 세션 61930eb9 "VMO S16 검사기 판정 결함 진단" 13:40~13:45, 지시 1건
+- 세션 e7655104 "FORMSCEN 폼 저장형 생성 시나리오 진단" 13:45~13:46, 지시 1건
+- 세션 d87d8b1a "_verify.spec.ts 원천 컬럼 분기 해석 불가" 13:51~13:58, 지시 1건, 화면 SSP0023, SSP0015, SCP0037, SSP0024
+- 세션 d77f649f "원장 칸 이름 해석 개선 ledger.py 및 _verify.spec.ts" 14:12~14:17, 지시 1건, 화면 SCP0041, SCP0020, DMF0042
+- 세션 115dedf7 "resolveSrc 원천 컬럼 분기 해석" 14:32~14:35, 지시 1건, 화면 SCP0020
+- 세션 62dcfb02 "CHECKLIST 1차 소요 시간 원인" 16:31~16:31, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 af2622a5 "VMO 컨설팅 검토 세션" 18:57~19:05, 지시 1건, 화면 SSP0060
+- 세션 28d7a88a "승인 반영 준비 확인 및 DB MODE 차단" 19:11~19:16, 지시 1건, VM 파일 수정 10건(orch-selfcheck.js 4, orch-improve.js 4, t_orch_selfapply.js 2)
+- 세션 391009a2 "삭제 안 반영 전 창 다시 로드 대기" 19:26~19:29, 지시 1건, VM 파일 수정 8건(orch-improve.js 7, t_apply_stale_code.js 1)
+- 세션 98ce2a67 "U13 중단 기록 판정 개선" 19:40~19:42, 지시 1건, VM 파일 수정 3건(orch-usercheck.js 2, t_orch_usercheck.js 1)
+- 세션 a57b41b7 "E2E 샤드 작업자 부하 기록 개선" 19:53~19:59, 지시 1건, 화면 SCP0005
+- 세션 64f035e4 "Vibe_Manager 자가진단" 20:10~20:14, 지시 1건
+- 세션 dae7943d "orch-state.js 이전 창 끊김 기록" 20:17~20:28, 지시 1건, VM 파일 수정 6건(orch-state.js 3, t_orch_state_old.js 2, t_orch_reloadcut.js 1)
+- 세션 f5aa013e "LOCKFACTS 잠금 사실 해석 진단" 20:34~20:37, 지시 1건
+- 세션 593f59da "VMO 보완 대상 발굴 진단" 20:37~20:38, 지시 1건
+- 세션 dd2f020b "사람 세션 작업 이어받기 진단" 20:38~20:41, 지시 1건
+- 세션 bf00de32 "VMO 잠금 사실 복사본 파일 제외 개선" 20:47~20:56, 지시 1건, 화면 DMF0021, FP00629
+- 세션 3fdeea3f "Vibe_Manager 자가진단" 21:21~21:24, 지시 1건
+- 세션 a998972c "orch-vision·orch-ledger 쓰기 재시도 누락" 21:29~21:35, 지시 1건, VM 파일 수정 5건(orch-ledger.js 3, orch-vision.js 1, t_fs_retry.js 1)
+- 세션 6010c12a "Vibe_Manager 최근 7일 실행 집계 개선안" 21:57~22:02, 지시 1건, 화면 SCP0005, SSP0005, DMF0021, SSP0060
+- 세션 966d0ec9 "run_verify.py 단계 시간 기록 개선" 22:07~22:08, 지시 1건, 화면 SSP0005, SCP0028, SSP0014
+- 세션 e1af3586 "저장 세부 시험 칸별 왕복 시간 구간 기록" 22:19~22:21, 지시 1건, 화면 SCP0005
+- 세션 3cc5e3eb "Vibe_Manager 자가진단" 22:27~22:29, 지시 1건
+- 세션 dbdb5a78 "orch-history, orch-selfcheck 상태 파일 쓰기 재시도 적용" 22:34~22:35, 지시 1건, VM 파일 수정 5건(orch-history.js 3, orch-selfcheck.js 1, t_fs_retry.js 1)
+- VM 실행 7건: SCP0005 S8.checklistRun 2, SCP0005 S8.engineGate 1, SCP0005 claude 1, DMF0082 claude 1, SCP0005 chain_checklist 1, 공통 menu_git-upload 1
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 21분 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 마지막 조회 실패 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U13 창 다시 로드 중단 기록 빠짐 J20261127_103949 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U30 미검증 해소 없이 재측정 SCP0005 미검증 15 → 35 (resolved)
+- 사건: 사건 R6 체인 실행 중 서버 꺼짐. 포트 5173 (resolved)
+- 사건: 사건 R12 VM 자가진단 S5 실행 오류: orch-agent.writeJson 오류 1회(새 서명) (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U17 감지기 없는 지적 U17 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U28 감지기 없는 지적 U28 (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 2건 (resolved)
+- 사건: 사건 R12 VM 자가진단 S5 실행 오류: workbench.postVision 오류 1회(새 서명) (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 28분 (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 마지막 조회 실패 (resolved)
-- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U11 반영 실패 개선안 6시간 방치 (open)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U11 반영 실패 개선안 6시간 방치 (resolved)
+- 개선안: 개선안 orch-history.js, orch-selfcheck.js 상태 파일 쓰기 함수에 일시 실패 재시도 적용과 시험이 쓰기 함수 정의 줄을 검사하게 함 (applied)
+- 개선안: 개선안 CheckList 실행 중 도구가 끝날 때마다 단계 시간을 파일에 남겨 중지된 실행도 단계별 시간이 남게 함 (applied)
+- 개선안: 개선안 저장 세부 시험의 칸별 왕복 시간을 입력, 저장 응답, 재조회, 원복 저장 구간으로 나눠 기록 (applied)
+- 개선안: 개선안 VM 상태 파일 쓰기 재시도 누락 4곳(orch-vision writeJson, orch-ledger writeAll·setMode·재개 기록) 보완과 시험이 모듈별 쓰기 함수 정의를 검사하게 함 (applied)
+- 개선안: 개선안 session_work_scan.py: 결함 기록에 없는 T번호(자기 시험 가짜 값) 제외 · T번호를 고친 곳 열의 파일 영역에만 붙임 (applied)
+- 개선안: 개선안 영역 목록 ANALYSIS 행 = human(사용자 요청별 업무 산출물) · 반복 생성기 결함은 S13 사용자 규칙이 맡음 (applied)
+- 개선안: 개선안 improve_discover.py D7 = 기간 3일 적용 + 끝난 보고와 탐지기 설명문 제외 (applied)
+- 개선안: 개선안 improve_discover_ignore.csv 에 D7 사람 확인 대상 4행 추가 (applied)
+- 개선안: 개선안 화면 본체와 같은 클래스인데 csproj 에 없는 공용 프로젝트 사본 파일의 메서드를 잠금 사실에서 뺌 (applied)
+- 개선안: 개선안 DMF0021 편집 시작 칸 조건을 평가 재료 없음으로 제외 목록에 넣음 (applied)
+- 개선안: 개선안 새 VM 시작 때 사건 기록 끝 24시간을 상태에 다시 넣어 이전 창이 끝 기록 없이 남긴 체인, Claude 호출, 프로세스를 끊김 알림과 끊김 기록(run.cut)으로 처리 (applied)
+- 개선안: 개선안 컨설팅: 사용자 승인 반영(approveHeld)에도 반영 전 준비 확인 적용, DB MODE 에서 nscm-fe·nscm-be 대상이면 반영을 시작하지 않음 (applied)
+- 개선안: 개선안 컨설팅: 삭제 안은 반영 경로 코드(orch-improve.js, orch-selfcheck.js)가 창 로드 뒤 바뀌었으면 창 다시 로드 뒤로 반영을 미룸 (applied)
+- 개선안: 개선안 컨설팅: 사용자 지적 U13 '판정 근거 없음' 경고를 기록 시각으로 나눠 옛 기록과 창 다시 로드 중단 기록 빠짐을 구분 (applied)
+- 개선안: 개선안 컨설팅: E2E 나눠 실행의 실제 작업자 수와 부하 조절 유지 횟수를 run_timing.json 에 기록 (applied)
+- 개선안: 개선안 컨설팅: 자가진단 S4 가 도구 등록부 미등록만 찾았을 때 inventory_check.py --write-registry 로 tools/Harness/README.md 등록부를 갱신 (applied)
+- 개선안: 개선안 연쇄 자동 채움과 값 변경 없이 편집 종료 행에서 대상이 원천 칸 자신이면 같은 칸 다른 행 전파를 재고, 못 재면 사유를 구분해 ERROR 로 씀 (applied)
+- 개선안: 개선안 원장 생성과 원천 읽기가 DefColumns 외 상수(DefPack 등)와 변수 칸(iCol, e.Column)의 칸 이름을 읽게 함 (applied)
+- 개선안: 개선안 resolveSrc 가 같은 메서드의 '다른 칸이면 return' 문장에서 원천 칸을 읽게 함 (applied)
+- 개선안: 개선안 폼 저장형 생성 시나리오 영역 FORMSCEN 신설: 탐지기 formscen_scan.py(신규), 진단 지시 vmo_work_formscen.md(신규), 영역 행 covered (applied)
+- 개선안: 개선안 폼 저장형 생성 시나리오 영역 FORMSCEN 신설: 탐지기 formscen_scan.py, 진단 지시 vmo_work_formscen.md, 영역 행 covered (superseded)
+- 개선안: 개선안 session_work_scan.py 결함 기록 칸이 문자열 잇기 패치 스크립트의 코드로 채워지는 결함 수정 (applied)
+- 개선안: 개선안 session_work_scan.py: VMO 진단 지시문으로 시작한 데스크톱 세션을 사람 세션에서 뺌 (applied)
+- 개선안: 개선안 원장 있는 17화면의 AS-IS 잠금 사실(lock_rules.csv, edit_expect.csv) 생성 (applied)
+- 개선안: 개선안 improve_discover_ignore.csv 에 끝난 항목, 거짓 경보, 사람 확인 대상 예외 4행 추가 (applied)
+- 개선안: 개선안 Division 콤보 변경 이벤트의 바뀐 칸 검사(e.Column) 8원자를 평가 재료 없음 예외로 등록 (applied)
+- 개선안: 개선안 GetValue(...).ToString() 이나 문자열 상수만 대입한 변수의 '!= null' 원자를 참으로 접기 (applied)
+- 개선안: 개선안 잠그는 칸 j 의 Tag 를 담은 변수의 IndexOf 접두 검사를 SELF~ 원자로 해석(SSP0060 EditButton) (applied)
+- 개선안: 개선안 CheckList 시간 효과 집계(checklistEffect)가 1판 전 사용자 중지 실행을 표시하고 판정에서 뺌 (applied)
+- 개선안: 개선안 CheckList 시간 효과 집계가 VM 체인 밖에서 돈 CheckList(run_timing.json 만 있는 실행)도 읽음 (applied)
+- 개선안: 개선안 VMW, Workbench 진행 카드에 CheckList 목표 시간(측정 1회와 문서 1판 30분) 대비 경과 표시 (applied)
+- 개선안: 개선안 VM 고정 문구 문장 규칙 위반 정리 2건(orch-sessionwork.js) (applied)
+- 개선안: 개선안 VM 고정 문구 문장 규칙 위반 정리 9건(orch-checkerscan.js) (applied)
+- 개선안: 개선안 사용자 지시 R259 같은 문제: .claude/hooks/auto-improve-on-stop.js:21 턴 종료 이어가기 후보를 대기 개선안(proposals)에서만 찾음. 자가진단 실패(.vibe/orch/selfcheck/result.json, orch-self (applied)
+- 개선안: 개선안 실행 기록 해석 공용 모듈: 중지 원인, 사라짐 중복, 창 다시 로드 끊김 짝 맞춤을 orch-state.js 와 digest 가 같은 함수로 씀 (applied)
+- 개선안: 개선안 반영 파일 집합 1회 계산: 백업, 되돌리기, 겹침 판정, CHANGELOG 목록, 설치 폴더 복사가 같은 집합을 씀 (applied)
+- 개선안: 개선안 VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) · 단계 4 (applied)
+- 개선안: 개선안 진단 사다리 반복 수정 묶음을 파일 단위에서 원인 서명 단위로 · 단계 3 (applied)
+- 개선안: 개선안 진단 사다리 반복 수정 묶음을 파일 단위에서 원인 서명 단위로 · 단계 2 (applied)
+- 개선안: 개선안 진단 사다리 반복 수정 묶음을 파일 단위에서 원인 서명 단위로 · 단계 1 (applied)
 - 개선안: 개선안 조회조건 라벨 못 찾음(H5) 머리말이 판정마다 앞에 쌓임 (applied)
 - 개선안: 개선안 설계 결정 해당없음이 코드·메타 문자열 부분 일치로 무관 행까지 덮음 (applied)
 - 개선안: 개선안 결함 탐지기 오탐 2종(서로 다른 행 인용 묶음, '검사기 한계 아님' 부정 문구) (applied)
@@ -135,7 +1245,6 @@
 변경 104, 세션 123, VM 실행 8, Claude 호출 115, 사건 67, 개선안 108
 
 - 23:53 [VMO] VMO 자가 보완: 반복 지시 집계에서 VMO 승인, 되돌리기 기록 줄의 인용은 사용자 지시로 세지 않음
-  - 지시: "개선안 20261126234153_SELF 승인(VM 자가진단 S9 S9/ask/e476ad881e). 근거 = diag_in S9 '같은 지시 13건' S9/ask/e476ad881e, S9/ask/733486eb1f, 5건 S9/ask/bc5a5b1d5a, S9/ask/78ecb614b3, S9/ask/b2ae65dc75, S9/ask/7012e7ef7"
   - 파일 10개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_histauto.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_ladder_recur_time.js, tools/VibeManager/test/t_orch_selfcheck.js, tools/VibeManager/test/t_orch_usercheck.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self2342
@@ -145,7 +1254,6 @@
   - 미확인 2건: orch-selfcheck.js 는 HOT 모듈이 아니라 창 다시 로드 뒤 적용. / 그 전까지 호스트의 orch-ladder.js 도 19:09 전 코드라 001528_VISION 재계획은 창 다시 로드 뒤.
   - 세션: 0af975be, d1e7f3cd, fb1fbaaf, 6f0713e7, 80a5e3ae, 80d64ee2, ca7d2fc9, 7ab9afb3, abce7d5c, a149f211, c0401204, b4e3982c, e0c530f6, 8a8d6c8b, b3b09931, dd2cfcda, 4f30164e, 014aecc1
 - 22:47 [VMO] VMO 자가 보완: 삭제 안을 반영할 때 지울 로그, 백업 파일을 반영 전 사본(.bak_, 스냅샷)으로 복사하지 않음
-  - 지시: "개선안 20261126223019_SELF 승인(VM 자가진단 S10 S10/belog/nscm.20261114.log.bak_20261123_self1121). 근거 = orch-improve.js:437 backupTargets(pr) 가 대상을 .vibe/orch/snap/prop_<id>/files 로 복사함(:305~311). orch-improv"
   - 파일 40개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfapply.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_gate_fe_page.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self1121, 20261126_self2230
@@ -155,13 +1263,12 @@
   - 미확인 1건: VMO 실행 중 U21 판정(창 다시 로드 뒤 자가진단 S13 에서 확인)
   - 세션: 0af975be, d1e7f3cd, 6f0713e7, 80a5e3ae, ca7d2fc9, 7ab9afb3, abce7d5c, a149f211, c0401204, b4e3982c, e0c530f6, 8a8d6c8b, dd2cfcda, 4f30164e
 - 22:12 [VMO] VMO 자가 보완: 창 다시 로드로 끊긴 실행 알림을 한 번만 내고, 다음 VM 시작 때 같은 실행을 다시 살리지 않음
-  - 지시: "개선안 20261126214604_REVIEW 승인(VM 자가진단 ). 근거 = 집계 incidents.topRepeats R5 '창 다시 로드로 끊긴 실행 16건(알림)' n 8. 사건 파일 20261120_142504, 145830, 180433, 183604, 184728, 185754, 20261123_184718, 20261126_154128_R5"
   - 파일 40개: tools/VibeManager/orch-watch.js, tools/VibeManager/orch-state.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_reloadcut.js, tools/VibeManager/test/t_chain_abort.js, tools/VibeManager/test/t_chain_resume.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claude_usage.js 외
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 사건 파일 중 sig R5/reloadcut/36504 반영 전 8건 → 반영 뒤 창 다시 로드 1회 뒤에도 8건 유지..
   - 되돌리기 태그: 20261126_self2150
   - 세션: 0af975be, d1e7f3cd, 69237325, 6b837b34, afeb3564, 7ab9afb3, a149f211, 8a8d6c8b, b3b09931, dd2cfcda, 4f30164e, f5aba63b, 014aecc1, f0346e8f, bff6a922
 - 22:08 [VMO] 중지 원인 '기타' 경로 기록, 점검 도중 VM 파일 변경 회차 사건 보류
-  - 파일 5개: orch-improve.js, t_orch_improve.js, workbench.js, orch-selfcheck.js, t_orch_selfcheck_stale.js
+  - 파일 4개: orch-improve.js, workbench.js, orch-selfcheck.js, t_orch_selfcheck_stale.js
   - 미확인 1건: 실데이터 digest(7) 의 stoppedOther 내용(창 다시 로드 뒤 VMO 집계에서 확인), 실제 점검 도중 파일 변경 때 사건 보류 동작
   - 세션: d1e7f3cd, fb1fbaaf, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, 6f0713e7, b6231c06, 80d64ee2, f5b97751, 7ab9afb3, b40393b7, b4e3982c, 8a8d6c8b, b3b09931, dd2cfcda, 4f30164e, 5cb39f0d, 014aecc1, f0346e8f
 - 21:30 [VMO] 자가진단 S10 로그 증가 속도와 가벼운 주기 편입
@@ -173,7 +1280,6 @@
   - 미확인 3건: S2 결과에 파일별 시간이 남지 않아 오래 걸린 시험 미확인 / 20:34 게이트 4021초 원인. / 다음 게이트부터 info.slow 로 확인
   - 세션: d1e7f3cd, fb1fbaaf, 6f0713e7, 80d64ee2, b4e3982c, b3b09931, dd2cfcda, 4f30164e, 014aecc1
 - 20:53 [VMO] VMO 자가 보완: 사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시가 없
-  - 지시: "웹뷰에서 실행한 VMO 기능은 누르는 즉시 접수 표시를 보이고 시작, 대기 사유, 실패를 같은 화면에 보임" / "로드 후 컨설팅을 누르고 주제를 입력했는데 반응이 없습니다."
   - 파일 34개: tools/VibeManager/workbench.js, tools/VibeManager/test/t_backup_push.js, tools/VibeManager/test/t_chain_abort.js, tools/VibeManager/test/t_chain_loop.js, tools/VibeManager/test/t_chain_resume.js, tools/VibeManager/test/t_cloud_reveal.js, tools/VibeManager/test/t_hist_console.js, tools/VibeManager/test/t_job_autodel.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1927
@@ -216,11 +1322,10 @@
   - 파일 1개: endpoint_usage.csv
 - 19:07 [VMO] 시험이 VM 폴더에 사건 파일을 남기던 결함
   - 지시: "계속 개선항목 찾아서 진행해주세요"
-  - 파일 4개: 184321_R12_ALL.json, orch-watch.js, test/t_gate_fe_page.js, user_rules.json
+  - 파일 3개: orch-watch.js, test/t_gate_fe_page.js, user_rules.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요)
   - 세션: d1e7f3cd, 69237325, 6b837b34, 7ab9afb3, 8a8d6c8b, 4f30164e, f0346e8f
 - 18:53 [VMO] VMO 자가 보완: 반복 수정 집계에서 시험 파일은 원본과 같은 절에 있으면 세지 않음(시험 파일만 고친 절만 셈)
-  - 지시: "개선안 20261126183313_SELF 승인(VM 자가진단 ). 근거 = orch-history.js:313, orch-ladder.js:55-58, ladder.json:76, :1138, :1175, stats.json repeatFiles t_orch_usercheck.js defect 20 / orch-usercheck.js defect 22, "
   - 파일 10개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_histauto.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_ladder_recur_time.js, tools/VibeManager/test/t_orch_selfcheck.js, tools/VibeManager/test/t_orch_usercheck.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1835
@@ -307,7 +1412,6 @@
   - 파일 1개: tools/Harness/verify/form_scen_gen.py
   - 되돌리기 태그: 20261126_sc4
 - 17:19 [VMO] VMO 자가 보완: VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) · 단계 2
-  - 지시: "개선안 20261126132614_SELF 승인(VM 자가진단 L4plan L4plan/20261125000616_VISION/2). 근거 = L4 단계 원장 20261125000616_VISION 단계 2/4 · 문서 .<긴 문자열>.md"
   - 파일 5개: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-vision.js, tools/VibeManager/test/t_orch_ladder.js, tools/VibeManager/test/t_orch_selfcheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1652
@@ -339,9 +1443,9 @@
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 16:57 [VMO] 반복 수정 집계 오판 보완과 쓰기 재시도 확대
   - 지시: "계속 개선항목 찾아서 진행해주세요"
-  - 파일 7개: orch-history.js, workbench.js, orchestra.js, quick.json, t_orch_history.js, fs-retry.js, ladder.json
+  - 파일 4개: orch-history.js, t_orch_history.js, fs-retry.js, ladder.json
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 집계 변화가 L3 진단 대기 묶음 수에 주는 효과는 다음 자가진단 S15 결과로 확인
-  - 세션: 0af975be, d1e7f3cd, fb1fbaaf, 48fd34e3, 8535c5e9, dd044e6f, 19c8ee89, c41e90d1, 0cc2625f, c55c3662, b6231c06, f2cc646c, 82e77a32, 7ea62927, 1356c17b, f5b97751, 7ab9afb3, f6d5268c, 540898d2, bdfa6c11, b40393b7, d53e521f, 8a8d6c8b, dd2cfcda, 5cb39f0d, bff6a922
+  - 세션: 0af975be, d1e7f3cd, bff6a922
 - 16:56 [CheckList 엔진] Claude Code 세션 묶음 S-C: 폼 저장형 시나리오 생성기 4차, 표본 없는 7화면 = TO-BE 미구현 판정
   - 지시: "'표본 없는 7화면도 해소되게 보완해줘'. 7화면(DM0036, DMF0000, DMF0020, FP01624, FPC0103, SCP0099, SSP0027)의 TO-BE 원장을 확인함."
   - 파일 3개: tools/Harness/verify/form_scen_gen.py, Doc/tobefacts/db/menu.csv, map_screen.csv
@@ -366,7 +1470,7 @@
   - 되돌리기 태그: 20261126_sc3
 - 16:4x [VMO] VMO 컨설팅 검토 기동 · Overall Review 패널 '컨설팅' 버튼
   - 지시: "'리로드 했습니다. VMO 의 컨설팅 기능 기동되도록 해주세요.'"
-  - 파일 7개: orch-consult.js, orch-vision.js, workbench.js, orchestra.js, orch-consult/vision/selfcheck/dict.js, user_checks/rules.json, .vibe/orch/consult/last.md
+  - 파일 6개: orch-consult.js, orch-vision.js, workbench.js, orchestra.js, orch-consult/vision/selfcheck/dict.js, user_checks/rules.json
   - 세션: 0af975be, d1e7f3cd, fb1fbaaf, 48fd34e3, 8535c5e9, dd044e6f, 19c8ee89, c41e90d1, 0cc2625f, b6231c06, f2cc646c, 82e77a32, 7ea62927, 1356c17b, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, dd2cfcda, 5cb39f0d
 - 16:27 [VM 기타] sqllog_calls.py 큰 PARAMS 를 DB 안에서 줄여 받음
   - 지시: "'sqllog_calls DB 쪽 소요 비중도 측정해줘', '고쳐줘'"
@@ -415,7 +1519,6 @@
   - 미확인 2건: Playwright 실측 미실행. / 수작업본에만 있는 9건(시트 탭 B01, 팝업 P01, 머리글 체크 B02, UnSet 사슬 F12·E14·E15·E15c, 2회차 F09b·F13b)은 생성 범위 밖임.
   - 되돌리기 태그: 20261126_sc
 - 15:57 [VMO] VMO 자가 보완: 사용자 지시 R221 같은 문제: tools/Analysis/ssp_it_precheck/dbeaver_test.py:12 --out으로 엑셀 시트(fill_v9.ps1)에 넣을 쿼리 행을 만들면서 시험일 인자를 받
-  - 지시: "여러 쿼리, 실행 명령을 사용자에게 주는 생성기는 종류별(Oracle, MSSQL, 실행 명령) 1파일로 모으고 실행 단위마다 위에 내용 주석을 달며 Oracle, MSSQL 판을 같은 형태로 만들고 기준일 같은 인자는 사용자 지정값으로 채운 뒤 사내 DB 실행 또는 문법 검사를 거쳐 제공함" / "재컴파일 완료했습니다. SSP 통합테스트 시나리오에 추가한 사전점검 단계의 ORACLE QUERY 을 하나의 파일로 생성하고, 각각의 실행 파일위에 주석으로 해당 파일의 내용 표기해주세요. MSSQL QUERY 도 동일한 형태로 하나의 파일로 생성해주세요. 파일 생성 시 PLAN_DAT"
   - 파일 1개: tools/Analysis/ssp_it_precheck/dbeaver_test.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1531
@@ -434,67 +1537,56 @@
   - 미확인 1건: Playwright 실측은 미실행.
   - 되돌리기 태그: 20261126_sc
 - 15:02 [VMO] VMO 자가 보완: 사용자 지시 R218 같은 문제: tools/VibeManager/quick.json:448 🧪 미검증 해소 지시문이 바뀌기 전 구조(1단계 --no-rerun, 3단계 재수행)를 안내해 AI가 처리 대상 행을 전
-  - 지시: "CheckList 미검증 = 1단계 측정 안 자동 재측정(--no-rerun 금지) / 2단계 반복 = 🧪 보완 → 게이트 → 처리 대상 행 규칙만 해소 확인 재측정 / 재검증은 미검증 전체 해소 뒤에만(해소 게이트: 처리 대상 0 또는 전체 재측정으로만 잴 행만 남음). 해소 못 하고 반복이 끝나면 재검증 없이 남은 행·사유 보고" / "미검증 건수에 대해서 해소를 하지 않고 재검증이 진행되는 현상이 반복되고 있습니다. … 미검증에 대한 해소 이전에 checklist 단계에서도 미검증을 자체적으로 보완할 수 있게 하는 것이 1단계이고, 2단계로 미검증해소단계에서는 도출된 미검증에 대해서는 전체 미검증에 대한 해소를 한후"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1444
   - 세션: c55c3662, f6d5268c, 540898d2, bdfa6c11, d53e521f, dd2cfcda
 - 14:20 [VMO] VMO 자가 보완: 사용자 지시 R218 같은 문제: tools/VibeManager/quick.json:495 📋 TestResultList(495), 🚀 ID 하나로 전체(1068, 1133), 🧩 from AS-IS(1334
-  - 지시: "CheckList 미검증 = 1단계 측정 안 자동 재측정(--no-rerun 금지) / 2단계 반복 = 🧪 보완 → 게이트 → 처리 대상 행 규칙만 해소 확인 재측정 / 재검증은 미검증 전체 해소 뒤에만(해소 게이트: 처리 대상 0 또는 전체 재측정으로만 잴 행만 남음). 해소 못 하고 반복이 끝나면 재검증 없이 남은 행·사유 보고" / "미검증 건수에 대해서 해소를 하지 않고 재검증이 진행되는 현상이 반복되고 있습니다. … 미검증에 대한 해소 이전에 checklist 단계에서도 미검증을 자체적으로 보완할 수 있게 하는 것이 1단계이고, 2단계로 미검증해소단계에서는 도출된 미검증에 대해서는 전체 미검증에 대한 해소를 한후"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1400
   - 세션: c55c3662, f6d5268c, 540898d2, bdfa6c11, d53e521f, dd2cfcda
 - 13:57 [VMO] VMO 자가 보완: 사용자 지시 R74 같은 문제: tools/VibeManager/quick.json:1647 워크벤치 메뉴 이름에 AI 제품명이 있고, 영문 label_en 도 "💻 New Claude Terminal" 임
-  - 지시: "VM 웹뷰 탭, 메뉴 이름은 AI 제품명 대신 기능을 나타내는 이름을 씀" / "Console 이 가장 적당해 보이네요.. 이걸로 변경해주세요." / "label"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1339
   - 세션: c55c3662, f6d5268c, 540898d2, bdfa6c11, d53e521f, dd2cfcda
 - 13:25 [VMO] VMO 자가 보완: VM 고정 문구 문장 규칙 2차 단계 1 다시 올림(목적 묶음 연속 계산에서 같은 목적 반영 L4 안 효력 전 판정 제외, 새 문구 가운뎃점 나열 없이)
-  - 지시: "개선안 20261126131312_SELF 승인(VM 자가진단 L4plan L4plan/20261125000616_VISION/1). 근거 = 실패 안 20261125005937_SELF(L4 원장 20261125000616_VISION 단계 1/4, 문서 .<긴 문자열>.md) · 게이트 보고 .vibe/orch/selfcheck/doc_style_gat"
   - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1313
   - 세션: 6f0713e7, abce7d5c, a149f211, dd2cfcda
 - 12:50 [VMO] VMO 자가 보완: 개념 재정립: 창 다시 로드 뒤 작업 재개를 재개 원장 1곳으로
-  - 지시: "개선안 20261125000907_VISION 승인(VM 자가진단 ). 근거 = user_checks U13, U16, U17, U18, U23 원문. ladder.json L3,usercheck,U13/U16/U18/U23 resolved, L4,struct,usercheck,U13 resolved 11-21 15:05. CHANGELOG.md:417-4"
   - 파일 10개: tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-watch.js, tools/Harness/verify/run_verify.py, tools/VibeManager/test/t_chain_resume.js, tools/VibeManager/test/t_job_resume.js 외
-  - 미확인 3건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 2건: 6) 창 다시 로드 1회 뒤 원장 cut 1건이 ui.json job, wb 보고에 같은 runId 로 있음. / / 7) 11-27 까지 실사용 재개 1회 이상에서 U13, U16, U17, U23 감지기 실패 0..
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 2건: 6) 창 다시 로드 1회 뒤 원장 cut 1건이 ui.json job, wb 보고에 같은 runId 로 있음. / 7) 11-27 까지 실사용 재개 1회 이상에서 U13, U16, U17, U23 감지기 실패 0..
   - 되돌리기 태그: 20261126_self1231
   - 세션: 0af975be, d1e7f3cd, 48fd34e3, dd044e6f, 46a0ad61, c41e90d1, 0cc2625f, b6231c06, 69237325, 6b837b34, 3663801f, b2437c72, d1c67d55, 80a5e3ae, ca7d2fc9, f5b97751, 959f6adb, 9b44b899, 7ab9afb3, c0401204, b40393b7, b4e3982c, e0c530f6, 8a8d6c8b, dd2cfcda, 4f30164e, 5cb39f0d, f0346e8f
 - 12:29 [VMO] VMO 자가 보완: 사용자 지시 R210 같은 문제: tools/VibeManager/quick.json:527 사용자 매뉴얼(527줄), 운영자 매뉴얼(634줄) 업무에 출력 형식 선택 항목(formats)이 없음. VM 소개 자료(
-  - 지시: "VMW 문서 생성 업무는 출력 형식(PPTX, Google Slides, PDF, HTML)과 대상을 선택 항목으로 둠" / "VMW 에 기능 추가해주세요. PPT의 양식은 자유롭고 세련된 비지니스 제안서 느낌으로 할게요. GOOGLE PT 로도 만들 수 있도록 PPT, PT 등 OUTPUT 양식은 다양하게 선택할 수 있도록 해주세요. 대상도 선택할 수 있도록 해주세요." / "jobInputs"
   - 파일 3개: tools/VibeManager/quick.json, tools/Docs/ops_manual.py, tools/Docs/user_manual.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1212
   - 세션: c55c3662, f6d5268c, 540898d2, bdfa6c11, d53e521f, dd2cfcda
 - 12:11 [VMO] VMO 자가 보완: 사용자 매뉴얼, 운영자 매뉴얼 업무에서 모듈을 여러 개 고르면 모듈마다 문서를 따로 만듦(job-runner 와 시험 2개 같이 수정)
-  - 지시: "개선안 20261126120156_SELF 승인(VM 자가진단 S13 S13/R200/tools/VibeManager/job-runner.js). 근거 = 원래 지시 2026-11-24 12:59 'dm, system 2개를 동시 선택해서 하나의 사용자 메뉴얼로 작성했습니다. 2개의 메뉴얼로 분리해주세요.' · tools/VibeManager/job-run"
   - 파일 3개: tools/VibeManager/job-runner.js, tools/VibeManager/test/t_um_job.js, tools/VibeManager/test/t_om_job.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1202
   - 세션: 46a0ad61, 3663801f, 959f6adb, 9b44b899, 7ab9afb3
 - 11:38 [VMO] VMO 자가 보완: 사용자 지시 R198 같은 문제: tools/VibeManager/history.js:246 녹화(console.jsonl)가 있는 실행도 텍스트 로그 끝 40KB 와 로그 기반 Console 단추를 같이 보임. 로
-  - 지시: "Workbench History Task 의 Console 다시 보기 = 실행 때 Console 창(AI Agent, Task Log)에 보낸 표시를 녹화(console.jsonl)해 같은 Workbench 화면으로 재생. 녹화 없는 예전 이력만 로그 파일 기반" / "history, task 에서 console 을 클릭하면 console 창에 나왔던 결과를 동일하게 보여줄수는 없나요? → 네" / "hlog"
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1120
   - 세션: 7c451e24, 30597a11, ef2ccee9, b48a922d, fb14a808, 1e4d5506
 - 10:55 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U29 asisLiveLogin: AS-IS 실측 중 오류 발생(로그인 계정이 남은 ID 로 Guest 접속)
-  - 지시: "as-is 실측 중 오류 확인해서 보완해줘"
   - 파일 3개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 2건: 로그 경로 미확인. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1043
   - 세션: 0af975be, d1e7f3cd, 80a5e3ae, ca7d2fc9, 7ab9afb3, c0401204, b4e3982c, e0c530f6, 8a8d6c8b, dd2cfcda, 4f30164e
 - 10:42 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U27 aiUsageStale: AI 주간 한도가 VM 기록 발생 때만 갱신되어 VMO 감시 중 오래된 값이 보임
-  - 지시: "VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다."
   - 파일 3개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1032
   - 세션: 0af975be, d1e7f3cd, 80a5e3ae, ca7d2fc9, 7ab9afb3, c0401204, b4e3982c, e0c530f6, 8a8d6c8b, dd2cfcda, 4f30164e
 - 10:18 [VMO] VMO 자가 보완: 사용자 지시 R181 같은 문제: tools/VibeManager/prompt-panel.js:141 프롬프트 웹뷰에 글래스모피즘 양식이 없음(backdrop-filter 0건)
-  - 지시: "VM 웹뷰(VMO, VMW, WORKBENCH, FLOW 등)는 사용자가 고른 한 가지 디자인 양식(글래스모피즘)을 같게 씀" / "VMW 도 같은 글래스모피즘으로 적용해주세요"
   - 파일 1개: tools/VibeManager/prompt-panel.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1000
@@ -506,31 +1598,26 @@
   - 되돌리기 태그: 20261126_chainargs
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 09:59 [VMO] VMO 자가 보완: 사용자 지시 R181 같은 문제: tools/VibeManager/menu-view.js:240 메뉴 웹뷰에 글래스모피즘 양식이 없음(backdrop-filter 0건)
-  - 지시: "VM 웹뷰(VMO, VMW, WORKBENCH, FLOW 등)는 사용자가 고른 한 가지 디자인 양식(글래스모피즘)을 같게 씀" / "VMW 도 같은 글래스모피즘으로 적용해주세요"
   - 파일 1개: tools/VibeManager/menu-view.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0942
   - 세션: 85647d80
 - 09:41 [VMO] VMO 자가 보완: 사용자 지시 R181 같은 문제: tools/VibeManager/history.js:125 Revision 웹뷰에 글래스모피즘 양식(--g1, --gb, backdrop-filter)이 없음(backdrop-fil
-  - 지시: "VM 웹뷰(VMO, VMW, WORKBENCH, FLOW 등)는 사용자가 고른 한 가지 디자인 양식(글래스모피즘)을 같게 씀" / "VMW 도 같은 글래스모피즘으로 적용해주세요"
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0925
   - 세션: 7c451e24, 30597a11, ef2ccee9, b48a922d, fb14a808, 1e4d5506
 - 09:23 [VMO] VMO 자가 보완: 사용자 지시 R179 같은 문제: tools/VibeManager/history.js:126 #l 과 #r 좌우 분할에 경계 막대 크기 조절이 없음(history.js 에 pointermove, col-resize
-  - 지시: "웹뷰에서 좌우 또는 상하로 나뉜 영역은 경계 막대를 끌어 크기를 조절할 수 있게 함" / "VMW 에 SPLIT BAR 을 두어서 왼쪽/오른쪽의 사이즈를 조정할 수 있도록 해주세요"
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0907
   - 세션: 7c451e24, 30597a11, ef2ccee9, b48a922d, fb14a808, 1e4d5506
 - 09:06 [VMO] VMO 자가 보완: 사용자 지시 R179 같은 문제: tools/VibeManager/orchestra.js:355 .tls, .dc-nav(365줄), .hc-nav(368줄)와 본문 사이에 경계 막대 크기 조절이 없음(orchest
-  - 지시: "웹뷰에서 좌우 또는 상하로 나뉜 영역은 경계 막대를 끌어 크기를 조절할 수 있게 함" / "VMW 에 SPLIT BAR 을 두어서 왼쪽/오른쪽의 사이즈를 조정할 수 있도록 해주세요"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0850
   - 세션: fb1fbaaf, 8535c5e9, 19c8ee89, f2cc646c, 82e77a32, 7ea62927, 1356c17b, 8a8d6c8b
 - 08:49 [VMO] VMO 자가 보완: 사용자 지시 R178 같은 문제: tools/VibeManager/history.js Revision 창 왼쪽 목록(#l)에 접기와 펴기 단추가 없음(단추 문구 기호 없이)
-  - 지시: "웹뷰에서 목록, 보조 패널처럼 본문 옆에 붙은 영역은 접기와 펴기 단추를 둠" / "><div class="
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0840
@@ -542,150 +1629,125 @@
   - 되돌리기 태그: 20261126_wlargs
   - 세션: 0af975be, d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, c55c3662, b6231c06, f5b97751, 7ab9afb3, f6d5268c, 540898d2, bdfa6c11, b40393b7, d53e521f, 8a8d6c8b, dd2cfcda, 5cb39f0d
 - 08:01 [VMO] VMO 자가 보완: 사용자 지시 R159 같은 문제: tools/VibeManager/jobs.js:383 VMW 웹뷰 초기 동시 상한 기본값이 5임(init 전 표시, 입력칸 기본값)
-  - 지시: "동시 실행 상한 기본값은 3으로 두고 PC 부하 입장 조건과 함께 적용함" / "동시의 최대를 Default 를 5에서 3으로 변경해주세요."
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0744
   - 세션: b2437c72, d1c67d55, 7ab9afb3
 - 07:44 [VMO] VMO 자가 보완: 사용자 지시 R159 같은 문제: tools/VibeManager/job-runner.js:169 동시 실행 상한 기본값이 5임. tools/Harness/harness.json:58 "jobMaxPar": 5 가
-  - 지시: "동시 실행 상한 기본값은 3으로 두고 PC 부하 입장 조건과 함께 적용함" / "동시의 최대를 Default 를 5에서 3으로 변경해주세요."
   - 파일 1개: tools/VibeManager/job-runner.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0727
   - 세션: 46a0ad61, 3663801f, 959f6adb, 9b44b899, 7ab9afb3
 - 07:27 [VMO] VMO 자가 보완: 사용자 지시 R158 같은 문제: tools/VibeManager/jobs.js:454 최근 선택으로 불러온 화면 중 현재 목록에 없는 화면은 명칭이 빈 값으로 들어감(flow.targets 의 menu.csv 채움
-  - 지시: "화면 목록은 화면 ID 와 명칭을 같이 보이고 명칭이 없으면 현재 메뉴 정보에서 채움" / "VMW 의 좌하단 UI 목록에 명칭이 누락된 부분이 확인됩니다. UI 명칭 누락분현재 메뉴에서 찾아서 명칭 채워주세요."
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0706
   - 세션: b2437c72, d1c67d55, 7ab9afb3
 - 07:06 [VMO] VMO 자가 보완: Dictionary 탭에 사용자 지시 규칙(user_rules.json) 묶음 추가, 출처와 제목 나열은 쉼표로
-  - 지시: "개선안 20261126065740_SELF 승인(VM 자가진단 S13 S13/R154/tools/VibeManager/orch-dict.js). 근거 = 규칙 R154(새 코드를 추가할 때 Dictionary 탭도 갱신) · tools/VibeManager/orch-dict.js:87~88 원천에 user_checks.json 만 있고 user_rules."
   - 파일 2개: tools/VibeManager/orch-dict.js, tools/VibeManager/test/t_orch_dict.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0657
   - 세션: afeb3564, cf90d3c0
 - 06:38 [VMO] VMO 자가 보완: 사용자 지시 R153 같은 문제: tools/VibeManager/orchestra.js:910 History 탭은 hrow 행 양식이고, Events(paintInc 671줄)와 Fixes(paintProp 721
-  - 지시: "VMO 의 기록 성격 탭(Events, Fixes, History)은 같은 타임라인 양식으로 표시함" / "현재 작업 완료 후 Incidents 의 Design 을 C 타임라인으로 변경해주세요." / "hrow"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0621
   - 세션: fb1fbaaf, 8535c5e9, 19c8ee89, f2cc646c, 82e77a32, 7ea62927, 1356c17b, 8a8d6c8b
 - 06:21 [VMO] VMO 자가 보완: 사용자 지시 R151 같은 문제: tools/VibeManager/orchestra.js:910 VMO History 탭 행이 e.screens 화면 ID 를 표시하지만 WORKBENCH 연결 아이콘이 없음
-  - 지시: "화면별 작업을 보이는 목록(VMO 상황판, VMW 목록, 이력)은 항목 오른쪽에 그 화면 WORKBENCH 를 여는 연결 아이콘을 둠" / "VMO 상황판의 지금 실행 중 항목의 오른쪽에 UI 별 작업의 경우 WORKBENCH 연결 아이콘을 추가해주세요." / "hrow"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0604
   - 세션: fb1fbaaf, 8535c5e9, 19c8ee89, f2cc646c, 82e77a32, 7ea62927, 1356c17b, 8a8d6c8b
 - 06:04 [VMO] VMO 자가 보완: 사용자 지시 R151 같은 문제: tools/VibeManager/history.js:116 화면 ID 를 가진 이력 행(116줄, 158줄 hit 행)에 그 화면 WORKBENCH 를 여는 연결 아이콘이 없음
-  - 지시: "화면별 작업을 보이는 목록(VMO 상황판, VMW 목록, 이력)은 항목 오른쪽에 그 화면 WORKBENCH 를 여는 연결 아이콘을 둠" / "VMO 상황판의 지금 실행 중 항목의 오른쪽에 UI 별 작업의 경우 WORKBENCH 연결 아이콘을 추가해주세요." / "it${it.dir === sel ? ' sel' : ''}"
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0547
   - 세션: 7c451e24, 30597a11, ef2ccee9, b48a922d, fb14a808, 1e4d5506
 - 05:47 [VMO] VMO 자가 보완: 사용자 지시 R143 같은 문제: tools/VibeManager/orch-watch.js:93 창 다시 로드로 끊긴 실행(cutRun)을 실패 사건 대신 알림으로 올림(제목 문구는 쉼표로 씀)
-  - 지시: "개선안 20261126053333_SELF 승인(VM 자가진단 S13 S13/R143/tools/VibeManager/orch-watch.js). 근거 = 규칙 R143 '창 다시 로드로 끊긴 실행은 실패 사건으로 올리지 않고 알림으로 표시함'(원래 지시 2026-11-20 01:02) · tools/VibeManager/orch-watch.js:93 if"
   - 파일 1개: tools/VibeManager/orch-watch.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0538
   - 세션: d1e7f3cd, 69237325, 6b837b34, 7ab9afb3, 8a8d6c8b, f0346e8f
 - 05:14 [VMO] VMO 자가 보완: 사용자 지시 R142 같은 문제: tools/VibeManager/server-service.js:240 같은 함수 238줄 post({ type: 'server', name, ok, sec }) 를 orchestr
-  - 지시: "같은 사건의 알림은 VS Code 알림과 웹뷰 알림 중 한 경로에서 한 번만 보임" / "알림에 동일 FE 기동완료, BE 기동 완료 가 2번씩 나오는 것도 사유 확인해서 보완해주세요."
   - 파일 1개: tools/VibeManager/server-service.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0458
   - 세션: 986fe8e6, 8a8d6c8b
 - 04:57 [VMO] VMO 자가 보완: 사용자 지시 R140 같은 문제: tools/VibeManager/orch-ladder.js:13 자가진단 사다리 하루 진단 수 상한 기본 3건이 남아 있고, harness.json 에 키가 없어 그대로 적용되며,
-  - 지시: "VMO 자동 반영과 자가 보완은 하루 건수 상한을 두지 않고 대상이 생기면 반영함" / "하루 상한 6건은 어디서 설정했나요? 하루 상한 지금은 해제해주세요."
   - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-selfcheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0441
   - 세션: d1e7f3cd, fb1fbaaf, 6f0713e7, 80d64ee2, abce7d5c, a149f211, b4e3982c, b3b09931, dd2cfcda, 4f30164e, 014aecc1
 - 04:40 [VMO] VMO 자가 보완: 사용자 지시 R138 같은 문제: tools/VibeManager/workbench.js:2029 Workbench 탭 순서가 Console, Status, Log, History 와 동적 탭 순이라 Log 탭이 마
-  - 지시: "웹뷰 탭 순서는 주 기능 탭을 앞에 두고 LOG 탭을 마지막에 둠" / "VMO TAB 순서에 LOG 을 제일 뒤로 보내주세요." / "rtb"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0424
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 04:24 [VMO] VMO 자가 보완: 사용자 지시 R135 같은 문제: tools/VibeManager/extension.js:460 사이드바 화면 트리 FE 게이트 항목과 457줄 '화면·PKG·메타 게이트' 묶음이 DB MODE 에서도 FE 판정으로
-  - 지시: "DB MODE 에서는 FE 소스를 변경 대상으로 보지 않아 화면 상태와 종료 전 게이트에서 빼고, UI/DB MODE 에서는 기준선 이후 바뀐 화면만 게이트 대상으로 함" / "현재는 DB MODE로만 작업을 해서 현재의 소스가 최신 소스이고 변경대상이 아닌것으로 STATUS 변경하고 싶어요. 게이트 대상에서도 제외하고 싶어요. 차후 UI/DB MODE 일때는 게이트 대상이 되면 될 것 같아요."
   - 파일 1개: tools/VibeManager/extension.js
   - 미확인 2건: 개선안 확인: 반영 전 04:15:51 node --check CHECK_OK, run_all.js 는 권한 확인으로 실행 못 함(반영 전 값 미측정) → 반영 뒤 04:16:20 node --check CHECK_OK, run_all.js ALL OK 87/87 PASS 1422 FAIL 0 228s (RESULT at 2026-11-25T19:16:21Z) / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0411
   - 세션: 258733fe, dd2cfcda
 - 04:10 [VMO] VMO 자가 보완: 사용자 지시 R135 같은 문제: tools/VibeManager/workbench.js:449 Status 탭 FE 게이트 타일이 작업 모드 분기 없이 BLOCK 수로 bad 를 표시하고, 440줄 진행률도 같은
-  - 지시: "DB MODE 에서는 FE 소스를 변경 대상으로 보지 않아 화면 상태와 종료 전 게이트에서 빼고, UI/DB MODE 에서는 기준선 이후 바뀐 화면만 게이트 대상으로 함" / "현재는 DB MODE로만 작업을 해서 현재의 소스가 최신 소스이고 변경대상이 아닌것으로 STATUS 변경하고 싶어요. 게이트 대상에서도 제외하고 싶어요. 차후 UI/DB MODE 일때는 게이트 대상이 되면 될 것 같아요."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0354
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 03:54 [VMO] VMO 자가 보완: 사용자 지시 R131 같은 문제: tools/Harness/harness.json:16 켜고 끄는 키 snapAutoApprove, llmReviewLean, dedupGeneral, dedupScreen, orch
-  - 지시: "harness.json 에서 켜고 끄는 기능 설정은 VM 환경설정 화면에 항목을 둠" / "VM 환경설정에 AI 검토 켜고 끄는 항목 추가해주세요" / "snapAutoApprove"
   - 파일 4개: tools/Harness/harness.json, tools/VibeManager/quick.json, tools/VibeManager/steps.json, tools/Harness/verify/set_harness_flag.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0336
   - 세션: c55c3662, f6d5268c, 540898d2, bdfa6c11, d53e521f, dd2cfcda
 - 03:36 [VMO] VMO 자가 보완: 사용자 지시 R130 같은 문제: tools/VibeManager/orch-agent.js:193 VMO 에이전트 호출이 Workbench 선택 모델 대신 VS Code 설정값을 씀
-  - 지시: "VM 이 띄우는 AI 호출(CheckList AI 검토, VMO 진단 등)은 모델을 따로 고정하지 않고 WORKBENCH 에서 고른 모델을 씀" / "WORKBENCH 가 사용하고 있는 MODEL 그대로 사용하도록 해주세요."
   - 파일 1개: tools/VibeManager/orch-agent.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0319
   - 세션: fb1fbaaf, 12ebe4b3, b4e3982c, 4f30164e
 - 03:15 [VMO] VMO 자가 보완: 사용자 지시 R125 같은 문제: tools/Harness/verify/run_verify.py:110 AI 단계를 켠 채 실행해도 호출 수를 확인하지 않음. 호출 0건으로 끝나도 경고가 없음. llm_call.lo
-  - 지시: "AI 단계를 켠 체인은 단계마다 AI 호출 여부와 건수를 기록하고 호출 없이 끝나면 경고로 표시함" / "VM 의 기능을 UI 별 기능과 공통기능으로 분리하고자 합니다. 공통기능이라고 하면 서버구동, SOURCE DOWN, SOURCE BACKUP 등 UI 와 직접 연계되지 않는 공통의 기능을 처리하고 특시 BE LOG, FE LOG 창을 이쪽으로 이동하고, BE, FE 기동상태도 항상 표"
   - 파일 1개: tools/Harness/verify/run_verify.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0258
 - 02:57 [VMO] VMO 자가 보완: 사용자 지시 R130 같은 문제: tools/VibeManager/job-runner.js:136 VMW 실행기에 model 을 넘기지 않아 CheckList AI 검토와 AI 단계가 설정값(p.claudeModel
-  - 지시: "VM 이 띄우는 AI 호출(CheckList AI 검토, VMO 진단 등)은 모델을 따로 고정하지 않고 WORKBENCH 에서 고른 모델을 씀" / "WORKBENCH 가 사용하고 있는 MODEL 그대로 사용하도록 해주세요."
   - 파일 1개: tools/VibeManager/job-runner.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0241
   - 세션: 46a0ad61, 3663801f, 959f6adb, 9b44b899, 7ab9afb3
 - 02:34 [VMO] VMO 자가 보완: 사용자 지시 R130 같은 문제: tools/VibeManager/workbench.js:1494 🩹 독립 판정(e2e-judge.js)이 창에서 고른 모델 대신 VS Code 설정값을 씀. 1586행은 this.
-  - 지시: "VM 이 띄우는 AI 호출(CheckList AI 검토, VMO 진단 등)은 모델을 따로 고정하지 않고 WORKBENCH 에서 고른 모델을 씀" / "WORKBENCH 가 사용하고 있는 MODEL 그대로 사용하도록 해주세요."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0218
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 02:18 [VMO] VMO 자가 보완: 사용자 지시 R120 같은 문제: tools/VibeManager/quick.json:139 단계 title 에 괄호 설명이 남아 진행 표시(N/M)가 잘림. 159~323, 356~371, 408~502, 636~
-  - 지시: "단계, 하위 단계 이름은 괄호 설명을 빼고 짧게 써서 진행 표시(N/M)가 잘리지 않게 함" / "진행상황을 보면 4/8 하위의 1/80 과 같이 하위 step 이 보여야 하는데 잘려서 보이지 않습니다. checkList 수행 (E2E 4종 포함 · AS-IS vs TO-BE → CheckList·ActionItem...) 에서 ( ) 안의 문장을 삭제하고, 하위의 작업에서도 ( )" / "title"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0151
   - 세션: c55c3662, f6d5268c, 540898d2, bdfa6c11, d53e521f, dd2cfcda
 - 01:50 [VMO] VMO 자가 보완: 사용자 지시 R118 같은 문제: tools/VibeManager/prompt-panel.js:142 사이드바 프롬프트 입력창이 불투명 테두리이고 :focus 규칙이 없어 workbench.js:1862 .pbox
-  - 지시: "프롬프트 입력창 테두리는 포커스 없을 때 반투명, 포커스 때 얇은 테두리와 그림자로 표시하고 프롬프트를 받는 모든 입력창에 같게 씀" / "프롬프트 창의 Boarder 에 대해서 cursor가 없을때와 있을 때 의 두께와 색감에 대해서 보완하고자 합니다 . Cursor 가 없을 때는 투명도를 높여 은은하게 보이도록 하고 Cursor가 갔을 때도 지금보다는 조금 두께는 줄이고 그림자가 보이는 것 같은 느낌이 보이면 좋겠습니다"
   - 파일 1개: tools/VibeManager/prompt-panel.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0133
   - 세션: 33533f79, 0199649d, 8a8d6c8b
 - 01:33 [VMO] VMO 자가 보완: 사용자 지시 R117 같은 문제: tools/VibeManager/orchestra.js:378 VMO 사건 조치 결과 줄의 강조 막대(.kacts div, .kacts div.ag)가 불투명색임
-  - 지시: "결과, 보고 블록 앞 강조 세로 막대는 같은 색을 반투명으로 표시함" / "최종 보고나 결과 보여 줄 때 앞에 보이는 color bar 의 색감을 조정하고자 합니다. 동일 색감으로 가지고 가지만 반투명 상태로 은은하게 보이도록 조정해주세요. 글자 앞의 초록색 세로 bar 의 투명도 조정 요청입니다."
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0114
   - 세션: fb1fbaaf, 8535c5e9, 19c8ee89, f2cc646c, 82e77a32, 7ea62927, 1356c17b, 8a8d6c8b
 - 01:13 [VMO] VMO 자가 보완: 사용자 지시 R117 같은 문제: tools/VibeManager/workbench.js:1708 결과 메시지 막대가 불투명색임. 현황 KPI(.kpi.ok/.mid/.bad, 1837행과 2004행)도 불투명 #3
-  - 지시: "결과, 보고 블록 앞 강조 세로 막대는 같은 색을 반투명으로 표시함" / "최종 보고나 결과 보여 줄 때 앞에 보이는 color bar 의 색감을 조정하고자 합니다. 동일 색감으로 가지고 가지만 반투명 상태로 은은하게 보이도록 조정해주세요. 글자 앞의 초록색 세로 bar 의 투명도 조정 요청입니다."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0056
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 00:56 [VMO] VMO 자가 보완: 사용자 지시 R115 같은 문제: tools/VibeManager/workbench.js:3664 Source Download & Merge 를 실행할 때마다 Console 에 작업 모드 이름을 출력함
-  - 지시: "작업 모드처럼 상시 상태값은 본문 출력 창에 반복 표기하지 않고 프롬프트 창 하단 보조 컨트롤 줄에 표시함" / "VM 의 작업모드 표기가 항상 위의 Console 창에 표기되고 있습니다. 이것을 보이지 않게 해주세요. 그리고 작업모드를 프롬프트창의 엔진 옆에 표기해주세요.(DB Mode, UI&DB Mode) 2개 모드, 현재는 DB Mode 입니다."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0034
   - 세션: d1e7f3cd, 48fd34e3, dd044e6f, c41e90d1, 0cc2625f, b6231c06, f5b97751, 7ab9afb3, b40393b7, 8a8d6c8b, 5cb39f0d
 - 00:33 [VMO] VMO 자가 보완: 사용자 지시 R114 같은 문제: tools/VibeManager/orchestra.js:933 VMO 주간 정리(AI 호출 결과, costUsd 기록)의 summary 를 pre-wrap 평문으로 보임
-  - 지시: "VM, VMW, VMO 웹뷰가 보이는 AI 답변과 결과 보고는 마크다운(제목, 번호 목록, 표, 코드)을 렌더링해 보임" / "질문에 대한 답변이나 작업 후 결과에 대해서 나열할 때 클로드 코드와 같이 정리된 형태로 보여줄 수 있도록 해주세요. 지금은 나열된 text 내에서 결과나 답변을 찾아야 하는 형태 입니다. 아래는 클로드코드에서 일반적이 ㄴ답변의 형태 입니다. <pasted_content id=" / ") · tools/VibeManager/orchestra.js:933 '<div style="
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self0015
   - 세션: fb1fbaaf, 8535c5e9, 19c8ee89, f2cc646c, 82e77a32, 7ea62927, 1356c17b, 8a8d6c8b
 - 00:05 [VMO] VMO 자가 보완: 사용자 지시 R114 같은 문제: tools/VibeManager/jobs.js:450 VMW 로그 창에 chain-runner 가 넘긴 AI 답변(chain-runner.js:43 role assistant)이 평
-  - 지시: "VM, VMW, VMO 웹뷰가 보이는 AI 답변과 결과 보고는 마크다운(제목, 번호 목록, 표, 코드)을 렌더링해 보임" / "질문에 대한 답변이나 작업 후 결과에 대해서 나열할 때 클로드 코드와 같이 정리된 형태로 보여줄 수 있도록 해주세요. 지금은 나열된 text 내에서 결과나 답변을 찾아야 하는 형태 입니다. 아래는 클로드코드에서 일반적이 ㄴ답변의 형태 입니다. <pasted_content id="
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2344
@@ -769,9 +1831,9 @@
 - 세션 464536ea "ssp_it_precheck dbeaver.py 시험일 기본값 고정 문제" 15:09~15:18, 지시 1건
 - 세션 a42818e0 "VM 사용자 지시 규칙 점검" 15:27~15:30, 지시 1건
 - 세션 34f6d57c "dbeaver_test.py 시험일 인자 추가" 15:35~15:52, 지시 1건
-- 세션 43df20fa "VMO 개선안 보완 S-A 검사 하네스 12건" 15:37~17:42, 지시 12건, VM 파일 수정 4건(CHANGELOG.md 4), 화면 SCP0005
-- 세션 28b90713 "VMO 개선안 보완 S-C E2E 라이브러리 3건" 15:38~2026-11-27 00:45, 지시 14건, VM 파일 수정 14건(CHANGELOG.md 14), 화면 DMF0042
-- 세션 8b406c0a "VMO 개선안 보완 S-B 분석·문서 도구 10건" 15:38~19:11, 지시 7건
+- 세션 43df20fa "VMO 개선안 보완 S-A 검사 하네스 12건" 15:37~2026-11-30 09:35, 지시 13건, VM 파일 수정 4건(CHANGELOG.md 4), 화면 SCP0005
+- 세션 28b90713 "VMO 개선안 보완 S-C E2E 라이브러리 3건" 15:38~2026-11-30 09:35, 지시 21건, VM 파일 수정 22건(CHANGELOG.md 22), 화면 DMF0042, DMF0008
+- 세션 8b406c0a "VMO 개선안 보완 S-B 분석·문서 도구 10건" 15:38~2026-11-30 09:34, 지시 9건
 - 세션 e0c530f6 "VMO 개선안 보완 S-D2 점검 모듈 7건" 15:38~18:36, 지시 2건, VM 파일 수정 7건(orch-usercheck.js 5, user_checks.json 1, t_orch_usercheck.js 1)
 - 세션 b4e3982c "VMO 진단·조치 주기 L4 단계 4" 16:03~16:10, 지시 1건, VM 파일 수정 27건(orch-worklist.js 13, t_orch_worklist.js 7, orch-agent.js 3, orch-usercheck.js 2, t_orch_usercheck.js 1)
 - 세션 9535831a "VMO 자가 보완 학습 지적 정리" 16:15~16:17, 지시 1건, 화면 SCP0028
@@ -784,8 +1846,8 @@
 - 세션 71884ab2 "orchestra.js 7일 결함 수정 묶음" 16:40~16:43, 지시 1건
 - 세션 be793ec5 "quick.json 7일 결함 수정 묶음" 16:43~16:45, 지시 1건
 - 세션 09b01cc4 "Source Backup push 실패 HTTP 500" 16:46~16:48, 지시 1건, 화면 SCP0028
-- 세션 8a8d6c8b "VMO 개선안 보완 S-W 웹뷰·서버 로그·체인 4건" 16:47~18:37, 지시 10건, VM 파일 수정 92건(server-service.js 25, workbench.js 14, orchestra.js 8, t_quick_tpl.js 7, CHANGELOG.md 6), 화면 SCP0005
-- 세션 dd2cfcda "VMO 개선안 보완 S-Z 반영 지시문·알림·생성기 시험 4건" 16:47~2026-11-27 01:39, 지시 20건, VM 파일 수정 67건(orch-selfcheck.js 12, orch-improve.js 11, CHANGELOG.md 7, orch-vision.js 4, t_orch_usercheck.js 4)
+- 세션 8a8d6c8b "VMO 개선안 보완 S-W 웹뷰·서버 로그·체인 4건" 16:47~2026-11-30 09:34, 지시 20건, VM 파일 수정 164건(server-service.js 25, workbench.js 24, CHANGELOG.md 21, orch-usercheck.js 16, orchestra.js 13), 화면 SCP0005
+- 세션 dd2cfcda "VMO 개선안 보완 S-Z 반영 지시문·알림·생성기 시험 4건" 16:47~2026-11-30 09:18, 지시 30건, VM 파일 수정 214건(orch-selfcheck.js 46, orch-improve.js 26, CHANGELOG.md 23, orch-history.js 16, orch-vision.js 14)
 - 세션 2a30a87a "Source Backup 3/3 push 실패" 16:50~16:52, 지시 1건, 화면 SCP0028
 - 세션 b3b09931 "VM 고정 문구 문장 규칙 2차 개선" 16:58~17:09, 지시 1건, VM 파일 수정 13건(t_orch_selfcheck.js 7, orch-selfcheck.js 6)
 - 세션 ea481af5 "VM 진행 없음 R5 Source Backup commit 정체" 17:19~17:21, 지시 1건
@@ -793,7 +1855,7 @@
 - 세션 e03a913f "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 17:38~17:38, 지시 1건
 - 세션 8e4a6375 "VMO 컨설팅 검토" 17:57~18:03, 지시 1건, 화면 SSP0020, SCP0007, SCP0104, SCP0005
 - 세션 32b06c07 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 18:08~18:09, 지시 1건, 화면 SCP0028, SCP0005
-- 세션 4f30164e "VMO 개선안 보완 S-Y 자가진단·작업 모드·감지기 5건" 18:11~19:59, 지시 2건, VM 파일 수정 37건(orch-selfcheck.js 9, orch-improve.js 6, CHANGELOG.md 5, t_session_continue.js 4, t_orch_usercheck.js 3)
+- 세션 4f30164e "VMO 개선안 보완 S-Y 자가진단·작업 모드·감지기 5건" 18:11~2026-11-30 09:35, 지시 14건, VM 파일 수정 86건(CHANGELOG.md 18, orch-selfcheck.js 9, orch-improve.js 9, orch-agent.js 7, orch-watch.js 6)
 - 세션 376019a1 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 18:16~18:17, 지시 1건, 화면 SCP0104
 - 세션 c0404546 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 18:22~18:24, 지시 1건
 - 세션 69d3f28f "U21 VMO 반영 실패 재발 묶음" 18:25~18:27, 지시 1건, 화면 SCP0028, SSP0014, SCP0111, SCP0005
@@ -831,7 +1893,7 @@
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_ladder.js 실패 (resolved)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_ledger.js 실패 (resolved)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_selfapply.js 실패 (resolved)
-- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 6건 (open)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 6건 (resolved)
 - 사건: 사건 R9 죽은 잠금. _run.e2e.SCP0005.lock (PID 39304 없음) (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 1건 (resolved)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_run_end.js 실패 (resolved)
@@ -859,7 +1921,7 @@
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_webview_syntax.js 실패 (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U29 AS-IS 실측 로그인 계정 오류 SSP0020 (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U29 AS-IS 실측 로그인 계정 오류 SSP0020 (resolved)
-- 사건: 사건 R5 진행 없음. ⬆️ Source Backup 2/3 commit 로그 10분 무출력 (need-user)
+- 사건: 사건 R5 진행 없음. ⬆️ Source Backup 2/3 commit 로그 10분 무출력 (closed)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_coreauto.js 실패 (resolved)
 - 사건: 사건 R12 VM 자가진단 S5 실행 오류: orch-ladder.writeJson 오류 1회(새 서명) (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 사용자 행동 기록 없이 사용자 확인으로 멈춘 사건 1건(담당 VMO) (resolved)
@@ -926,7 +1988,7 @@
 - 개선안: 개선안 CheckList 시간 목적의 효력 시계(VMO 개선안만 → 목적 원장의 유효 개념, 출처 무관, 남은 구현 중 진단 안 함) · 단계 2 (applied)
 - 개선안: 개선안 CheckList 시간 목적 판정(효력 전 자료로 어긋남 연속 → 효력 뒤 1판 실측으로만 판정, 없으면 실측 대기) · 단계 4 (applied)
 - 개선안: 개선안 CheckList 시간 목적 판정(효력 전 자료로 어긋남 연속 → 효력 뒤 1판 실측으로만 판정, 없으면 실측 대기) · 단계 3 (applied)
-- 개선안: 개선안 VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) · 단계 3 (pending)
+- 개선안: 개선안 VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) · 단계 3 (applied)
 - 개선안: 개선안 Source Backup commit 단계에서 git 자동 정리를 끄고 백업 뒤 정리를 따로 실행 (applied)
 - 개선안: 개선안 CheckList 시간 목적의 효력 시계(VMO 개선안만 → 목적 원장의 유효 개념, 출처 무관, 남은 구현 중 진단 안 함) · 단계 1 (applied)
 - 개선안: 개선안 Source Backup 미push 커밋에서 이미 들어간 영상과 스냅샷을 빼고 다시 묶기, push 전 대용량 검사 추가 (applied)
@@ -987,8 +2049,8 @@
 - 개선안: 개선안 Dictionary 탭에 사용자 지시 규칙(user_rules.json) 묶음 추가, 출처와 제목 나열은 쉼표로 (applied)
 - 개선안: 개선안 사용자 지시 R143 같은 문제: tools/VibeManager/orch-watch.js:93 창 다시 로드로 끊긴 실행(cutRun)을 실패 사건 대신 알림으로 올림(제목 문구는 쉼표로 씀) (applied)
 - 개선안: 개선안 sqllog_calls.py 소요 증가 원인 측정 뒤 PARAMS 읽기 방식 보완 (applied)
-- 개선안: 개선안 개념 재정립: 진단 사다리 반복 수정 묶음을 파일 단위에서 원인 서명 단위로 (planned)
-- 개선안: 개선안 개념 재정립: CheckList 시간 목적의 효력 시계(VMO 개선안만 → 목적 원장의 유효 개념, 출처 무관, 남은 구현 중 진단 안 함) (planned)
+- 개선안: 개선안 개념 재정립: 진단 사다리 반복 수정 묶음을 파일 단위에서 원인 서명 단위로 (applied)
+- 개선안: 개선안 개념 재정립: CheckList 시간 목적의 효력 시계(VMO 개선안만 → 목적 원장의 유효 개념, 출처 무관, 남은 구현 중 진단 안 함) (applied)
 - 개선안: 개선안 개념 재정립: CheckList 시간 목적(30분 시계 범위 정하기 → 1판 단계별 소요 원장과 단계 예산) (superseded)
 
 ## 2026-11-25
@@ -996,115 +2058,94 @@
 변경 71, 세션 121, VM 실행 64, Claude 호출 130, 사건 61, 개선안 33, 룰 변경 12
 
 - 23:43 [VMO] VMO 자가 보완: 사용자 지시 R112 같은 문제: tools/VibeManager/steps.json:1578 CheckList 체인에 속한 S8.unverified 단계 이름(1577 한글, 1578 영문)이 CheckList 로
-  - 지시: "CheckList 에 딸린 하위 기능 메뉴 이름은 소속 기능명 CheckList 를 앞에 두고 기능을 나타내는 영문으로 씀" / "CheckList Unverified Fix 으로 메뉴명 변경해주세요." / "title_en"
   - 파일 1개: tools/VibeManager/steps.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2327
   - 세션: 26e5ad4a, 6f5d2fdd, fd571b57
 - 23:26 [VMO] VMO 자가 보완: 사용자 지시 R112 같은 문제: tools/VibeManager/quick.json:345 label_en 만 'CheckList Unverified Fix' 로 바뀌고, 한국어 화면 메뉴 이름은 CheckList
-  - 지시: "CheckList 에 딸린 하위 기능 메뉴 이름은 소속 기능명 CheckList 를 앞에 두고 기능을 나타내는 영문으로 씀" / "CheckList Unverified Fix 으로 메뉴명 변경해주세요." / "label"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2309
   - 세션: 0074db74, fa3b8dca, 3bbb661c, 1d0e019d, 43e0b66f, d108229b, f97163fd
 - 23:08 [VMO] VMO 자가 보완: 사용자 지시 R110 같은 문제: tools/VibeManager/jobs.js:417 실행 전 VMW 상세는 stepNames(조건부 단계 포함 전체)를 대기 단계로 모두 보임
-  - 지시: "체인 단계 목록은 실행이 정해진 단계만 보이고 조건부 단계(미검증 보완, 재수행)는 실행이 정해질 때 추가함" / "VM CHECKLIST작업 시 최초부터 3단계 보완까지를 전체 STEP 으로 표기되는데, CHECKLIST 작업만 진행하고, 필요시 추가 STEP 이 추가되도록 해주세요."
   - 파일 2개: tools/VibeManager/jobs.js, tools/VibeManager/job-runner.js
   - 미확인 2건: 개선안 확인: 반영 전 미측정(편집 전 실행 명령이 셸 구문 거부로 실행 안 됨) → 반영 뒤 node --check 2파일 SYNTAX_OK, run_all 87/87 PASS 1422 FAIL 0, t_webview_syntax ALL PASS / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2254
   - 세션: 41c737be, 193b0e93, 4fc943ee
 - 22:53 [VMO] VMO 자가 보완: 사용자 지시 R110 같은 문제: tools/VibeManager/orchestra.js:964 단계 막대와 978행 st.no+'/'+(c.total) 표시가 조건부 단계를 포함한 총수로 그려짐
-  - 지시: "체인 단계 목록은 실행이 정해진 단계만 보이고 조건부 단계(미검증 보완, 재수행)는 실행이 정해질 때 추가함" / "VM CHECKLIST작업 시 최초부터 3단계 보완까지를 전체 STEP 으로 표기되는데, CHECKLIST 작업만 진행하고, 필요시 추가 STEP 이 추가되도록 해주세요."
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2236
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 22:27 [VMO] VMO 자가 보완: 사용자 지시 R110 같은 문제: tools/VibeManager/orch-state.js:39 VMO 상황판의 단계 총수(M)가 조건부 단계까지 넣은 정의 전체(ev.steps)임
-  - 지시: "체인 단계 목록은 실행이 정해진 단계만 보이고 조건부 단계(미검증 보완, 재수행)는 실행이 정해질 때 추가함" / "VM CHECKLIST작업 시 최초부터 3단계 보완까지를 전체 STEP 으로 표기되는데, CHECKLIST 작업만 진행하고, 필요시 추가 STEP 이 추가되도록 해주세요."
   - 파일 1개: tools/VibeManager/orch-state.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2156
   - 세션: 871f495a
 - 21:56 [VMO] VMO 자가 보완: 사용자 지시 R109 같은 문제: tools/VibeManager/quick.json:429 TestResultList, 새 화면 2종, 🚒 자동보완 체인의 미검증 해소 단계는 보완 뒤 CheckList 전체(S8
-  - 지시: "CheckList 체인은 1단계 CheckList 수행, 2단계 미검증 보완, 3단계 CheckList 재수행(미검증 항목만, 불가하면 전체)으로 단계를 보이고 미검증이 없으면 1단계에서 끝냄" / "VM CHECKLIST 수행 시, 미검증 있으면 미검증에 대한 보완을 진행하고, 다시 CHECKLIST 수행하도록 해주세요. 미검증 항목에 대해서만 별도 CHECK 가능하면 가장 좋고, 그게 아니면 처음부터 수행하는 것으로 해주세요. 전체 STEP 을 보면 1 단계 - CHECKLIST" / "rerunTask"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2122
   - 세션: 0074db74, fa3b8dca, 3bbb661c, 1d0e019d, 43e0b66f, d108229b, f97163fd
 - 21:15 [VMO] VMO 자가 보완: 사용자 지시 R100 같은 문제: tools/Harness/verify/make_verify_docs.py:322 CheckList 검사 규칙 설명과 554~556행 판정 설명 문구에 '대조표' 가 나옴
-  - 지시: "사용자에게 주는 산출물(시험 Excel, CheckList)의 시트명, 열 이름은 일반 사용자가 아는 업무 용어(GAP 등)로 쓰고 내부 용어(대조표)를 쓰지 않음" / "그리고 테스트 SHEET 생성 시 대조표 라는 단어가 일반 사용자들에게는 익숙하지 않아서, GAP분석 대조표의 의미가 AS-IS 와 TO-BE 에 대한 대조라는 의미이면 GAP SHEET 로 대체하고, UI 에 대한 전체 목록이라는 의미이면 일반 사용자들에게 익숙한 다른 용어로 변경했으"
   - 파일 1개: tools/Harness/verify/make_verify_docs.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2057
 - 20:51 [VMO] VMO 자가 보완: 사용자 지시 R100 같은 문제: tools/Harness/verify/make_test_report.py:66 TestResultList 의 영역 이름과 56행 출처 이름('대조표 항목')에 '대조표' 가 나옴.
-  - 지시: "사용자에게 주는 산출물(시험 Excel, CheckList)의 시트명, 열 이름은 일반 사용자가 아는 업무 용어(GAP 등)로 쓰고 내부 용어(대조표)를 쓰지 않음" / "그리고 테스트 SHEET 생성 시 대조표 라는 단어가 일반 사용자들에게는 익숙하지 않아서, GAP분석 대조표의 의미가 AS-IS 와 TO-BE 에 대한 대조라는 의미이면 GAP SHEET 로 대체하고, UI 에 대한 전체 목록이라는 의미이면 일반 사용자들에게 익숙한 다른 용어로 변경했으"
   - 파일 1개: tools/Harness/verify/make_test_report.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2033
 - 20:32 [VMO] VMO 자가 보완: 사용자 지시 R100 같은 문제: tools/Docs/make_testcases.py:744 TestCases 시험 Excel 의 분류 값('대조표 검사')과 734~736행 항목 문구('대조표 행')에 '대조표'
-  - 지시: "사용자에게 주는 산출물(시험 Excel, CheckList)의 시트명, 열 이름은 일반 사용자가 아는 업무 용어(GAP 등)로 쓰고 내부 용어(대조표)를 쓰지 않음" / "그리고 테스트 SHEET 생성 시 대조표 라는 단어가 일반 사용자들에게는 익숙하지 않아서, GAP분석 대조표의 의미가 AS-IS 와 TO-BE 에 대한 대조라는 의미이면 GAP SHEET 로 대체하고, UI 에 대한 전체 목록이라는 의미이면 일반 사용자들에게 익숙한 다른 용어로 변경했으"
   - 파일 1개: tools/Docs/make_testcases.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self2014
 - 20:13 [VMO] VMO 자가 보완: 사용자 지시 R100 같은 문제: tools/Docs/md2xlsx.py:100 문서 Excel 의 시트명이 '대조표(매핑)' 임
-  - 지시: "사용자에게 주는 산출물(시험 Excel, CheckList)의 시트명, 열 이름은 일반 사용자가 아는 업무 용어(GAP 등)로 쓰고 내부 용어(대조표)를 쓰지 않음" / "그리고 테스트 SHEET 생성 시 대조표 라는 단어가 일반 사용자들에게는 익숙하지 않아서, GAP분석 대조표의 의미가 AS-IS 와 TO-BE 에 대한 대조라는 의미이면 GAP SHEET 로 대체하고, UI 에 대한 전체 목록이라는 의미이면 일반 사용자들에게 익숙한 다른 용어로 변경했으"
   - 파일 1개: tools/Docs/md2xlsx.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1956
 - 19:50 [VMO] VMO 자가 보완: 사용자 지시 R100 같은 문제: tools/Docs/make_docs.py:607 화면분석서 Excel '1.화면 대조' 시트 제목과 669행 파일 이름 '{ID}_{nm}_대조표' 에 내부 용어 '대조표' 가 나
-  - 지시: "사용자에게 주는 산출물(시험 Excel, CheckList)의 시트명, 열 이름은 일반 사용자가 아는 업무 용어(GAP 등)로 쓰고 내부 용어(대조표)를 쓰지 않음" / "그리고 테스트 SHEET 생성 시 대조표 라는 단어가 일반 사용자들에게는 익숙하지 않아서, GAP분석 대조표의 의미가 AS-IS 와 TO-BE 에 대한 대조라는 의미이면 GAP SHEET 로 대체하고, UI 에 대한 전체 목록이라는 의미이면 일반 사용자들에게 익숙한 다른 용어로 변경했으"
   - 파일 1개: tools/Docs/make_docs.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1931
 - 19:30 [VMO] VMO 자가 보완: 사용자 지시 R103 같은 문제: tools/VibeManager/history.js:177 History 의 Revision, Task 하위 탭마다 일자별, 화면별, 새로고침 단추를 따로 그림. 두 탭에 같은 id
-  - 지시: "같은 종류 내용을 하위 탭으로 묶은 탭은 공통 동작 단추(최신, 지우기)를 하위 탭마다 따로 두지 않고 상단에 한 벌 두어 선택한 하위 탭에 적용함" / "WORKBENCH 의 LOG TABPAGE 내 TASK LOG, FE LOG, BE LOG 3개을 TABPAGE 로 LAYOUT 변경하도록 할게요. 최신과 지우기 기능은 공통 적용 되도록 해주세요." / "hist-top"
   - 파일 2개: tools/VibeManager/history.js, tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1910
   - 세션: 229897ce, 635fc2c2, ef9fb99c, f3b5da05, 9b30e682, bc658967, 1d0e019d, 1c7f3144
 - 19:03 [VMO] VMO 자가 보완: 사용자 지시 R102 같은 문제: tools/VibeManager/quick.json:2097 Source Backup 메뉴 설명은 저장소 전체를 'git add -A' 로 올린다고 적었지만 실제로는 workbenc
-  - 지시: "VM 메뉴와 단계 설명은 기능, 룰, hook, 하네스를 바꿀 때 같이 갱신해 현재 실행 단계와 맞춤" / "VM 의 NSCM 전환 단계, 완료 정의 - 현재 화면, 룰,Hook,하네스 3개 CATEGORY 에 대한 기능 및 메뉴을 최신 기준으로 맞도록 보완해주세요." / "hint"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1841
   - 세션: 0074db74, fa3b8dca, 3bbb661c, 1d0e019d, 43e0b66f, d108229b, f97163fd
 - 18:39 [VMO] VMO 자가 보완: 사용자 지시 R99 같은 문제: tools/Harness/verify/run_docs_batch.py:38 cleanup_spec.json 에 정의가 없는 메뉴는 실저장을 끄고 저장 시험을 미검증으로 남김. run_
-  - 지시: "CheckList 저장 시험은 실저장을 막지 않고 저장 직전 행을 기록한 뒤 실저장 왕복을 실측하고 체인 끝에 복원함" / "실제 저장도 동작해주세요."
   - 파일 1개: tools/Harness/verify/run_docs_batch.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1818
 - 17:17 [VMO] VMO 자가 보완: 사용자 지시 R225 같은 문제: Doc/통합테스트_SSP/SSP_LOOKUP_이관_3_확인_ORACLE_20261125.sql:3 MERGE 결과 실행 방법만 있고 이 파일의 조회 [O1]~[O3] 실행 방법(Ct
-  - 지시: "사용자가 DBeaver 에서 실행할 SQL 파일은 실행 단위마다 문장 끝 구분자(Oracle ';' 또는 '/', MSSQL ';' 또는 GO)와 빈 줄을 두고, 파일 머리 주석에 실행 방법(문장 단위 Ctrl+Enter 또는 스크립트 실행 Alt+X)을 적음" / "Cannot execute more than one query in one tab. Try to use multiple tabs for simultaneous query execution."
   - 파일 1개: Doc/통합테스트_SSP/SSP_LOOKUP_이관_3_확인_ORACLE_20261125.sql
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1659
 - 16:21 [VMO] VMO 자가 보완: 사용자 지시 R225 같은 문제: Doc/통합테스트_SSP/SSP_LOOKUP_이관_4_복원_ORACLE_20261125.sql:4 머리 주석에 DBeaver 실행 방법(Ctrl+Enter 또는 Alt+X)이 없음
-  - 지시: "사용자가 DBeaver 에서 실행할 SQL 파일은 실행 단위마다 문장 끝 구분자(Oracle ';' 또는 '/', MSSQL ';' 또는 GO)와 빈 줄을 두고, 파일 머리 주석에 실행 방법(문장 단위 Ctrl+Enter 또는 스크립트 실행 Alt+X)을 적음" / "Cannot execute more than one query in one tab. Try to use multiple tabs for simultaneous query execution."
   - 파일 1개: Doc/통합테스트_SSP/SSP_LOOKUP_이관_4_복원_ORACLE_20261125.sql
-  - 미확인 4건: 개선안 확인: run_all.js 반영 전 → 반영 뒤 = 미실행(권한 차단) → 미실행(권한 차단). / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js
+  - 미확인 3건: 개선안 확인: run_all.js 반영 전 → 반영 뒤 = 미실행(권한 차단) → 미실행(권한 차단). / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
   - 되돌리기 태그: 20261125_self1612
 - 15:58 [VMO] VMO 자가 보완: 사용자 지시 R90 같은 문제: tools/Harness/verify/judge.py:2431 CheckList 근거 문장에 '하위 연쇄 없음'이 들어감. :3068 '셀 입력 방식·연쇄 후보는 편집 칸에만 해당'도
-  - 지시: "CheckList 분류어와 설명은 현업에서 부르는 이름(CASCADE, GRID COLUMN 등)을 쓰고 번역어를 만들지 않음" / "연쇄는 빼고 CASCADE로 해주세요." / "AS-IS 핸들러 {hn} 본문 비어 있음({loc}) — 하위 연쇄 없음 · "
   - 파일 1개: tools/Harness/verify/judge.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1541
 - 15:40 [VMO] VMO 자가 보완: 사용자 지시 R90 같은 문제: tools/Harness/verify/ledger.py:646 CheckList '기대(AS-IS·규칙)' 열(make_verify_docs.py:728 r['expected'])에
-  - 지시: "CheckList 분류어와 설명은 현업에서 부르는 이름(CASCADE, GRID COLUMN 등)을 쓰고 번역어를 만들지 않음" / "연쇄는 빼고 CASCADE로 해주세요." / "연쇄 자동 채움 {tgt}{val[:160]}"
   - 파일 1개: tools/Harness/verify/ledger.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1522
 - 15:21 [VMO] VMO 자가 보완: 사용자 지시 R84 같은 문제: tools/Harness/verify/llm_desc.py:112 AI 가 쓴 설명 행이 where(대상 위치)가 비어도 통과해 action_summary.csv 에 들어감
-  - 지시: "CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀" / "SCP0104 에 대해서 사용자의견 추가하였습니다. DB 객체에 대해서는 보완 해주세요. 중복제거도 해주세요. 그리고 설명 부분을 조금 더 쉽게 정리해주면 좋을 것 같아요. 먼저, 오류명에 대해서 1차 정의 (현재보다 조금 더 간결하게) 그리고 오류가 정확하게 어떤 항목인지, 조회조건이"
   - 파일 1개: tools/Harness/verify/llm_desc.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1504
 - 15:02 [VMO] VMO 자가 보완: 사용자 지시 R84 같은 문제: tools/Harness/verify/plain_detail.py:277 정리 문장이 없는 행의 오류명이 규칙 뜻(mean)만으로 만들어지면 target(대상 위치)이 빠져 오류명만
-  - 지시: "CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀" / "SCP0104 에 대해서 사용자의견 추가하였습니다. DB 객체에 대해서는 보완 해주세요. 중복제거도 해주세요. 그리고 설명 부분을 조금 더 쉽게 정리해주면 좋을 것 같아요. 먼저, 오류명에 대해서 1차 정의 (현재보다 조금 더 간결하게) 그리고 오류가 정확하게 어떤 항목인지, 조회조건이"
   - 파일 1개: tools/Harness/verify/plain_detail.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1442
 - 14:36 [VMO] VMO 자가 보완: 사용자 지시 R84 같은 문제: tools/Harness/verify/make_verify_docs.py:721 FAIL, 판정필요 행에서 plain_detail.build 예외가 나면 AS-IS, TO-BE, GA
-  - 지시: "CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀" / "SCP0104 에 대해서 사용자의견 추가하였습니다. DB 객체에 대해서는 보완 해주세요. 중복제거도 해주세요. 그리고 설명 부분을 조금 더 쉽게 정리해주면 좋을 것 같아요. 먼저, 오류명에 대해서 1차 정의 (현재보다 조금 더 간결하게) 그리고 오류가 정확하게 어떤 항목인지, 조회조건이"
   - 파일 1개: tools/Harness/verify/make_verify_docs.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1417
@@ -1115,12 +2156,10 @@
   - 되돌리기 태그: 20261125_perf
   - 세션: 0074db74, 26e5ad4a, fa3b8dca, 3bbb661c, 1d0e019d, 6f5d2fdd, 43e0b66f, d108229b, f97163fd, fd571b57
 - 14:16 [VMO] VMO 자가 보완: 사용자 지시 R84 같은 문제: tools/Harness/verify/make_verify_docs.py:701 저장 외 행 설명에 action_summary.csv where 칸(조회조건 항목, 탭, 그리드, 컬럼
-  - 지시: "CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀" / "SCP0104 에 대해서 사용자의견 추가하였습니다. DB 객체에 대해서는 보완 해주세요. 중복제거도 해주세요. 그리고 설명 부분을 조금 더 쉽게 정리해주면 좋을 것 같아요. 먼저, 오류명에 대해서 1차 정의 (현재보다 조금 더 간결하게) 그리고 오류가 정확하게 어떤 항목인지, 조회조건이"
   - 파일 1개: tools/Harness/verify/make_verify_docs.py
   - 미확인 2건: 반영 전 미측정(권한 차단) → 반영 뒤 ALL OK 85/85 PASS 1387 FAIL 0. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1402
 - 13:57 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Docs/screen_status.py:30 현황판 생성기가 CheckList 폴더를 직접 적음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Docs/screen_status.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1340
@@ -1131,233 +2170,192 @@
   - 되돌리기 태그: 20261125_lookupmig
   - 세션: 0074db74, 26e5ad4a, fa3b8dca, 3bbb661c, 1d0e019d, 6f5d2fdd, 43e0b66f, d108229b, f97163fd, fd571b57
 - 13:38 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/_verify_next/make_verify_docs.py:38 _verify_next와 _verify_next/_orig 사본(judge.py 1889, r
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/_verify_next/make_verify_docs.py
   - 미확인 2건: 개선안 확인: node tools/VibeManager/test/run_all.js: 반영 전 미측정(권한 차단) → 반영 뒤 (RESULT at 2026-11-25T04:30:09.505Z). / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1325
 - 13:24 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/precision.py:6 머리 주석에 Doc/CheckList 문자열이 남음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/precision.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1308
 - 13:08 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/make_ui_test_sheet.py:47 시험 Excel 폴더(47줄)와 CheckList 폴더(77줄 P('Doc', 'UI_CHECKLIS
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/make_ui_test_sheet.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1251
 - 12:48 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/criteria_build.py:528 CheckList 폴더를 직접 적음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/criteria_build.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1232
 - 12:25 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/verify_if_stale.py:72 CheckList 폴더를 직접 적음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/verify_if_stale.py
-  - 미확인 5건: 개선안 확인: 미실행: node tools/VibeManager/test/run_all.js 권한 차단(2026-11-25 12:20 이후). / 반영 전 값 미측정 → 반영 뒤 값 미측정. / VS Code 실화면(창 다시 로드 필요).
+  - 미확인 4건: 개선안 확인: 미실행: node tools/VibeManager/test/run_all.js 권한 차단(2026-11-25 12:20 이후). / 반영 전 값 미측정 → 반영 뒤 값 미측정. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1216
 - 12:16 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/run_verify.py:1607 1607, 1795줄에 폴더 이름을 직접 적음. 1605줄 주석에 Doc/CheckList
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/run_verify.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1157
 - 11:56 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/regress.py:41 41, 42줄에 UI_CHECKLIST와 옛 Doc/CheckList 경로를 직접 적음. 7줄 주석에도 남음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/regress.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1140
 - 11:39 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/judge.py:1939 1939, 1940줄에 새 폴더와 옛 폴더를 직접 적음. 1937줄 주석에 Doc/CheckList
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/judge.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1122
 - 11:20 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/Harness/verify/make_verify_docs.py:38 CheckList 출력 폴더와 옛 폴더(39줄 OLD_CHECKLIST_DIR = P('Doc', 'Ch
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/Harness/verify/make_verify_docs.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1104
 - 11:03 [VMO] VMO 자가 보완: 사용자 지시 R82 같은 문제: tools/Harness/verify/make_ui_test_sheet.py:246 CheckList는 있는데 시험 Excel이 없는 SCP, SSP 화면 13개(SCP0007 SCP
-  - 지시: "CheckList 를 만드는 모든 실행 경로는 같은 실행에서 그 CheckList 조치필요 행으로 Doc/UI_TEST(SCP&SSP) 시험 Excel 을 함께 만듦" / "Checklist 생성 후 C:\Projects\NSCM\Doc\UI_TEST(SCP&SSP) 폴더내에 Test Excel 문서도 같이 생성하도록 VM 보완 요청합니다."
   - 파일 1개: tools/Harness/verify/make_ui_test_sheet.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1047
 - 10:46 [VMO] VMO 자가 보완: 사용자 지시 R81 같은 문제: tools/Harness/verify/decisions.py:119 결정 목록 질문이 규칙 번호(rule_id)로 시작하고 선택지가 P, F, N 판정 코드와 evidence_ref,
-  - 지시: "사용자에게 묻는 질문과 보고는 내부 도구, 검사기 용어 대신 사용자가 아는 화면, 업무 단어로 쓰고 선택지마다 결과를 적음" / "방금의 경우에도 CHK 행 선택기 라고 하는 것에 대해서 제가 어떤 의미인지를 모르는데 답을 원하는 상황이라 권장안으로 그냥 실행 할 수 밖에 없었습니다." / "{r['rule_id']} {r['target'][:50]} — 실측대로가 AS-IS 와 같은가?"
   - 파일 1개: tools/Harness/verify/decisions.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1030
 - 10:27 [VMO] VMO 자가 보완: 사용자 지시 R79 같은 문제: tools/Harness/verify/run_verify.py:1369 CheckList 차등 단계가 대상 화면이면 항목 구분 없이 AS-IS 런처 기본 실측과 실측 묶음(asis_l
-  - 지시: "검사기는 정적 분석으로 판정할 수 있는 항목을 정적으로 판정하고 런처 실구동은 동적 확인이 필요한 항목에만 쓰며 TO-BE 룰로 바뀐 항목은 룰 준수 여부만 판정함" / "질문에 대한 답을 잠깐 멈추고 다시 처음으로 돌아가서 질문을 하나 할게요. as-is 을 to-be로 전환하고 기능을 100% 동작하도록 오류없이 만드는 것이 목적입니다. 모든 항목을 런처를 통하거나 할 필요는 없다고 생각합니다. 정적으로 가능한 부분은 정적으로 해결하고, 동적으로 필요"
   - 파일 1개: tools/Harness/verify/run_verify.py
   - 미확인 2건: 동적 행이 있는데 실측을 못 하면 종전대로 미측정 처리. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self1010
 - 10:08 [VMO] VMO 자가 보완: 사용자 지시 R72 같은 문제: tools/Harness/verify/asis_live_rows.py:44 한쪽 데이터 없음을 TO-BE 0건만 조치필요로 판정함. AS-IS 0건, TO-BE 1건 이상이고 차이가
-  - 지시: "검사기는 AS-IS 실구동 값과 TO-BE 값의 건수 차이가 소량이면 판정필요로, 값이 다르거나 한쪽에 데이터가 없으면 조치필요로 판정함" / "실구동 값의 경우에 건수차이가 소량 날때는 판단필요 항목으로, 아예 데이터가 다르거나 없으면 조치필요 항목으로 분류해주세요. VM CHECKLIST 실행 시 AS-IS 실구동 런처 자동구동해서 필요한 데이터 취합하도록 해주세요."
   - 파일 1개: tools/Harness/verify/asis_live_rows.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0952
 - 09:51 [VMO] VMO 자가 보완: 사용자 지시 R65 같은 문제: tools/Harness/verify/run_verify.py:878 CheckList 시작 때 DB 감시를 켜지만 끝날 때 끄는 호출이 없음. ensure_watch 는 부모가 끝나
-  - 지시: "DB 세션 감시는 CheckList 와 E2E 시험을 시작할 때 자동으로 켜지고 끝나면 꺼짐" / "로컬 be 재기동은 be 소스 변경에 따라서 진행한것 확인, db 감시의 경우에는 checklist 수행이나 e2e 테스트 시에 자동 동작하도록 요청, 카카오톡 알림은 무시해주세요."
   - 파일 2개: tools/Harness/verify/run_verify.py, tools/Harness/verify/db_orphan_sessions.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0933
 - 09:16 [VMO] VMO 자가 보완: 사용자 지시 R94 같은 문제: tools/VibeManager/orchestra.js:499 VMO Logs 탭이 BE Log, FE Log, Task를 하위 탭으로 하나씩만 보임. :500 belogB, felo
-  - 지시: "같은 종류 로그를 보이는 탭은 한 탭 안에 세로로 나누고 경계를 끌어 크기를 조절할 수 있게 함" / "workbench의 Log, Task Log 2개 Tabpage 를 하나로 합쳐주세요. Log Tabpage 아래에 Task Log, FE Log, BE Log 3개가 세로배치 되도록 해주세요. 그리고 3개의 Log 는 Split Bar 을 두어서 사이즈를 조절할 수 있도록 해주세요." / "lsub"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0857
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 08:55 [VMO] VMO 자가 보완: 사용자 지시 R93 같은 문제: tools/VibeManager/orchestra.js:32 VMO 상단(:461 h1 VMO + 탭 8개 + VM 기능 아이콘 + chip)이 좁은 창에서 두 줄로 줄바꿈됨. :76
-  - 지시: "웹뷰 상단 제목과 기능 아이콘은 한 줄에 두고 줄바꿈되지 않음" / "VM 아이콘을 기능 icon 과 같은 line 으로 맨 왼쪽에 위치시키고 싶은데, 2개의 라인으로 나오고 있습니다. 보완해주세요."
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0839
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 08:38 [VMO] VMO 자가 보완: 사용자 지시 R86 같은 문제: tools/VibeManager/orchestra.js:357 사건 타임라인 펼친 항목이 테마 배경색(editorWidget)과 패널 테두리(--b)를 씀. 428행 반투명 덮어쓰기에
-  - 지시: "VM 웹뷰 현황판 상자는 테마 배경 위 반투명 배경과 옅은 테두리 한 가지 양식으로 통일함" / "VM 의 작업시 Console 창에 보이는 Board 의 Layout 를 조금 더 세련되게 해보고자 합니다. 박스와 Layout 을 반투명으로 은은하고 이쁘게 변경해보고자 합니다. 고민해서 제안을 한번 해주세요."
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0822
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 08:20 [VMO] VMO 자가 보완: 사용자 지시 규칙 점검이 저장소에 없는 파일로 개선안을 만들지 않게 함
-  - 지시: "개선안 20261125080629_SELF 승인(VM 자가진단 S13 S13/R83/tools/VibeManager/CLAUDE.md). 근거 = tools/VibeManager/orch-userrule.js:88 은 저장소 폴더 접두어가 없는 경로에 존재 확인 없이 tools/VibeManager/ 를 붙임. 2026-11-24 01:20:49 개선안 2"
   - 파일 2개: tools/VibeManager/orch-userrule.js, tools/VibeManager/test/t_orch_userrule.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0811
   - 세션: ad428aac
 - 07:52 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/VibeManager/quick.json:1378 1378, 1390줄 AI 지시문에 폴더 이름을 직접 적음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 2개: tools/VibeManager/quick.json, tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0735
   - 세션: 635fc2c2, ef9fb99c, 0074db74, 9b30e682, fa3b8dca, 3bbb661c, bc658967, 1d0e019d, 1c7f3144, 43e0b66f, d108229b, f97163fd
 - 07:07 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/VibeManager/extension.js:497 산출물 목록이 시험 Excel 폴더를 직접 적음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/VibeManager/extension.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0650
   - 세션: 600ab9bb, cd589b56, cd85af7c, 6f5d2fdd
 - 06:50 [VMO] VMO 자가 보완: 사용자 지시 R83 같은 문제: tools/VibeManager/workbench.js:467 Workbench 산출물 목록이 CheckList 폴더를 직접 적음
-  - 지시: "산출물 폴더 경로는 설정 1곳에 두고 VM, 생성기, 실행 중인 AI 세션이 그 값을 읽어 쓰며 소스에 경로를 따로 적지 않음" / "VM 과 현재 작업 중인 세션에서 사용중이 CHECKLIST 폴더를 C:\Projects\NSCM\Doc\CheckList 폴더에서 C:\Projects\NSCM\Doc\UI_CHECKLIST 폴더로 변경해주세요. 그리고 현재 UI_CHECKLIST 폴더는 존재하지 않는데 폴더 생성하고"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 3건: run_all.js 반영 전 미측정 → 반영 뒤 ALL OK 파일 84/84 PASS 1367 FAIL 0 232.7s / t_webview_syntax.js 반영 전 미측정 → 반영 뒤 ALL PASS / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0636
   - 세션: 635fc2c2, ef9fb99c, 9b30e682, bc658967, 1d0e019d, 1c7f3144
 - 06:36 [VMO] VMO 자가 보완: 사용자 지시 R81 같은 문제: tools/VibeManager/quick.json:366 미검증 해소 프롬프트의 결정 목록 양식에 업무 단어 지시와 선택지별 결과 열이 없음. 'CHK 행 선택기' 같은 검사기 이름
-  - 지시: "사용자에게 묻는 질문과 보고는 내부 도구, 검사기 용어 대신 사용자가 아는 화면, 업무 단어로 쓰고 선택지마다 결과를 적음" / "방금의 경우에도 CHK 행 선택기 라고 하는 것에 대해서 제가 어떤 의미인지를 모르는데 답을 원하는 상황이라 권장안으로 그냥 실행 할 수 밖에 없었습니다."
   - 파일 1개: tools/VibeManager/quick.json
-  - 미확인 4건: 개선안 확인: run_all.js: 반영 전 미실행(권한 차단) → 반영 뒤 미실행(권한 차단). / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js
+  - 미확인 3건: 개선안 확인: run_all.js: 반영 전 미실행(권한 차단) → 반영 뒤 미실행(권한 차단). / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
   - 되돌리기 태그: 20261125_self0627
   - 세션: 0074db74, fa3b8dca, 3bbb661c, 1d0e019d, 43e0b66f, d108229b, f97163fd
 - 06:27 [VMO] VMO 자가 보완: 사용자 지시 R81 같은 문제: tools/VibeManager/run-rule.js:5 VM, VMW, VMO 의 모든 AI 호출 앞에 붙는 문구에 '사용자에게 묻는 질문과 보고는 업무 단어로, 선택지마다 결과'
-  - 지시: "사용자에게 묻는 질문과 보고는 내부 도구, 검사기 용어 대신 사용자가 아는 화면, 업무 단어로 쓰고 선택지마다 결과를 적음" / "방금의 경우에도 CHK 행 선택기 라고 하는 것에 대해서 제가 어떤 의미인지를 모르는데 답을 원하는 상황이라 권장안으로 그냥 실행 할 수 밖에 없었습니다."
   - 파일 2개: tools/VibeManager/run-rule.js, tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0610
   - 세션: 0534c5ee, 651b7728
 - 06:10 [VMO] VMO 자가 보완: 사용자 지시 R78 같은 문제: tools/VibeManager/steps.json:2383 골든 테스트는 S4.goldgen(golden_cases.csv 생성) 다음에 S4.golden(golden.py:568
-  - 지시: "차례로 실행해야 하는 여러 단계 메뉴는 메뉴 1개로 묶고, 그 메뉴를 실행하면 전체 과정을 끝까지 수행함" / "VM AS-IS 실측 부터 AS-IS 실측 묶음 까지를 하나의 AS-IS 실측 하나의 메뉴로 생성하고 AS-IS 실측 메뉴 실행하면 전체 과정을 수행할 수 있도록 해주세요. 사용자는 상세 프로세스를 각각 수행할 수 없습니다." / "id"
   - 파일 2개: tools/VibeManager/steps.json, tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0552
   - 세션: 0074db74, 26e5ad4a, fa3b8dca, 3bbb661c, 1d0e019d, 6f5d2fdd, 43e0b66f, d108229b, f97163fd, fd571b57
 - 05:52 [VMO] VMO 자가 보완: 사용자 지시 R78 같은 문제: tools/VibeManager/steps.json:141 S1L 분류에 S1.liveCheck, S1.live, S1.liveScreen 등 27개가 단독 작업으로만 정의됨. 묶음
-  - 지시: "차례로 실행해야 하는 여러 단계 메뉴는 메뉴 1개로 묶고, 그 메뉴를 실행하면 전체 과정을 끝까지 수행함" / "VM AS-IS 실측 부터 AS-IS 실측 묶음 까지를 하나의 AS-IS 실측 하나의 메뉴로 생성하고 AS-IS 실측 메뉴 실행하면 전체 과정을 수행할 수 있도록 해주세요. 사용자는 상세 프로세스를 각각 수행할 수 없습니다." / "id"
   - 파일 1개: tools/VibeManager/steps.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0529
   - 세션: 26e5ad4a, 6f5d2fdd, fd571b57
 - 05:29 [VMO] VMO 자가 보완: 사용자 지시 R78 같은 문제: tools/VibeManager/extension.js:349 NSCM 전환 단계 트리(메뉴 Steps 레일)에 분류별 묶음 실행 항목이 없음. '2. AS-IS 실측 (런처 구동)'
-  - 지시: "차례로 실행해야 하는 여러 단계 메뉴는 메뉴 1개로 묶고, 그 메뉴를 실행하면 전체 과정을 끝까지 수행함" / "VM AS-IS 실측 부터 AS-IS 실측 묶음 까지를 하나의 AS-IS 실측 하나의 메뉴로 생성하고 AS-IS 실측 메뉴 실행하면 전체 과정을 수행할 수 있도록 해주세요. 사용자는 상세 프로세스를 각각 수행할 수 없습니다."
   - 파일 1개: tools/VibeManager/extension.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0512
   - 세션: 600ab9bb, cd589b56, cd85af7c, 6f5d2fdd
 - 05:12 [VMO] VMO 자가 보완: CheckList 시간 목적 L4 판정을 효력 뒤 근거와 1판 실측으로 바꿈(검증 기대값 재설정)
-  - 지시: "개선안 20261125050137_SELF 승인(VM 자가진단 ). 근거 = orch-ladder.js:104 L4-2 는 u.at 7일 안 지적만 셈, 같은 파일 77, 87-94행 L3 는 effMsOf 로 효력 뒤 근거만 셈. 지난 반영(2026-11-25 04:48~04:54)에서 t_orch_ladder.js 새 표본 6건 반영 전 FAIL, 반영"
   - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0502
   - 세션: 3976dab7
 - 04:44 [VMO] VMO 자가 보완: 사용자 지시 R76 같은 문제: tools/VibeManager/quick.json:366 quick.json prompt 8건 중 50_DOC_STYLE.md 를 참조하는 것은 546, 577 2건. 366, 13
-  - 지시: "VM, VMW, VMO 가 띄운 AI 의 답변, 보고와 생성기가 만드는 문서 문장은 문장 규칙 18개(~/.claude/CLAUDE.md, rules/50_DOC_STYLE.md)를 따름" / "네.. .적용해주세요.. .클로드코드와 VM 전체에 적용되도록 해주세요." / "prompt"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0427
   - 세션: 0074db74, fa3b8dca, 3bbb661c, 1d0e019d, 43e0b66f, d108229b, f97163fd
 - 04:27 [VMO] VMO 자가 보완: 사용자 지시 R76 같은 문제: tools/VibeManager/run-rule.js:5 VM, VMW, VMO 모든 AI 호출 앞에 붙는 공통 지시문에 문장 규칙(50_DOC_STYLE.md) 참조 없음. 메뉴,
-  - 지시: "VM, VMW, VMO 가 띄운 AI 의 답변, 보고와 생성기가 만드는 문서 문장은 문장 규칙 18개(~/.claude/CLAUDE.md, rules/50_DOC_STYLE.md)를 따름" / "네.. .적용해주세요.. .클로드코드와 VM 전체에 적용되도록 해주세요."
   - 파일 2개: tools/VibeManager/run-rule.js, tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0411
   - 세션: 0534c5ee, 651b7728
 - 04:10 [VMO] VMO 자가 보완: 사용자 지시 R74 같은 문제: tools/VibeManager/workbench.js:404 언어 표의 모델 선택 목록 기본 항목 이름에 AI 제품명이 있음
-  - 지시: "VM 웹뷰 탭, 메뉴 이름은 AI 제품명 대신 기능을 나타내는 이름을 씀" / "Console 이 가장 적당해 보이네요.. 이걸로 변경해주세요."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0353
   - 세션: 635fc2c2, ef9fb99c, 9b30e682, bc658967, 1d0e019d, 1c7f3144
 - 03:47 [VMO] VMO 자가 보완: 사용자 지시 R74 같은 문제: tools/VibeManager/orchestra.js:895 VMO History 탭의 현황 카드 이름이 한국어만 제품명이고 영문은 기능 이름임
-  - 지시: "VM 웹뷰 탭, 메뉴 이름은 AI 제품명 대신 기능을 나타내는 이름을 씀" / "Console 이 가장 적당해 보이네요.. 이걸로 변경해주세요."
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0330
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 03:09 [VMO] VMO 자가 보완: 사용자 지시 R67 같은 문제: tools/VibeManager/workbench.js:2070 입력창 하단 작업 모드 칩에 컬러 이모지 🧭 가 그대로 있음. 다른 칩은 PI SVG 를 씀
-  - 지시: "VM 웹뷰의 메뉴, 패널 상단 아이콘은 컬러 이모지 대신 VM 아이콘 색 한 가지로 단색 표시함" / "VM 메뉴의 이모지 단색과, 메뉴 상단의 아이콘, WORKBENCH 상단 아이콘을 VM 의 아이콘이 사용하는 COLOR 로 단색을 맞추면 훨씬 보기 좋을 것 같습니다. 보완 적용 요청 합니다." / "pchip pwmode"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0244
   - 세션: 635fc2c2, ef9fb99c, 9b30e682, bc658967, 1d0e019d, 1c7f3144
 - 02:44 [VMO] VMO 자가 보완: 사용자 지시 R67 같은 문제: tools/VibeManager/history.js:177 workbench History 탭 상단 단추에 컬러 이모지가 있음(📅 🎯 📋 💬 🔗 ⚙️)
-  - 지시: "VM 웹뷰의 메뉴, 패널 상단 아이콘은 컬러 이모지 대신 VM 아이콘 색 한 가지로 단색 표시함" / "VM 메뉴의 이모지 단색과, 메뉴 상단의 아이콘, WORKBENCH 상단 아이콘을 VM 의 아이콘이 사용하는 COLOR 로 단색을 맞추면 훨씬 보기 좋을 것 같습니다. 보완 적용 요청 합니다." / "hist-top"
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 2건: t_webview_syntax.js: 반영 뒤 (반영 전 미실행) / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0226
   - 세션: 229897ce, f3b5da05, 1c7f3144
 - 02:26 [VMO] VMO 자가 보완: 사용자 지시 R67 같은 문제: tools/VibeManager/jobs.js:319 VMW 상단 단추에 컬러 이모지가 있음(319행 📄 🗑, 320행 🕘)
-  - 지시: "VM 웹뷰의 메뉴, 패널 상단 아이콘은 컬러 이모지 대신 VM 아이콘 색 한 가지로 단색 표시함" / "VM 메뉴의 이모지 단색과, 메뉴 상단의 아이콘, WORKBENCH 상단 아이콘을 VM 의 아이콘이 사용하는 COLOR 로 단색을 맞추면 훨씬 보기 좋을 것 같습니다. 보완 적용 요청 합니다." / "ico"
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0205
   - 세션: 41c737be, 193b0e93, 4fc943ee
 - 02:04 [VMO] VMO 자가 보완: 사용자 지시 R57 같은 문제: tools/VibeManager/workbench.js:3683 git-merge 메뉴가 index 를 쓰는 merge 를 index.lock, git 프로세스 확인 없이 실행함. S
-  - 지시: "VM 의 Git 작업은 실행 전 다른 git 프로세스가 없는데 남은 index.lock 이 있으면 지우고 실행하며 다른 git 프로세스가 있으면 끝날 때까지 기다림" / "Source Backup 시 아래 메세지 발생 합니다. 확인 요청 합니다. <pasted_content id=" / "> ■ 종료 exit 128 — 로그 .vibe\logs\2026-11-11T21-07-26____Source_Backup.log ✖ 실패 원인(표식 줄 없음 — 마지"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0146
   - 세션: 635fc2c2, ef9fb99c, 9b30e682, bc658967, 1d0e019d, 1c7f3144
 - 01:45 [VMO] VMO 자가 보완: 사용자 지시 R56 같은 문제: tools/VibeManager/history.js:98 Revision 패널 제목에 버전이 없음
-  - 지시: "웹뷰 제목줄은 도구 이름과 버전을 보이고 내용 없는 덧붙임 문구를 넣지 않음" / "Vibe Manger 뒤에 버전을 보여주세요.. " / " 는 삭제"
   - 파일 1개: tools/VibeManager/history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0118
   - 세션: 229897ce, f3b5da05, 1c7f3144
 - 01:18 [VMO] VMO 자가 보완: 사용자 지시 R56 같은 문제: tools/VibeManager/flow-panel.js:269 FLOW 패널 제목에 도구 이름만 있고 버전이 없음
-  - 지시: "웹뷰 제목줄은 도구 이름과 버전을 보이고 내용 없는 덧붙임 문구를 넣지 않음" / "Vibe Manger 뒤에 버전을 보여주세요.. " / " 는 삭제"
   - 파일 1개: tools/VibeManager/flow-panel.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0059
   - 세션: 6bfcace1
 - 00:58 [VMO] VMO 자가 보완: 사용자 지시 R56 같은 문제: tools/VibeManager/extension.js:642 대시보드 제목줄 버전이 v1.0 고정이고 package.json version 2.0.1 과 다름
-  - 지시: "웹뷰 제목줄은 도구 이름과 버전을 보이고 내용 없는 덧붙임 문구를 넣지 않음" / "Vibe Manger 뒤에 버전을 보여주세요.. " / " 는 삭제"
   - 파일 1개: tools/VibeManager/extension.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0042
   - 세션: 600ab9bb, cd589b56, cd85af7c, 6f5d2fdd
 - 00:41 [VMO] VMO 자가 보완: 사용자 지시 R55 같은 문제: tools/VibeManager/orchestra.js:463 VMO 상단 탭 8개(463~470행: Overview, Events, Fixes, Health, History, Age
-  - 지시: "VM, VMW, VMO 화면의 메뉴, 모드, 단추 이름은 VM 언어 설정을 따르고 한글 설정에서 영문 고정 문구를 보이지 않음" / "현재 설정이 한글인데 메뉴가 영문으로 나옵니다... 한글일때는 한글로 나오도록 다시 변경해주세요. 영문으로 변경하면 영문메뉴 나오도록 할게요." / "tab"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0025
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 00:25 [VMO] VMO 자가 보완: 사용자 지시 R64 같은 문제: tools/VibeManager/orchestra.js:547 VMO 입력창 안내 문구가 길고 한글 문구가 따로 있음. VM 입력창은 짧은 영문 한 줄(workbench.js:407
-  - 지시: "프롬프트를 받는 모든 입력창의 입력 전 안내 문구(placeholder)는 짧은 한 줄로 씀" / "VM 프롬프트 창 에 입력전에 나오는 가이드 메세지를 SIMPLE 하게 변경해 주세요. (영문으로)" / "agIn"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261125_self0009
   - 세션: 7bbe81ad, dad9be21, 58008a29, 3066637e, 9a9d1a79, c8c99bd6, 25e07839
 - 00:00 [VMO] VMO 자가 보완: 사용자 지시 R54 같은 문제: tools/VibeManager/orchestra.js:197 VMO 에이전트 입력창 하단 보조 표시(#agInfo) 글자가 11px. VM 입력창 하단은 9.2px(workbench
-  - 지시: "프롬프트 창 하단 보조 컨트롤(모델, 모드)은 짧은 이름과 본문보다 작은 글자로 표시함" / "프롬프트 창 아래의 model 사이즈를 현재의 반으로, 자동승인(전부허용), 자동승인, 수동, 플랜 의 모드를 영문으로 변경하고 단어를 간단하게, 그리고 프롬프트 하단의 글자 사이즈를 현재 기준 80% 정도로 줄여주세요."
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self2344
@@ -1599,8 +2597,8 @@
 - 개선안: 개선안 사용자 지적 감지기 추가 U30 remeasureWithoutResolve: 미검증을 해소하지 않은 채 재검증만 반복 실행됨 (applied)
 - 개선안: 개선안 VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) · 단계 1 (superseded)
 - 개선안: 개선안 개념 재정립: 창 다시 로드 뒤 작업 재개를 재개 원장 1곳으로 (applied)
-- 개선안: 개선안 개념 재정립: VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) (planned)
-- 개선안: 개선안 개념 재정립: CheckList 시간 목적 판정(효력 전 자료로 어긋남 연속 → 효력 뒤 1판 실측으로만 판정, 없으면 실측 대기) (planned)
+- 개선안: 개선안 개념 재정립: VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈) (applied)
+- 개선안: 개선안 개념 재정립: CheckList 시간 목적 판정(효력 전 자료로 어긋남 연속 → 효력 뒤 1판 실측으로만 판정, 없으면 실측 대기) (applied)
 - 룰 변경: 02:40 VMW AI 실행 로그 0바이트 = 이름의 콜론(J…:화면)이 NTFS 숨은 스트림 → 이름 치환 · 기존 19개는 스트림에서 꺼냄 · R219.
 - 룰 변경: 03:07 🔎 CheckList 미검증 2단계 구조: 1단계 측정 안 자동 재측정(--no-rerun 제거) · 반복 = 🧪 보완 → 게이트 → 해소 확인 재측정(처리 대상 행 규칙만, checklist_run.py --settle) · 재검증·문서는 반복 뒤 1회(ifLoopRan) · 반복 상한 5회차 · R218.
 - 룰 변경: 03:21 🔎 CheckList 미검증 해소 게이트(checklist_run.py --gate, unverified_settle.json): 처리 대상 0 또는 전체 재측정으로만 잴 행만 남았을 때만 재검증 · 풀린 행 0, 재측정 실패, 5회차 = 재검증 없이 남은 행·사유 보고 후 오류 · R218 갱신.
@@ -1619,13 +2617,11 @@
 변경 50, 세션 85, VM 실행 30, Claude 호출 95, 사건 4, 개선안 96, 룰 변경 14
 
 - 23:44 [VMO] VMO 자가 보완: 사용자 지시 R47 같은 문제: tools/VibeManager/run-rule.js:5 AI 지시문에 '결정이 필요하면 멈추지 않고 권장안으로 진행하고 회신 양식에 질문을 적음' 문장과 회신 양식 경로가 없음. r
-  - 지시: "결정이 필요한 질문은 작업을 멈추지 않고 진행하면서 회신 양식으로 받음" / "계속 진행중이죠? 계속 진행해주시고, 혹시 회신이나 결정이 필요하면 작업은 진행하면서 회신 받는 폼으로 질문해주세요. 그냥 위의 상태창에 보여주는 것은 계속 잘 진행되는 것으로 인지하겠습니다."
   - 파일 2개: tools/VibeManager/run-rule.js, tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self2328
   - 세션: 40488493, 103e8c88, 012b3b64, 35d09ca1, c316c612, 525ebb8e, ad8f2ab9
 - 23:22 [VMO] VMO 자가 보완: 사용자 지시 R43 같은 문제: tools/VibeManager/run-rule.js:6 모든 AI 호출 앞 문구에 '남은 항목이 있으면 완료로 보고하지 않음' 완료 조건이 없음
-  - 지시: "AI 작업은 해야 할 항목을 목록으로 두고 남은 항목이 있으면 완료로 보고하지 않음" / "누락하지 말고 100% 기능 구현을 하기 위하여 순차적으로 하나씩 하나씩 모든 기능을 구현해주세요. 순서를 바꾸는 것은 괜찮습니다. 하지만 해야할일을 누락하고, 완료되었다고 보고하지 말아주세요."
   - 파일 2개: tools/VibeManager/run-rule.js, tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self2306
@@ -1691,7 +2687,6 @@
   - 되돌리기 태그: 20261124_struct, 20261124_opsstruct
   - 세션: dbaaa89a, ebda2f76, 332c721a
 - 11:04 [VMO] VMO 자가 보완: 사용자 지시 R40 같은 문제: tools/Harness/verify/asis_live_rows.py:44 양쪽 모두 조회에 성공했는데 키가 겹치지 않거나(44행) 건수 차이가 소량 기준을 넘으면(48행 return
-  - 지시: "검사기는 AS-IS, TO-BE DB 데이터 차이로 생기는 조회 값 차이를 판정필요로 두고 조회 실패, 조회 불가만 오류로 판정함" / "재고수량은 AS-IS 와 TO-BE 의 DB 데이터 차이로 ㅂ라생할 수 있으니 판정필요 항목으로 이관하고 넘어가주세요. 아예 조회가 되지 않는 문제가 발생한다던지 하는것만 오류 항목으로 도출하면 될 것 같아요."
   - 파일 1개: tools/Harness/verify/asis_live_rows.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self1049
@@ -1702,19 +2697,16 @@
   - 되돌리기 태그: 20261124_ailimit
   - 세션: 0a4b2462
 - 10:49 [VMO] VMO 자가 보완: 사용자 지시 R135 같은 문제: tools/VibeManager/flow-panel.js:71 화면 상태 Gate 칸(71~73줄)이 repairScope 분기 없이 CHECK.md·fe_gate.json 으로 b
-  - 지시: "DB MODE 에서는 FE 소스를 변경 대상으로 보지 않아 화면 상태와 종료 전 게이트에서 빼고, UI/DB MODE 에서는 기준선 이후 바뀐 화면만 게이트 대상으로 함" / "현재는 DB MODE로만 작업을 해서 현재의 소스가 최신 소스이고 변경대상이 아닌것으로 STATUS 변경하고 싶어요. 게이트 대상에서도 제외하고 싶어요. 차후 UI/DB MODE 일때는 게이트 대상이 되면 될 것 같아요."
   - 파일 1개: tools/VibeManager/flow-panel.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self1033
   - 세션: 2ecf3770
 - 10:33 [VMO] VMO 자가 보완: 되돌림에서 셸 쓰기 판정을 그 파일을 쓰는 명령으로 좁힘(읽기 명령 오판 제거)
-  - 지시: "...^const cp..."
   - 파일 2개: tools/VibeManager/orch-undo.js, tools/VibeManager/test/t_orch_undo.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self1021
   - 세션: 4d2f5b63
 - 10:21 [VMO] VMO 자가 보완: 사용자 지시 R108 같은 문제: tools/Harness/verify/run_verify.py:846 수정분 재점검(checklist_run.py --delta → run_verify --only)은 screen_
-  - 지시: "CheckList 시작 때 DB MODE 이면 그 화면 FE 폴더를 Git 원격과 비교해 최신 변경분을 Download & Merge 한 뒤 측정함" / "작업 계속 진행해주세요. 그리고 다음 기능도 추가해주세요. CHECKLIST 수행 시 UI 해당 소스에 대해서 GIT 확인 후 최신소스 변경 분 있으면 다운로드 하는 기능 추가해주세요."
   - 파일 1개: tools/Harness/verify/run_verify.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self1005
@@ -1725,22 +2717,18 @@
   - 되돌리기 태그: 20261124_ops
   - 세션: dbaaa89a, ebda2f76, 332c721a
 - 10:05 [VMO] VMO 자가 보완: 사용자 지시 R87 같은 문제: tools/Harness/verify/make_verify_docs.py:697 설명 첫 줄이 '[분류 / 유형 / 판정]' 으로 시작하고 lstrip('○● ') 가 '●' 를 지움
-  - 지시: "CheckList 오류 행 설명 첫 줄 오류명 앞에 '● ' 를 붙임" / "사용자의견 추가하였습니다. 비어있거나 오류로 확인 된 부분은 유지해주세요. 오류아님으로 판정한 부분은 검사엔진 확인해서 보완해주세요. 이해안되어 상세 설명 요청한 부분에 대해서는 이해되도록 다시 알려주세요. 설명의 첫부분에 오류명을 표기하는데, 앞에 '● ' 을 붙여 주세요."
   - 파일 1개: tools/Harness/verify/make_verify_docs.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0950
 - 09:50 [VMO] VMO 자가 보완: 사용자 지시 R79 같은 문제: tools/AsisLive/asis_live_screen.py:204 버튼, 조건 값, 셀 클릭, 입력, 이벤트, 값 분기 실행(204~211줄)이 소스 분기 전부를 런처로 실행함.
-  - 지시: "검사기는 정적 분석으로 판정할 수 있는 항목을 정적으로 판정하고 런처 실구동은 동적 확인이 필요한 항목에만 쓰며 TO-BE 룰로 바뀐 항목은 룰 준수 여부만 판정함" / "질문에 대한 답을 잠깐 멈추고 다시 처음으로 돌아가서 질문을 하나 할게요. as-is 을 to-be로 전환하고 기능을 100% 동작하도록 오류없이 만드는 것이 목적입니다. 모든 항목을 런처를 통하거나 할 필요는 없다고 생각합니다. 정적으로 가능한 부분은 정적으로 해결하고, 동적으로 필요" / "버튼 분기 실행(팝업·메시지·Excel 기록 후 닫기)"
   - 파일 1개: tools/AsisLive/asis_live_screen.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0934
 - 09:19 [VMO] VMO 자가 보완: 사용자 지시 R71 같은 문제: tools/AsisLive/host/AsisLiveHost.cs:829 PopupPick 이 행을 고르다 예외(SetItem 없음, 열 없음, SetItem 호출 실패)가 나면 pp.
-  - 지시: "AS-IS 런처가 띄운 팝업, 경고창, 외부 프로그램(Excel) 창은 값을 확인하고 기록한 뒤 닫음" / "현재 런처로 실행된 POPUP 창이 너무 많은데 닫기처리 한번 해도 될까요? 아니면 그대로 놔둬야 하나요? 런처로 실행 시 POPUP 차이나 경고창을 띄운 후 확인하고나면 POPUP 창이나 경고창을 닫으면 안되나요? POPUP 이 너무 많이 띄워져 있습니다."
   - 파일 1개: tools/AsisLive/host/AsisLiveHost.cs
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0903
 - 09:03 [VMO] VMO 자가 보완: 사용자 지시 R71 같은 문제: tools/AsisLive/asis_live_run.py:364 기본 실측 measure() 가 조회, 필수 조건 채움(popup_pick), 데이터 찾기(asis_live_dataf
-  - 지시: "AS-IS 런처가 띄운 팝업, 경고창, 외부 프로그램(Excel) 창은 값을 확인하고 기록한 뒤 닫음" / "현재 런처로 실행된 POPUP 창이 너무 많은데 닫기처리 한번 해도 될까요? 아니면 그대로 놔둬야 하나요? 런처로 실행 시 POPUP 차이나 경고창을 띄운 후 확인하고나면 POPUP 창이나 경고창을 닫으면 안되나요? POPUP 이 너무 많이 띄워져 있습니다." / "dialogs"
   - 파일 1개: tools/AsisLive/asis_live_run.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0847
@@ -1750,137 +2738,113 @@
   - 되돌리기 태그: 20261124_bizauto, 20261124_ccwork
   - 세션: a34ef595, 40488493, 103e8c88, 012b3b64, 0a4b2462, c316c612, 525ebb8e, ad8f2ab9
 - 08:32 [VMO] VMO 자가 보완: 사용자 지시 R39 같은 문제: tools/VibeManager/extension.js:245 kind claude 터미널 실행(S5.claude TODO 이식)은 run-rule NOTE 를 붙이지 않아 진행 보고
-  - 지시: "긴 자동 진행 작업은 5분마다 진행 상태 한 줄을 보고하고 전체가 끝날 때까지 멈추지 않고 진행함" / "중간 중간에 진행상태 알려주고, 전체 다 끝날때까지는 자동 진행해주세요."
   - 파일 1개: tools/VibeManager/extension.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0817
   - 세션: ac64d039, edbff8b4
 - 08:11 [VMO] VMO 자가 보완: 사용자 지시 R39 같은 문제: tools/VibeManager/rules/10_RULES_KEEP.md:46 정본 A-13 9항도 5분 초과 때 1회 보고로 적혀 있고 끝까지 자동 진행 문구가 없음
-  - 지시: "긴 자동 진행 작업은 5분마다 진행 상태 한 줄을 보고하고 전체가 끝날 때까지 멈추지 않고 진행함" / "중간 중간에 진행상태 알려주고, 전체 다 끝날때까지는 자동 진행해주세요."
   - 파일 1개: tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0756
   - 세션: 40488493, 103e8c88, 012b3b64, c316c612, 525ebb8e, ad8f2ab9
 - 07:55 [VMO] VMO 자가 보완: 사용자 지시 R39 같은 문제: tools/VibeManager/run-rule.js:10 모든 AI 호출 앞 문구가 5분 초과 때 한 번만 보고하게 하고, 5분마다 보고와 끝날 때까지 멈추지 않고 진행 지시가 없음
-  - 지시: "긴 자동 진행 작업은 5분마다 진행 상태 한 줄을 보고하고 전체가 끝날 때까지 멈추지 않고 진행함" / "중간 중간에 진행상태 알려주고, 전체 다 끝날때까지는 자동 진행해주세요."
   - 파일 1개: tools/VibeManager/run-rule.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0740
   - 세션: 40488493, 35d09ca1, 525ebb8e, ad8f2ab9
 - 07:39 [VMO] VMO 자가 보완: 사용자 지시 R38 같은 문제: Doc/_rules_v2/hooks/subtitle-button-actions-mandatory.md:32 Doc/_rules_v2 30개 파일, 71곳이 CR 룰을 따로 적고 TOB
-  - 지시: "TO-BE 룰과 TO-BE 개발 규칙은 MD 파일 1개에 모아 두고 검사기, 생성기, 다른 룰 문서는 그 파일을 참조함" / "1. 'AS-IS 와 달라도 오류 아님'인지 'TO-BE 개발 규칙' 의 경우 별도의 MD 파일로 일괄 관리할 수 있도록 보완 요청 (현재의 MD 파일에 분산되어 있으면 취합해서 관리 요청) 2. M1 진행해주세요. 3. 2개 항목은 차후 결정 예정."
   - 파일 1개: Doc/_rules_v2/hooks/subtitle-button-actions-mandatory.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0724
 - 07:23 [VMO] VMO 자가 보완: 사용자 지시 R38 같은 문제: tools/VibeManager/rules/40_SEARCH_COND.md:23 CR-092 와 22행 CR 이 정본 밖에서 본문까지 정의됨
-  - 지시: "TO-BE 룰과 TO-BE 개발 규칙은 MD 파일 1개에 모아 두고 검사기, 생성기, 다른 룰 문서는 그 파일을 참조함" / "1. 'AS-IS 와 달라도 오류 아님'인지 'TO-BE 개발 규칙' 의 경우 별도의 MD 파일로 일괄 관리할 수 있도록 보완 요청 (현재의 MD 파일에 분산되어 있으면 취합해서 관리 요청) 2. M1 진행해주세요. 3. 2개 항목은 차후 결정 예정."
   - 파일 1개: tools/VibeManager/rules/40_SEARCH_COND.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0708
   - 세션: ac1eaf95
 - 07:07 [VMO] VMO 자가 보완: 사용자 지시 R38 같은 문제: tools/VibeManager/rules/10_RULES_KEEP.md:152 CR-073, CR-075, CR-077 등 8행이 룰 본문을 직접 정의하고 정본 TOBE_RULES_
-  - 지시: "TO-BE 룰과 TO-BE 개발 규칙은 MD 파일 1개에 모아 두고 검사기, 생성기, 다른 룰 문서는 그 파일을 참조함" / "1. 'AS-IS 와 달라도 오류 아님'인지 'TO-BE 개발 규칙' 의 경우 별도의 MD 파일로 일괄 관리할 수 있도록 보완 요청 (현재의 MD 파일에 분산되어 있으면 취합해서 관리 요청) 2. M1 진행해주세요. 3. 2개 항목은 차후 결정 예정."
   - 파일 1개: tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0650
   - 세션: 40488493, 103e8c88, 012b3b64, c316c612, 525ebb8e, ad8f2ab9
 - 06:39 [VMO] VMO 자가 보완: 사용자 지시 R37 같은 문제: tools/VibeManager/quick.json:1386 AI 메뉴 3개(🧪 미검증 해소 327행, 📘 사용자 매뉴얼 내용 보완 569행, 🧯 자동 보완 1386행)에 pro
-  - 지시: "AI 가 추측으로 결론을 내는 단계는 실제 실행(파싱, 실측, 시험) 결과와 대조하는 엔진을 두고 대조 전 결과는 미검증으로 표시함" / "지금 VM 프로세스에 대해서 근본적인 질문을 하나 할게요 1. AS-IS C#.NET 을 TO-BE REACT 로 변환 2. AS-IS MSSQL 을 TO-BE ORACLE 로 변환 3. 정적, 동적으로 AS-IS 대비 TO-BE 기능 구현 확인 - TO-BE에서의 신규 RULE 적용분" / "label"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0623
   - 세션: dbaaa89a, ebda2f76, 332c721a
 - 06:19 [VMO] VMO 자가 보완: 사용자 지시 R36 같은 문제: tools/CloudPkg/cloud_pkg.py:1226 수정본 단추에서 변경이 없을 때 print_nothing(1246~1252행)이 latest_pkg 로 MOD, FULL 중
-  - 지시: "수정본 이관 산출물은 전체 이관본과 따로 최근 수정분만 추출한 파일을 만들고 수정본 단추는 그 파일 경로를 보여 줌" / "클라우드 이관 패키지(수정본) 클릭 시 전체 패키지 이관본을 적용하는게 아니라 최근 수정본만 추출해서 그부분만 적용하도록 보완해주세요. 지금은 수정본을 클릭해서 전체 패키지 이관본의 주소만 보입니다." / "^{ID}_CLOUD_{'DBUI' if mode == 'all' else 'DB'}_(MOD/FULL)_(\d{{8}}_\d{{4}}(?:\d{{2}})?)$"
   - 파일 1개: tools/CloudPkg/cloud_pkg.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0604
 - 06:02 [VMO] VMO 자가 보완: 사용자 지시 R33 같은 문제: tools/Harness/verify/ledger.py:556 E1(556행), H13(568행, 동적 컬럼 592·595행)의 기대값이 정적 cell_rules에서만 나오고, AS-
-  - 지시: "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함" / "SSP0024 CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. 1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontCol"
   - 파일 1개: tools/Harness/verify/ledger.py
   - 미확인 2건: 개선안 확인: 반영 전: 미측정(편집 전 run_all.js 실행 2회가 권한 확인에서 차단) → 반영 뒤: node tools/VibeManager/test/run_all.js (RESULT at 2026-11-23T20:54:29Z = 2026-11-24 05:54 KST, 확인 2026-11-24 05:58:04). / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0548
 - 05:45 [VMO] VMO 자가 보완: 사용자 지시 R33 같은 문제: Doc/e2e/specs/_verify.spec.ts:639 H13 음수 글자색을 기존 음수 데이터 행에서 먼저 재고, 사용자가 '-'를 입력한 직후의 색은 음수 데이터가 없을 때만
-  - 지시: "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함" / "SSP0024 CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. 1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontCol"
   - 파일 1개: Doc/e2e/specs/_verify.spec.ts
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0529
 - 05:26 [VMO] VMO 자가 보완: 사용자 지시 R33 같은 문제: Doc/e2e/specs/_verify.spec.ts:613 E1의 정수, 음수, 문자 입력 시험이 편집기 값 직접 대입(probe.ts:135 'ed.value = ...')만 쓰고
-  - 지시: "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함" / "SSP0024 CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. 1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontCol"
   - 파일 1개: Doc/e2e/specs/_verify.spec.ts
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0511
 - 05:09 [VMO] VMO 자가 보완: 사용자 지시 R33 같은 문제: tools/E2E/lib/rowstate.ts:23 메인 조회조건 부분 일치 판정(judgeLike, ledger.py:608 G1 '부분일치(Like)' 고정 기대)이 AS-IS S
-  - 지시: "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함" / "SSP0024 CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. 1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontCol"
   - 파일 1개: tools/E2E/lib/rowstate.ts
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0453
 - 04:50 [VMO] VMO 자가 보완: 사용자 지시 R33 같은 문제: Doc/e2e/specs/eg_popup.spec.ts:392 AS-IS 팝업 SP가 LIKE를 쓰지 않을 때(like=false) TO-BE가 부분 일치로 조회되면 PASS, 안 되
-  - 지시: "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함" / "SSP0024 CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. 1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontCol"
   - 파일 1개: Doc/e2e/specs/eg_popup.spec.ts
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0435
 - 04:25 [VMO] VMO 자가 보완: 사용자 지시 R32 같은 문제: tools/VibeManager/quick.json:1378 보완 prompt 1378줄, 1548줄, 1564줄이 클라우드 이관 파일 결과를 한 줄로만 보고하게 해서 파일 링크와 실
-  - 지시: "사용자가 직접 실행할 SQL, 패키지는 답변에 파일 링크와 실행 위치(클라우드, 사내)를 적어 제시함" / "클라우드에서 실행해야 하면 링크 알려주세요"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0410
   - 세션: dbaaa89a, ebda2f76, 332c721a
 - 03:55 [VMO] VMO 자가 보완: 사용자 지시 R31 같은 문제: tools/VibeManager/run-rule.js:5 VM, VMW(workbench.js 967줄), VMO(orch-agent.js 228줄) 모든 AI 호출 앞 문구에 한국어
-  - 지시: "VM, VMW, VMO 가 띄운 AI 의 답변, 진행 보고, 알림 문장은 한국어로 씀" / "회신은 한국어로 처리해주세요.."
   - 파일 2개: tools/VibeManager/run-rule.js, tools/VibeManager/rules/10_RULES_KEEP.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0340
   - 세션: 40488493, 103e8c88, 012b3b64, 35d09ca1, c316c612, 525ebb8e, ad8f2ab9
 - 03:38 [VMO] VMO 자가 보완: 검사기 게이트 결과를 화면별 JSON(Doc/verify/<ID>/engine_gate.json)으로 남겨 quick.json 6, 7단계 조건(ifJsonGt)의 입력을 만듦(R28 보완 1조각)
-  - 지시: "개선안 20261124032939_SELF 승인(VM 자가진단 S13 S13/R28/tools/VibeManager/quick.json). 근거 = tools/VibeManager/workbench.js:1180-1186 ifJsonGt = 이번 체인에서 갱신된 JSON 파일의 숫자 키만 읽음 · tools/Harness/verify/engine_gate."
   - 파일 1개: tools/Harness/verify/engine_gate.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0330
 - 03:05 [VMO] VMO 자가 보완: 사용자 지시 R27 같은 문제: tools/VibeManager/orch-improve.js:376 CHANGELOG 에 쓰는 문구 일자를 slice 로 자름. 371줄과 375줄은 `${now.slice(0, 10
-  - 지시: "VM 화면, 알림, 결과 요약, 생성 문서에 보이는 일자는 Windows 짧은 날짜 형식(date-fmt.js fmtDate, fmtDT, 웹뷰 fmtD)으로 보임. 저장 값은 바꾸지 않음" / "VM의 모든 일자는 윈도우의 일자 FORMAT 에 맞도록 해주세요. 현재 윈도우는 YYYY-MM-DD 로 표기하고 있습니다."
   - 파일 1개: tools/VibeManager/orch-improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0250
   - 세션: a34ef595, 0a4b2462
 - 02:48 [VMO] VMO 자가 보완: 사용자 지시 R27 같은 문제: tools/VibeManager/recheck.js:17 화면에 보이는 note 문구 일자를 8줄 stamp 의 YYYY-MM-DD HH:mm 고정 형식으로 만듦
-  - 지시: "VM 화면, 알림, 결과 요약, 생성 문서에 보이는 일자는 Windows 짧은 날짜 형식(date-fmt.js fmtDate, fmtDT, 웹뷰 fmtD)으로 보임. 저장 값은 바꾸지 않음" / "VM의 모든 일자는 윈도우의 일자 FORMAT 에 맞도록 해주세요. 현재 윈도우는 YYYY-MM-DD 로 표기하고 있습니다."
   - 파일 1개: tools/VibeManager/recheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0229
   - 세션: 918003f0
 - 02:27 [VMO] VMO 자가 보완: 사용자 지시 R27 같은 문제: tools/VibeManager/extension.js:154 화면 표시 일자를 M/DD 고정 형식으로 만듦. 310줄, 351줄, 630줄에서 씀. 309줄 `# Agent 게이트
-  - 지시: "VM 화면, 알림, 결과 요약, 생성 문서에 보이는 일자는 Windows 짧은 날짜 형식(date-fmt.js fmtDate, fmtDT, 웹뷰 fmtD)으로 보임. 저장 값은 바꾸지 않음" / "VM의 모든 일자는 윈도우의 일자 FORMAT 에 맞도록 해주세요. 현재 윈도우는 YYYY-MM-DD 로 표기하고 있습니다."
   - 파일 1개: tools/VibeManager/extension.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0212
   - 세션: ac64d039, edbff8b4
 - 02:02 [VMO] VMO 자가 보완: 사용자 지시 R25 같은 문제: tools/VibeManager/quick.json:112 파일을 만드는 batch 업무 중 outputs 키가 없는 업무가 남음. 8줄 Fact Pack, 19줄 AS-IS 실측,
-  - 지시: "파일을 만드는 업무는 끝나면 완료 여부와 산출물 경로(저장소 기준)를 카드, 알림, 결과 요약에 보여 주고 열기 단추를 둠" / "VMW 에서 작업 후 완료여부와 완료 후 산출물의 위치를 정확하게 알 수 있도록 해주세요." / "label"
   - 파일 1개: tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0145
   - 세션: dbaaa89a, ebda2f76, 332c721a
 - 01:36 [VMO] VMO 자가 보완: 사용자 지시 R12 같은 문제: tools/VibeManager/jobs.js:265 VMW 동시 실행 기본값이 3으로 고정됨(341줄 parseInt(...)//3). 설정 상한 jobMaxPar 5(job-run
-  - 지시: "동시 실행 입장은 고정 개수 대신 PC 부하(CPU, 여유 메모리)로 정하고, 부하 초과나 같은 자원을 쓰는 작업은 대기 후 실행함" / "VM 에서 E2E 동시 상한 3개 를 풀어주세요." / "mini"
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0121
   - 세션: 0d3bfb98, 3c6397e6, 5353240c
 - 01:12 [VMO] VMO 자가 보완: 사용자 지시 R10 같은 문제: tools/VibeManager/workbench.js:3434 Source Upload(UI)가 PC 로컬 원격 설정에서 URL 을 읽고 fetch(3442)와 push(3487)를
-  - 지시: "VM 의 Git 작업은 작업 종류마다 지정한 계정과 원격 주소를 명시해 실행하고 PC 전역 git 설정에 기대지 않음" / "하나만더 할게요.. VM 에서 backup 시에는 Github leekc297 계정을 사용합니다. Source Download & Merge, Source Upload 시에는 gyucheollee297 계정으로 https://github.com/eunjoo-hwang/nscm-fe.gi"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0057
   - 세션: 25c6d477, c316c612
 - 00:49 [VMO] VMO 자가 보완: 사용자 지시 R6 같은 문제: tools/VibeManager/jobs.js:289 VMW 상단 줄(.head)에 작업 조작 아이콘 단추 6개가 나란히 있음
-  - 지시: "상단 줄에 같은 종류 기능 단추가 4개 넘게 늘어서면 아이콘 1개와 아래로 펼치는 목록으로 묶음(목록 = 아이콘 + 기능명, 바깥 클릭과 Esc 로 닫힘)" / "아이콘을 옆으로 나열하면 보기는 좋은데, 공간을 많이 차지하니, 하나의 아이콘만 표기하고 클릭하면 밑으로 펼쳐지도록 해서 선택할 수 있도록 해주세요." / "ico"
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0033
   - 세션: 0d3bfb98, 3c6397e6, 5353240c
 - 00:23 [VMO] VMO 자가 보완: 사용자 지시 R4 같은 문제: tools/VibeManager/jobs.js:294 VMW 실행 로그에 Ctrl+A 범위 제한과 execCommand 감싸기가 없음
-  - 지시: "웹뷰에서 글을 보여 주는 영역(파일 보기, 로그, 결과 표)에서 Ctrl+A 는 그 영역만 선택. VS Code 본체가 보내는 execCommand('selectAll') 경로도 같음. 입력칸과 편집 칸은 기본 동작" / "해당 파일에서 편집모드로 들어가지 않더라도 CTRL+A 시 자신의 파일만 전체 선택되도록 하고 싶습니다." / "log"
   - 파일 1개: tools/VibeManager/jobs.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261124_self0008
@@ -2091,31 +3055,26 @@
 변경 39, 세션 106, VM 실행 39, Claude 호출 120, 사건 60, 개선안 64
 
 - 23:59 [VMO] VMO 자가 보완: 사용자 지시 R4 같은 문제: tools/VibeManager/orchestra.js:500 VMO 로그 탭(belogB, felogB, taskB)과 에이전트 창(agB, 543줄)에 Ctrl+A 범위 제한과 ex
-  - 지시: "웹뷰에서 글을 보여 주는 영역(파일 보기, 로그, 결과 표)에서 Ctrl+A 는 그 영역만 선택. VS Code 본체가 보내는 execCommand('selectAll') 경로도 같음. 입력칸과 편집 칸은 기본 동작" / "해당 파일에서 편집모드로 들어가지 않더라도 CTRL+A 시 자신의 파일만 전체 선택되도록 하고 싶습니다." / "log lbody"
   - 파일 1개: tools/VibeManager/orchestra.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2344
   - 세션: a0380cfb, 1a09d305, 1f055d3d, 6c107fe7, e666c8cd
 - 23:34 [VMO] VMO 자가 보완: 사용자 지시 R4 같은 문제: tools/VibeManager/workbench.js:2633 Ctrl+A 대상이 파일 탭(.dtab)뿐이라 Log 탭의 #log, #felog, #belog(2034~2036, .l
-  - 지시: "웹뷰에서 글을 보여 주는 영역(파일 보기, 로그, 결과 표)에서 Ctrl+A 는 그 영역만 선택. VS Code 본체가 보내는 execCommand('selectAll') 경로도 같음. 입력칸과 편집 칸은 기본 동작" / "해당 파일에서 편집모드로 들어가지 않더라도 CTRL+A 시 자신의 파일만 전체 선택되도록 하고 싶습니다."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2319
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 23:11 [VMO] VMO 자가 보완: 사용자 지시 R3 같은 문제: tools/VibeManager/workbench.js:3402 Source Upload(UI)의 페이지 폴더를 경로 입력으로만 받고 찾기(폴더 선택 창)가 없음
-  - 지시: "파일을 고르는 입력칸은 찾기 단추(VS Code 파일 선택 창)를 둠. 여러 파일을 받을 수 있는 입력은 여러 개 선택, 고른 파일 목록, 파일마다 빼기를 둠" / "파일의 경우 여러개도 선택할 수 있으므로, 충분히 여유공간이 있으면 좋겠습니다."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2256
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 22:46 [VMO] VMO 자가 보완: 사용자 지시 R1 같은 문제: tools/VibeManager/workbench.js:1815 tabview.js:80 이 만드는 CSV 필터칸(<input class="csvf">)은 type 이 없어 input[
-  - 지시: "웹뷰 입력칸(input 의 모든 type, select, textarea)은 VS Code 테마 입력 배경과 글자색을 씀. 브라우저 기본 흰 배경이 보이는 칸 없음. date, number, time 칸은 color-scheme 도 테마 밝기를 따름" / "VMW 의 작성일 선택 부분만 BACKCOLOR 가 WHTE 로 되어 서 현재의 BACK THEME 에 많이 튀어 보기 안좋습니다."
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2231
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 22:20 [VMO] VMO 자가 보완: 반영 실패 되돌리기 범위를 대상 파일에서 그 반영의 AI 편집 전체로 넓힘(대상 밖 시험 파일, 새로 만든 파일 포함)
-  - 지시: "개선안 20261123145412_VISION_2 승인(VM 자가진단 ). 근거 = orch-improve.js:317, :332 실패 처리는 restoreTargets(cur)로 targets 만 복원하고, 대상 밖 변경은 이력 문구로만 남김(:319 '대상 밖 변경 … 는 그대로 남음'). 사례 대조: ① 20261123000419_VISION 11:3"
   - 파일 3개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-undo.js, tools/VibeManager/test/t_orch_improve.js
   - 미확인 4건: 개선안 확인: 2026-11-23 22:16:04 node tools/VibeManager/test/t_orch_improve.js tools/VibeManager → ALL PASS, 새 시험 2건 PASS(반영 전 = 시험 없음, PowerShell node 실행 권한 확인에 걸려 미측정 → 반영 뒤 2건 PASS). / v2 반영 전 25건 → 반영 뒤 새 실패 이력 대기(미측정) / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2210
@@ -2132,48 +3091,40 @@
   - 되돌리기 태그: 20261123_resume
   - 세션: 92f33c0f, a0380cfb, 1a09d305, 1f055d3d, 5292d453, 6c107fe7, 62d34e0f, c45f475c, c959f83f, cfdd97ff, e666c8cd
 - 21:36 [VMO] VMO 자가 보완: 재개 거부를 사건으로 남기고 소스 지문을 단계별로 나눔(1조각: run_verify.py 만)
-  - 지시: "개선안 20261123162019_SELF 승인(VM 자가진단 ). 근거 = repair_20261121000933_SELF_2.json verify_items 1~5 통과(임시 하네스 ZZRSTEST 16:13~16:14) · 게이트 실패 = result.json 16:15:11 S4 'run_verify.py:451 x.py', S2 PASS 138→1"
   - 파일 1개: tools/Harness/verify/run_verify.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2123
 - 21:18 [VMO] VMO 자가 보완: 개념 재정립: 자동 반영 차례(가장 오래된 안 1건을 매번 처음부터 시도 → 반영 차례 장부로 자리부터 잡고, 막힌 안은 뒤로 돌림)
-  - 지시: "버그성이나 시스템 관련 항목은 권장안으로 처리해주세요. 사용자승인의 경우는 최소화되어야 합니다." / "VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다."
   - 파일 5개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_orch_selfapply.js, tools/VibeManager/test/t_orch_improve.js
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 3) 창 로드 뒤 result.json S13 'U3 자동 반영 대상인데 반영 안 된 개선안': 반영 전 13건 → 기대값은 반영 뒤 확인 항목으로 둠(반영 시점에 잴 수 없음).
   - 되돌리기 태그: 20261123_self2105
   - 세션: 25875bb6, a0380cfb, b9ca5741, 1a09d305, 1f055d3d, 87fd28d1, 74f0a61c, 9eb8ba66, 4fcd7994, 5292d453, df6c6426, 6c107fe7, 086b4c57, fa6cf98b, 52b96598, 78fa46bf, 25585b6f
 - 20:55 [VMO] VMO 자가 보완: 감지기 추가 개선안은 '고친 것'으로 세지 않고 감시 시작점으로 기록, 결함 수정 개선안이 나올 때부터 재발 판정(기존 사다리 시험 고정값 포함)
-  - 지시: "개선안 20261123122722_SELF 승인(VM 자가진단 ). 근거 = repair_20261120184003_SELF_2.json gate.newBad: t_orch_ladder.js:49 FAIL · t_orch_ladder.js:17 P4 targets ['tools/VibeManager/orch-usercheck.js'] · orch-ladde"
   - 파일 4개: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_ladder_recur_time.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2045
   - 세션: 3da7b5b2, d5d3011a, 20de4a59, 60a2755a, b9ca5741, 1f055d3d, 87fd28d1, 94499fe3, 71145c68, c205d947, 112aa3e3, 74f0a61c, 9eb8ba66, 4fcd7994, 5292d453, df6c6426, 6c107fe7, b3b84846, fa6cf98b, 52b96598, 78fa46bf, 25585b6f
 - 20:37 [VMO] VMO 자가 보완: VMO 열린 일 순환 1조각: 에이전트 담당 밖 사건 기록 남기기, 되돌린 뒤 남은 시험 정리
-  - 지시: "개선안 20261123121302_SELF 승인(VM 자가진단 ). 근거 = orch-agent.js:298 agentRules 밖 규칙(R12 등) 사건을 기록 없이 continue · orch-agent.js:18 DEF agentRules 에 R12 없음 · result.json:900-901(2026-11-20 18:27) R12 열린 사건 10건 "
   - 파일 3개: tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_orch_worklist.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self2028
   - 세션: a0380cfb, cd86057d, 20de4a59, 126c22bb, 1a09d305, 095d666d, fcf02270, 4c65e37a, 086b4c57, 78fa46bf
 - 20:22 [VMO] VMO 자가 보완: Source Backup 대상에서 대용량 생성물(.vibe/orch/snap, e2e video) 제외와 push 실패 1회 재시도
-  - 지시: "개선안 20261123113703_INC 승인(VM 자가진단 ). 근거 = push 로그 HTTP 500. 미push 커밋 4,521파일·3,288,898줄에 Doc/verify/SCP0028/e2e/video 242파일(1007M), .vibe/orch/snap(디스크 27G) 경로 포함. .gitignore 에 제외 규칙 없음. workbench.js:"
   - 파일 2개: .gitignore, tools/VibeManager/workbench.js
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: Source Backup 실행 뒤 git status -sb 가 ahead 0 인지 확인..
   - 되돌리기 태그: 20261123_self2013
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 20:06 [VMO] VMO 자가 보완: 사용자 지적 재발 판정에서 감지기 추가 개선안을 수정본에서 빼고, 근거 로그가 지워져 사라진 항목은 resolved 대신 근거 삭제로 표시(기존 사다리 시험 P4 표본 대상 파일 정정 포함)
-  - 지시: "개선안 20261123112024_SELF 승인(VM 자가진단 ). 근거 = orch-ladder.js:61-63 · proposals/20261120151817_SELF_2.json:7, :10-14 · incidents/20261120_185744_R12_ALL.json:19, :25 · 진단 사다리 묶음 L3/usercheck/U18 · 직전 반영 실"
   - 파일 4개: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_ladder_recur_time.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self1955
   - 세션: 3da7b5b2, a0380cfb, cd86057d, d5d3011a, 20de4a59, 60a2755a, b9ca5741, 126c22bb, 5683b8d5, ccb3a539, 095d666d, 94499fe3, e8e5e8c6, fcf02270, 4c65e37a, 71145c68, c205d947, 112aa3e3, 6c107fe7, b3b84846, fa6cf98b
 - 19:48 [VMO] VMO 자가 보완: 개념 재정립: 개선안 '반영 완료'와 '효력 시작(창 로드)'을 나누고 VMO 판정은 효력 시각부터 셈
-  - 지시: "개선안 20261123000946_VISION 승인(VM 자가진단 ). 근거 = ladder.json L4/struct/applyfail/doc_style.py why에 '효력' 문구 없음, 설치본 orch-ladder.js:89, :92 는 '효력' 문구를 씀. 20261119232523_SELF history 반영 실패 11-19 23:45:08, 23"
   - 파일 6개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_orch_ladder.js, tools/VibeManager/test/t_orch_improve.js
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 창 다시 로드 뒤 ladder.json 두 묶음 status open → resolved.
   - 되돌리기 태그: 20261123_self1922
   - 세션: 25875bb6, 3da7b5b2, a0380cfb, d5d3011a, 20de4a59, 60a2755a, b9ca5741, 1a09d305, 1f055d3d, 87fd28d1, 94499fe3, 71145c68, c205d947, 112aa3e3, 74f0a61c, 9eb8ba66, 4fcd7994, 5292d453, df6c6426, 6c107fe7, b3b84846, fa6cf98b, 52b96598, 78fa46bf, 25585b6f, e666c8cd
 - 19:12 [VMO] VMO 자가 보완: 개념 재정립: VM 고정 문구 문장 규칙(S11)을 다 쓴 뒤 정리에서 쓰는 시점 차단으로
-  - 지시: "개선안 20261123000643_VISION 승인(VM 자가진단 ). 근거 = CHANGELOG.md S11 정리 반영 16회(11-19 22:15 ~ 11-22 23:23). workbench.js 위반 333(:1176) → 119(:4). 정리 사이 증가 211 → 214(:531, :173), 141 → 142(:82, :4). 11-22 23:2"
   - 파일 8개: tools/Docs/doc_style.py, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-vision.js, tools/VibeManager/test/t_orch_selfcheck.js, tools/Harness/harness.json, .claude/settings.json, tools/VibeManager/workbench.js
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 단계 4: 다음 Overall Review 이 목적 판정이 두 수치를 근거로 맞음.
   - 되돌리기 태그: 20261123_self1851
@@ -2185,7 +3136,6 @@
   - 되돌리기 태그: 20261123_applyfail
   - 세션: 25875bb6, a0380cfb, cd86057d, 20de4a59, b9ca5741, 126c22bb, 1a09d305, 1f055d3d, 095d666d, 87fd28d1, fcf02270, 4c65e37a, 74f0a61c, 9eb8ba66, 4fcd7994, 5292d453, df6c6426, 6c107fe7, 086b4c57, fa6cf98b, 52b96598, 78fa46bf, 25585b6f
 - 18:33 [VMO] VMO 자가 보완: 반영한 VM 코드의 적용 시점: VMO 점검 기능 고친 내용은 창 로드 없이 바로 읽고, 화면·체인 코드는 실행 중 체인 0개일 때만 창 로드 알림
-  - 지시: "개선안 20261122130655_REVIEW_2 승인(VM 자가진단 ). 근거 = activations.jsonl 11-20 13:55:28 ~ 20:45:03 창 로드 12회. 같은 구간 events.jsonl chain.end checklist aborted true, why 'VM 창 종료로 중단' 7건(SCP0028, 줄 972·1014·1036·"
   - 파일 4개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/extension.js, tools/Harness/harness.json
   - 미확인 3건: 창 로드를 한 이유는 미확인. / VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 1건: 반영 전 기준값: 반영 뒤 창 로드 대기 11건, 창 로드 원인 체인 중단 18,182초 → 반영 뒤 7일 집계에서 분석 모듈 반영의 대기 0건.
   - 되돌리기 태그: 20261123_self1823
@@ -2208,7 +3158,6 @@
   - 되돌리기 태그: 20261123_combo, 20261123_out, 20261123_overview, 20261123_ime
   - 세션: 92f33c0f, cd86057d, 126c22bb, 1a09d305, 1f055d3d, 5683b8d5, ccb3a539, 9af5306c, e8e5e8c6, 5292d453, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 17:12 [VMO] VMO 자가 보완: 반복 수정 집계(S9)와 L3 올림 조건을 결함 수정 절만 세도록 변경
-  - 지시: "개선안 20261122000646_SELF_2 승인(VM 자가진단 ). 근거 = orch-history.js:292, :296~298, orch-ladder.js:40~41, orch-selfcheck.js:201. CHANGELOG.md 절 제목 분류: 중지, 종료, 재개 22절, 문구 6절, 그 밖 72절(:193, :205, :1602 등) · 진단 "
   - 파일 3개: tools/VibeManager/orch-history.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self1659
@@ -2244,7 +3193,6 @@
   - 되돌리기 태그: 20261123_selall
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 15:45 [VMO] VMO 자가 보완: 진단 사다리 L4 사용자 지적 축을 감지기 이름 대신 목적 키로 묶음
-  - 지시: "개선안 20261121120359_VISION_3 승인(VM 자가진단 ). 근거 = plans/vm-ui-snug-mountain.md 2.2 원문 '사용자 지적 중 같은 목적 축(입력 문구의 목적 키) 7일 3건 이상'. orch-ladder.js:69-71 은 u.detector 로 묶음. user_checks.json U2 chainTarget, U2"
   - 파일 4개: tools/VibeManager/orch-ladder.js, tools/VibeManager/user_checks.json, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self1529
@@ -2256,7 +3204,6 @@
   - 되돌리기 태그: 20261123_runrule, 20261123_logq, 20261123_with
   - 세션: 92f33c0f, a0380cfb, 1a09d305, 1f055d3d, 5292d453, f02547f9, 086b4c57, 62d34e0f, 78fa46bf, c45f475c, c959f83f, cfdd97ff
 - 15:10 [VMO] VMO 자가 보완: 개념 재정립: CheckList 재측정 단위(미해결 행의 규칙 전체 → 바뀐 검사기가 판정하는 행과 그 행을 만든 시험)
-  - 지시: "개선안 20261121120359_VISION 승인(VM 자가진단 ). 근거 = 목적 원문: 'CHECKLIST 는 10분에서 진짜 길어야 30분 내에 종료되어야 한다', '부분 재측정이 1차보다 시간이 더 많이 소요된 사유도 보완해주세요'(U25). 지금 개념: quick.json:120 '처리 대상이 남는 동안 [보완 준비 → 검증 보완 → 검사기 게이"
   - 파일 3개: tools/Harness/verify/delta_scope.py, tools/Harness/verify/run_verify.py, tools/VibeManager/quick.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self1456
@@ -2269,8 +3216,8 @@
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, f02547f9, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 14:22 [VMO] VMO 개선안 검증을 항목으로 나누고 합격 판정을 코드가 함: 반영 뒤에만 확인할 수 있는 항목 때문에 전부 되돌리던 문제
   - 지시: "fix 항목을 승인해도 반영 실패가 되풀이됨. 반영 실패가 계속 나오면 검사기 도출부터 승인까지 토큰만 소모함. 근본 원인 확인 뒤 진행 지시."
-  - 파일 5개: orch-improve.js, orch-verify.js, test/t_orch_verify.js, orchestra.js, .vibe/orch/vision/concept_20261123_L4_struct_applyfail_verify.md
-  - 미확인 6건: 반영 뒤 확인 항목과 blocked 항목은 개선안 postChecks 와 이력, CHANGELOG 미확인 줄에 남김. / 변경 파일: orch-verify.js(신규), orch-improve.js(approve, changelogSelf 미확인 줄), test/t_orch_verify.js(신규). / VS Code 실화면(창 다시 로드 필요).
+  - 파일 4개: orch-improve.js, orch-verify.js, test/t_orch_verify.js, orchestra.js
+  - 미확인 4건: VS Code 실화면(창 다시 로드 필요). / 실제 Claude 반영에서 verify_items 를 형식대로 내는지. / 20261123000419_VISION 재승인 결과.
   - 되돌리기 태그: 20261123_verifyitems
   - 세션: a0380cfb, b9ca5741, 1a09d305, 1f055d3d, 87fd28d1, 74f0a61c, 9eb8ba66, 4fcd7994, 5292d453, df6c6426, 6c107fe7, fa6cf98b, 52b96598, 78fa46bf, 25585b6f, e666c8cd
 - 14:19 [Workbench] 작업 중 입력한 프롬프트: 같은 안건이면 진행 중인 작업에 바로 반영, 아니면 대기열
@@ -2292,7 +3239,6 @@
   - 되돌리기 태그: 20261123_vmicons
   - 세션: 92f33c0f, a0380cfb, 1a09d305, 1f055d3d, 5292d453, 6c107fe7, 62d34e0f, c45f475c, c959f83f, cfdd97ff, e666c8cd
 - 13:01 [VMO] VMO 자가 보완: 진단 사다리 사용자 지적 재발 판정에서 '판정 못 함' 경고 분리
-  - 지시: "개선안 20261121000456_SELF_2 승인(VM 자가진단 ). 근거 = orch-ladder.js:61~63 · result.json:1028~1032(U16 level warn, key S13/U16/norep/J20261120_191752) · 묶음 why '반영 완료 1건 효력(11-20 16:11) 뒤 11-20 23:52 재발' · 진단 "
   - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261123_self1252
@@ -2305,7 +3251,7 @@
   - 세션: 92f33c0f, a0380cfb, 1a09d305, 1f055d3d, 5292d453, 6c107fe7, 62d34e0f, c45f475c, c959f83f, cfdd97ff, e666c8cd
 - 11:42 [VMO] VMO 개선안 자동 반영 범위 확대: core 수준과 VM 설정 대상도 자동
   - 지시: "vmo 의 fix 하위에 승인대상 목록을 보면 지금 목록은 전체 자동적용대상으로 해도 될 것 같습니다. 사용자가 결정할 정도의 커리티컬한 부분은 없습니다. 이정도 수준의 항목은 자동승인 대상으로 처리해주세요."
-  - 파일 7개: orch-selfcheck.js, harness.json, tools/Harness/harness.json, .claude/settings.json, orch-improve.js, e2e.config.json, users.json
+  - 파일 5개: orch-selfcheck.js, harness.json, tools/Harness/harness.json, .claude/settings.json, orch-improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요), 대기 안의 실제 자동 반영 결과.
   - 되돌리기 태그: 20261123_leftover, 20261123_coreauto
   - 세션: 25875bb6, a0380cfb, b9ca5741, 1a09d305, 1f055d3d, 87fd28d1, 74f0a61c, 9eb8ba66, 4fcd7994, 5292d453, df6c6426, 6c107fe7, fa6cf98b, 52b96598, 78fa46bf, 25585b6f
@@ -2316,7 +3262,6 @@
   - 되돌리기 태그: 20261123_bgstop
   - 세션: 92f33c0f, 1a09d305, 1f055d3d, 5292d453, f02547f9, 62d34e0f, c45f475c, c959f83f, cfdd97ff
 - 시각 없음 [VMO] VMO 자가 보완: 사용자 지시 R221 같은 문제: tools/Analysis/ssp_it_precheck/dbeaver.py:14 검증쿼리 시트에 넣는 쿼리의 시험일·계획 시작일 기본값이 2026-11-23으로 고정돼 사용자가 정한
-  - 지시: "여러 쿼리, 실행 명령을 사용자에게 주는 생성기는 종류별(Oracle, MSSQL, 실행 명령) 1파일로 모으고 실행 단위마다 위에 내용 주석을 달며 Oracle, MSSQL 판을 같은 형태로 만들고 기준일 같은 인자는 사용자 지정값으로 채운 뒤 사내 DB 실행 또는 문법 검사를 거쳐 제공함" / "재컴파일 완료했습니다. SSP 통합테스트 시나리오에 추가한 사전점검 단계의 ORACLE QUERY 을 하나의 파일로 생성하고, 각각의 실행 파일위에 주석으로 해당 파일의 내용 표기해주세요. MSSQL QUERY 도 동일한 형태로 하나의 파일로 생성해주세요. 파일 생성 시 PLAN_DAT"
   - 파일 2개: tools/Analysis/ssp_it_precheck/dbeaver.py, tools/Analysis/ssp_it_precheck/gen_sql_files.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261126_self1504
@@ -2557,13 +3502,11 @@
 변경 10, 세션 23, VM 실행 7, Claude 호출 25, 개선안 14
 
 - 23:23 [VMO] VMO 자가 보완: workbench.js L3222~L3338 고정 문구 정리 5차 23건(줄표, 장식 기호, 가운뎃점 나열)
-  - 지시: "개선안 20261122230716_SELF 승인(VM 자가진단 S11 S11/workbench.js). 근거 = .vibe/orch/selfcheck/doc_style/workbench.js.style.csv 42~64행(2026-11-22 15:07 생성) L3222, L3249, L3251(2), L3257(3), L3261(2), L3273, L328"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self2315
   - 세션: b8c5490f, c32cdcbf, 92f33c0f, cb773d56
 - 23:15 [VMO] VMO 자가 보완: U3 조치 없는 열린 사건 판정에서 U3 자신이 올린 R12 사건 제외
-  - 지시: "개선안 20261122230715_SELF 승인(VM 자가진단 S13 S13/U3/idleInc). 근거 = diag_in.json S13 항목 detail 의 근거 사건 = 20261120_132034_R12_ALL 자신(3463분). .vibe/orch/incidents/20261120_132034_R12_ALL.json sig 'R12/S13/U3/i"
   - 파일 2개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self2307
@@ -2575,43 +3518,36 @@
   - 되돌리기 태그: 20261122_qlink
   - 세션: b8c5490f, c32cdcbf, 92f33c0f, cb773d56
 - 14:15 [VMO] VMO 자가 보완: 진단 사다리 L3 → L4 올림에서 구조 개선안 효력 시각 뒤에 생긴 근거만 셈
-  - 지시: "개선안 20261122140537_VISION 승인(VM 자가진단 ). 근거 = orch-ladder.js:77-78 은 연결된 구조 개선안의 appliedMs 뒤 structWatchDays(3일) 안에 묶음이 참이면 L4 로 올림. 근거 항목 시각을 보지 않고 needsReload 효력(effMsOf, :61)도 쓰지 않음. 사용자 지적 묶음(L3-5,"
   - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self1406
   - 세션: 5210792c, 618cee93, 65eb2014
 - 13:50 [VMO] VMO 자가 보완: 집계의 끝나지 않은 대기에서 wait.gone 으로 사라짐이 확인된 대기 빼기(1조각: 대기만, 체인 chain.gone 은 다음 조각)
-  - 지시: "개선안 20261122133806_SELF 승인(VM 자가진단 ). 근거 = orch-improve.js:115 wait.start 를 wOpen 에 넣고 :119 wait.gone 은 gone 만 셈. wOpen 에서 지우지 않아 :132 open 에 남음. 실제 7일 기록 집계(13:31:49) dbwin started 5, unfinished 4 [D"
   - 파일 3개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_orch_watch_gone.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self1338
   - 세션: 618cee93, b8c5490f, 0c5d445b, 89bedfb6, 8fb42733, c32cdcbf
 - 13:26 [VMO] VMO 자가 보완: 단계 소요 통계 키에 실행 인자 구분 추가: 6단계 문서 생성(--docs)을 1단계 CheckList 측정과 분리
-  - 지시: "개선안 20261122130655_REVIEW_3 승인(VM 자가진단 ). 근거 = quick.json:181~186 '6. 문서 생성' 단계 task S8.checklistRun, args --docs. events.jsonl 2026-11-21T01:55:50 step.end no 18 task S8.checklistRun ms_run 200915(문서"
   - 파일 4개: tools/VibeManager/workbench.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_step_screen.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self1317
   - 세션: 618cee93, b8c5490f, 0c5d445b, 89bedfb6, 8fb42733, c32cdcbf, 92f33c0f, cb773d56
 - 13:17 [VMO] VMO 자가 보완: 상시 분석 집계에 실행 중 코드 판 기록(측정 추가): 로드 시각, 설치본보다 오래된 파일, 창 로드 대기 반영 건수
-  - 지시: "개선안 20261122130655_REVIEW 승인(VM 자가진단 ). 근거 = activations.jsonl 마지막 창 로드 2026-11-21T01:59:17 pid 30404. 그 뒤 events.jsonl selfcheck.autoapply ok 14건(11-21 02:11 ~ 11-22 00:48), 그중 VM .js 설치본 복사(selfchec"
   - 파일 2개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self1307
   - 세션: 618cee93, b8c5490f, 0c5d445b, 89bedfb6, 8fb42733, c32cdcbf
 - 00:48 [VMO] VMO 자가 보완: 실행 끝 기록 단일화: 중지 길 7곳이 endRun(runId, by, why) 하나를 부르고, 읽는 쪽은 runId 로 맞춤
-  - 지시: "개선안 20261122000646_SELF 승인(VM 자가진단 ). 근거 = workbench.js:134~143, :676, :2836, :3065, :3662, job-runner.js:236, :247, :286, :334, chain-runner.js:75, orch-improve.js:78~84, orch-usercheck.js:124, :160,"
   - 파일 7개: tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/chain-runner.js, tools/VibeManager/orch-watch.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_run_end.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self0029
   - 세션: 618cee93, b8c5490f, 0c5d445b, 89bedfb6, 8fb42733, c32cdcbf, 92f33c0f, 27c68c51, cb773d56
 - 00:29 [VMO] VMO 자가 보완: L3 반영 실패 집계에서 고친 안이 반영 완료된 대체 안 제외
-  - 지시: "개선안 20261122000421_SELF_2 승인(VM 자가진단 ). 근거 = orch-ladder.js:47 applied 만 제외. 232523_SELF superseded → 001936_SELF_2 applied. 묶음 firstAt 2026-11-20T18:35:19, lastSeenAt 2026-11-22T00:00:31, status open"
   - 파일 2개: tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self0021
   - 세션: 5210792c, 618cee93, 65eb2014
 - 00:21 [VMO] VMO 자가 보완: 개선안 verify 작성 규칙 공용화: 반영 전 측정값 대비 변화, targets 로만 달라지는 값만 기대값으로
-  - 지시: "개선안 20261122000421_SELF 승인(VM 자가진단 ). 근거 = orch-selfcheck.js:355, :464, orch-improve.js:156, orch-vision.js:77 verify 규칙에 반영 전 측정, 대상 한정 조건 없음. orch-improve.js:268-271 verified false 면 되돌림. 사례 232523_"
   - 파일 5개: tools/VibeManager/orch-improve.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-vision.js, tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261122_self0007
@@ -2660,82 +3596,68 @@
 변경 14, 세션 23, VM 실행 5, Claude 호출 24, 사건 7, 개선안 19
 
 - 23:25 [VMO] VMO 자가 보완: S6 미확인 원장: 변경 줄 안의 따옴표 인용에 든 '미확인', '미측정' 낱말을 미확인 항목으로 세지 않음
-  - 지시: "개선안 20261121225944_SELF_3 승인(VM 자가진단 S6 S6/CL:2026-11-20:6mq4rl#8ee6b1eb4e, S6/CL:2026-11-20:6mq4rl#1121647e1a, S6/CL:2026-11-20:6mq4rl#3fa52bfaef, unverifiedOpen CL:2026-11-20:1w34aty(변경 줄 항목)). 근거 ="
   - 파일 2개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history.js
   - 미확인 6건: 3 = 미측정 있음. / 조각 3개가 미확인 3건(6mq4rl)이 됨. / CHANGELOG.md:129 줄의 인용 - 미확인 도 미확인 1건(1w34aty)이 됨.
   - 되돌리기 태그: 20261121_self2317
   - 세션: abb087a6
 - 23:16 [VMO] VMO 자가 보완: workbench.js L715~L3171 고정 문구 정리 4차 25건(줄표, 알림 장식 기호, 가운뎃점 나열)
-  - 지시: "개선안 20261121225944_SELF_2 승인(VM 자가진단 S11 S11/workbench.js). 근거 = .vibe/orch/selfcheck/doc_style/workbench.js.style.csv 2, 3, 9, 42~44, 47~65행(2026-11-21 12:28 생성, 위반 166건). 소스 확인: workbench.js:715, :7"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self2308
   - 세션: b903b33e, fefbe095, 3f0334e9, b0c532f9
 - 23:08 [VMO] VMO 자가 보완: 수정 전에 남은 정상 처리 기록(중지 뒤 잠금 정리, AI 편집만 되돌림)을 오류 집계에서 제외
-  - 지시: "info"
   - 파일 2개: tools/VibeManager/orch-errlog.js, tools/VibeManager/test/t_orch_errlog.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self2300
   - 세션: 96871e7b
 - 12:25 [VMO] VMO 자가 보완: 부분 재측정 범위 판정 이력과 단계 밖 소요 시간을 기록
-  - 지시: "개선안 20261121120359_VISION_4 승인(VM 자가진단 ). 근거 = delta_scope.py:396-398 finish 가 delta_scope.json 을 덮어씀. 지금 파일은 11-21 01:01 3회차 판정만 있음. run_verify.py:245-255 run_timing.json 이 단계별 도구 시간 합만 적음. 11-21 01:"
   - 파일 3개: tools/Harness/verify/delta_scope.py, tools/Harness/verify/run_verify.py, tools/Harness/verify/timing_report.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self1216
 - 12:16 [VMO] VMO 자가 보완: 자동 반영 판정에서 삭제 안 구분을 제목 낱말 대신 대상 경로와 안 종류로 함
-  - 지시: "개선안 20261121120359_VISION_2 승인(VM 자가진단 ). 근거 = orch-selfcheck.js:389 isDeleteTitle 이 제목에 '삭제/지움'과 '로그/파일' 낱말이 있으면 삭제 안으로 봄. :397 대상이 전부 코드여도 '파일 삭제(생성물 아님)'로 승인 처리. proposals/20261121000933_SELF.json "
   - 파일 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfcheck_eligible.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self1204
   - 세션: ea32052a, e21c6e04
 - 10:52 [VMO] VMO 자가 보완: 창 종료로 멈춘 실행이 '중지 단추'로 기록되는 결함 수정과 집계에 체인 중지 원인별 수 추가(측정 추가)
-  - 지시: "개선안 20261121100245_REVIEW 승인(VM 자가진단 ). 근거 = events.jsonl user.stop 37줄 중 by '중지 단추'(why '중지됨(사용자 지시)') 8줄. 그중 6줄(11-20 14:12:46, 14:24:02, 14:56:34, 18:34:05, 18:46:22, 20:44:16)은 같은 VM 프로세스의 by 'VM'"
   - 파일 2개: tools/VibeManager/workbench.js, tools/VibeManager/orch-improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self1040
   - 세션: b903b33e, fefbe095, 3f0334e9, ea8dd26c, b0c532f9
 - 10:40 [VMO] VMO 자가 보완: 자가진단 S3 설치본 차이에서 기록 문서(CHANGELOG.md, README.md, CONCEPT.md)는 사건 없이 바로 동기화
-  - 지시: "개선안 20261121100244_REVIEW_3 승인(VM 자가진단 ). 근거 = 집계 R12 127건 중 R12/S3/CHANGELOG.md 12회, 12건 모두 '다시 점검한 결과 S3 항목에서 사라짐'으로 resolved. 사건 12건 detail 에서 저장소와 설치본의 수정 시각 차이 1~32분, 크기 305693 → 708077바이트(11-19 "
   - 파일 1개: tools/VibeManager/orch-selfcheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self1028
   - 세션: ea32052a, e21c6e04
 - 10:28 [VMO] VMO 자가 보완: 입장 잠금(_run.admit.lock)은 유효 시각(until)이 지났으면 사건 없이 정리
-  - 지시: "개선안 20261121100244_REVIEW_2 승인(VM 자가진단 ). 근거 = 집계 incidents topRepeats R9/_run.admit.lock 12회, 12건 모두 resolved. 사건 12건의 잠금 시작부터 감지까지 걸린 시간 5~223분(.vibe/orch/incidents/20261119_215503_R9_ALL ~ 20261121"
   - 파일 1개: tools/VibeManager/orch-watch.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self1016
   - 세션: fc621cf1
 - 10:15 [VMO] VMO 자가 보완: VM 기동 때 기록 다시 읽기에서 wait.gone, proc.gone 을 반영해 같은 대기·실행의 사라짐 기록 중복 제거
-  - 지시: "개선안 20261121100244_REVIEW 승인(VM 자가진단 ). 근거 = 집계 waits dbwin gone 21, goneSec 70594, goneUnknown 17. events.jsonl wait.gone 21줄의 (kind, screen, waiter_pid) 고유값 4개(DMF0042 대기 PID 28056 6회, 34920 7회, 793"
   - 파일 2개: tools/VibeManager/orch-state.js, tools/VibeManager/orch-improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self1003
   - 세션: 3f0334e9, ea8dd26c
 - 02:20 [VMO] VMO 자가 보완: doc_style.py JS 소스 검사에 확인된 오탐 제외 목록과 줄 머리 ✖ 실패 표시 제외 추가
-  - 지시: "개선안 20261120225006_SELF_2 승인(VM 자가진단 S11 S11/workbench.js, S11/history.js, S11/extension.js, S11/jobs.js, S11/orch-ledger.js, S11/orch-undo.js, S11/orch-usercheck.js, S11/orch-vision.js, S11/orchestra"
   - 파일 1개: tools/Docs/doc_style.py
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self0211
 - 02:11 [VMO] VMO 자가 보완: Harness 도구 등록부에 set_vmo_rerun.py 등록(등록부 다시 생성)
-  - 지시: "개선안 20261120181921_SELF_5 승인(VM 자가진단 S4 S4/inv/REGISTRY). 근거 = S4 inventory_check REGISTRY: 도구 261, 등록부에 없는 도구 1 '(미등록) tools/Harness/verify/set_vmo_rerun.py'. scripts/rules/inventory_check.py:6, :318"
   - 파일 1개: tools/Harness/README.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self0203
 - 01:00 [VMO] VMO 자가 보완: 감지기 판정 자료의 보내는 쪽 연결과 게이트 생산자 검사 추가(U14, U16, U23 공통), 검증에서 창 다시 로드 확인 분리
-  - 지시: "개선안 20261121001943_SELF 승인(VM 자가진단 ). 근거 = orch-usercheck.js:210,253,266,445,465,520~524 · orchestra.js:641,681,733 · jobs.js:316~345 · workbench.js:3142 · t_orch_usercheck.js:165~169,272~274 · 직전 반영 "
   - 파일 4개: tools/VibeManager/jobs.js, tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 2건: 직전 반영 실패 20261121000456_SELF: ①~③ 통과, ④ 창 다시 로드 미실행으로 verified=false(orch-improve.js:217,250) (반영 실패한 20261121000456_SELF 를 고친 안 / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self0049
   - 세션: 260c8284, b903b33e, e7459bfd, fefbe095, 3f0334e9, b0c532f9
 - 00:48 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U25 partialRemeasureSlow: 부분 재측정 소요가 1차 전체 측정 소요보다 김
-  - 지시: "부분 재측정이 1차보다 시간이 더 많이 소요된 사유도 보완해주세요"
   - 파일 3개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 2건: 파일명과 필드명 미확인), Doc/verify/<ID>/run_verify.result.json (started, ts). / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self0039
   - 세션: 260c8284, b903b33e, e7459bfd, fefbe095
 - 00:38 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U24 unverifiedResolveIncomplete: 진행 중인 CheckList 의 1차 미검증 30건을 미검증 해소 단계가 한 번에 처리하지 못하고 남김
-  - 지시: "현재 작업중인 checklist에 1차 30개 미검증 을 한번에 처리하지 못한 사유 찾아서 보완해주세요"
   - 파일 3개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261121_self0023
@@ -2814,7 +3736,6 @@
   - 되돌리기 태그: 20261120_unvcnt
   - 세션: 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 23:20 [VMO] VMO 자가 보완: workbench.js L106~L1963 고정 문구 정리 3차 21건(줄표, 굵은 글씨, 장식 기호, 번역투, 수식어)
-  - 지시: "개선안 20261120225006_SELF_4 승인(VM 자가진단 S11 S11/workbench.js). 근거 = .vibe/orch/selfcheck/doc_style/workbench.js.style.csv 2~17행, 75~79행. workbench.js:106, :113 '— 보완 결과…', '— 클라우드…' 줄표. :108 '⚠ 증명 단계 … —"
   - 파일 1개: tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self2308
@@ -2826,13 +3747,11 @@
   - 되돌리기 태그: 20261120_glass
   - 세션: 1d4cb42c, e0fd92f7, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 23:08 [VMO] VMO 자가 보완: 작은 모듈 3개 고정 문구 정리(orch-agent 1, orch-improve 1, orch-ladder 2)
-  - 지시: "파일:줄 · 사건 · 장부 줄"
   - 파일 3개: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-ladder.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self2300
   - 세션: d1e7f3cd, 1d4cb42c, 1357fefa, 16c64de0, 26627784, cd3755ba, f58b4dfb, 9d6d3631, 437c8fe3, 978db66a, beec828c, f2d03ff3, 13d7b298, 8a0d20a6, 0075d08f
 - 22:58 [VMO] VMO 자가 보완: 재발 판정 정정: U21 재발은 뒤에 반영 완료된 안 제외, S8 재발은 원인 분류가 다른 사건 제외
-  - 지시: "개선안 20261120225006_SELF 승인(VM 자가진단 S13 S13/U21/recur/20261120_201206_R5_SCP0028, S13/U21/recur/20261120_002620_R12_ALL_3, S13/U21/recur/20261120_114124_R12_ALL_2, S8/20261119205920_INC). 근거 = orch-use"
   - 파일 4개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_orch_selfcheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self2250
@@ -2849,37 +3768,31 @@
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요), 밝은 테마 표시
   - 되돌리기 태그: 20261120_glass
 - 20:40 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U23 workbenchResumeProgress: VMW 에서 작업 재개 뒤 WORKBENCH 에 진행 상태가 보이지 않음
-  - 지시: "VMW 에서 작업재개 했는데 WORKBENCH 에서 진행상태가 보이지 않습니다. 확인 요청 합니다."
   - 파일 3개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self2030
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259
 - 20:30 [VMO] VMO 자가 보완: 재개 기록(chain_progress) 쓰기·지우기에 사유 사건 남김: progress.write(interrupted) · progress.drop(resume, userDrop, ttl, jobRemove, no
-  - 지시: "개선안 20261120184524_SELF_2 승인(VM 자가진단 ). 근거 = workbench.js:33(progDel 무기록), :95, :1051, :1279, :2789, :2806 · job-runner.js:341 · snap/prop_20261120131344_SELF_2/before.json:392 와 snap/prop_20261120135"
   - 파일 4개: tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/test/t_chain_resume.js, tools/VibeManager/test/t_job_autodel.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self2021
   - 세션: d1e7f3cd, 1d4cb42c, 1365d34c, 36c7d0f1, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 20:19 [VMO] VMO 자가 보완: U13 판정을 원래 중단 사건 기준으로 다시 세움: 중단 = chain.end aborted, user.stop vscode.dispose 의 runId·ms · 재개 가능 = VMW 단추 조건과 같게 · 재실행 =
-  - 지시: "개선안 20261120184524_SELF 승인(VM 자가진단 ). 근거 = orch-usercheck.js:148-166 · jobs.js:247 · job-runner.js:72, :315 · events.jsonl:970-976, :981-983, :1030, :1058-1059, :1087-1090, :1142-1145, :1309-1310, :13"
   - 파일 2개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self2004
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259
 - 20:03 [VMO] VMO 자가 보완: 진단 사다리 사용자 지적 재발 판정에 '반영 효력 뒤 생긴 항목만' 조건 추가, 감지기 항목에 생긴 시각 ms 추가
-  - 지시: "개선안 20261120184003_SELF 승인(VM 자가진단 ). 근거 = orch-ladder.js:51 · orch-usercheck.js:99,443 · ui.json miss 마지막 13:40:15 < activations.jsonl:20 13:55:28 · result.json:1046,1054 U21 근거 사건 00:26, 11:41 < 반영 "
   - 파일 3개: tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_ladder_recur_time.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1953
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259, 0075d08f
 - 19:52 [VMO] VMO 자가 보완: 변경 기록 파일 집계에서 확인, 사용자, 되돌리기, 미확인, 시험, node 명령 줄과 줄 가운데 '확인:' 뒤 부분 제외
-  - 지시: "개선안 20261120182700_SELF 승인(VM 자가진단 S9 S9/file/run_all.js). 근거 = repeatFiles run_all.js 36건(세션 수정 1건). orch-history.js:109 finishSection 이 절 본문 전체에서 파일 이름을 뽑음. 1차 반영(2026-11-20 18:22~18:23, 20261120181"
   - 파일 2개: tools/VibeManager/orch-history.js, tools/VibeManager/test/t_orch_history.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1937
   - 세션: ffecd628, 00b1a8cf
 - 19:27 [VMO] VMO 자가 보완: 작은 모듈 3개 고정 문구 정리(orch-vision 1, orch-dict 1, orch-usercheck 1)
-  - 지시: "개선안 20261120181921_SELF_4 승인(VM 자가진단 S11 S11/orch-vision.js, S11/orch-dict.js, S11/orch-usercheck.js). 근거 = .vibe/orch/selfcheck/doc_style 보고. orch-vision.js:68 '정합성이 같은 대체 방법만'(추상어), orch-dict.js:46 "
   - 파일 3개: tools/VibeManager/orch-vision.js, tools/VibeManager/orch-dict.js, tools/VibeManager/orch-usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1918
@@ -2896,25 +3809,21 @@
   - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 이번 변경 전에 남은 18:47 실행 프로세스(43504, 30288, 2772, 24532)는 재개 기록에 PID 가 없어 자동 정리 대상 아님
   - 세션: 1d4cb42c, e0fd92f7, 1365d34c, 36c7d0f1, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 19:13 [VMO] VMO 자가 보완: AI 편집만 되돌린 정상 처리 기록을 오류 집계에서 제외
-  - 지시: "개선안 20261120181921_SELF_3 승인(VM 자가진단 S5 orch-improve.restore). 근거 = errors 서명 'orch-improve.restore / N_VISION_N probe.ts AI 편집 N건만 되돌림(반영 전과 같음)…' 1건, 'orch-improve.restore / N_SELF orch-usercheck.js"
   - 파일 6개: tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_errlog.js, Doc/verify/SCP0028/e2e/serial/scn_1.png, Doc/verify/SCP0028/e2e/serial/scn_2.png, Doc/verify/SCP0028/e2e/serial/scn_4.png, Doc/verify/SCP0028/e2e/serial/scn_end.png
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1905
   - 세션: d1e7f3cd, 1357fefa, 16c64de0, 26627784, cd3755ba, 0aea5bb1, 437c8fe3, 978db66a, beec828c, f2d03ff3, 13d7b298, 0075d08f
 - 19:05 [VMO] VMO 자가 보완: 자가 보완 CHANGELOG 파일 목록과 되돌리기 줄에서 반영 중 다른 작업이 바꾼 파일 제외
-  - 지시: "개선안 20261120181921_SELF_2 승인(VM 자가진단 S9 S9/file/e2e_results.json). 근거 = repeatFiles e2e_results.json 21건(세션 수정 0건). orch-improve.js:171 changedSince 가 git 변경 전후 차이를 모두 반환하고(.vibe/ 와 .bak_ 만 제외), :271 "
   - 파일 3개: Doc/verify/SCP0028/touched_rows.json, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1548, 20261120_self1857
   - 세션: d1e7f3cd, 1357fefa, 16c64de0, 26627784, cd3755ba, 437c8fe3, 978db66a, beec828c, f2d03ff3, 13d7b298, 0075d08f
 - 17:43 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U22 promptSerialize: VM 이 프롬프트를 '[object Object],[object Object]' 로 보냄
-  - 지시: "[object Object],[object Object]"
   - 파일 15개: Doc/화면분석서/SSP_FLOW/README.md, Doc/화면분석서/SSP_FLOW/SSP_DATA_FLOW.md, Doc/화면분석서/SSP_FLOW/SSP_DATA_FLOW_DETAIL.md, Doc/화면분석서/SSP_FLOW/SSP_FLOW.html, Doc/화면분석서/SSP_FLOW/SSP_OVERVIEW.md, Doc/화면분석서/SSP_FLOW/SSP_PROCESS_FLOW.md, Doc/화면분석서/SSP_FLOW/SSP_REF_PROCESS.md, Doc/화면분석서/SSP_FLOW/SSP_SHIPPLAN_FLOW.md 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1735
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259
 - 17:34 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U21 applyFailRepeat: VMO 자가 보완 반영 실패, 개선안 반영 실패 메시지가 반복 발생함. 중지 뒤 계속 실행 미해결을 같은 판단으로 다시 올림
-  - 지시: "추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. VMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에도 '중지 뒤 계속 실행 미해결'만 다시 올렸습니다. 이번 수정은 같은 오판이 다시 나지 않게 막는 수준입니다. 라고 의견을 주었는데. VMO 가 "
   - 파일 4개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/user_checks.json, Doc/verify/SCP0028/calls/_verify_Division별_조회_오류_콤보_이름_F4_A2__0.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1726
@@ -2925,7 +3834,6 @@
   - 되돌리기 태그: 20261120_late
   - 세션: 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 16:48 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U19 chainAfterFail: SCP0028 체인이 단계 오류로 끝난 뒤 VMW 목록에서 사라졌는데 체인이 다음 단계를 계속 띄우고, VMO 가 그 오류를 감지·자가 보완하지
-  - 지시: "수행중이던 SCP0028 이 오류발생하면서 종료 했는데, 오류 발생후에 VMW 에도 프로세스가 보이지 않는데, 체인에 의해서 다음 스텝이 계속 돌고 있는 것 같습니다. 오류 시 다음 스텝이 수행되지 않도록 보완이 되어야 하는 것이 첫번째이고, 두번째로 검사엔진보완 작업에서 오류가 발생하면 VMO 가 모니터링 해서 자체 보완을 해야할 것 같은데, 어떻게 수행"
   - 파일 4개: tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/user_checks.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1640
@@ -2935,7 +3843,6 @@
   - 파일 1개: tools/AsisLive/asis_view.py
   - 되돌리기 태그: 20261120_recvis
 - 16:31 [VMO] VMO 자가 보완: 행 대기(waitRows) 대기 사유를 시험 소요 기록(_test_timing.jsonl)에 남김, 기록 줄 파일 포함
-  - 지시: "개선안 20261120162234_SELF 승인(VM 자가진단 ). 근거 = 20261120115806_VISION_2 반영 실패 16:21:36. test.ts:72-76 에서 row 를 만들고 parts: n.tparts, reqs: n.reqs 만 기록함(75행). SSP0005 _test_timing.jsonl run 2026-11-19T21:12:"
   - 파일 40개: Doc/asislive/SCP0028/latest.json, tools/E2E/fixtures/test.ts, tools/E2E/lib/pagereg.selftest.js, tools/E2E/lib/pagereg.ts, tools/E2E/lib/probe.ts, tools/VibeManager/CHANGELOG.md, tools/VibeManager/quick.json, tools/VibeManager/steps.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1623
@@ -2948,67 +3855,56 @@
   - 파일 6개: tools/Harness/verify/set_live_view.py, harness.json, tools/AsisLive/asis_view.py, tools/E2E/playwright.config.ts, video_keep.js, trace_gif.py
   - 되돌리기 태그: 20261120_view
 - 16:07 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U18 resumeRestartFromStart: UI 생성·UI 보완 체인도 재개하면 끊긴 단계를 처음부터 다시 돎. 끊긴 시점이나 바로 앞 시점부터 이어 돌아야 함
-  - 지시: "CHECKLIST 가 아닌 UI 생성, UI 보완 작업일 때의 작업재개도 중단된 시점이나 그 바로 이전 시점부터 재개되도록 되어야 합니다. 이것도 같이 고민해주세요."
   - 파일 24개: Doc/verify/SCP0028/_dedup/rule_A1.json, Doc/verify/SCP0028/_dedup/rule_A5.json, Doc/verify/SCP0028/_dedup/rule_A6.json, Doc/verify/SCP0028/_dedup/rule_A7.json, Doc/verify/SCP0028/_dedup/rule_H10.json, Doc/verify/SCP0028/_dedup/rule_H4.json, Doc/verify/SCP0028/_dedup/rule_MS1.json, Doc/verify/SCP0028/dedup_screen.csv 외
   - 미확인 2건: 읽을 기록: .vibe/orch/chain_progress/*.json(runId, job, screen, interruptedAt, 단계 번호·세부 진행 필드는 미확인), .vibe/orch/events.jsonl(chain.start, 단계 시작 사건 type 미확인), 단계 로그 줄 수. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1548
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259
 - 15:47 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U16 resumedJobShown: 창 다시 로드 뒤 WORKBENCH 에서는 작업이 재개되는데 VMW 목록에는 재개된 작업이 보이지 않음
-  - 지시: "다시 로드 후 작업 재개 시 WORKBENCH 에서는 재개 되는데 VMW 에 재개된 작업이 보이지 않습니다."
   - 파일 9개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/e2e_results.json, Doc/verify/SCP0028/e2e_test_kind.jsonl, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/user_checks.json, Doc/verify/SCP0028/calls/_verify_그리드_표시_묶음_N1_H8_A5__0.json, Doc/verify/SCP0028/calls/_verify_셀_편집_표시_값_유지_A2_F6__0.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1539
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259
 - 15:38 [VMO] VMO 자가 보완: orch-vision.js, orch-dict.js 추상어 '정합성' 2건을 대상과 값으로 고침
-  - 지시: "['B3', '화면 열기 고정 2초 → 조건 대기(하지 않음: 정합성)']"
   - 파일 7개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/combo_runtime.json, Doc/verify/SCP0028/e2e_results.json, Doc/verify/SCP0028/e2e_test_kind.jsonl, tools/VibeManager/orch-dict.js, tools/VibeManager/orch-vision.js, Doc/_doc_style/orch-vision.js.style.csv
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1531
   - 세션: d1e7f3cd, f58b4dfb, 9d6d3631, 529fa4df, 9f82f80f
 - 15:31 [VMO] VMO 자가 보완: 설치본 차이(S3)는 자동 동기화를 먼저 하고 남은 차이만 사건으로 올림
-  - 지시: "개선안 20261120115806_VISION_3 승인(VM 자가진단 ). 근거 = digest7d 사건 126건 중 R12 51건, R12:resolved 50. topRepeats R12/S3/CHANGELOG.md 8건, R12/S3/orchestra.js 3건, R12/S3/orch-selfcheck.js 3건. orch-selfcheck.js:27"
   - 파일 21개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/a1_live.json, Doc/verify/SCP0028/e2e/shots/index_verify.json, Doc/verify/SCP0028/e2e_results.json, Doc/verify/SCP0028/e2e_test_kind.jsonl, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_job_resume.js, tools/VibeManager/test/t_orch_selfcheck.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1519
   - 세션: d1e7f3cd, 407fa98a, e0fd92f7, 9fa496be, b555d259
 - 15:16 [VMO] VMO 자가 보완: 중지되거나 끊긴 체인의 끝 기록에 실제 실행 단계 수를 남김
-  - 지시: "개선안 20261120115806_VISION 승인(VM 자가진단 ). 근거 = events.jsonl 640~739줄 Claude 단계 6건이 실행됐으나 digest7d chains.checklist claudeRan 0, runsWithoutClaude 11. workbench.js:55 claudeRan 0, scriptRan 0 고정. 같은 체인들의"
   - 파일 40개: Doc/golden/SCP0028/SCP0028_GET_SHIPMENT_LOT_SIZE.md, Doc/golden/SCP0028/SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT.md, Doc/golden/SCP0028/SCP0028_SAVE_SHIPMENT_LOT_SIZE.md, Doc/golden/SCP0028/_summary.md, Doc/golden/_summary.csv, Doc/golden/_summary.md, Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/b7_check.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1501
   - 세션: d1e7f3cd, 1357fefa, 16c64de0, 26627784, cd3755ba, 437c8fe3, 978db66a, beec828c, f2d03ff3, 13d7b298, 0075d08f
 - 14:55 [VMO] VMO 자가 보완: workbench.js 592~1397줄 알림 문구 정리 2차 34건(줄표 12, 문장 잇는 화살표 2, 틀 1, 장식 기호 19)
-  - 지시: "개선안 20261120143326_SELF_3 승인(VM 자가진단 S11 S11/workbench.js). 근거 = .vibe/orch/selfcheck/doc_style/workbench.js.style.csv 의 L592~L1397 57건 중 34건. 줄표: L592, L1180, L1267, L1273, L1304, L1305, L1306, L1307"
   - 파일 11개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/e2e_results.json, Doc/verify/SCP0028/e2e_test_kind.jsonl, tools/VibeManager/orchestra.js, tools/VibeManager/workbench.js, Doc/_doc_style/workbench.js.style.csv, Doc/verify/SCP0028/calls/_verify_레이아웃_조회_묶음_H4_N1_G1_L2__0.json, Doc/verify/SCP0028/calls/_verify_병합_셀_입력_Delete_원값_복원_H3_F5_D1_F3__0.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1448
   - 세션: d1e7f3cd, 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, f58b4dfb, 97ff7a04, 9d6d3631, 437c8fe3, c4ca292f, 85553ad0
 - 14:47 [VMO] VMO 자가 보완: 중지 뒤 잠금 정리 기록을 오류 집계(S5, 자가진단 errors)에서 제외
-  - 지시: "개선안 20261120143326_SELF_2 승인(VM 자가진단 S5 orch-watch.lockStopClean / 중지 뒤 잠금 정리: Doc/eNe/_run.admit.lock (PID N 없음 · 화면 <ID> · VMW 작업 JN_N interrupted N:N:N)). 근거 = orch-watch.js:140 이 정상 처리인 잠금 정리를 err"
   - 파일 4개: tools/VibeManager/orch-errlog.js, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_errlog.js, Doc/verify/SCP0028/touched_rows.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1441
   - 세션: d1e7f3cd, 03f495b6, 1365d34c, 36c7d0f1, 7c2c3699, 82373bdc, a435c93b, d1571c18, 6ff41015, e610492d, 1357fefa, 26627784, 3f29dae7, 1cba13ab, b74490cd, cd3755ba, 0328e564, 2249ba7f, f58b4dfb, 0aea5bb1, 9d6d3631, 13d7b298
 - 14:40 [VMO] VMO 자가 보완: 잠금 파일 시각(at) 형식별 변환으로 Invalid time value 오류 제거
-  - 지시: "개선안 20261120143326_SELF 승인(VM 자가진단 S5 orch-watch.tick / Invalid time value). 근거 = 오류 서명 'orch-watch.tick / Invalid time value'(13:56:08 1건), 'orch-selfcheck.chainBusy / Invalid time value'(13:56:17 1건"
   - 파일 14개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/dyn_facts.json, Doc/verify/SCP0028/e2e_results.json, Doc/verify/SCP0028/e2e_test_kind.jsonl, tools/VibeManager/job-runner.js, tools/VibeManager/orch-state.js, tools/VibeManager/package.json, tools/VibeManager/workbench.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1434
   - 세션: d1e7f3cd, 1d4cb42c, 1365d34c, 36c7d0f1, 42600766, a435c93b, 133cbff8, 473c9c4b, 78af9e01, e610492d, 26627784, 28bb3fe6, cd3755ba, 0328e564, 2249ba7f, 61707622, 0ac1c535, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 14:12 [VMO] VMO 자가 보완: 작은 모듈 8개 고정 문구 정리(orchestra, history, orch-agent, orch-watch, orch-usercheck, orch-dict, prompt-panel, orch-vision 17건,
-  - 지시: "개선안 20261120135025_SELF 승인(VM 자가진단 S11 S11/orchestra.js). 근거 = 이전 안 20261120131344_SELF_2 반영 결과(13:48:13): doc_style.py 위반 25 → 9건. 남은 9건 중 제외 목록 8건(orchestra.js L13 정규식, history.js L167·L172 버튼 아이콘, "
   - 파일 16개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/calls/_trace_W4_D3_행_조건부_잠금_AS-IS_lock_rules_0.json, Doc/verify/SCP0028/calls/_trace_W5_컬럼_대상_검사_H5_A5_H2_D1_D5_E1_D4_C3_C2_C6_F4_TRACE_행__0.json, Doc/verify/SCP0028/dyn_facts.json, Doc/verify/SCP0028/e2e/shots/index_trace.json, Doc/verify/SCP0028/e2e/shots/trace_W5_컬럼_대상_검사_H5_A5_H2_D1_D5_E1_D4_C3_C2_C6_F4_TRACE_행.png, Doc/verify/SCP0028/e2e_results.json, Doc/verify/SCP0028/e2e_test_kind.jsonl 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1405
   - 세션: d1e7f3cd, 1d4cb42c, e0fd92f7, 03f495b6, 1365d34c, 36c7d0f1, 7c2c3699, 82373bdc, a435c93b, d1571c18, 6ff41015, e610492d, 1357fefa, 26627784, 3f29dae7, 1cba13ab, b74490cd, cd3755ba, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 61707622, 883c82e9, a8ee60c9, f58b4dfb, 0aea5bb1, 9d6d3631, 529fa4df, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259, 0075d08f
 - 14:05 [VMO] VMO 자가 보완: extension.js, server-service.js 고정 문구 정리(38건, 줄표, 화살표 잇기, 상태 기호)
-  - 지시: "개선안 20261120131344_SELF_3 승인(VM 자가진단 S11 S11/extension.js). 근거 = diag_in S11 항목 S11/extension.js 21(수식어 1 기호 19 추상어 1), S11/server-service.js 17(기호 17). 보고 extension.js.style.csv: L326, L327, L333 '… "
   - 파일 23개: Doc/e2e/results/SCP0028/_test_timing.jsonl, Doc/e2e/results/SCP0028/artifacts/.last-run.json, Doc/e2e/results/SCP0028/shots/SCP0028_open.png, Doc/e2e/results/SCP0028/shots/SCP0028_searched.png, Doc/e2e/specs/SCP0028.plan.json, Doc/tobefacts/db/_export_log.md, Doc/tobefacts/db/menu.csv, Doc/tobefacts/db/msg_master.csv 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1357
   - 세션: d1e7f3cd, 696c2058, 133cbff8, 356d1ad5, 48ccbfcf, 892faacd
 - 13:44 [VMO] VMO 자가 보완: 체인 끝 기록(step.end, chain.end)에 중지 표시(stopped) 기록, 감시기와 U10 감지기가 시간 창 추정 전에 그 값을 봄
-  - 지시: "개선안 20261120131344_SELF 승인(VM 자가진단 S9 S9/file/orch-watch.js). 근거 = repeatFiles orch-watch.js 35, t_orch_watch.js 14, run_all.js 30, job-runner.js 19. CHANGELOG.md 2026-11-19~20 절에서 orch-watch.js 가 나온 "
   - 파일 10개: Doc/e2e/specs/_trace.spec.ts, Doc/verify/_engine_selfcheck.json, tools/Harness/README.md, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_orch_watch.js, tools/VibeManager/workbench.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1337
@@ -3020,19 +3916,16 @@
   - 되돌리기 태그: 20261120_loop
   - 세션: 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 13:27 [VMO] VMO 자가 보완: VMO Events 탭에 사건 발생 시각(ms, lastMs) 전달, 조치 없는 새 사건이 7일 보기에서 빠지던 결함 정정
-  - 지시: "개선안 20261120131343_SELF_2 승인(VM 자가진단 S13 S13/U8/inc). 근거 = workbench.js:2600 postIncidents 가 웹뷰로 보내는 항목은 id, at, lastAt, rule, title, status, actions 등이고 ms, lastMs 가 없음. orchestra.js:569 incLast = x."
   - 파일 7개: tools/Harness/verify/gen_expect.py, tools/VibeManager/orchestra.js, tools/VibeManager/quick.json, tools/VibeManager/steps.json, tools/VibeManager/workbench.js, tools/VibeManager/test/t_chain_loop.js, tools/VibeManager/test/t_orch_inc_time.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1320
   - 세션: 0af975be, d1e7f3cd, 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, f58b4dfb, 97ff7a04, 9d6d3631, 437c8fe3, c4ca292f, 85553ad0
 - 13:20 [VMO] VMO 자가 보완: S13 감지기 없음 판정: 파일에는 있고 실행 중 모듈에만 없으면 실패 대신 '창 다시 로드 뒤 적용' 경고로 올림
-  - 지시: "개선안 20261120131343_SELF 승인(VM 자가진단 S13 S13/U15/nodet). 근거 = diag_in S13 항목 S13/U13/nodet, S13/U14/nodet, S13/U15/nodet. raised.json 사건 20261120_115556_R12_ALL(11:55:56), 20261120_121026_R12_ALL(12:10:"
   - 파일 2개: tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1314
   - 세션: d1e7f3cd, 0a9ed594, ff18308e, 0328e564, 2249ba7f, 883c82e9, a8ee60c9, f58b4dfb, 9d6d3631, a008bafe, a291cc6c, 02c00ac7, b545f018, a9b5f6ab, c7d6aa3e, 8a0d20a6, 9f82f80f, 6ba6570f, 7471db6b, b555d259
 - 13:05 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U15 logTabShown: VMO 의 FE LOG 탭에 FE 서버 로그가 계속 표시되지 않음
-  - 지시: "BE LOG, FE LOG 는 켜고/꺼는 버턴을 추가할게요... BE LOG 의 경우 양이 많아서 상시 볼 필요는 없는 것 같구. 필요할때만 켜서 보도록 할게요. 그리고 FE LOG 는 계속 안보이는데 연결여부 확인해주세요."
   - 파일 11개: Doc/verify/SCP0028/_dedup/rule_H6.json, Doc/verify/SCP0028/_dedup/rule_M4.json, Doc/verify/SCP0028/_dedup/rule_MS1.json, Doc/verify/SCP0028/dedup_screen.csv, Doc/verify/SCP0028/llm_usage.csv, Doc/verify/SCP0028/verify_ledger.csv, Doc/verify/_llm_usage.csv, tools/VibeManager/orch-usercheck.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1258
@@ -3044,7 +3937,6 @@
   - 되돌리기 태그: 20261120_openwb
   - 세션: 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 12:09 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U14 screenNameMissing: VMW 좌하단 화면 목록에 화면 명칭이 빠진 항목이 있음
-  - 지시: "VMW 의 좌하단 UI 목록에 명칭이 누락된 부분이 확인됩니다. UI 명칭 누락분현재 메뉴에서 찾아서 명칭 채워주세요."
   - 파일 6개: Doc/verify/SCP0028/llm_cache.json, Doc/verify/SCP0028/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/user_checks.json
   - 미확인 2건: 읽을 기록: .vibe/jobs/<job>/job.json screens[].id 와 화면 이름 필드(현재 job.json 에 이름 필드 없음 확인), VM 메뉴 목록 원본(경로 미확인), 웹뷰 보고 .vibe/orch/usercheck/ui.json 에 목록 표시 이름 기록 추가 필요. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1200
@@ -3056,7 +3948,6 @@
   - 되돌리기 태그: 20261120_felog, 20261120_belog, 20261120_logon
   - 세션: d1e7f3cd, 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 48ccbfcf, 61707622, f58b4dfb, 892faacd, 97ff7a04, 9d6d3631, 437c8fe3, c4ca292f, 85553ad0
 - 11:55 [VMO] VMO 자가 보완: 사용자 지적 감지기 추가 U13 reloadResumeMissing: VS Code 창 다시 로드 뒤 VMW 작업 전체가 중단되고 재개할 수 없음
-  - 지시: "VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload 후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도록 해주세요, workbench에서도 보이고 작업재개 버턴 활성화 되도록 해주세요. 그리고 VM 업무 작업 의 명칭을 VMW 로 명명하도록 변경할"
   - 파일 21개: Doc/e2e/results/SCP0028/_test_timing.jsonl, Doc/e2e/results/SCP0028/artifacts/.last-run.json, Doc/e2e/results/SCP0028/shots/SCP0028_searched.png, Doc/e2e/specs/SCP0028.plan.json, Doc/tobefacts/db/_export_log.md, Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/e2e_test_kind.jsonl, Doc/verify/SCP0028/open_check.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1148
@@ -3074,7 +3965,6 @@
   - 되돌리기 태그: 20261120_belog
   - 세션: d1e7f3cd, 48ccbfcf, 892faacd
 - 11:33 [VMO] VMO 자가 보완: 측정 추가: 사라진 대기의 대기 시간을 발견 시각이 아닌 마지막 생존 확인 시각까지로 잰다(옛 기대 시험 1건 포함)
-  - 지시: "개선안 20261120103659_SELF 승인(VM 자가진단 ). 근거 = 집계 waits dbwin gone 3, goneSec 70097. events.jsonl wait.gone 3건이 2026-11-20 00:48:35 VM 재시작 뒤 첫 sweep 에 기록됨. 시작 시각 2026-11-19 17:48:56, 18:20:33, 18:47:25. o"
   - 파일 40개: nscm-fe/apps/web/src/layout/header/components/PersonalSettingModal.tsx, nscm-fe/features/admin/src/pages/group-user/components/modals/DivisionModal.module.scss, nscm-fe/features/demand/src/components/versionModal/VersionModal.tsx, nscm-fe/features/demand/src/pages/business-plan/BusinessPlan.module.scss, nscm-fe/features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.module.scss, nscm-fe/features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx, nscm-fe/features/demand/src/pages/demand-manager/DemandManager.module.scss, nscm-fe/features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1123
@@ -3091,7 +3981,6 @@
   - 되돌리기 태그: 20261120_title, 20261120_mp3
   - 세션: e0fd92f7
 - 11:23 [VMO] VMO 자가 보완: 하위 프로세스 소멸 뒤 10초 유예하고 그동안 proc.end 가 없을 때만 R5(사라진 실행)로 올린다
-  - 지시: "개선안 20261120095113_INC 승인(VM 자가진단 ). 근거 = events.jsonl:681 R5 사건 09:47:34.645, events.jsonl:682 proc.end exit 0 09:47:34.689(44ms 뒤), 683 step.end OK. orch-state.js:58 은 하위 PID 가 없으면 유예 없이 procs 에서 지워"
   - 파일 5개: tools/VibeManager/flow-panel.js, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js, tools/VibeManager/workbench.js, tools/VibeManager/test/t_job_resume.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1116
@@ -3109,7 +3998,6 @@
   - 되돌리기 태그: 20261120_hist
   - 세션: d1e7f3cd, 61707622, f58b4dfb, 9d6d3631, 529fa4df, 9f82f80f
 - 11:02 [VMO] VMO 자가 보완: R3 단계 지연 기준을 화면별 통계로 분리
-  - 지시: "개선안 20261120094734_INC 승인(VM 자가진단 ). 근거 = orch-watch.js:108 key = ev.task // ev.name. step_stats.json S8.checklistRun = [5767240, 6058498, 8206788, 12908259]이고 앞 3개는 06:07:32 시작한 SCP0028, SSP0014, SCP"
   - 파일 5개: tools/VibeManager/orch-watch.js, tools/VibeManager/orchestra.js, tools/VibeManager/design/history_concepts.html, tools/VibeManager/test/t_orch_step_screen.js, tools/VibeManager/test/t_webview_syntax.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1055
@@ -3121,7 +4009,6 @@
   - 되돌리기 태그: 20261120_health
   - 세션: d1e7f3cd, 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, f58b4dfb, 97ff7a04, 9d6d3631, 437c8fe3, c4ca292f, 85553ad0
 - 10:55 [VMO] VMO 자가 보완: 중지 직후 남은 잠금은 사건 없이 지우고 처리 기록만 남긴다
-  - 지시: "개선안 20261120094531_REVIEW 승인(VM 자가진단 ). 근거 = incidents byRule R9 28. 2026-11-20 06:06:42~06:06:44 R9 사건 9건(_ALL 1, SCP0005 2, SCP0028 2, SSP0005 2, SSP0014 2)은 06:06:04~05 user.stop 4건(by 'VS Code 종료'"
   - 파일 7개: tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-watch.js, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_orch_lock_repeat.js, tools/VibeManager/design/health_concepts.html, tools/VibeManager/test/t_job_tidy.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1046
@@ -3143,13 +4030,11 @@
   - 파일 5개: criteria.md, port_review.py, repair_apply.py, checklist_run.py, Doc/verify/_ENGINE_MASTER.md
   - 되돌리기 태그: 20261120_aipts
 - 10:30 [VMO] VMO 자가 보완: 측정 추가: 에이전트 Claude 호출 끝 기록에 결과 줄 수신 여부, 마지막 진행 종류, 중지 주체를 남긴다
-  - 지시: "개선안 20261120094530_REVIEW_3 승인(VM 자가진단 ). 근거 = 집계 claude calls 73, fail 7. incidents R7 '응답 중 종료' 10건(DMF0042), '미분류' 9건. 실패 로그 4개가 결과 줄 없이 '--- exit 1 ---' 로 끝나고 stderrTail 빈 값: .vibe/logs/2026-11-19"
   - 파일 10개: Doc/verify/_llm_usage.csv, tools/Harness/harness.json, tools/VibeManager/extension.js, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_agent.js, tools/VibeManager/workbench.js 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1021
   - 세션: d1e7f3cd, 1d4cb42c, 696c2058, 03f495b6, 1365d34c, 36c7d0f1, 42600766, 7c2c3699, 82373bdc, a435c93b, d1571c18, 133cbff8, 356d1ad5, 473c9c4b, 6ff41015, 78af9e01, e610492d, 1357fefa, 16c64de0, 26627784, 3f29dae7, 1cba13ab, b74490cd, cd3755ba, 0328e564, 2249ba7f, 48ccbfcf, 61707622, f58b4dfb, 0aea5bb1, 892faacd, 97ff7a04, 9d6d3631, 437c8fe3, 978db66a, beec828c, f2d03ff3, 13d7b298, c4ca292f, 0075d08f, 85553ad0
 - 10:21 [VMO] VMO 자가 보완: 실패 서명에서 'log tail:' 머리 줄과 '$ 명령' 줄을 건너뛰고 다음 원인 줄로 서명을 만든다
-  - 지시: "개선안 20261120094530_REVIEW_2 승인(VM 자가진단 ). 근거 = incidents topRepeats R2 n=11, sig 'S8.checklistRun / [FAIL] Playwright exit code N - log tail:' 아래 화면 3개(SSP0005, SCP0005, SCP0028). events.jsonl step.en"
   - 파일 6개: Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, Doc/verify/SCP0028/llm_cache.json, Doc/verify/SCP0028/llm_usage.csv, tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self1014
@@ -3161,7 +4046,6 @@
   - 되돌리기 태그: 20261120_stopchain
   - 세션: 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 10:00 [VMO] VMO 자가 보완: 측정 추가: 7일 집계에서 중지된 실행을 실패와 따로 센다(단계, 체인, 프로세스)
-  - 지시: "개선안 20261120094530_REVIEW 승인(VM 자가진단 ). 근거 = 집계 steps S8.checklistRun n=14 fail=11, chains checklist n=11 ok=0, procFails exits 1:10. events.jsonl job.item.end 를 대조하면 FAIL 11건 중 status cancel 8건(00:33"
   - 파일 40개: Doc/e2e/results/SCP0028/_test_timing.jsonl, Doc/e2e/results/SCP0028/shots/SCP0028_open.png, Doc/e2e/results/SCP0028/shots/SCP0028_searched.png, Doc/e2e/results/SSP0005/_test_timing.jsonl, Doc/e2e/results/SSP0005/artifacts/.last-run.json, Doc/e2e/results/SSP0005/shots/SSP0005_open.png, Doc/e2e/results/SSP0005/shots/SSP0005_searched.png, Doc/e2e/specs/SCP0028.auth.spec.ts 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0952
@@ -3197,46 +4081,38 @@
   - 되돌리기 태그: 20261120_rerepair
   - 세션: d1e7f3cd, e0fd92f7, 9fa496be, b555d259
 - 07:47 [VMO] VMO 자가 보완: VM 창이 끝날 때 job 없이 띄운 체인에도 끝 기록(chain.end ok=false, aborted, why 'VM 창 종료로 중단') 남기기(검증 기대값, 대상 경로 정정)
-  - 지시: "개선안 20261120065425_SELF 승인(VM 자가진단 ). 근거 = extension.js deactivate가 job-runner 작업만 정리함. events.jsonl:38 체인 job 값 빈 문자열. 21:53 체인 4건이 끝 기록 없이 사라져 R5 사건 4건 생김. orch-state.js:42 chain.end를 받으면 체인 삭제. 앞선 "
   - 파일 40개: Doc/gen/SSP0014/FULLRUN.md, Doc/verify/SSP0005/_test_timing.jsonl, Doc/verify/SSP0005/calls/_verify_Division별_조회_오류_콤보_이름_F4_A2__0.json, Doc/verify/SSP0005/e2e_results.json, Doc/verify/SSP0014/_checker_regress.md, Doc/verify/SSP0014/_regress_report.md, Doc/verify/SSP0014/_timing.csv, Doc/verify/SSP0014/action_items.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0740
   - 세션: 696c2058, 133cbff8, 356d1ad5, 48ccbfcf, 892faacd
 - 07:40 [VMO] VMO 자가 보완: VM 작업 로그 이름에 화면 ID와 실행 번호를 넣어 같은 초에 시작한 실행끼리 로그를 공유하지 않게 함(검증 = 시험만)
-  - 지시: "개선안 20261120064043_SELF 승인(VM 자가진단 ). 근거 = events.jsonl:263~265 SCP0005, SCP0014, SCP0028 proc.start 3건의 log 값이 같음(.vibe/logs/2026-11-20T00-33-54_CheckList...log). 지금 workbench.js:499 logF = 초 단위 시각 +"
   - 파일 17개: Doc/verify/_llm_usage.csv, tools/VibeManager/workbench.js, Doc/verify/SCP0005/_dedup/rule_A1.json, Doc/verify/SCP0005/_dedup/rule_A10.json, Doc/verify/SCP0005/_dedup/rule_A2.json, Doc/verify/SCP0005/_dedup/rule_A3.json, Doc/verify/SCP0005/_dedup/rule_A4.json, Doc/verify/SCP0005/_dedup/rule_A5.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0734
   - 세션: 1d4cb42c, 42600766, 133cbff8, 473c9c4b, 78af9e01, e610492d, 0328e564, 2249ba7f, 61707622, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 07:34 [VMO] VMO 자가 보완: CheckList 체인 R11 판정 때 이번 체인이 만든 결과 파일만 사용
-  - 지시: "개선안 20261120042738_INC 승인(VM 자가진단 ). 근거 = orch-watch.js:108 run_verify.result.json을 시각 확인 없이 읽음. 120행 claudeRan 0이면 그 값으로 R11을 올림. 이번 사건의 결과 파일 ts는 2026-11-19T16:17:57, 체인 시작은 2026-11-20 01:10:46(even"
   - 파일 40개: Doc/verify/SSP0005/_test_timing.jsonl, Doc/verify/SSP0005/calls/_verify_Insert_행_Division_D4__0.json, Doc/verify/SSP0005/e2e_results.json, Doc/verify/_llm_usage.csv, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_watch.js, Doc/asislive/SCP0005/run_20261120_072913_acts/acts.json, Doc/asislive/SCP0005/run_20261120_072913_acts/calls.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0726
   - 세션: d1e7f3cd, 03f495b6, 1365d34c, 36c7d0f1, 7c2c3699, 82373bdc, a435c93b, d1571c18, 6ff41015, e610492d, 1357fefa, 26627784, 3f29dae7, 1cba13ab, b74490cd, cd3755ba, 0328e564, 2249ba7f, f58b4dfb, 0aea5bb1, 9d6d3631
 - 07:26 [VMO] VMO 자가 보완: 강제 종료된 실행은 '중지'로 표시하고 동시 실행 로그 파일 이름 겹침 제거
-  - 지시: "개선안 20261120042556_INC 승인(VM 자가진단 ). 근거 = workbench.js:463,466 은 종료코드가 0 이 아니면 로그의 마지막 [FAIL]/✖ 줄 5개를 원인으로 씀. 이번 사건 서명이 판정 결과 줄(SsoUserModal ssoUserYn)로 잡힘. workbench.js:437 로그 파일 이름 = 초 단위 시각 + 단계 이름"
   - 파일 40개: Doc/asislive/SCP0028/save_compare.csv, Doc/asislive/SCP0028/scenario_compare.csv, Doc/asislive/SCP0028/scenario_compare_summary.json, Doc/asislive/SCP0028/scenario_matrix.csv, Doc/asislive/SCP0028/scenarios_cov.csv, Doc/asislive/SCP0028/scenarios_spec.csv, Doc/asislive/SCP0028/screen_bundle.json, Doc/verify/SCP0005/_test_timing.jsonl 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0710
 - 07:08 [VMO] VMO 자가 보완: R11·R10 사건이 지난 실행 결과 건수를 쓰지 않게 함, 동시 실행 로그 파일 분리
-  - 지시: "개선안 20261120042237_INC 승인(VM 자가진단 ). 근거 = orch-watch.js:108-121 checklistSnap 이 run_verify.result.json(ts 2026-11-19T16:35:20)을 그대로 읽어 11-20 04:15 사건 제목에 FAIL 29·미검증 278 표시. workbench.js:437 로그 이름이 초 "
   - 파일 40개: Doc/asislive/SSP0014/latest.json, Doc/asislive/SSP0014/scenarios_cov.csv, Doc/golden/SSP0014/_summary.csv, Doc/golden/SSP0014/_summary.md, Doc/golden/_summary.csv, Doc/golden/_summary.md, Doc/verify/SCP0005/e2e/scn_1.png, Doc/verify/SCP0005/e2e/scn_2.png 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0656
 - 06:32 [VMO] VMO 자가 보완: VM 다시 시작 때 지난 실행을 '사라진 실행(R5)'으로 늦게 올리지 않기, 실행 시작 기록에 화면 ID 채우기
-  - 지시: "개선안 20261120005532_INC 승인(VM 자가진단 ). 근거 = events.jsonl:49 proc.start screen "" (명령에 SSP0005 있음). 실행 주인 PID 3764 마지막 사건 21:47:45(events.jsonl:67). 사건 20261120_004835_R5_ALL 은 3시간 뒤 00:48:35 에 올라왔고, 그 사"
   - 파일 27개: Doc/verify/SCP0028/_test_timing.jsonl, Doc/verify/SCP0028/a1_live.json, Doc/verify/SCP0028/calls/_grid_main.json, Doc/verify/SCP0028/calls/_verify_Division_컬럼_A5__0.json, Doc/verify/SCP0028/calls/_verify_신규행_검증_E3_컬럼별_필수_E4_키_중복__0.json, Doc/verify/SCP0028/calls/_verify_실전송_건수_A1__0.json, Doc/verify/SCP0028/calls/_verify_입력_검증_저장_E1_음수_소수_E2_날짜_E5_콤보__0.json, Doc/verify/SCP0028/calls/_verify_저장_경로_F1_실패_H10_취소_H11_로딩_F2_붙여넣기__0.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0625
   - 세션: d1e7f3cd, 03f495b6, 1365d34c, 36c7d0f1, 7c2c3699, 82373bdc, a435c93b, d1571c18, 6ff41015, e610492d, 1357fefa, 26627784, 3f29dae7, 1cba13ab, 28bb3fe6, b74490cd, cd3755ba, 0328e564, 2249ba7f, f58b4dfb, 0ac1c535, 0aea5bb1, 9d6d3631
 - 06:24 [VMO] VMO 자가 보완: VS Code 종료(dispose)로 멈춘 실행도 감시기에 중지로 알려 R1, R2, R11 사건을 만들지 않는다
-  - 지시: "개선안 20261120005403_INC 승인(VM 자가진단 ). 근거 = job.json J20261120_003352 note 'VS Code 종료로 중단됨' · job-runner.js:219 dispose() 에 user.stop 없음 · orch-watch.js:125 userStopped, :132, :139, :143 · events.jsonl"
   - 파일 40개: Doc/verify/SCP0005/_test_timing.jsonl, Doc/verify/SCP0005/calls/_snap__snap_조회조건_팝업_정적_aria_0.json, Doc/verify/SCP0005/calls/_snap__snap_화면샷_패널_헤더_띠_1920_1366_0.json, Doc/verify/SCP0005/calls/_trace_A10_조회_전_그리드_K4_버튼_구성_X-REOPEN_닫기_재오픈_0.json, Doc/verify/SCP0005/calls/_trace_C1_C4_상위_조회조건_변경_하위_후보_재조회_선택_초기화_그리드_상태_0.json, Doc/verify/SCP0005/calls/_trace_G6_조회조건_초기값_AS-IS_로드_문장_0.json, Doc/verify/SCP0005/calls/_trace_W4_D3_행_조건부_잠금_AS-IS_lock_rules_0.json, Doc/verify/SCP0005/calls/_trace_W4_E4_업무_검증_메시지_AS-IS_저장_차단__0.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0617
 - 06:16 [VMO] VMO 자가 보완: TO-BE 화면이 없는 화면의 CheckList 실패를 반복 오류(R1·R2) 사건에서 제외
-  - 지시: "개선안 20261120005146_INC 승인(VM 자가진단 ). 근거 = prereq.py:219-221 FAIL 문구 'TO-BE 화면 미개발이면 CheckList 대상 아님'(rc 6). orch-watch.js:73-77 failure()가 서명 횟수만 세서 같은 원인으로 R1(00:34) 다음 R2(00:48) 생성. Claude 조치가 2회 호출"
   - 파일 40개: Doc/asisfacts/screens/SCP0028/combo_values.json, Doc/asisfacts/screens/SSP0005/combo_values.json, Doc/asisfacts/screens/SSP0014/combo_values.json, Doc/e2e/results/SCP0005/_summary.csv, Doc/e2e/results/SCP0005/_summary.md, Doc/e2e/results/SCP0005/_test_timing.jsonl, Doc/e2e/results/SCP0005/html/index.html, Doc/e2e/results/SCP0005/results.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0609
@@ -3247,7 +4123,6 @@
   - 되돌리기 태그: 20261120_delta
   - 세션: 1365d34c, 36c7d0f1, c4ca292f
 - 05:45 [VMO] VMO 자가 보완: 작업 목록 중지를 감시기에 알리고 R11 판정에서 사용자 중지와 이전 실행 결과를 뺀다
-  - 지시: "개선안 20261120003909_INC 승인(VM 자가진단 ). 근거 = job.json J20261120_003243 note '사용자 중지' · events.jsonl 241~251행 user.stop 없음 · workbench.js:2643 user.stop 생성처 1곳 · orch-watch.js:120 R11 조건 · orch-watch.js:1"
   - 파일 2개: tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0539
@@ -3256,7 +4131,6 @@
   - 파일 6개: tools/Harness/verify/llm_review.py, /llm_rowcache.json, run_verify.py, /run_timing.json, run-e2e.cmd, /results.json
   - 되돌리기 태그: 20261120_rowcache, 20261120_open
 - 05:31 [VMO] VMO 자가 보완: 작업 목록 중지를 감시기에 user.stop 으로 알리고 CheckList 체인 R11 판정에서 사용자 중지를 뺀다
-  - 지시: "개선안 20261120003742_INC 승인(VM 자가진단 ). 근거 = job.json J20261120_003243 note '사용자 중지' · events.jsonl 241~251행에 user.stop 없음 · user.stop 생성처는 workbench.js:2643 1곳 · orch-watch.js:139 R1 확인, orch-watch.js:1"
   - 파일 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/job-runner.js, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_watch.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0524
@@ -3267,7 +4141,6 @@
   - 미확인 3건: 실제 CheckList 실행으로 잰 시간과 원장 판정 차이(ledger_diff). / 동시 실행은 첫 실행이 시험 종류를 기록한 뒤 두 번째 실행부터. / VS Code 실화면
   - 되돌리기 태그: 20261120
 - 05:24 [VMO] VMO 자가 보완: 작은 모듈 고정 문구 줄표, 가운뎃점, 틀 정리(시험 파일 포함 재제출)
-  - 지시: "개선안 20261120001936_SELF_3 승인(VM 자가진단 S11 S11/prompt-panel.js). 근거 = failed 20261119232524_SELF_3 사유 = orch-selfcheck.js:362 '반영 완료 — 생성물 삭제' 를 test/t_orch_selfapply.js:90 정규식 /반영 완료 — 생성물 삭제/ 가 맞춰 보는데"
   - 파일 20개: Doc/e2e/results/SCP0028/_test_timing.jsonl, Doc/e2e/results/SCP0028/shots/SCP0028_cond.png, Doc/e2e/results/SCP0028/shots/SCP0028_open.png, Doc/e2e/results/SCP0028/shots/SCP0028_searched.png, Doc/tobefacts/db/_export_log.md, Doc/verify/SCP0028/run_mode.json, Doc/verify/SCP0028/screen_sync.json, Doc/verify/_engine_selfcheck.json 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0518
@@ -3308,12 +4181,10 @@
   - 되돌리기 태그: 20261120_chainrun, 20261120_r13, 20261120_deps
   - 세션: d1e7f3cd, e0fd92f7, 03f495b6, 1365d34c, 36c7d0f1, 7c2c3699, 82373bdc, a435c93b, d1571c18, 6ff41015, e610492d, 1357fefa, 26627784, 3f29dae7, 1cba13ab, b74490cd, cd3755ba, 0328e564, 2249ba7f, f58b4dfb, 0aea5bb1, 9d6d3631, 9fa496be, b555d259
 - 01:15 [VMO] VMO 자가 보완: doc_style.py JS 소스 검사에서 주석과 정규식 리터럴 제외(확인 기준 정정 재제출)
-  - 지시: "개선안 20261120001936_SELF_2 승인(VM 자가진단 S11 S11/extension.js). 근거 = failed 20261119232523_SELF 2회 실패 사유 = 확인 기준 'tabview.js 위반 0' 불충족. 결과 기록(result.verify_result)은 extension.js 51 → 40, tabview.js 2 → 1,"
   - 파일 12개: Doc/e2e/results/SCP0005/_test_timing.jsonl, Doc/e2e/results/SCP0028/_test_timing.jsonl, Doc/e2e/results/SSP0005/_test_timing.jsonl, Doc/e2e/results/SSP0014/_test_timing.jsonl, Doc/e2e/results/SSP0014/artifacts/SSP0014.smoke-SSP0014-Ship-ddd6d--화면-열림-·-조회조건-·-조회-·-그리드-컬럼-chromium/error-context.md, Doc/e2e/results/SSP0014/artifacts/SSP0014.smoke-SSP0014-Ship-ddd6d--화면-열림-·-조회조건-·-조회-·-그리드-컬럼-chromium/test-failed-1.png, Doc/tobefacts/db/_export_log.md, tools/Docs/doc_style.py 외
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0109
 - 01:04 [VMO] VMO 자가 보완: S8 개선안 효과 판정에서 S9 반복 수정 key 제외
-  - 지시: "개선안 20261120001936_SELF 승인(VM 자가진단 S8 S8/20261119232524_SELF). 근거 = orch-selfcheck.js:190 은 selfKey 가 지금 점검 결과에 있으면 fail 로 올림. 개선안 20261119232524_SELF 의 selfKey 는 S9/file/workbench.js 이고 orch-selfchec"
   - 파일 1개: tools/VibeManager/test/t_orch_selfcheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0059
@@ -3337,13 +4208,11 @@
   - 되돌리기 태그: 20261120_stale
   - 세션: d1e7f3cd, e0fd92f7, 9fa496be, b555d259
 - 00:15 [VMO] VMO 자가 보완: workbench.js 83~1100줄 실행 로그와 알림 문구에서 줄표와 가운뎃점 나열 제거(1차 71건)
-  - 지시: "개선안 20261119232524_SELF_4 승인(VM 자가진단 S11 S11/workbench.js). 근거 = .vibe/orch/selfcheck/doc_style/workbench.js.style.csv 333행 중 L83~L1100 구간 121행 = 줄표 71, 가운뎃점 3, 이모지 35, 그 밖 12. 예: L83, L119, L127, L13"
   - 파일 3개: tools/Harness/harness.json, tools/VibeManager/orch-state.js, tools/VibeManager/workbench.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0009
   - 세션: 1d4cb42c, 42600766, a435c93b, 133cbff8, 473c9c4b, 78af9e01, e610492d, 26627784, 28bb3fe6, cd3755ba, 0328e564, 2249ba7f, 61707622, 0ac1c535, 97ff7a04, 437c8fe3, c4ca292f, 85553ad0
 - 00:04 [VMO] VMO 자가 보완: extension.js 알림과 트리 문구에서 줄표 제거(18건), '모두' 1건 삭제
-  - 지시: "개선안 20261119232524_SELF_2 승인(VM 자가진단 S11 S11/extension.js). 근거 = .vibe/orch/selfcheck/doc_style/extension.js.style.csv 51행 중 사용자에게 보이는 문자열의 줄표 = L50, L51, L227, L229, L230, L261, L272, L305, L321, L32"
   - 파일 2개: tools/Harness/gate_baseline.tsv, tools/VibeManager/extension.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261120_self0000
@@ -3751,7 +4620,6 @@
 변경 47, 세션 36, VM 실행 61, Claude 호출 51, 사건 28, 개선안 18, 검사기 결함 2
 
 - 23:59 [VMO] VMO 자가 보완: workbench.js 웹뷰 스크립트를 t_webview_syntax.js 구문 시험 대상에 추가
-  - 지시: "개선안 20261119232524_SELF 승인(VM 자가진단 S9 S9/file/workbench.js). 근거 = tools/VibeManager/workbench.js:1261 function html(wb, p, state) 가 :3239 module.exports 에 없음. tools/VibeManager/test/t_webview_syntax.j"
   - 파일 4개: tools/VibeManager/server-service.js, tools/VibeManager/test/t_server_service.js, tools/VibeManager/workbench.js, tools/VibeManager/test/t_webview_syntax.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261119_self2355
@@ -3759,7 +4627,7 @@
 - 23:5x [VMO] 서버 상태 측정: 측정 중 재호출 때 옛 상태를 남기던 결함 정정
   - 지시: "로드함, 정상" / "종료 뒤 상태 down"
   - 파일 5개: server-service.js, test/t_server_service.js, doc_style.py, tabview.js, workbench.js
-  - 미확인 3건: 22:45 되돌려진 문구 개선안의 같은 시험 실패도 이 경로로 설명됨(미확인으로 남겼던 항목). / VS Code 실화면(상태 표시줄 정정은 창 다시 로드 뒤 적용). / 대기 3건(extension.js, 작은 모듈 6개, workbench.js 1차 71건)의 자동 반영.
+  - 미확인 2건: VS Code 실화면(상태 표시줄 정정은 창 다시 로드 뒤 적용). / 대기 3건(extension.js, 작은 모듈 6개, workbench.js 1차 71건)의 자동 반영.
   - 되돌리기 태그: 20261119_self8
   - 세션: 26317e78, d171d1d6, d1e7f3cd, 11ce998e, adda3df7
 - 23:49 [VMO] 2026-11-19 23:49 VMO 디자인 — 반투명 강화 · 크기 축소 · 부하 상단 한 줄
@@ -3774,13 +4642,11 @@
   - 되돌리기 태그: 20261119_self7
   - 세션: 26317e78, d171d1d6, d1e7f3cd, 915764f4, 933b1562, be754539, ed77e474, 11ce998e
 - 23:25 [VMO] VMO 자가 보완: job-runner.js, server-service.js 고정 문구에서 줄표 제거(29건)
-  - 지시: "개선안 20261119220749_SELF_3 승인(VM 자가진단 S11 S11/job-runner.js). 근거 = 입력 key S11/job-runner.js(기호 12), S11/server-service.js(기호 34). .vibe/orch/selfcheck/doc_style/job-runner.js.style.csv 12행이 줄표(L47, L60"
   - 파일 3개: tools/VibeManager/job-runner.js, tools/VibeManager/server-service.js, tools/VibeManager/test/t_job_par.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261119_self2320
   - 세션: d1e7f3cd, adda3df7
 - 23:20 [VMO] VMO 자가 보완: R5 진행 없음 판정에 E2E 산출물 수정 시각 반영
-  - 지시: "개선안 20261119205920_INC 승인(VM 자가진단 ). 근거 = tools/VibeManager/orch-watch.js:170 은 로그 무출력 시간만 cfg.stallSec 과 비교함. 이번 사건 quiet_sec 624. Doc/e2e/specs/_trace.spec.ts 에 상한 20~30분 테스트 3개(1371줄 W4c 1,800,000m"
   - 파일 2개: tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_watch.js
   - 미확인 2건: cfg.stallSec 설정값과 E2E 단계 예외 처리 유무는 미확인. / VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261119_self2315
@@ -3798,25 +4664,21 @@
   - 되돌리기 태그: 20261119_self5, 20261119_self1
   - 세션: d1e7f3cd, 915764f4, 933b1562, be754539, ed77e474
 - 22:40 [VMO] VMO 자가 보완: S6 미확인 원장: 기능 설명 줄 제외, '미확인:' 줄 문장 단위 분리, 'VS Code 화면' 항목을 창 로드 기록과 연결
-  - 지시: "개선안 20261119220749_SELF_2 승인(VM 자가진단 S6 S6/CL:2026-11-19:1dt58td#5db5f5186f). 근거 = 입력 key S6/CL:2026-11-19:1dt58td#173850d3ab, #5db5f5186f, #83dd6e11b0 = tools/VibeManager/CHANGELOG.md 12, 13, 15줄(Q3,"
   - 파일 4개: tools/VibeManager/orch-history.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_selfcheck.js
   - 미확인 4건: tools/VibeManager/orch-history.js:92-94 가 낱말 포함만으로 미확인 항목에 넣음. / 변경: orch-history.js:94 변경 전: 문장에 미확인, 미실행, 미측정 낱말이 있으면 등록 → 변경 후: 낱말 바로 뒤가 , , 가운뎃점, 쉼표이거나 바로 앞이 가운뎃점인 문장은 제외. / 추가 4건 PASS: CHANGELOG.md Q3, Q4, Q5 줄과 줄 4개 문장 = unverified 0건, 21:1x~21:5x 절 줄 = 5건, = 1건, 제외 자리와 미확인이 함께 있는 문장 = 미확인.
   - 되돌리기 태그: 20261119_self2235
   - 세션: d1e7f3cd, 915764f4, 933b1562, be754539, ed77e474
 - 22:35 [VMO] VMO 자가 보완: VM 파일 수정 직후 120초 안에는 가벼운 점검에서 S3 를 빼고 무거운 점검에서만 판정
-  - 지시: "개선안 20261119220749_SELF 승인(VM 자가진단 S3 S3/orch-selfcheck.js). 근거 = 입력 key S3/orch-improve.js, S3/orch-selfcheck.js, S3/orchestra.js, S3/workbench.js(저장소 수정 22:03, 점검 22:05:27). tools/VibeManager/orch-s"
   - 파일 2개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_selfcheck.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261119_self2230
   - 세션: d1e7f3cd, 915764f4, 933b1562, be754539, ed77e474
 - 22:30 [VMO] VMO 자가 보완: VMO 켜고 끄기의 harness.json 교체에 EPERM 재시도 적용, 쓰기 실패를 오류 기록에 남김
-  - 지시: "개선안 20261119215147_SELF_3 승인(VM 자가진단 S5 ). 근거 = 오류 기록 서명 'orch-history.writeJson / EPERM: operation not permitted, rename <path> -> <path>'(.vibe/orch/vm_errors_dev_20261119_2147.jsonl 1행, 2026-11-19 "
   - 파일 4개: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_agent_q.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261119_self2226
   - 세션: d1e7f3cd, b96a7c6b, b994a142, bf6d91d6, dec1beda, 5e4c4b2a
 - 22:15 [VMO] VMO 자가 보완: VMO 3개 모듈 고정 문구에서 줄표와 가운뎃점 나열 제거(62건)
-  - 지시: "개선안 20261119215147_SELF_4 승인(VM 자가진단 S11 S11/orch-agent.js). 근거 = 입력 key S11/orch-agent.js(기호 23), S11/orch-improve.js(기호 23), S11/orch-watch.js(기호 16). .vibe/orch/selfcheck/doc_style/orch-agent.js.st"
   - 파일 3개: tools/VibeManager/orch-agent.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-watch.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
   - 되돌리기 태그: 20261119_self2208
@@ -4013,7 +4875,7 @@
 - 세션 f98cd180 "SCP0111 CheckList 미검증 해소" 12:24~13:44, 지시 2건, 화면 SCP0111
 - 세션 9cee8c43 "tools/Harness/verify/llm_call.py 의 1번째 줄을 Read 로 읽고 JSON 하나만" 16:12~16:13, 지시 1건
 - 세션 c639852d "SSP0014 CheckList 미검증 해소" 16:18~17:25, 지시 2건, 화면 SSP0014
-- 세션 d1e7f3cd "VM 기능개선2" 16:30~2026-11-27 09:18, 지시 121건, VM 파일 수정 282건(workbench.js 55, orchestra.js 29, extension.js 12, orch-history.js 10, jobs.js 9), 화면 SCP0028
+- 세션 d1e7f3cd "VM 기능개선2" 16:30~2026-11-30 08:49, 지시 138건, VM 파일 수정 302건(workbench.js 55, orchestra.js 29, extension.js 12, orch-history.js 10, jobs.js 9), 화면 SCP0028
 - 세션 81932e1b "SCP0028 CheckList 미검증 해소" 16:35~17:25, 지시 2건, 화면 SCP0028
 - 세션 5e94a827 "SCP0005 CheckList 미검증 해소" 17:08~17:29, 지시 3건, 화면 SCP0005
 - 세션 5a94924a ".claude/agents/vm-orchestra.md 의 조치 등급과 지킬 것을 따른다. 사건 없이 온 사" 17:26~17:28, 지시 1건
@@ -4517,7 +5379,7 @@
 - 세션 74c4ef70 "SSP0022 Shipment Request(Electrode) 전환 산출물" 14:24~14:30, 지시 1건, 화면 SSP0022
 - 세션 cb21d82d "SCP0028 Shipment Lot Size 분석서 작성" 14:26~14:29, 지시 1건, 화면 SCP0028
 - 세션 aec965ee "Oracle MAX_STRING_SIZE 확장 시 인덱스" 14:45~14:57, 지시 3건
-- 세션 0af975be "VM 기능개선" 17:07~2026-11-27 01:04, 지시 354건, VM 파일 수정 46건(menu-view.js 19, workbench.js 8, extension.js 3, orch-vision.js 2, orch-history.js 2), 화면 SCP0104, SSP0020, SCP0096, SCP0028, SCP0005, SSP0021
+- 세션 0af975be "VM 기능개선" 17:07~2026-11-30 09:34, 지시 363건, VM 파일 수정 52건(menu-view.js 19, workbench.js 8, orch-checkerscan.js 4, extension.js 3, orch-sessionwork.js 3), 화면 SCP0104, SSP0020, SCP0005, SCP0096, SCP0028, SSP0021
 - 세션 06ebb860 "SSP0005 Shipment Working Day 화면" 17:27~17:30, 지시 1건, 화면 SSP0005
 - 세션 22c45376 "SSP0005 Shipment Working Day 분석 문서" 17:30~17:33, 지시 1건, 화면 SSP0005, SCP0009
 - 세션 0d514785 "SCP0096 Shipment Working Day OSP 화면" 17:50~17:52, 지시 1건, 화면 SCP0096

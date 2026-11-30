@@ -49,7 +49,21 @@ try {
     const known = KNOWN_BLOCK[ID] || {}; const extra = Object.keys(blk).filter(k => (blk[k] || 0) > (known[k] || 0));
     chk('check.js BLOCK = 기대 건수 이하(새 BLOCK 코드 0)', !extra.length && (c.status === 2) === (j.block > 0), `실측 ${JSON.stringify(blk)} · 기대 ${JSON.stringify(known)}${extra.length ? ` · 늘어난 코드 ${extra.join(', ')}: ${j.findings.filter(x => extra.includes(x.code)).slice(0, 2).map(x => x.msg).join(' / ').slice(0, 300)}` : ''}`);
     chk('check.js 보고(CHECK.md, CHECK.result.json, DOD.md)는 임시 폴더에', ['CHECK.md', 'CHECK.result.json', 'DOD.md'].every(n => fs.existsSync(path.join(genOut, ID, n))));
+    chk('check.js 버튼 권한 검사(B28) 지적 0건', !j.findings.some(x => x.code === 'B28'), j.findings.filter(x => x.code === 'B28').map(x => x.msg).join(' / ').slice(0, 200));
   }
+  // 3-1) 메뉴 버튼 권한(개선안 20261128200415_VISION, 2026-11-28): 생성 화면에 useTabBtnPermissions + hasButton 조건이 있고,
+  //      권한 조회를 지운 사본에서는 check.js --final 이 B28 BLOCK 1건을 낸다. 사본은 'features' 없는 경로라 tsc 는 돌지 않고, --no-static 으로 정적 게이트를 끈다.
+  const pageTsx = walk(pageDir).filter(f => /\.tsx$/.test(f) && !f.includes(`${path.sep}components${path.sep}`)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+  const permRe = /const \{ hasButton \} = useTabBtnPermissions\(\{ menuId: MENU_ID \}\);/;
+  chk('생성 화면: useTabBtnPermissions({ menuId: MENU_ID }) + hotkeyConfig hasButton 조건', permRe.test(pageTsx) && /search: hasButton\('SEARCH'\) \? /.test(pageTsx), `hasButton( ${(pageTsx.match(/hasButton\(/g) || []).length}곳`);
+  const noPerm = path.join(tmp, 'noperm', path.basename(pageDir));
+  fs.cpSync(pageDir, noPerm, { recursive: true });
+  let stripped = 0;
+  for (const f of walk(noPerm).filter(x => /\.tsx?$/.test(x))) { const t = fs.readFileSync(f, 'utf8'); if (!permRe.test(t)) continue; fs.writeFileSync(f, t.replace(permRe, 'const hasButton = (_btnCd: string) => true;').replace(/useTabBtnPermissions, /, ''), 'utf8'); stripped++; }
+  const c2 = run('check.js', ['--page', noPerm, '--id', ID, '--config', cfgF, '--json', '--final', '--no-static']);
+  let j2 = null; try { j2 = JSON.parse(c2.stdout); } catch { j2 = null; }
+  const b28 = j2 ? j2.findings.filter(x => x.code === 'B28' && x.level === 'BLOCK').length : -1;
+  chk('권한 조회를 지운 사본: check.js --final B28 BLOCK 1건', stripped === 1 && b28 === 1, `지운 파일 ${stripped}개 · exit ${c2.status} · B28 BLOCK ${b28}`);
   // 4) 저장소 Doc/gen/<ID> 그대로
   chk(`저장소 Doc/gen/${ID} 변경 0건`, sig(repoGen) === before);
 } finally {

@@ -32,6 +32,10 @@ def pages():
 
 
 def main():
+    # 2026-11-29 R281(개선안 20261129070321_SELF): 목록에 없는 인자(--help, 오타)면 사용법만 찍고 끝냄. 종전엔 syn_check.py --all(DB 접속)과 전 화면 추적으로 감
+    bad = set(sys.argv[1:]) - {'--no-syn'}
+    if bad:
+        print(__doc__); sys.exit(0 if bad <= {'-h', '--help'} else 2)
     if '--no-syn' not in sys.argv:
         subprocess.call([py, os.path.join(HERE, 'syn_check.py'), '--all'], cwd=ROOT, stdout=subprocess.DEVNULL)
     pg = pages()

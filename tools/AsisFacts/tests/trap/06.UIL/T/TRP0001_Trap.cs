@@ -24,8 +24,10 @@ namespace Trap
             string p = "DM.T_ACTIVE_5"; if (sheet == "X") p = "DM.T_ACTIVE_6";
             var r5 = new FoxDataRequest(p);                            // ACTIVE 2 후보
             Run("T_ACTIVE_7");
+            RunOpt("T_ACTIVE_8");
         }
         void Run(string id) { var r = new FoxDataRequest("DM." + id); } // TEMPLATE → 호출지점에서 ACTIVE_7
+        void RunOpt(string id, string ns = "DM.") { var r = new FoxDataRequest(ns + id); } // 생략한 선택 매개변수 = 선언 기본값 → ACTIVE_8
 
         // 이벤트 배선 vs 산술 복합대입 함정
         int sum_week; int i;

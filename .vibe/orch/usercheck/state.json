@@ -3,13 +3,12 @@
  "logTab": {
   "fe": {
    "file": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-23T11-24-48_NSCM_FE.log",
-   "size": 32158,
-   "ms": 1795740959191
+   "size": 33091,
+   "ms": 1796000023314
   }
  },
  "resumeRun": {},
  "wbResume": {},
- "itemMs": {
-  "S13|U11|human": 1795740959191
- }
+ "itemMs": {},
+ "u27Seen": 1796000023314
 }

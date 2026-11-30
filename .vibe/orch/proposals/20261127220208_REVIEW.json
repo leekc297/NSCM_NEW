@@ -1,0 +1,102 @@
+{
+  "id": "20261127220208_REVIEW",
+  "at": "2026-11-27T22:02:08+09:00",
+  "ms": 1795784528518,
+  "source": "review",
+  "status": "applied",
+  "sig": "run_timing_stopped_partial",
+  "title": "CheckList 실행 중 도구가 끝날 때마다 단계 시간을 파일에 남겨 중지된 실행도 단계별 시간이 남게 함",
+  "evidence": "events.jsonl 2026-11-25T03:19 proc.end 중지 3건(SSP0005 143.3분, SCP0028 48.5분, SSP0014 23.1분). 세 화면 _timing.csv, run_timing.json 에 이 실행 행 0건(SSP0005 마지막 run_at 2026-11-20 06:07:32, SCP0028 2026-11-25 02:12:40, SSP0014 2026-11-25 02:17:56). 원인 run_verify.py:264 timing_add 가 행을 메모리(_TM['rows'])에만 쌓고, :316 timing_write 는 :2046 정상 끝에서만 부름. 중지 버튼으로 프로세스가 끝나면 행이 사라짐. 집계 S8.checklistRun:--no-docs 중지 1건 cancelSec 8599, S8.checklistDelta:--delta:--no-docs 중지 2/2건 cancelSec 4299.5, 체인 checklist 7회 중 중지 4회(버튼 4)인데 중지한 실행이 어느 단계에서 시간을 썼는지 남은 기록 없음",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "timing_add 행을 메모리에만 두고 정상 끝에 1회 기록 → timing_add 마다 Doc/verify/<ID>/_timing_live.json(run_at, t0, rows)을 덮어씀. 정상 끝 timing_write 는 종전대로 기록한 뒤 live 파일을 지움. 다음 실행 시작 때 run_at 이 다른 live 파일이 남아 있으면 그 행을 _timing.csv 에 붙이고 run_timing.json 에 stopped true, wall_min(마지막 행 끝 - t0), stage_min 합계로 1건 넣은 뒤 지움. RS_SKIP_FILES 에 _timing_live.json 추가. selftest 에 2항목 추가(live 파일 갱신, 남은 live 파일 → stopped 1건)",
+  "verify": "python tools/Harness/verify/run_verify.py --selftest 의 PASS 줄: 반영 전 6 → 반영 뒤 기대 8. run_verify.py 안 '_timing_live' 문자열 수: 반영 전 0 → 반영 뒤 1 이상",
+  "rollback": "VMO 반영 백업으로 run_verify.py 복원, Doc/verify/*/_timing_live.json 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "기록 결함 1곳(run_verify.py 단계 시간 기록 시점)을 고침. 판정, 단계 구성, 체인은 그대로임",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T22:02:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T22:07:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self2202"
+    },
+    {
+      "at": "2026-11-27T22:07:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T22:13:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T22:13:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-11-27 22:07:48: --selftest PASS 6줄, selftest OK, '_timing_live' 0건 → 반영 뒤 2026-11-27 22:08:30: py_compile 오류 없음, --selftest PASS 8줄, selftest OK, '_timing_live' 6줄 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-11-27T22-07-32_claude_orch.log",
+      "sec": 72,
+      "costUsd": 0.7073485,
+      "files": [
+        "tools/Harness/verify/run_verify.py"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "CheckList를 중간에 멈춰도 그때까지 어느 단계에 몇 분 썼는지 시간 기록에 남습니다.",
+    "risk": "잘못되면 시간 기록에 같은 실행이 두 번 보이거나 중지 표시가 빠집니다. CheckList 판정은 바뀌지 않습니다.",
+    "undo": "반영 전 백업 파일로 되돌리고 화면 폴더에 남은 임시 시간 파일을 지웁니다."
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795784554213,
+  "autoFp": "2467932a33",
+  "testsChecked": true,
+  "applyStartMs": 1795784851313,
+  "verifyJudge": {
+    "at": "2026-11-27T22:08:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self2202",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795785213375,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/run_verify.py --selftest: PASS 줄 6 → 8(추가 '도구 끝마다 _timing_live.json 갱신(행 2건)', '남은 live 파일 → run_timing.json stopped 1건(wall 3.0분, e2e 2.0분), csv 2행, live 삭제'), 'selftest OK'. run_verify.py 안 '_timing_live' 문자열이 든 줄 0 → 6"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "반영 전 2026-11-27 22:07:48: --selftest PASS 6줄, selftest OK, '_timing_live' 0건 → 반영 뒤 2026-11-27 22:08:30: py_compile 오류 없음, --selftest PASS 8줄, selftest OK, '_timing_live' 6줄",
+    "note": "timing_add 끝에 timing_live_write(임시 파일 쓰고 os.replace), timing_write 정상 기록 뒤 timing_live_clear, main 의 _TM['mid'] 설정 직후 timing_live_recover(run_at 다른 live 파일 → _timing.csv 덧붙임, run_timing.json stopped true·wall_min·stage_min 1건, live 삭제), RS_SKIP_FILES 에 _timing_live.json 추가. 실제 중지 뒤 재실행 확인은 이번에 하지 않음"
+  },
+  "snap": "prop_20261127220208_REVIEW"
+}

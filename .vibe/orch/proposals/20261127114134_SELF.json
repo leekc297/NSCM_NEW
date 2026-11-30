@@ -1,0 +1,130 @@
+{
+  "id": "20261127114134_SELF",
+  "at": "2026-11-27T11:41:34+09:00",
+  "ms": 1795747294797,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn ln|cnopdpllgo",
+  "title": "VM 고정 문구 문장 규칙 위반 정리 2건(orch-sessionwork.js)",
+  "evidence": "S11 점검 2026-11-27T11:41:27+09:00 · 기준선 .vibe/orch/selfcheck/style_base.json · 보고 .vibe/orch/selfcheck/doc_style/<파일>.style.csv · orch-sessionwork.js: L90 번역투, L90 수식어",
+  "targets": [
+    "tools/VibeManager/orch-sessionwork.js"
+  ],
+  "before_after": "문장 규칙 위반 orch-sessionwork.js 2건 → 0건. 보고 csv 의 '고치는 법' 대로 문구만 고침. 줄 머리 상태 표지, 메뉴 이름 인용, 사용자 인용 원문, 코드 식별자는 고치지 않음",
+  "verify": "python tools/Docs/doc_style.py tools/VibeManager/orch-sessionwork.js --quiet 문장 위반 2 → 0, exit 0",
+  "rollback": "개선안 탭 되돌리기",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "S11 기준선보다 늘어난 문장 위반 2건. 문구 수정만",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T11:43:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T11:58:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2082, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 백업 태그 20261127_self1143"
+    },
+    {
+      "at": "2026-11-27T11:58:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T12:30:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2089, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-27T12:30:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-27 11:59:30 실행. doc_style.py --quiet 위반 2 → 0 (exit 1 → 0). node --check tools/VibeManager/orch-sessionwork.js 통과 · 변경 21개 파일 · 대상 목록 밖 변경 20개: Doc/verify/SCP0005/_test_timing.jsonl, Doc/verify/SCP0005/combo_runtime.json, Doc/verify/SCP0005/e2e/serial/scn_1.png, Doc/verify/SCP0005/e2e/serial/scn_2.png, Doc/verify/SCP0005/e2e/serial/scn_30.png, Doc/verify/SCP0005/e2e/serial/scn_32.png",
+      "log": ".vibe\\logs\\2026-11-27T11-58-52_claude_orch.log",
+      "sec": 48,
+      "costUsd": 0.5348297,
+      "files": [
+        "Doc/verify/SCP0005/_test_timing.jsonl",
+        "Doc/verify/SCP0005/combo_runtime.json",
+        "Doc/verify/SCP0005/e2e/serial/scn_1.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_2.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_30.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_32.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_34.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_35.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_37.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_4.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_6.png",
+        "Doc/verify/SCP0005/e2e/serial/scn_end.png",
+        "Doc/verify/SCP0005/e2e/shots/index_verify.json",
+        "Doc/verify/SCP0005/e2e_results.json",
+        "Doc/verify/SCP0005/e2e_test_kind.jsonl",
+        "tools/VibeManager/workbench.js",
+        "Doc/_doc_style/orch-sessionwork.js.style.csv",
+        "Doc/e2e/_run.acct.4800.json",
+        "Doc/verify/SCP0005/calls/_verify_문서_시나리오_2_4_0.json",
+        "Doc/verify/SCP0005/e2e/shots/verify_문서_시나리오_2_4.png",
+        "tools/VibeManager/orch-sessionwork.js"
+      ]
+    },
+    {
+      "at": "2026-11-27T12:58:31+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-27T12:57:42+09:00"
+    }
+  ],
+  "self": true,
+  "check": "S11",
+  "selfKey": "S11|L1",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795747416193,
+  "autoFp": "85d5751eca",
+  "applyStartMs": 1795748331709,
+  "verifyJudge": {
+    "at": "2026-11-27T11:59:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2089, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 0"
+  },
+  "selfTag": "20261127_self1143",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1795750237502,
+  "synced": [
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py tools/VibeManager/orch-sessionwork.js --quiet: 반영 전 'orch-sessionwork.js | 문장 33 | 위반 2 | 수식어 1 번역투 1' exit 1 → 반영 뒤 'orch-sessionwork.js | 문장 33 | 위반 0 |' exit 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-sessionwork.js"
+    ],
+    "verify_result": "2026-11-27 11:59:30 실행. doc_style.py --quiet 위반 2 → 0 (exit 1 → 0). node --check tools/VibeManager/orch-sessionwork.js 통과",
+    "note": "L90 위반 2건 모두 2026-11-27 사용자 지시 인용 원문 안에 있음. 원문 글자는 그대로 두고 JS 리터럴 따옴표를 작은따옴표에서 큰따옴표로, 인용 부호를 큰따옴표에서 작은따옴표로 바꿈. doc_style.py:204 가 작은따옴표 리터럴이 아닐 때 안쪽 작은따옴표 인용을 검사에서 뺌"
+  },
+  "snap": "prop_20261127114134_SELF",
+  "effectiveMs": 1795751862795,
+  "effectiveAt": "2026-11-27T12:57:42+09:00"
+}

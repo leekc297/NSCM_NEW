@@ -12,17 +12,17 @@
 | 진입점 | 경로 | 줄 | 엔드포인트 | 상태 | SP / SQL |
 |---|---|---:|---|---|---|
 | button:FindButton | FindButton > FindData > Find_Data_Line | 287 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_line] | BIZ_MATCH |  |
-| button:FindButton | FindButton > FindData > Find_Data_Line | 287 | FP\Common\Line#list_line | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_Line_list_line.sql |
+| button:FindButton | FindButton > FindData > Find_Data_Line | 287 | FP\Common\Line#list_line | MATCH | [sql] foxquery_sql\FP_Common_Line_list_line.sql |
 | event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > Find_Data_Line | 287 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_line] | BIZ_MATCH |  |
-| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > Find_Data_Line | 287 | FP\Common\Line#list_line | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_Line_list_line.sql |
+| event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > Find_Data_Line | 287 | FP\Common\Line#list_line | MATCH | [sql] foxquery_sql\FP_Common_Line_list_line.sql |
 | event:this.Load | Form_Load > FindData > Find_Data_Line | 287 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_line] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > FindData > Find_Data_Line | 287 | FP\Common\Line#list_line | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_Line_list_line.sql |
+| event:this.Load | Form_Load > FindData > Find_Data_Line | 287 | FP\Common\Line#list_line | MATCH | [sql] foxquery_sql\FP_Common_Line_list_line.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
 |---|---|---:|---|---|---|
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_line] | BIZ_MATCH | 1 |  |  |  |
-| FP\Common\Line#list_line | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_Line_list_line.sql | SELECT:SCM_EQUIPMENT_M, SELECT:SCM_LINE_M, SELECT:FP_USER_ROLE_INFO_V, SELECT:SCM_OPERATION_M, SELECT:FP_INSTANCE_FACTORY_M |  |
+| FP\Common\Line#list_line | MATCH | 1 | [sql] foxquery_sql\FP_Common_Line_list_line.sql | SELECT:SCM_EQUIPMENT_M, SELECT:SCM_LINE_M, SELECT:FP_USER_ROLE_INFO_V, SELECT:SCM_OPERATION_M, SELECT:FP_INSTANCE_FACTORY_M |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -55,10 +55,9 @@
 | FpSpread | 1 | spdMain |
 | SheetView | 1 | spdMain_Sheet1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 287 | Find_Data_Line | FP\{?default:part_service}\Line#list_line | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

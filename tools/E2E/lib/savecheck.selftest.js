@@ -25,6 +25,8 @@ const cases = [
   ['T222 append 표만 행 증가 → 행 수 PASS', m.exports.judgeRowCount([{ table: 'SSP_ANL_SHIP_CONFIRM_CHG_REQ_DE', keys: ['K'], added: [{ A: '1' }], removed: [], changed: [] }, { table: 'SSP_ANL_SHIP_CONFIRM', keys: ['K'], added: [], removed: [], changed: [{ before: {}, after: {} }] }], {}, new Map([['SSP_ANL_SHIP_CONFIRM_CHG_REQ_DE', 'x']])), 'PASS'],
   ['T222 체인이 안 쓰는 이력 표 → NA', m.exports.judgeHistory([{ table: 'SSP_ANL_SHIP_CONFIRM_H', keys: [], added: [], removed: [], changed: [] }], {}, new Set(['SSP_ANL_SHIP_CONFIRM_CHG_REQ'])), 'NA'],
   ['T222 체인이 쓰는 이력 표 +0 → FAIL', m.exports.judgeHistory([{ table: 'SSP_ANL_SHIP_CONFIRM_H', keys: [], added: [], removed: [], changed: [] }], {}, new Set(['SSP_ANL_SHIP_CONFIRM_H'])), 'FAIL'],
+  ['T708 비교 생략 표가 이력 표 아님 → NA · 문구에 미측정 없음', (() => { const j = m.exports.judgeHistory([{ table: 'SSP_ANL_SHIP_CONFIRM_H', keys: [], added: [], removed: [], changed: [] }], { SSP_ANL_SHIP_CONFIRM_CHG_REQ: '키 DIVISION_ID 로 20000행 초과' }, new Set(['SSP_ANL_SHIP_CONFIRM_CHG_REQ'])); return { result: j.result === 'NA' && !/미측정/.test(j.evidence) && /전후 비교 생략 표/.test(j.evidence) ? 'NA' : 'X', evidence: j.evidence }; })(), 'NA'],
+  ['T708 비교 생략 표가 체인이 쓰는 이력 표 → ERROR', m.exports.judgeHistory([{ table: 'SSP_ANL_SHIP_CONFIRM_H', keys: [], added: [], removed: [], changed: [] }], { SSP_X_HIST: '20000행 초과' }, new Set(['SSP_X_HIST'])), 'ERROR'],
 ];
 let bad = 0; for (const [n, r, w] of cases) { const ok = r.result === w; if (!ok) bad++; console.log(`${ok ? 'OK ' : 'NG '} ${n} → ${r.result}${ok ? '' : ' (기대 ' + w + ') ' + r.evidence}`); }
 console.log(`${cases.length - bad}/${cases.length}`); process.exit(bad ? 1 : 0);

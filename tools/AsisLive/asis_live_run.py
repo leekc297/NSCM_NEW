@@ -92,6 +92,20 @@ class Host:
             time.sleep(0.2)
         return False
     def send(self, cmd, timeout=120, **kw):
+        # 2026-11-28 VMO ASISLIVE: DMF0081 run_20261112_214238 no response 원인 미기록
+        # 호스트 대기 시간은 kw 'host_timeout' 으로 넘김(요청 파일 'timeout=' 줄). open 은 호스트 최대 대기(2×host_timeout+60초)가 파이썬 대기 안에 들게 맞춤
+        if "host_timeout" in kw: kw["timeout"] = kw.pop("host_timeout")
+        elif cmd == "open" and "timeout" not in kw: kw["timeout"] = max(30, (int(timeout) - 70) // 2)
+        res = self._send(cmd, timeout, kw)
+        if cmd == "open" and isinstance(res, dict) and not res.get("ok"):
+            try:  # 실패 때 열린 창과 끝 대화상자 5건을 남겨 막은 창을 가림
+                p = self._send("ping", 10, {}); d = self._send("dialogs", 10, {"from": 0})
+                res["open_diag"] = {"forms": p.get("forms") if isinstance(p, dict) else None,
+                                    "dialogs": (d.get("dialogs") or [])[-5:] if isinstance(d, dict) else None}
+            except Exception as e:
+                res["open_diag"] = {"error": str(e)[:200]}
+        return res
+    def _send(self, cmd, timeout, kw):  # kw = 요청 파일 줄(dict) · 'timeout' 키가 파이썬 대기 인자와 겹치지 않게 dict 로 받음
         self.seq += 1
         base = os.path.join(self.cmddir, "%03d" % self.seq)
         with open(base + ".tmp", "w", encoding="utf-8") as f:

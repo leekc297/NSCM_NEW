@@ -1,0 +1,989 @@
+{
+ "at": "2026-11-28 10:08:41",
+ "fingerprint": "9f5d0f9daa1c0b1e6c037aa1429eb1fbf918672d",
+ "totals": {
+  "UNRESOLVED": 151,
+  "WRAPS_FOX_REQUEST": 733,
+  "BIZ_NOT_FOUND": 120,
+  "COMBO_UNRESOLVED": 61
+ },
+ "combo_screens": 16,
+ "clusters": [
+  {
+   "key": "W|c3607e5d|요청 객체 전달 경로 FoxDataClient.ExecuteDataSet",
+   "kind": "WRAPS_FOX_REQUEST",
+   "what": "요청 객체 전달 경로 FoxDataClient.ExecuteDataSet",
+   "count": 731,
+   "screens": [
+    "FDM0005",
+    "FDM0007",
+    "FM0011",
+    "FM0021",
+    "FM0023",
+    "FP00020",
+    "FP00070",
+    "FP00100",
+    "FP00160",
+    "FP00180",
+    "FP00210",
+    "FP00212",
+    "FP00310",
+    "FP00410",
+    "FP00414",
+    "FP00460",
+    "FP00470",
+    "FP00510",
+    "FP00514",
+    "FP00517",
+    "FP00518",
+    "FP00519",
+    "FP00521",
+    "FP00540",
+    "FP00590",
+    "FP00591",
+    "FP00594",
+    "FP00595",
+    "FP00596",
+    "FP00597",
+    "FP00602",
+    "FP00607",
+    "FP00608",
+    "FP00621",
+    "FP00622",
+    "FP00640",
+    "FP00641",
+    "FP00731",
+    "FP00960",
+    "FP01570",
+    "FP01620",
+    "FP01630",
+    "FP01886",
+    "FP01887",
+    "FP02320",
+    "FP02510",
+    "FP02550",
+    "FP02560",
+    "FP02641",
+    "FP02642",
+    "FP02650",
+    "FP02670",
+    "FP02800",
+    "FP02842",
+    "FP02845",
+    "FP03033",
+    "FP03590",
+    "FPC0001",
+    "FPC0002",
+    "FPC0003",
+    "FPC0023",
+    "FPC0024",
+    "FPC0025",
+    "FPC0031",
+    "FPC0097",
+    "FPC0100",
+    "FPC0105",
+    "FPC0111",
+    "FPC0113",
+    "FPC0116",
+    "FPC0121",
+    "FPC0608",
+    "FPC0622",
+    "FPC0624",
+    "SCP0049",
+    "SCP0113",
+    "SSP0003",
+    "SSP0200",
+    "SSP0201"
+   ],
+   "refs": [
+    "FDM0005 Find_Data_ShippingPlan:796",
+    "FDM0005 Save_Data_ShippingPlan:1037",
+    "FDM0005 Save_Data_CreateWPP:1126",
+    "FDM0007 Find_Data_Demend:768",
+    "FDM0005 Find_Data_Item:418",
+    "FDM0005 Find_Data_TransMode:312",
+    "FDM0007 Find_Data_MemoDown:504",
+    "FDM0007 Find_Data_Memo:551",
+    "(공통) GetUserFormCodeData:72",
+    "(공통) GetCommonFormCodeData:136",
+    "(공통) GetMasterFormCodeData:186",
+    "(공통) GetPlannnigUserFormCodeData:237"
+   ],
+   "samples": [
+    {
+     "screen": "FDM0005",
+     "ref": "Find_Data_ShippingPlan:796",
+     "file": "GSCM/06.UIL/GSCM.FP.Master.UIL/FDM0005_Shipping_Plan.cs",
+     "text": "FDM0005_Shipping_Plan.Find_Data_ShippingPlan {?new FoxDataRequest(\"FP_Master.PR_UI_FDM0005_SHIPPING_PLAN\")}#{?serviceUri}"
+    },
+    {
+     "screen": "FDM0005",
+     "ref": "Save_Data_ShippingPlan:1037",
+     "file": "GSCM/06.UIL/GSCM.FP.Master.UIL/FDM0005_Shipping_Plan.cs",
+     "text": "FDM0005_Shipping_Plan.Save_Data_ShippingPlan {?new FoxDataRequest(\"FP_Master.PR_UI_FDM0005_SHIPPING_PLAN\")}#{?serviceUri}"
+    },
+    {
+     "screen": "FDM0005",
+     "ref": "Save_Data_CreateWPP:1126",
+     "file": "GSCM/06.UIL/GSCM.FP.Master.UIL/FDM0005_Shipping_Plan.cs",
+     "text": "FDM0005_Shipping_Plan.Save_Data_CreateWPP {?new FoxDataRequest(\"FP_Master.PR_UI_FDM0005_SHIPPING_PLAN\")}#{?serviceUri}"
+    },
+    {
+     "screen": "FDM0007",
+     "ref": "Find_Data_Demend:768",
+     "file": "GSCM/06.UIL/GSCM.FP.Master.UIL/FDM0007_Demand_WaterFall.cs",
+     "text": "FDM0007_Demand_WaterFall.Find_Data_Demend {?new FoxDataRequest(\"FP_Master.PR_UI_FDM0007_DEMAND_WATERFALL\")}#{?serviceUri}"
+    },
+    {
+     "screen": "FDM0005",
+     "ref": "Find_Data_Item:418",
+     "file": "GSCM/06.UIL/GSCM.FP.Master.UIL/POPUP/FDM0005_ItemPopup.cs",
+     "text": "FDM0005_ItemPopup.Find_Data_Item {?new FoxDataRequest(\"FP_Master.PR_UI_FDM0005_SHIPPING_PLAN\")}#{?serviceUri}"
+    },
+    {
+     "screen": "FDM0005",
+     "ref": "Find_Data_TransMode:312",
+     "file": "GSCM/06.UIL/GSCM.FP.Master.UIL/POPUP/FDM0005_TransportModePopup.cs",
+     "text": "FDM0005_TransportModePopup.Find_Data_TransMode {?new FoxDataRequest(\"FP_Master.PR_UI_FDM0005_SHIPPING_PLAN\")}#{?serviceUri}"
+    }
+   ]
+  },
+  {
+   "key": "B|c65de114|BLL 메서드 없음 biz:QACommonDataBLL.GeneralExecuteQuery",
+   "kind": "BIZ_NOT_FOUND",
+   "what": "BLL 메서드 없음 biz:QACommonDataBLL.GeneralExecuteQuery",
+   "count": 89,
+   "screens": [
+    "FP06970"
+   ],
+   "refs": [
+    "(공통) QAExecuteQuery2:2605",
+    "(공통) QAExecuteQuery:2584",
+    "(공통) QAExecuteQuery3:2624",
+    "FP06970 Find_Data_Amend:1553",
+    "FP06970 Find_Data_Amend:1556",
+    "FP06970 Find_Data_sub:1666",
+    "FP06970 Find_Data_sub:1669",
+    "(공통) Find_Data_Amend:1512",
+    "(공통) Find_Data_Amend:1515",
+    "(공통) Find_Data_sub:1625",
+    "(공통) Find_Data_sub:1628",
+    "(공통) FindXTable:1035"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "QAExecuteQuery2:2605",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAExecuteQuery2 QACommonDataBLL.GeneralExecuteQuery [batchId={p:sql_item_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAExecuteQuery:2584",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAExecuteQuery QACommonDataBLL.GeneralExecuteQuery [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAExecuteQuery3:2624",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAExecuteQuery3 QACommonDataBLL.GeneralExecuteQuery [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "FP06970",
+     "ref": "Find_Data_Amend:1553",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP06970_Code_Lookup.UIL/FP06970_Code_Lookup.cs",
+     "text": "FP06970_Code_Lookup.Find_Data_Amend QACommonDataBLL.GeneralExecuteQuery [batchId=find_code_lookup]"
+    },
+    {
+     "screen": "FP06970",
+     "ref": "Find_Data_Amend:1556",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP06970_Code_Lookup.UIL/FP06970_Code_Lookup.cs",
+     "text": "FP06970_Code_Lookup.Find_Data_Amend QACommonDataBLL.GeneralExecuteQuery [batchId=find_code_lookup]"
+    },
+    {
+     "screen": "FP06970",
+     "ref": "Find_Data_sub:1666",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP06970_Code_Lookup.UIL/FP06970_Code_Lookup.cs",
+     "text": "FP06970_Code_Lookup.Find_Data_sub QACommonDataBLL.GeneralExecuteQuery [batchId=find_code_lookup_sub]"
+    }
+   ]
+  },
+  {
+   "key": "C|6c60ebc9|{변수} 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 N건(원천 호",
+   "kind": "COMBO_UNRESOLVED",
+   "what": "{변수} 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 N건(원천 호출 아님)",
+   "count": 59,
+   "screens": [
+    "DMF0003",
+    "DMF0042",
+    "SCP0020",
+    "SCP0037",
+    "SCP0084",
+    "SCP0100",
+    "SCP0104",
+    "SCP0108",
+    "SCP0122",
+    "SCP0127",
+    "SCP0131",
+    "SSP0003",
+    "SSP0021",
+    "SSP0023",
+    "SSP0024",
+    "SSP0060"
+   ],
+   "refs": [
+    "DMF0003 DMF0003_1_MktFcst.cs:6648",
+    "DMF0003 DMF0003_1_MktFcst.cs:6723",
+    "DMF0042 DMF0042_BizPlan.cs:1263",
+    "DMF0042 DMF0042_BizPlan.cs:1265",
+    "DMF0042 DMF0042_BizPlan.cs:1267",
+    "SCP0020 SCP0020_TactTime.cs:366",
+    "SCP0020 SCP0020_TactTime.cs:641",
+    "SCP0020 SCP0020_TactTime.cs:864",
+    "SCP0037 SCP0037_OperationLT.cs:653",
+    "SCP0037 SCP0037_OperationLT.cs:785",
+    "SCP0084 SCP0084_LongTermStock.cs:167",
+    "SCP0100 SCP0100_Global_PSI_Report.cs:586"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "DMF0003_1_MktFcst.cs:6648",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0003_1_MktFcst.cs",
+     "text": "SEARCH cmbCarMaker CAR_PROPERTY dtCarMaker 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 1건(원천 호출 아님): DMF0003_1_MktFcst.cs:6647 (의미 분석 local): response.DataSet.Tables[0]"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "DMF0003_1_MktFcst.cs:6723",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0003_1_MktFcst.cs",
+     "text": "SEARCH cmbCarModel cmbCarMaker_SelectedIndexChanged dtCarModel 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 1건(원천 호출 아님): DMF0003_1_MktFcst.cs:6722 (의미 분석 local): response.DataSet.Tables[0]"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "DMF0042_BizPlan.cs:1263",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_BizPlan/DMF0042_BizPlan.cs",
+     "text": "GRID SCM_SITE_ID40 InsertRow dtSalesSiteAuth 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 9건(원천 호출 아님): DMF0042_BizPlan.cs:1248 (의미 분석 local): (sDivision == \"40\") ? Data.UserSiteByEndCustomerAuth(UserInfoContext.Current[\"No | DMF0042_BizPlan.cs:12"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "DMF0042_BizPlan.cs:1265",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_BizPlan/DMF0042_BizPlan.cs",
+     "text": "GRID SCM_SITE_ID81 InsertRow dtSalesSiteAuth 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 9건(원천 호출 아님): DMF0042_BizPlan.cs:1248 (의미 분석 local): (sDivision == \"40\") ? Data.UserSiteByEndCustomerAuth(UserInfoContext.Current[\"No | DMF0042_BizPlan.cs:12"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "DMF0042_BizPlan.cs:1267",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_BizPlan/DMF0042_BizPlan.cs",
+     "text": "GRID SCM_SITE_ID82 InsertRow dtSalesSiteAuth 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 9건(원천 호출 아님): DMF0042_BizPlan.cs:1248 (의미 분석 local): (sDivision == \"40\") ? Data.UserSiteByEndCustomerAuth(UserInfoContext.Current[\"No | DMF0042_BizPlan.cs:12"
+    },
+    {
+     "screen": "SCP0020",
+     "ref": "SCP0020_TactTime.cs:366",
+     "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0020_TactTime/SCP0020_TactTime.cs",
+     "text": "SEARCH clbPlantSite SetChangedControl_Osp dtPlantSiteOspIns 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 1건(원천 호출 아님): SCP0020_TactTime.cs:61 (의미 분석 init): new DataTable()"
+    }
+   ]
+  },
+  {
+   "key": "B|193959f2|BLL 메서드 없음 biz:QACommonDataBLL.GeneralPseudoBatch",
+   "kind": "BIZ_NOT_FOUND",
+   "what": "BLL 메서드 없음 biz:QACommonDataBLL.GeneralPseudoBatch",
+   "count": 20,
+   "screens": [
+    "FP06970"
+   ],
+   "refs": [
+    "(공통) QAPseudoBatch2:2370",
+    "(공통) QAPseudoBatch:2331",
+    "(공통) QAPseudoBatch3:2413",
+    "FP06970 SaveData:1103",
+    "FP06970 SaveData:1106",
+    "FP06970 SaveData:1367",
+    "FP06970 SaveData:1370",
+    "FP06970 SaveData:1386",
+    "FP06970 SaveData:1389",
+    "FP06970 SaveData:1392",
+    "(공통) SaveData:1084",
+    "(공통) SaveData:1087"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "QAPseudoBatch2:2370",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAPseudoBatch2 QACommonDataBLL.GeneralPseudoBatch [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAPseudoBatch:2331",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAPseudoBatch QACommonDataBLL.GeneralPseudoBatch [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAPseudoBatch3:2413",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAPseudoBatch3 QACommonDataBLL.GeneralPseudoBatch [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "FP06970",
+     "ref": "SaveData:1103",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP06970_Code_Lookup.UIL/FP06970_Code_Lookup.cs",
+     "text": "FP06970_Code_Lookup.SaveData QACommonDataBLL.GeneralPseudoBatch [batchId=delete_code_lookup]"
+    },
+    {
+     "screen": "FP06970",
+     "ref": "SaveData:1106",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP06970_Code_Lookup.UIL/FP06970_Code_Lookup.cs",
+     "text": "FP06970_Code_Lookup.SaveData QACommonDataBLL.GeneralPseudoBatch [batchId=delete_code_lookup]"
+    },
+    {
+     "screen": "FP06970",
+     "ref": "SaveData:1367",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Admin/FP06970_Code_Lookup.UIL/FP06970_Code_Lookup.cs",
+     "text": "FP06970_Code_Lookup.SaveData QACommonDataBLL.GeneralPseudoBatch [batchId=save_code_lookup_value]"
+    }
+   ]
+  },
+  {
+   "key": "U|6918e67e|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD",
+   "count": 14,
+   "screens": [],
+   "refs": [
+    "(공통) FN_ERP_SD0046_TransferPosting:116",
+    "(공통) FN_ERP_SD0046_PRD_TransferPosting:199",
+    "(공통) FN_ERP_SD0046_TransferPosting2:341",
+    "(공통) FN_ERP_SD0046_PRD_TransferPosting2:454",
+    "(공통) FN_ERP_NSD0100_NERP_DEV_TransferPosting:564",
+    "(공통) Send_SSP_NSD0100_TransferPosting:676",
+    "(공통) FN_ERP_UI_TransferPosting:179",
+    "(공통) FN_ERP_UI_TransferPosting_PROD:293",
+    "(공통) FN_ERP_UI_TransferPosting2:456",
+    "(공통) FN_ERP_UI_TransferPosting_PROD2:617",
+    "(공통) FN_ERP_UI_TransferPosting_NERP_DEV:781",
+    "(공통) FN_ERP_UI_TransferPosting_NERP_PROD:939"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "FN_ERP_SD0046_TransferPosting:116",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_SD0046_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_SD0046_PRD_TransferPosting:199",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_SD0046_PRD_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_SD0046_TransferPosting2:341",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_SD0046_TransferPosting2 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_SD0046_PRD_TransferPosting2:454",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_SD0046_PRD_TransferPosting2 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_NSD0100_NERP_DEV_TransferPosting:564",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_NSD0100_NERP_DEV_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "Send_SSP_NSD0100_TransferPosting:676",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.Send_SSP_NSD0100_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PLAN_CONFIRM_S_UPD"
+    }
+   ]
+  },
+  {
+   "key": "U|366800d3|fox 후보식 {?new StringBuilder()}",
+   "kind": "UNRESOLVED",
+   "what": "fox 후보식 {?new StringBuilder()}",
+   "count": 10,
+   "screens": [],
+   "refs": [
+    "(공통) excuteQury:478",
+    "(공통) excuteQury:495",
+    "(공통) ExcuteQury:288",
+    "(공통) ExcuteQury:305",
+    "(공통) excuteQury:221",
+    "(공통) excuteQury:232",
+    "(공통) ExcuteQury:280",
+    "(공통) ExcuteQury:297",
+    "(공통) excuteQury:126",
+    "(공통) excuteQury:143"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "excuteQury:478",
+     "file": "GSCM/20.RFC/SAPRFC/Program.cs",
+     "text": "Program.excuteQury {?new StringBuilder()}"
+    },
+    {
+     "screen": "",
+     "ref": "excuteQury:495",
+     "file": "GSCM/20.RFC/SAPRFC/Program.cs",
+     "text": "Program.excuteQury {?new StringBuilder()}"
+    },
+    {
+     "screen": "",
+     "ref": "ExcuteQury:288",
+     "file": "GSCM/20.RFC/SAPRFC/RFCMapperCtrl.cs",
+     "text": "RFCMapper.ExcuteQury {?new StringBuilder()}"
+    },
+    {
+     "screen": "",
+     "ref": "ExcuteQury:305",
+     "file": "GSCM/20.RFC/SAPRFC/RFCMapperCtrl.cs",
+     "text": "RFCMapper.ExcuteQury {?new StringBuilder()}"
+    },
+    {
+     "screen": "",
+     "ref": "excuteQury:221",
+     "file": "GSCM/20.RFC/SAPRFC_Batch_NERP/Library/DBWork.cs",
+     "text": "DBWork.excuteQury {?new StringBuilder()}"
+    },
+    {
+     "screen": "",
+     "ref": "excuteQury:232",
+     "file": "GSCM/20.RFC/SAPRFC_Batch_NERP/Library/DBWork.cs",
+     "text": "DBWork.excuteQury {?new StringBuilder()}"
+    }
+   ]
+  },
+  {
+   "key": "U|89e96eee|fox 후보식 {?pServiceCallName}",
+   "kind": "UNRESOLVED",
+   "what": "fox 후보식 {?pServiceCallName}",
+   "count": 10,
+   "screens": [
+    "FPC0100"
+   ],
+   "refs": [
+    "FPC0100 Find_Data_Import:392",
+    "FPC0100 Find_Data_Validation:427",
+    "FPC0100 Save_Data_Import:641",
+    "FPC0100 Save_Data_Buffer:712",
+    "FPC0100 Delete_Data_Buffer:752",
+    "FPC0100 Find_Data_Validation:432",
+    "FPC0100 Save_Data_Import:653",
+    "FPC0100 Save_Data_Buffer:739",
+    "FPC0100 Delete_Data_Buffer:779"
+   ],
+   "samples": [
+    {
+     "screen": "FPC0100",
+     "ref": "Find_Data_Import:392",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup.cs",
+     "text": "FPC0100_ExcelImportPopup.Find_Data_Import {?pServiceCallName}"
+    },
+    {
+     "screen": "FPC0100",
+     "ref": "Find_Data_Validation:427",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup.cs",
+     "text": "FPC0100_ExcelImportPopup.Find_Data_Validation {?pServiceCallName}"
+    },
+    {
+     "screen": "FPC0100",
+     "ref": "Save_Data_Import:641",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup.cs",
+     "text": "FPC0100_ExcelImportPopup.Save_Data_Import {?pServiceCallName}"
+    },
+    {
+     "screen": "FPC0100",
+     "ref": "Save_Data_Buffer:712",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup.cs",
+     "text": "FPC0100_ExcelImportPopup.Save_Data_Buffer {?pServiceCallName}"
+    },
+    {
+     "screen": "FPC0100",
+     "ref": "Delete_Data_Buffer:752",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup.cs",
+     "text": "FPC0100_ExcelImportPopup.Delete_Data_Buffer {?pServiceCallName}"
+    },
+    {
+     "screen": "FPC0100",
+     "ref": "Find_Data_Validation:432",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/Popup/FPC0100_ExcelImportPopup_WIP.cs",
+     "text": "FPC0100_ExcelImportPopup_WIP.Find_Data_Validation {?pServiceCallName}"
+    }
+   ]
+  },
+  {
+   "key": "B|5316c599|BLL 메서드 없음 biz:QACommonDataBLL.GeneralExecuteNonQu",
+   "kind": "BIZ_NOT_FOUND",
+   "what": "BLL 메서드 없음 biz:QACommonDataBLL.GeneralExecuteNonQuery",
+   "count": 6,
+   "screens": [],
+   "refs": [
+    "(공통) QAExecuteNonQuery4:2562",
+    "(공통) QAExecuteNonQuery:2532",
+    "(공통) GoUpdate:1414",
+    "(공통) GoCount:1468",
+    "(공통) GoTest:1563",
+    "(공통) usrButton4_Click:1640"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "QAExecuteNonQuery4:2562",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAExecuteNonQuery4 QACommonDataBLL.GeneralExecuteNonQuery [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAExecuteNonQuery:2532",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAExecuteNonQuery QACommonDataBLL.GeneralExecuteNonQuery [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "GoUpdate:1414",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Master/QA00001_Table_Mapping.UIL/QA00001_Table_Mapping.cs",
+     "text": "QA00001_Table_Mapping.GoUpdate QACommonDataBLL.GeneralExecuteNonQuery [batchId=save_update]"
+    },
+    {
+     "screen": "",
+     "ref": "GoCount:1468",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Master/QA00001_Table_Mapping.UIL/QA00001_Table_Mapping.cs",
+     "text": "QA00001_Table_Mapping.GoCount QACommonDataBLL.GeneralExecuteNonQuery [batchId=save_count]"
+    },
+    {
+     "screen": "",
+     "ref": "GoTest:1563",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Master/QA00001_Table_Mapping.UIL/QA00001_Table_Mapping.cs",
+     "text": "QA00001_Table_Mapping.GoTest QACommonDataBLL.GeneralExecuteNonQuery [batchId=save_count]"
+    },
+    {
+     "screen": "",
+     "ref": "usrButton4_Click:1640",
+     "file": "GSCM/06.UIL/GSCM.FP.Forms.UIL/Master/QA00001_Table_Mapping.UIL/QA00001_Table_Mapping.cs",
+     "text": "QA00001_Table_Mapping.usrButton4_Click QACommonDataBLL.GeneralExecuteNonQuery [batchId=save_total_count]"
+    }
+   ]
+  },
+  {
+   "key": "U|f34ea63e|fox 후보식 {?arg:queryText}",
+   "kind": "UNRESOLVED",
+   "what": "fox 후보식 {?arg:queryText}",
+   "count": 6,
+   "screens": [],
+   "refs": [
+    "(공통) GetSchema:134",
+    "(공통) GetSchema:155",
+    "(공통) GetLoginUserInfo:94",
+    "(공통) GetSchema:108",
+    "(공통) GetSchema:129"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "GetSchema:134",
+     "file": "GSCM/21.WebService/WebService/Global.asax.cs",
+     "text": "Global.GetSchema {?arg:queryText}"
+    },
+    {
+     "screen": "",
+     "ref": "GetSchema:155",
+     "file": "GSCM/21.WebService/WebService/Global.asax.cs",
+     "text": "Global.GetSchema {?arg:queryText}"
+    },
+    {
+     "screen": "",
+     "ref": "GetLoginUserInfo:94",
+     "file": "GSCM/21.WebService/WebService/login.aspx.cs",
+     "text": "login.GetLoginUserInfo {?arg:queryText}"
+    },
+    {
+     "screen": "",
+     "ref": "GetSchema:108",
+     "file": "GSCM/22.UIWebService/WebService/Global.asax.cs",
+     "text": "Global.GetSchema {?arg:queryText}"
+    },
+    {
+     "screen": "",
+     "ref": "GetSchema:129",
+     "file": "GSCM/22.UIWebService/WebService/Global.asax.cs",
+     "text": "Global.GetSchema {?arg:queryText}"
+    }
+   ]
+  },
+  {
+   "key": "U|31cd07b0|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_R",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "(공통) FN_ERP_PR_UI_TransferPosting:1232",
+    "(공통) FN_ERP_PR_UI_TransferPosting_PROD:1409",
+    "(공통) FN_ERP_PR_UI_TransferPosting_NERP_DEV:1584",
+    "(공통) FN_ERP_PR_UI_TransferPosting_NERP_PROD:1761"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting:1232",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting_PROD:1409",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting_PROD {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting_NERP_DEV:1584",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting_NERP_DEV {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting_NERP_PROD:1761",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting_NERP_PROD {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_REQ_S_UPD"
+    }
+   ]
+  },
+  {
+   "key": "U|4bd2255c|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK_SHIP_PLAN_S_UPD",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "(공통) FN_ERP_SD0097_TransferPosting:734",
+    "(공통) FN_ERP_NSD0102_NERP_DEV_TransferPosting:796",
+    "(공통) Send_SSP_NSD0102_TransferPosting:863",
+    "(공통) FN_ERP_SD0097_PRD_TransferPosting:928"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "FN_ERP_SD0097_TransferPosting:734",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_SD0097_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK_SHIP_PLAN_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_NSD0102_NERP_DEV_TransferPosting:796",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_NSD0102_NERP_DEV_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK_SHIP_PLAN_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "Send_SSP_NSD0102_TransferPosting:863",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.Send_SSP_NSD0102_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK_SHIP_PLAN_S_UPD"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_SD0097_PRD_TransferPosting:928",
+     "file": "GSCM/21.WebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_SD0097_PRD_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK_SHIP_PLAN_S_UPD"
+    }
+   ]
+  },
+  {
+   "key": "U|7b890553|biz 후보식 {?request.QueryId}#{?serviceUri}",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?request.QueryId}#{?serviceUri}",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "(공통) Execute:84",
+    "(공통) Execute:85",
+    "(공통) Find_Data:178",
+    "(공통) simpleButton2_Click:107"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "Execute:84",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/PseudoFoxClient.cs",
+     "text": "FoxDataClient.Execute {?request.QueryId}#{?serviceUri}"
+    },
+    {
+     "screen": "",
+     "ref": "Execute:85",
+     "file": "GSCM/06.UIL/GSCM.FP.Common.UIL/PseudoFoxClient.cs",
+     "text": "FoxDataClient.Execute {?request.QueryId}#{?serviceUri}"
+    },
+    {
+     "screen": "",
+     "ref": "Find_Data:178",
+     "file": "GSCM/06.Sample/Minisoft.Windows.FormSample/Form2.cs",
+     "text": "Form2.Find_Data {?request.QueryId}#{?serviceUri}"
+    },
+    {
+     "screen": "",
+     "ref": "simpleButton2_Click:107",
+     "file": "GSCM/06.Sample/Minisoft.Windows.Sample/Form1.cs",
+     "text": "Form1.simpleButton2_Click {?request.QueryId}#{?serviceUri}"
+    }
+   ]
+  },
+  {
+   "key": "U|9e9f6dcd|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PR_R",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "(공통) FN_ERP_PR_UI_TransferPosting:1219",
+    "(공통) FN_ERP_PR_UI_TransferPosting_PROD:1396",
+    "(공통) FN_ERP_PR_UI_TransferPosting_NERP_DEV:1571",
+    "(공통) FN_ERP_PR_UI_TransferPosting_NERP_PROD:1748"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting:1219",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PR_R"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting_PROD:1396",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting_PROD {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PR_R"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting_NERP_DEV:1571",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting_NERP_DEV {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PR_R"
+    },
+    {
+     "screen": "",
+     "ref": "FN_ERP_PR_UI_TransferPosting_NERP_PROD:1748",
+     "file": "GSCM/22.UIWebService/WebService/Client/CallClient.cs",
+     "text": "CallClient.FN_ERP_PR_UI_TransferPosting_NERP_PROD {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP_PR_R"
+    }
+   ]
+  },
+  {
+   "key": "B|6d7766ff|BLL 메서드 없음 biz:QACommonDataBLL.GeneralUpdateBatch",
+   "kind": "BIZ_NOT_FOUND",
+   "what": "BLL 메서드 없음 biz:QACommonDataBLL.GeneralUpdateBatch",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "(공통) QAUpdaetBatch2:2477",
+    "(공통) QAUpdateBatch:2436",
+    "(공통) QAUpdaetBatch3:2519"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "QAUpdaetBatch2:2477",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAUpdaetBatch2 QACommonDataBLL.GeneralUpdateBatch [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAUpdateBatch:2436",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAUpdateBatch QACommonDataBLL.GeneralUpdateBatch [batchId={p:batch_id}]"
+    },
+    {
+     "screen": "",
+     "ref": "QAUpdaetBatch3:2519",
+     "file": "GSCM/01.Framework/GSCM.Windows.Forms/Service/DataService.cs",
+     "text": "DataService.QAUpdaetBatch3 QACommonDataBLL.GeneralUpdateBatch [batchId={p:batch_id}]"
+    }
+   ]
+  },
+  {
+   "key": "U|26f3155c|biz 후보식 {?definition_path}#dbo.PR_GSCM_XIF_DM_SDN_",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?definition_path}#dbo.PR_GSCM_XIF_DM_SDN_R",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "(공통) FN_SD0078:56",
+    "(공통) FN_SD0078:74",
+    "(공통) FN_SD0078:91"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "FN_SD0078:56",
+     "file": "GSCM/21.WebService/WebService/SD0078.asmx.cs",
+     "text": "SD0078.FN_SD0078 {?definition_path}#dbo.PR_GSCM_XIF_DM_SD0078_R"
+    },
+    {
+     "screen": "",
+     "ref": "FN_SD0078:74",
+     "file": "GSCM/21.WebService/WebService/SD0078.asmx.cs",
+     "text": "SD0078.FN_SD0078 {?definition_path}#dbo.PR_GSCM_XIF_DM_SD0078_R"
+    },
+    {
+     "screen": "",
+     "ref": "FN_SD0078:91",
+     "file": "GSCM/21.WebService/WebService/SD0078.asmx.cs",
+     "text": "SD0078.FN_SD0078 {?definition_path}#dbo.PR_GSCM_XIF_DM_SD0078_R"
+    }
+   ]
+  },
+  {
+   "key": "U|2ea80226|fox 후보식 {?qi.QueryId}",
+   "kind": "UNRESOLVED",
+   "what": "fox 후보식 {?qi.QueryId}",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "(공통) ExecuteSQLSync:95",
+    "(공통) ExecuteSQLAsync:123",
+    "(공통) ExecuteSQLAsync:313"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "ExecuteSQLSync:95",
+     "file": "GSCM/06.UIL/GSCM.SystemMgmt.UIL/BaseFormAsync.cs",
+     "text": "BaseFormAsync.ExecuteSQLSync {?qi.QueryId}"
+    },
+    {
+     "screen": "",
+     "ref": "ExecuteSQLAsync:123",
+     "file": "GSCM/06.UIL/GSCM.SystemMgmt.UIL/BaseFormAsync.cs",
+     "text": "BaseFormAsync.ExecuteSQLAsync {?qi.QueryId}"
+    },
+    {
+     "screen": "",
+     "ref": "ExecuteSQLAsync:313",
+     "file": "GSCM/06.UIL/GSCM.SystemMgmt.UIL/BaseFormAsync.cs",
+     "text": "BaseFormAsync.ExecuteSQLAsync {?qi.QueryId}"
+    }
+   ]
+  },
+  {
+   "key": "U|976c1b39|fox 후보식 SELECT NEXT VALUE FOR {?arg:p_sequence_nam",
+   "kind": "UNRESOLVED",
+   "what": "fox 후보식 SELECT NEXT VALUE FOR {?arg:p_sequence_name};",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "(공통) XIF_ERP:598",
+    "(공통) Execute:587",
+    "(공통) Execute:579"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "XIF_ERP:598",
+     "file": "GSCM/20.RFC/SAPRFC/Program.cs",
+     "text": "Program.XIF_ERP SELECT NEXT VALUE FOR {?arg:p_sequence_name};"
+    },
+    {
+     "screen": "",
+     "ref": "Execute:587",
+     "file": "GSCM/20.RFC/SAPRFC/RFCMapperCtrl.cs",
+     "text": "RFCMapper.Execute SELECT NEXT VALUE FOR {?arg:p_sequence_name};"
+    },
+    {
+     "screen": "",
+     "ref": "Execute:579",
+     "file": "GSCM/20.RFC/SAPRFC_Batch_NERP/Library/RFCMapper.cs",
+     "text": "RFCMapper.Execute SELECT NEXT VALUE FOR {?arg:p_sequence_name};"
+    }
+   ]
+  },
+  {
+   "key": "U|e46441a4|fox 후보식 {?server_defined_procedure_raw.Name}",
+   "kind": "UNRESOLVED",
+   "what": "fox 후보식 {?server_defined_procedure_raw.Name}",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "(공통) GeneralRunProcedureCustomTable:940",
+    "(공통) GeneralRunProcedureCustomTable:1678",
+    "(공통) RunProcedureCustomTable:1804"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "GeneralRunProcedureCustomTable:940",
+     "file": "GSCM/03.BIZ/GSCM.Common/DLL/AppServiceSupport.cs",
+     "text": "AppServiceSupport.GeneralRunProcedureCustomTable {?server_defined_procedure_raw.Name}"
+    },
+    {
+     "screen": "",
+     "ref": "GeneralRunProcedureCustomTable:1678",
+     "file": "GSCM/03.BIZ/GSCM.FP.Common/DLL/FPCommonDataDLL.cs",
+     "text": "FPCommonDataDLL.GeneralRunProcedureCustomTable {?server_defined_procedure_raw.Name}"
+    },
+    {
+     "screen": "",
+     "ref": "RunProcedureCustomTable:1804",
+     "file": "GSCM/03.BIZ/GSCM.FP.Common/DLL/FPCommonDataDLL.cs",
+     "text": "FPCommonDataDLL.RunProcedureCustomTable {?server_defined_procedure_raw.Name}"
+    }
+   ]
+  },
+  {
+   "key": "C|3467ce43|query.CopyToDataTable() 원천 대입 미발견(필드 초기화·외부 주입 확인)",
+   "kind": "COMBO_UNRESOLVED",
+   "what": "query.CopyToDataTable() 원천 대입 미발견(필드 초기화·외부 주입 확인)",
+   "count": 2,
+   "screens": [
+    "SSP0060"
+   ],
+   "refs": [
+    "SSP0060 SSP0060_ShipmentPlan.cs:7207",
+    "SSP0060 SSP0060_ShipmentPlan.cs:7208"
+   ],
+   "samples": [
+    {
+     "screen": "SSP0060",
+     "ref": "SSP0060_ShipmentPlan.cs:7207",
+     "file": "GSCM/06.UIL/GSCM.SSP.Plan.UIL/SSP0060_ShipmentPlan.cs",
+     "text": "SEARCH clbProductLevel11 clbCompanyID_SelectedIndexChanged query.CopyToDataTable() 원천 대입 미발견(필드 초기화·외부 주입 확인)"
+    },
+    {
+     "screen": "SSP0060",
+     "ref": "SSP0060_ShipmentPlan.cs:7208",
+     "file": "GSCM/06.UIL/GSCM.SSP.Plan.UIL/SSP0060_ShipmentPlan.cs",
+     "text": "SEARCH clbProductLevel12 clbCompanyID_SelectedIndexChanged query.CopyToDataTable() 원천 대입 미발견(필드 초기화·외부 주입 확인)"
+    }
+   ]
+  },
+  {
+   "key": "U|05a0ded7|biz 후보식 {?definition_path}#dbo.P_INT_IFS_ERP_PROD_",
+   "kind": "UNRESOLVED",
+   "what": "biz 후보식 {?definition_path}#dbo.P_INT_IFS_ERP_PROD_UPD",
+   "count": 2,
+   "screens": [],
+   "refs": [
+    "(공통) FN_ERP_PP0209_ProductionPerformance:122"
+   ],
+   "samples": [
+    {
+     "screen": "",
+     "ref": "FN_ERP_PP0209_ProductionPerformance:122",
+     "file": "GSCM/21.WebService/WebService/Client/CallSapPi.cs",
+     "text": "CallSapPi.FN_ERP_PP0209_ProductionPerformance {?definition_path}#dbo.P_INT_IFS_ERP_PROD_UPD"
+    }
+   ]
+  }
+ ],
+ "cluster_count": 73,
+ "ignored": {
+  "SP 이름 = 생성자 인자 pServiceCallName인데 활성 생성 호출 0건(FPC0001_ExcelI": 15
+ },
+ "tool": "tools/Harness/verify/facts_scan.py"
+}

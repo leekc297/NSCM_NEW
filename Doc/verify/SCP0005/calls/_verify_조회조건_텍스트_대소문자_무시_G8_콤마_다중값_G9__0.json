@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1366,
-  "at": "2026-11-25T16:26:48.904Z",
-  "user": "cnsytchoi",
+  "dur": 2921,
+  "at": "2026-11-27T02:19:47.320Z",
+  "user": "candoism",
   "test": "조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 513,
-  "at": "2026-11-25T16:26:51.611Z",
-  "user": "cnsytchoi",
+  "rows": 8081,
+  "dur": 1483,
+  "at": "2026-11-27T02:19:50.372Z",
+  "user": "candoism",
   "test": "조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9)"
  }
 ]

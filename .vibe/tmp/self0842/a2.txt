@@ -1,0 +1,1 @@
+[lockfacts_regen] 51화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 0 {} · UNKNOWN 239 → 239 · RAW 규칙 245 → 233 · RAW 원자 874 → 848 · 근사 범위 26 → 26 · 칸 미해석 27 → 27 → .vibe\orch\selfcheck\lockfacts_regen.json

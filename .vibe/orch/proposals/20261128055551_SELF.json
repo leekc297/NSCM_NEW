@@ -1,0 +1,160 @@
+{
+  "id": "20261128055551_SELF",
+  "at": "2026-11-28T05:55:51+09:00",
+  "ms": 1795812951447,
+  "source": "self",
+  "status": "applied",
+  "sig": "un token expired warn",
+  "title": "AI 주간 한도 조회가 로그인 토큰 만료로 실패하면 사용자 지적 U27 을 사건 대신 경고로 표시",
+  "evidence": "openIncidents 20261128_054143_R12_ALL(sig R12|S13|U27|aiUsage|stale) · .vibe/orch/ai_usage_state.json fails 8건 중 7건 '로그인 토큰 만료' · tools/VibeManager/orch-usercheck.js:759~760 이 err 내용과 무관하게 level fail · tools/VibeManager/orch-selfcheck.js:7 fail = 사건 R12, warn = 표시만 · tools/VibeManager/claude-usage.js:51 만료 토큰은 조회하지 않음",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "변경 전: aiUsageStale 이 lastOk 가 기준을 넘거나 마지막 조회가 실패하면 err 내용과 무관하게 fail(사건 R12). 변경 후: err 가 '토큰 만료'에 일치하면 level warn, key S13|U27|aiUsage|token, what 'AI 주간 한도 조회 멈춤(로그인 토큰 만료, Claude Code 를 쓰면 갱신)' 1건만 냄. 그 밖의 오류(HTTP 429, ECONNRESET 등)와 err 없는 오래됨은 지금처럼 fail. 시험에 토큰 만료 + 25분 오래됨 = warn·fail 없음 1건, HTTP 429 = fail 유지 1건 추가",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 출력의 U27 확인 줄 수: 반영 전 10(grep \"chk('U27\" 10건) → 반영 뒤 기대 12. 실데이터(읽기만): 다음 S13 회차에 ai_usage_state.json err 가 토큰 만료면 result.json 에 S13|U27|aiUsage|token warn 1건, S13|U27|aiUsage|stale fail 0건(반영 전 stale fail 1건)",
+  "rollback": "tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js 를 반영 전 .bak_<태그> 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(로그인 토큰 만료)의 사건이 2일에 6건(재발 2건 이상). 20261127_050252, 20261127_051252, 20261127_211128, 20261127_212122, 20261128_053145, 20261128_054143 R12_ALL 모두 detail 에 '로그인 토큰 만료' 있음. 원인은 VM 밖(Claude Code 사용 때만 토큰 갱신, claude-usage.js:51)이라 사건 진단으로 고칠 수 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T05:55:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T06:00:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261128_self0556"
+    },
+    {
+      "at": "2026-11-28T06:00:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T06:06:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2142, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-11-28T06:06:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-28 06:01 · node --check tools/VibeManager/orch-usercheck.js 출력 없음(구문 오류 0) · node tools/VibeManager/test/t_orch_usercheck.js: PASS U27 10 → 12, 전체 PASS 234 → 236, FAIL 0 · python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 반영 전 'orch-usercheck.js | 문장 212 | 위반 0 | |  · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-28T06-00-51_claude_orch.log",
+      "sec": 78,
+      "costUsd": 0.8036668999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U27|aiUsage|stale",
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "aiUsageStale"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795812954045,
+  "autoFp": "35112267f1",
+  "applyStartMs": 1795813250745,
+  "verifyJudge": {
+    "at": "2026-11-28T06:02:15+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2142, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261128_self0556",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1795813618610,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js 출력 'PASS U27' 줄 반영 전 10 → 반영 뒤 12(추가: 'U27 토큰 만료 + 25분 오래됨 = 경고 1건, 실패 없음' level warn key S13|U27|aiUsage|token, 'U27 HTTP 429 + 25분 오래됨 = 실패 유지' level fail key S13|U27|aiUsage|stale) · 전체 PASS 234 → 236, FAIL 0. 실데이터(다음 S13 회차 result.json token warn 1건, stale fail 0건)는 회차 경과가 필요해 이번에 확인 못 함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-11-28 06:01 · node --check tools/VibeManager/orch-usercheck.js 출력 없음(구문 오류 0) · node tools/VibeManager/test/t_orch_usercheck.js: PASS U27 10 → 12, 전체 PASS 234 → 236, FAIL 0 · python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 반영 전 'orch-usercheck.js | 문장 212 | 위반 0 | | 제외 1' → 반영 뒤 'orch-usercheck.js | 문장 214 | 위반 0 | | 제외 1'",
+    "note": "토큰 만료 판정 = err 에 '토큰 만료' 일치하고 (lastOk 없음, 기준 넘음, lastTry > lastOk) 중 하나면 warn 1건만 내고 끝냄. 다른 오류와 err 없는 오래됨은 종전 fail. 실데이터 확인(다음 S13 회차)은 회차 경과 대기. 임시 출력 파일 .vibe/orch/u27_before.txt, u27_after.txt 는 확인 뒤 지움"
+  },
+  "snap": "prop_20261128055551_SELF"
+}

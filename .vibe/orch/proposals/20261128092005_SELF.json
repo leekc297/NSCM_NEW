@@ -1,0 +1,100 @@
+{
+  "id": "20261128092005_SELF",
+  "at": "2026-11-28T09:20:05+09:00",
+  "ms": 1795825205320,
+  "source": "self",
+  "status": "applied",
+  "sig": "원장 판정 결함 점검에 kn 추가 표시 판정이 표시 y 인 칸의 현재 그리드에 없음 해당없음 다른 division 시트 미측정",
+  "title": "원장 판정 결함 점검에 K6 추가: 표시 판정이 '표시=Y' 인 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정)",
+  "evidence": "입력 항목 S16|W|G|CHECKER. T654(세션 0af975be, _checker_defects.md:851) '지금 Division 그리드에 없는 팝업 셀을 다른 Division 에서 재지 않음' → findRowAcrossDivisions 보완은 G5 만(Doc/e2e/specs/_verify.spec.ts:1186, :2062). 같은 해당없음 문구가 남은 곳 _verify.spec.ts:511, :678, :908, :917, :1148(순회 없음). 점검기 checker_defect_scan.py:32 RX_K3 에 '그리드에 없음' 없음, :148 K3 조건 · .vibe/orch/selfcheck/checker_scan.json(11-27 16:41) K1~K4 0행·K5 22행으로 이 유형 미탐지. 원장 58개 대조(09:18): '현재 그리드에 없음' 해당없음 3,015행 중 같은 칸 A5 PASS 증거 '표시=Y' 208행 10화면(SSP0003 77·SSP0060 55·SSP0021 24·SCP0020 11·SSP0015 16·SSP0200 9·SCP0104 6·SSP0023 5·SCP0084 4·SSP0024 1, 규칙 H2 87·D5 53·D1 48·H8 13·E1 4·H13 3). 예: SSP0015 V-3ed7cc08 D1 'REMARKS: 현재 그리드에 없음' ↔ A5 'REMARKS: AS-IS(Div 40) 기본 ↔ TO-BE 표시=Y'. 표시=N 칸(DMF0005 SOLDTO_DESCRIPTION)은 정상 해당없음이라 제외.",
+  "targets": [
+    "tools/Harness/verify/checker_defect_scan.py"
+  ],
+  "before_after": "전: K1~K5 만 있어 '현재 그리드에 없음' 해당없음은 표시되는 칸이어도 결함 후보에 안 오름(208행 미탐지). 후: K6 '표시되는 칸의 그리드 없음 해당없음' = 결과 NA 이고 증거가 '<칸>:? 현재 그리드에 없음' 이며 같은 원장 A5 행(대상 칸 이름 일치) 중 결과 PASS·증거 '표시=Y' 가 있으면 K6. NAMES·detectors 출력·selftest 에 K6 추가(표시=Y → K6, 표시=N → 탐지 없음, A5 없음 → 탐지 없음). 판정 기준은 바꾸지 않고 탐지만 늘림. 검사기 보완(_verify.spec.ts 순회 적용)은 K6 묶음을 받은 다음 진단에서 다룸.",
+  "verify": "python tools/Harness/verify/checker_defect_scan.py --selftest → ALL PASS(K6 3건 포함) · python tools/Harness/verify/checker_defect_scan.py --out .vibe/orch/selfcheck/checker_scan.json → JSON 생성, detectors K6 rows 208 · 10화면(원장 변경 없을 때) · python tools/Harness/verify/session_work_scan.py → CHECKER G 항목이 남으면 K6 가 T654 유형을 잡고 있다는 근거를 summary 에 적음 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "checker_defect_scan.py 의 K6 분기·NAMES·selftest 3건 제거(변경 전 사본 checker_defect_scan.py.bak_<시각> 으로 되돌림)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T09:20:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T09:25:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self0920"
+    },
+    {
+      "at": "2026-11-28T09:25:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T09:33:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T09:33:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-28 09:26:10 반영 전: selftest 32건 ALL PASS, scan 58원장 119498행 K5 22행/4화면 K6 없음 → 09:26:56 반영 뒤: selftest 35건 ALL PASS, scan K6 207행/10화면 · 09:27:17 session_work_scan CHECKER 남은 항목 0건 · engine_selfcheck PASS(76.5초) · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-28T09-25-38_claude_orch.log",
+      "sec": 204,
+      "costUsd": 1.1155335999999998,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/checker_defect_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|CHECKER",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795825241175,
+  "autoFp": "1f06d9fa3e",
+  "applyStartMs": 1795825537417,
+  "verifyJudge": {
+    "at": "2026-11-28T09:29:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self0920",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795826030244,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "checker_defect_scan.py --selftest: 반영 전 32건 ALL PASS → 반영 뒤 35건 ALL PASS(K6 3건 PASS) · --out .vibe/orch/selfcheck/checker_scan.json: 반영 전 K6 항목 없음 → 반영 뒤 'K6 207행/10화면'(SCP0020·SCP0084·SCP0104·SSP0003·SSP0015·SSP0021·SSP0023·SSP0024·SSP0060·SSP0200), K1~K5 반영 전과 같음(K5 22행/4화면). 기대 208행과 1행 차 = SSP0003 V-e3f1d251(재측정 대기 T667 로 먼저 빠짐), 나머지 9화면 건수 일치 · session_work_scan.py: open_items 중 CHECKER 0건 · engine_selfcheck.py: [selfcheck] PASS(76.5초, 신규 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/checker_defect_scan.py"
+    ],
+    "verify_result": "2026-11-28 09:26:10 반영 전: selftest 32건 ALL PASS, scan 58원장 119498행 K5 22행/4화면 K6 없음 → 09:26:56 반영 뒤: selftest 35건 ALL PASS, scan K6 207행/10화면 · 09:27:17 session_work_scan CHECKER 남은 항목 0건 · engine_selfcheck PASS(76.5초)",
+    "note": "K6 = 결과 NA·증거 '<칸>:? 현재 그리드에 없음' 이고 같은 원장 A5 PASS 증거 '표시=Y' 칸(대상 ' / ' 앞 이름, 대소문자 무시)일 때. 재측정 대기·예외 행은 기존 흐름대로 탐지기 앞에서 빠짐(SSP0003 1행). CHECKER 남은 항목이 없어 summary 근거 기재 대상 없음. SSP0023 G5 '팝업 셀 ERP_SO_NO 이 현재 그리드에 없음' 2행은 문구 모양이 달라 K6 미포함(추가 확인 후보). git diff 의 164줄 추가 중 이번 편집 밖 차이는 이번 작업 전부터 있던 미커밋 변경."
+  },
+  "snap": "prop_20261128092005_SELF"
+}

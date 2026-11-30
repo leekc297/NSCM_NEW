@@ -1,0 +1,45 @@
+{
+  "id": "20261129070313_SELF",
+  "at": "2026-11-29T07:03:13+09:00",
+  "ms": 1795903393654,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/session_work_scan.py|세션답변에서낱말포함만으로남은일을모음설명문과건수표줄이openitems에들어",
+  "title": "사용자 지시 R279 같은 문제: tools/Harness/verify/session_work_scan.py:284 세션 답변에서 낱말 포함만으로 남은 일을 모음. 설명문과 건수 표 줄이 open_items 에 들어가 improve_discover.py:202 거름(RX_NOT",
+  "evidence": "규칙 R279 \"기록 문서에서 남은 일을 찾는 탐지기는 낱말 포함 여부 대신 줄 머리와 문장 구조로 판정하고 인용, 건수 변화, 설명문 속 낱말은 세지 않으며 빠지는 줄을 기존 기록 전체와 대조함\" (원래 지시 2026-11-29 06:43 \"계속 개선항목 찾아서 진행\") · tools/Harness/verify/session_work_scan.py:284 if 12 <= len(ln) <= 400 and RX_OPEN.search(ln):",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "따옴표 인용과 건수 변화, 문구와 줄 이름을 지운 뒤 판정하고 표 행('|' 시작)과 코드 설명문을 뺌. improve_discover.py changelog_open 과 같은 함수를 두 곳에서 같이 씀. 상태 파일에 남은 옛 open 도 read_sessions 에서 다시 거름(369행 trows 와 같은 방식). 빠지는 문장을 지금 open_items 전체와 대조하고 selftest 에 '원인은 미확인입니다.' 가 남는지 넣음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/session_work_scan.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:12:26+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T07:28:22+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · open_sent() 추가, 30일 1471문장 중 72 빠짐 원문 대조, 표 행은 건수만 적은 행으로 좁힘, selftest ALL PASS, engine_selfcheck PASS(07:22), run_all 2218 PASS"
+    }
+  ],
+  "plain": {
+    "what": "기록 문서에서 남은 일을 찾는 탐지기는 낱말 포함 여부 대신 줄 머리와 문장 구조로 판정하고 인용, 건수 변화, 설명문 속 낱말은 세지 않으며 빠지는 줄을 기존 기록 전체와 대조함 규칙을 tools/Harness/verify/session_work_scan.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R279|tools/Harness/verify/session_work_scan.py",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795904902988
+}

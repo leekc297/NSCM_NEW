@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0005\\ @verify\\ 텍스트\\ 부분\\ 삭제·Insert\\ 행\\ Div\\ 변경\\(E6·D1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 셀\\ 키\\ 입력\\(E6\\)\\ —\\ 한글\\ IME\\ 첫\\ 글자·콤보\\ 자동완성(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 정렬·필터\\ 상태\\ Insert\\(D6\\)·붙여넣기\\ 후보\\ 외\\(F3\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ W4b\\ H3·F5·F3·M3·J1·H4(?: @\\S+)*$)",
+      "(?:(?:^| )검증엔진\\ SCP0005\\ @trace\\ C1·C4\\ 상위\\ 조회조건\\ 변경\\ →\\ 하위\\ 후보\\ 재조회·선택\\ 초기화\\ /\\ 그리드\\ 상태(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ W4b\\ H3·F5·F3·M3·J1·H4(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회조건\\ 겹침\\(H4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 레이아웃·조회\\ 묶음\\(H4·N1·G1·L2\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -122,9 +122,51 @@
         {
           "title": "검증엔진 SCP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 625,
+          "line": 638,
           "column": 6,
           "specs": [
+            {
+              "title": "C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태",
+              "ok": true,
+              "tags": [
+                "trace"
+              ],
+              "tests": [
+                {
+                  "timeout": 480000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 35926,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T02:08:54.748Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read8\\artifacts\\_trace-검증엔진-SCP0005-trace--865ca-경-→-하위-후보-재조회·선택-초기화-그리드-상태-chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "61ae7fb993b6ecef23da-3340acdc56f440c70501",
+              "file": "_trace.spec.ts",
+              "line": 774,
+              "column": 7
+            },
             {
               "title": "W4b H3·F5·F3·M3·J1·H4",
               "ok": true,
@@ -143,12 +185,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 27394,
+                      "duration": 34918,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:21:50.185Z",
+                      "startTime": "2026-11-27T02:09:37.436Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -164,7 +206,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-d80d2e5f32e1a28f6bfa",
               "file": "_trace.spec.ts",
-              "line": 1741,
+              "line": 1757,
               "column": 7
             }
           ]
@@ -181,95 +223,11 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 306,
           "column": 6,
           "specs": [
             {
-              "title": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 300000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 11369,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T16:22:22.765Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0005-verify-텍스트-부분-삭제·Insert-행-Div-변경-E6·D1--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-08161ec923290007a1c1",
-              "file": "_verify.spec.ts",
-              "line": 2673,
-              "column": 7
-            },
-            {
-              "title": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 420000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 36870,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T16:22:37.262Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0005-verif-1d3d7-상태-Insert-D6-·붙여넣기-후보-외-F3--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-e572ba738180fb5c1c45",
-              "file": "_verify.spec.ts",
-              "line": 3274,
-              "column": 7
-            },
-            {
-              "title": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성",
+              "title": "조회조건 겹침(H4)",
               "ok": true,
               "tags": [
                 "verify"
@@ -286,18 +244,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 24280,
+                      "duration": 10912,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:23:18.673Z",
+                      "startTime": "2026-11-27T02:10:21.762Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0005-verify-셀-키-입력-E6-—-한글-IME-첫-글자·콤보-자동완성-chromium\\video.webm"
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0005-verify-조회조건-겹침-H4--chromium\\video.webm"
                         }
                       ]
                     }
@@ -305,9 +263,51 @@
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-280185016a50ceed0247",
+              "id": "d557cdbda6ec1bc6afb1-1b552597844e111207dc",
               "file": "_verify.spec.ts",
-              "line": 3919,
+              "line": 2374,
+              "column": 7
+            },
+            {
+              "title": "레이아웃·조회 묶음(H4·N1·G1·L2)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18847,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T02:10:44.019Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0005-verify-레이아웃·조회-묶음-H4·N1·G1·L2--chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-0220a7c005a117639e24",
+              "file": "_verify.spec.ts",
+              "line": 2735,
               "column": 7
             }
           ]
@@ -317,8 +317,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:21:48.261Z",
-    "duration": 118771.559,
+    "startTime": "2026-11-27T02:08:53.168Z",
+    "duration": 155913.86800000002,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,

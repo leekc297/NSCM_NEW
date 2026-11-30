@@ -1,0 +1,40 @@
+{
+  "id": "20261128024110_SELF",
+  "at": "2026-11-28T02:41:10+09:00",
+  "ms": 1795801270158,
+  "source": "self",
+  "status": "applied",
+  "sig": "dn 제외 조건에 탐지기 설명문 인용과 개선안 변경 전/후 문장 추가",
+  "title": "D7 제외 조건에 탐지기 설명문 인용과 개선안 '변경 전/후' 문장 추가",
+  "evidence": "tools/Harness/verify/improve_discover.py:29 RX_NOT_OPEN 의 탐지기 설명문 조건이 '^D[1-7] ' 줄머리만 봄. 세션 4f30164e 2026-11-27 21:02 \"탐지기 설명문('D7 사람 세션이 남긴 미확인 문장')\", 0af975be 2026-11-27 11:24 \"답변에 남긴 '미확인·남은 일' 문장을 모읍니다\", 6ce71142 2026-11-26 16:44 \"변경 후: t_gen_check_smoke.js 가 … 미구현 건수를 내는지 확인\"(session_work.json 4828·4900·5170줄). 6ce71142 가 말한 파일은 tools/Harness/test/t_gen_check_smoke.js 로 있음",
+  "targets": [
+    "tools/Harness/verify/improve_discover.py"
+  ],
+  "before_after": "변경 전: RX_NOT_OPEN 의 탐지기 설명문 조건 = '^D[1-7] '. 변경 후: 같은 정규식에 'D[1-7] 사람 세션' (줄 안 어디든), '[\\x27\\u2018\"]미확인·남은 일' (따옴표로 인용한 용어), '^변경 (?:전|후):' (개선안 설계 문장) 3개 조건을 '|' 로 더함. selftest 의 '탐지기 설명문·JSON 조각 제외' 근처에 위 원문 3문장은 제외되고 '원인은 미확인입니다.' 는 남는지 보는 chk 1개를 넣음",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS · python tools/Harness/verify/engine_selfcheck.py PASS · python tools/Harness/verify/improve_discover.py 에서 D7|session:4f30164e, 0af975be, 6ce71142 묶음이 빠짐",
+  "rollback": "improve_discover.py 29줄 RX_NOT_OPEN 을 원래 정규식으로 되돌리고 추가한 chk 1줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T02:55:27+09:00",
+      "by": "S-Y",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T02:57:27+09:00",
+      "by": "S-Y",
+      "what": "반영 완료(세션 직접 보완) · improve_discover.py:29 RX_NOT_OPEN 3개 조건 추가, selftest 1건 추가 · --selftest ALL PASS 10건 · 임시 경로 실행 D7 15묶음 22건 → 12묶음 19건(4f30164e, 0af975be, 6ce71142 빠짐) · engine_selfcheck PASS · 2026-11-28 02:57 S-Y"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:4f30164e, D7|session:0af975be, D7|session:6ce71142",
+  "kind": "fix",
+  "claimedBy": "S-Y",
+  "waitNote": "",
+  "appliedMs": 1795802247950
+}

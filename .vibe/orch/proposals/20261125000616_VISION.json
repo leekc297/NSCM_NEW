@@ -3,7 +3,7 @@
   "at": "2026-11-25T00:06:16+09:00",
   "ms": 1795532776274,
   "source": "vision",
-  "status": "planned",
+  "status": "applied",
   "sig": "ln|purpose|vm고정문구가문장규칙을지킴|vn allpaths effect",
   "title": "개념 재정립: VM 고정 문구 문장 규칙 2차(VMO 반영만 검사 → 쓰기 경로 전체 검사, 새어 든 위반 L1 정리, 목적 어긋남은 효력 뒤 판정만 셈)",
   "evidence": "proposals/20261123000643_VISION.json 확인 3(반영 뒤 36개 파일 위반 0). selfcheck/result.json checks.S11 11-24 23:28 위반 3(workbench.js 기호 2, orch-usercheck.js 수식어 1). workbench.js.bak_20261124_cloudreveal(11:58) 0건, bak_20261124_replay(21:14) L602, L745 '☁️' 1건씩. orch-usercheck.js.bak_20261124_ccwork(08:54) 0건, 지금 L705 '실제로' 1건. CHANGELOG.md:94, :28, :197(11-24 Claude Code 세션 수정). .claude/settings.json 에 doc_style 없음, S13 20261123181708_SELF 'hook 등록 제외'. orch-selfcheck.js:394-423 styleGate = VMO 반영만. orch-ladder.js:99-100 목적 연속 = 효력 필터 없음(:108-121 struct 만 있음). ladder.json 묶음 evidence 4건 모두 11-23 19:12 전, vision/meta.json lastAt 11-23 14:54. plans.json 원장 = 20261124000718_VISION 1건 · 진단 사다리 묶음 L4|purpose|VM고정문구가문장규칙을지킴 · 문서 .vibe/orch/vision/concept_20261125_L4_purpose_VM_.md",
@@ -30,6 +30,11 @@
       "at": "2026-11-25T00:55:14+09:00",
       "by": "사용자",
       "what": "L4 단계 원장으로 진행(단계 4개, 단계마다 하위 안 반영). 원장 .vibe/orch/vision/plans.json"
+    },
+    {
+      "at": "2026-11-27T11:34:33+09:00",
+      "by": "VMO",
+      "what": "L4 단계 원장 전 단계 끝(4개). 반영 완료"
     }
   ],
   "plain": {
@@ -39,5 +44,6 @@
   },
   "kind": "fix",
   "needsApproval": "자동 범위 밖 .claude/hooks/check-vm-doc-style(신규 실행 hook, 승인)",
-  "plan": "20261125000616_VISION"
+  "plan": "20261125000616_VISION",
+  "appliedMs": 1795746873305
 }

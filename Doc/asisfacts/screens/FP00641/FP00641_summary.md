@@ -88,13 +88,13 @@
 | button:FindButton | FindButton > UIFindData > FindListData | 3956 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_yield_F1000] | BIZ_MATCH |  |
 | button:FindButton | FindButton > UIFindData > FindListData | 3956 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_yield_F1000 | MATCH | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_yield_F1000.sql |
 | button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3975 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_WeekCnt] | BIZ_MATCH |  |
-| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3975 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
+| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3975 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
 | button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3976 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_DateMap] | BIZ_MATCH |  |
-| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3976 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
+| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3976 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
 | button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3977 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_MonthCnt] | BIZ_MATCH |  |
-| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3977 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
+| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3977 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
 | button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3978 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_bukInfo] | BIZ_MATCH |  |
-| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3978 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
+| button:FindButton | FindButton > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3978 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
 | event:mcbo_planner_Cell.SelectedIndexChanged | mcbo_planner_Cell_changed > GetLine | 784 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:mcbo_planner_Form.SelectedIndexChanged | mcbo_planner_Form_changed > GetLine | 784 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:mcbo_planner_Pack.SelectedIndexChanged | mcbo_planner_Pack_changed > GetLine | 784 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
@@ -105,21 +105,21 @@
 | event:popSql.OnSql | RunSqlSource > FindMainData | 3776 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Release_Plan_list] | BIZ_MATCH |  |
 | event:popSql.OnSql | RunSqlSource > FindMainData | 3776 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_Release_Plan_list | MATCH | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_Release_Plan_list.sql |
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3975 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_WeekCnt] | BIZ_MATCH |  |
-| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3975 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
+| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3975 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3976 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_DateMap] | BIZ_MATCH |  |
-| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3976 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
+| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3976 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3977 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_MonthCnt] | BIZ_MATCH |  |
-| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3977 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
+| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3977 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3978 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_bukInfo] | BIZ_MATCH |  |
-| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3978 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
+| event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 3978 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Sim | 1669 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=merge_shipment] | BIZ_MATCH |  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Sim | 1669 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#merge_shipment | MATCH | [update-batch]  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Pack | 1872 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Pack | 1872 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Pack | 1872 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Cell | 2112 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Cell | 2112 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Cell | 2112 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Form | 2345 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Form | 2345 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Form | 2345 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Form > Save_Data_Amend | 2516 | FP_Planning.PR_UI_FP00621_AMEND_LINE_SAVE | MATCH | SP PR_UI_FP00621_AMEND_LINE_SAVE |
 | button:SaveButton | SaveButton > UISaveData > Save_Data > Save_Data_Form > Exec_Procedure | 2579 | FP_Planning.PR_UI_FP00621_AMEND_LINE_SAVE | MATCH | SP PR_UI_FP00621_AMEND_LINE_SAVE |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData | 3720 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Release_Plan_list] | BIZ_MATCH |  |
@@ -145,13 +145,13 @@
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindListData | 3956 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_yield_F1000] | BIZ_MATCH |  |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindListData | 3956 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_yield_F1000 | MATCH | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_yield_F1000.sql |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3975 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_WeekCnt] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3975 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
+| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3975 | FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3976 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_DateMap] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3976 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
+| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3976 | FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3977 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_MonthCnt] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3977 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
+| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3977 | FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3978 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_bukInfo] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3978 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
+| button:SaveButton | SaveButton > UISaveData > UIFindData > FindMainData > ApplyAmendCalendarCondition | 3978 | FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql |
 | event:this.cbo_cell_plan_id.DropDown | cbo_cell_plan_id_DropDown > GetPlan | 3474 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_plan] | BIZ_MATCH |  |
 | event:this.cbo_cell_plan_id.DropDown | cbo_cell_plan_id_DropDown > GetPlan | 3474 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_plan | MATCH | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_plan.sql |
 | event:this.cbo_cell_plan_id.DropDown | cbo_cell_plan_id_DropDown > GetPlan | 3497 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_plan] | BIZ_MATCH |  |
@@ -203,7 +203,7 @@
 | event:this.Load | Form_Load > InitControls > GetPlan | 3519 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_plan | MATCH | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_plan.sql |
 | unreached:(진입점 미연결) | <field:dtYesOrNo> | 104 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | SetReleaseProcess | 3123 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_isCurrWeek] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | SetReleaseProcess | 3123 | FP\Common\XpCommonAmend#find_isCurrWeek | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql |
+| unreached:(진입점 미연결) | SetReleaseProcess | 3123 | FP\Common\XpCommonAmend#find_isCurrWeek | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -231,12 +231,12 @@
 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | 3 | SP PR_UI_FP_PLAN_FORM_CODE | EXEC:PR_UI_FP_PLAN_FORM_CODE | ⚠ DB에 SP 없음 |
 | FP_Planning.PR_UI_FP00621_AMEND_LINE_SAVE | MATCH | 2 | SP PR_UI_FP00621_AMEND_LINE_SAVE | EXEC:PR_UI_FP00621_AMEND_LINE_SAVE | ⚠ DB에 SP 없음 |
 | FP\COMMON\BigFilter_FP#find_instance_by_simul | MATCH | 1 | [sql] foxquery_sql\FP_Common_BigFilter_FP_find_instance_by_simul.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql | SELECT:TH_UIS_CAL |  |
-| FP\Common\XpCommonAmend#find_isCurrWeek | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql | REF:FN_SITE_TIME, SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_RELEASE_PLAN_INFO_H |  |
-| FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 3 | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql | SELECT:FP_PLAN_STATUS_H, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_FP_PLAN_GROUP_DETAIL_H, SELECT:FP_RELEASE_CALCULATION_STATUS_H |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_bukInfo.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_DateMap | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_DateMap.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_MonthCnt.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00602_PlanAmendLineAssy_find_WeekCnt.sql | SELECT:TH_UIS_CAL |  |
+| FP\Common\XpCommonAmend#find_isCurrWeek | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_isCurrWeek.sql | REF:FN_SITE_TIME, SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_RELEASE_PLAN_INFO_H |  |
+| FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | 3 | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql | SELECT:FP_PLAN_STATUS_H, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_FP_PLAN_GROUP_DETAIL_H, SELECT:FP_RELEASE_CALCULATION_STATUS_H |  |
 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_AGING_STOCK | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_AGING_STOCK.sql | SELECT:TH_MST_STOCK_PLAN_V, SELECT:FP_CELL_ASSY_PRODUCT_MAP_V, SELECT:FP_INSTANCE_LINE_V |  |
 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_BOM_RATE | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_BOM_RATE.sql | SELECT:SCM_BOM_M, SELECT:FP_INSTANCE_FACTORY_M, SELECT:SCM_FACTORY_M, SELECT:SCM_ITEM_M, SELECT:SCM_ITEM_CLASS_M, SELECT:SCM_ITEM_LINE_ASSIGN_M |  |
 | FP\Planning\FP00641_Cell_Simulation_Cell_Pack#find_bucketdate | MATCH | 1 | [sql] foxquery_sql\FP_Planning_FP00641_Cell_Simulation_Cell_Pack_find_bucketdate.sql | SELECT:TH_UIS_CALENDAR, SELECT:TH_UIS_CAL, SELECT:CURR_DATE |  |
@@ -557,17 +557,9 @@
 | GroupBox | 1 | groupBox1 |
 | TextBox | 1 | tbLog |
 
-## 7. 확인 필요 (8건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1872 | Save_Data_Pack | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2112 | Save_Data_Cell | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2345 | Save_Data_Form | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3123 | SetReleaseProcess | FP\{?default:part_service}\XpCommonAmend#find_isCurrWeek | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3975 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_WeekCnt | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3976 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_DateMap | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3977 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_MonthCnt | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3978 | ApplyAmendCalendarCondition | FP\{?default:part_service}\FP00602_PlanAmendLineAssy#find_bukInfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

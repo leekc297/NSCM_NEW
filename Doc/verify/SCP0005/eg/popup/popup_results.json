@@ -14,7 +14,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Excel Upload'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:01:27.512Z",
+  "at": "2026-11-27T03:09:36.383Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -35,7 +35,7 @@
   "expected": "AS-IS 팝업 'ExcelUpload'(ExcelUploadForm2) 과 같은 팝업",
   "actual": "TO-BE 제목 'Excel Upload' · 제목 공통 토큰 [excelupload] · 클래스 공통 토큰 [excel,upload] · 호출 ",
   "basis": "SCP0005_DistributionRoute.cs:376 · 01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
-  "at": "2026-11-25T17:01:27.512Z",
+  "at": "2026-11-27T03:09:36.386Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -56,7 +56,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [OK, Cancel] · 비교 제외(조회영역 등) [0 KB\n/ 10MB]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:01:27.512Z",
+  "at": "2026-11-27T03:09:36.387Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -77,7 +77,7 @@
   "expected": "No. 컬럼 1개·건수 표시",
   "actual": "팝업에 그리드 없음",
   "basis": "",
-  "at": "2026-11-25T17:01:27.512Z",
+  "at": "2026-11-27T03:09:36.387Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -99,7 +99,7 @@
   "expected": "AS-IS 조건 라벨 []",
   "actual": "TO-BE [Excel File:other, Upload Result:period] · 누락 [] · 라벨 차이 []",
   "basis": "01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
-  "at": "2026-11-25T17:01:27.513Z",
+  "at": "2026-11-27T03:09:36.387Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -121,7 +121,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "메인 기간 조회조건 없음(TO-BE 메인 기간 칸 0 · AS-IS SCP0005_DistributionRoute 날짜·기간 컨트롤 0건 · controls.csv) · AS-IS 호출 인자 [\"SCP0005\", this.spdMain.ActiveSheet.SheetName] 기간 값 없음 · 팝업 [ ~  ~ ]",
   "basis": "SCP0005_DistributionRoute.cs:376",
-  "at": "2026-11-25T17:01:27.514Z",
+  "at": "2026-11-27T03:09:36.393Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -144,7 +144,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 0건 · Search 버튼 없음 · 행 -1 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:01:27.514Z",
+  "at": "2026-11-27T03:09:36.393Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -166,7 +166,7 @@
   "expected": "팝업 목록 순서 = AS-IS ORDER BY",
   "actual": "행 0 — 순서 대조 불가",
   "basis": "",
-  "at": "2026-11-25T17:01:27.514Z",
+  "at": "2026-11-27T03:09:36.394Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -188,7 +188,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:01:27.514Z",
+  "at": "2026-11-27T03:09:36.394Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -212,7 +212,7 @@
   "expected": "팝업 그리드 조작",
   "actual": "팝업에 그리드 없음",
   "basis": "",
-  "at": "2026-11-25T17:01:27.514Z",
+  "at": "2026-11-27T03:09:36.395Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -239,7 +239,7 @@
   "expected": "팝업 텍스트 조건 입력 → 필터",
   "actual": "입력 가능한 텍스트 조건 없음 — 조건 [Excel File:other, Upload Result:period]",
   "basis": "",
-  "at": "2026-11-25T17:01:27.518Z",
+  "at": "2026-11-27T03:09:36.407Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -261,7 +261,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Excel File:other, Upload Result:period]",
   "basis": "",
-  "at": "2026-11-25T17:01:27.518Z",
+  "at": "2026-11-27T03:09:36.407Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -283,7 +283,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:01:27.518Z",
+  "at": "2026-11-27T03:09:36.408Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -305,7 +305,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 0px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:01:27.518Z",
+  "at": "2026-11-27T03:09:36.408Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -324,9 +324,9 @@
   ],
   "result": "PASS",
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
-  "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":910,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"_inputContainer_118t1_62\",\"side\":\"top\",\"box\":true}]",
+  "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":910,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"_inputContainer_1xp9g_80\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:01:27.518Z",
+  "at": "2026-11-27T03:09:36.408Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -347,7 +347,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:01:27.518Z",
+  "at": "2026-11-27T03:09:36.408Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -369,7 +369,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:01:28.363Z",
+  "at": "2026-11-27T03:09:37.330Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -390,7 +390,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:01:29.192Z",
+  "at": "2026-11-27T03:09:38.265Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -412,7 +412,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:01:30.033Z",
+  "at": "2026-11-27T03:09:39.153Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -434,7 +434,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:01:30.863Z",
+  "at": "2026-11-27T03:09:40.045Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -455,7 +455,7 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-25T17:01:31.719Z",
+  "at": "2026-11-27T03:09:40.958Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -477,7 +477,7 @@
   "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
   "actual": "TO-BE 버튼 'Excel Upload' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 113x28",
   "basis": "문서 SCPSSP-4",
-  "at": "2026-11-25T17:01:46.948Z",
+  "at": "2026-11-27T03:10:01.022Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -500,7 +500,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Region Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:01:58.660Z",
+  "at": "2026-11-27T03:10:16.555Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -521,7 +521,7 @@
   "expected": "AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region])",
   "actual": "TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체",
   "basis": "SCP0005_DistributionRoute.cs:344 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.556Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -542,7 +542,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.556Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -563,7 +563,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.556Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -584,7 +584,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.556Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -606,7 +606,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총89,417'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.556Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -627,7 +627,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.556Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -648,7 +648,7 @@
   "expected": "팝업 조건 'City' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'City' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:41",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.557Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -669,7 +669,7 @@
   "expected": "팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Country' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.557Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -691,7 +691,7 @@
   "expected": "AS-IS 조건 라벨 [City, Country]",
   "actual": "TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.557Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -713,7 +713,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Country, City]",
   "basis": "",
-  "at": "2026-11-25T17:01:58.661Z",
+  "at": "2026-11-27T03:10:16.557Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -736,7 +736,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 89417 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:01:58.763Z",
+  "at": "2026-11-27T03:10:16.748Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -758,7 +758,7 @@
   "expected": "AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "at": "2026-11-25T17:01:58.763Z",
+  "at": "2026-11-27T03:10:16.749Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -780,7 +780,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:01:58.763Z",
+  "at": "2026-11-27T03:10:16.749Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -802,7 +802,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:02:01.091Z",
+  "at": "2026-11-27T03:10:19.322Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -824,7 +824,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-25T17:02:08.490Z",
+  "at": "2026-11-27T03:10:27.085Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -845,7 +845,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총56'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:02:08.490Z",
+  "at": "2026-11-27T03:10:27.085Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -866,7 +866,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:02:08.881Z",
+  "at": "2026-11-27T03:10:27.485Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -887,7 +887,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_CitybyCountry.cs:222",
-  "at": "2026-11-25T17:02:08.883Z",
+  "at": "2026-11-27T03:10:27.487Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -910,7 +910,7 @@
   "expected": "'Country'='ZW' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"ZW\",\"city\":\"\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:02:14.099Z",
+  "at": "2026-11-27T03:10:33.587Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -933,7 +933,7 @@
   "expected": "'Country'='ZW' → 값 포함 행만(기준 89417행 중)",
   "actual": "34행 · 전행 포함 true · 컬럼 'Country'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:02:14.099Z",
+  "at": "2026-11-27T03:10:33.587Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -956,7 +956,7 @@
   "expected": "부분 문자열",
   "actual": "값 'ZW' 길이 부족",
   "basis": "",
-  "at": "2026-11-25T17:02:14.099Z",
+  "at": "2026-11-27T03:10:33.587Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -978,7 +978,7 @@
   "expected": "대소문자 무시 — 'zw' 행수 = 'ZW' 행수",
   "actual": "34 vs 34 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:02:16.076Z",
+  "at": "2026-11-27T03:10:35.679Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -1001,7 +1001,7 @@
   "expected": "콤마 'ZW,ZM' → 두 값 모두 조회",
   "actual": "79행 · 'ZW' true · 'ZM' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:02:18.055Z",
+  "at": "2026-11-27T03:10:37.791Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -1022,7 +1022,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:02:21.595Z",
+  "at": "2026-11-27T03:10:42.076Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -1045,7 +1045,7 @@
   "expected": "'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:02:24.135Z",
+  "at": "2026-11-27T03:10:44.713Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -1068,7 +1068,7 @@
   "expected": "'City'='ZWBAT' → 값 포함 행만(기준 89417행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'City'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:02:24.136Z",
+  "at": "2026-11-27T03:10:44.713Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -1091,7 +1091,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1)",
   "actual": "14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:02:26.612Z",
+  "at": "2026-11-27T03:10:47.195Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -1113,7 +1113,7 @@
   "expected": "대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:02:29.061Z",
+  "at": "2026-11-27T03:10:49.727Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -1136,7 +1136,7 @@
   "expected": "콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회",
   "actual": "2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:02:32.037Z",
+  "at": "2026-11-27T03:10:52.687Z",
   "mut": "",
   "mctx": {
    "calls": 11,
@@ -1157,7 +1157,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:02:35.662Z",
+  "at": "2026-11-27T03:10:56.939Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1179,7 +1179,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Country:text, City:text]",
   "basis": "",
-  "at": "2026-11-25T17:02:35.662Z",
+  "at": "2026-11-27T03:10:56.940Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1201,7 +1201,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:02:35.662Z",
+  "at": "2026-11-27T03:10:56.940Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1223,7 +1223,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:02:35.662Z",
+  "at": "2026-11-27T03:10:56.940Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1244,7 +1244,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:02:35.662Z",
+  "at": "2026-11-27T03:10:56.940Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1265,7 +1265,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:02:35.662Z",
+  "at": "2026-11-27T03:10:56.940Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1287,7 +1287,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:02:36.505Z",
+  "at": "2026-11-27T03:10:57.952Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1308,7 +1308,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:02:37.170Z",
+  "at": "2026-11-27T03:10:58.690Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1330,7 +1330,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:02:38.109Z",
+  "at": "2026-11-27T03:10:59.732Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1352,7 +1352,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:02:38.935Z",
+  "at": "2026-11-27T03:11:00.644Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1373,7 +1373,7 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-25T17:02:39.788Z",
+  "at": "2026-11-27T03:11:01.587Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -1395,7 +1395,7 @@
   "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
   "actual": "TO-BE 칸 'From City' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
   "basis": "문서 SCPSSP-4",
-  "at": "2026-11-25T17:02:56.445Z",
+  "at": "2026-11-27T03:11:24.797Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -1418,7 +1418,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Region Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:03:08.312Z",
+  "at": "2026-11-27T03:11:40.087Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1439,7 +1439,7 @@
   "expected": "AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region])",
   "actual": "TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체",
   "basis": "SCP0005_DistributionRoute.cs:362 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.088Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1460,7 +1460,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.088Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1481,7 +1481,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.088Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1502,7 +1502,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.088Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1524,7 +1524,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총89,417'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.088Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1545,7 +1545,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.088Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1566,7 +1566,7 @@
   "expected": "팝업 조건 'City' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'City' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:41",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.089Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1587,7 +1587,7 @@
   "expected": "팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Country' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.089Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1609,7 +1609,7 @@
   "expected": "AS-IS 조건 라벨 [City, Country]",
   "actual": "TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.089Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1631,7 +1631,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Country, City]",
   "basis": "",
-  "at": "2026-11-25T17:03:08.313Z",
+  "at": "2026-11-27T03:11:40.089Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1654,7 +1654,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 89417 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:03:08.405Z",
+  "at": "2026-11-27T03:11:40.265Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1676,7 +1676,7 @@
   "expected": "AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "at": "2026-11-25T17:03:08.406Z",
+  "at": "2026-11-27T03:11:40.266Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1698,7 +1698,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:03:08.406Z",
+  "at": "2026-11-27T03:11:40.266Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1720,7 +1720,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:03:10.717Z",
+  "at": "2026-11-27T03:11:42.796Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1742,7 +1742,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-25T17:03:18.158Z",
+  "at": "2026-11-27T03:11:50.514Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1763,7 +1763,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총56'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:03:18.158Z",
+  "at": "2026-11-27T03:11:50.514Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1784,7 +1784,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:03:18.537Z",
+  "at": "2026-11-27T03:11:50.910Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1805,7 +1805,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_CitybyCountry.cs:222",
-  "at": "2026-11-25T17:03:18.538Z",
+  "at": "2026-11-27T03:11:50.913Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -1828,7 +1828,7 @@
   "expected": "'Country'='ZW' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"ZW\",\"city\":\"\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:03:24.101Z",
+  "at": "2026-11-27T03:11:56.966Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -1851,7 +1851,7 @@
   "expected": "'Country'='ZW' → 값 포함 행만(기준 89417행 중)",
   "actual": "34행 · 전행 포함 true · 컬럼 'Country'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:03:24.102Z",
+  "at": "2026-11-27T03:11:56.966Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -1874,7 +1874,7 @@
   "expected": "부분 문자열",
   "actual": "값 'ZW' 길이 부족",
   "basis": "",
-  "at": "2026-11-25T17:03:24.102Z",
+  "at": "2026-11-27T03:11:56.966Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -1896,7 +1896,7 @@
   "expected": "대소문자 무시 — 'zw' 행수 = 'ZW' 행수",
   "actual": "34 vs 34 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:03:26.252Z",
+  "at": "2026-11-27T03:11:59.025Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -1919,7 +1919,7 @@
   "expected": "콤마 'ZW,ZM' → 두 값 모두 조회",
   "actual": "79행 · 'ZW' true · 'ZM' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:03:28.273Z",
+  "at": "2026-11-27T03:12:01.052Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -1940,7 +1940,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:03:32.045Z",
+  "at": "2026-11-27T03:12:05.160Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -1963,7 +1963,7 @@
   "expected": "'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:03:34.522Z",
+  "at": "2026-11-27T03:12:07.726Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -1986,7 +1986,7 @@
   "expected": "'City'='ZWBAT' → 값 포함 행만(기준 89417행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'City'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:03:34.522Z",
+  "at": "2026-11-27T03:12:07.726Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -2009,7 +2009,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1)",
   "actual": "14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:03:36.970Z",
+  "at": "2026-11-27T03:12:10.258Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -2031,7 +2031,7 @@
   "expected": "대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:03:39.416Z",
+  "at": "2026-11-27T03:12:12.736Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -2054,7 +2054,7 @@
   "expected": "콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회",
   "actual": "2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:03:42.333Z",
+  "at": "2026-11-27T03:12:15.722Z",
   "mut": "",
   "mctx": {
    "calls": 11,
@@ -2075,7 +2075,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:03:45.706Z",
+  "at": "2026-11-27T03:12:19.774Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2097,7 +2097,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Country:text, City:text]",
   "basis": "",
-  "at": "2026-11-25T17:03:45.707Z",
+  "at": "2026-11-27T03:12:19.774Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2119,7 +2119,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:03:45.707Z",
+  "at": "2026-11-27T03:12:19.774Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2141,7 +2141,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:03:45.707Z",
+  "at": "2026-11-27T03:12:19.774Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2162,7 +2162,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:03:45.707Z",
+  "at": "2026-11-27T03:12:19.774Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2183,7 +2183,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:03:45.707Z",
+  "at": "2026-11-27T03:12:19.774Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2205,7 +2205,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:03:46.481Z",
+  "at": "2026-11-27T03:12:20.782Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2226,7 +2226,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:03:47.127Z",
+  "at": "2026-11-27T03:12:21.531Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2248,7 +2248,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:03:48.059Z",
+  "at": "2026-11-27T03:12:22.631Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2270,7 +2270,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:03:48.831Z",
+  "at": "2026-11-27T03:12:23.547Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2287,11 +2287,11 @@
   "egs": [
    "EG337"
   ],
-  "result": "PASS",
-  "expected": "축소 → 조건·버튼 겹침 없음",
-  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
-  "basis": "문서 DM-166",
-  "at": "2026-11-25T17:03:49.586Z",
+  "result": "NA",
+  "expected": "축소 → 조건·버튼 간섭 없음",
+  "actual": "리사이즈 핸들 없음",
+  "basis": "",
+  "at": "2026-11-27T03:12:23.561Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2313,7 +2313,7 @@
   "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
   "actual": "TO-BE 칸 'To City' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
   "basis": "문서 SCPSSP-4",
-  "at": "2026-11-25T17:04:06.606Z",
+  "at": "2026-11-27T03:12:45.424Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -2336,7 +2336,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Region Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2357,7 +2357,7 @@
   "expected": "AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region])",
   "actual": "TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체",
   "basis": "SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2378,7 +2378,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2399,7 +2399,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2420,7 +2420,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2442,7 +2442,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총89,417'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2463,7 +2463,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.555Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2484,7 +2484,7 @@
   "expected": "팝업 조건 'City' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'City' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:41",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.556Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2505,7 +2505,7 @@
   "expected": "팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Country' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.556Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2527,7 +2527,7 @@
   "expected": "AS-IS 조건 라벨 [City, Country]",
   "actual": "TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.556Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2549,7 +2549,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Country, City]",
   "basis": "",
-  "at": "2026-11-25T17:04:18.638Z",
+  "at": "2026-11-27T03:13:04.556Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2572,7 +2572,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 89417 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:04:18.724Z",
+  "at": "2026-11-27T03:13:04.757Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2594,7 +2594,7 @@
   "expected": "AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "at": "2026-11-25T17:04:18.725Z",
+  "at": "2026-11-27T03:13:04.758Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2616,7 +2616,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:04:18.725Z",
+  "at": "2026-11-27T03:13:04.758Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2638,7 +2638,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:04:21.048Z",
+  "at": "2026-11-27T03:13:07.363Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2660,7 +2660,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-25T17:04:28.462Z",
+  "at": "2026-11-27T03:13:15.308Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2681,7 +2681,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총56'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:04:28.462Z",
+  "at": "2026-11-27T03:13:15.308Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2702,7 +2702,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:04:28.842Z",
+  "at": "2026-11-27T03:13:15.707Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2723,7 +2723,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_CitybyCountry.cs:222",
-  "at": "2026-11-25T17:04:28.843Z",
+  "at": "2026-11-27T03:13:15.710Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2746,7 +2746,7 @@
   "expected": "'Country'='ZW' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"ZW\",\"city\":\"\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:04:33.956Z",
+  "at": "2026-11-27T03:13:21.560Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -2769,7 +2769,7 @@
   "expected": "'Country'='ZW' → 값 포함 행만(기준 89417행 중)",
   "actual": "34행 · 전행 포함 true · 컬럼 'Country'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:04:33.956Z",
+  "at": "2026-11-27T03:13:21.560Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -2792,7 +2792,7 @@
   "expected": "부분 문자열",
   "actual": "값 'ZW' 길이 부족",
   "basis": "",
-  "at": "2026-11-25T17:04:33.956Z",
+  "at": "2026-11-27T03:13:21.560Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -2814,7 +2814,7 @@
   "expected": "대소문자 무시 — 'zw' 행수 = 'ZW' 행수",
   "actual": "34 vs 34 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:04:35.907Z",
+  "at": "2026-11-27T03:13:23.594Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -2837,7 +2837,7 @@
   "expected": "콤마 'ZW,ZM' → 두 값 모두 조회",
   "actual": "79행 · 'ZW' true · 'ZM' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:04:37.868Z",
+  "at": "2026-11-27T03:13:25.645Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2858,7 +2858,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:04:41.151Z",
+  "at": "2026-11-27T03:13:29.660Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -2881,7 +2881,7 @@
   "expected": "'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:04:43.640Z",
+  "at": "2026-11-27T03:13:32.187Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -2904,7 +2904,7 @@
   "expected": "'City'='ZWBAT' → 값 포함 행만(기준 89417행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'City'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:04:43.640Z",
+  "at": "2026-11-27T03:13:32.187Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -2927,7 +2927,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1)",
   "actual": "14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:04:46.086Z",
+  "at": "2026-11-27T03:13:34.706Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -2949,7 +2949,7 @@
   "expected": "대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:04:48.518Z",
+  "at": "2026-11-27T03:13:37.205Z",
   "mut": "",
   "mctx": {
    "calls": 11,
@@ -2972,7 +2972,7 @@
   "expected": "콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회",
   "actual": "2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:04:51.387Z",
+  "at": "2026-11-27T03:13:40.179Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -2993,7 +2993,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:04:54.884Z",
+  "at": "2026-11-27T03:13:44.653Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3015,7 +3015,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Country:text, City:text]",
   "basis": "",
-  "at": "2026-11-25T17:04:54.884Z",
+  "at": "2026-11-27T03:13:44.653Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3037,7 +3037,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:04:54.885Z",
+  "at": "2026-11-27T03:13:44.653Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3059,7 +3059,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:04:54.885Z",
+  "at": "2026-11-27T03:13:44.653Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3080,7 +3080,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:04:54.885Z",
+  "at": "2026-11-27T03:13:44.653Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3101,7 +3101,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:04:54.885Z",
+  "at": "2026-11-27T03:13:44.653Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3123,7 +3123,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:04:55.741Z",
+  "at": "2026-11-27T03:13:45.837Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3144,7 +3144,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:04:56.468Z",
+  "at": "2026-11-27T03:13:46.907Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3166,7 +3166,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:04:57.387Z",
+  "at": "2026-11-27T03:13:47.959Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3188,7 +3188,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:04:58.222Z",
+  "at": "2026-11-27T03:13:48.898Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3209,7 +3209,7 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-25T17:04:59.067Z",
+  "at": "2026-11-27T03:13:49.905Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -3230,7 +3230,7 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-25T17:05:11.509Z",
+  "at": "2026-11-27T03:14:06.592Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3251,7 +3251,7 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 'CA' → 'CA'",
   "basis": "문서 EG443",
-  "at": "2026-11-25T17:05:12.416Z",
+  "at": "2026-11-27T03:14:07.605Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3274,7 +3274,7 @@
   "expected": "AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에",
   "actual": "선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'AD'",
   "basis": "SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
-  "at": "2026-11-25T17:05:21.245Z",
+  "at": "2026-11-27T03:14:18.408Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -3295,7 +3295,7 @@
   "expected": "OK → 대상 칸에 선택 값",
   "actual": "대상 'AD' → 'AD' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [COUNTRY] · 칸 값 = 고른 행(1행) 값 · 같은 행 반영 칸 [FROM_CITY 'ADCAN'→'ADALV', FROM_CITY_NAME 'CANILLO, ANDORRA'→'ANDORRA LA VELLA, ANDORRA']",
   "basis": "SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:05:25.705Z",
+  "at": "2026-11-27T03:14:24.153Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -3316,7 +3316,7 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-25T17:05:25.706Z",
+  "at": "2026-11-27T03:14:24.155Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -3337,7 +3337,7 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal",
   "actual": "FROM_COUNTRY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:05:34.633Z",
+  "at": "2026-11-27T03:14:37.071Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3358,7 +3358,7 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-25T17:05:34.633Z",
+  "at": "2026-11-27T03:14:37.071Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3379,7 +3379,7 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText]",
   "basis": "",
-  "at": "2026-11-25T17:05:34.738Z",
+  "at": "2026-11-27T03:14:37.309Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3400,7 +3400,7 @@
   "expected": "Delete 키 값 삭제 허용",
   "actual": "'CA'→'CA'",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:05:35.249Z",
+  "at": "2026-11-27T03:14:37.859Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3422,7 +3422,7 @@
   "expected": "붙여넣기 → FROM_COUNTRY = 원천값 · 코드 컬럼 동반(문서 DM-18)",
   "actual": "값 ''→'CN' (원천 'CN') · 바뀐 컬럼 [FROM_COUNTRY] · 원천과 같은 [FROM_COUNTRY]",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:05:36.593Z",
+  "at": "2026-11-27T03:14:39.571Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3443,7 +3443,7 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ' · 메시지 ''",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-25T17:05:37.982Z",
+  "at": "2026-11-27T03:14:41.040Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3465,7 +3465,7 @@
   "expected": "AS-IS spdMain_CellDoubleClick 팝업(SCP0005_DistributionRoutePopup) 열림",
   "actual": "신규행 ROUTE_ID 더블클릭: 클릭 후 대화상자 없음",
   "basis": "SCP0005_DistributionRoute.cs:1100",
-  "at": "2026-11-25T17:06:00.417Z",
+  "at": "2026-11-27T03:15:07.319Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3486,7 +3486,7 @@
   "expected": "선택 시험",
   "actual": "신규행 ROUTE_ID 더블클릭: 안 열림",
   "basis": "",
-  "at": "2026-11-25T17:06:23.115Z",
+  "at": "2026-11-27T03:15:34.168Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3507,7 +3507,7 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1100) → 메타 FPModal/FPTextModal",
   "actual": "ROUTE_ID 메타 입력 방식 [FPText,] · 직접 편집 false (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1100",
-  "at": "2026-11-25T17:06:35.701Z",
+  "at": "2026-11-27T03:15:51.578Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3528,7 +3528,7 @@
   "expected": "AS-IS 아이콘 셀 [FROM_CITY,FROM_COUNTRY,TO_CITY,TO_COUNTRY] 에 ROUTE_ID 없음 → 아이콘 없음",
   "actual": "아이콘 false · 셀 클래스 'wj-cell wj-frozen wj-frozen-col-left wj-frozen-col wj-align-right wj-state-active wj-state-selected' · 메타 [FPText,]",
   "basis": "cell_rules.csv SCP0005_DistributionRoute.cs:591 CellType=cellTypeImage(TextCellType",
-  "at": "2026-11-25T17:06:35.714Z",
+  "at": "2026-11-27T03:15:51.614Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3549,7 +3549,7 @@
   "expected": "Delete 키 값 삭제 허용",
   "actual": "'9917'→'9917'",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:06:36.494Z",
+  "at": "2026-11-27T03:15:52.197Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3569,9 +3569,9 @@
   ],
   "result": "NA",
   "expected": "붙여넣기 → ROUTE_ID = 원천값 · 코드 컬럼 동반(문서 DM-18)",
-  "actual": "값 '9917'→'9917' (원천 '11190') · 바뀐 컬럼 [] · 원천과 같은 []",
+  "actual": "값 '9917'→'9917' (원천 '11192') · 바뀐 컬럼 [] · 원천과 같은 []",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:06:38.151Z",
+  "at": "2026-11-27T03:15:53.557Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3592,7 +3592,7 @@
   "expected": "Key-in 잘못된 값",
   "actual": "FPTextModal 아님/편집 불가 (메타 FPText, · 편집 false)",
   "basis": "",
-  "at": "2026-11-25T17:06:38.151Z",
+  "at": "2026-11-27T03:15:53.557Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -3615,7 +3615,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Region Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.746Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3636,7 +3636,7 @@
   "expected": "AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region])",
   "actual": "TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체",
   "basis": "SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3657,7 +3657,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3678,7 +3678,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3699,7 +3699,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3721,7 +3721,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총89,417'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3742,7 +3742,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-25T17:06:50.208Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3763,7 +3763,7 @@
   "expected": "팝업 조건 'City' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'City' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:41",
-  "at": "2026-11-25T17:06:50.209Z",
+  "at": "2026-11-27T03:16:09.747Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3784,7 +3784,7 @@
   "expected": "팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Country' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "at": "2026-11-25T17:06:50.209Z",
+  "at": "2026-11-27T03:16:09.748Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3806,7 +3806,7 @@
   "expected": "AS-IS 조건 라벨 [City, Country]",
   "actual": "TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "at": "2026-11-25T17:06:50.209Z",
+  "at": "2026-11-27T03:16:09.748Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3828,7 +3828,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Country, City]",
   "basis": "",
-  "at": "2026-11-25T17:06:50.209Z",
+  "at": "2026-11-27T03:16:09.748Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3851,7 +3851,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 89417 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:06:50.292Z",
+  "at": "2026-11-27T03:16:09.931Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3873,7 +3873,7 @@
   "expected": "AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "at": "2026-11-25T17:06:50.293Z",
+  "at": "2026-11-27T03:16:09.932Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3895,7 +3895,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:06:50.293Z",
+  "at": "2026-11-27T03:16:09.932Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -3917,7 +3917,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:06:52.626Z",
+  "at": "2026-11-27T03:16:12.494Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -3939,7 +3939,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-25T17:07:00.041Z",
+  "at": "2026-11-27T03:16:20.422Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -3960,7 +3960,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총56'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:07:00.041Z",
+  "at": "2026-11-27T03:16:20.422Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -3981,7 +3981,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:07:00.419Z",
+  "at": "2026-11-27T03:16:20.822Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -4002,7 +4002,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_CitybyCountry.cs:222",
-  "at": "2026-11-25T17:07:00.420Z",
+  "at": "2026-11-27T03:16:20.825Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -4025,7 +4025,7 @@
   "expected": "'Country'='ZW' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"ZW\",\"city\":\"\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:07:05.492Z",
+  "at": "2026-11-27T03:16:26.934Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -4048,7 +4048,7 @@
   "expected": "'Country'='ZW' → 값 포함 행만(기준 89417행 중)",
   "actual": "34행 · 전행 포함 true · 컬럼 'Country'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:07:05.492Z",
+  "at": "2026-11-27T03:16:26.934Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -4071,7 +4071,7 @@
   "expected": "부분 문자열",
   "actual": "값 'ZW' 길이 부족",
   "basis": "",
-  "at": "2026-11-25T17:07:05.492Z",
+  "at": "2026-11-27T03:16:26.934Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -4093,7 +4093,7 @@
   "expected": "대소문자 무시 — 'zw' 행수 = 'ZW' 행수",
   "actual": "34 vs 34 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:07:07.472Z",
+  "at": "2026-11-27T03:16:28.983Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -4116,7 +4116,7 @@
   "expected": "콤마 'ZW,ZM' → 두 값 모두 조회",
   "actual": "79행 · 'ZW' true · 'ZM' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:07:09.498Z",
+  "at": "2026-11-27T03:16:31.045Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -4137,7 +4137,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:07:13.129Z",
+  "at": "2026-11-27T03:16:34.936Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -4160,7 +4160,7 @@
   "expected": "'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:07:15.780Z",
+  "at": "2026-11-27T03:16:37.546Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -4183,7 +4183,7 @@
   "expected": "'City'='ZWBAT' → 값 포함 행만(기준 89417행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'City'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:07:15.780Z",
+  "at": "2026-11-27T03:16:37.546Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -4206,7 +4206,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1)",
   "actual": "14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:07:18.216Z",
+  "at": "2026-11-27T03:16:40.102Z",
   "mut": "",
   "mctx": {
    "calls": 11,
@@ -4228,7 +4228,7 @@
   "expected": "대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:07:21.020Z",
+  "at": "2026-11-27T03:16:42.606Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -4251,7 +4251,7 @@
   "expected": "콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회",
   "actual": "2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:07:23.874Z",
+  "at": "2026-11-27T03:16:45.572Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -4272,7 +4272,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:07:27.220Z",
+  "at": "2026-11-27T03:16:50.180Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4294,7 +4294,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Country:text, City:text]",
   "basis": "",
-  "at": "2026-11-25T17:07:27.220Z",
+  "at": "2026-11-27T03:16:50.180Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4316,7 +4316,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:07:27.220Z",
+  "at": "2026-11-27T03:16:50.180Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4338,7 +4338,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:07:27.220Z",
+  "at": "2026-11-27T03:16:50.180Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4359,7 +4359,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:07:27.220Z",
+  "at": "2026-11-27T03:16:50.180Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4380,7 +4380,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:07:27.220Z",
+  "at": "2026-11-27T03:16:50.180Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4402,7 +4402,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:07:28.163Z",
+  "at": "2026-11-27T03:16:51.398Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4423,7 +4423,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:07:28.905Z",
+  "at": "2026-11-27T03:16:52.376Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4445,7 +4445,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:07:29.836Z",
+  "at": "2026-11-27T03:16:53.456Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4467,7 +4467,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:07:30.652Z",
+  "at": "2026-11-27T03:16:54.395Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4484,11 +4484,11 @@
   "egs": [
    "EG337"
   ],
-  "result": "PASS",
-  "expected": "축소 → 조건·버튼 겹침 없음",
-  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
-  "basis": "문서 DM-166",
-  "at": "2026-11-25T17:07:31.524Z",
+  "result": "NA",
+  "expected": "축소 → 조건·버튼 간섭 없음",
+  "actual": "리사이즈 핸들 없음",
+  "basis": "",
+  "at": "2026-11-27T03:16:54.410Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -4509,7 +4509,7 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-25T17:07:44.133Z",
+  "at": "2026-11-27T03:17:11.157Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4530,7 +4530,7 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 'CAWND' → 'CAWND'",
   "basis": "문서 EG443",
-  "at": "2026-11-25T17:07:45.049Z",
+  "at": "2026-11-27T03:17:12.155Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4553,7 +4553,7 @@
   "expected": "AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에",
   "actual": "선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'ADCAN'",
   "basis": "SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
-  "at": "2026-11-25T17:07:53.545Z",
+  "at": "2026-11-27T03:17:22.920Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -4574,7 +4574,7 @@
   "expected": "OK → 대상 칸에 선택 값",
   "actual": "대상 'ADCAN' → 'ADALV' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [CITY]",
   "basis": "SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:07:58.077Z",
+  "at": "2026-11-27T03:17:28.814Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -4595,7 +4595,7 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-25T17:07:58.078Z",
+  "at": "2026-11-27T03:17:28.818Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -4616,7 +4616,7 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal",
   "actual": "FROM_CITY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:08:06.903Z",
+  "at": "2026-11-27T03:17:41.707Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -4637,7 +4637,7 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-25T17:08:06.903Z",
+  "at": "2026-11-27T03:17:41.707Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -4658,7 +4658,7 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText]",
   "basis": "",
-  "at": "2026-11-25T17:08:06.948Z",
+  "at": "2026-11-27T03:17:41.788Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4679,10 +4679,10 @@
   "expected": "Delete 키 값 삭제 허용",
   "actual": "'CAWND'→'CAWND'",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:08:07.518Z",
+  "at": "2026-11-27T03:17:42.597Z",
   "mut": "",
   "mctx": {
-   "calls": 5,
+   "calls": 4,
    "rows": 89418,
    "req": 0
   }
@@ -4699,12 +4699,12 @@
   ],
   "result": "PASS",
   "expected": "붙여넣기 → FROM_CITY = 원천값 · 코드 컬럼 동반(문서 DM-18)",
-  "actual": "값 'CAWND'→'CNCKG' (원천 'CNCKG') · 바뀐 컬럼 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME] · 원천과 같은 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME]",
+  "actual": "값 ''→'CNCKG' (원천 'CNCKG') · 바뀐 컬럼 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME] · 원천과 같은 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME]",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:08:08.787Z",
+  "at": "2026-11-27T03:17:44.267Z",
   "mut": "",
   "mctx": {
-   "calls": 6,
+   "calls": 5,
    "rows": 89418,
    "req": 0
   }
@@ -4722,10 +4722,10 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2' · 메시지 ''",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-25T17:08:10.171Z",
+  "at": "2026-11-27T03:17:45.756Z",
   "mut": "",
   "mctx": {
-   "calls": 7,
+   "calls": 6,
    "rows": 89418,
    "req": 0
   }
@@ -4745,7 +4745,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Region Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:08:22.369Z",
+  "at": "2026-11-27T03:18:02.151Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4766,7 +4766,7 @@
   "expected": "AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region])",
   "actual": "TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체",
   "basis": "SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "at": "2026-11-25T17:08:22.369Z",
+  "at": "2026-11-27T03:18:02.152Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4787,7 +4787,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.152Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4808,7 +4808,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.152Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4829,7 +4829,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.152Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4851,7 +4851,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총89,417'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.152Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4872,7 +4872,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.153Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4893,7 +4893,7 @@
   "expected": "팝업 조건 'City' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'City' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:41",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.156Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4914,7 +4914,7 @@
   "expected": "팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Country' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.156Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4936,7 +4936,7 @@
   "expected": "AS-IS 조건 라벨 [City, Country]",
   "actual": "TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.156Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4958,7 +4958,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Country, City]",
   "basis": "",
-  "at": "2026-11-25T17:08:22.370Z",
+  "at": "2026-11-27T03:18:02.156Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -4981,7 +4981,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 89417 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:08:22.465Z",
+  "at": "2026-11-27T03:18:02.356Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5003,7 +5003,7 @@
   "expected": "AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "at": "2026-11-25T17:08:22.465Z",
+  "at": "2026-11-27T03:18:02.356Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5025,7 +5025,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:08:22.465Z",
+  "at": "2026-11-27T03:18:02.356Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5047,7 +5047,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:08:24.774Z",
+  "at": "2026-11-27T03:18:04.953Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -5069,7 +5069,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-25T17:08:32.187Z",
+  "at": "2026-11-27T03:18:12.824Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -5090,7 +5090,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총56'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:08:32.187Z",
+  "at": "2026-11-27T03:18:12.824Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -5111,7 +5111,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:08:32.566Z",
+  "at": "2026-11-27T03:18:13.221Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -5132,7 +5132,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_CitybyCountry.cs:222",
-  "at": "2026-11-25T17:08:32.567Z",
+  "at": "2026-11-27T03:18:13.224Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -5155,7 +5155,7 @@
   "expected": "'Country'='ZW' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"ZW\",\"city\":\"\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:08:37.744Z",
+  "at": "2026-11-27T03:18:19.102Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -5178,7 +5178,7 @@
   "expected": "'Country'='ZW' → 값 포함 행만(기준 89417행 중)",
   "actual": "34행 · 전행 포함 true · 컬럼 'Country'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:08:37.744Z",
+  "at": "2026-11-27T03:18:19.103Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -5201,7 +5201,7 @@
   "expected": "부분 문자열",
   "actual": "값 'ZW' 길이 부족",
   "basis": "",
-  "at": "2026-11-25T17:08:37.744Z",
+  "at": "2026-11-27T03:18:19.103Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -5223,7 +5223,7 @@
   "expected": "대소문자 무시 — 'zw' 행수 = 'ZW' 행수",
   "actual": "34 vs 34 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:08:39.709Z",
+  "at": "2026-11-27T03:18:21.174Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -5246,7 +5246,7 @@
   "expected": "콤마 'ZW,ZM' → 두 값 모두 조회",
   "actual": "79행 · 'ZW' true · 'ZM' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:08:42.020Z",
+  "at": "2026-11-27T03:18:23.248Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -5267,7 +5267,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:08:45.578Z",
+  "at": "2026-11-27T03:18:27.197Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -5290,7 +5290,7 @@
   "expected": "'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:08:48.085Z",
+  "at": "2026-11-27T03:18:29.725Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -5313,7 +5313,7 @@
   "expected": "'City'='ZWBAT' → 값 포함 행만(기준 89417행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'City'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:08:48.085Z",
+  "at": "2026-11-27T03:18:29.725Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -5336,7 +5336,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1)",
   "actual": "14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:08:50.516Z",
+  "at": "2026-11-27T03:18:32.200Z",
   "mut": "",
   "mctx": {
    "calls": 11,
@@ -5358,7 +5358,7 @@
   "expected": "대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:08:52.957Z",
+  "at": "2026-11-27T03:18:34.718Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -5381,7 +5381,7 @@
   "expected": "콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회",
   "actual": "2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:08:56.061Z",
+  "at": "2026-11-27T03:18:37.652Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -5402,7 +5402,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:08:59.357Z",
+  "at": "2026-11-27T03:18:41.774Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5424,7 +5424,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Country:text, City:text]",
   "basis": "",
-  "at": "2026-11-25T17:08:59.357Z",
+  "at": "2026-11-27T03:18:41.775Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5446,7 +5446,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:08:59.357Z",
+  "at": "2026-11-27T03:18:41.775Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5468,7 +5468,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:08:59.357Z",
+  "at": "2026-11-27T03:18:41.775Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5489,7 +5489,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:08:59.357Z",
+  "at": "2026-11-27T03:18:41.775Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5510,7 +5510,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:08:59.357Z",
+  "at": "2026-11-27T03:18:41.775Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5532,7 +5532,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:09:00.299Z",
+  "at": "2026-11-27T03:18:43.012Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5553,7 +5553,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:09:01.008Z",
+  "at": "2026-11-27T03:18:43.909Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5575,7 +5575,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:09:01.929Z",
+  "at": "2026-11-27T03:18:44.964Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5597,7 +5597,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:09:02.720Z",
+  "at": "2026-11-27T03:18:45.873Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5618,7 +5618,7 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-25T17:09:03.579Z",
+  "at": "2026-11-27T03:18:46.810Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -5639,7 +5639,7 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-25T17:09:16.121Z",
+  "at": "2026-11-27T03:19:04.073Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5660,7 +5660,7 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 'CAWND' → 'CAWND'",
   "basis": "문서 EG443",
-  "at": "2026-11-25T17:09:17.050Z",
+  "at": "2026-11-27T03:19:05.055Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5683,7 +5683,7 @@
   "expected": "AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에",
   "actual": "선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'ADCAN'",
   "basis": "SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
-  "at": "2026-11-25T17:09:25.715Z",
+  "at": "2026-11-27T03:19:15.953Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -5704,7 +5704,7 @@
   "expected": "OK → 대상 칸에 선택 값",
   "actual": "대상 'ADCAN' → 'ADALV' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [CITY]",
   "basis": "SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:09:30.298Z",
+  "at": "2026-11-27T03:19:21.607Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -5725,7 +5725,7 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-25T17:09:30.299Z",
+  "at": "2026-11-27T03:19:21.610Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -5746,7 +5746,7 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal",
   "actual": "TO_CITY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:09:39.693Z",
+  "at": "2026-11-27T03:19:34.956Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -5767,7 +5767,7 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-25T17:09:39.693Z",
+  "at": "2026-11-27T03:19:34.956Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -5788,7 +5788,7 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText]",
   "basis": "",
-  "at": "2026-11-25T17:09:39.789Z",
+  "at": "2026-11-27T03:19:35.035Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5807,9 +5807,9 @@
   ],
   "result": "NA",
   "expected": "Delete 키 값 삭제 허용",
-  "actual": "'CAWND'→''",
+  "actual": "'CAWND'→'CAWND'",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:09:40.331Z",
+  "at": "2026-11-27T03:19:35.850Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -5831,7 +5831,7 @@
   "expected": "붙여넣기 → TO_CITY = 원천값 · 코드 컬럼 동반(문서 DM-18)",
   "actual": "값 ''→'KRCOJ' (원천 'KRCOJ') · 바뀐 컬럼 [TO_COUNTRY,TO_CITY,TO_CITY_NAME] · 원천과 같은 [TO_COUNTRY,TO_CITY,TO_CITY_NAME]",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:09:41.581Z",
+  "at": "2026-11-27T03:19:37.588Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -5852,7 +5852,7 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2' · 메시지 ''",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-25T17:09:42.985Z",
+  "at": "2026-11-27T03:19:39.133Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -5875,7 +5875,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Region Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.443Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5896,7 +5896,7 @@
   "expected": "AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region])",
   "actual": "TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체",
   "basis": "SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.444Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5917,7 +5917,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.444Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5938,7 +5938,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.444Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5959,7 +5959,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.444Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -5981,7 +5981,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총89,417'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.444Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6002,7 +6002,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-25T17:09:54.958Z",
+  "at": "2026-11-27T03:19:55.444Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6023,7 +6023,7 @@
   "expected": "팝업 조건 'City' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'City' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:41",
-  "at": "2026-11-25T17:09:54.959Z",
+  "at": "2026-11-27T03:19:55.445Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6044,7 +6044,7 @@
   "expected": "팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Country' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "at": "2026-11-25T17:09:54.959Z",
+  "at": "2026-11-27T03:19:55.446Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6066,7 +6066,7 @@
   "expected": "AS-IS 조건 라벨 [City, Country]",
   "actual": "TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "at": "2026-11-25T17:09:54.959Z",
+  "at": "2026-11-27T03:19:55.446Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6088,7 +6088,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Country, City]",
   "basis": "",
-  "at": "2026-11-25T17:09:54.959Z",
+  "at": "2026-11-27T03:19:55.447Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6111,7 +6111,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 89417 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-25T17:09:55.049Z",
+  "at": "2026-11-27T03:19:55.640Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6133,7 +6133,7 @@
   "expected": "AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "at": "2026-11-25T17:09:55.049Z",
+  "at": "2026-11-27T03:19:55.640Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6155,7 +6155,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-25T17:09:55.049Z",
+  "at": "2026-11-27T03:19:55.640Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6177,7 +6177,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:09:57.380Z",
+  "at": "2026-11-27T03:19:58.250Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6199,7 +6199,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-25T17:10:04.786Z",
+  "at": "2026-11-27T03:20:06.187Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6220,7 +6220,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총56'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:10:04.786Z",
+  "at": "2026-11-27T03:20:06.187Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6241,7 +6241,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-25T17:10:05.161Z",
+  "at": "2026-11-27T03:20:06.580Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6262,7 +6262,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_CitybyCountry.cs:222",
-  "at": "2026-11-25T17:10:05.163Z",
+  "at": "2026-11-27T03:20:06.583Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6285,7 +6285,7 @@
   "expected": "'Country'='ZW' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"ZW\",\"city\":\"\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:10:10.320Z",
+  "at": "2026-11-27T03:20:13.642Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -6308,7 +6308,7 @@
   "expected": "'Country'='ZW' → 값 포함 행만(기준 89417행 중)",
   "actual": "34행 · 전행 포함 true · 컬럼 'Country'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:10:10.320Z",
+  "at": "2026-11-27T03:20:13.642Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -6331,7 +6331,7 @@
   "expected": "부분 문자열",
   "actual": "값 'ZW' 길이 부족",
   "basis": "",
-  "at": "2026-11-25T17:10:10.320Z",
+  "at": "2026-11-27T03:20:13.642Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -6353,7 +6353,7 @@
   "expected": "대소문자 무시 — 'zw' 행수 = 'ZW' 행수",
   "actual": "34 vs 34 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:10:12.298Z",
+  "at": "2026-11-27T03:20:15.678Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -6376,7 +6376,7 @@
   "expected": "콤마 'ZW,ZM' → 두 값 모두 조회",
   "actual": "79행 · 'ZW' true · 'ZM' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:10:14.247Z",
+  "at": "2026-11-27T03:20:17.755Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -6397,7 +6397,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:10:17.636Z",
+  "at": "2026-11-27T03:20:21.611Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -6420,7 +6420,7 @@
   "expected": "'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-25T17:10:20.145Z",
+  "at": "2026-11-27T03:20:24.216Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -6443,7 +6443,7 @@
   "expected": "'City'='ZWBAT' → 값 포함 행만(기준 89417행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'City'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:10:20.145Z",
+  "at": "2026-11-27T03:20:24.216Z",
   "mut": "",
   "mctx": {
    "calls": 9,
@@ -6466,7 +6466,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1)",
   "actual": "14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-25T17:10:22.561Z",
+  "at": "2026-11-27T03:20:26.712Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -6488,7 +6488,7 @@
   "expected": "대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-25T17:10:24.966Z",
+  "at": "2026-11-27T03:20:29.242Z",
   "mut": "",
   "mctx": {
    "calls": 11,
@@ -6511,7 +6511,7 @@
   "expected": "콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회",
   "actual": "2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-25T17:10:27.855Z",
+  "at": "2026-11-27T03:20:32.191Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -6532,7 +6532,7 @@
   "expected": "조건 비우고 재조회 → 기준 89417행",
   "actual": "89417행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-25T17:10:31.272Z",
+  "at": "2026-11-27T03:20:36.718Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6554,7 +6554,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Country:text, City:text]",
   "basis": "",
-  "at": "2026-11-25T17:10:31.272Z",
+  "at": "2026-11-27T03:20:36.718Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6576,7 +6576,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:10:31.272Z",
+  "at": "2026-11-27T03:20:36.718Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6598,7 +6598,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-25T17:10:31.272Z",
+  "at": "2026-11-27T03:20:36.718Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6619,7 +6619,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-25T17:10:31.272Z",
+  "at": "2026-11-27T03:20:36.718Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6640,7 +6640,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-25T17:10:31.272Z",
+  "at": "2026-11-27T03:20:36.718Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6662,7 +6662,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:10:32.197Z",
+  "at": "2026-11-27T03:20:37.895Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6683,7 +6683,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:10:32.907Z",
+  "at": "2026-11-27T03:20:38.933Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6705,7 +6705,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:10:33.844Z",
+  "at": "2026-11-27T03:20:40.079Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6727,7 +6727,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-25T17:10:34.694Z",
+  "at": "2026-11-27T03:20:41.031Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6744,11 +6744,11 @@
   "egs": [
    "EG337"
   ],
-  "result": "PASS",
-  "expected": "축소 → 조건·버튼 겹침 없음",
-  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
-  "basis": "문서 DM-166",
-  "at": "2026-11-25T17:10:35.553Z",
+  "result": "NA",
+  "expected": "축소 → 조건·버튼 간섭 없음",
+  "actual": "리사이즈 핸들 없음",
+  "basis": "",
+  "at": "2026-11-27T03:20:41.049Z",
   "mut": "",
   "mctx": {
    "calls": 13,
@@ -6769,7 +6769,7 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-25T17:10:47.838Z",
+  "at": "2026-11-27T03:20:58.167Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6790,7 +6790,7 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 'CA' → 'CA'",
   "basis": "문서 EG443",
-  "at": "2026-11-25T17:10:48.737Z",
+  "at": "2026-11-27T03:20:59.178Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -6813,7 +6813,7 @@
   "expected": "AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에",
   "actual": "선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'AD'",
   "basis": "SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
-  "at": "2026-11-25T17:10:57.531Z",
+  "at": "2026-11-27T03:21:09.784Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -6834,7 +6834,7 @@
   "expected": "OK → 대상 칸에 선택 값",
   "actual": "대상 'AD' → 'AD' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [COUNTRY] · 칸 값 = 고른 행(1행) 값 · 같은 행 반영 칸 [TO_CITY 'ADCAN'→'ADALV', TO_CITY_NAME 'CANILLO, ANDORRA'→'ANDORRA LA VELLA, ANDORRA']",
   "basis": "SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:11:02.088Z",
+  "at": "2026-11-27T03:21:15.434Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -6855,7 +6855,7 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-25T17:11:02.090Z",
+  "at": "2026-11-27T03:21:15.437Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -6876,7 +6876,7 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal",
   "actual": "TO_COUNTRY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
-  "at": "2026-11-25T17:11:11.042Z",
+  "at": "2026-11-27T03:21:28.629Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -6897,7 +6897,7 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-25T17:11:11.042Z",
+  "at": "2026-11-27T03:21:28.629Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -6918,7 +6918,7 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText]",
   "basis": "",
-  "at": "2026-11-25T17:11:11.076Z",
+  "at": "2026-11-27T03:21:28.863Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -6939,7 +6939,7 @@
   "expected": "Delete 키 값 삭제 허용",
   "actual": "'CA'→'CA'",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:11:11.652Z",
+  "at": "2026-11-27T03:21:29.385Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -6961,7 +6961,7 @@
   "expected": "붙여넣기 → TO_COUNTRY = 원천값 · 코드 컬럼 동반(문서 DM-18)",
   "actual": "값 ''→'KR' (원천 'KR') · 바뀐 컬럼 [TO_COUNTRY] · 원천과 같은 [TO_COUNTRY]",
   "basis": "문서 DM-18",
-  "at": "2026-11-25T17:11:13.023Z",
+  "at": "2026-11-27T03:21:31.066Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -6982,7 +6982,7 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ' · 메시지 ''",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-25T17:11:14.426Z",
+  "at": "2026-11-27T03:21:32.584Z",
   "mut": "",
   "mctx": {
    "calls": 2,

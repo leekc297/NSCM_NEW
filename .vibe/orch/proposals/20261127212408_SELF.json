@@ -1,0 +1,169 @@
+{
+  "id": "20261127212408_SELF",
+  "at": "2026-11-27T21:24:08+09:00",
+  "ms": 1795782248905,
+  "source": "self",
+  "status": "applied",
+  "sig": "fsretry remaining writers",
+  "title": "VM 상태 파일 쓰기 재시도 누락 4곳(orch-vision writeJson, orch-ledger writeAll·setMode·재개 기록) 보완과 시험이 모듈별 쓰기 함수 정의를 검사하게 함",
+  "evidence": "오류 서명 orch-history.writeMd 11건, orch-improve.changelogSelf 9건, orch-improve.writeJson 6건, orch-watch.writeJson 3건, orch-ladder.writeJson 3건, orch-agent.writeJson 1건(vm_errors.jsonl 126~133행). 재시도 없이 바로 쓰는 곳: tools/VibeManager/orch-vision.js:20 writeJson(fs.writeFileSync(f)), orch-ledger.js:31 writeAll, :97 setMode, :118 재개 기록. 시험 tools/VibeManager/test/t_fs_retry.js:21 대상 12개에 orch-vision.js, orch-ledger.js 없고 includes 검사만 함",
+  "targets": [
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/orch-ledger.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_vision_first.js"
+  ],
+  "before_after": "orch-vision.js writeJson, orch-ledger.js writeAll·setMode·재개 기록 쓰기가 fs.writeFileSync 직접 호출 → require('./fs-retry').writeFileSyncRetry 호출. t_fs_retry.js 21행 대상 12개 → 14개(orch-vision.js, orch-ledger.js 추가), 추가로 orch-*.js 의 'const writeJson =' 정의 본문에 fs.writeFileSync( 가 대상 파일을 바로 쓰면(임시 '.t' 파일 쓰기 뒤 replaceFile 은 허용) FAIL 하는 검사 1개 추가",
+  "verify": "grep -c \"fs.writeFileSync(\" tools/VibeManager/orch-vision.js : 반영 전 1 → 반영 뒤 기대 0. grep -c \"fs.writeFileSync(\" tools/VibeManager/orch-ledger.js : 반영 전 3 → 반영 뒤 기대 0. node tools/VibeManager/test/t_fs_retry.js tools/VibeManager : 반영 전 미측정 → 반영 뒤 기대 PASS 줄 3개 증가(orch-vision.js, orch-ledger.js 재시도 쓰기, writeJson 정의 검사)",
+  "rollback": "반영 백업 .bak_<태그> 사본으로 3개 파일 복원 또는 VMO 개선안 탭 되돌리기",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 종류 결함(Windows 파일 쓰기 UNKNOWN open)이 6개 모듈에서 11-23~11-27 사이 33건 남. 모듈마다 사고 뒤에 재시도를 붙임(orch-improve, orch-watch, orch-ladder, orch-history 11-26 → orch-agent 11-27 10:46 사고 뒤 11-27 보완). 재발 2건 이상 조건 참. 공통 원인 = 쓰기 함수를 모듈마다 따로 정의하고 시험(t_fs_retry.js:21)은 파일에 fs-retry 문자열이 있는지만 봄. orch-history.js 는 write",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T21:24:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T21:29:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2136, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261127_self2124"
+    },
+    {
+      "at": "2026-11-27T21:29:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T21:39:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-ledger.js, orch-vision.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-27T21:39:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-11-27 21:29:22: grep vision 1, ledger 3, t_fs_retry PASS 18 ALL PASS. 반영 뒤 2026-11-27 21:29:55: grep vision 0, ledger 0, t_fs_retry PASS 21 ALL PASS. node --check 3개 파일 통과. 새 검사를 HEAD 원문 orch-vision writeJson에 돌린 결과 'flagged: f'. run_all.js 'ALL OK 파일 123/123 PASS 2139 FAIL 0 278.3s'. doc_ · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-vision.js.style.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-11-27T21-29-07_claude_orch.log",
+      "sec": 359,
+      "costUsd": 0.8401117,
+      "files": [
+        "Doc/_doc_style/orch-vision.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/test/t_fs_retry.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:03:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S5",
+  "selfKey": "orch-agent.writeJson | UNKNOWN: unknown error, open '<path>'",
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-vision.js",
+        "fn": "writeJson"
+      },
+      {
+        "file": "orch-ledger.js",
+        "fn": "writeAll"
+      },
+      {
+        "file": "orch-ledger.js",
+        "fn": "setMode"
+      }
+    ],
+    "events": [
+      {
+        "type": "vm_errors.jsonl",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_vision_first.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795782250149,
+  "autoFp": "50d070e608",
+  "applyStartMs": 1795782547029,
+  "verifyJudge": {
+    "at": "2026-11-27T21:35:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261127_self2124",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-ledger.js",
+    "orch-vision.js"
+  ],
+  "appliedMs": 1795783196655,
+  "synced": [
+    "orch-ledger.js",
+    "orch-vision.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"fs.writeFileSync(\" orch-vision.js 1 → 0, orch-ledger.js 3 → 0. node test/t_fs_retry.js tools/VibeManager PASS 18줄 → 21줄 ALL PASS(추가: 'orch-vision.js 가 재시도 쓰기를 씀', 'orch-ledger.js 가 재시도 쓰기를 씀', 'orch-*.js writeJson 정의가 대상 파일을 바로 쓰지 않음 정의 12개')"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-vision.js",
+      "tools/VibeManager/orch-ledger.js",
+      "tools/VibeManager/test/t_fs_retry.js"
+    ],
+    "verify_result": "반영 전 2026-11-27 21:29:22: grep vision 1, ledger 3, t_fs_retry PASS 18 ALL PASS. 반영 뒤 2026-11-27 21:29:55: grep vision 0, ledger 0, t_fs_retry PASS 21 ALL PASS. node --check 3개 파일 통과. 새 검사를 HEAD 원문 orch-vision writeJson에 돌린 결과 'flagged: f'. run_all.js 'ALL OK 파일 123/123 PASS 2139 FAIL 0 278.3s'. doc_style --quiet: 'orch-vision.js | 문장 41 | 위반 0', 'orch-ledger.js | 문장 60 | 위반 0'(반영 전 0, 0). 확인 끝 시각 2026-11-27 21:34:48",
+    "note": "targets 의 나머지 테스트 8개는 전체 시험 PASS여서 고치지 않음. orch-vision.js diff 53줄 중 이번 변경은 20행 1줄이고 나머지는 반영 전부터 있던 다른 작업의 미커밋 변경임. 저장소 밖 임시 파일 C:\\Users\\LG\\AppData\\Local\\Temp\\redchk_writejson.js 는 삭제에 승인이 필요해 남겨 둠."
+  },
+  "snap": "prop_20261127212408_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

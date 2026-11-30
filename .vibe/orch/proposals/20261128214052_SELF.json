@@ -1,0 +1,40 @@
+{
+  "id": "20261128214052_SELF",
+  "at": "2026-11-28T21:40:52+09:00",
+  "ms": 1795869652585,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py 가 n일 범위 밖 편집과 vmo 개선안 반영 편집을 사람 작업 횟수에서 뺌",
+  "title": "session_work_scan.py 가 7일 범위 밖 편집과 VMO 개선안 반영 편집을 사람 작업 횟수에서 뺌",
+  "evidence": "입력 W|OTHER:tools/Harness 편집 18회 중 17회 = 세션 0af975be 2026-11-20 09:52~10:11 _verify_next/_patch 11개 파일(범위 시작 2026-11-21 21:38 이전). 1회 = dd2cfcda 11-26 16:57 t_gen_check_smoke.js(claim_proposal.js done 처리한 개선안 대상 파일과 일치). session_work_scan.py:315 범위 = 세션 끝 시각만 봄, :326 g['edits'] += e['n'] 이 편집 날짜와 상관없이 합산, :229-232 편집 날짜는 days 목록으로만 남음. G|VM 은 15:33 진단(seen rows 857) 뒤 877회로 늘어 다시 올라옴. 늘어난 20회 = 4f30164e 20261128162907_SELF(16:33~16:40), 8a8d6c8b 20261128162908_SELF·162909_SELF(16:32~16:41), dd2cfcda 20261128203645_SELF(20:41~20:48) 반영 편집. orch-sessionwork.js:87 newItems 는 rows 증가만 봄. 실측(2026-11-28 21:39, 세션 기록 직접 집계, tool_use id 중복 제거, 스캐너 합계 877·18 일치): VM 877 → 범위 안 612 → done 대상 파일 305 / 사람 작업 307. OTHER:tools/Harness 18 → 범위 안 1 → done 대상 1 / 사람 작업 0",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: 세션 끝 시각이 범위 안이면 세션 전체 편집(0af975be 는 11-10부터)을 합산함. 사람이 VMO 개선안을 반영한 편집도 사람 작업으로 셈. 그 결과 W|OTHER:tools/Harness 18회가 올라오고, G|VM 은 개선안 반영만 늘어도 다시 진단됨. 후: feed() 가 편집마다 [시각, 경로]를 rec['edlog'] 에 남기고, Bash·PowerShell 명령의 'claim_proposal.js … done <id…>' 를 rec['dones'] 에 [시각, id] 로 남김. build() 는 시각이 범위 시작 이후인 편집만 셈. 같은 세션이 그 편집 시각 이후 done 한 개선안의 targets 에 든 파일이면 vmo_edits 로 따로 셈. targets 는 .vibe/orch/proposals/<id>.json 을 읽기만 하고, 끝 괄호 '(신규)' 를 지우고, tools/VibeManager 대상이면 tools/VibeManager/CHANGELOG.md 를 넣음. vmo_edits 는 edits, repeat, sessions 에서 뺌. 클러스터와 areas 에 old_edits, vmo_edits 칸 추가. 상태 파일 기록에 edlog 가 없으면 pos 0 부터 다시 읽음. 개선안 폴더 경로는 자기 시험용 인자로 바꿀 수 있게 함. 기대값(21:39 실측 기준): W|OTHER:tools/Harness 없어짐, G|VM count 877 → 307",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS. 추가 시험 3개: ① 범위 밖 편집만 있는 세션은 항목 없음 ② done 개선안 대상 파일 편집은 vmo_edits 로 빠짐 ③ done 뒤 같은 파일 편집은 사람 작업으로 남음. python tools/Harness/verify/session_work_scan.py --out <임시 json> 으로 결과 JSON 생성, W 목록에 OTHER:tools/Harness 없음, G|VM 에 old_edits·vmo_edits 기록. python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "session_work_scan.py 를 .bak 으로 되돌리고 .vibe/orch/selfcheck/session_work_state.json 을 지움(다음 실행이 처음부터 다시 읽음)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T21:44:13+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T21:49:48+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · edlog·dones 로 범위 밖·개선안 반영 편집을 뺌, selftest 29 ALL PASS, --out 임시 경로 W|OTHER:tools/Harness 없음, G|VM 877 → 312(old 265·vmo 300, 기대 307 과 5 차이 미확인), engine_selfcheck PASS(21:49)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|OTHER:tools/Harness",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795870188167
+}

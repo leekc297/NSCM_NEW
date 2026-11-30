@@ -1,0 +1,30 @@
+{
+ "proposal": {
+  "id": "20261128235138_SELF",
+  "title": "웹서비스 Sql.ExcuteProcedure 호출이 DataNoSql 로 이어진 미해결 행: T715 재추출 측정 뒤 남은 건수만 수신 변수 선언 형식 대조로 막음",
+  "evidence": "endpoint_usage.csv:25979(CallSapPi.cs:122), :25989·:25993(DraftCancel_CallClient.cs:159·:280) status UNRESOLVED, via 'DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > ...'. 같은 줄 fox 행 :14841·:14846·:14848 은 NOT_IN_FOXQUERY 로 SP 이름이 정해짐. 원문 수신 변수 = using (Sql sql = new Sql(Source)) (CallSapPi.cs:119, DraftCancel_CallClient.cs:155·:276). 대상 클래스 = Extention/Sql.cs:14·:75. Link.cs:195 'return true; // 인스턴스 변수 수신 → 타입 미상'. 같은 원인 21.WebService 32행(endpoint_usage.csv:25957-26019). files.csv:753·:762 가 CallSapPi.cs·DraftCancel_CallClient.cs 를 WebService.csproj 에 배정했는데 그 csproj Compile 목록(:95-163)에 두 파일 없음(GSCM_WEBSERVICE.csproj:166 에만 있음). Common.cs:183 ProjectMap 은 디렉터리 하나에 csproj 하나만 남김. 이력 = README.md:51 T715 '반영 뒤 수치 미측정', endpoint_usage.csv 11-26 18:57 < asisfacts.json 11-28 18:16. 세션 요청 = 2026-11-27 '사람이 진행한 작업과 VSCODE 에서 보완한 것 모두 VMO 가 자발적으로 도출해서 보완'.",
+  "targets": [
+   "tools/AsisFacts/src/Link.cs",
+   "tools/AsisFacts/src/CsModel.cs",
+   "Doc/verify/_checker_defects.md",
+   "tools/AsisFacts/README.md",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "1단계: tools/AsisFacts/run.ps1 로 재추출해 T715 효과를 잼(전 = 21·22 웹서비스 UNRESOLVED via DataNoSql 52건, 21 단독 32건). 0건이면 코드 수정 없이 README:51 에 반영 뒤 수치만 적음. 2단계(남은 경우): CallRec 에 ReceiverType 추가. 호출 추출 때 수신 변수가 같은 메서드 안 지역 선언 또는 using 선언(예: Sql sql = new Sql(...))이면 그 형식 이름을 기록함. Link.cs ReceiverCompatible 에서 ReceiverType 이 _ix.ClassSimpleNames 에 있으면 SelfAndBases(ReceiverType) 에 mi.ClassSimple 이 있을 때만 통과. 주석 근거 = CallSapPi.cs:119·:122. 후 = 웹서비스 DataNoSql 경유 UNRESOLVED 0건 목표. 같은 줄 fox 행은 via 가 Sql.ExcuteProcedure 로 바뀌고 후보값 dbo.* 는 그대로.",
+  "verify": "1) 추출기 --selftest 가 있으면 ALL PASS, 수신 변수 형식 시험 1건 추가 2) ASIS_SEM_OFF=1 끔 결과와 켬 결과, 수정 전과 수정 후 endpoint_usage.csv 대조. 묶음 U|05a0ded7·U|0c3ff317 건수 2→0, 2→0. 21·22 웹서비스 밖에서 바뀐 행 목록을 뽑고 그 행 원문 확인 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 에서 UNRESOLVED 151 → 감소 건수 확인 5) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "sig": "웹서비스 sql.excuteprocedure 호출이 datanosql 로 이어진 미해결 행 tn 재추출 측정 뒤 남은 건수만 수신 변수 선언 형식 대조로 막음",
+  "check": "S16",
+  "selfKey": "U|05a0ded7|biz 후보식 {?definition_path}#dbo.P_INT_IFS_ERP_PROD_ · U|0c3ff317|biz 후보식 {?definition_path}#dbo.PR_SSP_MST_WS_CALL_"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "23:54:37 VMO 자동(게이트 통과 조건): 승인",
+  "23:59:34 VMO: 반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self2354",
+  "23:59:41 VMO: 반영 시작",
+  "00:29:51 VMO: 반영 실패. Claude exit 1 (시간 초과) · 대상 파일 5개 복원 · 대상 밖 변경 Doc/asisfacts/controls.csv, Doc/asisfacts/events.csv, Doc/asisfacts/files.csv, Doc/asisfacts/grid_code.csv, Doc/asisfacts/literals.csv, Doc/asisfacts/members.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261128235138_SELF"
+}

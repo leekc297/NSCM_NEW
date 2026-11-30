@@ -52,6 +52,10 @@ def scenario(add):
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 사내 DB 쓰기 접속, 백업 표 생성, Set Price 실행으로 감
+    bad = set(sys.argv[1:]) - {'--dry'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     dry = '--dry' in sys.argv
     res = {'ok': False}
     with connect('tobe', write=not dry) as cx:

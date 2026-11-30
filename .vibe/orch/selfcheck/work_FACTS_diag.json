@@ -1,0 +1,152 @@
+{
+ "seen": {
+  "S16|A|FACTS|W|c3607e5d|요청 객체 전달 경로 FoxDataClient.ExecuteDataSet": {
+   "rows": 731,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|B|c65de114|BLL 메서드 없음 biz:QACommonDataBLL.GeneralExecuteQuery": {
+   "rows": 89,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|C|6c60ebc9|{변수} 원천 대입 미발견(필드 초기화·외부 주입 확인) · 의미 분석 대입 N건(원천 호": {
+   "rows": 59,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|U|89e96eee|fox 후보식 {?pServiceCallName}": {
+   "rows": 25,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|B|193959f2|BLL 메서드 없음 biz:QACommonDataBLL.GeneralPseudoBatch": {
+   "rows": 20,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|U|6918e67e|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP": {
+   "rows": 14,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|U|366800d3|fox 후보식 {?new StringBuilder()}": {
+   "rows": 10,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|B|5316c599|BLL 메서드 없음 biz:QACommonDataBLL.GeneralExecuteNonQu": {
+   "rows": 6,
+   "at": "2026-11-28 09:56:42"
+  },
+  "S16|A|FACTS|U|f34ea63e|fox 후보식 {?arg:queryText}": {
+   "rows": 6,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|31cd07b0|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_PR_R": {
+   "rows": 4,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|4bd2255c|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_PACK": {
+   "rows": 4,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|7b890553|biz 후보식 {?request.QueryId}#{?serviceUri}": {
+   "rows": 4,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|9e9f6dcd|biz 후보식 {?definition_path}#dbo.PR_SSP_XIF_ERP_SHIP": {
+   "rows": 4,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|B|6d7766ff|BLL 메서드 없음 biz:QACommonDataBLL.GeneralUpdateBatch": {
+   "rows": 3,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|26f3155c|biz 후보식 {?definition_path}#dbo.PR_GSCM_XIF_DM_SDN_": {
+   "rows": 3,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|2ea80226|fox 후보식 {?qi.QueryId}": {
+   "rows": 3,
+   "at": "2026-11-28 17:10:02"
+  },
+  "S16|A|FACTS|U|976c1b39|fox 후보식 SELECT NEXT VALUE FOR {?arg:p_sequence_nam": {
+   "rows": 3,
+   "at": "2026-11-28 23:51:38"
+  },
+  "S16|A|FACTS|U|e46441a4|fox 후보식 {?server_defined_procedure_raw.Name}": {
+   "rows": 3,
+   "at": "2026-11-28 23:51:38"
+  },
+  "S16|A|FACTS|C|3467ce43|query.CopyToDataTable() 원천 대입 미발견(필드 초기화·외부 주입 확인)": {
+   "rows": 2,
+   "at": "2026-11-28 23:51:38"
+  },
+  "S16|A|FACTS|U|05a0ded7|biz 후보식 {?definition_path}#dbo.P_INT_IFS_ERP_PROD_": {
+   "rows": 2,
+   "at": "2026-11-28 23:51:38"
+  },
+  "S16|A|FACTS|U|0c3ff317|biz 후보식 {?definition_path}#dbo.PR_SSP_MST_WS_CALL_": {
+   "rows": 2,
+   "at": "2026-11-28 23:51:38"
+  },
+  "S16|A|FACTS|U|2bcf4e21|biz 후보식 FP\\{?default:part_service}\\FPN_Production_": {
+   "rows": 2,
+   "at": "2026-11-29 05:55:11"
+  },
+  "S16|A|FACTS|U|6753fe69|biz 후보식 {p:request}#{?serviceUri}": {
+   "rows": 2,
+   "at": "2026-11-29 05:55:11"
+  },
+  "S16|A|FACTS|U|2311b9bd|biz 후보식 {?request.QueryId}": {
+   "rows": 4,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|U|c3ab8b80|fox 후보식 {?arg:pProcedureNm}": {
+   "rows": 2,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|U|ccea3d5d|fox 후보식 {?pseudo_request.QueryId}": {
+   "rows": 2,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|W|2810e11e|요청 객체 전달 경로 SCP0113_LongTermProcessPopup.Check_Exe": {
+   "rows": 2,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|B|5cfb5d63|BLL 메서드 없음 biz:QACommonDataBLL.GeneralRunProcedure": {
+   "rows": 1,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|B|7e9d7a10|BLL 메서드 없음 biz:SampleOrders.GetCustomerId": {
+   "rows": 1,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|U|095cfd9c|fox 후보식 {?sFoxData}": {
+   "rows": 1,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|U|3170ad14|fox 후보식 {?string.Empty}": {
+   "rows": 1,
+   "at": "2026-11-29 12:01:40"
+  },
+  "S16|A|FACTS|U|5f747d56|fox 후보식 {?lstSQL[jdx]}": {
+   "rows": 1,
+   "at": "2026-11-29 18:34:56"
+  },
+  "S16|A|FACTS|U|94ff0496|fox 후보식 {?rtxtSQL.Text}": {
+   "rows": 1,
+   "at": "2026-11-29 18:34:56"
+  },
+  "S16|A|FACTS|U|d4de1bf6|fox 후보식 {?string.Empty}{?dt.Rows[N][\"…\"]}": {
+   "rows": 1,
+   "at": "2026-11-29 18:34:56"
+  },
+  "S16|A|FACTS|U|e1061bc5|fox 후보식 {?DMN_SalesPlanVersionCutOffPopUp.sFoxData": {
+   "rows": 1,
+   "at": "2026-11-29 18:34:56"
+  },
+  "S16|A|FACTS|U|e730e757|fox 후보식 {?DMFN_MDFVersionPopUp.sFoxData}": {
+   "rows": 1,
+   "at": "2026-11-29 18:34:56"
+  }
+ },
+ "lastMs": 1795944896399,
+ "lastAt": "2026-11-29 18:34:56",
+ "lastResult": "개선안 3건",
+ "summary": "새 묶음 5개 원문 확인(2026-11-29 18:30~18:34, 입력 INPUT_MIXED 0, INPUT_STALE 6: CsExtractor.cs, CsModel.cs, Link.cs, Program.cs, Semantic.cs, Values.cs 가 endpoint_usage.csv 07:07:23 보다 새 파일). 4묶음은 (나) 예외 3건으로 올림. 올리지 않은 묶음: U|5f747d56 DBWork.cs:306 {?lstSQL[jdx]}. lstSQL 원소는 같은 프로젝트 SqlBuilderUitl.makeQueryExecute 가 INSERT INTO + program_name + 컬럼 + SAP RFC 표 값(makeValues)으로 만들어 넣음(SqlBuilderUitl.cs:277, 301, 305, 336, 351, 354 → DBWork.cs:183 excuteQury → :256 excuteQueryException → :304, :306). VALUES 값은 런타임이고 테이블 이름은 호출 인자에 리터럴이 있음(NERP.cs:255 LGCE_INF.dbo.ZNERP_TOBE_CODE_INFO, :399 XIF_ERP_EXCRATE_"
+}

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1797,
-  "at": "2026-11-25T16:24:59.508Z",
-  "user": "cnsytchoi",
+  "dur": 3796,
+  "at": "2026-11-27T02:13:51.317Z",
+  "user": "bindy122678",
   "test": "@snap 그리드 헤더 텍스트(모델) ×시트"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 677,
-  "at": "2026-11-25T16:25:02.110Z",
-  "user": "cnsytchoi",
+  "rows": 8081,
+  "dur": 2351,
+  "at": "2026-11-27T02:13:53.582Z",
+  "user": "bindy122678",
   "test": "@snap 그리드 헤더 텍스트(모델) ×시트"
  }
 ]

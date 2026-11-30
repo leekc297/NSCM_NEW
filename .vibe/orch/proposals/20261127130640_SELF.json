@@ -1,0 +1,42 @@
+{
+  "id": "20261127130640_SELF",
+  "at": "2026-11-27T13:06:40+09:00",
+  "ms": 1795752400319,
+  "source": "self",
+  "status": "applied",
+  "sig": "잠그는 칸 j 의 tag 를 담은 변수의 indexof 접두 검사를 self 원자로 해석 sspn editbutton",
+  "title": "잠그는 칸 j 의 Tag 를 담은 변수의 IndexOf 접두 검사를 SELF~ 원자로 해석(SSP0060 EditButton)",
+  "evidence": "입력 key 'L2|sColName.IndexOf(\"D_\") == N' 중 SSP0060 EditButton:2785·2789. SSP0060_ShipmentPlan.cs:2758 'string sColName = string.Empty;', :2767 'for (int j = …FCST_TYPE) + 1; j <= GetMaxColumnIndex(); j++)', :2769 'sColName = siMain.ActiveSheet.Columns[j].Tag.ToString();', :2775 'if (sColName.IndexOf(\"D_\") == 0)', :2785·2789 'siMain.LockRange(i, j, i, j, false)'. 검사 대상 칸(Columns[j])과 잠그는 칸(LockRange 2·4번째 인자 j)이 같은 변수 j. T679(facts_lockrules.py:495~510)의 'GetColumnTag(iCol).IndexOf' → SELF~ 와 의미가 같고, 변수 경유만 다름. lock_rules.csv 'RAW(sColName.IndexOf(' 전 화면 = SSP0060 :8·9, DMF0003 :92(CellDoubleClick:2817 siSub1.LockColumn(0, 12) 는 칸 j 가 아니라 이번 조건 밖).",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전(facts_lockrules.py:504~508): mix.group(1) 이 GetColumnTag(...) 일 때만 SELF~, 그 밖은 lhs 가 COL(X) 일 때만. 변경 후: 같은 자리에 분기 추가 → mix.group(1) 이 \\w+ 변수이고, self.line 앞 마지막 대입이 '[\\w.]+\\.Columns\\[\\s*(\\w+)\\s*\\]\\.Tag(?:\\.ToString\\(\\))?' 이고, 그 인덱스 변수가 잠금 문장(self.lines[self.line-1])의 'Lock\\w*\\(\\s*\\w+\\s*,\\s*<인덱스 변수>\\s*,' 2번째 인자와 같을 때만 at_ = f'SELF~\"{rx_}\"'. 주석: '# T6xx: 칸 j Tag 를 담은 변수의 접두 검사 = 잠그는 칸 자신(SSP0060 EditButton:2769·2775·2785 · T679 와 같은 SELF~)'. 그 밖은 종전대로 RAW. selftest 추가: src = ['void EditButton()', '{', '  for (int j = 0; j < 9; j++)', '  {', '    sColName = siMain.ActiveSheet.Columns[j].Tag.ToString();', '    siMain.LockRange(i, j, i, j, false);', '  }', '}'], R.line = 6 → R.atom(key, 'sColName.IndexOf(\"D_\") == 0') == 'SELF~\"^D_\"'. 대조 시험: 잠금 문장이 'siSub1.LockColumn(0, 12, true)' 이면 'RAW(' 유지.",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS 2) python tools/Harness/verify/lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0. lock_rules.csv 변화는 SSP0060 :8·9 의 RAW(sColName…) → SELF~\"^D_\" 만. 같은 규칙에 납기 확정일 비교 RAW 가 남아 edit_expect 바뀐 칸 0 이어야 함. DMF0003 :92 는 변화 없음 3) python tools/Harness/verify/engine_selfcheck.py PASS 4) lockfacts_scan.py 'sColName.IndexOf(\"D_\") == N' 묶음 4 → 2(DMF0003 CellDoubleClick 만 남음)",
+  "rollback": "facts_lockrules.py 에 추가한 분기와 selftest 2줄 삭제 후 재생성(--regen-compare 로 원래 값 확인)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:12:58+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T13:17:21+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · selftest T693 PASS · 임시 비교 SSP0060 cond 2행만 RAW→SELF~ · engine_selfcheck PASS 13:16:48"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|sColName.IndexOf(\"D_\") == N",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795753041888
+}

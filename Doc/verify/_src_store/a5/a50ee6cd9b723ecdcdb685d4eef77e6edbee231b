@@ -1,0 +1,272 @@
+# -*- coding: utf-8 -*-
+"""lockfacts_scan.py — AS-IS 잠금 사실 해석 결함 탐색 · 재생성 전후 비교(2026-11-27 사용자 지시
+'세션에서 하던 VMO 보완 작업(잠금 해석 결함 T678~T686)을 VMO 가 찾아서 할 수 있도록')
+
+facts_lockrules.py 가 만든 화면별 잠금 사실(Doc/asisfacts/screens/<ID>/lock_rules.csv · edit_expect.csv · edit_expect_sheets.csv)에서
+해석하지 못한 곳을 묶어 낸다. 파일을 고치지 않는다(스캔은 읽기만). VMO 자가진단 S16(tools/VibeManager/orch-checkerscan.js)이 부르고,
+묶음마다 잠금 해석 전용 Claude 진단 → 개선안(자동 반영 대상)을 만든다.
+
+탐지(묶음 단위 · 근거 = 화면 메서드:줄 · 원문 파일)
+  L1 편집 기대 UNKNOWN  edit_expect*.csv 의 new_row·existing_row 가 UNKNOWN 인 칸 — 사유 문구(앞 80자)로 묶음
+  L2 평가 불가 원자     lock_rules.csv cond 의 RAW(...) 원자 — 숫자를 N 으로 바꾼 원자 문구로 묶음
+  L3 근사 칸 범위       expand = LOOP~ (for 반복 칸 범위를 근사로 둔 문장)
+  L4 칸 미해석 문장     expand = UNRESOLVED (어느 칸을 잠그는지 못 정한 문장)
+예외 = tools/Harness/rules/lockfacts_scan_ignore.csv(원문 확인 뒤 '화면 값으로 평가할 수 없음'으로 판정한 곳 · 근거 필수)
+
+  python tools/Harness/verify/lockfacts_scan.py [--out <json>] [--top 20] [--if-changed]
+  python tools/Harness/verify/lockfacts_scan.py --regen-compare [--ids DMF0003,SCP0104] [--out <json>]
+      현재 사실을 .vibe/orch/selfcheck/lockfacts_snap/<시각>/ 에 떠 두고 facts_lockrules.py 를 화면마다 다시 돌려 비교한다.
+      출력: 실패 화면 · 행 수 차이(회귀 신호) · 바뀐 칸(화면별·전후 상태) · UNKNOWN · RAW 규칙 · L1~L4 전후. 실패나 행 수 차이가 있으면 exit 1
+  python tools/Harness/verify/lockfacts_scan.py --selftest
+"""
+import csv, collections, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+SCR = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens')
+GEN = os.path.join(HERE, 'facts_lockrules.py')
+OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'lockfacts_scan.json')
+SNAP_DIR = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'lockfacts_snap')
+IGN = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'lockfacts_scan_ignore.csv')
+FILES = ('lock_rules.csv', 'edit_expect.csv', 'edit_expect_sheets.csv')
+RX_RAW = re.compile(r'RAW\((.*?)\)(?=\s*(?:&&|\|\||$|\)))')
+csv.field_size_limit(10 ** 9)
+
+
+def now():
+    return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+
+def rd(p):
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def screens():
+    return sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(SCR, '*', 'lock_rules.csv')))
+
+
+def norm(s):
+    return re.sub(r'\d+', 'N', (s or '').strip())
+
+
+def ignores():
+    """[(screen 정규식, ref 정규식, 문구 정규식, 사유)] — 빈 칸은 전부"""
+    out = []
+    for r in rd(IGN):
+        try:
+            out.append((re.compile(r.get('screen') or '.*'), re.compile(r.get('ref') or '.*'), re.compile(r.get('pattern') or '.*'), r.get('reason', '')))
+        except re.error:
+            continue
+    return out
+
+
+def ignored(ign, sid, ref, text):
+    for s_, r_, p_, why in ign:
+        if s_.fullmatch(sid) and r_.fullmatch(ref or '') and p_.search(text or ''):
+            return why or '예외'
+    return ''
+
+
+def src_map(sid):
+    """(method, line) → 원문 파일(GSCM 기준 경로)"""
+    m = {}
+    for a in rd(os.path.join(SCR, sid, 'actions.csv')):
+        m.setdefault((a.get('method'), str(a.get('line'))), a.get('file', ''))
+    return m
+
+
+def fingerprint(ids):
+    h = hashlib.sha1()
+    for sid in ids:
+        for fn in FILES:
+            p = os.path.join(SCR, sid, fn)
+            if os.path.exists(p):
+                st = os.stat(p); h.update(f'{sid}/{fn}:{st.st_size}:{int(st.st_mtime)}'.encode())
+    for p in (GEN, IGN):
+        if os.path.exists(p):
+            h.update(open(p, 'rb').read())
+    return h.hexdigest()
+
+
+def collect(base=SCR, ids=None):
+    """화면별 원시 수: {sid: {'unknown': n, 'raw_rules': n, 'raw_atoms': n, 'loop_approx': n, 'unresolved': n, 'cells': {key: state}}}"""
+    res = {}
+    for sid in ids or screens():
+        d = {'unknown': 0, 'raw_rules': 0, 'raw_atoms': 0, 'loop_approx': 0, 'unresolved': 0, 'cells': {}, 'rows': {}}
+        for fn in FILES[1:]:
+            rows = rd(os.path.join(base, sid, fn))
+            d['rows'][fn] = len(rows)
+            for r in rows:
+                k = (fn, r.get('sheet', ''), r.get('column', ''))
+                d['cells'][k] = (r.get('new_row'), r.get('existing_row'), r.get('new_row_cond'), r.get('existing_cond'))
+                d['unknown'] += 'UNKNOWN' in (r.get('new_row'), r.get('existing_row'))
+        lr = rd(os.path.join(base, sid, 'lock_rules.csv'))
+        d['rows']['lock_rules.csv'] = len(lr)
+        for r in lr:
+            n_ = len(RX_RAW.findall(r.get('cond', '')))
+            d['raw_atoms'] += n_; d['raw_rules'] += bool(n_)
+            d['loop_approx'] += r.get('expand') == 'LOOP~'
+            d['unresolved'] += r.get('expand') == 'UNRESOLVED'
+        res[sid] = d
+    return res
+
+
+def scan(top=20, ids=None):
+    ign = ignores(); ids = ids or screens()
+    cl = {}; ign_cnt = collections.Counter()
+
+    def add(kind, name, sid, ref, src, n=1, sample=''):
+        k = f'{kind}|{name[:80]}'
+        c = cl.setdefault(k, {'key': k, 'kind': kind, 'what': name[:200], 'count': 0, 'screens': set(), 'refs': [], 'samples': []})
+        c['count'] += n; c['screens'].add(sid)
+        rf = f'{sid} {ref}'
+        if rf not in c['refs'] and len(c['refs']) < 12:
+            c['refs'].append(rf)
+            if src:
+                c['samples'].append({'screen': sid, 'ref': ref, 'file': 'GSCM/' + src.replace('\\', '/'), 'text': sample[:240]})
+    for sid in ids:
+        sm = src_map(sid)
+        for fn in FILES[1:]:
+            for r in rd(os.path.join(SCR, sid, fn)):
+                for side, why_k in (('new_row', 'new_row_cond'), ('existing_row', 'existing_cond')):
+                    if r.get(side) != 'UNKNOWN':
+                        continue
+                    why = (r.get(why_k) or '').strip() or '(사유 없음)'
+                    mref = re.search(r'(\w+):(\d+)', why); ref = f'{mref.group(1)}:{mref.group(2)}' if mref else side
+                    name = f"{sid} {side} {norm(why)[:70]}"
+                    w = ignored(ign, sid, ref, why)
+                    if w:
+                        ign_cnt[w[:60]] += 1; continue
+                    add('L1', name, sid, ref, sm.get((mref.group(1), mref.group(2))) if mref else '', 1, f"{r.get('sheet', '')}.{r.get('column', '')} {why}")
+        for r in rd(os.path.join(SCR, sid, 'lock_rules.csv')):
+            ref = f"{r.get('method')}:{r.get('line')}"; src = sm.get((r.get('method'), str(r.get('line'))), '')
+            for a in RX_RAW.findall(r.get('cond', '')):
+                if a == '루프 칸 범위 근사':
+                    continue  # L3 이 센다
+                w = ignored(ign, sid, ref, a)
+                if w:
+                    ign_cnt[w[:60]] += 1; continue
+                add('L2', norm(a), sid, ref, src, 1, r.get('raw', ''))
+            if r.get('expand') == 'LOOP~':
+                w = ignored(ign, sid, ref, 'LOOP~ ' + r.get('raw', ''))
+                if w:
+                    ign_cnt[w[:60]] += 1
+                else:
+                    add('L3', f"{sid} {r.get('method')} 근사 칸 범위", sid, ref, src, 1, r.get('raw', ''))
+            if r.get('expand') == 'UNRESOLVED':
+                w = ignored(ign, sid, ref, 'UNRESOLVED ' + r.get('raw', ''))
+                if w:
+                    ign_cnt[w[:60]] += 1
+                else:
+                    add('L4', f"{sid} {ref} {norm(r.get('raw', ''))[:60]}", sid, ref, src, 1, r.get('raw', ''))
+    cls = sorted(cl.values(), key=lambda c: (-c['count'], c['key']))
+    tot = collections.Counter()
+    for c in cls:
+        tot[c['kind']] += c['count']
+    for c in cls:
+        c['screens'] = sorted(c['screens'])
+    return {'at': now(), 'screens': len(ids), 'fingerprint': fingerprint(ids), 'totals': dict(tot), 'clusters': cls[:top], 'cluster_count': len(cls),
+            'ignored': dict(ign_cnt), 'tool': 'tools/Harness/verify/lockfacts_scan.py'}
+
+
+def compare(before, after):
+    ch = collections.Counter(); trans = collections.Counter(); rowdiff = []; ex = []
+    for sid in sorted(set(before) | set(after)):
+        b = before.get(sid, {'cells': {}, 'rows': {}}); a = after.get(sid, {'cells': {}, 'rows': {}})
+        for fn in set(b['rows']) | set(a['rows']):
+            if b['rows'].get(fn) != a['rows'].get(fn):
+                rowdiff.append(f"{sid} {fn} {b['rows'].get(fn)} → {a['rows'].get(fn)}")
+        for k in set(b['cells']) & set(a['cells']):
+            if b['cells'][k] != a['cells'][k]:
+                ch[sid] += 1; trans[f"{b['cells'][k][0]}/{b['cells'][k][1]} → {a['cells'][k][0]}/{a['cells'][k][1]}"] += 1
+                if len(ex) < 8:
+                    ex.append(f"{sid} {k[1]}.{k[2]}: {str(b['cells'][k][3])[:100]} → {str(a['cells'][k][3])[:100]}")
+    s = lambda d, f: sum(x[f] for x in d.values())
+    return {'changed_cells': sum(ch.values()), 'changed_by_screen': dict(ch), 'transitions': dict(trans.most_common(10)), 'row_diff': rowdiff, 'examples': ex,
+            **{f'{f}_before': s(before, f) for f in ('unknown', 'raw_rules', 'raw_atoms', 'loop_approx', 'unresolved')},
+            **{f'{f}_after': s(after, f) for f in ('unknown', 'raw_rules', 'raw_atoms', 'loop_approx', 'unresolved')}}
+
+
+def regen_compare(ids=None):
+    ids = ids or screens()
+    snap = os.path.join(SNAP_DIR, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'))
+    for sid in ids:
+        os.makedirs(os.path.join(snap, sid), exist_ok=True)
+        for fn in FILES:
+            p = os.path.join(SCR, sid, fn)
+            if os.path.exists(p):
+                shutil.copy2(p, os.path.join(snap, sid, fn))
+    before = collect(snap, ids)
+    fails = []
+    for sid in ids:
+        r = subprocess.run([sys.executable, GEN, sid], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        if r.returncode != 0:
+            fails.append(f'{sid} exit {r.returncode}: {(r.stderr or r.stdout).strip()[-200:]}')
+    after = collect(SCR, ids)
+    out = {'at': now(), 'screens': len(ids), 'snapshot': os.path.relpath(snap, ROOT).replace('\\', '/'), 'fail': fails, **compare(before, after)}
+    # 오래된 사진은 최근 10개만 남긴다
+    olds = sorted(glob.glob(os.path.join(SNAP_DIR, '*')))[:-10]
+    for o in olds:
+        shutil.rmtree(o, ignore_errors=True)
+    return out
+
+
+def selftest():
+    ok = True
+
+    def chk(n, c):
+        nonlocal ok
+        ok &= bool(c); print(('PASS ' if c else 'FAIL ') + n)
+    chk('RAW 원자 추출', RX_RAW.findall('COL(X)=="Y" && RAW(a == 1) && !(RAW(b > 2))') == ['a == 1', 'b > 2'])
+    chk('숫자 정규화', norm('ds.Tables[0].Rows.Count > 0') == 'ds.Tables[N].Rows.Count > N')
+    ign = [(re.compile('DMF0042'), re.compile('.*'), re.compile('valid_YN'), '조회 값')]
+    chk('예외 일치', ignored(ign, 'DMF0042', 'EditButton:595', 'valid_YN == "Y"') == '조회 값')
+    chk('예외 화면 다름', ignored(ign, 'DMF0003', 'EditButton:595', 'valid_YN == "Y"') == '')
+    b = {'S': {'cells': {('e', '', 'A'): ('Y', 'UNKNOWN', '', 'x')}, 'rows': {'e': 1}, 'unknown': 1, 'raw_rules': 1, 'raw_atoms': 1, 'loop_approx': 0, 'unresolved': 1}}
+    a = {'S': {'cells': {('e', '', 'A'): ('Y', 'N', '', 'y')}, 'rows': {'e': 1}, 'unknown': 0, 'raw_rules': 1, 'raw_atoms': 1, 'loop_approx': 0, 'unresolved': 0}}
+    c = compare(b, a)
+    chk('비교 바뀐 칸 1 · UNKNOWN 1 → 0 · 행 차이 없음', c['changed_cells'] == 1 and c['unknown_before'] == 1 and c['unknown_after'] == 0 and not c['row_diff'])
+    print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
+
+
+def main():
+    a = sys.argv
+    if '--selftest' in a:
+        return selftest()
+    ids = [x.strip().upper() for x in a[a.index('--ids') + 1].split(',') if x.strip()] if '--ids' in a else None
+    if '--regen-compare' in a:
+        r = regen_compare(ids)
+        out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'lockfacts_regen.json')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
+        print(f"[lockfacts_regen] {r['screens']}화면 · 실패 {len(r['fail'])} · 행 수 차이 {len(r['row_diff'])} · 바뀐 칸 {r['changed_cells']} {r['changed_by_screen']} · "
+              f"UNKNOWN {r['unknown_before']} → {r['unknown_after']} · RAW 규칙 {r['raw_rules_before']} → {r['raw_rules_after']} · RAW 원자 {r['raw_atoms_before']} → {r['raw_atoms_after']} · "
+              f"근사 범위 {r['loop_approx_before']} → {r['loop_approx_after']} · 칸 미해석 {r['unresolved_before']} → {r['unresolved_after']} → {os.path.relpath(out, ROOT)}")
+        for x in r['fail'] + r['row_diff']:
+            print('  !', x)
+        for k, v in r['transitions'].items():
+            print(f'   {v} {k}')
+        for e in r['examples']:
+            print('   예', e)
+        return 1 if (r['fail'] or r['row_diff']) else 0
+    out = a[a.index('--out') + 1] if '--out' in a else OUT_DEF
+    top = int(a[a.index('--top') + 1]) if '--top' in a else 20
+    if '--if-changed' in a and os.path.exists(out) and not ids:
+        try:
+            prev = json.load(open(out, encoding='utf-8'))
+            if prev.get('fingerprint') == fingerprint(screens()):
+                print(f"[lockfacts_scan] 잠금 사실 변화 없음 · 지난 결과 유지({prev.get('at')})"); return 0
+        except (OSError, ValueError):
+            pass
+    r = scan(top, ids)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
+    print(f"[lockfacts_scan] {r['screens']}화면 · " + ' · '.join(f'{k} {v}' for k, v in sorted(r['totals'].items())) + f" · 묶음 {r['cluster_count']}개 · 예외 {sum(r['ignored'].values())} → {os.path.relpath(out, ROOT)}")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

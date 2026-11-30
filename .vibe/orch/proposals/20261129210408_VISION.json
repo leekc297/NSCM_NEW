@@ -1,0 +1,39 @@
+{
+  "id": "20261129210408_VISION",
+  "at": "2026-11-29T21:04:08+09:00",
+  "ms": 1795953848053,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 checker_scan_fixed.csv 에 화면 대상 칸을 추가해 tn 보완분을 재측정 대기로 나누고 읽지 못한 행을 출력에 표시",
+  "title": "컨설팅: checker_scan_fixed.csv 에 화면, 대상 칸을 추가해 T691 보완분을 재측정 대기로 나누고, 읽지 못한 행을 출력에 표시",
+  "evidence": "checker_defect_scan.py:86-87 은 정규식 오류, 날짜 오류, 열 빠짐 행을 말없이 건너뜀. fixed_rules 는 증거 문구만 보고 awaiting(:99-109)은 대상 칸을 보지 않음. T691(_checker_defects.md:888)은 11-28 13:0x 보완했고 시트별로 갈려(SSP0015 Hold stock, Shipment Confirm Detail. SSP0021, SSP0060 Hold stock, Shipment Plan Detail. SSP0023 Shipment Plan Detail 은 ERROR 유지) 증거 문구만으로 나눌 수 없음. checker_scan_fixed.csv 에 T691 0건(Grep). checker_scan.json 11-29 07:32 D1 687행/4화면, 같은 문구 C3 124행/4화면.",
+  "targets": [
+    "tools/Harness/verify/checker_defect_scan.py",
+    "tools/Harness/rules/checker_scan_fixed.csv",
+    "Doc/verify/_checker_defects.md"
+  ],
+  "before_after": "전: 이미 고친 T691 행이 새 결함 후보 묶음에 남고, 잘못 쓴 보완 행은 표시 없이 빠짐. 후: CSV 에 선택 칸 screen, target(정규식, 비우면 전부)을 더하고 fixed_rules, awaiting 이 함께 봄. T691 행 3개 추가(화면별, 대상이 Insert 시트 밖인 행만, basis measure, fixed_at 2026-11-28 13:04, 행의 target 첫 마디가 시트 이름인 것을 반영 때 원장에서 확인). Insert 시트 안 행은 ERROR 묶음에 그대로 남음. 읽지 못한 행과 열 수가 머리글과 다른 행은 결과 JSON fixed_bad 와 요약 줄에 줄 번호, 사유로 냄. 원장과 판정은 바뀌지 않음.",
+  "verify": "반영할 때: python tools/Harness/verify/checker_defect_scan.py --selftest ALL PASS, 시험 추가 4건(target 일치, target 불일치 유지, screen 불일치 유지, 잘못된 행 fixed_bad). 임시 경로 --out 으로 전후 비교: D1 '신규행 없음' 묶음 반영 전 687행 → 줄어든 수와 awaiting_rerun T691 의 D1 행 수가 같은지, K1~K6 행 수는 T691 로 옮긴 행 밖에서 같은지 확인(반영 뒤 값은 반영 전 미측정). python tools/Harness/verify/engine_selfcheck.py PASS. 반영 뒤 확인: SSP0015, SSP0021, SSP0023, SSP0060 CheckList 뒤 T691 재측정 대기 0행.",
+  "rollback": "대상 3개 파일을 백업으로 복원.",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T21:16:31+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T21:29:58+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · T691 3행 등록, 재측정 대기 622행, D1 묶음 687 → 193. selftest ALL PASS, engine_selfcheck PASS 신규 0, run_all 129/129. fixed_at 은 11-27 13:04(소스 사본 시각). 4화면 CheckList 뒤 0행 확인은 미확인"
+    }
+  ],
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795955398373
+}

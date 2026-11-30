@@ -1,0 +1,127 @@
+{
+  "id": "20261127134522_SELF",
+  "at": "2026-11-27T13:45:22+09:00",
+  "ms": 1795754722318,
+  "source": "self",
+  "status": "applied",
+  "sig": "resolvesrc 가 같은 메서드의 다른 칸이면 return 문장에서 원천 칸을 읽게 함",
+  "title": "resolveSrc 가 같은 메서드의 '다른 칸이면 return' 문장에서 원천 칸을 읽게 함",
+  "evidence": "입력 key S16|C|C3|원천 컬럼 분기 해석 불가, 예시 SCP0020 L911 V-0f2962f0(SCP0020_TactTime.cs:2680 SpdExcept_Changed, 조건 'SheetName == shtExcept ▸ e.Type == CellsUpdated ▸ dailyCapa == \"\"', 대상 TACT_TIME). Doc/asisfacts/screens/SCP0020/actions.csv L1081(cs:2673 RETURN, guard 'if (siExcept.GetColumnIndex(DefColumns.DAILY_CAPACITY) != nCol)'), L1083(cs:2677 GetValue(nRow, DAILY_CAPACITY)). 소스: _verify.spec.ts:218-232 resolveSrc 는 'e.Column ==', '<변수> == GetColumnIndex', 'str' 접두 지역 변수만 읽음. 그래서 dailyCapa 와 '!= nCol return' 형태를 못 읽음. SCP0020 나머지 11행(L916~923 shtMain, shtPacker)이 같은 형태인지는 미확인.",
+  "targets": [
+    "Doc/e2e/specs/_verify.spec.ts"
+  ],
+  "before_after": "변경 전: resolveSrc = '' 이어서 판정필요 '원천 컬럼 분기 해석 불가', 이어서 ERROR W7. 변경 후: m3 다음에 m4 추가. 같은 메서드 ACTS 중 kind=RETURN 이고 guard 에 'GetColumnIndex(Def*.X) != <변수>' 가 있으며 줄 번호가 이 행보다 앞인 문장이 있으면 X 를 원천으로 씀(SCP0020 = DAILY_CAPACITY). 그 뒤 기존 연쇄 측정(원천 값 입력 뒤 대상 칸 확인)을 그대로 씀. 못 찾으면 종전과 같음.",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py PASS. tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.spec.ts --list 로드 정상. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 SCP0020 해당 탐지 행 수 감소 확인.",
+  "rollback": "git checkout -- Doc/e2e/specs/_verify.spec.ts",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T14:27:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T14:32:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self1427"
+    },
+    {
+      "at": "2026-11-27T14:32:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T14:40:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T14:40:35+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 SCP0020 해당 탐지 행 수 감소 확인. (다음 실행이 있어야 확인) / v2 tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.spec.ts --list 로드 정상. (tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.s)"
+    },
+    {
+      "at": "2026-11-27T14:40:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건, 반영 뒤 확인 1건. engine_selfcheck.py 반영 전 PASS(14:32:54) → 반영 뒤 PASS(14:34:41, TSC 0 신규 0). 자기 시험: SCP0020 actions.csv, verify_ledger.csv 로 같은 규칙을 Python 으로 재현함. V-0f2962f0(asis_ref SCP0020_TactTime.cs:2680 SpdExcept_Changed) → 원천 칸 '' 에서 DAILY_CAPACITY(cs:2673 RETURN guard)로 바뀜. playwright --list 는 권한 차단으로 미실행 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-11-27T14-32-18_claude_orch.log",
+      "sec": 219,
+      "costUsd": 0.9052988999999999,
+      "files": [
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/WORKLOG.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C3|조기반환원천",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795757253759,
+  "autoFp": "540a160246",
+  "applyStartMs": 1795757536669,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 SCP0020 해당 탐지 행 수 감소 확인.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-27T14:36:00+09:00"
+    },
+    {
+      "n": 2,
+      "text": "tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.spec.ts --list 로드 정상.",
+      "why": "tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.spec.ts --list 를 bash, PowerShell cmd /c, node cli.js 로 실행하려 했으나 셋 모두 권한 확인에서 차단됨(권한 차단). 타입 검사는 v1 의 TSC 0 으로 확인함",
+      "status": "open",
+      "at": "2026-11-27T14:36:00+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-27T14:36:00+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self1427",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795758035879,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 반영 전 2026-11-27 14:32:54 '[selfcheck] PASS' (TSC 0, JS_SYNTAX 0) → 반영 뒤 14:34:41 '[selfcheck] PASS' (TSC 0(신규 0), SELFTEST_JS 0, selftest JS 40개, PY 80개)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "tools/E2E 에서 VERIFY_ID=SCP0020 npx playwright test _verify.spec.ts --list 를 bash, PowerShell cmd /c, node cli.js 로 실행하려 했으나 셋 모두 권한 확인에서 차단됨(권한 차단). 타입 검사는 v1 의 TSC 0 으로 확인함"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_verify.spec.ts"
+    ],
+    "verify_result": "engine_selfcheck.py 반영 전 PASS(14:32:54) → 반영 뒤 PASS(14:34:41, TSC 0 신규 0). 자기 시험: SCP0020 actions.csv, verify_ledger.csv 로 같은 규칙을 Python 으로 재현함. V-0f2962f0(asis_ref SCP0020_TactTime.cs:2680 SpdExcept_Changed) → 원천 칸 '' 에서 DAILY_CAPACITY(cs:2673 RETURN guard)로 바뀜. playwright --list 는 권한 차단으로 미실행",
+    "note": "resolveSrc 의 m3 다음에 m4 를 추가함. 같은 메서드에서 이 행보다 앞 줄에 있는 RETURN 행 가운데 guard 가 'GetColumnIndex(Def*.X) != 변수' 인 행 중 가장 가까운 줄의 X 를 원천 칸으로 씀. 못 찾으면 종전대로 ''. SCP0020 나머지 11행(L916~923)이 같은 형태인지는 미확인이며 추가 확인 후보임. v3 는 다음 CheckList 실행 뒤 확인함"
+  },
+  "snap": "prop_20261127134522_SELF"
+}

@@ -122,11 +122,40 @@ def step(steps, name, args, timeout=2400):
         for l in lines[-12:]: print("   " + l[:240], flush=True)
         if rc and (p.stderr or "").strip(): note = (p.stderr or "").strip().splitlines()[-1][:200]; print("   [stderr] " + note, flush=True)
     except subprocess.TimeoutExpired:
-        rc = 124; note = "시간 초과 %ds — 자동화 런처 종료" % timeout
+        rc = 124; note = "시간 초과 %ds — 자동화 런처 종료" % timeout; lines = []
         subprocess.run(["taskkill", "/F", "/IM", "AsisLive.Host.exe"], capture_output=True)       # 자동화용 런처만(사용자 런처 GSCM.Launcher.exe 는 건드리지 않는다)
         print("   [ERROR] " + note, flush=True)
-    steps.append({"step": name, "rc": rc, "sec": round(time.time() - t0, 1), "note": note})
+    ent = {"step": name, "rc": rc, "sec": round(time.time() - t0, 1), "note": note}
+    pl = batch_plan(lines)                                      # 11-28 R: 일괄 실측 '이번 대상 N개 · 계정 X' 줄을 남겨 실패 문구에 씀
+    if pl: ent["plan"] = pl
+    steps.append(ent)
     return rc
+
+
+def batch_plan(lines):
+    """asis_live_batch.py 출력의 '메뉴 화면 N개(…) · 이번 대상 N개 · 계정 X' 줄 → {menu, targets, user} · 없으면 None"""
+    for l in lines or []:
+        m = re.search(r"메뉴 화면 (\d+)개.*?이번 대상 (\d+)개 · 계정 (\S*)", l)
+        if m: return {"menu": int(m.group(1)), "targets": int(m.group(2)), "user": m.group(3) if m.group(3) not in ("", "None") else ""}
+    return None
+
+
+def basic_fail_note(rc_b, opened, basic, plan, at):
+    """기본 실측 실패 문구(11-28 20261128230407_REVIEW). rc 3·5 는 종전 문구 그대로.
+       rc 0 이고 안 열림: 일괄 표(_summary.csv)에 이번 실행 행이 있으면 그 행의 status·why·measured_at,
+       이번 실행 행이 없으면 일괄 실측 대상 수와 계정."""
+    if rc_b in (3, 5): return "기본 실측 실패(rc %s) — 화면을 열지 못했거나 환경 미비" % rc_b
+    basic = basic or {}; plan = plan or {}
+    user = plan.get("user") or "미확인"
+    fresh = bool(basic.get("measured_at")) and str(basic.get("measured_at")) >= at[:16]
+    if fresh:
+        return "기본 실측 실패: 화면 안 열림(일괄 표 status %s, why %s, opened %s, measured_at %s, rc %s)" % (
+            basic.get("status") or "-", basic.get("why") or "-", basic.get("opened") or "-", basic.get("measured_at"), rc_b)
+    if plan.get("targets") == 0:
+        return "기본 실측 대상 0개(계정 %s, 메뉴 화면 %s개) — 이 계정 메뉴에 화면이 없어 열지 않음, rc %s" % (user, plan.get("menu", "-"), rc_b)
+    extra = (", 일괄 표 읽기 오류 %s" % basic["error"]) if basic.get("error") else (", 일괄 표 마지막 행 %s" % basic.get("measured_at") if basic.get("measured_at") else "")
+    return "기본 실측 실패: 일괄 표에 이번 실행 행 없음(대상 %s, 계정 %s%s, rc %s)" % (
+        ("%s개" % plan["targets"]) if "targets" in plan else "미확인", user, extra, rc_b)
 
 
 # 2026-11-24 규칙 R79(사용자 지시 11-16): 정적으로 판정할 수 있는 분기는 정적으로, 런처는 동적 확인이 필요한 분기만.
@@ -270,7 +299,8 @@ def main():
         except Exception as ex:
             out["basic"] = {"error": str(ex)[:150]}
         if rc_b in (3, 5) or not opened:
-            out.update(status="ERROR", note="기본 실측 실패(rc %s) — 화면을 열지 못했거나 환경 미비" % rc_b); save(mid, out); print("[ERROR] " + out["note"]); return 3
+            plan = next((s.get("plan") for s in reversed(st) if s.get("plan")), None)
+            out.update(status="ERROR", note=basic_fail_note(rc_b, opened, out.get("basic"), plan, out["at"])); save(mid, out); print("[ERROR] " + out["note"]); return 3
         step(st, "소스 분기 시나리오 도출", [T("asis_live_scen_src.py"), mid], 600)
         units = classify(mid); out["units"] = {k: v[0] for k, v in units.items()} if units else None
         step(st, "분기 실행 현황(실행 전)", [T("asis_live_scen_cov.py"), mid], 600); mark_cov(mid)

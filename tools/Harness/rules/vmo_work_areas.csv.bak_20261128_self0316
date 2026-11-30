@@ -1,0 +1,22 @@
+area,name,path_regex,status,detector,scan_cmd,hint,note
+LOCKFACTS,AS-IS 잠금 사실 해석,^tools/Harness/verify/facts_lockrules\.py$|^tools/E2E/lib/condeval\.ts$|^tools/Harness/rules/lockfacts_scan_ignore\.csv$,covered,S16 잠금 해석(lockfacts_scan.py),tools/Harness/verify/lockfacts_scan.py,tools/Harness/prompts/vmo_work_lockfacts.md,2026-11-27 세션 T678~T686 이관
+DISCOVER,보완 대상 발굴,^tools/Harness/verify/(improve_discover|session_work_scan)\.py$|^tools/Harness/rules/(improve_discover_ignore|vmo_work_areas)\.csv$,covered,보완 대상 발굴(improve_discover.py D1~D7),tools/Harness/verify/improve_discover.py,tools/Harness/prompts/vmo_work_discover.md,2026-11-27 사용자 지시 '보완 대상을 도출하는 기능을 폭넓게'
+FORMSCEN,폼 저장형 생성 시나리오,^tools/Harness/verify/form_scen_gen\.py$|^tools/E2E/lib/formscen\.ts$|^tools/Harness/rules/form_scen_scope\.csv$,covered,폼 저장 생성 시나리오(formscen_scan.py F1·F2),tools/Harness/verify/formscen_scan.py,tools/Harness/prompts/vmo_work_formscen.md,2026-11-27 세션 28b90713 form_scen_gen 1~8차 이관
+CHECKER,CheckList 검사기 판정,^tools/Harness/verify/(judge|ledger|run_verify|checker_\w+|unverified_\w+|llm_\w+|dedup_\w+|make_verify_docs|mapping_trace|coverage|feature_inventory)\.py$|^Doc/e2e/specs/|^tools/E2E/,covered,S16 원장 판정 결함(checker_defect_scan.py · orch-checkerscan diagLedger),,,원장 판정 근거 탐지기 K1~K5 · 미검증 묶음
+VM,VM·VMO 코드,^tools/VibeManager/|^\.claude/agents/vm-orchestra\.md$,covered,VMO 자가진단 S1~S15,,,
+FACTS,AS-IS 사실 추출기(잠금 외),^tools/Harness/verify/facts_\w+\.py$|^tools/AsisFacts/,uncovered,,,,
+VERIFY_PERF,DB 소요 측정,^tools/Harness/verify/(sqllog_calls|db_orphan_sessions)\.py$,human,,,,사용자 측정 지시 작업(세션 43df20fa 'SCP0005 CheckList 로 sqllog_calls 소요 확인' · VMO 진단 2026-11-27)
+VERIFY,검증 도구(그 밖),^tools/Harness/verify/,uncovered,,,,
+RULES,하네스 규칙·프롬프트·설정,^tools/Harness/(rules|prompts)/|^tools/Harness/harness\.json$,uncovered,,,,
+HOOKS,실행 hook·Claude 설정,^\.claude/(hooks|settings)|^tools/Harness/hooks/,human,,,,실행 hook·settings 는 VMO 자동 수정 금지(사용자 승인)
+DB,DB 객체(SQL·PKG),\.(sql|pks|pkb|pls)$,human,,,,DB 객체는 T18 승인 절차
+FE,TO-BE 화면(FE),^nscm-fe/,human,,,,작업 모드(harness.json repairScope)를 따름
+BE,TO-BE 서버(BE),^nscm-be/,human,,,,작업 모드(harness.json repairScope)를 따름
+ARTIFACT,DB 적용·이관 산출물,^_artifacts/,human,,,,사내 DB 적용·클라우드 이관 묶음(DB 객체 승인 절차)
+ASISLIVE,AS-IS 실측(런처),^tools/AsisLive/,uncovered,,,,
+ANALYSIS,분석 도구,^tools/Analysis/,human,,,,사용자 요청별 업무 산출물(세션 a18c192b 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항… 제시해주세요' · 25875bb6 'SSP_FLOW.html… 보기가 쉽지 않습니다') · 생성 쿼리 반복 결함은 S13 사용자 규칙 R221·R225·R226 이 맡음(VMO 진단 2026-11-27)
+DOCS_TOOL,문서 생성 도구,^tools/Docs/,uncovered,,,,
+HARNESS,하네스 공통 도구,^tools/Harness/[^/]+$,uncovered,,,,
+ASIS,AS-IS 원문,^GSCM,ignore,,,,읽기 전용
+DOC,기록 문서,^Doc/,ignore,,,,작업 기록
+CLAUDE,Claude 설정·메모리,^\.claude/,ignore,,,,

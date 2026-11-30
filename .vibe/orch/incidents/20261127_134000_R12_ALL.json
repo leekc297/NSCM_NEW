@@ -1,0 +1,40 @@
+{
+  "id": "20261127_134000_R12_ALL",
+  "at": "2026-11-27T13:40:00+09:00",
+  "ms": 1795754400839,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U30 미검증 해소 없이 재측정 SCP0005 미검증 15 → 35",
+  "screen": "",
+  "sig": "R12|S13|U30|SCP0005|20261127_123923_S8.checklistRun",
+  "count": 1,
+  "repeat": null,
+  "detail": "J20261127_103949 측정 1 20261127_103950_S8.checklistRun 2026-11-27 10:39 미검증 15(run_verify.result.json 2026-11-27 10:39) → 측정 2 20261127_123923_S8.checklistRun 2026-11-27 12:39 미검증 35(unverified_history.csv 2026-11-27 13:33) · 두 측정 사이 미검증 해소 단계 기록 없음 · 처리 대상(unverified_triage.json actionable) 5 · 체인 구간 측정 2회",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U30|SCP0005|20261127_123923_S8.checklistRun",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-27T13:46:17+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-11-27T14:08:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-11-27T13:46:17+09:00"
+  },
+  "progressAt": "2026-11-27T13:46:17+09:00"
+}

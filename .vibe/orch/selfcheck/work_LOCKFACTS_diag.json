@@ -1,0 +1,296 @@
+{
+ "seen": {
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.DIVISION_ID": {
+   "rows": 24,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|sColName.IndexOf(\"D_\") == N": {
+   "rows": 4,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L2|sDivision != null": {
+   "rows": 4,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L2|iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + N": {
+   "rows": 3,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L2|iThisYear > iValue": {
+   "rows": 3,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L2|siSubN.GetBGColor(e.Row, e.Column) != Color.Empty": {
+   "rows": 3,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0082 SetLockRange 근사 칸 범위": {
+   "rows": 3,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L2|CString.GetDateFromYYYYMMDD(sYYYYMMDD) <= CString.GetDateFrom": {
+   "rows": 2,
+   "at": "2026-11-27 13:06:39"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0021 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange": {
+   "rows": 70,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0021 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRange(siMai": {
+   "rows": 70,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0049 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange": {
+   "rows": 46,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0049 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRange(iRow,": {
+   "rows": 46,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L2|i_EditStartCol > N": {
+   "rows": 36,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0045 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange": {
+   "rows": 34,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0014 new_row InsertButton 경로에 siMain.Insert() 없음": {
+   "rows": 28,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0020 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange": {
+   "rows": 28,
+   "at": "2026-11-27 20:37:15"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0020 new_row InsertButton 경로에 siMain.Insert() 없음": {
+   "rows": 28,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|bEDIT_AUTH_SalesAmt_LOC": {
+   "rows": 26,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|sValue.IndexOf(\"M_\") == N": {
+   "rows": 23,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|sValue.IndexOf(\"W_\") == N": {
+   "rows": 23,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.MEASURE": {
+   "rows": 22,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.DEPT_ID": {
+   "rows": 20,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.END_CUSTOMER": {
+   "rows": 20,
+   "at": "2026-11-28 02:39:48"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0020 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRangeN(siMa": {
+   "rows": 28,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetValue(i, siMain.GetColumnIndex(DefColumns.MEASURE": {
+   "rows": 20,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetColumnIndex(DefColumns.MEASURE) + N < i_EditStartCo": {
+   "rows": 16,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|(clbDivision.ControlValues).Substring(N, N) == \"N\"": {
+   "rows": 14,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|cDivision == \"N\"": {
+   "rows": 14,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|gsDivision_id.Substring(N, N) == \"N\"": {
+   "rows": 12,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|clbPlanResult.SelectedItem.ToString() == \"Plan\"": {
+   "rows": 10,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetColumnIndex(DefColumns.MEASURE) + N == i_EditStartC": {
+   "rows": 8,
+   "at": "2026-11-28 08:42:39"
+  },
+  "S16|A|LOCKFACTS|L2|Convert.ToUIntN(sValue.Replace(\"W_\", \"\").Replace(\"M_\", \"\").Su": {
+   "rows": 7,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.SheetName == siMain.ActiveSheet.SheetName": {
+   "rows": 7,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|dtAsSalesSite.Select(\"Name = '\" + (siMain.GetValue(e.Row, siM": {
+   "rows": 6,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.G": {
+   "rows": 6,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetMaxRowIndex() > N": {
+   "rows": 5,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0021 spdMain_ComboSelChange 근사 칸 범위": {
+   "rows": 5,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|Convert.ToIntN(siMain.GetColumnTag(i_EditStartCol).Replace(\"M": {
+   "rows": 4,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|dtAsFcstType.Select(\"Code = '\" + (siMain.GetValue(e.Row, siMa": {
+   "rows": 4,
+   "at": "2026-11-28 14:45:13"
+  },
+  "S16|A|LOCKFACTS|L2|fps.Name == SpdSheet.siCategory": {
+   "rows": 4,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol).Re": {
+   "rows": 4,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASUR": {
+   "rows": 4,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|stdDT < thisColDt": {
+   "rows": 4,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|stdDT >= thisColDt": {
+   "rows": 4,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|ds.Tables[N].Rows[ds.Tables[N].Rows.Count - N][\"MEASURE\"].ToS": {
+   "rows": 3,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|dtAsSalesSite.Select(\"Name = '\" + (siMain.GetValue(iRow, siMa": {
+   "rows": 3,
+   "at": "2026-11-28 21:35:06"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetValue(i, siMain.GetColumnIndex(DefColumns.MEASURE))": {
+   "rows": 20,
+   "at": "2026-11-29 03:38:19"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.FcstType)": {
+   "rows": 3,
+   "at": "2026-11-29 03:38:19"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.ScmSiteId)": {
+   "rows": 3,
+   "at": "2026-11-29 03:38:19"
+  },
+  "S16|A|LOCKFACTS|L2|iCol == siMain.GetColumnIndex(DefColumns.ScmSiteId)": {
+   "rows": 3,
+   "at": "2026-11-29 03:38:19"
+  },
+  "S16|A|LOCKFACTS|L2|popItem.ItemID != \"\"": {
+   "rows": 3,
+   "at": "2026-11-29 03:38:19"
+  },
+  "S16|A|LOCKFACTS|L2|sType.ToUpper().IndexOf(\"MODULE\") >= N": {
+   "rows": 3,
+   "at": "2026-11-29 09:45:57"
+  },
+  "S16|A|LOCKFACTS|L2|sValue.IndexOf(\"D_\") >= N": {
+   "rows": 3,
+   "at": "2026-11-29 09:45:57"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0003 EditButton 근사 칸 범위": {
+   "rows": 3,
+   "at": "2026-11-29 09:45:57"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Division)": {
+   "rows": 6,
+   "at": "2026-11-29 16:57:57"
+  },
+  "S16|A|LOCKFACTS|L2|CString.GetDateFromYYYYMMDD(sYYYYMMDD) >= CString.GetDateFrom": {
+   "rows": 2,
+   "at": "2026-11-29 16:57:57"
+  },
+  "S16|A|LOCKFACTS|L2|93bd0e11|int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag": {
+   "rows": 4,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|CString.IsNumber(sEditYN)": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|Convert.ToIntN(usrYear.ControlValues) < nowYYYY": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|_DS == null": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|dr[DefColumns.VMI_YN.ToLower()].ToString() == \"Y\"": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|drsTo.Length > N": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|dtMeasureCount.Rows[i][\"LOOKUP_CODE\"].ToString().ToUpper() !=": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.DivisionId)": {
+   "rows": 2,
+   "at": "2026-11-29 23:08:12"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.FROM_SITE_CODE)": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.TO_SITE_CODE)": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.VMI_YN)": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|iCol == siMain.GetColumnIndex(DefColumns.FROM_SITE_CODE)": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|iCol == siMain.GetColumnIndex(DefColumns.TO_SITE_CODE)": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|iCol == siMain.GetColumnIndex(DefColumns.VMI_YN)": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|iResultCol > iStartCol": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L2|6a47126b|int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetCol": {
+   "rows": 2,
+   "at": "2026-11-30 05:10:30"
+  }
+ },
+ "lastMs": 1795983030741,
+ "lastAt": "2026-11-30 05:10:30",
+ "lastResult": "개선안 3건",
+ "summary": "입력 8묶음을 원문에서 확인했고 8묶음 모두 (나)임. SCP0007 6묶음 12원자는 콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(T739, T747 과 같은 종류)이고 edit_expect*.csv 의 두 이벤트 근거는 0건임. iResultCol > iStartCol 2원자(DMF0003 InsertRow:2808, DMF0045 InsertRow:1042)와 GetColumnTag(iCol + 1) 2원자(DMF0003 InsertRow:2149, 2886)는 제목 SP 결과의 칸 순서가 있어야 풀림. condeval.ts CondCtx(9줄)에는 평가 중인 칸 이름(self)만 있고 칸 순서, 다음 칸이 없음. T746 selftest(facts_lockrules.py:2269)도 GetColumnTag(iCol + 1) 을 RAW 로 둠. 시뮬레이션(2026-11-30 05:09, 예외 행 4개를 메모리에서만 더함): L2 109 → 93, L3 21 → 19, 묶음 102 → 92, 예외 681 → 699, L1 344·L4 27·L5 0 변동 없음. 건수가 바뀐 다른 묶음 0개. 20261130 3안을 반영하면 앞 64자가 겹치던 짝이 없어져 남"
+}

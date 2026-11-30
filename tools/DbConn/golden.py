@@ -726,6 +726,15 @@ def selftest():
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
+    # 2026-11-30 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전체 케이스를 양쪽 DB 에서 실행했음
+    i, bad = 0, []
+    while i < len(argv):
+        if argv[i] in ("--case",):
+            i += 1
+            if i >= len(argv) or not argv[i].strip() or argv[i].startswith("--"): bad.append(argv[i - 1] + " 값 없음")
+        elif argv[i].startswith("-") and argv[i] not in ("--write", "--selftest"): bad.append(argv[i])
+        i += 1
+    if bad: print(__doc__); print("인자 오류: " + ", ".join(bad)); return 0 if set(bad) <= {"-h", "--help"} else 2
     WRITE = '--write' in argv
     args = [a for a in argv if not a.startswith('--')]
     only_case = None

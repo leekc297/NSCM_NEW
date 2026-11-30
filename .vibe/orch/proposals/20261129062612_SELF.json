@@ -1,0 +1,51 @@
+{
+  "id": "20261129062612_SELF",
+  "at": "2026-11-29T06:26:12+09:00",
+  "ms": 1795901172043,
+  "source": "self",
+  "status": "applied",
+  "sig": "진행 기록의 끝난 남은 일 n건과 run.psn 실행 대기 n건을 발굴 예외로 등록",
+  "title": "진행 기록의 끝난 남은 일 2건과 run.ps1 실행 대기 3건을 발굴 예외로 등록",
+  "evidence": "1863 '데이터전제 행 1단계 재측정 · eg 팝업 한정 · diff SP 한정': row_run.py:266(eg_chain --calls), row_run.py:273(diff_verify --procs), _ENGINE_MASTER.md:1881-1882, unverified_resolve.py:351(데이터전제 = 전제 데이터를 만들어 재측정, 없으면 결정), :439(시도 2회 뒤 결정). 1911 'ClipboardPasted 묶음 2개 5건': lockfacts_scan_ignore.csv:18(11-28 21:52, cs:6526~6530·6539·6575), work_LOCKFACTS.json:659 예외 5. 1933·1934: 20261129055512_SELF verify_items 1 'dotnet build … This command requires approval', 같은 이유로 T727 도 빌드 미실행",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: D1|ENGINE_MASTER 6건. 후: 예외 3행 추가(기존 줄 끝 그대로, 칸 안에 쉼표 없음, decided_at 2026-11-29, by VMO 확인). 1) source ^ENGINE_MASTER$, pattern 미구현: 데이터전제 행 1단계 재측정, reason 'row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소'. 2) source ^ENGINE_MASTER$, pattern spdMain_ClipboardPasted:6556·6577·6582 묶음 2개 5건, reason 'lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)'. 3) source ^ENGINE_MASTER$, pattern run\\.ps1 실행\\(-SkipBuild 없이\\)|dotnet 실행이 세션 권한에 막혀, reason '사람 확인 대상: dotnet 실행 승인과 tools/AsisFacts/run.ps1 전체 실행(_ENGINE_MASTER.md:1933·1934)'. 1923(미확인)은 예외로 넣지 않음",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS · python tools/Harness/verify/improve_discover.py --out <임시 json> 에서 D1|ENGINE_MASTER 6 → 1(1923 만 남음. 반영 때 추가된 새 줄이 있으면 그 줄도 확인) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "improve_discover_ignore.csv 의 추가 3행 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "예외 목록 행 추가",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T06:43:03+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T06:43:36+09:00",
+      "by": "Claude Code 세션",
+      "what": "맡음 해제"
+    },
+    {
+      "at": "2026-11-29T06:43:36+09:00",
+      "by": "3acd3c",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T06:43:58+09:00",
+      "by": "3acd3c",
+      "what": "반영 완료(세션 직접 보완) · 변경 없음: 07:1x improve_discover 재실행 결과 D1|ENGINE_MASTER 1건(1923 만), 개선안이 예외로 넣으려던 1863·1911·1933·1934 는 이미 탐지에서 빠짐. 1933·1934(run.ps1 실행 대기)는 사용자 승인으로 07:1x 전체 재추출 실행 중"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D1|ENGINE_MASTER",
+  "kind": "fix",
+  "waitNote": "",
+  "claimedBy": "3acd3c",
+  "appliedMs": 1795902238725
+}

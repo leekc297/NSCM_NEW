@@ -1,0 +1,40 @@
+{
+  "id": "20261127204146_SELF",
+  "at": "2026-11-27T20:41:46+09:00",
+  "ms": 1795779706643,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py 결함 기록에 없는 t번호 자기 시험 가짜 값 제외 t번호를 고친 곳 열의 파일 영역에만 붙임",
+  "title": "session_work_scan.py: 결함 기록에 없는 T번호(자기 시험 가짜 값) 제외 · T번호를 고친 곳 열의 파일 영역에만 붙임",
+  "evidence": "입력 S16|W|G|VM 세션 0af975be(VM 기능개선) trows 에 T999 '시험 결함', T998 '스크립트 기록'이 있음. Doc/verify/_checker_defects.md(902줄)에 T99x 행 0건. 두 값은 tools/Harness/verify/session_work_scan.py:337·341 자기 시험 값이고 :192 '_checker_defects' in body 조건으로 수집됨. :284 가 세션 trows 를 그 세션이 고친 모든 영역에 복사함: VM 항목에 T672·T687·T692 가 붙었으나 _checker_defects.md:695 표 '고친 곳' 열은 facts_lockrules.py(LOCKFACTS), judge.py, checker_scan_fixed.csv(CHECKER), T611 은 tools/E2E/lib/nscm.ts save()(CHECKER). 그래서 G 대조가 엉뚱한 영역의 결함으로 판정됨.",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: read_sessions :250 이 trows 를 trow_text 로만 다시 거름, 결함 기록에 없는 번호도 '(본문 미확인)' 설명으로 남음 · build :284 가 세션 trows 전부를 각 영역에 붙임. 후: ① defect_desc 맵을 읽을 때 '고친 곳' 열(머리줄에 '고친 곳' 또는 '수정'이 있는 표의 해당 열)도 같이 읽어 _DEFFIX 맵으로 둠 ② :250 에서 _DEFMAP 에 없는 T번호는 버림(기록 스크립트가 실패해 md 에 없는 번호도 같이 빠짐) ③ build 에서 T번호마다 _DEFFIX 의 파일명 토큰(\\w+\\.(py|ts|js|csv|md|json))을 그 세션 edits 의 경로 basename 과 맞춰 area_of 로 영역을 정하고, 그 영역 항목에만 붙임 · 맞는 파일이 없거나 '고친 곳' 열이 없는 표(_checker_defects.md:8)의 번호는 지금처럼 전 영역에 붙임 ④ 자기 시험은 _DEFMAP·_DEFFIX 를 시험용 값으로 채워 'T999 제외(기록에 없음)', 'T672 → LOCKFACTS 에만', 'T611 → CHECKER 에만', '고친 곳 없는 번호 = 전 영역' 4건을 추가하고, 기존 T997 '(본문 미확인)' 기대는 '기록에 없으면 제외'로 바꿈",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS · python tools/Harness/verify/session_work_scan.py 실행 결과 JSON 에서 세션 0af975be trows 에 T999·T998 0건, VM 항목 trows 에 T672 0건, LOCKFACTS 또는 CHECKER 항목에 T672·T687 있음 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "git checkout -- tools/Harness/verify/session_work_scan.py 뒤 .vibe/orch/selfcheck 의 session_work_scan 상태 파일 삭제(다음 실행에서 처음부터 다시 읽음)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T20:59:29+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T21:02:53+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · session_work_scan.py(_load_defects 고친 곳 맵 · known_trows · trow_areas · build 영역별 trows · selftest 6건) · selftest ALL PASS 24건 · 실세션 재생(.vibe 쓰기 없음) T999·T998 0, VM T672 0, LOCKFACTS T672, CHECKER T611·T687 · engine_selfcheck PASS · 2026-11-27 21:02"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795780973420
+}

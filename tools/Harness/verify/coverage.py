@@ -24,9 +24,10 @@ def rd(p):
 
 
 def feature_present(rule, sd):
+    # 2026-11-27 T688: lock_rules variant=Y 행(다른 본체 클래스 잠금)은 원장 ASIS 행 평가용이라 기능 판단에서 뺌
     acts = rd(os.path.join(sd, 'actions.csv')); kinds = {a['kind'] for a in acts}; meths = {a['method'] for a in acts}
     ctls = rd(os.path.join(sd, 'controls.csv')); eps = rd(os.path.join(sd, 'endpoints.csv'))
-    cell = rd(os.path.join(sd, 'cell_rules.csv')); dyn = rd(os.path.join(sd, 'dyn_columns.csv')); locks = rd(os.path.join(sd, 'lock_rules.csv')); sorts = rd(os.path.join(sd, 'sort_rules.csv'))
+    cell = rd(os.path.join(sd, 'cell_rules.csv')); dyn = rd(os.path.join(sd, 'dyn_columns.csv')); locks = [l for l in rd(os.path.join(sd, 'lock_rules.csv')) if l.get('variant') != 'Y'];  sorts = rd(os.path.join(sd, 'sort_rules.csv'))
     changed = any(re.search(r'(Changed|ItemCheck|ValueChanged)$', m) for m in meths)
     save = any(re.search(r'_SAVE_|_SAVE$|SAVE', (e.get('candidate') or e.get('key') or '').upper()) for e in eps)
     num = any(c.get('cell_type') == 'NUMBER' for c in cell) or any(d.get('cell_type') == 'NUMBER' for d in dyn)

@@ -1,0 +1,45 @@
+{
+  "id": "20261129070315_SELF",
+  "at": "2026-11-29T07:03:15+09:00",
+  "ms": 1795903395117,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/eg_chain.py|allread가이화면의기록만보고기록이없거나n행스펙n개라도빠지면n행팝업",
+  "title": "사용자 지시 R280 같은 문제: tools/Harness/verify/eg_chain.py:45 all_read 가 이 화면의 기록만 보고 기록이 없거나(45행) 스펙 1개라도 빠지면(48행) 팝업, 권한 검사기를 차례로 돎(120행). 다른 화면 기록으로 ",
+  "evidence": "규칙 R280 \"이 화면 기록이 없어 차례로 도는 시험은 다른 화면 기록이나 나누기 전 기록으로 읽기 시험이라고 판단되면 쓰기 차단 보호 아래 동시에 먼저 돌리고, 끊기거나 통과하지 못한 시험은 차례 실행에서 다시 돌려 그 결과를 남김\" (원래 지시 2026-11-29 06:49 \"다른 속도 저하 원인도 보완해줘\") · tools/Harness/verify/eg_chain.py:45 return False, '시험 종류 기록 없음'",
+  "targets": [
+    "tools/Harness/verify/eg_chain.py"
+  ],
+  "before_after": "기록이 없는 시험은 e2e_shard.other_kinds, predict_read 로 '다른 화면 2개 이상 전부 읽기'인지 보고 맞으면 쓰기 차단 보호(writeguard) 아래 동시에 돎. 끊기거나 통과하지 못한 쪽은 차례로 다시 돌려 그 결과를 남김. 이 화면에 쓰기 기록이 있으면 종전 차례 실행. e2eReadPredict false, --serial 이면 끔. eg 시험에 쓰기 차단이 걸리는지 먼저 확인",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/eg_chain.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:12:27+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T07:30:49+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · eg_chain 예측 동시 실행 + 다시 돌리기 · selftest 10 · 대역 흐름 8 PASS · 실화면 E2E 미실행"
+    }
+  ],
+  "plain": {
+    "what": "이 화면 기록이 없어 차례로 도는 시험은 다른 화면 기록이나 나누기 전 기록으로 읽기 시험이라고 판단되면 쓰기 차단 보호 아래 동시에 먼저 돌리고, 끊기거나 통과하지 못한 시험은 차례 실행에서 다시 돌려 그 결과를 남김 규칙을 tools/Harness/verify/eg_chain.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R280|tools/Harness/verify/eg_chain.py",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795905049832
+}

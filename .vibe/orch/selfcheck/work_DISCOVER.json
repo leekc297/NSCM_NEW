@@ -1,0 +1,321 @@
+{
+ "at": "2026-11-30 09:53:49",
+ "days": 3,
+ "totals": {
+  "D1": 2,
+  "D4": 1,
+  "D7": 6
+ },
+ "clusters": [
+  {
+   "key": "D1|CHANGELOG",
+   "kind": "D1",
+   "what": "VM CHANGELOG 의 미확인 항목",
+   "count": 11,
+   "screens": [],
+   "refs": [
+    "tools/VibeManager/CHANGELOG.md:12",
+    "tools/VibeManager/CHANGELOG.md:20",
+    "tools/VibeManager/CHANGELOG.md:28",
+    "tools/VibeManager/CHANGELOG.md:36",
+    "tools/VibeManager/CHANGELOG.md:43",
+    "tools/VibeManager/CHANGELOG.md:50",
+    "tools/VibeManager/CHANGELOG.md:57",
+    "tools/VibeManager/CHANGELOG.md:65",
+    "tools/VibeManager/CHANGELOG.md:72",
+    "tools/VibeManager/CHANGELOG.md:79"
+   ],
+   "samples": [
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:12",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-W 세션: FE 5173 개발 서버 CPU 가 쉬는 동안에도 높으면 VMO 알림(R16)] 미확인: 창 다시 로드 뒤 실제 측정과 알림 표시."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:20",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-Z 세션 32차: 반복 수정 집계와 진단 사다리, 개선안 상태 판정(개선안 4건) (20] 미확인: 다음 이력 수집 뒤 stats.json 값과 S9 표시. 다음 진단 사다리 회차의 대기 표시."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:28",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-Z 세션 31차: 변경 기록의 남은 일 나누기 오판(괄호 안, 게이트 통과 절, 낱말 나] 미확인: 다음 이력 수집 뒤 S6 건수."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:36",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-Y 세션: VMO 자동 절의 승인 줄과 변경 줄을 남은 일로 세던 오판 (2026-11-] 미확인: 열린 VM 창의 이력 수집과 S6 건수(창 다시 로드 필요)."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:43",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-W 세션: VMW 상세 칸의 산출물 링크를 키보드로 열기 (2026-11-30 09:10] 미확인: VS Code 실화면(창 다시 로드 필요)."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:50",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R179 같은 문제: tools/VibeManager/job] 미확인: VS Code 실화면(창 다시 로드 필요)."
+    }
+   ]
+  },
+  {
+   "key": "D1|ENGINE_MASTER",
+   "kind": "D1",
+   "what": "진행 기록의 남은 일·미확인",
+   "count": 8,
+   "screens": [],
+   "refs": [
+    "Doc/verify/_ENGINE_MASTER.md:1895",
+    "Doc/verify/_ENGINE_MASTER.md:1923",
+    "Doc/verify/_ENGINE_MASTER.md:1936",
+    "Doc/verify/_ENGINE_MASTER.md:1937",
+    "Doc/verify/_ENGINE_MASTER.md:1939",
+    "Doc/verify/_ENGINE_MASTER.md:1940",
+    "Doc/verify/_ENGINE_MASTER.md:1966",
+    "Doc/verify/_ENGINE_MASTER.md:1976"
+   ],
+   "samples": [
+    {
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1895",
+     "text": "미확인: D1 적용 뒤 SCP0005 전체 측정의 판정 대조와 시간(사용자가 다시 측정)"
+    },
+    {
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1923",
+     "text": "개선안 기대값 G|VM 307 과 5 차이: 범위 안 612 는 같고 개선안 반영 몫이 305 → 300, 다른 5건 미확인."
+    },
+    {
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1936",
+     "text": "실제 CheckList 안 동작은 미확인(다음 실행)."
+    },
+    {
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1937",
+     "text": "실제 CheckList 안 동작과 단축 시간은 미확인."
+    },
+    {
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1939",
+     "text": "남은 것: 인자 없이 실행하면 종전대로 저장함."
+    },
+    {
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1940",
+     "text": "남은 것: 인자 없이 실행하면 종전대로 저장함."
+    }
+   ]
+  },
+  {
+   "key": "D4|selftest",
+   "kind": "D4",
+   "what": "자가 시험 없는 검증 도구(최근 바뀜)",
+   "count": 9,
+   "screens": [],
+   "refs": [
+    "tools/Harness/verify/cleanup_marker.py",
+    "tools/Harness/verify/coverage.py",
+    "tools/Harness/verify/doc_patterns.py",
+    "tools/Harness/verify/doc_proof.py",
+    "tools/Harness/verify/engine_audit.py",
+    "tools/Harness/verify/gap267_setprice_run.py",
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/verify/timing_report.py",
+    "tools/Harness/verify/trace_all.py"
+   ],
+   "samples": [
+    {
+     "ref": "tools/Harness/verify/cleanup_marker.py",
+     "text": "tools/Harness/verify/cleanup_marker.py 221줄 · --selftest 없음"
+    },
+    {
+     "ref": "tools/Harness/verify/coverage.py",
+     "text": "tools/Harness/verify/coverage.py 123줄 · --selftest 없음"
+    },
+    {
+     "ref": "tools/Harness/verify/doc_patterns.py",
+     "text": "tools/Harness/verify/doc_patterns.py 188줄 · --selftest 없음"
+    },
+    {
+     "ref": "tools/Harness/verify/doc_proof.py",
+     "text": "tools/Harness/verify/doc_proof.py 207줄 · --selftest 없음"
+    },
+    {
+     "ref": "tools/Harness/verify/engine_audit.py",
+     "text": "tools/Harness/verify/engine_audit.py 76줄 · --selftest 없음"
+    },
+    {
+     "ref": "tools/Harness/verify/gap267_setprice_run.py",
+     "text": "tools/Harness/verify/gap267_setprice_run.py 124줄 · --selftest 없음"
+    }
+   ]
+  },
+  {
+   "key": "D7|session:dd2cfcda",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 dd2cfcda VMO 개선안 보완 S-Z 반영 지시문·알림·생성기 시험 4건",
+   "count": 6,
+   "screens": [],
+   "refs": [
+    "세션 dd2cfcda 2026-11-30 07:27",
+    "세션 dd2cfcda 2026-11-30 09:18"
+   ],
+   "samples": [
+    {
+     "ref": "세션 dd2cfcda 2026-11-30 07:27",
+     "text": "VS Code 창 다시 로드 뒤 실화면은 미확인입니다."
+    },
+    {
+     "ref": "세션 dd2cfcda 2026-11-30 09:18",
+     "text": "S6 남은 일 나누기 오판 1건을 새로 찾아 고쳤고, 대기 개선안 4건(20261130090551, 090553, 090916, 090917_SELF)도 반영해 done 처리했습니다."
+    },
+    {
+     "ref": "세션 dd2cfcda 2026-11-30 09:18",
+     "text": "게이트를 통과한 절의 run_all 실행 조각과 낱말 나열은 세지 않음 | 남은 일 831 → 809건(09:11:43) |"
+    },
+    {
+     "ref": "세션 dd2cfcda 2026-11-30 09:18",
+     "text": "| 090553 | 앞선 진단 뒤 새 결함이 4건 미만이면 다시 진단하지 않고 대기 | 시험으로 확인, 실제 회차 미확인 |"
+    },
+    {
+     "ref": "세션 dd2cfcda 2026-11-30 09:18",
+     "text": "파일을 잡은 프로세스는 미확인입니다."
+    },
+    {
+     "ref": "세션 dd2cfcda 2026-11-30 09:18",
+     "text": "다음 이력 수집 뒤의 S6·S9 표시와 다음 진단 회차의 대기 표시는 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:8a8d6c8b",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 8a8d6c8b VMO 개선안 보완 S-W 웹뷰·서버 로그·체인 4건",
+   "count": 5,
+   "screens": [],
+   "refs": [
+    "세션 8a8d6c8b 2026-11-29 14:58",
+    "세션 8a8d6c8b 2026-11-30 09:10",
+    "세션 8a8d6c8b 2026-11-30 09:41"
+   ],
+   "samples": [
+    {
+     "ref": "세션 8a8d6c8b 2026-11-29 14:58",
+     "text": "VS Code 실화면은 미확인이며 창을 다시 로드해야 볼 수 있습니다."
+    },
+    {
+     "ref": "세션 8a8d6c8b 2026-11-30 09:10",
+     "text": "미확인**: VS Code 실화면."
+    },
+    {
+     "ref": "세션 8a8d6c8b 2026-11-30 09:41",
+     "text": "미확인**: 창 다시 로드 뒤 실제 측정과 알림 표시."
+    },
+    {
+     "ref": "세션 8a8d6c8b 2026-11-30 09:41",
+     "text": "임시 출력에서 세션 4f30164e의 남은 일이 6건에서 5건이 됐고, `engine_selfcheck`는 PASS 신규 0입니다."
+    },
+    {
+     "ref": "세션 8a8d6c8b 2026-11-30 09:41",
+     "text": "같은 `session_work_scan.py`를 [S-C 세션](#local_5c300207-c85c-40e6-a665-11c183b8e4f8)이 20261130092536_SELF로 닫아 겹침 여부 미확인 |"
+    }
+   ]
+  },
+  {
+   "key": "D7|session:d1e7f3cd",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 d1e7f3cd VM 기능개선2",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "세션 d1e7f3cd 2026-11-29 17:46",
+    "세션 d1e7f3cd 2026-11-29 21:16",
+    "세션 d1e7f3cd 2026-11-29 21:36",
+    "세션 d1e7f3cd 2026-11-30 09:49"
+   ],
+   "samples": [
+    {
+     "ref": "세션 d1e7f3cd 2026-11-29 17:46",
+     "text": "결과가 이전과 같은지는 SCP0005, SCP0028 CheckList 를 돌린 뒤 대조해야 알 수 있어 미확인입니다."
+    },
+    {
+     "ref": "세션 d1e7f3cd 2026-11-29 21:16",
+     "text": "| 210411 | S-Z | 자가진단 S6 미확인 목록 묶기 |"
+    },
+    {
+     "ref": "세션 d1e7f3cd 2026-11-29 21:36",
+     "text": "실제 VMO 반영에서는 아직 확인되지 않았고, 창을 다시 로드해야 적용됩니다."
+    },
+    {
+     "ref": "세션 d1e7f3cd 2026-11-30 09:49",
+     "text": "CheckList 속도 구현 D2~D4 의 전후 대조는 여전히 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:4f30164e",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 4f30164e VMO 개선안 보완 S-Y 자가진단·작업 모드·감지기 5건",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "세션 4f30164e 2026-11-30 07:25",
+    "세션 4f30164e 2026-11-30 09:11",
+    "세션 4f30164e 2026-11-30 09:38"
+   ],
+   "samples": [
+    {
+     "ref": "세션 4f30164e 2026-11-30 07:25",
+     "text": "VS Code 실화면은 미확인입니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 09:11",
+     "text": "열린 VM 창의 S6 건수는 미확인입니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 09:38",
+     "text": "진입부를 읽은 것은 18개이고 나머지의 결함 여부는 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:0af975be",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
+   "count": 2,
+   "screens": [],
+   "refs": [
+    "세션 0af975be 2026-11-30 09:20",
+    "세션 0af975be 2026-11-30 09:37"
+   ],
+   "samples": [
+    {
+     "ref": "세션 0af975be 2026-11-30 09:20",
+     "text": "계획 `20261128171003_SELF` 에 미완료 항목 4개가 남아 있다는 이유입니다."
+    },
+    {
+     "ref": "세션 0af975be 2026-11-30 09:37",
+     "text": "나눠 실행은 실제 화면에서 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:28b90713",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 28b90713 VMO 개선안 보완 S-C E2E 라이브러리 3건",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "세션 28b90713 2026-11-29 21:30"
+   ],
+   "samples": [
+    {
+     "ref": "세션 28b90713 2026-11-29 21:30",
+     "text": "미확인**: 4화면 CheckList 뒤 T691 0행, 창 다시 로드 뒤 자가진단 탭 S16 표시."
+    }
+   ]
+  }
+ ],
+ "cluster_count": 9,
+ "ignored": {
+  "row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소": 1,
+  "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
+  "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
+  "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
+  "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
+  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
+  "activations.jsonl:129 창 로드 11-30 09:01:58 이 설치본 06:54:43 뒤": 1
+ },
+ "errors": [],
+ "tool": "tools/Harness/verify/improve_discover.py",
+ "fingerprint": "fda0a26886b37d1942eee06d66c9d4b64361f9ad"
+}

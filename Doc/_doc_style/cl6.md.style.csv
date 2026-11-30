@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L4,기호,달라도 맞춤 · 삭제 안 로그 대상 = skipped · 변경 감지 미,가운뎃점 나열 → 쉼표,"- 확인(11:08~11:16 실행): readOps( 호출 4곳 → 1곳. t_orch_improve.js 사례 5건(다른 작업이 바꾼 workbench.js = foreign, 복사 목록과 CHANGELOG 목록에 없음 · AI 가 새로 만든 대상 밖 orch-helper.js = aiNew, 대소문자 달라도 맞춤 · 삭제 안 로그 대상 = skipped · 변경 감지 미실행 = 대상만 복사 · readOps 1곳) ALL PASS. t_orch_selfapply.js, t_orch_apply_recover.js, t_orch_applyfail.js, t_orch_undo.js, t_claim_overlap.js ALL PASS. run_all.js 'ALL OK 파일 121/121 PASS 2069 FAIL 0'. doc_style.py orch-improve.js 위반 0 → 0.",문장

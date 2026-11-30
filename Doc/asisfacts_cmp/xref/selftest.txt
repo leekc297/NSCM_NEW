@@ -1,0 +1,16 @@
+PASS 후보식 정규화
+PASS 콤보 사유 묶음
+PASS totals UNRESOLVED 3(commented=1 제외 · 예외 전 원시)
+PASS totals WRAPS_FOX_REQUEST 1 · BIZ_NOT_FOUND 1
+PASS totals COMBO_UNRESOLVED 2 · 2화면(빈 unresolved 행 제외)
+PASS 예외 1건(시험 예외)
+PASS UNRESOLVED 묶음 1개 2건 2화면(예외 행 빠짐)
+PASS commented=1 후보 묶음 없음
+PASS WRAPS 묶음 = via
+PASS BIZ 묶음 = key · 공통 지점
+PASS 콤보 원천 대입 미발견 묶음 2건 2화면
+PASS 콤보 원문 파일 = files.csv 경로
+PASS 묶음 수 4 · 키 64자 안 유일
+PASS 예외 파일 바뀌면 지문 바뀜
+PASS 예외 없으면 UNRESOLVED 묶음 2개
+ALL PASS

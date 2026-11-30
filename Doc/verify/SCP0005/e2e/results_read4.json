@@ -122,7 +122,7 @@
         {
           "title": "검증엔진 SCP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 625,
+          "line": 638,
           "column": 6,
           "specs": [
             {
@@ -143,12 +143,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 117745,
+                      "duration": 144532,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:20:11.132Z",
+                      "startTime": "2026-11-27T02:00:34.910Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -164,7 +164,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-031049a1cc17088d6c57",
               "file": "_trace.spec.ts",
-              "line": 2545,
+              "line": 2561,
               "column": 7
             }
           ]
@@ -174,8 +174,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:20:09.916Z",
-    "duration": 122850.05200000001,
+    "startTime": "2026-11-27T02:00:33.525Z",
+    "duration": 153042.562,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,

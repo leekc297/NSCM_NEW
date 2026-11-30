@@ -1,4 +1,6 @@
-# SCP0005 결정 목록 (미검증 해소 라운드 7, 2026-11-25 23:3x)
+# SCP0005 결정 목록 (미검증 해소 라운드 8, 2026-11-27 13:3x)
+
+- 라운드 7 원문: _unverified_decisions.md.bak_20261127_r7
 
 - 라운드 6 원문: _unverified_decisions.md.bak_20261125_r6
 
@@ -8,6 +10,9 @@
 
 | 결정 | 정할 내용 | 행 수 | 행 ID | 선택지 | 선택지별 결과 | 권장안 | 근거 경로:줄 |
 |---|---|---|---|---|---|---|---|
+| R8-D1 | SCP0005 그리드 Save 때 검사 3종(Priority 1 미만 '0', City 에 없는 도시코드를 넣어 City Name 빈 값, 요일 Mon~Sun 7칸 N)의 알림을 아직 재지 못함. 신규 행 L/T Type 이 비어 '[L/T Type] 값은 필수 입력 항목입니다' 가 먼저 뜸. 빈 칸을 후보 값으로 채우는 보완은 넣었고 행별 재측정 2회가 차서 이번에 다시 재지 않음 | 10 | T-a696588b, T-d5588785, V-6221c680, T-6263a42c, T-135e62f0, V-6fa3501a, T-3be03b11, T-9cd41abc, T-b0d11ff7, V-c683c022 | A 다음 CheckList 에서 잼 / B 지금 행 단위 재측정 3회째 허용 | A: 다음 CheckList 뒤 통과 또는 오류 / B: 지금 통과 또는 오류, 시도 3회째 | A(보완 T704 는 자가 점검만 통과, 화면 측정 전. 참고: TO-BE 는 요일 7칸이 N 일 때 '[Working Days] 값은 필수 입력 항목입니다'(useDistributionRouteValidation.ts:41)라 AS-IS '저장할 수 없습니다. Departure Days를 확인하여 주십시오.'(cs:736)와 문구가 다름. City Name 빈 값 검사 코드는 TO-BE 에 없음(같은 파일 27~44줄)) | row_run 13:10(RR20261127131033), SCP0005_DistributionRoute.cs:653~655, 1293~1316, 720~737 |
+| R8-D2 | SCP0005 그리드 Save 때 City Name 이 빈 행의 From·To 칸(City Name, Country, City) 오류색. AS-IS 는 하늘색 InvalidColor 로 칠함. TO-BE 는 없는 도시코드를 막지 않고 저장 요청을 보냄(13:19 실측) | 2 | V-17e451a7, V-e63ff383 | A 도시코드 검사(FE 가이드 G2)와 오류색 칠하기 둘 다 화면 보완 / B 도시코드 검사만 보완, 오류색 없음을 TO-BE 규칙으로 등록 | A: 오류 유지, 보완 뒤 통과 / B: 검사 보완 뒤 해당없음, 규칙 원장 등록 | 근거 없음(TO-BE 화면 주석 'useDistributionRouteValidation.ts:20 검증 실패 셀 분홍칠은 전 화면 비표준' 만 있고 확정 규칙 원장 confirmed_requirements.csv 에 오류색 규칙 없음) | e2e_results.json V-17e451a7(RR20261127131919), SCP0005_DistributionRoute.cs:1301~1316, FE_GUIDE_20261127_1324.md G2 |
+| R8-D3 | 집계 4행(Route Id 더블클릭 이력 팝업 하위 요소). 하위 = 이력 조회 SCP0005_GET_DISTRIBUTION_ROUTEID 호출, Route Id 칸 이력 팝업, V-0e9099ba | 4 | T-d920ea16, T-e71343b5, T-9343bbce, V-ef37f9e9 | R4-D1 을 따름 | R4-D1 결과와 같음 | R4-D1 | mapping_trace_checks.csv 410·622·2720줄 |
 | R7-D1 | SCP0005 저장 중복 오류 알림 문구. 화면이 서버 문구 'DUP DATA.'(99010), 'DUP PRIORITY.'(99020)를 그대로 띄움. AS-IS 는 '저장시 중복 오류가 발생하였습니다. ( Route Id : n )' (R4-D6 을 실측으로 바꿈) | 3 | V-3134fc3e, T-ece1c98b, T-f048d4a9 | A 저장 프로시저 오류 문구를 AS-IS 문구로 보완 / B 서버 문구 표시를 TO-BE 규칙으로 등록 | A: 오류 유지, 보완 뒤 통과 / B: 통과, 규칙 원장 등록 | A(AS-IS 원문 SCP0005_DistributionRoute.cs:813 이 MSG00043 을 띄움. 보완은 PKG_SCP0005 줄 1323~1324, 1347~1348 문구로 가능) | row_run 23:21(RR20261125232134), PKG_SCP0005 줄 1323~1348 |
 | R7-D2 | SCP0005 그리드 To City 칸 더블클릭 도시 팝업에서 고른 값이 칸에 안 들어가는 일이 2번 관측됨. 22:36 측정 1행 선택 ADALV 인데 칸 ADCAN 유지, 23:35 측정 2행 Ctrl 선택 뒤 칸 CAWND 유지. 같은 팝업을 To Country 칸에서 열면 반영됨 | 1 | EG-6e3313da | A 다음 CheckList 에서 다시 재 보고 재현되면 화면 결함으로 가이드 작성 / B 지금 화면 결함으로 확정 | A: 이번은 미검증, 다음 측정에서 통과 또는 오류 / B: 오류, FE 가이드 작성 | A(재현 2회, 원인 미확인. 셀 편집 종료가 팝업 값을 덮는지 확인 필요, DistributionRouteGrid.tsx:165~181) | popup_rowsets.json call 6, popup_results.json(22:10), 원장 EG-6e3313da(23:35) |
 | R6-D1 | SCP0005 툴바 Excel Form 단추가 팝업 없이 양식 파일(35칸)을 바로 내려받음. 사용자 요구로 바꾼 동작인지 | 1 | V-a32c8abf | A 요구대로 바꾼 동작 / B 팝업이 있어야 함 | A: 사용자 판정 → 통과, 화면 변경 없음 / B: 오류, 팝업을 여는 화면 보완 필요 | A(확정 규칙 CR-095: 팝업 없는 다운로드는 사용자 판정, 오류 아님) | e2e_results.json V-a32c8abf(19:02 row_run), confirmed_requirements.csv CR-095 |
@@ -23,5 +28,5 @@
 | R4-D7 | 업로드 창을 닫을 때 재조회 확인 질문. TO-BE 는 성공 때만 묻지 않고 재조회 | 3 | V-4a0b6271, T-2c4e7c8a, T-e19b6757 | A TO-BE 규칙 등록 / B 오류 | A: 통과 / B: 오류 | 근거 없음 | SCP0005_DistributionRoute.cs:379~384 |
 | R4-D10 | 정렬 키 4칸 빈 값 위치 차이 | 3 | EG-9afd4a78, EG-89828767, EG-e6b3240d | A 조회 프로시저 정렬에 빈 값 앞 지정 / B 그대로 | A: 통과 / B: 통과(빈 값 0행 실측) | A | sort_check.csv 2, 3, 6행 |
 | R5-D1~D5 | 라운드 5 공용 판정 변경 5건(0 값 저장 문구 대조, 빈값 0 변환, 업로드 덮어쓰기 문구, 붙여넣기 잘림, 닫힌 알림 제외) | 8 | V-72fbb5b2, V-7116d2aa, V-087d756b, V-8fd091cc, V-3e95d2be, T-eea49685, T-6a512ae5 | A 권장안 유지 / B 되돌림 | A: 지금 판정 유지 / B: 미검증으로 돌아감 | A | _unverified_decisions.md.bak_20261125_r5 R5-D1~D5 |
-| C-1 | 기준 원장 판단 대기. 다른 화면 결함 유형이 이 화면에 대상이 없다는 판단(Measure, Team, Version 팝업 등) | 24 | criteria.md 판단 대기 C-d4a59387d1 ~ C-6ccd08f95a | A 대상 아님 / B 대상 | A: 해당없음 / B: 미검증 | A 23건, C-6ccd08f95a(조회조건 기간 칸 사진)는 근거 없음 | criteria/criteria.md:8~34 |
-| C-2 | 기준 원장 실측 대조 판단 대기(AS-IS 미호출 조회 2, 저장 인자 차이 2, 화면에만 있는 컨트롤 등) | 29 | criteria.md 실측 행 | A 사람 확인 / B 대상 아님 | A: 미검증 유지 / B: 해당없음 | 근거 없음 | criteria/criteria.md:35~63 |
+| C-1 | 기준 원장 판단 대기. 다른 화면 결함 유형이 이 화면에 대상이 없다는 판단(Measure, Team, Version 팝업 등), 조회조건 Country→City 콤보 연쇄 없음(C-9d91d22d83) | 25 | criteria.md 판단 대기 C-d4a59387d1 ~ C-6ccd08f95a | A 대상 아님 / B 대상 | A: 해당없음 / B: 미검증 | A 24건, C-6ccd08f95a(조회조건 기간 칸 사진)는 근거 없음 | criteria/criteria.md:12~36 |
+| C-2 | 기준 원장 실측 대조 판단 대기(AS-IS 미호출 조회 2, 저장 인자 차이 2, 화면에만 있는 컨트롤 등) | 29 | criteria.md 실측 행 | A 사람 확인 / B 대상 아님 | A: 미검증 유지 / B: 해당없음 | 근거 없음 | criteria/criteria.md:37~65 |

@@ -52,6 +52,40 @@ export function asisInsertSheets(id: string): string[] {
   } catch { return []; }
 }
 
+/** 2026-11-27 T691: AS-IS Insert 문장 전부가 활성 시트 조건(SheetName == 상수) 안에 있고 상수값을 모두 풀었을 때만 complete=true.
+ *  이때 sheets 밖 시트에서는 AS-IS Insert 도 행을 만들지 않는다(SSP0021 cs:2193 InsertRow = siDetail 활성 시트 shtHoldStock 일 때만).
+ *  문장이 다른 파일에 있거나 시트 조건이 없는 문장이 하나라도 있으면 complete=false(호출부는 종전 판정) */
+export function asisInsertSheetsStrict(id: string): { sheets: string[]; complete: boolean; ref: string } {
+  try {
+    const acts = parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', id, 'actions.csv'), 'utf8').replace(/^﻿/, ''));
+    const st = asisDeleteStmts(acts, 'InsertButton', 6, INS_RX); if (!st.length) return { sheets: [], complete: false, ref: '' };
+    const file = String(st[0].a.file || '').replace(/\\/g, '/');
+    if (st.some(x => String(x.a.file || '').replace(/\\/g, '/') !== file)) return { sheets: [], complete: false, ref: 'Insert 문장 파일 여럿' };
+    const fp = ['GSCM', 'GSCM_20260512'].map(b => path.join(ROOT, b, file)).find(x => fs.existsSync(x)); if (!fp) return { sheets: [], complete: false, ref: '' };
+    const src = fs.readFileSync(fp, 'utf8').split(/\r?\n/); const all = src.join('\n');
+    const out: string[] = []; const refs: string[] = [];
+    // 시트 조건 줄의 if 블록이 Insert 문장 줄까지 닫히지 않았는가(중괄호 깊이 · 문자열·주석 제외) = 문장을 감싸는 조건
+    const encloses = (from: number, to: number): boolean => {
+      let d = 0; let opened = false;
+      for (let i = from; i < to - 1 && i < src.length; i++) {
+        const s = (src[i] || '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\/\/.*$/, '');
+        if (!opened && /\|\|/.test(s)) return false;  // 조건에 || 가 있으면 다른 시트도 통과할 수 있음
+        for (const ch of s) { if (ch === '{') { d++; opened = true; } else if (ch === '}') { d--; if (opened && d <= 0) return false; } }
+      }
+      return opened && d > 0;
+    };
+    const constLine = (ln: number): number => { for (let i = ln - 1; i >= Math.max(0, ln - 400); i--) { if (/SheetName\s*==\s*(?:\w+\.)*\w+/.test((src[i] || '').replace(/\/\/.*$/, ''))) return i; if (/\b(private|protected|public)\b[^;]*\(/.test(src[i] || '') && i < ln - 1) break; } return -1; };
+    for (const x of st) {
+      const ln = Number(x.a.line || 0); const c = ln > 0 ? sheetConstAbove(src, ln) : '';
+      const v = c ? new RegExp(`\\b${c}\\s*=\\s*"([^"]+)"`).exec(all) : null;
+      const cl = ln > 0 ? constLine(ln) : -1;
+      if (!v || cl < 0 || /\|\|/.test(src[cl] || '') || /!=\s*(?:\w+\.)*\w+\s*\)?\s*$/.test((src[cl] || '').replace(/.*SheetName/, '')) || !encloses(cl, ln)) return { sheets: [], complete: false, ref: `${x.a.method}:${ln} 시트 조건 ${c ? '문장을 감싸지 않음' : '없음'}` };
+      if (!out.includes(v[1])) out.push(v[1]); refs.push(`${x.a.method}:${ln} ${c}="${v[1]}"`);
+    }
+    return { sheets: out, complete: true, ref: refs.join(' · ') };
+  } catch { return { sheets: [], complete: false, ref: '' }; }
+}
+
 /** 2026-11-10 T197(SSP0060 F5·D6 4건): 신규 행 검사 말고도 Insert 를 누르는 모든 검사가 같은 전제를 맞추도록 — Insert 직전 호출.
  *  AS-IS 전제 시트가 있으면 탭을 열고 그 시트 컬럼을 가진 그리드를 고정한다. 반환 guard = AS-IS Insert 가 전제 guard 안에서만 동작하는지(신규 행 없음 판정 보류 근거) */
 export async function prepInsert(nscm: { page: import('@playwright/test').Page }, id: string, clickTab: (n: never, name: string) => Promise<boolean>): Promise<{ sheet: string; guard: { guarded: boolean; guard: string; ref: string } }> {

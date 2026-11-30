@@ -2133,7 +2133,11 @@
             {
               "claudeOf": "🧯 자동 보완",
               "title": "오류분 자동 보완",
-              "desc": "Claude · CheckList 조치 필요 행 · 작업 모드 범위"
+              "desc": "Claude · CheckList 조치 필요 행 · 작업 모드 범위 · 끝나면 화면 최종 게이트(UI/DB MODE 만, 막힌 항목 보완 최대 2회)",
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 2
+              }
             },
             {
               "task": "S8.verify",
@@ -2658,7 +2662,14 @@
           "kind": "task",
           "task": "S8.flagAutoImproveOnStop",
           "label_en": "♻ Continue VMO proposals after a turn ends (On / Off)",
-          "hint": "Claude Code 작업 턴이 끝날 때 맡은 세션이 없는 VMO 대기 개선안이 있으면 이어서 진행할지 정한다(.claude/hooks/auto-improve-on-stop.js). 값은 tools/Harness/harness.json orch.autoImproveOnStop · 기본 켬 · 세션마다 이어가기 상한 orch.autoImproveMaxPerSession(기본 20)"
+          "hint": "Claude Code 작업 턴이 끝날 때 맡은 세션이 없는 VMO 대기 개선안이 있으면 이어서 진행할지 정한다(.claude/hooks/auto-improve-on-stop.js). 값은 tools/Harness/harness.json orch.autoImproveOnStop · 기본 켬 · 세션마다 이어가기 상한 orch.autoImproveMaxPerSession(기본 20) · 대상 세션 범위는 아래 항목"
+        },
+        {
+          "label": "♻ 작업 종료 뒤 개선안 이어 진행 대상 (개선 세션만 / 전체 세션)",
+          "kind": "task",
+          "task": "S8.autoImproveScope",
+          "label_en": "♻ Sessions that continue VMO proposals (Improve sessions / All)",
+          "hint": "작업 턴이 끝날 때 대기 개선안을 이어서 진행할 세션 범위를 정한다(.claude/hooks/auto-improve-on-stop.js 19행). 개선 세션만 = 세션 기록에 claim_proposal.js claim, done, hold, release 가 있는 세션(기본, 2026-11-26 사용자 결정). 전체 세션 = Claude Code 데스크톱 세션 전부. 값은 tools/Harness/harness.json orch.autoImproveScope"
         },
         {
           "label": "🔁 VMO 보완 뒤 재수행 (재수행 / 수행 없음)",

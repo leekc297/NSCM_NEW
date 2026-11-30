@@ -1,0 +1,23 @@
+{
+ "proposal": {
+  "id": "20261129210405_VISION",
+  "title": "컨설팅: 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령(tools/Harness/plan_release.js) 추가와 1회 실행",
+  "evidence": "tools/Harness/plan_state.json: 계획 20261128171003_SELF, todo 4건(facts_scan_ignore.csv BaseFormAsync, README 기록, _checker_defects T716, _ENGINE_MASTER 기록). 그 안은 superseded, supersededBy 20261128180902_SELF(applied). 막는 곳 workbench.js:1282, orch-improve.js:461 주석(job-runner.js, hook check-plan-before-test). 정리 함수 planRelease(orch-improve.js:485)는 orch-selfcheck.js:1040 이 부르는데 두 파일은 바로 다시 읽는 목록(orch-selfcheck.js:31, 35)에 없고 마지막 창 로드가 11-27 12:57:42. 20261129140130_VISION 반영 뒤 확인에 '반영 뒤(창 다시 로드 전) 같은 4개'로 남음.",
+  "targets": [
+   "tools/Harness/plan_release.js",
+   "tools/VibeManager/test/t_plan_release_cli.js",
+   "tools/Harness/README.md"
+  ],
+  "before_after": "전: 정리 기능이 반영됐어도 창을 다시 로드해야 돌아 남은 항목 4개가 그대로임. 후: node tools/Harness/plan_release.js 가 orch-improve.js 의 planRelease 를 실제 경로로 불러 같은 조건(되돌린 안, superseded, rejected, 세션이 맡지 않음)일 때만 정리하고 결과 1줄을 냄. 조건이 안 맞으면 이유만 출력하고 파일을 고치지 않음. --dry 는 판정만. 모르는 옵션이면 종료 코드 2 로 끝내고 아무것도 쓰지 않음. 판정 코드를 새로 만들지 않음. 초기화는 t_plan_release.js:11-14 와 같은 방식(타이머, 자동 동기화 끔).",
+  "verify": "반영할 때: node tools/VibeManager/test/run_all.js. node tools/VibeManager/test/t_plan_release_cli.js(임시 폴더: 대체 안 정리, 사용자 계획 유지, --dry 무변경, 틀린 옵션 종료 2) 반영 전 파일 없음 → 4건 통과. node tools/Harness/plan_release.js --dry 로 대상 확인 뒤 node tools/Harness/plan_release.js 1회. python tools/Harness/plan_state.py status 반영 전 '남은 항목 4개' → 기대 '남은 항목 0개'. 반영 뒤 확인: events.jsonl plan.release 1줄, 20261128180902_SELF 이력에 남은 항목 4개 이름.",
+  "sig": "컨설팅 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령 tools/harness/plan_release.js 추가와 n회 실행"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "21:04:23 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/Harness/plan_release.js, tools/VibeManager/test/t_plan_release_cli.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261129210405_VISION"
+}

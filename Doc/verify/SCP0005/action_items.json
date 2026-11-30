@@ -6,10 +6,13 @@
   "same": []
  },
  {
-  "row_id": "V-2ca073e5",
-  "rule_id": "N1",
-  "target": "SCP0005 센티널 표시",
-  "same": []
+  "row_id": "V-4a0b6271",
+  "rule_id": "E4",
+  "target": "MSG00265",
+  "same": [
+   "T-e19b6757",
+   "T-2c4e7c8a"
+  ]
  },
  {
   "row_id": "V-0810a59e",
@@ -44,7 +47,17 @@
   "rule_id": "H6",
   "target": "popCity.ShowDialog()",
   "same": [
-   "V-c9dc5aa7"
+   "V-c9dc5aa7",
+   "EG-b395018a"
+  ]
+ },
+ {
+  "row_id": "V-ac0769f6",
+  "rule_id": "H6",
+  "target": "popCity.ShowDialog()",
+  "same": [
+   "V-cca901cb",
+   "EG-7b7aa573"
   ]
  },
  {
@@ -68,22 +81,31 @@
   "same": []
  },
  {
-  "row_id": "T-2c4e7c8a",
-  "rule_id": "E4",
-  "target": "MSG00265",
-  "same": []
- },
- {
   "row_id": "V-b4651880",
   "rule_id": "H2",
   "target": "siMain.SetBGColor",
   "same": []
  },
  {
-  "row_id": "T-ece1c98b",
+  "row_id": "V-3134fc3e",
   "rule_id": "E4",
   "target": "MSG00043",
-  "same": []
+  "same": [
+   "T-f048d4a9",
+   "T-ece1c98b"
+  ]
+ },
+ {
+  "row_id": "T-e19b6757",
+  "rule_id": "E4",
+  "target": "",
+  "folded_into": "V-4a0b6271"
+ },
+ {
+  "row_id": "T-2c4e7c8a",
+  "rule_id": "E4",
+  "target": "",
+  "folded_into": "V-4a0b6271"
  },
  {
   "row_id": "V-17e451a7",
@@ -110,9 +132,39 @@
   "folded_into": "V-7cdbda05"
  },
  {
+  "row_id": "EG-b395018a",
+  "rule_id": "H6",
+  "target": "",
+  "folded_into": "V-7cdbda05"
+ },
+ {
+  "row_id": "V-cca901cb",
+  "rule_id": "H6",
+  "target": "",
+  "folded_into": "V-ac0769f6"
+ },
+ {
+  "row_id": "EG-7b7aa573",
+  "rule_id": "H6",
+  "target": "",
+  "folded_into": "V-ac0769f6"
+ },
+ {
   "row_id": "EG-24dc66b9",
   "rule_id": "H6",
   "target": "",
   "folded_into": "EG-09469e15"
+ },
+ {
+  "row_id": "T-f048d4a9",
+  "rule_id": "E4",
+  "target": "",
+  "folded_into": "V-3134fc3e"
+ },
+ {
+  "row_id": "T-ece1c98b",
+  "rule_id": "E4",
+  "target": "",
+  "folded_into": "V-3134fc3e"
  }
 ]

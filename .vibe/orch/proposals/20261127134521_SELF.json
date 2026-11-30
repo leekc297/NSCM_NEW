@@ -1,0 +1,121 @@
+{
+  "id": "20261127134521_SELF",
+  "at": "2026-11-27T13:45:21+09:00",
+  "ms": 1795754721523,
+  "source": "self",
+  "status": "applied",
+  "sig": "연쇄 자동 채움과 값 변경 없이 편집 종료 행에서 대상이 원천 칸 자신이면 같은 칸 다른 행 전파를 재고 못 재면 사유를 구분해 error 로 씀",
+  "title": "연쇄 자동 채움과 값 변경 없이 편집 종료 행에서 대상이 원천 칸 자신이면 같은 칸 다른 행 전파를 재고, 못 재면 사유를 구분해 ERROR 로 씀",
+  "evidence": "입력 key S16|C|C3|원천 컬럼 분기 해석 불가. SSP0023 L1189 V-11d3d2b7(SSP0023_ShipmentPlanElectrode.cs:1602 SpdDetail_EditChange, 조건 'e.Column == SHIPMENT_DATE ▸ for (i < RowCount) ▸ if (sSoNo == sChkSoNo)', 대입 SetValue(i, SHIPMENT_DATE, sDate)). SSP0023 L1162 V-eefdeac8(cs:1076 CHANGE_REASON_CODE 같은 형태). SSP0015 L2254 V-ab138d95(SSP0015_ShipmentPSI.cs:9072 ClipboardPasted, iCol == SHIPMENT_DATE). SCP0037 L349 V-3e69ded9(SCP0037_OperationLT.cs:805 ClipboardPasted, iCol == SCM_SITE_ID). SSP0024 L472 V-86f49ec4(cs:718 PLANT_SITE_ID). 소스: Doc/e2e/specs/_verify.spec.ts:753 이 대상에서 원천 칸을 빼서(t !== src) 대상 0개, :760 이 원천을 읽었는데도 '원천 컬럼 분기 해석 불가' 판정필요를 씀. :755-758 은 고정 값 되돌림과 메시지가 함께 있는 경우만 처리함. :927 값 변경 없이 편집 종료 행도 같은 필터.",
+  "targets": [
+    "Doc/e2e/specs/_verify.spec.ts"
+  ],
+  "before_after": "변경 전: src 를 읽었고 대상 칸 = {src} 이면 대상 0개가 되어 판정필요 '원천 컬럼 분기 해석 불가', 이어서 judge 가 ERROR W7 로 바꿈. 변경 후: (가) 대입문 행 인자가 반복 변수(for (i < …RowCount))이고 조건에 키 비교(sSoNo == sChkSoNo)가 있으면, ACTS 의 같은 메서드에서 그 변수를 GetValue/GetText(Def*.X) 로 읽은 칸을 키 칸으로 정함. 원천 칸 값을 바꾼 뒤 키 칸 값이 같은 다른 행의 같은 칸 값이 따라 바뀌는지 재서 PASS 또는 FAIL. (나) 메서드가 ClipboardPasted 이면 ERROR '[측정 경로 없음] 붙여넣기 자기 칸 보정(AS-IS <asis_ref>) — 붙여넣기 측정 필요'. (다) 키 칸을 못 읽으면 ERROR '[측정 경로 없음] 같은 칸 다른 행 전파 기준 칸 미해석'. 재지 못한 행은 계속 ERROR 이고 판정을 PASS 로 바꾸지 않음.",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py PASS. tools/E2E 에서 VERIFY_ID=SSP0023 npx playwright test _verify.spec.ts --list 로드 정상. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '원천 컬럼 분기 해석 불가' 탐지 행 수 감소 확인.",
+  "rollback": "git checkout -- Doc/e2e/specs/_verify.spec.ts",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:46:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T13:51:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2093, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self1346"
+    },
+    {
+      "at": "2026-11-27T13:51:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T14:07:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T14:07:37+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '원천 컬럼 분기 해석 불가' 탐지 행 수 감소 확인. (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-27T14:07:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 2026-11-27 13:57:52 기준. v1 engine_selfcheck PASS → PASS(TSC 0, JS_SYNTAX 0, SPEC_SIZE 0, 신규 0). v2 SSP0023 --list 66건 exit 0 → 66건 exit 0. 자기 시험: spec 의 peerShape 를 잘라 실제 원장 행에 실행해 8/8 OK. SSP0023 V-11d3d2b7, V-eefdeac8(입력 값 '-'), V-d0dcb421 = 키 칸 ERP_SO_NO. SSP0015 V-ab138d95, SCP0037 V-3e69ded9, S · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/e2e/results/html/index.html, Doc/e2e/results/results.json, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-27T13-51-37_claude_orch.log",
+      "sec": 404,
+      "costUsd": 2.4690911,
+      "files": [
+        "Doc/e2e/results/html/index.html",
+        "Doc/e2e/results/results.json",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/verify/_engine_selfcheck.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C3|자기칸대상",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795754813198,
+  "autoFp": "a0b30e91b4",
+  "applyStartMs": 1795755094871,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 '원천 컬럼 분기 해석 불가' 탐지 행 수 감소 확인.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-27T13:58:24+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-27T13:58:24+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2096, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self1346",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795756057878,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py: 반영 전 '[selfcheck] full · 59.0초 · ... TSC 0(신규 0) ... [selfcheck] PASS' → 반영 뒤 '[selfcheck] full · 58.8초 · PY_COMPILE 0 · JS_SYNTAX 0 · SPEC_SIZE 0 · TSC 0 · SELFTEST_JS 0 · SELFTEST_PY 0 · GEN_SMOKE 0(신규 0) · [selfcheck] PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "tools/E2E 에서 VERIFY_ID=SSP0023 npx playwright test _verify.spec.ts --list(node child_process 로 env 지정 실행): 반영 전 exit=0 'Total: 66 tests in 1 file' → 반영 뒤 exit=0 'Total: 66 tests in 1 file'"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_verify.spec.ts"
+    ],
+    "verify_result": "2026-11-27 13:57:52 기준. v1 engine_selfcheck PASS → PASS(TSC 0, JS_SYNTAX 0, SPEC_SIZE 0, 신규 0). v2 SSP0023 --list 66건 exit 0 → 66건 exit 0. 자기 시험: spec 의 peerShape 를 잘라 실제 원장 행에 실행해 8/8 OK. SSP0023 V-11d3d2b7, V-eefdeac8(입력 값 '-'), V-d0dcb421 = 키 칸 ERP_SO_NO. SSP0015 V-ab138d95, SCP0037 V-3e69ded9, SSP0024 V-86f49ec4 = 붙여넣기. 반복 변수 없음 = 종전 처리, 키 칸 못 읽음 = 기준 칸 미해석. git diff --stat 114 insertions, 3 deletions. CR 4611 = LF 4611, 0x08 0건. v3 은 다음 CheckList 실행 뒤 확인이라 실행하지 않음",
+    "note": "연쇄 자동 채움 행: 원천 칸 = 대상이면 peerShape 로 형태를 나눔. 키 형태 = 키 칸 같은 기존 행 2개에서 원천 값을 바꾸고 다른 행 같은 칸이 따라 바뀌는지 PASS/FAIL, 잰 뒤 복원. 붙여넣기 = ERROR '[측정 경로 없음] 붙여넣기 자기 칸 보정'. 키 못 읽음 = ERROR '[측정 경로 없음] 같은 칸 다른 행 전파 기준 칸 미해석'. 행 2개 없음, 입력 실패 = ERROR. 값 변경 없이 편집 종료 행: 같은 형태를 먼저 처리함. 키 형태는 r0 더블클릭+Esc 뒤 r0·r1 값이 그대로인지 봄. 나머지 행은 종전 자기 대상 처리(T564)를 탐. 남은 일: 임시 파일 .vibe/tmp_pwlist.js, .vibe/tmp_peershape_test.js, .vibe/tmp_list_before.txt, .vibe/tmp_list_after.txt, .vibe/tmp_selfcheck_before.txt, .vibe/tmp_selfcheck_after.txt 6개는 Remove-Item 권한 승인에 걸려 남아 있음. plan_state.py set 기록은 권한 확인에 막혀 남기지 못함."
+  },
+  "snap": "prop_20261127134521_SELF"
+}

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1727,
-  "at": "2026-11-25T16:22:01.108Z",
-  "user": "brightboy",
+  "dur": 2196,
+  "at": "2026-11-27T02:02:09.619Z",
+  "user": "bindy122678",
   "test": "필터 유지 재조회(K1)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 1019,
-  "at": "2026-11-25T16:22:03.938Z",
-  "user": "brightboy",
+  "rows": 8081,
+  "dur": 949,
+  "at": "2026-11-27T02:02:12.359Z",
+  "user": "bindy122678",
   "test": "필터 유지 재조회(K1)"
  },
  {
@@ -32,10 +32,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 946,
-  "at": "2026-11-25T16:22:08.962Z",
-  "user": "brightboy",
+  "rows": 8081,
+  "dur": 778,
+  "at": "2026-11-27T02:02:18.434Z",
+  "user": "bindy122678",
   "test": "필터 유지 재조회(K1)"
  }
 ]

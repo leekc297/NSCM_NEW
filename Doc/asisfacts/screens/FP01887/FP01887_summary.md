@@ -49,9 +49,9 @@
 | event:this.btnApproval.Click | btnApproval_Click > Save_Approval > AddMyAuthList > RequestAuthList | 1560 | SystemManager.UP_FX_SaveReqAuthRequestMyList | MATCH | SP UP_FX_SaveReqAuthRequestMyList |
 | event:this.btnApproval.Click | btnApproval_Click > Save_Approval > AddMyAuthList > RequestAuthList > SaveAuthList | 1644 | SystemManager.UP_FX_SaveApprovalAuthRequest | MATCH | SP UP_FX_SaveApprovalAuthRequest |
 | event:this.btnApproval.Click | btnApproval_Click > Save_Approval > Save_Data_Approval | 1725 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=insert_approval] | BIZ_MATCH |  |
-| event:this.btnApproval.Click | btnApproval_Click > Save_Approval > Save_Data_Approval | 1725 | FP\Common\FP01887_Authority_Approval#insert_approval | MATCH_PATTERN | [update-batch]  |
+| event:this.btnApproval.Click | btnApproval_Click > Save_Approval > Save_Data_Approval | 1725 | FP\Common\FP01887_AUTHORITY_APPROVAL#insert_approval | MATCH | [update-batch]  |
 | event:this.btnApproval.Click | btnApproval_Click > Save_Approval > Save_Data_Approval_Menu | 1763 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=insert_approval_menu] | BIZ_MATCH |  |
-| event:this.btnApproval.Click | btnApproval_Click > Save_Approval > Save_Data_Approval_Menu | 1763 | FP\Common\FP01887_Authority_Approval#insert_approval_menu | MATCH_PATTERN | [update-batch]  |
+| event:this.btnApproval.Click | btnApproval_Click > Save_Approval > Save_Data_Approval_Menu | 1763 | FP\Common\FP01887_AUTHORITY_APPROVAL#insert_approval_menu | MATCH | [update-batch]  |
 | event:this.btnApproval.Click | btnApproval_Click > Save_Approval > AddMyAuthList > FindData_MyAddedAuthList | 2748 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | SP UP_FX_GetReqAuthMyListAdded |
 | event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData > Find_Data_Instance | 303 | FP_Master.PR_UI_FP01887_AUTHORITY_APPROVAL | MATCH | SP PR_UI_FP01887_AUTHORITY_APPROVAL |
 | event:this.btnReject.Click | btnReject_Click > Save_Reject > Find_Data > Find_Data_User | 835 | SystemManager.UP_FX_GetUserInfoSearchList | MATCH | SP UP_FX_GetUserInfoSearchList |
@@ -80,8 +80,8 @@
 | FP_Master.PR_UI_FP_MASTER_FORM_CODE | MATCH | 3 | SP PR_UI_FP_MASTER_FORM_CODE | EXEC:PR_UI_FP_MASTER_FORM_CODE | ⚠ DB에 SP 없음 |
 | FP_Master.PR_UI_FP01887_AUTHORITY_APPROVAL | MATCH | 6 | SP PR_UI_FP01887_AUTHORITY_APPROVAL | EXEC:PR_UI_FP01887_AUTHORITY_APPROVAL | ⚠ DB에 SP 없음 |
 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
-| FP\Common\FP01887_Authority_Approval#insert_approval | MATCH_PATTERN | 1 | [update-batch]  |  |  |
-| FP\Common\FP01887_Authority_Approval#insert_approval_menu | MATCH_PATTERN | 1 | [update-batch]  |  |  |
+| FP\Common\FP01887_AUTHORITY_APPROVAL#insert_approval | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\FP01887_AUTHORITY_APPROVAL#insert_approval_menu | MATCH | 1 | [update-batch]  |  |  |
 | SystemManager.UP_FX_GetReqAuthCurrentUser | MATCH | 1 | SP UP_FX_GetReqAuthCurrentUser | EXEC:UP_FX_GETREQAUTHCURRENTUSER, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO |  |
 | SystemManager.UP_FX_GetReqAuthMyListAdded | MATCH | 1 | SP UP_FX_GetReqAuthMyListAdded | EXEC:UP_FX_GETREQAUTHMYLISTADDED, SELECT:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_GROUPINFO, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USER, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:TB_FX_USERGROUPAUTHEXTENTION |  |
 | SystemManager.UP_FX_GetUserInfoSearchList | MATCH | 1 | SP UP_FX_GetUserInfoSearchList | EXEC:UP_FX_GETUSERINFOSEARCHLIST, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_USER, SELECT:TB_FX_USERGROUPINFO |  |
@@ -167,11 +167,9 @@
 | ImageList | 1 | imageList1 |
 | TextBox | 1 | txtReason |
 
-## 7. 확인 필요 (2건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1725 | Save_Data_Approval | FP\{?default:part_service}\FP01887_AUTHORITY_APPROVAL#insert_approval | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1763 | Save_Data_Approval_Menu | FP\{?default:part_service}\FP01887_AUTHORITY_APPROVAL#insert_approval_menu | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

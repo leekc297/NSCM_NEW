@@ -1,0 +1,191 @@
+{
+  "id": "20261130010108_REVIEW",
+  "at": "2026-11-30T01:01:08+09:00",
+  "ms": 1795968068537,
+  "source": "review",
+  "status": "applied",
+  "sig": "claude unfinished rows",
+  "title": "측정 추가: 끝 기록 없는 AI 호출(claude.unfinished)을 건수만 적지 않고 화면, 라벨, 시작 시각, 주인 생존 여부까지 목록으로 남기고 창 다시 로드로 끊긴 것(run.cut)을 빼 따로 셈",
+  "evidence": "집계 claude.started 632, calls 630, unfinished 2, runningNow 0, chainsNoEnd 2(SCP0005). 2건 중 1건은 events.jsonl 6977행(2026-11-27T12:41:23, SCP0005, childPid 42628)이고 childPid 42628 줄이 events.jsonl 에 1줄뿐이라 끝 기록 없음. 12:57:42 창 로드(activations.jsonl 128행, pid 49228)가 시작 기록의 pid 22584 와 다름. 다른 1건은 집계에 화면과 라벨이 없어 찾지 못함(미확인). orch-improve.js:259 는 run.cut 에서 what 'chain' 만 처리하고 what 'claude' 는 건너뜀. events.jsonl run.cut 은 0줄(20261127201413_SELF 는 창 다시 로드 대기)이라 cutByReload 값은 효력 뒤에 나옴",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "unfinished = 시작 수 - 끝 수 → claude.start 를 pid, childPid 로 claude.end 와 짝 맞춰 남은 것을 unfinishedRows(at, screen, source, label 앞 80자, pid, childPid, live, 최대 10건)로 적고, run.cut 의 what 'claude' 와 맞는 것은 unfinished 에서 빼 cutByReload 로 셈. started, calls 값은 그대로",
+  "verify": "t_orch_improve.js 에 끝 기록 없는 claude.start 1건과 run.cut(what claude) 로 끊긴 claude.start 1건을 넣는 시험 추가 후 node tools/VibeManager/test/t_orch_improve.js tools/VibeManager. 반영 전 unfinished 2, 목록 칸 없음(299행 코드로 계산, 실행 미측정) → 반영 뒤 기대 unfinished 1, unfinishedRows 1행, cutByReload 1. 늘어야 할 시험 2건",
+  "rollback": "orch-improve.js 와 t_orch_improve.js 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "orch-improve.js 299행이 시작 수와 끝 수의 차이만 적음. 체인은 noEndScreens, cutByReload 로 나뉘는데 Claude 호출은 같은 분류가 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T01:40:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T01:40:21+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 31개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_impact_rule.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_json_retry.js"
+    },
+    {
+      "at": "2026-11-30T01:46:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2357, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self0140"
+    },
+    {
+      "at": "2026-11-30T01:46:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T01:53:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2359, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T01:53:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-30. 편집 전 01:46:30 t_orch_improve.js ALL PASS. 시험만 추가한 반영 전 코드 01:47:15: FAIL 2건, unfinished 2, 목록 없음. 반영 뒤 01:47:34: node --check 오류 없음, t_orch_improve.js 'PASS 집계: run.cut 으로 끊긴 Claude 호출 = unfinished 에서 빼고 cutByReload 1, started 4, calls 2 그대로 {\"u\":1,\"cut\":1,\"s\":4,\"n\":2}', 'ALL PASS'. t_or · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-11-30T01-46-10_claude_orch.log",
+      "sec": 109,
+      "costUsd": 1.3195041,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:53+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "끝 기록 없이 멈춘 AI 호출이 어느 화면의 어느 작업인지 목록으로 보임",
+    "risk": "잘못되면 정상으로 끝난 호출이 목록에 남거나 멈춘 호출이 빠짐",
+    "undo": "orch-improve.js 를 반영 전 파일로 되돌림"
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795970418356,
+  "autoFp": "0b6949e486",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "applyStartMs": 1795970769073,
+  "verifyJudge": {
+    "at": "2026-11-30T01:48:05+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2359, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self0140",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1795971220879,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "시험 2건 추가 후 node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 코드 01:47:15 새 시험 2건 FAIL, SOME FAIL → 반영 뒤 01:47:34 새 시험 2건 PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 실행값 {\"u\":2,\"s\":4,\"n\":2}, unfinishedRows 칸 없음(빈 목록), cutByReload 칸 없음 → 반영 뒤 {\"u\":1,\"cut\":1,\"s\":4,\"n\":2}, unfinishedRows 1행(TSTK001). 늘어난 시험 2건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "2026-11-30. 편집 전 01:46:30 t_orch_improve.js ALL PASS. 시험만 추가한 반영 전 코드 01:47:15: FAIL 2건, unfinished 2, 목록 없음. 반영 뒤 01:47:34: node --check 오류 없음, t_orch_improve.js 'PASS 집계: run.cut 으로 끊긴 Claude 호출 = unfinished 에서 빼고 cutByReload 1, started 4, calls 2 그대로 {\"u\":1,\"cut\":1,\"s\":4,\"n\":2}', 'ALL PASS'. t_orch_evkind.js ALL PASS. 문장 규칙 'orch-improve.js | 문장 172 | 위반 0 |' 반영 전 0 → 반영 뒤 0. 줄 끝 두 파일 w/lf. 실제 events 사본: unfinished 종전 계산 3 → 반영 뒤 3, unfinishedRows 3행, cutByReload 0",
+    "note": "기존 시험의 시작 기록 주입 순서를 짝 맞춤에 맞게 바꿈(확인 조건 그대로). run_all.js 는 VMO 게이트 몫이라 미실행. targets 의 다른 시험 31개는 고치지 않음. 임시 파일 C:/Users/LG/AppData/Local/Temp/oi_real.js 는 삭제 승인이 막혀 남음"
+  },
+  "snap": "prop_20261130010108_REVIEW",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

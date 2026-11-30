@@ -58,13 +58,13 @@
 | unreached:(진입점 미연결) | <field:dtYesOrNo> | 71 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | GetSite | 640 | biz:FPCommonDataBLL.FPCommonDataList [code=SITE] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 819 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=FP00180_MATERIAL_EXCEL_UPDATE_BATCH] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 819 | FP\Common\FP00180_Material#FP00180_MATERIAL_EXCEL_UPDATE_BATCH | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 819 | FP\Common\FP00180_Material#FP00180_MATERIAL_EXCEL_UPDATE_BATCH | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 836 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 836 | FP\Common\FP00180_Material#delete_Excel_buffer | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00180_Material_delete_Excel_buffer.sql |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 836 | FP\Common\FP00180_Material#delete_Excel_buffer | MATCH | [sql] foxquery_sql\FP_Common_FP00180_Material_delete_Excel_buffer.sql |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 840 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 840 | FP\Common\FP00180_Material#insert_Excel_buffer | MATCH_PATTERN | [update-batch]  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 840 | FP\Common\FP00180_Material#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 844 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 844 | FP\Common\FP00180_Material#find_Excel_buffer_validation | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_FP00180_Material_find_Excel_buffer_validation.sql |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 844 | FP\Common\FP00180_Material#find_Excel_buffer_validation | MATCH | [sql] foxquery_sql\FP_Common_FP00180_Material_find_Excel_buffer_validation.sql |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -79,10 +79,10 @@
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH | 1 |  |  |  |
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=saveAll_FP00180] | BIZ_MATCH | 1 |  |  |  |
 | FP\COMMON\BigFilter_FP#list_material_class2 | MATCH | 4 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_material_class2.sql | SELECT:SCM_ITEM_CLASS_M |  |
-| FP\Common\FP00180_Material#delete_Excel_buffer | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00180_Material_delete_Excel_buffer.sql | DELETE:BUF_ITEM_M |  |
-| FP\Common\FP00180_Material#find_Excel_buffer_validation | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_FP00180_Material_find_Excel_buffer_validation.sql | SELECT:BUF_ITEM_M, SELECT:SCM_SITE_M, SELECT:SCM_DIVISION_M, SELECT:FP_USER_ROLE_INFO_V |  |
-| FP\Common\FP00180_Material#FP00180_MATERIAL_EXCEL_UPDATE_BATCH | MATCH_PATTERN | 1 | [update-batch]  |  |  |
-| FP\Common\FP00180_Material#insert_Excel_buffer | MATCH_PATTERN | 1 | [update-batch]  |  |  |
+| FP\Common\FP00180_Material#delete_Excel_buffer | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00180_Material_delete_Excel_buffer.sql | DELETE:BUF_ITEM_M |  |
+| FP\Common\FP00180_Material#find_Excel_buffer_validation | MATCH | 1 | [sql] foxquery_sql\FP_Common_FP00180_Material_find_Excel_buffer_validation.sql | SELECT:BUF_ITEM_M, SELECT:SCM_SITE_M, SELECT:SCM_DIVISION_M, SELECT:FP_USER_ROLE_INFO_V |  |
+| FP\Common\FP00180_Material#FP00180_MATERIAL_EXCEL_UPDATE_BATCH | MATCH | 1 | [update-batch]  |  |  |
+| FP\Common\FP00180_Material#insert_Excel_buffer | MATCH | 1 | [update-batch]  |  |  |
 | FP\MASTER\FP00180_Material#saveAll_FP00180 | MATCH | 1 | [update-batch]  |  |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
@@ -162,7 +162,7 @@
 | UsrLabel | 1 | lblSheetName |
 | ImageList | 1 | imageList1 |
 
-## 7. 확인 필요 (9건)
+## 7. 확인 필요 (5건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
 | 376 | Find_Data | {?pServiceCallName} | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 |
@@ -170,10 +170,6 @@
 | 607 | Save_Data | {?pServiceCallName} | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 |
 | 752 | Save_Data_Buffer | {?pServiceCallName} | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 |
 | 831 | Delete_Data_Buffer | {?pServiceCallName} | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 |
-| 836 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP00180_Material#delete_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 844 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP00180_Material#find_Excel_buffer_validation | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 819 | FP00180_SaveDataDelegate | FP\{?default:part_service}\FP00180_Material#FP00180_MATERIAL_EXCEL_UPDATE_BATCH | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 840 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP00180_Material#insert_Excel_buffer | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

@@ -1,0 +1,112 @@
+{
+  "id": "20261128144515_SELF",
+  "at": "2026-11-28T14:45:15+09:00",
+  "ms": 1795844715510,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn 기간 칸 머리 날짜와 오늘 n개월 비교 예외 목록 등록",
+  "title": "DMF0021 기간 칸 머리 날짜와 오늘+3개월 비교 = 예외 목록 등록",
+  "evidence": "입력 묶음 L2 7건(DMF0021 EditButton:1005·1012·1020·1031·1036 · spdMain_ComboSelChange:4966·4970)과 'L2|Convert.ToIntN(siMain.GetColumnTag(i_EditStartCol).Replace(\"M_\", \"\"' 4건(InsertRow:3298·3301 · spdMain_ComboSelChange:5062·5065). 원문 GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs:977~983 sValue = GetColumnTag(list_EDIT_Month[0] 또는 list_EDIT_Week[0]), :993 Convert.ToUInt32(sValue…Substring(0, 6)) >= Convert.ToUInt32(DateTime.Now.AddMonths(3).ToString(\"yyyyMM\")). :4956 바깥 조건 'i_EditStartCol > 0 && …MEASURE) + 1 < i_EditStartCol', :4961~4964 sValue = GetColumnTag(i) 와 오늘+3개월 비교. 바깥 조건 i_EditStartCol > 0 과 MEASURE+1 < i_EditStartCol 은 예외 목록 9·12행(편집 시작 칸 = 조회 결과 기간 칸 목록과 이번 주·이번 달 위치)과 10행(sValue = 조회 결과 기간 칸 목록 첫 칸 머리 값)에 이미 있어, 이 비교를 풀어도 해당 문장은 평가 불가로 남음. Doc/asisfacts/screens/DMF0021/lock_rules.csv 4·5·6·8·9·12·81·82·93·94·104·105행 RAW(Convert.ToUInt32(…)·RAW(Convert.ToInt32(siMain.GetColumnTag(i_EditStartCol… 확인.",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: 예외 목록 10행 pattern 이 bEDIT_AUTH_·sValue.IndexOf 만 덮고 Convert.ToUInt32·ToInt32 비교는 빠져 묶음 2개(합계 11건)가 남음. 변경 후: 끝에 1행 추가. screen=DMF0021, ref=EditButton:\\d+|InsertRow:\\d+|[Ss]pdMain_ComboSelChange:\\d+, pattern=Convert\\.ToU?Int32\\((?:sValue\\.Replace|siMain\\.GetColumnTag\\((?:i_EditStartCol|list_EDIT_(?:Month|Week)\\[\\w+\\]))), reason=\"기간 칸 머리 yyyyMM 과 오늘+3개월 비교(DMF0021_SalesPlan.cs:977~993 · 4956~4970) · 비교 칸 = 조회 결과 기간 칸 목록·편집 시작 칸(예외 9·10·12행 근거) · 바깥 조건 i_EditStartCol > 0 이 이미 평가 불가 · 평가 재료 없음\", decided_at=반영 시각 date 실행값, by=VMO 원문 확인. 진행 기록에 '- HH:MM 추가:' 1줄.",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py 로 두 묶음(Convert.ToUIntN 7건 · Convert.ToIntN 4건)과 lock_rules.csv 12행 list_EDIT_Month 원자가 items 에서 빠졌는지 확인 2) DMF0021 외 화면 건수 변화 0 확인 3) lockfacts_scan.py 자체 시험 PASS.",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 1행을 지우고 lockfacts_scan.py 재실행으로 두 묶음 복귀를 확인함.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T15:18:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T15:22:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self1518"
+    },
+    {
+      "at": "2026-11-28T15:23:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T15:29:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T15:29:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-11-28 15:23:10 반영 전 [lockfacts_scan] 51화면 · L1 344 · L2 216 · L3 24 · L4 27 · 묶음 138개 · 예외 637 → 15:24:34 반영 뒤 [lockfacts_scan] 51화면 · L1 344 · L2 204 · L3 24 · L4 27 · 묶음 135개 · 예외 649. DMF0021 L2 39 → 27, 다른 화면 변화 0. --selftest ALL PASS · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-11-28T15-23-02_claude_orch.log",
+      "sec": 115,
+      "costUsd": 1.0611910999999998,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|Convert.ToUIntN(sValue.Replace(\"W_\", \"\").Replace(\"M_\", \"\").Substring(N, N",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795846679906,
+  "autoFp": "0161d2803a",
+  "applyStartMs": 1795846981590,
+  "verifyJudge": {
+    "at": "2026-11-28T15:25:03+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self1518",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795847387508,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py 와 같은 scan() 을 화면별로 다시 셈: Convert.ToUIntN 7건(EditButton:1005·1012·1020·1031·1036, spdMain_ComboSelChange:4966·4970), Convert.ToIntN 4건(InsertRow:3298·3301, spdMain_ComboSelChange:5062·5065), list_EDIT_Month[x] 1건(EditButton:1075) 합계 12건이 빠짐. 묶음 138 → 135"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "화면별 L2 비교 결과 바뀐 화면 = {'DMF0021': (39, 27)} 1개. 나머지 화면 변화 0. L1 344, L3 24, L4 27 유지"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --selftest: PASS 5건, ALL PASS, 종료 코드 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-28 15:23:10 반영 전 [lockfacts_scan] 51화면 · L1 344 · L2 216 · L3 24 · L4 27 · 묶음 138개 · 예외 637 → 15:24:34 반영 뒤 [lockfacts_scan] 51화면 · L1 344 · L2 204 · L3 24 · L4 27 · 묶음 135개 · 예외 649. DMF0021 L2 39 → 27, 다른 화면 변화 0. --selftest ALL PASS",
+    "note": "개선안 pattern 끝 닫는 괄호가 1개 많아 re.error 가 났고, lockfacts_scan.py:61 이 오류 행을 경고 없이 건너뛰어 첫 반영 때 건수 변화 0. 괄호 1개를 지워 등록함(나머지 pattern 은 그대로). 원문 DMF0021_SalesPlan.cs:977~993 · 4956~4970 은 근거와 일치. 예외 목록 파일은 LF 유지(CR 0). 추가 확인 후보: 정규식 오류 예외 행을 경고 없이 건너뛰는 동작(lockfacts_scan.py:61), 범위 밖이라 고치지 않음."
+  },
+  "snap": "prop_20261128144515_SELF"
+}

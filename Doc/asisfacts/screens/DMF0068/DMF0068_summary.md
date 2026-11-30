@@ -23,9 +23,9 @@
 | button:InsertButton | InsertButton > InsertRow > GetLookupProject | 128 | DM.DMF0068_GET_LOOKUPPROJECT | MATCH | SP DMF0068_GET_LOOKUPPROJECT |
 | button:SaveButton | SaveButton > SaveData > FindData | 632 | DM.DMF0068_GET_ORDERLIST | MATCH | SP DMF0068_GET_ORDERLIST |
 | button:SaveButton | SaveButton > SaveData | 1057 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveDemandManager] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > SaveData | 1057 | DM\Plan\DMF0068_DemandManager40#SaveDemandManager | MATCH_PATTERN | SP DMF0068_SAVE_ORDERLIST |
+| button:SaveButton | SaveButton > SaveData | 1057 | DM\Plan\DMF0068_DemandManager40#SaveDemandManager | MATCH | SP DMF0068_SAVE_ORDERLIST |
 | button:SaveButton | SaveButton > SaveData | 1107 | biz:AppService.GeneralRunProcedureCustomTable [procedure=DelDemandManager] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > SaveData | 1107 | DM\Plan\DMF0068_DemandManager40#DelDemandManager | MATCH_PATTERN | SP DMF0068_DEL_ORDERLIST |
+| button:SaveButton | SaveButton > SaveData | 1107 | DM\Plan\DMF0068_DemandManager40#DelDemandManager | MATCH | SP DMF0068_DEL_ORDERLIST |
 | event:this.btnButtonList.UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected > FindData | 245 | DM.DMF0068_GET_CONT_VIEW_VERSIONPOPUP | MATCH | SP DMF0068_GET_CONT_VIEW_VERSIONPOPUP |
 | event:this.Load | Form_Load > InitControls | 116 | biz:CommonData.CommonDataList [code=MyDivision] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > FindData | 245 | DM.DMF0068_GET_CONT_VIEW_VERSIONPOPUP | MATCH | SP DMF0068_GET_CONT_VIEW_VERSIONPOPUP |
@@ -44,8 +44,8 @@
 | DM.DMF0068_GET_CONT_VIEW_VERSIONPOPUP | MATCH | 1 | SP DMF0068_GET_CONT_VIEW_VERSIONPOPUP | EXEC:DMF0068_GET_CONT_VIEW_VERSIONPOPUP, SELECT:DM_MDF_VERSION |  |
 | DM.DMF0068_GET_LOOKUPPROJECT | MATCH | 1 | SP DMF0068_GET_LOOKUPPROJECT | EXEC:DMF0068_GET_LOOKUPPROJECT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
 | DM.DMF0068_GET_ORDERLIST | MATCH | 1 | SP DMF0068_GET_ORDERLIST | EXEC:DMF0068_GET_ORDERLIST, SELECT:DM_MDF_VERSION, SELECT:SCM_SYS_CALENDAR_M, INSERT:#TEMP_DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_ITEM_SN, INSERT:#TEMP_CELL_PACK_COUNT, SELECT:#TEMP_DM_MST_ITEM_SINGLE_V, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TMP_PJTIFO, SELECT:SCM_MST_SITE_ITEM, SELECT:#TEMP_CELL_PACK_COUNT, INSERT:#TMP_SRESULT_SPLAN, SELECT:DM_PLN_ORDER_MGT, SELECT:DM_PLN_SALES_PLAN_C, SELECT:#TMP_PJTIFO, SELECT:DM_PLN_SALES_PLAN_RESULT, INSERT:#TMP_BRESULT_BPLAN, SELECT:DM_PLN_BP_FCST_C, EXEC:SP_EXECUTESQL |  |
-| DM\Plan\DMF0068_DemandManager40#DelDemandManager | MATCH_PATTERN | 1 | SP DMF0068_DEL_ORDERLIST | EXEC:DMF0068_DEL_ORDERLIST, EXEC:PR_SCM_SYS_LOG_BATCH, DELETE:DM_PLN_ORDER_MGT, INSERT:SCM_SYS_LOG_BATCH |  |
-| DM\Plan\DMF0068_DemandManager40#SaveDemandManager | MATCH_PATTERN | 1 | SP DMF0068_SAVE_ORDERLIST | EXEC:DMF0068_SAVE_ORDERLIST, SELECT:DM_PLN_ORDER_MGT, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:DM_PLN_ORDER_MGT, UPDATE:DM_PLN_ORDER_MGT, INSERT:SCM_SYS_LOG_BATCH |  |
+| DM\Plan\DMF0068_DemandManager40#DelDemandManager | MATCH | 1 | SP DMF0068_DEL_ORDERLIST | EXEC:DMF0068_DEL_ORDERLIST, EXEC:PR_SCM_SYS_LOG_BATCH, DELETE:DM_PLN_ORDER_MGT, INSERT:SCM_SYS_LOG_BATCH |  |
+| DM\Plan\DMF0068_DemandManager40#SaveDemandManager | MATCH | 1 | SP DMF0068_SAVE_ORDERLIST | EXEC:DMF0068_SAVE_ORDERLIST, SELECT:DM_PLN_ORDER_MGT, EXEC:PR_SCM_SYS_LOG_BATCH, MERGE:DM_PLN_ORDER_MGT, UPDATE:DM_PLN_ORDER_MGT, INSERT:SCM_SYS_LOG_BATCH |  |
 | SCM.SCM0001_GET_LOOKUP_VALUES | MATCH | 1 | SP SCM0001_GET_LOOKUP_VALUES | EXEC:SCM0001_GET_LOOKUP_VALUES, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
@@ -103,11 +103,9 @@
 | UsrDateRangePicker | 1 | drpPeriod |
 | UsrCombo | 1 | clbType |
 
-## 7. 확인 필요 (2건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 1057 | SaveData | {?definition_path}#SaveDemandManager | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1107 | SaveData | {?definition_path}#DelDemandManager | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

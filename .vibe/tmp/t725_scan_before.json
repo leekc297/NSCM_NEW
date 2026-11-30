@@ -1,0 +1,679 @@
+{
+ "at": "2026-11-29 04:01:09",
+ "screens": 51,
+ "fingerprint": "b56259d9b50b5dea1fe1eb2ad8a8328a84ac6fd8",
+ "totals": {
+  "L1": 344,
+  "L2": 154,
+  "L3": 24,
+  "L4": 27
+ },
+ "clusters": [
+  {
+   "key": "L1|DMF0021 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(i, j, i, siMain.Ge",
+   "kind": "L1",
+   "what": "DMF0021 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(i, j, i, siMain.GetMaxColumnI",
+   "count": 67,
+   "screens": [
+    "DMF0021"
+   ],
+   "refs": [
+    "DMF0021 EditButton:1005"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0021",
+     "ref": "EditButton:1005",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "Sales Plan.DIVISION_ID 해석 못 한 잠금: EditButton:1005 siMain.LockRange(i, j, i, siMain.GetMaxColumnIndex(), false) · EditButton:1012 siMain.LockRange(i, list_EDIT_Week[x], i, list_EDIT_Week[x], · EditButton:1020 siMain.LockRange(i, list_EDIT_Mo"
+    }
+   ]
+  },
+  {
+   "key": "L1|DMF0021 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRange(siMain.ActiveRowIndex, s",
+   "kind": "L1",
+   "what": "DMF0021 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRange(siMain.ActiveRowIndex, siMain.",
+   "count": 67,
+   "screens": [
+    "DMF0021"
+   ],
+   "refs": [
+    "DMF0021 InsertRow:3275"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0021",
+     "ref": "InsertRow:3275",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "Sales Plan.DIVISION_ID 해석 못 한 잠금: InsertRow:3275 siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnInde · InsertRow:3280 siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnInde · InsertRow:3285 siMain.LockRange(siMain.ActiveRowIn"
+    }
+   ]
+  },
+  {
+   "key": "L1|DMF0049 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, siMain.GetCo",
+   "kind": "L1",
+   "what": "DMF0049 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, siMain.GetColumnIndex(\"",
+   "count": 46,
+   "screens": [
+    "DMF0049"
+   ],
+   "refs": [
+    "DMF0049 EditButton:435"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0049",
+     "ref": "EditButton:435",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "MDF Reports.COLUMN DESCRIPTION 해석 못 한 잠금: EditButton:435 siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYM · EditButton:444 siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYM"
+    }
+   ]
+  },
+  {
+   "key": "L1|DMF0049 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRange(iRow, siMain.GetColumnIn",
+   "kind": "L1",
+   "what": "DMF0049 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRange(iRow, siMain.GetColumnIndex(\"M",
+   "count": 46,
+   "screens": [
+    "DMF0049"
+   ],
+   "refs": [
+    "DMF0049 InsertRow:1084"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0049",
+     "ref": "InsertRow:1084",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "MDF Reports.COLUMN DESCRIPTION 해석 못 한 잠금: InsertRow:1084 siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYM · InsertRow:1093 siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYM"
+    }
+   ]
+  },
+  {
+   "key": "L1|DMF0045 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + ",
+   "kind": "L1",
+   "what": "DMF0045 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + FrozenCnt +",
+   "count": 34,
+   "screens": [
+    "DMF0045"
+   ],
+   "refs": [
+    "DMF0045 EditButton:545"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0045",
+     "ref": "EditButton:545",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
+     "text": "Cell Biz.DIVISION_ID 해석 못 한 잠금: EditButton:545 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton:556 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa"
+    }
+   ]
+  },
+  {
+   "key": "L1|DMF0014 new_row InsertButton 경로에 siMain.Insert() 없음",
+   "kind": "L1",
+   "what": "DMF0014 new_row InsertButton 경로에 siMain.Insert() 없음",
+   "count": 28,
+   "screens": [
+    "DMF0014"
+   ],
+   "refs": [
+    "DMF0014 new_row"
+   ],
+   "samples": []
+  },
+  {
+   "key": "L1|DMF0020 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRangeN(iRow, siMain.GetC",
+   "kind": "L1",
+   "what": "DMF0020 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRangeN(iRow, siMain.GetColumnIndex(",
+   "count": 28,
+   "screens": [
+    "DMF0020"
+   ],
+   "refs": [
+    "DMF0020 EditButton:1151"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0020",
+     "ref": "EditButton:1151",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0020_SalesFuturePrice/DMF0020_SalesFuturePrice.cs",
+     "text": "Sales Price.DIVISION_ID 해석 못 한 잠금: EditButton:1151 siMain.LockRange2(iRow, siMain.GetColumnIndex(DefColumns.MEA"
+    }
+   ]
+  },
+  {
+   "key": "L1|DMF0020 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRangeN(siMain.ActiveRowIndex +",
+   "kind": "L1",
+   "what": "DMF0020 new_row 해석 못 한 잠금: InsertRow:N siMain.LockRangeN(siMain.ActiveRowIndex + i, si",
+   "count": 28,
+   "screens": [
+    "DMF0020"
+   ],
+   "refs": [
+    "DMF0020 InsertRow:2165"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0020",
+     "ref": "InsertRow:2165",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0020_SalesFuturePrice/DMF0020_SalesFuturePrice.cs",
+     "text": "Sales Price.DIVISION_ID 해석 못 한 잠금: InsertRow:2165 siMain.LockRange2(siMain.ActiveRowIndex + i, siMain.GetColum"
+    }
+   ]
+  },
+  {
+   "key": "L2|clbPlanResult.SelectedItem.ToString() == \"Plan\"",
+   "kind": "L2",
+   "what": "clbPlanResult.SelectedItem.ToString() == \"Plan\"",
+   "count": 10,
+   "screens": [
+    "DMF0049"
+   ],
+   "refs": [
+    "DMF0049 EditButton:419",
+    "DMF0049 EditButton:423",
+    "DMF0049 EditButton:435",
+    "DMF0049 EditButton:444",
+    "DMF0049 EditButton:456",
+    "DMF0049 InsertRow:1068",
+    "DMF0049 InsertRow:1072",
+    "DMF0049 InsertRow:1084",
+    "DMF0049 InsertRow:1093",
+    "DMF0049 InsertRow:1105"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0049",
+     "ref": "EditButton:419",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM) - 1, true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "EditButton:423",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetMaxColumnIndex(), true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "EditButton:435",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM), iRow, siMain.GetMaxColumnIndex(), true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "EditButton:444",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM), iRow, siMain.GetMaxColumnIndex(), true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "EditButton:456",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM) - 1, true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "InsertRow:1068",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM) - 1, true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "InsertRow:1072",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetMaxColumnIndex(), true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "InsertRow:1084",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM), iRow, siMain.GetMaxColumnIndex(), true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "InsertRow:1093",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM), iRow, siMain.GetMaxColumnIndex(), true)"
+    },
+    {
+     "screen": "DMF0049",
+     "ref": "InsertRow:1105",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0049_Sales_ETC_Reports/DMF0049_Sales_ETC_Reports.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetColumnIndex(\"M_\" + nowYYYYMM) - 1, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.GetColumnIndex(DefCo",
+   "kind": "L2",
+   "what": "siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.GetColumnIndex(DefColumns.ITEM_CLASS_NAME))",
+   "count": 6,
+   "screens": [
+    "DMF0006"
+   ],
+   "refs": [
+    "DMF0006 spdMain_CellDoubleClick:1077",
+    "DMF0006 spdMain_CellDoubleClick:1087",
+    "DMF0006 spdMain_CellDoubleClick:1088"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1077",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
+    },
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1087",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
+    },
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1088",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|siMain.GetMaxRowIndex() > N",
+   "kind": "L2",
+   "what": "siMain.GetMaxRowIndex() > N",
+   "count": 5,
+   "screens": [
+    "DMF0003",
+    "DMF0045"
+   ],
+   "refs": [
+    "DMF0003 EditButton:1248",
+    "DMF0003 EditButton:1142",
+    "DMF0045 InsertRow:1015",
+    "DMF0045 InsertRow:1016",
+    "DMF0045 InsertRow:1017"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "EditButton:1248",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_1_MktFcst/DMF0003_1_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SOLDTO_CUSTOMER), iRow, siMain.GetColumnIndex(DefColumns.SOLDTO_CUSTOMER), true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "EditButton:1142",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SOLDTO_CUSTOMER), iRow, siMain.GetColumnIndex(DefColumns.SOLDTO_CUSTOMER), true)"
+    },
+    {
+     "screen": "DMF0045",
+     "ref": "InsertRow:1015",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.Division), iRow, siMain.GetColumnIndex(DefColumns.Division), true)"
+    },
+    {
+     "screen": "DMF0045",
+     "ref": "InsertRow:1016",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.NickName), iRow, siMain.GetColumnIndex(DefColumns.Customer), true)"
+    },
+    {
+     "screen": "DMF0045",
+     "ref": "InsertRow:1017",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.Measure), iRow, siMain.GetColumnIndex(DefColumns.Requestor), true)"
+    }
+   ]
+  },
+  {
+   "key": "L3|DMF0021 spdMain_ComboSelChange 근사 칸 범위",
+   "kind": "L3",
+   "what": "DMF0021 spdMain_ComboSelChange 근사 칸 범위",
+   "count": 5,
+   "screens": [
+    "DMF0021"
+   ],
+   "refs": [
+    "DMF0021 spdMain_ComboSelChange:5047",
+    "DMF0021 spdMain_ComboSelChange:5050",
+    "DMF0021 spdMain_ComboSelChange:5056",
+    "DMF0021 spdMain_ComboSelChange:5062",
+    "DMF0021 spdMain_ComboSelChange:5065"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0021",
+     "ref": "spdMain_ComboSelChange:5047",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, siMain.ActiveRowIndex, i_EditStartCol - 1, true)"
+    },
+    {
+     "screen": "DMF0021",
+     "ref": "spdMain_ComboSelChange:5050",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, siMain.ActiveRowIndex, i_EditStartCol, true)"
+    },
+    {
+     "screen": "DMF0021",
+     "ref": "spdMain_ComboSelChange:5056",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, siMain.ActiveRowIndex, i_EditStartCol, false)"
+    },
+    {
+     "screen": "DMF0021",
+     "ref": "spdMain_ComboSelChange:5062",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, siMain.ActiveRowIndex, i_EditStartCol, false)"
+    },
+    {
+     "screen": "DMF0021",
+     "ref": "spdMain_ComboSelChange:5065",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs",
+     "text": "siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, siMain.ActiveRowIndex, i_EditStartCol, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol).Replace(\"D_\", \"\"))",
+   "kind": "L2",
+   "what": "int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol).Replace(\"D_\", \"\"))",
+   "count": 4,
+   "screens": [
+    "DMF0003"
+   ],
+   "refs": [
+    "DMF0003 EditButton:1067",
+    "DMF0003 EditButton:1202",
+    "DMF0003 EditButton:969",
+    "DMF0003 EditButton:1096"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "EditButton:1067",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_1_MktFcst/DMF0003_1_MktFcst.cs",
+     "text": "siMain.LockColumn(iCol, iCol, true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "EditButton:1202",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_1_MktFcst/DMF0003_1_MktFcst.cs",
+     "text": "siMain.LockColumn(iCol, iCol, true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "EditButton:969",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockColumn(iCol, iCol, true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "EditButton:1096",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockColumn(iCol, iCol, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|e.Column == siMain.GetColumnIndex(DefColumns.FcstType)",
+   "kind": "L2",
+   "what": "e.Column == siMain.GetColumnIndex(DefColumns.FcstType)",
+   "count": 3,
+   "screens": [
+    "DMF0003"
+   ],
+   "refs": [
+    "DMF0003 spdMain_ComboSelChange:3573",
+    "DMF0003 spdMain_ComboSelChange:3588",
+    "DMF0003 spdMain_ComboSelChange:3598"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ComboSelChange:3573",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), false)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ComboSelChange:3588",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ComboSelChange:3598",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|e.Column == siMain.GetColumnIndex(DefColumns.ScmSiteId)",
+   "kind": "L2",
+   "what": "e.Column == siMain.GetColumnIndex(DefColumns.ScmSiteId)",
+   "count": 3,
+   "screens": [
+    "DMF0003"
+   ],
+   "refs": [
+    "DMF0003 spdMain_ComboSelChange:3482",
+    "DMF0003 spdMain_ComboSelChange:3502",
+    "DMF0003 spdMain_ComboSelChange:3507"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ComboSelChange:3482",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ComboSelChange:3502",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), false)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ComboSelChange:3507",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), e.Row, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iCol == siMain.GetColumnIndex(DefColumns.ScmSiteId)",
+   "kind": "L2",
+   "what": "iCol == siMain.GetColumnIndex(DefColumns.ScmSiteId)",
+   "count": 3,
+   "screens": [
+    "DMF0003"
+   ],
+   "refs": [
+    "DMF0003 spdMain_ClipboardPasted:6556",
+    "DMF0003 spdMain_ClipboardPasted:6577",
+    "DMF0003 spdMain_ClipboardPasted:6582"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ClipboardPasted:6556",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), iRow, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), true)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ClipboardPasted:6577",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), iRow, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), false)"
+    },
+    {
+     "screen": "DMF0003",
+     "ref": "spdMain_ClipboardPasted:6582",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), iRow, siMain.GetColumnIndex(DefColumns.AS_FROM_SITE), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + N",
+   "kind": "L2",
+   "what": "iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + N",
+   "count": 3,
+   "screens": [
+    "DMF0042"
+   ],
+   "refs": [
+    "DMF0042 InsertRow:1470",
+    "DMF0042 InsertRow:1406",
+    "DMF0042 InsertRow:1469"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0042",
+     "ref": "InsertRow:1470",
+     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0042_2_BizPlan.cs",
+     "text": "siMain.LockRange(iRowNo, iCol, iRowNo, iCol, true)"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "InsertRow:1406",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_1_BizPlan/DMF0042_1_BizPlan.cs",
+     "text": "siMain.LockRange(iRowNo, iCol, iRowNo, iCol, true)"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "InsertRow:1469",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_3_BizPlan/DMF0042_3_BizPlan.cs",
+     "text": "siMain.LockRange(iRowNo, iCol, iRowNo, iCol, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|iThisYear > iValue",
+   "kind": "L2",
+   "what": "iThisYear > iValue",
+   "count": 3,
+   "screens": [
+    "DMF0042"
+   ],
+   "refs": [
+    "DMF0042 EditButton:682",
+    "DMF0042 EditButton:656",
+    "DMF0042 EditButton:680"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0042",
+     "ref": "EditButton:682",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_3_BizPlan/DMF0042_3_BizPlan.cs",
+     "text": "siMain.LockRange(iRow, iColumn, iRow, iColumn, true)"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "EditButton:656",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_1_BizPlan/DMF0042_1_BizPlan.cs",
+     "text": "siMain.LockRange(iRow, iColumn, iRow, iColumn, true)"
+    },
+    {
+     "screen": "DMF0042",
+     "ref": "EditButton:680",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0042_3_BizPlan/DMF0042_3_BizPlan.cs",
+     "text": "siMain.LockRange(iRow, iColumn, iRow, iColumn, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|popItem.ItemID != \"\"",
+   "kind": "L2",
+   "what": "popItem.ItemID != \"\"",
+   "count": 3,
+   "screens": [
+    "DMF0006"
+   ],
+   "refs": [
+    "DMF0006 spdMain_CellDoubleClick:1077",
+    "DMF0006 spdMain_CellDoubleClick:1087",
+    "DMF0006 spdMain_CellDoubleClick:1088"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1077",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
+    },
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1087",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
+    },
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1088",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|popItem.ItemID != null",
+   "kind": "L2",
+   "what": "popItem.ItemID != null",
+   "count": 3,
+   "screens": [
+    "DMF0006"
+   ],
+   "refs": [
+    "DMF0006 spdMain_CellDoubleClick:1077",
+    "DMF0006 spdMain_CellDoubleClick:1087",
+    "DMF0006 spdMain_CellDoubleClick:1088"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1077",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
+    },
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1087",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
+    },
+    {
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1088",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), true)"
+    }
+   ]
+  }
+ ],
+ "cluster_count": 123,
+ "ignored": {
+  "기준 월 stdDT = 조회 결과 2번째 표 dt8Week 첫 행 MONTH_NAME(DMF0003_MktF": 8,
+  "끝 칸 iResultCol = 실적 일자(sResultYYYYMMDD) 이전 마지막 D_ 칸 · 조회 값으로": 5,
+  "콤보 변경 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸) · 조회 뒤 화면 값으로 평가": 156,
+  "다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE · dtAsFcstT": 10,
+  "다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE, dtAsFcstTy": 5,
+  "cDivision = 정비 표(siRepair) 더블클릭 행 Division 칸 값(DMF0008_ErpEd": 14,
+  "편집 시작 칸 = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(DMF0021_SalesPl": 36,
+  "수정 가능 권한 = 조회 결과 3번째 표 EDIT_AUTH 값(DMF0021_SalesPlan.cs:942~": 91,
+  "기간 칸 머리 yyyyMM 과 오늘+3개월 비교(DMF0021_SalesPlan.cs:977~993 · 49": 12,
+  "편집 시작 칸 i_EditStartCol = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(": 24,
+  "조회 결과 값(기간·유효 여부를 조회 결과 행에서 읽음) · 화면 값으로 평가 재료 없음(_ENGINE_MA": 105,
+  "입력 행 측정 코드(sMeasure = dtMeasure CODE · 칸 값은 NAME) · 평가 재료 없음": 148,
+  "허용 측정 sEditMeasure = 공통 조회 DM_LOOKUP_DIV DM_SR_ETC_CURRENCY ": 4,
+  "화면 자체 Insert():9303 활성 셀 없으면 행 전체 해제, 그 밖은 Draw:1812 열 잠금 상속": 36,
+  "다른 표 조회(dtCountryCity SITE_TYPE) · 평가 재료 없음(_ENGINE_MASTER 1": 6,
+  "머리글 2단 \"SUM\" 칸 = 제목 SP 결과(dsSpdTitle.Tables[0]) 주·월 묶음 첫 칸(S": 6
+ },
+ "tool": "tools/Harness/verify/lockfacts_scan.py"
+}

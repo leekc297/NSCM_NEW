@@ -43,6 +43,14 @@ def stage_part(d, every):
             print(f"    {float(r['sec']) / 60:5.1f}분  [{r['stage']}] {r['tool']} (시작 {r['start']} · rc={r['rc']})")
 
 
+def workers_text(w):
+    """2026-11-27 개선안 20261127190519_VISION: run_timing.json e2e_workers → ' · 작업자 최대 n/설정 m · 유지 k회(메모리 a, CPU b)'. 칸 없음 = 빈 문자열"""
+    if not isinstance(w, dict):
+        return ''
+    return (f" · 작업자 최대 {w.get('workers_max', '미기록')}/설정 {w.get('set_max', '미기록')}"
+            f" · 유지 {w.get('hold_n', '미기록')}회(메모리 {w.get('hold_mem_n', '미기록')}, CPU {w.get('hold_cpu_n', '미기록')})")
+
+
 def wall_part(d, every):
     """2026-11-21 VMO VISION_4: run_timing.json 실제 경과·단계 합·단계 밖 시간·E2E 시험 수 + delta_scope_hist.jsonl 부분 재측정 판정 이력"""
     p = os.path.join(d, 'run_timing.json')
@@ -57,7 +65,7 @@ def wall_part(d, every):
         if un is None and h.get('wall_min') is not None:   # 반영 전 기록 = 단계 합으로 계산
             un = round(h['wall_min'] - sum((h.get('stage_min') or {}).values()), 1)
         print(f"■ 경과 {h.get('run_at')} — 실제 {h.get('wall_min')}분 · 단계 합 {h.get('stage_sum_min', round(sum((h.get('stage_min') or {}).values()), 1))}분"
-              f" · 단계 밖 {un}분 · E2E 시험 {h.get('e2e_tests', '미기록')}건(재시도 {h.get('e2e_retries', '미기록')})")
+              f" · 단계 밖 {un}분 · E2E 시험 {h.get('e2e_tests', '미기록')}건(재시도 {h.get('e2e_retries', '미기록')})" + workers_text(h.get('e2e_workers')))
     hp = os.path.join(d, 'delta_scope_hist.jsonl')
     rows = []
     try:

@@ -73,6 +73,23 @@ chk('selectAll 가로채기 복사본 0', cnt(/document\.execCommand=function/g)
 chk('setPointerCapture 복사본 0', cnt(/setPointerCapture/g) === 0, String(cnt(/setPointerCapture/g)));
 chk('.glass 기본 규칙 복사본 0', cnt(/\.glass\{background:var\(--g1\);border:1px solid var\(--gb\);border-radius:12px/g) === 0);
 for (const f of files) chk(`${f}: webview-kit.js 사용`, src(f).includes("require('./webview-kit')"));
+// 3-1. VMW 로그 높이 경계 막대(2026-11-30 개선안 20261130071222_SELF, R179): jobs.js 코드를 가짜 DOM 에서 실행
+{
+  const js = src('jobs.js').split(String.fromCharCode(13)).join(''); const a = js.indexOf('function setLogH('), b = js.indexOf('function mdEl(');
+  chk('jobs: .logwrap 앞 가로 경계 막대', /<div class="hsplit" id="hsplit" role="separator" aria-orientation="horizontal"[^\n]*\n\s*<div class="logwrap">/.test(js) && /\.hsplit\{[^}]*cursor:row-resize/.test(js));
+  const mk = () => { const s = new Set(); return { style: {}, s, classList: { add: c => s.add(c), remove: c => s.delete(c), toggle: (c, on) => { if (on) s.add(c); else s.delete(c); } }, setPointerCapture() { } }; };
+  const run = state => { const L = mk(), R = mk(), sp = mk(); L.getBoundingClientRect = () => ({ height: parseFloat(L.style.height) || 300 }); const st = { v: state };
+    const ctx = vm.createContext({ document: { body: mk(), querySelector: q => (q === '.logwrap' ? L : R) }, window: { innerHeight: 1000 }, vscode: { getState: () => st.v, setState: v => { st.v = v; } }, $: () => sp, Math, Number, Object });
+    vm.runInContext(kit.script(['drag']) + NL + js.slice(a, b), ctx); return { L, R, sp, st, drag: (y0, y1) => { sp.onpointerdown({ button: 0, pointerId: 1, clientY: y0, preventDefault() { } }); if (y1 != null) sp.onpointermove({ clientY: y1 }); sp.onpointerup({}); } }; };
+  const w = run({ sideW: 320 });
+  chk('jobs: 남긴 높이 없으면 기본 30%', !w.L.style.height && !w.R.s.has('logSet'));
+  w.drag(700, 700 - 100); chk('jobs: 위로 100px 끌면 로그 400px, logH 저장, 다른 상태 유지', w.L.style.height === '400px' && w.st.v.logH === 400 && w.st.v.sideW === 320 && w.R.s.has('logSet'), JSON.stringify(w.st.v));
+  w.drag(600, -900); chk('jobs: 최대 창 높이 70%', w.L.style.height === '700px', w.L.style.height);
+  w.drag(300, 2000); chk('jobs: 최소 110px', w.L.style.height === '110px' && w.st.v.logH === 110, w.L.style.height);
+  w.sp.ondblclick(); chk('jobs: 두 번 누르면 30%, logH 지움', w.L.style.height === '' && !('logH' in w.st.v) && w.st.v.sideW === 320 && !w.R.s.has('logSet'));
+  w.drag(700); chk('jobs: 끌지 않고 누르기만 하면 저장 안 함', !('logH' in w.st.v));
+  chk('jobs: 창을 다시 열면 남긴 높이', run({ logH: 250 }).L.style.height === '250px');
+}
 // 4. 규칙 점검이 공용 모듈을 먼저 봄
 try { const u = require(path.join(dir, 'orch-userrule.js')); u.init({ paths: () => ({ root: dir, vibeDir: path.join(dir, '.vibe') }) });
   chk('orch-userrule SCOPE_FILES 맨 앞 = webview-kit.js', u.SCOPE_FILES[0] === 'webview-kit.js');

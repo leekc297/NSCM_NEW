@@ -241,6 +241,7 @@ const CSS = `
 .glass{background:var(--g1);border:1px solid var(--gb);border-radius:12px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 6px 22px rgba(0,0,0,.16)}
 @media (prefers-reduced-transparency:reduce){.glass,.ah{-webkit-backdrop-filter:none;backdrop-filter:none}}
 *{box-sizing:border-box}html,body{height:100%}
+body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
 body{margin:0;padding:0;display:flex;flex-direction:column;font:12px/1.35 var(--vscode-font-family);color:var(--fg);background:var(--bg);overflow:hidden}
 svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}

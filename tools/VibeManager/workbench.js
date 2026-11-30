@@ -40,7 +40,7 @@ function progWrite(p, rec) {
   if (!rec || !rec.runId) return false;
   if (!String(rec.screen || '').trim()) { if (!progRefused.has(rec.runId)) { progRefused.add(rec.runId); evt(p, 'progress.refuse', { runId: rec.runId, screen: '', job: rec.job || '', why: '화면 ID 없음' }); } return false; }
   rec.state = rec.interruptedAt ? 'cut' : 'running';
-  try { fs.mkdirSync(progDir(p), { recursive: true }); fs.writeFileSync(path.join(progDir(p), `${rec.runId}.json`), JSON.stringify(rec), 'utf8'); return true; } catch { return false; /* 기록 실패 = 재개 불가일 뿐 */ }
+  try { fs.mkdirSync(progDir(p), { recursive: true }); require('./fs-retry').writeFileSyncRetry(path.join(progDir(p), `${rec.runId}.json`), JSON.stringify(rec), 'utf8'); return true; } catch { return false; /* 기록 실패 = 재개 불가일 뿐 */ }
 }
 // 개선안 20261120184524_SELF_2: 지운 뒤 progress.drop 사건을 남김. why = resume, userDrop, ttl, jobRemove, normalEnd. 파일이 없어 안 지웠으면 사건 없음. 반환 = 지웠는가
 function progDel(p, runId, why) {
@@ -218,6 +218,8 @@ function prePushCheck(cwd, upstream, lim) {
 // 2026-11-26 개선안 20261126182424_SELF(R255): VMO Overall Review 카드에 지난 큰 그림 점검 결과(vision/<시각>.json)와 개념 재정립 문서(concept_*.md) 목록.
 //   orch-vision.js meta() 는 마지막 1건만 줌. 결과마다 날짜, 요약, 목적 판단 수(어긋남), 그 결과로 등록한 개선안 id. 열기는 orch:visionOpen(VISION_FILE_RE 경로만)
 const VISION_FILE_RE = /^\.vibe\/orch\/vision\/(\d{8}_\d{6}\.json|concept_[^/\\]+\.md|plan_[^/\\]+\.md)$/;
+/** CheckList 1판 목표 시간(분) = harness.json orch.checklistTargetMin(없으면 최상위, 그것도 없으면 30). 웹뷰 CL_TGT(2026-11-27 개선안 20261127114237_VISION) */
+function clTargetMinWb(p) { try { const h = JSON.parse(fs.readFileSync(path.join(p.root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); return Number(h.orch && h.orch.checklistTargetMin) || Number(h.checklistTargetMin) || 30; } catch { return 30; } }
 function visionHistory(p, limit) {
   const dir = path.join(p.vibeDir || path.join(p.root, '.vibe'), 'orch', 'vision'); let names = []; try { names = fs.readdirSync(dir); } catch { return { results: [], concepts: [] }; }
   const rel = n => `.vibe/orch/vision/${n}`; const n = limit || 20;
@@ -277,7 +279,7 @@ const substQ = (s, vars) => String(s == null ? '' : s).replace(/\$\{(\w+)\}/g, (
 // 신규 UI 생성·GAP 분석/보완은 하네스 자동 ON — 사용자가 체크 안 해도 적용
 const AUTO_HARNESS_TASKS = new Set([
   'S5.pipeline', 'S5.pipelinedesign', 'S5.pipelineregen', 'S5.pipelinedry',
-  'S5.new', 'S5.claude', 'S5.repair', 'S5.check', 'S5.final',
+  'S5.new', 'S5.claude', 'S5.repair', 'S5.check', 'S5.final', 'S5.finalId',
   'S5.pkgrepair', 'S5.pkg', 'S5.pkgdeploy',
   'S3.agent'
 ]);
@@ -442,6 +444,22 @@ function findExistingPages(p, id) {
   const idRe = new RegExp(`\\b${ID.replace(/[^A-Z0-9_]/g, '')}\\b`);
   for (const pg of pagesRoots) { try { for (const d of fs.readdirSync(pg)) { const mp = path.join(pg, d, '__asis-mapping__.md'); if (fs.existsSync(mp) && idRe.test(fs.readFileSync(mp, 'utf8').slice(0, 4000))) found.add(path.join(pg, d)); } } catch { } }
   return [...found].filter(d => { try { return fs.statSync(d).isDirectory(); } catch { return false; } });
+}
+// 개선안 20261129140132_VISION: 보완 단계 게이트(체인 단계 st.gate)의 페이지 폴더. register.json → 없으면 기존 화면 탐색(Doc/gen 이 없는 화면 포함). 후보가 2개 이상이면 MENU_ID 상수로 1개를 고름
+function gatePageDir(p, api, id) {
+  const reg = api.pageDirOf(id); if (reg && fs.existsSync(reg)) return { dir: reg, why: '' };
+  const c = findExistingPages(p, id); if (c.length === 1) return { dir: c[0], why: '' };
+  if (!c.length) return { dir: '', why: '페이지 폴더 없음' };
+  const own = c.filter(d => { try { return fs.readdirSync(d).some(f => /\.constants\.ts$/.test(f) && new RegExp(`MENU_ID\\s*=\\s*['"]${id}['"]`).test(fs.readFileSync(path.join(d, f), 'utf8'))); } catch { return false; } });
+  return own.length === 1 ? { dir: own[0], why: '' } : { dir: '', why: `페이지 폴더 후보 ${c.length}개, MENU_ID 로 1개를 고르지 못함` };
+}
+// 게이트 판정 = 이번 실행이 쓴 Doc/gen/<ID>/CHECK.result.json(check.js --final). 종료코드로 통과를 정하지 않음(폴더 없음 exit 0, 스크립트 예외 exit 1)
+function readGate(p, id, since) {
+  try {
+    const f = path.join(p.genDir, id, 'CHECK.result.json'); if (fs.statSync(f).mtimeMs < since - 1000) return { state: 'error', why: 'CHECK.result.json 이 이번 실행에서 갱신되지 않음', items: [] };
+    const j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); if (j.final !== true || !/^(pass|fail)$/.test(String(j.verdict))) return { state: 'error', why: '최종 게이트 판정 없음', items: [] };
+    return { state: j.verdict, why: '', items: (Array.isArray(j.issues) ? j.issues : []).map(x => `${x.id || ''} ${x.msg || ''}${x.where ? ` @${x.where}` : ''}`.trim()) };
+  } catch (e) { return { state: 'error', why: `CHECK.result.json 읽기 실패(${e.code || e.message})`, items: [] }; }
 }
 const summ = inp => { try { const s = JSON.stringify(inp); return s.length > 160 ? s.slice(0, 160) + '…' : s; } catch { return ''; } };
 // 1.8.4: 도구 호출 한 줄 요약(사람이 읽는 형태) — Step 카드의 접힌 요약·도구 행 제목에 사용
@@ -1527,16 +1545,44 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
           }
         }
       }
+      // 개선안 20261129140132_VISION: st.gate { task, rounds } = 보완 단계가 끝난 뒤 화면 최종 게이트(check.js --final). UI/DB MODE 에서만, DB MODE 는 건너뜀을 결과에 기록.
+      //   막힌 항목이 있으면 같은 보완 지시에 항목을 붙여 rounds 회까지 다시 보완. 그래도 막히거나 판정이 없으면 경고(WARN)로 남기고 다음 단계(CheckList 재판정)는 진행
+      let gateNote = ''; let gateWarn = false;
+      if (code === 0 && !cancelled && !this.stopReq && st.gate && st.gate.task) {
+        const gq = st.claudeOf ? all.find(x => x.label === st.claudeOf || x.label_en === st.claudeOf) : null; const gp = st.claude || (gq && gq.prompt);
+        const gMax = Math.max(0, Number(st.gate.rounds == null ? 2 : st.gate.rounds)); const gSay = (t, cls) => this.out('task', `🚧 [${pos(i)}/${shownN()}] ${t}\n`, cls);
+        if (workMode(p).db) { gateNote = '화면 최종 게이트 건너뜀(DB MODE)'; gSay(gateNote, 'warn'); }
+        else for (let g = 0; ; g++) {
+          const gd = gatePageDir(p, this.api, id);
+          if (!gd.dir) { gateNote = `화면 최종 게이트 미판정(${gd.why})`; gateWarn = true; gSay(gateNote, 'warn'); break; }
+          gSay(`화면 최종 게이트 ${g + 1}회차: ${st.gate.task} ${path.relative(p.root, gd.dir)}`, 'cmd');
+          this.post({ type: 'fb', state: 'sub', id: fid, no, name: `화면 최종 게이트 ${g + 1}`, prev: 'done' });
+          const gs = Date.now(); let gc = null; try { gc = await this.runTaskStreaming(p, st.gate.task, id, { noConfirm: true, inFlow: true, preset: { dir: gd.dir } }); } catch (e) { gc = -1; this.out('task', `예외: ${e.message}\n`, 'bad'); }
+          if (gc == null || this.stopReq) { cancelled = true; break; }
+          this.takeFail(gc); const gr = readGate(p, id, gs); // 게이트 실패 줄이 다음 단계 원인으로 남지 않게 비움
+          if (gr.state === 'pass') { gateNote = `화면 최종 게이트 통과${g ? `(보완 ${g}회 뒤)` : ''}`; gSay(gateNote, 'ok'); break; }
+          if (gr.state === 'error') { gateNote = `화면 최종 게이트 미판정(${gr.why}, exit ${gc})`; gateWarn = true; gSay(gateNote, 'bad'); break; }
+          if (g >= gMax || !gp) { gateNote = `화면 최종 게이트 막힘 ${gr.items.length}건(보완 ${g}회 뒤, Doc/gen/${id}/CHECK.md)`; gateWarn = true; gSay(`${gateNote}. CheckList 재판정은 진행`, 'bad'); break; }
+          repairs++; gSay(`막힌 항목 ${gr.items.length}건 → 보완 ${g + 1}/${gMax}\n${gr.items.slice(0, 10).map(x => '   - ' + x).join('\n')}`, 'warn');
+          this.post({ type: 'fb', state: 'sub', id: fid, no, name: `게이트 항목 보완 ${g + 1}/${gMax}`, prev: 'warn' });
+          this.post({ type: 'fb', state: 'step', id: fid, no, status: 'REPAIR', round: g + 1, rounds: gMax });
+          const ga = `\n\n[화면 최종 게이트에서 막힌 항목 ${gr.items.length}건, 이번 보완 대상] 아래 항목을 먼저 보완한다. 판정 원문은 Doc/gen/${id}/CHECK.md 에 있다. 재판정(run_verify.py, check.js)은 이어지는 체인 단계가 실행하므로 이 보완에서는 실행하지 않는다.\n${gr.items.map((x, k) => `${k + 1}) ${x}`).join('\n')}`;
+          const rr = await this.askClaudeWhenIdle(p, substQ(gp, { root: p.root, id, kind, step: name, round: g + 1 }) + ga, harness !== false, 60 * 60 * 1000, `게이트 항목 보완 ${g + 1}/${gMax}`);
+          if (!rr || this.stopReq) { cancelled = true; break; }
+          if (!rr.ok) gSay(`게이트 항목 보완 ${g + 1}/${gMax} AI Agent 오류(exit ${rr.code}). 게이트는 다시 실행`, 'bad');
+          this.post({ type: 'fb', state: 'step', id: fid, no, status: 'RUN' });
+        }
+      }
       // 2026-10-26: 기대값 결함만 남아 WARN 으로 넘기는 것은 독립 판정이 근거를 확인했을 때만(화면·DB 결함 0 · 사람 확인 0 · 약화 0)
       if (code !== 0 && !cancelled && lastV && lastV.a === 0 && lastV.b === 0 && lastV.c > 0 && lastJ && lastJ.state === 'completed' && lastJ.summary && !lastJ.summary.screen && !lastJ.summary.db && !hold.length) expectOnly = lastV;
       const sec = Math.round((Date.now() - s0) / 1000); const ok = code === 0;
       // HOLD = 사람 확인 필요(근거 미확인 기대값 결함·판정 불가·테스트 약화 의심). 체인은 멈추지 않지만(사용자 지시 "E2E 오류로 멈추지 말 것") 완료로 세지 않는다.
       //   재시험이 통과해도 약화 의심이면 통과를 믿을 수 없으므로 HOLD.
       if (this.stopReq) cancelled = true;
-      const status = cancelled ? 'CANCEL' : ok ? (weakened ? 'HOLD' : okCodeNote ? 'WARN' : 'OK') : hold.length ? 'HOLD' : (st.optional || expectOnly ? 'WARN' : 'FAIL');
+      const status = cancelled ? 'CANCEL' : ok ? (weakened ? 'HOLD' : okCodeNote || gateWarn ? 'WARN' : 'OK') : hold.length ? 'HOLD' : (st.optional || expectOnly ? 'WARN' : 'FAIL');
       const note0 = status === 'CANCEL' ? (this.stopReq ? '취소 사유: 사용자 중지' : '취소 사유: AI Agent 사용 불가(다른 응답 미종료) 또는 입력 취소') : status === 'HOLD' ? `사람 확인 필요: ${hold.join(' · ')}` : expectOnly ? `기대값/측정 결함 ${expectOnly.c}건(독립 판정 근거 확인 · 보정 큐 Doc/e2e/_expectation_issues.md)` : '';
       const why = (status === 'FAIL' || status === 'WARN') && failWhy ? failWhy : ''; // 1.9.40: 실패 단계의 원인(로그 [FAIL]/[ERROR] 줄 · verify 사유)을 결과 note·FULLRUN.md·체인 요약에 남긴다
-      const note = [note0, okCodeNote, why ? `원인: ${why.split('\n')[0]}` : ''].filter(Boolean).join(' · ');
+      const note = [note0, okCodeNote, gateNote, why ? `원인: ${why.split('\n')[0]}` : ''].filter(Boolean).join(' · ');
       res.push({ no, name: `${repairs ? `${name} (수선 ${repairs}회)` : name}${note ? ' — ' + note : ''}`, status, code, sec, repairs, note, why });
       this.post({ type: 'fb', state: 'step', id: fid, no, status, code, sec, repairs });
       // 개선안 20261122130655_REVIEW_3: 단계 소요 통계 키 = task + '--' 로 시작하는 고정 인자(예 S8.checklistRun:--docs). 6단계 문서 생성을 1단계 CheckList 측정 표본과 나눈다
@@ -1862,8 +1908,9 @@ function html(wb, p, state) {
   const noEm = s => String(s).replace(/^(?:(?:\p{Extended_Pictographic}|[✎✴★])[\uFE0F\u200D]*\s*)+/u, '');
   const curMode = state.permissionMode || 'bypassPermissions';
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-:root{--b:var(--vscode-editorWidget-border,#444);--vm:#D77A56}
+:root{--b:var(--vscode-editorWidget-border,#444);--vm:#D77A56;--ok:var(--vscode-testing-iconPassed,#3fb950);--warn:var(--vscode-editorWarning-foreground,#d29922);--bad:var(--vscode-errorForeground,#f85149)}
 body.vscode-light,body.vscode-high-contrast-light{--vm:#C55F3D}
+body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}body.vscode-light,body.vscode-high-contrast-light{color-scheme:light}
 *{box-sizing:border-box}
 body{font:12px var(--vscode-font-family);color:var(--vscode-foreground);margin:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"top" "bottom"}
 #top{grid-area:top;overflow:hidden;padding:6px 10px;display:flex;flex-direction:column;min-height:0}
@@ -1943,13 +1990,13 @@ details.m{padding:3px 6px;background:transparent;opacity:1;max-height:none;overf
 details.m summary{cursor:pointer;list-style:revert;font-size:11px;opacity:.8;white-space:pre-wrap;font-weight:400}
 details.m[open] summary{opacity:1;font-weight:600}
 details.m .mb{white-space:pre-wrap;margin-top:4px;max-height:360px;overflow:auto;font-family:var(--vscode-editor-font-family);font-size:11px;background:var(--vscode-textCodeBlock-background,rgba(127,127,127,.08));padding:4px 6px;border-radius:3px}
-details.m.tool{border-left:3px solid #d29922}
+details.m.tool{border-left:3px solid var(--warn)}
 details.m.result{border-left:3px solid color-mix(in srgb,var(--vscode-focusBorder) 40%,transparent)}
-.thinking{display:none;margin:6px 2px;padding:4px 8px;font-size:11px;opacity:.75;border-left:3px solid #d29922}
+.thinking{display:none;margin:6px 2px;padding:4px 8px;font-size:11px;opacity:.75;border-left:3px solid var(--warn)}
 .thinking.on{display:block}
 .thinking .pulse{margin-right:6px}
 
-.cmd{color:#58a6ff}.ok{color:#3fb950}.bad{color:#f85149}.warn{color:#d29922}.none{opacity:.35}
+.cmd{color:#58a6ff}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.none{opacity:.35}
 /* 1.8.4: Claude 상황판 (run 보드 + Step 카드) */
 .run{margin:6px 0 14px}
 details.runq{border-left:3px solid var(--vscode-focusBorder);background:var(--vscode-input-background)}
@@ -1968,12 +2015,13 @@ body.vscode-light .board,body.vscode-high-contrast-light .board{--hl:0,0,0;backg
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(var(--acc),calc(.22*var(--kl))),0 4px 14px rgba(0,0,0,calc(.08*var(--kf)))}
 /* 1.8.9: 로그용 색상 클래스(.bad/.ok/.warn)가 보드 전체 글자색으로 상속되지 않게 — 상태는 배지·테두리·번호만 */
 .board,.board .step,.board .stext,.board .m,.board summary{color:var(--vscode-foreground)}
-.board .sbody details.m.tool.bad>summary,.board .bk-st.bad,.board .m.meta.bad{color:#f85149}
+.board .sbody details.m.tool.bad>summary,.board .bk-st.bad,.board .m.meta.bad{color:var(--bad)}
 .bhead{display:flex;align-items:center;gap:14px;padding:12px 14px;background:radial-gradient(120% 140% at 0% 0%,rgba(var(--acc),calc(.22*var(--kf))),rgba(var(--acc),calc(.04*var(--kf))) 55%,transparent 80%);border-bottom:1px solid rgba(var(--hl),calc(.05*var(--kl)))}
 .bstep{display:flex;align-items:baseline;font-family:var(--vscode-editor-font-family);min-width:96px;flex:none}
 .bstep .bcur{font-size:26px;font-weight:700;line-height:1;color:rgb(var(--acc));text-shadow:0 0 12px rgba(var(--acc),.35)}.bstep .bsl{font-size:16px;opacity:.6;margin:0 3px}.bstep .btot{font-size:16px;font-weight:600;opacity:.85}.bstep .bsll{font-size:10px;opacity:.65;margin-left:6px}
 .bmid{flex:1;min-width:0}
 .btitle{font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}
+.cltgt{font-size:11px;opacity:.9;margin:2px 0}.cltgt .clb{height:3px;border-radius:3px;background:rgba(var(--hl),calc(.07*var(--kf)));overflow:hidden;margin-top:2px}.cltgt .clb i{display:block;height:100%;background:var(--vscode-charts-green,#3fb950)}.cltgt.over{color:var(--vscode-editorWarning-foreground,#d29922)}.cltgt.over .clb i{background:var(--vscode-editorWarning-foreground,#d29922)}
 .bbar{height:4px;border-radius:4px;background:rgba(var(--hl),calc(.07*var(--kf)));margin:6px 0 5px;overflow:hidden}
 .bbar i{display:block;height:100%;width:0;border-radius:4px;transition:width .5s ease;background:linear-gradient(90deg,rgba(var(--acc),.65),rgb(var(--acc)));box-shadow:0 0 8px rgba(var(--acc),.55)}
 .board.running .bbar i{background:linear-gradient(90deg,rgba(var(--acc),.5),rgb(var(--acc)),rgba(var(--acc),.5));background-size:200% 100%;animation:bshine 1.6s linear infinite}
@@ -2004,7 +2052,7 @@ body.vscode-light .step.done .sno{color:#1a7f37}body.vscode-light .step.running 
 .sbody{padding:4px 8px 8px 30px;border-top:1px solid rgba(var(--hl,255,255,255),calc(.05*var(--kl,1)))}
 .stext{white-space:pre-wrap;font-size:12px;margin:4px 0;padding:4px 6px;border-left:3px solid rgba(63,185,80,.35)}
 .sbody details.m.tool{margin:2px 0}
-.sbody details.m.tool.bad{border-left-color:#f85149}
+.sbody details.m.tool.bad{border-left-color:var(--bad)}
 .mr{white-space:pre-wrap;margin-top:4px;max-height:260px;overflow:auto;font-family:var(--vscode-editor-font-family);font-size:11px;border-left:2px solid var(--vscode-focusBorder);padding:4px 6px;opacity:.9}
 .bfoot{padding:4px 10px 10px}.bfoot .m.meta{margin:2px 0;opacity:.85}.bfoot:empty{display:none}
 .bfoot .m.meta.sum{padding:6px 10px;border-radius:6px;background:rgba(var(--acc),calc(.06*var(--kf)));border:1px solid rgba(var(--acc),calc(.12*var(--kl)))}
@@ -2029,7 +2077,7 @@ body.vscode-light .ftail{background:rgba(0,0,0,calc(.035*var(--kf,1)))}
 .subl{margin:2px 0 4px;font-size:11px}.subrow{padding:1px 0;opacity:.85}.subrow.run{opacity:1;font-weight:600}.subrow.bad{color:var(--vscode-errorForeground,#f85149)}.subrow.warn{color:var(--vscode-editorWarning-foreground,#d29922)}
 .e2elist .e2ehead{font-weight:700;margin:2px 0 3px}
 .e2elist .e2erow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 0}
-.e2elist .e2erow.fail{color:#f85149}.e2elist .e2erow.flaky{color:#d29922}.e2elist .e2erow.skip{opacity:.6}
+.e2elist .e2erow.fail{color:var(--bad)}.e2elist .e2erow.flaky{color:var(--warn)}.e2elist .e2erow.skip{opacity:.6}
 .fboard .sbody .run{margin:4px 0 2px}
 .fboard .sbody .run .board{margin-top:4px}
 /* 1.9.0: Workbench 내부 탭 뷰어 */
@@ -2054,7 +2102,7 @@ table.codet td.ln{user-select:none} /* 2026-11-23 선택, 복사에서 줄 번�
 .mdv hr{border:0;border-top:1px solid var(--b);margin:10px 0}
 .mdv a{color:var(--vscode-textLink-foreground,#58a6ff);cursor:pointer;text-decoration:none}.mdv a:hover{text-decoration:underline}.mdv a.pth{opacity:.9;border-bottom:1px dotted currentColor}
 .mdtw{overflow:auto;margin:6px 0 10px}.mdt{border-collapse:collapse;font-size:11.5px;min-width:50%}.mdt th,.mdt td{border:1px solid var(--b);padding:3px 8px;vertical-align:top}.mdt th{background:var(--vscode-editorWidget-background,rgba(127,127,127,.12));position:sticky;top:0}.mdt tbody tr:nth-child(even){background:rgba(127,127,127,.05)}.mdtn{font-size:10px;opacity:.5;margin-top:2px}
-.okk{color:#3fb950}.badd{color:#f85149}.warnn{color:#d29922}
+.okk{color:var(--ok)}.badd{color:var(--bad)}.warnn{color:var(--warn)}
 .csvw,.folderw,.diffw{font-size:11.5px}.csvn{font-size:11px;opacity:.75;margin-bottom:6px;display:flex;gap:8px;align-items:center}.csvf{width:200px;font-size:11px;padding:2px 6px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border,var(--b))}.csvf::placeholder{color:var(--vscode-input-placeholderForeground)}
 table.csvt{border-collapse:collapse;white-space:nowrap}table.csvt th,table.csvt td{border:1px solid var(--b);padding:2px 7px;max-width:520px;overflow:hidden;text-overflow:ellipsis}table.csvt th{position:sticky;top:0;background:var(--vscode-editorWidget-background,#252526);z-index:1;text-align:left}table.csvt td.ln,table.csvt td.num{text-align:right;opacity:.6;font-family:var(--vscode-editor-font-family)}table.csvt td.mono{font-family:var(--vscode-editor-font-family);opacity:.75}table.csvt tbody tr:hover{background:var(--vscode-list-hoverBackground)}
 table.csvt.folder a{cursor:pointer;color:var(--vscode-textLink-foreground,#58a6ff)}table.csvt.folder a:hover{text-decoration:underline}.folderw a{cursor:pointer;color:var(--vscode-textLink-foreground,#58a6ff)}
@@ -2082,7 +2130,7 @@ details.bfinal .ft.md{white-space:normal}
 .stp{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:14px;border:1px solid var(--b);cursor:pointer;font-size:11px;white-space:nowrap;background:var(--vscode-editor-background)}
 .stp:hover{background:var(--vscode-list-hoverBackground)}
 .stp .dot{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;font-size:9px;background:var(--b)}
-.stp.ok{border-color:#3fb950}.stp.ok .dot{background:#3fb950;color:#fff}.stp.warn{border-color:#d29922}.stp.warn .dot{background:#d29922;color:#fff}.stp.bad{border-color:#f85149}.stp.bad .dot{background:#f85149;color:#fff}.stp.none{opacity:.6}
+.stp.ok{border-color:var(--ok)}.stp.ok .dot{background:var(--ok);color:#fff}.stp.warn{border-color:var(--warn)}.stp.warn .dot{background:var(--warn);color:#fff}.stp.bad{border-color:var(--bad)}.stp.bad .dot{background:var(--bad);color:#fff}.stp.none{opacity:.6}
 .stp .sn{font-size:10px;opacity:.6}
 .stc{display:inline-block;width:10px;height:1px;background:var(--b)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
@@ -2090,7 +2138,7 @@ details.bfinal .ft.md{white-space:normal}
 .chip:hover{background:var(--vscode-list-hoverBackground)}
 .tl{display:flex;flex-direction:column;gap:3px}
 .tli{display:flex;align-items:center;gap:8px;font-size:11px;padding:2px 0;border-bottom:1px dotted var(--b)}
-.tli .tlt{font-family:var(--vscode-editor-font-family);opacity:.65;min-width:84px}.tli a{cursor:pointer;text-decoration:underline;flex:1}.tli .tln{opacity:.65;font-size:10px}.tli .tln.ok{color:#3fb950}.tli .tln.bad{color:#f85149}
+.tli .tlt{font-family:var(--vscode-editor-font-family);opacity:.65;min-width:84px}.tli a{cursor:pointer;text-decoration:underline;flex:1}.tli .tln{opacity:.65;font-size:10px}.tli .tln.ok{color:var(--ok)}.tli .tln.bad{color:var(--bad)}
 
 /* 2.0.0: 프롬프트 창 = Claude Code 입력창 형태 — 둥근 상자 1개(입력 + 아래 도구 줄) · 테두리·모드 글자·전송 버튼이 모드 색을 같이 쓴다 */
 .pbox{--mc:var(--vscode-descriptionForeground,#9d9d9d);--mb:var(--vscode-input-border,var(--b));--mf:var(--vscode-button-background);border:1px solid var(--mb);border-color:color-mix(in srgb,var(--mb) 35%,transparent);border-radius:12px;background:var(--vscode-input-background);padding:8px 10px 6px;transition:border-color .15s ease,box-shadow .15s ease}
@@ -2187,14 +2235,15 @@ ${flow.FLOW_CSS}
 .hit:hover{background:var(--vscode-list-hoverBackground)}
 .hit.hsel{background:var(--vscode-list-activeSelectionBackground);color:var(--vscode-list-activeSelectionForeground)}
 .hit .task{opacity:.8}.hit .when{opacity:.6;font-size:10px}.hit .n{opacity:.6;font-size:10px}
-.hit .st.ok{color:#3fb950}.hit .st.bad{color:#f85149}.hit .st.run{color:#d29922}
+.hit .st.ok{color:var(--ok)}.hit .st.bad{color:var(--bad)}.hit .st.run{color:var(--warn)}
+.hit:focus-visible,.hf:focus-visible,a.lk:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}
 .hf{padding:2px 4px;cursor:pointer;font-size:11px}
 .hf:hover{background:var(--vscode-list-hoverBackground)}
 .hf .k{display:inline-block;width:14px}
-.hf.added .k{color:#3fb950}.hf.deleted .k{color:#f85149}.hf.modified .k{color:#d29922}
+.hf.added .k{color:var(--ok)}.hf.deleted .k{color:var(--bad)}.hf.modified .k{color:var(--warn)}
 /* ── 2026-11-20 사용자: Workbench 프리미엄 글래스모피즘(은은한 색감) · VMO·VMW 와 같은 변수 ── */
 :root{--fg:var(--vscode-foreground);--a1:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 58%,#8b93a7);--a2:color-mix(in srgb,var(--vscode-charts-purple,#a371f7) 55%,#8b93a7);--a3:color-mix(in srgb,var(--vscode-charts-green,#3fb9a8) 50%,#8b93a7);
-  --gok:color-mix(in srgb,#3fb950 72%,#8b93a7);--gwarn:color-mix(in srgb,#d29922 72%,#8b93a7);--gbad:color-mix(in srgb,#f85149 70%,#8b93a7);
+  --gok:color-mix(in srgb,var(--ok) 72%,#8b93a7);--gwarn:color-mix(in srgb,var(--warn) 72%,#8b93a7);--gbad:color-mix(in srgb,var(--bad) 70%,#8b93a7);
   --b:color-mix(in srgb,var(--fg) 12%,transparent);
   --gx1:color-mix(in srgb,var(--fg) 7.5%,transparent);--gx0:color-mix(in srgb,var(--fg) 3%,transparent);--gxb:color-mix(in srgb,var(--fg) 12%,transparent);
   --gxh:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.02);--gxs:0 16px 40px -18px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.18)}
@@ -2349,6 +2398,8 @@ function showTab(t){
   if(t==='log')t='logs'; // 2026-11-17: Task Log 탭은 Log 탭 안으로 통합 — 기존 'log' 호출은 Log 탭으로
   if(t==='hist'||t==='thist'){histPick(t);t='history';} // 2026-11-18: Revision·Task History → History 탭 하위 탭
   const nb=document.querySelector('.rtabs .rtb[data-t="'+t+'"] .nb');if(nb)nb.remove();
+  // 2026-11-27 U26: 파일 탭 단추로 화면을 바꾸면 그 탭이 Ctrl+A 대상(단추 pointerdown 이 .dtab 밖이라 SEL_T 가 비던 것 · 편집 모드 안 누르고 Ctrl+A = Console 부터 프롬프트까지 선택). 다른 탭 = 대상 없음
+  try{const T0=t.startsWith('t:')?TABS[t.slice(2)]:null;SEL_T=T0||null;SEL_L=null;}catch(e){/* 첫 그리기 때 SEL_T 선언 전 */}
   if(t.startsWith('t:')){showDynTab(t);if(t==='t:flow')vscode.postMessage(Object.assign({type:'flow:refresh',filter:''},st()));return;}
   document.querySelectorAll('.dtab').forEach(d=>d.style.display='none');
   document.querySelectorAll('.rtabs .rtb').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
@@ -2483,13 +2534,15 @@ function newRun(promptText){
 }
 function setStatus(txt,cls){if(!RUN)return;const s=RUN.board.querySelector('.bk-st');s.textContent=txt;s.className='bk-st '+cls;RUN.board.className='board '+cls;}
 function setStepStatus(st,s){st.status=s;st.el.className='step '+(s==='run'?'running':s);}
+// 단계 이름은 칸 폭(55%)에서 잘리므로 마우스를 올리면 전체 이름을 보여 줌(사용자 지시 R8, 개선안 20261130071224_SELF)
+function setStepTitle(st,t){st.sum.querySelector('.sttl').textContent=t;st.sum.title=t;}
 function newStep(title,idx,isTodo){
   const r=RUN;if(!r)return null;
   const d=el('details','step');const s=el('summary');
   s.innerHTML='<span class="sno"></span><span class="sttl"></span><span class="schips"></span><span class="slast"></span>';
   d.appendChild(s);const body=el('div','sbody');d.appendChild(body);
   const st={el:d,sum:s,body:body,title:title||'',tools:[],kinds:{},status:'run',idx:idx!=null?idx:r.steps.length,todo:null};
-  s.querySelector('.sno').textContent=st.idx+1;s.querySelector('.sttl').textContent=st.title||UI_BD.prep;
+  s.querySelector('.sno').textContent=st.idx+1;setStepTitle(st,st.title||UI_BD.prep);
   if(!isTodo){r.steps.forEach(x=>{if(x.status==='run'){setStepStatus(x,'done');x.sum.querySelector('.slast').textContent='';}});}
   r.steps.push(st);if(!isTodo)r.cur=r.steps.length-1;
   setStepStatus(st,isTodo?'wait':'run');
@@ -2500,7 +2553,8 @@ function curStep(){const r=RUN;if(!r)return null;if(r.cur>=0&&r.steps[r.cur])ret
 // 2026-11-19 사용자: 답변·작업 결과 = Claude Code 처럼 정리된 형태로(제목·굵게·목록·표·코드). Markdown 을 화면 요소로 그린다.
 //   글 안의 HTML 은 모두 글자로 바꿔 그림(스크립트 실행 없음). 링크는 클릭하면 파일(줄 번호 #L)·URL 을 연다(mdlink)
 //   2026-11-26 개선안 20261126164322_SELF: 변환 함수(mdEsc, mdInline, mdHtml), Ctrl+A 범위 함수 = webview-kit.js 공용 모듈
-${require('./webview-kit').script(['md','sel'])}
+${require('./webview-kit').script(['md','sel','cl'])}
+const CL_TGT=${clTargetMinWb(p)}; /* 2026-11-27 개선안 20261127114237_VISION: CheckList 1판 목표(분) = harness.json orch.checklistTargetMin */
 function mdEl(cls,txt){const d=el('div',cls+' md');d.innerHTML=mdHtml(txt);return d;}
 document.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('a.mdl'):null;if(!a)return;e.preventDefault();vscode.postMessage({type:'mdlink',href:a.getAttribute('data-href')||''});});
 function addText(txt){
@@ -2510,7 +2564,7 @@ function addText(txt){
   const marker=/^\\[?\\s*\\d+\\s*[\\].:)]\\s*\\S/.test(f)||/^(step|단계)\\s*\\d+/i.test(f);
   if(!r.todos&&(!st||st.tools.length>0||marker)){st=newStep(f.slice(0,90),null,false);}
   else if(!st){st=curStep();}
-  else if(!st.title&&!st.todo){st.title=f.slice(0,90);st.sum.querySelector('.sttl').textContent=st.title;}
+  else if(!st.title&&!st.todo){st.title=f.slice(0,90);setStepTitle(st,st.title);}
   st.body.appendChild(mdEl('stext',txt));
   st.sum.querySelector('.slast').textContent='💬 '+f.slice(0,80);
   r.board.querySelector('.bnow').textContent='💬 '+f.slice(0,120);
@@ -2543,14 +2597,14 @@ function updateHead(){
   const prog=r.done?(r.ok?tot:cur):Math.max(0,cur-0.5);
   b.querySelector('.bbar i').style.width=(tot?Math.round(100*prog/tot):0)+'%';
   b.querySelector('.bk-tools').textContent=r.tools;b.querySelector('.bk-edits').textContent=r.edits;
-  const cs=r.steps[r.cur];b.querySelector('.btitle').textContent=cs?((cs.idx+1)+'. '+(cs.title||UI_BD.prep)):'';
+  const cs=r.steps[r.cur];const bt=b.querySelector('.btitle');bt.textContent=cs?((cs.idx+1)+'. '+(cs.title||UI_BD.prep)):'';bt.title=bt.textContent;
 }
 function applyTodos(items){
   const r=RUN;if(!r)return;setLite(r,false,true);
   if(!r.todos){
     // 첫 할 일 목록 도착: 그 전까지의 동적 step 은 '0 준비' 하나로 합침
     if(r.steps.length){const keep=r.steps[0];for(let i=1;i<r.steps.length;i++){const x=r.steps[i];while(x.body.firstChild)keep.body.appendChild(x.body.firstChild);keep.tools=keep.tools.concat(x.tools);for(const k in x.kinds)keep.kinds[k]=(keep.kinds[k]||0)+x.kinds[k];x.el.remove();}
-      r.steps=[keep];keep.idx=-1;keep.sum.querySelector('.sno').textContent='0';keep.sum.querySelector('.sttl').textContent=UI_BD.prep;keep.sum.querySelector('.slast').textContent='';renderChips(keep);setStepStatus(keep,'done');}
+      r.steps=[keep];keep.idx=-1;keep.sum.querySelector('.sno').textContent='0';setStepTitle(keep,UI_BD.prep);keep.sum.querySelector('.slast').textContent='';renderChips(keep);setStepStatus(keep,'done');}
     r.todos=[];
   }
   items.forEach((td,i)=>{
@@ -2641,12 +2695,13 @@ function flowStart(m){
   b.querySelector('.btitle').textContent='🧭 '+shortT(f.title)+(f.screen?' · '+f.screen:'');b.querySelector('.btitle').title=f.title;
   b.querySelector('.bk-st').textContent=UI_BD.running;
   f.board=b;f.el.appendChild(b);
+  if(/CheckList/i.test(f.title)){const ct=el('div','cltgt');const bm=b.querySelector('.bmid');if(bm){bm.appendChild(ct);f.cl=ct;}} // 2026-11-27 CheckList 1판 목표 대비 경과(paintCl)
   f.list=b.querySelector('.bsteps');
   (m.steps||[]).forEach(s=>flowCard(f,s));
   flowRenum(f);
   $('chat').appendChild(f.el);const th=$('thinking');if(th)$('chat').appendChild(th);
   FLOW=f;flowHead();
-  f.timer=setInterval(()=>{if(FLOW!==f||f.done){clearInterval(f.timer);return;}f.board.querySelector('.bk-time').textContent=fmtSec((Date.now()-f.t0)/1000);wbStat();},1000);
+  f.timer=setInterval(()=>{if(FLOW!==f||f.done){clearInterval(f.timer);return;}f.board.querySelector('.bk-time').textContent=fmtSec((Date.now()-f.t0)/1000);paintCl(f);wbStat();},1000);
   chatScroll(true);
 }
 // 2026-11-19 사용자: 단계 카드 = 실행할 단계만. 조건부 단계(검증 보완·재수행 회차)는 실행이 정해질 때 flowAdd 로 붙고 번호·총 STEP 수를 다시 센다
@@ -2656,7 +2711,7 @@ function flowCard(f,s){
   sm.innerHTML='<span class="sno"></span><span class="sttl"></span><span class="sdur"></span><span class="slast"></span>';
   sm.querySelector('.sttl').textContent=(s.kind==='claude'?'✴️ AI Agent · ':'⚙ Script · ')+shortT(s.name); /* 2026-11-19 P6: 단계마다 실행 주체 표시(AI Agent 가 도는 단계와 스크립트만 도는 단계 구분) */sm.title=s.name+(s.optional?' ('+UI_BD.optional+')':'');
   d.appendChild(sm);const body=el('div','sbody');const tail=el('pre','ftail');body.appendChild(tail);d.appendChild(body);
-  const st={no:s.no,el:d,sum:sm,body:body,tail:tail,status:'WAIT',lines:[],kind:s.kind};
+  const st={no:s.no,el:d,sum:sm,body:body,tail:tail,status:'WAIT',lines:[],kind:s.kind,name:String(s.name||'')};
   const k=f.steps.findIndex(x=>x.no>s.no);
   if(k<0){f.list.appendChild(d);f.steps.push(st);}else{f.list.insertBefore(d,f.steps[k].el);f.steps.splice(k,0,st);}
   return st;
@@ -2669,7 +2724,8 @@ function flowAdd(m){
 function flowStepEl(no){return FLOW?FLOW.steps.find(s=>s.no===no):null;}
 function flowStep(m){
   const f=FLOW;if(!f||f.id!==m.id)return;const s=flowStepEl(m.no);if(!s)return;
-  s.status=m.status;s.el.className='step '+(FST[m.status]||'wait');if(m.status==='REPAIR'&&!s.el.open)s.el.open=true; // 2026-11-18: 수선 시작 = 단계 카드 펼침(하위 Claude 실행이 보이게)
+  s.status=m.status;s.el.className='step '+(FST[m.status]||'wait');
+  if((m.status==='RUN'||m.status==='REPAIR')&&!s.t0)s.t0=Date.now(); else if(!(m.status==='RUN'||m.status==='REPAIR')){if(m.sec!=null)s.sec=m.sec;else if(s.t0&&s.sec==null)s.sec=(Date.now()-s.t0)/1000;if(!f.clEnd&&m.status!=='SKIP'&&m.status!=='NOT_RUN'&&kitClDocStep(s.name))f.clEnd=Date.now();} // 2026-11-27 CheckList 1판 끝 = 첫 문서 단계 끝if(m.status==='REPAIR'&&!s.el.open)s.el.open=true; // 2026-11-18: 수선 시작 = 단계 카드 펼침(하위 Claude 실행이 보이게)
   if(m.status==='RUN'||m.status==='REPAIR'){f.cur=m.no;f.active=s;s.sum.querySelector('.slast').textContent=m.status==='REPAIR'?('🩹 '+(UI_BD.fs&&UI_BD.fs.REPAIR||'repair')+' '+(m.round||1)+'/'+(m.rounds||1)):'';}
   else{if(f.active===s)f.active=null;subEnd(s,m.status==='OK'?'done':(m.status==='WARN'||m.status==='HOLD')?'warn':(m.status==='SKIP'||m.status==='NOT_RUN')?'done':'bad');s.sum.querySelector('.sdur').textContent=(m.sec!=null?fmtSec(m.sec):'')+(m.code!=null&&m.code!==0?' · exit '+m.code:'');s.sum.querySelector('.slast').textContent=FSI[m.status]+' '+(UI_BD.fs[m.status]||m.status)+(s.e2e?' · '+e2eSum(s):'');if(s.e2e)e2eRender(s);}
   flowHead();
@@ -2750,6 +2806,10 @@ function e2ePart(e){
   if(e.stage&&e.stage.n)return Math.min(0.95,((e.stage.i-1)+Math.min(1,inner))/e.stage.n);
   return e.total?Math.min(0.95,e.order.length/e.total):0.5;
 }
+// 2026-11-27 개선안 20261127114237_VISION(U2): CheckList 진행 판 = 1판 목표(CL_TGT 분) 대비 경과 막대. 목표 넘으면 경고 색 + 가장 오래 걸린 단계 이름(계산 = webview-kit kitClTarget)
+function paintCl(f){if(!f||!f.cl)return;const r=kitClTarget({tgtMin:CL_TGT,startMs:f.t0,nowMs:Date.now(),endMs:f.clEnd||0,steps:f.steps.map(s=>({name:s.name,sec:s.sec,startMs:s.sec==null?s.t0:0}))});if(!r){f.cl.textContent='';return;}
+  f.cl.className='cltgt'+(r.over?' over':'');f.cl.title='CheckList 1판 목표 '+r.tgtMin+'분 (harness.json orch.checklistTargetMin)';
+  f.cl.innerHTML=mdEsc('1판 목표 '+r.tgtMin+'분 중 '+r.min+'분'+(f.clEnd?' (1판 끝)':'')+(r.over&&r.longest?' · 목표 넘음, 가장 오래: '+r.longest.name+' '+fmtSec(r.longest.sec):''))+'<div class="clb"><i style="width:'+r.pct+'%"></i></div>';}
 function flowHead(){
   const f=FLOW;if(!f)return;const b=f.board;
   const done=f.steps.filter(s=>s.status==='OK'||s.status==='WARN').length;
@@ -2912,6 +2972,7 @@ function bindHist(view){
   R.querySelectorAll('.hit').forEach(e=>e.onclick=()=>vscode.postMessage({type:'history:select',view:v,dir:e.dataset.dir,mode:hMode(),src:hSrc()}));
   R.querySelectorAll('.hf').forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains('hlive'))return;vscode.postMessage({type:'history:diff',dir:e.dataset.dir,file:e.dataset.file});});
   R.querySelectorAll('.hlive').forEach(b=>b.onclick=ev=>{ev.stopPropagation();vscode.postMessage({type:'history:diffLive',dir:b.dataset.dir,file:b.dataset.file});});
+  R.querySelectorAll('.hit,.hf').forEach(e=>e.onkeydown=ev=>{if(ev.target!==e||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();e.click();}); // 2026-11-28 개선안 20261128200412_VISION: Tab 으로 고른 History 행을 Enter, Space 로 엶
   const od=R.querySelector('#hist-od');if(od)od.onclick=()=>vscode.postMessage({type:'openExternal',file:od.dataset.dir});
   R.querySelectorAll('.hist-log').forEach(b=>b.onclick=()=>vscode.postMessage({type:'history:replay',file:b.dataset.file,dir:b.dataset.dir}));
   R.querySelectorAll('.hist-rec').forEach(b=>b.onclick=()=>vscode.postMessage({type:'history:console',dir:b.dataset.dir}));
@@ -3140,7 +3201,7 @@ function open(api, opts) {
     wb.postProposals = () => { try { const scq = require('./orch-selfcheck'); const items = orchImprove.list().slice(0, 100).map(x => { let e = { ok: false }; try { e = scq.autoEligible(x); } catch { } const sk = (() => { try { return scq.status().autoSkip; } catch { return null; } })(); return Object.assign({}, x, { autoTarget: !!e.ok && /^(pending|apply-failed|approved|applying|superseded)$/.test(x.status) && !x.reason && !x.needsUser, needsApproval: e.ok ? '' : (x.needsApproval || e.why || ''), waitNote: x.waitNote || (e.ok && e.kind === 'code' && x.status === 'pending' && sk ? `자동 반영 대기: ${sk.skipped}${sk.nextAt ? `, 다시 가능 ${dfmt.fmtDT(sk.nextAt)}` : ''}` : '') }); }); const pend = items.filter(x => x.status === 'pending' && !x.autoTarget && !x.auto).length; wb.post({ type: 'proposals', items, meta: orchImprove.meta(), fresh: propSeen >= 0 && pend > propSeen }); propSeen = pend; } catch { } };
     const unP = orchImprove.on(() => wb.postProposals());
     // 2026-11-20 큰 그림 점검(Overall Review · orch-vision.js): Overview 패널에 마지막 점검, 다음 점검, 적용 여부
-    wb.postVision = () => { try { wb.post({ type: 'vision', meta: Object.assign({}, require('./orch-vision').meta(), { history: visionHistory(p) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'postVision', ex); } };
+    wb.postVision = () => { try { wb.post({ type: 'vision', meta: Object.assign({}, require('./orch-vision').meta(), { history: visionHistory(wb.api.paths()) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'postVision', ex); } }; // 2026-11-27 09:50 'p is not defined'(창 다시 로드 뒤 첫 호출): 이 위치에 p 없음 → wb.api.paths()
     try { require('./orch-consult').setOnDone(() => wb.postVision()); } catch (ex) { require('./orch-errlog').note('workbench', 'consultOnDone', ex); } // 2026-11-26 자동(주기) 컨설팅이 끝나도 카드 갱신
     const unV = require('./orch-vision').on(() => wb.postVision());
     panel.onDidDispose(() => { try { unV(); } catch { } });
@@ -3314,7 +3375,7 @@ function open(api, opts) {
         case 'tab:os': openWithOS(p, wb, m.file); break;
         case 'tab:ext': if (/^https?:\/\//i.test(String(m.url || ''))) vscode.env.openExternal(vscode.Uri.parse(m.url)); break;
         case 'tab:save': { // 탭 안에서 저장 — 텍스트 파일만, 저장 후 같은 탭을 다시 렌더
-          try { if (!m.file || !fs.existsSync(m.file) || fs.statSync(m.file).isDirectory()) throw new Error('파일이 아닙니다'); fs.writeFileSync(m.file, String(m.text == null ? '' : m.text), 'utf8'); wb.out('task', `💾 저장: ${path.relative(p.root, m.file)}\n`, 'ok'); wb.openTab(p, m.file); if (/quick\.json$/i.test(m.file)) vscode.commands.executeCommand('vibeManager.refresh'); }
+          try { if (!m.file || !fs.existsSync(m.file) || fs.statSync(m.file).isDirectory()) throw new Error('파일이 아닙니다'); require('./fs-retry').writeFileSyncRetry(m.file, String(m.text == null ? '' : m.text), 'utf8'); wb.out('task', `💾 저장: ${path.relative(p.root, m.file)}\n`, 'ok'); wb.openTab(p, m.file); if (/quick\.json$/i.test(m.file)) vscode.commands.executeCommand('vibeManager.refresh'); }
           catch (e) { vscode.window.showErrorMessage(`저장 실패: ${e.message}`); }
           break;
         }
@@ -3466,7 +3527,7 @@ function open(api, opts) {
           break; }
         case 'orch:uiStat': require('./orch-usercheck').noteUi(m); break; // 2026-11-20 사용자 지적 U8: VMO 화면이 받은 목록의 최신 활동 시각 보고 → 원본과 어긋나면 S13 실패
         // 2026-11-19 자가진단 · 이력 탭
-        case 'orch:timeline': wb.tlMin = Math.max(10, Math.min(1440, Number(m.min) || 60)); try { const d = orchState.snapshot(); wb.post({ type: 'board', data: Object.assign(d, { timeline: orchState.timeline(wb.tlMin) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'orch:timeline', ex); } break;
+        case 'orch:timeline': wb.tlMin = Math.max(10, Math.min(1440, Number(m.min) || 60)); try { const os_ = require('./orch-state'); const d = os_.snapshot(); wb.post({ type: 'board', data: Object.assign(d, { timeline: os_.timeline(wb.tlMin) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'orch:timeline', ex); } break; // 2026-11-27: orchState 는 if (orch) 블록 안 선언이라 여기서 정의 안 된 이름(S1 정의 안 된 이름 검사로 발견)
         case 'orch:selfRun': orchAck(wb, '자가진단 지금 점검', () => require('./orch-selfcheck').run('all', '지금 점검 버튼'), { noWait: true }).then(() => wb.postSelf && wb.postSelf(), () => { }); if (wb.postSelf) wb.postSelf(); break;
         case 'orch:selfDiag': orchAck(wb, '자가진단 진단', () => require('./orch-selfcheck').diagnose(true)).then(r => { if (wb.postSelf) wb.postSelf(); if (wb.postProposals) wb.postProposals(); vscode.window.showInformationMessage(`Vibe_Manager 자가진단: ${r && r.ok ? `개선안 ${r.added}건 등록` : r && r.busy ? '에이전트가 다른 일 처리 중' : r && r.skipped ? '어긋난 항목 0건이라 진단 생략' : '진단 실패(에이전트 탭 확인)'}`); }, () => { if (wb.postSelf) wb.postSelf(); }); break;
         case 'orch:selfSync': { const r = require('./orch-selfcheck').syncInstalled('사용자', null); vscode.window.showInformationMessage(r.ok === false && r.why ? `Vibe_Manager 설치 폴더 동기화 안 함: ${r.why}` : `Vibe_Manager 설치 폴더 동기화: ${r.copied.length}개 복사${r.fail.length ? `, 실패 ${r.fail.length}개` : ''}. 적용은 VS Code 창 다시 로드 뒤`); require('./orch-selfcheck').run(['S3'], '설치 폴더 동기화 뒤').then(() => wb.postSelf && wb.postSelf(), () => { }); break; }

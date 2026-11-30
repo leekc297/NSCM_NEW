@@ -1,0 +1,134 @@
+{
+  "id": "20261128031615_SELF",
+  "at": "2026-11-28T03:16:15+09:00",
+  "ms": 1795803375052,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 실측 런처 실패 탐지기 asislive_scan.py 진단 지시 영역 목록 covered",
+  "title": "AS-IS 실측(런처) 실패 탐지기 asislive_scan.py, 진단 지시, 영역 목록 covered",
+  "evidence": "입력 S16|W|W|ASISLIVE: 세션 2개, 편집 70회, 파일 15개(AsisLiveHost.cs 15, asis_live_scen_run.py 14, asis_live_proof_answers.py 11, asis_live_msg_cover.py 9), 날짜 7일, repeat true. 세션 0af975be: 11-14 23:27 '실행 잠금(_run.lock)을 잡은 뒤 잠금 시각을 갱신하지 않았습니다 … DMF0081 재실행이 실패' 고침 → 겹친 실행 재실행 → 11-15 01:50 '새로 겹친 실행 0건'. 11-14 23:02 'asis_live_scen_values.py 가 체크 상자 실행 기록(cT, cF)을 대소문자 때문에 미실행으로 셈 … 34개에서 8개로'. 11-15 06:30 '실행기 결함 4건 고침(수정 모드인데 시트 잠금이 안 풀림, SSP0014_ShipmentModelPIC.cs:267)'. 세션 fb1fbaaf 11-26 17:14 '원인 찾아줘' → Doc/asislive/SSP0020/run_20261126_165305, _165614, _165837 run.json status FAIL, why '메뉴 목록이 비어 있음', menu_count 0 → asis_live_run.py warm_menu 추가 → run_20261126_171327 OK. 남은 실패: DMF0081/latest.json FAIL 2026-11-12 21:46 '화면 열기 실패: no response within 180s', SCP0095 FAIL 11-13 05:03, SCP0100 FAIL 11-13 05:08 'UI thread busy (modal dialog?)', FP88888, FP06969 ERROR '증거 미측정: 그리드 헤더'. 기존 감지기 orch-usercheck.js:806~832 asisLiveLogin(U29)은 최근 24시간 로그인 계정·메뉴 수만 판정함. vmo_work_areas.csv ASISLIVE 행 status uncovered, detector 빈칸.",
+  "targets": [
+    "tools/Harness/verify/asislive_scan.py",
+    "tools/Harness/prompts/vmo_work_asislive.md",
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "변경 전: tools/AsisLive 의 실행 실패와 실행기 결함은 사람이 실행 로그를 읽어야 찾음. 영역 목록 ASISLIVE 행은 uncovered 이고 탐지기, 진단 지시가 없음. 변경 후: ① asislive_scan.py 신규, 읽기만 함. 입력은 Doc/asislive/<ID>/latest.json, <ID>/run_*/run.json(status, why, user_id, main.menu_count, started, ended, exit), _overlap_runs.csv(foreign_calls > 0), _cond_run_*.csv(rc ≠ 0). 묶음은 why 의 숫자를 N 으로 바꾼 앞 60자 기준이고 kind 는 A1 화면 열기 실패(no response, UI thread busy, 어셈블리 로드), A2 메뉴·권한(메뉴 목록 비어 있음, ProgramID not in this user's menu, menu_count < 50, U29 와 겹치면 refs 에 'S13 U29' 표시), A3 증거 미측정, A4 실행 잠금 대기 초과·실행 겹침, A5 조건 설정 실패, A6 host exited. 묶음마다 현재 남음(latest 가 실패인 화면)과 해소됨(같은 화면 뒤 실행 OK)을 나누고 screens, refs(run_dir/run.json), samples(why 원문)를 담음. 계약은 lockfacts_scan.py 와 같음: --if-changed(run.json 수·최신 mtime 지문), --out <json>(기본 .vibe/orch/selfcheck/work_asislive.json), --selftest, 출력 {at, totals, clusters:[{key, kind, what, count, screens, refs, samples}], cluster_count, ignored, fingerprint}. selftest 는 임시 폴더 사례로 세션이 고친 결함 3건을 다시 찾는지 봄: SSP0020 11-26 메뉴 0건 3회 뒤 OK(A2 해소됨), SCP0033 잠금 대기 초과(A4), DMF0081 화면 열기 무응답 6회(A1 현재 남음). acts 실행(run.json 에 status 없음)은 acts.json 필드를 확인한 뒤 판정 기준을 정하고, 확인 전에는 ignored 로 셈. ② vmo_work_asislive.md 신규, 틀은 vmo_work_lockfacts.md 를 따름. 입력은 묶음 1개. 할 일: run_dir 의 run.json, 호스트 로그, calls.json 을 읽어 원인을 분류함(실행기 결함, AS-IS 환경, 계정·권한). 실행기 결함이면 tools/AsisLive 를 고치고 py_compile, 탐지기 --selftest, 해당 화면 1개 실측 재실행 요청 순서로 검증함. AS-IS 환경(DB 캐시, 서버)이나 GSCM 원문 원인이면 고치지 않고 근거만 적음. AS-IS 원문(GSCM/), 계정·비밀값, harness.json asisLiveUser 는 고치지 않음. 기록은 Doc/verify/_ENGINE_MASTER.md 1줄. ③ vmo_work_areas.csv ASISLIVE 행: status=covered, detector='AS-IS 실측 실패 묶음(asislive_scan.py A1~A6)', scan_cmd=tools/Harness/verify/asislive_scan.py, hint=tools/Harness/prompts/vmo_work_asislive.md, note='2026-11-28 세션 0af975be(11-14~15 잠금 갱신·cT/cF·수정 모드 셀 클릭), fb1fbaaf(11-26 메뉴 0건 warm_menu) 이관'. VM 코드는 고치지 않음(orch-sessionwork.js 가 영역 목록을 읽어 돎).",
+  "verify": "1) python tools/Harness/verify/asislive_scan.py --selftest → ALL PASS. 2) python tools/Harness/verify/asislive_scan.py --out .vibe/orch/selfcheck/work_asislive.json → JSON 생성, A1 묶음 screens 에 DMF0081, SCP0095, SCP0100 이 있고 A2 묶음 해소됨에 SSP0020(run_20261126_165305 외 2건)이 있음. 3) --if-changed 두 번째 실행에서 지문이 같아 건너뜀. 4) python tools/Harness/verify/session_work_scan.py → ASISLIVE 가 kind W 항목에서 빠짐(covered). 5) python tools/Harness/verify/engine_selfcheck.py → PASS. 6) python tools/Docs/doc_style.py tools/Harness/prompts/vmo_work_asislive.md → 위반 0.",
+  "rollback": "tools/Harness/verify/asislive_scan.py, tools/Harness/prompts/vmo_work_asislive.md 삭제. vmo_work_areas.csv ASISLIVE 행을 'ASISLIVE,AS-IS 실측(런처),^tools/AsisLive/,uncovered,,,,' 로 되돌림. .vibe/orch/selfcheck/work_asislive.json 삭제.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T03:16:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T03:21:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self0316"
+    },
+    {
+      "at": "2026-11-28T03:21:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T03:33:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T03:33:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-11-28 03:26:44~03:28 실행. v1 ALL PASS(22개). v2 실행 1738건, 묶음 10개, A1 remain DMF0081, SCP0095, SCP0100, SSP0060, A2 resolved SSP0020(run_20261126_165305, _165614, _165837 외 11-13 1건, ok 17:13:27). v3 '실측 기록 변화 없음'. v4 W 7 → 6, ASISLIVE covered. v5 PASS → PASS(PY selftest 80 → 81). v6 위반 0. 반영 전 값  · 변경 7개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/Harness/plan_state.json, Doc/_doc_style/vmo_work_asislive.md.style.csv",
+      "log": ".vibe\\logs\\2026-11-28T03-21-26_claude_orch.log",
+      "sec": 430,
+      "costUsd": 2.2256994000000003,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "Doc/_doc_style/vmo_work_asislive.md.style.csv",
+        "tools/Harness/prompts/vmo_work_asislive.md",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asislive_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|ASISLIVE",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795803388633,
+  "autoFp": "35112267f1",
+  "applyStartMs": 1795803685457,
+  "verifyJudge": {
+    "at": "2026-11-28T03:28:41+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self0316",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795804404181,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/asislive_scan.py --selftest → 반영 전 파일 없음 → 반영 뒤 PASS 22개, 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "--out .vibe/orch/selfcheck/work_asislive.json → '[asislive_scan] 실행 1738건 · 실패 A1 33 · A2 210 · A3 9 · A4 45 · A5 1 · A6 1 · 남은 화면 A1 4 · A3 2 · 묶음 10개 · 예외 145'. A1 remain = DMF0081, SCP0095, SCP0100, SSP0060. A2 메뉴 목록 비어 있음 묶음 resolved SSP0020 runs = run_20261113_142856, run_20261126_165305, run_20261126_165614, run_20261126_165837, ok_at 2026-11-26 17:13:27"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "--if-changed 두 번째 실행 → '[asislive_scan] 실측 기록 변화 없음 · 지난 결과 유지(2026-11-28 03:26:45)'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py → 반영 전 '이어받을 작업(W) 7개', 'uncovered ASISLIVE 세션 2 · 편집 70' → 반영 뒤 'W 6개', 'covered ASISLIVE', W 항목 VERIFY, FACTS, DOCS_TOOL, OTHER:tools/Harness, RULES, HARNESS(ASISLIVE 없음)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py → 반영 전 '[selfcheck] PASS'(PY 80개) → 반영 뒤 '[selfcheck] PASS'(PY 81개, 전 항목 신규 0)"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py tools/Harness/prompts/vmo_work_asislive.md → 반영 전 파일 없음 → 첫 작성 '위반 1 추측 1' 고친 뒤 'vmo_work_asislive.md | 문장 25 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asislive_scan.py",
+      "tools/Harness/prompts/vmo_work_asislive.md",
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-11-28 03:26:44~03:28 실행. v1 ALL PASS(22개). v2 실행 1738건, 묶음 10개, A1 remain DMF0081, SCP0095, SCP0100, SSP0060, A2 resolved SSP0020(run_20261126_165305, _165614, _165837 외 11-13 1건, ok 17:13:27). v3 '실측 기록 변화 없음'. v4 W 7 → 6, ASISLIVE covered. v5 PASS → PASS(PY selftest 80 → 81). v6 위반 0. 반영 전 값 = v1, v2, v3, v6 파일 없음, v4 W 7개 ASISLIVE uncovered, v5 PASS",
+    "note": "acts.json 칸을 확인해 판정함(error 있음 = 실패 53건, 동작 1건 이상이고 error 없음 = 성공, 동작 0건 = 예외 145건). 결정 1: 성공 없이 뒤 실행이 다른 사유로 실패한 화면은 later_other 로 두고 뒤 실패 묶음에서만 남음으로 셈. 되돌리기 = scan() 의 later_other 분기 삭제. 결정 2: 위 6가지 문구에 맞지 않는 실패는 A0(분류 안 됨) 묶음에 둠, 현재 0건. 추가 확인 후보 = _overlap_rerun_*.csv(개선안 입력 밖). 작업 기록 = plan_state 3개 done. 걸린 시간 03:21:33~03:28, 가장 긴 단계 = engine_selfcheck 76초 ×2."
+  },
+  "snap": "prop_20261128031615_SELF"
+}

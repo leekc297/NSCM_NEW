@@ -1,0 +1,113 @@
+{
+  "id": "20261129043432_SELF",
+  "at": "2026-11-29T04:34:32+09:00",
+  "ms": 1795894472778,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py 맡은 영역의 g 횟수는 맡은 시각 since 뒤 편집만 셈",
+  "title": "session_work_scan.py: 맡은 영역의 G 횟수는 맡은 시각(since) 뒤 편집만 셈",
+  "evidence": "입력 S16|W|G|FORMSCEN 편집 90회(form_scen_gen.py 69, formscen.ts 21). session_work_state.json edlog 에서 확인한 두 파일 편집은 2026-11-26T06:54:28Z ~ 08:23:11Z(KST 15:54 ~ 17:23)뿐. FORMSCEN 탐지기는 개선안 20261127132743_SELF 로 11-27 13:39:45 에 반영됨(history). 그 전 편집은 탐지기가 잡을 수 없는데 session_work_scan.py:393-400 은 status=covered 면 시각을 보지 않고 G 로 올림. 세션 28b90713 의 1~8차 작업은 vmo_work_areas.csv:4 note 에 이관으로 적혀 있음",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv",
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: 이관 전 사람 편집이 7일 범위 안에 있으면 G(놓친 것 점검)로 올라와 Claude 진단이 돎. 후: vmo_work_areas.csv 에 since 열 추가(KST 'YYYY-MM-DD HH:MM', 빈 값 = 종전대로). FORMSCEN 은 2026-11-27 13:39. LOCKFACTS, DISCOVER, FACTS, ASISLIVE 는 반영 시각을 개선안 history 나 CHANGELOG 에서 확인한 뒤 적고, 확인 못 하면 빈 값. session_work_scan.py build() 는 covered 영역에서 since 를 UTC 로 바꿔 그보다 앞선 편집을 pre_edits 로 따로 세고 edits, sessions, files, days, repeat 에서 뺌. 클러스터와 areas 에 pre_edits 칸 추가. human, uncovered 영역 계산은 그대로. orch-sessionwork.js 는 머리줄 이름으로 읽어 수정하지 않음(parseCsv :35-46)",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS. 추가 시험 3개: ① covered 영역 since 전 편집만 = G 없음, pre_edits 에 셈 ② since 뒤 편집 9회 = G 로 올라옴 ③ since 빈 값 = 종전 결과 · python tools/Harness/verify/session_work_scan.py --out <임시 json> 에서 G|FORMSCEN 없음, areas FORMSCEN pre_edits 90(7일 범위가 지나면 줄어듦) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "vmo_work_areas.csv 의 since 열 삭제, session_work_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "이관 전 편집 오집계 1건(FORMSCEN) 확인",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T04:48:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T04:53:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self0449"
+    },
+    {
+      "at": "2026-11-29T04:53:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T05:02:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T05:02:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-11-29 04:54:42~04:57:44 실행(반영 전 → 반영 뒤). session_work_scan.py --selftest 'ALL PASS'(PASS 29줄) → 'ALL PASS'(PASS 34줄). session_work_scan.py --out 임시 json '영역 23개 · 이어받을 작업(W) 2개 · 놓친 것 점검(G) 6개' → '영역 23개 · 이어받을 작업(W) 2개 · 놓친 것 점검(G) 3개'. FORMSCEN 편집 90 → 0(pre_edits 90), LOCKFACTS 70 → 6(pre_ed · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T04-53-56_claude_orch.log",
+      "sec": 246,
+      "costUsd": 1.2925010999999997,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/session_work_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|FORMSCEN",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795895334750,
+  "autoFp": "5c797babcd",
+  "applyStartMs": 1795895635248,
+  "verifyJudge": {
+    "at": "2026-11-29T04:58:08+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self0449",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795896174505,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "session_work_scan.py --selftest: 반영 전 'ALL PASS'(PASS 29줄) → 반영 뒤 'ALL PASS'(PASS 34줄, 04:57:44). 'PASS 맡은 시각 ① since 전 편집만 = G 없음, pre_edits 9'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 시험 없음 → 'PASS 맡은 시각 ② since 뒤 편집 9회 = G|CHECKER 9, pre_edits 9'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'PASS 맡은 시각 ③ since 빈 값 = 종전 결과(G|CHECKER 9, pre_edits 0)'. --out 임시 json: G|FORMSCEN 90 → 없음, areas FORMSCEN edits 90, pre_edits 칸 없음 → edits 0, pre_edits 90. engine_selfcheck.py: PASS(78.9초, 신규 0) → PASS(77.8초, 신규 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv",
+      "tools/Harness/verify/session_work_scan.py"
+    ],
+    "verify_result": "2026-11-29 04:54:42~04:57:44 실행(반영 전 → 반영 뒤). session_work_scan.py --selftest 'ALL PASS'(PASS 29줄) → 'ALL PASS'(PASS 34줄). session_work_scan.py --out 임시 json '영역 23개 · 이어받을 작업(W) 2개 · 놓친 것 점검(G) 6개' → '영역 23개 · 이어받을 작업(W) 2개 · 놓친 것 점검(G) 3개'. FORMSCEN 편집 90 → 0(pre_edits 90), LOCKFACTS 70 → 6(pre_edits 64), FACTS 26 → 1(25), DISCOVER 11 → 0(11), ASISLIVE 4 → 0(4). engine_selfcheck.py '[selfcheck] PASS'(신규 0) → '[selfcheck] PASS'(신규 0). CR 수 = LF 수: csv 23, py 546 → 576. orch-sessionwork.js parseCsv 로 covered 7행 읽음, since 5행 값 일치.",
+    "note": "since 근거: FORMSCEN 개선안 값, LOCKFACTS CHANGELOG 11-27 11:01 절, DISCOVER CHANGELOG 11-27 11:25 절, FACTS 20261128093534_SELF history 09:48:58, ASISLIVE 20261128031615_SELF history 03:33:24. LOCKFACTS 는 since 뒤 세션 2개, 편집 6회라 G 로 남음. 검증 실행이 .vibe/orch/selfcheck/session_work_state.json 과 Doc/verify/_engine_selfcheck.json 을 갱신함. 반영 뒤 게이트 S1, S2, S4 는 미실행(VMO 가 돌림)."
+  },
+  "snap": "prop_20261129043432_SELF"
+}

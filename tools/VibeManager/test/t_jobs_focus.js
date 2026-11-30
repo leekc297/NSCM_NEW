@@ -46,5 +46,11 @@ const lastJob = pn => { const m = pn.posts.filter(x => x.type === 'job').pop(); 
   B.disp && B.disp(); JOBS.J3.status = 'done'; J.open(api); const C = panelsMade[panelsMade.length - 1];
   try { await C.recv({ type: 'ready' }); } catch (e) { }
   chk('실행 중 작업 없으면 재개 가능 중단 작업(J1)', lastJob(C) === 'J1', lastJob(C));
+  // 2026-11-30: 상세(#detail) 산출물 링크 키보드 조작, 다시 그린 뒤 초점
+  const src = require('fs').readFileSync(path.join(dir, 'jobs.js'), 'utf8'); const pd = (/function paintDetail\(\)[\s\S]*?\nsetInterval/.exec(src) || [''])[0];
+  chk('상세 링크 tabindex, role, aria-label', /D\.querySelectorAll\('a\.lk'\)[^\n]*'tabindex','0'[^\n]*'role','link'[^\n]*'aria-label'/.test(pd));
+  chk('상세 링크 Enter, Space = 클릭, 누르고 있으면 1번', /D\.onkeydown=[^\n]*matches\('a\.lk'\)[^\n]*!e\.repeat/.test(pd));
+  chk('상세 다시 그린 뒤 초점 되돌림(같은 작업, 화면만)', /D\.dataset\.s===j\.id\+'\|'\+s\.id/.test(pd) && /if\(dk\)[^\n]*focus\(/.test(pd));
+  chk('상세 링크 :focus-visible 테두리', /#detail a\.lk:focus-visible/.test(src));
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

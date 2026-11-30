@@ -16,7 +16,7 @@
 | event:this.btnSave.Click | btnSave_Click > Save_Data | 275 | FP_Planning.PR_UI_FP00608_AMEND_MEMO | MATCH | SP PR_UI_FP00608_AMEND_MEMO |
 | event:this.Load | Form_Load > InitControls | 134 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | event:this.Load | Form_Load > InitControls | 140 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=get_instance_info] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 140 | FP\Common\PICAlarm#get_instance_info | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_get_instance_info.sql |
+| event:this.Load | Form_Load > InitControls | 140 | FP\Common\PICAlarm#get_instance_info | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_get_instance_info.sql |
 | event:this.Load | Form_Load > InitControls | 145 | biz:FPCommonDataBLL.FPCommonDataList [code=DIVISION_DEMAND_TYPE] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 166 | biz:FPCommonDataBLL.FPCommonDataList [code=DEMAND_MARKET_TYPE] | BIZ_MATCH |  |
 
@@ -28,7 +28,7 @@
 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=get_instance_info] | BIZ_MATCH | 1 |  |  |  |
 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | 3 | SP PR_UI_FP_PLAN_FORM_CODE | EXEC:PR_UI_FP_PLAN_FORM_CODE | ⚠ DB에 SP 없음 |
 | FP_Planning.PR_UI_FP00608_AMEND_MEMO | MATCH | 1 | SP PR_UI_FP00608_AMEND_MEMO | EXEC:PR_UI_FP00608_AMEND_MEMO | ⚠ DB에 SP 없음 |
-| FP\Common\PICAlarm#get_instance_info | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_get_instance_info.sql | SELECT:FP_INSTANCE_FACTORY_M, SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\PICAlarm#get_instance_info | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_get_instance_info.sql | SELECT:FP_INSTANCE_FACTORY_M, SELECT:SCM_SYS_LOOKUP_VALUE |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -83,10 +83,9 @@
 | UsrDateRangePicker2 | 1 | drpPeriod |
 | ImageList | 1 | imageList1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 140 | InitControls | FP\{?default:part_service}\PICAlarm#get_instance_info | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

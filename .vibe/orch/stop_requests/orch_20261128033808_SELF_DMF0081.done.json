@@ -1,0 +1,10 @@
+{
+ "at": "2026-11-28T03:46:01+09:00",
+ "request": {
+  "screen": "DMF0081",
+  "action": "rerun",
+  "by": "VMO 에이전트",
+  "why": "개선안 20261128033808_SELF 반영(asis_live_run.py 화면 열기 대기 시간 맞춤, 실패 때 열린 창 기록) 뒤 AS-IS 실측 재확인. py_compile 오류 0, asislive_scan --selftest ALL PASS 03:45"
+ },
+ "none": "이 화면을 실행 중이거나 실패로 끝난 작업 없음"
+}

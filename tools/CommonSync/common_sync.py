@@ -23,7 +23,7 @@
 사용:
   python common_sync.py --dry-run [--summary out.json]          분류만(파일 변경 없음) → .vibe/common_sync/PLAN_<시각>.md
   python common_sync.py --apply --target <sha> [--summary ...]   dry-run 때 본 커밋이 맞을 때만 적용 → 백업·README·기준선 갱신
-  옵션: --fe <nscm-fe 경로>  --be <nscm-be 경로>  --no-be  --base-be <sha>  --be-work <사본>  --remote common  --branch main  --base <기준선 sha(기본 state.json)>  --no-fetch
+  옵션: --fe <nscm-fe 경로>  --be <nscm-be 경로>  --no-be  --base-be <sha>  --be-work <사본>  --remote common  --branch main  --base <기준선 sha(기본 state.json)>  --no-fetch  --cred-user <GitHub 계정(기본 gyucheollee297)>  --url <공통 저장소 주소(기본 remote.<remote>.url)>
 종료코드: 0 정상 / 2 사전조건 실패(no_push 아님·기준선 없음 등) / 3 target 불일치 / 4 적용 후 검증 실패
 """
 import argparse, datetime, difflib, fnmatch, hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -424,6 +424,8 @@ def main():
     ap.add_argument('--overwrite-local', action='store_true', help='DB MODE — 로컬 소스를 보호하지 않는다: 공통에 있는 파일은 내 편집본도 공통 원문으로 덮어쓰고, 공통이 지운 파일은 내 편집본도 삭제한다. 공통에 없는 로컬 전용 파일은 유지')
     ap.add_argument('--paths', help='FE 대상을 이 경로들로 좁힌다(nscm-fe 기준 상대경로, 쉼표 구분 · 예 features/supply/src/pages/x) — 기준선(state.json) 갱신 안 함(2026-11-18 CheckList 화면 소스 받기)')
     ap.add_argument('--keys', help='--upload-prepare: procedures.d.ts 에서 올릴 메뉴 키(쉼표) — 보통 화면 ID. 없으면 내 블록 전부')
+    ap.add_argument('--cred-user', default='gyucheollee297', help='fetch 에 쓸 GitHub 계정(R10 · 2026-11-05 사용자 지시 · quick.json credUser). 전역 git 설정은 바꾸지 않음')
+    ap.add_argument('--url', help='fetch 할 공통 저장소 주소(quick.json url). 없으면 remote.<remote>.url 값을 명시해 씀. 원격 설정은 바꾸지 않음')
     ap.add_argument('--files-from', help='--upload-prepare: 올릴 파일 목록(nscm-fe 기준 상대경로, 줄 단위)'); ap.add_argument('--out', help='--upload-prepare: 결과 폴더')
     a = ap.parse_args()
     if a.upload_prepare: return upload_prepare(a)
@@ -442,8 +444,12 @@ def main():
     base = a.base or state.get('baseline')
     if not base: print('⛔ 기준선 없음 — --base 지정 또는 state.json'); finish(2, error='no-baseline')
     if not a.no_fetch:
-        print(f'⬇️ git fetch {a.remote} …', flush=True)
-        r = git.run('fetch', a.remote, check=False); print(text(r.stdout + r.stderr).strip())
+        # R10(2026-11-28): 계정·주소를 명시해 fetch(원격 이름·PC 전역 자격증명 사용자에 기대지 않음)
+        furl = (a.url or git.out('config', '--get', f'remote.{a.remote}.url', check=False)).strip()
+        if not furl: print(f'⛔ 공통 저장소 주소 없음(--url 또는 remote.{a.remote}.url)'); finish(2, error='fetch-url')
+        cred = ['-c', f'credential.https://github.com.username={a.cred_user}'] if a.cred_user else []
+        print(f'⬇️ git fetch {furl} (계정 {a.cred_user or "미지정"}) …', flush=True)
+        r = git.run(*cred, 'fetch', furl, f'+refs/heads/{a.branch}:refs/remotes/{a.remote}/{a.branch}', check=False); print(text(r.stdout + r.stderr).strip())
         if r.returncode != 0: print('⛔ fetch 실패'); finish(2, error='fetch')
     tip_ref = a.tip or f'{a.remote}/{a.branch}'; tip = git.out('rev-parse', tip_ref).strip()
     if git.run('cat-file', '-e', base + '^{commit}', check=False).returncode != 0: print(f'⛔ 기준선 커밋 {base} 이 로컬에 없음'); finish(2, error='baseline-missing')

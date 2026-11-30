@@ -1,0 +1,115 @@
+{
+  "id": "20261129212957_SELF",
+  "at": "2026-11-29T21:29:57+09:00",
+  "ms": 1795955397699,
+  "source": "self",
+  "status": "applied",
+  "sig": "대체되거나 되돌린 안의 계획 기록 정리 명령 plan_release.js 신규 파일 표시와 사본 판정 rn",
+  "title": "컨설팅: 대체되거나 되돌린 안의 계획 기록을 창 로드 없이 정리하는 명령 plan_release.js(신규) 추가",
+  "evidence": "tools/Harness/plan_state.json: 계획 20261128171003_SELF, 남은 항목 4개(facts_scan_ignore.csv BaseFormAsync, README 기록, _checker_defects T716, _ENGINE_MASTER 기록), 등록 2026-11-28 17:39:26. 그 안은 superseded, supersededBy 20261128180902_SELF(applied), 마지막 이력 2026-11-28 18:09:03. 2026-11-29 21:29 plan_state.py status 출력 '남은 항목 4개'. 정리 함수 planRelease(orch-improve.js:485)는 orch-selfcheck.js tick 이 부르고, 두 파일은 바로 다시 읽는 목록 HOT_MODULES, HOT_REINIT 에 없어 창 다시 로드 뒤에 돎. planCheck 는 orch-improve.js:810 exports 에 없음. orch-improve.js 의 경로 함수 P 는 agent.paths() 를 부를 때마다 읽음(const P = () => agent.paths()). 원안 20261129210405_VISION 은 새 파일 표시 누락으로 21:04:23 준비 확인에서 멈춤. (반영 실패한 20261129210405_VISION 를 고친 안 · 원인 targets 의 tools/Harness/plan_release.js, tools/VibeManager/test/t_plan_release_cli.js 가 저장소에 없고 '(신규)' 표시도 없어 준비 확인에서 멈춤(개선안 history 21:04:23, preflight kind retarget, Claude 호출 없음). 당시 orch-selfcheck.js preflight 의 newMark 는 대상 표기의 '신규, 새 파일' 또는 before_after 의 파일 이름 뒤 24자 안 '신규, 새로 만듦, 새 파일'만 인정하고, 안에는 둘 다 없음. 저장소 orch-selfcheck.js 는 21:29:15 다른 작업이 newFileTarget 을 넣었으나 설치 폴더 파일은 14:28:44 판이라 같은 안 재시도는 같은 곳에서 막힘. 안 자체의 문제 3건도 소스에서 확인함. (1) 판정만 하는 planCheck 는 orch-improve.js:810 exports 에 없고 planRelease 는 조건이 맞으면 바로 쓰므로 원안의 targets 로는 --dry 를 만들 수 없음. (2) 원안이 따르라는 t_plan_release.js 의 초기화를 실제 경)",
+  "targets": [
+    "tools/Harness/plan_release.js(신규)",
+    "tools/VibeManager/test/t_plan_release_cli.js(신규)"
+  ],
+  "before_after": "전: 정리 기능이 저장소에 있어도 창을 다시 로드해야 돌고, 그 전에는 남은 항목 4개 때문에 CheckList 체인 시작이 막힘. 후: plan_release.js(신규)가 orch-improve.js 의 planRelease 를 불러 같은 조건일 때만 계획을 비우고 결과 1줄을 냄. 판정 코드를 새로 만들지 않고 orch-improve.js 는 고치지 않음. 경로는 require 한 orch-agent 모듈 객체의 paths 를 실제 저장소 값을 돌려주는 함수로 바꿔 주고 orch-events.init(.vibe)만 부름. orch-agent, orch-improve, orch-selfcheck 의 init 은 부르지 않음(실제 .vibe 의 사본 정리, 대기열 복원, 타이머가 돌지 않게 함). 조건이 안 맞으면 planRelease 가 돌려준 이유(why)만 출력하고 파일을 고치지 않음. --dry 는 plan_state.json, harness.json, proposals 의 json 을 임시 폴더로 복사해 그 사본에서 planRelease 를 돌리고 결과만 출력한 뒤 임시 폴더를 지움. 모르는 옵션은 종료 코드 2, 아무것도 쓰지 않음. 시험이 임시 폴더를 쓰도록 run(argv, { root }) 를 exports 하고, 명령으로 부르면 저장소 루트를 씀. 사용법은 파일 머리 주석에 적음. 시험 t_plan_release_cli.js(신규)는 임시 폴더만 씀. 반영 세션은 실제 저장소에서 옵션 없는 실행을 하지 않음(대상 밖 파일 plan_state.json 이 바뀜).",
+  "verify": "(1) node tools/VibeManager/test/t_plan_release_cli.js tools/VibeManager: 반영 전 파일 없음 → 반영 뒤 기대 시험 5건 PASS, ALL PASS(대체 안 계획 정리와 대체 안 이력 이동, 사용자 계획 유지, --dry 뒤 plan_state.json 과 proposals 바이트 같음, 틀린 옵션 종료 코드 2 와 무변경, 실행 뒤 임시 폴더 .vibe/orch/snap 의 오래된 사본 유지). (2) node tools/Harness/plan_release.js --badopt: 반영 전 파일 없음 → 반영 뒤 기대 종료 코드 2. (3) node tools/Harness/plan_release.js --dry 앞뒤의 tools/Harness/plan_state.json SHA256: 반영 전 미측정 → 반영 뒤 기대 앞뒤 값이 같음. 반영 뒤 확인: node tools/Harness/plan_release.js 1회 실행 뒤 python tools/Harness/plan_state.py status. 2026-11-29 21:29 실측 '남은 항목 4개', 실행 뒤 값 미측정. 그 사이 창을 다시 로드했으면 정기 점검이 먼저 정리해 실행할 것이 없음.",
+  "rollback": "plan_release.js 와 t_plan_release_cli.js 2개 파일을 지움. 이미 비운 계획은 events.jsonl 의 plan.release 줄에 남은 items 로 plan_state.py set 을 다시 실행해 등록함.",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T21:37:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T21:42:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 130/130개 파일 통과(PASS 2333, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self2137"
+    },
+    {
+      "at": "2026-11-29T21:43:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T21:50:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 131/131개 파일 통과(PASS 2338, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T21:50:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. v1 반영 전 파일 없음(Cannot find module) → 반영 뒤 PASS 5건, ALL PASS, rc0(21:44:23). v2 반영 전 Cannot find module, 종료 코드 1 → 반영 뒤 '모르는 옵션: --badopt', 종료 코드 2. v3 plan_state.json SHA256 0b026e98a0a8ddeda656ccefb42e626f54af260cf2b1197500e3a4157c63e08c 가 반영 전(21:43:29), --dry 앞(21:44:24), --dry 뒤(21:44:25) 같음. 202 · 변경 2개 파일 · 대상 목록 밖 변경 2개: tools/Harness/plan_release.js, tools/VibeManager/test/t_plan_release_cli.js",
+      "log": ".vibe\\logs\\2026-11-29T21-43-05_claude_orch.log",
+      "sec": 95,
+      "costUsd": 1.1003233,
+      "files": [
+        "tools/Harness/plan_release.js",
+        "tools/VibeManager/test/t_plan_release_cli.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "repairOf": "20261129210405_VISION",
+  "repairRoot": "20261129210405_VISION",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795955835826,
+  "autoFp": "b4819a35a9",
+  "applyStartMs": 1795956184557,
+  "verifyJudge": {
+    "at": "2026-11-29T21:44:47+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 131/131개 파일 통과(PASS 2338, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self2137",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795956617308,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_plan_release_cli.js tools/VibeManager: 반영 전 Cannot find module → 반영 뒤 PASS 5건, 'ALL PASS', rc0 (2026-11-29 21:44:23)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/Harness/plan_release.js --badopt: 반영 전 Cannot find module(종료 코드 1) → 반영 뒤 '모르는 옵션: --badopt. 사용: node tools/Harness/plan_release.js [--dry]', 종료 코드 2"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/Harness/plan_release.js --dry 앞뒤 plan_state.json SHA256: 반영 전(21:43:29) 0b026e98…c63e08c → 반영 뒤 --dry 앞 0b026e98…c63e08c, 뒤 0b026e98…c63e08c 같음(21:44:24~21:44:25). 출력 '[시험 실행, 파일 무변경] 계획 기록 정리: 20261128171003_SELF 남은 항목 4개(...)를 20261128180902_SELF 이력에 적고 계획을 비움'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/plan_release.js",
+      "tools/VibeManager/test/t_plan_release_cli.js"
+    ],
+    "verify_result": "v1 반영 전 파일 없음(Cannot find module) → 반영 뒤 PASS 5건, ALL PASS, rc0(21:44:23). v2 반영 전 Cannot find module, 종료 코드 1 → 반영 뒤 '모르는 옵션: --badopt', 종료 코드 2. v3 plan_state.json SHA256 0b026e98a0a8ddeda656ccefb42e626f54af260cf2b1197500e3a4157c63e08c 가 반영 전(21:43:29), --dry 앞(21:44:24), --dry 뒤(21:44:25) 같음. 2026-11-29",
+    "note": "옵션 없는 실행은 개선안대로 하지 않음. plan_state.py status 는 21:43:29 '남은 항목 4개'. 개선안에 적히지 않은 동작 1건: planRelease 가 삼키는 오류를 errlog 구독으로 받아 출력하고 종료 코드 1 로 냄. run_all.js 전체와 별도 node --check 는 실행하지 않음(VMO 게이트 S1, S2, S4 가 실행). 반영 뒤 확인 = node tools/Harness/plan_release.js 1회 실행 뒤 python tools/Harness/plan_state.py status"
+  },
+  "snap": "prop_20261129212957_SELF"
+}

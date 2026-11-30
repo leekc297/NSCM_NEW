@@ -61,7 +61,15 @@ export function linkedSummary(d: SaveDiff[], sk: Record<string, string>): string
 export function judgeHistory(d: SaveDiff[], sk: Record<string, string>, asisIns?: Set<string>): SaveJudge {
   const hs0 = d.filter(x => isHist(x.table)); const tn = (t: string) => t.split('.').pop()!.toUpperCase();
   const hs = asisIns && asisIns.size ? hs0.filter(x => asisIns.has(tn(x.table))) : hs0;
-  if (asisIns && asisIns.size && hs0.length && !hs.length) return { result: 'NA', evidence: `이번 저장의 AS-IS SP 체인이 이력 표(${hs0.map(x => x.table).join(',')})에 쓰지 않음 — AS-IS INSERT 대상 ${[...asisIns].slice(0, 6).join(',')}(T222) · 실측 ${linkedSummary(d, sk)}` };
+  // 2026-11-27 T708(SSP0060 V-112e89f2 K3): 행 수가 많아 전후 비교를 건너뛴 표(sk)를 '미측정 표'로 적어 NA 근거가 '재지 못함'으로 읽혔다.
+  //   건너뛴 표 중 AS-IS 체인이 쓰는 이력 표가 있으면 NA 근거가 없으므로 ERROR. 없으면 NA 이고 건너뛴 표는 '이력 표 아님 · 판정 근거 아님'으로 적는다.
+  if (asisIns && asisIns.size && hs0.length && !hs.length) {
+    const skH = Object.keys(sk).filter(t => isHist(t) && asisIns.has(tn(t)));
+    if (skH.length) return { result: 'ERROR', evidence: `[미검증] AS-IS 체인이 쓰는 이력 표(${skH.join(',')})를 행 수 초과로 전후 비교하지 못함 · 실측 ${linkedSummary(d, sk)}` };
+    const t = d.map(x => `${x.table}: +${x.added.length} -${x.removed.length} ~${x.changed.length}`).join(' / ');
+    const s = Object.entries(sk).map(([k, v]) => `${k}(${v.slice(0, 40)})`).join(' / ');
+    return { result: 'NA', evidence: `이번 저장의 AS-IS SP 체인이 이력 표(${hs0.map(x => x.table).join(',')})에 쓰지 않음 — AS-IS INSERT 대상 ${[...asisIns].slice(0, 6).join(',')}(T222) · 실측 ${t}${s ? ` · 전후 비교 생략 표(이력 표 아님, 이 행 판정 근거 아님): ${s}` : ''}` };
+  }
   if (!hs.length) return { result: 'ERROR', evidence: `[측정 경로 없음] 저장 대상에 이력 표 없음 · 실측 ${linkedSummary(d, sk)}` };
   const none = hs.filter(x => !x.added.length);
   return { result: none.length ? 'FAIL' : 'PASS', evidence: `${hs.map(x => `${x.table} +${x.added.length}`).join(' · ')}${none.length ? ` — 수정 저장인데 이력 행 없음(${none.map(x => x.table).join(',')})` : ''} · ${linkedSummary(d, sk)}` };

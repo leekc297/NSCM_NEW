@@ -1,0 +1,116 @@
+{
+  "id": "20261130015558_SELF",
+  "at": "2026-11-30T01:55:58+09:00",
+  "ms": 1795971358456,
+  "source": "self",
+  "status": "applied",
+  "sig": "improve_discover.py dn 설치 폴더 복사 n개가 개선안 기록으로 확인된 changelog 절의 창 다시 로드 필요 문구를 남은 일로 세지 않음",
+  "title": "improve_discover.py D1: 설치 폴더 복사 0개가 개선안 기록으로 확인된 CHANGELOG 절의 '창 다시 로드 필요' 문구를 남은 일로 세지 않음",
+  "evidence": "입력 key D1|CHANGELOG 15줄. CHANGELOG.md:26, 33, 40, 64 는 tools/Harness 파일(64 는 시험 파일 1개 포함) 절인데 '미확인: VS Code 실화면(창 다시 로드 필요).' 뿐임. .vibe/orch/proposals 20261129230814_SELF, 20261129230813_SELF, 20261129230812_SELF, 20261129212957_SELF 는 needsReload false, synced [], 이력 '설치 폴더 복사 0개 · CHANGELOG 절 추가'. 86행(20261129210407_VISION)도 synced [] 이나 '반영 뒤 확인 1건'이 남음. 대조군 20261129213255_SELF, 20261130010106~08_REVIEW 는 synced 에 js 파일이 있음. 원인: orch-improve.js:744~746 조건(20261129062846_SELF, 11-29 06:40)은 들어갔으나 activations.jsonl 마지막 창 로드가 2026-11-27 12:57:42 이고 orch-improve.js 는 HOT_MODULES(orch-selfcheck.js:31)에 없어 종전 코드가 절을 씀. improve_discover.py:124 는 '- 미확인' 줄을 조건 없이 셈. level L2, levelWhy: 탐지기 오판 1종 4줄, 재발 기준 2건 미확인",
+  "targets": [
+    "tools/Harness/verify/improve_discover.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: '- 미확인' 으로 시작하는 줄을 전부 셈. 후: 절의 '- 사용자(…): 개선안 <id> 승인' 줄에서 id 를 읽고 .vibe/orch/proposals/<id>.json 이 synced == [] 이면서 이력에 '설치 폴더 복사 0개 · CHANGELOG' 가 있으면(복사 실패, 건너뛴 사유가 있으면 이 문구가 아님) 그 절 '- 미확인:' 줄에서 'VS Code 실화면(창 다시 로드 필요).' 만 지우고 남은 글이 있을 때만 셈. 기록 파일이 없거나 못 읽거나 조건이 다르면 종전대로 셈. 뺀 줄은 ignored 에 '설치 폴더 복사 0개(개선안 기록)' 로 건수를 남김. improve_discover_ignore.csv 는 고치지 않음. --selftest 사례 추가: 복사 0개 제외, 복사 1개 유지, '반영 뒤 확인 1건' 유지, '설치 폴더 복사 실패' 유지, 기록 파일 없음 유지. _checker_defects.md 새 T번호 행, _ENGINE_MASTER.md '- HH:MM 추가:' 한 줄",
+  "verify": "1) python tools/Harness/verify/improve_discover.py --selftest ALL PASS(추가 사례 포함). 2) improve_discover.py --out 임시 json 에서 CHANGELOG 앞 12절이 입력과 같을 때 D1|CHANGELOG 15 → 11, ignored 의 복사 0개 4건, 26, 33, 40, 64 제외. 86 은 '반영 뒤 확인' 으로 남음. 다른 묶음 건수 같음. 절이 새로 붙었으면 빠진 줄마다 synced [] 확인. 3) python tools/Harness/verify/engine_selfcheck.py PASS 신규 0",
+  "rollback": "improve_discover.py 반영 전 사본 복원. _checker_defects.md 행과 _ENGINE_MASTER.md 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T02:01:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T02:07:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2359, FAIL 0), 정의 정합 통과 · 백업 태그 20261130_self0202"
+    },
+    {
+      "at": "2026-11-30T02:07:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T02:19:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2359, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T02:19:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. selftest PASS 13 → 20 'ALL PASS'(02:13:33). 'D1|CHANGELOG 15 -> 11', ignored '설치 폴더 복사 0개(개선안 기록)': 4, 다른 묶음 7개 같음, errors [](02:13:31). engine_selfcheck '[selfcheck] PASS' 신규 0(148.0초) → '[selfcheck] PASS' 신규 0(97.4초, 02:13:10 전 종료). 줄 끝: improve_discover.py CR 0, _checker_defects.md CRLF 941 → 942 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-30T02-07-51_claude_orch.log",
+      "sec": 358,
+      "costUsd": 1.0422291,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/improve_discover.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D1|CHANGELOG",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795971716722,
+  "autoFp": "6dc7eb2550",
+  "applyStartMs": 1795972070258,
+  "verifyJudge": {
+    "at": "2026-11-30T02:13:56+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2359, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261130_self0202",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795972770132,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/improve_discover.py --selftest: 반영 전 PASS 13 ALL PASS(02:08) → 반영 뒤 PASS 20, FAIL 0, ALL PASS(02:13:33). 추가 사례 7건 포함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "improve_discover.py --out 임시 json(02:08:31 → 02:13:31): D1|CHANGELOG 15 → 11, ignored '설치 폴더 복사 0개(개선안 기록)' 4건, 제외 줄 26, 33, 40, 63 의 개선안 4건 synced []. 개선안의 64 는 측정 행 번호 63(20261129212957_SELF). 86행은 '미확인: 반영 뒤 확인 1건 …' 으로 유지. 다른 묶음 7개 건수 같음(ENGINE_MASTER 7, D4 5, D7 3, 1, 4, 4, 5). 원천 오류 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "engine_selfcheck.py: 반영 전 PASS 신규 0(148.0초) → 반영 뒤 PASS 신규 0(97.4초, 02:13:10 전 종료). 기록 2곳 추가 전에 실행, 그 뒤 코드 변경 없음. DB 필요 3개 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/improve_discover.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "selftest PASS 13 → 20 'ALL PASS'(02:13:33). 'D1|CHANGELOG 15 -> 11', ignored '설치 폴더 복사 0개(개선안 기록)': 4, 다른 묶음 7개 같음, errors [](02:13:31). engine_selfcheck '[selfcheck] PASS' 신규 0(148.0초) → '[selfcheck] PASS' 신규 0(97.4초, 02:13:10 전 종료). 줄 끝: improve_discover.py CR 0, _checker_defects.md CRLF 941 → 942, _ENGINE_MASTER.md LF 1969 → 1970",
+    "note": "T748. 개선안의 CHANGELOG.md:64 는 측정 63행. 선택 사례 2건(복사 건너뜀 사유, 앞 절 id 이어짐 방지) 추가. engine_selfcheck 실행으로 Doc/verify/_engine_selfcheck.json 이 다시 쓰임"
+  },
+  "snap": "prop_20261130015558_SELF"
+}

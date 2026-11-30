@@ -1,0 +1,150 @@
+{
+  "id": "20261128125458_SELF",
+  "at": "2026-11-28T12:54:58+09:00",
+  "ms": 1795838098912,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|vmo기록탭이한글설정에서작업이력으로보여workbench같은종류탭이름his",
+  "title": "사용자 지시 R156 같은 문제: tools/VibeManager/orchestra.js:495 VMO 기록 탭이 한글 설정에서 '작업 이력' 으로 보여 WORKBENCH 같은 종류 탭 이름 'History'(workbench.js 2273줄)와 다름. 49",
+  "evidence": "규칙 R156 \"VM, VMW, VMO 에서 같은 종류 기능을 보이는 탭은 같은 이름을 씀\" (원래 지시 2026-11-20 10:58 \"VMO Activity Tabpage 는 History로 변경해주세요. 그래야 workbench와도 의미가 맞을 거 같아요\") · tools/VibeManager/orchestra.js:495 class=\"tab\" data-t=\"hist\" title=\"${T('작업 이력', 'History')}\">${T('작업 이력', 'History')}",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "495줄 탭 이름을 WORKBENCH 와 같은 'History' 로, 498줄을 'Log' 로 맞춤. 한글 툴팁(title)은 그대로 둘 수 있음",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T13:38:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T13:43:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261128_self1338"
+    },
+    {
+      "at": "2026-11-28T13:43:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T13:58:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-28T13:58:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-11-28 13:44, 반영 뒤 13:53 측정. node --check 통과 → 통과. run_all.js 'ALL OK 파일 124/124 PASS 2159 FAIL 0 재실행 0 삭제 0 279.5s' → 'ALL OK 파일 124/124 PASS 2159 FAIL 0 재실행 0 삭제 0 279.8s'. t_webview_syntax.js ALL PASS → ALL PASS. doc_style.py orchestra.js --quiet 'orchestra.js | 문장 86 | 위반 0' → 'orchestr · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-28T13-43-39_claude_orch.log",
+      "sec": 617,
+      "costUsd": 0.6033602,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:03:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VM, VMW, VMO 에서 같은 종류 기능을 보이는 탭은 같은 이름을 씀 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R156|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795840718472,
+  "autoFp": "bd02ac0d00",
+  "applyStartMs": 1795841019102,
+  "verifyJudge": {
+    "at": "2026-11-28T13:54:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 124/124개 파일 통과(PASS 2159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261128_self1338",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1795841928772,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js 통과(전 → 뒤 같음) · node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK  파일 124/124  PASS 2159  FAIL 0' (전 → 뒤 같음) · node tools/VibeManager/test/t_webview_syntax.js: ALL PASS (전 → 뒤 같음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js"
+    ],
+    "verify_result": "반영 전 2026-11-28 13:44, 반영 뒤 13:53 측정. node --check 통과 → 통과. run_all.js 'ALL OK 파일 124/124 PASS 2159 FAIL 0 재실행 0 삭제 0 279.5s' → 'ALL OK 파일 124/124 PASS 2159 FAIL 0 재실행 0 삭제 0 279.8s'. t_webview_syntax.js ALL PASS → ALL PASS. doc_style.py orchestra.js --quiet 'orchestra.js | 문장 86 | 위반 0' → 'orchestra.js | 문장 85 | 위반 0'",
+    "note": "495줄 탭 이름 ${T('작업 이력', 'History')} → History, 498줄 ${T('로그', 'Logs')} → Log. 툴팁(title) 2곳은 한글 그대로 둠. 시험 파일 16개는 반영 뒤 시험에 실패가 없어 수정하지 않음. git diff 의 나머지 변경(12줄 추가, 6줄 삭제 중 495, 498줄 외)은 이번 작업 전부터 있던 저장 안 된 변경임."
+  },
+  "snap": "prop_20261128125458_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

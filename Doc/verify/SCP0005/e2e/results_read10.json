@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )검증엔진\\ SCP0005\\ @trace\\ D6\\ Insert\\ 위치·상태\\ =\\ AS\\-IS(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 그리드\\ 더블클릭\\ 팝업\\ 인자\\(G5\\)\\ —\\ AS\\-IS\\ 가\\ 팝업에\\ 넘기는\\ 셀\\ 값이\\ TO\\-BE\\ 팝업\\ 조회\\ 요청에\\ 들어가는지(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ W4\\ D3\\ 행\\ 조건부\\ 잠금\\ =\\ AS\\-IS\\ lock_rules(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ D3\\ 조건부\\ 잠금\\ =\\ AS\\-IS\\(조건\\ 만족\\ 계정·Division\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Excel\\ 다운로드\\ 내용\\(H7\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ A10\\ 조회\\ 전\\ 그리드\\ ·\\ K4\\ 버튼\\ 구성\\ ·\\ X\\-REOPEN\\ 닫기·재오픈(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0005\\ @verify\\ 후보\\ 갱신\\(B7\\)\\ —\\ 저장→콤보\\ 원천\\ 대조\\(a\\)·재진입/재조회\\ 시\\ 콤보\\ 재조회\\(b\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ A10\\ 조회\\ 전\\ 그리드\\ ·\\ K4\\ 버튼\\ 구성\\ ·\\ X\\-REOPEN\\ 닫기·재오픈(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 고정\\ 컬럼\\(H12\\)·동적\\ 헤더\\(A9\\)·로딩\\ 표시\\(H11\\)·팝업\\ Enter\\(G10\\)·특수\\ 버튼\\(M2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회\\ 전\\ 버튼\\ 전제조건\\(D4\\)\\ ·\\ 화면\\ 진입\\ 다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Insert\\ 행\\ Division\\(D4\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ W4\\ D3\\ 행\\ 조건부\\ 잠금\\ =\\ AS\\-IS\\ lock_rules(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ D3\\ 조건부\\ 잠금\\ =\\ AS\\-IS\\(조건\\ 만족\\ 계정·Division\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -122,7 +122,7 @@
         {
           "title": "검증엔진 SCP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 625,
+          "line": 638,
           "column": 6,
           "specs": [
             {
@@ -143,12 +143,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 16637,
+                      "duration": 139129,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:23:38.783Z",
+                      "startTime": "2026-11-27T02:11:29.231Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -164,7 +164,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-4a210c3523af4cd34937",
               "file": "_trace.spec.ts",
-              "line": 651,
+              "line": 664,
               "column": 7
             },
             {
@@ -185,12 +185,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9252,
+                      "duration": 42593,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:23:59.252Z",
+                      "startTime": "2026-11-27T02:13:53.232Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -206,49 +206,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-b5fba547a47db7d826c0",
               "file": "_trace.spec.ts",
-              "line": 1274,
-              "column": 7
-            },
-            {
-              "title": "D6 Insert 위치·상태 = AS-IS",
-              "ok": true,
-              "tags": [
-                "trace"
-              ],
-              "tests": [
-                {
-                  "timeout": 240000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 12008,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T16:24:11.432Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_trace-검증엔진-SCP0005-trace-D6-Insert-위치·상태-AS-IS-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "61ae7fb993b6ecef23da-deb437da19fedf527346",
-              "file": "_trace.spec.ts",
-              "line": 2005,
+              "line": 1288,
               "column": 7
             },
             {
@@ -269,12 +227,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6565,
+                      "duration": 14829,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:24:26.522Z",
+                      "startTime": "2026-11-27T02:14:48.885Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -290,7 +248,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-30603012c97baeb822ea",
               "file": "_trace.spec.ts",
-              "line": 3359,
+              "line": 3375,
               "column": 7
             }
           ]
@@ -307,11 +265,53 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 306,
           "column": 6,
           "specs": [
             {
-              "title": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지",
+              "title": "조회 전 버튼 전제조건(D4) · 화면 진입 다국어(I2)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14911,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T02:15:16.374Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_verify-정합검증-SCP0005-verify-조회-전-버튼-전제조건-D4-·-화면-진입-다국어-I2--chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-598be1878564eea20757",
+              "file": "_verify.spec.ts",
+              "line": 341,
+              "column": 7
+            },
+            {
+              "title": "Insert 행 Division(D4)",
               "ok": true,
               "tags": [
                 "verify"
@@ -328,18 +328,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 21648,
+                      "duration": 23737,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:24:36.750Z",
+                      "startTime": "2026-11-27T02:15:41.464Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_verify-정합검증-SCP0005-verif-d4ddd--셀-값이-TO-BE-팝업-조회-요청에-들어가는지-chromium\\video.webm"
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_verify-정합검증-SCP0005-verify-Insert-행-Division-D4--chromium\\video.webm"
                         }
                       ]
                     }
@@ -347,13 +347,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-ef1d56b7d889de734572",
+              "id": "d557cdbda6ec1bc6afb1-c866989a3e82f2d4326a",
               "file": "_verify.spec.ts",
-              "line": 1005,
+              "line": 2786,
               "column": 7
             },
             {
-              "title": "Excel 다운로드 내용(H7)",
+              "title": "고정 컬럼(H12)·동적 헤더(A9)·로딩 표시(H11)·팝업 Enter(G10)·특수 버튼(M2)",
               "ok": true,
               "tags": [
                 "verify"
@@ -370,18 +370,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 14708,
+                      "duration": 26867,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:25:01.831Z",
+                      "startTime": "2026-11-27T02:16:20.502Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "video",
                           "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_verify-정합검증-SCP0005-verify-Excel-다운로드-내용-H7--chromium\\video.webm"
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_verify-정합검증-SCP0005-verif-6bab0-11-·팝업-Enter-G10-·특수-버튼-M2--chromium\\video.webm"
                         }
                       ]
                     }
@@ -389,9 +389,51 @@
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-2c529200d63addec6bf8",
+              "id": "d557cdbda6ec1bc6afb1-f3309b44086c3b60fae9",
               "file": "_verify.spec.ts",
-              "line": 3381,
+              "line": 3466,
+              "column": 7
+            },
+            {
+              "title": "후보 갱신(B7) — 저장→콤보 원천 대조(a)·재진입/재조회 시 콤보 재조회(b)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 27202,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T02:17:03.507Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read10\\artifacts\\_verify-정합검증-SCP0005-verif-d62ee-천-대조-a-·재진입-재조회-시-콤보-재조회-b--chromium\\video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-dd2ebec87f619349772d",
+              "file": "_verify.spec.ts",
+              "line": 4116,
               "column": 7
             }
           ]
@@ -401,9 +443,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:23:37.169Z",
-    "duration": 103738.287,
-    "expected": 6,
+    "startTime": "2026-11-27T02:11:27.676Z",
+    "duration": 418628.098,
+    "expected": 7,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

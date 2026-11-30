@@ -1,0 +1,119 @@
+{
+  "id": "20261129120141_SELF",
+  "at": "2026-11-29T12:01:41+09:00",
+  "ms": 1795921301035,
+  "source": "self",
+  "status": "applied",
+  "sig": "scpn 조회 프로시저 이름 db 공통코드 master_validation 값 을 원문으로 정할 수 없는 예외로 등록",
+  "title": "SCP0039 조회 프로시저 이름(DB 공통코드 MASTER_VALIDATION 값)을 원문으로 정할 수 없는 예외로 등록",
+  "evidence": "입력 key U|c3ab8b80 2행(SCP0039_ValidationMaster.cs:556, :990). :586 FindData(pProcedureNm) → :600 procNm → :623 new FoxDataRequest(procNm). 호출 인자 :556, :990 = siMain 그리드 PROCEDURE_NAME 칸. 그 칸은 :832, :850 dtMasterValidation.Rows[i][\"SEGMENT5\"] 로 채움. dtMasterValidation = :46 getLookupMasterValidation() → :520 SCM.SCM0003_GET_LOOKUP_MASTER_DETAIL(p_lookup_type MASTER_VALIDATION) 조회 결과. 런타임 조회 값.",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md",
+    "tools/AsisFacts/README.md"
+  ],
+  "before_after": "facts_scan_ignore.csv 행 추가: UNRESOLVED,SCP0039,^\\{\\?arg:pProcedureNm\\} .*SCP0039_ValidationMaster\\.cs,SP 이름 = 공통코드 MASTER_VALIDATION 조회 결과 SEGMENT5(SCP0039_ValidationMaster.cs:46·:520·:832·:850 → 그리드 PROCEDURE_NAME 칸 → :556·:990) · 원문으로 값 결정 불가,<반영 시각>,VMO 원문 확인. 묶음 c3ab8b80 2행 → 0행(예외 2행), totals.UNRESOLVED 55 그대로. 정규식 칸의 쉼표 없음. 파일 줄바꿈 LF 유지.",
+  "verify": "1) facts_scan.py --selftest ALL PASS 2) python tools/Harness/verify/facts_scan.py → 묶음 c3ab8b80 없음, ignored 에 사유 2건, totals.UNRESOLVED 55 3) engine_selfcheck.py PASS",
+  "rollback": "facts_scan_ignore.csv 추가 행 삭제, 기록 3곳 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "한 화면 2행, 재발 기록 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T12:02:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T12:07:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1202"
+    },
+    {
+      "at": "2026-11-29T12:07:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T12:17:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T12:17:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전: 12:07~12:10 selftest ALL PASS · '[facts_scan] UNRESOLVED 55 · … 묶음 23개 · 예외 23' (--out 임시 경로) · c3ab8b80 2 · engine_selfcheck PASS 신규 0(149.0초, 12:10:35). 반영 뒤: 12:10:49 selftest ALL PASS · '[facts_scan] UNRESOLVED 55 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면  · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T12-07-33_claude_orch.log",
+      "sec": 320,
+      "costUsd": 1.0549039,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|c3ab8b80|fox 후보식 {?arg:pProcedureNm}",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795921324384,
+  "autoFp": "aba9e6a018",
+  "applyStartMs": 1795921652970,
+  "verifyJudge": {
+    "at": "2026-11-29T12:13:00+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1202",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795922274586,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --selftest: PASS 18줄, ALL PASS (반영 전 ALL PASS → 반영 뒤 ALL PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py: 묶음 c3ab8b80 2 → 없음(work_FACTS.json 에 문자열 없음, 묶음 23 → 22), ignored 에 'SP 이름 = 공통코드 MASTER_VALIDATION 조회 결과 SEGMENT5…' 2건(예외 23 → 25), UNRESOLVED 55 → 55"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: '[selfcheck] PASS' 신규 0 (반영 전 149.0초 PASS → 반영 뒤 95.8초 PASS)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md",
+      "tools/AsisFacts/README.md"
+    ],
+    "verify_result": "반영 전: 12:07~12:10 selftest ALL PASS · '[facts_scan] UNRESOLVED 55 · … 묶음 23개 · 예외 23' (--out 임시 경로) · c3ab8b80 2 · engine_selfcheck PASS 신규 0(149.0초, 12:10:35). 반영 뒤: 12:10:49 selftest ALL PASS · '[facts_scan] UNRESOLVED 55 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 22개 · 예외 25' · c3ab8b80 없음 · engine_selfcheck '[selfcheck] PASS' 신규 0(95.8초, 12:12:26). csv LF 7, CR 0, 행마다 6칸. 기록 3곳은 검증 뒤 12:12 에 추가.",
+    "note": "기록 번호 T735. csv decided_at 2026-11-29 12:10. INPUT_STALE 6 은 추출기 소스가 추출 결과보다 새것인 기존 상태로 반영 전후 같음. 반영 뒤 측정에서 .vibe/orch/selfcheck/work_FACTS.json, Doc/verify/_engine_selfcheck.json 이 도구 출력으로 갱신됨. 임시 파일 _tmp_facts_before.json 은 지움."
+  },
+  "snap": "prop_20261129120141_SELF"
+}

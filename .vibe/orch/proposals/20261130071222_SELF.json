@@ -1,0 +1,152 @@
+{
+  "id": "20261130071222_SELF",
+  "at": "2026-11-30T07:12:22+09:00",
+  "ms": 1795990342334,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|vmw오른쪽이화면카드grid상세detail로그logwrap상하로나뉘는데로",
+  "title": "사용자 지시 R179 같은 문제: tools/VibeManager/jobs.js:301 VMW 오른쪽이 화면 카드(.grid), 상세(.detail), 로그(.logwrap) 상하로 나뉘는데 로그 높이가 30% 고정이고 경계 막대가 없음. jobs.",
+  "evidence": "규칙 R179 \"웹뷰에서 좌우 또는 상하로 나뉜 영역은 경계 막대를 끌어 크기를 조절할 수 있게 함\" (원래 지시 2026-11-20 18:32 \"VMW 에 SPLIT BAR 을 두어서 왼쪽/오른쪽의 사이즈를 조정할 수 있도록 해주세요\") · tools/VibeManager/jobs.js:301 .logwrap{margin:6px 14px 8px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:30%;min-height:110px}",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "363행 .logwrap 앞에 <div class=\"hsplit\" role=\"separator\" aria-orientation=\"horizontal\"> 를 두고 cursor:row-resize 를 줌. webview-kit.js kitDrag 로 .logwrap 높이를 바꾸고 최소 110px, 최대 창 높이 70% 로 제한. 높이는 vscode.setState 의 logH 에 남기고 두 번 누르면 30% 로 되돌림. 상세 펼침(dOpen, dBig)에서도 같은 높이를 씀",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T07:47:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T07:53:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2406, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self0747"
+    },
+    {
+      "at": "2026-11-30T07:53:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T08:12:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2414, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T08:12:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check jobs.js: 통과 → 통과. t_webview_syntax.js: ALL PASS → ALL PASS. run_all.js: 반영 전 1차는 280초 제한에 끊김(t_resume_inner.js FAIL 1건), 편집 전 t_resume_inner.js 이후 33개 파일 재실행 'ALL OK 파일 33/33 PASS 450 FAIL 0' → 반영 뒤 'ALL OK 파일 132/132 PASS 2414 FAIL 0 재실행 0 삭제 0 329.6s' (2026-11-30 08:06:31 확인). t_webvi · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/jobs.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T07-53-41_claude_orch.log",
+      "sec": 783,
+      "costUsd": 1.1684782,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_webview_kit.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에서 좌우 또는 상하로 나뉜 영역은 경계 막대를 끌어 크기를 조절할 수 있게 함 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R179|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795992468229,
+  "autoFp": "3873ccee48",
+  "applyStartMs": 1795992820261,
+  "verifyJudge": {
+    "at": "2026-11-30T08:06:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2414, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self0747",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1795993946968,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check jobs.js 통과. run_all.js: ALL OK 파일 132/132 PASS 2414 FAIL 0 재실행 0 (329.6s). t_webview_syntax.js: ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_webview_kit.js"
+    ],
+    "verify_result": "node --check jobs.js: 통과 → 통과. t_webview_syntax.js: ALL PASS → ALL PASS. run_all.js: 반영 전 1차는 280초 제한에 끊김(t_resume_inner.js FAIL 1건), 편집 전 t_resume_inner.js 이후 33개 파일 재실행 'ALL OK 파일 33/33 PASS 450 FAIL 0' → 반영 뒤 'ALL OK 파일 132/132 PASS 2414 FAIL 0 재실행 0 삭제 0 329.6s' (2026-11-30 08:06:31 확인). t_webview_kit.js: 반영 뒤 ALL PASS(새 시험 8건 PASS). doc_style.py jobs.js --quiet: '문장 61 | 위반 0' → '문장 62 | 위반 0'. jobs.js CR 수: 550(551줄) → 561(562줄), CRLF 유지",
+    "note": "VS Code 실화면 미확인(설치 폴더 복사, 창 다시 로드 뒤 확인 대상). 상세 펼침에서 빈 공간이 로그 아래에서 로그 위로 옮겨짐. 반영 전 t_resume_inner.js FAIL 1건의 원인은 미확인이며 편집 전 재실행에서 통과함. 로그 파일 .vibe/logs/r179_before.txt, r179_before2.txt, r179_syn.txt, r179_after.txt 를 남김"
+  },
+  "snap": "prop_20261130071222_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

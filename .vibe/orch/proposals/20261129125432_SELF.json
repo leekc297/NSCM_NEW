@@ -1,0 +1,113 @@
+{
+  "id": "20261129125432_SELF",
+  "at": "2026-11-29T12:54:32+09:00",
+  "ms": 1795924472885,
+  "source": "self",
+  "status": "applied",
+  "sig": "vmo_work_discover.md 다 항의 사람 확인 대상 예외 등록 지시를 rn 에 맞게 바꿈 예외 등록 금지 summary 에만 적음",
+  "title": "vmo_work_discover.md (다)항의 '사람 확인 대상' 예외 등록 지시를 R278 에 맞게 바꿈(예외 등록 금지, summary 에만 적음)",
+  "evidence": "입력 key D7|session:fb1fbaaf 1문장, D7|session:4f30164e 11-28 16:40 문장은 창 다시 로드 뒤 실화면 확인이라 (다)에 해당. tools/Harness/prompts/vmo_work_discover.md:20 은 (다)에 improve_discover_ignore.csv '사람 확인 대상: …' 행을 넣는 개선안을 내게 함. R278(user_rules.json:3517, 2026-11-29 06:42)은 실행 대기, 승인 대기, 미확인 항목을 예외에 넣지 않음. 20261129070308_SELF 가 07:28 에 이 사유 7행을 삭제했으나 그 원인 지시문은 남아 있음(Grep '사람 확인 대상' = prompts 폴더에서 vmo_work_discover.md:20 1건). 예외에 넣지 않아도 tools/VibeManager/orch-sessionwork.js:87 newItems 가 건수가 늘 때만 다시 올림. level L2, levelWhy 지시문 1곳과 규칙 1건의 충돌이고 같은 종류 예외가 11-27~11-29 에 쌓여 R278 로 지워진 기록 1회.",
+  "targets": [
+    "tools/Harness/prompts/vmo_work_discover.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전 20행: 사람만 할 수 있는 일은 improve_discover_ignore.csv 에 reason '사람 확인 대상: …' 행을 넣는 개선안. 변경 후 20행: 사람만 할 수 있는 일(VS Code 창 다시 로드 뒤 실화면 확인 · CheckList 실행 뒤 확인 · 사내 DB 적용 승인 · 업무 판단)은 개선안 없이 summary 에 원천과 확인할 일을 적음. improve_discover_ignore.csv 에는 넣지 않음(R278). 19행 reason 에 '끝난 근거 파일:줄·시각이 있는 것만, 실행 대기·승인 대기·미확인은 넣지 않음(R278)' 추가. 34행 verify 의 '그 묶음이 줄거나 예외로 빠짐' 은 (가)(나)에만 해당한다고 적음. 다른 줄은 그대로.",
+  "verify": "Grep '사람 확인 대상' tools/Harness/prompts/vmo_work_discover.md 0건. python tools/Harness/verify/improve_discover.py --selftest ALL PASS(코드 변경 없음). python tools/Harness/verify/engine_selfcheck.py PASS. node tools/VibeManager/test/run_all.js FAIL 0.",
+  "rollback": "vmo_work_discover.md 를 반영 전 백업으로 되돌리고 _ENGINE_MASTER.md 한 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T13:10:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T13:15:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1310"
+    },
+    {
+      "at": "2026-11-29T13:15:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T13:24:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T13:24:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 게이트 판정 1건. 반영 전 → 반영 뒤. v1 Grep '사람 확인 대상' 1건 → 0건. v2 improve_discover --selftest 'ALL PASS'(2026-11-29 13:15:44) → 'ALL PASS'(13:19:17, _ENGINE_MASTER.md 추가 뒤 13:19:26). v3 engine_selfcheck '[selfcheck] PASS → Doc/verify/_engine_selfcheck.json' 98.9초 신규 0(13:17:24) → '[selfcheck] PASS → Doc/verify/_engine_se · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T13-15-27_claude_orch.log",
+      "sec": 250,
+      "costUsd": 0.6563163999999999,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/prompts/vmo_work_discover.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:fb1fbaaf",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795925415671,
+  "autoFp": "aba9e6a018",
+  "applyStartMs": 1795925726063,
+  "verifyJudge": {
+    "at": "2026-11-29T13:19:44+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1310",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795926277660,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep '사람 확인 대상' tools/Harness/prompts/vmo_work_discover.md: 반영 전 1건(20행) → 반영 뒤 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS(13:15:44) → 반영 뒤 ALL PASS(13:19:17), _ENGINE_MASTER.md 한 줄 추가 뒤 ALL PASS(13:19:26). 코드 변경 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS, 전 항목 0(신규 0), 98.9초(13:17:24) → 반영 뒤 PASS, 전 항목 0(신규 0), 98.2초(13:19:14). DB 필요 자가 시험 3개는 도구가 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/prompts/vmo_work_discover.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1 Grep '사람 확인 대상' 1건 → 0건. v2 improve_discover --selftest 'ALL PASS'(2026-11-29 13:15:44) → 'ALL PASS'(13:19:17, _ENGINE_MASTER.md 추가 뒤 13:19:26). v3 engine_selfcheck '[selfcheck] PASS → Doc/verify/_engine_selfcheck.json' 98.9초 신규 0(13:17:24) → '[selfcheck] PASS → Doc/verify/_engine_selfcheck.json' 98.2초 신규 0(13:19:14). v3 은 _ENGINE_MASTER.md 한 줄 추가(13:19:23) 전에 실행함. v4 는 VMO 게이트 판정이라 실행하지 않음",
+    "note": "개선안의 '34행 verify' 는 파일에서 31행임. 34행은 기록 절이라 고치지 않음. vmo_work_discover.md 는 git 미추적 파일이라 git diff 로 비교하지 못함"
+  },
+  "snap": "prop_20261129125432_SELF"
+}

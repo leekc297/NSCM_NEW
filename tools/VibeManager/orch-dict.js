@@ -33,6 +33,7 @@ const R_DESC = {
   R12: ['VM 자가진단(S1~S13) 실패 항목. orch-selfcheck.js 가 올림', 'AI Agent 진단 → 개선안 → VM 코드면 게이트 통과 조건 자동 반영'],
   R13: ['화면 진입 실패 반복. 실행 로그에 화면 진입 실패 5회 이상 또는 진입 확인 실패', 'VMO 자가 복구(공용 파일 받기 → 변환 확인 → 그 화면 다시 실행), 못 풀면 에이전트'],
   R14: ['중지 뒤 계속 실행. 중지한 체인이 새 단계, 프로세스, AI Agent 를 띄우거나 VMW 작업 기록은 중지인데 체인이 60초 넘게 살아 있음', 'VMO 자가 복구(프로세스 종료, 중지 다시 요청), 재발하면 에이전트'],
+  R16: ['FE 개발 서버 CPU 높음. 실행 중 체인, 프로세스, Claude 가 없는데 5173 이 5분 간격 두 번 코어 90% 이상(30분마다 측정)', '알림. 같은 상태는 24시간에 1건, 재기동은 하지 않음. 끄기 orch.feCpuWatch false'],
 };
 const S_DESC = {
   S15: ['진단 사다리. 올림 조건이 참인데 아직 진단이 안 돈 묶음, 개념 재정립(L4) 승인 대기를 알림', '가벼운 점검(10분)'],
@@ -82,7 +83,7 @@ const STATIC = [
 function build(paths) {
   const p = paths(); const out = [];
   const w = mod('orch-watch'); const T = (w && w.TITLE) || {};
-  out.push({ id: 'R', title: '감시 규칙(R1~R14)', src: 'tools/VibeManager/orch-watch.js TITLE · Events 탭(사건, Incidents)', items: Object.keys(Object.assign({}, R_DESC, T)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(k => ({ code: k, name: T[k] || '', desc: (R_DESC[k] || [''])[0], extra: R_DESC[k] ? `조치: ${R_DESC[k][1]}` : '' })) });
+  out.push({ id: 'R', title: '감시 규칙(R1~R16)', src: 'tools/VibeManager/orch-watch.js TITLE · Events 탭(사건, Incidents)', items: Object.keys(Object.assign({}, R_DESC, T)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(k => ({ code: k, name: T[k] || '', desc: (R_DESC[k] || [''])[0], extra: R_DESC[k] ? `조치: ${R_DESC[k][1]}` : '' })) });
   const sc = mod('orch-selfcheck'); const N = (sc && sc.NAMES) || {};
   out.push({ id: 'S', title: '자가진단 항목(S1~S13)', src: 'tools/VibeManager/orch-selfcheck.js NAMES · Health 탭', items: Object.keys(Object.assign({}, S_DESC, N)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).map(k => ({ code: k, name: N[k] || '', desc: (S_DESC[k] || [''])[0], extra: S_DESC[k] ? `주기: ${S_DESC[k][1]}` : '' })) });
   const L = readJson(path.join(p.root, 'tools', 'VibeManager', 'user_checks.json'), { items: [] });

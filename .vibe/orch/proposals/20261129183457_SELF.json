@@ -1,0 +1,143 @@
+{
+  "id": "20261129183457_SELF",
+  "at": "2026-11-29T18:34:57+09:00",
+  "ms": 1795944897624,
+  "source": "self",
+  "status": "applied",
+  "sig": "exceluploadformn 저장 sp 이름 업로드 설정 조회 결과 storage_sql_id n행을 facts_scan 예외로 등록",
+  "title": "ExcelUploadForm2 저장 SP 이름(업로드 설정 조회 결과 storage_sql_id) 1행을 facts_scan 예외로 등록",
+  "evidence": "항목 U|d4de1bf6 1행(공통, endpoint_usage.csv 124행). ExcelUploadForm2.cs:261 new FoxDataRequest(strProjectDiv + ProcedureName). ProcedureName 대입은 :459 dt.Rows[0][storage_sql_id] 1곳이고 dt 는 :446 SCM.PR_SCM_ADM_GET_UPLOAD_INFO 조회 결과(p_program_id, p_sheet_name 은 생성자 값 :68~)임. strProjectDiv 는 :242 빈 문자열, :245 SSP, :250 SCP 로만 바뀜. 활성 생성 호출 2곳(SCP0005_DistributionRoute.cs:376 SCP0005, SSP0018_ProductionPlanOSP.cs:393 SSP0018)은 SCP. 과 SSP. 접두로 감. 그 두 접두 행은 endpoint_usage.csv 125, 126행에 MATCH_PATTERN 으로 따로 있고 이 예외에 걸리지 않음. level L1. levelWhy: 예외 행 1건 추가, 같은 서명 재발 0건",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 묶음 d4de1bf6 1건. 후: 0건, 예외 1 증가. 추가 행 = UNRESOLVED,,^\\{\\?string\\.Empty\\}\\{\\?dt\\.Rows\\[0\\]\\[.storage_sql_id.\\]\\} 01\\.Framework\\\\GSCM\\.Windows\\.Forms\\\\UI\\\\ExcelUploadForm2\\.cs ,SP 이름 = PR_SCM_ADM_GET_UPLOAD_INFO 조회 결과 storage_sql_id(ExcelUploadForm2.cs:446 · :459 → :261) · 생성 호출 SCP0005_DistributionRoute.cs:376 · SSP0018_ProductionPlanOSP.cs:393 · 원문으로 값 결정 불가,<date 실행값>,VMO 원문 확인. MATCH_PATTERN 2행과 추출기는 바뀌지 않음",
+  "verify": "1) 고친 추출기 없음 2) facts_scan.py 전후 실행: 묶음 d4de1bf6 1 → 0, ignored 1 증가, 예외로 빠진 행이 ExcelUploadForm2 OnSave_Click:261 1행인지 확인, 다른 묶음 건수 같음 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 5) python tools/Harness/verify/engine_selfcheck.py PASS. 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가",
+  "rollback": "facts_scan_ignore.csv 에 더한 행과 기록 3곳의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "예외 행 1건 추가, 같은 서명 재발 0건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T18:53:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T18:59:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1853"
+    },
+    {
+      "at": "2026-11-29T18:59:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T19:09:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T19:09:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-11-29T19:09:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 반영 뒤 확인 1건. 반영 전(2026-11-29 18:59:37) '묶음 19개 · 예외 28' → 반영 뒤(19:01:34) '묶음 18개 · 예외 29'. removed {'U|d4de1bf6|...': 1}, changed set(), totals same True. selftest ALL PASS → ALL PASS. engine_selfcheck '[selfcheck] PASS' 97.4초 → '[selfcheck] PASS' 96.2초(19:03:18). 기록 확인 grep -c T743 = 1, 1, 1(19:03:41) · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T18-59-15_claude_orch.log",
+      "sec": 279,
+      "costUsd": 1.1004319000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|d4de1bf6|fox 후보식 {?string.Empty}{?dt.Rows[N][\"…\"]}",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795946009266,
+  "autoFp": "c2eb25c3bb",
+  "applyStartMs": 1795946354127,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "기록 3곳은 T번호(마지막 다음 번호)와 date 실행값으로 추가",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-11-29T19:04:00+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T19:04:00+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1853",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795946969269,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "추출기(tools/AsisFacts/src) 수정 없음. 고친 파일은 targets 4개"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "facts_scan.py --top 500 전(18:59:37) → 후(19:01:34): 묶음 d4de1bf6 1 → 0, 묶음 19 → 18, 예외 28 → 29, totals 같음, 나머지 묶음 건수 변경 0(changed set()). 새 예외 일치 행 = HIT ExcelUploadForm2 OnSave_Click 261 UNRESOLVED 1행"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/facts_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/facts_scan.py(19:01:41): UNRESOLVED 55, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120, COMBO_UNRESOLVED 61, 묶음 18개, 예외 29 → work_FACTS.json. INPUT_STALE 6 은 전후 같음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS 신규 0(97.4초) → 반영 뒤 '[selfcheck] PASS', 10개 항목 신규 0(96.2초, 19:03:18 끝). 기록 3곳 추가는 이 실행 뒤"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전(2026-11-29 18:59:37) '묶음 19개 · 예외 28' → 반영 뒤(19:01:34) '묶음 18개 · 예외 29'. removed {'U|d4de1bf6|...': 1}, changed set(), totals same True. selftest ALL PASS → ALL PASS. engine_selfcheck '[selfcheck] PASS' 97.4초 → '[selfcheck] PASS' 96.2초(19:03:18). 기록 확인 grep -c T743 = 1, 1, 1(19:03:41)",
+    "note": "T번호 T743. strProjectDiv 대입 줄은 개선안의 242, 245, 250 대신 원문 241, 247, 254 로 기록. 판정 제외 v6 의 기록 추가는 끝남. 임시 파일 C:/Users/LG/AppData/Local/Temp/t743_cmp.py 는 삭제 승인이 필요해 남음"
+  },
+  "snap": "prop_20261129183457_SELF"
+}

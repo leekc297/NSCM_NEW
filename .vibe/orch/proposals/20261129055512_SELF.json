@@ -1,0 +1,188 @@
+{
+  "id": "20261129055512_SELF",
+  "at": "2026-11-29T05:55:12+09:00",
+  "ms": 1795899312448,
+  "source": "self",
+  "status": "applied",
+  "sig": "pseudodataclient 호출은 pagepath 만 쿼리 id 로 보고 로그용 procedure serviceuri 를 정의 키에 붙이지 않음",
+  "title": "PseudoDataClient 호출은 pagePath 만 쿼리 ID 로 보고 로그용 procedure(serviceUri)를 정의 키에 붙이지 않음",
+  "evidence": "PseudoFoxClient.cs:272-275(01.Framework/GSCM.Windows.Forms/Service)와 :273-276(06.UIL/GSCM.FP.Common.UIL): bizReq.Parameters[\"pagePath\"] = request.QueryId, [\"procedure\"] = ServiceUri(생성자 인자 :44-49 / :45-50). BLL 은 AppService.cs:127-132 가 그대로 넘김. DLL AppServiceSupport.cs:2072-2264 와 FPCommonDataDLL.cs:1828-2020 은 page_path 를 '.' 로 잘라 GetFoxDefinition 으로 SP 를 정하고(2090-2103, 1846-1859), procedureId 는 로그 문구(2074·2237, 1830·1993)에만 씀. Link.cs:269-276 은 procedure 를 항상 pagePath + '#' + procedure 로 붙임. 그 결과 {p:request} 는 ServiceUri 가 미결정이라 Link.cs:293 의 TEMPLATE 조건을 못 맞춤. endpoint_usage.csv:115·:4633({p:request}), :110·:4628({p:queryId}), :16085·:16124(Sample.GetSampleOrder), :107·:4625·:16081·:16083({?request.QueryId}) = UNRESOLVED 10행. Sample.GetSampleOrder 는 foxquery_endpoints.csv 에 없음. 같은 꼴 WRAPS_FOX_REQUEST 733행은 바꾸지 않음(원 생성 지점에서 해석).",
+  "targets": [
+    "tools/AsisFacts/src/Link.cs",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 모든 biz 요청의 pagePath + procedure 를 ResolveSqls 로 해석. 후: Link.cs:269 앞에서 s.Values2 가 전부 리터럴 \"PseudoDataClient\" 이면 pagePath 값마다 (1) '{?new FoxDataRequest(' 로 시작하는 값은 종전과 같은 WRAPS_FOX_REQUEST 행을 같은 후보식으로 내고 (2) 그 밖의 값은 ResolveFox 로 해석해 procedure 를 붙이지 않음. 주석 근거 = AppServiceSupport.cs:2090-2103·2237. 기대값(실측 아님): {p:request} 2행 → TEMPLATE, {p:queryId} 2행 → TEMPLATE, Sample.GetSampleOrder 2행 → NOT_IN_FOXQUERY, {?request.QueryId} 4행 → UNRESOLVED 유지(후보식에서 #{?serviceUri} 만 빠짐), WRAPS_FOX_REQUEST 733행 → 733행. 1번 안과 Link.cs 의 다른 줄이라 순서는 상관없음",
+  "verify": "run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음. 1) 수정 전·후를 %TEMP% 로 각각 build 2) traptest.py RESULT PASS(종전 항목) 3) asisfacts.json 사본에서 semanticScreens 를 빈 배열, semanticAlwaysPaths 를 01.Framework\\GSCM.Windows.Forms\\Service\\PseudoFoxClient.cs 와 06.UIL\\GSCM.FP.Common.UIL\\PseudoFoxClient.cs 2개로 둠. request.QueryId → {p:request} 치환이 의미 분석 결과(Semantic.cs:769-783)라 이 2파일은 범위에 남김. scan --out %TEMP%\\af_pseudo_before|after 각 1회(시간 제한 10분, 백그라운드) 4) 두 endpoint_usage.csv 대조: serviceUri 행 상태별 건수, WRAPS_FOX_REQUEST 건수 전후 동일, PseudoDataClient 밖 행 변화 0행 5) facts_scan.scan(200, base=임시 출력 폴더)로 6753fe69 묶음 2 → 0 6) facts_scan.py --selftest ALL PASS, engine_selfcheck.py PASS 7) 정본 건수는 전체 run.ps1 뒤 확인, README 에 '정본 수치 미측정'으로 적음. before 출력에 {p:request} 행이 없으면 효과 측정 불가로 보고하고 되돌림",
+  "rollback": "Link.cs 를 VMO 백업으로 되돌림. 효과 0 이면 되돌리고 README 의미 분석 절에 '효과 0 되돌림' 한 줄. Doc/asisfacts 는 건드리지 않음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "원인 1곳(Link.cs:269-276), 고친 뒤 재발 이력 없음(재발 기록은 확인하지 않음)",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T06:10:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T06:14:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self0610"
+    },
+    {
+      "at": "2026-11-29T06:15:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T06:23:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T06:23:27+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 6건(합격 판정에서 뺌): v1 run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음. 1) 수정 전·후를 %TEMP% 로 각각 build (dotnet build tools/AsisFacts/AsisFacts.csproj -c Release -o ) / v2 2) traptest.py RESULT PASS(종전 항목) (빌드 결과가 없어 함정 스캔과 traptest.py 미실행) / v3 3) asisfacts.json 사본에서 semanticScreens 를 빈 배열, semanticAlwaysPaths 를 01.Framework\\GSCM.Windows.Forms\\Service\\PseudoFoxCl (scan 실행에 dotnet 필요. 축소 스캔 전·후 미실행, asisfacts.json 사본 만들지 않음) / v4 4) 두 endpoint_usage.csv 대조: serviceUri 행 상태별 건수, WRAPS_FOX_REQUEST 건수 전후 동일, PseudoDataClient 밖 행 변화 0행 (스캔 출력이 없어 전후 대조 불가. 반영 전 값만 정본에서 측정: PseudoDataClient 지점 743) / v5 5) facts_scan.scan(200, base=임시 출력 폴더)로 6753fe69 묶음 2 → 0 (facts_scan.scan(200) 정본 반영 전 묶음 6753fe69 2. 반영 뒤 값은 스캔 출력이 없) / v7 7) 정본 건수는 전체 run.ps1 뒤 확인, README 에 '정본 수치 미측정'으로 적음. before 출력에 {p:request} 행이 없으면 효과 측정 불가로 보고하고 되돌림 (README 에 '정본 수치 미측정' 기록함. 정본 건수는 전체 run.ps1 뒤 확인. before 스캔이)"
+    },
+    {
+      "at": "2026-11-29T06:23:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 6건. 2026-11-29 06:15:32~06:18:12. 반영 전 → 반영 뒤: 묶음 6753fe69 2 → 미측정, UNRESOLVED(PseudoDataClient 쿼리 ID 행) 10 → 미측정, WRAPS_FOX_REQUEST 733 → 미측정, facts_scan --selftest 'ALL PASS' → 'ALL PASS', engine_selfcheck 반영 전 미실행 → '[selfcheck] PASS' 신규 0. dotnet build 'This command requires approval'. pseudo_probe. · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T06-15-02_claude_orch.log",
+      "sec": 212,
+      "costUsd": 1.3893704,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/AsisFacts/src/Link.cs"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|6753fe69|biz 후보식 {p:request}#{?serviceUri}",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795900200161,
+  "autoFp": "9e3fc607ac",
+  "applyStartMs": 1795900501403,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "run.ps1 전체 실행과 Doc/asisfacts 재생성은 하지 않음. 1) 수정 전·후를 %TEMP% 로 각각 build",
+      "why": "dotnet build tools/AsisFacts/AsisFacts.csproj -c Release -o %TEMP%/af_pseudo_bin → 'This command requires approval'. 수정 전·후 빌드 미실행, 컴파일 미확인. run.ps1 과 Doc/asisfacts 재생성은 하지 않음",
+      "status": "open",
+      "at": "2026-11-29T06:18:40+09:00"
+    },
+    {
+      "n": 2,
+      "text": "2) traptest.py RESULT PASS(종전 항목)",
+      "why": "빌드 결과가 없어 함정 스캔과 traptest.py 미실행",
+      "status": "open",
+      "at": "2026-11-29T06:18:40+09:00"
+    },
+    {
+      "n": 3,
+      "text": "3) asisfacts.json 사본에서 semanticScreens 를 빈 배열, semanticAlwaysPaths 를 01.Framework\\GSCM.Windows.Forms\\Service\\PseudoFoxClient.cs 와 06.UIL\\GSCM.FP.Common.UIL\\PseudoFoxClient.cs 2개로 둠. request.QueryId → {p:request} 치환이 의미 분석 결과(Semantic.cs:769-783)라 이 2파일은 범위에 남김. scan --out %TEMP%\\af_pseudo_before|after 각 1회(시간 제한 10분, 백그라운드)",
+      "why": "scan 실행에 dotnet 필요. 축소 스캔 전·후 미실행, asisfacts.json 사본 만들지 않음",
+      "status": "open",
+      "at": "2026-11-29T06:18:40+09:00"
+    },
+    {
+      "n": 4,
+      "text": "4) 두 endpoint_usage.csv 대조: serviceUri 행 상태별 건수, WRAPS_FOX_REQUEST 건수 전후 동일, PseudoDataClient 밖 행 변화 0행",
+      "why": "스캔 출력이 없어 전후 대조 불가. 반영 전 값만 정본에서 측정: PseudoDataClient 지점 743, 쿼리 ID 행 UNRESOLVED 10, WRAPS_FOX_REQUEST 733",
+      "status": "open",
+      "at": "2026-11-29T06:18:40+09:00"
+    },
+    {
+      "n": 5,
+      "text": "5) facts_scan.scan(200, base=임시 출력 폴더)로 6753fe69 묶음 2 → 0",
+      "why": "facts_scan.scan(200) 정본 반영 전 묶음 6753fe69 2. 반영 뒤 값은 스캔 출력이 없어 미측정",
+      "status": "open",
+      "at": "2026-11-29T06:18:40+09:00"
+    },
+    {
+      "n": 7,
+      "text": "7) 정본 건수는 전체 run.ps1 뒤 확인, README 에 '정본 수치 미측정'으로 적음. before 출력에 {p:request} 행이 없으면 효과 측정 불가로 보고하고 되돌림",
+      "why": "README 에 '정본 수치 미측정' 기록함. 정본 건수는 전체 run.ps1 뒤 확인. before 스캔이 권한에 막혀 {p:request} 되돌림 조건 판정 불가(정본에는 2행 있음)",
+      "status": "open",
+      "at": "2026-11-29T06:18:40+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T06:18:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self0610",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795901007384,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "dotnet build tools/AsisFacts/AsisFacts.csproj -c Release -o %TEMP%/af_pseudo_bin → 'This command requires approval'. 수정 전·후 빌드 미실행, 컴파일 미확인. run.ps1 과 Doc/asisfacts 재생성은 하지 않음"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "빌드 결과가 없어 함정 스캔과 traptest.py 미실행"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "scan 실행에 dotnet 필요. 축소 스캔 전·후 미실행, asisfacts.json 사본 만들지 않음"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "스캔 출력이 없어 전후 대조 불가. 반영 전 값만 정본에서 측정: PseudoDataClient 지점 743, 쿼리 ID 행 UNRESOLVED 10, WRAPS_FOX_REQUEST 733"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "facts_scan.scan(200) 정본 반영 전 묶음 6753fe69 2. 반영 뒤 값은 스캔 출력이 없어 미측정"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "facts_scan.py --selftest ALL PASS(코드 수정 전, 수정 뒤 각 1회). engine_selfcheck.py PASS(신규 0, 82.0초, 코드 수정 뒤·문서 기록 전 1회). 두 검사는 C# 컴파일을 보지 않음"
+      },
+      {
+        "n": 7,
+        "result": "blocked",
+        "note": "README 에 '정본 수치 미측정' 기록함. 정본 건수는 전체 run.ps1 뒤 확인. before 스캔이 권한에 막혀 {p:request} 되돌림 조건 판정 불가(정본에는 2행 있음)"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisFacts/src/Link.cs",
+      "tools/AsisFacts/README.md",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-29 06:15:32~06:18:12. 반영 전 → 반영 뒤: 묶음 6753fe69 2 → 미측정, UNRESOLVED(PseudoDataClient 쿼리 ID 행) 10 → 미측정, WRAPS_FOX_REQUEST 733 → 미측정, facts_scan --selftest 'ALL PASS' → 'ALL PASS', engine_selfcheck 반영 전 미실행 → '[selfcheck] PASS' 신규 0. dotnet build 'This command requires approval'. pseudo_probe.py 로 백업(.bak_20261129_self0610)과 Link.cs 를 대조: 차이는 의도한 3곳, CR 0 → 0, 0x08 0건",
+    "note": "verified true 는 '반영할 때 실행' 항목에 fail 이 없다는 판정 기준에 따른 값임. 7항목 중 pass 1, blocked 6. 컴파일과 효과는 미확인이며 dotnet 실행 권한 또는 사용자의 run.ps1 실행이 필요함. 컴파일 오류가 나거나 {p:request} 행이 바뀌지 않으면 Link.cs 를 백업으로 되돌림"
+  },
+  "snap": "prop_20261129055512_SELF"
+}

@@ -1,0 +1,5 @@
+source,pattern,reason,decided_at,by
+^unverified_resolve\.py:KeyError$,KeyError: +'order',unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:2x --selftest OK(S-C 확인),2026-11-27,VMO 확인
+^tools/Harness/verify/mapping_trace\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인
+^CHANGELOG$,미확인: VS Code 실화면,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(CHANGELOG.md:6·14·30·40),2026-11-27,VMO 확인
+^ENGINE_MASTER$,다음 CheckList 실행|사용자가 다시 측정,사람 확인 대상: CheckList 실행 뒤 확인(_ENGINE_MASTER.md:1776·1784·1803·1886 · CheckList 실행은 사용자 몫),2026-11-27,VMO 확인

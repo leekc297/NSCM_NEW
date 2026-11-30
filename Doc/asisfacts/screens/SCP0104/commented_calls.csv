@@ -1,2 +1,4 @@
 ﻿"variant","file","line","kind","candidate","key","status"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","4713","fox","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY","commented:MATCH"
+"current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","4830","fox","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR","commented:MATCH"
 "current","06.UIL\GSCM.SCP.Forms.UIL\Master\SCP0104_CAPA_Line_Assign\SCP0104_CAPA_Line_Assign.cs","6050","fox","SELECT * FROM  TBL_TEST1","SELECT * FROM  TBL_TEST1","commented:NOT_IN_FOXQUERY"

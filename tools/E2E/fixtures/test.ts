@@ -1,7 +1,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { test as base } from '@playwright/test';
-import { Nscm, CFG, beLogMark, beLogErrors } from '../lib/nscm';
+import { noteLogin, waitLangHolder } from '../lib/langacct';
+import { Nscm, CFG, FE, beLogMark, beLogErrors } from '../lib/nscm';
 import { installRequestMutations, flushMutationLog } from '../lib/mutate';
 import { installWriteGuard, recordKind, type Guard } from '../lib/writeguard';
 import { pageReg } from '../lib/pagereg';
@@ -73,6 +74,7 @@ function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
         const row = { run: TIMING_RUN, vrun: VRUN, at: new Date().toISOString(), file: path.basename(testInfo.file), title: testInfo.title, full: [...tp, testInfo.title].join(' '), tp, status, retry: testInfo.retry, rmax: testInfo.project.retries,
           err, phase: process.env.E2E_PHASE || 'serial', wblocked: !!(fin && fin.guard && fin.guard.blocked.length), ann: testInfo.annotations.map(a => ({ type: a.type, description: a.description })),
           ms: { total, login: acc.login, open: acc.open, search: acc.search, wait: acc.wait, miss: acc.miss || 0, body }, n: cnt,
+          share: SHARE_NOTE.page === n.page ? SHARE_NOTE.row : undefined,
           parts: n.tparts, reqs: n.reqs, waitWhy: pageReg.get(n.page)?.waitWhy || [], waitWhyDrop: pageReg.get(n.page)?.waitWhyDrop || 0,
           sites: Object.fromEntries(Object.entries(sites).sort((x, y) => y[1] - x[1]).slice(0, 15)) };
         fs.appendFileSync(path.join(dir, '_test_timing.jsonl'), JSON.stringify(row) + '\n', 'utf8');
@@ -80,9 +82,218 @@ function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
     },
   };
 }
+// 2026-11-29 개선안 20261129154318_VISION(D2): 읽기 시험 세션 공유. e2e_shard.py 가 일(Playwright 실행 1회)마다 대상 시험 목록(E2E_SHARE_LIST)을 준 때만 켜진다.
+//   한 작업자 안의 대상 시험은 브라우저 화면 1개를 이어 쓴다. 로그인 1회, 화면 주소 열기 1회, 같은 요청의 첫 조회 1회.
+//   시험 사이 초기화 = 시험이 붙인 감시, 가로채기를 떼고 화면 탭을 닫는다. 다음 시험의 첫 openScreen 은 앱 안에서 탭을 새로 연다(조회조건, 정렬, 필터, 팝업이 새로 만들어짐).
+//   다시 연 화면의 지문(조회조건 값, 버튼, 그리드 열, 행 수, 정렬, 대화상자)과 화면 열기 조회 요청이 처음 연 때와 다르면 저장소를 로그인 직후 값으로 되돌리고 주소로 다시 연다.
+//   버림(다음 시험은 새 로그인): 시험 실패, 쓰기 요청, 5xx, 페이지 예외, 다른 로그인, 언어·시간대 변경, 로그아웃, 새 창, 권한·화면 크기·초기 스크립트 변경, 세션 확인 실패.
+//   첫 조회 재사용: 같은 주소와 같은 본문의 SEARCH 응답(행 1건 이상, 5분 안)만 앞 시험 것을 돌려준다. 응답시간(dur)은 앞 시험의 실측값을 그대로 둔다. 응답·로딩·건수를 재는 시험은 재사용하지 않는다.
+type Pg = import('@playwright/test').Page;
+type Ctx = import('@playwright/test').BrowserContext;
+type Store = { ls: [string, string][]; ss: [string, string][] };
+type OpenBase = { fp: string; procs: string; combos: Nscm['combos'] };
+type Replay = { status: number; contentType: string; body: Buffer; dur: number; at: number };
+type Shared = { ctx: Ctx; page: Pg; account: string; snap: Store | null; opens: Map<string, OpenBase>; softFail: number; dirty: string; uses: number; inflight: number; lastApi: number; replay: Map<string, Replay>; base: Map<string, Set<unknown>> };
+let SHARED: Shared | null = null;
+const SHARE_NOTE: { page: Pg | null; row: { uses: number; open: string; replay: number; why: string } | undefined } = { page: null, row: undefined };
+const SOFT_FAIL_MAX = 2;
+const REPLAY_MS = 5 * 60_000;
+const NO_REPLAY = /W4c|L1|L2|H11|G6|A1\b|응답|로딩|연속|재조회|건수|Excel/;
+const SEARCH_PROC = /\/SEARCH[^/]*\/call-proc(?:\?|$)/i;
+const SHARE_EVENTS = ['request', 'response', 'requestfinished', 'requestfailed', 'console', 'pageerror', 'dialog', 'download', 'popup', 'websocket', 'framenavigated', 'load', 'domcontentloaded', 'filechooser', 'crash', 'close'];
+type Emitter = { listeners(e: string): unknown[]; removeListener(e: string, f: unknown): void };
+const em = (x: unknown) => x as Emitter;
+const SHARE_SET: Set<string> = (() => { try { const j = JSON.parse(fs.readFileSync(process.env.E2E_SHARE_LIST || '', 'utf8')) as { share: [string, string][] }; return new Set(j.share.map(([f, t]) => `${f}\n${t}`)); } catch { return new Set<string>(); } })();
+function shareOn(ti: import('@playwright/test').TestInfo): boolean {
+  if (!SHARE_SET.size || process.env.E2E_PHASE !== 'read' || process.env.CL_MUTATE || ti.retry > 0) return false;
+  return SHARE_SET.has(`${path.basename(ti.file)}\n${ti.titlePath.slice(1).join(' ')}`);
+}
+async function dropShared(why: string) {
+  const s = SHARED; SHARED = null; if (!s) return;
+  console.log(`[세션 공유] 버림(${why}), 시험 ${s.uses}개가 이어 씀`);
+  await s.ctx.close().catch(() => undefined);
+}
+/** 화면 상태를 되돌릴 수 없는 동작을 부르면 표시(시험이 끝나면 버림) */
+function markDirtyOn(s: Shared, o: unknown, names: string[]) {
+  const t = o as Record<string, (...a: unknown[]) => unknown>;
+  for (const k of names) { const f = t[k]; if (typeof f !== 'function') continue; t[k] = (...a: unknown[]) => { s.dirty = s.dirty || k; return f.apply(o, a); }; }
+}
+async function newShared(browser: import('@playwright/test').Browser, opts: import('@playwright/test').BrowserContextOptions, account: string): Promise<Shared> {
+  const ctx = await browser.newContext(opts); const page = await ctx.newPage();
+  const s: Shared = { ctx, page, account, snap: null, opens: new Map(), softFail: 0, dirty: '', uses: 0, inflight: 0, lastApi: 0, replay: new Map(), base: new Map() };
+  markDirtyOn(s, ctx, ['addInitScript', 'grantPermissions', 'newCDPSession', 'exposeBinding', 'exposeFunction', 'setOffline', 'setGeolocation', 'setExtraHTTPHeaders', 'clearCookies', 'addCookies', 'route']);
+  markDirtyOn(s, page, ['addInitScript', 'setViewportSize', 'emulateMedia', 'exposeBinding', 'exposeFunction', 'setContent', 'setExtraHTTPHeaders']);
+  ctx.on('page', () => { s.dirty = s.dirty || '새 창'; });
+  page.on('crash', () => { s.dirty = '화면 중단'; });
+  page.on('request', rq => { const u = rq.url(); if (!/\/api\//.test(u)) return; s.inflight++; s.lastApi = Date.now(); if (/\/user\/(session\/(lang-cd|tmz-cd)|logout)\b/i.test(u)) s.dirty = '언어·시간대·로그아웃 요청'; });
+  const end = (rq: { url(): string }) => { if (/\/api\//.test(rq.url())) { s.inflight = Math.max(0, s.inflight - 1); s.lastApi = Date.now(); } };
+  page.on('requestfinished', end); page.on('requestfailed', end);
+  for (const e of SHARE_EVENTS) s.base.set(e, new Set(em(page).listeners(e)));
+  return s;
+}
+async function settle(s: Shared, maxMs = 8_000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < maxMs) { if (s.inflight === 0 && Date.now() - s.lastApi >= 600) return; await new Promise(r => setTimeout(r, 100)); }
+}
+const readStore = (p: Pg): Promise<Store> => p.evaluate(() => ({ ls: Object.entries(localStorage) as [string, string][], ss: Object.entries(sessionStorage) as [string, string][] }));
+const writeStore = (p: Pg, st: Store): Promise<void> => p.evaluate(o => { localStorage.clear(); sessionStorage.clear(); for (const [k, v] of o.ls) localStorage.setItem(k, v); for (const [k, v] of o.ss) sessionStorage.setItem(k, v); }, st);
+const restoreLocal = (p: Pg, st: Store): Promise<void> => p.evaluate(o => { const keep = new Map(o); for (const k of Object.keys(localStorage)) if (!keep.has(k)) localStorage.removeItem(k); for (const [k, v] of keep) if (localStorage.getItem(k) !== v) localStorage.setItem(k, v); }, st.ls);
+/** 화면 지문: 조회조건 값, 버튼, 그리드(행 수·열·정렬·필터·고정), 보이는 대화상자 수 */
+const FP_SRC = `(() => {
+  const vis = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+  const inputs = [...document.querySelectorAll('input,textarea,select')].filter(vis).map(e => [e.type, e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value, e.disabled, e.readOnly, e.placeholder || '']);
+  const buttons = [...document.querySelectorAll('button')].filter(vis).map(e => [(e.innerText || e.getAttribute('aria-label') || '').trim(), e.disabled]);
+  const chips = [...document.querySelectorAll('.MuiChip-label')].filter(vis).map(e => e.textContent);
+  const grids = [...document.querySelectorAll('.wj-flexgrid')].filter(vis).map(el => {
+    let c = el['$WJ-CTRL']; if (!c || !c.columns) for (const k of Object.getOwnPropertyNames(el)) { const v = el[k]; if (v && typeof v === 'object' && v.columns && typeof v.columns.length === 'number') { c = v; break; } }
+    if (!c || !c.columns) return 'nocontrol';
+    const cols = []; for (let i = 0; i < c.columns.length; i++) { const x = c.columns[i]; cols.push([x.binding, x.header, x.visible !== false, !!x.isReadOnly, Math.round(x.renderWidth || 0)]); }
+    const cv = c.collectionView; return { rows: c.rows.length, frozen: c.frozenColumns, frozenRows: c.frozenRows, sort: cv && cv.sortDescriptions ? cv.sortDescriptions.length : 0, filter: !!(cv && cv.filter), ro: !!c.isReadOnly, scroll: [Math.round(c.scrollPosition.x), Math.round(c.scrollPosition.y)], cols };
+  });
+  const dlg = [...document.querySelectorAll('[role="dialog"],[role="alertdialog"],.MuiDialog-root,.MuiPopover-root,.MuiAutocomplete-popper')].filter(vis).length;
+  return JSON.stringify({ path: location.pathname, inputs, buttons, chips, grids, dlg });
+})()`;
+const fingerprint = async (p: Pg): Promise<string> => String(await p.evaluate(FP_SRC).catch(e => 'ERR ' + String(e).slice(0, 80) + Math.random()));
+const procsOf = (n: Nscm, from: number) => n.allCalls.slice(from).map(c => `${c.menu}/${c.sheet}/${c.btn}`).sort().join('|');
+const userListeners = (s: Shared, mark: Map<string, number>) => ['request', 'response', 'requestfinished', 'requestfailed'].some(e => em(s.page).listeners(e).length > (mark.get(e) || 0));
+/** 시험이 끝난 화면을 Home 만 남은 상태로. 되돌리지 못하면 사유 */
+async function closeScreenTabs(s: Shared): Promise<string> {
+  const p = s.page; const dlg = p.locator('[role="dialog"]:visible, [role="alertdialog"]:visible, .MuiDialog-root:visible');
+  for (let k = 0; k < 4 && await dlg.count(); k++) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+  if (await dlg.count()) return '대화상자 남음';
+  const tabs = p.locator('button[class*="_tab_"]').filter({ has: p.locator('[class*="closeBtn"], [class*="_close"]') });
+  for (let k = 0; k < 4 && await tabs.count(); k++) {
+    const n0 = await tabs.count();
+    await tabs.last().locator('[class*="closeBtn"] svg, [class*="_close"] svg').first().click({ timeout: 3_000 });
+    for (let j = 0; j < 15 && (await tabs.count()) >= n0 && !(await dlg.count()); j++) await p.waitForTimeout(100);
+    if (await dlg.count()) {   // 저장 안 한 변경 확인창: 버리고 닫는다(서버 요청 없음, 읽기 단계는 쓰기 요청이 차단됨)
+      const b = dlg.last().getByRole('button', { name: /^(확인|OK|Yes|예|Confirm)$/i }).first();
+      if (!(await b.isVisible().catch(() => false))) return '탭 닫기 확인창 단추 없음';
+      await b.click({ timeout: 3_000 }); await p.waitForTimeout(400);
+    }
+  }
+  if (await tabs.count()) return '화면 탭 남음';
+  for (let k = 0; k < 20 && !/\/view\/home\b/i.test(p.url()); k++) await p.waitForTimeout(100);
+  return /\/view\/home\b/i.test(p.url()) ? '' : `Home 아님(${new URL(p.url()).pathname})`;
+}
+/** 앞 시험의 세션을 이어 쓸 수 있나(계정, 세션 확인) */
+async function sharedAlive(s: Shared, account: string): Promise<string> {
+  if (s.account !== account) return '계정 다름';
+  if (s.page.isClosed()) return '화면 닫힘';
+  try {
+    const r = await s.page.request.get(`${FE}${CFG.feApiPrefix ?? '/api'}/user/session`, { timeout: 10_000 });
+    const j = r.ok() ? await r.json() as { result?: { userId?: string }; data?: { userId?: string } } : null;
+    const id = j?.result?.userId || j?.data?.userId || '';
+    return id.toUpperCase() === account.toUpperCase() ? '' : '세션 확인 실패';
+  } catch { return '세션 확인 실패'; }
+}
+/** 시험 본문의 재로그인(계정 순회) = 버림 */
+function markLoginDirty(n: Nscm, s: Shared) {
+  const f = n.loginAs.bind(n); n.loginAs = async (id: string) => { s.dirty = s.dirty || '재로그인'; return f(id); };
+}
+/** openScreen·search 를 공유용으로 감싼다(시험의 첫 호출 1회에만 작용) */
+async function wrapShared(n: Nscm, s: Shared, title: string) {
+  const row = SHARE_NOTE.row!; const mark = new Map(SHARE_EVENTS.map(e => [e, em(s.page).listeners(e).length] as const));
+  const openOrig = n.openScreen.bind(n); let firstOpen = true;
+  const hardOpen = async (menuId: string, c0: number, k0: number) => {
+    if (s.snap && s.uses > 1) await writeStore(s.page, s.snap).catch(() => { s.dirty = s.dirty || '저장소 되돌리기 실패'; });
+    n.allCalls.splice(c0); n.combos.splice(k0);
+    return openOrig(menuId);
+  };
+  n.openScreen = async (menuId: string) => {
+    if (!firstOpen) return openOrig(menuId);
+    firstOpen = false;
+    const c0 = n.allCalls.length, k0 = n.combos.length, b = s.opens.get(menuId);
+    if (b && s.softFail < SOFT_FAIL_MAX && !userListeners(s, mark)) {
+      const own = s.page as unknown as { goto?: unknown };
+      own.goto = async () => {   // openOrig 안의 주소 이동 1회만 앱 안 이동으로 바꾼다
+        delete own.goto;
+        await s.page.evaluate(u => { history.pushState({ usr: null, key: 'd2share', idx: ((history.state && history.state.idx) || 0) + 1 }, '', u); window.dispatchEvent(new PopStateEvent('popstate', { state: history.state })); }, `/view/${menuId}`);
+        return null;
+      };
+      let why = ''; let r: Awaited<ReturnType<typeof openOrig>> | null = null;
+      try { r = await openOrig(menuId); await settle(s); } catch (e) { why = '다시 열기 예외 ' + String(e).slice(0, 80); } finally { delete own.goto; }
+      if (r && !r.authorized) why = '다시 열기 진입 실패';
+      if (!why && procsOf(n, c0) !== b.procs) why = '화면 열기 조회 요청 다름';
+      if (!why && (await fingerprint(s.page)) !== b.fp) why = '화면 지문 다름';
+      if (!why && r) {
+        const key = (c: Nscm['combos'][number]) => c.url + '\n' + c.body; const got = new Set(n.combos.slice(k0).map(key));
+        for (const c of b.combos) if (!got.has(key(c))) n.combos.push({ ...c });   // 앱 메모리에 남아 다시 부르지 않은 콤보 응답 = 같은 세션의 처음 기록
+        row.open = '탭 다시 열기'; s.softFail = 0;
+        return r;
+      }
+      s.softFail++; row.why = why; row.open = '주소로 다시 열기';
+      console.log(`[세션 공유] ${menuId} ${title.slice(0, 40)}: ${why}, 주소로 다시 엶`);
+      return hardOpen(menuId, c0, k0);
+    }
+    row.open = '주소로 열기';
+    const r = await hardOpen(menuId, c0, k0);
+    if (!b && r.authorized) { await settle(s); s.opens.set(menuId, { fp: await fingerprint(s.page), procs: procsOf(n, c0), combos: n.combos.slice(k0).map(c => ({ ...c })) }); }
+    return r;
+  };
+  // 첫 조회 재사용
+  if (NO_REPLAY.test(title)) return;
+  let armed = false; let firstSearch = true; const used = new Map<string, number>();
+  const keyOf = (rq: import('@playwright/test').Request) => `${rq.method()} ${rq.url()}\n${rq.postData() || ''}`;
+  await s.page.route(SEARCH_PROC, async route => {
+    const hit = armed ? s.replay.get(keyOf(route.request())) : undefined;
+    if (!hit || Date.now() - hit.at > REPLAY_MS) return route.fallback();
+    used.set(route.request().url(), hit.dur); row.replay++;
+    return route.fulfill({ status: hit.status, contentType: hit.contentType, body: hit.body });
+  });
+  const keep = async (res: import('@playwright/test').Response) => {
+    if (!armed || res.status() !== 200 || !SEARCH_PROC.test(res.url()) || used.has(res.url())) return;
+    try {
+      const rq = res.request(); const body = await res.body(); await res.finished(); const dur = Math.round(rq.timing().responseEnd);
+      const j = JSON.parse(body.toString('utf8')) as Record<string, unknown>; const a = j.result ?? j.data ?? j;
+      const rows = Array.isArray(a) ? a.length : a && typeof a === 'object' ? Object.values(a).reduce((x: number, v) => x + (Array.isArray(v) ? v.length : 0), 0) : 0;
+      if (rows > 0 && dur > 0 && body.length < 20_000_000) s.replay.set(keyOf(rq), { status: 200, contentType: res.headers()['content-type'] || 'application/json', body, dur, at: Date.now() });
+    } catch { /* 보관 실패 = 다음 시험은 서버로 조회 */ }
+  };
+  const searchOrig = n.search.bind(n);
+  n.search = async (opts?: { timeout?: number }) => {
+    const before = n.allCalls.filter(c => /SEARCH/i.test(c.btn) && !/dayRange/i.test(c.sheet)).length;
+    if (!firstSearch || before > 0 || userListeners(s, mark)) { firstSearch = false; return searchOrig(opts); }
+    firstSearch = false; armed = true; s.page.on('response', keep);
+    try {
+      const mine = await searchOrig(opts);
+      for (const c of mine) { const d = used.get(c.url); if (d !== undefined) Object.defineProperty(c, 'dur', { get: () => d, set: () => undefined, enumerable: true, configurable: true }); }
+      return mine;
+    } finally { armed = false; s.page.off('response', keep); }
+  };
+}
 export const test = base.extend<{ nscm: Nscm } & Opts>({
   account: [process.env.E2E_ACCOUNT || CFG.defaultAccount, { option: true }],
   division: [process.env.E2E_DIVISION || CFG.defaultDivision, { option: true }],
+  // D2 세션 공유 대상이 아니면 종전 page 를 그대로 쓴다
+  page: async ({ page, browser, contextOptions, viewport, locale, baseURL, actionTimeout, navigationTimeout, account }, use, testInfo) => {
+    SHARE_NOTE.page = null; SHARE_NOTE.row = undefined;
+    if (!shareOn(testInfo)) { await use(page); return; }
+    let why = '';
+    if (SHARED) { why = await sharedAlive(SHARED, account); if (why) await dropShared(why); }
+    if (!SHARED) {   // 직접 만든 컨텍스트에는 설정 파일 값이 저절로 붙지 않아 기본 page 와 같은 값을 준다
+      SHARED = await newShared(browser, { ...contextOptions, viewport, locale, baseURL }, account);
+      SHARED.ctx.setDefaultTimeout(actionTimeout || 0); SHARED.ctx.setDefaultNavigationTimeout(navigationTimeout || 0);
+    }
+    const s = SHARED; s.uses++;
+    SHARE_NOTE.page = s.page; SHARE_NOTE.row = { uses: s.uses, open: '', replay: 0, why };
+    await use(s.page);
+    // 정리: 시험이 붙인 것을 떼고 처음 상태로. 하나라도 어긋나면 버린다
+    let bad = s.dirty || (testInfo.status !== 'passed' && testInfo.status !== 'skipped' ?`시험 결과 ${testInfo.status}` : '') || (s.snap ? '' : '로그인 전');
+    if (!bad) {
+      try {
+        for (const e of SHARE_EVENTS) { const keepSet = s.base.get(e)!; for (const f of em(s.page).listeners(e)) if (!keepSet.has(f)) em(s.page).removeListener(e, f); }
+        await s.page.unrouteAll({ behavior: 'ignoreErrors' });
+        const own = s.page as unknown as Record<string, unknown>; delete own.waitForTimeout; delete own.goto;   // timingProbe 감싸기가 시험마다 쌓이지 않게
+        await settle(s, 5_000);
+        if (s.inflight > 0) bad = '끝나지 않은 요청';
+        if (!bad) bad = await closeScreenTabs(s);
+        if (!bad) await restoreLocal(s.page, s.snap!);
+        if (!bad) bad = s.dirty;
+      } catch (e) { bad = '정리 예외 ' + String(e).slice(0, 80); }
+    }
+    if (bad) await dropShared(bad);
+  },
   // 2026-10-29: 픽스처 자체 timeout — 로그인 재시도(풀 고갈 60초 대기 × 최대 4회)가 테스트 timeout(180s)을 깎아 본문 전에 끝나지 않게 분리한다(Playwright fixture timeout 옵션)
   nscm: [async ({ page, account }, use, testInfo) => {
     // 2026-10-26: 테스트 구간의 BE 로그 DB 오류(시노님·권한·SQL) 검출 — 모든 스펙(smoke·crud·auth·authcrud·verify) 공통
@@ -93,10 +304,21 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
     // 2026-11-20 D1: 쓰기 요청 감시(시험 종류 기록) · 동시 실행 단계(E2E_PHASE=read)면 쓰기 요청을 서버로 보내지 않음(lib/writeguard.ts)
     const wg = await installWriteGuard(page);
     const n = new Nscm(page);
+    const sh = SHARED && SHARED.page === page ? SHARED : null;   // D2 세션 공유 화면인가
+    if (sh) await wrapShared(n, sh, testInfo.title);
     const tm = timingProbe(n, page);
-    const tl = Date.now(); await n.loginAs(account); tm.add('login', Date.now() - tl);
+    const tl = Date.now();
+    if (sh && sh.snap) { await waitLangHolder(account); n.curUser = account; noteLogin(account); } else await n.loginAs(account);   // 이어 쓰는 화면 = 로그인 생략(세션 확인은 page 픽스처가 함)
+    tm.add('login', Date.now() - tl);
+    if (sh) {
+      if (!sh.snap) { sh.snap = await readStore(page); sh.dirty = ''; }   // 로그인 과정의 쿠키 설정은 되돌릴 대상이 아님
+      markLoginDirty(n, sh);
+    }
     await use(n);
     tm.mark();
+    if (sh && (wg.writes.length || wg.blocked.length)) sh.dirty = '쓰기 요청';
+    if (sh && n.serverErrors.length) sh.dirty = '서버 5xx';
+    if (sh && n.consoleErrors.some(x => x.startsWith('pageerror'))) sh.dirty = '페이지 예외';
     let thrown: unknown = null;
     try {
     recordKind(testInfo.file, testInfo.title, wg);

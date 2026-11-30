@@ -16,6 +16,12 @@ def rd(f):
 
 
 def main():
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 인자 없음이 _engine_gap.csv 를 빈 파일로 만듦
+    bad = {x for x in sys.argv[1:] if x.startswith('-')}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
+    if not sys.argv[1:]:
+        print(__doc__); return 2
     rows = []
     for f in sys.argv[1:]:
         rows += rd(f)
@@ -42,4 +48,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

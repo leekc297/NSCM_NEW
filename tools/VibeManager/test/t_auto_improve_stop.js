@@ -22,5 +22,17 @@ r = run(path.join(root, 'none.jsonl'), 'n2'); chk('세션 기록 없음 = 이어
 setH({ autoImproveScope: 'all' }); r = run(trNormal, 'n3'); chk("orch.autoImproveScope 'all' = 일반 세션도 막음(예전 동작)", r.j && r.j.decision === 'block', r.raw.slice(0, 200));
 setH({}); r = run(trImprove, 'i2', { CLAUDE_CODE_ENTRYPOINT: 'cli' }); chk('데스크톱 밖(VM 이 띄운 claude) = 이어가기 없음', !r.j, r.raw);
 setH({ autoImproveOnStop: false }); r = run(trImprove, 'i3'); chk('orch.autoImproveOnStop false = 이어가기 없음', !r.j, r.raw);
+// 2026-11-27 개선안 20261127105120_SELF: 자가진단 실패(열린 R12 사건, 개선안 없음)도 후보. 개선안이 그 사건을 가리키면 뺌. 둘 다 없으면 종료 허용
+{ setH({}); const sd = path.join(root, '.vibe', 'orch', 'selfcheck'); const idd = path.join(root, '.vibe', 'orch', 'incidents'); fs.mkdirSync(sd, { recursive: true }); fs.mkdirSync(idd, { recursive: true });
+  fs.renameSync(path.join(pd, '20261126000001_SELF.json'), path.join(root, 'moved.json')); // 대기 개선안 0건으로
+  const key = 'S5|workbench.postVision|abc'; const inc = '20261127_095610_R12_ALL';
+  fs.writeFileSync(path.join(sd, 'result.json'), JSON.stringify({ checks: { S5: { items: [{ level: 'fail', key, what: 'workbench.postVision 오류 1회(새 서명)' }, { level: 'warn', key: 'S5|warnkey', what: '주의' }] } } }));
+  fs.writeFileSync(path.join(sd, 'raised.json'), JSON.stringify({ [key]: inc, 'S5|warnkey': '20261127_000000_R12_ALL' }));
+  fs.writeFileSync(path.join(idd, `${inc}.json`), JSON.stringify({ id: inc, status: 'open' }));
+  r = run(trImprove, 's1'); chk('대기 개선안 0건 + 개선안 없는 자가진단 실패 1건 = 종료 막음, 사건 id 표시', r.j && r.j.decision === 'block' && r.j.reason.includes(inc) && /자가진단 실패 1건/.test(r.j.reason) && !r.j.reason.includes('S5|warnkey'), r.raw.slice(0, 300));
+  fs.writeFileSync(path.join(pd, '20261127000002_SELF.json'), JSON.stringify({ id: '20261127000002_SELF', status: 'applied', incident: inc, title: '고친 안' }));
+  r = run(trImprove, 's2'); chk('그 사건을 가리키는 개선안이 있음 = 후보 아님(종료 허용)', !r.j, r.raw.slice(0, 200));
+  fs.unlinkSync(path.join(pd, '20261127000002_SELF.json')); fs.writeFileSync(path.join(idd, `${inc}.json`), JSON.stringify({ id: inc, status: 'resolved' }));
+  r = run(trImprove, 's3'); chk('사건이 해결됨 = 후보 아님', !r.j, r.raw.slice(0, 200)); }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

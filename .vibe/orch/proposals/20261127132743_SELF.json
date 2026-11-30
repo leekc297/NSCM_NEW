@@ -1,0 +1,126 @@
+{
+  "id": "20261127132743_SELF",
+  "at": "2026-11-27T13:27:43+09:00",
+  "ms": 1795753663087,
+  "source": "self",
+  "status": "applied",
+  "sig": "폼 저장형 생성 시나리오 영역 formscen 신설 탐지기 formscen_scan.py 진단 지시 vmo_work_formscen.md 영역 행 covered rn",
+  "title": "폼 저장형 생성 시나리오 영역 FORMSCEN 신설: 탐지기 formscen_scan.py(신규), 진단 지시 vmo_work_formscen.md(신규), 영역 행 covered",
+  "evidence": "입력 항목 S16|W|W|VERIFY · session_work.json(11-27 13:25:57) 영역 VERIFY uncovered 편집 140회 중 tools/Harness/verify/form_scen_gen.py 69회, 영역 CHECKER 편집 296회 중 tools/E2E/lib/formscen.ts 26회 · 세션 28b90713 form_scen_gen 1~8차 보완(form_scen_gen.py:17~35 주석, 생성기·실행기 수정 11-27 00:43) · Doc/verify/DMF0042/form_scen_results.json(11-26 18:44) PASS 5, NA 15, ERROR 15(15건 모두 '조회영역 칸 Division 없음' 문구, 결과가 수정 시각보다 오래됨) · Doc/verify/SSP0020/form_scen_results.json(11-18 08:03) PASS 14, FAIL 1, NA 9 · 영역 판정은 vmo_work_areas.csv 순서상 처음 맞는 행(session_work_scan.py:68~73) · 앞 시도 20261127131231_SELF 는 신규 표시 누락으로 준비 확인에서 막힘(orch-selfcheck.js:725-727) (반영 실패한 20261127131231_SELF 를 고친 안 · 원인 tools/VibeManager/orch-selfcheck.js:725-727 준비 확인이 대상 중 저장소에 없는 파일을 '대상 파일 없음'으로 막음. 새 파일 표시는 대상 경로의 '신규' 문구, 또는 before_after 의 파일명 뒤 24자 안 '신규·새로 만듦·새 파일' 문구만 인정함. 이번 안의 targets tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md 두 파일은 저장소에 없고 표시도 없음(before_after 는 'formscen_scan.py(읽기만, …', 'vmo_work_formscen.md: 입력…'). 기록 13:12:50 '반영 실패(준비 확인): 대상 파일 없음 … Claude 호출 없음'. 같은 동작의 시험 test/t_orch_selfapply.js:169)",
+  "targets": [
+    "tools/Harness/verify/formscen_scan.py (신규)",
+    "tools/Harness/prompts/vmo_work_formscen.md (신규)",
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: form_scen_gen.py 편집이 VERIFY(uncovered)로 잡히고 formscen.ts 편집은 CHECKER 로 섞여, 사람이 CheckList 결과를 손으로 보고 고침. 후: ① formscen_scan.py 새 파일(읽기만, lockfacts_scan.py 와 같은 계약: --if-changed --out <json> · --selftest · 출력 {at, totals, clusters:[{key, kind, what, count, screens, refs, samples}], cluster_count, ignored, fingerprint}). 묶음 F1 = Doc/verify/*/form_scen_results.json(시나리오 ID 키 사전)의 result 가 PASS·NA 아닌 행을 why 정규화(시나리오 ID·MSG번호·cs:줄 → #)로 묶고 samples 에 화면·id·msg·meth·why. 결과 파일이 form_scen_gen.py·tools/E2E/lib/formscen.ts 보다 오래되면 kind=awaiting_rerun. F2 = Doc/verify/*/form_scen_gen.json 의 _pending·_blocked·_delegated·_tobe_missing 항목을 why 앞부분으로 묶음. fingerprint = 두 결과 파일과 생성기·실행기의 mtime·크기. 생성기는 실행하지 않음. selftest = DMF0042 모양 ERROR 15행 → F1 1묶음 count 15 · 수정보다 오래된 결과 → awaiting_rerun · pending 예시 → F2 · PASS·NA 만 있으면 0묶음. ② vmo_work_formscen.md 새 파일: 입력(묶음, samples) · 할 일(AS-IS 원문 GSCM/ 줄과 앞뒤 40줄 읽기 → 생성 패턴 부족이면 form_scen_gen.py, 실행 단계 실패면 formscen.ts 를 고침 · 화면 문구·동작이 AS-IS 와 다르면 화면 보완 대상이라 고치지 않음 · TO-BE 미구현·범위 밖은 form_scen_scope.csv 가 사용자 확정 원장이라 쓰지 않고 need-user) · 고칠 때 조건(근거 화면 외 시나리오 수 변화 0 · 고친 곳에 화면 메서드:줄 주석 · form_scen_gen.py selftest 에 시험 추가 · CRLF 유지) · verify 순서(form_scen_gen.py --selftest → form_scen_gen.py <ID> --dry 영향 화면 건수 비교 → formscen_scan.py 묶음 감소 또는 awaiting_rerun) · 기록(_checker_defects.md 새 T번호 행 · _ENGINE_MASTER.md '- HH:MM 추가:' 1줄). ③ vmo_work_areas.csv: CHECKER 행(4줄) 앞에 'FORMSCEN,폼 저장형 생성 시나리오,^tools/Harness/verify/form_scen_gen\\.py$|^tools/E2E/lib/formscen\\.ts$|^tools/Harness/rules/form_scen_scope\\.csv$,covered,폼 저장 생성 시나리오(formscen_scan.py F1·F2),tools/Harness/verify/formscen_scan.py,tools/Harness/prompts/vmo_work_formscen.md,2026-11-27 세션 28b90713 form_scen_gen 1~8차 이관' 1행 추가.",
+  "verify": "python tools/Harness/verify/formscen_scan.py --selftest: 반영 전 파일 없음 → 반영 뒤 기대 ALL PASS · python tools/Harness/verify/formscen_scan.py --out .vibe/orch/selfcheck/work_FORMSCEN.json: 반영 전 파일 없음 → 반영 뒤 기대 DMF0042 '조회영역 칸 Division 없음' 묶음 count 15 kind awaiting_rerun, SSP0020 FAIL 1행 묶음 1개 · python tools/Harness/verify/session_work_scan.py: 반영 전 VERIFY 편집 140(form_scen_gen.py 69 포함), CHECKER 편집 296(formscen.ts 26 포함), FORMSCEN 행 없음 → 반영 뒤 기대 VERIFY 에서 69 감소, CHECKER 에서 26 감소, FORMSCEN covered 편집 95(같은 7일 범위 기준, 새 세션 편집분은 차이만 봄)",
+  "rollback": "tools/Harness/verify/formscen_scan.py, tools/Harness/prompts/vmo_work_formscen.md 삭제 · vmo_work_areas.csv 의 FORMSCEN 1행 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:27:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T13:32:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2093, FAIL 0), 정의 정합 통과 · 백업 태그 20261127_self1327"
+    },
+    {
+      "at": "2026-11-27T13:32:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T13:39:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2093, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-27T13:39:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-11-27 13:33:03 session_work_scan.py: CHECKER 편집 296, VERIFY 편집 140, FORMSCEN 행 없음, formscen_scan.py 파일 없음 → 반영 뒤 2026-11-27 13:34:46 formscen_scan.py --selftest ALL PASS(8항목) · formscen_scan.py --out work_FORMSCEN.json '[formscen_scan] 2화면 · awaiting_rerun 16 · 묶음 2개 · 제외 0', 묶음 'awaiting_ · 변경 21개 파일 · 대상 목록 밖 변경 20개: Doc/_doc_style/_unverified_decisions.md.style.csv, Doc/_doc_style/_unverified_plan.md.style.csv, Doc/verify/SCP0005/_unverified_decisions.md, Doc/verify/SCP0005/_unverified_fix.json, Doc/verify/SCP0005/_unverified_plan.md, Doc/verify/SCP0005/_unverified_work.md",
+      "log": ".vibe\\logs\\2026-11-27T13-32-41_claude_orch.log",
+      "sec": 145,
+      "costUsd": 1.2911904,
+      "files": [
+        "Doc/_doc_style/_unverified_decisions.md.style.csv",
+        "Doc/_doc_style/_unverified_plan.md.style.csv",
+        "Doc/verify/SCP0005/_unverified_decisions.md",
+        "Doc/verify/SCP0005/_unverified_fix.json",
+        "Doc/verify/SCP0005/_unverified_plan.md",
+        "Doc/verify/SCP0005/_unverified_work.md",
+        "Doc/verify/SCP0005/row_keys.json",
+        "Doc/verify/SCP0005/unverified_history.csv",
+        "Doc/verify/SCP0005/unverified_state.json",
+        "Doc/verify/SCP0005/unverified_triage.csv",
+        "Doc/verify/SCP0005/unverified_triage.json",
+        "Doc/verify/SCP0005/unverified_triage.md",
+        "Doc/verify/SCP0005/unverified_worklist.csv",
+        "Doc/verify/SCP0005/unverified_worklist.json",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/prompts/vmo_work_formscen.md",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/formscen_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|VERIFY",
+  "kind": "fix",
+  "repairOf": "20261127131231_SELF",
+  "repairRoot": "20261127131231_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795753672358,
+  "autoFp": "a0b30e91b4",
+  "applyStartMs": 1795753960258,
+  "verifyJudge": {
+    "at": "2026-11-27T13:35:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 121/121개 파일 통과(PASS 2093, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261127_self1327",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795754385685,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/formscen_scan.py --selftest: 반영 전 파일 없음 → 반영 뒤 PASS 8항목 ALL PASS · python tools/Harness/verify/formscen_scan.py --out .vibe/orch/selfcheck/work_FORMSCEN.json: 반영 전 파일 없음 → 반영 뒤 '2화면 · awaiting_rerun 16 · 묶음 2개' (DMF0042 ERROR '조회영역 칸 Division 없음' count 15 awaiting_rerun, SSP0020 FAIL 1행 1묶음) · python tools/Harness/verify/session_work_scan.py: VERIFY 140 → 71(-69), CHECKER 296 → 270(-26), FORMSCEN 없음 → covered 세션 3 편집 95"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/formscen_scan.py",
+      "tools/Harness/prompts/vmo_work_formscen.md",
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "반영 전 2026-11-27 13:33:03 session_work_scan.py: CHECKER 편집 296, VERIFY 편집 140, FORMSCEN 행 없음, formscen_scan.py 파일 없음 → 반영 뒤 2026-11-27 13:34:46 formscen_scan.py --selftest ALL PASS(8항목) · formscen_scan.py --out work_FORMSCEN.json '[formscen_scan] 2화면 · awaiting_rerun 16 · 묶음 2개 · 제외 0', 묶음 'awaiting_rerun 15 DMF0042 ERROR [측정 경로 없음] # #: 조회영역 칸 'Division' 없음', 'awaiting_rerun 1 SSP0020 FAIL # #(cs:#) Period From > To' · session_work_scan.py 'covered CHECKER 세션 8 · 편집 270', 'covered FORMSCEN 세션 3 · 편집 95', 'uncovered VERIFY 세션 8 · 편집 71' · 추가 session_work_scan.py --selftest ALL PASS(13:34:50) · vmo_work_areas.csv CR 22 LF 22(CRLF 유지)",
+    "note": "SSP0020 FAIL 결과 파일(11-18 08:03)이 form_scen_gen.py·formscen.ts 수정(11-27 00:43)보다 오래돼 awaiting_rerun 으로 잡힘(기대 '묶음 1개'와 맞음). F2 대상(_pending·_blocked·_delegated·_tobe_missing)은 DMF0042·SSP0020 두 화면 모두 0건이라 실데이터 F2 묶음 없음, selftest 로만 확인. 게이트 검사 S1·S2·S4 는 VMO 가 실행."
+  },
+  "snap": "prop_20261127132743_SELF"
+}

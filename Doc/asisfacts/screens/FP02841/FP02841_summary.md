@@ -92,11 +92,11 @@
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 2855 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_BukInfo] | BIZ_MATCH |  |
 | event:popSql.OnSql | RunSqlSource > FindMainData > ApplyAmendCalendarCondition | 2855 | FP\Planning\FP02841_Plan_Amend_Elec_Post#find_BukInfo | MATCH | [sql] foxquery_sql\FP_Planning_FP02841_Plan_Amend_Elec_Post_find_BukInfo.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1186 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_seq] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > Save_Data | 1186 | FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
+| button:SaveButton | SaveButton > UISaveData > Save_Data | 1186 | FP\Common\AmendValidation#find_save_seq | MATCH | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1348 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1348 | FP\Planning\FP02841_Plan_Amend_Elec_Post#insert_Excel_buffer | MATCH | [update-batch]  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1374 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_seq] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > UISaveData > Save_Data | 1374 | FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
+| button:SaveButton | SaveButton > UISaveData > Save_Data | 1374 | FP\Common\AmendValidation#find_save_seq | MATCH | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1536 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | button:SaveButton | SaveButton > UISaveData > Save_Data | 1536 | FP\Planning\FP02841_Plan_Amend_Elec_Post#insert_Excel_buffer | MATCH | [update-batch]  |
 | button:SaveButton | SaveButton > UISaveData > UIFindData > FindTotalValue > GetPlanGroup | 2501 | biz:FPCommonDataBLL.FPCommonDataList [code=AMEND_INSTANCE] | BIZ_MATCH |  |
@@ -188,7 +188,7 @@
 | event:this.btnFind.Click | btnFind_Click > FindData > ApplyAmendCalendarCondition | 226 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_BukInfo] | BIZ_MATCH |  |
 | event:this.btnFind.Click | btnFind_Click > FindData > ApplyAmendCalendarCondition | 226 | FP\Planning\FP02841_Plan_Amend_Elec_Post#find_BukInfo | MATCH | [sql] foxquery_sql\FP_Planning_FP02841_Plan_Amend_Elec_Post_find_BukInfo.sql |
 | event:this.btnSave.Click | btnSave_Click > Save_Data | 361 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| event:this.btnSave.Click | btnSave_Click > Save_Data | 361 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| event:this.btnSave.Click | btnSave_Click > Save_Data | 361 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | event:this.Load | Form_Load > InitControls | 200 | biz:FPCommonDataBLL.FPCommonDataList [code=AMEND_INSTANCE] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 200 | biz:FPCommonDataBLL.FPCommonDataList [code=AMEND_INSTANCE] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > FindData > ApplyAmendCalendarCondition | 222 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_WeekCnt] | BIZ_MATCH |  |
@@ -258,51 +258,51 @@
 | unreached:(진입점 미연결) | <field:dtYesOrNo> | 87 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | <field:dtYesOrNo> | 87 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | Query | 668 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_memo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Query | 668 | FP\Common\AmendMemo#list_memo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_list_memo.sql |
+| unreached:(진입점 미연결) | Query | 668 | FP\Common\AmendMemo#list_memo | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_list_memo.sql |
 | unreached:(진입점 미연결) | Query | 669 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=list_setup_color_code] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Query | 669 | FP\Common\AmendMemo#list_setup_color_code | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendMemo_list_setup_color_code.sql |
+| unreached:(진입점 미연결) | Query | 669 | FP\Common\AmendMemo#list_setup_color_code | MATCH | [sql] foxquery_sql\FP_Common_AmendMemo_list_setup_color_code.sql |
 | unreached:(진입점 미연결) | Query | 703 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Category] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Query | 703 | FP\Common\PICAlarm#find_Category | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql |
+| unreached:(진입점 미연결) | Query | 703 | FP\Common\PICAlarm#find_Category | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql |
 | unreached:(진입점 미연결) | Query | 704 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Category_Color] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Query | 704 | FP\Common\PICAlarm#find_Category_Color | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql |
+| unreached:(진입점 미연결) | Query | 704 | FP\Common\PICAlarm#find_Category_Color | MATCH | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql |
 | unreached:(진입점 미연결) | call_Excel_Col_Save | 2972 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Col_Save | 2972 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| unreached:(진입점 미연결) | call_Excel_Col_Save | 2972 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | unreached:(진입점 미연결) | call_Excel_Col_Save | 3090 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Col_Save | 3090 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| unreached:(진입점 미연결) | call_Excel_Col_Save | 3090 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | unreached:(진입점 미연결) | call_Excel_Col_Validation | 3106 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_seq] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Col_Validation | 3106 | FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
+| unreached:(진입점 미연결) | call_Excel_Col_Validation | 3106 | FP\Common\AmendValidation#find_save_seq | MATCH | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
 | unreached:(진입점 미연결) | call_Excel_Col_Validation | 3158 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | call_Excel_Col_Validation | 3158 | FP\Planning\FP02841_Plan_Amend_Elec_Post#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | call_Excel_Row_Save | 3198 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Row_Save | 3198 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| unreached:(진입점 미연결) | call_Excel_Row_Save | 3198 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | unreached:(진입점 미연결) | call_Excel_Col_Validation | 3224 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_seq] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Col_Validation | 3224 | FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
+| unreached:(진입점 미연결) | call_Excel_Col_Validation | 3224 | FP\Common\AmendValidation#find_save_seq | MATCH | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
 | unreached:(진입점 미연결) | call_Excel_Row_Validation | 3261 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_seq] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Row_Validation | 3261 | FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
+| unreached:(진입점 미연결) | call_Excel_Row_Validation | 3261 | FP\Common\AmendValidation#find_save_seq | MATCH | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
 | unreached:(진입점 미연결) | call_Excel_Col_Validation | 3276 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | call_Excel_Col_Validation | 3276 | FP\Planning\FP02841_Plan_Amend_Elec_Post#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | call_Excel_Row_Save | 3316 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_AMend_Save_Check] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Row_Save | 3316 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
+| unreached:(진입점 미연결) | call_Excel_Row_Save | 3316 | FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql |
 | unreached:(진입점 미연결) | call_Excel_Row_Validation | 3323 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | call_Excel_Row_Validation | 3323 | FP\Planning\FP02841_Plan_Amend_Elec_Post#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | call_Excel_Row_Validation | 3379 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_seq] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | call_Excel_Row_Validation | 3379 | FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
+| unreached:(진입점 미연결) | call_Excel_Row_Validation | 3379 | FP\Common\AmendValidation#find_save_seq | MATCH | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |
 | unreached:(진입점 미연결) | call_Excel_Row_Validation | 3441 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
 | unreached:(진입점 미연결) | call_Excel_Row_Validation | 3441 | FP\Planning\FP02841_Plan_Amend_Elec_Post#insert_Excel_buffer | MATCH | [update-batch]  |
 | unreached:(진입점 미연결) | btnSSP_Click | 5880 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_chk] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnSSP_Click | 5880 | FP\Common\XpCommonAmend#find_save_chk | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql |
+| unreached:(진입점 미연결) | btnSSP_Click | 5880 | FP\Common\XpCommonAmend#find_save_chk | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql |
 | unreached:(진입점 미연결) | btnSSP_Click | 5904 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=saveAll_SSP_Transit] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnSSP_Click | 5904 | FP\Common\XpCommonAmend#saveAll_SSP_Transit | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_SSP_Transit.sql |
+| unreached:(진입점 미연결) | btnSSP_Click | 5904 | FP\Common\XpCommonAmend#saveAll_SSP_Transit | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_SSP_Transit.sql |
 | unreached:(진입점 미연결) | btnMRP_Click | 5915 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_chk] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnMRP_Click | 5915 | FP\Common\XpCommonAmend#find_save_chk | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql |
+| unreached:(진입점 미연결) | btnMRP_Click | 5915 | FP\Common\XpCommonAmend#find_save_chk | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql |
 | unreached:(진입점 미연결) | btnMRP_Click | 5940 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=saveAll_MRP_Transit] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnMRP_Click | 5940 | FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql |
+| unreached:(진입점 미연결) | btnMRP_Click | 5940 | FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql |
 | unreached:(진입점 미연결) | btnRelease_Click | 6062 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_save_chk] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnRelease_Click | 6062 | FP\Common\XpCommonAmend#find_save_chk | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql |
+| unreached:(진입점 미연결) | btnRelease_Click | 6062 | FP\Common\XpCommonAmend#find_save_chk | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql |
 | unreached:(진입점 미연결) | btnRelease_Click | 6100 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_instanceInfo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnRelease_Click | 6100 | FP\Common\XpCommonAmend#find_instanceInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_instanceInfo.sql |
+| unreached:(진입점 미연결) | btnRelease_Click | 6100 | FP\Common\XpCommonAmend#find_instanceInfo | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_instanceInfo.sql |
 | unreached:(진입점 미연결) | btnRelease_Click | 6101 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_planInfo] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | btnRelease_Click | 6101 | FP\Common\XpCommonAmend#find_planInfo | MATCH_PATTERN | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_planInfo.sql |
+| unreached:(진입점 미연결) | btnRelease_Click | 6101 | FP\Common\XpCommonAmend#find_planInfo | MATCH | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_planInfo.sql |
 | unreached:(진입점 미연결) | btnRelease_Click | 6114 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | unreached:(진입점 미연결) | btnRelease_Click | 6138 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | unreached:(진입점 미연결) | btnRelease_Click | 6141 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
@@ -334,17 +334,17 @@
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH | 6 |  |  |  |
 | FP_Master.PR_UI_FP02841_ETC | NOT_IN_FOXQUERY | 4 |  |  | DB에도 없음 (폐기/오타 가능) |
 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | 3 | SP PR_UI_FP_PLAN_FORM_CODE | EXEC:PR_UI_FP_PLAN_FORM_CODE | ⚠ DB에 SP 없음 |
-| FP\Common\AmendMemo#list_memo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_list_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
-| FP\Common\AmendMemo#list_setup_color_code | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_list_setup_color_code.sql | SELECT:FP_AMEND_MEMO_M, SELECT:FP_AMEND_SETUP_COLOR_M |  |
-| FP\Common\AmendValidation#find_save_seq | MATCH_PATTERN | 6 | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |  |  |
-| FP\Common\PICAlarm#find_Category | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
-| FP\Common\PICAlarm#find_Category_Color | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
-| FP\Common\XpCommonAmend#find_instanceInfo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_instanceInfo.sql | SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_INSTANCE_FACTORY_M, SELECT:SCM_FACTORY_M |  |
-| FP\Common\XpCommonAmend#find_planInfo | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_planInfo.sql | SELECT:SCM_FP_PLAN_H |  |
-| FP\Common\XpCommonAmend#find_save_chk | MATCH_PATTERN | 3 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql | SELECT:FP_USER_ROLE_INFO_V |  |
-| FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
-| FP\Common\XpCommonAmend#saveAll_SSP_Transit | MATCH_PATTERN | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_SSP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
-| FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 5 | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql | SELECT:FP_PLAN_STATUS_H, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_FP_PLAN_GROUP_DETAIL_H, SELECT:FP_RELEASE_CALCULATION_STATUS_H |  |
+| FP\Common\AmendMemo#list_memo | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_list_memo.sql | SELECT:FP_AMEND_MEMO_M |  |
+| FP\Common\AmendMemo#list_setup_color_code | MATCH | 1 | [sql] foxquery_sql\FP_Common_AmendMemo_list_setup_color_code.sql | SELECT:FP_AMEND_MEMO_M, SELECT:FP_AMEND_SETUP_COLOR_M |  |
+| FP\Common\AmendValidation#find_save_seq | MATCH | 6 | [sql] foxquery_sql\FP_Common_AmendValidation_find_save_seq.sql |  |  |
+| FP\Common\PICAlarm#find_Category | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\PICAlarm#find_Category_Color | MATCH | 1 | [sql] foxquery_sql\FP_Common_PICAlarm_find_Category_Color.sql | SELECT:SCM_SYS_LOOKUP_VALUE |  |
+| FP\Common\XpCommonAmend#find_instanceInfo | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_instanceInfo.sql | SELECT:SCM_SYS_LOOKUP_VALUE, SELECT:FP_INSTANCE_FACTORY_M, SELECT:SCM_FACTORY_M |  |
+| FP\Common\XpCommonAmend#find_planInfo | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_planInfo.sql | SELECT:SCM_FP_PLAN_H |  |
+| FP\Common\XpCommonAmend#find_save_chk | MATCH | 3 | [sql] foxquery_sql\FP_Common_XpCommonAmend_find_save_chk.sql | SELECT:FP_USER_ROLE_INFO_V |  |
+| FP\Common\XpCommonAmend#saveAll_MRP_Transit | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_MRP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
+| FP\Common\XpCommonAmend#saveAll_SSP_Transit | MATCH | 1 | [sql] foxquery_sql\FP_Common_XpCommonAmend_saveAll_SSP_Transit.sql | UPDATE:SCM_FP_PLAN_H |  |
+| FP\Common\XpCommonCond#find_AMend_Save_Check | MATCH | 5 | [sql] foxquery_sql\FP_Common_XpCommonCond_find_AMend_Save_Check.sql | SELECT:FP_PLAN_STATUS_H, SELECT:SCM_FP_PLAN_DETAIL_H, SELECT:SCM_FP_PLAN_GROUP_DETAIL_H, SELECT:FP_RELEASE_CALCULATION_STATUS_H |  |
 | FP\Planning\FP02841_Plan_Amend_Elec_Post#find_BukInfo | MATCH | 4 | [sql] foxquery_sql\FP_Planning_FP02841_Plan_Amend_Elec_Post_find_BukInfo.sql | SELECT:TH_UIS_CAL |  |
 | FP\Planning\FP02841_Plan_Amend_Elec_Post#find_DateMap | MATCH | 4 | [sql] foxquery_sql\FP_Planning_FP02841_Plan_Amend_Elec_Post_find_DateMap.sql | SELECT:TH_UIS_CAL |  |
 | FP\Planning\FP02841_Plan_Amend_Elec_Post#find_MonthCnt | MATCH | 4 | [sql] foxquery_sql\FP_Planning_FP02841_Plan_Amend_Elec_Post_find_MonthCnt.sql | SELECT:TH_UIS_CAL |  |
@@ -693,35 +693,13 @@
 | GroupBox | 1 | groupBox1 |
 | TextBox | 1 | tbLog |
 
-## 7. 확인 필요 (26건)
+## 7. 확인 필요 (4건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
 | 6031 | btnRePlan_Click | FP_Master.PR_UI_FP02841_ETC | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 6144 | btnCreatePlan_Click | FP_Master.PR_UI_FP02841_ETC | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 6573 | GetOperation | FP_Master.PR_UI_FP02841_ETC | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 5965 | btnCreatePlan_Click | FP_Master.PR_UI_FP02841_ETC | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
-| 5904 | btnSSP_Click | FP\{?default:part_service}\XpCommonAmend#saveAll_SSP_Transit | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 5940 | btnMRP_Click | FP\{?default:part_service}\XpCommonAmend#saveAll_MRP_Transit | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 361 | Save_Data | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 668 | Query | FP\{?default:part_service}\AmendMemo#list_memo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 669 | Query | FP\{?default:part_service}\AmendMemo#list_setup_color_code | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1374 | Save_Data | FP\{?default:part_service}\AmendValidation#find_save_seq | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3090 | call_Excel_Col_Save | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3224 | call_Excel_Col_Validation | FP\{?default:part_service}\AmendValidation#find_save_seq | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3316 | call_Excel_Row_Save | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3379 | call_Excel_Row_Validation | FP\{?default:part_service}\AmendValidation#find_save_seq | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 1186 | Save_Data | FP\{?default:part_service}\AmendValidation#find_save_seq | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 2972 | call_Excel_Col_Save | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3106 | call_Excel_Col_Validation | FP\{?default:part_service}\AmendValidation#find_save_seq | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3198 | call_Excel_Row_Save | FP\{?default:part_service}\XpCommonCond#find_AMend_Save_Check | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 3261 | call_Excel_Row_Validation | FP\{?default:part_service}\AmendValidation#find_save_seq | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 703 | Query | FP\{?default:part_service}\PICAlarm#find_Category | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 704 | Query | FP\{?default:part_service}\PICAlarm#find_Category_Color | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 5880 | btnSSP_Click | FP\{?default:part_service}\XpCommonAmend#find_save_chk | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 5915 | btnMRP_Click | FP\{?default:part_service}\XpCommonAmend#find_save_chk | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 6062 | btnRelease_Click | FP\{?default:part_service}\XpCommonAmend#find_save_chk | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 6100 | btnRelease_Click | FP\{?default:part_service}\XpCommonAmend#find_instanceInfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
-| 6101 | btnRelease_Click | FP\{?default:part_service}\XpCommonAmend#find_planInfo | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

@@ -1,0 +1,42 @@
+{
+  "id": "20261128235139_SELF",
+  "at": "2026-11-28T23:51:39+09:00",
+  "ms": 1795877499526,
+  "source": "self",
+  "status": "applied",
+  "sig": "saprfc 배치 시퀀스 이름 seqn_ 실행 인자 프로그램명 n건을 탐지 예외로 등록",
+  "title": "SAPRFC 배치 시퀀스 이름(SEQ1_ + 실행 인자 프로그램명) 2건을 탐지 예외로 등록",
+  "evidence": "RFCMapperCtrl.cs:587 GET_IFSEQNO(\"SEQ1_\" + this._queryName), :496 _queryName = 생성자 인자 queryName, 생성 호출 Program.cs:655·:834·:1037 등 인자 = program_name, Program.cs:73 program_name = args[0](실행 인자). Program.cs:598 GET_IFSEQNO(\"SEQ1_\" + program_name), :543 program_name = ht[\"PROGRAM_NAME\"](Hashtable 인자), SAPRFC 폴더 안 XIF_ERP 호출 지점 0건(Program.cs:534 선언만). :421 CommandText = string.Format(\"SELECT NEXT VALUE FOR {0};\", p_sequence_name). endpoint_usage.csv:17824·:17825 detail 'pattern no match'.",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전 = 묶음 U|976c1b39 3건. 후 = facts_scan_ignore.csv 행 추가: UNRESOLVED,,^SELECT NEXT VALUE FOR \\{\\?arg:p_sequence_name\\}; 20\\.RFC\\\\SAPRFC\\\\,시퀀스 이름 = SEQ1_ + 실행 인자 프로그램명(Program.cs:73 args[0] · Program.cs:543 Hashtable PROGRAM_NAME · RFCMapperCtrl.cs:496 생성자 인자) · 원문으로 값 결정 불가,<date 실행값>,VMO 원문 확인. 묶음 1건(NERP RFCMapper.cs:579) 남음, 예외 2건 증가",
+  "verify": "1) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 2) python tools/Harness/verify/facts_scan.py 에서 묶음 U|976c1b39 3→1, ignored 에 새 사유 2건, totals UNRESOLVED 151 그대로 3) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "facts_scan_ignore.csv 에서 추가한 행 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T00:16:13+09:00",
+      "by": "3acd3c",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T00:34:26+09:00",
+      "by": "3acd3c",
+      "what": "반영 완료(세션 직접 보완) · facts_scan_ignore.csv 예외 추가, 묶음 감소 확인, UNRESOLVED 151 유지, facts_scan selftest ALL PASS, engine_selfcheck PASS, 기록 T722·T723"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|976c1b39|fox 후보식 SELECT NEXT VALUE FOR {?arg:p_sequence_nam",
+  "kind": "fix",
+  "claimedBy": "3acd3c",
+  "waitNote": "",
+  "appliedMs": 1795880066558
+}

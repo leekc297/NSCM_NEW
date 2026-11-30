@@ -1,0 +1,40 @@
+{
+  "id": "20261127203856_SELF",
+  "at": "2026-11-27T20:38:56+09:00",
+  "ms": 1795779536160,
+  "source": "self",
+  "status": "applied",
+  "sig": "improve_discover.py dn 기간 n일 적용 끝난 보고와 탐지기 설명문 제외",
+  "title": "improve_discover.py D7 = 기간 3일 적용 + 끝난 보고와 탐지기 설명문 제외",
+  "evidence": "improve_discover.py:183-191 d7_sessions 가 days 인자를 쓰지 않음. 그래서 ec66cd53 2026-11-14 11:13·11:26 문장이 days=3 결과에 들어옴. RX_NOT_OPEN(29줄)이 끝난 보고를 거르지 못함: 28b90713 16:21 \"'원인 미확인'을 위 확인 결과로 바꿨습니다\", ec66cd53 11:26 \"미확인 1건이 풀렸습니다\", dd2cfcda 11:54 \"'미확인'으로 두도록 지시문에 적었습니다\", 28b90713 13:23 \"사람이 확인할 대상입니다\". 탐지기 설명문과 JSON 조각도 거르지 못함: 0af975be 11:24 'D7 사람 세션이 남긴 미확인 문장', 6ce71142 16:44 '\", \"measure\": …'. RX_NOT_OPEN 을 쓰는 곳은 189줄 하나뿐임(session_work_scan.py 는 쓰지 않음).",
+  "targets": [
+    "tools/Harness/verify/improve_discover.py"
+  ],
+  "before_after": "변경 전: d7_sessions 가 open_items 전체를 셈. RX_NOT_OPEN = 커밋·푸시·이관 안 함 문구만. 변경 후: (1) d7_sessions 첫 줄 cut = (datetime.datetime.now() - datetime.timedelta(days=days)).strftime('%Y-%m-%d %H:%M'), 반복문에서 o.get('at','') < cut 이면 continue. (2) RX_NOT_OPEN 끝에 |(?:바꿨|고쳤|풀렸|적었)습니다|사람이 확인할 대상|^D[1-7] |\"\\s*[},] 를 추가함. (3) selftest 에 chk('끝난 보고 제외', RX_NOT_OPEN.search(\"'원인 미확인'을 위 확인 결과로 바꿨습니다.\") and not RX_NOT_OPEN.search('원인은 미확인입니다.')) 와 D7 기간 시험 1건을 추가함.",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. python tools/Harness/verify/engine_selfcheck.py PASS. python tools/Harness/verify/improve_discover.py 실행 뒤 D7 에서 ec66cd53 11-14 문장과 28b90713 16:21, 0af975be 11:24 문장이 빠졌는지 확인함.",
+  "rollback": "improve_discover.py 의 d7_sessions cut 줄, RX_NOT_OPEN 추가 대안, selftest 추가 2줄을 지움.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T20:59:29+09:00",
+      "by": "S-Y",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T21:02:26+09:00",
+      "by": "S-Y",
+      "what": "반영 완료(세션 직접 보완) · improve_discover.py d7_sessions cut 줄(184~187), RX_NOT_OPEN 29줄, selftest 3건 · --selftest ALL PASS 9건 · 임시 경로 실행 D7 17묶음 58건 → 14묶음 22건, 11-14 항목·끝난 보고·탐지기 설명문 0건 · engine_selfcheck PASS · 2026-11-27 21:00 S-Y"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:ec66cd53 · D7|session:28b90713 · D7|session:0af975be",
+  "kind": "fix",
+  "claimedBy": "S-Y",
+  "waitNote": "",
+  "appliedMs": 1795780946894
+}

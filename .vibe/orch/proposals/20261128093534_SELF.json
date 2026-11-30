@@ -1,0 +1,126 @@
+{
+  "id": "20261128093534_SELF",
+  "at": "2026-11-28T09:35:34+09:00",
+  "ms": 1795826134873,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 사실 추출기 미해결 값 탐지기 facts_scan.py 신규 와 진단 지시를 만들어 facts 영역을 vmo 가 맡음 rn",
+  "title": "AS-IS 사실 추출기 미해결 값 탐지기(facts_scan.py 신규)와 진단 지시를 만들어 FACTS 영역을 VMO 가 맡음",
+  "evidence": "입력 항목 S16|W|W|FACTS. 09:3x 실측 결과 session_work_scan.py 에서 FACTS = uncovered, 세션 2, 편집 25, 반복. vmo_work_areas.csv:7 FACTS 행 status=uncovered, detector·scan_cmd·hint 빈칸. Doc/asisfacts/endpoint_usage.csv(commented=0) UNRESOLVED 151, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120이고 commented=1 은 UNRESOLVED 28, BIZ_NOT_FOUND 1임. endpoint_usage_summary.txt:2,15,16 값과 일치함. Doc/asisfacts/screens/*/combo_src.csv unresolved 61행, 16화면. 반복 절차 근거 tools/AsisFacts/README.md:46-64. 앞 안 20261128092004_SELF 는 신규 파일 표시가 없어서 준비 확인(orch-selfcheck.js:739-741)에서 막힘. (반영 실패한 20261128092004_SELF 를 고친 안 · 원인 tools/VibeManager/orch-selfcheck.js:739-741 준비 확인은 대상이 저장소에 없는데 대상 표기에 '(신규)'가 없고 before_after 에서도 파일명 뒤 24자 안에 '신규/새로 만듦/새 파일'이 없으면 retarget 으로 막음. 안 20261128092004_SELF 대상 facts_scan.py, vmo_work_facts.md 는 새로 만들 파일인데 신규 표시가 없었음(before_after '① facts_scan.py(읽기만', '② vmo_work_facts.md = 입력'). 기록 09:20:40 '반영 실패(준비 확인): 대상 파일 없음'. Claude 호출 0회. before_after 가 쓰는 무시 목록 tools/Harness/rules/facts_scan_ignore.csv 도 새로 만들 파일인데 targets 에 없었음(대상 누락).)",
+  "targets": [
+    "tools/Harness/verify/facts_scan.py (신규)",
+    "tools/Harness/rules/facts_scan_ignore.csv (신규)",
+    "tools/Harness/prompts/vmo_work_facts.md (신규)",
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: FACTS 행 status=uncovered이고 미해결 값은 사람이 세션마다 집계함. 후: ① facts_scan.py 신규 파일. 읽기만 하고 --if-changed, --out <json>, --selftest 옵션이 있음. endpoint_usage.csv 에서 status 가 UNRESOLVED, WRAPS_FOX_REQUEST, BIZ_NOT_FOUND 이고 commented=0 인 행과 screens/*/combo_src.csv unresolved 칸을 유형별로 묶어 {at, totals, clusters:[{key, kind, what, count, screens, refs, samples}], cluster_count, ignored, fingerprint} 로 출력함. ② facts_scan_ignore.csv 신규 파일. 헤더와 README:64 근거 항목(런타임 값 확정 불가)만 넣음. ③ vmo_work_facts.md 신규 파일. 입력은 facts_scan 결과임. 할 일은 묶음 1개 원인 확인, 추출기 보완, ASIS_SEM_OFF 끔/켬 같은 입력 대조, 효과 0 이면 되돌림. GSCM/ 원문은 고치지 않음. Doc/asisfacts 재생성은 run.ps1 로 하고 잠금 해석은 LOCKFACTS 영역으로 넘김. ④ vmo_work_areas.csv FACTS 행을 바꿈. status=covered, detector='AS-IS 사실 미해결 묶음(facts_scan.py)', scan_cmd=tools/Harness/verify/facts_scan.py, hint=tools/Harness/prompts/vmo_work_facts.md 로 하고 패턴에 ^tools/Harness/rules/facts_scan_ignore\\.csv$ 를 더함(LOCKFACTS 행 틀과 같음).",
+  "verify": "python tools/Harness/verify/facts_scan.py --selftest: 반영 전 파일 없음 → 반영 뒤 기대 ALL PASS(고정 입력의 UNRESOLVED, WRAPS_FOX_REQUEST 행과 combo_src '원천 대입 미발견' 행 포함, commented=1 행과 무시 목록 행 제외). python tools/Harness/verify/facts_scan.py --out .vibe/orch/selfcheck/work_FACTS.json: 반영 전 파일 없음 → 반영 뒤 기대 totals UNRESOLVED 151, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120, combo unresolved 61(16화면). 기준은 같은 시각 endpoint_usage.csv commented=0 집계와 combo_src.csv 집계임. python tools/Harness/verify/session_work_scan.py: 반영 전 FACTS uncovered → 반영 뒤 기대 covered",
+  "rollback": "신규 파일 3개(facts_scan.py, facts_scan_ignore.csv, vmo_work_facts.md) 삭제. vmo_work_areas.csv FACTS 행을 'FACTS,AS-IS 사실 추출기(잠금 외),^tools/Harness/verify/facts_\\w+\\.py$|^tools/AsisFacts/,uncovered,,,,' 로 되돌림.",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T09:35:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T09:40:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self0935"
+    },
+    {
+      "at": "2026-11-28T09:40:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T09:48:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-28T09:48:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-11-28 09:43. selftest: 반영 전 파일 없음 → ALL PASS(15항목). 실집계: 반영 전 파일 없음 → UNRESOLVED 151, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120, COMBO_UNRESOLVED 61(16화면), 묶음 73개, endpoint_usage.csv·combo_src.csv 직접 집계와 일치. session_work_scan: FACTS uncovered → covered · 변경 4개 파일 · 대상 목록 밖 변경 3개: tools/Harness/prompts/vmo_work_facts.md, tools/Harness/rules/facts_scan_ignore.csv, tools/Harness/verify/facts_scan.py",
+      "log": ".vibe\\logs\\2026-11-28T09-40-38_claude_orch.log",
+      "sec": 212,
+      "costUsd": 1.7678595000000001,
+      "files": [
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/rules/facts_scan_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/facts_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|FACTS",
+  "kind": "fix",
+  "repairOf": "20261128092004_SELF",
+  "repairRoot": "20261128092004_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795826141070,
+  "autoFp": "1f06d9fa3e",
+  "applyStartMs": 1795826437573,
+  "verifyJudge": {
+    "at": "2026-11-28T09:44:16+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261128_self0935",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795826938715,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --selftest 09:43:34. 반영 전 파일 없음 → 반영 뒤 15항목 PASS, 'ALL PASS'. 고정 입력 UNRESOLVED·WRAPS_FOX_REQUEST 행과 combo_src '원천 대입 미발견' 행 포함, commented=1 행과 무시 목록 행 제외 확인"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --out .vibe/orch/selfcheck/work_FACTS.json 09:43:34. 반영 전 파일 없음 → '[facts_scan] UNRESOLVED 151 · WRAPS_FOX_REQUEST 733 · BIZ_NOT_FOUND 120 · COMBO_UNRESOLVED 61 · 콤보 16화면 · 묶음 73개 · 예외 0'. --if-changed 재실행 'AS-IS 사실 변화 없음 · 지난 결과 유지'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 시각(09:4x) endpoint_usage.csv 직접 집계 commented=0: UNRESOLVED 151, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120(commented=1: UNRESOLVED 28, BIZ_NOT_FOUND 1). combo_src.csv 32개 파일 unresolved 61행 16화면. facts_scan totals 와 일치"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py. 반영 전 09:43:22 'uncovered FACTS 세션 2 · 편집 25 · 반복'(W 6개) → 반영 뒤 09:43:39 'covered FACTS 세션 2 · 편집 25 · 반복'(W 5개, G 7개)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_scan.py",
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "tools/Harness/prompts/vmo_work_facts.md",
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-11-28 09:43. selftest: 반영 전 파일 없음 → ALL PASS(15항목). 실집계: 반영 전 파일 없음 → UNRESOLVED 151, WRAPS_FOX_REQUEST 733, BIZ_NOT_FOUND 120, COMBO_UNRESOLVED 61(16화면), 묶음 73개, endpoint_usage.csv·combo_src.csv 직접 집계와 일치. session_work_scan: FACTS uncovered → covered",
+    "note": "totals = 예외 적용 전 원시 건수(commented=0), clusters = 예외 뺀 나머지. 무시 목록 README:64 행은 kind=GRIDCOLS 로 적어 탐지 대상(UNRESOLVED, WRAPS_FOX_REQUEST, BIZ_NOT_FOUND, COMBO_UNRESOLVED)에 걸리지 않음(예외 0). 묶음 key 는 '유형코드|sha1 8자|문구' 라 orch-sessionwork.js 의 64자 자르기에도 겹치지 않음. 추가 확인 후보: 콤보 묶음 사유 정규화가 첫 단어 식(query.CopyToDataTable())은 변수로 보지 않아 SSP0060 2건이 따로 묶임. 작업 중 만든 임시 파일 3개 삭제. .bak, 설치 폴더, CHANGELOG 손대지 않음."
+  },
+  "snap": "prop_20261128093534_SELF"
+}

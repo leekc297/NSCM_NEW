@@ -1,0 +1,42 @@
+{
+  "id": "20261127130639_SELF_2",
+  "at": "2026-11-27T13:06:39+09:00",
+  "ms": 1795752399969,
+  "source": "self",
+  "status": "applied",
+  "sig": "getvalue ... .tostring 이나 문자열 상수만 대입한 변수의 null 원자를 참으로 접기",
+  "title": "GetValue(...).ToString() 이나 문자열 상수만 대입한 변수의 '!= null' 원자를 참으로 접기",
+  "evidence": "입력 key 'L2|sDivision != null' 4건(DMF0003 spdMain_ComboSelChange:2527·2529, DMF0082 spdMain_ComboSelChange:8250·8252). 원문 대입은 2종: DMF0003_1_MktFcst.cs:2471 'string sDivision = CAppSetting.StringALL;', :2477 'sDivision = siMain.GetValue(e.Row, e.Column).ToString();'. DMF0082 cs:8203·8213 도 같은 형태. 프레임워크 SpreadInfo.cs:7635~7654 GetValue 는 칸 값이 null 이면 string.Empty 를 돌려줌(:7645~7646). 그래서 .ToString() 결과는 null 이 아님. 지금 T674 규칙(facts_lockrules.py:581~584)은 조회조건 컨트롤 대입만 다뤄 이 4원자가 RAW 로 남음. lock_rules.csv 전 화면 'RAW(\\w+ != null)' 4건 = 이 4행뿐(DMF0003 lock_rules.csv:90·91, DMF0082 :8·9).",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전(facts_lockrules.py:582~584): mnn_ 일치 + 대입식이 조회조건 컨트롤일 때만 TRUE. 변경 후: 같은 자리에 조건 하나 추가 → 'mnn_ and (defs := self.var_defs(key, mnn_.group(1))) and all(re.fullmatch(r\"(?:\\w+\\.)+Get(?:Value|Text)\\(.*\\)\\.ToString\\(\\)|CAppSetting\\.String\\w+|string\\.Empty|String\\.Empty|\\\"[^\\\"]*\\\"\", ex.strip()) for _, ex in defs)' 이면 'TRUE'. 주석: '# T6xx: SpreadInfo.GetValue 는 null → string.Empty(SpreadInfo.cs:7645~7646) · .ToString()·문자열 상수 대입만 있으면 != null 참(DMF0003 spdMain_ComboSelChange:2471·2477 · DMF0082 :8203·8213)'. 대입 중 하나라도 다른 식(DataRow 값, 메서드 반환 등)이면 종전대로 RAW. selftest 추가: src = ['void M()', '{', '    string sDivision = CAppSetting.StringALL;', '    sDivision = siMain.GetValue(e.Row, e.Column).ToString();', '}'] → R.atom(('C','M'), 'sDivision != null') == 'TRUE'. 대조 시험: 대입이 'sDivision = dr[\"X\"] as string;' 이면 'RAW(' 유지.",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS 2) python tools/Harness/verify/lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, edit_expect 바뀐 칸 0(이 4행은 ComboSelChange 라 편집 기대 미반영). lock_rules.csv cond 변화는 DMF0003 :90·91, DMF0082 :8·9 의 'RAW(sDivision != null) && ' 제거만 3) python tools/Harness/verify/engine_selfcheck.py PASS 4) lockfacts_scan.py 'sDivision != null' 묶음 4 → 0",
+  "rollback": "facts_lockrules.py 에 추가한 조건 블록과 selftest 2줄 삭제 후 facts_lockrules.py 재생성(--regen-compare 로 원래 값 확인)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:12:57+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T13:17:21+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · selftest T694 PASS · 임시 비교 DMF0003·DMF0082 cond 각 2행만 · engine_selfcheck PASS 13:16:48"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|sDivision != null",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795753041802
+}

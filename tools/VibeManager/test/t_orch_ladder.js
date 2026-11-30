@@ -260,6 +260,17 @@ W('tools/VibeManager/user_checks.json', { items: [1, 2, 3].map(k => ({ id: `U${3
     props.find(x => x.id === 'C1F').history.push({ at: loc(now - 20 * H), what: '반영 실패. 검증 실패' }, { at: loc(now - 19 * H), what: '반영 실패. 게이트' });
     const c11 = L.scan(); const s11 = c11.find(x => x.key === 'L4|struct|applyfail|doc_style.py');
     chk('효력 (2) 반대: 창 로드 뒤(효력 시작) 반영 실패 2건 입력 → L4|struct|applyfail|doc_style.py 유지 · 근거 = 효력 뒤 2건', !!s11 && s11.evidence.filter(e => e.src === 'apply').length === 2 && /효력/.test(s11.why), c11.map(x => x.key).join(','));
+    // L4 원장 20261126001528_VISION 단계 3: edits 묶음 L4 올림 = 구조 개선안 재발 서명(recurSig) 기준 · 서명 없으면 L3 재진단 대상
+    { const why3 = cs => (cs.find(x => x.key === 'L3|edits|workbench.js') || {}).why || '';
+      const c12 = L.scan(); chk('단계 3: 서명 없는 구조 개선안 C3S = L4|struct|edits|workbench.js 없음 · L3 에 서명 없음 표시', !c12.some(x => x.key === 'L4|struct|edits|workbench.js') && /C3S 에 재발 서명 없음/.test(why3(c12)), why3(c12));
+      const c3 = props.find(x => x.id === 'C3S'); c3.recurSig = { rules: ['R14'], funcs: [{ file: 'workbench.js', fn: 'endRun' }], events: [] };
+      W('.vibe/orch/incidents/T_R14_before.json', { id: 'T_R14_before', rule: 'R14', ms: LD2 - 60000 });
+      const c13 = L.scan(); chk('단계 3: 서명 있음 · 효력 전 R14 만 = 재발 0 → L4 없음 · why 서명 재발 0건', !c13.some(x => x.key === 'L4|struct|edits|workbench.js') && /서명 재발 0건/.test(why3(c13)), why3(c13));
+      W('.vibe/orch/incidents/T_R14_after.json', { id: 'T_R14_after', rule: 'R14', ms: LD2 + 60000 }); W('.vibe/orch/incidents/T_R11_after.json', { id: 'T_R11_after', rule: 'R11', ms: LD2 + 120000 });
+      const c14 = L.scan(); const s14 = c14.find(x => x.key === 'L4|struct|edits|workbench.js');
+      chk('단계 3: 효력 뒤 서명 규칙 R14 1건 = L4|struct|edits|workbench.js · 근거 = 재발 사건 1건 + 구조 개선안 · 서명 밖 R11 은 안 셈', !!s14 && s14.evidence.filter(e => e.src === 'recur').length === 1 && /T_R14_after/.test(s14.evidence[0].what) && /서명 재발 1건\(R14 1\)/.test(s14.why), s14 ? s14.why : c14.map(x => x.key).join(','));
+      for (const n of ['T_R14_before', 'T_R14_after', 'T_R11_after']) try { fs.unlinkSync(path.join(root, '.vibe', 'orch', 'incidents', `${n}.json`)); } catch { }
+      delete c3.recurSig; }
     // (3) 판정 코드가 설치본보다 오래됨(staleFiles 에 orch-ladder.js) → L3·L4 AI 진단 호출 0, dayRuns 증가 0, 원장 hold 기록
     improve.codeInfo = () => ({ staleFiles: [{ file: 'orch-ladder.js', mtime: 'x' }, { file: 'workbench.js', mtime: 'x' }] }); improve.reloadWait = () => ({ n: 17, oldestAt: '2026-11-21T02:10:00+09:00', ids: [] });
     const dr0 = L.readLadder().dayRuns; calls = [];
@@ -270,6 +281,43 @@ W('tools/VibeManager/user_checks.json', { items: [1, 2, 3].map(k => ({ id: `U${3
     const t10 = await L.tick({ manual: true });
     chk('효력 (3) 반대: 판정 코드 아닌 파일만 로드 대기 → 진단 진행 · hold 지움', calls.length > 0 && t10.ran.length > 0 && !t10.held && !L.readLadder().hold, JSON.stringify({ calls: calls.length, ran: t10.ran.map(r => r.key) }));
     delete improve.codeInfo; delete improve.reloadWait; }
+  // 개선안 20261130063643_SELF: 원장에 있던 반복 수정 파일이 상위 3개 밖으로 밀림 = 대기(resolved 아님). 표본 = 11-29 19:29:21 facts_lockrules.py(README.md 에 밀림, 결함 14건)
+  { const ladF = path.join(od, 'ladder.json'); const ladKeep = fs.readFileSync(ladF, 'utf8'); const resF = path.join(root, '.vibe/orch/selfcheck/result.json'); const resKeep = fs.readFileSync(resF, 'utf8'); const stF = path.join(root, '.vibe/orch/history/stats.json'); const KF = 'L3|edits|facts_lockrules.py';
+    const s9W = o => W('.vibe/orch/selfcheck/result.json', { checks: { S9: { items: Object.entries(o).map(([f, n]) => ({ key: `S9|file|${f}`, what: `${f} 7일 안 변경 기록 ${n}건` })) } } });
+    const AT = '2026-11-29T19:29:21+09:00'; const bk = (key, o) => Object.assign({ key, level: key.slice(0, 2), kind: 'edits', title: 't', evidence: [], status: 'open', firstAt: '2026-11-29T18:06:15+09:00', runs: [] }, o || {});
+    const go = (bs, o) => { const l = { bundles: {} }; for (const b of bs) l.bundles[b.key] = b; ladW(l); s9W(o); const u = L.update(L.scan()); return { u, b: L.readLadder().bundles }; };
+    const four = { 'workbench.js': 31, 'orch-usercheck.js': 17, 'README.md': 15, 'facts_lockrules.py': 14 };
+    let r = go([bk(KF, { resolvedAt: AT })], four); let b = r.b[KF];
+    chk('상위 3개 밖 ① 3위 → 4위 = status wait, resolvedAt 새로 쓰지 않음, 진단 목록에 없음', b.status === 'wait' && b.statusLabel === '상위 3개 밖' && b.resolvedAt === AT && !r.u.fresh.some(x => x.key === KF) && r.u.fresh.some(x => x.key === 'L3|edits|README.md') && /14건/.test(b.title), JSON.stringify(b));
+    r = go([b], four); chk('상위 3개 밖 ①-2 다음 회차도 wait 유지', r.b[KF].status === 'wait');
+    r = go([r.b[KF]], { 'workbench.js': 31, 'facts_lockrules.py': 16, 'README.md': 15, 'orch-usercheck.js': 14 }); chk('상위 3개 밖 ①-3 다시 상위 = open, 진단 목록에 있음, 표시 지움', r.b[KF].status === 'open' && !r.b[KF].statusLabel && r.u.fresh.some(x => x.key === KF));
+    r = go([bk(KF)], Object.assign({}, four, { 'facts_lockrules.py': 3 })); chk('상위 3개 밖 ② 결함 수 3건(기준 4 아래) = resolved', r.b[KF].status === 'resolved' && !!r.b[KF].resolvedAt);
+    r = go([], four); chk('상위 3개 밖 ③ 원장에 없던 4위 파일 = 묶음 없음', !r.b[KF] && !!r.b['L3|edits|README.md']);
+    r = go([bk(KF, { status: 'resolved', resolvedAt: AT })], four); chk('상위 3개 밖 ③-2 resolved 묶음 = 다시 열지 않음', r.b[KF].status === 'resolved' && r.b[KF].resolvedAt === AT);
+    props.push({ id: 'TOPS', status: 'applied', appliedMs: now - 5 * 3600000, title: '구조 보완', recurSig: { rules: ['R14'], funcs: [], events: [] }, targets: ['x.py'], history: [] }); W('.vibe/orch/incidents/T_R14_top.json', { id: 'T_R14_top', rule: 'R14', ms: now - 3600000 });
+    const run = { runs: [{ ms: now - 48 * 3600000, proposal: 'TOPS' }] };
+    r = go([bk(KF, run)], four); chk('상위 3개 밖 ④ 대기 후보는 L4 로 올리지 않음(서명 재발 있어도)', r.b[KF].status === 'wait' && !r.b[`L4|struct|edits|facts_lockrules.py`], Object.keys(r.b).join(','));
+    r = go([bk('L4|struct|edits|facts_lockrules.py', run)], four); chk('상위 3개 밖 ④-2 L4|struct 로 열려 있던 파일도 wait(L4 유지)', r.b['L4|struct|edits|facts_lockrules.py'].status === 'wait' && r.b['L4|struct|edits|facts_lockrules.py'].level === 'L4' && !r.b[KF]);
+    W('.vibe/orch/history/stats.json', { repeatFiles: [{ file: 'facts_lockrules.py', count: 7, defect: 7, request: 0, style: 0 }] }); const three = { 'workbench.js': 31, 'orch-usercheck.js': 17, 'README.md': 15 };
+    r = go([bk(KF)], three); chk('상위 3개 밖 ⑤ S9 항목(12개까지) 밖, 이력 집계 결함 7건 = wait', r.b[KF].status === 'wait' && /7건/.test(r.b[KF].title));
+    fs.rmSync(stF, { force: true }); props.splice(props.findIndex(x => x.id === 'TOPS'), 1); fs.rmSync(path.join(root, '.vibe/orch/incidents/T_R14_top.json'), { force: true }); fs.writeFileSync(ladF, ladKeep); fs.writeFileSync(resF, resKeep); }
+  // 개선안 20261130090553_SELF: 앞선 진단이 있는 L3 반복 수정 묶음 = 진단 다음 날부터의 결함 절이 기준 수 이상일 때만 다시 진단. 표본 = stats.json workbench.js kindDays.defect(11-30 08:34:50), 마지막 진단 2026-11-26 16:40:34
+  { const ladF = path.join(od, 'ladder.json'); const ladKeep = fs.readFileSync(ladF, 'utf8'); const resF = path.join(root, '.vibe/orch/selfcheck/result.json'); const resKeep = fs.readFileSync(resF, 'utf8'); const KW = 'L3|edits|workbench.js';
+    W('.vibe/orch/selfcheck/result.json', { checks: { S9: { items: [{ key: 'S9|file|workbench.js', what: 'workbench.js 7일 안 변경 기록 31건' }] } } });
+    const D0 = { '2026-11-25': 3, '2026-11-26': 2, '2026-11-27': 2 }; const RUN = { ms: 1795678834413, level: 'L3', proposal: '20261126164030_SELF' };
+    const go = (bs, byFile) => { L.init({ history: { stats: () => ({ byFile }) } }); const l = { bundles: {} }; for (const b of bs) l.bundles[b.key] = b; ladW(l); const u = L.update(L.scan()); return { u, b: L.readLadder().bundles[KW], all: L.readLadder().bundles }; };
+    const bk = runs => ({ key: KW, level: 'L3', kind: 'edits', title: 't', evidence: [], status: 'open', firstAt: '2026-11-22T00:00:00+09:00', runs }); const F = (dd, kd) => ({ 'workbench.js': Object.assign({ days: dd }, kd === false ? {} : { kindDays: { defect: dd } }) });
+    let r = go([bk([RUN])], F(D0)); chk('새 결함 ① 진단 뒤 결함 2건 = 진단 목록에 없음, wait, 표시', !r.u.fresh.some(x => x.key === KW) && r.b.status === 'wait' && r.b.statusLabel === '새 결함 2건(기준 4)', JSON.stringify(r.b));
+    r = go([r.b], F(D0)); chk('새 결함 ①-2 다음 회차도 wait 유지(resolved 아님)', r.b.status === 'wait' && !r.b.resolvedAt && r.b.runs.length === 1);
+    r = go([r.b], F(Object.assign({ '2026-11-28': 2 }, D0))); chk('새 결함 ② 11-28 2건을 더해 4건 = 진단 목록에 있음, open, 표시 지움', r.u.fresh.some(x => x.key === KW) && r.b.status === 'open' && !r.b.statusLabel, JSON.stringify(r.b));
+    r = go([bk([{ ms: now - 3600000 }])], F({ '2099-01-01': 9 })); chk('새 결함 ②-2 기준 이상이어도 24시간 간격 조건은 종전', !r.u.fresh.some(x => x.key === KW) && r.b.status === 'open');
+    r = go([bk([])], F(D0)); chk('새 결함 ③ 앞선 진단 없음 = 진단 목록에 있음', r.u.fresh.some(x => x.key === KW) && r.b.status === 'open');
+    r = go([bk([RUN])], F(D0, false)); chk('새 결함 ④ 결함 절 일자 집계 없음 = 종전대로 진단', r.u.fresh.some(x => x.key === KW));
+    r = go([bk([RUN])], {}); chk('새 결함 ④-2 파일 집계 없음 = 종전대로 진단', r.u.fresh.some(x => x.key === KW));
+    props.push({ id: 'NEWD', status: 'applied', appliedMs: now - 5 * 3600000, title: '구조 보완', recurSig: { rules: ['R14'], funcs: [], events: [] }, targets: ['x.js'], history: [] }); W('.vibe/orch/incidents/T_R14_new.json', { id: 'T_R14_new', rule: 'R14', ms: now - 3600000 });
+    r = go([bk([Object.assign({}, RUN, { proposal: 'NEWD' })])], F(D0)); chk('새 결함 ⑤ 재발 서명 R14 1건 = L4|struct 로 올라감', !!r.all['L4|struct|edits|workbench.js'] && r.u.fresh.some(x => x.key === 'L4|struct|edits|workbench.js'), Object.keys(r.all).join(','));
+    r = go([bk([RUN]), Object.assign(bk([RUN]), { key: 'L3|recur|a.js' })], F(D0)); const ur = L.update([{ key: 'L3|recur|a.js', level: 'L3', kind: 'recur', title: 't', why: 'w', evidence: [] }]); chk('새 결함 ⑥ 다른 종류(recur) 묶음 = 종전대로 진단', ur.fresh.some(x => x.key === 'L3|recur|a.js'));
+    props.splice(props.findIndex(x => x.id === 'NEWD'), 1); fs.rmSync(path.join(root, '.vibe/orch/incidents/T_R14_new.json'), { force: true }); L.init({ history: { stats: () => null } }); fs.writeFileSync(ladF, ladKeep); fs.writeFileSync(resF, resKeep); }
   // S15
   const sc =require(path.join(dir, 'orch-selfcheck')); sc.init({ paths: () => p, vmDir: dir, timer: false, incidents: false, autoSync: false, inventory: false, docStyle: false });
   const r = await sc.run(['S15'], '시험'); const k = r.checks.S15;

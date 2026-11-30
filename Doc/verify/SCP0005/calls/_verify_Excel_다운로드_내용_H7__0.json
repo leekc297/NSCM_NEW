@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1932,
-  "at": "2026-11-25T16:25:08.372Z",
-  "user": "bindy122678",
+  "dur": 2637,
+  "at": "2026-11-27T02:18:04.826Z",
+  "user": "minyonglee1",
   "test": "Excel 다운로드 내용(H7)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 599,
-  "at": "2026-11-25T16:25:11.194Z",
-  "user": "bindy122678",
+  "rows": 8081,
+  "dur": 3627,
+  "at": "2026-11-27T02:18:10.035Z",
+  "user": "minyonglee1",
   "test": "Excel 다운로드 내용(H7)"
  }
 ]

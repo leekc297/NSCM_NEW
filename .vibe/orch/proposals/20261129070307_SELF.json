@@ -1,0 +1,135 @@
+{
+  "id": "20261129070307_SELF",
+  "at": "2026-11-29T07:03:07+09:00",
+  "ms": 1795903387666,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/run_verify.py|부하표본loadsamplern행이ene단계에만있음소요만기록하고부하표",
+  "title": "사용자 지시 R277 같은 문제: tools/Harness/verify/run_verify.py:1579 부하 표본(LoadSampler, 1532행)이 E2E 단계에만 있음. 소요만 기록하고 부하 표본이 없는 단계: eg_chain.py 4748.7초, asis_l",
+  "evidence": "규칙 R277 \"오래 걸리는 측정 단계는 실행 내내 정한 간격으로 PC 부하(CPU, 여유 메모리, 프로세스 수와 메모리)를 표본으로 기록하고 끝에 요약을 남김\" (원래 지시 2026-11-29 06:42 \"Add load sampling\") · tools/Harness/verify/run_verify.py:1579 run([py, os.path.join(HERE, 'eg_chain.py'), mid, '--asis', asis])",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "LoadSampler 시작과 정리를 E2E 안에서 실행 전체(또는 eg, diff, post, docs 단계마다 try/finally)로 옮기고 stage() 에서 e2e_shard.STATE 의 phase 에 단계 이름, workers 에 1 을 적음. 단계별로 시작하면 append=True 로 같은 load_samples.csv 에 이어 씀. 간격 e2eLoadSampleSec, 0 = 끔, 실패 때 WARN 뒤 계속은 그대로 지킴. 판정과 작업자 수 기준은 바꾸지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/run_verify.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:04:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T07:09:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2216, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self0704"
+    },
+    {
+      "at": "2026-11-29T07:09:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T07:31:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T07:31:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. run_all.js 반영 전 'ALL OK 파일 127/127 PASS 2216 FAIL 0 재실행 0 삭제 0 342.5s'(2026-11-29 07:09:49) → 반영 뒤 'ALL OK 파일 127/127 PASS 2218 FAIL 0 재실행 0 삭제 0 335.9s'(2026-11-29 07:19:59). run_verify.py --selftest 반영 전 'selftest OK'(PASS 8) → 반영 뒤 'selftest OK'(PASS 13, 부하 기록 5건 추가: 단계 칸, 요약과 정리, 이어 쓰기, 간격 0, 시작 · 변경 32개 파일 · 대상 목록 밖 변경 31개: Doc/verify/_ENGINE_MASTER.md, Doc/verify/_engine_selfcheck.json, tools/AsisFacts/src/CsExtractor.cs, tools/AsisFacts/src/CsModel.cs, tools/AsisFacts/src/Link.cs, tools/AsisFacts/src/Program.cs",
+      "log": ".vibe\\logs\\2026-11-29T07-09-27_claude_orch.log",
+      "sec": 980,
+      "costUsd": 1.9561305999999998,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/src/CsExtractor.cs",
+        "tools/AsisFacts/src/CsModel.cs",
+        "tools/AsisFacts/src/Link.cs",
+        "tools/AsisFacts/src/Program.cs",
+        "tools/AsisFacts/src/Semantic.cs",
+        "tools/AsisFacts/src/Values.cs",
+        "tools/AsisFacts/verify/traptest.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/checker_scan_ignore.csv",
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/dict_sweep.py",
+        "tools/Harness/verify/eg_chain.py",
+        "tools/Harness/verify/engine_selfcheck.py",
+        "tools/Harness/verify/guess_scan.py",
+        "tools/Harness/verify/proof_backlog.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/tobe_rule_registry.py",
+        "tools/Harness/verify/trace_all.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/AsisFacts/tests/trap/06.UIL/I/TrapInst.cs",
+        "tools/AsisFacts/tests/trap/06.UIL/I/TrapInst.csproj",
+        "tools/AsisFacts/tests/trap/06.UIL/I/TrapLoose.cs",
+        "tools/AsisFacts/tests/trap/06.UIL/I/TrapLoose2.cs",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/Harness/verify/session_work_scan.py"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "오래 걸리는 측정 단계는 실행 내내 정한 간격으로 PC 부하(CPU, 여유 메모리, 프로세스 수와 메모리)를 표본으로 기록하고 끝에 요약을 남김 규칙을 tools/Harness/verify/run_verify.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R277|tools/Harness/verify/run_verify.py",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795903437900,
+  "autoFp": "a347eb1423",
+  "applyStartMs": 1795903766855,
+  "verifyJudge": {
+    "at": "2026-11-29T07:25:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self0704",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795905063406,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 ALL OK 파일 127/127 PASS 2216 FAIL 0 → 반영 뒤 ALL OK 파일 127/127 PASS 2218 FAIL 0. 늘어난 PASS 2건은 t_orch_history.js 35 → 37(이번에 고치지 않은 파일). 웹뷰 파일 변경 없음, t_webview_syntax.js 는 run_all 안에서 PASS 24"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "run_all.js 반영 전 'ALL OK 파일 127/127 PASS 2216 FAIL 0 재실행 0 삭제 0 342.5s'(2026-11-29 07:09:49) → 반영 뒤 'ALL OK 파일 127/127 PASS 2218 FAIL 0 재실행 0 삭제 0 335.9s'(2026-11-29 07:19:59). run_verify.py --selftest 반영 전 'selftest OK'(PASS 8) → 반영 뒤 'selftest OK'(PASS 13, 부하 기록 5건 추가: 단계 칸, 요약과 정리, 이어 쓰기, 간격 0, 시작 실패 WARN). engine_selfcheck.py --if-changed 반영 뒤 '[selfcheck] PASS' 189.1초, PY_UNDEF 0, SELFTEST_PY 0(반영 전 미실행)",
+    "note": "실화면 측정 미실행(CheckList 재수행 금지), load_samples.csv 의 단계별 행은 다음 CheckList 실행 뒤 확인 필요. 편집은 Edit 도구로 필요한 줄만 고침. git diff --stat(추가 207, 삭제 5)에는 커밋 전부터 있던 다른 변경이 포함됨"
+  },
+  "snap": "prop_20261129070307_SELF"
+}

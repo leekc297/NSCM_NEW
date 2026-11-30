@@ -135,6 +135,25 @@ const endStopped = (name, runId, by) => { const e = endsOf(runId); chk(`${name}:
   chk('R11, R1, R2, R5 사건 0건', !incs.some(x => /^(R11|R1|R2|R5)$/.test(x.rule)), JSON.stringify(incs.map(x => [x.rule, x.screen, x.title])));
   chk('R14 사건 = ④ 1건', incs.filter(x => x.rule === 'R14').length === 1 && incs.find(x => x.rule === 'R14').screen === 'TST0004', JSON.stringify(incs.filter(x => x.rule === 'R14').map(x => x.screen)));
 
+  // 개선안 20261127102322_SELF(L4 원장 20261126001528_VISION 단계 2): 사례를 재발 서명으로 다시 판정. 서명 = 20261122000646_SELF 소급분과 같음
+  { const rs = require(path.join(dir, 'orch-recursig'));
+    const SIG = { rules: ['R14', 'R11', 'R5|gone'], funcs: ['workbench.js:endRun', 'workbench.js:stopInst', 'workbench.js:abortRunningChains', 'job-runner.js:stop', 'job-runner.js:stopScreen', 'job-runner.js:requeueScreen', 'job-runner.js:dispose'], events: ['user.stop runId 없음 실행 중'] };
+    const ns = rs.norm(SIG); chk('서명 정규화: 규칙 3 · 함수 7 · 이벤트 조건 1(runId 없음, 실행 중)', ns && ns.rules.length === 3 && ns.funcs.length === 7 && ns.events.length === 1 && ns.events[0].type === 'user.stop' && ns.events[0].noRunId && ns.events[0].running, JSON.stringify(ns));
+    chk('빈 서명 = null', rs.norm({ rules: ['x'], funcs: ['bad'], events: [] }) === null);
+    const ev = readEv(); const per = {}; const all = rs.hits(SIG, { incidents: incs, events: ev, sinceMs: 0 });
+    for (const it of all.items) { const scr = it.kind === 'incident' ? ((incs.find(x => x.id === it.id) || {}).screen || '') : it.screen; per[scr] = (per[scr] || 0) + 1; }
+    const screens = [...new Set(ev.filter(e => /^TST\d+$/.test(e.screen || '')).map(e => e.screen))].sort();
+    console.log(`  서명 판정 사례 ${screens.length}개: ${screens.map(s => `${s} ${per[s] || 0}`).join(', ')}`);
+    chk('사례 전부 서명 재판정: 재발 = ④ TST0004 R14 1건만 · runId 없는 체인 없는 창 중지(TST0011) 0건', screens.length >= 10 && all.n === 1 && all.rules.R14 === 1 && all.events === 0 && per.TST0004 === 1 && Object.keys(per).length === 1, JSON.stringify({ n: all.n, rules: all.rules, per }));
+    const t0 = Date.now() + 60000; const fake = ev.concat([{ type: 'chain.start', ms: t0, wb: 99, screen: 'TST0099', runId: 'TST0099_x' }, { type: 'user.stop', ms: t0 + 5, wb: 99, screen: 'TST0099', runId: '', by: '중지 단추' }, { type: 'chain.end', ms: t0 + 10, wb: 99, screen: 'TST0099', runId: 'TST0099_x' }, { type: 'user.stop', ms: t0 + 20, wb: 99, screen: 'TST0099', runId: '', by: '중지 단추' }]);
+    const h2 = rs.hits(SIG, { incidents: [], events: fake, sinceMs: t0 - 1 });
+    chk('재발 사본: 실행 중 runId 없는 중지 1건 = 재발 1 · 체인 끝난 뒤 중지 = 0', h2.events === 1 && h2.n === 1 && h2.items[0].ms === t0 + 5, JSON.stringify(h2));
+    const r5 = rs.hits(SIG, { incidents: [{ rule: 'R5', sig: 'R5|gone|chain|c_x', ms: 10 }, { rule: 'R5', sig: 'R5|🔎 CheckList', ms: 11 }, { rule: 'R5', sig: 'R5|reloadcut|vm', ms: 12 }], events: [], sinceMs: 0 });
+    chk("규칙 'R5|gone' = 끝 기록 없이 사라짐만 · 진행 없음, 창 다시 로드 끊김 R5 는 아님", r5.n === 1 && r5.rules['R5|gone'] === 1, JSON.stringify(r5));
+    const pair = rs.hits(SIG, { incidents: [], events: [{ type: 'chain.start', ms: 100, pid: 7, wb: 3, screen: 'S1', runId: 'S1_a' }, { type: 'user.stop', ms: 200, pid: 7, wb: 3, screen: 'S1', runId: '' }, { type: 'user.stop', ms: 215, pid: 7, wb: 'J:S1', screen: 'S1', runId: 'S1_a' }, { type: 'chain.start', ms: 300, pid: 8, wb: 1, screen: 'S2', runId: 'S2_a' }, { type: 'user.stop', ms: 400, pid: 9, wb: 1, screen: 'S3', runId: '' }], sinceMs: 0 });
+    chk('runId 없는 줄 2초 안 runId 짝 줄 = 재발 아님 · 다른 pid 의 열린 체인 = 실행 중 아님', pair.n === 0, JSON.stringify(pair));
+    chk('효력 시각 뒤만 셈(sinceMs 미래 = 0)', rs.hits(SIG, { incidents: incs, events: ev, sinceMs: Date.now() + 3600000 }).n === 0);
+    global.__runEndSig = SIG; }
   // digest stoppedBy: chain.end stopBy · user.stop runId 로 분류
   const agent = require(path.join(dir, 'orch-agent')); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] });
   const im = require(path.join(dir, 'orch-improve')); const d = im.digest(7); const c = k => d.chains.find(x => x.chain === k) || { stoppedBy: {} };
@@ -145,6 +164,9 @@ const endStopped = (name, runId, by) => { const e = endsOf(runId); chk(`${name}:
   { const s = d.steps.find(x => x.key === 'T.slow'); const se = readEv().filter(e => e.type === 'step.end' && e.task === 'T.slow');
     chk('digest 단계 T.slow = 실패 0(중지 단계는 CANCEL · step.end stopped)', s && s.n === 1 && s.fail === 0 && se.length === 1 && se[0].status === 'CANCEL' && se[0].stopped === true, JSON.stringify({ s, se: se.map(x => ({ status: x.status, stopped: x.stopped })) })); }
 
+  { const SIG = global.__runEndSig; const a = im.add({ title: '서명 저장 시험', targets: ['x.js'], impact: 'fix', level: 'L3', recurSig: SIG }, 'self'); const pr = a && a.id ? im.get(a.id) : null;
+    chk('개선안 등록 때 recurSig 정규화 저장', pr && pr.recurSig && pr.recurSig.funcs.length === 7 && pr.recurSig.rules.join() === 'R14,R11,R5|gone', JSON.stringify(pr && pr.recurSig));
+    const b = im.add({ title: '서명 없는 시험', targets: ['y.js'], impact: 'fix', level: 'L3' }, 'self'); chk('서명 없으면 recurSig 필드 없음', b && b.id && !('recurSig' in im.get(b.id))); }
   w.dispose(); st.dispose(); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

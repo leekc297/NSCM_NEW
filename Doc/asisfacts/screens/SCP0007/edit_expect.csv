@@ -1,5 +1,5 @@
 ﻿column,asis_visible,new_row,existing_row,new_row_cond,existing_cond,ambiguous,ref,control,sheet
-DIVISION_ID,Y,COND,N,"RULES:[{""g"": ""!(SRCH(cboInputStatus)==\""R\"") && SRCH(cboInputStatus)==\""C\"" && RAW(strSel_Division!=null) && RAW(strSel_Division.Length==2)"", ""lock"": ""Y"", ""ref"": ""InsertButton:411""}]",잠금 (EditButton:453),,기존행 SCP0007_BOD:453 LockColumn | 신규행 SCP0007_BOD:411 LockRange,,BOD
+DIVISION_ID,Y,COND,N,"RULES:[{""g"": ""!(SRCH(cboInputStatus)==\""R\"") && SRCH(cboInputStatus)==\""C\"" && RAW(strSel_Division.Length==2)"", ""lock"": ""Y"", ""ref"": ""InsertButton:411""}]",잠금 (EditButton:453),,기존행 SCP0007_BOD:453 LockColumn | 신규행 SCP0007_BOD:411 LockRange,,BOD
 CUSTOMER,Y,COND,N,"RULES:[{""g"": ""!(SRCH(cboInputStatus)==\""R\"") && SRCH(cboInputStatus)==\""C\"""", ""lock"": ""Y"", ""ref"": ""InsertButton:414""}]",잠금 (EditButton:453),,기존행 SCP0007_BOD:453 LockColumn | 신규행 SCP0007_BOD:414 LockRange,,BOD
 FROM_SITE_CODE,Y,Y,N,,잠금 (EditButton:453),,기존행 SCP0007_BOD:453 LockColumn,,BOD
 FROM_CITY,Y,COND,N,"RULES:[{""g"": ""!(SRCH(cboInputStatus)==\""R\"") && SRCH(cboInputStatus)==\""C\"""", ""lock"": ""Y"", ""ref"": ""InsertButton:415""}]",잠금 (EditButton:453),,기존행 SCP0007_BOD:453 LockColumn | 신규행 SCP0007_BOD:415 LockRange,,BOD

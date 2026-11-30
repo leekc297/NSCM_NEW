@@ -11,6 +11,7 @@ import { typeCell, recordTouched, classifyNoCall, notePrecheck, precheckHints, r
 import { identExclude, emptyLike, sameRestore, sheetCols, sheetOfGrid, cellRuleOf, pickFreeInt, msgLabelOf, groupMembers, groupFillValue, groupCandidates } from './rowlink';  // T534 · 2026-11-25 T555·T557·T558 · T599 묶음 필수
 import { fillPrereq } from './prereq';
 import { asisInsertNoop } from './newrow';
+import type { Snap } from './savecheck';
 
 export type CrudPlan = { keyColumns?: string[]; sample?: { div?: string } };
 export type CrudOutcome = {
@@ -52,6 +53,29 @@ export async function deferDbCleanup(nscm: Nscm, menu: string, markCol: string, 
   } catch (e) { return { ok: false, why: `ledger_guard record 예외 ${String(e).split('\n')[0].slice(0, 120)}` }; }
 }
 
+// D4 같은 저장 왕복은 한 번만(2026-11-29 개선안 20261129154320_VISION) — crud 시험의 기존 행 수정 저장 왕복(저장 → 재조회 반영 → 원복 저장 → 복원 확인)이 끝까지 통과하면 Doc/verify/<ID>/_save_obs.json 에 남긴다.
+//   읽는 쪽 = _verify.spec.ts 수정 저장 경로(editSaveProbe). 같은 실행, 같은 계정, 같은 조회 본문, 저장 키를 바꾸지 않은 왕복만 씀(조건은 readSaveObs). 저장 전후 DB 스냅샷을 같이 남겨 DB 대조 행도 같은 기록으로 판정한다.
+//   남기지 않음 = crud 시험이 아닌 호출, 저장 실패, 미반영, 미복원, 스냅샷 실패. 끄기 = E2E_SAVE_OBS=0(남기기), VERIFY_SAVE_REUSE=0(읽기)
+export type SaveObsCall = { sheet: string; btn: string; status: number; req?: string; res?: string; body?: string };
+export type SaveObs = { menu: string; user: string; at: string; search: string; binding: string; changed: string[]; out: CrudOutcome; calls: SaveObsCall[]; snapA: Snap; snapB: Snap };
+const saveObsFile = (menu: string) => path.join(__dirname, '..', '..', '..', 'Doc', 'verify', menu, '_save_obs.json');
+/** 시트, 버튼마다 마지막 조회 요청 본문(같은 조회인지 비교) */
+export function searchSig(nscm: Nscm): string {
+  const m = new Map<string, string>(); for (const c of nscm.allCalls) if (/SEARCH/i.test(c.btn)) m.set(`${c.sheet}/${c.btn}`, c.body || '');
+  return m.size ? JSON.stringify([...m].sort((a, b) => (a[0] < b[0] ? -1 : 1))) : '';
+}
+/** 같은 실행의 crud 저장 왕복 기록. runId = VERIFY_RUN_ID(실행 시작 시각 yyyymmddHHMMSS) · 실행 시작 뒤 2시간 안의 기록만. 어긋나면 null(호출부가 종전대로 저장 왕복) */
+export function readSaveObs(menu: string, user: string, search: string, runId: string, saveKeys: string[]): SaveObs | null {
+  const t = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(runId); if (!t || !user || !search) return null;
+  try {
+    const o = JSON.parse(fs.readFileSync(saveObsFile(menu), 'utf8')) as SaveObs; const at = Date.parse(o.at || '');
+    const start = new Date(+t[1], +t[2] - 1, +t[3], +t[4], +t[5], +t[6]).getTime(); const keys = new Set(saveKeys.map(k => k.toUpperCase()));
+    if (o.menu !== menu || o.user !== user || o.search !== search || !(at >= start) || !(Date.now() - at < 7_200_000)) return null;
+    if (!o.changed.length || [o.binding, ...o.changed].some(b => keys.has(b.toUpperCase()))) return null;
+    const u = o.out; return u.mode === 'edit-save' && u.editable === true && u.saved && u.found && u.restored && !u.lost && !u.saveErrors.length && o.calls.length && o.snapA && o.snapB ? o : null;
+  } catch { return null; }
+}
+
 // 셀 표시값 → 바꿔 볼 값(숫자 +1 · Y/N 토글 · 그 외 뒤에 X) 과 복원 입력값
 function nextValue(orig: string): { next: string; restore: string } {
   const t = orig.trim();
@@ -85,7 +109,12 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
   const countSave = () => { const c = nscm.calls.slice(callsBefore).filter(x => /SAVE|INS|UPD|DEL/i.test(x.btn)); out.saveCalls = c.length; return c; };
   // 2026-11-07 T154(SCP0122 authcrud): nscm.save() 의 calls 는 저장 구간의 모든 call-proc(SEARCH 포함) — 길이>0 으로 '저장 성공' 을 판정하면 SAVE 없이 SEARCH 만 있어도 saved=Y
   //   (사내 SCM_COM_SQL_LOG 18:56~19:10 SAVE 0건인데 saved=Y found=N → 'J2 재조회 후 신규 행 존재' 허위). SAVE 계열만 센다
-  const saveOf = (cs: { btn: string; status: number }[]) => cs.filter(c => /SAVE|INS|UPD|DEL/i.test(c.btn));
+  const saveOf = <T extends { btn: string; status: number }>(cs: T[]): T[] => cs.filter(c => /SAVE|INS|UPD|DEL/i.test(c.btn));
+  // D4 저장 왕복 기록(crud 시험만): 조회 본문은 편집 전 값, 스냅샷은 30초 안에 못 뜨면 기록하지 않음. DB 스냅샷 대상 표가 없는 화면(cleanup_spec.json)은 읽는 쪽도 쓰지 않으므로 남기지 않음
+  const obs: { on: boolean; menu: string; search: string; item: unknown; a: Snap | null; b: Snap | null } = { on: false, menu: ((plan as { menuId?: string }).menuId || process.env.VERIFY_ID || nscm.curMenu || '').toUpperCase(), search: searchSig(nscm), item: null, a: null, b: null };
+  obs.on = !!obs.menu && !opt.mode && !opt.onBeforeSave && /\.crud\.spec\.ts$/.test(info.file) && process.env.E2E_SAVE_OBS !== '0' && !process.env.CL_MUTATE && !process.env.CL_SELFTEST_BASE && !process.env.VERIFY_NO_SAVE && !process.env.CL_FAKE_SAVE;
+  if (obs.on) try { fs.rmSync(saveObsFile(obs.menu), { force: true }); const sp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'Harness', 'verify', 'cleanup_spec.json'), 'utf8'))[obs.menu] || {}; obs.on = [...(sp.tables || []), ...(sp.unresolved_tables || [])].length > 0; } catch { obs.on = false; }
+  const obsSnap = async (item: unknown): Promise<Snap | null> => { if (!item) return null; try { const { execFileSync } = await import('child_process'); return JSON.parse(execFileSync('python', [path.join(__dirname, '..', '..', 'Harness', 'verify', 'db_snapshot.py'), obs.menu, JSON.stringify(item)], { encoding: 'utf8', timeout: 30_000, maxBuffer: 64 * 1024 * 1024 })) as Snap; } catch { return null; } };
   // 2026-11-06: DOM 행 수만 보면 가상화 그리드가 아직 안 그려졌을 때 0(SCP0084 '조회 행 0' — 같은 실행의 다른 테스트는 10,274행) → 컨트롤 행 수와 큰 값
   const rows = Math.max(await nscm.gridRowCount(0), await probe.rowCount(nscm.page).catch(() => 0));
 
@@ -144,7 +173,7 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
         else out.notes.push(`필수 칸(${rq.join(',')}) 채워진 행 없음 — 종전 후보`);
       } }
     if (!ordered.length) { out.editable = false; out.notes.push('편집 가능 셀 없음'); countSave(); annotate(info, out); return out; }
-    const S: { col: number; colIdx: number; row: number; orig: string; nv: { next: string; restore: string } | null; key: string; binding: string; item0: Record<string, unknown> | null } = { col: -1, colIdx: -1, row: -1, orig: '', nv: null, key: '', binding: '', item0: null };
+    const S: { col: number; colIdx: number; row: number; orig: string; nv: { next: string; restore: string } | null; key: string; binding: string; item0: Record<string, unknown> | null; changed: string[] } = { col: -1, colIdx: -1, row: -1, orig: '', nv: null, key: '', binding: '', item0: null, changed: [] };
     const metaB = byMeta ? await nscm.gridColumnsMeta(0) : null;
     for (const c of ordered) {
       // 2026-11-06(SCP0084 조치 필요 1·2·3·16번 허위 FAIL): 컬럼 정의 후보는 화면 beginningEdit 가 막는 칸(공용 DataGrid INPUT_TP_CD='S' 잠금)일 수 있다 —
@@ -162,8 +191,8 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
       const kb = (await probe.rowItem(nscm.page, c.row).catch(() => null)) as Record<string, unknown> | null;
       try { await nscm.setCell(c.row, c.col, cand.next, 0); } catch { await nscm.page.keyboard.press('Escape').catch(() => undefined); continue; }
       // 2026-11-06 T74: 이 칸 입력이 같은 행의 저장 키를 바꾸면(연동 칸) 실저장하지 않는다 — 재조회로 입력을 버리고 다음 후보
-      let bindHit = '';
-      if (kb) { const ka = (await probe.rowItem(nscm.page, c.row).catch(() => null)) as Record<string, unknown> | null; const chAll = ka ? Object.keys(ka).filter(k => !/^(CRUD_TYPE|_SEL|ROW_STATUS|STATUS|_ROW_INDEX)$/i.test(k) && String(kb[k] ?? '') !== String(ka[k] ?? '')) : []; const ch = chAll.filter(k => exK.size && exK.has(k.toUpperCase())); if (ch.length) { out.notes.push(`저장 키 연동 칸 제외(${ch.join(',')})`); await nscm.search().catch(() => undefined); await nscm.clearDialogs().catch(() => undefined); continue; } if (chAll.length === 1) bindHit = chAll[0]; }
+      let bindHit = ''; let chNow: string[] = [];
+      if (kb) { const ka = (await probe.rowItem(nscm.page, c.row).catch(() => null)) as Record<string, unknown> | null; const chAll = ka ? Object.keys(ka).filter(k => !/^(CRUD_TYPE|_SEL|ROW_STATUS|STATUS|_ROW_INDEX)$/i.test(k) && String(kb[k] ?? '') !== String(ka[k] ?? '')) : []; const ch = chAll.filter(k => exK.size && exK.has(k.toUpperCase())); if (ch.length) { out.notes.push(`저장 키 연동 칸 제외(${ch.join(',')})`); await nscm.search().catch(() => undefined); await nscm.clearDialogs().catch(() => undefined); continue; } chNow = chAll; if (chAll.length === 1) bindHit = chAll[0]; }
       let after = (await (await nscm.gridCell(c.row, c.col, 0)).innerText().catch(() => '')).trim();
       // 2026-11-20 T432(SCP0028 V-4121e73d '저장 후 재조회에 수정값이 없음 — 허위 성공 의심'): 숫자 칸에 '12801' 을 쳤는데 글자가 빠져 '1'·'12'·'1280' 이 들어갔다(저장 요청 lotSize 실측).
       //   종전엔 표시값이 원값과 다르기만 하면 입력 성공으로 보고 기대값 '12801' 로 재조회를 대조해 FAIL 로 적었다 → 숫자 칸은 표시값이 입력값과 같아야 채택.
@@ -177,7 +206,7 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
         if (!tc.ok || nrmN(after2) !== nrmN(cand.next)) { out.notes.push(`[입력 경로 실패] ${bT || 'col' + c.col} '${cand.next}' 입력 → 표시 '${after}'(글자 누락) · 재입력(${tc.how}) → '${after2}' — 입력 버리고 다음 후보(T432)`); await nscm.search().catch(() => undefined); await nscm.clearDialogs().catch(() => undefined); continue; }
         out.notes.push(`입력 글자 누락 '${after}' → 재입력(${tc.how}) '${after2}'(T432)`); after = after2;
       }
-      if (after !== c.text && after !== '') { S.col = c.col; S.colIdx = mi(c); S.row = c.row; S.orig = c.text; S.nv = cand; S.key = await nscm.rowKey(c.row); S.binding = bindHit; S.item0 = kb; break; }
+      if (after !== c.text && after !== '') { S.col = c.col; S.colIdx = mi(c); S.row = c.row; S.orig = c.text; S.nv = cand; S.key = await nscm.rowKey(c.row); S.binding = bindHit; S.item0 = kb; S.changed = chNow; break; }
       await nscm.page.keyboard.press('Escape').catch(() => undefined);
     }
     const col = S.col, row = S.row, orig = S.orig, key = S.key; let nv = S.nv;
@@ -199,6 +228,7 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
       const dataRow = await nscm.page.evaluate(`(() => { const el = [...document.querySelectorAll('.wj-flexgrid')].find(e => e.offsetParent !== null); const c = el && el['$WJ-CTRL']; if (!c) return ${row}; const vr = c.viewRange; return (vr && vr.row > 0 ? vr.row : 0) + ${row}; })()`) as number;
       const identity = await probe.rowIdentity(nscm.page, dataRow, identEx);
       if (opt.onBeforeSave) await opt.onBeforeSave(dataRow);  // 저장 전 DB 스냅샷(원복 전 비교용 · 2026-10-31)
+      if (obs.on) { info.setTimeout(info.timeout + 60_000); obs.item = await probe.rowItem(nscm.page, dataRow).catch(() => null); obs.a = await obsSnap(obs.item); }  // D4
       // 2026-11-09 T175(SSP0024 15:11 실저장 미기록): edit-save 실저장도 편집 전 행을 touched_rows 에 남긴다 — 종전엔 cellRoundTrip·realsave 만 기록해
       //   restore_touched 기준 시각이 첫 저장보다 늦어(15:12:10) 15:11 저장의 이력(_H) 2행을 못 찾았다
       if (S.item0) recordTouched(S.item0, new Date(Date.now() - 3_000 - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 19));
@@ -215,6 +245,7 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
       { const sc = saveOf(s1.calls); out.saved = !ERR.test(s1.message || '') && sc.every(c => c.status < 400) && sc.length > 0;
       if (!out.saved) out.saveErrors.push(`SAVE: ${s1.message || (sc.length ? sc.map(c => `${c.btn} HTTP ${c.status}`).join(',') : 'SAVE call-proc 없음')}`); }
       if (opt.onAfterSave) await opt.onAfterSave(out.saved);
+      if (obs.on && out.saved && obs.a) obs.b = await obsSnap(obs.item);  // D4 원복 저장 전
       await nscm.search(); T('재조회');
       // 행 전체 값으로 같은 행을 찾는다 — 유일하지 않으면 원복하지 않는다(다른 행 덮어쓰기 방지, 2026-10-31)
       await nscm.page.waitForTimeout(800); await probe.waitRows(nscm.page, 30_000).catch(() => undefined);
@@ -246,7 +277,13 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
       // 저장은 됐는데 복원 전에 끊긴 경우 — 앞 칸 키로 찾아 넣으면 다른 행을 덮어쓸 수 있어 자동 재시도하지 않는다(2026-10-31). 원값을 보고해 수동 원복
       if (out.saved && !out.restored) out.notes.push(`⚠ 수동 원복 필요 — 행 [${key}] ${colName} 원값 '${orig}'`);
     }
-    countSave(); annotate(info, out); return out;
+    countSave(); annotate(info, out);
+    if (obs.on && obs.a && obs.b && obs.search && out.saved && out.found && out.restored && !out.lost && !out.saveErrors.length && S.changed.length) {  // D4 저장 왕복 기록
+      const rec: SaveObs = { menu: obs.menu, user: nscm.curUser, at: new Date().toISOString(), search: obs.search, binding: colName, changed: S.changed, out, snapA: obs.a, snapB: obs.b,
+        calls: saveOf(nscm.calls.slice(callsBefore)).map(c => ({ sheet: c.sheet, btn: c.btn, status: c.status, req: c.req, res: c.res, body: c.body })) };
+      try { fs.mkdirSync(path.dirname(saveObsFile(obs.menu)), { recursive: true }); fs.writeFileSync(saveObsFile(obs.menu), JSON.stringify(rec), 'utf8'); } catch { /* 기록 실패 = 읽는 쪽이 종전대로 저장 왕복 */ }
+    }
+    return out;
   }
 
   // Insert 가 있는 화면: 마커 행 C → R → U → D, 어떤 경우에도 마커 행 정리

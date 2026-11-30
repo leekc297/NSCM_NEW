@@ -291,6 +291,8 @@ export async function conditionCycle(nscm: Nscm, info: TestInfo, plan: SmokePlan
   let prevBody = bodyOf(base.calls);
   const found: Array<{ name: string; top: number; left: number; kind: string; labelRight: number; ctlLeft: number }> = [];
   let k = 0;
+  // T702(2026-11-27 SCP0005 T-50c6a15b To City 팝업 0행 · 값 ''): 앞 글자 조건(To Country)에 넣은 시험 글자 'E2E_ZZZ' 가 남은 채 팝업을 열었다. 넣은 칸을 기억해 두고 팝업이 0행이면 비우고 1회 다시 연다
+  const dummyTxt: { name: string; inp: Locator }[] = [];
   for (const f of plan.fields) {
     const name = f.label.replace(/^\s*\*+|\*+\s*$/g, '').trim();
     if (f.excluded) { items.push({ name, kind: f.component || '', verdict: 'NA', note: `제외: ${f.excludedWhy || ''}`.slice(0, 160) }); continue; }
@@ -321,7 +323,17 @@ export async function conditionCycle(nscm: Nscm, info: TestInfo, plan: SmokePlan
         while (!dlg && Date.now() < until) { dlg = await tagPopup(nscm, `p${k}`); if (!dlg) await page.waitForTimeout(300); }
         if (!dlg) { items.push({ name, kind: c.kind, verdict: clickErr ? 'FAIL' : 'ERROR', note: clickErr ? `돋보기 클릭 실패 — ${clickErr}` : '팝업 창을 자동 감지하지 못함 — 수동 확인 필요(SCP0100 Model 팝업은 수동 디버그에서 정상 열림 확인, 2026-10-23)' }); continue; }
         const dsearch = dlg.getByRole('button', { name: /^(조회|Search)(\(F5\))?$/ }).first(); if (await dsearch.isVisible().catch(() => false)) { await dsearch.click({ timeout: 5_000 }).catch(() => undefined); await page.waitForTimeout(1_500); }
-        const row = dlg.locator('.wj-cells .wj-row').first();
+        let row = dlg.locator('.wj-cells .wj-row').first(); let retry = '';
+        if (dummyTxt.length && !(await row.isVisible({ timeout: 8_000 }).catch(() => false))) {
+          // T702: 팝업 0행 → 앞 조건 시험 글자 비우고 다시 열기(1회). 다시 열어도 0행이면 아래 WARN 문구에 함께 적는다
+          await closeVisibleDialogs(nscm); await page.keyboard.press('Escape').catch(() => undefined);
+          const cleared: string[] = []; for (const z of dummyTxt.splice(0)) { await z.inp.fill('', { timeout: 3_000 }).then(() => cleared.push(z.name)).catch(() => undefined); }
+          await icon.click({ timeout: 5_000, force: true }).catch(() => undefined);
+          let d2: Locator | null = null; const u2 = Date.now() + 10_000;
+          while (!d2 && Date.now() < u2) { d2 = await tagPopup(nscm, `p${k}r`); if (!d2) await page.waitForTimeout(300); }
+          if (d2) { dlg = d2; const ds2 = dlg.getByRole('button', { name: /^(조회|Search)(\(F5\))?$/ }).first(); if (await ds2.isVisible().catch(() => false)) { await ds2.click({ timeout: 5_000 }).catch(() => undefined); await page.waitForTimeout(1_500); } row = dlg.locator('.wj-cells .wj-row').first(); }
+          retry = ` · 첫 열기 0행 → 앞 조건 시험 글자 비움(${cleared.join(', ') || '없음'}) 뒤 다시 열기 ${d2 ? `${(await row.waitFor({ state: 'visible', timeout: 8_000 }).then(() => true).catch(() => false)) ? '행 있음' : '여전히 0행'}` : '실패(창 못 찾음)'}`;  /* isVisible 은 기다리지 않아 13:26 측정에서 '여전히 0행'(값 ADALV 채워짐)으로 적힘 */
+        }
         if (await row.isVisible({ timeout: 8_000 }).catch(() => false)) {
           const rowChk = row.locator('input[type="checkbox"]').first(); // 다중 선택 팝업 = 행 체크박스 + OK
           if (await rowChk.isVisible().catch(() => false)) await rowChk.check({ force: true, timeout: 5_000 }).catch(() => undefined);
@@ -332,7 +344,7 @@ export async function conditionCycle(nscm: Nscm, info: TestInfo, plan: SmokePlan
         const closed = !(await dlg.isVisible({ timeout: 3_000 }).catch(() => false));
         if (!closed) { const cb = dlg.getByRole('button', { name: /^(Close|닫기|Cancel|취소)$/i }).first(); if (await cb.isVisible().catch(() => false)) await cb.click({ timeout: 5_000 }).catch(() => undefined); else await page.keyboard.press('Escape').catch(() => undefined); }
         const val = await c.root.locator('input').first().inputValue().catch(() => '');
-        changed = !!val; action = `팝업 열림 · ${closed ? '선택 후 닫힘' : '닫히지 않음(Esc)'} · 값 '${val.slice(0, 30)}'`;
+        changed = !!val; action = `팝업 열림 · ${closed ? '선택 후 닫힘' : '닫히지 않음(Esc)'} · 값 '${val.slice(0, 30)}'${retry}`;
         if (!val) { items.push({ name, kind: c.kind, verdict: 'WARN', note: `${action} — 팝업 행 선택이 칸에 채워지지 않음(데이터 0건이면 정상)` }); continue; }
       } else if (c.kind === 'period') {
         const ins = c.root.locator('input:not([type="hidden"])'); const nIn = await ins.count().catch(() => 0); let v1 = nIn ? await ins.nth(0).inputValue().catch(() => '') : ''; let v2 = nIn > 1 ? await ins.nth(1).inputValue().catch(() => '') : '';
@@ -344,6 +356,7 @@ export async function conditionCycle(nscm: Nscm, info: TestInfo, plan: SmokePlan
         const inp = c.root.locator('input:not([type="hidden"]), textarea').first();
         const v = /model|nick|material|item/i.test(name) ? (plan.sample && plan.sample.item) || 'E2E_ZZZ' : /project|pjt/i.test(name) ? (plan.sample && plan.sample.project) || 'E2E_ZZZ' : 'E2E_ZZZ';
         await inp.fill(v, { timeout: 5_000 }); changed = (await inp.inputValue().catch(() => '')) === v; action = `입력 '${v}'`;
+        if (changed && v === 'E2E_ZZZ') dummyTxt.push({ name, inp });  // T702: 시험 글자를 넣은 칸 기억
       }
     } catch (e) { items.push({ name, kind: c.kind, verdict: 'ERROR', note: `조작 실패: ${String((e as Error).message || e).split('\n')[0].slice(0, 140)}` }); await page.keyboard.press('Escape').catch(() => undefined); continue; }
     if (!changed && c.kind !== 'period') { items.push({ name, kind: c.kind, verdict: c.kind === 'combo' || c.kind === 'radio' ? 'WARN' : 'FAIL', note: `${action} — 값이 바뀌지 않음` }); continue; }

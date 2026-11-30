@@ -26,6 +26,7 @@
 "current","06.UIL\GSCM.DM.Forms.UIL\Plan\DMF0068_DemandManager40\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","1113","result.Rows[0]","result_code","[]"
 "current","06.UIL\GSCM.DM.Forms.UIL\Plan\DMF0068_DemandManager40\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","1115","result.Rows[0]","result_cnt","[]"
 "current","06.UIL\GSCM.DM.Forms.UIL\Plan\DMF0068_DemandManager40\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","btnSPVer_Click","1319","UserInfoContext.Current","TimeZone","[]"
+"shared","06.UIL\GSCM.DM.Plan.UIL\POPUP\DMF0068_VersionPopup.cs","DMF0068_VersionPopup","InitControls","116","UserInfoContext.Current","NowGroupID","[]"
 "legacy","06.UIL\GSCM.DM.Plan.UIL\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","876","dr","PROJECT_CODE","[]"
 "legacy","06.UIL\GSCM.DM.Plan.UIL\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","877","dr","MEASURE","[]"
 "legacy","06.UIL\GSCM.DM.Plan.UIL\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","878","dr","ATTRIBUTE1","[]"
@@ -47,4 +48,3 @@
 "legacy","06.UIL\GSCM.DM.Plan.UIL\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","976","result.Rows[0]","result_code","[]"
 "legacy","06.UIL\GSCM.DM.Plan.UIL\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","SaveData","978","result.Rows[0]","result_cnt","[]"
 "legacy","06.UIL\GSCM.DM.Plan.UIL\DMF0068_DemandManager40.cs","DMF0068_DemandManager40","btnSPVer_Click","1204","UserInfoContext.Current","TimeZone","[]"
-"shared","06.UIL\GSCM.DM.Plan.UIL\POPUP\DMF0068_VersionPopup.cs","DMF0068_VersionPopup","InitControls","116","UserInfoContext.Current","NowGroupID","[]"

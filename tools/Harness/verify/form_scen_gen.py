@@ -1480,6 +1480,10 @@ def selftest():
 
 
 def main(argv):
+    # 2026-11-30 R281: 목록에 없는 옵션(--help, 오타)이면 사용법만 찍고 끝냄. 종전엔 --dry 오타가 시나리오 파일 덮어쓰기로 감
+    bad = {x for x in argv if x.startswith('-')} - {'--selftest', '--dry', '--all', '--asis'}
+    if bad:
+        print(__doc__); return 0 if bad <= {'-h', '--help'} else 2
     if '--selftest' in argv:
         return selftest()
     dry = '--dry' in argv

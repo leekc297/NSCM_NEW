@@ -1,0 +1,45 @@
+{
+  "id": "20261128162909_SELF",
+  "at": "2026-11-28T16:29:09+09:00",
+  "ms": 1795850949376,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/quick.json|세션범위orchautoimprovescope를hookautoimprove",
+  "title": "사용자 지시 R274 같은 문제: tools/VibeManager/quick.json:2661 세션 범위 orch.autoImproveScope 를 hook(auto-improve-on-stop.js 19행)만 읽음. VM 환경설정 항목(quick.json",
+  "evidence": "규칙 R274 \"세션 종료 때 자동으로 도는 기능은 대상 세션 범위를 VM 환경설정 항목으로 두고 기본값은 그 기능을 맡은 세션으로 좁힘\" (원래 지시 2026-11-26 18:59 \"개선 세션만으로 좁힘\") · tools/VibeManager/quick.json:2661 \"hint\": \"Claude Code 작업 턴이 끝날 때 맡은 세션이 없는 VMO 대기 개선안이 있으면 이어서 진행할지 정한다(.claude/hooks/auto-improve-on-stop.js). 값은 tools/Harness/harness.json orch.autoImproveOnStop · 기본 켬 · 세션마다 이어가기 상한 orch.autoImpro",
+  "targets": [
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "harness.json orch 에 \"autoImproveScope\": \"improve\" 를 넣고 VM 환경설정에 improve(개선 세션만), all(전체 세션) 선택 항목을 추가함(steps.json 단계와 set_harness_flag.py 또는 문자열 설정 스크립트)",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/quick.json.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T16:31:33+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T16:41:24+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · set_auto_improve_scope.py 신규, steps.json S8.autoImproveScope, quick.json 환경설정 항목, harness.json orch.autoImproveScope improve, selftest PASS, run_all 124/124 PASS, 설치 폴더 복사(16:41)"
+    }
+  ],
+  "plain": {
+    "what": "세션 종료 때 자동으로 도는 기능은 대상 세션 범위를 VM 환경설정 항목으로 두고 기본값은 그 기능을 맡은 세션으로 좁힘 규칙을 tools/VibeManager/quick.json 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R274|tools/VibeManager/quick.json",
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795851684175
+}

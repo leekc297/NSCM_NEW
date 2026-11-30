@@ -1,0 +1,44 @@
+{
+  "id": "20261127114237_VISION",
+  "at": "2026-11-27T11:42:37+09:00",
+  "ms": 1795747357866,
+  "source": "vision",
+  "status": "applied",
+  "sig": "ui|checklist target progress",
+  "title": "VMW, Workbench 진행 카드에 CheckList 목표 시간(측정 1회와 문서 1판 30분) 대비 경과 표시",
+  "evidence": "checklistTargetMin 참조가 workbench.js, orchestra.js, jobs.js, flow-panel.js, job-runner.js 에 0곳(Grep). 목표 대비 판정은 orch-usercheck.js:109 사후 경고에만 있음. U2 원문 '필요한 시점에 CHECKLIST 작업을 돌려서 볼 수 없다'. 효력 뒤 1판 79.7~113.6분 실행 4건이 끝난 뒤에야 확인됨",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_job_runner.js"
+  ],
+  "before_after": "CheckList 진행 카드 = 단계, 경과만 → '1판 목표 30분 중 N분' 막대, 목표를 넘으면 경고 색과 가장 오래 걸린 단계 이름 표시(harness.json checklistTargetMin 사용)",
+  "verify": "grep -c checklistTargetMin tools/VibeManager/jobs.js tools/VibeManager/workbench.js: 반영 전 0, 0 → 반영 뒤 각 1 이상. t_job_runner.js 반영 전 미측정 → 반영 뒤 목표 초과 표시 시험 1건 늘어 통과",
+  "rollback": "jobs.js, workbench.js, 시험 파일을 .bak_ 사본으로 되돌리고 창 다시 로드",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "표시 보완. 진행 상태와 목표 대비 남은 시간 표시 관행에 맞춤",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T11:56:22+09:00",
+      "by": "S-W",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T12:05:54+09:00",
+      "by": "S-W",
+      "what": "반영 완료(세션 직접 보완) · webview-kit.js kitClTarget, kitClDocStep · jobs.js clLine(CheckList 카드 1판 목표 30분 대비 막대, 초과 = over 경고 색 + 가장 오래 걸린 단계), clTargetMin = harness orch.checklistTargetMin · workbench.js paintCl, CL_TGT, 단계 t0/sec/clEnd. grep checklistTargetMin jobs.js 5, workbench.js 4. t_job_runner 7건 추가 ALL PASS, t_webview_syntax PASS 19, run_all 12:05:23 121/121 PASS 2089 FAIL 0, 설치 폴더 12:05:30. 실화면 미확인(창 다시 로드 뒤)"
+    }
+  ],
+  "plain": {
+    "what": "CheckList 를 돌리는 동안 카드에 '목표 30분 중 몇 분 썼는지'가 보이고, 넘으면 어느 단계에서 늦는지 바로 보임",
+    "risk": "표시만 바뀌고 실행과 판정은 그대로임. 창 다시 로드 뒤 보임",
+    "undo": "개선안 탭 되돌리기 후 창 다시 로드"
+  },
+  "kind": "fix",
+  "claimedBy": "S-W",
+  "waitNote": "",
+  "appliedMs": 1795748754593
+}

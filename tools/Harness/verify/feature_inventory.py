@@ -92,6 +92,8 @@ def build(mid, actions, entries, events, locks, cells):
                 add('DATA_CALL', m, a.get('line'), key, f"{a.get('target')}{a.get('value')}", guard, ref)
                 endpoints_of.setdefault(m, []).append(key)
     for r in locks:
+        if r.get('variant') == 'Y':  # T688 다른 본체 클래스 잠금 = ASIS 행 평가용(기능 목록은 메뉴 기준 클래스)
+            continue
         add('LOCK', r.get('method', ''), r.get('line', ''), (r.get('columns') or r.get('scope') or '')[:120], f"{r.get('api')} locked={r.get('locked')} {r.get('lock_expr') or ''}", r.get('cond', ''), f"lock_rules:{r.get('line')}")
     for r in cells:
         cons = {k: r.get(k) for k in ('max_length', 'min', 'max', 'decimals', 'uppercase') if (r.get(k) or '').strip() not in ('', '0', 'False', 'false')}

@@ -1,0 +1,112 @@
+{
+  "id": "20261130090917_SELF",
+  "at": "2026-11-30T09:09:17+09:00",
+  "ms": 1795997357217,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|orch usercheck.js|prop state one function",
+  "title": "개선안 처리 상태 판정을 함수 하나로 모으고 U11, U21, 진단 사다리, 열린 일 장부가 같이 씀",
+  "evidence": "orch-usercheck.js:143, :224~229, :513~552, orch-ladder.js:76, :384, orch-worklist.js:193, orch-improve.js:502, incidents/20261126_182210_R12_ALL, 20261127_002648_R12_ALL, 20261127_104631_R12_ALL, CHANGELOG.md:996, :1189, :1226~1229, :3413 · 진단 사다리 묶음 L3|edits|orch-usercheck.js",
+  "targets": [
+    "tools/VibeManager/orch-propstate.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "변경 전: 대체 안 따라가기와 사람 판단 대기 판정이 5곳에 따로 있고 조건이 다름. U21 은 userHold, repair.stop 안의 실패를 fail 건수로 셈. 변경 후: 신규 orch-propstate.js 에 lastOf(p, byId)와 stateOf(p, byId)를 둠. stateOf = done(applied, 또는 superseded 를 따라간 마지막 안이 applied), hold(userHold, 또는 repair.at 이 마지막 반영 실패 시각 이후이고 repair.decision 이 stop), open(그 밖). U11 과 U21 은 stateOf 만 봄. U21 은 done 과 hold 를 fail 건수에서 빼고 detail 에 '반영 완료 N건, 사람 판단 대기 N건 제외'로 적음. hold 안은 U11 의 '사람 판단 대기' 경고에 종전대로 나옴. U21 의 recur 경로도 같은 fails 를 씀. orch-ladder.js:76, :384, orch-worklist.js:193 은 lastOf 로 바꾸고 결과는 종전과 같게 함. U3 의 held, claimed(orch-usercheck.js:142~143)는 자동 반영 대기 판정이라 조건을 바꾸지 않음(orch.autoApplyAll 이 userHold 안을 자동 반영하므로 빼면 감시가 약해짐). orch-improve.js:502 는 absorbedInto 도 따라가므로 이번 대상에서 뺌",
+  "verify": "1) t_orch_propstate.js: applied, superseded→applied, superseded→pending, userHold, repair.stop(실패 뒤), repair.stop(실패 전), 되풀이 참조(A→B→A) 7종. 반영 전 파일 없음 → 반영 뒤 7종 통과. 2) t_orch_usercheck.js 에 실제 사례 재현 4건 추가: 182210(대체 안 반영 완료 5건 + userHold 1건) = U21 count 0건, 104631(applied 2건) = 0건, userHold 2건 = U21 count 0건이고 U11 사람 판단 대기 경고 2건, 미처리 apply-failed 2건 = U21 24시간 2건 fail 유지. 반영 전 실행값 미측정(코드 판독: userHold 2건은 fail 1건, 나머지 3건은 기대와 같음). 3) 기존 U21 시험 15건과 U11 시험은 기대값을 바꾸지 않음. 4) orch-usercheck.js, orch-ladder.js, orch-worklist.js 의 'status === 'superseded' && …supersededBy' 따라가기 식: 반영 전 4곳(orch-usercheck.js:523, orch-ladder.js:76, :384, orch-worklist.js:193) → 반영 뒤 기대 0곳. orch-improve.js:502 1곳은 남음",
+  "rollback": "orch-usercheck.js, orch-ladder.js, orch-worklist.js, test/t_orch_usercheck.js 를 .bak_ 로 되돌리고 orch-propstate.js, test/t_orch_propstate.js 를 지움(설치 폴더 같은 태그)",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 원인의 판정 수정 4번(U21 11-20, 11-26, 11-27, U11 11-27). 같은 개선안 20261126153056_SELF 가 두 감지기에서 사건 2건. U21 의 실패 판정 조건이 바뀌어 core",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T09:09:28+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T09:18:27+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · 신규 orch-propstate.js, 3파일 따라가기 식 0곳. t_orch_propstate.js 11건, t_orch_usercheck.js 4건 추가. run_all 133/133 PASS 2465 FAIL 0 339.2초(09:11:57~09:17:37). 설치 폴더 복사 cmp 일치(09:17:54). CHANGELOG S-Z 32차"
+    }
+  ],
+  "plain": {
+    "what": "이미 처리됐거나 사람 판단을 기다리는 개선안을 VMO 가 반영 실패 반복으로 다시 알리지 않음",
+    "risk": "사람 판단 대기로 돌린 안의 실패는 반영 실패 반복 경고에서 빠지고 대기 경고로만 보임",
+    "undo": "VMO 개선안 탭의 되돌리기 단추로 종전 판정으로 돌림"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-propstate.js",
+        "fn": "stateOf"
+      },
+      {
+        "file": "orch-propstate.js",
+        "fn": "lastOf"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "applyFailRepeat"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "repairRetry"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795997907084
+}

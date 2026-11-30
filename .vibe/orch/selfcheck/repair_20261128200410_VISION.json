@@ -1,0 +1,24 @@
+{
+ "proposal": {
+  "id": "20261128200410_VISION",
+  "title": "컨설팅: VMO Claude 결과 JSON 해석 실패 때 같은 세션에 JSON 만 1회 다시 요청하고 실패 위치를 기록(큰 그림 점검, 컨설팅부터)",
+  "evidence": ".vibe/orch/vision/meta.json 2026-11-28T12:06:01 lastResult '결과 JSON 없음', sec 491. 로그 .vibe/logs/2026-11-28T11-57-51_claude_orch.log 결과 json 블록 1개(14,990자)가 77행 3열 'Expecting property name'으로 해석 실패해 개선안 5건 미등록. orch-agent.js:199~204 lastJsonBlock 은 실패 때 null. orch-vision.js:206~207, orch-consult.js:151~153 은 다시 받지 않고 끝냄. runClaude 는 session 을 받고 --resume 을 지원함(orch-agent.js:224, 244, 251).",
+  "targets": [
+   "tools/VibeManager/orch-agent.js",
+   "tools/VibeManager/orch-vision.js",
+   "tools/VibeManager/orch-consult.js",
+   "tools/VibeManager/test/t_json_retry.js"
+  ],
+  "before_after": "JSON 문법 오류면 결과 전체를 버리고 '결과 JSON 없음'만 기록함 → orch-agent.js 에 jsonParseError(text)(마지막 json 블록의 오류 메시지, 행:열)와 jsonOrRetry(r, opts)를 둠. 해석 실패이고 r.session 이 있으면 같은 세션 --resume 으로 '직전 JSON 이 <행:열> 문법 오류. 고친 JSON 코드 블록 1개만 출력' 을 1회 보냄. 큰 그림 점검과 컨설팅이 이 함수를 쓰고, 다시 받아도 실패하면 lastResult 에 'JSON 문법 오류 <행:열>, 다시 받기 실패' 를 적음. 나머지 호출 10곳은 다음 안.",
+  "verify": "반영 때: node tools/VibeManager/test/t_json_retry.js(괄호 누락 텍스트로 오류 위치 77:3 형식 반환, 가짜 runClaude 로 resume 인자 전달과 1회 제한 확인), node tools/VibeManager/test/run_all.js. 반영 뒤: 창 다시 로드 뒤 다음 큰 그림 점검과 컨설팅 meta.json lastResult, events.jsonl claude.start label 재호출 수",
+  "sig": "컨설팅 vmo claude 결과 json 해석 실패 때 같은 세션에 json 만 n회 다시 요청하고 실패 위치를 기록 큰 그림 점검 컨설팅부터"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "20:04:19 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/t_json_retry.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261128200410_VISION"
+}

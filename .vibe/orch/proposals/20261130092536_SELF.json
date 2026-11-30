@@ -1,0 +1,42 @@
+{
+  "id": "20261130092536_SELF",
+  "at": "2026-11-30T09:25:36+09:00",
+  "ms": 1795998336587,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py 명령 글자로 안 보이는 done 과 done 문장에 적힌 새 파일도 vmo 개선안 반영으로 세고 남은 검증 도구를 맡은 영역에 배정",
+  "title": "session_work_scan.py: 명령 글자로 안 보이는 done 과 done 문장에 적힌 새 파일도 VMO 개선안 반영으로 세고, 남은 검증 도구를 맡은 영역에 배정",
+  "evidence": "입력 key W|VERIFY(편집 24, 세션 6, files 15개). ① done 누락: 세션 8b406c0a 가 20261129070319·070320·070321_SELF 를 11-29 07:30:56 에 done(jsonl 1505줄 tool_result 'OK done 20261129070319_SELF' 외 2건)했으나 session_work_state.json dones 에 없음(scratchpad 스크립트 em281.py 로 실행). session_work_scan.py:117 RX_DONE 은 명령 글자만 봄. 그래서 11-29 07:23 편집 5회(engine_selfcheck.py, proof_backlog.py, trace_all.py, backlog_types.py, dict_sweep.py)가 사람 작업으로 셈. 세 안의 targets 는 각 1파일이고 backlog_types.py, dict_sweep.py 는 070320 의 done 이력 문장과 before_after 에만 있음. ② targets 밖 새 파일: 20261128162909_SELF targets = quick.json 뿐, done 문장 'set_auto_improve_scope.py 신규' → 8a8d6c8b 4회(11-28 16:33) 셈. 20261128162910_SELF targets = judge.py 뿐, done 문장 'judge_lockfile_selftest 7건' → 1회(16:34) 셈. 20261126164445_VISION_2 는 '대상 정정: server-service.js'(dones 시각 11-26 17:12:04) 인데 targets 는 workbench.js, harness.json, 시험 1개 → server-service.js 17:02~17:10 편집이 G|VM 에 셈. ③ 남은 14회는 맡은 영역의 부속: row_run, row_probe, grid_absent_guard, sheet_nav_gen, judge_lockfile_selftest, checklist_run = CheckList 검사기(T651·T654 _ENGINE_MASTER.md:656~658, T662·T663 :666~667), asis_sem = 사실 추출 조회(:1791), e2e_shard, dup_audit = CheckList 속도. 속도는 VMO 가 이미 맡음(CHANGELOG 11-29 15:42 '원장에 남은 속도 구현 D2, D3, D4 를 VMO 가 맡을 개선안으로 등록', 16:04 D2, 16:28 D3, 16:51 D4 VMO 반영).",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py",
+    "tools/Harness/rules/vmo_work_areas.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: dones = 명령 글자의 claim_proposal.js done 뿐, 반영 파일 = targets 뿐. 변경 후: (1) feed() 가 사용자 줄의 tool_result 에서 줄 머리 'OK done <개선안 id>' 를 읽어 dones 에 [시각, id] 추가(명령 글자 방식 유지, 같은 id 는 이른 시각 1건). 큰 tool_result 는 줄 머리 정규식만 보고 JSON 해석을 하지 않음. (2) proposal_targets() 가 이력의 '반영 완료(세션 직접 보완)' 문장과 before_after 에 나온 파일 이름(확장자 py, js, ts, csv, json, md)을 더함. 경로 없는 이름은 edit_counts() 에서 같은 세션이 편집한 파일의 basename 과 맞을 때만 씀. 이름이 없는 문장은 종전. (3) 판정 시각 규칙(done 앞 편집만)은 그대로. 옛 상태 파일은 tool_result 를 안 읽은 것이므로 상태에 판 번호를 두어 1회 다시 읽음. (4) vmo_work_areas.csv: CHECKER path_regex 의 파일 묶음 judge → judge(_\\w+)? 로 바꾸고 row_run, row_probe, grid_absent_guard, sheet_nav_gen, checklist_run 추가(기존 식 유지). FACTS path_regex 에 ^tools/Harness/verify/asis_sem\\.py$ 추가. VERIFY 행 앞에 CHKSPEED(CheckList 속도 도구) 행 추가: ^tools/Harness/verify/(e2e_shard|dup_audit)\\.py$, covered, detector 'CheckList 시간 목적(큰 그림 점검 목적 원장)', since 2026-11-29 15:42. VERIFY 행은 uncovered 유지(새 파일이 생기면 계속 올라옴).",
+  "verify": "1) python tools/Harness/verify/session_work_scan.py --selftest ALL PASS(추가 시험: tool_result 'OK done' 만 있는 세션 편집 = vmo_edits, 문장 중간의 'OK done' 은 무시, done 문장의 basename 이 세션 편집 파일과 맞을 때만 vmo_edits, done 뒤 편집은 사람 작업 유지) 2) python tools/Harness/verify/session_work_scan.py --out <임시 파일> JSON 생성. areas 의 VERIFY 에 engine_selfcheck.py, proof_backlog.py, trace_all.py, backlog_types.py, dict_sweep.py, set_auto_improve_scope.py 의 11-28~29 편집 없음, e2e_shard.py 는 CHKSPEED pre_edits, clusters 에 W|VERIFY 없음. G|VM edits 가 반영 전보다 줄고 server-service.js 는 11-26 17:02~17:10 편집이 빠짐 3) python tools/Harness/verify/engine_selfcheck.py PASS. 임시 결과와 실제 .vibe 상태가 섞이지 않게 상태 파일은 사본 경로로 시험",
+  "rollback": "session_work_scan.py, vmo_work_areas.csv 를 반영 전 백업으로 되돌림. 상태 파일은 다음 실행에서 다시 만들어짐",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 셈 결함(개선안 반영 편집을 사람 작업으로 셈)이 20261128214052_SELF 뒤 3가지 경로(스크립트 done, targets 밖 새 파일, 대상 정정)로 다시 나옴",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T09:33:21+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T09:37:02+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · session_work_scan.py RX_DONE_OUT, RX_PFILE, in_targets, REC_V 2. vmo_work_areas.csv CHECKER, FACTS, CHKSPEED. --selftest PASS 48 ALL PASS, engine_selfcheck PASS 신규 0(09:36:52), t_orch_sessionwork 14, t_engine_gate 13 PASS. 상태 사본 비교 W|VERIFY 24 → 없음, G|VM 275 → 152, server-service.js 25회 반영으로 이동. run_all 은 VM 파일 변경 없어 미실행"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|VERIFY|sws_done_areas",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795999022547
+}

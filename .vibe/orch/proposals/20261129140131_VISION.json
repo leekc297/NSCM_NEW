@@ -1,0 +1,262 @@
+{
+  "id": "20261129140131_VISION",
+  "at": "2026-11-29T14:01:31+09:00",
+  "ms": 1795928491523,
+  "source": "vision",
+  "status": "applied",
+  "sig": "asisfacts longrun outside apply",
+  "title": "30분을 넘는 AS-IS 재추출(run.ps1)을 반영 세션 밖의 VMO 작업으로 돌리고, 끝나면 그 결과를 기다리던 개선안을 다시 확인해 종결하거나 이어 반영",
+  "evidence": "events.jsonl claude.end timedOut 2건(ms_run 1800479, 1800443). harness.json:43 agentTimeoutMin 30, orch-agent.js:265 taskkill. 의미 분석 단계 1982.6초(두 안의 실패 진단 기록). 두 번 다 Doc/asisfacts 결과가 새 판과 옛 판으로 섞임(실패 진단 기록). 전체 재추출은 11-29 06:43~07:07 에 사용자 지시로 돌려 끝남(Doc/asisfacts 파일 시각). 그 결과로 20261128235138_SELF 1단계 값은 via DataNoSql UNRESOLVED 52 → 0행인데 안은 apply-failed, needsUser 로 남음(S13 U11 경고). 실패 진단 stop 뒤 다시 보는 조건 없음(orch-selfcheck.js:885-887 repairDue)",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-longrun.js(신규)",
+    "tools/VibeManager/test/t_orch_longrun.js(신규)",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "반영 세션이 재추출을 띄우고 30분에 끊겨 결과 파일이 섞임 → 1) 반영 지시문에 tools/AsisFacts 대상 안은 코드 수정과 자체 시험만 하고 run.ps1 전체 실행은 하지 않으며 longrun 요청을 결과 JSON 에 적게 함 2) VMO 가 측정 체인과 다른 재추출이 없을 때 임시 폴더로 1개만 돌리고 성공했을 때만 Doc/asisfacts 로 한 번에 교체(중간 결과 섞임 없음) 3) 끝나면 그 안의 verify 중 결과 파일 항목을 실행해 통과면 종결, 아니면 남은 수치를 이력에 적고 다시 진단 4) 실패 진단 stop 안 중 사유가 재추출인 것은 endpoint_usage.csv 시각이 stop 뒤면 1회 다시 확인. 진행 시간과 상태를 events.jsonl longrun.start/end 로 기록. 끄기 = orch.longRunEnabled false",
+  "verify": "node tools/VibeManager/test/t_orch_longrun.js: 반영 전 파일 없음 → 두 실제 실패 사례를 넣은 재현 시험(반영 세션에서 run.ps1 실행 안 함, 도중 종료 때 원본 폴더 그대로, stop 안 1회 재확인) 통과. 20261128235138_SELF 상태: 반영 전 apply-failed(needsUser true) → 효력 뒤 첫 확인에서 종결 또는 남은 수치가 이력 1줄. 효력 뒤 AsisFacts 대상 안의 시간 초과: 반영 전 7일 2건 → 관찰 7일 0건",
+  "rollback": "orch.longRunEnabled false 로 끄거나 대상 파일을 반영 백업으로 복원. 신규 파일 2개 삭제. 교체 전 Doc/asisfacts 사본으로 되돌림",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 원인의 반영 실패 2건: 20261128171003_SELF(11-28 18:03:12, 1800초), 20261128235138_SELF(11-29 00:29:43, 1800초). 7일 Claude 시간 초과 2건이 이 2건임",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T14:17:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T14:17:18+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 48개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_engine_gate.js, tools/VibeManager/test/t_fs_retry.js"
+    },
+    {
+      "at": "2026-11-29T14:22:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 128/128개 파일 통과(PASS 2234, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261129_self1417"
+    },
+    {
+      "at": "2026-11-29T14:22:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T14:43:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2274, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-selfcheck.js, orch-longrun.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-29T14:43:31+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 20261128235138_SELF 상태: 반영 전 apply-failed(needsUser true) → 효력 뒤 첫 확인에서 종결 또는 남은 수치가 이력 1줄. (창 다시 로드 뒤 첫 확인이 있어야 함(실제 .vibe 에 쓰지 않음). 반영 전 apply-failed, ) / v3 효력 뒤 AsisFacts 대상 안의 시간 초과: 반영 전 7일 2건 → 관찰 7일 0건 (효력 뒤 7일 경과가 필요함. 반영 전 7일 2건은 개선안 근거 값이며 이번에 다시 세지 않음)"
+    },
+    {
+      "at": "2026-11-29T14:43:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 2건. t_orch_longrun.js: 반영 전 파일 없음 → 반영 뒤 PASS 40 ALL PASS(14:37). run_all.js(시험 파일의 안 ID 와 주석을 고치기 전 14:30 시작): ALL OK 파일 129/129 PASS 2274 FAIL 0 294.6초, 고친 뒤에는 t_orch_longrun.js 만 다시 돌림. doc_style.py: orch-improve.js 위반 0 → 0, orch-selfcheck.js 0 → 0, orch-longrun.js 0(14:37). S1 ok 50개 파일, S4 ok(14:3 · 변경 6개 파일 · 대상 목록 밖 변경 4개: tools/Harness/README.md, tools/VibeManager/WORKLOG.md, tools/VibeManager/orch-longrun.js, tools/VibeManager/test/t_orch_longrun.js",
+      "log": ".vibe\\logs\\2026-11-29T14-22-27_claude_orch.log",
+      "sec": 951,
+      "costUsd": 3.7400824,
+      "files": [
+        "tools/Harness/README.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-longrun.js",
+        "tools/VibeManager/test/t_orch_longrun.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:57+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "AS-IS 소스 전체 다시 읽기(30분 이상)를 VMO 가 따로 돌리고 끝난 뒤 결과를 확인해 기다리던 개선안을 닫음",
+    "risk": "도는 동안 PC 자원을 쓰고, 임시 폴더와 교체 전 사본 용량만큼 디스크를 더 씀(calls.csv 170MB, props.csv 133MB 등)",
+    "undo": "설정을 끄면 종전처럼 사람이 돌림"
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795929436813,
+  "autoFp": "200a3eafef",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "applyStartMs": 1795929746850,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "20261128235138_SELF 상태: 반영 전 apply-failed(needsUser true) → 효력 뒤 첫 확인에서 종결 또는 남은 수치가 이력 1줄.",
+      "why": "창 다시 로드 뒤 첫 확인이 있어야 함(실제 .vibe 에 쓰지 않음). 반영 전 apply-failed, needsUser true. 읽기 측정: recheckDue = 20261128235138_SELF 1건, measure = pass(UNRESOLVED via DataNoSql 0건, 묶음 U|05a0ded7 0건, U|0c3ff317 0건)",
+      "status": "open",
+      "at": "2026-11-29T14:38:28+09:00"
+    },
+    {
+      "n": 3,
+      "text": "효력 뒤 AsisFacts 대상 안의 시간 초과: 반영 전 7일 2건 → 관찰 7일 0건",
+      "why": "효력 뒤 7일 경과가 필요함. 반영 전 7일 2건은 개선안 근거 값이며 이번에 다시 세지 않음",
+      "status": "open",
+      "at": "2026-11-29T14:38:28+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-29T14:38:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2274, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261129_self1417",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-selfcheck.js",
+    "orch-longrun.js"
+  ],
+  "appliedMs": 1795931011785,
+  "synced": [
+    "orch-improve.js",
+    "orch-selfcheck.js",
+    "orch-longrun.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_longrun.js: 반영 전 MODULE_NOT_FOUND(파일 없음) → 반영 뒤 PASS 40, FAIL 0, ALL PASS(14:37). 사례 20261128235138_SELF, 20261128171003_SELF. 반영 세션 실행기 0회, 도중 종료 때 원본 폴더 그대로, stop 안 1회 재확인 포함. 가짜 실행기 사용"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "창 다시 로드 뒤 첫 확인이 있어야 함(실제 .vibe 에 쓰지 않음). 반영 전 apply-failed, needsUser true. 읽기 측정: recheckDue = 20261128235138_SELF 1건, measure = pass(UNRESOLVED via DataNoSql 0건, 묶음 U|05a0ded7 0건, U|0c3ff317 0건)"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "효력 뒤 7일 경과가 필요함. 반영 전 7일 2건은 개선안 근거 값이며 이번에 다시 세지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-longrun.js",
+      "tools/VibeManager/test/t_orch_longrun.js"
+    ],
+    "verify_result": "t_orch_longrun.js: 반영 전 파일 없음 → 반영 뒤 PASS 40 ALL PASS(14:37). run_all.js(시험 파일의 안 ID 와 주석을 고치기 전 14:30 시작): ALL OK 파일 129/129 PASS 2274 FAIL 0 294.6초, 고친 뒤에는 t_orch_longrun.js 만 다시 돌림. doc_style.py: orch-improve.js 위반 0 → 0, orch-selfcheck.js 0 → 0, orch-longrun.js 0(14:37). S1 ok 50개 파일, S4 ok(14:35). 추출기 복사본 dotnet build exit 0, 오류 0. 다른 재추출 감지 명령 출력 0",
+    "note": "run.ps1 전체 실행과 실제 Doc/asisfacts 교체는 미측정. 범위 밖 변경 1개: S4 실행의 자동 등록으로 tools/Harness/README.md 에 2건 등록됨, 되돌리지 않음. 시험 대상으로 적힌 나머지 t_*.js 는 고치지 않음. 추가 확인 후보: repairPrompt 대상 폴더에 tools/AsisFacts 없음"
+  },
+  "snap": "prop_20261129140131_VISION",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

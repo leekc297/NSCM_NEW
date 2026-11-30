@@ -1,0 +1,40 @@
+{
+  "id": "20261127130848_SELF_3",
+  "at": "2026-11-27T13:08:48+09:00",
+  "ms": 1795752528825,
+  "source": "self",
+  "status": "applied",
+  "sig": "improve_discover_ignore.csv 에 끝난 항목 거짓 경보 사람 확인 대상 예외 n행 추가",
+  "title": "improve_discover_ignore.csv 에 끝난 항목, 거짓 경보, 사람 확인 대상 예외 4행 추가",
+  "evidence": "ignore csv 는 머리줄만 있음(1줄). ①unverified_resolve.py:38-39 utf-8-sig 수정, 2026-11-27 13:0x --selftest 'OK'. 오류 로그 .vibe/logs/2026-11-25T03-24-28_SCP0005_1_...log:11-21. ②mapping_trace.py:2591 = 보고서 제목 문자열 '## TODO — 검증 엔진 구현 대상'. ③CHANGELOG.md:6,14,30,40 '미확인: VS Code 실화면(창 다시 로드 필요)'. ④ENGINE_MASTER.md:1776,1784,1803,1886 '다음 CheckList 실행'·'사용자가 다시 측정' 확인 항목(CheckList 실행은 사용자 몫). 세션 f44cf808 11:23 같은 예외 등록 안이 이미 나왔으나 반영되지 않음.",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "변경 전: 머리줄만. 변경 후 4행(source,pattern,reason,decided_at,by): ^unverified_resolve\\.py:KeyError$,KeyError: +'order',unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:0x selftest OK,2026-11-27,VMO 확인 / ^tools/Harness/verify/mapping_trace\\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인 / ^CHANGELOG$,미확인: VS Code 실화면,사람 확인 대상: VS Code 창 다시 로드 뒤 실화면 확인(CHANGELOG.md:6·14·30·40),2026-11-27,VMO 확인 / ^ENGINE_MASTER$,다음 CheckList 실행|사용자가 다시 측정,사람 확인 대상: CheckList 실행 뒤 확인(_ENGINE_MASTER.md:1776·1784·1803·1886),2026-11-27,VMO 확인",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS, improve_discover.py 실행에서 D2|unverified_resolve.py:KeyError 와 D3|mapping_trace.py 묶음 사라짐, D1|CHANGELOG 13→9 이하, D1|ENGINE_MASTER 5→1(1854 미구현 행만 남음), ignored 합계 증가",
+  "rollback": "추가한 4행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:22:25+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T13:22:55+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · selftest ALL PASS · 임시 실행 D2 unverified_resolve·D3 mapping_trace 묶음 사라짐 · 예외 0→13"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D2|unverified_resolve.py:KeyError · D3|tools/Harness/verify/mapping_trace.py · D1|CHANGELOG · D1|ENGINE_MASTER",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795753375308
+}

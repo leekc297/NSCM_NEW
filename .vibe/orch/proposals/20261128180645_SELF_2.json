@@ -1,0 +1,45 @@
+{
+  "id": "20261128180645_SELF_2",
+  "at": "2026-11-28T18:06:45+09:00",
+  "ms": 1795856805992,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|doc/verify/scpn/verify_ledger.csv|증거칸에사용자판정실측실측tndnc사용자판정가n겹남음n",
+  "title": "사용자 지시 R276 같은 문제: Doc/verify/SCP0111/verify_ledger.csv:1385 증거 칸에 '[사용자판정] … — 실측: 실측[T-34703d0c]: [사용자판정] …' 가 3겹 남음(11-19 13:16 저장, 11-27 수정 전 판). S",
+  "evidence": "규칙 R276 \"검사기는 앞 판 판정 증거를 이어받을 때 머리말을 한 겹만 남기고 판을 반복해도 머리말을 쌓지 않음\" (원래 지시 2026-11-27 16:31 \"K2 남은 5행도 보완해줘\") · Doc/verify/SCP0111/verify_ledger.csv:1385 T-34703d0c,TRACE,G,G03-WIRE,3,대조표,SCP0111 화면,",
+  "targets": [
+    "Doc/verify/SCP0111/verify_ledger.csv"
+  ],
+  "before_after": "judge.py 2275 보완 뒤 SCP0111·SCP0007 을 판정 단계만 다시 실행해 원장을 다시 씀. 실행 뒤 같은 칸 '[사용자판정]' 1회·'실측[T-34703d0c]' 1회 이하인지 원장 검색으로 확인함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "Doc/verify/SCP0111/verify_ledger.csv.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T18:12:18+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T18:16:46+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · SCP0111 verify_ledger.csv T-34703d0c 증거 칸 사용자판정 4겹 → 1겹 · 실측[T-34703d0c] 0회 · 바꾼 줄 1 · 재판정 미실행"
+    }
+  ],
+  "plain": {
+    "what": "검사기는 앞 판 판정 증거를 이어받을 때 머리말을 한 겹만 남기고 판을 반복해도 머리말을 쌓지 않음 규칙을 Doc/verify/SCP0111/verify_ledger.csv 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R276|Doc/verify/SCP0111/verify_ledger.csv",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795857406598
+}

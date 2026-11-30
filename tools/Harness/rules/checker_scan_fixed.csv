@@ -1,0 +1,18 @@
+defect,pattern,fixed_at,basis,result,where,screen,target
+T661,조건 평가 불가\] 기존행 .*COL\(ERP_STATUS\) 없음,2026-11-26 14:36,measure,,_verify.spec.ts 다중 시트 그리드 고르기(SSP0015·SSP0021·SSP0023·SSP0060 상세 시트 칸),,
+T668,조건 평가 불가\] 신규행 .*COL\([A-Z][A-Z0-9_]+\) 없음,2026-11-26 17:02,measure,,_verify.spec.ts judgeCond knownCols(신규행 비운 칸 = 빈 문자열),,
+T657,가 이 대상을 실행하지 못함 — 검증 엔진 확장 대상\(작업 원장 W7\).*\[미검증\] 검사기\(.*\)가 이 대상을 실행하지 못함 — 검증 엔진 확장 대상\(작업 원장 W7\),2026-11-26 13:37,judge,,judge.py RX_W7_SUFFIX(W7 문구 누적 제거),,
+T659,위반 입력 자동 생성 불가\(검사기 한계|팝업을 여는 트리거 셀을 화면 메타에서 찾지 못함|기본값 str\w+ — 식 해석 불가|표시 여부가 조건 분기\(원문 미해석,2026-11-26 14:17,measure,NA,_trace.spec.ts 재지 못한 행 NA → ERROR 5곳,,
+T660,탭 전환 검사는? 미구현\(수동 검수 W7\),2026-11-26 14:27,judge,NA,judge.py 탭 전용 조회조건 · mapping_trace NOPATH,,
+T687,^설계 결정\(,2026-11-27 01:35,judge,NA,설계 결정 해당없음 대상 토큰 일치(부분 일치로 무관 행 덮음),,
+SELF0114,(\[측정 경로 없음\] AS-IS 라벨 '[^']*' 을 TO-BE 라벨 목록에서 못 찾음).*\1,2026-11-27 01:27,judge,,judge.py:1357 H5 머리말 누적(VMO 개선안 20261127011426_SELF),,
+T667,"(?:^| \| )\s*((?:(?! \| ).){20,}?)\s*(?: \| .*)? \| \s*\1\s*(?: \| |$)",2026-11-26 17:02,judge,PASS;FAIL;NA;ERROR;판정필요,judge.py 원장 쓰기 직전 같은 조각 제거(smoke 공통 · AS-IS 여러 문장 합치기),,
+T667MS1,공통 컴포넌트 메시지이거나 미구현\(E4 행에서 판정\) — 수동 검수,2026-11-26 17:02,judge,NA,judge.py MS1 같은 문구 ID 있고 참조·E4 실측 없음 NA → ERROR(T667 같은 판),,
+T660E3,Insert (?:비활성|없음)\(수정 저장형\) · 대상 칸 해석 불가,2026-11-26 14:27,measure,NA,_verify.spec.ts:1421 E3 화면 단위 행 = '[미검증]' ERROR · 신규행 행 = '신규행 시나리오 없음' NA(인용 행 E3 묶음·E4·D1 포함),,
+T660J2,^E2E authcrud 측정 실패\(실행 예외,2026-11-26 14:27,judge,NA,judge.py J2 authcrud 실행 예외 = '[측정 실패]' ERROR,,
+T708,이력 표\(.*\)에 쓰지 않음 .* · 미측정 표:,2026-11-27 16:27,measure,NA,savecheck.ts judgeHistory NA 문구 = '전후 비교 생략 표(이력 표 아님)' · 생략 표가 체인이 쓰는 이력 표면 ERROR,,
+T709,— 실측: 실측\[[A-Z]+-[0-9a-f]+\]: \[사용자(?:판정|의견)\],2026-11-27 16:35,judge,PASS;FAIL;NA;ERROR;판정필요,judge.py 사용자판정 반영 때 mapping_trace 가 감싼 '실측[T-…]: [사용자판정]' 접두까지 벗김,,
+T652,현재 그리드에 없음,2026-11-26 11:25,measure,NA,_verify·_trace mctxOf 측정 시트 기록 + grid_absent_guard.py 같은 실행 표시=Y 칸 미검증(T651·T652 · 기준 시각 = Doc/verify/_na_grid_audit.csv 11-26 11:25 · VMO 20261128095422_SELF),,
+T691,^\[측정 경로 없음\] 조회 후 Insert 했으나 신규행 없음,2026-11-27 13:04,measure,ERROR,_verify.spec.ts insOff + insertpre.ts asisInsertSheetsStrict(Insert 시트 밖 시트 칸 신규행 = 원문 근거 NA · 고친 시각 = _verify.spec.ts 11-27 13:03:44),SSP0015,^(?:Hold stock Detail|MES Stock Detail|SCS Stock Detail|Shipment PSI\((?:IT & Mobile|Mobility & IT|Packer)\)|Shipment Request Detail|Shipment Result|Stock Detail|Stock Location Detail|W/H stock(?: Detail)?|WH In Plan Detail)\.
+T691,^\[측정 경로 없음\] 조회 후 Insert 했으나 신규행 없음,2026-11-27 13:04,measure,ERROR,_verify.spec.ts insOff + insertpre.ts asisInsertSheetsStrict(Insert 시트 밖 시트 칸 신규행 = 원문 근거 NA · 고친 시각 = _verify.spec.ts 11-27 13:03:44),SSP0021|SSP0060,^(?:Hold stock Detail|MES Stock(?: Detail)?|oWMS Detail|Shipment Plan|Shipment Result|Stock Location Detail)\.
+T691,^\[측정 경로 없음\] 조회 후 Insert 했으나 신규행 없음,2026-11-27 13:04,measure,ERROR,_verify.spec.ts insOff + insertpre.ts asisInsertSheetsStrict(Insert 시트 밖 시트 칸 신규행 = 원문 근거 NA · 고친 시각 = _verify.spec.ts 11-27 13:03:44),SSP0023,^(?:Shipment Plan Detail Excel|Shipment Plan\(Electrode\)|Shipment Result|Stock Detail)\.

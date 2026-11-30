@@ -525,12 +525,21 @@ const DOD = []; const dod = (code, ok, what, how, level) => { DOD.push({ code, o
   }
   // B25: hotkeyConfig 공통버튼 핸들러 본문이 비어 있음(TODO 스텁) — "false 가 아니면 통과" 이던 B08 의 구멍(SCP0096 handleSave)
   if (hk) for (const k of ['save', 'insert', 'delete', 'upload']) {
-    const m = hkBody.match(new RegExp(`\\b${k}:\\s*(?:\\(\\)\\s*=>\\s*(?:void\\s+)?)?(\\w+)`)); if (!m || m[1] === 'false') continue;
+    // 2026-11-28: 버튼 권한 조건 `k: hasButton('X') ? fn : false` 도 fn 을 본다(조건 없이 hasButton 을 핸들러로 읽어 검사를 건너뛰던 구멍 방지)
+    const m = hkBody.match(new RegExp(`\\b${k}:\\s*(?:hasButton\\([^)]*\\)\\s*\\?\\s*)?(?:\\(\\)\\s*=>\\s*(?:void\\s+)?)?(\\w+)`)); if (!m || m[1] === 'false') continue;
     const fn = m[1]; const def = pageSrc.search(new RegExp(`const ${fn}\\s*=`)); if (def < 0) continue;
     const arrow = pageSrc.indexOf('=>', def); if (arrow < 0 || arrow - def > 300) continue; const open = pageSrc.indexOf('{', arrow); if (open < 0 || open - arrow > 5) continue;
     let depth = 0, i = open; for (; i < pageSrc.length; i++) { const ch = pageSrc[i]; if (ch === '{') depth++; else if (ch === '}') { depth--; if (!depth) break; } }
     const body = stripComments(pageSrc.slice(open + 1, i)).trim();
     dod('B25', body.length > 0, `hotkeyConfig.${k} 핸들러 ${fn} 본문 있음`, body.length ? `${body.split('\n').length}줄` : `${fn} 본문이 비어 있음(TODO 스텁) — As-is 기능 미배선인데 B08 을 통과하던 구멍`);
+  }
+  // B28(2026-11-28 개선안 20261128200415_VISION): SubTitle 에 버튼(hotkeyConfig 또는 customButtons)을 넘기는 화면은 메뉴 버튼 권한 조회(useTabBtnPermissions)가 있어야 함.
+  //   없으면 메뉴 권한과 상관없이 버튼이 고정 표시됨(CLAUDE.md §3 필수 3종 menu-button-dynamic-fetch). SubTitle 이 components/ 나 hooks/ 에 있어도 잡도록 페이지 폴더 전체(시험 파일 제외)를 본다.
+  {
+    const live = Object.entries(src).filter(([f]) => !/\.(test|spec|repro\.test)\.tsx?$/.test(rel(f))).map(([, t]) => stripComments(t)).join('\n');
+    // props 안의 화살표 함수(=>)로 '>' 가 나오므로 <SubTitle 부터 첫 '/>' 까지(3000자 한도)를 본다
+    const drawsButtons = [...live.matchAll(/<SubTitle\b/g)].some(m => { const s = live.slice(m.index, m.index + 3000); const e = s.indexOf('/>'); return /\b(hotkeyConfig|customButtons)=/.test(e >= 0 ? s.slice(0, e) : s); });
+    if (drawsButtons) dod('B28', /\buseTabBtnPermissions\s*\(/.test(live), 'SubTitle 버튼 → 메뉴 버튼 권한 조회(useTabBtnPermissions) + hasButton(BTN_CD) 조건', 'useTabBtnPermissions 호출 없음 — 메뉴 권한과 상관없이 버튼이 고정 표시됨(기준 화면 DMF0004~0006 패턴 · menu-button-dynamic-fetch)');
   }
   // B26·B27 — 2026-10-20 SCP0096 보강: 조회 시 동적 기간 컬럼 0 인데 정적 게이트·DoD 28/28·GAP COVERED 로 통과하던 구멍
   //   B26: RESPONSE_SET 값(응답 키) ⊂ 사내 PROC_M OUT COL_NM ∪ {DATARESULT} — BE BaseService 는 이 키만 만든다(대소문자 그대로).

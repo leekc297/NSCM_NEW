@@ -17,7 +17,7 @@
 | button:SaveButton | SaveButton > SaveData > FindData > InitSpread > SetCalendar | 186 | biz:CommonData.CommonDataList [code=CalendarMonth] | BIZ_MATCH |  |
 | button:SaveButton | SaveButton > SaveData > FindData | 280 | SCP.SCP0047_GET_KPI_TARGET | MATCH | SP SCP0047_GET_KPI_TARGET |
 | button:SaveButton | SaveButton > SaveData | 597 | biz:AppService.GeneralRunProcedureCustomTable [procedure=SaveKPITarget] | BIZ_MATCH |  |
-| button:SaveButton | SaveButton > SaveData | 597 | SCP\Master\SCP0047_KPI_Target#SaveKPITarget | MATCH_PATTERN | SP SCP0047_SAVE_KPI_TARGET_DATASET |
+| button:SaveButton | SaveButton > SaveData | 597 | SCP\Master\SCP0047_KPI_Target#SaveKPITarget | MATCH | SP SCP0047_SAVE_KPI_TARGET_DATASET |
 | button:SaveButton | SaveButton > SaveData > SCM_SYS_LOG_BATCH | 738 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | SP PR_SCM_SYS_LOG_BATCH |
 | event:this.Load | Form_Load > InitControls | 151 | biz:CommonData.CommonDataList [code=PERIOD_ \|\| PERIOD_DEFAULT] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > CreateSpread > InitSpread > SetCalendar | 186 | biz:CommonData.CommonDataList [code=CalendarMonth] | BIZ_MATCH |  |
@@ -32,7 +32,7 @@
 | biz:CommonData.CommonDataList [code=PERIOD_{p:value} \|\| PERIOD_DEFAULT] | BIZ_MATCH | 1 |  |  |  |
 | SCP.PR_SCM_SYS_LOG_BATCH | MATCH | 1 | SP PR_SCM_SYS_LOG_BATCH | EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH |  |
 | SCP.SCP0047_GET_KPI_TARGET | MATCH | 1 | SP SCP0047_GET_KPI_TARGET | EXEC:SCP0047_GET_KPI_TARGET, INSERT:#TBLDYNAMICPIVOT_SCP0047_LOOKUP, REF:UF_FX_STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, INSERT:#TBLDYNAMICPIVOT_SCP0047_PIVOT, SELECT:#TBLDYNAMICPIVOT_SCP0047_LOOKUP, SELECT:SCM_KPI_TARGET, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@SCP0047_GET_KPI_TARGET |  |
-| SCP\Master\SCP0047_KPI_Target#SaveKPITarget | MATCH_PATTERN | 1 | SP SCP0047_SAVE_KPI_TARGET_DATASET | EXEC:SCP0047_SAVE_KPI_TARGET_DATASET, CREATE:#TBLDYNAMIC_SCP0047_SET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:#TBLDYNAMIC_SCP0047_SET, UPDATE:A, SELECT:SCM_KPI_TARGET, INSERT:SCM_KPI_TARGET, INSERT:SCM_KPI_TARGET_H, DELETE:A, INSERT:SCM_SYS_LOG_BATCH |  |
+| SCP\Master\SCP0047_KPI_Target#SaveKPITarget | MATCH | 1 | SP SCP0047_SAVE_KPI_TARGET_DATASET | EXEC:SCP0047_SAVE_KPI_TARGET_DATASET, CREATE:#TBLDYNAMIC_SCP0047_SET, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:#TBLDYNAMIC_SCP0047_SET, UPDATE:A, SELECT:SCM_KPI_TARGET, INSERT:SCM_KPI_TARGET, INSERT:SCM_KPI_TARGET_H, DELETE:A, INSERT:SCM_SYS_LOG_BATCH |  |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -73,10 +73,9 @@
 | FpSpread | 1 | spdMain |
 | SheetView | 1 | spdMain_Sheet1 |
 
-## 7. 확인 필요 (1건)
+## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 597 | SaveData | {?definition_path}#SaveKPITarget | MATCH_PATTERN | 후보 복수 — 패턴 매칭, 실행 시 결정 · matches=1 |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

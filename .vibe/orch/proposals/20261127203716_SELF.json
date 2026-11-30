@@ -1,0 +1,41 @@
+{
+  "id": "20261127203716_SELF",
+  "at": "2026-11-27T20:37:16+09:00",
+  "ms": 1795779436285,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn 편집 시작 칸 조건을 평가 재료 없음으로 제외 목록에 넣음",
+  "title": "DMF0021 편집 시작 칸 조건을 평가 재료 없음으로 제외 목록에 넣음",
+  "evidence": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0021_SalesPlan/DMF0021_SalesPlan.cs:884~926 i_EditStartCol = 이번 주 칸(this_YYYYMMWW) 위치 또는 마지막 기간 칸(W_·D_)과 이번 주·sResult_YYYYMMDD 비교 결과 · :958 if (i_EditStartCol > 0) · tools/E2E/lib/condeval.ts CondCtx 에 그리드 칸 목록 없음(group·admin·div·col·self·auth·sheet) · 같은 규칙 RAW(bEDIT_AUTH_SalesAmt_LOC) = dsMain.Tables[2](cs:942~953) · lock_rules.csv EditButton:1005·1012·1036 cond 확인 · 요청 = 2026-11-27 사용자 지시",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: L2 i_EditStartCol > N 36건 탐지. 후: 행 추가 'DMF0021,EditButton:\\d+,i_EditStartCol\\s*>\\s*0,편집 시작 칸 = 조회 결과 기간 칸 목록과 이번 주 칸 위치로 정해짐(DMF0021_SalesPlan.cs:884~926) · 같은 규칙에 조회 결과 3번째 표 권한 값(cs:942~953) 있어 평가 재료 없음,<date 실행값>,VMO 원문 확인' · RAW 는 lock_rules 에 그대로(미검증 유지)",
+  "verify": "lockfacts_scan.py 에서 L2 i_EditStartCol > N 0건 · 제외 수 36 증가 · lock_rules.csv · edit_expect.csv 변화 없음(regen-compare 행 수 차이 0)",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T20:59:29+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T21:03:54+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · S-C"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|i_EditStartCol > N",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795781034417
+}

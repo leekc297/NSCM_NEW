@@ -1,0 +1,45 @@
+{
+  "id": "20261128162910_SELF",
+  "at": "2026-11-28T16:29:10+09:00",
+  "ms": 1795850950344,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/judge.py|lockrulescsv를줄번호만으로찾고tn에서추가한file칸과vari",
+  "title": "사용자 지시 R275 같은 문제: tools/Harness/verify/judge.py:3431 lock_rules.csv 를 줄 번호만으로 찾고 T688 에서 추가한 file 칸과 variant 칸을 보지 않아 다른 파일의 같은 줄 잠금 규칙 컬럼을 가져감",
+  "evidence": "규칙 R275 \"검사 원장 생성기가 칸 형식을 바꾸면 그 원장을 읽는 시험 파일과 판정 스크립트 전부를 같은 작업에서 맞추고 소비처 일치 표시로 켜짐을 확인함\" (원래 지시 2026-11-27 12:32 \"_trace.spec.ts 파일 일치 보완도 진행해줘\") · tools/Harness/verify/judge.py:3431                 lr = next((l for l in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'lock_rules.csv')) if l.get('line') == m.group(1) and l.get('columns')), None)",
+  "targets": [
+    "tools/Harness/verify/judge.py"
+  ],
+  "before_after": "asis_ref 의 '<파일>.cs:<줄>' 에서 파일 이름도 뽑아 l.get('file') 과 함께 비교하고 variant == 'Y' 행은 뺌. file 칸이 빈 옛 원장이면 지금처럼 줄 번호로만 찾음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/judge.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T16:31:32+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T16:42:30+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · judge.py lock_rule_file_ok 로 asis_ref 파일·file 칸 맞춤(_trace.spec ASIS 규칙과 같음, variant=Y 는 파일 이름 없을 때만 뺌) · judge_lockfile_selftest 7건 ALL PASS · 실원장 집계 464행 중 5행 바뀜 · run_all PASS · engine_selfcheck PASS"
+    }
+  ],
+  "plain": {
+    "what": "검사 원장 생성기가 칸 형식을 바꾸면 그 원장을 읽는 시험 파일과 판정 스크립트 전부를 같은 작업에서 맞추고 소비처 일치 표시로 켜짐을 확인함 규칙을 tools/Harness/verify/judge.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R275|tools/Harness/verify/judge.py",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795851750200
+}

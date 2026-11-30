@@ -1,0 +1,1 @@
+[lockfacts_scan] 51화면 · L1 344 · L2 271 · L3 24 · L4 27 · 묶음 144개 · 예외 589 → .vibe\orch\selfcheck\lockfacts_scan.json

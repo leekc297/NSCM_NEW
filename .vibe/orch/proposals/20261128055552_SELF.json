@@ -1,0 +1,142 @@
+{
+  "id": "20261128055552_SELF",
+  "at": "2026-11-28T05:55:52+09:00",
+  "ms": 1795812952423,
+  "source": "self",
+  "status": "applied",
+  "sig": "un nolog day limit",
+  "title": "창 다시 로드 중단 기록 빠짐(U13) 판정에 24시간 기간 적용, 지난 건은 경고로 표시",
+  "evidence": "diag_in S13 items key S13|U13|nolog|J20261127_103949 fail · .vibe/jobs/J20261127_103949/job.json status interrupted, interruptedAt 2026-11-27T13:03:41+09:00 · events.jsonl 의 이 작업 줄 24건 중 job.cut, chain.end(aborted), user.stop 0건 · job-runner.js:109 job.cut 은 running|pausing 일 때만 · orch-usercheck.js:270 ① 경로 DAY 조건, :297~301 ⑤ 경로 기간 조건 없음 · 사건 20261127_194827_R12_ALL status open",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "변경 전: ⑤ 경로가 기준 시각 뒤에 시작한 중단 작업을 기간과 무관하게 fail(S13|U13|nolog|<작업ID>). 변경 후: job.json interruptedAt(없으면 시작 시각)이 지금보다 DAY(24시간) 넘게 앞이면 fail 대신 warn 1건(key S13|U13|nolog-late, what 'U13 중단 기록 빠짐 24시간 지남(보충 기록 불가)', detail 에 작업ID 목록)으로 묶음. 24시간 안은 지금처럼 fail. 시험에 interruptedAt 25시간 전 = warn·fail 없음 1건, 2시간 전 = fail 유지 1건 추가",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 출력의 U13 확인 줄 수: 반영 전 20 → 반영 뒤 기대 22. 실데이터(읽기만): 11-28 13:03:41 뒤 S13 회차에서 result.json 의 S13|U13|nolog|J20261127_103949 fail 1건 → 0건, S13|U13|nolog-late warn 1건",
+  "rollback": "tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js 를 반영 전 .bak_<태그> 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "오판 1건(J20261127_103949). 같은 감지기의 ① 경로는 24시간 지난 중단을 빼는데(orch-usercheck.js:270) ⑤ 경로(283~302)는 기간 조건이 없음. 보충 기록 job.cut 은 status running/pausing 일 때만 남아(job-runner.js:109) 이미 interrupted 인 작업은 다시 기록될 수 없으므로 fail 이 계속 남음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T06:07:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T06:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2142, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261128_self0608"
+    },
+    {
+      "at": "2026-11-28T06:12:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-28T06:19:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-11-28T06:19:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-28 06:13:21 반영 전: t_orch_usercheck.js PASS U13 20줄, FAIL 0, doc_style 'orch-usercheck.js | 문장 214 | 위반 0'. 2026-11-28 06:14:07 반영 뒤: node --check orch-usercheck.js SYNTAX_OK, PASS U13 22줄, FAIL 0, doc_style 'orch-usercheck.js | 문장 216 | 위반 0' (위반 0 → 0) · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-28T06-12-50_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.9022484999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U13|nolog|J20261127_103949",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795813673651,
+  "autoFp": "44ee12646a",
+  "applyStartMs": 1795813969882,
+  "verifyJudge": {
+    "at": "2026-11-28T06:14:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2144, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261128_self0608",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1795814356254,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js: 'PASS U13' 줄 반영 전 20 → 반영 뒤 22, FAIL 0 → 0, PASS 전체 236 → 238. 추가 2줄 'PASS U13 중단 기록 빠짐 interruptedAt 25시간 전 = fail 없음, nolog-late warn 1건(작업ID)', 'PASS U13 중단 기록 빠짐 interruptedAt 2시간 전 = fail 유지(key nolog), nolog-late 없음'. 실데이터 result.json 대조(S13|U13|nolog|J20261127_103949 fail 1→0, nolog-late warn 1)는 11-28 13:03:41 뒤 S13 회차가 필요해 지금 확인 못 함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-11-28 06:13:21 반영 전: t_orch_usercheck.js PASS U13 20줄, FAIL 0, doc_style 'orch-usercheck.js | 문장 214 | 위반 0'. 2026-11-28 06:14:07 반영 뒤: node --check orch-usercheck.js SYNTAX_OK, PASS U13 22줄, FAIL 0, doc_style 'orch-usercheck.js | 문장 216 | 위반 0' (위반 0 → 0)",
+    "note": "⑤ 경로에 interruptedAt(없으면 시작 시각) 24시간 조건 추가, 넘으면 warn 1건 S13|U13|nolog-late('U13 중단 기록 빠짐 24시간 지남(보충 기록 불가)', detail 작업ID 목록)로 묶음. 기존 시험의 고정 interruptedAt '2026-11-27T13:03:41+09:00' 은 11-28 13:03:41 뒤 24시간 조건에 걸려 실패하므로 지금-3시간 KST 표기로 바꿈. 나머지 대상 시험 파일 14개는 변경 불필요해 고치지 않음. 고치기 전 코드에서 새 25시간 시험이 실패하는지는 실행하지 않음"
+  },
+  "snap": "prop_20261128055552_SELF"
+}

@@ -1,0 +1,23 @@
+{
+ "proposal": {
+  "id": "20261129210406_VISION",
+  "title": "컨설팅: 반영 전 게이트가 같은 파일 상태에서 이미 통과한 시험 결과(S1, S2, S4)를 기준선으로 다시 씀",
+  "evidence": "orch-improve.js:609 는 안마다 반영 전 게이트를, :676 은 반영 뒤 게이트를 돌림. orch-selfcheck.js:590 gate() 는 S1, S2, S4 를 매번 새로 실행함. history.jsonl 11-29: 반영 전 게이트 17:27:02 327.7초, 17:48:20 344.9초, 18:12:04 328.2초, 18:40:59 330.8초, 18:59:06 328초, 19:16:07 328초 합계 1,987.6초. 직전 반영 뒤 게이트(17:21:04, 17:41:24, 18:05:49, 18:53:08, 19:09:29)와 정기 점검(18:29:56)에서 세 항목이 ok. 각 회차 지문은 history.jsonl 에 남지 않아 일치 여부는 미확인.",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_gate_reuse.js"
+  ],
+  "before_after": "전: 안 1건마다 시험 전체 2회. 후: gate({ baseline: true })(반영 전 게이트에서만)일 때 ① S1, S2, S4 의 저장 결과가 ok(S4 는 warn 포함)이고 ② 저장된 지문이 지금 지문과 같고 ③ 시험이 읽는 VM 밖 파일(tools/Harness/harness.json, tools/Harness/rules, tools/Harness/prompts 와 반영 때 test/*.js Grep 으로 확정한 경로)의 지문도 같고 ④ 120분 안이고 ⑤ 점검 중 파일이 바뀐 회차(stale)가 아니면 저장 결과를 씀. 하나라도 다르면 종전대로 실행. 문장 규칙, 화면 게이트, 엔진 자기점검 기준선과 반영 뒤 게이트는 종전대로 매번 실행. 게이트 문구에 '반영 전 시험 결과 재사용(잰 시각)'을 적고 history.jsonl 에 지문과 reused 를 남김. 끄기 orch.gateReuse false.",
+  "verify": "반영할 때: node tools/VibeManager/test/run_all.js. t_gate_reuse.js 반영 전 파일 없음 → 시험 6건(같은 지문 재사용, VM 파일 변경 시 실행, VM 밖 파일 변경 시 실행, 실패 결과 재사용 안 함, 120분 경과 실행, 반영 뒤 게이트 항상 실행). 반영 뒤 확인: 창 다시 로드 뒤 history.jsonl 반영 전 게이트 회차의 초와 reused 건수.",
+  "sig": "컨설팅 반영 전 게이트가 같은 파일 상태에서 이미 통과한 시험 결과 sn sn sn 를 기준선으로 다시 씀"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "21:04:23 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/t_gate_reuse.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261129210406_VISION"
+}

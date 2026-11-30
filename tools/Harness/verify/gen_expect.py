@@ -662,7 +662,8 @@ def p_modins(S):
     for r in req:
         k = ctype_kind(r)
         col = r['column_name'].upper()
-        fill.append(f'type:{col}=@cand:1' if k == 'combo' else f'type:{col}=1' if k == 'number' else f'type:{col}=20991231' if k == 'date' else f'popcell:{col}=' if k == 'popup' and col in star_cols else f'type:{col}=E2E_SCN_I')
+        # 2026-11-28 VMO 20261128162858_SELF(R265 팝업은 팝업을 띄워 고름): 팝업 칸은 라벨 '*' 칸이 아니어도(INPUT_TP_CD M/IM) 키 입력 대신 팝업 첫 행 선택
+        fill.append(f'type:{col}=@cand:1' if k == 'combo' else f'type:{col}=1' if k == 'number' else f'type:{col}=20991231' if k == 'date' else f'popcell:{col}=' if k == 'popup' else f'type:{col}=E2E_SCN_I')
     e = ed[0]['column_name'].upper()
     st = f'{S.prefix()}search;type:{e}=E2E_SCN;insert;' + ';'.join(fill) + (';' if fill else '') + f'save;savehas:{ROWSTATE_RE}[^,]{{0,8}}M;savehas:{ROWSTATE_RE}[^,]{{0,8}}I'
     return [row(S, 'P23', 'F2', '기존행 수정 + 신규행 동시 Save 1회 → 요청에 M·I', st, f"sheet_columns 편집 {e} · 필수 {len(req)}칸{reqbasis}")], []
@@ -1318,7 +1319,39 @@ def generate(mid, asis=None):
     return rows, rep
 
 
+def selftest():
+    """2026-11-28 VMO 20261128162858_SELF: P23 신규 행 필수 팝업 칸 = popcell(라벨 '*' 유무 무관) — 파일 쓰기 없음"""
+    class _S:
+        def __init__(self, star):
+            self.id = 'TEST0001'; self.env = {'user': 'ADMIN'}; self.btn_codes = {'INSERT', 'SAVE'}
+            self.actions = [{'kind': 'VALIDATE', 'target': 'DataUtil.checkRequiredOfSpread'}] if star else []
+            self.cols = [{'sheet_name': 'MAIN', 'column_name': n, 'cell_control_object_type_code': t, 'input_tp_cd': i, 'column_label_name': l}
+                         for n, t, i, l in (('REMARK', 'FPText', 'O', 'Remark'), ('ITEM_CODE', 'FPTextModal', 'M', 'Item'),
+                                            ('SITE_CODE', 'FPTextModal', 'O', 'Site*'), ('QTY', 'FPNumberText', 'M', 'Qty'))]
+
+        def edit_cols(self, new):
+            return self.cols
+
+        def colmodel(self):
+            return {c['column_name'].upper(): {'rows': [c]} for c in self.cols}
+
+        def prefix(self, r=None):
+            return ''
+    bad = 0
+    for star, want, deny in ((False, ['popcell:ITEM_CODE=', 'type:QTY=1'], ['ITEM_CODE=E2E_SCN_I', 'SITE_CODE']),
+                             (True, ['popcell:ITEM_CODE=', 'popcell:SITE_CODE=', 'type:QTY=1'], ['ITEM_CODE=E2E_SCN_I'])):
+        rows, _ = p_modins(_S(star))
+        st = rows[0]['steps'] if rows else ''
+        ok = all(w in st for w in want) and not any(d in st for d in deny)
+        bad += not ok
+        print(('PASS ' if ok else 'FAIL ') + f"P23 M 팝업 칸 popcell ({'라벨 * 있음' if star else '라벨 * 없음'})")
+    print('ALL PASS' if not bad else f'FAIL {bad}')
+    return 1 if bad else 0
+
+
 def main():
+    if '--selftest' in sys.argv[1:]:
+        sys.exit(selftest())
     ap = argparse.ArgumentParser()
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--all', action='store_true', help='손 기대 행이 있는 화면 + 원장 있는 화면 전부')

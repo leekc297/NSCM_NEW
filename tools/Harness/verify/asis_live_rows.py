@@ -5,7 +5,8 @@
 사용자 지시(11-13): "실구동 값의 경우에 건수 차이가 소량 날 때는 판단필요 항목으로, 아예 데이터가 다르거나 없으면 조치필요 항목으로 분류"
 입력  tools/AsisLive/asis_live_cond.one(ID) — AS-IS 런처가 실제로 조회한 주 그리드의 SP·건수(asis_rows) 와, 같은 조건으로 차등 검증이 잰 TO-BE 건수(tobe_rows)·조건 일치 여부
       Doc/verify/<ID>/diff/diff_summary.csv — 같은 조건의 키 대조(공통·AS-IS 만·TO-BE 만)
-판정  조건이 같을 때만 판정한다(조건이 다르면 건수가 달라도 오류가 아니므로 행을 만들지 않고 사유만 남긴다)
+판정  AS-IS 조회 완료 판단(run.json find.how)이 timeout, timeout_running, host_exited 이거나 짝 SP 호출에 오류 표시가 있으면 판정 안 함(시간 초과 미검증 · R263 2026-11-28)
+      조건이 같을 때만 판정한다(조건이 다르면 건수가 달라도 오류가 아니므로 행을 만들지 않고 사유만 남긴다)
       같음(건수 같고 키도 같음)                         → PASS
       TO-BE 0건 · AS-IS 1건 이상                        → FAIL  (데이터 없음)
       AS-IS 0건 · TO-BE 1건 이상                        → FAIL  (데이터 없음 · R72 2026-11-25)
@@ -53,6 +54,35 @@ def classify(a, t, common=None, asis_only=None, tobe_only=None):
     return 'REVIEW', base + f' — 건수 차이 {d:,}건(소량 기준 {lim:,}건 초과 · AS-IS, TO-BE DB 데이터 차이 · 판정필요)' + keys
 
 
+# 2026-11-28 R263(사용자 11-13 17:12): AS-IS 실측 조회가 시간 초과로 끝나면 건수를 비교하지 않는다(조회불가 오류 아님 · 원인 SP 확인·보완 전까지 미검증)
+TIMEOUT_HOW = {'timeout', 'timeout_running', 'host_exited'}
+
+
+def timeout_note(how, sp_error, sp):
+    """조회 완료 판단(find.how)·짝 SP 호출 오류 → 미검증 사유 문자열 · 해당 없으면 ''"""
+    sp = sp or '미확인'
+    if str(how or '') in TIMEOUT_HOW: return f'시간 초과 미검증(원인 SP 확인 필요: {sp}) · 조회 완료 판단 {how}'
+    if sp_error: return f'시간 초과 미검증(원인 SP 확인 필요: {sp}) · AS-IS 호출 기록에 오류 표시'
+    return ''
+
+
+def asis_run_state(run_dir, sp):
+    """AS-IS 실측 run.json 의 find.how 와 calls.json 에서 짝 SP 호출의 오류 표시 여부 → (how, sp_error)"""
+    if not run_dir: return '', False
+    rd = run_dir if os.path.isabs(run_dir) else P(run_dir)
+    how, err = '', False
+    try:
+        with open(os.path.join(rd, 'run.json'), encoding='utf-8') as f: how = str(((json.load(f) or {}).get('find') or {}).get('how') or '')
+    except Exception: pass
+    if sp:
+        try:
+            with open(os.path.join(rd, 'calls.json'), encoding='utf-8') as f: cs = json.load(f)
+            cs = cs.get('calls', []) if isinstance(cs, dict) else cs
+            err = any(isinstance(c, dict) and str(c.get('sp') or '').upper() == sp.upper() and 'EXCEPTION' in str(c.get('inline') or '') for c in cs or [])
+        except Exception: pass
+    return how, err
+
+
 def selftest():
     """classify 자체 시험(변이 사례 포함). 0 = 통과"""
     cases = [
@@ -70,7 +100,17 @@ def selftest():
         got = classify(*args)[0]
         ok = got == exp; bad += 0 if ok else 1
         print(f"{'OK  ' if ok else 'FAIL'} classify{args} = {got} (기대 {exp})")
-    print(f'selftest {len(cases) - bad}/{len(cases)}')
+    # R263 시간 초과 사례: 시간 초과 계열·짝 SP 오류 = 미검증 사유 있음 · 정상 완료 = 사유 없음(종전 판정)
+    tcases = [
+        (('timeout', False, 'USP_A'), True), (('timeout_running', False, 'USP_A'), True), (('host_exited', False, 'USP_A'), True),
+        (('status', True, 'USP_A'), True), (('status', False, 'USP_A'), False), (('no_signal', False, 'USP_A'), False),
+        (('dialog', False, ''), False), (('', False, ''), False),
+    ]
+    for args, exp in tcases:
+        n = timeout_note(*args); ok = bool(n) == exp and (not n or ('원인 SP 확인 필요: ' + (args[2] or '미확인')) in n); bad += 0 if ok else 1
+        print(f"{'OK  ' if ok else 'FAIL'} timeout_note{args} = {n!r} (기대 {'미검증' if exp else '없음'})")
+    total = len(cases) + len(tcases)
+    print(f'selftest {total - bad}/{total}')
     return 1 if bad else 0
 
 
@@ -104,6 +144,15 @@ def main():
     except Exception as e:
         rec['note'] = f'조건 대조 실패: {str(e)[:160]}'; return save(3)
     rec['sheet'] = s.get('main_sheet') or ''; rec['asis_sp'] = s.get('main_asis_sp') or ''; rec['asis_rows'] = s.get('asis_rows'); rec['tobe_rows'] = s.get('tobe_rows')
+    # R263: 판정 전에 AS-IS 조회 완료 판단과 짝 SP 오류 표시 확인 · 시간 초과 계열이면 비교 행을 만들지 않고 미검증으로 끝냄
+    run_dir = s.get('asis_run')
+    if not run_dir:
+        try:
+            with open(P('Doc', 'asislive', mid, 'latest.json'), encoding='utf-8') as f: run_dir = (json.load(f) or {}).get('run_dir')
+        except Exception: run_dir = None
+    _how, _err = asis_run_state(run_dir, rec['asis_sp'])
+    _tn = timeout_note(_how, _err, rec['asis_sp'])
+    if _tn: rec['note'] = _tn; return save(3)
     if s.get('cond') != '같은 조건':
         rec['note'] = f"판정 안 함 — AS-IS 실구동 조건과 TO-BE 시험 조건이 같지 않음({s.get('cond')}){': ' + s['diff_params'][:300] if s.get('diff_params') else ''}"; return save(3)
     a, t = to_int(s.get('asis_rows')), to_int(s.get('tobe_rows'))

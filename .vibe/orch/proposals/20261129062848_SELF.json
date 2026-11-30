@@ -1,0 +1,64 @@
+{
+  "id": "20261129062848_SELF",
+  "at": "2026-11-29T06:28:48+09:00",
+  "ms": 1795901328162,
+  "source": "self",
+  "status": "applied",
+  "sig": "postchecks as one unverified item",
+  "title": "'반영 뒤 확인 N건:' 묶음을 마침표와 가운뎃점으로 쪼개지 않고 미확인 1건으로 셈",
+  "evidence": "orch-history.js:136 은 '- 미확인:' 줄을 마침표+공백과 ' · ' 에서 나눔. orch-improve.js:690 은 postChecks 를 한 줄에 ' / ' 로 이어 적고 항목 안에도 마침표가 들어감. 실례: CL:2026-11-29:fujku4 의 '반영 뒤 확인 4건' 묶음이 '반영 뒤 확인 4건: …', '1) …', '전 = …', '두 endpoint_usage.csv …' 미확인 4건으로 나뉘어 있음. CHANGELOG.md 의 이런 줄 29건, worklog.jsonl 에 '반영 뒤 확인 N건' 이 든 unverified 28건",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "전: '반영 뒤 확인 N건: a. b / c · d' → 미확인 4건 → 후: '반영 뒤 확인 \\d+건:' 부터 줄 끝까지는 나누지 않고 1건(240자까지). 그 앞 문장은 종전 분리. 종전 미확인 줄의 문장 분리 규칙은 그대로",
+  "verify": "node tools/VibeManager/test/t_orch_history.js tools/VibeManager : 반영 전 미측정. 새 시험 1건 추가: '- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 2건: 1) a. b / 2) c · d.' → 미확인 2건(첫 문장 1건, 묶음 1건). 종전 u5 시험(문장 5개 = 5건)은 그대로 통과. 반영 뒤 자가진단 S6 에서 CL:2026-11-29:fujku4 의 '반영 뒤 확인' 묶음 조각이 4건 → 1건(반영 전 4건, diag_in.json 확인)",
+  "rollback": "두 파일을 .bak 사본으로 되돌림. S6 묶음 열쇠가 바뀌므로 원장 unverified.json 의 조각 열쇠는 고아로 남으나 열린 상태라 표시에 영향 없음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "원인 1곳(orch-history.js:136 의 문장 분리). 한 묶음이 미확인 여러 건으로 세어짐",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T06:32:20+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T06:38:39+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · t_orch_history.js ALL PASS 35, run_all.js ALL OK 127/127 PASS 2216 FAIL 0, 실 CHANGELOG 읽기 전용 비교 CL:2026-11-29:fujku4 묶음 조각 4 → 1, 전체 미확인 788 → 774, 설치 폴더 복사, CHANGELOG S-Z 24차"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S6",
+  "selfKey": "S6|CL:2026-11-29:fujku4#e9e04272c0",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795901919653
+}

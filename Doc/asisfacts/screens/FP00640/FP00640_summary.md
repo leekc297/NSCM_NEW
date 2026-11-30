@@ -106,7 +106,7 @@
 | unreached:(진입점 미연결) | Exec_Procedure | 2041 | FP_Planning.PR_UI_FP00640_AMEND_LINE_SAVE | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | ExcelPopup_CheckBeforSave | 5204 | FP_Planning.PR_UI_FP_PLAN_FORM_CODE | MATCH | SP PR_UI_FP_PLAN_FORM_CODE |
 | unreached:(진입점 미연결) | Insert_Data_Excel_Buffer | 5693 | biz:FPCommonDataBLL.GeneralPseudoBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | Insert_Data_Excel_Buffer | 5693 | FP\{?default:part_service}\FP00640_EXCELIMPORT#insert_Excel_buffer | UNRESOLVED |  |
+| unreached:(진입점 미연결) | Insert_Data_Excel_Buffer | 5693 | FP\Common\FP00640_EXCELIMPORT#insert_Excel_buffer | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | Find_Data_Excel_Buffer_Valid | 5736 | FP_Planning.PR_UI_FP00640_AMEND_LINE_EXCEL_SAVE | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | Save_Data_Excel_Column | 5795 | FP_Planning.PR_UI_FP00640_AMEND_LINE_EXCEL_SAVE | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | Save_Data_Excel_Row | 5854 | FP_Planning.PR_UI_FP00640_AMEND_LINE_EXCEL_SAVE | NOT_IN_FOXQUERY |  |
@@ -131,7 +131,7 @@
 | FP_Planning.PR_UI_FP00640_AMEND_LINE_SAVE | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
 | FP_Planning.PR_UI_FP00640_AMEND_SAVE | MATCH | 2 | SP PR_UI_FP00640_AMEND_SAVE | EXEC:PR_UI_FP00640_AMEND_SAVE | ⚠ DB에 SP 없음 |
 | FP_Planning.PR_UI_FP00640_ILT_MODULE | MATCH | 1 | SP PR_UI_FP00640_ILT_MODULE | EXEC:PR_UI_FP00640_ILT_MODULE | ⚠ DB에 SP 없음 |
-| FP\{?default:part_service}\FP00640_EXCELIMPORT#insert_Excel_buffer | UNRESOLVED | 1 |  |  |  |
+| FP\Common\FP00640_EXCELIMPORT#insert_Excel_buffer | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
 | FP\Planning\FP00640#PR_SCM_PACK_FORM_PLAN | MATCH | 1 | SP PR_SCM_PACK_FORM_PLAN | EXEC:PR_SCM_PACK_FORM_PLAN | ⚠ DB에 SP 없음 |
 | FP\Planning\FP00640#PR_SCM_PACK_FORM_PLAN_DCP_UPDATE | MATCH | 1 | SP PR_SCM_PACK_FORM_PLAN_DCP_UPDATE | EXEC:PR_SCM_PACK_FORM_PLAN_DCP_UPDATE | ⚠ DB에 SP 없음 |
 | FP\Planning\FP00640#PR_SCM_PACK_FORM_PLAN_UPDATE | MATCH | 1 | SP PR_SCM_PACK_FORM_PLAN_UPDATE | EXEC:PR_SCM_PACK_FORM_PLAN_UPDATE | ⚠ DB에 SP 없음 |
@@ -417,7 +417,7 @@
 | 5795 | Save_Data_Excel_Column | FP_Planning.PR_UI_FP00640_AMEND_LINE_EXCEL_SAVE | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 5854 | Save_Data_Excel_Row | FP_Planning.PR_UI_FP00640_AMEND_LINE_EXCEL_SAVE | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
 | 5894 | Delete_Data_Excel_Buffer | FP_Planning.PR_UI_FP00640_AMEND_LINE_EXCEL_SAVE | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) · SP 직접호출 또는 미등록 — DB 단계에서 확인 |
-| 5693 | Insert_Data_Excel_Buffer | FP\{?default:part_service}\FP00640_EXCELIMPORT#insert_Excel_buffer | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
+| 5693 | Insert_Data_Excel_Buffer | FP\Common\FP00640_EXCELIMPORT#insert_Excel_buffer | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

@@ -1,0 +1,148 @@
+{
+  "id": "20261130063642_SELF",
+  "at": "2026-11-30T06:36:42+09:00",
+  "ms": 1795988202774,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn readme record doc withsrc",
+  "title": "반복 수정 집계가 기록 문서 README.md 를 결함 원본으로 세는 오판: 같은 절에 다른 원본이 있으면 README.md 는 세지 않고 withSrc 만 올림",
+  "evidence": "diag_in S9|file|README.md 결함 13건(2026-11-26 부터). orch-history.js:354~355 가 basename 으로 묶고 test/ 파일만 withSrc 로 뺌. worklog.jsonl 대조: README.md 가 든 결함 절은 tools/AsisFacts/README.md, tools/Harness/README.md, .claude/hooks/README.md 를 합친 것이고 대부분 Link.cs, Semantic.cs, asisfacts.json, facts_scan_ignore.csv 같은 원본과 함께 기록 갱신으로 들어감. README.md 하나만 든 결함 절은 전체 기간 1건(grep 실측). ladder.json L3|edits|README.md 가 19:29:21 에 올라오면서 facts_lockrules.py 묶음이 같은 시각 resolved 로 밀림",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: buildStats 가 test/ 경로만 withSrc 처리. 변경 후: 경로 끝 파일 이름이 README.md 이고 같은 절에 README.md, test/ 가 아닌 다른 파일(측정 산출물 제외 뒤)이 있으면 changes, kinds, kindDays 에 넣지 않고 withSrc 만 올림. README.md 만 고친 절은 종전대로 셈. *_ignore.csv, vmo_work_areas.csv 는 바꾸지 않음",
+  "verify": "1) t_orch_history_kind.js 시험 3건 추가 통과: Link.cs + tools/AsisFacts/README.md 6일 = README.md 반복 목록에 없음, 원본은 결함 6, README.md 만 6일 = 종전대로 결함 6 (반영 전 시험 결과 미측정) 2) parseChangelog 로 CHANGELOG.md 를 읽어 _buildStats 를 돌린 repeatFiles 의 README.md 행: 반영 전 결함 13(diag_in 2026-11-30 06:32) → 반영 뒤 행 없음",
+  "rollback": "개선안 탭 되돌리기 또는 대상 2개 파일의 반영 전 사본 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 오판 1종. 같은 이름 README.md 결함 13건이 L3|edits|README.md 묶음으로 1회 올라옴(ladder.json 2026-11-29 19:29:21). 같은 원인의 구조 개선 뒤 재발이 아니라 L2",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T06:37:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T06:43:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2359, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self0637"
+    },
+    {
+      "at": "2026-11-30T06:43:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T06:55:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2392, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T06:55:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. v1 반영 전 2026-11-30 06:43 'FAIL 원본과 함께 고친 README.md', 'SOME FAIL' → 반영 뒤 06:44:02 'ALL PASS'. v2 반영 전 06:43:49 'README {\"file\":\"README.md\",\"count\":13,\"from\":\"2026-11-26\",\"defect\":13' → 반영 뒤 06:44:02 'README null'. 구문: node --check tools/VibeManager/orch-history.js 통과. 시험: run_all.js 시작 06:44:04, 'ALL · 변경 7개 파일 · 대상 목록 밖 변경 5개: tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-ladder.js, tools/VibeManager/orch-verify.js, tools/VibeManager/test/t_orch_ladder.js, tools/VibeManager/test/t_orch_verify.js",
+      "log": ".vibe\\logs\\2026-11-30T06-43-18_claude_orch.log",
+      "sec": 399,
+      "costUsd": 0.8956017,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-verify.js",
+        "tools/VibeManager/test/t_orch_history_kind.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_orch_verify.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S9",
+  "selfKey": "S9|file|README.md",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795988246191,
+  "autoFp": "6dc7eb2550",
+  "applyStartMs": 1795988597960,
+  "verifyJudge": {
+    "at": "2026-11-30T06:50:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2392, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self0637",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1795989350656,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history_kind.js tools/VibeManager: 반영 전 SOME FAIL(원본과 함께 고친 README.md 시험 1건 FAIL, 종전 동작 시험 2건 PASS) → 반영 뒤 ALL PASS, 추가 시험 3건 PASS(README.md 결함 0, withSrc 6 / Link.cs 결함 6 / README.md 만 6일 결함 6)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/vmo_v2_readme.js(parseChangelog 로 CHANGELOG.md 를 읽어 _buildStats 실행): repeatFiles README.md 행 반영 전 결함 13(2026-11-26 부터), 행 21개 → 반영 뒤 README null, 행 20개, README.md changes 1, withSrc 21"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history_kind.js"
+    ],
+    "verify_result": "v1 반영 전 2026-11-30 06:43 'FAIL 원본과 함께 고친 README.md', 'SOME FAIL' → 반영 뒤 06:44:02 'ALL PASS'. v2 반영 전 06:43:49 'README {\"file\":\"README.md\",\"count\":13,\"from\":\"2026-11-26\",\"defect\":13' → 반영 뒤 06:44:02 'README null'. 구문: node --check tools/VibeManager/orch-history.js 통과. 시험: run_all.js 시작 06:44:04, 'ALL OK  파일 132/132  PASS 2362  FAIL 0', 340.2초. 문장 규칙: 06:44:03 'orch-history.js | 문장 43 | 위반 0'(반영 전 0). S4 는 실행하지 않음(quick.json, steps.json, package.json 수정 없음)",
+    "note": "대상 시험 파일 중 t_orch_history_kind.js 만 수정. 나머지 9개는 변경 불필요. *_ignore.csv, vmo_work_areas.csv 집계는 반영 전후 같음. 측정 스크립트는 저장소 밖 Temp 폴더에 남음"
+  },
+  "snap": "prop_20261130063642_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

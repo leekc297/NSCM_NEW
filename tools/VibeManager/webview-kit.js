@@ -78,7 +78,17 @@ function kitDrag(sp,e,move,end){e.preventDefault();try{sp.setPointerCapture(e.po
   sp.onpointermove=move;
   sp.onpointerup=sp.onpointercancel=function(ev){sp.onpointermove=null;sp.onpointerup=sp.onpointercancel=null;sp.classList.remove('drag');if(end)end(ev);};}
 
+// CheckList 1판 목표 대비 경과(2026-11-27 개선안 20261127114237_VISION, harness.json orch.checklistTargetMin). VMW 카드(jobs.js), Workbench 진행 판(workbench.js) 공용
+//   o = { tgtMin, startMs, nowMs, endMs(1판 끝 = 첫 문서 단계 끝, 없으면 0), steps:[{ name, sec(끝난 단계), startMs(진행 중 단계) }] }
+//   반환 { min, tgtMin, pct(0~100), over, longest:{ name, sec }|null } · 시작 시각 없으면 null
+function kitClTarget(o){ if(!o||!o.startMs) return null; const tgt=(Number(o.tgtMin)>0?Number(o.tgtMin):30)*60; const end=o.endMs||o.nowMs||Date.now(); const el=Math.max(0,(end-o.startMs)/1000);
+  let lg=null; for(const s of (o.steps||[])){ if(!s) continue; const sec=s.sec!=null?Number(s.sec):(s.startMs?Math.max(0,((o.nowMs||Date.now())-s.startMs)/1000):0); if(sec>0&&(!lg||sec>lg.sec)) lg={name:String(s.name||''),sec:Math.round(sec)}; }
+  return {min:Math.round(el/60),tgtMin:Math.round(tgt/60),pct:Math.min(100,Math.round(100*el/tgt)),over:el>tgt,longest:lg}; }
+// 첫 문서 단계 이름(1판 끝 판정)
+function kitClDocStep(name){ return /문서|Excel|docs|resume-docs/i.test(String(name||'')); }
+
 const PARTS = {
+  cl: [kitClTarget, kitClDocStep],
   md: [mdEsc, mdInline, mdHtml],
   sel: [kitSelVisible, kitSelRange, kitSelScope, kitSelAll],
   drag: [kitDrag],
@@ -99,4 +109,4 @@ const GLASS_REDUCE = '@media (prefers-reduced-transparency:reduce){.glass{-webki
 /** 글래스 CSS. reduce = false 면 투명도 줄이기 규칙을 빼고 줌(호출한 쪽에 더 넓은 규칙이 있을 때) */
 function glassCss(reduce) { return reduce === false ? GLASS_VARS : `${GLASS_VARS}\n${GLASS_REDUCE}`; }
 
-module.exports = { script, glassCss, mdEsc, mdInline, mdHtml, MD_BT };
+module.exports = { script, glassCss, mdEsc, mdInline, mdHtml, MD_BT, kitClTarget, kitClDocStep };

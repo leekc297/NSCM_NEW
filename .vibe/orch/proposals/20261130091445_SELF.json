@@ -1,0 +1,61 @@
+{
+  "id": "20261130091445_SELF",
+  "at": "2026-11-30T09:14:45+09:00",
+  "ms": 1795997685481,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|facts_lockrules.py|lock id by file line raw",
+  "title": "잠금 문장 식별을 (파일, 줄, 문장)으로 통일: 다른 본체 클래스의 잠금 문장을 줄 번호만 겹쳐도 빼던 처리 제거",
+  "evidence": "facts_lockrules.py:89~100, :1819. _trace.spec.ts:2468, :3533, judge.py:87~98. DMF0042 67+71=138건 중 variant Y 97행 · 진단 사다리 묶음 L3|edits|facts_lockrules.py",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: merge_variant 의 seen = 줄 번호. 메인 또는 앞 클래스와 줄 번호가 같으면 파일이 달라도 뺌. 변경 후: 식별 함수 1개 lock_id(행) = (file, line, control, raw) 를 두고 merge_variant 가 씀. 네 값이 모두 같은 행만 뺌. file 이 빈 행은 종전처럼 줄 번호로 봄. consumer_file_aware 꺼짐이면 종전처럼 다른 클래스를 붙이지 않음. 메인 클래스 행, edit_expect 계산, cond 계산은 바꾸지 않음. selftest T688 표본에 file 을 넣어 '파일 다름 = 유지, 네 값 같음 = 뺌'으로 고치고 DMF0042 실제 겹침(InsertRow:1275, 1279, EditButton:577)과 T745, T696 표본을 재현 시험으로 묶음. make_testcases.py 는 variant 행을 거르지 않으므로 늘어난 행이 단위테스트 문서에도 들어감",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS(2026-11-30 09:10대 실행) → 반영 뒤 ALL PASS, 파일 다름 유지와 네 값 같음 제거 시험이 늘어남. 2) lockfacts_scan.py --regen-compare --ids DMF0042,DMF0003: lock_rules.csv 데이터 행 DMF0042 반영 전 175 → 반영 뒤 기대 216(78+67+71), DMF0042 variant Y 97 → 138. DMF0003 반영 전 193 → 반영 뒤 기대 198 이상(겹친 줄 5곳). 행 수 차이가 늘어나는 방향이라 exit 1 은 예상 결과이고 바뀐 칸은 두 화면 0(edit_expect 는 variant 행을 쓰지 않음). 3) DMF0042 lock_rules.csv 에 DMF0042_1_BizPlan InsertRow 1275, 1279 행: 반영 전 없음 → 반영 뒤 있음. 4) regen-compare 전체 51화면에서 DMF0042, DMF0003, DMF0043, SCP0104 밖 행 수 차이: 반영 전 미측정 → 반영 뒤 기대 0",
+  "rollback": "VMO 개선안 탭 되돌리기 단추 또는 facts_lockrules.py .bak_ 사본 복원 뒤 DMF0042, DMF0003 facts_lockrules.py 재실행",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(파일 없는 식별) 사례 4건 T688, T696, 20261129094600_SELF, T745. 지금도 DMF0042 41건이 빠짐",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T09:15:40+09:00",
+      "by": "S-B",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T09:21:20+09:00",
+      "by": "S-B",
+      "what": "반영 완료(세션 직접 보완) · facts_lockrules.py merge_variant, lock_id. DMF0042 175→216, DMF0003 193→198, 빠진 행 0, selftest ALL PASS, engine_selfcheck PASS. 백업 .bak_20261130_sb"
+    }
+  ],
+  "plain": {
+    "what": "한 화면에 원본 프로그램이 여러 개일 때 줄 번호가 같다는 이유로 빠지던 잠금 규칙이 들어감",
+    "risk": "DMF0042, DMF0003 의 잠금 확인 항목과 단위테스트 문서 행이 늘어남",
+    "undo": "VMO 개선안 탭의 되돌리기 단추로 종전 규칙 목록으로 돌림"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "facts_lockrules.py",
+        "fn": "merge_variant"
+      },
+      {
+        "file": "facts_lockrules.py",
+        "fn": "file_of"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "claimedBy": "S-B",
+  "waitNote": "",
+  "appliedMs": 1795998080247
+}

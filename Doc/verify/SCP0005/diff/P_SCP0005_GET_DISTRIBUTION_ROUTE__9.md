@@ -1,10 +1,10 @@
 # SCP0005 · SCP0005_GET_DISTRIBUTION_ROUTE ↔ PKG_SCP0005.P_SCP0005_GET_DISTRIBUTION_ROUTE
 
-- 실행 2026-11-26 02:25:30 · AS-IS As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV (readOnly) · TO-BE To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 (매 호출 rollback) · 호출 원천 calls
+- 실행 2026-11-27 12:21:51 · AS-IS As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV (readOnly) · TO-BE To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 (매 호출 rollback) · 호출 원천 calls
 - **판정 ROWS_ONLY** — 공통행 0(키 route_id) — AS-IS 0행 ↔ TO-BE 0행 · 데이터 불일치(DEV MSSQL≠사내 Oracle) 또는 인자 불일치 → 판정필요 · 키 원천 cleanup_spec.json · 키 route_id · golden 집합 판정 PASS
-- 호출 #9 sheet=route btn=SEARCH user=candoism FE 응답 행 1 · 원천 Doc\verify\SCP0005\calls\_trace_W4d_잔여_판정필요_실측_0.json
+- 호출 #9 sheet=route btn=SEARCH user=brightboy FE 응답 행 1 · 원천 Doc\verify\SCP0005\calls\_trace_W4d_잔여_판정필요_실측_0.json
 - TO-BE 인자(FE 본문): `{"fromCountry": "AD", "fromCity": "", "toCountry": "AD", "toCity": "", "transportMode": "AIR", "validYn": ""}`
-- 세션 인자(호출 로그 SCM_COM_SQL_LOG): `{"sesLangCd": "KO", "sesUserId": "candoism"}`
+- 세션 인자(호출 로그 SCM_COM_SQL_LOG): `{"sesLangCd": "KO", "sesUserId": "brightboy"}`
 - AS-IS 인자(번역): `{"p_from_country": "AD", "p_from_city": "", "p_to_country": "AD", "p_to_city": "", "p_transport_mode": "AIR", "p_valid_yn": ""}`
 - 재시도 ''→'ALL': AS-IS 0행 ← `{"p_from_country": "AD", "p_from_city": "ALL", "p_to_country": "AD", "p_to_city": "ALL", "p_transport_mode": "AIR", "p_valid_yn": "ALL"}`
 

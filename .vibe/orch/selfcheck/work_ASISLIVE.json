@@ -1,0 +1,2186 @@
+{
+ "at": "2026-11-29 06:54:08",
+ "runs": 1738,
+ "fingerprint": "d1123cb5df6ee8ddf0b8e380aaca78742417fdd1",
+ "totals": {
+  "A1": 33,
+  "A2": 210,
+  "A3": 9,
+  "A4": 45,
+  "A5": 1,
+  "A6": 1
+ },
+ "remain_screens": {
+  "A1": 4,
+  "A2": 0,
+  "A3": 2,
+  "A4": 0,
+  "A5": 0,
+  "A6": 0
+ },
+ "clusters": [
+  {
+   "key": "A1|화면 열기 실패: no response within Ns (cmd=open)",
+   "kind": "A1",
+   "what": "화면 열기 실패: no response within 180s (cmd=open)",
+   "count": 24,
+   "screens": [
+    "DMF0081",
+    "SCP0014",
+    "SCP0095"
+   ],
+   "remain": [
+    {
+     "screen": "DMF0081",
+     "runs": [
+      "run_20261112_185550",
+      "run_20261112_214238",
+      "run_20261113_103302_acts",
+      "run_20261114_134541_acts_pre_cboBucketType_i0",
+      "run_20261114_134930_acts_pre_cboBucketType_i1",
+      "run_20261114_135321_acts_pre_cboBucketType_i2",
+      "run_20261114_135710_acts_pre_chkColor_cT",
+      "run_20261114_140101_acts_pre_chkColor_cF",
+      "run_20261114_140450_acts_pre_cboAS_cT",
+      "run_20261114_140841_acts_pre_cboAS_cF",
+      "run_20261114_231348_acts_pre_cboBucketType_i1",
+      "run_20261114_231738_acts_pre_cboBucketType_i2",
+      "run_20261114_232130_acts_pre_chkColor_cT",
+      "run_20261115_005554_acts_pre_cboBucketType_i1",
+      "run_20261115_005944_acts_pre_cboBucketType_i2",
+      "run_20261115_010334_acts_pre_chkColor_cT",
+      "run_20261115_010723_acts_pre_chkColor_cF",
+      "run_20261115_011113_acts_pre_cboAS_cT",
+      "run_20261115_011503_acts_pre_cboAS_cF"
+     ],
+     "last_fail": "2026-11-15 01:15:03",
+     "latest": "FAIL 2026-11-12 21:46:40.367"
+    },
+    {
+     "screen": "SCP0095",
+     "runs": [
+      "run_20261112_201359",
+      "run_20261112_224313",
+      "run_20261113_050005",
+      "run_20261113_115536_acts"
+     ],
+     "last_fail": "2026-11-13 11:55:36",
+     "latest": "FAIL 2026-11-13 05:03:36.886"
+    }
+   ],
+   "resolved": [
+    {
+     "screen": "SCP0014",
+     "runs": [
+      "run_20261112_222707"
+     ],
+     "ok_at": "2026-11-13 00:11:48"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/DMF0081/run_20261112_185550/run.json",
+    "Doc/asislive/DMF0081/run_20261112_214238/run.json",
+    "Doc/asislive/DMF0081/run_20261113_103302_acts/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_134541_acts_pre_cboBucketType_i0/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_134930_acts_pre_cboBucketType_i1/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_135321_acts_pre_cboBucketType_i2/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_135710_acts_pre_chkColor_cT/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_140101_acts_pre_chkColor_cF/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_140450_acts_pre_cboAS_cT/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_140841_acts_pre_cboAS_cF/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_231348_acts_pre_cboBucketType_i1/acts.json",
+    "Doc/asislive/DMF0081/run_20261114_231738_acts_pre_cboBucketType_i2/acts.json"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0081",
+     "ref": "Doc/asislive/DMF0081/run_20261112_185550/run.json",
+     "at": "2026-11-12 18:55:50",
+     "text": "화면 열기 실패: no response within 180s (cmd=open)"
+    },
+    {
+     "screen": "SCP0014",
+     "ref": "Doc/asislive/SCP0014/run_20261112_222707/run.json",
+     "at": "2026-11-12 22:27:07",
+     "text": "화면 열기 실패: no response within 180s (cmd=open)"
+    },
+    {
+     "screen": "SCP0095",
+     "ref": "Doc/asislive/SCP0095/run_20261112_201359/run.json",
+     "at": "2026-11-12 20:13:59",
+     "text": "화면 열기 실패: no response within 180s (cmd=open)"
+    }
+   ]
+  },
+  {
+   "key": "A3|증거 미측정: 그리드 헤더",
+   "kind": "A3",
+   "what": "증거 미측정: 그리드 헤더",
+   "count": 9,
+   "screens": [
+    "DMF0081",
+    "FP06969",
+    "FP88888",
+    "SCP0110"
+   ],
+   "remain": [
+    {
+     "screen": "FP06969",
+     "runs": [
+      "run_20261112_211453",
+      "run_20261113_005344",
+      "run_20261113_050850"
+     ],
+     "last_fail": "2026-11-13 05:08:50",
+     "latest": "ERROR 2026-11-13 05:10:15.167"
+    },
+    {
+     "screen": "FP88888",
+     "runs": [
+      "run_20261112_193055",
+      "run_20261112_221734",
+      "run_20261112_234421",
+      "run_20261113_045554"
+     ],
+     "last_fail": "2026-11-13 04:55:54",
+     "latest": "ERROR 2026-11-13 04:57:03.566"
+    }
+   ],
+   "resolved": [
+    {
+     "screen": "DMF0081",
+     "runs": [
+      "run_20261112_182137"
+     ],
+     "ok_at": "2026-11-14 23:10:46"
+    },
+    {
+     "screen": "SCP0110",
+     "runs": [
+      "run_20261112_203202"
+     ],
+     "ok_at": "2026-11-12 22:52:54"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/FP06969/run_20261112_211453/run.json",
+    "Doc/asislive/FP06969/run_20261113_005344/run.json",
+    "Doc/asislive/FP06969/run_20261113_050850/run.json",
+    "Doc/asislive/FP88888/run_20261112_193055/run.json",
+    "Doc/asislive/FP88888/run_20261112_221734/run.json",
+    "Doc/asislive/FP88888/run_20261112_234421/run.json",
+    "Doc/asislive/FP88888/run_20261113_045554/run.json",
+    "Doc/asislive/DMF0081/run_20261112_182137/run.json",
+    "Doc/asislive/SCP0110/run_20261112_203202/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0081",
+     "ref": "Doc/asislive/DMF0081/run_20261112_182137/run.json",
+     "at": "2026-11-12 18:21:37",
+     "text": "증거 미측정: 그리드 헤더"
+    },
+    {
+     "screen": "FP06969",
+     "ref": "Doc/asislive/FP06969/run_20261112_211453/run.json",
+     "at": "2026-11-12 21:14:53",
+     "text": "증거 미측정: 그리드 헤더"
+    },
+    {
+     "screen": "FP88888",
+     "ref": "Doc/asislive/FP88888/run_20261112_193055/run.json",
+     "at": "2026-11-12 19:30:55",
+     "text": "증거 미측정: 그리드 헤더"
+    },
+    {
+     "screen": "SCP0110",
+     "ref": "Doc/asislive/SCP0110/run_20261112_203202/run.json",
+     "at": "2026-11-12 20:32:02",
+     "text": "증거 미측정: 그리드 헤더"
+    }
+   ]
+  },
+  {
+   "key": "A1|화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSC",
+   "kind": "A1",
+   "what": "화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SSP\\Plan\\SSP0020_Delegate.UIL.DLL' 또는 여기에 종속되어 있는 파일이나 어셈블리 중 ",
+   "count": 5,
+   "screens": [
+    "SSP0020",
+    "SSP0060"
+   ],
+   "remain": [
+    {
+     "screen": "SSP0060",
+     "runs": [
+      "run_20261113_132635_acts"
+     ],
+     "last_fail": "2026-11-13 13:26:35",
+     "latest": "-"
+    }
+   ],
+   "resolved": [
+    {
+     "screen": "SSP0020",
+     "runs": [
+      "run_20261114_033654",
+      "run_20261115_051455_acts_states",
+      "run_20261115_064459_acts_states",
+      "run_20261115_091105_acts_violate"
+     ],
+     "ok_at": "2026-11-15 10:22:16"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SSP0060/run_20261113_132635_acts/acts.json",
+    "Doc/asislive/SSP0020/run_20261114_033654/run.json",
+    "Doc/asislive/SSP0020/run_20261115_051455_acts_states/acts.json",
+    "Doc/asislive/SSP0020/run_20261115_064459_acts_states/acts.json",
+    "Doc/asislive/SSP0020/run_20261115_091105_acts_violate/acts.json"
+   ],
+   "samples": [
+    {
+     "screen": "SSP0020",
+     "ref": "Doc/asislive/SSP0020/run_20261114_033654/run.json",
+     "at": "2026-11-14 03:36:54",
+     "text": "화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SSP\\Plan\\SSP0020_Delegate.UIL.DLL' 또는 여기에 종속되어 있는 파일이나 어셈블리 중 하나를 로드할 수 없습니다. 지정된 파일을 찾을 수 없습니다."
+    },
+    {
+     "screen": "SSP0060",
+     "ref": "Doc/asislive/SSP0060/run_20261113_132635_acts/acts.json",
+     "at": "2026-11-13 13:26:35",
+     "text": "화면 열기 실패: Exception: 파일이나 어셈블리 'file:///C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SSP\\Plan\\SSP0060_ShipmentPlan.UIL.DLL' 또는 여기에 종속되어 있는 파일이나 어셈블리 중 하나를 로드할 수 없습니다. 지정된 파일을 찾을 수 없습니다."
+    }
+   ]
+  },
+  {
+   "key": "A1|화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+   "kind": "A1",
+   "what": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)",
+   "count": 4,
+   "screens": [
+    "SCP0100"
+   ],
+   "remain": [
+    {
+     "screen": "SCP0100",
+     "runs": [
+      "run_20261112_202109",
+      "run_20261112_224951",
+      "run_20261113_050656",
+      "run_20261113_120146_acts"
+     ],
+     "last_fail": "2026-11-13 12:01:46",
+     "latest": "FAIL 2026-11-13 05:08:34.967"
+    }
+   ],
+   "resolved": [],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SCP0100/run_20261112_202109/run.json",
+    "Doc/asislive/SCP0100/run_20261112_224951/run.json",
+    "Doc/asislive/SCP0100/run_20261113_050656/run.json",
+    "Doc/asislive/SCP0100/run_20261113_120146_acts/acts.json"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0100",
+     "ref": "Doc/asislive/SCP0100/run_20261112_202109/run.json",
+     "at": "2026-11-12 20:21:09",
+     "text": "화면 열기 실패: TimeoutException: UI thread busy (modal dialog?)"
+    }
+   ]
+  },
+  {
+   "key": "A2|화면 열기 실패: InvalidOperationException: ProgramID not in this u",
+   "kind": "A2",
+   "what": "메뉴·권한: 화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00607",
+   "count": 205,
+   "screens": [
+    "FP00607",
+    "FP00609",
+    "FP00611",
+    "FP00612",
+    "FP00614",
+    "FP00617",
+    "FP00618",
+    "FP00619",
+    "FP00620",
+    "FP00621",
+    "FP00622",
+    "FP00623",
+    "FP00626",
+    "FP00631",
+    "FP00634",
+    "FP00643",
+    "FP00644",
+    "FP00731N",
+    "FP00740",
+    "FP00960",
+    "FP01470",
+    "FP01551A",
+    "FP01552",
+    "FP01570N",
+    "FP01620N",
+    "FP01624F",
+    "FP01630",
+    "FP01820",
+    "FP01883",
+    "FP01886",
+    "FP01887N",
+    "FP01950",
+    "FP01990",
+    "FP01991",
+    "FP02320N",
+    "FP02510",
+    "FP02550",
+    "FP02560",
+    "FP02600",
+    "FP02602N",
+    "FP02641N",
+    "FP02642N",
+    "FP02670",
+    "FP02800N",
+    "FP02843",
+    "FP02845",
+    "FP03033N",
+    "FP03590",
+    "FP06969",
+    "FP88888",
+    "GSCM_BASECODE",
+    "GSCM_GROUPINFO",
+    "GSCM_GROUPMENUAUTH",
+    "GSCM_GROUPUSERINFO",
+    "GSCM_MENUITEMINFO",
+    "GSCM_MESSAGEINFO",
+    "GSCM_PROGRAMINFO",
+    "GSCM_TERM",
+    "GSCM_USERINFO",
+    "SCM0003",
+    "SCM0004",
+    "SCM0005",
+    "SCM0006",
+    "SCM0007",
+    "SCM0008",
+    "SCM0009",
+    "SCM0014",
+    "SCM0016",
+    "SCM0019",
+    "SCP0001",
+    "SCP0002",
+    "SCP0005",
+    "SCP0006",
+    "SCP0007",
+    "SCP0008",
+    "SCP0009",
+    "SCP0010",
+    "SCP0011",
+    "SCP0012",
+    "SCP0013",
+    "SCP0014",
+    "SCP0015",
+    "SCP0016",
+    "SCP0017",
+    "SCP0018",
+    "SCP0019",
+    "SCP0020",
+    "SCP0022",
+    "SCP0023",
+    "SCP0024",
+    "SCP0025",
+    "SCP0026",
+    "SCP0027",
+    "SCP0028",
+    "SCP0030",
+    "SCP0031",
+    "SCP0033",
+    "SCP0037",
+    "SCP0038",
+    "SCP0039",
+    "SCP0040",
+    "SCP0041",
+    "SCP0046",
+    "SCP0048",
+    "SCP0050",
+    "SCP0053",
+    "SCP0055",
+    "SCP0080",
+    "SCP0084",
+    "SCP0085",
+    "SCP0087",
+    "SCP0095",
+    "SCP0096",
+    "SCP0097",
+    "SCP0098",
+    "SCP0100",
+    "SCP0101",
+    "SCP0102",
+    "SCP0104",
+    "SCP0105",
+    "SCP0106",
+    "SCP0107",
+    "SCP0108",
+    "SCP0110",
+    "SCP0111",
+    "SCP0112",
+    "SCP0113",
+    "SCP0114",
+    "SCP0115",
+    "SCP0120",
+    "SCP0121",
+    "SCP0122",
+    "SCP0123",
+    "SCP0124",
+    "SCP0125",
+    "SCP0126",
+    "SCP0127",
+    "SCP0128",
+    "SCP0129",
+    "SCP0130",
+    "SCP0131",
+    "SCP0132",
+    "SCP0133",
+    "SSP0003",
+    "SSP0005",
+    "SSP0006",
+    "SSP0008",
+    "SSP0009",
+    "SSP0010",
+    "SSP0011",
+    "SSP0012",
+    "SSP0013",
+    "SSP0014",
+    "SSP0015",
+    "SSP0017",
+    "SSP0019",
+    "SSP0021",
+    "SSP0022",
+    "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0026",
+    "SSP0027",
+    "SSP0045",
+    "SSP0046",
+    "SSP0200",
+    "SSP0201",
+    "SSP0202"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "FP00607",
+     "runs": [
+      "run_20261112_185043"
+     ],
+     "ok_at": "2026-11-12 19:00:08"
+    },
+    {
+     "screen": "FP00609",
+     "runs": [
+      "run_20261112_185045"
+     ],
+     "ok_at": "2026-11-12 19:01:06"
+    },
+    {
+     "screen": "FP00611",
+     "runs": [
+      "run_20261112_185046"
+     ],
+     "ok_at": "2026-11-12 19:01:56"
+    },
+    {
+     "screen": "FP00612",
+     "runs": [
+      "run_20261112_185047"
+     ],
+     "ok_at": "2026-11-12 19:02:22"
+    },
+    {
+     "screen": "FP00614",
+     "runs": [
+      "run_20261112_185049"
+     ],
+     "ok_at": "2026-11-12 19:02:42"
+    },
+    {
+     "screen": "FP00617",
+     "runs": [
+      "run_20261112_185050"
+     ],
+     "ok_at": "2026-11-12 19:03:28"
+    },
+    {
+     "screen": "FP00618",
+     "runs": [
+      "run_20261112_185051"
+     ],
+     "ok_at": "2026-11-12 19:04:04"
+    },
+    {
+     "screen": "FP00619",
+     "runs": [
+      "run_20261112_185053"
+     ],
+     "ok_at": "2026-11-12 19:04:25"
+    },
+    {
+     "screen": "FP00620",
+     "runs": [
+      "run_20261112_185054"
+     ],
+     "ok_at": "2026-11-12 19:04:49"
+    },
+    {
+     "screen": "FP00621",
+     "runs": [
+      "run_20261112_185055"
+     ],
+     "ok_at": "2026-11-12 19:05:08"
+    },
+    {
+     "screen": "FP00622",
+     "runs": [
+      "run_20261112_185057"
+     ],
+     "ok_at": "2026-11-12 19:05:58"
+    },
+    {
+     "screen": "FP00623",
+     "runs": [
+      "run_20261112_185058"
+     ],
+     "ok_at": "2026-11-12 19:06:49"
+    },
+    {
+     "screen": "FP00626",
+     "runs": [
+      "run_20261112_185059"
+     ],
+     "ok_at": "2026-11-12 19:07:30"
+    },
+    {
+     "screen": "FP00631",
+     "runs": [
+      "run_20261112_185101"
+     ],
+     "ok_at": "2026-11-12 19:08:05"
+    },
+    {
+     "screen": "FP00634",
+     "runs": [
+      "run_20261112_185102"
+     ],
+     "ok_at": "2026-11-12 19:08:56"
+    },
+    {
+     "screen": "FP00643",
+     "runs": [
+      "run_20261112_185104"
+     ],
+     "ok_at": "2026-11-12 19:10:10"
+    },
+    {
+     "screen": "FP00644",
+     "runs": [
+      "run_20261112_185105"
+     ],
+     "ok_at": "2026-11-12 19:11:05"
+    },
+    {
+     "screen": "FP00731N",
+     "runs": [
+      "run_20261112_185106"
+     ],
+     "ok_at": "2026-11-12 19:11:49"
+    },
+    {
+     "screen": "FP00740",
+     "runs": [
+      "run_20261112_185108"
+     ],
+     "ok_at": "2026-11-12 19:12:53"
+    },
+    {
+     "screen": "FP00960",
+     "runs": [
+      "run_20261112_185109"
+     ],
+     "ok_at": "2026-11-12 19:13:27"
+    },
+    {
+     "screen": "FP01470",
+     "runs": [
+      "run_20261112_185110"
+     ],
+     "ok_at": "2026-11-12 19:14:29"
+    },
+    {
+     "screen": "FP01551A",
+     "runs": [
+      "run_20261112_185112"
+     ],
+     "ok_at": "2026-11-12 19:15:30"
+    },
+    {
+     "screen": "FP01552",
+     "runs": [
+      "run_20261112_185113"
+     ],
+     "ok_at": "2026-11-12 19:16:28"
+    },
+    {
+     "screen": "FP01570N",
+     "runs": [
+      "run_20261112_185115"
+     ],
+     "ok_at": "2026-11-12 19:17:18"
+    },
+    {
+     "screen": "FP01620N",
+     "runs": [
+      "run_20261112_185116"
+     ],
+     "ok_at": "2026-11-12 19:17:39"
+    },
+    {
+     "screen": "FP01624F",
+     "runs": [
+      "run_20261112_185117"
+     ],
+     "ok_at": "2026-11-12 19:18:30"
+    },
+    {
+     "screen": "FP01630",
+     "runs": [
+      "run_20261112_185119"
+     ],
+     "ok_at": "2026-11-12 19:19:26"
+    },
+    {
+     "screen": "FP01820",
+     "runs": [
+      "run_20261112_185120"
+     ],
+     "ok_at": "2026-11-12 19:20:01"
+    },
+    {
+     "screen": "FP01883",
+     "runs": [
+      "run_20261112_185121"
+     ],
+     "ok_at": "2026-11-12 19:20:21"
+    },
+    {
+     "screen": "FP01886",
+     "runs": [
+      "run_20261112_185123"
+     ],
+     "ok_at": "2026-11-12 19:20:41"
+    },
+    {
+     "screen": "FP01887N",
+     "runs": [
+      "run_20261112_185124"
+     ],
+     "ok_at": "2026-11-12 19:21:14"
+    },
+    {
+     "screen": "FP01950",
+     "runs": [
+      "run_20261112_185125"
+     ],
+     "ok_at": "2026-11-12 19:22:03"
+    },
+    {
+     "screen": "FP01990",
+     "runs": [
+      "run_20261112_185127"
+     ],
+     "ok_at": "2026-11-12 19:22:20"
+    },
+    {
+     "screen": "FP01991",
+     "runs": [
+      "run_20261112_185129"
+     ],
+     "ok_at": "2026-11-12 19:22:36"
+    },
+    {
+     "screen": "FP02320N",
+     "runs": [
+      "run_20261112_185130"
+     ],
+     "ok_at": "2026-11-12 19:23:02"
+    },
+    {
+     "screen": "FP02510",
+     "runs": [
+      "run_20261112_185132"
+     ],
+     "ok_at": "2026-11-12 19:23:37"
+    },
+    {
+     "screen": "FP02550",
+     "runs": [
+      "run_20261112_185133"
+     ],
+     "ok_at": "2026-11-12 19:24:26"
+    },
+    {
+     "screen": "FP02560",
+     "runs": [
+      "run_20261112_185134"
+     ],
+     "ok_at": "2026-11-12 19:24:48"
+    },
+    {
+     "screen": "FP02600",
+     "runs": [
+      "run_20261112_185136"
+     ],
+     "ok_at": "2026-11-12 19:25:06"
+    },
+    {
+     "screen": "FP02602N",
+     "runs": [
+      "run_20261112_185138"
+     ],
+     "ok_at": "2026-11-12 19:25:23"
+    },
+    {
+     "screen": "FP02641N",
+     "runs": [
+      "run_20261112_185139"
+     ],
+     "ok_at": "2026-11-12 19:26:14"
+    },
+    {
+     "screen": "FP02642N",
+     "runs": [
+      "run_20261112_185140"
+     ],
+     "ok_at": "2026-11-12 19:26:43"
+    },
+    {
+     "screen": "FP02670",
+     "runs": [
+      "run_20261112_185142"
+     ],
+     "ok_at": "2026-11-12 19:27:10"
+    },
+    {
+     "screen": "FP02800N",
+     "runs": [
+      "run_20261112_185143"
+     ],
+     "ok_at": "2026-11-12 19:27:37"
+    },
+    {
+     "screen": "FP02843",
+     "runs": [
+      "run_20261112_185145"
+     ],
+     "ok_at": "2026-11-12 19:28:26"
+    },
+    {
+     "screen": "FP02845",
+     "runs": [
+      "run_20261112_185146"
+     ],
+     "ok_at": "2026-11-12 19:28:55"
+    },
+    {
+     "screen": "FP03033N",
+     "runs": [
+      "run_20261112_185147"
+     ],
+     "ok_at": "2026-11-12 19:30:00"
+    },
+    {
+     "screen": "FP03590",
+     "runs": [
+      "run_20261112_185149"
+     ],
+     "ok_at": "2026-11-12 19:30:34"
+    },
+    {
+     "screen": "GSCM_BASECODE",
+     "runs": [
+      "run_20261112_185421"
+     ],
+     "ok_at": "2026-11-12 21:08:28"
+    },
+    {
+     "screen": "GSCM_GROUPINFO",
+     "runs": [
+      "run_20261112_185417"
+     ],
+     "ok_at": "2026-11-12 21:06:19"
+    },
+    {
+     "screen": "GSCM_GROUPMENUAUTH",
+     "runs": [
+      "run_20261112_185419"
+     ],
+     "ok_at": "2026-11-12 21:07:46"
+    },
+    {
+     "screen": "GSCM_GROUPUSERINFO",
+     "runs": [
+      "run_20261112_185418"
+     ],
+     "ok_at": "2026-11-12 21:07:04"
+    },
+    {
+     "screen": "GSCM_MENUITEMINFO",
+     "runs": [
+      "run_20261112_185414"
+     ],
+     "ok_at": "2026-11-12 21:04:54"
+    },
+    {
+     "screen": "GSCM_MESSAGEINFO",
+     "runs": [
+      "run_20261112_185422"
+     ],
+     "ok_at": "2026-11-12 21:09:10"
+    },
+    {
+     "screen": "GSCM_PROGRAMINFO",
+     "runs": [
+      "run_20261112_185413"
+     ],
+     "ok_at": "2026-11-12 21:04:12"
+    },
+    {
+     "screen": "GSCM_TERM",
+     "runs": [
+      "run_20261112_185424"
+     ],
+     "ok_at": "2026-11-12 21:09:52"
+    },
+    {
+     "screen": "GSCM_USERINFO",
+     "runs": [
+      "run_20261112_185415"
+     ],
+     "ok_at": "2026-11-12 21:05:36"
+    },
+    {
+     "screen": "SCM0003",
+     "runs": [
+      "run_20261112_185425"
+     ],
+     "ok_at": "2026-11-12 21:10:33"
+    },
+    {
+     "screen": "SCM0004",
+     "runs": [
+      "run_20261112_185426"
+     ],
+     "ok_at": "2026-11-12 21:11:15"
+    },
+    {
+     "screen": "SCM0005",
+     "runs": [
+      "run_20261112_185428"
+     ],
+     "ok_at": "2026-11-12 21:11:56"
+    },
+    {
+     "screen": "SCM0006",
+     "runs": [
+      "run_20261112_185429"
+     ],
+     "ok_at": "2026-11-12 21:12:48"
+    },
+    {
+     "screen": "SCM0007",
+     "runs": [
+      "run_20261112_185432"
+     ],
+     "ok_at": "2026-11-12 21:14:12"
+    },
+    {
+     "screen": "SCM0008",
+     "runs": [
+      "run_20261112_185151"
+     ],
+     "ok_at": "2026-11-12 19:32:03"
+    },
+    {
+     "screen": "SCM0009",
+     "runs": [
+      "run_20261112_185153"
+     ],
+     "ok_at": "2026-11-12 19:33:00"
+    },
+    {
+     "screen": "SCM0014",
+     "runs": [
+      "run_20261112_185154"
+     ],
+     "ok_at": "2026-11-12 19:33:45"
+    },
+    {
+     "screen": "SCM0016",
+     "runs": [
+      "run_20261112_185431"
+     ],
+     "ok_at": "2026-11-12 21:13:30"
+    },
+    {
+     "screen": "SCM0019",
+     "runs": [
+      "run_20261112_185155"
+     ],
+     "ok_at": "2026-11-12 19:34:03"
+    },
+    {
+     "screen": "SCP0001",
+     "runs": [
+      "run_20261112_185157"
+     ],
+     "ok_at": "2026-11-12 19:34:18"
+    },
+    {
+     "screen": "SCP0002",
+     "runs": [
+      "run_20261112_185158"
+     ],
+     "ok_at": "2026-11-12 19:34:34"
+    },
+    {
+     "screen": "SCP0005",
+     "runs": [
+      "run_20261112_185200"
+     ],
+     "ok_at": "2026-11-12 19:34:51"
+    },
+    {
+     "screen": "SCP0006",
+     "runs": [
+      "run_20261112_185201"
+     ],
+     "ok_at": "2026-11-12 19:35:20"
+    },
+    {
+     "screen": "SCP0007",
+     "runs": [
+      "run_20261112_185202"
+     ],
+     "ok_at": "2026-11-12 19:36:37"
+    },
+    {
+     "screen": "SCP0008",
+     "runs": [
+      "run_20261112_185204"
+     ],
+     "ok_at": "2026-11-12 19:37:18"
+    },
+    {
+     "screen": "SCP0009",
+     "runs": [
+      "run_20261112_185205"
+     ],
+     "ok_at": "2026-11-12 19:38:25"
+    },
+    {
+     "screen": "SCP0010",
+     "runs": [
+      "run_20261112_185206"
+     ],
+     "ok_at": "2026-11-12 19:42:33"
+    },
+    {
+     "screen": "SCP0011",
+     "runs": [
+      "run_20261112_185208"
+     ],
+     "ok_at": "2026-11-12 19:43:41"
+    },
+    {
+     "screen": "SCP0012",
+     "runs": [
+      "run_20261112_185209"
+     ],
+     "ok_at": "2026-11-12 19:44:26"
+    },
+    {
+     "screen": "SCP0013",
+     "runs": [
+      "run_20261112_185211"
+     ],
+     "ok_at": "2026-11-12 19:45:27"
+    },
+    {
+     "screen": "SCP0014",
+     "runs": [
+      "run_20261112_185212"
+     ],
+     "ok_at": "2026-11-12 19:46:29"
+    },
+    {
+     "screen": "SCP0015",
+     "runs": [
+      "run_20261112_185213"
+     ],
+     "ok_at": "2026-11-12 19:47:28"
+    },
+    {
+     "screen": "SCP0016",
+     "runs": [
+      "run_20261112_185215"
+     ],
+     "ok_at": "2026-11-12 19:48:20"
+    },
+    {
+     "screen": "SCP0017",
+     "runs": [
+      "run_20261112_185216"
+     ],
+     "ok_at": "2026-11-12 19:49:26"
+    },
+    {
+     "screen": "SCP0018",
+     "runs": [
+      "run_20261112_185218"
+     ],
+     "ok_at": "2026-11-12 19:52:51"
+    },
+    {
+     "screen": "SCP0019",
+     "runs": [
+      "run_20261112_185219"
+     ],
+     "ok_at": "2026-11-12 19:53:53"
+    },
+    {
+     "screen": "SCP0020",
+     "runs": [
+      "run_20261112_185220"
+     ],
+     "ok_at": "2026-11-12 19:54:12"
+    },
+    {
+     "screen": "SCP0022",
+     "runs": [
+      "run_20261112_185222"
+     ],
+     "ok_at": "2026-11-12 19:54:45"
+    },
+    {
+     "screen": "SCP0023",
+     "runs": [
+      "run_20261112_185223"
+     ],
+     "ok_at": "2026-11-12 19:55:25"
+    },
+    {
+     "screen": "SCP0024",
+     "runs": [
+      "run_20261112_185224"
+     ],
+     "ok_at": "2026-11-12 19:56:03"
+    },
+    {
+     "screen": "SCP0025",
+     "runs": [
+      "run_20261112_185226"
+     ],
+     "ok_at": "2026-11-12 19:56:51"
+    },
+    {
+     "screen": "SCP0026",
+     "runs": [
+      "run_20261112_185227"
+     ],
+     "ok_at": "2026-11-12 19:57:16"
+    },
+    {
+     "screen": "SCP0027",
+     "runs": [
+      "run_20261112_185228"
+     ],
+     "ok_at": "2026-11-12 19:57:34"
+    },
+    {
+     "screen": "SCP0028",
+     "runs": [
+      "run_20261112_185230",
+      "run_20261120_093434_acts_event",
+      "run_20261120_125619",
+      "run_20261120_125641_acts",
+      "run_20261120_125706_acts_cond",
+      "run_20261120_125731_acts_input",
+      "run_20261120_125758_acts_event",
+      "run_20261120_155740",
+      "run_20261120_155759_acts",
+      "run_20261120_155821_acts_cond",
+      "run_20261120_155844_acts_input",
+      "run_20261120_155908_acts_event",
+      "run_20261120_213647",
+      "run_20261120_213710_acts",
+      "run_20261120_213735_acts_cond",
+      "run_20261120_213801_acts_input",
+      "run_20261120_213827_acts_event",
+      "run_20261120_232752",
+      "run_20261120_232813_acts",
+      "run_20261120_232836_acts_cond",
+      "run_20261120_232900_acts_input",
+      "run_20261120_232925_acts_event",
+      "run_20261121_004622",
+      "run_20261121_004651_acts",
+      "run_20261121_004715_acts_cond",
+      "run_20261121_004738_acts_input",
+      "run_20261121_004803_acts_event",
+      "run_20261121_014520",
+      "run_20261121_014552_acts",
+      "run_20261121_014617_acts_cond",
+      "run_20261121_014642_acts_input",
+      "run_20261121_014708_acts_event"
+     ],
+     "ok_at": "2026-11-25 01:54:21"
+    },
+    {
+     "screen": "SCP0030",
+     "runs": [
+      "run_20261112_185231"
+     ],
+     "ok_at": "2026-11-12 19:59:02"
+    },
+    {
+     "screen": "SCP0031",
+     "runs": [
+      "run_20261112_185233"
+     ],
+     "ok_at": "2026-11-12 20:00:24"
+    },
+    {
+     "screen": "SCP0033",
+     "runs": [
+      "run_20261112_185234"
+     ],
+     "ok_at": "2026-11-12 20:01:23"
+    },
+    {
+     "screen": "SCP0037",
+     "runs": [
+      "run_20261112_185235"
+     ],
+     "ok_at": "2026-11-12 20:02:08"
+    },
+    {
+     "screen": "SCP0038",
+     "runs": [
+      "run_20261112_185237"
+     ],
+     "ok_at": "2026-11-12 20:03:07"
+    },
+    {
+     "screen": "SCP0039",
+     "runs": [
+      "run_20261112_185238"
+     ],
+     "ok_at": "2026-11-12 20:03:58"
+    },
+    {
+     "screen": "SCP0040",
+     "runs": [
+      "run_20261112_185239"
+     ],
+     "ok_at": "2026-11-12 20:04:36"
+    },
+    {
+     "screen": "SCP0041",
+     "runs": [
+      "run_20261112_185241"
+     ],
+     "ok_at": "2026-11-12 20:04:56"
+    },
+    {
+     "screen": "SCP0046",
+     "runs": [
+      "run_20261112_185242"
+     ],
+     "ok_at": "2026-11-12 20:05:13"
+    },
+    {
+     "screen": "SCP0048",
+     "runs": [
+      "run_20261112_185243"
+     ],
+     "ok_at": "2026-11-12 20:06:06"
+    },
+    {
+     "screen": "SCP0050",
+     "runs": [
+      "run_20261112_185244"
+     ],
+     "ok_at": "2026-11-12 20:06:51"
+    },
+    {
+     "screen": "SCP0053",
+     "runs": [
+      "run_20261112_185246"
+     ],
+     "ok_at": "2026-11-12 20:07:59"
+    },
+    {
+     "screen": "SCP0055",
+     "runs": [
+      "run_20261112_185247"
+     ],
+     "ok_at": "2026-11-12 20:09:02"
+    },
+    {
+     "screen": "SCP0080",
+     "runs": [
+      "run_20261112_185249"
+     ],
+     "ok_at": "2026-11-12 20:11:28"
+    },
+    {
+     "screen": "SCP0084",
+     "runs": [
+      "run_20261112_185250"
+     ],
+     "ok_at": "2026-11-12 20:12:27"
+    },
+    {
+     "screen": "SCP0085",
+     "runs": [
+      "run_20261112_185251"
+     ],
+     "ok_at": "2026-11-12 20:13:05"
+    },
+    {
+     "screen": "SCP0087",
+     "runs": [
+      "run_20261112_185253"
+     ],
+     "ok_at": "2026-11-12 20:13:44"
+    },
+    {
+     "screen": "SCP0096",
+     "runs": [
+      "run_20261112_185255"
+     ],
+     "ok_at": "2026-11-12 20:17:49"
+    },
+    {
+     "screen": "SCP0097",
+     "runs": [
+      "run_20261112_185257"
+     ],
+     "ok_at": "2026-11-12 20:19:09"
+    },
+    {
+     "screen": "SCP0098",
+     "runs": [
+      "run_20261112_185258"
+     ],
+     "ok_at": "2026-11-12 20:20:05"
+    },
+    {
+     "screen": "SCP0101",
+     "runs": [
+      "run_20261112_185301"
+     ],
+     "ok_at": "2026-11-12 20:23:07"
+    },
+    {
+     "screen": "SCP0102",
+     "runs": [
+      "run_20261112_185302"
+     ],
+     "ok_at": "2026-11-12 20:24:06"
+    },
+    {
+     "screen": "SCP0104",
+     "runs": [
+      "run_20261112_185304"
+     ],
+     "ok_at": "2026-11-12 20:25:44"
+    },
+    {
+     "screen": "SCP0105",
+     "runs": [
+      "run_20261112_185305"
+     ],
+     "ok_at": "2026-11-12 20:28:03"
+    },
+    {
+     "screen": "SCP0106",
+     "runs": [
+      "run_20261112_185307"
+     ],
+     "ok_at": "2026-11-12 20:29:09"
+    },
+    {
+     "screen": "SCP0107",
+     "runs": [
+      "run_20261112_185308"
+     ],
+     "ok_at": "2026-11-12 20:30:10"
+    },
+    {
+     "screen": "SCP0108",
+     "runs": [
+      "run_20261112_185309"
+     ],
+     "ok_at": "2026-11-12 20:31:17"
+    },
+    {
+     "screen": "SCP0110",
+     "runs": [
+      "run_20261112_185311"
+     ],
+     "ok_at": "2026-11-12 22:52:54"
+    },
+    {
+     "screen": "SCP0111",
+     "runs": [
+      "run_20261112_185312"
+     ],
+     "ok_at": "2026-11-12 20:34:58"
+    },
+    {
+     "screen": "SCP0112",
+     "runs": [
+      "run_20261112_185313"
+     ],
+     "ok_at": "2026-11-12 20:36:10"
+    },
+    {
+     "screen": "SCP0113",
+     "runs": [
+      "run_20261112_185315"
+     ],
+     "ok_at": "2026-11-12 20:36:37"
+    },
+    {
+     "screen": "SCP0114",
+     "runs": [
+      "run_20261112_185316"
+     ],
+     "ok_at": "2026-11-12 20:37:47"
+    },
+    {
+     "screen": "SCP0115",
+     "runs": [
+      "run_20261112_185317"
+     ],
+     "ok_at": "2026-11-12 20:38:36"
+    },
+    {
+     "screen": "SCP0120",
+     "runs": [
+      "run_20261112_185319"
+     ],
+     "ok_at": "2026-11-12 20:39:26"
+    },
+    {
+     "screen": "SCP0121",
+     "runs": [
+      "run_20261112_185320"
+     ],
+     "ok_at": "2026-11-12 20:40:07"
+    },
+    {
+     "screen": "SCP0122",
+     "runs": [
+      "run_20261112_185321"
+     ],
+     "ok_at": "2026-11-12 20:40:24"
+    },
+    {
+     "screen": "SCP0123",
+     "runs": [
+      "run_20261112_185323"
+     ],
+     "ok_at": "2026-11-12 20:40:39"
+    },
+    {
+     "screen": "SCP0124",
+     "runs": [
+      "run_20261112_185324"
+     ],
+     "ok_at": "2026-11-12 20:40:57"
+    },
+    {
+     "screen": "SCP0125",
+     "runs": [
+      "run_20261112_185326"
+     ],
+     "ok_at": "2026-11-12 20:41:13"
+    },
+    {
+     "screen": "SCP0126",
+     "runs": [
+      "run_20261112_185327"
+     ],
+     "ok_at": "2026-11-12 20:42:02"
+    },
+    {
+     "screen": "SCP0127",
+     "runs": [
+      "run_20261112_185328"
+     ],
+     "ok_at": "2026-11-12 20:42:20"
+    },
+    {
+     "screen": "SCP0128",
+     "runs": [
+      "run_20261112_185330"
+     ],
+     "ok_at": "2026-11-12 20:42:38"
+    },
+    {
+     "screen": "SCP0129",
+     "runs": [
+      "run_20261112_185331"
+     ],
+     "ok_at": "2026-11-12 20:42:55"
+    },
+    {
+     "screen": "SCP0130",
+     "runs": [
+      "run_20261112_185332"
+     ],
+     "ok_at": "2026-11-12 20:43:14"
+    },
+    {
+     "screen": "SCP0131",
+     "runs": [
+      "run_20261112_185334"
+     ],
+     "ok_at": "2026-11-12 20:43:30"
+    },
+    {
+     "screen": "SCP0132",
+     "runs": [
+      "run_20261112_185335"
+     ],
+     "ok_at": "2026-11-12 20:43:48"
+    },
+    {
+     "screen": "SCP0133",
+     "runs": [
+      "run_20261112_185337"
+     ],
+     "ok_at": "2026-11-12 20:44:05"
+    },
+    {
+     "screen": "SSP0003",
+     "runs": [
+      "run_20261112_185338"
+     ],
+     "ok_at": "2026-11-12 20:44:21"
+    },
+    {
+     "screen": "SSP0005",
+     "runs": [
+      "run_20261112_185339"
+     ],
+     "ok_at": "2026-11-12 20:44:51"
+    },
+    {
+     "screen": "SSP0006",
+     "runs": [
+      "run_20261112_185341"
+     ],
+     "ok_at": "2026-11-12 20:45:08"
+    },
+    {
+     "screen": "SSP0008",
+     "runs": [
+      "run_20261112_185342"
+     ],
+     "ok_at": "2026-11-12 20:45:59"
+    },
+    {
+     "screen": "SSP0009",
+     "runs": [
+      "run_20261112_185344"
+     ],
+     "ok_at": "2026-11-12 20:46:49"
+    },
+    {
+     "screen": "SSP0010",
+     "runs": [
+      "run_20261112_185345"
+     ],
+     "ok_at": "2026-11-12 20:47:39"
+    },
+    {
+     "screen": "SSP0011",
+     "runs": [
+      "run_20261112_185347"
+     ],
+     "ok_at": "2026-11-12 20:48:29"
+    },
+    {
+     "screen": "SSP0012",
+     "runs": [
+      "run_20261112_185348"
+     ],
+     "ok_at": "2026-11-12 20:49:19"
+    },
+    {
+     "screen": "SSP0013",
+     "runs": [
+      "run_20261112_185349"
+     ],
+     "ok_at": "2026-11-12 20:50:15"
+    },
+    {
+     "screen": "SSP0014",
+     "runs": [
+      "run_20261112_185351",
+      "run_20261120_093524",
+      "run_20261120_093544_acts",
+      "run_20261120_093607_acts_cond",
+      "run_20261120_093630_acts_cell",
+      "run_20261120_093645_acts_cell_edit",
+      "run_20261120_093709_acts_event"
+     ],
+     "ok_at": "2026-11-25 01:54:18"
+    },
+    {
+     "screen": "SSP0015",
+     "runs": [
+      "run_20261112_185352"
+     ],
+     "ok_at": "2026-11-12 20:51:00"
+    },
+    {
+     "screen": "SSP0017",
+     "runs": [
+      "run_20261112_185353"
+     ],
+     "ok_at": "2026-11-12 20:51:52"
+    },
+    {
+     "screen": "SSP0019",
+     "runs": [
+      "run_20261112_185355"
+     ],
+     "ok_at": "2026-11-12 20:52:41"
+    },
+    {
+     "screen": "SSP0021",
+     "runs": [
+      "run_20261112_185356"
+     ],
+     "ok_at": "2026-11-12 20:53:01"
+    },
+    {
+     "screen": "SSP0022",
+     "runs": [
+      "run_20261112_185357"
+     ],
+     "ok_at": "2026-11-12 20:53:49"
+    },
+    {
+     "screen": "SSP0023",
+     "runs": [
+      "run_20261112_185359"
+     ],
+     "ok_at": "2026-11-12 20:54:28"
+    },
+    {
+     "screen": "SSP0024",
+     "runs": [
+      "run_20261112_185400"
+     ],
+     "ok_at": "2026-11-12 20:54:58"
+    },
+    {
+     "screen": "SSP0025",
+     "runs": [
+      "run_20261112_185402"
+     ],
+     "ok_at": "2026-11-12 20:55:14"
+    },
+    {
+     "screen": "SSP0026",
+     "runs": [
+      "run_20261112_185403"
+     ],
+     "ok_at": "2026-11-12 20:55:29"
+    },
+    {
+     "screen": "SSP0027",
+     "runs": [
+      "run_20261112_185405"
+     ],
+     "ok_at": "2026-11-12 20:56:15"
+    },
+    {
+     "screen": "SSP0045",
+     "runs": [
+      "run_20261112_185406"
+     ],
+     "ok_at": "2026-11-12 20:59:01"
+    },
+    {
+     "screen": "SSP0046",
+     "runs": [
+      "run_20261112_185407"
+     ],
+     "ok_at": "2026-11-12 20:59:59"
+    },
+    {
+     "screen": "SSP0200",
+     "runs": [
+      "run_20261112_185409"
+     ],
+     "ok_at": "2026-11-12 21:01:10"
+    },
+    {
+     "screen": "SSP0201",
+     "runs": [
+      "run_20261112_185410"
+     ],
+     "ok_at": "2026-11-12 21:02:38"
+    },
+    {
+     "screen": "SSP0202",
+     "runs": [
+      "run_20261112_185411"
+     ],
+     "ok_at": "2026-11-12 21:03:45"
+    }
+   ],
+   "later_other": [
+    {
+     "screen": "FP06969",
+     "runs": [
+      "run_20261112_185434"
+     ],
+     "later_fail_at": "2026-11-13 05:08:50"
+    },
+    {
+     "screen": "FP88888",
+     "runs": [
+      "run_20261112_185150"
+     ],
+     "later_fail_at": "2026-11-13 04:55:54"
+    },
+    {
+     "screen": "SCP0095",
+     "runs": [
+      "run_20261112_185254"
+     ],
+     "later_fail_at": "2026-11-13 11:55:36"
+    },
+    {
+     "screen": "SCP0100",
+     "runs": [
+      "run_20261112_185300"
+     ],
+     "later_fail_at": "2026-11-13 12:01:46"
+    }
+   ],
+   "refs": [
+    "Doc/asislive/FP00607/run_20261112_185043/run.json",
+    "Doc/asislive/FP00609/run_20261112_185045/run.json",
+    "Doc/asislive/FP00611/run_20261112_185046/run.json",
+    "Doc/asislive/FP00612/run_20261112_185047/run.json",
+    "Doc/asislive/FP00614/run_20261112_185049/run.json",
+    "Doc/asislive/FP00617/run_20261112_185050/run.json",
+    "Doc/asislive/FP00618/run_20261112_185051/run.json",
+    "Doc/asislive/FP00619/run_20261112_185053/run.json",
+    "Doc/asislive/FP00620/run_20261112_185054/run.json",
+    "Doc/asislive/FP00621/run_20261112_185055/run.json",
+    "Doc/asislive/FP00622/run_20261112_185057/run.json",
+    "Doc/asislive/FP00623/run_20261112_185058/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "FP00607",
+     "ref": "Doc/asislive/FP00607/run_20261112_185043/run.json",
+     "at": "2026-11-12 18:50:43",
+     "text": "화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00607"
+    },
+    {
+     "screen": "FP00609",
+     "ref": "Doc/asislive/FP00609/run_20261112_185045/run.json",
+     "at": "2026-11-12 18:50:45",
+     "text": "화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00609"
+    },
+    {
+     "screen": "FP00611",
+     "ref": "Doc/asislive/FP00611/run_20261112_185046/run.json",
+     "at": "2026-11-12 18:50:46",
+     "text": "화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00611"
+    },
+    {
+     "screen": "FP00612",
+     "ref": "Doc/asislive/FP00612/run_20261112_185047/run.json",
+     "at": "2026-11-12 18:50:47",
+     "text": "화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00612"
+    },
+    {
+     "screen": "FP00614",
+     "ref": "Doc/asislive/FP00614/run_20261112_185049/run.json",
+     "at": "2026-11-12 18:50:49",
+     "text": "화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00614"
+    },
+    {
+     "screen": "FP00617",
+     "ref": "Doc/asislive/FP00617/run_20261112_185050/run.json",
+     "at": "2026-11-12 18:50:50",
+     "text": "화면 열기 실패: InvalidOperationException: ProgramID not in this user's menu: FP00617"
+    }
+   ]
+  },
+  {
+   "key": "A4|실행 겹침: 다른 실측 호출이 섞임",
+   "kind": "A4",
+   "what": "실행 잠금 대기 초과·실행 겹침: 실행 겹침: 다른 실측 호출이 섞임",
+   "count": 38,
+   "screens": [
+    "DMF0022",
+    "DMF0035",
+    "SCP0013",
+    "SCP0033",
+    "SCP0037",
+    "SCP0041",
+    "SCP0122",
+    "SCP0127",
+    "SCP0131",
+    "SSP0003",
+    "SSP0005",
+    "SSP0021",
+    "SSP0022",
+    "SSP0023",
+    "SSP0046"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "DMF0022",
+     "runs": [
+      "run_20261114_120810_acts_pre_chkMem_cT",
+      "run_20261114_121210_acts_pre_chkMem_cF"
+     ],
+     "ok_at": "2026-11-14 12:12:10"
+    },
+    {
+     "screen": "DMF0035",
+     "runs": [
+      "run_20261114_121611_acts_pre_cboBucketType_i0",
+      "run_20261114_121912_acts_pre_cboBucketType_i1",
+      "run_20261114_122149_acts_pre_cboBucketType_i2"
+     ],
+     "ok_at": "2026-11-14 12:21:49"
+    },
+    {
+     "screen": "SCP0013",
+     "runs": [
+      "run_20261114_153841_acts_pre_chkLineAssign_cF"
+     ],
+     "ok_at": "2026-11-14 15:38:41"
+    },
+    {
+     "screen": "SCP0033",
+     "runs": [
+      "run_20261114_120619_acts_cell",
+      "run_20261114_120851_acts_event"
+     ],
+     "ok_at": "2026-11-14 12:08:51"
+    },
+    {
+     "screen": "SCP0037",
+     "runs": [
+      "run_20261114_120556",
+      "run_20261114_121240_acts_cell",
+      "run_20261114_121457_acts_cell_edit",
+      "run_20261114_121706_acts_event",
+      "run_20261114_121808_acts_pre_cboLTOperation_i0"
+     ],
+     "ok_at": "2026-11-14 12:18:08"
+    },
+    {
+     "screen": "SCP0041",
+     "runs": [
+      "run_20261114_152550"
+     ],
+     "ok_at": "2026-11-14 15:36:39"
+    },
+    {
+     "screen": "SCP0122",
+     "runs": [
+      "run_20261114_175517"
+     ],
+     "ok_at": "2026-11-14 18:21:45"
+    },
+    {
+     "screen": "SCP0127",
+     "runs": [
+      "run_20261114_191311_acts_cond",
+      "run_20261114_191519_acts_cell",
+      "run_20261114_191935_acts_event"
+     ],
+     "ok_at": "2026-11-14 19:19:35"
+    },
+    {
+     "screen": "SCP0131",
+     "runs": [
+      "run_20261114_193841_acts",
+      "run_20261114_194113_acts_cell",
+      "run_20261114_194249_acts_cell_edit",
+      "run_20261114_194514_acts_event"
+     ],
+     "ok_at": "2026-11-14 19:45:14"
+    },
+    {
+     "screen": "SSP0003",
+     "runs": [
+      "run_20261114_200207",
+      "run_20261114_200515_acts"
+     ],
+     "ok_at": "2026-11-14 20:05:15"
+    },
+    {
+     "screen": "SSP0005",
+     "runs": [
+      "run_20261114_222246",
+      "run_20261114_222628_acts",
+      "run_20261114_222817_acts_edit",
+      "run_20261114_222935_acts_event"
+     ],
+     "ok_at": "2026-11-14 22:29:35"
+    },
+    {
+     "screen": "SSP0021",
+     "runs": [
+      "run_20261114_191216_acts_pre_cboBucketType_i0",
+      "run_20261114_191712_acts_pre_cboBucketType_i1",
+      "run_20261114_192205_acts_pre_cboBucketType_i2"
+     ],
+     "ok_at": "2026-11-14 19:22:05"
+    },
+    {
+     "screen": "SSP0022",
+     "runs": [
+      "run_20261114_193800_acts_pre_cboPlanDate_i4",
+      "run_20261114_194120_acts_pre_cboPlanDate_i5",
+      "run_20261114_194426_acts_pre_cboPlanDate_i6",
+      "run_20261114_200325_acts_pre_chkPastPeriod_cF"
+     ],
+     "ok_at": "2026-11-14 20:03:25"
+    },
+    {
+     "screen": "SSP0023",
+     "runs": [
+      "run_20261114_200954_acts_pre_cboPlanDate_i0"
+     ],
+     "ok_at": "2026-11-14 20:09:54"
+    },
+    {
+     "screen": "SSP0046",
+     "runs": [
+      "run_20261114_222712_acts_pre_cboBucketType_i0",
+      "run_20261114_222956_acts_pre_cboBucketType_i1"
+     ],
+     "ok_at": "2026-11-14 22:29:56"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/DMF0022/run_20261114_120810_acts_pre_chkMem_cT (_overlap_runs.csv)",
+    "Doc/asislive/DMF0022/run_20261114_121210_acts_pre_chkMem_cF (_overlap_runs.csv)",
+    "Doc/asislive/DMF0035/run_20261114_121611_acts_pre_cboBucketType_i0 (_overlap_runs.csv)",
+    "Doc/asislive/DMF0035/run_20261114_121912_acts_pre_cboBucketType_i1 (_overlap_runs.csv)",
+    "Doc/asislive/DMF0035/run_20261114_122149_acts_pre_cboBucketType_i2 (_overlap_runs.csv)",
+    "Doc/asislive/SCP0013/run_20261114_153841_acts_pre_chkLineAssign_cF (_overlap_runs.csv)",
+    "Doc/asislive/SCP0033/run_20261114_120619_acts_cell (_overlap_runs.csv)",
+    "Doc/asislive/SCP0033/run_20261114_120851_acts_event (_overlap_runs.csv)",
+    "Doc/asislive/SCP0037/run_20261114_120556 (_overlap_runs.csv)",
+    "Doc/asislive/SCP0037/run_20261114_121240_acts_cell (_overlap_runs.csv)",
+    "Doc/asislive/SCP0037/run_20261114_121457_acts_cell_edit (_overlap_runs.csv)",
+    "Doc/asislive/SCP0037/run_20261114_121706_acts_event (_overlap_runs.csv)"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0022",
+     "ref": "Doc/asislive/DMF0022/run_20261114_120810_acts_pre_chkMem_cT (_overlap_runs.csv)",
+     "at": "2026-11-14 12:05:07",
+     "text": "실행 겹침: 다른 실측 호출이 섞임 15건 · 겹친 실행 Doc/asislive/SCP0033/run_20261114_120512 Doc/asislive/SCP0033/run_20261114_120619_acts_cell Doc/asislive/SCP0033/run_20261114_120851_acts_event Doc/asislive/SCP0037/run_20261114_12"
+    },
+    {
+     "screen": "SCP0037",
+     "ref": "Doc/asislive/SCP0037/run_20261114_120556 (_overlap_runs.csv)",
+     "at": "2026-11-14 12:05:57",
+     "text": "실행 겹침: 다른 실측 호출이 섞임 14건 · 겹친 실행 Doc/asislive/DMF0022/run_20261114_120810_acts_pre_chkMem_cT Doc/asislive/SCP0033/run_20261114_120619_acts_cell Doc/asislive/SCP0033/run_20261114_120851_acts_event"
+    },
+    {
+     "screen": "SCP0033",
+     "ref": "Doc/asislive/SCP0033/run_20261114_120619_acts_cell (_overlap_runs.csv)",
+     "at": "2026-11-14 12:06:06",
+     "text": "실행 겹침: 다른 실측 호출이 섞임 1건 · 겹친 실행 Doc/asislive/DMF0022/run_20261114_120810_acts_pre_chkMem_cT Doc/asislive/SCP0037/run_20261114_120556"
+    },
+    {
+     "screen": "SCP0033",
+     "ref": "Doc/asislive/SCP0033/run_20261114_120851_acts_event (_overlap_runs.csv)",
+     "at": "2026-11-14 12:07:47",
+     "text": "실행 겹침: 다른 실측 호출이 섞임 2건 · 겹친 실행 Doc/asislive/DMF0022/run_20261114_120810_acts_pre_chkMem_cT Doc/asislive/SCP0037/run_20261114_120556"
+    },
+    {
+     "screen": "DMF0022",
+     "ref": "Doc/asislive/DMF0022/run_20261114_121210_acts_pre_chkMem_cF (_overlap_runs.csv)",
+     "at": "2026-11-14 12:09:35",
+     "text": "실행 겹침: 다른 실측 호출이 섞임 10건 · 겹친 실행 Doc/asislive/SCP0037/run_20261114_121021_acts Doc/asislive/SCP0037/run_20261114_121240_acts_cell"
+    },
+    {
+     "screen": "SCP0037",
+     "ref": "Doc/asislive/SCP0037/run_20261114_121240_acts_cell (_overlap_runs.csv)",
+     "at": "2026-11-14 12:11:47",
+     "text": "실행 겹침: 다른 실측 호출이 섞임 1건 · 겹친 실행 Doc/asislive/DMF0022/run_20261114_121210_acts_pre_chkMem_cF"
+    }
+   ]
+  },
+  {
+   "key": "A4|다른 AS-IS 실측이 끝나지 않음(잠금 N분 대기 초과)",
+   "kind": "A4",
+   "what": "실행 잠금 대기 초과·실행 겹침: 다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)",
+   "count": 7,
+   "screens": [
+    "SCP0033",
+    "SCP0084",
+    "SCP0108",
+    "SCP0111",
+    "SCP0131",
+    "SSP0014",
+    "SSP0023"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "SCP0033",
+     "runs": [
+      "run_20261114_115139"
+     ],
+     "ok_at": "2026-11-14 12:05:12"
+    },
+    {
+     "screen": "SCP0084",
+     "runs": [
+      "run_20261114_131846"
+     ],
+     "ok_at": "2026-11-15 09:02:02"
+    },
+    {
+     "screen": "SCP0108",
+     "runs": [
+      "run_20261114_174219"
+     ],
+     "ok_at": "2026-11-14 17:46:13"
+    },
+    {
+     "screen": "SCP0111",
+     "runs": [
+      "run_20261114_164643"
+     ],
+     "ok_at": "2026-11-15 09:04:32"
+    },
+    {
+     "screen": "SCP0131",
+     "runs": [
+      "run_20261114_192515"
+     ],
+     "ok_at": "2026-11-14 19:37:20"
+    },
+    {
+     "screen": "SSP0014",
+     "runs": [
+      "run_20261114_210229"
+     ],
+     "ok_at": "2026-11-15 05:45:10"
+    },
+    {
+     "screen": "SSP0023",
+     "runs": [
+      "run_20261115_011250"
+     ],
+     "ok_at": "2026-11-15 01:50:36"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SCP0033/run_20261114_115139/run.json",
+    "Doc/asislive/SCP0084/run_20261114_131846/run.json",
+    "Doc/asislive/SCP0108/run_20261114_174219/run.json",
+    "Doc/asislive/SCP0111/run_20261114_164643/run.json",
+    "Doc/asislive/SCP0131/run_20261114_192515/run.json",
+    "Doc/asislive/SSP0014/run_20261114_210229/run.json",
+    "Doc/asislive/SSP0023/run_20261115_011250/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0033",
+     "ref": "Doc/asislive/SCP0033/run_20261114_115139/run.json",
+     "at": "2026-11-14 11:51:39",
+     "text": "다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)"
+    },
+    {
+     "screen": "SCP0084",
+     "ref": "Doc/asislive/SCP0084/run_20261114_131846/run.json",
+     "at": "2026-11-14 13:18:46",
+     "text": "다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)"
+    },
+    {
+     "screen": "SCP0108",
+     "ref": "Doc/asislive/SCP0108/run_20261114_174219/run.json",
+     "at": "2026-11-14 17:42:19",
+     "text": "다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)"
+    },
+    {
+     "screen": "SCP0111",
+     "ref": "Doc/asislive/SCP0111/run_20261114_164643/run.json",
+     "at": "2026-11-14 16:46:43",
+     "text": "다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)"
+    },
+    {
+     "screen": "SCP0131",
+     "ref": "Doc/asislive/SCP0131/run_20261114_192515/run.json",
+     "at": "2026-11-14 19:25:15",
+     "text": "다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)"
+    },
+    {
+     "screen": "SSP0014",
+     "ref": "Doc/asislive/SSP0014/run_20261114_210229/run.json",
+     "at": "2026-11-14 21:02:29",
+     "text": "다른 AS-IS 실측이 끝나지 않음(잠금 10분 대기 초과)"
+    }
+   ]
+  },
+  {
+   "key": "A2|메뉴 목록이 비어 있음(메뉴 조회 실패·권한 없음) — 화면을 열 수 없음",
+   "kind": "A2",
+   "what": "메뉴·권한: 메뉴 목록이 비어 있음(메뉴 조회 실패·권한 없음) — 화면을 열 수 없음",
+   "count": 5,
+   "screens": [
+    "SCP0104",
+    "SSP0020"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "SCP0104",
+     "runs": [
+      "run_20261113_143131"
+     ],
+     "ok_at": "2026-11-14 02:39:33"
+    },
+    {
+     "screen": "SSP0020",
+     "runs": [
+      "run_20261113_142856",
+      "run_20261126_165305",
+      "run_20261126_165614",
+      "run_20261126_165837"
+     ],
+     "ok_at": "2026-11-26 17:13:27"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "S13 U29",
+    "Doc/asislive/SCP0104/run_20261113_143131/run.json",
+    "Doc/asislive/SSP0020/run_20261113_142856/run.json",
+    "Doc/asislive/SSP0020/run_20261126_165305/run.json",
+    "Doc/asislive/SSP0020/run_20261126_165614/run.json",
+    "Doc/asislive/SSP0020/run_20261126_165837/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0104",
+     "ref": "Doc/asislive/SCP0104/run_20261113_143131/run.json",
+     "at": "2026-11-13 14:31:31",
+     "text": "메뉴 목록이 비어 있음(메뉴 조회 실패·권한 없음) — 화면을 열 수 없음"
+    },
+    {
+     "screen": "SSP0020",
+     "ref": "Doc/asislive/SSP0020/run_20261113_142856/run.json",
+     "at": "2026-11-13 14:28:56",
+     "text": "메뉴 목록이 비어 있음(메뉴 조회 실패·권한 없음) — 화면을 열 수 없음"
+    }
+   ]
+  },
+  {
+   "key": "A5|조건 설정 실패(dCalendar): InvalidOperationException: property not",
+   "kind": "A5",
+   "what": "조건 설정 실패(dCalendar): InvalidOperationException: property not writable: ControlValues",
+   "count": 1,
+   "screens": [
+    "SCP0041"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "SCP0041",
+     "runs": [
+      "run_20261113_052947"
+     ],
+     "ok_at": "2026-11-13 05:30:48"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SCP0041/run_20261113_052947/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SCP0041",
+     "ref": "Doc/asislive/SCP0041/run_20261113_052947/run.json",
+     "at": "2026-11-13 05:29:47",
+     "text": "조건 설정 실패(dCalendar): InvalidOperationException: property not writable: ControlValues"
+    }
+   ]
+  },
+  {
+   "key": "A6|메인 화면 대기 실패: host exited (code N)",
+   "kind": "A6",
+   "what": "호스트 종료: 메인 화면 대기 실패: host exited (code 1)",
+   "count": 1,
+   "screens": [
+    "SSP0015"
+   ],
+   "remain": [],
+   "resolved": [
+    {
+     "screen": "SSP0015",
+     "runs": [
+      "run_20261114_231403"
+     ],
+     "ok_at": "2026-11-14 23:18:32"
+    }
+   ],
+   "later_other": [],
+   "refs": [
+    "Doc/asislive/SSP0015/run_20261114_231403/run.json"
+   ],
+   "samples": [
+    {
+     "screen": "SSP0015",
+     "ref": "Doc/asislive/SSP0015/run_20261114_231403/run.json",
+     "at": "2026-11-14 23:14:03",
+     "text": "메인 화면 대기 실패: host exited (code 1)"
+    }
+   ]
+  }
+ ],
+ "cluster_count": 10,
+ "ignored": {
+  "동작 실행 동작 0건 · 오류 없음(판정 안 함)": 145
+ },
+ "tool": "tools/Harness/verify/asislive_scan.py"
+}

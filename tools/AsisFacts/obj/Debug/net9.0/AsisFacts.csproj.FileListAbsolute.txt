@@ -97,3 +97,10 @@ C:\Projects\NSCM\tools\AsisFacts\obj\Debug\net9.0\refint\AsisFacts.dll
 C:\Projects\NSCM\tools\AsisFacts\obj\Debug\net9.0\AsisFacts.pdb
 C:\Projects\NSCM\tools\AsisFacts\obj\Debug\net9.0\AsisFacts.genruntimeconfig.cache
 C:\Projects\NSCM\tools\AsisFacts\obj\Debug\net9.0\ref\AsisFacts.dll
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\asisfacts.json
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\actions_dict.json
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\AsisFacts.exe
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\AsisFacts.deps.json
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\AsisFacts.runtimeconfig.json
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\AsisFacts.dll
+C:\Users\LG\AppData\Local\Temp\claude\47795e279550c665\43df20fa-96ac-4aec-996e-85d6cc357c12\scratchpad\asisfacts_build\AsisFacts.pdb

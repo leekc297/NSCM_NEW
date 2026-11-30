@@ -269,7 +269,17 @@ def do_save(host, out, d, sc, dry, act_kw, policy_during):
 
 
 def main():
-    av = sys.argv[1:]; ids = [a.upper() for i, a in enumerate(av) if not a.startswith("-") and not (i > 0 and av[i - 1] == "--name")]; dry = "--dry" in av
+    av = sys.argv[1:]
+    # 2026-11-30 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --dry 를 잘못 쓰거나 --name 값이 없으면 실제 저장을 했음
+    i, bad = 0, []
+    while i < len(av):
+        if av[i] in ("--name",):
+            i += 1
+            if i >= len(av) or not av[i].strip() or av[i].startswith("--"): bad.append(av[i - 1] + " 값 없음")
+        elif av[i].startswith("-") and av[i] not in ("--dry", "--draft"): bad.append(av[i])
+        i += 1
+    if bad: print(__doc__); print("인자 오류: " + ", ".join(bad)); return 0 if set(bad) <= {"-h", "--help"} else 2
+    ids = [a.upper() for i, a in enumerate(av) if not a.startswith("-") and not (i > 0 and av[i - 1] == "--name")]; dry = "--dry" in av
     if len(ids) != 1: print(__doc__); return 2
     mid = ids[0]
     if "--draft" in av:

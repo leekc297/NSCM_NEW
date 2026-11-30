@@ -1,0 +1,68 @@
+{
+ "at": "2026-11-30 09:22:10",
+ "area": {
+  "area": "DISCOVER",
+  "name": "보완 대상 발굴",
+  "path_regex": "^tools/Harness/verify/(improve_discover|session_work_scan)\\.py$|^tools/Harness/rules/(improve_discover_ignore|vmo_work_areas)\\.csv$|^tools/Harness/prompts/vmo_work_discover\\.md$",
+  "status": "covered",
+  "detector": "보완 대상 발굴(improve_discover.py D1~D7)",
+  "scan_cmd": "tools/Harness/verify/improve_discover.py",
+  "hint": "tools/Harness/prompts/vmo_work_discover.md",
+  "note": "2026-11-27 사용자 지시 '보완 대상을 도출하는 기능을 폭넓게'",
+  "since": "2026-11-27 11:25"
+ },
+ "scanAt": "2026-11-30 09:19:50",
+ "totals": {
+  "D1": 2,
+  "D4": 1,
+  "D7": 5
+ },
+ "ignored": {
+  "row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소": 1,
+  "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
+  "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
+  "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
+  "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
+  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1
+ },
+ "items": [
+  {
+   "key": "D7|session:4f30164e",
+   "what": "사람 세션 미확인·남은 일 4f30164e VMO 개선안 보완 S-Y 자가진단·작업 모드·감지기 5건",
+   "kind": "D7",
+   "count": 6,
+   "screens": [],
+   "refs": [
+    "세션 4f30164e 2026-11-30 06:55",
+    "세션 4f30164e 2026-11-30 07:25",
+    "세션 4f30164e 2026-11-30 09:11"
+   ],
+   "samples": [
+    {
+     "ref": "세션 4f30164e 2026-11-30 06:55",
+     "text": "글이 미실행, 미측정, 미확인뿐인 조각은 항목에서 뺍니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 06:55",
+     "text": "열려 있는 VM 창이 새 orch-verify.js 를 다시 읽었는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 07:25",
+     "text": "VS Code 실화면은 미확인입니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 09:11",
+     "text": "두 줄은 반영 전 상태와 계획인데, 그 안의 '미확인', '미측정'을 남은 일로 셌습니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 09:11",
+     "text": "빠진 23문장을 읽어 남은 일이 없음을 확인했고, 새로 생긴 문장은 0건입니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 09:11",
+     "text": "열린 VM 창의 S6 건수는 미확인입니다."
+    }
+   ]
+  }
+ ]
+}

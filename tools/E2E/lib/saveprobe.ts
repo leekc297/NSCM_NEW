@@ -8,7 +8,12 @@ import { identExclude, linkedCols, emptyLike, sameRestore } from './rowlink';  /
 
 /** Save 뒤 요청이 없을 때 사유 — 변경 인식 실패(결함) · 업무 검증 차단(입력값 문제 · 결함 아님) · 사유 불명(측정 실패) */
 export function classifyNoCall(msg: string): 'NOCHANGE' | 'VALIDATION' | 'UNKNOWN' { if (!msg.trim() || /성공|success/i.test(msg)) return 'UNKNOWN'; if (/수정한 내용|변경.*없|No change|nothing/i.test(msg)) return 'NOCHANGE'; return 'VALIDATION'; }
-export type Trip = { ms?: number; msg?: string; blankAs?: string; rowBad?: boolean; blocked?: 'NOCHANGE' | 'VALIDATION' | 'UNKNOWN'; inputFail?: boolean; keyLinked?: string; b: string; row: number; orig: string; next: string; called: boolean; ok: boolean; got: string; restored: boolean; note: string };
+/** 2026-11-27 20261127220209_REVIEW(SCP0005 저장 세부 칸마다 15~22초 · 구간 기록 없음): 칸 왕복 구간별 소요(ms) — 입력(준비 포함) · 저장 응답 · 재조회(행 다시 찾기 포함) · 원복 저장 · DB 스냅샷(afterSave) */
+export type PhaseMs = { edit: number; save: number; requery: number; restore: number; snap: number };
+export const newPhase = (): PhaseMs => ({ edit: 0, save: 0, requery: 0, restore: 0, snap: 0 });
+export const addPhase = (acc: PhaseMs, ph?: PhaseMs): PhaseMs => { if (ph) for (const k of Object.keys(acc) as (keyof PhaseMs)[]) acc[k] += ph[k] || 0; return acc; };
+export const fmtPhase = (ph: PhaseMs): string => { const s = (v: number) => (v / 1000).toFixed(1); return `입력 ${s(ph.edit)}초 · 저장 응답 ${s(ph.save)}초 · 재조회 ${s(ph.requery)}초 · 원복 ${s(ph.restore)}초${ph.snap ? ` · DB 스냅샷 ${s(ph.snap)}초` : ''}`; };
+export type Trip = { phaseMs?: PhaseMs; ms?: number; msg?: string; blankAs?: string; rowBad?: boolean; blocked?: 'NOCHANGE' | 'VALIDATION' | 'UNKNOWN'; inputFail?: boolean; keyLinked?: string; b: string; row: number; orig: string; next: string; called: boolean; ok: boolean; got: string; restored: boolean; note: string };
 const norm = (s: string) => String(s ?? '').replace(/,/g, '').trim();
 const same = (a: string, b: string) => norm(a) === norm(b) || (norm(a) !== '' && norm(b) !== '' && !isNaN(Number(norm(a))) && Number(norm(a)) === Number(norm(b)));
 
@@ -119,7 +124,7 @@ async function delegatedRowIdx(p: import('@playwright/test').Page): Promise<numb
 
 /** 이번 실행의 저장 요청 소요(ms) — 요청 시작~응답 끝 */
 export const saveDurs: number[] = [];
-async function saveReload(nscm: Nscm): Promise<{ called: boolean; err: string; msg: string; precheck: boolean; calls: { btn: string; pre?: string }[] }> {
+async function saveReload(nscm: Nscm, mark?: (k: keyof PhaseMs) => void): Promise<{ called: boolean; err: string; msg: string; precheck: boolean; calls: { btn: string; pre?: string }[] }> {
   const s = await nscm.save({ timeout: 20_000 });
   // 2026-11-20 T372(SSP0014 V-9bcbf1f5 'USER_ID r20 → njlilian 재조회 njzhoumengwei NG'): 저장 전 검증 호출(USER_CHECK)만 나가고 검증 알림으로 멈춘 것을 '저장 요청 있음'으로 세어 값 불일치로 기록했다
   //   → SAVE 류 호출 없이 검증 호출만 있고 화면이 업무 검증 문구를 띄웠으면 저장 요청 없음(업무 검증 차단)으로 본다. 문구가 없으면 종전대로(저장 버튼 이름이 SAVE 류가 아닌 화면 보호)
@@ -133,6 +138,7 @@ async function saveReload(nscm: Nscm): Promise<{ called: boolean; err: string; m
   // 2026-11-17 SCP0104 Y_2031(ORA-01840): 응답 본문이 기록되지 않는 호출이 있어 'ORA-' 만으로는 저장 실패를 못 잡았다 — 화면 실패 문구·RESULT_CODE F 도 저장 오류로 본다
   const bad = s.calls.filter(c => c.status >= 400).map(c => `HTTP ${c.status}`).join(',') || (/ORA-|PLS-|SQL Error|SQLException|저장에 실패|Failed to save|"RESULT_CO?DE?"\s*:\s*"F"/i.exec(`${s.message || ''} ${s.calls.map(c => c.res || '').join(' ')}`) || [''])[0];
   // 저장이 없으면 그리드에 수정이 남아 조회 버튼이 확인창을 띄운다 — 짧게 눌러 확인창을 닫고 조회를 기다린다(2026-10-31 차단 왕복 2분 24초 실측 · 재측정으로 효과 확인)
+  mark?.('requery');  // 20261127220209_REVIEW: 저장 응답(알림 문구 읽기 포함) 끝 → 재조회 구간 시작
   if (called) await nscm.search(); else { await nscm.search({ timeout: 4_000 }); await nscm.clearDialogs(); await nscm.page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => undefined); }
   await nscm.page.waitForTimeout(800); await probe.waitRows(nscm.page, 30_000).catch(() => undefined); await nscm.clearDialogs();
   saveDurs.push(...s.calls.filter(c => /SAVE|INS|UPD|DEL/i.test(c.btn) && c.dur != null).map(c => c.dur as number));
@@ -188,6 +194,14 @@ export async function ensureClean(nscm: Nscm): Promise<{ before: number; left: n
 }
 
 export async function cellRoundTrip(nscm: Nscm, row: number, b: string, value?: string, hooks: { afterSave?: () => Promise<void>; guardKeys?: string[] } = {}): Promise<Trip & { stop: boolean; newRow: number }> {
+  // 20261127220209_REVIEW: 구간 시계 — to(k) 는 지금까지 흐른 시간을 현재 구간에 더하고 k 구간으로 넘어간다. 어느 return 이든 끝에서 마지막 구간을 더해 phaseMs 로 돌려준다
+  const ph = newPhase(); let cur: keyof PhaseMs = 'edit'; let at = Date.now();
+  const to = (k: keyof PhaseMs) => { const n = Date.now(); ph[cur] += n - at; at = n; cur = k; };
+  const r = await cellRoundTrip0(nscm, row, b, value, hooks, to);
+  to(cur); r.phaseMs = ph; return r;
+}
+
+async function cellRoundTrip0(nscm: Nscm, row: number, b: string, value: string | undefined, hooks: { afterSave?: () => Promise<void>; guardKeys?: string[] }, to: (k: keyof PhaseMs) => void): Promise<Trip & { stop: boolean; newRow: number }> {
   const p = nscm.page; const orig = (await probe.displayText(p, row, b)) ?? '';
   const keyBefore = hooks.guardKeys && hooks.guardKeys.length ? (await probe.rowItem(p, row).catch(() => null)) as Record<string, unknown> | null : null;  // T74
   const item0 = await p.evaluate(`(() => { const c = ${probe.CTL_SRC}; const d = c && c.rows[${row}] && c.rows[${row}].dataItem; return d ? JSON.parse(JSON.stringify(d)) : {}; })()`).catch(() => ({})) as Record<string, unknown>;
@@ -219,15 +233,15 @@ export async function cellRoundTrip(nscm: Nscm, row: number, b: string, value?: 
   if (keyBefore && hooks.guardKeys) { const after = (await probe.rowItem(p, row).catch(() => null)) as Record<string, unknown> | null; const ch = after ? hooks.guardKeys.filter(k => k in keyBefore && String(keyBefore[k] ?? '') !== String(after[k] ?? '')) : []; if (ch.length) { t.keyLinked = ch.map(k => `${k} '${String(keyBefore[k] ?? '')}'→'${String(after![k] ?? '')}'`).join(', '); t.note = `[저장 키 연동] ${b} 입력이 저장 키를 바꿈(${t.keyLinked}) — 실저장 제외`; t.restored = true; await nscm.search().catch(() => undefined); await nscm.clearDialogs().catch(() => undefined); return t; } }
   // 2026-11-07 T152(SCP0037 F6): 기록 값은 '편집 전' 행이어야 한다 — 입력(typeCell) 뒤에 읽은 dataItem 은 이미 바뀐 값(LT_DAY 6 · 빈값 None)이라 restore_touched 가 편집 값으로 '복원'한다
   const rec = recordTouched(item0, localAt);  // 저장 직전(편집 전) 값 기준 — 왕복 원복이 성공해도 SP 가 다른 칸을 바꿨을 수 있다(2026-11-02 SALES_PLAN_ADJUST_YN)
-  let s1 = await saveReload(nscm); t.called = s1.called;
+  to('save'); let s1 = await saveReload(nscm, to); t.called = s1.called;
   // T372: 팝업 입력 칸 시험 값이 저장 전 검증에 막히면(재조회로 입력이 버려짐) 검증이 통과시킨 값으로 최대 2번 다시 — 저장 경로 자체를 재기 위함. 값을 정해 넘긴 시험(value 지정)은 다시 고르지 않는다
   for (let k = 0; k < 2 && !s1.called && s1.precheck && value == null && await probe.popupColumn(p, b); k++) {
     notePrecheck(s1.calls, t.next, s1.msg, item0); const h0 = await probe.findRowsByIdentity(p, ident, ex); if (h0.length !== 1) break;
     if (await rowHasBad(nscm, h0[0], b)) { t.rowBad = true; t.note += `${t.note ? ' · ' : ''}행의 다른 칸 값이 저장 전 검증에 막힘(${s1.msg.slice(0, 60)})`; break; }  // T377: 값을 바꿔도 같은 행은 막힘
     const nv2 = await nextOf(nscm, h0[0], b, orig); if (nv2 == null || nv2 === t.next) break;
     t.note += `${t.note ? ' · ' : ''}저장 전 검증 차단 '${t.next}'(${s1.msg.slice(0, 60)}) → '${nv2}' 재시도`; t.next = nv2; row = h0[0]; t.row = row;
-    const ti2 = await typeCell(nscm, row, b, nv2); if (!ti2.ok) break;
-    s1 = await saveReload(nscm); t.called = s1.called;
+    to('edit'); const ti2 = await typeCell(nscm, row, b, nv2); if (!ti2.ok) { to('requery'); break; }
+    to('save'); s1 = await saveReload(nscm, to); t.called = s1.called;
   }
   if (!s1.called && s1.precheck) { notePrecheck(s1.calls, t.next, s1.msg, item0); if (!t.rowBad) t.rowBad = await rowHasBad(nscm, (await probe.findRowsByIdentity(p, ident, ex))[0] ?? row, b); }
   if (/^Y_|^M_/.test(b) && !orig) console.log(`[saveprobe 진단] ${b} r${row} 저장 called=${s1.called} err='${s1.err}' msg='${s1.msg.slice(0, 120)}'`);  // 2026-11-17 Y_2031 저장 실패 인식 진단
@@ -235,7 +249,7 @@ export async function cellRoundTrip(nscm: Nscm, row: number, b: string, value?: 
     // 2026-11-25 T597: 재조회가 확인창 때문에 끝나지 않으면 수정 행이 남는다 — 다시 버리고 남으면 증거에 남긴다(원복 OK 를 그대로 믿지 않음)
     const dc = await ensureClean(nscm); if (dc.before > 0) { t.note += ` · 남은 수정 ${dc.before}행 재조회로 버림(T597)`; if (dc.left > 0) { t.restored = false; t.note += ` · ⚠ 그래도 ${dc.left}행 남음`; } }
     return t; }  // 재조회로 입력이 버려졌으므로 DB 변화 없음  // 재조회로 입력이 버려졌으므로 DB 변화 없음
-  if (hooks.afterSave) await hooks.afterSave();  // 저장 직후 DB 스냅샷(2026-11-01 EG235·EG237·EG240)
+  if (hooks.afterSave) { to('snap'); await hooks.afterSave(); to('requery'); }  // 저장 직후 DB 스냅샷(2026-11-01 EG235·EG237·EG240)
   if (s1.err) t.note = `저장 오류 ${s1.err}`;
   // 2026-11-17 SCP0104(Y_2031 저장 ORA-01840 뒤 '재조회 행 식별 0건'으로 중단 → 빈 값·0 값·2행 저장 3행 미검증): 저장이 DB 오류로 실패하면 SP 가 되돌려(ROLLBACK TO SAVEPOINT) DB 변화가 없다
   //   → 실패(ok=false)로 세고 원복 불필요로 돌려준다. 다음 칸 진행을 막지 않는다
@@ -260,7 +274,7 @@ export async function cellRoundTrip(nscm: Nscm, row: number, b: string, value?: 
     delegatedRows.push(idKey); await nscm.search().catch(() => undefined); await nscm.clearDialogs().catch(() => undefined); await probe.waitRows(p, 30_000).catch(() => undefined);
     t.note += ` ${why} · [원복 DB 위임] ${idKey.k}=${idKey.v} 행은 restore_touched 가 편집 전 값(${localAt} 기록)으로 복원 · 이후 시험 행에서 제외 · 다음 칸 계속(T556)`; return t;
   };
-  const rt = await restoreCell(nscm, h1[0], b, orig);  // T555: 원값 '/'·'-'·'' 이고 후보에 없으면 칸 비우기로 원복
+  to('restore'); const rt = await restoreCell(nscm, h1[0], b, orig);  // T555: 원값 '/'·'-'·'' 이고 후보에 없으면 칸 비우기로 원복
   if (!rt.ok) return delegate(`원복 입력 실패(${rt.how.slice(0, 80)})`);
   if (rt.how.startsWith('빈 값 표시')) t.note += ` · 원복 ${rt.how}(T555)`;
   await saveReload(nscm);

@@ -1,0 +1,137 @@
+{
+  "id": "20261129170151_SELF",
+  "at": "2026-11-29T17:01:51+09:00",
+  "ms": 1795939311458,
+  "source": "self",
+  "status": "applied",
+  "sig": "lockfacts_scan n묶음 상한과 탐지기 지문 누락으로 나머지 묶음이 진단에 안 오르는 문제 보완 전체 묶음 출력 겹친 키 구분 지문에 탐지기 파일 추가",
+  "title": "lockfacts_scan 20묶음 상한과 탐지기 지문 누락으로 나머지 묶음이 진단에 안 오르는 문제 보완(전체 묶음 출력, 겹친 키 구분, 지문에 탐지기 파일 추가)",
+  "evidence": "입력 S16|W|G|LOCKFACTS(세션 28b90713 11-28 21:56 T720, 4f30164e 11-29 06:50 '계속 개선항목 찾아서 진행'). 측정(2026-11-29 17:00, scan(1000)과 work_LOCKFACTS_diag.json seen 대조): 전체 묶음 109, 고유 키(앞 64자) 107, 진단함 22, 미진단 87(122건: L2 52, L4 27, L3 8), 출력 20개 중 미진단 0, 늘어난 항목 0. L4 27건은 출력 20개 안에 없음. 겹친 키 2쌍 = 'L2|int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol).Re', 'L2|int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetColumnTag(iC' (orch-sessionwork.js:61 slice(0,64)), 21위 뒤 2개는 이 겹침으로 진단함으로 셈. 코드: lockfacts_scan.py:227 clusters=cls[:top], :330 top 기본 20, orch-sessionwork.js:79 는 --top 을 넘기지 않음, :143 은 출력 묶음에서만 새 항목을 고름. 지문: lockfacts_scan.py:144 는 GEN, IGN 만 포함. T733 수정(파일 10:33:44) 뒤 work_LOCKFACTS.json 은 10:26:09 그대로이고 fingerprint 같음(True). 새로 돌린 결과와 samples.file 이 다름(예 EditButton:1067 DMF0003_1_MktFcst.cs → DMF0003_MktFcst.cs). 대조: facts_scan.py:100, asislive_scan.py:122 는 자기 파일을 지문에 포함.",
+  "targets": [
+    "tools/Harness/verify/lockfacts_scan.py",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 묶음 20개만 출력. 해석이 안 되는 L1 8묶음이 위를 차지해 21위 뒤 묶음은 진단에 오르지 않음. 탐지기 코드를 고쳐도 잠금 사실이 안 바뀌면 지난 결과 유지. 후: ① lockfacts_scan.py --top 기본 0 = 전체 묶음 출력(--top N 은 종전대로) ② 묶음 키 앞 64자가 겹치는 묶음만 key = 종류 + '|' + 문구 sha1 앞 8자 + '|' + 문구 로 구분(겹치지 않는 키는 그대로라 진단 기록 유지) ③ fingerprint() 의 파일 목록에 os.path.abspath(__file__) 추가 ④ orch-sessionwork.js check() 의 areaItems(a, j) 를 앞 20개로 잘라 S16 표시 건수는 종전대로 둠. diagArea 는 전체 묶음에서 새 묶음 8개를 고름(:143 변경 없음)",
+  "verify": "lockfacts_scan.py --selftest ALL PASS(새 시험: top 0 = 전체 묶음, 겹친 키 2개가 서로 다름, 겹치지 않는 키 불변) · lockfacts_scan.py --out 임시 경로: 묶음 109, 출력 109, totals L1 344 L2 129 L3 21 L4 27 과 예외 671 전후 같음, 고유 키(앞 64자) 109 · 탐지기 파일만 바꾸면 --if-changed 가 다시 도는지 확인 · node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager PASS(새 시험: 묶음 30개 결과에서 check 항목 20개 이하, 앞 20개가 진단됨이면 diagArea 입력에 21위 뒤 묶음이 8개까지 들어감) · 탐지기 결과 JSON 생성 · python tools/Harness/verify/session_work_scan.py 에서 LOCKFACTS 는 covered 유지(W 아님) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "대상 5개 파일을 반영 전 백업으로 되돌림. 진단 기록(work_LOCKFACTS_diag.json)은 새 키가 더해질 뿐이라 되돌리지 않음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "상한 1곳과 지문 1곳의 결함. 같은 원인 재발 기록은 확인하지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T17:42:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T17:48:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2309, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261129_self1742"
+    },
+    {
+      "at": "2026-11-29T17:48:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T18:05:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-29T18:05:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-29 17:49~17:59. 반영 전 → 반영 뒤. 스캔: '[lockfacts_scan] 51화면 · L1 344 · L2 121 · L3 21 · L4 27 · 묶음 107개 · 예외 677' 전후 같음, 출력 묶음 20 → 107, 고유 키 105 → 107, 키 유지 103, 바뀐 키 4. lockfacts_scan --selftest ALL PASS → ALL PASS. --if-changed(탐지기만 변경) '잠금 사실 변화 없음 · 지난 결과 유지(2026-11-29 17:49:28)' → 다시 스캔, 변 · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T17-48-31_claude_orch.log",
+      "sec": 661,
+      "costUsd": 1.3968776000000003,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/lockfacts_scan.py",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:55+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|LOCKFACTS",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "lockfacts_scan.py",
+        "fn": "scan"
+      },
+      {
+        "file": "lockfacts_scan.py",
+        "fn": "fingerprint"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795941746675,
+  "autoFp": "1ecf1568b1",
+  "applyStartMs": 1795942110721,
+  "verifyJudge": {
+    "at": "2026-11-29T17:59:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261129_self1742",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1795943151174,
+  "synced": [
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "lockfacts_scan --selftest PASS 11 → 15 ALL PASS(top 0 전체, 겹친 키 2개 구분, 겹치지 않는 키 불변, 지문). --out 임시 경로: 묶음 107 → 107, 출력 20 → 107, 고유 키(앞 64자, 전체 묶음) 105 → 107, totals L1 344 L2 121 L3 21 L4 27 과 예외 677 전후 같음. 개선안의 109, 129, 671 은 T738, T739 반영 전 값이라 현재 값으로 전후를 비교함. 탐지기 파일만 바꾼 뒤 --if-changed: 반영 전 '잠금 사실 변화 없음', 반영 뒤 다시 스캔. t_orch_sessionwork 는 orch-sessionwork.js 를 고치기 전 새 시험 1건 FAIL, 고친 뒤 ALL PASS(PASS 12 → 14). session_work_scan(--out 임시 경로) LOCKFACTS covered(반영 뒤만 실행). engine_selfcheck PASS 신규 0(반영 뒤만 실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/lockfacts_scan.py",
+      "tools/VibeManager/orch-sessionwork.js",
+      "tools/VibeManager/test/t_orch_sessionwork.js",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-29 17:49~17:59. 반영 전 → 반영 뒤. 스캔: '[lockfacts_scan] 51화면 · L1 344 · L2 121 · L3 21 · L4 27 · 묶음 107개 · 예외 677' 전후 같음, 출력 묶음 20 → 107, 고유 키 105 → 107, 키 유지 103, 바뀐 키 4. lockfacts_scan --selftest ALL PASS → ALL PASS. --if-changed(탐지기만 변경) '잠금 사실 변화 없음 · 지난 결과 유지(2026-11-29 17:49:28)' → 다시 스캔, 변경 없이 한 번 더 돌리면 유지. t_orch_sessionwork ALL PASS(12) → ALL PASS(14). 반영 뒤만: session_work_scan 'covered   LOCKFACTS  세션 3 · 편집 6 · 반복', engine_selfcheck '[selfcheck] PASS' 신규 0(165.9초), run_all 'ALL OK  파일 129/129  PASS 2311  FAIL 0  323s', node --check orch-sessionwork.js 오류 없음. doc_style 'orch-sessionwork.js | 문장 33 | 위반 0' → 'orch-sessionwork.js | 문장 33 | 위반 0'.",
+    "note": "결함 기록 T740. 겹친 키 4묶음은 새 키라 다시 진단 대상(미진단 87 → 89). S16 앞 20개 제한은 영역 전부에 걸림(현재 다른 영역은 20묶음 이하). 실제 work_LOCKFACTS.json 은 다시 쓰지 않음. S4 정의 정합은 실행하지 않음(VMO 게이트)."
+  },
+  "snap": "prop_20261129170151_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

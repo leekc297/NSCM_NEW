@@ -7,7 +7,7 @@ import { fillPrereq } from '../../../tools/E2E/lib/prereq';  // 2026-11-09 T176 
 import type { Nscm } from '../../../tools/E2E/lib/nscm';
 import { execFileSync } from 'node:child_process';
 import { diffSnap, judgeAudit, judgeHistory, judgeHistValues, judgeMaxValue, judgeRowCount, judgeSaveTime, judgeTwice, linkedSummary, type Snap } from '../../../tools/E2E/lib/savecheck';  // 저장 전후 DB 대조(E05 · 2026-10-31)
-import { cellRoundTrip, classifyNoCall, editableValueRow, nextOf, notePrecheck, saveDurs, twoRowSave, soloIdentity, typeCell, typeRaw, recordTouched, ensureClean } from '../../../tools/E2E/lib/saveprobe';  // 저장 세부 프로브(E05 · 2026-10-31)
+import { addPhase, fmtPhase, newPhase, cellRoundTrip, classifyNoCall, editableValueRow, nextOf, notePrecheck, saveDurs, twoRowSave, soloIdentity, typeCell, typeRaw, recordTouched, ensureClean } from '../../../tools/E2E/lib/saveprobe';  // 저장 세부 프로브(E05 · 2026-10-31)
 import { guardReaches, msgCodeOf, sameMsg } from '../../../tools/E2E/lib/rowlink';  // 2026-11-25 T595·T596 저장 세부 AS-IS 검증 대입 경로·메시지 문구 대조
 import { asisBlankDefault, judgeBadInput, judgeBlankReject, judgeDecimal } from '../../../tools/E2E/lib/inputcheck';
 import { judgeDynPeriod, periodOf } from '../../../tools/E2E/lib/dynperiod';
@@ -41,7 +41,7 @@ import { judgeCancel, judgePaste, judgeSaveFail, judgeSpinner } from '../../../t
 import { asisDeleteNewOnly, asisInsertGuard, asisInsertNoop, judgeDup, judgeRequired } from '../../../tools/E2E/lib/newrow';
 import { labelVariants, msgTexts } from '../../../tools/E2E/lib/labeltrans';  // 2026-11-20 T435 메뉴 메시지 코드 번역 글자(탭 이름)
 import { aliasFor, loadLabelAliases, stdAlias } from '../../../tools/E2E/lib/labelalias';  // 2026-11-19 조회조건 명칭 변경 룰(CR-092 Valid→Active)
-import { asisInsertSheet, asisSaveSheet } from '../../../tools/E2E/lib/insertpre';  // 2026-11-10 T190 Insert 전제 시트
+import { asisInsertSheet, asisInsertSheetsStrict, asisSaveSheet } from '../../../tools/E2E/lib/insertpre';  // 2026-11-10 T190 Insert 전제 시트
 import { pickSheetGrid, gridSheetsResolved, nSh as nShId } from '../../../tools/E2E/lib/sheetid';  // 2026-11-10 T203 그리드 시트 확정
 import { dialogCount, pickRows, waitPopRows, waitPopup } from '../../../tools/E2E/lib/popupprobe';
 import { judgePopK3, popK3Keys, type PopK3 } from '../../../tools/E2E/lib/popk3';  // 2026-11-20 T496 팝업 그리드 K3 판정
@@ -78,7 +78,7 @@ function appendTablesOf(id: string, calls: { sheet?: string; btn?: string }[], i
   return out;
 }
 import { dropdownOptions, parseCsv, probe } from '../../../tools/E2E/lib/probe';
-import { crudCycle } from '../../../tools/E2E/lib/crud';
+import { crudCycle, readSaveObs, searchSig, type SaveObs } from '../../../tools/E2E/lib/crud';
 import { useScreenLookups, loadAccountCtx, evalRules, groupCtx, parseRules, ruleColumns, type CondCtx } from '../../../tools/E2E/lib/condeval';
 import { CFG } from '../../../tools/E2E/lib/nscm';
 import { isDrillSheet, clickSheetTab, openSheetPopup, ensureRows, sweepCondCombos, findRowAcrossDivisions, widenFrom, setCondByLabel, findCondAny, sheetNav, isSplitPeriod, pickSplitMonth } from '../../../tools/E2E/lib/smoke-extra';
@@ -178,6 +178,37 @@ const dateEditorReallyWorks = async (n: Nscm, row: number, b: string, ee: string
 // 2026-11-07 T142: 스냅샷 행(_snap.spec 전용)은 규칙 묶음 판정이 덮지 않는다(_trace.spec 과 같은 계약)
 const SNAP_IDS = new Set(rows.filter(r => /스냅샷/.test(r.target || '')).map(r => r.row_id));
 const put = (row_id: string, result: Res['result'], evidence: string, tobe_ref = 'E2E @verify') => { if (SNAP_IDS.has(row_id)) return; results.push({ row_id, result, evidence: evidence.slice(0, 900), tobe_ref, cond: COND_HASH.get(row_id), mctx: mctxOf(), run: RUN_ID }); };
+// D3 같은 조회는 한 번만(2026-11-29 개선안 20261129154319_VISION) — '실전송 건수(A1)' 시험이 기본 조회 뒤 읽은 값(calls/_grid_main.json)을 화면 조작이 없는 시험 4개(A8 기간 동적 컬럼, A3 합계 값, B8 Team 값 덤프, 그리드 표시 묶음)가 읽는다.
+//   조건: 같은 실행 ID, 같은 계정, 기본 조회로 행이 나옴(조건을 바꾸지 않음), 60분 이내, 그 뒤 쓰기 시험 기록 없음. 하나라도 어긋나면 종전대로 화면에서 잰다.
+//   판정이 PASS, NA 가 아니면 기록을 쓰지 않고 화면에서 다시 잰다(FAIL 캡처와 측정 맥락 유지). 끄기 = VERIFY_GRID_REUSE=0
+type SumRead = { kind: string; shown: Record<string, number | null>; sums: Record<string, number>; rows: number; sumRows: number };
+type SentinelRead = { hits: Record<string, number>; scanned: number; n: number };
+type GridRead = { period: ReturnType<typeof periodOf> | null; sum: SumRead | null; team: unknown[] | null; sentinel: SentinelRead | null; label: string | null; visible: string[] | null };
+type GridMain = { run: string; user: string; at: string; via: string; cols: string[]; rows: number; mctx?: Res['mctx']; read: GridRead };
+const SUM_SRC = `(() => { const el = [...document.querySelectorAll('.wj-flexgrid')].find(e => e.offsetParent !== null); const c = el && el['$WJ-CTRL']; if (!c) return null;
+      const num = v => { if (typeof v === 'number') return v; const t = String(v == null ? '' : v).replace(/,/g, '').trim(); return t !== '' && !isNaN(Number(t)) ? Number(t) : null; };
+      const LABEL = /^(sum|total|합계|총계|소계|subtotal)$/i; const rows = []; const sumRows = [];
+      for (let i = 0; i < c.rows.length; i++) { const d = c.rows[i].dataItem; if (!d) continue; const isSum = Object.values(d).some(v => typeof v === 'string' && LABEL.test(v.trim())); (isSum ? sumRows : rows).push(d); }
+      const cols = c.columns.map(k => k.binding).filter(Boolean); const sums = {}; for (const b of cols) { let t = 0; let any = false; for (const d of rows) { const v = num(d[b]); if (v != null) { t += v; any = true; } } if (any) sums[b] = t; }
+      const shown = {}; let kind = '없음';
+      if (c.columnFooters && c.columnFooters.rows.length) { kind = '푸터'; c.columns.forEach((k, i) => { if (!k.binding || !(k.binding in sums)) return; if (!k.aggregate || k.aggregate === 0) return; shown[k.binding] = num(c.columnFooters.getCellData(0, i, false)); }); }
+      else if (sumRows.length === 1) { kind = '합계 행'; for (const b of Object.keys(sums)) { const v = num(sumRows[0][b]); if (v != null) shown[b] = v; } }
+      return { kind, shown, sums, rows: rows.length, sumRows: sumRows.length }; })()`;
+const TEAM_SRC = `(() => { const c = ${probe.CTL_SRC}; if (!c) return []; const o = []; const N = Math.min(c.rows.length, 2000); for (let i = 0; i < N; i++) { const d = c.rows[i].dataItem; if (d && d.DEPT_ID !== undefined && d.ITEM_ID) { const tc = c.columns.getColumn('TEAM_NAME'); const u = { SCM_SITE_ID: d.SCM_SITE_ID, ITEM_ID: d.ITEM_ID, DEPT_ID: d.DEPT_ID }; if (tc && tc.visible !== false) u.TEAM_NAME = String(c.getCellData(i, tc.index, true) ?? ''); o.push(u); } } return o; })()`;
+const SENTINEL_SRC = `(() => { const c = ${probe.CTL_SRC}; const hits = {}; let scanned = 0; if (!c) return { hits, scanned, n: 0 }; const R = Math.min(c.rows.length, 300); for (let i = 0; i < c.columns.length; i++) { const x = c.columns[i]; if (x.visible === false || !x.binding) continue; for (let r = 0; r < R; r++) { scanned++; const t = String(c.getCellData(r, i, true) ?? '').trim(); if (t === '/') hits[x.binding] = (hits[x.binding] || 0) + 1; } } return { hits, scanned, n: c.rows.length }; })()`;
+const COUNT_LABEL_SRC = `(() => { const m = /(Total|총)\\s*[:：]?\\s*[\\d,]+(\\s*\\/\\s*[\\d,]+)?/i.exec(document.body.innerText || ''); return m ? m[0] : ''; })()`;
+const gridMain = (n: Nscm): GridMain | null => {
+  if (process.env.VERIFY_GRID_REUSE === '0' || !RUN_ID || CL_SELFTEST) return null;
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(DIR, 'calls', '_grid_main.json'), 'utf8')) as GridMain; const at = Date.parse(j.at || '');
+    if (j.run !== RUN_ID || !j.user || j.user !== n.curUser || !(Number(j.rows) > 0) || j.via !== '기본 조회' || !j.read || !Array.isArray(j.cols) || !(Date.now() - at < 3_600_000)) return null;
+    const kp = path.join(DIR, 'e2e_test_kind.jsonl'); if (!fs.existsSync(kp)) return null;
+    for (const l of fs.readFileSync(kp, 'utf8').split('\n')) { if (!l.trim()) continue; const k = JSON.parse(l) as { write?: boolean; at?: string }; if (k.write && !(Date.parse(k.at || '') <= at)) return null; }
+    return j;
+  } catch { return null; }  // 기록 없음, 쓰는 중, 읽기 실패 = 종전대로 화면에서 잼
+};
+const reusable = (js: { result: string }[]) => js.length > 0 && js.every(j => j.result === 'PASS' || j.result === 'NA');
+const putRead = (g: GridMain, row_id: string, result: Res['result'], evidence: string, tag: string) => { const n0 = results.length; put(row_id, result, `${evidence} · 같은 실행 A1 조회 기록(calls/_grid_main.json ${g.at})으로 판정`, tag); for (const x of results.slice(n0)) if (g.mctx) x.mctx = g.mctx; };
 /* 2026-11-26 SCP0005: 소문자 섞인 컬럼(One_SEGMENT_COST)이 'O' 로 잘려 '현재 그리드에 없음' 해당없음 12행 → 대소문자 모두 */
 const binding = (target: string) => (/^[^.]+\.([A-Za-z0-9_]+)/.exec(target) || [])[1] || '';
 const pick = (pred: (r: Record<string, string>) => boolean) => rows.filter(pred);
@@ -214,21 +245,73 @@ const methodOf = (asisRef: string) => (/\.(\w+)(?:\s|$)/.exec(asisRef.split('·'
  *  ② 임의 변수와 컬럼 인덱스 비교 'i == …GetColumnIndex(DefColumns.X)' ③ guard 의 지역 변수(strX)를 같은 메서드에서 GetText/GetValue(…DefColumns.X) 로 세팅한 경우
  */
 /** 2026-11-25 T568: 분기 문구가 컬럼 비교 중간에서 잘렸는지(GetColumnIndex(DefColumns.X) 를 끝까지 못 읽음) */
-function condTruncated(seg: string): boolean { return /GetColumnInd|DefColumns/.test(seg) && !/GetColumnIndex\(\s*DefColumns\.[A-Z0-9_]+/.test(seg.split('||').pop() || seg); }
+// 2026-11-27 개선안 20261127134521_SELF_2: 칸 상수는 DefColumns 밖(DefPack 등)도 읽는다(SCP0041 cs:834 DefPack.DATE_FORECAST_START) — 217·221·225 정규식
+function condTruncated(seg: string): boolean { return /GetColumnInd|DefColumns|Def[A-Z]\w*\./.test(seg) && !/GetColumnIndex\(\s*Def[A-Z]\w*\.[A-Z0-9_]+/.test(seg.split('||').pop() || seg); }
 function resolveSrc(condition: string, asisRef: string): string {
   const segs = condition.split('▸').map(s => s.trim());
   const inner = segs.filter(s => /e\.Column\s*==/.test(s) && !/^else of/.test(s)).pop() || '';
-  const m1 = /e\.Column\s*==\s*\w+\.GetColumnIndex\(\s*DefColumns\.([A-Z0-9_]+)(?![a-z])/.exec(inner); if (m1) return m1[1];
+  const m1 = /e\.Column\s*==\s*\w+\.GetColumnIndex\(\s*Def[A-Z]\w*\.([A-Z0-9_]+)(?![a-z])/.exec(inner); if (m1) return m1[1];
   // 2026-11-25 T568(SCP0005 C3 V-eab82e73 LT_VOYAGE): 가장 안쪽 분기 문구가 잘려('… if (e.Column == siMain.GetColumnInd') 컬럼을 못 읽으면 바깥 if 의 첫 컬럼(LT_ARRIVAL_INLAND)으로 넘어가
   //   다른 칸을 원천으로 잡았다 → 안쪽 분기가 컬럼 비교인데 못 읽으면 바깥으로 넘어가지 않고 빈 값(호출부가 '조건 문구 잘림' ERROR)
   if (inner && condTruncated(inner)) return '';
-  const m2 = /\b\w+\s*==\s*\w+\.GetColumnIndex\(\s*DefColumns\.([A-Z0-9_]+)(?![a-z])/.exec(segs.filter(s => !/^else of/.test(s)).join(' ')); if (m2) return m2[1];
+  const m2 = /\b\w+\s*==\s*\w+\.GetColumnIndex\(\s*Def[A-Z]\w*\.([A-Z0-9_]+)(?![a-z])/.exec(segs.filter(s => !/^else of/.test(s)).join(' ')); if (m2) return m2[1];
   const meth = methodOf(asisRef);
   for (const v of new Set(condition.match(/\bstr[A-Z_][A-Za-z0-9_]*\b/g) || [])) {
     const a = ACTS.find(x => x.method === meth && x.target === v && /DefColumns\.[A-Z0-9_]+/.test(x.value + x.raw));
     const m3 = a && /DefColumns\.([A-Z0-9_]+)(?![a-z])/.exec(a.value + a.raw); if (m3) return m3[1];
   }
+  // 2026-11-27 개선안 20261127134522_SELF(SCP0020 V-0f2962f0 cs:2680 대상 TACT_TIME): 같은 메서드 앞쪽 'if (…GetColumnIndex(DefColumns.X) != nCol) return;'(cs:2673)
+  //   으로 원천 칸을 거른 형태를 못 읽어 '원천 컬럼 분기 해석 불가' 였다 → 이 행보다 앞 줄의 RETURN guard 에서 X 를 원천으로 쓴다(가장 가까운 줄)
+  const ln = Number((/:(\d+)/.exec(asisRef) || [])[1] || 0);
+  if (meth && ln) {
+    const r4 = ACTS.filter(a => a.method === meth && a.kind === 'RETURN' && Number(a.line) > 0 && Number(a.line) < ln)
+      .map(a => ({ n: Number(a.line), m: /GetColumnIndex\(\s*Def[A-Z]\w*\.([A-Z0-9_]+)\s*\)\s*!=\s*\w+/.exec(a.guard || '') }))
+      .filter(z => z.m).sort((p, q) => q.n - p.n)[0];
+    const m4 = r4 && r4.m; if (m4) return m4[1];
+  }
   return '';
+}
+/**
+ * 2026-11-27 개선안 20261127134521_SELF(SSP0023 V-11d3d2b7 cs:1602 · V-eefdeac8 cs:1076 · SSP0015 V-ab138d95 cs:9072 · SCP0037 V-3e69ded9 cs:805 · SSP0024 V-86f49ec4 cs:718):
+ *   C3·C6 의 대상이 원천 칸 자신이면 종전엔 대상에서 원천을 빼 대상 0개 → '원천 컬럼 분기 해석 불가' 판정필요(이어서 W7 ERROR)였다.
+ *   자기 칸 대입의 형태를 나눈다.
+ *   paste = 메서드가 ClipboardPasted(붙여넣기 자기 칸 보정 · 편집기 측정 경로 없음)
+ *   key   = 대입문 행 인자가 반복 변수(for (i < …RowCount))이고 조건에 키 비교(a == b)가 있음 → 같은 메서드에서 그 변수로 GetValue/GetText(i, …Def*.X) 를 읽은 칸 = 키 칸
+ *   nokey = key 형태인데 키 칸을 못 읽음
+ *   null  = 위 형태 아님(종전 처리)
+ */
+/**
+ * 2026-11-27 개선안 20261127134521_SELF_2(DMF0042 cs:1810·1852 SetValue(e.Row, e.Column, …)): 원장 대상이 칸 이름이 아니고
+ *   AS-IS 대입문 칸 인자가 변수면 그 변수 이름(원장이 guard 에서 칸을 정하지 못한 경우 · 칸 범위 조건 'MEASURE < e.Column' 등). 칸 이름이 있거나 변수를 못 읽으면 ''
+ */
+function targetVarCol(x: Record<string, string>): string {
+  if ((x.target || '').split(',').some(t => /^[A-Z0-9_]+$/.test(t))) return '';
+  const meth = methodOf(x.asis_ref || ''); const ln = (/:(\d+)/.exec(x.asis_ref || '') || [])[1] || '';
+  const setTxt = /Set(?:Value|Text)\s*\(/.test(x.expected || '') ? x.expected : (ACTS.find(a => a.method === meth && a.line === ln && a.kind === 'GRID_SET') || { value: '' }).value;
+  return (/(?:Set(?:Value|Text)\s*)?\(\s*[^,()]+,\s*([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\s*,/.exec(setTxt || '') || [])[1] || '';
+}
+type PeerShape = { kind: 'paste' | 'key' | 'nokey'; loop: string; key: string; lit?: string; litNeg?: boolean };
+function peerShape(x: Record<string, string>, src: string): PeerShape | null {
+  const meth = methodOf(x.asis_ref || '');
+  if (/ClipboardPasted/i.test(meth)) return { kind: 'paste', loop: '', key: '' };
+  const segs = (x.condition || '').split('▸').map(s => s.trim());
+  const li = segs.findIndex(s => /^for\s*\(\s*\w+\s*<[^)]*RowCount\s*\)$/.test(s)); if (li < 0) return null;
+  const loop = (/^for\s*\(\s*(\w+)/.exec(segs[li]) || [])[1] || '';
+  // 대입문 행 인자: 원장 기대 문구의 SetValue/SetText 첫 인자 · 없으면(C6 기대 문구) AS-IS 액션의 같은 줄 대입문
+  const ln = (/:(\d+)/.exec(x.asis_ref || '') || [])[1] || '';
+  const setTxt = /Set(?:Value|Text)\s*\(/.test(x.expected || '') ? x.expected : (ACTS.find(a => a.method === meth && a.line === ln && a.kind === 'GRID_SET') || { value: '' }).value;
+  const rowArg = (/(?:Set(?:Value|Text)\s*)?\(\s*(\w+)\s*,/.exec(setTxt || '') || [])[1] || '';
+  if (!loop || rowArg !== loop) return null;
+  const ki = segs.findIndex((s, i) => i > li && /^if\s*\(\s*\w+\s*==\s*\w+\s*\)$/.test(s)); if (ki < 0) return null;
+  const reKey = new RegExp(`Get(?:Value|Text)\\(\\s*${loop}\\s*,\\s*\\w+\\.GetColumnIndex\\(\\s*Def\\w*\\.([A-Z0-9_]+)(?![a-z])`);
+  const inMeth = ACTS.filter(a => a.method === meth);
+  const scoped = inMeth.filter(a => new RegExp(`for \\(${loop} <`).test(a.guard || '') || /^for\s*\(/.test(a.target || ''));
+  let key = '';
+  for (const a of [...scoped, ...inMeth]) { const m = reKey.exec(`${a.target} ${a.value} ${a.raw}`); if (m && m[1] !== src) { key = m[1]; break; } }
+  // 키 비교 뒤 'if (X == "lit")' 분기 = 전파가 그 값일 때만 일어남 → 입력 값으로 쓴다(else of 면 그 값이 아닌 값)
+  let lit: string | undefined; let litNeg = false;
+  for (const s of segs.slice(ki + 1)) { const m = /^(else of\s*)?\(?\s*(?:if\s*)?\(?\s*\w+\s*==\s*"([^"]*)"\s*\)?\s*\)?$/.exec(s); if (m) { lit = m[2]; litNeg = !!m[1]; } }
+  return { kind: key ? 'key' : 'nokey', loop, key, lit, litNeg };
 }
 /**
  * 조회조건 라벨 → 그 항목의 콤보박스(2026-10-24 W1). 라벨은 정확 일치 → 접두 일치('Div' ↔ 'Division', 3자 이상) 순.
@@ -539,7 +622,12 @@ test.describe(`정합검증 ${ID} @verify`, () => {
     //   결함이 아니라 측정 실패 — 종전엔 전 시트 '신규행' 행에 FAIL 을 찍고 결함·일반화 행이 상속해 수백 건이 됐다(TO-BE ShipmentPlanElectrode.tsx:592-593 도 같은 전제)
     const insGuard = (() => { try { return asisInsertGuard(parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions.csv'), 'utf8'))); } catch { return { guarded: false, guard: '', ref: '' }; } })();
     if (hasInsert && !nr && insNoop.noop && !insDlg) for (const x of pick(x => x.condition === '신규행')) put(x.row_id, 'NA', `Insert 무동작 = AS-IS 파리티(${insNoop.ref}) — 신규 행 없음이 정상`);
-    else if (hasInsert && !nr) for (const x of pick(x => x.condition === '신규행')) put(x.row_id, insDlg || insGuard.guarded ? 'ERROR' : 'FAIL', insDlg ? `[측정 경로 없음] Insert 가 대화상자를 띄움(신규 행 직접 생성 아님) '${insDlg}'` : insGuard.guarded ? `[측정 경로 없음] 조회 후 Insert 했으나 신규행 없음 — AS-IS Insert 전제(${insGuard.ref} · ${insGuard.guard}) 를 검사기가 맞추지 못함(시트·선택 행 조건) · 시도: ${insTrail || '없음'} · 신규행 검사 미측정` : `조회 후 Insert 했으나 신규행 없음 · 시도: ${insTrail || '없음'}`);
+    // 2026-11-27 T691(checker_scan 묶음 D1 ERROR 687행 · SSP0015·SSP0021·SSP0023·SSP0060 '조회 후 Insert 했으나 신규행 없음'): AS-IS Insert 문장 전부가 활성 시트 조건 안에 있으면(insertpre.asisInsertSheetsStrict)
+    //   그 시트 밖 시트 칸의 신규행 행은 AS-IS 도 신규 행을 만들지 않는다 → 원문 근거 해당없음. 시트 안 칸·시트 없는 행은 종전 판정(측정 경로 없음)
+    const insStrict = hasInsert && !nr && !insDlg && !insNoop.noop && insGuard.guarded ? asisInsertSheetsStrict(ID) : { sheets: [] as string[], complete: false, ref: '' };
+    const insOff = (x: Record<string, string>) => { if (!insStrict.complete || x.source !== 'COLUMN') return false; const sh = x.target.split('.')[0]; return !!sh && SHEET_LIST.some(n => nrmSheet(n) === nrmSheet(sh)) && insStrict.sheets.every(s => SHEET_LIST.some(n => nrmSheet(n) === nrmSheet(s))) && !insStrict.sheets.some(s => nrmSheet(s) === nrmSheet(sh)); };
+    if (insStrict.complete) for (const x of pick(x => x.condition === '신규행' && insOff(x))) put(x.row_id, 'NA', `AS-IS Insert 는 시트 ${insStrict.sheets.map(s => `'${s}'`).join('·')} 에서만 신규 행을 만듦(${insStrict.ref}) — 시트 '${x.target.split('.')[0]}' 칸은 AS-IS 도 신규 행 없음 · 신규행 조건 대상 아님(원문 근거 T691)`);
+    if (hasInsert && !nr && !(insNoop.noop && !insDlg)) for (const x of pick(x => x.condition === '신규행' && !insOff(x))) put(x.row_id, insDlg || insGuard.guarded ? 'ERROR' : 'FAIL', insDlg ? `[측정 경로 없음] Insert 가 대화상자를 띄움(신규 행 직접 생성 아님) '${insDlg}'` : insGuard.guarded ? `[측정 경로 없음] 조회 후 Insert 했으나 신규행 없음 — AS-IS Insert 전제(${insGuard.ref} · ${insGuard.guard}) 를 검사기가 맞추지 못함(시트·선택 행 조건) · 시도: ${insTrail || '없음'} · 신규행 검사 미측정` : `조회 후 Insert 했으나 신규행 없음 · 시도: ${insTrail || '없음'}`);
     lap('입력 프로브 행');
     // 입력 프로브 행 — 신규행에서 열리면 신규행, 아니면(Insert 없음·신규행 잠금) 편집 가능한 기존행. 기존행은 프로브 뒤 원값으로 되돌린다(저장은 하지 않음)
     const inRowMissing = new Set<string>();  // 그리드에 없는 컬럼(firstEditableRow -2) — E1/K5/H13 는 '현재 그리드에 없음' NA(표시 여부는 A5)
@@ -742,6 +830,29 @@ test.describe(`정합검증 ${ID} @verify`, () => {
     lap('C3');
     // 연쇄 자동 채움(C3) — AS-IS 'e.Column == GetColumnIndex(DefColumns.<원천>)' 분기의 SetValue 대상이 원천 선택 후 채워지는지(신규행)
     const c3 = pick(x => x.source === 'ASIS' && x.rule_id === 'C3');
+    // 20261127134521_SELF: 키 칸 값이 같은 기존 행 둘(r0 = 원천 편집 가능, r1 = 같은 키 다른 행) — 없으면 null
+    const peerPair = async (key: string, src: string, near?: number): Promise<{ r0: number; r1: number; kv: string } | null> => {
+      const grp = await p.evaluate(`(() => { const c = ${probe.CTL_SRC}; if (!c) return []; const m = new Map(); for (let i = 0; i < Math.min(c.rows.length, 30000); i++) { const d = c.rows[i].dataItem; if (!d || d.CRUD_TYPE === 'I') continue; const k = d[${JSON.stringify(key)}]; if (k == null || String(k).trim() === '') continue; const s = String(k); m.set(s, [...(m.get(s) || []), i]); } return [...m.entries()].filter(e => e[1].length > 1).slice(0, 200); })()`).catch(() => []) as Array<[string, number[]]>;
+      const order = near == null ? grp : [...grp.filter(g => g[1].includes(near)), ...grp.filter(g => !g[1].includes(near))];
+      for (const [kv, idx] of order.slice(0, 8)) {
+        const r0 = near != null && idx.includes(near) ? near : idx[0];
+        if (!(await probe.editable(p, r0, src))) continue;
+        return { r0, r1: idx.find(i => i !== r0)!, kv };
+      }
+      return null;
+    };
+    const sameV = (a: string, b: string) => { const n = (v: string) => { const t = String(v ?? '').replace(/,/g, '').trim(); const d = /^(\d{4}-\d{2}-\d{2})T/.exec(t); return d ? d[1] : t; }; return n(a) === n(b); };
+    // 원천 칸에 넣을 다른 값(콤보 = 후보 · 날짜 = 하루 뒤 · 그 밖 = 그 칸의 다른 기존 값) — 조건의 고정 값 분기가 있으면 그 값(부정이면 그 값 아닌 값)
+    const otherVal = async (row: number, src: string, sh: PeerShape): Promise<string> => {
+      const cur = String((await probe.value(p, row, src)) ?? ''); const cand = ((await probe.candidates(p, row, src)) || []).filter(v => v.trim());
+      if (sh.lit !== undefined && !sh.litNeg && (!cand.length || cand.includes(sh.lit)) && !sameV(cur, sh.lit)) return sh.lit;
+      const okV = (v: string) => !sameV(v, cur) && (sh.lit === undefined || (sh.litNeg ? v !== sh.lit : true));
+      if (cand.length) return cand.find(okV) || '';
+      const disp = String((await probe.displayText(p, row, src)) ?? ''); const dm = /^(\d{4})([-./]?)(\d{2})\2(\d{2})/.exec(disp) || /^(\d{4})(-)(\d{2})-(\d{2})T/.exec(cur);
+      if (dm) { const d = new Date(Date.UTC(Number(dm[1]), Number(dm[3]) - 1, Number(dm[4]) + 1)); const sep = dm[2]; return [d.getUTCFullYear(), String(d.getUTCMonth() + 1).padStart(2, '0'), String(d.getUTCDate()).padStart(2, '0')].join(sep); }
+      const vs = (((await probe.columnValues(p, src).catch(() => null)) || []) as unknown[]).map(v => String(v ?? '').trim()).filter(Boolean);
+      return vs.find(okV) || '';
+    };
     for (const x of c3) {
       // 원천 = guard 체인('▸')에서 가장 안쪽의 'e.Column == …' 분기(‘else of’ 로 시작하는 바깥 분기 부정은 제외) — 2026-10-23 오탐: TO_SITE 분기 대상(TO_CITY)을 바깥 FROM_SITE 분기로 오인
       const src = resolveSrc(x.condition, x.asis_ref);
@@ -752,6 +863,31 @@ test.describe(`정합검증 ${ID} @verify`, () => {
         if (msgA) { put(x.row_id, 'NA', `${src}: AS-IS 가 자기 칸을 고정 값으로 되돌림(${x.expected.slice(-40)}) + 같은 메서드 메시지 ${(/MSG\d{5}/.exec(msgA.value + msgA.raw) || ['(동적)'])[0]} — 입력 거부 규칙(연쇄 채움 아님 · 메시지 판정은 E4) · AS-IS ${x.asis_ref.slice(0, 80)}`); continue; }
       }
       if (!src && condTruncated((x.condition.split('▸').pop() || '').trim())) { put(x.row_id, 'ERROR', `[측정 경로 없음] 원천 분기 조건 문구가 잘려 컬럼을 못 읽음('…${x.condition.slice(-60)}') — 원장 조건 전문 필요(T568)`); continue; }
+      // 20261127134521_SELF: 원천을 읽었고 대상 = 원천 칸 자신 → 같은 칸 다른 행 전파를 잰다(못 재면 사유를 나눠 ERROR · 판정을 PASS 로 바꾸지 않음)
+      if (src && !tgts.length && x.target.split(',').includes(src)) {
+        const sh = peerShape(x, src); const ref = x.asis_ref.slice(0, 80);
+        if (sh?.kind === 'paste') { put(x.row_id, 'ERROR', `[측정 경로 없음] 붙여넣기 자기 칸 보정(AS-IS ${ref}) — 붙여넣기 측정 필요`); continue; }
+        if (sh?.kind === 'nokey') { put(x.row_id, 'ERROR', `[측정 경로 없음] 같은 칸 다른 행 전파 기준 칸 미해석 — 반복 변수 ${sh.loop} 로 읽은 Def 칸을 AS-IS 액션(같은 메서드 ${methodOf(x.asis_ref)})에서 못 찾음 (AS-IS ${ref})`); continue; }
+        if (sh?.kind === 'key') {
+          if (!crBase) { put(x.row_id, 'ERROR', '조회 결과 0행 — 같은 칸 다른 행 전파 측정 불가'); continue; }
+          const pr = await peerPair(sh.key, src);
+          if (!pr) { put(x.row_id, 'ERROR', `[미검증] ${src} 같은 칸 다른 행 전파: 키 칸 ${sh.key} 값이 같고 원천이 편집 가능한 기존 행 둘이 없음(데이터 조건 · 측정 재료 없음) (AS-IS ${ref})`); continue; }
+          const b0 = String((await probe.value(p, pr.r0, src)) ?? ''); const b1 = String((await probe.value(p, pr.r1, src)) ?? '');
+          const v = await otherVal(pr.r0, src, sh);
+          if (!v) { put(x.row_id, 'ERROR', `[입력 경로 실패] ${src} r${pr.r0}: 현재 값 '${b0}' 과 다른 입력 값을 찾지 못함 (AS-IS ${ref})`); continue; }
+          const ok = await probe.setByEditor(p, pr.r0, src, v).catch(() => false); await p.waitForTimeout(800);
+          const a0 = String((await probe.value(p, pr.r0, src)) ?? ''); const a1 = String((await probe.value(p, pr.r1, src)) ?? '');
+          // 되돌림: r0 → 원래 값(전파가 있으면 r1 도 따라옴), r1 이 원래 값이 아니면 r1 도 되돌린다
+          if (!sameV(a0, b0)) { await probe.setByEditor(p, pr.r0, src, b0).catch(() => false); await p.waitForTimeout(600); }
+          if (!sameV(String((await probe.value(p, pr.r1, src)) ?? ''), b1)) { await probe.setByEditor(p, pr.r1, src, b1).catch(() => false); await p.waitForTimeout(400); }
+          const ev = `키 ${sh.key}='${pr.kv}' 같은 행 r${pr.r0}·r${pr.r1} · r${pr.r0} ${src} '${b0}' → '${v}' 입력(${ok ? '편집기' : '편집기 실패'}) 뒤 r${pr.r0} '${a0}' · r${pr.r1} '${b1}'→'${a1}' · 복원`;
+          if (sameV(a0, b0)) { put(x.row_id, 'ERROR', `[입력 경로 실패] ${ev} — 원천 값이 바뀌지 않아 전파를 재지 못함 (AS-IS ${ref})`); continue; }
+          const prop = sameV(a1, a0);
+          put(x.row_id, prop ? 'PASS' : 'FAIL', `기존행 같은 칸 다른 행 전파 ${src}: ${ev}${prop ? '' : ' — AS-IS 는 같은 키 다른 행의 같은 칸도 바꿈(TO-BE 셀 편집 종료 처리에서 같은 키 행 반영 확인)'} (AS-IS ${ref})`);
+          continue;
+        }
+      }
+      { const tv = targetVarCol(x); if (tv) { put(x.row_id, 'ERROR', `[측정 경로 없음] 대상 칸이 변수(${tv}) — 칸 범위 조건 측정 필요 (AS-IS ${x.asis_ref.slice(0, 80)})`); continue; } }  // 20261127134521_SELF_2
       if (!src || !tgts.length) { put(x.row_id, '판정필요', `원천 컬럼 분기 해석 불가 — 조건 '${x.condition.slice(0, 100)}'`); continue; }
       if (!crBase) { put(x.row_id, 'ERROR', '조회 결과 0행 — 연쇄 측정 불가'); continue; }
       let cr = await srcRowOf(src);  // T268 · T569 합계 초과 분기 전제 행으로 바뀔 수 있음
@@ -910,9 +1046,39 @@ test.describe(`정합검증 ${ID} @verify`, () => {
     //   (2026-10-23 SCP0007 실측: From Site 더블클릭+Esc 만으로 To Site 가 지워짐 — AS-IS ComboSelChange 는 값 변경 때만 발동)
     const c6 = pick(x => x.source === 'ASIS' && x.rule_id === 'C6');
     const bySrc = new Map<string, Record<string, string>[]>();
-    for (const x of c6) { const src = resolveSrc(x.condition, x.asis_ref); const k = src || '?'; bySrc.set(k, [...(bySrc.get(k) || []), x]); }
-    for (const [src, xs] of bySrc) {
+    for (const x of c6) {
+      { const tv = targetVarCol(x); if (tv) { put(x.row_id, 'ERROR', `[측정 경로 없음] 대상 칸이 변수(${tv}) — 칸 범위 조건 측정 필요 (AS-IS ${x.asis_ref.slice(0, 80)})`); continue; } }  // 20261127134521_SELF_2
+      const src = resolveSrc(x.condition, x.asis_ref); const k = src || '?'; bySrc.set(k, [...(bySrc.get(k) || []), x]);
+    }
+    for (const [src, xs0] of bySrc) {
+      let xs = xs0;
       if (src === '?') { for (const x of xs) put(x.row_id, condTruncated((x.condition.split('▸').pop() || '').trim()) ? 'ERROR' : '판정필요', condTruncated((x.condition.split('▸').pop() || '').trim()) ? `[측정 경로 없음] 원천 분기 조건 문구가 잘려 컬럼을 못 읽음('…${x.condition.slice(-60)}') — 원장 조건 전문 필요(T568)` : `원천 컬럼 분기 해석 불가 — 조건 '${x.condition.slice(0, 100)}'`); continue; }
+      // 20261127134521_SELF: 대상 = 원천 칸 자신인 행 중 붙여넣기 보정·같은 칸 다른 행 전파 형태는 따로 잰다(못 재면 사유를 나눠 ERROR)
+      //   전파 형태 = 키 칸 값이 같은 행 r0·r1 에서 r0 원천을 더블클릭+Esc(값 변경 없음) 뒤 r0·r1 원천 값이 그대로인지
+      { const own: Array<[Record<string, string>, PeerShape]> = [];
+        for (const x of xs) { const tg = x.target.split(',').filter(t => /^[A-Z0-9_]+$/.test(t)); if (tg.length && tg.every(t => t === src)) { const sh = peerShape(x, src); if (sh) own.push([x, sh]); } }
+        const ref = (x: Record<string, string>) => x.asis_ref.slice(0, 80);
+        for (const [x, sh] of own) {
+          if (sh.kind === 'paste') put(x.row_id, 'ERROR', `[측정 경로 없음] 붙여넣기 자기 칸 보정(AS-IS ${ref(x)}) — 붙여넣기 측정 필요`);
+          else if (sh.kind === 'nokey') put(x.row_id, 'ERROR', `[측정 경로 없음] 같은 칸 다른 행 전파 기준 칸 미해석 — 반복 변수 ${sh.loop} 로 읽은 Def 칸을 AS-IS 액션(같은 메서드 ${methodOf(x.asis_ref)})에서 못 찾음 (AS-IS ${ref(x)})`);
+        }
+        const keyed = own.filter(o => o[1].kind === 'key');
+        for (const [x, sh] of keyed) {
+          if (!crBase) { put(x.row_id, 'ERROR', '조회 결과 0행 — 같은 칸 다른 행 전파 측정 불가'); continue; }
+          const pr = await peerPair(sh.key, src);
+          if (!pr) { put(x.row_id, 'ERROR', `[미검증] ${src} 값 변경 없이 편집 종료: 키 칸 ${sh.key} 값이 같고 원천이 편집 가능한 기존 행 둘이 없음(데이터 조건 · 측정 재료 없음) (AS-IS ${ref(x)})`); continue; }
+          const b0 = String((await probe.value(p, pr.r0, src)) ?? ''); const b1 = String((await probe.value(p, pr.r1, src)) ?? '');
+          if (!b0.trim()) { put(x.row_id, 'ERROR', `[미검증] ${src} r${pr.r0} 원천 값 비어 있음 — 값 변경 없이 편집 종료 측정 재료 없음 (AS-IS ${ref(x)})`); continue; }
+          const pt = await probe.cellCenter(p, pr.r0, src);
+          if (!pt) { put(x.row_id, 'ERROR', `${src} r${pr.r0} 셀 위치 확인 불가`); continue; }
+          await p.mouse.dblclick(pt.x, pt.y); await p.waitForTimeout(500); await p.keyboard.press('Escape'); await p.waitForTimeout(800);
+          const a0 = String((await probe.value(p, pr.r0, src)) ?? ''); const a1 = String((await probe.value(p, pr.r1, src)) ?? '');
+          const lost = !sameV(a0, b0) || !sameV(a1, b1);
+          if (!sameV(a0, b0)) await probe.setByEditor(p, pr.r0, src, b0).catch(() => false);
+          if (!sameV(String((await probe.value(p, pr.r1, src)) ?? ''), b1)) await probe.setByEditor(p, pr.r1, src, b1).catch(() => false);
+          put(x.row_id, lost ? 'FAIL' : 'PASS', `키 ${sh.key}='${pr.kv}' 같은 행 r${pr.r0}·r${pr.r1} · r${pr.r0} ${src}='${b0}' 더블클릭+Esc(값 변경 없음) → r${pr.r0} '${b0}'→'${a0}' · r${pr.r1} '${b1}'→'${a1}'${lost ? ' — 값 변경 없이 같은 칸 값이 바뀜(복원함)' : ''} (AS-IS ${ref(x)})`);
+        }
+        const done = new Set(own.map(o => o[0].row_id)); xs = xs.filter(x => !done.has(x.row_id)); if (!xs.length) continue; }
       if (!crBase) { for (const x of xs) put(x.row_id, 'ERROR', '조회 결과 0행 — 연쇄 측정 불가'); continue; }
       const cr = await srcRowOf(src);  // T268
       if (!(await probe.editable(p, cr.row, src))) { for (const x of xs) put(x.row_id, '판정필요', `원천 ${src} ${cr.nm} 편집 불가(신규행·기존행·앞 40행 모두)`); continue; }
@@ -1226,7 +1392,18 @@ test.describe(`정합검증 ${ID} @verify`, () => {
       let snapA: Snap | null = null; let snapItem: unknown = null;
       const dbRows = (re: RegExp) => pick(y => y.source === 'RULE_SCREEN' && re.test(y.target));
       const ssNote = await focusSaveSheet(nscm, ID); if (ssNote) console.log(`[save-sheet] ${ssNote}`);
-      const out = await crudCycle(nscm, test.info(), {}, mark, { mode: 'edit-save', excludeBindings: [...SAVE_KEYS],
+      const dbJudge = (a: Snap, b: Snap) => { const d = diffSnap(a, b); return [{ ys: dbRows(/저장 행 수 불변/), j: judgeRowCount(d, b.skipped) }, { ys: dbRows(/수정 감사 컬럼/), j: judgeAudit(d, ACCOUNT) }, { ys: dbRows(/저장 연계·이력 표/), j: judgeHistory(d, b.skipped) }]; };
+      // D4(개선안 20261129154320_VISION): 같은 실행의 crud 시험이 같은 계정, 같은 조회, 같은 방식(기존 행 수정 → 저장 → 원복)으로 끝까지 통과한 왕복이 있으면 그 기록으로 판정한다.
+      //   저장 오류가 있거나 저장 SP 행의 호출이 기록에 없거나 DB 대조가 PASS, NA 가 아니면 쓰지 않고 종전대로 저장 왕복. 끄기 = VERIFY_SAVE_REUSE=0
+      const so = ((): SaveObs | null => {
+        if (process.env.VERIFY_SAVE_REUSE === '0' || CL_SELFTEST || ROWS_ONLY.size || ssNote || tabNote) return null;
+        const o = readSaveObs(ID, nscm.curUser, searchSig(nscm), RUN_ID, [...SAVE_KEYS]); if (!o) return null;
+        if (o.calls.some(c => c.status >= 400 || /ORA-\d+|PLS-\d+|SQL Error|SQLException|"(?:CODE|code|ERR_CODE)"\s*:\s*"?-?[1-9]\d*"?/i.test(c.res || ''))) return null;
+        if (!saveSpRows.every(y => [...y.condition.matchAll(/"sheet": "([^"]*)", "btn": "([^"]*)"/g)].some(m => o.calls.some(c => c.sheet === m[1] && c.btn === m[2])))) return null;
+        return reusable(dbJudge(o.snapA, o.snapB).filter(z => z.ys.length).map(z => z.j).concat([{ result: 'PASS', evidence: '' }])) ? o : null;
+      })();
+      if (so) { for (const z of dbJudge(so.snapA, so.snapB)) for (const y of z.ys) put(y.row_id, z.j.result, `${z.j.evidence} · 같은 실행 crud 저장 왕복 기록(_save_obs.json ${so.at})으로 판정`, 'E2E @verify DB 대조'); }
+      const out = so ? { ...so.out, notes: [`같은 실행 crud 저장 왕복 기록(_save_obs.json ${so.at})으로 판정`, ...so.out.notes] } : await crudCycle(nscm, test.info(), {}, mark, { mode: 'edit-save', excludeBindings: [...SAVE_KEYS],
         onBeforeSave: async (row) => { snapItem = await probe.rowItem(p, row); snapA = snapOf(snapItem); },
         onAfterSave: async (saved) => {
           const rc = dbRows(/저장 행 수 불변/); const au = dbRows(/수정 감사 컬럼/); const lk = dbRows(/저장 연계·이력 표/);
@@ -1237,7 +1414,7 @@ test.describe(`정합검증 ${ID} @verify`, () => {
           for (const y of rc) put(y.row_id, j1.result, j1.evidence, 'E2E @verify DB 대조'); for (const y of au) put(y.row_id, j2.result, j2.evidence, 'E2E @verify DB 대조');
           { const j3 = judgeHistory(d, snapB.skipped); for (const y of lk) put(y.row_id, j3.result, j3.evidence, 'E2E @verify DB 대조'); }
         } });
-      const saves = nscm.calls.slice(before2).filter(c => /SAVE|INS|UPD|DEL/i.test(c.btn));
+      const saves = so ? so.calls as typeof nscm.calls : nscm.calls.slice(before2).filter(c => /SAVE|INS|UPD|DEL/i.test(c.btn));
       if (ssNote) out.notes.unshift(ssNote); await unfocusSaveSheet(nscm);  // T224
       const note = out.notes.join(' · ').replace(/\s+/g, ' ').slice(0, 420);
       const errs = out.saveErrors.join(' · ').replace(/\s+/g, ' ').slice(0, 300);
@@ -1836,6 +2013,7 @@ test.describe(`정합검증 ${ID} @verify`, () => {
     const snapOf0 = (item: unknown): Snap | null => { try { return JSON.parse(execFileSync('python', [path.join(ROOT, 'tools', 'Harness', 'verify', 'db_snapshot.py'), ID, JSON.stringify(item)], { encoding: 'utf8', timeout: 120_000, maxBuffer: 64 * 1024 * 1024 })); } catch (e) { console.log(`[snapshot] 실패 ${String(e).slice(0, 160)}`); return null; } }; let dbDone = false;
     const allEd = targets.map(t => t.b); const stamp = (w: string) => console.log(`[저장 세부] ${new Date().toISOString().slice(11, 19)} ${w}`);
     const ev: string[] = []; let fail = 0, nocall = 0, tried = 0, inputFail = 0, blocked = 0, stopped = ''; const rbDeleg: string[] = [];  // T582
+    const phAll = newPhase(); let phN = 0;  // 2026-11-27 20261127220209_REVIEW 칸 왕복 구간 합계(입력·저장 응답·재조회·원복)
     for (const t of list) {
       await p.waitForTimeout(100);
       const fr = await editableValueRow(nscm, t.b, [], allEd); if (fr < 0) { ev.push(`${t.b}: 값 있는 편집 행 없음(제외)`); continue; }
@@ -1843,13 +2021,13 @@ test.describe(`정합검증 ${ID} @verify`, () => {
       // 첫 왕복만 DB 스냅샷: 저장 전·첫 저장 후·원복 후(F6 행 수·F8 감사·F7 이력·EG235 2회·EG240 이력 값)
       const wantDb = !dbDone; let item0 = wantDb ? await probe.rowItem(p, fr) : null; let snapA = wantDb ? snapOf0(item0) : null; let snapB: Snap | null = null;
       const hooks = { ...(wantDb ? { afterSave: async () => { snapB = snapOf0(item0); } } : {}), guardKeys: [...SAVE_KEYS] };  // T74 저장 키 연동 칸 감시
-      let tr = await cellRoundTrip(nscm, fr, t.b, undefined, hooks);
+      let tr = await cellRoundTrip(nscm, fr, t.b, undefined, hooks); const phC = addPhase(newPhase(), tr.phaseMs);  // 20261127220209_REVIEW 이 칸 재시도까지 합산
       // 2026-11-20 T377(SSP0014 V-9bcbf1f5 'r20 User ID : guoxiaoliang'): 그 행의 다른 칸 값이 저장 전 검증에 막히면 값을 바꿔도 같은 행은 막힌다 → 막힌 값이 없는 다른 행으로 1번 더(DB 대조 기준 행도 바꿈)
-      if (!tr.called && tr.blocked === 'VALIDATION' && tr.rowBad) { const fr2 = await editableValueRow(nscm, t.b, [fr], allEd); if (fr2 >= 0) { ev.push(`${t.b}: r${fr} 행의 다른 칸 값이 저장 전 검증에 막힘 → r${fr2} 로 다시(${tr.note.slice(0, 80)})`); if (wantDb) { item0 = await probe.rowItem(p, fr2); snapA = snapOf0(item0); snapB = null; } tr = await cellRoundTrip(nscm, fr2, t.b, undefined, hooks); } }
-      if (tr.keyLinked) { stamp(`${t.b} 키 연동 제외`); ev.push(`${t.b}: 저장 키 연동 칸 — 실저장 제외(${tr.keyLinked})`); continue; }
+      if (!tr.called && tr.blocked === 'VALIDATION' && tr.rowBad) { const fr2 = await editableValueRow(nscm, t.b, [fr], allEd); if (fr2 >= 0) { ev.push(`${t.b}: r${fr} 행의 다른 칸 값이 저장 전 검증에 막힘 → r${fr2} 로 다시(${tr.note.slice(0, 80)})`); if (wantDb) { item0 = await probe.rowItem(p, fr2); snapA = snapOf0(item0); snapB = null; } tr = await cellRoundTrip(nscm, fr2, t.b, undefined, hooks); addPhase(phC, tr.phaseMs); } }
+      if (tr.keyLinked) { addPhase(phAll, phC); phN++; stamp(`${t.b} 키 연동 제외 · ${fmtPhase(phC)}`); ev.push(`${t.b}: 저장 키 연동 칸 — 실저장 제외(${tr.keyLinked})`); continue; }
       // 값 +1 이 업무 검증에 막히면(예: 상한 컬럼) -1 로 한 번 더 — 저장 경로 자체를 재기 위함
-      if (tr.next && !tr.called && tr.blocked === 'VALIDATION' && !isNaN(Number(tr.orig.replace(/,/g, ''))) && Number(tr.orig.replace(/,/g, '')) > 1) { ev.push(`${t.b}: +1 차단(${tr.note})`); tr = await cellRoundTrip(nscm, fr, t.b, String(Number(tr.orig.replace(/,/g, '')) - 1), hooks); }
-      stamp(`${t.b} 끝`);
+      if (tr.next && !tr.called && tr.blocked === 'VALIDATION' && !isNaN(Number(tr.orig.replace(/,/g, ''))) && Number(tr.orig.replace(/,/g, '')) > 1) { ev.push(`${t.b}: +1 차단(${tr.note})`); tr = await cellRoundTrip(nscm, fr, t.b, String(Number(tr.orig.replace(/,/g, '')) - 1), hooks); addPhase(phC, tr.phaseMs); }
+      addPhase(phAll, phC); phN++; stamp(`${t.b} 끝 · ${fmtPhase(phC)}`);
       const snapB2 = snapB as Snap | null;
       if (wantDb && tr.called && snapA && snapB2) {
         dbDone = true; const snapC = snapOf0(item0); const d = diffSnap(snapA, snapB2); const why = 'E2E @verify 저장 세부 DB';
@@ -1868,6 +2046,7 @@ test.describe(`정합검증 ${ID} @verify`, () => {
       if (tr.called && /\[원복 DB 위임\]/.test(tr.note || '')) rbDeleg.push(`${t.b} r${tr.row}`);  // 2026-11-25 T582 saveprobe T556 원복 실패 뒤 계속 · 표식 보존
       if (tr.stop) { stopped = `⚠ 수동 원복 확인 필요 — ${t.b} 원값 '${tr.orig}' (r${tr.row}) · 이후 컬럼 중단`; break; }
     }
+    if (phN) stamp(`구간 합계 ${phN}칸 · ${fmtPhase(phAll)}`);  // 20261127220209_REVIEW
     if (!dbDone) for (const y of pick(z => z.source === 'RULE_SCREEN' && /저장 행 수 불변|수정 감사 컬럼|저장 연계·이력 표|이력 행 값|2회 저장 행 수/.test(z.target))) put(y.row_id, 'ERROR', '[측정 경로 없음] 저장이 성공한 왕복이 없어 DB 전후 대조 불가', 'E2E @verify 저장 세부 DB');
     const res1: Res['result'] = stopped ? 'ERROR' : !tried ? 'ERROR' : fail || nocall ? 'FAIL' : inputFail || blocked ? 'ERROR' : 'PASS';
     for (const x of rtRows) put(x.row_id, res1, `편집 가능 ${list.length}컬럼 중 왕복 ${tried} · 입력 경로 실패 ${inputFail} · 변경 인식 실패 ${nocall} · 업무 검증 차단·사유 불명 ${blocked} · 값 불일치 ${fail}${stopped ? ' · ' + stopped : ''}${rbDeleg.length ? ` · 원복 NG · [원복 DB 위임] ${rbDeleg.length}칸(${rbDeleg.slice(0, 6).join(', ')}) — 값 왕복 판정은 그대로 · 복원은 restore_touched(T582)` : ''} — ${[...ev.filter(e => !/ OK · 원복 OK\s*$/.test(e)), ...ev.filter(e => / OK · 원복 OK\s*$/.test(e))].join(' / ')}`, 'E2E @verify 저장 세부');  // 2026-11-17 SCP0104 4번 '확인 필요': 증거가 900자에서 잘려 불일치 컬럼이 안 보였다 → 문제 항목을 앞에
@@ -2277,22 +2456,14 @@ test.describe(`정합검증 ${ID} @verify`, () => {
   });
 
   // 2026-11-01 엔진 갭 EG043 — 기간 동적 컬럼: 조회 기간 전 구간 칸 생성 · 중복·역순 없음
-  test('기간 동적 컬럼(A8)', async ({ nscm }) => {
-    const rs = pick(y => y.source === 'RULE_SCREEN' && /기간 동적 컬럼/.test(y.target)); if (!rs.length) return;
-    test.setTimeout(300_000); const TAG = 'E2E @verify 기간 동적 컬럼'; const p = nscm.page; const r = await nscm.openScreen(ID); if (!r.authorized) { for (const x of rs) put(x.row_id, 'ERROR', '화면 권한 없음', TAG); return; }
-    const before = nscm.calls.length; await nscm.search(); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); await ensureRows(nscm, 1, ID).catch(() => undefined);
-    const dp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dyn_columns.csv'); const fam = fs.existsSync(dp) ? parseCsv(fs.readFileSync(dp, 'utf8')) : []; const res = [...new Set(fam.map(z => z.binding_regex).filter(Boolean))];
-    const bs = new Set<string>(); for (const re of res) for (const b of await probe.dynColumns(p, re)) bs.add(b);
-    const calls = nscm.calls.slice(before).filter(c => /GET|SEARCH/i.test(c.btn) && c.body); const per = calls.map(c => periodOf(c.body || '')).filter(Boolean).slice(-1)[0] || null;
-    const all = (await probe.allBindings(p)) || []; const ordered = all.filter(b => bs.has(b));
-    const j = judgeDynPeriod({ bindings: ordered, period: per }); for (const x of rs) put(x.row_id, j.result, `${j.why} · 행 ${await probe.rowCount(p)}`, TAG);
-  });
-
   // 2026-11-01 엔진 갭 EG006 — 실전송 건수: 조회 요청 본문과 결과를 남겨 a1_live.py 가 같은 인자로 AS-IS SP 를 실행한다
   test('실전송 건수(A1)', async ({ nscm }) => {
     test.setTimeout(300_000); const p = nscm.page; const r = await nscm.openScreen(ID); if (!r.authorized) return;
-    const before = nscm.calls.length; await nscm.search(); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); await ensureRows(nscm, 1, ID).catch(() => undefined);
+    const before = nscm.calls.length; await nscm.search(); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); const er = await ensureRows(nscm, 1, ID).catch(() => null);
     const calls = nscm.calls.slice(before).filter(c => !/SAVE|INS|UPD|DEL/i.test(c.btn) && !!c.body);
+    // D3(개선안 20261129154319_VISION): 같은 조회를 읽기만 하는 시험(A8, A3, B8, 표시 묶음)이 쓸 값을 같은 식으로 이 화면에서 읽어 _grid_main.json 에 남긴다. 읽지 못한 값은 null 이고 그 시험은 종전대로 화면에서 잰다
+    const period = nscm.calls.slice(before).filter(c => /GET|SEARCH/i.test(c.btn) && c.body).map(c => periodOf(c.body || '')).filter(Boolean).slice(-1)[0] || null;
+    const read: GridRead = { period, sum: (await p.evaluate(SUM_SRC).catch(() => null)) as SumRead | null, team: (await p.evaluate(TEAM_SRC).catch(() => null)) as unknown[] | null, sentinel: (await p.evaluate(SENTINEL_SRC).catch(() => null)) as SentinelRead | null, label: (await p.evaluate(COUNT_LABEL_SRC).catch(() => null)) as string | null, visible: await probe.visibleBindings(p).catch(() => null) };
     const cols = (await probe.allBindings(p)) || []; const rows = await probe.rowCount(p);
     // 2026-11-20 T473(SSP0005 EG-57ab9048 'calendar TO-BE 0행' 오판): 조회 1회에 본 조회와 보조 조회(calendar)가 함께 나가면 마지막 호출(보조)을 기록하고
     //   행 수는 보이는 그리드(본 조회) 것을 적어 짝이 어긋났다 → 응답 행 수가 그리드 행 수와 같은 호출 중 마지막을 고른다(없으면 종전대로 마지막 호출)
@@ -2302,23 +2473,32 @@ test.describe(`정합검증 ${ID} @verify`, () => {
     if (!CL_SELFTEST) fs.writeFileSync(path.join(DIR, 'a1_live.json'), JSON.stringify({ run: RUN_ID, user: nscm.curUser, at: new Date().toISOString(), calls: last ? [{ sheet: last.sheet, btn: last.btn, body: last.body }] : [], allCalls: nscm.calls.filter(c => !!c.body).map(c => ({ menu: c.menu, sheet: c.sheet, btn: c.btn, body: c.body, status: c.status })), cols, rows, sample }), 'utf8');
     else fs.writeFileSync(path.join(process.env.E2E_RESULTS || DIR, 'a1_live.json'), JSON.stringify({ calls: last ? [{ sheet: last.sheet, btn: last.btn, body: last.body }] : [], cols, rows, sample }), 'utf8');
     // 2026-11-06 플랜 2-1: 차등 검증(diff_verify.py)의 TO-BE 그리드 측 키 후보 원천 — 마지막 조회 본문 전체 + 바인딩·행수·표본
-    try { if (!CL_SELFTEST && last) { fs.mkdirSync(path.join(DIR, 'calls'), { recursive: true }); fs.writeFileSync(path.join(DIR, 'calls', '_grid_main.json'), JSON.stringify({ sheet: last.sheet, btn: last.btn, body: last.body, cols, rows, sample: (sample as unknown[]).slice(0, 20) }), 'utf8'); } } catch { /* 보조 산출물 */ }
+    try { if (!CL_SELFTEST && last) { fs.mkdirSync(path.join(DIR, 'calls'), { recursive: true }); fs.writeFileSync(path.join(DIR, 'calls', '_grid_main.json'), JSON.stringify({ sheet: last.sheet, btn: last.btn, body: last.body, cols, rows, sample: (sample as unknown[]).slice(0, 20), run: RUN_ID, user: nscm.curUser, at: new Date().toISOString(), via: er ? er.via : '', mctx: mctxOf(), read }), 'utf8'); } } catch { /* 보조 산출물 */ }
+  });
+
+  // D3: '실전송 건수(A1)' 뒤로 옮김(종전에는 앞에 있어 차례 실행에서 조회 기록을 읽을 수 없음)
+  test('기간 동적 컬럼(A8)', async ({ nscm }) => {
+    const rs = pick(y => y.source === 'RULE_SCREEN' && /기간 동적 컬럼/.test(y.target)); if (!rs.length) return;
+    test.setTimeout(300_000); const TAG = 'E2E @verify 기간 동적 컬럼';
+    const dp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dyn_columns.csv'); const fam = fs.existsSync(dp) ? parseCsv(fs.readFileSync(dp, 'utf8')) : []; const res = [...new Set(fam.map(z => z.binding_regex).filter(Boolean))];
+    const g = gridMain(nscm); if (g) { const rx = res.map(re => new RegExp(re)); const j = judgeDynPeriod({ bindings: g.cols.filter(b => rx.some(q => q.test(b))), period: g.read.period }); if (reusable([j])) { for (const x of rs) putRead(g, x.row_id, j.result, `${j.why} · 행 ${g.rows}`, TAG); return; } }
+    const p = nscm.page; const r = await nscm.openScreen(ID); if (!r.authorized) { for (const x of rs) put(x.row_id, 'ERROR', '화면 권한 없음', TAG); return; }
+    const before = nscm.calls.length; await nscm.search(); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); await ensureRows(nscm, 1, ID).catch(() => undefined);
+    const bs = new Set<string>(); for (const re of res) for (const b of await probe.dynColumns(p, re)) bs.add(b);
+    const calls = nscm.calls.slice(before).filter(c => /GET|SEARCH/i.test(c.btn) && c.body); const per = calls.map(c => periodOf(c.body || '')).filter(Boolean).slice(-1)[0] || null;
+    const all = (await probe.allBindings(p)) || []; const ordered = all.filter(b => bs.has(b));
+    const j = judgeDynPeriod({ bindings: ordered, period: per }); for (const x of rs) put(x.row_id, j.result, `${j.why} · 행 ${await probe.rowCount(p)}`, TAG);
   });
 
   // 2026-11-01 엔진 갭 EG018 — 합계 값: 그리드 푸터 또는 '합계' 표시 행의 숫자 칸 = 구성 행 합
   test('합계 값(A3)', async ({ nscm }) => {
     const rs = pick(y => y.source === 'RULE_SCREEN' && /합계 값$/.test(y.target)); if (!rs.length) return;
-    test.setTimeout(300_000); const TAG = 'E2E @verify 합계 값'; const p = nscm.page; const r = await nscm.openScreen(ID); if (!r.authorized) { for (const x of rs) put(x.row_id, 'ERROR', '화면 권한 없음', TAG); return; }
+    test.setTimeout(300_000); const TAG = 'E2E @verify 합계 값';
+    // D3: 푸터가 있으면 필터 뒤 합계를 화면에서 다시 재야 하므로 기록을 쓰지 않는다
+    const g = gridMain(nscm); if (g && g.read.sum && g.read.sum.kind !== '푸터') { const j = judgeSum(g.read.sum); if (reusable([j])) { for (const x of rs) putRead(g, x.row_id, j.result, `${j.why}${g.read.sum.sumRows > 1 ? ` · 합계 행 ${g.read.sum.sumRows}개(그룹 소계는 미대조)` : ''}`, TAG); return; } }
+    const p = nscm.page; const r = await nscm.openScreen(ID); if (!r.authorized) { for (const x of rs) put(x.row_id, 'ERROR', '화면 권한 없음', TAG); return; }
     await nscm.search(); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); await ensureRows(nscm, 1, ID).catch(() => undefined);
-    const m = await p.evaluate(`(() => { const el = [...document.querySelectorAll('.wj-flexgrid')].find(e => e.offsetParent !== null); const c = el && el['$WJ-CTRL']; if (!c) return null;
-      const num = v => { if (typeof v === 'number') return v; const t = String(v == null ? '' : v).replace(/,/g, '').trim(); return t !== '' && !isNaN(Number(t)) ? Number(t) : null; };
-      const LABEL = /^(sum|total|합계|총계|소계|subtotal)$/i; const rows = []; const sumRows = [];
-      for (let i = 0; i < c.rows.length; i++) { const d = c.rows[i].dataItem; if (!d) continue; const isSum = Object.values(d).some(v => typeof v === 'string' && LABEL.test(v.trim())); (isSum ? sumRows : rows).push(d); }
-      const cols = c.columns.map(k => k.binding).filter(Boolean); const sums = {}; for (const b of cols) { let t = 0; let any = false; for (const d of rows) { const v = num(d[b]); if (v != null) { t += v; any = true; } } if (any) sums[b] = t; }
-      const shown = {}; let kind = '없음';
-      if (c.columnFooters && c.columnFooters.rows.length) { kind = '푸터'; c.columns.forEach((k, i) => { if (!k.binding || !(k.binding in sums)) return; if (!k.aggregate || k.aggregate === 0) return; shown[k.binding] = num(c.columnFooters.getCellData(0, i, false)); }); }
-      else if (sumRows.length === 1) { kind = '합계 행'; for (const b of Object.keys(sums)) { const v = num(sumRows[0][b]); if (v != null) shown[b] = v; } }
-      return { kind, shown, sums, rows: rows.length, sumRows: sumRows.length }; })()`).catch(() => null) as { kind: string; shown: Record<string, number | null>; sums: Record<string, number>; rows: number; sumRows: number } | null;
+    const m = await p.evaluate(SUM_SRC).catch(() => null) as SumRead | null;
     if (!m) { for (const x of rs) put(x.row_id, 'ERROR', '[측정 경로 없음] 그리드를 읽지 못함', TAG); return; }
     // 필터 뒤 합계 — 숨긴 행을 빼고 다시 계산되는가(문서 GAP-339). 행의 절반만 남겨 푸터를 다시 읽고 필터를 푼다(화면 값 무변경)
     let fj: ReturnType<typeof judgeSum> | null = null;
@@ -2779,8 +2959,9 @@ test.describe(`정합검증 ${ID} @verify`, () => {
   });
 
   test('Team 값 덤프(B8)', async ({ nscm }) => {
-    test.setTimeout(240_000); const p = nscm.page; const r = await nscm.openScreen(ID); if (!r.authorized) return; await nscm.search().catch(() => undefined); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs();
-    const cells = await p.evaluate(`(() => { const c = ${probe.CTL_SRC}; if (!c) return []; const o = []; const N = Math.min(c.rows.length, 2000); for (let i = 0; i < N; i++) { const d = c.rows[i].dataItem; if (d && d.DEPT_ID !== undefined && d.ITEM_ID) { const tc = c.columns.getColumn('TEAM_NAME'); const u = { SCM_SITE_ID: d.SCM_SITE_ID, ITEM_ID: d.ITEM_ID, DEPT_ID: d.DEPT_ID }; if (tc && tc.visible !== false) u.TEAM_NAME = String(c.getCellData(i, tc.index, true) ?? ''); o.push(u); } } return o; })()`).catch(() => []) as unknown[]; const file = path.join(ROOT, 'Doc', 'verify', ID, 'team_cells.json'); if (cells.length) fs.writeFileSync(file, JSON.stringify(cells)); else if (fs.existsSync(file)) fs.unlinkSync(file);
+    test.setTimeout(240_000); const p = nscm.page; const g = gridMain(nscm); let cells: unknown[] | null = g ? g.read.team : null;
+    if (!cells) { const r = await nscm.openScreen(ID); if (!r.authorized) return; await nscm.search().catch(() => undefined); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); cells = await p.evaluate(TEAM_SRC).catch(() => []) as unknown[]; }
+    const file = path.join(ROOT, 'Doc', 'verify', ID, 'team_cells.json'); if (cells.length) fs.writeFileSync(file, JSON.stringify(cells)); else if (fs.existsSync(file)) fs.unlinkSync(file);
   });
 
   test('Insert 행 Division(D4)', async ({ nscm }) => {
@@ -3349,13 +3530,18 @@ test.describe(`정합검증 ${ID} @verify`, () => {
 
   test('그리드 표시 묶음(N1·H8·A5)', async ({ nscm }) => {
     const rs = pick(y => y.source === 'RULE_SCREEN' && / (센티널 표시|총 건수 천단위|컬럼 순서)$/.test(y.target)); if (!rs.length) return;
-    test.setTimeout(240_000); const TAG = 'E2E @verify 표시'; const p = nscm.page; const of = (re: RegExp) => rs.find(y => re.test(y.target)); const CTL = probe.CTL_SRC;
+    test.setTimeout(240_000); const TAG = 'E2E @verify 표시'; const p = nscm.page; const of = (re: RegExp) => rs.find(y => re.test(y.target));
+    const a = of(/센티널 표시$/); const b = of(/총 건수 천단위$/); const c0 = of(/컬럼 순서$/);
+    const colOrder = (vis: string[]) => { const fp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv'); const rows0 = fs.existsSync(fp) ? parseCsv(fs.readFileSync(fp, 'utf8')) : []; const by = new Map<string, string[]>(); for (const z of [...rows0].sort((u, w) => Number(u.SORT_ORDER_NO) - Number(w.SORT_ORDER_NO))) by.set(z.SHEET_NAME, [...(by.get(z.SHEET_NAME) || []), z.COLUMN_NAME]); let best = ''; let ov = 0; for (const [k, v] of by) { const m = v.filter(q => vis.includes(q)).length; if (m > ov) { ov = m; best = k; } } return judgeColOrder({ asis: [...new Set(by.get(best) || [])], tobe: vis, sheet: best || '(대응 시트 없음)' }); };
+    const g = gridMain(nscm); if (g && g.read.sentinel && g.read.label != null && g.read.visible) {
+      const js = [a && { x: a, j: judgeSentinel(g.read.sentinel) }, b && { x: b, j: judgeCountLabel({ label: g.read.label, n: g.read.sentinel.n }) }, c0 && { x: c0, j: colOrder(g.read.visible) }].filter(z => !!z) as { x: Record<string, string>; j: { result: Res['result']; why: string } }[];
+      if (reusable(js.map(z => z.j))) { for (const z of js) putRead(g, z.x.row_id, z.j.result, z.j.why, TAG); return; } }
     const r = await nscm.openScreen(ID); if (!r.authorized) { for (const x of rs) put(x.row_id, 'ERROR', '화면 권한 없음', TAG); return; }
     await nscm.search(); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); await ensureRows(nscm, 1, ID).catch(() => undefined);
-    const sc = await p.evaluate(`(() => { const c = ${CTL}; const hits = {}; let scanned = 0; if (!c) return { hits, scanned, n: 0 }; const R = Math.min(c.rows.length, 300); for (let i = 0; i < c.columns.length; i++) { const x = c.columns[i]; if (x.visible === false || !x.binding) continue; for (let r = 0; r < R; r++) { scanned++; const t = String(c.getCellData(r, i, true) ?? '').trim(); if (t === '/') hits[x.binding] = (hits[x.binding] || 0) + 1; } } return { hits, scanned, n: c.rows.length }; })()`) as { hits: Record<string, number>; scanned: number; n: number };
-    const a = of(/센티널 표시$/); if (a) { const j = judgeSentinel(sc); put(a.row_id, j.result, j.why, TAG); }
-    const b = of(/총 건수 천단위$/); if (b) { const label = await p.evaluate(() => { const m = /(Total|총)\s*[:：]?\s*[\d,]+(\s*\/\s*[\d,]+)?/i.exec(document.body.innerText || ''); return m ? m[0] : ''; }).catch(() => ''); const j = judgeCountLabel({ label, n: sc.n }); put(b.row_id, j.result, j.why, TAG); }
-    const c0 = of(/컬럼 순서$/); if (c0) { const vis = (await probe.visibleBindings(p)) || []; const fp = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv'); const rows0 = fs.existsSync(fp) ? parseCsv(fs.readFileSync(fp, 'utf8')) : []; const by = new Map<string, string[]>(); for (const z of [...rows0].sort((u, w) => Number(u.SORT_ORDER_NO) - Number(w.SORT_ORDER_NO))) by.set(z.SHEET_NAME, [...(by.get(z.SHEET_NAME) || []), z.COLUMN_NAME]); let best = ''; let ov = 0; for (const [k, v] of by) { const m = v.filter(q => vis.includes(q)).length; if (m > ov) { ov = m; best = k; } } const j = judgeColOrder({ asis: [...new Set(by.get(best) || [])], tobe: vis, sheet: best || '(대응 시트 없음)' }); put(c0.row_id, j.result, j.why, TAG); }
+    const sc = await p.evaluate(SENTINEL_SRC) as SentinelRead;
+    if (a) { const j = judgeSentinel(sc); put(a.row_id, j.result, j.why, TAG); }
+    if (b) { const label = await p.evaluate(COUNT_LABEL_SRC).catch(() => '') as string; const j = judgeCountLabel({ label, n: sc.n }); put(b.row_id, j.result, j.why, TAG); }
+    if (c0) { const j = colOrder((await probe.visibleBindings(p)) || []); put(c0.row_id, j.result, j.why, TAG); }
   });
 
   test('화면 틀(J4 메뉴 오픈·탭 이름 · G4 돋보기)', async ({ nscm }) => {

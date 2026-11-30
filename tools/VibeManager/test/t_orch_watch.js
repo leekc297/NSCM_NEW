@@ -66,6 +66,18 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     at(tf, 780); w.tick();
     chk('R5 진행 없음: 로그 12분 · 추적 파일 13분 무변경', r5().length === 1 && r5()[0].evidence.quiet_sec >= 700 && r5()[0].evidence.quiet_sec < 760 && r5()[0].evidence.trace_quiet_sec >= 770, JSON.stringify(r5().map(x => x.evidence)));
     E('proc.end', { wb: 1, screen: 'TST0008', label: 'S8.e2e', procId: 78, exit: 0 });
+    // 2026-11-27 S-Y: 감시기가 멈춘 구간(PC 절전)은 무출력 시간에서 뺌. 로그 12분 무출력 중 10분이 멈춘 구간 = 2분 → R5 없음. 로그 25분 무출력 중 10분 멈춤 = 15분 → R5
+    {
+      const t9 = Date.now(); w._noteSuspend(t9 - 11 * 60000, t9 - 60000);
+      chk('깨어 있던 초 = 경과 - 멈춘 구간(12분 중 10분 멈춤 = 120초)', Math.round(w._awakeSec(t9 - 12 * 60000, t9)) === 120, String(w._awakeSec(t9 - 12 * 60000, t9)));
+      fs.writeFileSync(path.join(root, 'e2e9.log'), 'x'); at(path.join(root, 'e2e9.log'), 720);
+      st.apply({ ms: Date.now() - 900000, type: 'proc.start', src: 'vm', pid: me, wb: 1, screen: 'TST0009', label: 'S8.e2e9', procId: 79, childPid: me, log: 'e2e9.log' });
+      w.tick(); chk('R5 없음: 로그 12분 무출력 중 10분이 감시기 멈춘 구간', got.filter(x => x.rule === 'R5' && x.screen === 'TST0009').length === 0);
+      fs.writeFileSync(path.join(root, 'e2e10.log'), 'x'); at(path.join(root, 'e2e10.log'), 1500);
+      st.apply({ ms: Date.now() - 1800000, type: 'proc.start', src: 'vm', pid: me, wb: 1, screen: 'TST0010', label: 'S8.e2e10', procId: 80, childPid: me, log: 'e2e10.log' });
+      w.tick(); { const r = got.filter(x => x.rule === 'R5' && x.screen === 'TST0010'); chk('R5 진행 없음: 로그 25분 무출력 중 멈춘 구간 10분 뺀 15분', r.length === 1 && r[0].evidence.log_quiet_sec >= 880 && r[0].evidence.log_quiet_sec < 920, JSON.stringify(r.map(x => x.evidence))); }
+      E('proc.end', { wb: 1, screen: 'TST0009', label: 'S8.e2e9', procId: 79, exit: 0 }); E('proc.end', { wb: 1, screen: 'TST0010', label: 'S8.e2e10', procId: 80, exit: 0 });
+    }
     fs.writeFileSync(hj, cfg0);
   }
   // 같은 죽은 잠금이 60분 안에 3회 = R9 2건(삭제만) + 묶음 사건 R2 1건 · 4회째는 같은 사건의 횟수만 (VMO 개선안 20261119193539_REVIEW_3)

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1836,
-  "at": "2026-11-25T16:25:05.968Z",
-  "user": "candoism",
+  "dur": 5310,
+  "at": "2026-11-27T02:16:50.325Z",
+  "user": "brightboy",
   "test": "고정 컬럼(H12)·동적 헤더(A9)·로딩 표시(H11)·팝업 Enter(G10)·특수 버튼(M2)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 776,
-  "at": "2026-11-25T16:25:08.711Z",
-  "user": "candoism",
+  "rows": 8081,
+  "dur": 4427,
+  "at": "2026-11-27T02:16:51.265Z",
+  "user": "brightboy",
   "test": "고정 컬럼(H12)·동적 헤더(A9)·로딩 표시(H11)·팝업 Enter(G10)·특수 버튼(M2)"
  }
 ]

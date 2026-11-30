@@ -1,0 +1,120 @@
+{
+  "id": "20261129120142_SELF",
+  "at": "2026-11-29T12:01:42+09:00",
+  "ms": 1795921302029,
+  "source": "self",
+  "status": "applied",
+  "sig": "호출되지 않는 qa 프로시저 실행 메서드 _qainnerrunprocedurecustomtable 의 bll 없음 n행을 예외로 등록",
+  "title": "호출되지 않는 QA 프로시저 실행 메서드(_qainnerRunProcedureCustomTable)의 BLL 없음 1행을 예외로 등록",
+  "evidence": "입력 key B|5cfb5d63 1행(DataService.cs:2711). 대상 BLL = DataService.cs:593 QASERVICE = \"QACommonDataBLL\". members.csv 149,786행에 QACommonDataBLL 0건. 2711 을 담은 :2648 _qainnerRunProcedureCustomTable 은 calls.csv 에 피호출 0건이고 GSCM *.cs 안에 정의 :2648 1곳만 있음. QARunProcedure2(:2640)는 :2644 에서 _innerRunProcedureCustomTable 을 부름. 기존 예외 = T718(QAUpdateBatch 등 3메서드). 이 메서드는 포함되지 않음.",
+  "targets": [
+    "tools/Harness/rules/facts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md",
+    "tools/AsisFacts/README.md"
+  ],
+  "before_after": "facts_scan_ignore.csv 행 추가: BIZ_NOT_FOUND,,^QACommonDataBLL\\.GeneralRunProcedureCustomTable .*DataService\\._qainnerRunProcedureCustomTable$,QACommonDataBLL 클래스 저장소 소스 없음(DataService.cs:593 상수만) · _qainnerRunProcedureCustomTable(:2648) 활성 호출 0건 · T718,<반영 시각>,VMO 원문 확인. 묶음 5cfb5d63 1행 → 0행, totals.BIZ_NOT_FOUND 120 그대로. GeneralExecuteQuery 89행, GeneralPseudoBatch 20행, GeneralExecuteNonQuery 6행은 대상 아님.",
+  "verify": "1) facts_scan.py --selftest ALL PASS 2) python tools/Harness/verify/facts_scan.py → 묶음 5cfb5d63 없음, c65de114 89, 193959f2 20, 5316c599 6 그대로 3) engine_selfcheck.py PASS",
+  "rollback": "facts_scan_ignore.csv 추가 행 삭제, 기록 3곳 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "T718 과 같은 QACommonDataBLL 원인의 남은 1행",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T12:18:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T12:23:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1218"
+    },
+    {
+      "at": "2026-11-29T12:23:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T12:35:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T12:35:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 [facts_scan] BIZ_NOT_FOUND 120 · 묶음 22개 · 예외 25, 5cfb5d63 count 1 → 반영 뒤 [facts_scan] BIZ_NOT_FOUND 120 · 묶음 21개 · 예외 26, 5cfb5d63 없음. facts_scan --selftest ALL PASS → ALL PASS. [selfcheck] PASS 신규 0 → PASS 신규 0. 2026-11-29 12:23:42~12:29:57 · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-11-29T12-23-28_claude_orch.log",
+      "sec": 404,
+      "costUsd": 1.3442984,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/README.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "B|5cfb5d63|BLL 메서드 없음 biz:QACommonDataBLL.GeneralRunProcedure",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795922296162,
+  "autoFp": "aba9e6a018",
+  "applyStartMs": 1795922607108,
+  "verifyJudge": {
+    "at": "2026-11-29T12:30:18+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2218, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1218",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795923312299,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_scan.py --selftest: 반영 전(12:23:42) ALL PASS → 반영 뒤(12:28:01) ALL PASS, PASS 줄 18"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_scan.py: 5cfb5d63 1행 → 없음(전체 목록 --top 999 묶음 21개에서 확인), c65de114 89 → 89, 193959f2 20 → 20, 5316c599 6 → 6. 묶음 22 → 21, 예외 25 → 26, BIZ_NOT_FOUND 120 유지"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py: 반영 전(12:24:06 시작) PASS 신규 0 98.1초 → 반영 뒤(12:29:41 끝) PASS 신규 0 98.7초. DB 필요 selftest 3개 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/facts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md",
+      "tools/AsisFacts/README.md"
+    ],
+    "verify_result": "반영 전 [facts_scan] BIZ_NOT_FOUND 120 · 묶음 22개 · 예외 25, 5cfb5d63 count 1 → 반영 뒤 [facts_scan] BIZ_NOT_FOUND 120 · 묶음 21개 · 예외 26, 5cfb5d63 없음. facts_scan --selftest ALL PASS → ALL PASS. [selfcheck] PASS 신규 0 → PASS 신규 0. 2026-11-29 12:23:42~12:29:57",
+    "note": "개선안의 T718 은 예외 행 사유에 그대로 쓰고, 기록 3곳은 새 번호 T736 으로 적음. 줄바꿈 유지(_checker_defects.md CRLF, 나머지 LF). 생성물 Doc/verify/_engine_selfcheck.json 과 .vibe/orch/selfcheck/work_FACTS.json 은 검증 실행으로 갱신됨. INPUT_STALE 6 은 반영 전후 같음(범위 밖). Temp 임시 파일 2개(fs_probe_120142.py, fs_top_120142.json) 남음."
+  },
+  "snap": "prop_20261129120142_SELF"
+}

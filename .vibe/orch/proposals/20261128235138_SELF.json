@@ -1,0 +1,115 @@
+{
+  "id": "20261128235138_SELF",
+  "at": "2026-11-28T23:51:38+09:00",
+  "ms": 1795877498556,
+  "source": "self",
+  "status": "applied",
+  "sig": "웹서비스 sql.excuteprocedure 호출이 datanosql 로 이어진 미해결 행 tn 재추출 측정 뒤 남은 건수만 수신 변수 선언 형식 대조로 막음",
+  "title": "웹서비스 Sql.ExcuteProcedure 호출이 DataNoSql 로 이어진 미해결 행: T715 재추출 측정 뒤 남은 건수만 수신 변수 선언 형식 대조로 막음",
+  "evidence": "endpoint_usage.csv:25979(CallSapPi.cs:122), :25989·:25993(DraftCancel_CallClient.cs:159·:280) status UNRESOLVED, via 'DataNoSql.ExcuteProcedure > DataService.CommonRunProcedure > ...'. 같은 줄 fox 행 :14841·:14846·:14848 은 NOT_IN_FOXQUERY 로 SP 이름이 정해짐. 원문 수신 변수 = using (Sql sql = new Sql(Source)) (CallSapPi.cs:119, DraftCancel_CallClient.cs:155·:276). 대상 클래스 = Extention/Sql.cs:14·:75. Link.cs:195 'return true; // 인스턴스 변수 수신 → 타입 미상'. 같은 원인 21.WebService 32행(endpoint_usage.csv:25957-26019). files.csv:753·:762 가 CallSapPi.cs·DraftCancel_CallClient.cs 를 WebService.csproj 에 배정했는데 그 csproj Compile 목록(:95-163)에 두 파일 없음(GSCM_WEBSERVICE.csproj:166 에만 있음). Common.cs:183 ProjectMap 은 디렉터리 하나에 csproj 하나만 남김. 이력 = README.md:51 T715 '반영 뒤 수치 미측정', endpoint_usage.csv 11-26 18:57 < asisfacts.json 11-28 18:16. 세션 요청 = 2026-11-27 '사람이 진행한 작업과 VSCODE 에서 보완한 것 모두 VMO 가 자발적으로 도출해서 보완'.",
+  "targets": [
+    "tools/AsisFacts/src/Link.cs",
+    "tools/AsisFacts/src/CsModel.cs",
+    "Doc/verify/_checker_defects.md",
+    "tools/AsisFacts/README.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "1단계: tools/AsisFacts/run.ps1 로 재추출해 T715 효과를 잼(전 = 21·22 웹서비스 UNRESOLVED via DataNoSql 52건, 21 단독 32건). 0건이면 코드 수정 없이 README:51 에 반영 뒤 수치만 적음. 2단계(남은 경우): CallRec 에 ReceiverType 추가. 호출 추출 때 수신 변수가 같은 메서드 안 지역 선언 또는 using 선언(예: Sql sql = new Sql(...))이면 그 형식 이름을 기록함. Link.cs ReceiverCompatible 에서 ReceiverType 이 _ix.ClassSimpleNames 에 있으면 SelfAndBases(ReceiverType) 에 mi.ClassSimple 이 있을 때만 통과. 주석 근거 = CallSapPi.cs:119·:122. 후 = 웹서비스 DataNoSql 경유 UNRESOLVED 0건 목표. 같은 줄 fox 행은 via 가 Sql.ExcuteProcedure 로 바뀌고 후보값 dbo.* 는 그대로.",
+  "verify": "1) 추출기 --selftest 가 있으면 ALL PASS, 수신 변수 형식 시험 1건 추가 2) ASIS_SEM_OFF=1 끔 결과와 켬 결과, 수정 전과 수정 후 endpoint_usage.csv 대조. 묶음 U|05a0ded7·U|0c3ff317 건수 2→0, 2→0. 21·22 웹서비스 밖에서 바뀐 행 목록을 뽑고 그 행 원문 확인 3) python tools/Harness/verify/facts_scan.py --selftest ALL PASS 4) python tools/Harness/verify/facts_scan.py 에서 UNRESOLVED 151 → 감소 건수 확인 5) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "Link.cs·CsModel.cs 를 수정 전 사본(.bak_<날짜>_facts)으로 되돌리고 run.ps1 재추출. 효과 0 이면 되돌리고 README 의미 분석 절에 '효과 0 되돌림' 한 줄",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T23:54:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-28T23:59:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과 · 백업 태그 20261128_self2354"
+    },
+    {
+      "at": "2026-11-28T23:59:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T00:29:51+09:00",
+      "by": "VMO",
+      "what": "반영 실패. Claude exit 1 (시간 초과) · 대상 파일 5개 복원 · 대상 밖 변경 Doc/asisfacts/controls.csv, Doc/asisfacts/events.csv, Doc/asisfacts/files.csv, Doc/asisfacts/grid_code.csv, Doc/asisfacts/literals.csv, Doc/asisfacts/members.csv 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-11-28T23-59-42_claude_orch.log",
+      "sec": 1800,
+      "costUsd": 2.215218000000001,
+      "files": [
+        "Doc/asisfacts/controls.csv",
+        "Doc/asisfacts/events.csv",
+        "Doc/asisfacts/files.csv",
+        "Doc/asisfacts/grid_code.csv",
+        "Doc/asisfacts/literals.csv",
+        "Doc/asisfacts/members.csv",
+        "Doc/asisfacts/meta_reads.csv",
+        "Doc/asisfacts/trivia_fragments.csv",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/AsisFacts/_bin/asisfacts.json",
+        "tools/AsisFacts/run-log.txt",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/Harness/rules/facts_scan_ignore.csv"
+      ]
+    },
+    {
+      "at": "2026-11-29T00:31:55+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 자동으로 풀 수 없음. 고칠 곳은 AS-IS 추출기(tools/AsisFacts)라서 이번에 정한 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖이고, 효과를 재려면 33분 넘게 걸리는 전체 재추출을 반영 시간 30분 밖에서 따로 돌려야 하므로 사람이 정해야 함. 끊긴 재추출로 Doc/asisfacts 결과 파일이 11-26판과 11-29판으로 섞여 있어 run.ps1 전체 재실행이나 11-26판 복원을 먼저 정해야 함. 원인 반영 세션(.vibe/logs/2026-11-28T23-59-42_claude_orch.log)이 안의 1단계대로 tools/AsisFacts/run.ps1 전체 재추출을 백그라운드로 띄우고 의미 분석 단계를 기다리던 중, 1건 제한 시간 30분(tools/Harness/harness.json:43 agentTimeoutMin 30, tools/VibeManager/orch-agent.js:265 taskkill)에 걸려 11-29 00:29:51 에 중지됨. 직전 전체 재추출 기록 Doc/asisfacts/_run.log 에서 의미 분석 단계만 1982.6초(33분)이고, 안의 verify 2) 는 수정 전, 수정 후, ASIS_SEM_OFF 켬·끔 재추출을 여러 번 요구함. 재추출은 중간에 끊겨 Doc/asisfacts 의 calls.csv, members.csv, props.csv, controls.csv, events.csv, files.csv, grid_code.csv, literals.csv, meta_reads.csv, trivia_fragments.csv(11-29 00:02)와 foxquery_*.csv(00:01)는 새 파일이고 sites."
+    },
+    {
+      "at": "2026-11-30T09:02:48+09:00",
+      "by": "VMO",
+      "what": "재추출 뒤 확인(endpoint_usage.csv 2026-11-29T07:07, 진단 중단 뒤): 종결. UNRESOLVED via DataNoSql 0건(기대 0), 묶음 U|05a0ded7 0건(기대 0), 묶음 U|0c3ff317 0건(기대 0) · 코드 변경 없음"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "U|05a0ded7|biz 후보식 {?definition_path}#dbo.P_INT_IFS_ERP_PROD_ · U|0c3ff317|biz 후보식 {?definition_path}#dbo.PR_SSP_MST_WS_CALL_",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795877676626,
+  "autoFp": "5c797babcd",
+  "applyStartMs": 1795877981926,
+  "result": null,
+  "repair": {
+    "at": "2026-11-29T00:31:55+09:00",
+    "decision": "stop",
+    "cause": "반영 세션(.vibe/logs/2026-11-28T23-59-42_claude_orch.log)이 안의 1단계대로 tools/AsisFacts/run.ps1 전체 재추출을 백그라운드로 띄우고 의미 분석 단계를 기다리던 중, 1건 제한 시간 30분(tools/Harness/harness.json:43 agentTimeoutMin 30, tools/VibeManager/orch-agent.js:265 taskkill)에 걸려 11-29 00:29:51 에 중지됨. 직전 전체 재추출 기록 Doc/asisfacts/_run.log 에서 의미 분석 단계만 1982.6초(33분)이고, 안의 verify 2) 는 수정 전, 수정 후, ASIS_SEM_OFF 켬·끔 재추출을 여러 번 요구함. 재추출은 중간에 끊겨 Doc/asisfacts 의 calls.csv, members.csv, props.csv, controls.csv, events.csv, files.csv, grid_code.csv, literals.csv, meta_reads.csv, trivia_fragments.csv(11-29 00:02)와 foxquery_*.csv(00:01)는 새 파일이고 sites.",
+    "reason": "고칠 곳은 AS-IS 추출기(tools/AsisFacts)라서 이번에 정한 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖이고, 효과를 재려면 33분 넘게 걸리는 전체 재추출을 반영 시간 30분 밖에서 따로 돌려야 하므로 사람이 정해야 함. 끊긴 재추출로 Doc/asisfacts 결과 파일이 11-26판과 11-29판으로 섞여 있어 run.ps1 전체 재실행이나 11-26판 복원을 먼저 정해야 함.",
+    "log": ".vibe\\logs\\2026-11-29T00-30-44_claude_orch.log",
+    "costUsd": 0.7359956000000002,
+    "sec": 71,
+    "closedAt": "2026-11-30T09:02:48+09:00"
+  },
+  "needsUser": false,
+  "plain": {
+    "what": "웹서비스 Sql.ExcuteProcedure 호출이 DataNoSql 로 이어진 미해결 행: T715 재추출 측정 뒤 남은 건수만 수신 변수 선언 형식 대조로 막음",
+    "risk": "고칠 곳은 AS-IS 추출기(tools/AsisFacts)라서 이번에 정한 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖이고, 효과를 재려면 33분 넘게 걸리는 전체 재추출을 반영 시간 30분 밖에서 따로 돌려야 하므로 사람이 정해야 함. 끊긴 재추출로 Doc/asisfacts 결과 파일이 11-26판과 11-29판으로 섞여 있어 run.ps1 전체 재실행이나 11-26판 복원을 먼저 정해야 함.",
+    "undo": "개선안 탭에서 반려하거나 직접 지시"
+  },
+  "longrunRecheck": {
+    "at": "2026-11-30T09:02:47+09:00",
+    "csv": "2026-11-29T07:07:23+09:00"
+  },
+  "longrun": {
+    "status": "pass",
+    "checkedAt": "2026-11-30T09:02:48+09:00",
+    "text": "UNRESOLVED via DataNoSql 0건(기대 0), 묶음 U|05a0ded7 0건(기대 0), 묶음 U|0c3ff317 0건(기대 0)"
+  },
+  "closedBy": "longrun",
+  "appliedMs": 1795996968907
+}

@@ -1,0 +1,105 @@
+{
+  "id": "20261129043431_SELF",
+  "at": "2026-11-29T04:34:31+09:00",
+  "ms": 1795894471871,
+  "source": "self",
+  "status": "applied",
+  "sig": "작업 영역 목록 맡은 영역의 탐지기 진단 지시 원장 파일을 그 영역 행에 넣고 rules 나머지는 human",
+  "title": "작업 영역 목록: 맡은 영역의 탐지기, 진단 지시, 원장 파일을 그 영역 행에 넣고 RULES 나머지는 human",
+  "evidence": "입력 S16|W|W|RULES 편집 8회 파일 5개. 세션 28b90713 이 checker_scan_fixed.csv 를 11-27 12:55, 13:05, 16:30, 16:35 에 4회 고침(T661, T668, T657, T659, T660, T667, T708 행과 정규식). 이 파일은 checker_defect_scan.py:68 이 읽음. 요청 'K3 남은 25행 문구도 보완해줘'(11-27 16:25), 'K2 남은 5행도 보완해줘'(16:31). 세션 0af975be 는 checker_scan_ignore.csv 1회(11-26 16:03, checker_defect_scan.py:60 이 읽음), vmo_work_lockfacts.md 1회(11-27 11:07), vmo_work_discover.md 1회(11:20). 요청 '네, 만들어 주세요'(11-27 11:03). 세션 8a8d6c8b 는 harness.json 에 serverLogMaxMB, serverLogKeep(11-26 17:02)과 autoImproveOnStop, autoImproveMaxPerSession(18:20)을 추가함. vmo_work_areas.csv:10 RULES 정규식이 rules, prompts 폴더 전체라 맡은 영역의 부속 파일도 W 로 잡힘. 같은 이유로 lockfacts_scan.py 5회가 LOCKFACTS 밖 VERIFY 로 잡힘(session_work.json:1990). level L2, 같은 종류 선례는 개선안 20261128214053_SELF",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: 맡은 영역의 부속 파일 편집이 RULES, VERIFY 로 잡혀 W 로 올라옴. 후: path_regex 끝에 덧붙임. LOCKFACTS '|^tools/Harness/verify/lockfacts_scan\\.py$|^tools/Harness/prompts/vmo_work_lockfacts\\.md$', DISCOVER '|^tools/Harness/prompts/vmo_work_discover\\.md$', FORMSCEN '|^tools/Harness/verify/formscen_scan\\.py$|^tools/Harness/prompts/vmo_work_formscen\\.md$', CHECKER '|^tools/Harness/rules/checker_scan_(fixed|ignore)\\.csv$', FACTS '|^tools/Harness/prompts/vmo_work_facts\\.md$', ASISLIVE '|^tools/Harness/verify/asislive_scan\\.py$|^tools/Harness/prompts/vmo_work_asislive\\.md$'. ASISLIVE 행은 VERIFY 행 앞으로 옮김(먼저 맞는 행이 영역이 됨, session_work_scan.py:71-73). RULES 행은 status=human, note '사용자 설정(harness.json)과 사용자 확정 원장(confirmed_requirements, design_decisions 등). 세션 8a8d6c8b harness.json 설정 키 추가, 0af975be 11-27 11:03 요청(네, 만들어 주세요). 맡은 영역의 부속 파일은 그 영역 행으로 옮김(VMO 진단 2026-11-29)'. CRLF 여부는 원래대로 유지",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS · python tools/Harness/verify/session_work_scan.py --out <임시 json> 으로 결과 JSON 생성, W 목록에 RULES 없음. 반영 직전 실행값과 비교해 VERIFY 감소분과 CHECKER, LOCKFACTS, DISCOVER 증가분이 파일별 횟수와 맞는지 확인(04:31 값 기준 VERIFY 20 → 15, CHECKER 67 → 72, LOCKFACTS 64 → 70, DISCOVER 10 → 11) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "vmo_work_areas.csv 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "영역 분류 오류 1종. 재발 조건(L3) 미확인",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T04:34:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T04:39:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self0434"
+    },
+    {
+      "at": "2026-11-29T04:39:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T04:48:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T04:48:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-29 04:40~04:43 실행(반영 전 → 반영 뒤). session_work_scan.py --selftest 'ALL PASS' → 'ALL PASS'. session_work_scan.py --out '영역 23개 · 이어받을 작업(W) 3개 · 놓친 것 점검(G) 6개' → '영역 23개 · 이어받을 작업(W) 2개 · 놓친 것 점검(G) 6개'. 편집 횟수 VERIFY 20 → 15, CHECKER 67 → 72, LOCKFACTS 64 → 70, DISCOVER 10 → 11, RULES 8 → 1. en · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-11-29T04-39-42_claude_orch.log",
+      "sec": 221,
+      "costUsd": 0.8961480999999999,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/rules/vmo_work_areas.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|RULES",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795894481012,
+  "autoFp": "5c797babcd",
+  "applyStartMs": 1795894781943,
+  "verifyJudge": {
+    "at": "2026-11-29T04:43:30+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self0434",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795895296115,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS. --out .vibe/tmp_wa_before.json, tmp_wa_after.json 생성. W 목록: 반영 전(04:40:03) VERIFY, RULES, HARNESS 3건 → 반영 뒤(04:41:45) VERIFY, HARNESS 2건. RULES 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 → 반영 뒤: VERIFY 20 → 15, CHECKER 67 → 72, LOCKFACTS 64 → 70, DISCOVER 10 → 11, RULES 8 → 1. 파일별: lockfacts_scan.py 5회 VERIFY → LOCKFACTS, vmo_work_lockfacts.md 1회 RULES → LOCKFACTS, vmo_work_discover.md 1회 RULES → DISCOVER, checker_scan_fixed.csv 4회와 checker_scan_ignore.csv 1회 RULES → CHECKER. 파일별 횟수와 영역 증감 일치. engine_selfcheck.py: 반영 전 PASS(80.0초, 신규 0) → 반영 뒤 PASS(78.2초, 신규 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-11-29 04:40~04:43 실행(반영 전 → 반영 뒤). session_work_scan.py --selftest 'ALL PASS' → 'ALL PASS'. session_work_scan.py --out '영역 23개 · 이어받을 작업(W) 3개 · 놓친 것 점검(G) 6개' → '영역 23개 · 이어받을 작업(W) 2개 · 놓친 것 점검(G) 6개'. 편집 횟수 VERIFY 20 → 15, CHECKER 67 → 72, LOCKFACTS 64 → 70, DISCOVER 10 → 11, RULES 8 → 1. engine_selfcheck.py '[selfcheck] PASS' → '[selfcheck] PASS'(신규 0). CSV 8열, 크기 4579 → 5276바이트, CRLF 23 → 23, BOM 없음",
+    "note": "S1, S2, S4 게이트는 실행하지 않음(VMO 가 돌림). engine_selfcheck 는 DB 필요 자기 시험 3개를 실행하지 않음. session_work_scan.py --out 실행이 .vibe/orch/selfcheck/session_work_state.json(읽은 위치 상태)을, engine_selfcheck.py 가 Doc/verify/_engine_selfcheck.json 을 갱신함. FORMSCEN, FACTS, ASISLIVE 는 편집 횟수 변동 없음. W|HARNESS(편집 3회, 세션 2개)와 W|VERIFY(편집 15회, 세션 5개)는 남아 있음(범위 밖)"
+  },
+  "snap": "prop_20261129043431_SELF"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "20261127131232_SELF",
+  "at": "2026-11-27T13:12:32+09:00",
+  "ms": 1795752752341,
+  "source": "self",
+  "status": "applied",
+  "sig": "session_work_scan.py 결함 기록 칸이 문자열 잇기 패치 스크립트의 코드로 채워지는 결함 수정",
+  "title": "session_work_scan.py 결함 기록 칸이 문자열 잇기 패치 스크립트의 코드로 채워지는 결함 수정",
+  "evidence": "session_work_diag_in.json:64~69·71·72(세션 0af975be T672·T673·T674·T675·T677·T679·T682·T684 = \"'))\\nlines[idx + 1:idx + 1] = [\\n    \\\"\"), :171·173(세션 28b90713 T687·T688 = 스크립트 코드) · 원인 session_work_scan.py:27 RX_TROW '(?:^|[\"\\'])\\|\\s*(T\\d{3,4})\\s*\\|([^|]{0,220})' 가 '\"| T672 | \" + …' 처럼 행을 이어 붙이는 스크립트에서 T번호 뒤 따옴표·괄호·줄바꿈 코드를 설명으로 가져감(:161~166) · 같은 T번호의 실제 설명은 Doc/verify/_checker_defects.md 에 있음(T684~T689 = 881~886줄) · 이 칸은 VMO 이어받기 진단이 세션이 고친 결함과 대조할 근거로 씀",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: rest 를 검사하지 않고 그대로 trows[tn] 에 넣음. 후: rest 가 따옴표·괄호·'+' 로 시작하거나 줄바꿈이 있거나 한글·영문 글자가 4자 미만이면 스크립트 조각으로 보고, Doc/verify/_checker_defects.md 를 한 번 읽어 만든 {T번호: 둘째 칸 결함 설명} 맵에서 가져옴. 맵에 없으면 '(본문 미확인)'. 정상 행('| T681 | foreach …')은 지금처럼 둠. selftest 추가: Bash 명령 '\"| T997 | \" + x + \"\\'))\\nlines[\"' → trows T997 = 맵 값 또는 '(본문 미확인)', 'lines[' 안 들어감 · 기존 T999·T998 시험 유지",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS(기존 시험 + T997) · python tools/Harness/verify/session_work_scan.py 실행 뒤 .vibe/orch/selfcheck/session_work.json 의 0af975be trows T672~T684 와 28b90713 T687·T688 에 'lines[idx' 나 'open(D' 같은 코드가 없고 _checker_defects.md 같은 번호 행 설명과 같음 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "session_work_scan.py 의 rest 검사·결함 기록 맵 부분과 selftest T997 을 빼고 이전 줄로 되돌림(git checkout 은 다른 세션 수정이 있을 수 있어 해당 부분만)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:18:10+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T13:21:59+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · selftest PASS · 임시 실행 trows 코드 조각 0 · T672·T684·T687·T688 결함 목록 설명 · engine_selfcheck PASS 13:21:36"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795753319979
+}

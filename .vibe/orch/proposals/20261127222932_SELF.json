@@ -1,0 +1,204 @@
+{
+  "id": "20261127222932_SELF",
+  "at": "2026-11-27T22:29:32+09:00",
+  "ms": 1795786172580,
+  "source": "self",
+  "status": "applied",
+  "sig": "fsretry writejson history selfcheck",
+  "title": "orch-history.js, orch-selfcheck.js 상태 파일 쓰기 함수에 일시 실패 재시도 적용과 시험이 쓰기 함수 정의 줄을 검사하게 함",
+  "evidence": "tools/VibeManager/orch-history.js:25 writeJson, :413 worklog.jsonl, :452 setAuto, tools/VibeManager/orch-selfcheck.js:64 writeJson 이 fs.writeFileSync 를 바로 씀. 같은 역할의 orch-improve.js:27, orch-watch.js:45, orch-ladder.js:22, orch-agent.js:36, orch-vision.js:20 은 fs-retry.writeFileSyncRetry 를 씀. tools/VibeManager/test/t_fs_retry.js:21 은 파일 안 어딘가에 writeFileSyncRetry 문자열이 있는지만 봄. orch-history.js 는 :415 WORKLOG.md 쓰기 덕분에 통과하고 writeJson 누락은 잡지 못함. orch-selfcheck.js 는 검사 목록에 없음. 기존 개선안 20261127212408_SELF(orch-vision, orch-ledger 4곳)는 이 두 모듈을 다루지 않음",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "orch-history.js:25, :413, :452, orch-selfcheck.js:64 의 fs.writeFileSync(임시 파일) → require('./fs-retry').writeFileSyncRetry(임시 파일). replaceFile 은 그대로 둠. t_fs_retry.js 가 파일 포함 여부 대신 각 모듈의 writeJson 정의 줄에 fs.writeFileSync( 가 없는지 검사하고, 검사 목록에 orch-selfcheck.js 를 추가함",
+  "verify": "tools/VibeManager/*.js 에서 정규식 ^(const|function) (writeJson|writeText|writeAll)\\b.*fs\\.writeFileSync\\( 일치 줄: 반영 전 3줄(orch-history.js:25, orch-selfcheck.js:64, orch-undo.js:239) → 반영 뒤 기대 1줄(orch-undo.js:239). node tools/VibeManager/test/t_fs_retry.js 검사 항목 수: 반영 전 미측정 → 반영 뒤 orch-selfcheck.js 항목 1개 늘어남",
+  "rollback": "세 파일을 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "재시도 누락 2개 모듈 4곳(파일:줄 확인). 이 두 함수의 실패 서명은 최근 7일 오류에 없어 재현 사건이 없음. 같은 실패(UNKNOWN open)는 다른 모듈에서 기록됨(orch-improve.writeJson 6건, orch-watch.writeJson 3건, orch-ladder.writeJson 3건, orch-agent.writeJson 1건)",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T22:29:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-27T22:34:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2139, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261127_self2229"
+    },
+    {
+      "at": "2026-11-27T22:34:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-27T22:40:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-27T22:40:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-27 22:34:48 반영 전: t_fs_retry.js 21항목 ALL PASS, 정의 줄 일치 3줄, doc_style orch-history.js 위반 0, orch-selfcheck.js 위반 0. 2026-11-27 22:35:20 반영 뒤: node --check 3개 파일 SYNTAX_OK, t_fs_retry.js 22항목 ALL PASS, 정의 줄 일치 1줄(orch-undo.js:239), 'orch-history.js | 문장 43 | 위반 0', 'orch-selfcheck.js | 문장 288  · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-11-27T22-34-33_claude_orch.log",
+      "sec": 66,
+      "costUsd": 0.6546297000000002,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_fs_retry.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:03:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S5",
+  "selfKey": "errors: orch-improve.writeJson | UNKNOWN: unknown error, open '<path>' 외 3개 서명(같은 실패 유형)",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795786173983,
+  "autoFp": "2467932a33",
+  "applyStartMs": 1795786472529,
+  "verifyJudge": {
+    "at": "2026-11-27T22:35:44+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 123/123개 파일 통과(PASS 2140, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261127_self2229",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1795786829594,
+  "synced": [
+    "orch-history.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -nE \"^(const|function) (writeJson|writeText|writeAll)\\b.*fs\\.writeFileSync\\(\" tools/VibeManager/*.js : 반영 전 3줄(orch-history.js:25, orch-selfcheck.js:64, orch-undo.js:239) → 반영 뒤 1줄(tools/VibeManager/orch-undo.js:239)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_fs_retry.js : 반영 전 21항목 ALL PASS → 반영 뒤 22항목 ALL PASS, 늘어난 항목 'PASS orch-selfcheck.js 가 재시도 쓰기를 씀 쓰기 함수 정의 1줄'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_fs_retry.js"
+    ],
+    "verify_result": "2026-11-27 22:34:48 반영 전: t_fs_retry.js 21항목 ALL PASS, 정의 줄 일치 3줄, doc_style orch-history.js 위반 0, orch-selfcheck.js 위반 0. 2026-11-27 22:35:20 반영 뒤: node --check 3개 파일 SYNTAX_OK, t_fs_retry.js 22항목 ALL PASS, 정의 줄 일치 1줄(orch-undo.js:239), 'orch-history.js | 문장 43 | 위반 0', 'orch-selfcheck.js | 문장 288 | 위반 0'. 옛 코드 검출 확인: git show HEAD:tools/VibeManager/orch-history.js 에 같은 정규식 1줄 일치 → 새 시험이 반영 전 코드를 FAIL 로 판정함",
+    "note": "orch-history.js 25, 413, 452행과 orch-selfcheck.js 64행의 임시 파일 쓰기를 fs-retry.writeFileSyncRetry 로 바꿈. replaceFile 은 그대로 둠. t_fs_retry.js 는 재시도 문자열 포함과 함께 writeJson, writeText, writeAll 정의 줄에 fs.writeFileSync( 가 없는지 검사하고 orch-selfcheck.js 를 검사 목록에 추가함. targets 의 나머지 시험 파일 36개는 개선안 내용에 바꿀 곳이 없어 고치지 않음. orch-undo.js:239 writeText 는 승인 범위 밖이라 그대로 둠(추가 확인 후보). S2 전체 시험과 S4 정의 비교는 VMO 반영 뒤 게이트에 맡김"
+  },
+  "snap": "prop_20261127222932_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

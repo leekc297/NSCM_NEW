@@ -1,0 +1,41 @@
+{
+  "id": "20261127130848_SELF_2",
+  "at": "2026-11-27T13:08:48+09:00",
+  "ms": 1795752528483,
+  "source": "self",
+  "status": "applied",
+  "sig": "원장 있는 n화면의 as is 잠금 사실 lock_rules.csv edit_expect.csv 생성",
+  "title": "원장 있는 17화면의 AS-IS 잠금 사실(lock_rules.csv, edit_expect.csv) 생성",
+  "evidence": "improve_discover.py:167 판정. Doc/asisfacts/screens 의 lock_rules.csv 는 34화면만 있음(Glob). 확인한 10화면 actions.csv GRID_LOCK 문장 수: DMF0004 40, DMF0006 32, DMF0008 84, DMF0014 6, DMF0020 121, DMF0021 183, DMF0035 1, DMF0040 1, DMF0043 10, DMF0045 16. facts_lockrules.py:1440 이 GRID_LOCK 을 읽어 :1564 lock_rules.csv 를 씀.",
+  "targets": [
+    "Doc/asisfacts/screens/<D5 17화면>/lock_rules.csv",
+    "Doc/asisfacts/screens/<D5 17화면>/edit_expect.csv"
+  ],
+  "before_after": "변경 전: 17화면 lock_rules.csv 없음, 다음 CheckList 의 잠금 행이 잠금 사실 없이 판정됨. 변경 후: improve_discover.py D5|lock_rules 의 화면마다 python tools/Harness/verify/facts_lockrules.py <ID> 실행(이름 미확인 7화면은 반영 직전 improve_discover.py 출력으로 확정). 원장, CheckList 재측정은 하지 않음(사용자 몫).",
+  "verify": "python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS, 화면마다 '잠금 규칙 N건' 출력의 N 과 actions.csv GRID_LOCK 수 대조, python tools/Harness/verify/engine_selfcheck.py PASS, improve_discover.py 에서 D5|lock_rules 0",
+  "rollback": "생성한 17화면의 lock_rules.csv, edit_expect.csv 삭제(새로 만든 파일이라 이전 판 없음)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T13:17:44+09:00",
+      "by": "S-C",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T13:21:59+09:00",
+      "by": "S-C",
+      "what": "반영 완료(세션 직접 보완) · 17화면 생성 13:18 · 메인 클래스 GRID_LOCK 16화면 일치 · DMF0008 1건 원인 미확인 · D5 lock_rules 0 · engine_selfcheck PASS 13:21:36"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D5|lock_rules",
+  "kind": "fix",
+  "claimedBy": "S-C",
+  "waitNote": "",
+  "appliedMs": 1795753319873
+}

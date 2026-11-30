@@ -1,0 +1,43 @@
+{
+  "id": "20261127114235_VISION",
+  "at": "2026-11-27T11:42:35+09:00",
+  "ms": 1795747355835,
+  "source": "vision",
+  "status": "applied",
+  "sig": "checklisteffect|stopnodoc",
+  "title": "CheckList 시간 효과 집계(checklistEffect)가 1판 전 사용자 중지 실행을 표시하고 판정에서 뺌",
+  "evidence": "runsAfter SSP0005_1795535760347 firstDocMin null, chainMin 143, timingRecords 0. events.jsonl:4404 user.stop 2026-11-25T03:19:18(사용자, Workbench 창에서 중지). orch-vision.js:88~107 행에 stopped 값 없음, orch-ladder.js:144 stopNoDoc = e.stopped && 1판 없음. 지시문 1-2 규칙대로 이 행을 chainMin 으로 판정하면 어긋남이 되어 효력 전 자료 금지 원칙과 같은 오판이 남",
+  "targets": [
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/test/t_orch_vision.js"
+  ],
+  "before_after": "runsAfter 행 = runId, firstDocMin, chainMin 만 → chain.end stopped 이고 1판 없는 행에 stopNoDoc true 를 붙이고, buildPrompt 1-2 에 'stopNoDoc 행은 판정에 쓰지 않음' 한 줄 추가",
+  "verify": "node tools/VibeManager/test/t_orch_vision.js: 반영 전 미측정(이번 세션 실행 권한 확인에 걸림) → 반영 뒤 1판 전 중지 행 stopNoDoc true 시험 1건 늘어 통과. 실제 자료 기준 runsAfter 중 stopNoDoc true 행 반영 전 0건 → 반영 뒤 1건(SSP0005_1795535760347)",
+  "rollback": "orch-vision.js, t_orch_vision.js 를 반영 전 .bak_ 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건. 같은 판정을 하는 orch-ladder.js 는 1판 전 중지를 이미 빼는데(stopNoDoc) orch-vision.js 만 빠져 있음. 재발 사례 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-27T11:47:08+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-27T11:54:29+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · orch-vision.js checklistEffect stopNoDoc(중지, 창 다시 로드), direct 행(run_timing.json, openChain 표시), 지시문 1-2. 실제 기록 SSP0005 stopNoDoc true, DMF0042 direct 418.2분 단계 밖 0.8%. t_orch_vision.js ALL PASS 43, run_all 121/121 PASS 2082 FAIL 0(2026-11-27 11:54)"
+    }
+  ],
+  "plain": {
+    "what": "Overall Review 가 CheckList 시간을 판정할 때 사용자가 문서 1판 전에 멈춘 실행을 '30분 넘음'으로 세지 않게 표시를 붙임",
+    "risk": "중지 표시가 없는 옛 기록은 종전처럼 셈. 판정 자료만 바뀌고 CheckList 실행과 판정 결과는 그대로임",
+    "undo": "개선안 탭 되돌리기 또는 .bak_ 사본 복원"
+  },
+  "kind": "fix",
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795748069331
+}

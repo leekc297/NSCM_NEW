@@ -1,0 +1,22 @@
+{
+ "proposal": {
+  "id": "20261128200411_VISION",
+  "title": "컨설팅: 자가진단 S8 에 창 다시 로드 대기 오래됨 경고(대기 개선안, 가장 오래된 반영 시각)를 넣고, 다시 로드 알림을 대기가 남아 있으면 다시 띄움",
+  "evidence": "activations.jsonl 마지막 창 로드 2026-11-27T12:57:42(pid 49228). result.json 2026-11-28 19:57 S8 waitingReload 7, S6 창 로드 대기 57건. 20261127190521_VISION 은 11-27 20:04 반영했지만, orch-selfcheck.js 가 HOT_MODULES(orch-selfcheck.js:31)에 없어 11-28 18:36 S4 에 자동 갱신 기록이 없음. 미등록 2건도 남음. orch-selfcheck.js:330 S8 은 건수만 내고 항목은 없음(orchestra.js:932 숫자 표시만). makeReloadGate(orch-selfcheck.js:186~195)는 1회 알린 뒤 대기 목록을 비움.",
+  "targets": [
+   "tools/VibeManager/orch-selfcheck.js",
+   "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "S8 이 '로드 대기 7' 숫자만 냄 → waitingReload 가 1 이상이고 가장 오래된 반영이 12시간을 넘으면 W 항목 '창 다시 로드 대기 N건, 가장 오래된 반영 <시각>(개선안 ID 4개까지)'을 냄. 같은 조건에서 notifyReload 를 12시간에 1회 다시 띄움(실행 중 체인이 있으면 지금처럼 미룸). 기준 시간은 DEF selfReloadRemindHours 12. harness.json 기본값은 바꾸지 않음.",
+  "verify": "반영 때: node tools/VibeManager/test/t_s8_reload_wait.js(가짜 activations, 반영 기록으로 12시간 전후 항목 유무, 재알림 간격 확인), node tools/VibeManager/test/run_all.js. 반영 뒤: 다음 S8 결과에 대기 항목 표시, 창 다시 로드 뒤 waitingReload 0, S4 미등록 0",
+  "sig": "컨설팅 자가진단 sn 에 창 다시 로드 대기 오래됨 경고 대기 개선안 가장 오래된 반영 시각 를 넣고 다시 로드 알림을 대기가 남아 있으면 다시 띄움"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "20:04:20 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/test/t_s8_reload_wait.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261128200411_VISION"
+}

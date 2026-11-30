@@ -33,7 +33,7 @@ const two = n => String(n).padStart(2, '0');
 const stampFile = () => { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}-${two(d.getMinutes())}-${two(d.getSeconds())}`; };
 const nowLocal = () => (orchEv ? orchEv.nowLocal() : new Date().toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2), 'utf8'); return true; } catch (e) { errlog.note('orch-agent', 'writeJson', e); return false; } };
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-27 쓰기 일시 실패 재시도(fs-retry.js · vm_errors 10:46:31 agent_queue.json UNKNOWN) */ return true; } catch (e) { errlog.note('orch-agent', 'writeJson', e); return false; } };
 function replaceFile(tmp, f) { for (let i = 0; i < 3; i++) { try { fs.renameSync(tmp, f); return; } catch (e) { if (i === 2 || !/EPERM|EBUSY|EACCES/.test(e.code || '')) { fs.copyFileSync(tmp, f); try { fs.unlinkSync(tmp); } catch { } return; } const t = Date.now() + 40 * (i + 1); while (Date.now() < t) { /* 짧게 기다림 */ } } } } // orch-selfcheck.js replaceFile 과 같은 처리: rename 이 EPERM, EBUSY, EACCES 면 재시도 뒤 복사(2026-11-19 21:27 실측)
 const P = () => getPaths();
 const orchDir = () => path.join(P().vibeDir, 'orch');
@@ -202,6 +202,31 @@ function lastJsonBlock(text) {
   const i = String(text || '').lastIndexOf('{"cause_class"'); if (i >= 0) { try { return JSON.parse(String(text).slice(i)); } catch { } }
   return null;
 }
+// 개선안 20261128202935_SELF: 마지막 json 블록이 문법 오류면 { message, pos: '행:열' } · 블록 없음, 해석 성공이면 null
+function jsonParseError(text) {
+  const re = /```json\s*([\s\S]*?)```/g; let m, last = null; while ((m = re.exec(String(text || '')))) last = m[1];
+  if (last == null) return null;
+  try { JSON.parse(last); return null; } catch (e) {
+    const msg = String((e && e.message) || e); let pos = '';
+    const lc = /line (\d+) column (\d+)/.exec(msg);
+    if (lc) pos = `${lc[1]}:${lc[2]}`;
+    else { const pm = /position (\d+)/.exec(msg); if (pm) { const before = last.slice(0, Number(pm[1])).split('\n'); pos = `${before.length}:${before[before.length - 1].length + 1}`; } }
+    return { message: msg.slice(0, 200), pos };
+  }
+}
+// 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션(resume)에 고친 JSON 만 1회 다시 요청함
+//   반환 { out, err, retried, r2 } · err = 마지막 해석 오류(jsonParseError) · opts.runner = 시험용 runClaude 대체
+async function jsonOrRetry(r, opts) {
+  opts = opts || {}; const text = (r && r.text) || '';
+  const out = lastJsonBlock(text); if (out) return { out, err: null, retried: false };
+  const err = jsonParseError(text);
+  if (!err || !r || !r.session || r.timedOut || r.stoppedBy) return { out: null, err, retried: false };
+  const runner = opts.runner || module.exports.runClaude;
+  const ro = Object.assign({}, opts, { resume: r.session, label: `${opts.label || ''} JSON 다시 받기`.trim() }); delete ro.runner;
+  const r2 = await runner(`직전 JSON 이 ${err.pos || '위치 미확인'} 문법 오류(${err.message}). 고친 JSON 코드 블록 1개만 출력`, ro);
+  const t2 = (r2 && r2.text) || ''; const out2 = lastJsonBlock(t2);
+  return { out: out2, err: out2 ? null : (jsonParseError(t2) || err), retried: true, r2 };
+}
 // 개선안 20261124040955_SELF(규칙 R130): VMO 호출 모델 = Workbench 활성 창에서 고른 모델 → 없으면 VS Code 설정 claudeModel
 //   workbench.currentModel() 이 있으면 그 값, 없으면 currentId() 와 같은 ID 창의 선택 모델. VS Code 밖(시험)에서는 require 실패 → 설정값
 function wbModel() {
@@ -299,20 +324,36 @@ async function claudeAction(inc, extra, manual) {
   const wrote = (r.tools || []).some(nm => /^(Edit|Write|NotebookEdit|Bash)$/.test(nm));
   if (df.outside && df.outside.length) { if (wrote) { status = 'need-user'; notes.push(`허용 범위 밖 파일 변경 ${df.outside.length}개: ${df.outside.slice(0, 8).join(', ')}`); } else notes.push(`조치 중 다른 작업이 바꾼 파일 ${df.outside.length}개(에이전트는 쓰기 도구를 쓰지 않음)`); }
   if (df.outside === null) notes.push('범위 밖 변경 감지 미실행(git status 실패)');
-  let propId = '';
+  let propId = ''; let autoProp = { ok: false, why: '' };
   if (out.proposal && out.proposal.title) {
     // 개선안 등록은 orch-improve.js 가 맡는다(같은 서명 중복·반려 건 제외 · 승인 뒤 반영)
     const a = require('./orch-improve').add(Object.assign({}, out.proposal, { incident: inc.id, screen: inc.screen, sig: out.proposal.sig || out.proposal.title }), 'incident');
     propId = a.id || a.dup || '';
-    notes.push(a.id ? `개선안 등록 ${a.id}(승인 대기)` : `같은 개선안이 이미 있음 ${a.dup}(${a.status})`);
+    // 개선안 20261128162907_SELF(R271 · 2026-11-26 사용자 지시 'VMO 개선안에 대해서 사용자 승인 없이 모든 것을 진행'): 자동 반영 기준(orch-selfcheck autoEligible)을 통과하면
+    //   '자동 반영 순서 대기'로 적고 사건은 need-user 대신 조치 중(담당 autoapply, ref = 개선안)으로 둔다. 예외 대상(저장소 밖, settings, 실행 hook, 작업 모드, DB MODE 의 FE·BE, GSCM)만 승인 대기
+    autoProp = autoPropOk(propId);
+    const wn = autoProp.ok ? '자동 반영 순서 대기' : `승인 대기${autoProp.why ? ': ' + autoProp.why : ''}`;
+    notes.push(a.id ? `개선안 등록 ${a.id}(${wn})` : `같은 개선안이 이미 있음 ${a.dup}(${a.status}${autoProp.ok ? ', 자동 반영 순서 대기' : ''})`);
   }
   if (exitNote) notes.push(`결과 JSON 뒤 비정상 종료(${exitNote})`);
   // need-user 계약(개선안 20261126103110_SELF): 사용자 행동 기록 없이 need-user 면 열린 일 장부가 담당 VMO 로 이어 감
   if (status === 'need-user' && !propId && !String(out.next_for_user || '').trim()) notes.push('사용자 행동 기록 없음, 열린 일 장부 담당 VMO');
-  const what = `Claude 조치 ${status === 'resolved' ? '완료' : status === 'proposal' ? '중단, 개선안 올림' : '중단, 사용자 확인 필요'} · 원인 ${out.cause_class || 'unknown'}: ${String(out.cause || '').slice(0, 300)}${files.length ? ` · 수정 ${files.length}개 파일` : ''}${notes.length ? ' · ' + notes.join(' · ') : ''}`;
-  act(inc.id, { status: status === 'proposal' ? 'need-user' : status, agent: out, proposal: propId || undefined, snap: files.length ? inc.id : undefined }, what, Object.assign({ grade: files.length ? 'B' : 'A' }, meta));
+  const autoGo = status === 'proposal' && !!propId && autoProp.ok;
+  const what = `Claude 조치 ${status === 'resolved' ? '완료' : autoGo ? '중단, 개선안 올림(자동 반영)' : status === 'proposal' ? '중단, 개선안 올림' : '중단, 사용자 확인 필요'} · 원인 ${out.cause_class || 'unknown'}: ${String(out.cause || '').slice(0, 300)}${files.length ? ` · 수정 ${files.length}개 파일` : ''}${notes.length ? ' · ' + notes.join(' · ') : ''}`;
+  const patch = { status: autoGo ? 'acting' : status === 'proposal' ? 'need-user' : status, agent: out, proposal: propId || undefined, snap: files.length ? inc.id : undefined };
+  if (autoGo) { const at = nowLocal(); patch.handler = { by: 'autoapply', ref: propId, at }; patch.progressAt = at; }
+  act(inc.id, patch, what, Object.assign({ grade: files.length ? 'B' : 'A' }, meta));
   say('end', { id: inc.id, ok: status === 'resolved', text: what });
   if (files.length || status !== 'resolved') notify(inc, what);
+}
+
+/** 개선안 20261128162907_SELF: 사건 개선안이 자동 반영 기준을 통과하는지. 반환 { ok, why }. 진행 상태(대기, 승인, 반영 중)가 아니거나 판정 못 하면 ok false(종전 승인 대기) */
+function autoPropOk(id) {
+  try {
+    const p = id ? require('./orch-improve').get(id) : null; if (!p) return { ok: false, why: '' };
+    if (!/^(pending|approved|applying)$/.test(String(p.status || ''))) return { ok: false, why: `개선안 상태 ${p.status}` };
+    const e = require('./orch-selfcheck').autoEligible(p) || {}; return { ok: !!e.ok, why: e.ok ? '' : String(e.why || '') };
+  } catch (ex) { errlog.note('orch-agent', 'autoPropOk', ex); return { ok: false, why: '' }; }
 }
 
 let notifier = null;
@@ -356,7 +397,7 @@ function saveAnswer(q, r) {
     const d = path.join(orchDir(), 'answers'); fs.mkdirSync(d, { recursive: true });
     const f = path.join(d, `${stampFile()}.md`); const rel = path.relative(P().root, f).split(path.sep).join('/');
     const md = [`# VMO 답변 ${nowLocal()}`, '', `- 결과: ${r && r.ok ? '완료' : `실패 exit ${r && r.code}`} · ${r && r.ms ? Math.round(r.ms / 1000) : 0}초`, `- 실행 기록: ${(r && r.log) || '-'}`, '', '## 질문', '', String(q || ''), '', '## 답', '', String((r && r.text) || '(답 없음)'), ''].join(String.fromCharCode(10));
-    fs.writeFileSync(f, md, 'utf8');
+    require('./fs-retry').writeFileSyncRetry(f, md, 'utf8');
     fs.appendFileSync(path.join(d, 'index.jsonl'), JSON.stringify({ at: nowLocal(), file: rel, ok: !!(r && r.ok), q: String(q || '').slice(0, 200), log: (r && r.log) || '' }) + String.fromCharCode(10), 'utf8');
     return rel;
   } catch (e) { errlog.note('orch-agent', 'saveAnswer', e); return ''; }
@@ -451,4 +492,4 @@ function init(opts) {
 }
 function dispose() { started = false; stop('VS Code 종료'); }
 
-module.exports = { saveAnswer, aiLimit, SKILL_NOTE, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, buildPrompt, snapshot, diffAfter, codeAction, DEF, runClaude, withLock, reserve, release, say, gitDirty, loadCfg, ALLOWED_TOOLS, paths: () => P() };
+module.exports = { saveAnswer, aiLimit, SKILL_NOTE, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, buildPrompt, snapshot, diffAfter, codeAction, DEF, runClaude, withLock, reserve, release, say, gitDirty, loadCfg, ALLOWED_TOOLS, paths: () => P() };

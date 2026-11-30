@@ -133,8 +133,8 @@
 | GetCheckedListValue | InitControls:147, FindData:379, btnModelType_Click:778, btnProject_Click:797, clbDivision_SelectedIndexChanged:836, clbDivision_SelectedIndexChanged:841, clbDivision_SelectedIndexChanged:846, clbTeam_SelectedIndexChanged:1423 | CString.GetCheckedListValue | CODE |
 | GetSpdTitle | InitSpread:215 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
 | CreateSheetHeaderColumn | InitSpread:216 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
+| GetChanges | SaveData:770, SaveData:237 | FPExtensions.GetChanges | ROW_ID |
 | SaveData | SaveButton:136 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
-| GetChanges | SaveData:237, SaveData:770 | FPExtensions.GetChanges | ROW_ID |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
@@ -162,8 +162,6 @@
 | dsdm | Changed | Dsdm_Changed | CreateSpread:209 |
 | dsdm | Changed | Dsdm_Changed | Dsdm_Changed:1472 |
 | dsdm | Changed | Dsdm_Changed | Dsdm_Changed:1499 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:209 |
-| this | Load | Form_Load | .ctor:63 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:108 |
 | this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:109 |
 | this.spdMain | KeyUp | spdMain_KeyUp | InitializeComponent:110 |
@@ -171,13 +169,15 @@
 | this.btnProject | Click | btnProject_Click | InitializeComponent:431 |
 | this.btnModelType | Click | btnModelType_Click | InitializeComponent:468 |
 | this | Load | Form_Load | .ctor:95 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:209 |
+| this | Load | Form_Load | .ctor:63 |
 
 ## 6. 컨트롤 (103개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
 | LayoutControlItem | 28 | layoutControlItem1, layoutControlItem2, layoutControlItem3, layoutControlItem5, layoutControlItem1, layoutControlItem4, layoutControlItem3, layoutControlItem9, layoutControlItem21, layoutControlItem6, layoutControlItem10, layoutControlItem5, layoutControlItem22, lblActive, layoutControlItem25 … |
-| EmptySpaceItem | 12 | emptySpaceItem2, emptySpaceItem3, emptySpaceItem4, emptySpaceItem1, emptySpaceItem5, emptySpaceItem1, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2 |
-| UsrMultiLineEditor | 10 | umltCustomerPJT, umltCustomerModel, umltModel, umltProject, txtCity, txtCountry, umltCustomerPJT, umltCustomerModel, umltModel, umltProject |
+| EmptySpaceItem | 12 | emptySpaceItem2, emptySpaceItem3, emptySpaceItem4, emptySpaceItem1, emptySpaceItem5, emptySpaceItem1, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1 |
+| UsrMultiLineEditor | 10 | umltCustomerPJT, umltCustomerModel, umltModel, umltProject, umltCustomerPJT, umltCustomerModel, umltModel, umltProject, txtCity, txtCountry |
 | UsrLayoutControl | 8 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
 | LayoutControlGroup | 8 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
 | UsrCheckedList | 7 | clbRole, clbSalesSite, clbDivisions, clbTeam, clbEndCustomer, clbSalesSite, clbDivisions |

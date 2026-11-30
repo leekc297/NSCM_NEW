@@ -1,0 +1,133 @@
+{
+  "id": "20261129043433_SELF",
+  "at": "2026-11-29T04:34:33+09:00",
+  "ms": 1795894473678,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch sessionwork.js 세션 작업 항목의 다시 진단 조건을 횟수 증가에서 진단 뒤 새 편집으로 바꿈",
+  "title": "orch-sessionwork.js: 세션 작업 항목의 다시 진단 조건을 횟수 증가에서 진단 뒤 새 편집으로 바꿈",
+  "evidence": "orch-sessionwork.js:87 newItems 는 현재 rows 가 seen.rows 보다 클 때만 새 항목으로 봄. :129 는 진단 때 rows 를 저장하고 낮추는 코드가 없음. session_work_diag.json seen: VERIFY 140(11-27 13:12), CHECKER 282(11-28 09:20), VM 877(11-28 21:40). session_work.json 2026-11-29 04:31:45 현재값: VERIFY 20, CHECKER 67, VM 312. 개선안 20261128214052_SELF(11-28 21:49 반영)로 셈 기준이 바뀌고 7일 범위도 움직여 값이 줄었음. 진단 뒤 새 편집이 있어도 VERIFY 는 141회, CHECKER 283회, VM 878회가 될 때까지 진단에 오르지 않음. VERIFY 는 진단 뒤 편집이 있음(lockfacts_scan.py 2026-11-28T12:56Z 4회, set_auto_improve_scope.py 07:33Z 4회, session_work_state.json edlog). 20261128214052_SELF 근거도 같은 줄(:87)을 지적했으나 수정 대상은 session_work_scan.py 뿐이었음",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js (신규)"
+  ],
+  "before_after": "전: 한 번 진단한 영역은 편집 횟수가 그때 값을 넘어야 다시 진단함. 후: session_work_scan.py 클러스터에 last_edit(사람 작업으로 센 편집의 마지막 시각, KST 'YYYY-MM-DD HH:MM:SS') 추가. workItems() 가 lastEdit 를 실어 보내고 diagWork() 는 seen 이 없거나 lastEdit > seen.at 인 항목을 새 항목으로 봄. lastEdit 가 없으면 종전 rows 비교. 영역 탐지기 묶음(diagArea)은 rows 비교 그대로. 한 번에 W 1개, G 1개, 6시간 간격은 그대로",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS(last_edit 시험 1개 추가) · node tools/VibeManager/test/t_orch_sessionwork.js <VibeManager 폴더> PASS. 시험: ① seen rows 140, 현재 20, lastEdit 가 seen.at 뒤 = 새 항목 ② lastEdit 가 seen.at 앞 = 새 항목 아님 ③ lastEdit 없음 = rows 비교 ④ diagArea 는 rows 비교 유지 · node tools/VibeManager/test/run_all.js 통과 · python tools/Harness/verify/session_work_scan.py --out <임시 json> 에 VERIFY last_edit 가 2026-11-27 13:12 뒤 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "session_work_scan.py, orch-sessionwork.js 를 반영 전 백업으로 되돌리고 t_orch_sessionwork.js 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 조건(:87)으로 VERIFY, CHECKER, VM 3개 영역이 막힘. 공통 원인 1곳 수정",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T05:03:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T05:08:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 49개 파일 통과, 시험 126/126개 파일 통과(PASS 2197, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261129_self0504"
+    },
+    {
+      "at": "2026-11-29T05:08:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T05:27:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-29T05:27:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 반영 전(측정 끝 2026-11-29 05:15:34) → 반영 뒤(측정 끝 2026-11-29 05:22:40). session_work_scan.py --selftest: PASS 34, ALL PASS → PASS 35, ALL PASS. t_orch_sessionwork.js: 파일 없음 → PASS 12, ALL PASS. run_all.js: 'ALL OK 파일 126/126 PASS 2197 FAIL 0 재실행 0' → 파일 127, PASS 2209, FAIL 0, rerun 0, ok true(280.9초). ses · 변경 5개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_engine_selfcheck.json, tools/VibeManager/WORKLOG.md, tools/VibeManager/test/t_orch_sessionwork.js",
+      "log": ".vibe\\logs\\2026-11-29T05-08-56_claude_orch.log",
+      "sec": 841,
+      "costUsd": 1.4587372,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|W|VERIFY",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795896234393,
+  "autoFp": "5c797babcd",
+  "applyStartMs": 1795896535593,
+  "verifyJudge": {
+    "at": "2026-11-29T05:23:04+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 49개 파일 통과, 시험 127/127개 파일 통과(PASS 2209, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261129_self0504",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1795897670847,
+  "synced": [
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "session_work_scan.py --selftest ALL PASS(PASS 34 → 35, last_edit 시험 1개 추가). node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager PASS 12, ALL PASS. 'PASS ① rows 140 → 20, 진단 뒤 편집 = 새 항목(진단 1회)'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_orch_sessionwork.js 'PASS ② 진단 앞 편집 = 새 항목 아님', 'PASS ② 횟수가 늘어도 진단 앞 편집이면 새 항목 아님'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "t_orch_sessionwork.js 'PASS ③ 편집 시각 없음, 횟수 줄어듦 = 새 항목 아님', 'PASS ③ 편집 시각 없음, 횟수 늘어남 = 새 항목'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "'PASS ④ 영역 묶음: 횟수 줄어듦 = 진단 안 함', 'PASS ④ 영역 묶음: 횟수 늘어남 = 진단'. run_all.js ok true, 파일 127, PASS 2209, FAIL 0. session_work_scan.py --out 임시 json 의 W|VERIFY last_edit 2026-11-28 16:34:43(2026-11-27 13:12 뒤). engine_selfcheck.py PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py",
+      "tools/VibeManager/orch-sessionwork.js",
+      "tools/VibeManager/test/t_orch_sessionwork.js"
+    ],
+    "verify_result": "반영 전(측정 끝 2026-11-29 05:15:34) → 반영 뒤(측정 끝 2026-11-29 05:22:40). session_work_scan.py --selftest: PASS 34, ALL PASS → PASS 35, ALL PASS. t_orch_sessionwork.js: 파일 없음 → PASS 12, ALL PASS. run_all.js: 'ALL OK 파일 126/126 PASS 2197 FAIL 0 재실행 0' → 파일 127, PASS 2209, FAIL 0, rerun 0, ok true(280.9초). session_work_scan.py --out 임시 json: 묶음 5개 last_edit 없음 → G|VM 2026-11-28 16:34:38, G|CHECKER 18:13:51, W|VERIFY 16:34:43, G|LOCKFACTS 21:57:30, W|HARNESS 2026-11-26 18:37:33. 건수는 전후 같음(312, 72, 15, 6, 3). engine_selfcheck.py: '[selfcheck] PASS' → '[selfcheck] PASS'(신규 0, 78.2초). doc_style: 'orch-sessionwork.js | 문장 33 | 위반 0 |' → 'orch-sessionwork.js | 문장 33 | 위반 0 |'. node --check orch-sessionwork.js 오류 없음. file 명령: orch-sessionwork.js, session_work_scan.py 는 CRLF → CRLF",
+    "note": "추가 확인 후보(범위 밖, 고치지 않음): seen.at 은 진단 끝 시각이라 수집 뒤 진단이 끝나기 전의 편집은 그 뒤 새 편집이 있어야 다시 오름. G 1개는 편집 많은 순이라 VM 에 새 편집이 이어지면 CHECKER 가 밀림. --if-changed 가 세션 기록 변화 전에는 last_edit 없는 session_work.json 을 유지하며 그동안 횟수로 비교함. 변수 표기나 출력 리다이렉트가 든 명령은 권한 검사에서 거절되어 단순 명령으로 실행함. session_work_scan.py 실행 때 상태 파일 session_work_state.json, engine_selfcheck.py 실행 때 Doc/verify/_engine_selfcheck.json 이 갱신됨. 임시 결과 C:/Users/LG/AppData/Local/Temp/sws29/sw0.json, sw1.json 은 지우지 않음"
+  },
+  "snap": "prop_20261129043433_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

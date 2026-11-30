@@ -36,13 +36,13 @@
 | unreached:(진입점 미연결) | FindAttribute | 557 | FP_Master.PR_UI_FP00180_FINDATTRIBUTE | MATCH | SP PR_UI_FP00180_FINDATTRIBUTE |
 | unreached:(진입점 미연결) | FindFormAttribute | 577 | FP_Master.PR_UI_FP00180_FINDFORMATTRIBUTE | MATCH | SP PR_UI_FP00180_FINDFORMATTRIBUTE |
 | unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 634 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=FP02602_Production_Result_EXCEL_UPDATE_BATCH] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 634 | FP\{?default:part_service}\FP02602_Production_Result#FP02602_Production_Result_EXCEL_UPDATE_BATCH | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_SaveDataDelegate | 634 | FP\Common\FP02602_Production_Result#FP02602_Production_Result_EXCEL_UPDATE_BATCH | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 645 | biz:FPCommonDataBLL.GeneralExecuteNonQuery [batchId=delete_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 645 | FP\{?default:part_service}\FP02602_Production_Result#delete_Excel_buffer | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 645 | FP\Common\FP02602_Production_Result#delete_Excel_buffer | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 649 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 649 | FP\{?default:part_service}\FP02602_Production_Result#insert_Excel_buffer | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 649 | FP\Common\FP02602_Production_Result#insert_Excel_buffer | NOT_IN_FOXQUERY |  |
 | unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 653 | biz:FPCommonDataBLL.GeneralExecuteQuery [batchId=find_Excel_buffer_validation] | BIZ_MATCH |  |
-| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 653 | FP\{?default:part_service}\FP02602_Production_Result#find_Excel_buffer_validation | UNRESOLVED |  |
+| unreached:(진입점 미연결) | FP00180_ValidateDataDelegate | 653 | FP\Common\FP02602_Production_Result#find_Excel_buffer_validation | NOT_IN_FOXQUERY |  |
 
 ## 3. 엔드포인트 목록
 | 엔드포인트 | 상태 | 호출 수 | SP / SQL | 참조 객체 (SP 내부 EXEC 전이 포함) | DB 보강 |
@@ -55,11 +55,11 @@
 | biz:FPCommonDataBLL.GeneralUpdateBatch [batchId=insert_Excel_buffer] | BIZ_MATCH | 1 |  |  |  |
 | FP_Master.PR_UI_FP00180_FINDATTRIBUTE | MATCH | 1 | SP PR_UI_FP00180_FINDATTRIBUTE | EXEC:PR_UI_FP00180_FINDATTRIBUTE | ⚠ DB에 SP 없음 |
 | FP_Master.PR_UI_FP00180_FINDFORMATTRIBUTE | MATCH | 1 | SP PR_UI_FP00180_FINDFORMATTRIBUTE | EXEC:PR_UI_FP00180_FINDFORMATTRIBUTE | ⚠ DB에 SP 없음 |
-| FP\{?default:part_service}\FP02602_Production_Result#delete_Excel_buffer | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\FP02602_Production_Result#find_Excel_buffer_validation | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\FP02602_Production_Result#FP02602_Production_Result_EXCEL_UPDATE_BATCH | UNRESOLVED | 1 |  |  |  |
-| FP\{?default:part_service}\FP02602_Production_Result#insert_Excel_buffer | UNRESOLVED | 1 |  |  |  |
 | FP\COMMON\BigFilter_FP#list_release_building | MATCH | 2 | [sql] foxquery_sql\FP_Common_BigFilter_FP_list_release_building.sql | SELECT:FP_RELEASE_PLAN_INFO_H |  |
+| FP\Common\FP02602_Production_Result#delete_Excel_buffer | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\FP02602_Production_Result#find_Excel_buffer_validation | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\FP02602_Production_Result#FP02602_Production_Result_EXCEL_UPDATE_BATCH | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
+| FP\Common\FP02602_Production_Result#insert_Excel_buffer | NOT_IN_FOXQUERY | 1 |  |  | DB에도 없음 (폐기/오타 가능) |
 
 ## 4. DB 메타/데이터 컬럼 사용 (`row["COL"]`, `Field<T>("COL")`)
 | 메서드 | 대상 | 컬럼 |
@@ -129,10 +129,10 @@
 ## 7. 확인 필요 (4건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
 |---:|---|---|---|---|
-| 645 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP02602_Production_Result#delete_Excel_buffer | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 653 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP02602_Production_Result#find_Excel_buffer_validation | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 634 | FP00180_SaveDataDelegate | FP\{?default:part_service}\FP02602_Production_Result#FP02602_Production_Result_EXCEL_UPDATE_BATCH | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
-| 649 | FP00180_ValidateDataDelegate | FP\{?default:part_service}\FP02602_Production_Result#insert_Excel_buffer | UNRESOLVED | 정적 결정 불가 — 식 확인 필요 · pattern no match |
+| 645 | FP00180_ValidateDataDelegate | FP\Common\FP02602_Production_Result#delete_Excel_buffer | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 653 | FP00180_ValidateDataDelegate | FP\Common\FP02602_Production_Result#find_Excel_buffer_validation | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 634 | FP00180_SaveDataDelegate | FP\Common\FP02602_Production_Result#FP02602_Production_Result_EXCEL_UPDATE_BATCH | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
+| 649 | FP00180_ValidateDataDelegate | FP\Common\FP02602_Production_Result#insert_Excel_buffer | NOT_IN_FOXQUERY | DB에도 없음 (폐기/오타 가능) |
 
 ## 8. DB 메타 데이터 (화면ID가 값으로 들어있는 메타 테이블 행)
 | 메타 테이블 | 행 수 | 파일 |

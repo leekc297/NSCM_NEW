@@ -1,0 +1,40 @@
+{
+  "id": "20261128095422_SELF",
+  "at": "2026-11-28T09:54:22+09:00",
+  "ms": 1795827262211,
+  "source": "self",
+  "status": "applied",
+  "sig": "표시 칸 현재 그리드에 없음 해당없음 탐지에서 판정 보정 도입 전 측정분을 재측정 대기로 분리",
+  "title": "표시 칸 '현재 그리드에 없음' 해당없음 탐지에서 판정 보정 도입 전 측정분을 재측정 대기로 분리",
+  "evidence": "입력 S16|K6 207행/10화면. 원장 SSP0015 V-3ed7cc08(473행) 기존행 r0 REMARKS 해당없음, 같은 원장 T-178226bd(4255행) A5 REMARKS 시트 없음, REMARKS 칸 5개 시트. 측정 11-14 23:43, 측정 맥락에 시트 없음. 소스: Doc/e2e/specs/_verify.spec.ts:1148 해당없음 기록, tools/Harness/verify/grid_absent_guard.py:84-107 같은 실행 표시=Y 칸 또는 다른 시트 측정이면 미검증, judge.py:3841 호출, _verify.spec.ts:166 mctx.sheet 기록(2026-11-26, Doc/verify/_checker_defects.md:848-849 T651·T652 '다음 측정분부터 적용'). tools/Harness/rules/checker_scan_fixed.csv 에 이 항목 행 없음. checker_defect_scan.py:219 awaiting() 가 이 목록으로만 지난 측정분을 거름. 10화면 e2e_results.json 시각 11-14 11:08 ~ 11-18 10:57.",
+  "targets": [
+    "tools/Harness/rules/checker_scan_fixed.csv"
+  ],
+  "before_after": "변경 전: checker_scan_fixed.csv 에 표시 칸 그리드 없음 행 없음. 10화면 207행이 매 탐지마다 결함으로 올라와 S16 진단이 반복됨. 변경 후: 행 1개 추가 'T652,현재 그리드에 없음,2026-11-26 11:25,measure,NA,_verify·_trace mctxOf 측정 시트 기록 + grid_absent_guard.py 같은 실행 표시=Y 칸 미검증(T651·T652)'. 실측 시각이 11-26 11:25 전인 해당없음 행은 '재측정 대기'로 따로 셈(awaiting_rerun). 그 뒤 측정분은 그대로 탐지함. 기준 시각은 판정 보정 도입 전 감사 파일 Doc/verify/_na_grid_audit.csv 시각(11-26 11:25)으로 잡아 고친 뒤 측정분을 가리지 않음.",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py PASS. python tools/Harness/verify/checker_defect_scan.py --selftest ALL PASS. checker_defect_scan.py 실행 뒤 checker_scan.json 의 표시 칸 그리드 없음 탐지 행 수 207 → 0, awaiting_rerun.T652 에 10화면 표시 확인. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인(재측정 화면은 grid_absent_guard 가 미검증으로 바꾼 행 수를 판정 통계 GRID_ABSENT_CONTRADICT 로 확인).",
+  "rollback": "tools/Harness/rules/checker_scan_fixed.csv 에서 추가한 T652 행 1줄 삭제.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-28T09:55:17+09:00",
+      "by": "3acd3c",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-28T09:58:29+09:00",
+      "by": "3acd3c",
+      "what": "반영 완료(세션 직접 보완) · checker_scan_fixed.csv 13→14행(T652 현재 그리드에 없음, fixed_at 2026-11-26 11:25 = _na_grid_audit.csv 시각, measure, NA). 임시 경로 탐지 K6 207행/10화면 → 0, 재측정 대기 T652 2360행/20화면(K6 만이 아니라 기준 시각 전 '현재 그리드에 없음' 해당없음 전체, T651 22화면 2418행과 같은 범위), K1~K5·예외 11441 변화 없음. checker_defect_scan --selftest ALL PASS. engine_selfcheck FAIL 1건 = session_work_scan.py selftest(09:43 093534_SELF 가 vmo_work_areas.csv FACTS covered 로 바꾼 영향, 이 변경과 무관)"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|K6",
+  "kind": "fix",
+  "claimedBy": "3acd3c",
+  "waitNote": "",
+  "appliedMs": 1795827509463
+}

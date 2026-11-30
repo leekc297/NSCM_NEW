@@ -1,0 +1,45 @@
+{
+  "id": "20261129070319_SELF",
+  "at": "2026-11-29T07:03:19+09:00",
+  "ms": 1795903399148,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/engine_selfcheck.py|옵션검사없음help나quik오타가전체점검n기록n초",
+  "title": "사용자 지시 R281 같은 문제: tools/Harness/verify/engine_selfcheck.py:284 옵션 검사 없음. --help 나 '--quik' 오타가 전체 점검(2026-11-29 기록 70.4~139.6초)을 돌리고 결과 OUT(321행)을 덮어씀",
+  "evidence": "규칙 R281 \"결과 파일을 쓰는 도구는 목록에 없는 옵션을 받으면 사용법만 찍고 끝내며(--help, -h 종료 코드 0, 그 밖 2) 스캔, 측정을 하지 않고 결과 파일을 덮어쓰지 않음\" (원래 지시 2026-11-29 06:50 \"계속 개선항목 찾아서 진행\") · tools/Harness/verify/engine_selfcheck.py:284 a = set(sys.argv[1:])",
+  "targets": [
+    "tools/Harness/verify/engine_selfcheck.py"
+  ],
+  "before_after": "--selftest, --quick, --if-changed, --update-baseline 밖의 옵션이면 사용법만 찍고 끝냄(-h, --help 0, 그 밖 2). run_verify.py:980, VM, Stop hook 이 넘기는 인자를 검색해 허용 목록에 넣은 뒤 적용",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/engine_selfcheck.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T07:12:28+09:00",
+      "by": "S-B",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-29T07:30:56+09:00",
+      "by": "S-B",
+      "what": "반영 완료(세션 직접 보완) · tools/Harness/verify/engine_selfcheck.py:285-288 옵션 검사. 사본 인자 6종 새 파일 0, selftest 9/9, engine_selfcheck PASS(07:25:32), run_all 127/127 FAIL 0. 2026-11-29 07:30:56"
+    }
+  ],
+  "plain": {
+    "what": "결과 파일을 쓰는 도구는 목록에 없는 옵션을 받으면 사용법만 찍고 끝내며(--help, -h 종료 코드 0, 그 밖 2) 스캔, 측정을 하지 않고 결과 파일을 덮어쓰지 않음 규칙을 tools/Harness/verify/engine_selfcheck.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R281|tools/Harness/verify/engine_selfcheck.py",
+  "kind": "fix",
+  "claimedBy": "S-B",
+  "waitNote": "",
+  "appliedMs": 1795905056471
+}

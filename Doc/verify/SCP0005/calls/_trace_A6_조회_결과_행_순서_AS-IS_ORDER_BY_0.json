@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1903,
-  "at": "2026-11-25T16:24:59.992Z",
-  "user": "brightboy",
+  "dur": 4960,
+  "at": "2026-11-27T02:16:40.816Z",
+  "user": "bindy122678",
   "test": "A6 조회 결과 행 순서 = AS-IS ORDER BY"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
-  "rows": 8080,
-  "dur": 720,
-  "at": "2026-11-25T16:25:04.762Z",
-  "user": "brightboy",
+  "rows": 8081,
+  "dur": 1376,
+  "at": "2026-11-27T02:16:43.896Z",
+  "user": "bindy122678",
   "test": "A6 조회 결과 행 순서 = AS-IS ORDER BY"
  }
 ]

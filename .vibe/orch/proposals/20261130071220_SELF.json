@@ -1,0 +1,153 @@
+{
+  "id": "20261130071220_SELF",
+  "at": "2026-11-30T07:12:20+09:00",
+  "ms": 1795990340880,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|vmw왼쪽영역이화면단위업무에서잘림side는overflowhiddenn",
+  "title": "사용자 지시 R2 같은 문제: tools/VibeManager/jobs.js:255 VMW 왼쪽 영역이 화면 단위 업무에서 잘림. .side 는 overflow:hidden(287행)이고 스크롤은 .list(200행)와 #modSec(170행)뿐",
+  "evidence": "규칙 R2 \"웹뷰 영역(왼쪽 패널, 탭 본문, 대화상자)에 내용이 늘어나도 잘리지 않음. 넘치면 그 영역 안에서 스크롤(overflow auto, min-height 0). 좁은 창(폭 760px 이하) 배치에서도 마지막 입력칸과 단추에 닿을 수 있음\" (원래 지시 2026-11-23 16:31 \"첨부 이미지 처럼 하단의 캡쳐 파일 선택하는 부분이 잘립니다.\") · tools/VibeManager/jobs.js:255 @media (max-width:760px){.main{flex-direction:column}.side{width:auto !important;border-right:none;border-bottom:1px solid var(--b);max-height:55%}.split{display:none}}",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "287행 .side 를 overflow-x:hidden;overflow-y:auto 로 바꾸고 .go 를 position:sticky;bottom:0 과 불투명 배경(var(--vscode-editor-background))으로 둠. 171행 max-height 80% 를 .side 전체로 넓히고 255행 55% 를 지움. .list 와 #modSec 안쪽 스크롤은 유지. 확인 = 폭 600px 높이 500px 에서 시작 단추가 보임",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T07:17:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T07:29:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self0717"
+    },
+    {
+      "at": "2026-11-30T07:29:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T07:47:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2406, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T07:47:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. run_all: 반영 전(2026-11-30 07:29:31~07:35:03) 'ALL OK  파일 132/132  PASS 2402  FAIL 0' → 반영 뒤(07:35:51~07:41:21) 'ALL OK  파일 132/132  PASS 2406  FAIL 0'. t_webview_syntax: 반영 전 PASS 40(run_all 안) → 반영 뒤 PASS 44, 'ALL PASS'. node --check: 반영 전 단독 실행 안 함(권한 차단, jobs.js 를 읽는 시험은 통과) → 반영 뒤 CHECK_OK. 문장 규칙 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-11-30T07-29-12_claude_orch.log",
+      "sec": 746,
+      "costUsd": 1.1825075999999999,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_webview_syntax.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T09:02:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T09:01:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰 영역(왼쪽 패널, 탭 본문, 대화상자)에 내용이 늘어나도 잘리지 않음. 넘치면 그 영역 안에서 스크롤(overflow auto, min-height 0). 좁은 창(폭 760px 이하) 배치에서도 마지막 입력칸과 단추에 닿을 수 있음 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R2|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795990643745,
+  "autoFp": "01858395f3",
+  "applyStartMs": 1795991351888,
+  "verifyJudge": {
+    "at": "2026-11-30T07:41:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 132/132개 파일 통과(PASS 2406, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self0717",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1795992441041,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/jobs.js → CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager → ALL OK 파일 132/132 PASS 2406 FAIL 0. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → ALL PASS(PASS 44)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "run_all: 반영 전(2026-11-30 07:29:31~07:35:03) 'ALL OK  파일 132/132  PASS 2402  FAIL 0' → 반영 뒤(07:35:51~07:41:21) 'ALL OK  파일 132/132  PASS 2406  FAIL 0'. t_webview_syntax: 반영 전 PASS 40(run_all 안) → 반영 뒤 PASS 44, 'ALL PASS'. node --check: 반영 전 단독 실행 안 함(권한 차단, jobs.js 를 읽는 시험은 통과) → 반영 뒤 CHECK_OK. 문장 규칙: 반영 전 'jobs.js | 문장 61 | 위반 0' → 반영 뒤 'jobs.js | 문장 61 | 위반 0'. 줄바꿈: jobs.js CRLF, t_webview_syntax.js LF 로 반영 전후 같음. 배치 측정(Chrome): 600x500 화면 업무 시작 단추 보임 false → true, 목록 마지막 행 닿음 false → true, 왼쪽 안쪽 높이 270 → 393. 600x400 화면, 모듈 업무와 1200x500 화면 업무의 시작 단추도 false → true. 반영 뒤 8개 조합 모두 true",
+    "note": "run_all 이 건너뛴 시험 2건: t_orch_agent_real.js, t_orch_agent_diag.js(반영 전후 같음). 새 시험 4건을 옛 코드로 돌려 실패하는지는 확인 안 함. 600x500 화면 업무의 오른쪽 영역 높이 216 → 93. modOn 클래스 토글 코드는 범위 밖이라 남김. 169행 주석은 바뀐 배치에 맞춰 고침. VS Code 실제 창은 미확인. 저장소 밖 측정 파일 C:/Users/LG/AppData/Local/Temp/vmw_r2"
+  },
+  "snap": "prop_20261130071220_SELF",
+  "effectiveMs": 1795996918863,
+  "effectiveAt": "2026-11-30T09:01:58+09:00"
+}

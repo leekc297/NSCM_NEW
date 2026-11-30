@@ -1,0 +1,125 @@
+{
+  "id": "20261129170152_SELF",
+  "at": "2026-11-29T17:01:52+09:00",
+  "ms": 1795939312624,
+  "source": "self",
+  "status": "applied",
+  "sig": "lockfacts_scan 에 탐지기 자체 점검 ln 추가 예외 행 열 밀림 정규식 오류 일치 n건 짝이 안 맞는 raw 원자",
+  "title": "lockfacts_scan 에 탐지기 자체 점검 L5 추가: 예외 행 열 밀림·정규식 오류·일치 0건, 짝이 안 맞는 RAW 원자",
+  "evidence": "입력 S16|W|G|LOCKFACTS. T720(Doc/verify/_checker_defects.md:914): 잘린 원자 때문에 20261128213508_SELF 의 DMF0049 예외 패턴 '!=\\\\s*sEditMeasure' 가 맞지 않아 드러남. 탐지기가 낸 결함이 아님. 세션 28b90713 기록: 11-28 21:52:55 예외 행에 쉼표가 든 패턴을 따옴표 없이 넣고 21:53:09 에 따옴표를 넣음. lockfacts_scan.py:96~104 ignores() 는 re.error 행을 말없이 건너뛰고 열 수를 보지 않음(csv.DictReader 는 밀린 열을 그대로 읽음). 현재 값(2026-11-29 17:00 측정): 예외 20행, 열 수 6개 20행, 정규식 오류 0, 일치 0건 0행(최소 2건, 최대 148건). 예외 행은 VMO 자동 반영으로 늘고 있음(11-26 5행 전후 → 20행).",
+  "targets": [
+    "tools/Harness/verify/lockfacts_scan.py",
+    "tools/Harness/prompts/vmo_work_lockfacts.md",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 예외 행의 열이 밀리거나 정규식이 틀리거나 아무것도 잡지 못해도 탐지기 출력에 나오지 않음. 후: scan() 이 L5 묶음을 냄. ① 열 수가 머리글과 다른 행 ② screen, ref, pattern 정규식 오류 행 ③ 이번 스캔에서 일치 0건인 행(행별 일치 수를 셈, 앞 행이 먼저 잡은 것도 각 행마다 셈) ④ raw_atoms 가 짝을 못 맞춰 종전 정규식으로 읽은 원자. 예외 묶음 key = 'L5|예외 <줄번호> 사유', refs = lockfacts_scan_ignore.csv:줄. --ids 로 일부 화면만 스캔하면 ③ 은 내지 않음. 진단 지시 '입력'과 '할 일'에 L5 처리 추가: 열 밀림과 정규식 오류는 원문 근거를 보고 행을 고치는 안, 일치 0건은 잠금 해석이 풀려 필요 없어진 행이면 삭제 안, 패턴이 어긋났으면 패턴 수정 안",
+  "verify": "lockfacts_scan.py --selftest ALL PASS(새 시험: 열 7개 행, 정규식 오류 행, 일치 0건 행, 짝 안 맞는 원자가 L5 로 나옴 · 정상 행은 안 나옴 · 11-28 21:52:55 의 따옴표 없는 DMF0049 행 문구를 넣으면 열 밀림 1건) · lockfacts_scan.py --out 임시 경로: L5 0 건, L1 344 L2 129 L3 21 L4 27 과 예외 671 전후 같음 · 탐지기 결과 JSON 생성 · python tools/Harness/verify/session_work_scan.py 에서 LOCKFACTS 는 covered 유지 · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "대상 4개 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "T720 1건과 같은 세션의 예외 행 따옴표 수정 1건. 재발 2건 기록은 확인하지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-29T18:06:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-29T18:12:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 백업 태그 20261129_self1806"
+    },
+    {
+      "at": "2026-11-29T18:12:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-29T18:23:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-29T18:23:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-29 18:12~18:18. 반영 전 → 반영 뒤. selftest 'ALL PASS'(PASS 줄 15) → 'ALL PASS'(26). 스캔 '[lockfacts_scan] 51화면 · L1 344 · L2 121 · L3 21 · L4 27 · 묶음 107개 · 예외 677' → '51화면 · L1 344 · L2 121 · L3 21 · L4 27 · L5 0 · 묶음 107개 · 예외 677'(18:16:05). 'covered   LOCKFACTS                세션 3 · 편집 6 · 반복'  · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, Doc/_doc_style/vmo_work_lockfacts.md.style.csv",
+      "log": ".vibe\\logs\\2026-11-29T18-12-13_claude_orch.log",
+      "sec": 362,
+      "costUsd": 1.4219454000000002,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/_doc_style/vmo_work_lockfacts.md.style.csv",
+        "tools/Harness/prompts/vmo_work_lockfacts.md",
+        "tools/Harness/verify/lockfacts_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|LOCKFACTS",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "lockfacts_scan.py",
+        "fn": "ignores"
+      },
+      {
+        "file": "lockfacts_scan.py",
+        "fn": "scan"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1795943187617,
+  "autoFp": "c2eb25c3bb",
+  "applyStartMs": 1795943532719,
+  "verifyJudge": {
+    "at": "2026-11-29T18:18:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 50개 파일 통과, 시험 129/129개 파일 통과(PASS 2311, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261129_self1806",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1795944230644,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "lockfacts_scan.py --selftest: PASS 줄 15 → 26, ALL PASS(열 7개 행, 정규식 오류 행, 일치 0건 행, 짝 안 맞는 원자 = L5 · 정상 행 = L5 없음 · 11-28 21:52:55 따옴표 없는 DMF0049 행 = 열 밀림 1건). lockfacts_scan.py --out 임시 경로: 결과 JSON 생성, 반영 전 L1 344 L2 121 L3 21 L4 27 예외 677 묶음 107 → 반영 뒤 같음, L5 0(clusters, ignored 값 전후 같음). 개선안의 L2 129, 예외 671 은 T738·T739 반영 전 값이라 전후 같음으로 판정. session_work_scan.py: LOCKFACTS covered → covered. engine_selfcheck.py: PASS → PASS(신규 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/lockfacts_scan.py",
+      "tools/Harness/prompts/vmo_work_lockfacts.md",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-11-29 18:12~18:18. 반영 전 → 반영 뒤. selftest 'ALL PASS'(PASS 줄 15) → 'ALL PASS'(26). 스캔 '[lockfacts_scan] 51화면 · L1 344 · L2 121 · L3 21 · L4 27 · 묶음 107개 · 예외 677' → '51화면 · L1 344 · L2 121 · L3 21 · L4 27 · L5 0 · 묶음 107개 · 예외 677'(18:16:05). 'covered   LOCKFACTS                세션 3 · 편집 6 · 반복' 전후 같음. '[selfcheck] PASS' 98.9초 → '[selfcheck] PASS' 97.9초, 신규 0(DB 필요 3개 미실행)",
+    "note": "T741 기록. 문서 반영 뒤 selftest 다시 실행 ALL PASS. 임시 결과 파일 2개(.vibe/tmp_lf_before.json, .vibe/tmp_lf_after.json)는 삭제함. T740 시험 자료 2행의 닫는 괄호 부족을 고침. 열 밀림·정규식 오류 행에는 일치 0건을 더 내지 않음. 종전 정규식도 못 읽은 짝 안 맞는 원자도 L5 에 포함함. doc_style.py vmo_work_lockfacts.md 위반 21(출력에 보인 15건은 기존 줄, 나머지 6건 미확인). 게이트 S1, S2, S4 는 실행하지 않음(VMO 실행)"
+  },
+  "snap": "prop_20261129170152_SELF"
+}

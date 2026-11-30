@@ -1,0 +1,75 @@
+{
+  "id": "20261130090551_SELF",
+  "at": "2026-11-30T09:05:51+09:00",
+  "ms": 1795997151674,
+  "source": "self",
+  "status": "applied",
+  "sig": "ln|edits|repeatfiles recent nd window",
+  "title": "반복 수정 집계(S9, L3 올림 재료)를 전체 기간 7일 최대에서 집계 시각 기준 최근 7일로 변경",
+  "evidence": "orch-history.js:366~370, :389. orch-selfcheck.js:378 문구 '7일 안 변경 기록'. orch-ladder.js:54~57, :60. stats.json 2026-11-30 08:34:50 kindDays. CHANGELOG.md:1138 · 진단 사다리 묶음 L3|edits|workbench.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: win 이 모든 일자를 시작일로 보고 가장 큰 7일 합을 냄. count, defect, request, style, propagate, all 이 그 값. 변경 후: 기준 시각(st.refMs, 없으면 Date.now())의 현지 일자와 그 앞 6일, 합 7일만 더함. 일자 없는 절은 종전처럼 세지 않음. repeatFiles 올림 기준 5건은 그대로 두고 최근 7일 defect 로 봄. from = 구간 시작일. 종전 최대값은 peak, peakFrom 으로 남겨 표시만 함. WORKLOG.md 표에 '최대(시작일)' 열 추가. collect 는 opts.refMs 를 st.refMs 로 넘김(시험용). kinds, kindDays, byFile, total 은 바꾸지 않음. 고정 일자를 쓰는 기존 시험은 refMs 를 그 일자 구간으로 줘서 같은 기대값을 유지함",
+  "verify": "1) t_orch_history_kind.js 에 재현 시험 추가: kindDays 를 stats.json 그대로(11-17 2, 11-18 5, 11-19 4, 11-20 12, 11-21 2, 11-22 2, 11-23 4, 11-25 3, 11-26 2, 11-27 2) 결함 절로 넣고 refMs 2026-11-30 12:00. 반영 전 defect 31(stats.json 값) → 반영 뒤 기대 defect 7, peak 31, peakFrom 2026-11-17, from 2026-11-24. 2) 같은 refMs 에서 orch-watch.js(11-19 2, 11-20 8, 11-22 1, 11-26 3)는 반영 전 목록에 있음(12) → 반영 뒤 목록에 없음(최근 3). job-runner.js(11-20 7, 11-22 1, 11-23 1, 11-25 1, 11-27 1) 반영 전 10 → 반영 뒤 목록에 없음(최근 2). user_checks.json(11-20 8) 반영 전 8 → 반영 뒤 목록에 없음. orch-selfcheck.js(11-20 2, 11-22 1, 11-23 1, 11-26 4, 11-27 4, 11-29 3)는 남음, 반영 전 12 → 반영 뒤 11. 3) 같은 절에서 refMs 만 2026-12-10 으로 바꾸면 workbench.js 가 목록에 없음(반영 전 미측정). node 실행이 거절돼 시험 파일의 반영 전 실행값은 미측정이고 반영 전 값은 stats.json 에서 읽은 값임",
+  "rollback": "VMO 개선안 탭 되돌리기 단추, 또는 orch-history.js, t_orch_history.js, t_orch_history_kind.js 의 .bak_ 사본 복원",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "지난 7일 구간 값이 남는 파일을 6개 확인(workbench.js 31/7, orch-usercheck.js 17/5, orch-watch.js 12/3, job-runner.js 10/2, user_checks.json 8/0, server-service.js 5/0). L3 올림 측정값이 바뀌어 core",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T09:07:14+09:00",
+      "by": "S-Z",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T09:18:26+09:00",
+      "by": "S-Z",
+      "what": "반영 완료(세션 직접 보완) · 반복 수정 = 최근 7일. 실 CHANGELOG 목록 20 → 11개, workbench.js 31 → 7(09:12:00). t_orch_history_kind.js 5건 추가. run_all 133/133 PASS 2465 FAIL 0 339.2초(09:11:57~09:17:37). 설치 폴더 복사 cmp 일치(09:17:54). CHANGELOG S-Z 32차"
+    }
+  ],
+  "plain": {
+    "what": "같은 파일을 자주 고쳤다는 경고가 지난 일이 아닌 최근 7일 기록으로만 나옴",
+    "risk": "고장이 7일 넘게 띄엄띄엄 나는 파일은 경고에 안 나옴. 종전 최대값은 따로 남겨 볼 수 있음",
+    "undo": "VMO 개선안 탭의 되돌리기 단추로 종전 세는 방식으로 돌림"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "buildStats"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "claimedBy": "S-Z",
+  "waitNote": "",
+  "appliedMs": 1795997906863
+}
