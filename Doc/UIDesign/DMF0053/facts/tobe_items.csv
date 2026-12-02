@@ -1,0 +1,36 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,custFcstWaterfall/SEARCH,custFcstWaterfall/SEARCH,PKG_DMF0053.P_DMF0053_GET_CUST_FCST_WATERFALL,
+TW002,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0053.P_DMF0053_GET_SPREAD_TITLE,
+TW003,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW004,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB001,B,custFcstWaterfall/SEARCH,custFcstWaterfall/SEARCH,PKG_DMF0053.P_DMF0053_GET_CUST_FCST_WATERFALL,
+TB002,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0053.P_DMF0053_GET_SPREAD_TITLE,
+TB003,B,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TB004,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TG001,G,CUST Fcst Waterfall,CUST Fcst Waterfall,컬럼 62개,
+TM001,M,MSG00097,MSG00097,Division 을 선택하세요.,cust-fcst-waterfall.constants.ts:40 (module)
+TM002,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,cust-fcst-waterfall.constants.ts:41 (module)
+TM003,M,MSG00164,MSG00164,조회 기간은 3년 이내로 입력해주세요.,cust-fcst-waterfall.constants.ts:42 (module)
+TM004,M,MSG00013,MSG00013,필수 입력란을 입력해 주세요.,CustFcstWaterfall.tsx:148 handleSubmit
+TE001,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",CustFcstWaterfallForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:148
+TE002,E,onSubmit,CustFcstWaterfallForm.tsx CustFcstWaterfallForm SearchArea.onSearch,onSubmit,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:181
+TE003,E,"<arrow> String,setSearchParams,onDivisionChange",CustFcstWaterfallForm.tsx CustFcstWaterfallForm CustomDropdown.onChange,"<arrow> String,setSearchParams,onDivisionChange",features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:209
+TE004,E,<arrow> setSearchParams,CustFcstWaterfallForm.tsx CustFcstWaterfallForm PeriodField.onChange,<arrow> setSearchParams,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:258
+TE005,E,"<arrow> setSearchParams,onBucketChange",CustFcstWaterfallForm.tsx CustFcstWaterfallForm CustomDropdown.onChange,"<arrow> setSearchParams,onBucketChange",features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:278
+TE006,E,<arrow> setSearchParams,CustFcstWaterfallForm.tsx CustFcstWaterfallForm ProjectField.onChange,<arrow> setSearchParams,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:296
+TE007,E,<arrow> setSearchParams,CustFcstWaterfallForm.tsx CustFcstWaterfallForm ItemField.onChange,<arrow> setSearchParams,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:307
+TE008,E,"<arrow> setSearchParams,String(options??'').split(',').filter,String(options??'').split,String",CustFcstWaterfallForm.tsx CustFcstWaterfallForm CustomDropdown.onChange,"<arrow> setSearchParams,String(options??'').split(',').filter,String(options??'').split,String",features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:335
+TE009,E,<arrow> setSearchParams,CustFcstWaterfallForm.tsx CustFcstWaterfallForm OwnerField.onChange,<arrow> setSearchParams,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:350
+TE010,E,<arrow> setSearchParams,CustFcstWaterfallForm.tsx CustFcstWaterfallForm CustomDropdown.onChange,<arrow> setSearchParams,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:367
+TE011,E,<arrow> setSearchParams,CustFcstWaterfallForm.tsx CustFcstWaterfallForm Checkbox.onChange,<arrow> setSearchParams,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallForm.tsx:382
+TE012,E,applyHeaderHeight,CustFcstWaterfallGrid.tsx CustFcstWaterfallGrid g.updatedLayout,applyHeaderHeight,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx:370
+TE013,E,onDblClick,CustFcstWaterfallGrid.tsx CustFcstWaterfallGrid g.hostElement?.dblclick,onDblClick,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx:496
+TE014,E,formatHandler,CustFcstWaterfallGrid.tsx CustFcstWaterfallGrid g.formatItem,formatHandler,features/demand/src/pages/cust-fcst-waterfall/components/CustFcstWaterfallGrid.tsx:526
+TE015,E,handleSubmit,CustFcstWaterfall.tsx CustFcstWaterfall CustFcstWaterfallForm.onSubmit,handleSubmit,features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:223
+TE016,E,handleDivisionChange,CustFcstWaterfall.tsx CustFcstWaterfall CustFcstWaterfallForm.onDivisionChange,handleDivisionChange,features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:224
+TE017,E,handleBucketChange,CustFcstWaterfall.tsx CustFcstWaterfall CustFcstWaterfallForm.onBucketChange,handleBucketChange,features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:225
+TE018,E,"<arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData",CustFcstWaterfall.tsx CustFcstWaterfall ColumnLayoutModal.onSave,"<arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData",features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:258
+TE019,E,"<arrow> staticMeasures.map,saveTitleSet,selected.map,clearData",CustFcstWaterfall.tsx CustFcstWaterfall MeasureSelectModal.onApply,"<arrow> staticMeasures.map,saveTitleSet,selected.map,clearData",features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:291
+TP001,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:247
+TP002,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/cust-fcst-waterfall/CustFcstWaterfall.tsx:286
+TR001,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

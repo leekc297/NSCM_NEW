@@ -1,0 +1,156 @@
+{
+  "id": "20261201_202530_R4_SCP0028",
+  "at": "2026-12-01T20:25:30+09:00",
+  "ms": 1796124330763,
+  "rule": "R4",
+  "ruleName": "대기 지연",
+  "title": "대기 지연. SCP0028 admit 10분째",
+  "screen": "SCP0028",
+  "sig": "R4|admit|SCP0028",
+  "count": 1,
+  "repeat": null,
+  "detail": "다른 화면(SSP0005)이 방금 시작해 부하 상승 대기 중(65초 남음)",
+  "evidence": {
+    "kind": "admit",
+    "sec": 620,
+    "max_sec": 14400,
+    "blocker_pid": null,
+    "locks": [
+      {
+        "file": "_run.dbwin.SCP0028.lock",
+        "pid": 15436,
+        "started": "2026-12-01 20:10:00",
+        "args": "SCP0028",
+        "alive": true,
+        "ppid": 40440,
+        "parent": "python.exe",
+        "chain": "python.exe:40440>cmd.exe:16112>Code.exe:20372>Code.exe:16476"
+      },
+      {
+        "file": "_run.verify.SCP0028.lock",
+        "pid": 15436,
+        "started": "2026-12-01T11:15:10.668Z",
+        "args": "verify SCP0028",
+        "alive": true,
+        "ppid": null,
+        "parent": "",
+        "chain": ""
+      }
+    ]
+  },
+  "status": "need-user",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-01T20:42:11+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-01T20:45:35+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: SCP0028 은 20:15:10 대기 시작 뒤 20:16:25 에 늦게 온 SSP0014(대기 시작 20:15:20)에 추월당함. run_verify.py:2301-2342 에 입장 순서가 없음(개선안 20261201072653_INC 는 미반영). 그 뒤 SSP0005 가 작업자를 2개에서 8개로 늘리고 빈자리를 채워(e2e_shard.py:952-955, 다른 화면의 대기를 보지 않음) 20:18:34~20:32:04 에 입장 판정 여유 메모리가 기준 3072MB 아래(989~3013MB)로 남음. · 허용 범위 밖 파일 변경 15개: Doc/e2e/_run.acct.22840.json, Doc/e2e/_run.acct.24716.json, Doc/e2e/_run.acct.28292.json, Doc/e2e/_run.acct.31664.json, Doc/e2e/_run.acct.36116.json, Doc/e2e/_run.acct.37660.json, Doc/e2e/_run.acct.37996.json, Doc/e2e/_run.acct.38040.json · 개선안 등록 20261201204531_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261201204532_INC, 20261201204533_INC, 20261201204534_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-01T20-42-22_claude_orch.log",
+      "sec": 176,
+      "turns": 33,
+      "costUsd": 1.3401063,
+      "files": []
+    },
+    {
+      "at": "2026-12-01T23:12:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-01T23:14:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: SCP0028 은 20:15:10 대기를 시작했고 20:15:20 에 온 SSP0014 가 20:16:25 에 먼저 입장함. run_verify.py:2295-2346 에 입장 순서가 없음. e2e_shard.py:952-955 는 다른 화면의 대기를 보지 않고 작업자를 늘리며, SCP0028 대기 중 SSP0005 작업자가 2개에서 8개로 늘고 여유 메모리가 기준 3072MB 아래(989~3013MB, 첫 조치의 로그 조회값)였음. 4종 밖 프로그램의 메모리 사용량은 미측정. · 같은 개선안이 이미 있음 20261201204531_INC(pending, 자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201231418_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-01T23-12-45_claude_orch.log",
+      "sec": 88,
+      "turns": 34,
+      "costUsd": 1.1177728,
+      "files": []
+    },
+    {
+      "at": "2026-12-02T08:42:05+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 567분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(1번째). need-user 계약(개선안 20261201204531_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-02T08:53:08+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 3회 조치한 뒤 다시 발생. 자동 조치 중단, 사용자 확인 필요"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "SCP0028 은 20:15:10 대기를 시작했고 20:15:20 에 온 SSP0014 가 20:16:25 에 먼저 입장함. run_verify.py:2295-2346 에 입장 순서가 없음. e2e_shard.py:952-955 는 다른 화면의 대기를 보지 않고 작업자를 늘리며, SCP0028 대기 중 SSP0005 작업자가 2개에서 8개로 늘고 여유 메모리가 기준 3072MB 아래(989~3013MB, 첫 조치의 로그 조회값)였음. 4종 밖 프로그램의 메모리 사용량은 미측정.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl, 사건 20261201_215920_R4_SCP0028, 개선안 3건, 일괄 작업 목록, run_verify.py:2218-2346, e2e_shard.py:898-966, orch-agent.js:368-412, orch-recursig.js, orch-ladder.js:194-211, Doc/e2e 잠금 읽기",
+        "result": "SCP0028 체인 22:54:48 ok true, SCP0028 잠금 0건, 입장 대기 0건. 개선안 2건 pending, 소스는 종전 코드. 파일 수정 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "코드 시험 미실행(파일을 고치지 않음). 2026-12-01 23:12:53~23:13:38 조회: chain.end ok true 22:54:48(events.jsonl 13448행), 잠금은 SSP0005 2개, tools/Harness/verify/*.py 의 admitwait 0건",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "다른 화면이 입장 대기 중이면 실행 중 화면이 읽기 작업자를 늘리지 않음",
+      "level": "L2",
+      "levelWhy": "같은 서명 사건 2건(20261201_071657_R4_SCP0028, 20261201_202530_R4_SCP0028). 앞 사건의 개선안 20261201072653_INC 가 미반영이라 고친 뒤 재발 0건. 이미 등록된 20261201204531_INC 와 같은 안이며 사건 연결 유지용",
+      "evidence": "events.jsonl 13207, 13208, 13219, 13231행. e2e_shard.py:952-955 는 2026-12-01 23:13 에도 종전 코드. 첫 조치의 SSP0005 로그 370~398행 작업자 2→8개. 증원 중단 때 줄어드는 대기 시간은 미측정",
+      "targets": [
+        "tools/Harness/verify/e2e_shard.py"
+      ],
+      "before_after": "20261201204531_INC 와 같음. 전: 자기 부하 기준만 보고 증원. 후: 작업자 1개 이상이고 다른 화면의 유효한 입장 대기 표식이 있으면 launch 하지 않음(표식 하나당 최대 30분). 작업자 0개는 종전처럼 1개 실행. 시험 항목과 판정은 그대로",
+      "verify": "e2e_shard.py --selftest 에 표식 있음, 없음, 죽은 주인, at 90초 초과, 자기 화면 표식, 30분 초과, 작업자 0개 시험 추가. 순서: 20261201072653_INC 반영 뒤",
+      "rollback": "e2e_shard.py 백업본 복원",
+      "recurSig": {
+        "rules": [],
+        "funcs": [
+          "e2e_shard.py:load_ok",
+          "e2e_shard.py:launch"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "재발 서명이 읽지 못한 이벤트 조건을 버리지 않고 남기고, 입장 추월 조건을 셀 수 있게 함",
+        "level": "L2",
+        "levelWhy": "읽지 못한 조건이 사라진 사례 1건(20261201204531_INC events 빈 배열). 고친 뒤 재발 0건",
+        "evidence": "orch-recursig.js:25 는 영문 소문자로 시작하지 않는 글을 type 빈 값으로 만들고 26줄이 버림. 20261201204531_INC 는 조건 글을 냈으나 events 가 [] 로 저장됨. 20261201072653_INC 는 type wait.start, noRunId false, running false 로 저장되어 hits(45-55줄)가 wait.start 마다 1건으로 셈. 20261201204532_INC 가 바꾸려는 조건은 지금 형식으로 저장되지 않고, 그 안의 대상 run_verify.py 에는 고칠 것이 없음. 지금 서명을 세는 곳은 orch-ladder.js:203 의 L3 구조 개선안 묶음이며 이 세 안의 판정이 바뀐 사례는 미확인",
+        "targets": [
+          "tools/VibeManager/orch-recursig.js",
+          "tools/VibeManager/test/t_orch_recursig.js"
+        ],
+        "before_after": "전: 읽지 못한 조건은 흔적 없이 사라짐, 추월 조건 없음. 후: 1) 읽지 못한 글은 unparsed 배열에 남김(세지 않음) 2) 이벤트 조건에 overtook(kind 지정)을 더함. 이른 wait.start 화면보다 늦은 화면의 wait.end gave_up false 가 먼저 나올 때 1건으로 셈 3) 종전 조건(type, noRunId, running)의 결과는 그대로. 20261201204532_INC 는 이 안 반영 뒤 recurSig 값만 바꾸는 안으로 다시 올림",
+        "verify": "시험 파일 새로 만듦(2026-12-01 test 폴더에서 이름에 recur 가 든 시험은 t_orch_ladder_recur_time.js 1개). events.jsonl 13207, 13208, 13219, 13231행 재현 = 추월 1건, 순서를 지킨 표본 = 0건, 종전 조건 표본 결과 동일. 글이 한글로 시작하는 조건 = unparsed 1건. test/run_all.js",
+        "rollback": "orch-recursig.js 백업본 복원, 새 시험 파일 삭제",
+        "impact": "fix",
+        "recurSig": {
+          "rules": [],
+          "funcs": [
+            "orch-recursig.js:norm",
+            "orch-recursig.js:hits"
+          ],
+          "events": []
+        }
+      }
+    ]
+  },
+  "proposal": "20261201204531_INC",
+  "shownAt": "2026-12-01T20:45:38+09:00",
+  "shownMs": 1796125538374,
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261201204531_INC",
+    "at": "2026-12-01T23:14:19+09:00"
+  },
+  "progressAt": "2026-12-01T23:14:19+09:00"
+}

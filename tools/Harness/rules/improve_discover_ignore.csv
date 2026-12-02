@@ -11,3 +11,9 @@ source,pattern,reason,decided_at,by
 ^session:4f30164e$,이전 판과의 차이는 미확인입니다,세션 4f30164e 11-29 06:53 답변에서 값 같음으로 정정,2026-11-29,VMO 확인
 ^session:4f30164e$,facts_scan\.py 는 VMO 가 20261129062611_SELF,facts_scan.py:259~262 · _ENGINE_MASTER.md:1945,2026-11-29,VMO 확인
 ^session:4f30164e$,새 orch-verify\.js 를 다시 읽었는지는 미확인,activations.jsonl:129 창 로드 11-30 09:01:58 이 설치본 06:54:43 뒤,2026-11-30,VMO 확인
+^session:0af975be$,"반복 실행.{0,12}예약이 남아 있는지는 미확인","세션 d1e7f3cd 11-30 10:49 멈춤, B20261130_104034.md:26",2026-11-30,VMO 확인
+^session:0af975be$,세션에 남은 일을 VMO 로 옮길까요,"세션 0af975be 11-30 10:41 옮김, _ENGINE_MASTER.md:1991",2026-11-30,VMO 확인
+^session:0af975be$,세션에 남은 일 21건,"세션 0af975be 11-30 10:41 VMO 로 옮김, _ENGINE_MASTER.md:1991",2026-11-30,VMO 확인
+^session:8a8d6c8b$,20261130092536_SELF로 닫아 겹침 여부,"세션 8a8d6c8b 11-30 09:57 확인, _ENGINE_MASTER.md:1985",2026-11-30,VMO 확인
+^session:f9277565$,로그 테이블에 행이 남았는지는,"SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.md:1997",2026-11-30,VMO 확인
+^session:cb30e3d5$,exit 1의 원인은 미확인입니다,events.jsonl 2026-11-30 21:50 claude.end stoppedBy VS Code 종료(로그 2026-11-30T21-48-36) · 새 창 로드 activations.jsonl:133 21:50:56 · 조치 경로 수정은 20261130215843_VISION,2026-12-01,VMO 확인

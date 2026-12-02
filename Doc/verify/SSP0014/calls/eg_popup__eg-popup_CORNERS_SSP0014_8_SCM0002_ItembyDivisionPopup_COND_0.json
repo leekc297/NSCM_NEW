@@ -1,0 +1,80 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 319,
+  "at": "2026-12-01T11:46:00.154Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SSP0014 #8 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SSP0014\"}",
+  "status": 200,
+  "rows": 23438,
+  "dur": 985,
+  "at": "2026-12-01T11:46:05.154Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SSP0014 #8 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SSP0014\"}",
+  "status": 200,
+  "rows": 23438,
+  "dur": 981,
+  "at": "2026-12-01T11:46:06.442Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SSP0014 #8 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SSP0014\"}",
+  "status": 200,
+  "rows": 23438,
+  "dur": 1272,
+  "at": "2026-12-01T11:46:07.959Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SSP0014 #8 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SSP0014\"}",
+  "status": 200,
+  "rows": 23438,
+  "dur": 1207,
+  "at": "2026-12-01T11:46:09.734Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SSP0014 #8 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SSP0014\"}",
+  "status": 200,
+  "rows": null,
+  "dur": 1162,
+  "at": "2026-12-01T11:46:11.327Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SSP0014 #8 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ }
+]

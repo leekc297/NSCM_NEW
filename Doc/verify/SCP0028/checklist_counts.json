@@ -1,11 +1,11 @@
 {
  "menu_id": "SCP0028",
- "unverified_sheet": 461,
+ "unverified_sheet": 406,
  "unverified_by_reason": {
-  "측정못함": 70,
   "시험검사": 1,
-  "상속생략": 340,
-  "대상불명": 50
+  "상속생략": 339,
+  "대상불명": 50,
+  "측정못함": 16
  },
- "direct_unmeasured": 243
+ "direct_unmeasured": 245
 }

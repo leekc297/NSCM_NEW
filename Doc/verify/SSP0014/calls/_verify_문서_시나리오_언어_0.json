@@ -1,0 +1,93 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 415,
+  "at": "2026-12-01T11:43:06.155Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
+  "status": 200,
+  "rows": 7711,
+  "dur": 337,
+  "at": "2026-12-01T11:43:11.129Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 329,
+  "at": "2026-12-01T11:43:22.049Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 351,
+  "at": "2026-12-01T11:43:25.515Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 361,
+  "at": "2026-12-01T11:43:27.666Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"CN\"}",
+  "status": 200,
+  "rows": 7711,
+  "dur": 390,
+  "at": "2026-12-01T11:43:32.018Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 571,
+  "at": "2026-12-01T11:43:39.367Z",
+  "user": "minyonglee1",
+  "test": "문서 시나리오 언어"
+ }
+]

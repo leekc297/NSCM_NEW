@@ -1,0 +1,123 @@
+{
+  "id": "20261130112712_SELF_2",
+  "at": "2026-11-30T11:27:12+09:00",
+  "ms": 1796005632983,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 잠금 문장이 잠금 규칙에서 빠졌는지 세는 탐지 ln",
+  "title": "AS-IS 잠금 문장이 잠금 규칙에서 빠졌는지 세는 탐지(L6)",
+  "evidence": "T688(S-C 세션 발견, DMF0042 본체 3파일 중 1파일만 읽음), T753(DMF0042 41행, DMF0003 5행 빠짐), T696(빌드 안 되는 사본 74행 섞임), T710(Insert2 못 봄). lockfacts_scan.py 종류 L1~L5 는 만들어진 행의 해석만 보고 빠진 행을 세지 않음(소스에 GRID_LOCK 0건)",
+  "targets": [
+    "tools/Harness/verify/lockfacts_scan.py",
+    "tools/Harness/prompts/vmo_work_lockfacts.md"
+  ],
+  "before_after": "전: 빠진 문장은 사람이 찾음. 후: L6 = 화면 actions.csv 의 GRID_LOCK(파일, 줄, 컨트롤, 원문) 중 lock_rules.csv 에 없는 것, 반대로 lock_rules 에만 있는 것. 규칙상 빼는 것(호출되지 않는 메서드, 빌드 안 되는 사본)은 사유를 적고 ignored 에 셈. 진단 지시에 L6 처리를 적음",
+  "verify": "1) --selftest: 빠짐 1, 남음 1, 사본 제외 사례. 2) T753 반영 전 사본 DMF0042 로 돌리면 41행이 나옴(사본이 없으면 미측정으로 적음). 3) 51화면 --out 임시 경로: L1~L5 건수는 그대로(L1 54, L2 88, L3 42, L4 2, L5 0)이고 L6 건수를 기록(반영 전 미측정)",
+  "rollback": "두 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T21:00:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T21:07:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self2101"
+    },
+    {
+      "at": "2026-11-30T21:07:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T21:20:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T21:20:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-11-30 21:09 이전 시작 반영 전 측정, 21:12:10~21:12:56 반영 뒤 측정. py_compile COMPILE_OK. selftest PASS 26 → 31 ALL PASS. 51화면 L1 54, L2 88, L3 42, L4 2, L5 0 → 같음, L6 미측정 → 0(제외 599 = 본체 아닌 파일 394, 팝업 클래스 124, 사본 74, 호출되지 않는 메서드 7). DMF0042 T753 전 사본 miss 41, 반영 뒤 사본 miss 0. 두 파일 CR 0 · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/verify/_common/SSP_BATCH_VT/README.md, _artifacts/_deploy_packages/SSP_BATCH_FIX6_CLOUD_20261130/00_README.md, tools/Analysis/ssp_batch_vt/cases/MAIL.py, tools/Analysis/ssp_batch_vt/engine.sql, tools/Analysis/ssp_batch_vt/facts/defect_asis.csv, tools/Analysis/ssp_batch_vt/fix6_equiv.py",
+      "log": ".vibe\\logs\\2026-11-30T21-07-47_20261130112712SELF2_claude_orch.log",
+      "sec": 385,
+      "costUsd": 1.6282011000000003,
+      "files": [
+        "tools/Harness/prompts/vmo_work_asislive.md",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/prompts/vmo_work_lockfacts.md",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/Harness/verify/lockfacts_scan.py",
+        "Doc/verify/_common/SSP_BATCH_VT/README.md",
+        "_artifacts/_deploy_packages/SSP_BATCH_FIX6_CLOUD_20261130/00_README.md",
+        "tools/Analysis/ssp_batch_vt/cases/MAIL.py",
+        "tools/Analysis/ssp_batch_vt/engine.sql",
+        "tools/Analysis/ssp_batch_vt/facts/defect_asis.csv",
+        "tools/Analysis/ssp_batch_vt/fix6_equiv.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796040057984,
+  "autoFp": "7ee6cc96a3",
+  "applyStartMs": 1796040465936,
+  "verifyJudge": {
+    "at": "2026-11-30T21:14:15+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self2101",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796041250642,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py --selftest: 반영 전 PASS 26줄 ALL PASS(L6 시험 없음) → 반영 뒤 PASS 31줄 ALL PASS, 종료 0. 추가 5건 'L6 빠짐 1(같은 줄 번호의 다른 본체 파일 · T753)', 'L6 남음 1(actions.csv 에 없는 문장)', 'L6 호출되지 않는 메서드 1 · 빌드 안 되는 사본 1 · 팝업 클래스 1 은 제외로 셈' 등"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "T753 반영 전 사본 .vibe/orch/selfcheck/lockfacts_snap/20261130_091643/DMF0042/lock_rules.csv(175행)를 screen_gap('DMF0042', rules) 로 대조: miss 41(DMF0042_BizPlan 22, DMF0042_1_BizPlan 19, InsertRow:1275, 1279 포함), extra 0. 반영 뒤 사본 20261130_091856(216행): miss 0, extra 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "lockfacts_scan.py --out 임시 경로: 반영 전 '51화면 · L1 54 · L2 88 · L3 42 · L4 2 · L5 0 · 묶음 65개 · 예외 720'(L6 미측정) → 반영 뒤 'L1 54 · L2 88 · L3 42 · L4 2 · L5 0 · L6 0 · 묶음 65개 · 예외 720 · L6 제외 599'. L1~L5 묶음 목록 일치, l6_unmeasured 0화면"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/lockfacts_scan.py",
+      "tools/Harness/prompts/vmo_work_lockfacts.md"
+    ],
+    "verify_result": "2026-11-30 21:09 이전 시작 반영 전 측정, 21:12:10~21:12:56 반영 뒤 측정. py_compile COMPILE_OK. selftest PASS 26 → 31 ALL PASS. 51화면 L1 54, L2 88, L3 42, L4 2, L5 0 → 같음, L6 미측정 → 0(제외 599 = 본체 아닌 파일 394, 팝업 클래스 124, 사본 74, 호출되지 않는 메서드 7). DMF0042 T753 전 사본 miss 41, 반영 뒤 사본 miss 0. 두 파일 CR 0",
+    "note": "스캔 소요 41.0초. 따로 재면 L6 을 뺀 scan 0.5초, dead_methods 51화면 38.0초, 캐시 뒤 L6 대조 0.4초. orch-sessionwork.js 제한 600초, --if-changed 유지. 지문에 actions.csv, files.csv, actions_entries.csv 를 더함. 제외 조건은 facts_lockrules.py 의 copy_drop, dead_methods, is_main, is_cur 를 불러 쓰므로 그 함수 자체의 오판은 L6 이 찾지 못하고 ignored 건수로만 보임. 이름이 같은 파일이 두 폴더에 있으면 구분하지 못함. T710(Insert2)은 GRID_LOCK 문장이 아니어서 L6 대상 아님. engine_selfcheck.py 전체와 run_all.js 는 지시대로 실행하지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261130112712_SELF_2"
+}

@@ -1,0 +1,16 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0002,userMgmt,USER_ID,User ID,1,Y,Y,Y,Y,,IM,FPModal,100,Y
+SYS0002,userMgmt,USER_NM,User Name,2,Y,Y,Y,Y,,IM,,100,Y
+SYS0002,userMgmt,USER_ENG_NM,English Name,3,Y,Y,Y,Y,,IO,,160,N
+SYS0002,userMgmt,DEPT_ID,Dept ID,6,Y,Y,Y,Y,,S,FPModal,80,N
+SYS0002,userMgmt,DEPT_NM,Dept Name,7,Y,Y,Y,Y,,S,,240,N
+SYS0002,userMgmt,MY_GROUP,Assign Group,8,Y,Y,Y,Y,,S,,110,N
+SYS0002,userMgmt,LANG_CD,Language,10,Y,Y,Y,Y,,M,FPComboBox,90,N
+SYS0002,userMgmt,TMZ_CD,Time Zone,11,Y,Y,Y,Y,,M,FPComboBox,110,N
+SYS0002,userMgmt,LOGN_DTM,Last Login,12,Y,Y,Y,Y,,S,,200,N
+SYS0002,userMgmt,PERM_KEP_CNC_YN,Permanent YN,14,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0002,userMgmt,USE_YN,Use YN,15,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0002,userMgmt,CREATED_BY,Created By,16,Y,Y,Y,Y,,S,,120,N
+SYS0002,userMgmt,CREATION_DATE,Creation Date,17,Y,Y,Y,Y,,S,,200,N
+SYS0002,userMgmt,LAST_UPDATED_BY,Last Updated By,18,Y,Y,Y,Y,,S,,120,N
+SYS0002,userMgmt,LAST_UPDATE_DATE,Last Update Date,19,Y,Y,Y,Y,,S,,200,N

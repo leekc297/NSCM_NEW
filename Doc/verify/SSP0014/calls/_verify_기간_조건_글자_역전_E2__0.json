@@ -1,0 +1,28 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 289,
+  "at": "2026-12-01T11:29:30.347Z",
+  "user": "hwayoung.lim",
+  "test": "기간 조건 글자·역전(E2)"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 304,
+  "at": "2026-12-01T11:29:35.463Z",
+  "user": "hwayoung.lim",
+  "test": "기간 조건 글자·역전(E2)"
+ }
+]

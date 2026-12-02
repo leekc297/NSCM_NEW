@@ -287,10 +287,102 @@
   "S16|A|LOCKFACTS|L2|6a47126b|int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetCol": {
    "rows": 2,
    "at": "2026-11-30 05:10:30"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0021 EditButton 근사 칸 범위": {
+   "rows": 13,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0021 InsertRow 근사 칸 범위": {
+   "rows": 6,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0021 existing_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)": {
+   "rows": 4,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0021 new_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)": {
+   "rows": 4,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0049 existing_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)": {
+   "rows": 4,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0049 new_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)": {
+   "rows": 4,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0049 EditButton 근사 칸 범위": {
+   "rows": 4,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0049 InsertRow 근사 칸 범위": {
+   "rows": 4,
+   "at": "2026-11-30 18:15:33"
+  },
+  "S16|A|LOCKFACTS|L2|int.Parse(sYYYYMMDD.Substring(N, N)) > int.Parse(siMain.GetCo": {
+   "rows": 3,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0020 existing_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L1|DMF0020 new_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L2|int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetColumnTag(iC": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L2|int.Parse(sResultYYYYMMDD.Substring(N, N)) > int.Parse(siMain": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L2|int.Parse(sYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol + N": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L2|popItem.ItemClassName.ToUpper().IndexOf(\"PACK\") >= N": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L2|popText == \"Demand Plan (Nst)\"": {
+   "rows": 2,
+   "at": "2026-12-01 01:30:17"
+  },
+  "S16|A|LOCKFACTS|L2|popup.DialogResult == DialogResult.Cancel": {
+   "rows": 2,
+   "at": "2026-12-02 06:43:23"
+  },
+  "S16|A|LOCKFACTS|L2|siMain.GetColumnIndex(\"M_\" + nowYYYYMM) > siMain.GetColumnInd": {
+   "rows": 2,
+   "at": "2026-12-02 06:43:23"
+  },
+  "S16|A|LOCKFACTS|L2|switch (sMeasure) case \"MKT_FCST\": case \"SCM_FCST\": case \"VMI": {
+   "rows": 2,
+   "at": "2026-12-02 06:43:23"
+  },
+  "S16|A|LOCKFACTS|L2|usrHis.Checked == false": {
+   "rows": 2,
+   "at": "2026-12-02 06:43:23"
   }
  },
- "lastMs": 1795983030741,
- "lastAt": "2026-11-30 05:10:30",
+ "lastMs": 1796161403074,
+ "lastAt": "2026-12-02 06:43:23",
  "lastResult": "개선안 3건",
- "summary": "입력 8묶음을 원문에서 확인했고 8묶음 모두 (나)임. SCP0007 6묶음 12원자는 콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(T739, T747 과 같은 종류)이고 edit_expect*.csv 의 두 이벤트 근거는 0건임. iResultCol > iStartCol 2원자(DMF0003 InsertRow:2808, DMF0045 InsertRow:1042)와 GetColumnTag(iCol + 1) 2원자(DMF0003 InsertRow:2149, 2886)는 제목 SP 결과의 칸 순서가 있어야 풀림. condeval.ts CondCtx(9줄)에는 평가 중인 칸 이름(self)만 있고 칸 순서, 다음 칸이 없음. T746 selftest(facts_lockrules.py:2269)도 GetColumnTag(iCol + 1) 을 RAW 로 둠. 시뮬레이션(2026-11-30 05:09, 예외 행 4개를 메모리에서만 더함): L2 109 → 93, L3 21 → 19, 묶음 102 → 92, 예외 681 → 699, L1 344·L4 27·L5 0 변동 없음. 건수가 바뀐 다른 묶음 0개. 20261130 3안을 반영하면 앞 64자가 겹치던 짝이 없어져 남"
+ "summary": "항목 8개 = 원인 7개\n남은 원인: L2|sColName == \"MEASURE\", L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\" (이벤트의 바뀐 칸, 붙여넣은 칸), L3|DMF0045 EditButton 근사 칸 범위 (행별 SHIP_FROZEN 과 칸 순서), L2|sThisWeek != sLastWeek (dtWeek = DM.DMF0020_GET_WEEKDATA 결과)\n올린 3건은 (가). 남은 원인 3건(항목 4개)은 원문상 (나) 예외 등록 대상. L2|popup.DialogResult == DialogResult.Cancel 은 대기 개선안 20261201155213_SELF 대상이라 다시 올리지 않음.\n고친 식의 시연 실행은 실행 승인이 없어 미실행. 원문과 코드 읽기로만 확인함.\n추가 확인 후보(입력 밖): (1) DMF0045 EditButton:539, 545, 550, 556, 561 의 COL(SHIP_FROZEN) 조건이 ToSite 가 '-' 인 행에서 원문(앞 행 FrozenCnt 유지, DMF0045_ShipmentRequest.cs:513~518)과 다름 (2) DMF0049 Ed",
+ "left": {
+  "S16|A|LOCKFACTS|L3|DMF0045 EditButton 근사 칸 범위": 1,
+  "S16|A|LOCKFACTS|L2|sColName == \"MEASURE\"": 1,
+  "S16|A|LOCKFACTS|L2|sThisWeek != sLastWeek": 1,
+  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"": 1
+ },
+ "remaining": [
+  "S16|A|LOCKFACTS|L3|DMF0045 EditButton 근사 칸 범위",
+  "S16|A|LOCKFACTS|L2|sColName == \"MEASURE\"",
+  "S16|A|LOCKFACTS|L2|sThisWeek != sLastWeek",
+  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\""
+ ]
 }

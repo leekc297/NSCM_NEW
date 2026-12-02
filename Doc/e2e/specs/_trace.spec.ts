@@ -23,7 +23,11 @@ import { useScreenLookups, evalExpr, evalRules, loadAccountCtx, parseRules, type
 import { staleKids } from '../../../tools/E2E/lib/cellclear';
 import { extraButtons } from '../../../tools/E2E/lib/extrabtn';
 import { combine, loadFormScen, loadResults, runFormScen, saveResult, scenariosOfRow, setVars } from '../../../tools/E2E/lib/formscen';  // 2026-11-16 폼 저장형 화면 시나리오
-import { asisControlColor, branchBody, guardBranch, isDestructive, judgeMsgBranch, onlyViaPopupButtons, persistRespSamples, popupButtonPaths, respSample, runtimeEditAtoms, type BtnPath } from '../../../tools/E2E/lib/btnpopup';  // 2026-11-20 T501~T505 팝업 버튼 경로
+import { asisControlColor, branchBody, guardBranch, isDestructive, judgeMsgBranch, onlyViaPopupButtons, persistRespSamples, popupButtonPaths, respSample, saveObsTexts, runtimeEditAtoms, type BtnPath } from '../../../tools/E2E/lib/btnpopup';  // 2026-11-20 T501~T505 팝업 버튼 경로
+import { countGuard, evalNum, numGuard, numPlans, type NumCond } from '../../../tools/E2E/lib/numguard';  // 2026-12-01 T779 숫자 칸 비교·수정 행 수 0 저장 검증
+import { judgeLookup, lookupGuard, type LookupGuard } from '../../../tools/E2E/lib/lookupguard';  // 2026-12-01 T771 조회 SP 확인형 저장 검증
+import { editableValueRow, ensureClean, typeCell } from '../../../tools/E2E/lib/saveprobe';  // T771
+import { driveModalGuard, guardKind, judgeModalGuard, type GuardKind, type ModalRun } from '../../../tools/E2E/lib/btnmodal';  // 2026-12-02 T793
 import { labelVariants, msgTexts } from '../../../tools/E2E/lib/labeltrans';  // 2026-11-20 T501 버튼 글자 다른 언어
 import { afterDialogMsg, methodRange, bindLocalNum, bindNumCond, bindSaveErr, callArgs, codeForRule, codeVarFromCell00, evalArg, fakeErrBody, guardCodes, matchTpl, numHolds, numValueFor, premiseAtoms, rawNumAtoms, resetAfter, type PremiseAtoms, saveErrShape, sumCrossPlan, violatingValues } from '../../../tools/E2E/lib/saveerr';  // 2026-11-25 T550~T554 SCP0005 U3(메시지 인자 · 합계 상한 · 업로드 창 메시지 · 저장 오류 응답 · RAW 지역 변수)
 
@@ -414,7 +418,7 @@ async function h2RuntimeEdit(nscm: Nscm, cr: Record<string, string>, atoms: { fl
 }
 
 /** T541·T542(2026-11-25 SCP0005): AS-IS 화면 원문(files.csv current 의 .cs · Designer·AssemblyInfo 제외) 줄 목록 */
-const ASIS_SRC = (() => { const out: { file: string; lines: string[] }[] = []; try { for (const f of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'files.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const rel = String(f.file || ''); if (!/\.cs$/i.test(rel) || /\.Designer\.cs$|AssemblyInfo\.cs$/i.test(rel) || String(f.variant || '') !== 'current') continue; const fp = path.join(ROOT, 'GSCM', ...rel.split('\\')); if (fs.existsSync(fp)) out.push({ file: path.basename(fp), lines: fs.readFileSync(fp, 'utf8').split(/\r?\n/) }); } } catch { /* 사실 없음 = 빈 목록 */ } return out; })();
+const ASIS_SRC = (() => { const out: { file: string; lines: string[] }[] = []; try { for (const f of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'files.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const rel = String(f.file || ''); if (!/\.cs$/i.test(rel) || /\.Designer\.cs$|AssemblyInfo\.cs$/i.test(rel) || !/^(current|only)$/.test(String(f.variant || ''))) continue; /* 2026-12-01 T776(SSP0014 E4): files.csv variant 'only'(사본이 1개인 화면) 도 원문으로 읽음 */ const fp = path.join(ROOT, 'GSCM', ...rel.split('\\')); if (fs.existsSync(fp)) out.push({ file: path.basename(fp), lines: fs.readFileSync(fp, 'utf8').split(/\r?\n/) }); } } catch { /* 사실 없음 = 빈 목록 */ } return out; })();
 /** T541: AS-IS 원문에서 칸 값·후보를 쓰는 문장(행 값 대입 · SetValue·SetText · 콤보 설정 · Cells[..].Value/Text) 위치 — 칸 번호 변수(x = GetColumnIndex(DefColumns.칸)) 포함 */
 /** 2026-11-26 T659: AS-IS 지역 변수 → 그 변수에 대입되는 그리드 칸(원문 `v = …GetValue(…GetColumnIndex(DefColumns.X))`). 대입 칸이 하나일 때만(여럿·없음 = '')
  *  DMF0005 `sDivision` = DIVISION_ID(cs 대입 28곳 모두 같은 칸) — 종전 이름 관례(s+Division → DIVISION)로는 그리드 칸을 못 찾아 E4 위반 입력 생성 불가 71행 */
@@ -593,7 +597,7 @@ function srvErrMsg(code: string): { msg: string; where: string } | null {
 function saveRespSamples(): string[] {
   const prevRun = (() => { try { return (JSON.parse(fs.readFileSync(OUT + '.prev', 'utf8')) as Res[]).map(z => String(z.evidence || '')); } catch { return [] as string[]; } })();
   const led = (() => { try { return parseCsv(fs.readFileSync(LEDGER, 'utf8')).map(z => z.evidence || ''); } catch { return [] as string[]; } })();
-  const src = [...PREV.values()].map(z => String(z.evidence || '')).concat(led, prevRun);
+  const src = [...PREV.values()].map(z => String(z.evidence || '')).concat(led, prevRun, saveObsTexts(path.join(DIR, '_save_obs.json'), ID));  // T780 crud 저장 왕복 기록의 실제 응답
   return src.concat(persistRespSamples(src, path.join(DIR, 'resp_samples.json')));  // T642 부분 재측정이 .prev 를 덮어도 앞 회차 실제 응답 유지
 }
 type SaveErrRun = { ok: boolean; why: string; row: number; item: Record<string, string> | null; touch: string; held: string[]; pre: string[]; msgs: string[]; marker: string; fields: string[]; shapeKnown: boolean; before: CellColor[]; after: CellColor[]; ev: string };
@@ -1228,6 +1232,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       if (c.viaPopup) { put(x.row_id, '판정필요', `${tgt}: 원천 ${srcs.join('/')} 이 팝업을 여는 셀 — 값은 팝업 선택으로 채워진다(M4 팝업 선택값 반영 검사에서 판정)`); continue; }
       // T356: AS-IS 대입 문장이 전부 자기 칸 대입(팝업 선택값 · 조회 후 표시 변환) — 다른 칸에서 이어지는 연쇄 아님(근거 = 대입 문장 원문)
       if (!srcs.length && c.selfAssign) { put(x.row_id, 'NA', `${tgt}: AS-IS 값 대입이 자기 칸 대입뿐(${c.selfAssign === 'popup' ? '자기 칸 더블클릭 팝업 선택값 — 반영은 M4·G5 에서 판정' : c.selfAssign === 'transform' ? '조회 후 자기 값 표시 변환 — 표시값은 A2·H5 에서 판정' : c.selfAssign === 'reject' ? '자기 칸 입력 거부 — 메시지 뒤 고정 값으로 되돌림 · 메시지는 E4 에서 판정(T367)' : c.selfAssign}) — 연쇄 채움 대상 아님 · AS-IS ${(c.raws || []).slice(0, 2).map(s => s.slice(0, 120)).join(' | ')}`); continue; }
+      // 2026-12-02 T796(SSP0005 T-94eb5239, T-542b856c P_FIRST_ROW, P_LAST_ROW): 대입 문장이 전부 저장 인자 표(DataTable) 행에 고정 글자를 넣는 문장이면 그리드 칸 연쇄가 아니다(cs:514, 515 루프 밖 = "Y"). 근거 = 대입 문장 원문
+      if (!srcs.length && (c.raws || []).length && (c.raws || []).every(s => /^Save\w*:\d+/.test(s) && new RegExp(`\\.Rows\\s*\\[[^\\]]*\\]\\s*\\[\\s*Def\\w*\\.${escRe(tgt)}\\s*\\]\\s*=\\s*"[^"]*"`).test(s))) { put(x.row_id, 'NA', `${tgt}: AS-IS 대입이 저장 인자 표 행의 고정 글자뿐(${(c.raws || []).slice(0, 2).map(s => s.slice(0, 100)).join(' | ')}) — 그리드 칸 연쇄 채움 대상 아님`); continue; }
       if (!srcs.length) { put(x.row_id, '판정필요', `${tgt} 연쇄 원천 컬럼 해석 불가 — AS-IS ${(c.raws || [])[0] || ''}`); continue; }
       const tried: string[] = []; let ok = false; let blocked = ''; let clearFail = false;
       for (const src of srcs) {
@@ -1461,7 +1467,14 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     const editReach = (() => { const by = new Map<string, boolean[]>(); const isEdit = (z: Record<string, string>) => /^EditButton$|btnEdit\b.*Click|^this\.btnEdit/i.test(String(z.entry || '')) || /^EditButton$/i.test(String(z.handler || '')); try { for (const z of parseCsv(fs.readFileSync(path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID, 'actions_entries.csv'), 'utf8').replace(/^\uFEFF/, ''))) { const m = String(z.method || ''); if (!m) continue; if (!by.has(m)) by.set(m, []); by.get(m)!.push(isEdit(z)); } } catch { /* 사실 없음 */ } /* 그 메서드에 닿는 진입점이 전부 편집 버튼일 때만 — 셀 변경·다른 버튼에서도 닿으면 그 경로의 메시지일 수 있어 제외 */ const s = new Set<string>(); for (const [m, v] of by) if (v.length && v.every(Boolean)) s.add(m); return s; })();
     const seenRid = new Set<string>();
     // T551(2026-11-25): 저장 오류 응답 분기 메시지 행 — 항목 순회 뒤 가짜 오류 응답으로 한꺼번에 구동
+    const lookupRows: { rid: string; e: { meth: string; msg: string; tobe: string; text: string }; g: LookupGuard; file: string }[] = [];  // T771
+    const lookupOf = (meth: string, guard: string): { g: LookupGuard; file: string } | null => { for (const f of ASIS_SRC) { const g = lookupGuard(f.lines, meth, guard); if (g) return { g, file: f.file }; } return null; };
+    const modalRows: { rid: string; e: { meth: string; msg: string; tobe: string; text: string; guard: string }; kind: GuardKind }[] = [];  // T793
     const saveErrRows: { rid: string; e: { meth: string; msg: string; tobe: string; text: string; guard: string }; codes: string[]; file: string; codeLine: number }[] = [];
+    // T779: 숫자 칸 비교 검증·수정 행 수 0 검증 — 항목 순회 뒤 한꺼번에
+    type NumRow = { rid: string; e: { meth: string; msg: string; tobe: string; text: string }; file: string; ng: { cond: NumCond; earlier: NumCond[] } | null; cg: ReturnType<typeof countGuard> };
+    const numRows: NumRow[] = [];
+    const numOf = (meth: string, msg: string, guard: string): { file: string; ng: NumRow['ng']; cg: NumRow['cg'] } | null => { for (const f of ASIS_SRC) { const ng = numGuard(f.lines, meth, msg); const cg = ng ? null : countGuard(f.lines, meth, guard); if (ng || cg) return { file: f.file, ng, cg }; } return null; };
     for (const { rid, e } of items) {
       if (seenRid.has(rid)) continue; seenRid.add(rid);
       // 2026-11-11 T243: 저장 전 검증인가 = 메서드 이름이 아니라 호출 경로 사실 — AS-IS Save 진입점(SaveButton·btnSave Click)에서 닿는 메서드면 저장 경로다
@@ -1554,6 +1567,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
           continue;
         }
       }
+      // 2026-12-02 T793(SSP0005 MSG00093, MSG00134 'BtnInput_Click 경로 … 해당 동작 시나리오에서 판정'): 화면 버튼 클릭 메서드의 가드 안내는 TO-BE 전용 버튼 → 입력 팝업 → 확인 단추로 잰다(시험 끝에서 구동)
+      if (!/^Save/i.test(e.meth) && !saveReach.has(e.meth) && e.msg && guardKind(e.guard) && BTNPOP.ents.some(z => String(z.handler || '') === e.meth && /^this\.\w+\.Click$/.test(String(z.entry || '').trim()))) { modalRows.push({ rid, e, kind: guardKind(e.guard) }); continue; }
       if (!/^Save/i.test(e.meth) && !saveReach.has(e.meth)) { const pv = prevVerdict(rid); if (pv && ['PASS', 'FAIL', 'NA'].includes(pv.result)) continue; put(rid, '판정필요', `${e.msg || '(동적)'} — ${e.meth} 경로 메시지(저장 전 검증 아님 · Save 진입점에서 닿지 않음) — 해당 동작 시나리오(${e.meth})에서 판정`); continue; }
       const viol = planViolation(e.guard, e.vars);
       if (!viol) {
@@ -1572,6 +1587,8 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
         // 2026-11-07 T130: _trace 는 _verify(F1) 보다 먼저 돌아 원장의 F1 이 NOT_RUN 이다 — 그때 FAIL 을 적으면 judge 의 E4_F1LINK 가 최종 F1 로 바꿔도
         //   note 의 '원판정:FAIL' 이 남아 regress 오라클(SCP0037 16행 '검사기 원판정 FAIL 유지')에 걸린다 → 미측정이면 NA(E4_F1LINK 대기)로 두고 judge 가 F1 최종값으로 판정
         else if (/Rows\[0\]\[0\]\.ToString\(\)\s*==\s*"S"/.test(g)) put(rid, f1Row && f1Row.result === 'PASS' ? 'PASS' : f1Row && f1Row.result === 'FAIL' ? 'FAIL' : 'NA', `${e.msg}: 저장 성공 응답('S') → 결과 메시지 — CRUD 실저장(@verify F1 ${f1Row?.result || '미실행'}: ${(f1Row?.evidence || '').slice(0, 100)}) 경로에서 성공 알림·재조회 확인${f1Row && (f1Row.result === 'PASS' || f1Row.result === 'FAIL') ? '' : ' — F1 최종 결과로 재판정(judge E4_F1LINK)'}`);
+        else if (lookupOf(e.meth, e.guard)) lookupRows.push({ rid, e, ...lookupOf(e.meth, e.guard)! });  // T771: 항목 순회 뒤 한꺼번에(재조회로 신규행이 버려지므로)
+        else if (numOf(e.meth, e.msg, e.guard)) numRows.push({ rid, e, ...numOf(e.meth, e.msg, e.guard)! });  // T779
         else put(rid, 'ERROR', `[미검증] ${e.msg}: 위반 입력 자동 생성 불가(검사기 한계 — 화면 오류 아님 · 수동 검수 W7) — guard '${g.slice(0, 120)}' (변수→컬럼 ${JSON.stringify(e.vars).slice(0, 80)}) → 검증 미완(검사기 확장 필요, 사용자 룰: 미검증은 PASS 가 아님)`);
         continue;
       }
@@ -1665,6 +1682,100 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       else for (const z of restore) { const n0 = String((await probe.value(p, row, z.col)) ?? ''); if (n0 !== z.v) { await probe.setByEditor(p, row, z.col, z.v).catch(() => undefined); await p.waitForTimeout(300); } }  // T700
       break;
       }
+    }
+    // T771(2026-12-01 SSP0014 MSG00251 3행): 저장 전 조회 SP 로 값을 확인하는 검증 — 대상 칸마다 등록되지 않은 값을 넣고 Save(저장 요청은 이 시험이 막음 · 확인 조회는 실제로 나감). 같은 메서드·메시지는 한 번만 잰다
+    const lookupDone = new Map<string, { res: 'PASS' | 'FAIL' | 'ERROR'; ev: string }>();
+    for (const s of lookupRows) {
+      const key = `${s.file}|${s.e.meth}|${s.e.msg}`;
+      if (!lookupDone.has(key)) {
+        const twin = tr.flatMap(t => t.c.e4 || []).find(z => z.msg === s.e.msg && z.meth === s.e.meth) || tr.flatMap(t => t.c.e4 || []).find(z => z.msg === s.e.msg);
+        const tpls = [s.e.text || twin?.text || '', ...ASIS_MSG(s.e.msg), ...msgTexts(s.e.tobe || twin?.tobe || '')].filter(Boolean).map(z => z.replace(/\\[rn]/g, ' '));
+        const parts: { res: 'PASS' | 'FAIL' | 'ERROR'; why: string }[] = []; const val = 'ZZE2ENONE'; const all = s.g.cols.map(c => c.col);
+        for (const { col } of s.g.cols) {
+          await nscm.clearDialogs(); let cl = await ensureClean(nscm);
+          if (cl.left > 0) { await nscm.openScreen(ID).catch(() => undefined); await searchAndRows(nscm); cl = await ensureClean(nscm); }  // 재조회가 확인창에 막히면 화면을 다시 열어 편집을 버린다
+          if (cl.left > 0) { parts.push({ res: 'ERROR', why: `${col}: 앞 시험 수정 ${cl.left}행이 남음` }); break; }
+          const row = await editableValueRow(nscm, col, [], all);
+          if (row < 0) { parts.push({ res: 'ERROR', why: `${col}: 편집 가능한 행 없음` }); continue; }
+          const ti = await typeCell(nscm, row, col, val); const a0 = saveAttempts; const shownAll: string[] = [];
+          if (ti.ok) {
+            await nscm.subButton('Save').click({ timeout: 10_000 }).catch(() => undefined);
+            for (let k = 0; k < 2; k++) { await p.waitForTimeout(1_500); for (const m of await collectMsgs(nscm, 2_000, [])) if (!shownAll.includes(m)) shownAll.push(m); }
+          }
+          const shown = shownAll.map(m => m.replace(/\s+/g, ' ')).filter(m => !/저장하시겠|want to save/i.test(m)).join(' | ');
+          const mt = tpls.some(t => { const h = nrm(t.replace(/\{\d+\}/g, '')); return h.length >= 6 && nrm(shown).includes(h.slice(0, 20)); });
+          const j = judgeLookup({ col, typed: ti.ok, how: ti.how, value: val, attempted: saveAttempts > a0, shown, matched: mt });
+          parts.push({ res: j.res, why: `r${row} ${j.why}` });
+          console.log(`[E4 조회 확인] ${j.res} ${j.why.slice(0, 160)}`);
+        }
+        await nscm.clearDialogs(); await ensureClean(nscm);
+        const res = !tpls.length ? 'ERROR' : parts.some(z => z.res === 'FAIL') ? 'FAIL' : parts.some(z => z.res === 'ERROR') ? 'ERROR' : 'PASS';
+        lookupDone.set(key, { res, ev: `AS-IS ${s.file} ${s.e.meth} = ${s.g.endpoint} 결과에 없는 값이면 막음(칸 ${s.g.cols.map(c => `${c.col}:${c.callLine}`).join(', ')}) · 기대 '${(tpls[0] || '미상').slice(0, 50)}' · 등록되지 않은 값 입력 뒤 Save: ${parts.map(z => `[${z.res}] ${z.why}`).join(' / ')}` });
+      }
+      const d = lookupDone.get(key)!;
+      put(s.rid, d.res, `${d.res === 'ERROR' ? '[측정 전제 미충족] ' : ''}${s.e.msg}${s.e.tobe ? `→${s.e.tobe}` : ''} · ${d.ev}`);
+    }
+    // T779(2026-12-01 SCP0028 MSG00084·MSG00099·MSG00133 9행): 숫자 칸 비교 검증 = 조건을 참으로 만드는 값을 칸마다 넣고 Save(먼저 걸리는 앞 검증이 참이면 그 입력은 뺌) ·
+    //   수정 행 수 0 검증 = 고치지 않고 Save. 저장 요청은 이 시험이 막는다. 같은 메서드·메시지는 한 번만 잰다
+    const numDone = new Map<string, { res: 'PASS' | 'FAIL' | 'ERROR'; ev: string }>();
+    for (const s of numRows) {
+      const key = `${s.file}|${s.e.meth}|${s.e.msg}`;
+      if (!numDone.has(key)) {
+        const twin = tr.flatMap(t => t.c.e4 || []).find(z => z.msg === s.e.msg && z.meth === s.e.meth) || tr.flatMap(t => t.c.e4 || []).find(z => z.msg === s.e.msg);
+        const tpls = [s.e.text || twin?.text || '', ...ASIS_MSG(s.e.msg), ...msgTexts(s.e.tobe || twin?.tobe || '')].filter(Boolean);
+        const SL = (ASIS_SRC.find(f => f.file === s.file) || { lines: [] as string[] }).lines;
+        const mLine = s.ng ? SL.slice(s.ng.cond.line - 1, s.ng.cond.line + 4).find(l => l.includes(`"${s.e.msg}"`)) || '' : SL.find(l => l.includes(`"${s.e.msg}"`)) || '';
+        const args = (callArgs(mLine, s.e.msg) || []).map(a => evalArg(a));
+        const clean = async () => { await nscm.clearDialogs(); let cl = await ensureClean(nscm); if (cl.left > 0) { await nscm.openScreen(ID).catch(() => undefined); await searchAndRows(nscm); cl = await ensureClean(nscm); } return cl.left <= 0; };
+        const pressSave = async () => { const a0 = saveAttempts; const all: string[] = []; await nscm.subButton('Save').click({ timeout: 10_000 }).catch(() => undefined); for (let k = 0; k < 2; k++) { await p.waitForTimeout(1_200); for (const m of await collectMsgs(nscm, 2_000, [])) { const t = m.replace(/\s+/g, ' ').trim(); if (t && !/저장하시겠|want to save/i.test(t) && !all.includes(t)) all.push(t); } } return { attempted: saveAttempts > a0, all }; };
+        const judgeOne = (o: { attempted: boolean; all: string[] }): { res: 'PASS' | 'FAIL'; why: string } => { const mt = o.all.length ? matchTpl(tpls, args, o.all) : null; const tail = `알림 '${o.all.join(' | ').slice(0, 100) || '없음'}' · 저장 요청 ${o.attempted ? '나감(차단)' : '없음'}`; return o.attempted ? { res: 'FAIL', why: `${tail} — 막지 않고 저장 시도` } : !o.all.length ? { res: 'FAIL', why: `${tail} — 메시지 없음` } : !mt ? { res: 'FAIL', why: `${tail} — 다른 메시지` } : !mt.argsOk ? { res: 'FAIL', why: `${tail} — 틀은 같고 인자 값이 다름` } : { res: 'PASS', why: tail }; };
+        const parts: { res: 'PASS' | 'FAIL' | 'ERROR' | 'SKIP'; why: string }[] = [];
+        if (!tpls.length) parts.push({ res: 'ERROR', why: '기대 문구 미상' });
+        else if (!(await nscm.subButtonVisible('Save'))) parts.push({ res: 'ERROR', why: 'Save 버튼 비노출(권한)' });
+        else if (!s.ng) {
+          if (!(await clean())) parts.push({ res: 'ERROR', why: '앞 시험 수정 행이 남음' });
+          else { const j = judgeOne(await pressSave()); parts.push({ res: j.res, why: `고치지 않고 Save → ${j.why}` }); }
+        } else {
+          const g = s.ng; const cols = [...new Set([g.cond, ...g.earlier].flatMap(c => c.atoms.flatMap(a => [a.l.col, a.r.col])).filter((z): z is string => !!z))];
+          const readRow = async (row: number) => { const o: Record<string, string> = {}; for (const c of cols) o[c] = String((await probe.value(p, row, c)) ?? ''); return o; };
+          const tgt = [...new Set(g.cond.atoms.flatMap(a => [a.r.col, a.l.col]).filter((z): z is string => !!z))];
+          for (const col of tgt) {
+            if (!(await clean())) { parts.push({ res: 'ERROR', why: `${col}: 앞 시험 수정 행이 남음` }); break; }
+            const row = await editableValueRow(nscm, col, [], cols); if (row < 0) { parts.push({ res: 'ERROR', why: `${col}: 편집 가능한 행 없음` }); continue; }
+            const v0 = await readRow(row); const plan = numPlans(g.cond, v0).find(z => z.col === col);
+            if (!plan) { parts.push({ res: 'SKIP', why: `${col}: 행 값 ${JSON.stringify(v0)} 에서 조건을 만드는 값 없음` }); continue; }
+            const ti = await typeCell(nscm, row, col, String(plan.value)); const v1 = await readRow(row); const what = `r${row} ${col} '${v0[col]}'→'${plan.value}' 행 값 ${JSON.stringify(v1)}`;
+            if (!ti.ok) { parts.push({ res: 'ERROR', why: `${what} 입력 실패(${ti.how})` }); continue; }
+            if (evalNum(g.cond, v1) !== true) { parts.push({ res: 'SKIP', why: `${what} 연동으로 조건이 성립하지 않음` }); continue; }
+            const ear = g.earlier.find(c => evalNum(c, v1) !== false); if (ear) { parts.push({ res: 'SKIP', why: `${what} 앞 검증(${ear.msg}, 줄 ${ear.line})이 먼저 걸림` }); continue; }
+            const j = judgeOne(await pressSave()); parts.push({ res: j.res, why: `${what} → Save → ${j.why}` });
+          }
+        }
+        await clean();
+        const run = parts.filter(z => z.res !== 'SKIP');
+        const res: 'PASS' | 'FAIL' | 'ERROR' = run.some(z => z.res === 'FAIL') ? 'FAIL' : !run.length || run.some(z => z.res === 'ERROR') ? 'ERROR' : 'PASS';
+        const ref = s.ng ? `${s.file}:${s.ng.cond.line} ${s.e.meth} 숫자 칸 비교(앞 검증 ${s.ng.earlier.length}개)` : `${s.file}:${s.cg!.declLine},${s.cg!.incLine} ${s.e.meth} ${s.cg!.counter} = 수정 표시 ${s.cg!.flags.join('·')} 행 수, 0 이면 막음`;
+        numDone.set(key, { res, ev: `AS-IS ${ref} · 기대 '${(tpls[0] || '미상').slice(0, 50)}' · ${parts.map(z => `[${z.res}] ${z.why}`).join(' / ')}` });
+        console.log(`[E4 숫자 검증] ${s.e.msg} ${res} ${parts.map(z => z.why).join(' / ').slice(0, 240)}`);
+      }
+      const d = numDone.get(key)!;
+      put(s.rid, d.res, `${d.res === 'ERROR' ? '[측정 전제 미충족] ' : ''}${s.e.msg}${s.e.tobe ? `→${s.e.tobe}` : ''} · ${d.ev}`);
+    }
+    if (modalRows.length) {  // T793 조회 전 → 값 미선택 → 선택 없음 순. 화면을 다시 읽어 바뀐 칸을 버린다(저장 요청은 이 시험 시작에서 끊음)
+      const runs = new Map<GuardKind, ModalRun | null>();
+      for (const k of ['pre', 'noval', 'nosel'] as GuardKind[]) {
+        if (!modalRows.some(z => z.kind === k)) continue;
+        await p.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined);
+        if (k === 'pre') { const r1 = await nscm.openScreen(ID); if (!r1.authorized) { runs.set(k, null); continue; } } else await openReady(nscm);
+        runs.set(k, await driveModalGuard(nscm, k).catch(() => null));
+      }
+      for (const s of modalRows) {
+        const twin = tr.flatMap(t => t.c.e4 || []).find(z => z.msg === s.e.msg && z.meth === s.e.meth) || tr.flatMap(t => t.c.e4 || []).find(z => z.msg === s.e.msg);
+        const tpls = [s.e.text || twin?.text || '', ...ASIS_MSG(s.e.msg), ...msgTexts(s.e.tobe || twin?.tobe || '')].filter(Boolean);
+        const j = judgeModalGuard(`${s.e.msg}${s.e.tobe || twin?.tobe ? `→${s.e.tobe || twin?.tobe}` : ''}`, s.kind, runs.get(s.kind) || null, tpls, s.kind !== 'pre');
+        put(s.rid, j.result, `${j.why} · AS-IS ${s.e.meth} ${s.e.guard.slice(0, 100)}`);
+      }
+      await p.reload({ waitUntil: 'domcontentloaded' }).catch(() => undefined); await openReady(nscm).catch(() => undefined);
     }
     // T551(2026-11-25 SCP0005 MSG00043): 저장 오류 응답 분기 메시지 — 오류코드마다 한 번 가짜 오류 응답으로 구동(driveSaveErr · 서버 미전송)하고, AS-IS 호출 인자(응답 행 값으로 푼 식)를 채운 틀과 화면 알림을 비교한다.
     //   알림이 가짜 응답의 MSG 열 표지 그대로면 TO-BE 가 서버 문구를 그대로 띄우는 것 — 실제 서버 문구는 가짜 응답으로 잴 수 없어 측정 경로 없음(결정 대상)
@@ -2027,7 +2138,21 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     const f3Rows = [...f3.map(t => t.x), ...asisF3];
     if (f3Rows.length) {
       const nr = await probe.findRow(p, 'new');
-      if (!ex || !nr) { for (const t of f3Rows) put(t.row_id, 'ERROR', `[측정 전제 미충족] 붙여넣기 프로브 전제 부족(기존행 ${!!ex} · 신규행 ${!!nr})`); }  /* VMO 20261126130850_SELF_3 */
+      // 2026-12-02 T813(SSP0005 T-f1230888 '신규행 false'): AS-IS Insert 가 행을 만들지 않는 화면은 기존 행 편집 칸끼리 붙여넣는다(값이 다른 편집 칸 2개를 앞 60칸에서 찾음, 저장하지 않음)
+      const insNo = !nr && ex ? (() => { try { const sd = path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID); return asisInsertNoop(parseCsv(fs.readFileSync(path.join(sd, 'actions.csv'), 'utf8')), parseCsv(fs.readFileSync(path.join(sd, 'actions_entries.csv'), 'utf8'))); } catch { return { noop: false, ref: '' }; } })() : { noop: false, ref: '' };
+      if (ex && !nr && insNo.noop) {
+        const vals: { b: string; v: string }[] = [];
+        for (const b of ((await probe.visibleBindings(p)) || []).filter(z => !/^(CRUD_TYPE|CHK|CHECK|SEL|ROW_STATUS)/i.test(z)).slice(0, 60)) { if ((await probe.editable(p, ex.row, b)) !== true) continue; const v = String((await probe.value(p, ex.row, b)) ?? ''); if (v.trim()) vals.push({ b, v }); if (vals.some(z => z.v !== vals[0].v)) break; }
+        const from = vals[0]; const to = vals.find(z => from && z.v !== from.v);
+        if (!from || !to) { for (const t of f3Rows) put(t.row_id, 'ERROR', `[측정 전제 미충족] ${insNo.ref} · 기존 행 r${ex.row} 앞 60칸에 값이 다른 편집 칸 2개 없음(편집 칸 ${vals.length})`); }
+        else {
+          const dst = await probe.cellCenter(p, ex.row, to.b); if (dst) await p.mouse.click(dst.x, dst.y).catch(() => undefined);
+          await probe.pasteText(p, ex.row, to.b, from.v).catch(() => false); await p.waitForTimeout(1_200); await nscm.clearDialogs();
+          const got = String((await probe.value(p, ex.row, to.b)) ?? ''); const ok = got === from.v;
+          for (const t of f3Rows) put(t.row_id, ok ? 'PASS' : 'FAIL', `${insNo.ref} · 기존 행 r${ex.row} ${from.b} '${from.v}' → ${to.b}('${to.v}') 붙여넣기 → '${got}'${ok ? '' : ' — 붙여넣기 미반영'} · 저장하지 않음`);
+        }
+      }
+      else if (!ex || !nr) { for (const t of f3Rows) put(t.row_id, 'ERROR', `[측정 전제 미충족] 붙여넣기 프로브 전제 부족(기존행 ${!!ex} · 신규행 ${!!nr})`); }  /* VMO 20261126130850_SELF_3 */
       else {
         const col = f3cols[0] || (has('TO_SITE_CODE') ? 'TO_SITE_CODE' : [...COLS][1] || [...COLS][0] || '');  // 붙여넣기 대상 열 = AS-IS F3 문장의 컬럼, 없으면 화면의 열
         const src = await probe.cellCenter(p, ex.row, col); const dst = await probe.cellCenter(p, nr.row, col);
@@ -2294,6 +2419,9 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
         const body = nscm.calls.slice(c0).filter(c => /SEARCH/i.test(c.btn)).map(c => c.body || '').join('\n');
         const f6 = sh.after[0].slice(0, 6), t6 = sh.after[1].slice(0, 6);
         const months = [...new Set(((await probe.allBindings(p)) || []).map(b => (/(?:^|[^0-9])((?:19|20)\d{2}(?:0[1-9]|1[0-2]))$/.exec(b) || [])[1]).filter(Boolean) as string[])].sort();
+        // 2026-12-02 T810(SSP0005 일자 칸 D_YYYYMMDD): 월 칸이 없고 일자 칸만 있으면 일자의 달로 범위를 보고, 마지막 일자 = 끝 값
+        const dayCols = months.length ? [] : ((await probe.allBindings(p)) || []).map(b => (/^D_?((?:19|20)\d{6})$/.exec(b) || [])[1]).filter(Boolean).sort() as string[];
+        if (dayCols.length) { months.push(...[...new Set(dayCols.map(d => d.slice(0, 6)))]); if (sh.after[1].length === 8 && dayCols[dayCols.length - 1] !== sh.after[1]) months.push('999999'); }
         const sent = body.includes(t6); const out = months.filter(m => m < f6 || m > t6);
         const res: 'PASS' | 'FAIL' | 'ERROR' = !body ? 'ERROR' : !sent ? 'FAIL' : !months.length ? 'ERROR' : out.length || months[months.length - 1] !== t6 ? 'FAIL' : 'PASS';
         put(g.rid, res, `${res === 'ERROR' ? '[측정 경로 없음] ' : ''}기간 '${g.labels[0]}' 끝 값 ${sh.before[1].slice(0, 6)} → ${t6}(달력 조작) 후 조회 · 요청 본문에 ${t6} ${sent ? '있음' : '없음'}${body ? '' : '(조회 요청 없음)'} · 결과 월 컬럼 ${months.length}개 ${months[0] || '-'}~${months[months.length - 1] || '-'}${out.length ? ` · 범위 밖 ${out.slice(0, 4).join(', ')}` : ''}`);
@@ -3624,7 +3752,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
     // 2026-11-20 T511(SCP0028 V-86e7f1e2·V-a89007be·T-0caf6c62·T-4677b9e5 'main/SAVE 실제 응답 표본 없음'): run_verify.py 가 E2E 시작 때 e2e_results.json 을 .prev 로 옮기고
     //   원장은 E2E 전에 다시 만들어 PREV·원장 증거에 표본이 없었다. 앞 실행 결과(.prev · T-0159f9dc 'main/SAVE:200 응답={…RESULT_CODE S…}')도 표본 원천으로 본다(같은 시트·버튼 실제 응답만 · respSample)
     const prevRun = (() => { try { return (JSON.parse(fs.readFileSync(OUT + '.prev', 'utf8')) as Res[]).map(z => String(z.evidence || '')); } catch { return [] as string[]; } })();
-    const samples0 = [...PREV.values()].map(z => String(z.evidence || '')).concat(ledger.map(z => z.evidence || ''), prevRun);
+    const samples0 = [...PREV.values()].map(z => String(z.evidence || '')).concat(ledger.map(z => z.evidence || ''), prevRun, saveObsTexts(path.join(DIR, '_save_obs.json'), ID));  // T780
     const samples = samples0.concat(persistRespSamples(samples0, path.join(DIR, 'resp_samples.json')));  // T642
     const groups = new Map<string, MsgRow[]>();
     for (const m of msgRows) { const g = guardBranch(m.guard); if (!g) continue; const k = `${m.bp.btn}|${m.meth}|${g.literal}|${g.elseBranch ? 'else' : 'if'}`; groups.set(k, [...(groups.get(k) || []), m]); }

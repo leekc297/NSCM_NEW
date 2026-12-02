@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 262,
-  "at": "2026-11-24T17:54:31.262Z",
+  "dur": 233,
+  "at": "2026-12-01T11:48:40.282Z",
   "user": "minyonglee1",
   "test": "W4d 잔여 판정필요 실측"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 248,
-  "at": "2026-11-24T17:54:42.086Z",
+  "dur": 231,
+  "at": "2026-12-01T11:48:50.441Z",
   "user": "minyonglee1",
   "test": "W4d 잔여 판정필요 실측"
  }

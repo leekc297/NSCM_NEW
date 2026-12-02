@@ -42,6 +42,25 @@ function sources(p, id, scope) {
 // 1.9.36(2026-10-30 사용자: VM 메뉴·프롬프트로 한 작업을 작업 이력에서 보기): 스냅샷 대상이 아니거나 화면 ID 가 없어도 '실행 기록'(scope none)을 남긴다.
 //   extra = { source: 'menu'|'prompt'|'chain'|'task', label: 메뉴 이름, text: 프롬프트 원문 }
 const NOID = '_공통';
+// 2026-12-02 개선안 20261130173531_SELF(R311): 실행이 살아 있는 이력 구분. 이 VS Code 창이 시작해 끝 기록 전인 이력(LIVE) 또는 다른 창이 돌리는 체인 기록(chain_progress)의 실행.
+//   창 다시 로드로 끊긴 이력은 LIVE 에 없고 chain_progress 에 interruptedAt 이 남거나 주인 프로세스가 없어 경과를 세지 않음
+const LIVE = new Set();
+const pidAlive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+function otherRuns(p) {
+  const d = path.join(p.vibeDir, 'orch', 'chain_progress'); let names = []; try { names = fs.readdirSync(d).filter(n => n.endsWith('.json')); } catch { return []; }
+  return names.map(n => { try { return JSON.parse(fs.readFileSync(path.join(d, n), 'utf8')); } catch { return null; } }).filter(r => r && r.screen && !r.interruptedAt && r.ownerPid && r.ownerPid !== process.pid && pidAlive(r.ownerPid));
+}
+/** 반환 = 이력 1건이 지금 돌고 있는가를 답하는 함수. 화면을 1번 그릴 때 1번 만듦 */
+function liveOf(p) {
+  let runs = null; const host = os.hostname();
+  return it => {
+    if (it.end || it.exit != null) return false;
+    if (LIVE.has(it.dir)) return true;
+    const a = new Date(it.start).getTime(); if (isNaN(a) || (it.host && it.host !== host)) return false;
+    if (!runs) runs = otherRuns(p);
+    return runs.some(r => r.screen === it.id && (r.job || '') === (it.job || '') && a >= (Date.parse(r.startedAt) || r.t0 || Infinity) - 2000);
+  };
+}
 function begin(p, id, taskId, note, scopeOverride, extra = {}) {
   let scope = scopeOverride || SNAP_TASKS[taskId] || 'none'; const sid = (id || '').toUpperCase();
   if (!sid) scope = 'none';
@@ -53,16 +72,17 @@ function begin(p, id, taskId, note, scopeOverride, extra = {}) {
   let user = ''; try { user = os.userInfo().username; } catch { }
   const meta = { id: sid || NOID, task: taskId, scope, note: note || '', start: nowLocal(), end: null, exit: null, sources: srcs.map(s => ({ name: s.name, dir: s.dir, files: s.rels.length })),
     source: extra.source || (taskId === 'claude' ? 'prompt' : 'task'), label: extra.label || '', text: String(extra.text || '').slice(0, 20000), user, host: os.hostname(), job: extra.job || '' }; // job = 업무 작업 번호(업무 작업창에서 실행한 기록 · 2026-11-20)
-  require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); return dir;
+  require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); LIVE.add(dir); return dir;
 }
 // 즉시 끝나는 메뉴(터미널·서버·Git 등) — 실행 사실만 기록
 function event(p, id, taskId, label, extra = {}) {
-  try { const dir = begin(p, id, taskId, label, 'none', Object.assign({ source: 'menu', label }, extra)); const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); m.end = m.start; m.exit = 'event'; m.afterMode = 'end'; m.changed = []; require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(m, null, 2), 'utf8'); return dir; } catch { return null; }
+  try { const dir = begin(p, id, taskId, label, 'none', Object.assign({ source: 'menu', label }, extra)); LIVE.delete(dir); const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')); m.end = m.start; m.exit = 'event'; m.afterMode = 'end'; m.changed = []; require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(m, null, 2), 'utf8'); return dir; } catch { return null; }
 }
 // 1.8.0: afterMode — 'end'(작업 종료 시점 = 진짜 수정후) / 'view'(작업후 미기록이라 열람 시점의 현재 상태로 대체).
 //   사용자 지적(2026-10-20): 열람 시점 스냅샷을 '작업후'처럼 보여주면 수정후가 아니라 '현재'와 비교하게 된다 → 모드를 기록하고 UI/diff 제목에 구분 표시.
 //   'view' 로 기록된 뒤 실제 종료(finish 'end')가 오면 덮어쓴다. 이미 'end' 인 이력은 'view' 로 덮어쓰지 않는다.
 function finish(p, dir, exit, afterMode) {
+  if ((afterMode || 'end') === 'end') LIVE.delete(dir);
   if (!dir || !fs.existsSync(path.join(dir, 'meta.json'))) return;
   if ((afterMode || 'end') === 'end') recStop(dir, 1500); // 2026-11-24 Console 녹화 닫기(마지막 표시까지)
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
@@ -164,7 +184,7 @@ function currentSnapshot(p, meta) {
 
 let panel = null;
 function open(api) {
-  const render = () => { const p = api.paths(); panel.webview.html = html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || ''); };
+  const render = () => { const p = api.paths(); panel.webview.html = html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || '', liveOf(p)); };
   if (panel) { panel.reveal(); render(); return; }
   panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, Vibe Manager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
@@ -183,11 +203,12 @@ function open(api) {
 }
 // 2026-11-26 R181: VM 웹뷰 공용 글래스모피즘 양식(orchestra.js:73~76 의 :root 변수, body 배경, .glass 규칙). Revision 창 목록(#l), 상세(#r) 상자에 씀
 const GLASS_CSS = require('./webview-kit').glassCss(); // 2026-11-26 개선안 20261126164322_SELF: 공용 모듈로 옮김(글자 같음)
-function html(items, mode, sel) {
+function html(items, mode, sel, isLive) {
+  isLive = isLive || (() => false);
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const groups = {}; for (const it of items) { const k = mode === 'date' ? it.date : it.id; (groups[k] = groups[k] || []).push(it); }
   const keys = Object.keys(groups).sort((a, b) => mode === 'date' ? b.localeCompare(a) : a.localeCompare(b));
-  const row = it => `<div class="it${it.dir === sel ? ' sel' : ''}" tabindex="0" data-dir="${esc(it.dir)}"><b>${esc(it.id)}</b> <span class="task">${esc(it.task)}</span> <span class="when">${esc(fmtLocal(it.start))}</span> <span class="st ${it.exit === 0 ? 'ok' : it.end ? 'bad' : 'run'}">${it.exit === 0 ? '✓' : it.end ? `exit ${esc(it.exit)}` : '진행중/미종료'}</span> <span class="n">${it.changed ? `변경 ${it.changed.length}` : ''}</span>${it.id && it.id !== NOID ? ` <a class="wb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기">↗</a>` : ''}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>`; // 2026-11-26 R151: 화면 ID 행 오른쪽 ↗ = 그 화면 Workbench(jobs.js openWb 와 같은 경로)
+  const row = it => `<div class="it${it.dir === sel ? ' sel' : ''}" tabindex="0" data-dir="${esc(it.dir)}"${isLive(it) ? ' data-live="1"' : ''}><b>${esc(it.id)}</b> <span class="task">${esc(it.task)}</span> <span class="when">${esc(fmtLocal(it.start))}</span> <span class="st ${it.exit === 0 ? 'ok' : it.end ? 'bad' : 'run'}">${it.exit === 0 ? '✓' : it.end ? `exit ${esc(it.exit)}` : isLive(it) ? '진행중' : '미종료'}</span>${isLive(it) ? ` <span class="n">${elSpan(it)}</span>` : ''} <span class="n">${it.changed ? `변경 ${it.changed.length}` : ''}</span>${it.id && it.id !== NOID ? ` <a class="wb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기">↗</a>` : ''}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>`; // 2026-11-26 R151: 화면 ID 행 오른쪽 ↗ = 그 화면 Workbench(jobs.js openWb 와 같은 경로)
   const left = keys.map(k => `<details open><summary>${esc(k)} <span class="n">(${groups[k].length})</span></summary>${groups[k].map(row).join('')}</details>`).join('');
   const cur = items.find(i => i.dir === sel); let right = '<div class="hint">왼쪽에서 이력을 선택하면 변경 파일 목록이 나옵니다. 파일 클릭 = 작업전 ↔ 작업후 diff.</div>';
   if (cur) {
@@ -227,23 +248,62 @@ document.querySelectorAll('.live').forEach(b=>b.onclick=ev=>{ev.stopPropagation(
 document.querySelectorAll('.it,.f,a.wb').forEach(e=>e.addEventListener('keydown',ev=>{if(ev.target!==e||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();ev.stopPropagation();e.click();})); // 2026-11-28 개선안 20261128200412_VISION: Tab 으로 고른 행, 링크를 Enter, Space 로 엶(안의 단추는 단추 자체 동작)
 const od=document.getElementById('od');if(od)od.onclick=()=>vscode.postMessage({type:'openDir',dir:SEL});
 const del=document.getElementById('del');if(del)del.onclick=()=>vscode.postMessage({type:'delete',dir:SEL});
+/* 2026-12-02 R311: 진행 중 행 경과 1초 갱신, 다시 그린 뒤 목록 위치. 초점 되돌림(fRestore) 뒤에 맞춤 */
+${elText.toString()}
+${histTick.toString()}
+${histScroll.toString()}
+setInterval(histTick,1000);const HS=Object.assign({top:{},seen:[]},(vscode.getState()||{}).hs||{});
+setTimeout(()=>histScroll(document.getElementById('l'),${JSON.stringify(mode)},HS,()=>vscode.setState(Object.assign({},vscode.getState()||{},{hs:HS}))),0);
+/* 2026-11-30 개선안 20261130104055_SELF_2(R282): 다시 그려도 초점이 있던 행, 링크, 파일, 단추에 초점을 다시 둠. 창에 초점이 없으면 초점이 돌아올 때 1번. 다른 setState 값(q, lw, collapsed)은 유지 */
+const fKey=e=>!e||!e.matches?'':e.id?'#'+e.id:e.matches('.it')?'it|'+e.dataset.dir:e.matches('a.wb')?'wb|'+e.closest('.it').dataset.dir:e.matches('.f')?'f|'+SEL+'|'+e.dataset.file:e.matches('.live')?'live|'+SEL+'|'+e.dataset.file:e.matches('.tabs button[data-m]')?'m|'+e.dataset.m:'';
+const fSaved=(vscode.getState()||{}).focus||'';
+document.addEventListener('focusin',e=>vscode.setState(Object.assign({},vscode.getState()||{},{focus:fKey(e.target)})));
+function fRestore(){if(!fSaved||(document.activeElement&&document.activeElement!==document.body))return;const t=[...document.querySelectorAll('.it,a.wb,.f,.live,button,input')].find(x=>fKey(x)===fSaved);if(t)t.focus();}
+if(document.hasFocus())fRestore();else window.addEventListener('focus',fRestore,{once:true});
 </script></body></html>`;
 }
 // 워크벤치 내부 탭용: 콘텐츠 영역만 반환 (events 는 workbench.js 에서 history:* 로 처리)
 const SRC = { menu: ['📋', '메뉴'], prompt: ['💬', '프롬프트'], chain: ['🔗', '체인 단계'], task: ['⚙️', '작업'] };
 const srcOf = it => it.source || (it.task === 'claude' ? 'prompt' : 'task');
-const durOf = it => { const a = new Date(it.start).getTime(), b = new Date(it.end).getTime(); if (isNaN(a) || isNaN(b) || b < a) return ''; const s = Math.round((b - a) / 1000); return s < 60 ? `${s}초` : s < 3600 ? `${Math.floor(s / 60)}분 ${s % 60}초` : `${Math.floor(s / 3600)}시간 ${Math.floor(s % 3600 / 60)}분`; };
+const durOf = it => { const a = new Date(it.start).getTime(), b = new Date(it.end).getTime(); return isNaN(a) || isNaN(b) || b < a ? '' : elText(b - a); };
+// 2026-12-02 개선안 20261130173531_SELF(R311): 아래 함수 4개(elText, histTick, histScroll, histBoot)는 웹뷰에서도 돎. 함수 원문을 단독 Revision 창 script 와 Workbench History 조각에 끼워 넣음
+function elText(ms) { const s = Math.max(0, Math.round(ms / 1000)); return s < 60 ? s + '초' : s < 3600 ? Math.floor(s / 60) + '분 ' + s % 60 + '초' : Math.floor(s / 3600) + '시간 ' + Math.floor(s % 3600 / 60) + '분'; }
+function histTick() { document.querySelectorAll('.hist-root .el[data-t0],#l .el[data-t0]').forEach(e => { const t = elText(Date.now() - Number(e.dataset.t0)); if (e.textContent !== t) e.textContent = t; }); }
+function histScroll(L, key, st, save) {
+  if (!L) return;
+  const go = () => {
+    if (!L.isConnected) return true;
+    if (!L.clientHeight) return false;
+    const rows = [...L.querySelectorAll('[data-live]')];
+    const row = rows.find(r => !st.seen.includes(r.dataset.dir) && r.getClientRects().length > 0);
+    L.scrollTop = st.top[key] || 0;
+    if (row) { const r = row.getBoundingClientRect(), b = L.getBoundingClientRect(); if (r.top < b.top) L.scrollTop += r.top - b.top; else if (r.bottom > b.bottom) L.scrollTop += r.bottom - b.bottom; }
+    st.seen = rows.map(r => r.dataset.dir); st.top[key] = L.scrollTop; save();
+    L.addEventListener('scroll', () => { if (!L.clientHeight) return; st.top[key] = L.scrollTop; save(); });
+    return true;
+  };
+  if (!go()) { const t = setInterval(() => { if (go()) clearInterval(t); }, 300); }
+}
+const elSpan = it => { const t0 = new Date(it.start).getTime(); return `경과 <span class="el" data-t0="${t0}">${elText(Date.now() - t0)}</span>`; };
+// Workbench 는 받은 HTML 을 innerHTML 로 넣어 script 가 돌지 않음. 빈 그림의 onerror 로 1번 실행. 목록 위치와 1초 갱신은 window.__vmHist 1벌(Revision, Task 상자별)
+function histBoot(img) {
+  const W = window.__vmHist || (window.__vmHist = { box: {}, timer: setInterval(histTick, 1000) });
+  const R = img.closest('.hist-root'); if (!R) return;
+  const k = img.dataset.k, v = k.split('|')[0];
+  histScroll(R.querySelector('.hist-l'), k, W.box[v] || (W.box[v] = { top: {}, seen: [] }), () => {});
+}
+const BOOT = [elText, histTick, histScroll, histBoot].map(f => f.toString()).join('\n') + '\nhistBoot(this);';
 function innerHtml(p, mode, sel, src, view) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  mode = mode || 'date'; src = src || 'all'; view = view === 'task' ? 'task' : 'rev';
+  const isLive = liveOf(p); mode = mode || 'date'; src = src || 'all'; view = view === 'task' ? 'task' : 'rev';
   const all = view === 'rev' ? list(p).filter(it => it.scope !== 'none') : list(p); const items = view === 'rev' || src === 'all' ? all : all.filter(it => srcOf(it) === src);
   const groups = {}; for (const it of items) { const k = mode === 'date' ? it.date : it.id; (groups[k] = groups[k] || []).push(it); }
   const keys = Object.keys(groups).sort((a, b) => mode === 'date' ? b.localeCompare(a) : a.localeCompare(b));
-  const stOf = it => it.exit === 'event' ? ['ok', '▶ 실행'] : it.exit === 0 ? ['ok', '✓'] : it.end ? ['bad', `exit ${it.exit}`] : ['run', '진행중'];
+  const stOf = it => it.exit === 'event' ? ['ok', '▶ 실행'] : it.exit === 0 ? ['ok', '✓'] : it.end ? ['bad', `exit ${it.exit}`] : ['run', isLive(it) ? '진행중' : '미종료'];
   const row = it => { const [ic] = SRC[srcOf(it)] || ['•']; const [sc, sl] = stOf(it); const title = it.label || (srcOf(it) === 'prompt' ? (it.text || it.note || '').replace(/\s+/g, ' ').slice(0, 70) : it.task);
     // 2026-11-17 사용자: 검색 — 행 검색 문자열(data-s) = 화면 ID · 메뉴 이름 · 작업 · 프롬프트 원문 · 메모 · 출처 · 시각 · 상태 · 변경 파일 경로 (소문자)
     const hs = [it.id === NOID ? '' : it.id, it.label, it.task, it.text, it.note, it.job ? `업무 작업 ${it.job}` : '', (SRC[srcOf(it)] || [, ''])[1], fmtLocal(it.start), sl, ...(it.changed || []).map(c => c.file)].filter(Boolean).join(' ').replace(/\s+/g, ' ').toLowerCase();
-    return `<div class="hit${it.dir === sel ? ' hsel' : ''}" tabindex="0" data-dir="${esc(it.dir)}" data-s="${esc(hs)}"><span title="${esc((SRC[srcOf(it)] || [, ''])[1])}">${ic}</span> <span class="when">${esc(mode === 'date' ? fmtTime(it.start) : fmtLocal(it.start))}</span> <b>${esc(it.id === NOID ? '' : it.id)}</b> <span class="task">${esc(title)}</span>${it.job ? ` <span class="n" title="업무 작업 ${esc(it.job)} 에서 실행">업무 작업</span>` : ''} <span class="st ${sc}">${esc(sl)}</span> <span class="n">${durOf(it)}${it.changed && it.changed.length ? ` · 변경 ${it.changed.length}` : ''}${it.afterMode === 'view' ? ' · 작업후 미기록(열람시점 비교)' : ''}</span>${it.id && it.id !== NOID ? ` <a class="lk hwb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click();}" onclick="event.stopPropagation();vscode.postMessage({type:'orch:openWb',screen:this.dataset.wb})">↗</a>` : ''}</div>`; };
+    return `<div class="hit${it.dir === sel ? ' hsel' : ''}" tabindex="0" data-dir="${esc(it.dir)}" data-id="${esc(it.id === NOID ? '' : String(it.id || '').toUpperCase())}" data-s="${esc(hs)}"${isLive(it) ? ' data-live="1"' : ''}><span title="${esc((SRC[srcOf(it)] || [, ''])[1])}">${ic}</span> <span class="when">${esc(mode === 'date' ? fmtTime(it.start) : fmtLocal(it.start))}</span> <b>${esc(it.id === NOID ? '' : it.id)}</b> <span class="task">${esc(title)}</span>${it.job ? ` <span class="n" title="업무 작업 ${esc(it.job)} 에서 실행">업무 작업</span>` : ''} <span class="st ${sc}">${esc(sl)}</span> <span class="n">${isLive(it) ? elSpan(it) : durOf(it)}${it.changed && it.changed.length ? ` · 변경 ${it.changed.length}` : ''}${it.afterMode === 'view' ? ' · 작업후 미기록(열람시점 비교)' : ''}</span>${it.id && it.id !== NOID ? ` <a class="lk hwb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click();}" onclick="event.stopPropagation();vscode.postMessage({type:'orch:openWb',screen:this.dataset.wb})">↗</a>` : ''}</div>`; };
     // 2026-11-26 R151: Workbench History 탭 행 ↗ = workbench.js 'orch:openWb' → openForScreen(jobs.js:114 와 같은 함수). 행 선택(.hit 클릭)으로 번지지 않게 stopPropagation
   const left = keys.map(k => `<details open><summary>${mode === 'date' ? '📅' : '🎯'} ${esc(k === NOID ? '(화면 ID 없음)' : k)} <span class="n">(${groups[k].length})</span></summary>${groups[k].map(row).join('')}</details>`).join('');
   const cur = items.find(i => i.dir === sel);
@@ -258,7 +318,7 @@ function innerHtml(p, mode, sel, src, view) {
       ? `<div class="hint" style="color:var(--warn)">이 이력은 작업 종료 시점의 '수정후' 가 기록되지 않아 <b>열람 시점(${esc(fmtLocal(cur.afterAt, 16))}) 의 현재 상태</b>와 비교 중입니다. 그 사이 다른 작업의 변경이 섞여 있으면 구분하지 못합니다.</div>`
       : `<div class="hint">수정전 = ${esc(fmtLocal(cur.start))} 작업 시작 직전 · 수정후 = ${esc(fmtLocal(cur.end))} 작업 종료 시점 (로컬 시간)</div>`;
     const [sic, slb] = SRC[srcOf(cur)] || ['•', srcOf(cur)];
-    const runInfo = `<table class="hkv"><tr><td>출처</td><td>${sic} ${esc(slb)}${cur.label ? ` · <b>${esc(cur.label)}</b>` : ''}</td></tr><tr><td>화면</td><td>${esc(cur.id === NOID ? '(없음)' : cur.id)}</td></tr><tr><td>작업</td><td>${esc(cur.task)}${cur.note && cur.note !== cur.label ? ` — ${esc(cur.note)}` : ''}</td></tr><tr><td>시각</td><td>${esc(fmtLocal(cur.start))}${cur.end ? ` → ${esc(fmtTime(cur.end))} (${durOf(cur)})` : ' (진행중)'}</td></tr><tr><td>결과</td><td>${cur.exit === 'event' ? '실행(즉시 종료 메뉴)' : cur.exit === 0 ? '✓ 성공' : cur.end ? `✖ exit ${esc(cur.exit)}` : '진행중'}</td></tr>${cur.user ? `<tr><td>사용자</td><td>${esc(cur.user)}${cur.host ? ' @ ' + esc(cur.host) : ''}</td></tr>` : ''}</table>${cur.text ? `<details${srcOf(cur) === 'prompt' ? ' open' : ''}><summary>${srcOf(cur) === 'prompt' ? '💬 프롬프트 원문' : '📝 전송 프롬프트'}</summary><pre class="hpre">${esc(cur.text)}</pre></details>` : ''}`;
+    const runInfo = `<table class="hkv"><tr><td>출처</td><td>${sic} ${esc(slb)}${cur.label ? ` · <b>${esc(cur.label)}</b>` : ''}</td></tr><tr><td>화면</td><td>${esc(cur.id === NOID ? '(없음)' : cur.id)}</td></tr><tr><td>작업</td><td>${esc(cur.task)}${cur.note && cur.note !== cur.label ? ` — ${esc(cur.note)}` : ''}</td></tr><tr><td>시각</td><td>${esc(fmtLocal(cur.start))}${cur.end ? ` → ${esc(fmtTime(cur.end))} (${durOf(cur)})` : isLive(cur) ? ` (진행중, ${elSpan(cur)})` : ' (끝 기록 없음)'}</td></tr><tr><td>결과</td><td>${cur.exit === 'event' ? '실행(즉시 종료 메뉴)' : cur.exit === 0 ? '✓ 성공' : cur.end ? `✖ exit ${esc(cur.exit)}` : isLive(cur) ? '진행중' : '미종료'}</td></tr>${cur.user ? `<tr><td>사용자</td><td>${esc(cur.user)}${cur.host ? ' @ ' + esc(cur.host) : ''}</td></tr>` : ''}</table>${cur.text ? `<details${srcOf(cur) === 'prompt' ? ' open' : ''}><summary>${srcOf(cur) === 'prompt' ? '💬 프롬프트 원문' : '📝 전송 프롬프트'}</summary><pre class="hpre">${esc(cur.text)}</pre></details>` : ''}`;
     if (view === 'task') { // 2026-11-24 사용자: Task 이력 = 그 실행의 Console 내용(폴더 열기, 수정전/수정후는 Revision 에서만)
       // 2026-11-26 R198: 녹화(console.jsonl)가 있으면 녹화 다시 보기 단추만 둠. 로그 파일 목록과 hist-log 단추는 녹화 없는 예전 이력에만
       const recOn = hasRec(cur.dir); const cl = recOn ? { files: [], how: '' } : consoleLogs(p, cur); const lp = f => path.relative(p.root, f).split(path.sep).join('/');
@@ -272,6 +332,7 @@ function innerHtml(p, mode, sel, src, view) {
   return `<div class="hist-root">
     <div class="hist-top" data-mode="${mode === 'screen' ? 'screen' : 'date'}">${view === 'task' ? `${sb('all', '전체')}${sb('menu', '메뉴')}${sb('prompt', '프롬프트')}${sb('chain', '체인 단계')}${sb('task', '작업')} ` : ''}<span class="n">${items.length}건 · .vibe/history</span><span class="hqw"><input class="hq" type="search" autocomplete="off" spellcheck="false" placeholder="${view === 'task' ? '검색: 화면 ID, 메뉴, 프롬프트, 파일' : '검색: 화면 ID, 작업, 파일'}" aria-label="검색"><span class="hqn"></span></span></div>
     <div class="hist-cols"><div class="hist-l">${left || (view === 'task' ? '<div class="hint">실행 내역 없음. VM 메뉴를 실행하거나 프롬프트를 보내면 쌓입니다.</div>' : '<div class="hint">이력 없음. 파이프라인/수선/PKG/등록 작업을 실행하면 작업 전·후 스냅샷이 쌓입니다.</div>')}</div><div class="hist-r">${right}</div></div>
+    <img hidden alt="" data-k="${esc(`${view}|${mode}|${src}`)}" src="data:," onerror="${esc(BOOT)}">
   </div>`;
 }
 

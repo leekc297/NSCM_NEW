@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 331,
-  "at": "2026-11-24T18:06:25.733Z",
-  "user": "hoonlee_cns",
+  "dur": 254,
+  "at": "2026-12-01T11:35:33.081Z",
+  "user": "minyonglee1",
   "test": "Insert 행 Division(D4)"
  }
 ]

@@ -1,0 +1,30 @@
+{
+  "id": "20261201163041_SELF",
+  "at": "2026-12-01T16:30:41+09:00",
+  "ms": 1796110241637,
+  "source": "self",
+  "status": "pending",
+  "sig": "judge.py 와 mapping_trace.py 의 ene 요약 읽기에도 갱신 안 된 종류 제외 적용",
+  "title": "judge.py 와 mapping_trace.py 의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용",
+  "evidence": "judge.py '화면 단위 규칙 ← E2E smoke/auth 요약' 구간은 e2e_paths.summary_path(mid) 행을 e2e_suite.json 확인 없이 읽어 access, buttons, authcrud, cascade 를 J2, J1, C1 판정에 씀. mapping_trace.py:745 ev_e2e 도 같음",
+  "targets": [
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/verify/mapping_trace.py"
+  ],
+  "before_after": "변경 전: auth 실행이 실패해도 지난 auth 행으로 J2, J1, C1 판정. 변경 후: e2e_suite_ingest.not_fresh 인 종류의 행은 쓰지 않고 미측정으로 남김",
+  "verify": "임시 폴더 표본(auth fresh false + 지난 요약 = J2 PASS 아님, fresh true = 종전 판정)",
+  "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130233508_VISION",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

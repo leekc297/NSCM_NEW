@@ -1,0 +1,6 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,groupMgmt,DELETE
+ADMIN,System Administrator,groupMgmt,SAVE
+ADMIN,System Administrator,groupMgmt,INSERT
+ADMIN,System Administrator,groupMgmt,SEARCH
+SCM PI Admin,SCM PI Admin,groupMgmt,SEARCH

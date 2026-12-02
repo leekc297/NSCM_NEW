@@ -1,0 +1,29 @@
+{
+  "id": "20261201162928_SELF",
+  "at": "2026-12-01T16:29:28+09:00",
+  "ms": 1796110168529,
+  "source": "self",
+  "status": "pending",
+  "sig": "md_tables 가 칸 안의 | 를 칸 구분으로 나눔",
+  "title": "md_tables 가 칸 안의 \\| 를 칸 구분으로 나눔",
+  "evidence": "SSP0019 business_analysis.md R2 행이 머리글 4칸인데 6칸으로 나뉨(md_tables 실행 출력). md_tables, md_blocks_simple 이 split('|') 사용",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "split('|') → 역슬래시가 앞에 없는 | 에서만 나누고 \\| 는 | 로 되돌림",
+  "verify": "31화면 두 절의 표에서 머리글과 칸 수가 다른 행 1건 → 0건",
+  "rollback": "tools/Docs/make_docs.py 백업본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130214206_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,36 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,ContributeSalesList,COLUMN_SETUP
+ADMIN,System Administrator,ContributeSalesList,DELETE
+ADMIN,System Administrator,ContributeSalesList,EDIT
+ADMIN,System Administrator,ContributeSalesList,EXCEL
+ADMIN,System Administrator,ContributeSalesList,INSERT
+ADMIN,System Administrator,ContributeSalesList,SP_VER
+ADMIN,System Administrator,ContributeSalesList,SAVE
+ADMIN,System Administrator,ContributeSalesList,SEARCH
+ADMIN,System Administrator,lookupProject,SEARCH
+ADMIN,System Administrator,versionPopup,SEARCH
+DM ADMIN,DM Administrator,ContributeSalesList,COLUMN_SETUP
+DM ADMIN,DM Administrator,ContributeSalesList,DELETE
+DM ADMIN,DM Administrator,ContributeSalesList,EDIT
+DM ADMIN,DM Administrator,ContributeSalesList,EXCEL
+DM ADMIN,DM Administrator,ContributeSalesList,INSERT
+DM ADMIN,DM Administrator,ContributeSalesList,SP_VER
+DM ADMIN,DM Administrator,ContributeSalesList,SAVE
+DM ADMIN,DM Administrator,ContributeSalesList,SEARCH
+DM ADMIN,DM Administrator,lookupProject,SEARCH
+DM ADMIN,DM Administrator,versionPopup,SEARCH
+DM Viewer,DM Viewer,ContributeSalesList,COLUMN_SETUP
+DM Viewer,DM Viewer,ContributeSalesList,EXCEL
+DM Viewer,DM Viewer,ContributeSalesList,SEARCH
+DM Viewer,DM Viewer,ContributeSalesList,SP_VER
+DM Viewer,DM Viewer,lookupProject,SEARCH
+DM Viewer,DM Viewer,versionPopup,SEARCH
+SCM PI Admin,SCM PI Admin,ContributeSalesList,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,ContributeSalesList,EXCEL
+SCM PI Admin,SCM PI Admin,ContributeSalesList,DELETE
+SCM PI Admin,SCM PI Admin,ContributeSalesList,INSERT
+SCM PI Admin,SCM PI Admin,ContributeSalesList,SAVE
+SCM PI Admin,SCM PI Admin,ContributeSalesList,SEARCH
+SCM PI Admin,SCM PI Admin,ContributeSalesList,SP_VER
+SCM PI Admin,SCM PI Admin,lookupProject,SEARCH
+SCM PI Admin,SCM PI Admin,versionPopup,SEARCH

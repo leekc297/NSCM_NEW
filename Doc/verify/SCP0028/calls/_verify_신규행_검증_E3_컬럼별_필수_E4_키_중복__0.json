@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 348,
-  "at": "2026-11-24T18:12:49.211Z",
-  "user": "bindy122678",
+  "dur": 229,
+  "at": "2026-12-01T13:48:47.614Z",
+  "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 296,
-  "at": "2026-11-24T18:12:58.108Z",
-  "user": "bindy122678",
+  "dur": 233,
+  "at": "2026-12-01T13:48:55.401Z",
+  "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  }
 ]

@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 버튼\\ 경로\\ 메시지·모달\\ 조건\\(E4·B3·B4·G4\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 필터\\ 항목·연속\\ 조회\\ 본문\\(K1·G6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 동적\\ 칸\\ 정렬·방향키\\ 응답\\(K1·L1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 필터\\ 유지\\ 재조회\\(K1\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,18 +116,18 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)",
+              "title": "필터 항목·연속 조회 본문(K1·G6)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 600000,
+                  "timeout": 420000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,32 +137,104 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 210874,
+                      "duration": 103542,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[required 팝업] From Site: 후보 없음(목록 0개) ← 'From Site 값은 필수 입력 항목입니다. Confirm'\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:49:35.913Z",
+                      "startTime": "2026-12-01T11:32:38.561Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read1\\artifacts\\_verify-정합검증-SCP0028-verify-버튼-경로-메시지·모달-조건-E4·B3·B4·G4--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-48c1ea53e1a50e291256",
+              "id": "d557cdbda6ec1bc6afb1-96c9754c8026213647ef",
               "file": "_verify.spec.ts",
-              "line": 2645,
+              "line": 2939,
+              "column": 7
+            },
+            {
+              "title": "동적 칸 정렬·방향키 응답(K1·L1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13591,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] SCP0028 동적 칸 정렬·방향키 응답(K1·L1): 화면 지문 다름, 주소로 다시 엶\n"
+                        },
+                        {
+                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(grantPermissions), 시험 2개가 이어 씀\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:34:25.639Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-5376de492a799b9ecf29",
+              "file": "_verify.spec.ts",
+              "line": 2976,
+              "column": 7
+            },
+            {
+              "title": "필터 유지 재조회(K1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10730,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:34:39.269Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-ff5ff458986c03a3651c",
+              "file": "_verify.spec.ts",
+              "line": 3625,
               "column": 7
             }
           ]
@@ -178,9 +244,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:49:33.822Z",
-    "duration": 217327.34100000001,
-    "expected": 1,
+    "startTime": "2026-12-01T11:32:37.191Z",
+    "duration": 136656.476,
+    "expected": 3,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

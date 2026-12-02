@@ -1,0 +1,21 @@
+{
+  "id": "DMF0006",
+  "task": "UD.check.design",
+  "scope": "none",
+  "note": "ui_design.py check DMF0006 --part design",
+  "start": "2026-11-30T12:33:12+09:00",
+  "end": "2026-11-30T12:33:13+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "chain",
+  "label": "UI 설계서 내용 검사: 빠진 항목, 근거, 문장 규칙",
+  "text": "",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261130_115214",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T12-33-12_DMF0006_19_UI____________________________.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

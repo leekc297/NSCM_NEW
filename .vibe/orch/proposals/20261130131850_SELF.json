@@ -1,0 +1,180 @@
+{
+  "id": "20261130131850_SELF",
+  "at": "2026-11-30T13:18:50+09:00",
+  "ms": 1796012330892,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|폭npx이하에서n행이main을세로로바꿔업무화면선택영역side이실행",
+  "title": "사용자 지시 R303 같은 문제: tools/VibeManager/jobs.js:175 폭 760px 이하에서 259행이 .main 을 세로로 바꿔 업무, 화면 선택 영역(.side)이 실행 중 작업(.right) 위에 놓이고 높이를 80%까지 씀.",
+  "evidence": "규칙 R303 \"실행 중 작업과 같은 화면에 있는 보조 카드(BATCH JOB, 지난 목록, 설정)는 기본 높이를 요약 줄로 제한하고 상세 목록은 접어 두거나 카드 안에서 스크롤해 실행 중 작업이 첫 화면에 보이게 함\" (원래 지시 2026-11-30 11:37 \"BATCH JOB 이 상단에 큰 공간을 차지하고 있어서 실행중인 JOB 이 한눈에 보이지 않네요.\") · tools/VibeManager/jobs.js:175 @media (max-width:760px){.side{max-height:80%}}",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "실행 중 작업이 있을 때 .main 에 표시 클래스(예: hasRun)를 켜고(paintJob, paintRunBar 에서 JOBS 또는 job 상태가 running, pausing, paused 인지로 판정) 760px 이하에서 .main.hasRun .right{order:-1} 과 .main.hasRun .side{max-height:45%} 를 259행 뒤에 둠. 실행 중 작업이 없으면 지금 80% 유지(2026-11-23 사용자 지시, 입력 칸 잘림). .side 안 스크롤과 시작 단추 고정(291행), 접기 단추는 그대로 둠",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T20:06:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T20:06:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3211, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:05:22), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self2006"
+    },
+    {
+      "at": "2026-12-01T20:06:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T20:15:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3220, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T20:15:55+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_ (run_all.js 는 묶음 지시로 실행 금지(VMO 게이트가 1회 실행). 나머지는 실행함: node --)"
+    },
+    {
+      "at": "2026-12-01T20:15:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 20:07:20): node --check CHECK_OK, t_webview_syntax.js ALL PASS(R303 검사 없음), doc_style 'jobs.js | 문장 72 | 위반 0', jobs.js 안 hasRun 0건 → 반영 뒤(20:07:47): node --check jobs.js CHECK_OK, t_webview_syntax.js CHECK2_OK, t_webview_syntax.js ALL PASS('PASS jobs R303' 4건, 'PASS jobs R2: 좁은 창 .s · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T20-06-53_20261130131850SELF_claude_orch.log",
+      "sec": 115,
+      "costUsd": 0.9599394,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T20:42:44+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T20:42:09+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    },
+    {
+      "at": "2026-12-02T06:55:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 작업과 같은 화면에 있는 보조 카드(BATCH JOB, 지난 목록, 설정)는 기본 높이를 요약 줄로 제한하고 상세 목록은 접어 두거나 카드 안에서 스크롤해 실행 중 작업이 첫 화면에 보이게 함 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R303|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796123195524,
+  "autoFp": "0ec5f5156a",
+  "applyStartMs": 1796123212808,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 지시로 실행 금지(VMO 게이트가 1회 실행). 나머지는 실행함: node --check tools/VibeManager/jobs.js CHECK_OK, node tools/VibeManager/test/t_webview_syntax.js ALL PASS(jobs R303 4건 PASS)",
+      "status": "closed",
+      "at": "2026-12-01T20:08:51+09:00",
+      "closedAt": "2026-12-01T20:42:44+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T20:42:09+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T20:08:51+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3220, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self2006",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1796123755035,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시로 실행 금지(VMO 게이트가 1회 실행). 나머지는 실행함: node --check tools/VibeManager/jobs.js CHECK_OK, node tools/VibeManager/test/t_webview_syntax.js ALL PASS(jobs R303 4건 PASS)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 20:07:20): node --check CHECK_OK, t_webview_syntax.js ALL PASS(R303 검사 없음), doc_style 'jobs.js | 문장 72 | 위반 0', jobs.js 안 hasRun 0건 → 반영 뒤(20:07:47): node --check jobs.js CHECK_OK, t_webview_syntax.js CHECK2_OK, t_webview_syntax.js ALL PASS('PASS jobs R303' 4건, 'PASS jobs R2: 좁은 창 .side 높이 80% 하나'), doc_style 'jobs.js | 문장 72 | 위반 0', jobs.js CRLF 유지. 20:08:33 까지 시험 16개 ALL PASS: claim_overlap, job_autodel, job_list, job_resume, job_runner, job_tidy, job_unv, jobs_focus, jobs_recent, jobs_prog_scroll, orch_stopleak, orch_usercheck, orch_userrule, uidesign_job, usercheck_u17_u28, webview_kit. 이 중 반영 전에 잰 것은 jobs_recent, jobs_focus, job_list, uidesign_job, webview_kit 5개(ALL PASS)이고 나머지 11개는 반영 뒤만 잼",
+    "note": "t_orch_ccwork.js 는 같은 묶음의 다른 안 대상이라 실행하지 않음. 시작 때 grep -l 파일명 검색에 test/t_*.js 전체가 들어가 다른 안 대상 시험 파일도 1회 검색됨(고치지 않음). 실화면(VMW 폭 760px 이하)은 창 다시 로드가 필요해 미확인. 되돌리기 = VMO 백업 tools/VibeManager/jobs.js.bak_<날짜>_self<시각>"
+  },
+  "snap": "prop_20261130131850_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 244,
-  "at": "2026-11-24T18:02:39.319Z",
-  "user": "fran.d.k",
+  "dur": 231,
+  "at": "2026-12-01T11:42:32.402Z",
+  "user": "jungyu9.kim",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  }
 ]

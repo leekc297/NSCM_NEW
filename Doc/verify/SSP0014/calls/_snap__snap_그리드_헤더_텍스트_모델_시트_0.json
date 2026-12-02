@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 464,
-  "at": "2026-11-24T18:14:01.058Z",
-  "user": "jungyu9.kim",
+  "rows": 8615,
+  "dur": 317,
+  "at": "2026-12-01T11:27:27.742Z",
+  "user": "minyonglee1",
   "test": "@snap 그리드 헤더 텍스트(모델) ×시트"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 511,
-  "at": "2026-11-24T18:14:04.509Z",
-  "user": "jungyu9.kim",
+  "dur": 337,
+  "at": "2026-12-01T11:27:31.092Z",
+  "user": "minyonglee1",
   "test": "@snap 그리드 헤더 텍스트(모델) ×시트"
  }
 ]

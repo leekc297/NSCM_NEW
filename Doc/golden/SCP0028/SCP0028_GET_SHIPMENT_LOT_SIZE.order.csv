@@ -1,2 +1,2 @@
-﻿set,asis_rows,tobe_rows,common_rows,asis_only,tobe_only,uniq_rows,order,first_mismatch,sentinel_cols,null_order_cols,capped
-1,20,20,20,0,0,20,PASS,,,,
+﻿set,asis_rows,tobe_rows,common_rows,asis_only,tobe_only,uniq_rows,order,first_mismatch,sentinel_cols,null_order_cols,capped,order_basis
+1,20,20,20,0,0,20,PASS,,,,,"AS-IS ORDER BY 키 DIVISION_ID,OPERATION_GROUP_ID,FROM_SITE,TO_SITE,ITEM_ID,TRANS_MODE_CODE"

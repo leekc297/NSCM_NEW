@@ -1,0 +1,26 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,button/SAVE,button/SAVE,PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA,
+TW002,W,button/SEARCH,button/SEARCH,PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA,
+TW003,W,group/SEARCH,group/SEARCH,PKG_SYS0008.SYS0008_GET_USER_GR_DATA,
+TW004,W,menu/SAVE,menu/SAVE,PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA,
+TW005,W,menu/SEARCH,menu/SEARCH,PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA,
+TB001,B,button/SAVE,button/SAVE,PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA,
+TB002,B,button/SEARCH,button/SEARCH,PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA,
+TB003,B,group/SEARCH,group/SEARCH,PKG_SYS0008.SYS0008_GET_USER_GR_DATA,
+TB004,B,menu/SAVE,menu/SAVE,PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA,
+TB005,B,menu/SEARCH,menu/SEARCH,PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA,
+TG001,G,button,button,컬럼 10개,
+TG002,G,group,group,컬럼 2개,
+TG003,G,menu,menu,컬럼 10개,
+TM001,M,MSG00005,MSG00005,변경사항을 먼저 저장하세요.,MenuGrid.tsx:46 handleDblClick
+TM002,M,MSG00008,MSG00008,메뉴 권한을 먼저 부여하세요.,MenuGrid.tsx:51 handleDblClick
+TE001,E,handleFocus,ButtonGrid.tsx ButtonGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/group-menu/components/ButtonGrid.tsx:34
+TE002,E,handleFocus,GroupGrid.tsx GroupGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/group-menu/components/GroupGrid.tsx:51
+TE003,E,handleFocus,MenuGrid.tsx MenuGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/group-menu/components/MenuGrid.tsx:70
+TE004,E,handleDblClick,GroupGrid.tsx dblClick,handleDblClick,features/admin/src/pages/group-menu/components/GroupGrid.tsx:52
+TE005,E,handleDblClick,MenuGrid.tsx dblClick,handleDblClick,features/admin/src/pages/group-menu/components/MenuGrid.tsx:71
+TR001,R,"PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR003,R,"PKG_SYS0008.SYS0008_GET_USER_GR_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0008.SYS0008_GET_USER_GR_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR004,R,"PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR005,R,"PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

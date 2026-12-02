@@ -1,274 +1,317 @@
 {
  "rule_id": "A7",
- "hash": "70641638500e48a7",
+ "hash": "c5e1549458bac681",
  "groups": [
+  {
+   "rows": [
+    "AD-01b942bc"
+   ],
+   "why": "단독"
+  },
   {
    "rows": [
     "AD-0207067b"
    ],
-   "why": "호출 #20 SEARCH(divisionId 81_HG, KO)에만 있는 조회 조건이라 같은 조건의 행이 없다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-05912610"
    ],
-   "why": "호출 #28 USER_CHECK(ZZ_E2E_BAD_POPUP_KEY^sethlee^junha.hwang)에만 있는 userId 조합이라 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-132401f8"
-   ],
-   "why": "호출 #48 SEARCH(81_HM, EN)는 #21(81_HM, KO)과 언어 조건이 달라 같은 묶음이 아니다."
-  },
-  {
-   "rows": [
-    "AD-1710c6cd"
-   ],
-   "why": "호출 #19 SEARCH(divisionId 82, KO)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-18f17676"
    ],
-   "why": "호출 #38 USER_CHECK(eunjin.choiX^sethlee^junha.hwang)는 오타가 섞인 userId라 다른 입력이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-1a8b4904"
    ],
-   "why": "호출 #37 SEARCH(40, EN)는 #2(40, KO)와 언어 조건이 다르다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-1dcb0833"
+    "AD-2005dbd1"
    ],
-   "why": "호출 #6 SEARCH(divisionId 81, KO)에만 있는 조회 조건이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-202298af"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-2dc052ff"
    ],
-   "why": "호출 #22 SEARCH(81_ST, KO)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-48f19363"
    ],
-   "why": "호출 #26 SEARCH(itemId MTR465768A10)에만 있는 품목 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-4f3d407b"
+    "AD-5111db1a"
    ],
-   "why": "호출 #17 USER_CHECK(luping^sethlee^junha.hwang)에만 있는 userId 조합이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-628f2c6e"
+    "AD-5214f5f3"
    ],
-   "why": "호출 #43 SEARCH(userId eunjin.choi)에만 있는 사용자 조건이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-572491ef"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-639a8e90"
    ],
-   "why": "호출 #30 USER_CHECK는 잘못된 키가 세 번째 위치에 있어 다른 입력이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-6ad0b100"
+    "AD-69442692"
    ],
-   "why": "호출 #50 USER_CHECK(ZZ_E2E_BAD_KEY^sethlee^junha.hwang)에만 있는 userId 조합이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-6a692543"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-6dcea621"
    ],
-   "why": "호출 #21 SEARCH(81_HM, KO)는 #48(81_HM, EN)과 언어 조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-6f8295cb"
-   ],
-   "why": "호출 #15 USER_CHECK(njlilian^sethlee^junha.hwang)에만 있는 userId 조합이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-6fe6b4f5"
    ],
-   "why": "호출 #9 SEARCH(operationGroup E)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-7148789d"
    ],
-   "why": "호출 #29 USER_CHECK(eunjin.choi^ZZ_E2E_BAD_POPUP_KEY^junha.hwang)에만 있는 userId 조합이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-73e700aa"
+    "AD-73e38469"
    ],
-   "why": "호출 #45 SEARCH(userId unjin.cho, 부분 문자열)에만 있는 사용자 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-7abee9d9"
+    "AD-7461ebd7"
    ],
-   "why": "호출 #56 USER_CHECK는 잘못된 키가 끝에 있어 다른 입력이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-812bda7a"
+    "AD-83abfd55"
    ],
-   "why": "호출 #46 SEARCH는 사용자 두 명을 넣은 다중 userId 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-84de4a48"
    ],
-   "why": "호출 #8 SEARCH(operationGroup A)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-92362299"
+    "AD-90b2fa8d"
    ],
-   "why": "호출 #44 SEARCH(userId 대문자 EUNJIN.CHOI)는 대소문자 처리를 보는 별도 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-981e13f3"
+    "AD-93e0e379"
    ],
-   "why": "호출 #39 SEARCH(itemId MAMM9314U0A1-016)에만 있는 품목 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-9970b1d9"
    ],
-   "why": "호출 #23 SEARCH(81_UC, KO)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-a3faf1c0"
    ],
-   "why": "호출 #32 USER_CHECK는 잘못된 POPUP 키가 끝에 있어 다른 입력이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-ae15c161"
+    "AD-a4aab667"
    ],
-   "why": "호출 #42 SEARCH는 품목 두 개를 넣은 다중 itemId 조건이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-ad32f708"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-afc34bdf"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-b09d5d6e"
    ],
-   "why": "호출 #31 USER_CHECK(eunjin.choi^sethlee^ZZ_E2E_BAD_POPUP_KEY)에만 있는 userId 조합이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-b0d16abb"
    ],
-   "why": "호출 #2 SEARCH(40, KO, 나머지 조건 공란)인 기본 조회라 다른 행과 조건이 다르다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-b784e12c"
+    "AD-bad0acee"
    ],
-   "why": "호출 #40 SEARCH(소문자 itemId)는 대소문자 처리를 보는 별도 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-beb5f8ea"
+    "AD-bd3d1050"
    ],
-   "why": "호출 #54 USER_CHECK(luping^sethlee^ZZ_E2E_BAD_KEY^junha.hwang)에만 있는 userId 조합이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-be5b6154"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-bfadcbd6"
    ],
-   "why": "호출 #33 SEARCH(40, CN)에만 있는 언어 조건이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-c1ca13fb"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-c28d25e0"
    ],
-   "why": "호출 #7 SEARCH(81_HD, KO)에만 있는 조회 조건이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-c90fcda9"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-ca51f11b"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-cc94b855"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-cd2a3186"
    ],
-   "why": "호출 #10 SEARCH(fromSite AZ00-E 하나)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-d2344784"
+    "AD-d83f652b"
    ],
-   "why": "호출 #47 SEARCH(itemId E2E)에만 있는 품목 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-dc9300bb"
+    "AD-dd4bfa80"
    ],
-   "why": "호출 #41 SEARCH(itemId AMM9314U0A1-01, 부분 문자열)에만 있는 품목 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-de3cb47b"
    ],
-   "why": "호출 #12 SEARCH(validYn Y)에만 있는 조회 조건이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-f25f3003"
    ],
-   "why": "호출 #13 SEARCH(validYn N)에만 있는 조회 조건이다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-f30915cd"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-f726844d"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-f8e5ef43"
    ],
-   "why": "호출 #11 SEARCH는 fromSite 여러 개를 넣은 다중 조건이다."
-  },
-  {
-   "rows": [
-    "AD-f912c28a"
-   ],
-   "why": "호출 #52 USER_CHECK(luping^ZZ_E2E_BAD_KEY^junha.hwang)에만 있는 userId 조합이다."
-  },
-  {
-   "rows": [
-    "AD-f929a7d5"
-   ],
-   "why": "호출 #65 SEARCH(itemId AMDAU0348A)에만 있는 품목 조건이다."
-  },
-  {
-   "rows": [
-    "AD-fbfb1c5f"
-   ],
-   "why": "호출 #55 USER_CHECK(luping^sethlee^ZZ_E2E_BAD_KEY)에만 있는 userId 조합이다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-fd99ee7f"
    ],
-   "why": "호출 #18 USER_CHECK(eunjin.choi^sethlee^junha.hwang)에만 있는 userId 조합이다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-32f63abf"
    ],
-   "why": "SHIPMENT_MODEL_PIC 전체의 공란 컬럼을 보는 행인데, SEARCH 원장 행은 짝 없음이라 같은 결과를 확인한다고 볼 수 없어 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-65f47f69"
    ],
-   "why": "USER_CHECK SP 전체의 공란 컬럼 0을 보는 행으로, 호출별 공통행 값 비교인 AD 행과 범위와 기대가 달라 단독으로 둔다."
+   "why": "단독"
   }
  ],
- "why": "",
- "by": "AI",
- "at": "2026-11-25 02:13:30",
- "cost": 0.248241
+ "why": "미측정 행 없음 — 중복 판단 생략",
+ "by": "코드",
+ "at": "2026-12-01 21:08:14",
+ "cost": 0,
+ "open": 0
 }

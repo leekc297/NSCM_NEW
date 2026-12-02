@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 400,
-  "at": "2026-11-24T18:09:43.559Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 327,
+  "at": "2026-12-01T11:28:31.876Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 561,
-  "at": "2026-11-24T18:09:49.179Z",
-  "user": "minyonglee1",
+  "dur": 354,
+  "at": "2026-12-01T11:28:37.296Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"user\":\"eunjin.choi\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 124,
-  "at": "2026-11-24T18:09:50.207Z",
-  "user": "minyonglee1",
+  "dur": 112,
+  "at": "2026-12-01T11:28:38.279Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -45,10 +45,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 308,
-  "at": "2026-11-24T18:09:50.334Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 369,
+  "at": "2026-12-01T11:28:38.498Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -58,10 +58,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 344,
-  "at": "2026-11-24T18:09:50.676Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 421,
+  "at": "2026-12-01T11:28:38.761Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"user\":\"sethlee\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 145,
-  "at": "2026-11-24T18:09:53.963Z",
-  "user": "minyonglee1",
+  "dur": 106,
+  "at": "2026-12-01T11:28:41.913Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -84,10 +84,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 285,
-  "at": "2026-11-24T18:09:54.085Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 274,
+  "at": "2026-12-01T11:28:42.021Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -97,10 +97,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 332,
-  "at": "2026-11-24T18:09:54.323Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 297,
+  "at": "2026-12-01T11:28:42.285Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -110,10 +110,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 273,
-  "at": "2026-11-24T18:09:57.667Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 275,
+  "at": "2026-12-01T11:28:45.605Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -123,10 +123,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 313,
-  "at": "2026-11-24T18:09:57.890Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 324,
+  "at": "2026-12-01T11:28:45.834Z",
+  "user": "hwayoung.lim",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  }
 ]

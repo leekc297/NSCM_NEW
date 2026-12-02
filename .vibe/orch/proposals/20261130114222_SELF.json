@@ -1,0 +1,158 @@
+{
+  "id": "20261130114222_SELF",
+  "at": "2026-11-30T11:42:22+09:00",
+  "ms": 1796006542383,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch ladder.js|scan|sn 문구 숫자 대체값",
+  "title": "진단 사다리 반복 수정 묶음이 이력 집계 한 곳만 읽게 함(옛 S9 문구 숫자를 결함 수로 쓰지 않음)",
+  "evidence": "orch-ladder.js:59~61, :65. ladder.json L3|edits|orch-watch.js evidence.request null. result.json S9.at 11:36:46, stats.json at 11:37:10. stats.json byFile.orch-watch.js kindDays.defect = 11-26 3, 11-22 1, 11-20 8, 11-19 2. 관련 대기 안 20261130112708_SELF 는 5건 미만 파일을 wait 로 두는 안이라 내용이 다르고, 같은 함수라 그 안 뒤에 다시 읽고 고침 · 진단 사다리 묶음 L3|edits|orch-watch.js",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "전: S9 항목마다 stats.json repeatFiles 에 있으면 그 값, 없으면 S9 문구 '(\\d+)건'을 결함 수로 씀. 후: stats.json 에 byFile 과 kindDays 가 있으면 후보 목록과 결함 수를 stats.json 에서만 얻음(repeatFiles 값, 없으면 byFile.kindDays.defect 의 최근 7일 합). S9 문구 숫자는 byFile 이 없는 옛 집계일 때만 종전대로 씀. 기준 l3FileEditsMin 4, 상위 3개, S9 표시, 진단 간격은 바꾸지 않음. 시험에 실제 값 재현 추가: S9 문구 orch-watch.js 12건, stats byFile defect 11-26 3건·11-20 8건, 기준 일자 2026-11-30 → orch-watch.js 후보 없음. 대조 = orch-history.js 11건은 그대로 후보",
+  "verify": "node tools/VibeManager/test/t_orch_ladder.js tools/VibeManager 를 반영 전후로 실행. 반영 전 PASS 수 미측정(실행 승인 막힘) → 반영 뒤 추가 시험 2건 PASS, 기존 시험 FAIL 0. 재현 입력에서 scan 결과의 L3|edits|orch-watch.js 는 반영 전 12건 후보(ladder.json 11:39:05 실측) → 반영 뒤 후보 0건. 같은 입력의 facts_lockrules.py 14건, orch-selfcheck.js 11건, orch-history.js 11건은 남음(stats.json 11:37:10 실측)",
+  "rollback": "orch-ladder.js 와 t_orch_ladder.js 를 반영 직전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "한 번의 점검 주기에서 orch-watch.js(12와 3), orchestra.js(10과 3), job-runner.js(10과 2) 3개 파일이 같은 경로로 틀린 건수를 가짐. 이 묶음의 AI 진단 1회가 그 건수로 시작됨",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T06:14:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:14:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:12:01), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0614"
+    },
+    {
+      "at": "2026-12-01T06:14:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T06:24:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2935, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-01T06:24:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-01 06:15:13~06:17:19. t_orch_ladder PASS 94 FAIL 0 → PASS 97 FAIL 0. 마지막 수정 뒤 재실행: t_orch_ladder_recur_time PASS 22, t_orch_plans PASS 33, FAIL 0. 마지막 수정(byFile 경로의 요청, 문구 건수) 전 06:17:00 실행: t_fs_retry 25, t_orch_history 71, t_orch_history_kind 56, t_orch_improve 83, t_orch_propstate 13, t_o · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_ENGINE_MASTER.md",
+      "log": ".vibe\\logs\\2026-12-01T06-15-00_20261130114222SELF_claude_orch.log",
+      "sec": 154,
+      "costUsd": 1.5496083,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "진단 사다리가 7일 결함 건수를 이력 집계 한 곳에서만 읽어 실제보다 큰 건수로 진단을 시작하지 않음",
+    "risk": "이력 집계 파일이 옛 형식이면 종전처럼 S9 문구 건수를 씀",
+    "undo": "두 파일을 백업으로 되돌리면 종전과 같음"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796073241326,
+  "autoFp": "58209d1a14",
+  "applyStartMs": 1796073299913,
+  "verifyJudge": {
+    "at": "2026-12-01T06:17:37+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2935, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0614",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796073890305,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ladder.js tools/VibeManager. 반영 전 PASS 94 FAIL 0(06:15) → 시험 2건만 넣은 상태 PASS 94 FAIL 2 → 반영 뒤 PASS 97 FAIL 0, exit 0(06:17:19)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "추가 시험 ①, ② PASS(③ 1건 더 추가, PASS), 기존 시험 FAIL 0. 재현 입력의 L3|edits|orch-watch.js: 반영 전 12건 후보(open) → 반영 뒤 후보 0건(원장 resolved)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 재현 입력에서 facts_lockrules.py 14건, orch-selfcheck.js 11건, orch-history.js 11건 남음. 반영 전에는 orch-watch.js 12건이 orch-history.js 를 상위 3개 밖으로 밀어냄. 재현 일자는 11-30 기준 상대값"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_ladder.js"
+    ],
+    "verify_result": "2026-12-01 06:15:13~06:17:19. t_orch_ladder PASS 94 FAIL 0 → PASS 97 FAIL 0. 마지막 수정 뒤 재실행: t_orch_ladder_recur_time PASS 22, t_orch_plans PASS 33, FAIL 0. 마지막 수정(byFile 경로의 요청, 문구 건수) 전 06:17:00 실행: t_fs_retry 25, t_orch_history 71, t_orch_history_kind 56, t_orch_improve 83, t_orch_propstate 13, t_orch_selfapply 86, t_orch_selfcheck_eligible 8, t_orch_worklist 52 PASS, FAIL 0. node --check 2개 파일 통과. doc_style.py orch-ladder.js: 문장 139 위반 0 → 문장 141 위반 0. run_all.js 전체는 지시대로 실행하지 않음",
+    "note": "repeatFiles 에 없고 byFile 7일 결함이 4건인 파일은 종전대로 대기만 함. 대기 처리 조건을 S9 결과 있음에서 S9 결과 또는 집계 있음으로 바꿈. 실제 자료의 stats.json(2026-12-01 05:30:42)은 orch-selfcheck.js 12건, orch-history.js 12건으로 개선안 실측(11-30)과 일자가 다름. 임시 스크립트 2개(Temp 의 lad_run.js, lad_live.js)는 삭제 승인이 막혀 남음. 편집한 2개 파일은 git 경고상 작업본이 LF 이며 반영 전 줄끝은 미확인",
+    "followups": []
+  },
+  "snap": "prop_20261130114222_SELF"
+}

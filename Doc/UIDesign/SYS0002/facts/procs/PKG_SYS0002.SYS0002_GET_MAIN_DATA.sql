@@ -1,0 +1,80 @@
+PROCEDURE SYS0002_GET_MAIN_DATA (
+		P_USER_CTN		IN 		VARCHAR2,
+		P_DEPT_CTN		IN 		VARCHAR2,
+		P_USER_GR		IN 		VARCHAR2,
+		P_USE_YN		IN		VARCHAR2,
+		P_LANG_CD		IN		VARCHAR2,
+		O_CURSOR		OUT		SYS_REFCURSOR,
+		O_RESULT_CURSOR	OUT		SYS_REFCURSOR
+	) IS
+	BEGIN
+		
+		OPEN O_CURSOR FOR
+			SELECT DISTINCT
+				    U.USER_ID
+				  , U.USER_NM
+				  , U.USER_ENG_NM
+				  , U.USER_EML
+				  , U.DEPT_ID
+				  , CASE
+						WHEN P_LANG_CD = 'KO' THEN D.DEPT_NAME_KO
+						WHEN P_LANG_CD = 'EN' THEN D.DEPT_NAME_EN
+						WHEN P_LANG_CD = 'CN' THEN D.DEPT_NAME_CN
+						ELSE '-'
+					END AS DEPT_NM
+				  , U.USER_HPHN
+				  , U.LANG_CD
+				  , U.TMZ_CD
+				  , U.LOGN_DTM
+				  , U.ACNT_LOK_YN
+				  , U.PERM_KEP_CNC_YN
+				  , U.USE_YN
+				  , U.CREATED_BY
+				  , U.CREATION_DATE
+				  , U.LAST_UPDATED_BY
+				  , U.LAST_UPDATE_DATE
+			FROM 	SCM_ADM_USER_M U
+				LEFT JOIN SCM_MST_SSO_DEPT_INFO D
+					ON	U.DEPT_ID = D.DEPT_ID
+				LEFT JOIN SCM_ADM_USER_GR_MPG_M G
+					ON	U.USER_ID = G.USER_ID
+			WHERE	1=1
+			AND		(P_USER_CTN IS NULL OR
+					 UPPER(U.USER_ID) LIKE '%' || UPPER(P_USER_CTN) || '%' OR
+					 UPPER(U.USER_NM) LIKE '%' || UPPER(P_USER_CTN) || '%' OR
+					 UPPER(U.USER_ENG_NM) LIKE '%' || UPPER(P_USER_CTN) || '%')
+			AND		(P_DEPT_CTN IS NULL OR
+					 UPPER(D.DEPT_NAME_KO) LIKE '%' || UPPER(P_DEPT_CTN) || '%' OR
+					 UPPER(D.DEPT_NAME_EN) LIKE '%' || UPPER(P_DEPT_CTN) || '%' OR
+					 UPPER(D.DEPT_NAME_CN) LIKE '%' || UPPER(P_DEPT_CTN) || '%' OR
+					 UPPER(U.DEPT_ID) LIKE '%' || UPPER(P_DEPT_CTN) || '%')
+--			AND		(P_USER_GR = 'ALL' OR P_USER_GR = G.USER_GR_ID)			
+			AND (
+                P_USER_GR = 'ALL'
+                OR EXISTS (
+                    SELECT 1
+                    FROM ((
+						        SELECT DISTINCT VALUE FROM TABLE(SCM_MGR.FN_SPLITSTRING(NVL(P_USER_GR, ''), ','))
+						        WHERE VALUE IS NOT NULL
+						    )) P
+                    WHERE UPPER(G.USER_GR_ID) = UPPER(P.VALUE) || ''
+                )
+              )
+              
+			AND		(NVL(TRIM(P_USE_YN),'ALL') = 'ALL' OR U.USE_YN = P_USE_YN)
+			ORDER BY U.USER_ID
+			;
+	     
+		OPEN O_RESULT_CURSOR FOR
+			SELECT '0' AS CODE, 'SUCCESS' AS MSG, '0' AS EVENT FROM DUAL;
+	          
+		EXCEPTION
+		    WHEN OTHERS THEN
+		        RAISE_APPLICATION_ERROR(-20001,
+		        '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) ||
+		        ' / SQLERRM=' || SQLERRM ||
+		        ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE ||
+		        ' / PARAMS=' || '-' );
+
+		
+	END SYS0002_GET_MAIN_DATA;

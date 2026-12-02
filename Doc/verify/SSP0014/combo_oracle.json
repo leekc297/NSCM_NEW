@@ -47,7 +47,10 @@
     "W": "설명 불가(BigFilter OPERATION_GROUP 원천 마스터 미등록)"
    },
    "b4": "판정필요",
-   "why": "TO-BE 표시값 1건을 AS-IS 코드로 환산 못 함(표현 NAME) 예: ['?Warranty'] · AS-IS만 ['W'] · AS-IS 화면 하드코딩 항목 ['W:Warrnaty @SSP0014_ShipmentModelPIC.cs:183']",
+   "why": "TO-BE 표시값 1건을 AS-IS 코드로 환산 못 함(표현 NAME) 예: ['?Warranty'] · AS-IS만 ['W'] · AS-IS 화면 하드코딩 항목 ['W:Warrnaty @SSP0014_ShipmentModelPIC.cs:183', 'ALL:ALL @SSP0014_ShipmentModelPIC.cs:190 setListBox(…, true, …) → CControl.cs:344-377 blnAllFlag=true → 0번 행 모든 칸 CConstVariable.FlagAll=\"ALL\"(CConstVariable.cs:42 · Decimal 칸은 0)'] · 전체 항목 AS-IS ['ALL'] ↔ TO-BE ['ALL'] 양쪽 있음(비교에서 양쪽 다 뺌)",
+   "asis_all": [
+    "ALL"
+   ],
    "b3": "PASS",
    "b3_why": "공통 3건 CODE 정렬 일치",
    "g7": "PASS",
@@ -60,27 +63,24 @@
    "scenario": "화면 초기(선택 Div=40)",
    "tobe_n": 30,
    "asis_src": "UP_FX_GetCommonDataList_SCP PlantSiteByDivision @SetChangedControl (SSP0014_ShipmentModelPIC.cs:203 ← SSP0014_ShipmentModelPIC.c)",
-   "asis_n": 30,
+   "asis_n": 31,
    "rep": "NAME",
    "branches": 1,
    "asis_only": [
     "-"
    ],
-   "tobe_only": [
-    "PL01279700_40-P"
-   ],
+   "tobe_only": [],
    "asis_only_n": 1,
-   "tobe_only_n": 1,
+   "tobe_only_n": 0,
    "explain": {
-    "-": "데이터 차이(사내 SCM_MST_SITE(SITE_TYPE=PLANT, VALID_YN=Y) 에 없음)",
-    "PL01279700_40-P": "데이터 차이(AS-IS DEV SCM_MST_SITE(SITE_TYPE=PLANT, VALID_YN=Y) 에 없음)"
+    "-": "데이터 차이(사내 SCM_MST_SITE(VALID_YN=Y, SITE_TYPE=PLANT) 에 없음)"
    },
    "b4": "PASS",
-   "why": "차이 2건 모두 데이터 차이(AS-IS DEV↔사내 시점) — 조건 동일",
+   "why": "차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점) — 조건 동일",
    "b3": "NA",
    "b3_why": "AS-IS 원천에 정렬 근거(ORDER BY) 없음 — 순서 기준 없음",
    "g7": "PASS",
-   "g7_why": "AS-IS 표시 NAME (UsrCheckedList.DataSource → row[1]=NAME) = TO-BE 표시 NAME (CODE≠NAME 후보 29/29건 확인)"
+   "g7_why": "AS-IS 표시 NAME (UsrCheckedList.DataSource → row[1]=NAME) = TO-BE 표시 NAME (CODE≠NAME 후보 30/30건 확인)"
   },
   {
    "kind": "SEARCH",
@@ -97,7 +97,10 @@
    "asis_only_n": 0,
    "tobe_only_n": 0,
    "b4": "PASS",
-   "why": "후보 2건 집합 일치",
+   "why": "후보 2건 집합 일치 · 전체 항목 AS-IS ['ALL'] ↔ TO-BE ['ALL'] 양쪽 있음(비교에서 양쪽 다 뺌)",
+   "asis_all": [
+    "ALL"
+   ],
    "b3": "PASS",
    "b3_why": "고정 목록 순서 일치: TO-BE ['Y', 'N'] / AS-IS ['Y', 'N']",
    "g7": "NA",
@@ -123,7 +126,7 @@
    "asis_only_n": 1,
    "tobe_only_n": 0,
    "explain": {
-    "-": "데이터 차이(사내 SCM_MST_SITE(SITE_TYPE=PLANT, VALID_YN=Y) 에 없음)"
+    "-": "데이터 차이(사내 SCM_MST_SITE(VALID_YN=Y, SITE_TYPE=PLANT) 에 없음)"
    },
    "b4": "PASS",
    "why": "차이 1건 모두 데이터 차이(AS-IS DEV↔사내 시점) — 조건 동일",

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """SSP LOOKUP 이관 : MSSQL 에서 실행하면 Oracle MERGE INTO 문장을 행마다 돌려주는 생성 쿼리 파일을 만든다
-  python lookup_merge_gen.py <출력 .sql>
+  직접 실행하면 파일을 쓰지 않고 종료 코드 1 로 끝남. 파일 생성 = python tools/Analysis/lookup_migrate/lookup_migrate.py gen --module SSP
   변환 규칙(2026-11-25 11:22 ZIOUI1 · LGCE_SCMDEV 실측 근거)
     키 SEGMENT1~5        '' → '-'   (AS-IS 키 '' 16개, '-' 로 바꾸면 TO-BE 키와 일치)
     ATTRIBUTE1~15         '' → ' '   (기존 이관 데이터 15,495 + 911건이 ' ')
@@ -9,7 +9,7 @@
     그 밖의 문자 열       '' → NULL
     일시                  초 단위(밀리초 버림, 기존 데이터와 같음)
     특수 문자             ' 두 번 · & ? : CR LF TAB → CHR() (DBeaver · SQL Developer 변수 처리 회피)"""
-import sys, io
+import sys
 ATTR = ['ATTRIBUTE%d' % i for i in range(1, 16)]
 SEG = ['SEGMENT%d' % i for i in range(1, 6)]
 MASTER = ['LOOKUP_TYPE', 'DESCRIPTION', 'LOOKUP_GROUP', 'VALID_YN'] + SEG + ['CREATED_BY', 'CREATION_DATE', 'LAST_UPDATED_BY', 'LAST_UPDATE_DATE'] + ATTR
@@ -117,5 +117,7 @@ SELECT M.LOOKUP_TYPE
 """
 
 if __name__ == '__main__':
-    io.open(sys.argv[1], 'w', encoding='utf-8', newline='\r\n').write(HEAD + build())
-    print('written', sys.argv[1])
+    print('파일을 쓰지 않음. 백업(B1~B3), 복원(R1~R4), 복원 대조(R5) 파일을 같이 만드는 생성기를 씀')
+    print('  python tools/Analysis/lookup_migrate/lookup_migrate.py gen --module SSP')
+    print('  상세 제외 LOOKUP_TYPE 은 _inputs.json 의 exclude 값. VMW LOOKUP 이관 업무는 IF_STOCK_CHECK 를 기본으로 넣고, _inputs.json 없이 실행하면 제외하지 않음')
+    sys.exit(1)

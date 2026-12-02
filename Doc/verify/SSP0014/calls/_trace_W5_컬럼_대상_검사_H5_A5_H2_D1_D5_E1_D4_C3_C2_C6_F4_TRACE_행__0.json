@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 319,
-  "at": "2026-11-24T18:15:52.658Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 306,
+  "at": "2026-12-01T11:18:06.300Z",
+  "user": "minyonglee1",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 365,
-  "at": "2026-11-24T18:15:58.104Z",
-  "user": "hyerakim",
+  "dur": 345,
+  "at": "2026-12-01T11:18:11.792Z",
+  "user": "minyonglee1",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"user\":\"eunjin.choi\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 114,
-  "at": "2026-11-24T18:16:00.663Z",
-  "user": "hyerakim",
+  "dur": 97,
+  "at": "2026-12-01T11:18:13.735Z",
+  "user": "minyonglee1",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"user\":\"sethlee\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 107,
-  "at": "2026-11-24T18:16:00.802Z",
-  "user": "hyerakim",
+  "dur": 104,
+  "at": "2026-12-01T11:18:13.811Z",
+  "user": "minyonglee1",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  }
 ]

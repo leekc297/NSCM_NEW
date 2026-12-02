@@ -1,0 +1,246 @@
+{
+ "layout": [{"file": "captures/SYS0014.png", "title": "Group User 메인 화면", "areas": [
+  {"no": 1, "x": 0.876, "y": 0.109, "name": "메뉴 경로", "desc": ["Admin > Admin > Group User", "조회 조건 영역과 Search 버튼 없음"]},
+  {"no": 2, "x": 0.605, "y": 0.153, "name": "툴바", "desc": ["Insert(F8), Delete(F9), Save(F7)", "Sort(F3), Filter(F4), Condition(F6), Reset Condition(F10), Excel"]},
+  {"no": 3, "x": 0.215, "y": 0.18, "name": "Group Info", "desc": ["권한 그룹 목록. 캡처는 23건", "Group ID 열 고정. Group Name 이 남는 폭을 채움", "행을 고르면 User Info 가 바뀜"]},
+  {"no": 4, "x": 0.425, "y": 0.18, "name": "User Info", "desc": ["고른 그룹의 소속 사용자. 캡처는 ADMIN 그룹 50건", "User ID 제목에 필수 표시", "행을 고르면 Division 이 바뀜"]},
+  {"no": 5, "x": 0.425, "y": 0.753, "name": "Division", "desc": ["고른 그룹, 사용자의 Division 권한. 캡처는 14건", "Name 제목에 필수 표시"]}
+ ]}],
+ "popups": [
+  {"ids": ["TP001"], "name": "Division 찾기(CommonPopup)", "entry": "Division 에 커서를 두고 Insert", "desc": ["조건 Name (Code), Search 버튼. 목록은 체크 칸, No, CODE, NAME. OK, Close 버튼. 폭 800", "체크한 CODE 가 UNIT_ID, NAME 이 UNIT_NM 에 들어감", "팝업 캡처 없음. 소스로 확인함"]},
+  {"ids": ["TP002"], "name": "사용자 찾기(User Popup)", "entry": "User Info 에 커서를 두고 Insert, 또는 새 행 User ID 더블클릭", "desc": ["조건 User ID(Name), Search 버튼. 목록은 User ID, User Name, English Name, Dept Name. Close, OK 버튼", "Insert 로 열면 체크 칸이 있고 고른 사용자마다 새 행 1개를 넣음", "더블클릭으로 열면 1명만 골라 그 행의 User ID, User Name, Dept Name 을 바꿈", "공통 팝업 COM0010. 팝업 캡처 없음"]}
+ ],
+ "conditions": [{"name": "없음", "type": "-", "behavior": "조회 조건 없음. 그룹 조회의 검색어는 빈 값으로 고정함"}],
+ "functions": [
+  {
+   "category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Group User", "when": "",
+   "checks": [],
+   "steps": [
+    "GroupInfo, UserInfo, Division 시트의 컬럼 메타 3건을 받음",
+    "저장된 조회 값이 없으면 그룹 전체를 바로 조회함",
+    "닫힌 사용자 찾기 팝업도 빈 검색어로 등록 사용자 목록을 미리 조회함",
+    "커서 그리드의 처음 값은 Group Info"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M"],
+   "result": ["Group Info 목록과 건수 표시. 0건이면 건수를 표시하지 않음"],
+   "diff": "", "ids": ["TE004"]
+  },
+  {
+   "category": "조회", "name": "그룹 다시 조회", "trigger": "F5", "when": "버튼 권한 SEARCH. Search 버튼 없음",
+   "checks": [
+    {"msg": ["MSG00704"], "cond": "그리드에 바뀐 행이 있음", "action": "확인하면 바뀐 값을 버리고 조회. 취소하면 조회하지 않음"}
+   ],
+   "steps": [
+    "컬럼 메타 3건과 그룹 전체를 다시 받음",
+    "그룹 사용 여부로 거르지 않음. USE_YN N 그룹도 나옴",
+    "User Info, Division 조회 값은 비우지 않음"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M"],
+   "result": ["Group Info 를 USER_GR_ID 순으로 표시"],
+   "diff": "", "ids": ["TB008"]
+  },
+  {
+   "category": "조회", "name": "그룹 소속 사용자 조회", "trigger": "Group Info 행 선택", "when": "USER_GR_ID 가 있는 행",
+   "checks": [],
+   "steps": [
+    "고른 그룹을 정하고 고른 사용자와 Division 조회 값을 비움",
+    "그룹의 소속 행을 사용자, 부서 이름과 함께 조회. 소속 USE_YN N 행도 나옴",
+    "저장하지 않은 User Info, Division 행은 묻지 않고 바뀜"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_GET_USER_BY_GROUP_M"],
+   "result": ["User Info 목록과 건수 표시. Division 은 비움"],
+   "diff": "", "ids": ["TB011", "TE005"]
+  },
+  {
+   "category": "조회", "name": "사용자 Division 조회", "trigger": "User Info 행 선택", "when": "USER_ID 가 있는 행. 저장하지 않은 새 행 포함",
+   "checks": [],
+   "steps": [
+    "고른 그룹, 사용자, UNIT_TP_CD D 로 조회함",
+    "저장하지 않은 Division 행은 묻지 않고 바뀜"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M"],
+   "result": ["Division 목록과 건수를 UNIT_ID 순으로 표시"],
+   "diff": "JV Planner 그룹은 프로그램의 다른 조회문을 쓰나 같은 테이블의 D 행을 조회함",
+   "ids": ["TB003", "TE001"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "그룹 행 추가, 삭제", "trigger": "Insert(F8), Delete(F9)", "when": "커서가 Group Info 에 있음. 버튼 권한 INSERT, DELETE",
+   "checks": [],
+   "steps": ["Group Info 가 입력 불가라 추가, 삭제하지 않고 끝남. 안내 없음"],
+   "proc": [], "result": ["변화 없음. 그룹 등록은 SYS0007"],
+   "diff": "", "ids": ["TB005", "TB006", "TE006"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "사용자 추가", "trigger": "Insert(F8)", "when": "커서가 User Info 에 있음. 버튼 권한 INSERT",
+   "checks": [
+    {"ids": ["TM001"], "cond": "그룹을 고르지 않음", "action": "팝업을 열지 않음"}
+   ],
+   "steps": [
+    "사용자 찾기 팝업을 체크 칸이 있는 모양으로 엶. 열 때 등록 사용자 전체를 조회함",
+    "쉼표로 나눈 검색어마다 사용자 ID, 이름, 영문 이름에 든 것을 찾음. Search 또는 Enter 로 조회",
+    "OK 는 체크한 사용자 전부, 더블클릭은 그 사용자 1명을 넘김. 체크가 없으면 OK 를 눌러도 닫히지 않음",
+    "삭제 표시한 사용자를 다시 고르면 삭제를 취소함",
+    "그리드에 있는 USER_ID 는 빼고, 남은 사용자를 고른 행 위에 한 번에 넣음",
+    "새 행에 고른 그룹, 사용자 ID, 이름, 영문 이름, 부서 이름, USE_YN Y 를 넣음"
+   ],
+   "proc": [], "result": ["새 행이 I 상태로 들어감. Save 때 저장"],
+   "diff": "", "ids": ["TB010", "TE002"]
+  },
+  {
+   "category": "입력, 편집", "name": "새 행 사용자 바꾸기", "trigger": "User Info 새 행의 User ID 더블클릭", "when": "I 상태 행. 저장된 행은 반응 없음",
+   "checks": [],
+   "steps": [
+    "사용자 찾기 팝업을 1명 선택 모양으로 엶. 그 행의 User Name 을 검색어로 넣음",
+    "고른 사용자의 ID, 이름, 부서 이름으로 바꿈. English Name 은 바꾸지 않음",
+    "그리드에 있는 사용자인지 확인하지 않음"
+   ],
+   "proc": [], "result": ["그 행의 User ID, User Name, Dept Name 변경"],
+   "diff": "", "ids": ["TE014"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "Division 추가", "trigger": "Insert(F8)", "when": "커서가 Division 에 있음. 버튼 권한 INSERT",
+   "checks": [
+    {"ids": ["TM002"], "cond": "그룹 또는 사용자를 고르지 않음", "action": "팝업을 열지 않음"}
+   ],
+   "steps": [
+    "Division 찾기 팝업을 엶",
+    "OK 를 누르면 팝업을 닫고 체크한 Division 을 받음. 체크가 없어도 닫힘",
+    "삭제 표시한 행과 CODE, NAME 이 같은 Division 을 고르면 삭제를 취소함",
+    "그리드에 있는 UNIT_ID 는 빼고 남은 Division 을 고른 행 위에 1행씩 넣음",
+    "새 행에 UNIT_TP_CD D, UPPR_UNIT_ID '-', EDIT_YN Y, USE_YN Y 를 넣음",
+    "새 행의 Name 은 콤보로 다시 고를 수 있음. 이때 중복을 확인하지 않음"
+   ],
+   "proc": [], "result": ["새 행이 I 상태로 들어감. Save 때 저장"],
+   "diff": "", "ids": ["TB002", "TE007", "TE013"]
+  },
+  {
+   "category": "팝업", "name": "Division 찾기 팝업 조회", "trigger": "팝업 열림, Search 버튼", "when": "버튼 권한 DivisionPopup SEARCH",
+   "checks": [
+    {"ids": ["TR001"], "cond": "조회 중 DB 오류", "action": "프로그램이 오류를 올림. 화면에 나오는 문구는 미확인"}
+   ],
+   "steps": [
+    "열 때 빈 검색어로 전체를 조회함",
+    "Name (Code) 값을 바꾸고 Search 를 누르면 Division ID 또는 이름에 든 것을 대소문자 구분 없이 찾음",
+    "VALID_YN Y 만 DIVISION_ID 순으로 표시. 로그인 사용자의 Division 권한으로 거르지 않음",
+    "Close 를 누르면 추가하지 않고 닫음. 닫을 때 검색어와 조회 값을 비움"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_GET_DIVISION_DATA"],
+   "result": ["No, CODE, NAME 목록과 건수 표시"],
+   "diff": "", "ids": ["TB004", "TE008", "TE009", "TE010", "TE011", "TE012"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "사용자, Division 행 삭제", "trigger": "Delete(F9)", "when": "커서가 User Info 또는 Division 에 있음. 버튼 권한 DELETE",
+   "checks": [],
+   "steps": [
+    "고른 행이 새 행이면 그리드에서 뺌",
+    "저장된 행이면 D 상태로 표시. D 행에서 다시 누르면 표시를 지움",
+    "고른 행이 없으면 변화 없음. 안내 없음"
+   ],
+   "proc": [], "result": ["Save 때 D 행을 삭제함"],
+   "diff": "", "ids": ["TB001", "TB009"]
+  },
+  {
+   "category": "저장", "name": "저장 공통", "trigger": "Save(F7)", "when": "버튼 권한 SAVE. 서버는 GroupInfo 시트의 SAVE 권한을 확인함",
+   "checks": [
+    {"ids": ["TM003"], "cond": "그리드 3개에 바뀐 행이 없음", "action": "저장하지 않음"},
+    {"msg": ["MSG00429"], "cond": "User Info 의 D 아닌 바뀐 행에 User ID 또는 User Name 이 비어 있음", "action": "처음 찾은 컬럼 1개를 알리고 저장하지 않음"},
+    {"ids": ["TM004"], "cond": "저장 성공", "action": "알림을 잠시 띄움"},
+    {"msg": ["MSG00003"], "cond": "저장 실패", "action": "서버 문구 창을 띄움. 재조회하지 않아 바뀐 행이 남음"}
+   ],
+   "steps": [
+    "커서 위치와 관계없이 그리드 3개의 바뀐 행을 모음",
+    "User Info 행에 고른 그룹, Division 행에 고른 그룹, 사용자, UNIT_TP_CD D 를 넣음",
+    "행마다 시트 이름과 I, M, D 상태를 붙여 프로그램을 1번 호출함",
+    "그룹, 소속, Division 순서로 저장하고 한 번에 확정함",
+    "DB 오류면 전체를 취소함",
+    "바뀐 행이 있던 그리드만 다시 조회함"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M"],
+   "result": ["재조회한 그리드에서 I, D 표시가 없어짐"],
+   "diff": "ADMIN, SCM PI Admin 만 저장됨",
+   "ids": ["TB007"]
+  },
+  {
+   "category": "저장", "name": "소속 사용자 저장, 삭제", "trigger": "Save(F7)", "when": "User Info 에 I 또는 D 행이 있음",
+   "checks": [],
+   "steps": [
+    "I 는 USER_GR_ID, USER_ID 로 찾아 없으면 추가, 있으면 USE_YN, 수정 정보를 바꿈",
+    "D 는 같은 그룹, 사용자의 SCM_MST_AUTH_REQUEST 행을 먼저 지움",
+    "이어서 SCM_ADM_USER_GR_UNIT_AUTH_MPG_M 의 조직 권한 행과 소속 행을 지움",
+    "기본 그룹과 GUEST 소속은 바꾸지 않음",
+    "저장된 행은 고칠 컬럼이 없어 M 행이 나오지 않음"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M"],
+   "result": ["SCM_ADM_USER_GR_MPG_M 에 반영"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "저장", "name": "Division 권한 저장, 삭제", "trigger": "Save(F7)", "when": "Division 에 I 또는 D 행이 있음",
+   "checks": [
+    {"msg": ["MSG00003"], "cond": "추가할 행과 키가 같은 권한 행이 있음", "action": "3개 그리드 저장을 전체 취소함"}
+   ],
+   "steps": [
+    "I 는 추가만 함. 있는 행을 덮어쓰지 않음",
+    "D 는 같은 그룹, 사용자, Division 의 권한 신청 행을 지움",
+    "UPPR_UNIT_ID 가 그 Division 인 권한 행을 지움",
+    "이어서 Division 권한 행을 지움"
+   ],
+   "proc": ["PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M"],
+   "result": ["SCM_ADM_USER_GR_UNIT_AUTH_MPG_M 에 반영"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "화면 공통", "name": "정렬, 필터, 엑셀, 조건 버튼", "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼", "when": "F5 외의 단축키는 대상 그리드에 커서가 있을 때",
+   "checks": [
+    {"msg": ["MSG00009"], "cond": "Reset Condition 실행", "action": "확인하면 저장된 조건을 지움"},
+    {"msg": ["MSG00011"], "cond": "Reset Condition 완료", "action": "안내만 띄우고 화면은 바꾸지 않음"}
+   ],
+   "steps": [
+    "Sort, Filter, Excel 은 커서가 있는 그리드 1개에 적용. 처음은 Group Info",
+    "Excel 은 GroupUser 이름으로 내려받음",
+    "Condition 은 저장할 조건이 없어 반응 없음",
+    "Excel Upload, Manual 은 표시하지 않음"
+   ],
+   "proc": [], "result": ["대상 그리드에만 적용됨"],
+   "diff": "", "ids": []
+  }
+ ],
+ "excluded": {
+  "TE003": "Group Info 새 행을 선택 표시하는 동작. Group Info 는 입력 불가라 새 행이 생기지 않음",
+  "TB012": "이전 시트 customer 의 권한 행. 화면이 쓰지 않음",
+  "TB013": "이전 시트 division 의 권한 행. 화면은 Division 을 씀",
+  "TB014": "이전 시트 main 의 SAVE 권한 행. 화면은 GroupInfo 를 씀",
+  "TB015": "이전 시트 main 의 SEARCH 권한 행. 화면은 GroupInfo 를 씀",
+  "TB016": "이전 시트 plant 의 권한 행. Plant 그리드 없음",
+  "TB017": "이전 시트 userInfo 의 권한 행. 화면은 UserInfo 를 씀"
+ },
+ "grids": {
+  "GroupInfo": {
+   "title": "Group Info",
+   "summary": ["권한 그룹 1개가 1행. USER_GR_ID 순", "그리드 전체 입력 불가. Group ID 열 고정", "마지막 컬럼이 남는 폭을 채움"],
+   "groups": [{"name": "그룹", "edit": "입력 불가", "columns": ["USER_GR_ID", "USER_GR_NM"], "rule": "SYS0007 에서 등록한 값"}],
+   "notes": {}, "unused": ""
+  },
+  "UserInfo": {
+   "title": "User Info",
+   "summary": ["고른 그룹의 소속 사용자 1명이 1행. USER_ID 순", "소속 USE_YN 은 컬럼 메타에 없어 Y, N 행이 같은 모양으로 나옴", "고정 컬럼 없음"],
+   "groups": [
+    {"name": "키", "edit": "새 행만 팝업으로 변경", "columns": ["USER_ID"], "rule": "필수. 저장된 행은 바꿀 수 없음"},
+    {"name": "사용자 정보", "edit": "입력 불가", "columns": ["USER_NM", "USER_ENG_NM", "DEPT_NM"], "rule": "SCM_ADM_USER_M 값. 사용자가 없으면 빈 칸"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "소속 행의 등록, 수정 정보. 일시는 초까지 표시"}
+   ],
+   "notes": {
+    "USER_NM": "저장 때 빈 값이면 멈춤. 제목에 필수 표시는 없음",
+    "DEPT_NM": "DEPT_NAME_KO 고정. 새 행은 팝업의 로그인 언어 값"
+   },
+   "unused": ""
+  },
+  "Division": {
+   "title": "Division",
+   "summary": ["고른 그룹, 사용자의 Division 1개가 1행. UNIT_ID 순", "UNIT_TP_CD D 만 나옴", "JV Plant 는 조회 값도 NULL"],
+   "groups": [{"name": "키", "edit": "새 행만 콤보로 입력", "columns": ["UNIT_ID"], "rule": "필수 표시. 콤보 AllDivision_SCP 의 이름으로 표시하고 Division ID 를 저장"}],
+   "notes": {"UNIT_ID": "저장 전 빈 값, 중복 확인 없음. 콤보 조회 내용은 미확인"},
+   "unused": ""
+  }
+ }
+}

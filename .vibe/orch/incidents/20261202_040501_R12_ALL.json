@@ -1,0 +1,46 @@
+{
+  "id": "20261202_040501_R12_ALL",
+  "at": "2026-12-02T04:05:01+09:00",
+  "ms": 1796151901993,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S1 구문: history.js 정의 안 된 이름 'MutationObserver'",
+  "screen": "",
+  "sig": "R12|S1|undef|history.js|MutationObserver",
+  "count": 1,
+  "repeat": null,
+  "detail": "206줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
+  "evidence": {
+    "check": "S1",
+    "key": "S1|undef|history.js|MutationObserver",
+    "file": "history.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-02T04:05:06+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-02T04:09:56+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 2건 등록"
+    },
+    {
+      "at": "2026-12-02T04:15:26+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S1 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-02T04:05:06+09:00"
+  },
+  "progressAt": "2026-12-02T04:05:06+09:00"
+}

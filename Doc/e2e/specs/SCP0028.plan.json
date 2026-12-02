@@ -341,10 +341,10 @@
       "menuAccess": "Y",
       "expectedBtns": [
         "DELETE",
-        "EDIT",
-        "SEARCH",
+        "SAVE",
         "INSERT",
-        "SAVE"
+        "SEARCH",
+        "EDIT"
       ],
       "matrix": [],
       "expectedDivs": [
@@ -399,102 +399,102 @@
   "expectedBtnsByGroup": {
     "ADMIN": [
       "DELETE",
-      "EDIT",
-      "SEARCH",
+      "SAVE",
       "INSERT",
-      "SAVE"
+      "SEARCH",
+      "EDIT"
     ],
     "CAPA Planner": [
       "DELETE",
-      "SEARCH",
-      "INSERT",
-      "SAVE"
-    ],
-    "DM ADMIN": [
       "SAVE",
-      "SEARCH",
-      "INSERT",
-      "DELETE"
-    ],
-    "DM Planner": [
-      "SAVE",
-      "INSERT",
-      "EDIT",
-      "SEARCH",
-      "DELETE"
-    ],
-    "DM Viewer": [
-      "SAVE",
-      "DELETE",
       "INSERT",
       "SEARCH"
     ],
-    "FP Planner": [
+    "DM ADMIN": [
+      "INSERT",
+      "SAVE",
+      "SEARCH",
+      "DELETE"
+    ],
+    "DM Planner": [
+      "DELETE",
       "EDIT",
       "INSERT",
+      "SAVE",
+      "SEARCH"
+    ],
+    "DM Viewer": [
       "DELETE",
+      "INSERT",
       "SEARCH",
       "SAVE"
     ],
-    "FP Viewer": [
-      "DELETE",
-      "SAVE",
+    "FP Planner": [
       "SEARCH",
-      "INSERT"
+      "INSERT",
+      "SAVE",
+      "EDIT",
+      "DELETE"
+    ],
+    "FP Viewer": [
+      "SEARCH",
+      "DELETE",
+      "INSERT",
+      "SAVE"
     ],
     "SCM PI Admin": [
-      "DELETE",
+      "INSERT",
       "SAVE",
       "SEARCH",
-      "EDIT",
-      "INSERT"
+      "DELETE",
+      "EDIT"
     ],
     "SCM Viewer": [
       "DELETE",
-      "SEARCH",
       "INSERT",
+      "SEARCH",
       "SAVE"
     ],
     "SCP Planner": [
-      "EDIT",
-      "DELETE",
-      "SAVE",
       "INSERT",
+      "SAVE",
+      "DELETE",
+      "EDIT",
       "SEARCH"
     ],
     "SCP Tester": [
       "DELETE",
       "INSERT",
-      "EDIT",
       "SAVE",
-      "SEARCH"
+      "SEARCH",
+      "EDIT"
     ],
     "SSP ADMIN": [
-      "DELETE",
       "SEARCH",
-      "SAVE",
-      "INSERT"
+      "DELETE",
+      "INSERT",
+      "SAVE"
     ],
     "SSP Planner": [
+      "SEARCH",
       "SAVE",
       "INSERT",
       "EDIT",
-      "DELETE",
-      "SEARCH"
+      "DELETE"
     ],
     "SSP Viewer": [
       "SAVE",
       "DELETE",
-      "INSERT",
-      "SEARCH"
+      "SEARCH",
+      "INSERT"
     ]
   },
   "menuBtnCodes": [
     "DELETE",
-    "EDIT",
-    "SEARCH",
+    "SAVE",
     "INSERT",
-    "SAVE"
+    "SEARCH",
+    "EDIT"
   ],
   "menuAuth": "menu.csv",
   "authSource": {

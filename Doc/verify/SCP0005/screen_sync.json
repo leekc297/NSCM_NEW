@@ -1,9 +1,9 @@
 {
  "menu_id": "SCP0005",
- "at": "2026-11-27 10:42:32",
+ "at": "2026-11-30 22:07:47",
  "state": "latest",
  "path": "features/shipping/src/pages/distribution-route",
- "tip": "b90ce33881e65dcd715823e684f15b5fd1ba0ffa",
+ "tip": "651891b2ffaa4bf811d4a3f4918dacc313acdefd",
  "files": 18,
  "deps": {
   "added": [],

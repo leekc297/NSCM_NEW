@@ -4,6 +4,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { Page } from '@playwright/test';
 import { evalExpr } from './condeval';
+import { pickOnly } from './multisel';
 import type { Nscm } from './nscm';
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
@@ -13,7 +14,7 @@ export type AsisState = { ctl: string; prop: 'enabled' | 'visible'; val: boolean
 export type Account = { key: string; keys: string[]; groups: string[]; menuGroups: string[]; divsAll: string[]; divsMenu: string[]; menus: string[]; titleset: number };
 export type Facts = {
   id: string; at: string;
-  asis: null | { mainClass: string; divControls: string[]; changeMethods: string[]; loadMethods: string[]; insertStmts: { kind: string; raw: string; ref: string; method: string }[]; headerSpan: { raw: string; ref: string; method: string }[]; planExcluded: string[]; editRules: { column: string; cond: string; ref: string }[]; states: AsisState[]; defaults: { target: string; raw: string; cond: string; phase: string; ref: string; labels: string[] }[]; insertGuards: { kind: string; raw: string; cond: string; value: string; ref: string }[]; hasMerge: boolean };
+  asis: null | { mainClass: string; divControls: string[]; changeMethods: string[]; loadMethods: string[]; insertStmts: { kind: string; raw: string; ref: string; method: string }[]; headerSpan: { raw: string; ref: string; method: string }[]; planExcluded: string[]; editRules: { column: string; cond: string; ref: string }[]; states: AsisState[]; defaults: { target: string; raw: string; cond: string; phase: string; ref: string; labels: string[] }[]; insertGuards: { kind: string; raw: string; cond: string; value: string; ref: string }[]; hasMerge: boolean; noopButtons?: Record<string, string> };
   db: { menu: Record<string, string>; menuGroups: { user_gr_id: string; use_yn: string }[]; btnAuth: { user_gr_id: string; sht_nm: string; mnu_btn_cd: string; use_yn: string }[]; columns: Record<string, string>[]; measures: Record<string, string>[]; lookupMeasure: Record<string, string>[]; lookupAdmin: Record<string, string>[]; now: { now_: string; dow: string; hm: string }; titleset?: { tobeRows: number; tobeUsers: number; pkgRefs: number; asisRows: number | null } };
   accounts: Account[];
   btnDiv: Record<string, Record<string, string[]>>;
@@ -113,6 +114,7 @@ export async function divState(nscm: Nscm): Promise<{ value: string; code: strin
 export async function selectDiv(nscm: Nscm, code: string): Promise<boolean> {
   const p = nscm.page; const snap = await condSnapshot(p); const it = snap.find(c => isDivLabel(c.key)); if (!it) return false;
   const box = p.locator('[class*="_formItem_"]').filter({ has: p.locator('label', { hasText: new RegExp(`^\\s*${it.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`) }) }).first();
+  { const only = await pickOnly(p, box, new RegExp(`^\\s*${code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`)); if (only !== null) { await p.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => undefined); await p.waitForTimeout(400); return only; } }  // T792
   // 2026-11-20 T474(SSP0005 EG022 8행·EG271 1행 'Div 선택 실패'): 다중 선택 Division(칩·지우기 버튼)에서 옵션을 누르면 기존 선택에 더하거나 빼서
   //   표시값이 코드 하나가 되지 않았다 → nscm.setDivision 과 같이 먼저 비우고 고른 뒤 목록을 닫는다
   const clr = box.locator('button[aria-label="Clear"]').first();

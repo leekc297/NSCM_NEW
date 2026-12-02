@@ -1,0 +1,36 @@
+{
+  "id": "20261201043355_SELF_2",
+  "at": "2026-12-01T04:33:55+09:00",
+  "ms": 1796067235884,
+  "source": "self",
+  "status": "pending",
+  "sig": "run_all 동시 실행 게이트 소요",
+  "title": "VM 시험 전체 실행기(run_all.js)를 동시 실행으로 바꾸고, 실패한 시험은 혼자 다시 돌려 판정",
+  "evidence": "result.json S2(12-01 04:29:35): 144개 파일, PASS 2864, FAIL 0, 359.8초. 상위 t_job_par.js 58.4초, t_chain_runner.js 41.4초, t_resume_inner.js 31.9초, t_orch_selfapply.js 21.9초, t_job_resume.js 18.6초. events.jsonl 게이트 S1·S2·S4 소요는 11-30 13:33~12-01 04:29 에 335~542초. 12-01 04:30 대기 개선안은 BATCH JOB 147개 중 137건(U3 문구). run_all.js:27 은 시험을 spawnSync 로 하나씩 돌림. 같은 PC 는 CPU 16개(os.cpu_count). 시험 폴더를 훑어 보면 쓰기 대상은 mkdtemp 임시 폴더이고, 고정 포트로 여는 시험은 listen(0)만 있음(t_orch_openfail.js, t_server_service.js). CHANGELOG 4850, 4907줄: 11-19 22:58, 23:57 run_all 2개 동시 실행 = 둘 다 18개 파일 PASS, 98.4초(파일 18개일 때). 동시 실행 4개의 소요는 이번에 미측정(명령이 권한 승인에 막힘)",
+  "targets": [
+    "tools/VibeManager/test/run_all.js",
+    "tools/VibeManager/test/t_run_all_par.js (신규)",
+    "tools/VibeManager/test/t_run_all_changed.js"
+  ],
+  "before_after": "변경 전: 시험 144개를 차례로 실행. 변경 후: 1) 환경변수 VM_TEST_PAR(기본 4, 시작 때 남은 메모리가 3072MB 미만이면 1)만큼 동시에 실행. 시간이 긴 시험을 먼저 시작함(직전 결과 없으면 이름순). 결과 files 는 파일 이름순 그대로, RESULT JSON 의 기존 칸과 종료 코드 규칙은 유지 2) 동시 실행에서 실패한 시험은 다른 시험이 모두 끝난 뒤 혼자 다시 돌린 결과로 판정함. 다시 돌려 통과하면 통과로 두되 parRerun 에 파일과 첫 실패 요약을 적어 동시 실행 때문에 흔들린 시험을 숨기지 않음. 혼자 돌려도 실패하면 종전대로 실패 3) 실행 중 소스가 바뀐 실패의 다시 돌리기(changed)와 지워진 시험(removed) 규칙은 유지하고, VM_TEST_PAR=1 이면 종전 순차 동작과 같음 4) t_run_all_changed.js 는 하위 실행에 VM_TEST_PAR=1 을 주어 종전 조건을 지킴 5) 낮은 우선순위 실행(VM_TEST_PRIORITY)은 그대로. 하지 않음: 시험을 빼거나 생략하는 것, S2 판정 문구 변경",
+  "verify": "1) t_run_all_par.js(신규): 작은 시험 폴더로 동시 4 에서 (가) 순차와 같은 files 이름순과 합계 (나) 동시 실행 중 한 번 실패하고 혼자 돌리면 통과하는 시험은 ok true, parRerun 1건 (다) 늘 실패하는 시험은 종전대로 실패, 전체 exit 1 (라) VM_TEST_PAR=1 은 parRerun 0건. 반영 전 파일 없음 → 반영 뒤 ALL PASS 2) node tools/VibeManager/test/run_all.js tools/VibeManager: VM_TEST_PAR=1 로 1회, 기본값으로 2회. 파일별 통과 여부와 PASS 합계가 세 번 같아야 함(합계: 반영 전 파일 144, PASS 2864 는 12-01 04:29 값이고 시험 파일이 늘면 같은 비율로 커짐). 세 번의 sec 와 parRerun 목록을 나란히 적음: 반영 전 359.8초(순차) → 반영 뒤 미측정. parRerun 에 나온 파일이 2회 모두 나오면 그 파일을 순차 목록으로 넣고 다시 1회 3) 소요가 순차 값보다 작지 않거나 파일별 결과가 다르면 되돌림",
+  "rollback": "run_all.js, t_run_all_changed.js 를 .bak_<일자>_self<시각> 으로 복원하고 t_run_all_par.js 를 지움. 급하면 환경변수 VM_TEST_PAR=1",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "개선안 1건마다 반영 뒤 게이트 시험을 한 번 돌고 전체 소요가 시험 실행에 걸림. 판정 기준은 바꾸지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U3|stuckProp",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "20261130_123722_R11_DMF0022",
+  "at": "2026-11-30T12:37:22+09:00",
+  "ms": 1796009842514,
+  "rule": "R11",
+  "ruleName": "Claude 없이 끝난 체인에 오류 남음",
+  "title": "AI Agent 없이 끝난 체인. 📐 UI 설계서 1단계에서 중단",
+  "screen": "DMF0022",
+  "sig": "R11|DMF0022|uidesign",
+  "count": 1,
+  "repeat": null,
+  "detail": "스크립트 단계 1개 실행, Claude 단계 실행 0, 건너뜀 2",
+  "evidence": {
+    "md": "Doc\\gen\\DMF0022\\FULLRUN.md"
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T12:47:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T12:48:51+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 env: 화면 원인은 R1 사건 20261130_123722_R1_DMF0022 와 같음(DMF0022 UI 캡처 없음, 준비 단계 종료 코드 4, 12:47 에도 Doc/UserManual/*/captures/DMF0022* 0건). 이 R11 은 tools/VibeManager/orch-watch.js:307 이 CheckList 밖 체인의 chain.end 에서 같은 runId 의 단계 실패 사건이 이미 있는지 보지 않아 80ms 뒤 한 번 더 생긴 사건임. 건너뛴 Claude 2단계는 1단계 실패 뒤 NOT_RUN 임. · 허용 범위 밖 파일 변경 2개: Doc/gen/DMF0014/FULLRUN.md, Doc/화면분석서/DMF0014_CustomerFCSTUpload_분석서_v1.0.xlsx · 개선안 등록 20261130124850_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T12-47-16_claude_orch.log",
+      "sec": 89,
+      "turns": 29,
+      "costUsd": 1.2490994,
+      "files": []
+    },
+    {
+      "at": "2026-11-30T13:05:06+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "env",
+    "cause": "화면 원인은 R1 사건 20261130_123722_R1_DMF0022 와 같음(DMF0022 UI 캡처 없음, 준비 단계 종료 코드 4, 12:47 에도 Doc/UserManual/*/captures/DMF0022* 0건). 이 R11 은 tools/VibeManager/orch-watch.js:307 이 CheckList 밖 체인의 chain.end 에서 같은 runId 의 단계 실패 사건이 이미 있는지 보지 않아 80ms 뒤 한 번 더 생긴 사건임. 건너뛴 Claude 2단계는 1단계 실패 뒤 NOT_RUN 임.",
+    "level": "L2",
+    "levelWhy": "같은 서명의 과거 사건 0건. CheckList 밖 체인의 R11 은 events.jsonl 에서 이번 1건",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "R1 사건과 runId, 시각 대조, 캡처 유무 재확인, 같은 업무의 성공 화면과 대조, orch-watch.js 판정 경로 확인",
+        "result": "R1 과 R11 의 runId DMF0022_1796009841815 같음. 캡처 0건. DMF0005, DMF0007, DMF0008 은 claudeRan 2, ok true"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-11-30 12:48:07 시작 node tools/VibeManager/test/t_orch_watch.js: ALL PASS(변경 전 기준). 같은 실행의 'R11 Claude 없이 끝난 체인' 항목이 R1 뒤 R11 이 또 생기는 지금 동작(R1,R2,R1,R11)을 기대값으로 둠. 저장소 파일 수정 없음. 준비 단계 재실행은 미실행(캡처 입력이 같음)",
+    "status": "proposal",
+    "next_for_user": "R1 사건 20261130_123722_R1_DMF0022 의 안내와 같음. DMF0022 최신 UI 캡처를 준비해 VMW 'UI 캡처(매뉴얼에 없을 때)' 칸에 넣고 DMF0022 로 📐 UI 설계서 업무를 새로 만들어 실행. 하지 않으면 DMF0022 의 분석서와 UI 설계서가 나오지 않음",
+    "proposal": {
+      "title": "CheckList 밖 체인의 단계 실패 1건에 R1 과 R11 사건이 함께 생기는 결함",
+      "level": "L2",
+      "levelWhy": "결함 1건. 재발 0건. 남은 캡처 없는 화면은 실행되면 화면마다 단계 실패 사건과 R11 사건이 생김",
+      "evidence": "사건 20261130_123722_R1_DMF0022(ms 1796009842440)와 20261130_123722_R11_DMF0022(ms 1796009842514)가 같은 runId DMF0022_1796009841815, 같은 1단계 실패임. tools/VibeManager/orch-watch.js:307 은 claudeRan 0, ok false 만 보고 R11 을 올림. 두 사건에 Claude 조치가 각각 호출됨(events.jsonl 9472, 9481 줄, R1 조치 134초). 같은 파일 216 줄은 CheckList 체인의 지난 실행 결과에서 단계 실패를 R1 에 맡김(20261120042738_INC). R1 조치가 찾은 캡처 없는 화면은 업무 43화면 중 7개",
+      "targets": [
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js"
+      ],
+      "before_after": "변경 전: step.end FAIL 로 failure() 가 사건을 올린 체인도 chain.end 에서 R11 을 또 올림. 변경 후: step.end FAIL 처리에서 failure() 를 부른 뒤 runId, 단계 번호(no), 사건 ID 를 Map(최대 500건, 넘으면 앞에서 지움)에 남김. 대상 아님 안내와 창 다시 로드로 끊긴 실행처럼 사건 없이 또는 알림으로 끝난 것도 남김. CheckList 밖 chain.end 는 그 runId 의 기록이 있고 단계 번호가 ev.failNo 와 같으면 R11 을 올리지 않고, 기록된 사건이 있으면 그 사건 evidence 에 md(FULLRUN.md 경로), claudeSkipped, scriptRan 을 더해 저장함. 기록이 없거나 runId 가 없거나 failNo 가 null 이거나 번호가 다르면 종전대로 R11. CheckList 체인 판정(checkChecklist)은 바꾸지 않음(U10 감지기 대상 유지)",
+      "verify": "t_orch_watch.js 의 '체인 안 실패' 다음 chain.end(runId r1, failNo 1) 기대를 R11 0건과 R1 evidence.md 있음으로 바꿈. 표본 추가: 단계 FAIL 사건 없이 ok false, claudeRan 0 으로 끝난 체인 = R11 1건, failNo 가 기록된 단계와 다름 = R11 1건, runId 없음 = R11 1건, 이번 사건의 events.jsonl 9424~9430 줄 순서 재현 = R1 1건, R11 0건. CheckList R11 시험은 그대로 통과. node tools/VibeManager/test/t_orch_watch.js, t_run_end.js, t_orch_userstop.js, t_orch_usercheck.js, run_all.js FAIL 0. 대기 개선안 20261130114223_SELF 도 orch-watch.js 를 고치므로 고치기 직전에 다시 읽음",
+      "rollback": "orch-watch.js 와 t_orch_watch.js 를 반영 전 백업으로 되돌림. 사건 파일 형식은 evidence 항목 추가뿐이라 남아도 종전 코드가 읽음",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R11"
+        ],
+        "funcs": [
+          "orch-watch.js:onEvent"
+        ],
+        "events": [
+          "chain.end 체인 checklist 아님 같은 runId step.end FAIL 사건 있음"
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "동시 실행 체인이 쓴 문서를 VMO 조치의 허용 범위 밖 변경으로 세는 문제",
+        "evidence": "사건 20261130_123722_R1_DMF0022 조치 기록 '허용 범위 밖 파일 변경 1개: Doc/UIDesign/DMF0014/content/analysis.json'. 파일 수정 시각 12:46:52, 조치 구간 12:44:53~12:47:07, 프롬프트의 실행 중 체인에 DMF0014 [2] 분석 내용 작성이 있음. tools/VibeManager/orch-agent.js:328-329 는 Bash 를 1번이라도 쓰면 그동안 바뀐 범위 밖 파일을 이 조치의 변경으로 봄. 그 파일을 쓴 주체를 로그의 쓰기 명령까지 대조하지 않음(미확인)",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_orch_agent_outside.js"
+        ],
+        "before_after": "변경 전: 동시 실행 체인의 화면 산출물도 허용 범위 밖 변경으로 적고 상태를 need-user 로 바꿈. 변경 후: 조치 시작과 끝의 실행 중 체인 화면ID 를 남기고, Doc/UIDesign, Doc/gen, Doc/verify 의 그 화면ID 폴더에서 바뀐 파일 중 에이전트의 Edit, Write 대상과 Bash 명령 글에 화면ID 또는 경로가 없는 것은 '동시 실행 체인 산출물 N개'로 따로 적고 상태를 바꾸지 않음. 조치 대상 화면의 폴더와 그 밖의 파일은 종전대로 need-user",
+        "verify": "새 시험 표본: 동시 체인 화면 폴더의 파일 = 상태 유지와 별도 표시, 에이전트 Write 대상이면 need-user, Bash 명령에 그 경로가 있으면 need-user, 실행 중이 아닌 화면 폴더 = need-user, FE 파일 = need-user. run_all.js FAIL 0",
+        "rollback": "orch-agent.js 를 반영 전 백업으로 되돌리고 새 시험 파일을 지움",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261130124850_INC",
+  "shownAt": "2026-11-30T12:48:52+09:00",
+  "shownMs": 1796010532701
+}

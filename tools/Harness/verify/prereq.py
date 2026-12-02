@@ -143,7 +143,47 @@ def producer_lock(name, work, timeout_s=7200, skip_if_waited=True):
         try: os.remove(lk)
         except Exception: pass
 
+# 2026-12-01 T762: smoke 시각 = Playwright 결과 줄('3 passed (1.4m)', '1 failed')이 있는 실행 로그의 시각. 종전 = 로그 파일 시각이라
+#   스펙 생성에서 끝난 실행(SSP0005 06:58 rc 6)의 로그가 다음 실행에서 '최신 smoke' 가 되고 11-25 결과가 쓰임
+RX_PW_DONE = re.compile(r'^\s*\d+ (passed|failed|flaky|skipped|interrupted|did not run)\b', re.M)
+
+
+def smoke_ran_at(logs):
+    out = 0
+    for f in logs:
+        try:
+            with open(f, encoding='utf-8', errors='ignore') as h:
+                if RX_PW_DONE.search(h.read()):
+                    out = max(out, mtime(f))
+        except OSError:
+            continue
+    return out
+
+
+def selftest():
+    """python prereq.py --selftest : 임시 폴더 표본(DB, 브라우저, 화면 파일을 쓰지 않음)"""
+    import tempfile
+    ok = True
+    with tempfile.TemporaryDirectory() as d:
+        def mk(n, txt, at):
+            p = os.path.join(d, n)
+            with open(p, 'w', encoding='utf-8') as h:
+                h.write(txt)
+            os.utime(p, (at, at)); return p
+        old = mk('run_20261125_smoke.log', 'Running 3 tests using 1 worker\n  1 failed\n  2 passed (1.4m)\n', 1000)
+        bad = mk('run_20261201_smoke.log', "Error: UNKNOWN: unknown error, open 'SSP0005.plan.json'\n", 2000)
+        new = mk('run_20261202_smoke.log', 'Running 3 tests using 1 worker\n  3 passed (1.0m)\n', 3000)
+        for name, logs, want in [('생성 실패 로그는 시각에 안 넣음', [bad, old], 1000), ('생성 실패 로그만 있으면 0', [bad], 0),
+                                 ('끝난 실행은 그 시각', [new, bad, old], 3000), ('로그 없음', [], 0), ('없는 파일', [os.path.join(d, 'x.log')], 0)]:
+            got = smoke_ran_at(logs); ok = ok and got == want
+            print(f"[{'PASS' if got == want else 'FAIL'}] {name}: {got} (기대 {want})")
+    print('ALL PASS' if ok else 'FAIL')
+    return 0 if ok else 1
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     ap.add_argument('--asis', default='')
@@ -301,7 +341,7 @@ def main():
     import e2e_paths
     last = e2e_paths.summary_rows(mid, 'smoke')
     # _summary.csv 에는 시각 열이 없다 → 이 화면 smoke 실행 로그(run_<RUNID>_smoke.log 첫 줄 '==== … run-e2e smoke <ID>')의 시각 = 마지막 smoke 시각
-    smoke_at = max((mtime(f) for f in e2e_paths.run_logs(mid, 'smoke')), default=0)
+    smoke_at = smoke_ran_at(e2e_paths.run_logs(mid, 'smoke'))  # T762
     # 2026-11-06 T65(SCP0084 K-SA): 기준이 FE 소스뿐이라 smoke 엔진 보완(T57 smoke-extra.ts 11-05 10:49) 전 결과(11-05 06:24)를 그대로 재사용 → 고친 결함이 다시 ERROR.
     #   smoke 엔진 파일·이 화면 smoke 스펙이 결과보다 새로우면 다시 실행한다.
     eng = [D('tools', 'E2E', 'lib', 'smoke-extra.ts'), D('tools', 'E2E', 'lib', 'nscm.ts'), D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2575,
-  "at": "2026-11-27T02:15:08.665Z",
-  "user": "brightboy",
+  "dur": 1573,
+  "at": "2026-11-30T13:25:28.464Z",
+  "user": "cnsytchoi",
   "test": "D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1545,
-  "at": "2026-11-27T02:15:11.573Z",
-  "user": "brightboy",
+  "dur": 535,
+  "at": "2026-11-30T13:25:31.258Z",
+  "user": "cnsytchoi",
   "test": "D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"
  }
 ]

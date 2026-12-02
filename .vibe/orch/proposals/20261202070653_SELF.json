@@ -1,0 +1,110 @@
+{
+  "id": "20261202070653_SELF",
+  "at": "2026-12-02T07:06:53+09:00",
+  "ms": 1796162813210,
+  "source": "self",
+  "status": "applied",
+  "sig": "조회 응답이 n행인데 앞 조회의 행 때문에 waitrows 가 상한 n n초 까지 기다리는 결함",
+  "title": "조회 응답이 0행인데 앞 조회의 행 때문에 waitRows 가 상한(30~120초)까지 기다리는 결함",
+  "evidence": "pagereg.ts emptyAnswered 는 waitRows 시작 60초 전부터의 조회 응답을 전부 0행으로 요구하고 gridCalls 는 첫 SEARCH 부터 셈. SCP0005, SCP0028, SSP0014 '필터 항목·연속 조회 본문(K1·G6)' 각 90초, SCP0028 F4·A2 60초 2회, SSP0014 G8 30초 4회, SCP0028·SSP0014 eg-popup 60초, SSP0005 CRUD 120초. T791 뒤 12-02 04:02 SSP0005 'Insert' 40초, 25초 남음(_test_timing.jsonl waitWhy why=rows)",
+  "targets": [
+    "tools/E2E/lib/pagereg.ts",
+    "tools/E2E/lib/probe.ts",
+    "tools/E2E/lib/pagereg.selftest.js"
+  ],
+  "before_after": "전: 60초 안 모든 조회가 0행이어야 확정. 후: 같은 화면, 시트, 버튼은 마지막 응답만 보고, 조회 버튼 응답(SEARCH)의 가장 늦은 시작 시각 뒤 응답이 전부 끝났고 0행이면 확정. 마지막 조회가 진행 중이거나 행 수를 확실히 세지 못하면 종전처럼 상한까지 대기. T791 의 상태 커서, 제목 조회 제외는 유지",
+  "verify": "node tools/E2E/lib/pagereg.selftest.js 통과(추가: 앞 조회 5행 뒤 같은 시트 0행 = empty, 앞 조회 0행 뒤 5행 = 확정 안 함, 진행 중 요청 = 확정 안 함)",
+  "rollback": "세 파일 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T07:23:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T07:25:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3523, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:01:51), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0724"
+    },
+    {
+      "at": "2026-12-02T07:25:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T07:40:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T07:40:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-02 07:26:09 node tools/E2E/lib/pagereg.selftest.js: PASS 36, 'ALL PASS' → 반영 뒤 07:27:36 'AFTER exit 0 PASS 49 FAIL 0', 'PASS 앞 조회 5행 뒤 같은 시트 0행 = empty', 'PASS 앞 조회 0행 뒤 5행 = 확정 안 함', 'PASS 앞 조회 5행 뒤 0행이어도 진행 중 요청 = 확정 안 함', 'ALL PASS'. 새 시험에 종전 gridCalls 를 넣은 사본은 exit 1, 'SOME FAIL 4'. · 변경 8개 파일",
+      "log": ".vibe\\logs\\2026-12-02T07-25-59_20261202070653SELF_claude_orch.log",
+      "sec": 168,
+      "costUsd": 1.05721,
+      "files": [
+        "tools/E2E/lib/pagereg.selftest.js",
+        "tools/E2E/lib/pagereg.ts",
+        "tools/E2E/lib/probe.ts",
+        "tools/E2E/playwright.config.ts",
+        "tools/Harness/verify/engine_gate.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/E2E/lib/condmemo.selftest.js",
+        "tools/E2E/lib/condmemo.ts"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796163816704,
+  "autoFp": "9da661bd6d",
+  "applyStartMs": 1796163959474,
+  "verifyJudge": {
+    "at": "2026-12-02T07:28:52+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0724",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796164831666,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/E2E/lib/pagereg.selftest.js: 반영 전 PASS 36, FAIL 0 → 반영 뒤 exit 0, PASS 49, FAIL 0, ALL PASS. 추가 시험 13건에 앞 조회 5행 뒤 같은 시트 0행 = empty, 앞 조회 0행 뒤 5행 = 확정 안 함, 진행 중 요청 = 확정 안 함 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/pagereg.ts",
+      "tools/E2E/lib/probe.ts",
+      "tools/E2E/lib/pagereg.selftest.js"
+    ],
+    "verify_result": "반영 전 2026-12-02 07:26:09 node tools/E2E/lib/pagereg.selftest.js: PASS 36, 'ALL PASS' → 반영 뒤 07:27:36 'AFTER exit 0 PASS 49 FAIL 0', 'PASS 앞 조회 5행 뒤 같은 시트 0행 = empty', 'PASS 앞 조회 0행 뒤 5행 = 확정 안 함', 'PASS 앞 조회 5행 뒤 0행이어도 진행 중 요청 = 확정 안 함', 'ALL PASS'. 새 시험에 종전 gridCalls 를 넣은 사본은 exit 1, 'SOME FAIL 4'. node --check pagereg.selftest.js 0. transpile 구문 진단 pagereg 0, probe 0. 줄 끝: pagereg.ts CRLF 0, pagereg.selftest.js CRLF 0, probe.ts LF 350, CRLF 350. tsc(pagereg, probe, nscm) 종료 코드 2, 출력 4줄, 대상 이름이 든 줄 0건, 4줄 내용 미확인(다시 실행이 권한에서 막힘)",
+    "note": "겹친 요청(앞 요청이 다음 요청 시작 전에 끝나지 않음)은 판정에 남김. 요청 시작 = at - dur. probe.ts 는 주석 1줄만 바뀜. 실제 화면의 대기 단축 초는 미측정. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행하지 않음. 임시 폴더 C:/Users/LG/AppData/Local/Temp/pr_red 남음"
+  },
+  "snap": "prop_20261202070653_SELF"
+}

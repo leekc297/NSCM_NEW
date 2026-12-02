@@ -1,0 +1,50 @@
+{
+  "id": "20261201104237_SELF",
+  "at": "2026-12-01T10:42:37+09:00",
+  "ms": 1796089357533,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/chain runner.js|ai세션상한harnessjsonorchjobmaxclaudequickjs",
+  "title": "사용자 지시 R320 같은 문제: tools/VibeManager/chain-runner.js:15 AI 세션 상한(harness.json orch.jobMaxClaude, quick.json maxClaude)을 올려도 pump 는 acquire(16줄)와 자",
+  "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/chain-runner.js:15 const pump = () => { while (waiters.length && active < Math.max(1, Number(limitFn()) || 1)) {",
+  "targets": [
+    "tools/VibeManager/chain-runner.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_runner.js",
+    "tools/VibeManager/test/t_chain_userstop.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "makeGate 반환에 pump 를 넣고, 기다리는 세션이 있는 동안만 상한을 다시 읽어 pump 를 돌림(5초 간격 타이머, unref, 대기 0건이면 끔). gateFor 는 g.max 를 바꾼 뒤 g.pump() 를 부름. 업무별 상한은 quick.json 값을 다시 읽어 진행 중 작업에도 적용함.\n줄이면 실행 중 세션은 끊지 않고 새 자리만 막음. 상한이 바뀌면 기다리는 화면의 로그와 카드 대기 글(job-runner.js 168줄이 읽는 '동시 AI Agent 세션 상한 N개 사용 중')을 새 값으로 1번 다시 냄. t_job_par.js 에 대기 중 상한 1 → 2 시험을 더함.",
+  "verify": "node --check tools/VibeManager/chain-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/chain-runner.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/chain-runner.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R320|tools/VibeManager/chain-runner.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_runner.js",
+    "tools/VibeManager/test/t_chain_userstop.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

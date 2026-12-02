@@ -56,11 +56,11 @@
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
-| this | Load | Form_Load | .ctor:138 |
-| cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitEvent:223 |
 | this.btnProject | Click | btnProject_Click | InitializeComponent:437 |
 | this.btnItemId | Click | btnItemId_Click | InitializeComponent:474 |
 | this.btnCutOff | Click | btnCutOff_Click | InitializeComponent:546 |
+| this | Load | Form_Load | .ctor:138 |
+| cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | InitEvent:223 |
 
 ## 6. 컨트롤 (30개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |

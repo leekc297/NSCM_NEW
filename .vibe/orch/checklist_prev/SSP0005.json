@@ -1,13 +1,14 @@
 {
-  "started": "2026-11-14 19:46:41",
-  "ts": "2026-11-14T22:31:23+09:00",
-  "fail": 3,
-  "review": 31,
-  "unverified": 434,
-  "actionable": null,
+  "started": "2026-12-01 20:09:04",
+  "ts": "2026-12-02T01:01:08+09:00",
+  "fail": 4,
+  "review": 22,
+  "unverified": 152,
+  "actionable": 0,
   "issues": [
-    "EG-57ab9048|A1",
-    "T-70e65c81|X-ROW",
-    "T-be9ce0aa|X-ROW"
+    "T-57fe96b8|E4",
+    "T-f612087f|X-ROW",
+    "V-34e1b890|A5",
+    "V-6f1aea63|E4"
   ]
 }

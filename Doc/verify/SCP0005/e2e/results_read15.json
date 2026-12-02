@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회조건\\ 콤보\\ 후보\\ 품질\\(B1·B2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 숫자\\ 표시\\ 형식\\(H8\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 0\\ 표시\\ 규칙\\(H8\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ W9\\ 대조표\\ 미구현\\ 행\\ 실측(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 조건별\\ 버튼·컬럼\\ 노출\\(K4·A5\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 문서\\ 표시\\ 문구\\(H5\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 주\\ Bucket\\ 입력\\ →\\ 일자\\ 배분\\(F9\\)\\ —\\ 사업부\\ 기본\\ 요일\\ 1일\\ 전량\\ ·\\ 주\\ 합계\\ =\\ 입력값\\ ·\\ 원복(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 기간\\ 동적\\ 컬럼\\(A8\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ BTN\\ 팝업\\ 경로\\(F4·E4·G1\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ 팝업\\ →\\ OK\\ →\\ 후속\\ 메서드(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 권한별\\ 편집\\ 구간\\(J3\\)\\ —\\ GROUP\\ 조건이\\ 있는\\ AS\\-IS\\ 잠금\\ 규칙을\\ 다른\\ 권한\\ 계정으로\\ 재평가(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 컬럼\\ 설정\\ 필수\\ 컬럼\\(K2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 셀\\ 연쇄\\ 초기화\\(C2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 재조회\\ 하위\\ 시트\\ 초기화\\(A4\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0005\\ @verify\\ 그리드\\ 더블클릭\\ 팝업\\ 인자\\(G5\\)\\ —\\ AS\\-IS\\ 가\\ 팝업에\\ 넘기는\\ 셀\\ 값이\\ TO\\-BE\\ 팝업\\ 조회\\ 요청에\\ 들어가는지(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 권한별\\ 편집\\ 구간\\(J3\\)\\ —\\ GROUP\\ 조건이\\ 있는\\ AS\\-IS\\ 잠금\\ 규칙을\\ 다른\\ 권한\\ 계정으로\\ 재평가(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ W9\\ 대조표\\ 미구현\\ 행\\ 실측(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 실전송\\ 건수\\(A1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 이름·ID\\ 조건\\ 건수\\(A1\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ G4\\ 조회조건\\ 팝업\\ 버튼\\(BTN\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ TO\\-BE\\ 칸\\ 버튼(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0005\\ @trace\\ G6\\ 조회조건\\ 초기값\\ =\\ AS\\-IS\\ 로드\\ 문장(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 합계\\ 값\\(A3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ Sum\\ 체크박스\\(A3\\)(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 화면샷\\ 패널\\+헤더\\ 띠\\ 1920/1366(?: @\\S+)*$|(?:^| )정합검증\\ SCP0005\\ @verify\\ 조회조건\\ 초기값·Division\\ 변경\\ 뒤\\ Version\\(G6\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -113,6 +107,101 @@
   },
   "suites": [
     {
+      "title": "_snap.spec.ts",
+      "file": "_snap.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@snap 스냅샷 형상 검사",
+          "file": "_snap.spec.ts",
+          "line": 66,
+          "column": 6,
+          "specs": [
+            {
+              "title": "@snap 화면샷 패널+헤더 띠 1920/1366",
+              "ok": true,
+              "tags": [
+                "snap",
+                "snap"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8675,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:27:57.332Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "SCP0005\\snap\\golden\\화면샷_1920-expected.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\snap\\golden\\화면샷_1920.png"
+                        },
+                        {
+                          "name": "SCP0005\\snap\\golden\\화면샷_1920-actual.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0005\\snap\\golden\\화면샷_1920-actual.png"
+                        },
+                        {
+                          "name": "SCP0005\\snap\\golden\\화면샷_1920-diff.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0005\\snap\\golden\\화면샷_1920-diff.png"
+                        },
+                        {
+                          "name": "SCP0005\\snap\\golden\\화면샷_1366-expected.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\snap\\golden\\화면샷_1366.png"
+                        },
+                        {
+                          "name": "SCP0005\\snap\\golden\\화면샷_1366-actual.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0005\\snap\\golden\\화면샷_1366-actual.png"
+                        },
+                        {
+                          "name": "SCP0005\\snap\\golden\\화면샷_1366-diff.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0005\\snap\\golden\\화면샷_1366-diff.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6de4c50016f8c51fc199-0bf4274e8a15b8e9e175",
+              "file": "_snap.spec.ts",
+              "line": 151,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "_trace.spec.ts",
       "file": "_trace.spec.ts",
       "column": 0,
@@ -122,9 +211,55 @@
         {
           "title": "검증엔진 SCP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 614,
+          "line": 742,
           "column": 6,
           "specs": [
+            {
+              "title": "G6 조회조건 초기값 = AS-IS 로드 문장",
+              "ok": true,
+              "tags": [
+                "trace"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6958,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T13:28:09.511Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "61ae7fb993b6ecef23da-251d9db6dee47d4c0ddf",
+              "file": "_trace.spec.ts",
+              "line": 843,
+              "column": 7
+            },
             {
               "title": "W9 대조표 미구현 행 실측",
               "ok": true,
@@ -134,7 +269,12 @@
               "tests": [
                 {
                   "timeout": 1200000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -143,20 +283,23 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 614,
+                      "duration": 458,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:33:32.555Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:28:19.432Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_trace-검증엔진-SCP0005-trace-W9-대조표-미구현-행-실측-chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -164,19 +307,24 @@
               ],
               "id": "61ae7fb993b6ecef23da-e9f177e4ed17f6cc40b8",
               "file": "_trace.spec.ts",
-              "line": 3000,
+              "line": 3215,
               "column": 7
             },
             {
-              "title": "BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드",
+              "title": "G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼",
               "ok": true,
               "tags": [
                 "trace"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -185,28 +333,31 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 585,
+                      "duration": 8623,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:33:38.550Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:28:22.960Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_trace-검증엔진-SCP0005-trace--d7cc0-AS-IS-버튼-→-팝업-→-OK-→-후속-메서드-chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "61ae7fb993b6ecef23da-c7bd281e1a2db73dd8d3",
+              "id": "61ae7fb993b6ecef23da-82428ea7b824bc267001",
               "file": "_trace.spec.ts",
-              "line": 3417,
+              "line": 3688,
               "column": 7
             }
           ]
@@ -223,19 +374,24 @@
         {
           "title": "정합검증 SCP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 304,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "기간 동적 컬럼(A8)",
+              "title": "그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -244,40 +400,48 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 594,
+                      "duration": 21054,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:33:44.071Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:28:35.459Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-기간-동적-컬럼-A8--chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-719d96017420408d92b4",
+              "id": "d557cdbda6ec1bc6afb1-ef1d56b7d889de734572",
               "file": "_verify.spec.ts",
-              "line": 2250,
+              "line": 1190,
               "column": 7
             },
             {
-              "title": "셀 연쇄 초기화(C2)",
+              "title": "실전송 건수(A1)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -286,40 +450,48 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 781,
+                      "duration": 9482,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:33:48.767Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:28:59.944Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-셀-연쇄-초기화-C2--chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-847843f09cea2a246c83",
+              "id": "d557cdbda6ec1bc6afb1-9a041f298f6aab628668",
               "file": "_verify.spec.ts",
-              "line": 2473,
+              "line": 2460,
               "column": 7
             },
             {
-              "title": "컬럼 설정 필수 컬럼(K2)",
+              "title": "합계 값(A3)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -328,40 +500,48 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 601,
+                      "duration": 481,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:33:54.253Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:29:12.970Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-컬럼-설정-필수-컬럼-K2--chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-e10eff681253ca95613e",
+              "id": "d557cdbda6ec1bc6afb1-3b9390988e018b0c2a46",
               "file": "_verify.spec.ts",
-              "line": 2540,
+              "line": 2494,
               "column": 7
             },
             {
-              "title": "숫자 표시 형식(H8)",
+              "title": "조회조건 초기값·Division 변경 뒤 Version(G6)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -370,32 +550,31 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 812,
+                      "duration": 6056,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:33:59.978Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:29:16.728Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-숫자-표시-형식-H8--chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-e3224680913257e6b5a1",
+              "id": "d557cdbda6ec1bc6afb1-28f50c60e4154b8976dc",
               "file": "_verify.spec.ts",
-              "line": 2909,
+              "line": 2951,
               "column": 7
             },
             {
-              "title": "문서 표시 문구(H5)",
+              "title": "이름·ID 조건 건수(A1)",
               "ok": true,
               "tags": [
                 "verify"
@@ -403,7 +582,12 @@
               "tests": [
                 {
                   "timeout": 180000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -412,32 +596,35 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 539,
+                      "duration": 444,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:34:05.086Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:29:26.163Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-문서-표시-문구-H5--chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-7d7118c7b5e1d6449803",
+              "id": "d557cdbda6ec1bc6afb1-af98ef5d531d805dc5b9",
               "file": "_verify.spec.ts",
-              "line": 2918,
+              "line": 3098,
               "column": 7
             },
             {
-              "title": "0 표시 규칙(H8)",
+              "title": "Sum 체크박스(A3)",
               "ok": true,
               "tags": [
                 "verify"
@@ -445,7 +632,12 @@
               "tests": [
                 {
                   "timeout": 180000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -454,154 +646,31 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 583,
+                      "duration": 388,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:34:10.243Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:29:29.814Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-0-표시-규칙-H8--chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-398c2d4a6b098a80627a",
+              "id": "d557cdbda6ec1bc6afb1-994da60de10b7cede459",
               "file": "_verify.spec.ts",
-              "line": 3184,
-              "column": 7
-            },
-            {
-              "title": "문서 조건별 버튼·컬럼 노출(K4·A5)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 552,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T12:34:16.306Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-문서-조건별-버튼·컬럼-노출-K4·A5--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-f5db6f54b5df17d5bf27",
-              "file": "_verify.spec.ts",
-              "line": 3191,
-              "column": 7
-            },
-            {
-              "title": "재조회 하위 시트 초기화(A4)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 452,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T12:34:21.060Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-재조회-하위-시트-초기화-A4--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-e62046c6bf167577bf88",
-              "file": "_verify.spec.ts",
-              "line": 3236,
-              "column": 7
-            },
-            {
-              "title": "주 Bucket 입력 → 일자 배분(F9) — 사업부 기본 요일 1일 전량 · 주 합계 = 입력값 · 원복",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 492,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T12:34:25.373Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verif-61184-기본-요일-1일-전량-·-주-합계-입력값-·-원복-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-6b05a866b75c6f95674d",
-              "file": "_verify.spec.ts",
-              "line": 3564,
+              "line": 3110,
               "column": 7
             },
             {
@@ -613,7 +682,12 @@
               "tests": [
                 {
                   "timeout": 180000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -622,20 +696,19 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 523,
+                      "duration": 204,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T12:34:29.619Z",
-                      "annotations": [],
-                      "attachments": [
+                      "startTime": "2026-11-30T13:29:33.114Z",
+                      "annotations": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verif-0f979-AS-IS-잠금-규칙을-다른-권한-계정으로-재평가-chromium\\video.webm"
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
-                      ]
+                      ],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -643,49 +716,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-b0c0d015f2b99766615c",
               "file": "_verify.spec.ts",
-              "line": 3633,
-              "column": 7
-            },
-            {
-              "title": "조회조건 콤보 후보 품질(B1·B2)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 900000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 25890,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-25T12:34:34.339Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\e2e\\read15\\artifacts\\_verify-정합검증-SCP0005-verify-조회조건-콤보-후보-품질-B1·B2--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-69cbac0e4274a58dcbe9",
-              "file": "_verify.spec.ts",
-              "line": 4132,
+              "line": 3855,
               "column": 7
             }
           ]
@@ -695,9 +726,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T12:33:26.865Z",
-    "duration": 98722.619,
-    "expected": 13,
+    "startTime": "2026-11-30T13:27:56.201Z",
+    "duration": 100592.769,
+    "expected": 11,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

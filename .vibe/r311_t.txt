@@ -1,0 +1,93 @@
+PASS orchestra(ko): 스크립트 1개 구문 
+PASS orchestra(ko): 같은 이름 함수 선언 없음 
+PASS orchestra: 오류 보고 코드 포함 
+PASS orchestra: 자가진단 · 이력 탭 함수 
+PASS jobs(ko): 스크립트 1개 구문 
+PASS jobs(ko): 같은 이름 함수 선언 없음 
+PASS jobs: 오류 보고 코드 포함 
+PASS workbench(ko): 스크립트 1개 구문 
+PASS workbench(ko): 같은 이름 함수 선언 없음 
+PASS orchestra(en): 스크립트 1개 구문 
+PASS orchestra(en): 같은 이름 함수 선언 없음 
+PASS jobs(en): 스크립트 1개 구문 
+PASS jobs(en): 같은 이름 함수 선언 없음 
+PASS workbench(en): 스크립트 1개 구문 
+PASS workbench(en): 같은 이름 함수 선언 없음 
+PASS flow(ko): 스크립트 1개 구문 
+PASS flow(ko): 같은 이름 함수 선언 없음 
+PASS flow: 칸마다 tabindex, role, onkeydown, aria-label 11
+PASS flow: aria-label = 화면 ID, 단계, 상태 
+PASS flow: 칸 onkeydown 구문 
+PASS flow: :focus-visible 테두리 
+PASS jobs: 화면 카드 tabindex, role, aria-label, onkeydown 
+PASS jobs: 카드 안 링크 tabindex 
+PASS jobs: 카드 :focus-visible 테두리 
+PASS jobs: 다시 그린 뒤 초점 되돌림 
+PASS Flow R306: 제외, ID 바꿈, 유지 DMF0003,DMF0005,DMF0009,DMF0043_01
+PASS Flow R306: 바뀐 ID 명칭 = 메뉴 
+PASS Flow R306: 메뉴에 없는 ID 표시 DMF0009
+PASS Flow R306: 확인 목록 1건 표시 
+PASS Flow R306: 바꿀 ID 가 이미 있으면 1건 
+PASS Flow R306: 규칙, 메뉴 파일 없음 = 그대로 
+PASS Flow R316: register.json 없는 Doc/gen 폴더는 빠지고 대사표 화면은 그대로 DMF0005,SCP0003
+PASS Flow R316: Doc/gen 화면 명칭 = 메뉴 
+PASS orchestra: 탭 순서(Overview · Events · Fixes · Health · History · Agent · Dictionary · Logs) · 기능 탭 없음(2026-11-20 Dictionary 추가) board,inc,prop,self,hist,agent,dict,log
+PASS orchestra: Log 하위 탭 BE · FE · Task Log 
+PASS orchestra: 탭마다 패널 있음 
+PASS orchestra: 스크립트가 찾는 id 가 HTML 에 있음 
+PASS orchestra R282: 클릭 칸 10곳 tabindex, role  10
+PASS orchestra R282: :focus-visible 테두리 5종 
+PASS orchestra R282: Enter, Space 만 클릭, 누르고 있으면 1번, 안쪽 요소는 기본 동작 2 / 1,1,1,0,0,0,0
+PASS orchestra R282: 다시 그린 뒤 초점 되돌림(값, 글자, 순번 · 없는 칸, 창 초점 없음, 상자 밖은 옮기지 않음) [0,2,1,-1,-1,null]
+PASS orchestra R282: 다시 그리는 상자 8곳 초점 기억 
+PASS orchestra 칩, 막대: tabindex, role 3곳 1/1,1/1,1/1
+PASS orchestra 칩, 막대: KB_SEL, :focus-visible 테두리 
+PASS orchestra 칩, 막대: 순서가 바뀌어도 같은 값으로 초점 되돌림 2,2,2
+PASS orchestra 칩: tlBar 다시 그린 뒤 초점 되돌림, 처음 그릴 때는 옮기지 않음 Y 2
+PASS history.js: 고정 상태색 0줄 
+PASS workbench.js: 고정 상태색 0줄 
+PASS history.js: 목록 행과 링크 tabindex 1건 이상 
+PASS history.js: Enter, Space 로 열기 keydown 1건 이상 
+PASS history.js: :focus-visible 테두리 
+PASS workbench R8: 새 단계 이름 = title 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 | 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다
+PASS workbench R8: 판 제목 = title 1. 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다
+PASS workbench R8: 이름 없는 단계 = 준비 준비 | 준비
+PASS workbench R8: 첫 글로 이름을 정할 때 title 도 바뀜 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 | 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다
+PASS workbench R8: 준비 단계로 되돌릴 때 title 도 준비 준비 | 준비
+PASS workbench R8: 할 일 단계 이름과 판 제목 title 1. 할 일 1
+PASS workbench R311: 맨 아래에서 3번째 카드 실행 = 그 카드가 보임 80
+PASS workbench R311: 같은 상태, 완료 알림은 위치 유지 80
+PASS workbench R311: 다음 카드도 따라감 340
+PASS workbench R311: 위로 올려 본 상태 = 옮기지 않음 
+PASS workbench R311: 보완(REPAIR) 카드가 보이고 펼쳐짐 40
+PASS workbench R311: 체인 끝 = 맨 아래 500
+PASS workbench R311: 할 일 실행 = 그 항목이 보임 40
+PASS workbench R311: 할 일 다음 항목도 따라감 300
+PASS workbench R311: 할 일: 위로 올려 본 상태 = 옮기지 않음 
+PASS workbench R311: AI 실행 끝(체인 없음) = 맨 아래 500
+PASS workbench R311: 접힌 카드 안 할 일 = 접힌 카드가 보임 160
+PASS workbench R311: 목록보다 긴 카드 = 머리부터 보임 120
+PASS workbench R311: 보이지 않는 카드 = 종전대로 맨 아래 500
+PASS workbench R311: 탭이 가려지면 대상만 기억 
+PASS workbench R311: 가려지기 전 위로 올려 봤으면 기억하지 않음 
+PASS workbench R311: 1초 갱신 = 실행 중 단계 소요, 다른 단계는 그대로 |45s|
+PASS workbench R311: 실행 중 단계가 없으면 단계 소요를 쓰지 않음 |
+PASS workbench R311: 막대 진도 = HOLD, SKIP, NOT_RUN 포함 5/10 50%
+PASS workbench R311: 완료 수 칸 = OK, WARN 2 
+PASS jobs R2: .side 세로 스크롤, 세로 잘림 없음 width:300px;min-width:260px;border-right:1px solid var(--b);display:flex;flex-direction:column;min-height:0;background:var(--side);flex:0 0 auto;max-height:80%;width:auto !important;border-right:none;border-bottom:1px solid var(--b);border-radius:16px;overflow-x:hidden;overflow-y:auto;border-radius:14px
+PASS jobs R2: 시작 단추 줄 아래 고정, 불투명 배경 position:sticky;bottom:0;z-index:1;background:var(--vscode-editor-background)
+PASS jobs R2: 좁은 창 .side 높이 80% 하나 
+PASS jobs R2: 목록과 모듈 영역 안쪽 스크롤 유지 
+PASS jobs R303: 좁은 창 실행 중 = 오른쪽 위, 왼쪽 45%(세로 배치 규칙 뒤) 
+PASS jobs R303: 실행 중 판정(running, pausing, paused) 
+PASS jobs R303: 보는 작업이 끝났으면 목록의 옛 상태 무시 
+PASS jobs R303: paintRunBar 가 .main 표시 클래스를 켜고 끔 {".mainhasRun":false}
+PASS workbench R303: 대기열 높이 제한, 안쪽 스크롤 display:flex;flex-direction:column;gap:3px;margin:5px 0 0;max-height:min(120px,22vh);overflow-y:auto
+PASS workbench R303: 대기 행은 줄어들지 않음 
+PASS workbench R303: 머리 줄 고정, 불투명 배경 flex:none;position:sticky;top:0;background:var(--vscode-editor-background);z-index:1;font-size:10.5px;color:var(--vscode-descriptionForeground)
+PASS workbench R303: 다시 그려도 스크롤 위치 유지 200
+PASS workbench R303: 건수가 줄면 끝 위치 62
+PASS workbench R303: 머리 줄에 건수 대기 (6)
+PASS workbench R303: 바로 보내기, 삭제 단추 동작 유지 [{"type":"pq:now","qid":"q2"},{"type":"pq:del","qid":"q2"}]
+PASS workbench R303: 대기 0건이면 빈 칸 
+ALL PASS

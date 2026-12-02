@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ Division별\\ 조회\\ 오류·콤보\\ 이름\\(F4·A2\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 텍스트\\ 부분\\ 삭제·Insert\\ 행\\ Div\\ 변경\\(E6·D1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 셀\\ 키\\ 입력\\(E6\\)\\ —\\ 한글\\ IME\\ 첫\\ 글자·콤보\\ 자동완성(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 조회\\ 전\\ 버튼\\ 전제조건\\(D4\\)\\ ·\\ 화면\\ 진입\\ 다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ Insert\\ 행\\ Division\\(D4\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,18 +116,18 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "Division별 조회 오류·콤보 이름(F4·A2)",
+              "title": "조회 전 버튼 전제조건(D4) · 화면 진입 다국어(I2)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 1200000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,35 +137,148 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 151592,
+                      "duration": 8367,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] bindy122678: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] bindy122678: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:49:59.097Z",
+                      "startTime": "2026-12-01T11:34:55.854Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read2\\artifacts\\_verify-정합검증-SCP0028-verify-Division별-조회-오류·콤보-이름-F4·A2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-3e865bd1181e9fe20733",
+              "id": "d557cdbda6ec1bc6afb1-a8fa5cdc6dfa7ec4fc6d",
               "file": "_verify.spec.ts",
-              "line": 2632,
+              "line": 424,
+              "column": 7
+            },
+            {
+              "title": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14298,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:07.850Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-b870addd09aef4a424c6",
+              "file": "_verify.spec.ts",
+              "line": 2884,
+              "column": 7
+            },
+            {
+              "title": "Insert 행 Division(D4)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15581,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] SCP0028 Insert 행 Division(D4): 화면 지문 다름, 주소로 다시 엶\n"
+                        },
+                        {
+                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:25.304Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-fd3dbe3c53494fad7d8e",
+              "file": "_verify.spec.ts",
+              "line": 2967,
+              "column": 7
+            },
+            {
+              "title": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15432,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] SCP0028 셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성: 화면 지문 다름, 주소로 다시 엶\n"
+                        },
+                        {
+                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:40.929Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-67df523cf44dea0f9d00",
+              "file": "_verify.spec.ts",
+              "line": 4146,
               "column": 7
             }
           ]
@@ -181,9 +288,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:49:57.943Z",
-    "duration": 337484.504,
-    "expected": 1,
+    "startTime": "2026-12-01T11:34:54.611Z",
+    "duration": 62421.132999999994,
+    "expected": 4,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

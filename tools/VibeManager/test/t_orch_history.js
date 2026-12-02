@@ -94,6 +94,19 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   chk('다른 할 일이 섞인 조각 = 남김 2건', g4.length === 2, JSON.stringify(g4));
   const e1 = unv(['- 변경: 번호를 뗀 글이 미실행, 미측정, 미확인(앞에 반영 전 가능) 뿐인 조각은 항목에서 뺌.', '- 확인: 축소 스캔 미실행, 컴파일 미확인.']);
   chk('세 낱말 나열 = 0건, 대상이 붙은 나열 = 1건', e1.length === 1 && /축소 스캔/.test(e1[0]), JSON.stringify(e1));
+  // 2026-11-30 개선안 20261130112707_SELF_2: 남은 일이 아닌 6조각. 원문 = CHANGELOG.md 2026-11-26~11-30 절(result.json S6 근거 키). run_all 조각은 게이트 통과 절에서만 뺌(게이트 일부 통과 절은 위 g2 대로 셈)
+  { const S6 = [
+      ['6sa0x8 run_all 조각', [GATE(132)]],
+      ['qywytd 반영 뒤 확인 1건: 미실행', ['- 미확인: 반영 뒤 확인 1건: 미실행..']],
+      ['ye001w 기능 설명 속 낱말', ["- 변경: orch-verify.js LATER 첫 식. 번호를 뗀 글이 미실행, 미측정, 미확인(앞에 '반영 전' 가능) 뿐인 조각은 항목에서 뺌."]],
+      ['tifmjl selftest 수치', ['- 확인(06:43 실행): engine_selfcheck.py 06:46:09 PASS 139.6초 신규 실패 0(selftest JS 40, PY 84 실행, DB 필요 3개 미실행).']],
+      ['quwjlg 시험 사례 이름', ['- 확인(11:08 실행): t_orch_improve.js 사례 5건(다른 작업이 바꾼 workbench.js = foreign, 변경 감지 미실행 = 대상만 복사, readOps 1곳) ALL PASS.']],
+      ['1o2ztip 규칙 설명', ['- 20261126155824_SELF: orch-vision.js 지시문 1-2 규칙(효력 뒤 0건 = 미확인 실측 대기, 1판 > 목표 = 어긋남)을 더함.']]];
+    for (const [n, b] of S6) { const r = unv(b); chk('S6 조각 안 셈: ' + n, r.length === 0, JSON.stringify(r)); }
+    chk('S6 조각 안 셈: 문장 판별 5종 False', ['반영 뒤 확인 1건: 미실행..', '번호를 뗀 글이 미실행, 미측정, 미확인 뿐인 조각은 항목에서 뺌.', '신규 실패 0(selftest JS 40, PY 84 실행, DB 필요 3개 미실행).', 't_orch_improve.js 사례 5건(삭제 안 = skipped, 변경 감지 미실행 = 대상만 복사) ALL PASS.', '규칙(효력 뒤 0건 = 미확인 실측 대기, 1판 > 목표 = 어긋남)을 더함.'].every(x => !h.isUnverifiedSentence(x)));
+    const keep = ['Playwright 실측은 미실행.', '사례 5건(변경 감지 미실행 = 대상만 복사) ALL PASS, 실화면 미확인.', '사례 5건(실DB 미실행) ALL PASS.', '사례 5건(변경 감지 미실행 = 대상만 복사) FAIL 1.', '규칙(0건 = 어긋남)을 더함, 실제 동작 미측정.', 'selftest 실행(selftest JS 40, PY 84 실행, DB 필요 3개 미실행), 실데이터 미확인.', 'DB 필요 3개 미실행.', '반영 뒤 확인 1건: 실화면 미실행.'];
+    chk('다른 할 일이 섞인 조각 = 그대로 셈', keep.every(x => h.isUnverifiedSentence(x)), JSON.stringify(keep.filter(x => !h.isUnverifiedSentence(x))));
+    const k2 = unv(['- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 실화면 미실행.']); chk('할 일이 있는 반영 뒤 확인 묶음 = 그대로 2건', k2.length === 2, JSON.stringify(k2)); }
   // 2026-11-30 S-Y: VMO 자동 절의 승인 줄(evidence)과 변경 줄(before_after)은 남은 일로 세지 않음. 원문 = CHANGELOG.md 2026-11-30 01:53, 2026-11-28 18:36 절
   { const au = (head, body) => h.parseChangelog(['## (판 번호 없음, VM 저장소 + 설치 폴더) ' + head + ' (2026-11-30 01:53)', ...body].join(String.fromCharCode(10)))[0].unverified;
     const OKL = '- 사용자(2026-11-30): 개선안 20261130010108_REVIEW 승인(VM 자가진단  ). 근거 = 집계 claude.started 632. 다른 1건은 집계에 화면과 라벨이 없어 찾지 못함(미확인). 끝'; const CHG = '- 변경: 예외 건수 15 → 18 예상치는 미측정.. 파일 a.csv.';
@@ -157,6 +170,20 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
     chk('집계: w.js 결함 5(경로 중복 1건) · 요청 6 · 문구 1 · count = 결함 · 요청만 6건인 r.js, 결함 4건 q.js 는 없음', rw && rw.count === 5 && rw.defect === 5 && rw.request === 6 && rw.style === 1 && rw.total === 12 && !s2.repeatFiles.some(r => r.file === 'r.js' || r.file === 'q.js'), JSON.stringify(s2.repeatFiles));
     const md2 = fs.readFileSync(path.join(vm2, 'WORKLOG.md'), 'utf8'); chk('정리본: 결함, 요청, 문구 열', /\| w\.js \| 5 \| 6 \| 1 \| 2026-11-17 \| 5\(2026-11-20\) \|/.test(md2) && /최대\(시작일\)/.test(md2), (md2.match(/^\| w\.js.*$/m) || [''])[0]);
     try { fs.rmSync(r2, { recursive: true, force: true }); } catch { } }
+  // 개선안 20261130150444_SELF: 예외 원장(tools/Harness/rules/*_ignore.csv) 행 등록은 결함, 요청, 문구, propagate 건수에 넣지 않고 withSrc 만 올림
+  { const sumD = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+    const bf = (files, fix) => h._buildStats([{ kind: 'change', fix: fix || 'defect', date: '2026-11-30', files, ask: [], unverified: [] }], [], [], {}).byFile;
+    const cnt0 = v => v && v.changes === 0 && v.withSrc === 1 && sumD(v.days) === 0 && Object.values(v.kinds).every(n => n === 0);
+    const LG = 'tools/Harness/rules/lockfacts_scan_ignore.csv'; const FL = 'tools/Harness/verify/facts_lockrules.py';
+    for (const fix of ['defect', 'request', 'style', 'propagate']) { const b = bf([LG], fix); chk('예외 원장만 고친 절(' + fix + ') = 0건, withSrc 1', cnt0(b['lockfacts_scan_ignore.csv']), JSON.stringify(b)); }
+    for (const p of ['facts_scan_ignore.csv', 'tools\\Harness\\rules\\facts_scan_ignore.csv', './tools/Harness/rules/facts_scan_ignore.csv']) { const b = bf([p]); chk('예외 원장 경로 표기 ' + p + ' = 0건', cnt0(b[path.basename(p.replace(/\\/g, '/'))] || b[p]), JSON.stringify(b)); }
+    { const b = bf([LG, FL]); chk('예외 원장과 facts_lockrules.py 를 함께 고친 절 = facts_lockrules.py 1건, 원장 0건', b['facts_lockrules.py'].kinds.defect === 1 && cnt0(b['lockfacts_scan_ignore.csv']), JSON.stringify(b)); }
+    { const b = bf(['tools/Harness/rules/vmo_work_areas.csv']); chk('vmo_work_areas.csv 만 고친 절 = 1건', b['vmo_work_areas.csv'].kinds.defect === 1 && b['vmo_work_areas.csv'].withSrc === 0, JSON.stringify(b)); }
+    { const b = bf(['tools/Docs/x_ignore.csv']); chk('rules 폴더 밖 _ignore.csv = 1건', b['x_ignore.csv'].kinds.defect === 1, JSON.stringify(b)); }
+    { const b = bf(['tools/VibeManager/test/t_a.js', 'README.md']); chk('시험 파일 + README 절 = 종전(시험 0, README 1)', b['t_a.js'].withSrc === 1 && b['README.md'].kinds.defect === 1, JSON.stringify(b)); }
+    { const b = bf(['tools/VibeManager/test/t_a.js', 'README.md', LG]); chk('시험 파일 + README + 예외 원장 절 = 셋 다 0건(원장은 종전처럼 시험, README 판정의 다른 파일)', ['t_a.js', 'README.md', 'lockfacts_scan_ignore.csv'].every(n => cnt0(b[n])), JSON.stringify(b)); }
+    { const b = bf(['tools/VibeManager/test/t_a.js']); chk('시험 파일만 고친 절 = 종전 1건', b['t_a.js'].kinds.defect === 1, JSON.stringify(b)); }
+    { const b = bf(['tools/AsisFacts/README.md']); chk('README.md 만 고친 절 = 종전 1건', b['README.md'].kinds.defect === 1, JSON.stringify(b)); } }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

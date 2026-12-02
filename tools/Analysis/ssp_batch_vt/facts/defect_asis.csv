@@ -1,0 +1,29 @@
+순번,SP,내용,근거,AS-IS,구분,관련 케이스
+1,PR_SSP_PLN_FP_SHIP_TARGET_WA,"475행 COMMIT 과 491행 ROLLBACK 이 상위 PR_SSP_PLN_SHIP_PLAN_CUTOFF 작업을 확정하거나 되돌림. 오류를 삼켜 상위는 정상 종료. 2026-11-30 수정: 호출한 쪽 트랜잭션 안이면 COMMIT, ROLLBACK 하지 않고 오류를 올림. 단독 실행은 종전과 같음","수정 전 FAIL, 수정 뒤 PASS",AS-IS 원문에 COMMIT ROLLBACK 없음,전환 차이(수정함),"CUTOFF-20, CUTOFF-21"
+2,PR_SSP_ANL_SHIP_PLAN_40,"SCM_MST_PLAN_DETAIL.PLAN_ID 가 DEFAULT ON NULL '/' 라 당일 계획 ID 가 없어도 오류 없이 PLAN_ID='/' 로 저장되고 정상 종료. 2026-11-30 수정: PLAN_ID 빈 값이면 ORA-20001 로 오류 처리(ERROR 로그, 문자 52)","수정 전 FAIL, 수정 뒤 PASS",AS-IS PLAN_ID NOT NULL(기본값 없음). 오류로 ERROR 로그와 문자,전환 차이(수정함),P40-11
+3,PR_SSP_ANL_SHIP_PLAN_CUTOFF,SSP_ANL_SHIP_PLAN_C.BOD_ID 도 DEFAULT ON NULL '/' 라 BOD 없는 선적요청이 오류 없이 '/' 로 저장됨. 2026-11-30 수정: BOD_ID 빈 행이 있으면 ORA-20001 로 오류 처리(건수와 첫 행 키 표시),"수정 전 저장 확인, 수정 뒤 PASS",AS-IS BOD_ID NOT NULL,전환 차이(수정함),CUTOFF-69
+4,PR_SSP_MAIL_SEND_BOD_REGISTRATION,"SCM_ADM_USER_M 에 없는 열(UserName Email CellPhoneNum)을 읽어 221행에서 ORA-00904. 2026-11-30 수정: USER_NM, USER_EML, USER_HPHN 으로 정정","수정 전 FAIL, 수정 뒤 PASS",AS-IS 는 TB_FX_User 조인,전환 차이(수정함),"MAIL-37, MAIL-38, MAIL-39, MAIL-42, MAIL-43"
+5,PR_SCM_SYS_LOG_BATCH PR_SCP_SYS_LOG_BATCH,한글 2000자 IN_PARA_DATA 로 부르면 ORA-40478 이 부른 쪽으로 나가고 로그 0건,사내 실행 FAIL,AS-IS 대조 안 함,TO-BE 결함,"SMS-52, SMS-53"
+6,PR_SSP_ANL_SHIP_ERP_DOC_BATCH,V_ERP_DO_NO 10자에 DO_NO 11자 이상이 들어오면 ORA-06502 로 배치 전체 원복. 2026-11-30 수정: V_ERP_DO_NO 10 → 30(SSP_ANL_SHIP_ERP_DO.DO_NO 길이). AS-IS 는 10자에서 잘라 저장,"수정 전 오류 재현, 수정 뒤 PASS",AS-IS 변수도 NVARCHAR(10). T-SQL 은 변수 대입 때 잘라 넣어 오류 없음,전환 차이(수정함),ERP-05
+7,PR_SSP_XIF_SCS_PROD_PLAN_R 외 SCS 수신 3개,V_IF_SEQ 30자에 IF_SEQ 31자 이상이면 ORA-06502. 2026-11-30 수정: V_IF_SEQ 30 → 50(수신 테이블 IF_SEQ 길이). AS-IS 5개 SP 변수 30자 확인(2026-11-30 20:48 LGCE_SCMDEV),"수정 전 오류 재현, 수정 뒤 PASS",AS-IS 변수도 NVARCHAR(30). T-SQL 은 잘라 넣음(PROD_PLAN_R 원문 확인. 나머지 3개 AS-IS 미확인),전환 차이(수정함),"RCV_SCS-03, RCV_SCS-08, RCV_SCS-20, RCV_SCS-26"
+8,PR_SSP_ANL_ESS_SHIP_CONFIRM,기준일 조회가 예외 처리 블록 밖(106-112행). 8자 초과면 로그와 문자 없이 ORA-06502 가 밖으로 나옴. 2026-11-30 수정: 기준일 SUBSTR 8자,"수정 전 오류 재현, 수정 뒤 PASS",AS-IS 는 변수 대입이라 잘라 넣음(92-97행),전환 차이(수정함),ALLESS-23
+9,PR_SSP_MST_WS_CALL_BATCH,756행 UPDATE 가 호출 전(N) 행과 오류(E) 행까지 BACK_PROCESS_FLAG Y 로 바꿈,사내 실행 FAIL,AS-IS 756-761행이 같은 조건,AS-IS 와 같음,"SEND-25, SEND-27"
+10,PR_SSP_ANL_SHIP_PLAN_ALL,V_COUNT_CHECK 를 반복마다 초기화하지 않아 분기에 안 맞는 행이 완료 처리됨,사내 실행 FAIL,AS-IS 도 분기 안에서만 대입(158 432 589 886행),AS-IS 와 같음,ALLESS-08
+11,PR_SSP_ANL_SHIP_PLAN_ALL,ATTRIBUTE1 이 NULL 인 행은 실행 대상이 안 됨,사내 실행 PASS(재현),AS-IS 111행 같은 조건,AS-IS 와 같음,ALLESS-02
+12,PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH,MERGE 조건에 PO_ITEM_DOC_NO 가 없어 둘째 문서가 앞 행을 덮어씀,사내 실행 PASS(재현),AS-IS 114-117행 조건 같음,AS-IS 와 같음,"ERP-13, ERP-14"
+13,PR_SSP_XIF_SCS_PACK_SHIP_PLAN_S_82,오류가 나도 O_ERRFLAG O_ERRDESC 를 채우지 않음,사내 실행 PASS(재현),AS-IS 도 73-74행에서 빈 값 대입만 있음,AS-IS 와 같음,SEND-03
+14,PR_DM_TO_XIF_DM_SSPM_CELL_CAR_S,오류 뒤에도 END 로그,사내 실행 PASS(재현),AS-IS 도 CATCH 뒤 END 로그(91-98행),AS-IS 와 같음,SEND-09
+15,PR_SSP_MST_WS_CALL_BATCH,CHANGE_REASON_CODE 조인에 VALID_YN 이 없음,사내 실행 PASS(재현),AS-IS 553-555행 같음,AS-IS 와 같음,SEND-23
+16,PR_SSP_PLN_FP_SHIP_TARGET_ALL,P_COMPANY_ID 가 ALL 로 고정되어 전극 확정이 송신되지 않음,원문 판독만,AS-IS 48행 ALL 203행 같은 조건,AS-IS 와 같음,SEND-34
+17,PR_DM_SSP_SYNC,ATTRIBUTE1 을 숫자 확인 없이 변환,사내 실행 PASS(재현),AS-IS 593-594행도 확인 없이 CAST,AS-IS 와 같음,SEND-15
+18,PR_SSP_DNM_FP_PLAN_FROZEN,원천 0건이면 대상 테이블 전체 삭제 후 COMMIT,사내 실행 PASS(재현),AS-IS 215-218행 같은 삭제 방식,AS-IS 와 같음,DNM-06
+19,PR_SSP_DNM_FORMATION_POST_CELL,원천 0건이면 대상 전체 삭제. COMMIT 없음,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,"DNM-01, DNM-02"
+20,PR_SSP_XIF_MES_WIP_LOT_40_R 8X_R,같은 LOT 에 MODLID 2개면 ORA-00001 로 회차 전체 원복,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,"RCV_MES-10, RCV_MES-21"
+21,PR_SSP_XIF_MES_WIP_LOT_EE_R,369행이 변환 전 법인 코드와 변환 후 코드를 비교. 코드가 바뀌는 법인은 0건 적재되고 완료 표시 Y,원문 판독만,AS-IS 대조 안 함,미확인,RCV_MES-23~33
+22,PR_SSP_XIF_DW_SHIP_CHANGE_HISTORY_S,대상 테이블이 0건이면 MAX 가 NULL 이 되어 이후 송신 0건,원문 판독만,T-SQL 도 집계 대입이면 NULL. AS-IS 해당 줄 미확인,미확인,SEND-07
+23,PR_SSP_MST_WS_CALL_BATCH,송신 행 0건인 요청도 SSP_MST_WS_CALL 에 대기 등록,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,SEND-21
+24,PR_SSP_PLN_FP_SHIP_TARGET_WA,NO_DATA_FOUND 흡수 뒤 SEND_H.DIVISION_ID NOT NULL 로 오류,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,SEND-29
+25,PR_SSP_PLN_FP_SHIP_TARGET_WA,ITEM_ID 50자가 송신 테이블 40자를 넘으면 송신 전체 실패,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,SEND-31
+26,PR_SSP_PLN_FP_SHIP_TARGET_ALL,오류 처리부에 ROLLBACK 없음,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,SEND-33
+27,PR_SSP_ANL_SHIP_PLAN_ALL,뒤 사업부 오류가 앞 사업부 취합까지 원복. TXN 로그는 남음,사내 실행 PASS(재현),AS-IS 대조 안 함,미확인,ALLESS-07
+28,PR_SSP_ANL_ESS_SHIP_CONFIRM,TIME_ZONE 조회에 VALID_YN 없음,사내 실행 PASS(재현),AS-IS 246-249행 같음,AS-IS 와 같음,ALLESS-22

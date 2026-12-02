@@ -54,8 +54,22 @@ function note(o) {
 
 // ── 사후 검증 ── 반환 { v, why } 또는 null(아직 판정할 수 없음 · 다음 tick 에 다시)
 const runStartMs = runId => { const m = /_(\d{12,})(?:_|$)/.exec(String(runId || '')); return m ? Number(m[1]) : 0; }; // 실행 ID = <화면>_<체인 시작 ms>
+// 2026-12-01 개선안 20261130212732_SELF: 요청 중지(stop_requests)는 감시기 전제(중지된 체인이 계속 실행)가 없음. 중지로 끝났는지로 판정하고 오판(false)은 내지 않음
+const REQ_STOP_NEAR_MS = 10000; const REQ_STOP_GRACE_MS = 2000;
+const isRequestStop = row => row.kind === 'stop' && (row.premise || {}).key === 'agentRequest';
+function requestStop(row, x) {
+  let us = null; const gap = e => Math.abs((e.ms || 0) - row.ms);
+  for (const e of x.events) if (e.type === 'user.stop' && e.runId && String(e.screen || '').toUpperCase() === row.screen && (e.job || '') === (row.job || '') && gap(e) <= REQ_STOP_NEAR_MS && (!us || gap(e) < gap(us))) us = e;
+  if (!us) return { v: 'unknown', why: `장부 시각 ${REQ_STOP_NEAR_MS / 1000}초 안에 같은 화면, 작업의 중지 기록(user.stop runId) 없음` };
+  const run = x.events.filter(e => e.runId === us.runId);
+  const late = run.find(e => e.type === 'step.start' && (e.ms || 0) > us.ms + REQ_STOP_GRACE_MS);
+  if (late) return { v: 'noeffect', why: `요청 중지 뒤에도 단계 시작(${us.runId} 중지 ${nowLocal(us.ms).slice(11, 19)}, 단계 시작 ${nowLocal(late.ms).slice(11, 19)})` };
+  const end = run.find(e => e.type === 'chain.end' && e.stopped === true);
+  return end ? { v: 'ok', why: `${us.runId} 이 요청 중지(${nowLocal(us.ms).slice(11, 19)})로 끝남(${nowLocal(end.ms).slice(11, 19)})` } : null;
+}
 const CHECKERS = {
   stop(row, x) {
+    if (isRequestStop(row)) return requestStop(row, x);
     const pm = row.premise || {}; const stopMs = Number(pm.stopMs) || 0; let startMs = runStartMs(pm.runId || row.runId);
     const cs = x.events.find(e => e.type === 'chain.start' && e.runId === (pm.runId || row.runId)); if (cs && cs.ms) startMs = cs.ms;
     if (!stopMs || !startMs) return { v: 'unknown', why: `중지 시각 또는 체인 시작 시각을 알 수 없음(runId ${pm.runId || row.runId || '-'})` };
@@ -159,7 +173,15 @@ function tick(now0) {
       const done = verdict(row.id, r.v, r.why); res.checked++;
       if (r.v === 'false' && done) { res.falses++; onFalse(done); }
     }
-    // 사용자 반응 신호: VMO 가 멈춘 화면을 사용자가 userReactMin 안에 다시 실행·재개 → 오판 의심으로 표시(판정은 바꾸지 않음 · S14 가 경고)
+    // 2026-12-01 개선안 20261130212732_SELF: 미확인으로 닫힌 요청 중지 행은 1번만 다시 판정
+    for (const row of rows) {
+      if (!isRequestStop(row) || !row.check || row.check.verdict !== 'unknown' || row.check.recheck || now - row.ms > c.interventionDays * 86400000) continue;
+      let r = null; try { r = requestStop(row, x); } catch (e) { errlog.note('orch-ledger', 'recheck stop', e); }
+      const at = nowLocal(); const cur = readAll(); const hit = cur.find(y => y.id === row.id); if (!hit) continue;
+      hit.check = Object.assign({}, hit.check, { recheck: at }); writeAll(cur);
+      if (r && r.v !== 'unknown') { verdict(row.id, r.v, r.why); res.checked++; }
+    }
+    // 사용자 반응 신호:VMO 가 멈춘 화면을 사용자가 userReactMin 안에 다시 실행·재개 → 오판 의심으로 표시(판정은 바꾸지 않음 · S14 가 경고)
     const rows2 = readAll(); let touched = false;
     for (const row of rows2) {
       if ((row.kind !== 'stop' && row.kind !== 'kill') || row.react || now - row.ms > 24 * 3600000) continue;

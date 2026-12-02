@@ -1,0 +1,29 @@
+{
+  "id": "20261201142434_SELF_2",
+  "at": "2026-12-01T14:24:34+09:00",
+  "ms": 1796102674930,
+  "source": "self",
+  "status": "pending",
+  "sig": "사용자 확인 목록 map_screen.csv 에서 to be 연결을 정하지 않은 행",
+  "title": "사용자 확인 목록: map_screen.csv 에서 TO-BE 연결을 정하지 않은 행",
+  "evidence": "SYS0002 2행(GSCM_USERINFO User, SYS0002 Term), SCP0014 Plan Problem, SYS0022 OLAP, GSCM_MESSAGEINFO, 제외 화면 행(DMF0022, DMF0051, DMF0081, SYS0015). 이번 반영에서 변경하지 않음",
+  "targets": [
+    "tools/Harness/rules/map_screen.csv"
+  ],
+  "before_after": "사용자가 행마다 TO-BE 화면을 정한 뒤 그 행만 manual 로 고침",
+  "verify": "map_screen.csv 의 tobe_id 중복 0건, 정한 행의 source manual",
+  "rollback": "tools/Harness/rules/map_screen.csv.bak_<날짜>_self<시각>",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161443_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

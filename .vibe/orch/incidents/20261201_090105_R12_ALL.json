@@ -1,0 +1,157 @@
+{
+  "id": "20261201_090105_R12_ALL",
+  "at": "2026-12-01T09:01:05+09:00",
+  "ms": 1796083265479,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U8 VMO prop 화면 표시 누락",
+  "screen": "",
+  "sig": "R12|S13|U8|prop",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-01 09:00 화면이 받은 최신 활동 2026-12-01T08:43:18+09:00 · 원본 최신 2026-12-01T08:59:24+09:00 (20261130131200_INC) · 받은 100건 / 원본 840건",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U8|prop",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "need-user",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-01T09:02:40+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-01T09:41:08+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 35분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 1건 등록"
+    },
+    {
+      "at": "2026-12-01T10:47:27+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 60분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 1건 등록"
+    },
+    {
+      "at": "2026-12-01T12:08:58+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 77분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 2건 등록"
+    },
+    {
+      "at": "2026-12-01T23:10:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-01T23:12:40+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: workbench.js:3249 이 orch-improve.js:37 list()(파일 이름 역순)의 앞 100건만 VMO 화면에 보내고, orch-usercheck.js:1079,1082 은 전체에서 최신 활동을 고름. 2026-12-01 09:00 에 20261130131200_INC 는 840건 중 175번째라 08:59:24 활동이 화면에 없었음. 같은 결함을 고치는 대기 안 20261201090516_SELF 가 있음. · 허용 범위 밖 파일 변경 1개: Doc/e2e/_run.acct.16796.json · 같은 개선안이 이미 있음 20261201090516_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-01T23-10-57_claude_orch.log",
+      "sec": 99,
+      "turns": 31,
+      "costUsd": 1.5959044999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-02T00:00:16+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-02T00:02:00+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: workbench.js:3250 이 orch-improve.js:37-39 list()(파일 이름 역순)의 앞 100건만 VMO 화면에 보내고, orch-usercheck.js:1079,1082 는 전체에서 최신 활동을 고름. 09:00:19 기준 840건 중 20261130131200_INC 가 175번째라 08:59:24 활동이 화면에 없었음. 같은 결함을 고치는 대기 안 20261201090516_SELF 가 있음. · 다른 작업(SSP0005 checklist)이 바꾼 파일 54개: Doc/asislive/SSP0005/latest.json, Doc/asislive/SSP0005/measured_fp.json, Doc/asislive/SSP0005/run_20261202_000017/_cmd/001.res.json, Doc/asislive/SSP0005/run_20261202_000017/_cmd/002.res.json, Doc/asislive/SSP0005/run_20261202_000017/_cmd/003.res.json, Doc/asislive/SSP0005/run_20261202_000017/_cmd/004.res.json, Doc/asislive/SSP0005/run_20261202_000017/_cmd/005.res.json, Doc/asislive/SSP0005/run_20261202_000017/_cmd/006.res.json · 허용 범위 밖 파일 변경 19개: tools/VibeManager/WORKLOG.md, Doc/asislive/_batch_cmd_20261202_000128_1_0/001.res.json, Doc/asislive/_batch_cmd_20261202_000128_1_0/002.res.json, Doc/asislive/_batch_cmd_20261202_000128_1_0/003.res.json, Doc/asislive/_batch_cmd_20261202_000128_1_0/004.res.json, Doc/asislive/_batch_cmd_20261202_000128_1_0/005.res.json, Doc/asislive/_batch_cmd_20261202_000128_1_0/006.res.json, Doc/asislive/_batch_cmd_20261202_000128_1_0/007.res.json · 같은 개선안이 이미 있음 20261201090516_SELF(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-02T00-00-21_claude_orch.log",
+      "sec": 95,
+      "turns": 28,
+      "costUsd": 1.1953627,
+      "files": []
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "20261201120856_SELF",
+    "at": "2026-12-01T12:08:57+09:00"
+  },
+  "progressAt": "2026-12-01T12:08:57+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "workbench.js:3250 이 orch-improve.js:37-39 list()(파일 이름 역순)의 앞 100건만 VMO 화면에 보내고, orch-usercheck.js:1079,1082 는 전체에서 최신 활동을 고름. 09:00:19 기준 840건 중 20261130131200_INC 가 175번째라 08:59:24 활동이 화면에 없었음. 같은 결함을 고치는 대기 안 20261201090516_SELF 가 있음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건, agent_queue.json, worklist.json, ui.json, events.jsonl, 개선안, 묶음 기록, 소스 조회. 순번과 누락 재측정",
+        "result": "840건 중 175번째. 끝나지 않은 안 195건 중 99건이 100번째 밖. 10분 초과 prop 누락 50행 중 14행. 다시 들어온 항목은 manual true"
+      },
+      {
+        "grade": "A",
+        "what": "대기 안 20261201090516_SELF 의 상태와 대기 사유 확인",
+        "result": "pending, batchWait B20261130_112040, autoWaitMs 2026-12-01 23:38:26 지남. 연장이 안 된 원인 미확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "수정하지 않아 수정 검증 미실행. 2026-12-02 00:01:26 python 으로 순번과 누락 행 측정, 00:00:30 grep 으로 slice(0, 100)(workbench.js:3250)과 orchWatch.list(150)(workbench.js:3240) 남음, t_orch_viewlist.js 없음 확인",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "sig": "vmo view list 자르기 기준 마지막 활동 끝나지 않은 것 전부",
+      "title": "VMO 개선안, 사건 목록을 보낼 때 끝나지 않은 것은 자르지 않고 나머지는 마지막 활동 순으로 자름(화면, 감지기 같은 시각 함수)",
+      "evidence": "대기 안 20261201090516_SELF 와 같은 내용(같은 서명으로 이어짐, 새 안 아님). workbench.js:3240, 3250, orch-improve.js:37-39, orch-usercheck.js:1079-1085, .vibe/orch/usercheck/ui.json miss(2026-12-01 09:00:19 gapMs 965555, 10분 초과 14행), events.jsonl 2026-12-01 09:01:05. 2026-12-02 00:01:26 측정: 840건 중 175번째, 끝나지 않은 안 195건 중 99건이 100번째 밖",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_viewlist.js"
+      ],
+      "newFiles": [
+        "tools/VibeManager/test/t_orch_viewlist.js"
+      ],
+      "before_after": "전: 개선안 파일 이름 역순 100건, 사건 이름 역순 150건을 보냄. 후: 끝나지 않은 것은 건수 제한 없이, 나머지는 마지막 활동 순 100건, 150건을 보냄. 화면 정렬과 noteUi 가 같은 lastMsOf 를 씀. 60초, 10분 감지 기준은 그대로. 세부는 20261201090516_SELF before_after",
+      "verify": "반영 전 workbench.js 의 slice(0, 100) 1곳, orchWatch.list(150) 1곳 → 반영 뒤 0곳. node tools/VibeManager/test/t_orch_viewlist.js tools/VibeManager(반영 전 미측정, 파일 없음): 840건 중 175번째 pending 재현, gapMs 0. 창 다시 로드 뒤 ui.json miss 에 tab prop gapMs 600000 초과 새 행 없음. 2026-12-02 09:00:19 에 감지 행이 24시간 기준으로 빠지는 것은 해결 근거로 쓰지 않음",
+      "rollback": "대상 5개 파일을 반영 백업으로 복원, t_orch_viewlist.js 삭제, 창 다시 로드",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          {
+            "file": "orch-improve.js",
+            "fn": "viewList"
+          },
+          {
+            "file": "orch-watch.js",
+            "fn": "viewList"
+          },
+          {
+            "file": "workbench.js",
+            "fn": "postProposals"
+          },
+          {
+            "file": "workbench.js",
+            "fn": "postIncidents"
+          },
+          {
+            "file": "orch-usercheck.js",
+            "fn": "noteUi"
+          }
+        ]
+      },
+      "level": "L3",
+      "levelWhy": "같은 서명 사건 2건(20261124_230425_R12_ALL, 20261201_090105_R12_ALL). 재발 2건 기준. 앞 사건이 같은 자르기에서 났다는 것은 20261201090516_SELF levelWhy 인용"
+    },
+    "followups": []
+  },
+  "proposal": "20261201090516_SELF",
+  "shownAt": "2026-12-01T23:12:46+09:00",
+  "shownMs": 1796134366944
+}

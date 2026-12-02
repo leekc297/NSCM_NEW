@@ -1,0 +1,29 @@
+{
+  "id": "20261201135538_SELF",
+  "at": "2026-12-01T13:55:38+09:00",
+  "ms": 1796100938575,
+  "source": "self",
+  "status": "pending",
+  "sig": "improve_discover_ignore.csv 가린 건수 n 예외 행 n건 정리",
+  "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 7건 정리",
+  "evidence": "2026-12-01 13:54:59 improve_discover.scan(3) ignore_zero 7/18: unverified_resolve.py:KeyError 'order', session:e0c530f6 hold 안, ENGINE_MASTER '실제 동시 작업자 수', session:4f30164e 3행(이전 판과의 차이, facts_scan.py 20261129062611_SELF, 새 orch-verify.js), session:cb30e3d5 exit 1. 3일 기간과 ENGINE_MASTER 끝 150줄 밖으로 나간 행인지는 미확인",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "전: 가린 건수 0 예외 행 7건 남음. 후: 행마다 기간이 지난 것인지 정규식이 문장과 안 맞는 것인지 확인하고 기간이 지난 행만 뺌",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS, scan(3) 의 ignore_zero 건수 감소와 D1, D2, D7 묶음 수 증가 0",
+  "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015103_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

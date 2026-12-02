@@ -1,0 +1,148 @@
+{
+  "id": "20261130161442_SELF",
+  "at": "2026-11-30T16:14:42+09:00",
+  "ms": 1796022882229,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/make_testcases.py|컬럼배선버튼권한메뉴권한메뉴명을화면id그대로찾고n행n행n행a",
+  "title": "사용자 지시 R309 같은 문제: tools/Docs/make_testcases.py:113 컬럼, 배선, 버튼 권한, 메뉴 권한, 메뉴명을 화면ID 그대로 찾고(113~116행, 129행) 96행 AS-IS 자료도 Doc/asisfacts/screens",
+  "evidence": "규칙 R309 \"화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠\" (원래 지시 2026-11-30 14:59 \"메뉴에 연결된 UI 확인했습니다. 메뉴에 연결된 SOURCE 로 연결해주세요.\") · tools/Docs/make_testcases.py:113 self.sheet_cols = [r for r in rc(os.path.join(D, 'sheet_columns.csv'), 'TO-BE 컬럼 메타') if up(r.get('program_id')) == ID]",
+  "targets": [
+    "tools/Docs/make_testcases.py"
+  ],
+  "before_after": "make_docs.py 와 같은 함수로 mid(meta_id)와 aid(AS-IS ID)를 구해 113~116행과 129행은 mid, 96행 P 는 aid 로 바꿈. 하나의 공용 함수로 두고 ui_design_split.csv 읽기를 복사하지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/make_testcases.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:44:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:44:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:37:06), 정의 정합 통과 · 백업 태그 20261201_self1744"
+    },
+    {
+      "at": "2026-12-01T17:45:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:47:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201174753_SELF"
+    },
+    {
+      "at": "2026-12-01T18:00:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T18:00:01+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 지시(전체 시험 실행 금지)로 미실행, VMO 게이트가 실행. 대상이 )"
+    },
+    {
+      "at": "2026-12-01T18:00:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-01 17:45:44~17:47:26. python -B 로 Screen(ID) 생성. 반영 전 → 반영 뒤: SYS0019 'cols 0 proc 0 btn 0 grp 0 grid 0' → 'Batch Log cols 30 proc 3 btn 6 grp 6 grid 60', SYS0020 'cols 0 proc 0 btn 0 grp 0 grid 0' → 'SMS Setup cols 20 proc 15 btn 19 grp 6 grid 52', SYS0021 'cols 0 proc 0 btn 0 grp 0 grid 0' · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-01T17-45-09_20261130161442SELF_claude_orch.log",
+      "sec": 156,
+      "costUsd": 1.0538084,
+      "files": [
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/ssp_it_precheck/lookup_merge_gen.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Analysis/ssp_batch_vt/gen.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:12:45+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠 규칙을 tools/Docs/make_testcases.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R309|tools/Docs/make_testcases.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796114653847,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796114708466,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 지시(전체 시험 실행 금지)로 미실행, VMO 게이트가 실행. 대상이 웹뷰 파일이 아니지만 node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager 는 실행함: 반영 전 ALL PASS → 반영 뒤 ALL PASS. make_testcases.py 구문 com",
+      "status": "closed",
+      "at": "2026-12-01T17:47:54+09:00",
+      "closedAt": "2026-12-01T18:12:45+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:47:54+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1744",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796115601836,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 지시(전체 시험 실행 금지)로 미실행, VMO 게이트가 실행. 대상이 웹뷰 파일이 아니지만 node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager 는 실행함: 반영 전 ALL PASS → 반영 뒤 ALL PASS. make_testcases.py 구문 compile ok → compile ok"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_testcases.py"
+    ],
+    "verify_result": "2026-12-01 17:45:44~17:47:26. python -B 로 Screen(ID) 생성. 반영 전 → 반영 뒤: SYS0019 'cols 0 proc 0 btn 0 grp 0 grid 0' → 'Batch Log cols 30 proc 3 btn 6 grp 6 grid 60', SYS0020 'cols 0 proc 0 btn 0 grp 0 grid 0' → 'SMS Setup cols 20 proc 15 btn 19 grp 6 grid 52', SYS0021 'cols 0 proc 0 btn 0 grp 0 grid 0' → 'SCP IF Blocking cols 5 proc 5 btn 10 grp 7 grid 5', SYS0016 'grid 0 ctl 0 act 0' → 'grid 24 ctl 22 act 494'. DMF0043, DMF0004, SCP0096 은 출력한 건수 같음. 반영 뒤만 build() 실행(파일 저장 안 함): SYS0016 490, SYS0019 45, SYS0020 112, SYS0021 42, SYS0002 640, DMF0004 1363건, SYS0022 는 '원천 없음(컬럼 메타·정합검증 원장 둘 다 없음)'으로 생략. t_webview_syntax.js ALL PASS → ALL PASS. compile ok → compile ok. CRLF 0 → 0.",
+    "followups": [
+      {
+        "title": "make_testcases.py 저장 대상 테이블과 조회조건 판정이 AS-IS ID 대신 화면ID 경로를 씀",
+        "evidence": "tools/Docs/make_testcases.py:149 endpoints.csv 와 265 is_main(c, ...) 가 Doc/asisfacts/screens/<self.ID> 를 씀. 이번 반영 뒤 96행대 P 는 aid. 반영 뒤 SYS0016, SYS0019, SYS0020, SYS0021 tgt 0",
+        "targets": [
+          "tools/Docs/make_testcases.py"
+        ],
+        "before_after": "os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', self.ID) 2곳 → __init__ 에서 self.pack = P 로 둔 값 사용",
+        "verify": "python -B 로 Screen('SYS0020').tgt_tables 와 search_order() 를 전후 비교, DMF0004 와 SCP0096 은 값 같음",
+        "rollback": "tools/Docs/make_testcases.py 백업본 복원",
+        "impact": "fix"
+      }
+    ],
+    "note": "split_rule, asis_id_of 는 ui_design.py 함수를 그대로 씀. SYS 화면 AS-IS 자료의 정본 폴더는 map_screen.csv 값도 따르므로 SYS0002(GSCM_USERINFO) 같은 18행 대응 화면에도 적용됨. 18행의 전후 비교는 SYS0019, SYS0020, SYS0021, SYS0016 만 함. asis_id_of 는 DMF0043, SYS0022 에서 '[확인 목록]' 한 줄을 출력함"
+  },
+  "snap": "prop_20261130161442_SELF"
+}

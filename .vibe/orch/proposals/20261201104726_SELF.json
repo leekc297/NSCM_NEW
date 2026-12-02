@@ -1,0 +1,44 @@
+{
+  "id": "20261201104726_SELF",
+  "at": "2026-12-01T10:47:26+09:00",
+  "ms": 1796089646225,
+  "source": "self",
+  "status": "pending",
+  "sig": "belog nested bak copies delete n",
+  "title": "BE 로그 사본의 사본 6개 삭제(nscm-be/logs *.bak_20261123_self*.bak_20261127_self*, 106,084,617,866바이트)",
+  "evidence": "diag_in.json S10 belog 항목. 2026-12-01 nscm-be/logs 목록에서 .bak_ 가 2번 붙은 파일 7개. 이 중 마지막 수정이 7일 지난 것 6개: nscm.20261114.log 계열 4개(각 25,588,795,959바이트, 수정 11-14 23:59:46), nscm.20261115.log 계열 2개(각 1,864,717,015바이트, 수정 11-15 07:08:16). 20261126223020_SELF_2 이력은 11-27 10:24 와 12:43 반영이 만든 사본이라고 적음(levelWhy, history). 그 안의 targets 5개에는 이 6개가 없음. nscm.20261115.log.bak_20261123_self1121.bak_20261127_self1029 는 수정 11-27 10:38 이라 7일 기준 전이므로 뺌. 원본 사본과 바이트 크기는 같고 내용 비교는 미실행. orch-selfcheck.js:822 DEL_OK 에 .log.bak_ 가 없고, modeBlocked(orch-selfcheck.js 준비 확인)가 DB MODE 에서 nscm-be/ 대상을 막음",
+  "targets": [
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029",
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1245",
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1029",
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1245",
+    "nscm-be/logs/nscm.20261115.log.bak_20261123_self1121.bak_20261127_self1245",
+    "nscm-be/logs/nscm.20261115.log.bak_20261123_self1129.bak_20261127_self1245"
+  ],
+  "before_after": "nscm-be/logs 에 BE 로그 사본의 사본 6개(106,084,617,866바이트) 있음 → 삭제. DB MODE 에서는 반영 대기로 두고 UI/DB MODE 전환 뒤 반영하거나 사용자가 직접 지움",
+  "verify": "ls nscm-be/logs | grep -c 'bak_.*bak_' : 반영 전 7(2026-12-01 10:46 측정) → 반영 뒤 기대 1",
+  "rollback": "되돌릴 수 없음. 남겨야 하면 지우기 전에 다른 디스크로 복사",
+  "impact": "core",
+  "level": "L1",
+  "levelWhy": "파일 정리 1건. 원인 코드(삭제 안이 대상을 복사함)는 11-26 22:47 절과 11-27 11:06 절에서 고쳐져 있음. L3 올림 조건 해당 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "deletes": [
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029",
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1245",
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1029",
+    "nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1245",
+    "nscm-be/logs/nscm.20261115.log.bak_20261123_self1121.bak_20261127_self1245",
+    "nscm-be/logs/nscm.20261115.log.bak_20261123_self1129.bak_20261127_self1245"
+  ],
+  "plain": {
+    "what": "11월 14일, 15일 BE 서버 기록을 지우려다 생긴 같은 사본의 사본 6개(약 99GB)를 지워 디스크를 비움",
+    "risk": "11월 14일, 15일 BE 서버 오류 기록을 이 사본에서 다시 볼 수 없게 됨",
+    "undo": "지운 파일은 되살릴 수 없으니, 남겨야 하면 승인 전에 다른 디스크로 복사해 둠"
+  },
+  "self": true,
+  "check": "S10",
+  "selfKey": "S10|belog|nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029",
+  "kind": "fix"
+}

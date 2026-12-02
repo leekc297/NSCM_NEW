@@ -1,0 +1,142 @@
+{
+  "id": "20261130112707_SELF_2",
+  "at": "2026-11-30T11:27:07+09:00",
+  "ms": 1796005627464,
+  "source": "self",
+  "status": "applied",
+  "sig": "자가진단 미확인 추적 sn 이 남은 일이 아닌 조각을 세는 결함",
+  "title": "자가진단 미확인 추적(S6)이 남은 일이 아닌 조각을 세는 결함",
+  "evidence": "result.json S6: 'run_all.js 미실행(출력 파일 쓰기 승인 필요,'(CL:2026-11-30:6sa0x8, 글자 수 제한으로 괄호가 잘린 조각), '반영 뒤 확인 1건: 미실행..'(qywytd), '번호를 뗀 글이 미실행, 미측정, 미확인 … 항목에서 뺌.'(ye001w), 'selftest JS 40, PY 84 실행, DB 필요 3개 미실행'(tifmjl), 't_orch_improve.js 사례 5건( … 변경 감지 미실행 = 대상만 복사 …) ALL PASS'(quwjlg), '실측 대기), 1판 > 목표 = 어긋남'(1o2ztip). 식 = orch-history.js:78~99(splitUnv, onlyRunAll, isUnverifiedSentence)",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "전: 위 6조각이 S6 항목. 후: 닫히지 않은 괄호로 잘린 run_all 조각, '반영 뒤 확인 N건: 미실행' 뿐인 조각, 기능 설명 속 낱말, 괄호 안 시험 사례 이름을 세지 않음. 다른 할 일이 섞인 조각은 그대로 셈",
+  "verify": "1) t_orch_history.js 에 위 6조각 False, 'Playwright 실측은 미실행.' True 유지. 2) CHANGELOG 를 읽기만 해 전후 목록 비교: 빠진 문장 전부를 원문 대조(반영 전 S6 859건)",
+  "rollback": "orch-history.js, 시험 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T12:04:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T12:04:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 139/139개 파일 통과(PASS 2604, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:59), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1204"
+    },
+    {
+      "at": "2026-11-30T12:05:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T12:19:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T12:19:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-30 12:05:48 반영 전 818건, 4조각 true(dump.js, red.js) → 12:06 반영 뒤 814건, 4조각 false. node --check orch-history.js CHECK_OK. t_orch_history.js ALL PASS, t_s6_group.js ALL PASS, t_orch_history_kind.js ALL PASS, t_orch_histauto.js ALL PASS(12:06:48). doc_style.py orch-history.js --quiet '문장 43 | 위반 0 · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-11-30T12-05-04_20261130112707SELF2_claude_orch.log",
+      "sec": 117,
+      "costUsd": 1.1809252,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-userrule.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_orch_userrule.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T16:55:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T16:55:03+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796007872928,
+  "autoFp": "ed9ec7f9d4",
+  "applyStartMs": 1796007904025,
+  "verifyJudge": {
+    "at": "2026-11-30T12:07:05+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1204",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796008756257,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history.js → ALL PASS. 'S6 조각 안 셈' 6조각 PASS(6조각 절 단위 unverified 0건), 문장 판별 5종 False PASS, 'Playwright 실측은 미실행.' 등 섞인 8종 True PASS. red.js(편집 전 사본 orch-history.js.bak_20261130_self1204 와 비교): 4조각 반영 전 true true true true → 반영 뒤 false false false false, Playwright true → true. 6sa0x8 은 게이트 통과 절 안에서 빠짐(isUnverifiedSentence 단독은 True)."
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "CHANGELOG 사본(편집 전 시점)에 전후 parseChangelog: 미확인 조각 818 → 814, 빠짐 4, 새로 0. 빠진 4건 원문 대조: qywytd(314행 '반영 뒤 확인 1건: 미실행..'), tifmjl(491행 selftest JS 40, PY 84 실행, DB 필요 3개 미실행), quwjlg(1120행 사례 5건(… 변경 감지 미실행 = 대상만 복사 …) ALL PASS), 1o2ztip(1529행 규칙(효력 뒤 0건 = 미확인 실측 대기 …)을 더함). 4건 다 할 일 문장 아님. 안의 859건은 개선안 작성 시점 S6 값, 818 은 같은 조각을 parseChangelog 로 센 값."
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history.js"
+    ],
+    "verify_result": "2026-11-30 12:05:48 반영 전 818건, 4조각 true(dump.js, red.js) → 12:06 반영 뒤 814건, 4조각 false. node --check orch-history.js CHECK_OK. t_orch_history.js ALL PASS, t_s6_group.js ALL PASS, t_orch_history_kind.js ALL PASS, t_orch_histauto.js ALL PASS(12:06:48). doc_style.py orch-history.js --quiet '문장 43 | 위반 0'(반영 전 위반 0). CR 0 → 0.",
+    "note": "run_all.js 와 engine_selfcheck.py 전체는 실행하지 않음(VMO 게이트). t_orch_selfcheck.js 등 나머지 target 시험 파일은 고치지 않았고 실행하지 않음. 6sa0x8, ye001w 조각은 반영 전에도 빠져 있음. followups 없음."
+  },
+  "snap": "prop_20261130112707_SELF_2",
+  "effectiveMs": 1796025303045,
+  "effectiveAt": "2026-11-30T16:55:03+09:00"
+}

@@ -1,0 +1,15 @@
+[
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ELFP-000\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 5,
+  "dur": 436,
+  "at": "2026-12-01T12:05:51.857Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TEXT SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ }
+]

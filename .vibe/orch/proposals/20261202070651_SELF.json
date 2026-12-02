@@ -1,0 +1,110 @@
+{
+  "id": "20261202070651_SELF",
+  "at": "2026-12-02T07:06:51+09:00",
+  "ms": 1796162811200,
+  "source": "self",
+  "status": "applied",
+  "sig": "사전 데이터 분석으로 조회조건 계획과 시험 시나리오를 만드는 생성기 cond_plan.py 신설",
+  "title": "사전 데이터 분석으로 조회조건 계획과 시험 시나리오를 만드는 생성기 cond_plan.py 신설",
+  "evidence": "사용자 요청 글(사전 데이터 분석, 무작위 조회조건 금지). SSP0005 Company 후보 14개 순회(_cond_memo.jsonl 첫 줄: Div 9종 뒤 Company 9번째에서 행). 기존 생성기는 Division 만 바꾸고 diff 단계(run_verify.py:1901)라 E2E 뒤에 돎",
+  "targets": [
+    "tools/Harness/verify/cond_plan.py (신규)",
+    "tools/Harness/README.md"
+  ],
+  "before_after": "전: 없음. 후: 조회 SP(proc_meta.csv SEARCH)와 콤보 후보(dyn_facts.json combos, asisfacts combo_values.json, combo_runtime.json), 앞 실행 호출(sqllog_calls.json)로 TO-BE 조회 SP 만 실행(ALTER SESSION DISABLE COMMIT IN PROCEDURE, 호출마다 rollback, 호출 30초 상한, 화면 180초 상한). 기본 조건 → 조건 1칸씩 변경 → 나온 행의 키 값으로 좁힌 조건 순서로 재서 Doc/verify/<ID>/cond_plan.json(시트별: 행 1, 2, 3, 5 이상, Division 별, 0행, 저장 시험용 조건, 화면 칸 라벨과 후보 글, 행 수, 소요, 측정 시각, 계정)과 cond_plan.md(시험 시나리오 표: 목적, 조회조건, 기대 행 수, 쓰는 시험)를 만듦. 상한에 걸려 못 잰 조건은 '미측정'으로 남김. PKG LAST_DDL_TIME 과 콤보 원천이 같고 24시간 안이면 재사용. 조회 SP 이름이 SAVE, INS, UPD, DEL 이면 실행하지 않음",
+  "verify": "python tools/Harness/verify/cond_plan.py --selftest 통과, python tools/Harness/verify/cond_plan.py SSP0005 실행 뒤 cond_plan.json 에 Company 조건별 행 수가 있고 행 1 이상 조건이 1개 이상, 소요 180초 이하, 로그에 SAVE 호출 0건",
+  "rollback": "신규 파일 삭제, README 행 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T07:42:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T07:43:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:39:47), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0742"
+    },
+    {
+      "at": "2026-12-02T07:43:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T07:59:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T07:59:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-02 07:44:10): tools/Harness/verify/cond_plan.py 없음(ls 'No such file or directory'), 명령 실행 불가, cond_plan.json 없음 → 반영 뒤(07:51:53~07:52:06): selftest 35/35, '[cond_plan] Shipment Working Day: 잰 조건 60 · 미측정 0 · 행 1 이상 19', '[cond_plan] SSP0005: 실행 PROC {GET_SHIPMENT_WORKING_DAY: 57, GET_SH · 변경 10개 파일 · 대상 목록 밖 변경 3개: Doc/verify/SSP0005/cond_plan.json, Doc/verify/SSP0005/cond_plan.md, tools/Harness/verify/cond_plan.py",
+      "log": ".vibe\\logs\\2026-12-02T07-43-55_20261202070651SELF_claude_orch.log",
+      "sec": 506,
+      "costUsd": 2.6212576000000003,
+      "files": [
+        "tools/E2E/lib/pagereg.selftest.js",
+        "tools/E2E/lib/pagereg.ts",
+        "tools/E2E/lib/popk3run.ts",
+        "tools/E2E/lib/probe.ts",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/README.md",
+        "tools/Harness/verify/diff_verify.py",
+        "Doc/verify/SSP0005/cond_plan.json",
+        "Doc/verify/SSP0005/cond_plan.md",
+        "tools/Harness/verify/cond_plan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796164941209,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796165035477,
+  "verifyJudge": {
+    "at": "2026-12-02T07:52:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796165990659,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/cond_plan.py --selftest → 35/35. python -u tools/Harness/verify/cond_plan.py SSP0005 --force → 소요 3.2초(180초 이하), cond_plan.json Company 조건 17건(GM00 1행, HQ00·MI00·NA00·NB00·NJ00·WA00 3행, 10건 0행), 행 1 이상 조건 19건, 실행 PROC 2종(GET_SHIPMENT_WORKING_DAY 57회, GET_SHEET_CALENDAR_3SPAN 3회), SAVE 이름 PROC 실행 0건. --force 없는 첫 실행 07:49:18 소요 3.5초, 재실행은 재사용으로 종료"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/cond_plan.py",
+      "tools/Harness/README.md"
+    ],
+    "verify_result": "반영 전(2026-12-02 07:44:10): tools/Harness/verify/cond_plan.py 없음(ls 'No such file or directory'), 명령 실행 불가, cond_plan.json 없음 → 반영 뒤(07:51:53~07:52:06): selftest 35/35, '[cond_plan] Shipment Working Day: 잰 조건 60 · 미측정 0 · 행 1 이상 19', '[cond_plan] SSP0005: 실행 PROC {GET_SHIPMENT_WORKING_DAY: 57, GET_SHEET_CALENDAR_3SPAN: 3} · 쓰기 이름 PROC 실행 0건 · 소요 3.2초', 재실행 '재사용(앞 측정 2026-12-02 07:51:54, 0.0시간 경과)'",
+    "note": "README 는 자동 생성 구간이라 python scripts/rules/inventory_check.py --write-registry 로 갱신함. 바뀐 줄 4곳: 생성 시각·도구 수(299→300), dbconn.py 참조 수, asis_sp_src.py 참조(다른 안의 diff_verify.py 수정 반영), cond_plan.py 행 추가. 되돌림 = cond_plan.py 삭제 뒤 같은 명령. SSP0005 산출물 Doc/verify/SSP0005/cond_plan.json·.md 생성. SCP0028·SSP0014 는 파일 쓰기 없이 조회 실행만 확인함(SCP0028 은 화면 상한 60초에서 미측정 조건이 남아 '미측정: 시간 상한'으로 표기됨). 호출 30초 상한에 걸린 호출은 실측 없음. engine_selfcheck.py 전체와 run_all.js 는 묶음 게이트 몫이라 실행하지 않음. 확인용 임시 파일 3개(Temp/cp_probe.py, cp_probe2.py, cp_dry.py)는 삭제 명령 승인이 막혀 남아 있음(저장소 밖)."
+  },
+  "snap": "prop_20261202070651_SELF"
+}

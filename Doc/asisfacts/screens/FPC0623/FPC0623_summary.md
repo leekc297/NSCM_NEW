@@ -146,16 +146,23 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
+| GetCheckedListValue | FindData:317, FindData:318 | CString.GetCheckedListValue | CODE |
 | FP_UpdateBatch | Save_Data_Momo:903, Save_Data_Momo_Excel:1645 | DataService.FP_UpdateBatch | COUNT, RESULT |
 | ReadResult | Save_Data_Momo:904, Save_Data_Momo_Excel:1646 | DataService.ReadResult | COUNT, EXCEPTION, RESULT |
 | FP_PseudoBatch | call_Excel_Row_Validation:1719 | DataService.FP_PseudoBatch | COUNT, EXCEPTION, RESULT |
 | FP_Log | SaveToDB:490, SaveToDB:492, SaveToDB:555, SaveToDB:557, SaveToDB:598, OpenAndLoadExcelData:719, btnSave_Click:788, btnSave_Click:790 | DataService.FP_Log | LOGTYPE, NOTE, USER_ID |
 | CommonDefaultLineCheck | DefaultLineCheck:731 | ExcelService.CommonDefaultLineCheck | BUCKET_FROM, BUCKET_TO, MESSAGE, QTY |
-| GetCheckedListValue | FindData:317, FindData:318 | CString.GetCheckedListValue | CODE |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:196 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:246 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:247 |
+| this | Load | Form_Load | .ctor:125 |
+| this | Load | Form_Load | .ctor:137 |
+| this | Load | Form_Load | .ctor:149 |
+| cboInstance | SelectedIndexChanged | CboInstance_SelectedIndexChanged | InitEvent:215 |
 | this.cbo_division | SelectedIndexChanged | cbo_division_SelectedIndexChanged | InitializeComponent:312 |
 | this.btnExcel | Click | btnExcel_Click | InitializeComponent:349 |
 | this.btnSql | Click | btnSql_Click | InitializeComponent:413 |
@@ -185,31 +192,24 @@
 | this.btnUpload | Click | btnUpload_Click | InitializeComponent:546 |
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:759 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:760 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:196 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:246 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:247 |
-| this | Load | Form_Load | .ctor:125 |
-| this | Load | Form_Load | .ctor:137 |
-| this | Load | Form_Load | .ctor:149 |
-| cboInstance | SelectedIndexChanged | CboInstance_SelectedIndexChanged | InitEvent:215 |
 
 ## 6. 컨트롤 (63개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 20 | lblSql, lblExcel, layoutControlItem2, layoutControlItem5, layoutControlItem1, layoutControlItem3, layoutControlItem4, layoutControlItem2, layoutControlItem4, layoutControlItem5, layoutControlItem6, layoutControlItem7, lciMpphead, lciWpp, lciMpp … |
+| LayoutControlItem | 20 | layoutControlItem1, lblOperation, lblOperation1, lblSql, lblExcel, layoutControlItem2, layoutControlItem5, layoutControlItem1, layoutControlItem3, layoutControlItem4, layoutControlItem2, layoutControlItem4, layoutControlItem5, layoutControlItem6, layoutControlItem7 … |
 | UsrButton | 7 | btnExcel, btnSql, btnSave, btnClose, btnFind, btnDownload, btnUpload |
 | UsrLayoutControl | 6 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
 | LayoutControlGroup | 6 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
-| UsrCombo | 4 | cbo_site, cbo_division, cboOperation, cboInstance |
+| UsrCombo | 4 | cboOperation, cboInstance, cbo_site, cbo_division |
 | UsrConditionPanel | 3 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
-| UsrTextBox | 3 | txtNickname, txtModel, txtItemID |
 | FpSpread | 3 | spdMain, spdMain, spdMain |
 | SheetView | 3 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
+| UsrTextBox | 3 | txtNickname, txtModel, txtItemID |
 | ImageList | 2 | imageList1, imageList1 |
 | UsrLabel | 2 | usrLabel2, usrLabel1 |
 | UsrRadio | 2 | radioMPP, radioWPP |
-| UsrDateRangePicker2 | 1 | dateRange |
 | UsrButtonList | 1 | btnButtonList |
+| UsrDateRangePicker2 | 1 | dateRange |
 
 ## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
@@ -240,8 +240,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: Main, AutoExcelPopup, OperationByInstPopup
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:353, SetSheetHeaderColumn_FP@SetSpreadInit:268
+- 코드에서 생성하는 시트: OperationByInstPopup, Main, AutoExcelPopup
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:268, SetSheetHeaderColumn_FP@SetSpreadInit:353
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
 |---|---|---:|---|---|---|---|---|

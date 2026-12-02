@@ -1,0 +1,53 @@
+{
+  "id": "20261130104101_SELF",
+  "at": "2026-11-30T10:41:01+09:00",
+  "ms": 1796002861012,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|.claude/hooks/auto improve on stop.js|batchjob마무리뒤로미룬안batchwaitautowaitms과진행중목",
+  "title": "사용자 지시 R286 같은 문제: .claude/hooks/auto-improve-on-stop.js:28 BATCH JOB 마무리 뒤로 미룬 안(batchWait, autoWaitMs)과 진행 중 목록(batch.json order)의 안도 claimedBy 가 없으",
+  "evidence": "규칙 R286 \"VMO 보완은 대상 전체 범위를 먼저 확정하고 플랜을 세운 뒤 목록 순서대로 하나씩 끝까지 진행하며, 도중에 생긴 추가 항목은 목록을 마무리한 뒤 다음 묶음으로 일괄 진행함\" (원래 지시 2026-11-30 09:52 \"VMO 에서 속도개선 관련 항목에 대해서나 보완 항목에 대해서 보완 진행 시 아래의 절차로 진행했으면 좋겠습니다. 속도 개선 관련 항목이면 속도 개선 관련 보완 필요 항목에 대해서 대상에 대해서 전체의 범위를 먼저 확정한 후, 이 범위에 대한 플랜을 수립하고, 플랜 수립 후 전체 개선 \") · .claude/hooks/auto-improve-on-stop.js:28 if (p.claimedBy && Number(p.autoWaitMs || 0) > now) continue;",
+  "targets": [
+    ".claude/hooks/auto-improve-on-stop.js"
+  ],
+  "before_after": "p.batchWait 가 있거나 .vibe/orch/batch.json 의 order, ids 에 든 안은 후보에서 뺌. 실행 hook 이라 사용자 승인 뒤 반영함. AUTO_IMPROVE_ROOT 로 시험 추가",
+  "verify": "node --check .claude/hooks/auto-improve-on-stop.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": ".claude/hooks/auto-improve-on-stop.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:05:45+09:00",
+      "by": "VMO",
+      "what": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영"
+    },
+    {
+      "at": "2026-11-30T13:48:18+09:00",
+      "by": "사용자승인-세션1a09d305",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T13:48:18+09:00",
+      "by": "사용자승인-세션1a09d305",
+      "what": "반영 완료(세션 직접 보완) · 사용자 승인. auto-improve-on-stop.js 에서 batchWait 와 batch.json order, ids 의 안을 후보에서 뺌. t_auto_improve_stop 13건 PASS, run_all 140/140 PASS 2670 FAIL 0. 백업 .bak_20261130_appr"
+    }
+  ],
+  "plain": {
+    "what": "VMO 보완은 대상 전체 범위를 먼저 확정하고 플랜을 세운 뒤 목록 순서대로 하나씩 끝까지 진행하며, 도중에 생긴 추가 항목은 목록을 마무리한 뒤 다음 묶음으로 일괄 진행함 규칙을 .claude/hooks/auto-improve-on-stop.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R286|.claude/hooks/auto-improve-on-stop.js",
+  "kind": "fix",
+  "needsApproval": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
+  "lastBlock": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
+  "userHold": true,
+  "waitNote": "",
+  "claimedBy": "사용자승인-세션1a09d305",
+  "appliedMs": 1796014098538
+}

@@ -1,0 +1,93 @@
+{
+ "at": "2026-12-02 04:22:19",
+ "ms": 1796152939628,
+ "events": [
+  {
+   "type": "chain.end",
+   "chain": "🔎 CheckList 전체기능 재점검",
+   "screen": "SSP0014",
+   "ok": true
+  },
+  {
+   "type": "chain.end",
+   "chain": "🔎 CheckList 전체기능 재점검",
+   "screen": "SCP0028",
+   "ok": true
+  },
+  {
+   "type": "chain.end",
+   "chain": "🔎 CheckList 전체기능 재점검",
+   "screen": "SSP0005",
+   "ok": false
+  },
+  {
+   "type": "job.end",
+   "chain": "🔎 CheckList 전체기능 재점검",
+   "screen": "",
+   "status": "done"
+  }
+ ],
+ "scan": {
+  "items": 141,
+  "at": "2026-12-02 04:22:25"
+ },
+ "diag": {
+  "busy": true,
+  "added": 0,
+  "dups": 0,
+  "ledger": {
+   "busy": true
+  },
+  "sessionWork": {
+   "areas": {
+    "LOCKFACTS": {
+     "busy": true
+    },
+    "DISCOVER": {
+     "busy": true
+    },
+    "FORMSCEN": {
+     "skipped": true,
+     "why": "새 항목 없음"
+    },
+    "FACTS": {
+     "skipped": true,
+     "why": "새 항목 없음"
+    },
+    "ASISLIVE": {
+     "skipped": true,
+     "why": "새 항목 없음"
+    },
+    "CHKSPEED": {
+     "busy": true
+    },
+    "GENCAND": {
+     "busy": true
+    },
+    "VERIFY": {
+     "busy": true
+    }
+   },
+   "added": 0,
+   "dups": 0,
+   "work": {
+    "busy": true
+   }
+  },
+  "ok": false,
+  "skipped": false
+ },
+ "consult": {
+  "ok": true,
+  "added": 6,
+  "dups": 0,
+  "file": ".vibe/orch/consult/20261202_043221.md"
+ },
+ "consultMs": 1796152939628,
+ "apply": {
+  "id": "20261202015656_SELF",
+  "ok": true,
+  "status": "applied"
+ },
+ "ok": true
+}

@@ -18,6 +18,14 @@ export function parseRules(cond: string): Rule[] | null {
 }
 
 class Unknown extends Error { }
+/** 이번 주 월요일 yyyyMMdd(AS-IS Today.AddDays(Monday - Today.DayOfWeek) · 일요일은 요일 0 이라 다음 날). 오늘 값이 숫자 8자리가 아니면 평가 불가 */
+function weekMonday(a: string, ctx: CondCtx): string {
+  const ymd = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const td = /^(\d{4})(\d{2})(\d{2})$/.exec(ctx.today ?? ymd(new Date()));
+  if (!td) throw new Unknown(`${a} — 오늘 값 '${ctx.today}' 이 8자리 숫자가 아님`);
+  const t = new Date(Number(td[1]), Number(td[2]) - 1, Number(td[3]));
+  return ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1 - t.getDay()));
+}
 
 // 2026-11-18: 화면 공통 코드 값(Doc/asisfacts/screens/<ID>/lookups.json · facts_lockrules) — 문맥에 lookups 가 없을 때 쓰는 화면 기본값
 let DEFAULT_LOOKUPS: Record<string, Record<string, string[]>> | undefined;
@@ -80,11 +88,14 @@ function evalAtom(a: string, ctx: CondCtx): boolean {
   if (a === 'DATE(SELF)<DATE(WEEKMON)') {
     const ms8 = /^[A-Z]_(\d{8})$/.exec(ctx.self || '');
     if (!ms8) throw new Unknown(`${a} — 칸 이름 '${ctx.self}' 에 날짜 8자리 없음`);
-    const ymd = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    const td = /^(\d{4})(\d{2})(\d{2})$/.exec(ctx.today ?? ymd(new Date()));
-    if (!td) throw new Unknown(`${a} — 오늘 값 '${ctx.today}' 이 8자리 숫자가 아님`);
-    const t = new Date(Number(td[1]), Number(td[2]) - 1, Number(td[3]));
-    return ms8[1] < ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1 - t.getDay()));
+    return ms8[1] < weekMonday(a, ctx);
+  }
+  // 2026-12-01 T765 MONTH(SELF)<MONTH(WEEKMON) = M_ 월 칸 이름의 yyyyMM < 이번 주 월요일의 yyyyMM(DMF0003_MktFcst.cs:1066 sYYYYMMDD.Substring(0, 6) > M_ 칸).
+  //   칸 이름이 'M_숫자 6자리'(dbo.DMF0003_GET_SPREAD_TITLE.sql:212, 327)일 때만 평가. DMF0020 M_20261001 처럼 자릿수가 다르면 평가 불가
+  if (a === 'MONTH(SELF)<MONTH(WEEKMON)') {
+    const ms6 = /^M_(\d{6})$/.exec(ctx.self || '');
+    if (!ms6) throw new Unknown(`${a} — 칸 이름 '${ctx.self}' 이 M_ 숫자 6자리가 아님`);
+    return ms6[1] < weekMonday(a, ctx).slice(0, 6);
   }
   // SHEET=="이름" = AS-IS 다중 시트 컨트롤의 활성 시트 조건 — 지금 재는 시트를 알 때만 평가(공백·기호 무시 비교)
   const msh = /^SHEET\s*(==|!=)\s*"([^"]*)"$/.exec(a);

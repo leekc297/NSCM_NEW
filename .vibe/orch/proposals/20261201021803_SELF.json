@@ -1,0 +1,167 @@
+{
+  "id": "20261201021803_SELF",
+  "at": "2026-12-01T02:18:03+09:00",
+  "ms": 1796059083107,
+  "source": "self",
+  "status": "applied",
+  "sig": "읽기 시험 세션 공유 공지 첨부 get nxx 예외 sharenxx 새 파일 표시와 selftest 이름 정정 rn",
+  "title": "읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 5xx 로는 버리지 않고, 버린 사유에 상태와 주소를 남김(새 파일 표시와 시험 파일 이름 정정)",
+  "evidence": ".vibe/jobs/J20261130_220739/SCP0005.log '버림(서버 5xx), 시험 1개가 이어 씀' 59건(12-01 02:17 셈). Doc/verify/SCP0005/_test_timing.jsonl 1722~1791줄의 share 기록 59건은 uses 1, replay 0 이고 같은 줄의 5xx 는 notice/44/attachments 1건씩. excel-upload 5xx 가 섞인 1799줄은 share 기록 없음. tools/E2E/fixtures/test.ts:320 은 serverErrors 1건이면 서버 5xx 로 버림. tools/E2E/lib/nscm.ts:90 은 주소와 상태만 담고 메서드 없음(기록의 공지 첨부 메서드는 미확인). e2e_suite_ingest.py:126~132 는 화면 ID 가 없는 5xx 를 화면 판정 대상 아님으로 기록. 종전 안 20261130233509_VISION 은 12-01 01:54 준비 확인에서 막힘(orch-selfcheck.js:885) (반영 실패한 20261130233509_VISION 를 고친 안 · 원인 12-01 01:54:32 events.jsonl selfcheck.preflight kind retarget '대상 파일 없음: tools/E2E/lib/share5xx.ts, tools/E2E/lib/share5xx.test.js'. 두 파일은 새로 만들 파일인데 targets, before_after 에 신규 표시가 없음. orch-selfcheck.js:883 newMark 와 857~873 newFileTarget 의 근거(신규 표시, tools/VibeManager/test/t_*.js) 어느 것에도 안 걸려 885줄에서 막힘. Claude 호출과 게이트 실행 없음(result null, gate null). 추가 결함: engine_selfcheck.py:186 은 tools/E2E/lib/*.selftest.js 만 돌리므로 share5xx.test.js 는 안이 적은 engine_selfcheck.py 로 실행되지 않음. 안의 검증에는 다음 CheckList 실행이 있어야 나오는 값(버림 59건, 13.0분)이 들어 있어 반영 직후 확인할 수 없음)",
+  "targets": [
+    "tools/E2E/fixtures/test.ts",
+    "tools/E2E/lib/nscm.ts",
+    "tools/E2E/lib/share5xx.ts(신규)",
+    "tools/E2E/lib/share5xx.selftest.js(신규)"
+  ],
+  "before_after": "변경 전: /api/ 의 5xx 가 1건이라도 있으면 공유 화면을 버리고 사유는 '서버 5xx' 만 남음. 변경 후: share5xx.ts 신규 함수가 5xx 목록에서 버릴 건을 돌려줌. GET 이고 주소 경로가 /api/notice/<숫자>/attachments 와 같은 5xx 만 예외. call-proc, 화면 ID 주소, 다른 메서드, 메서드를 모르는 건, 그 밖의 5xx 는 종전대로 버림. nscm.ts serverErrors 기록에 method 칸(선택)을 더하고 응답의 요청 메서드를 넣음. test.ts:320 은 이 함수 결과가 1건 이상일 때 dirty 를 '서버 5xx <상태> <주소의 /api/ 뒤>' 로 남김. dberr 주석과 340줄 이하 판정은 고치지 않아 예외 건도 종전대로 기록됨. share5xx.selftest.js 신규 = langlock.selftest.js 처럼 typescript 로 바꿔 돌리는 자기 시험",
+  "verify": "node tools/E2E/lib/share5xx.selftest.js: 반영 전 파일 없음 → 반영 뒤 exit 0. 표본 5건: 공지 첨부 GET 500 = 버리지 않음, 같은 주소 POST 500 = 버림, SCP0005 call-proc 500 = 버림, 공지 첨부 GET 과 call-proc 섞임 = 버림, 메서드 없음 = 버림. tools/E2E/lib/*.selftest.js 파일 수 반영 전 40개 → 반영 뒤 41개(12-01 02:17 셈). grep -c \"sh.dirty = '서버 5xx'\" tools/E2E/fixtures/test.ts: 반영 전 1 → 반영 뒤 0. python tools/Harness/verify/e2e_shard.py --selftest: 반영 전 ALL PASS(12-01 02:17) → 반영 뒤 ALL PASS. python tools/Harness/verify/engine_selfcheck.py: 반영 전 미측정 → 반영 뒤 share5xx.selftest.js 실패 없음. 다음 CheckList 의 버림 건수, 첫 조회 재사용, 읽기 결과 대조는 반영 게이트가 아닌 사용 뒤 확인으로 둠. 반영 전 값 = 버림 59건. 차이 난 시험은 Doc/verify/<ID>/session_share_off.json 에 적음",
+  "rollback": "test.ts, nscm.ts 를 반영 전 사본으로 되돌리고 share5xx.ts, share5xx.selftest.js 를 지움",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T18:18:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:19:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:10:53), 정의 정합 통과 · 백업 태그 20261201_self1819"
+    },
+    {
+      "at": "2026-12-01T18:19:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T18:38:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T18:38:27+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 3건(합격 판정에서 뺌): v5 다음 CheckList 의 버림 건수, 첫 조회 재사용, 읽기 결과 대조는 반영 게이트가 아닌 사용 뒤 확인으로 둠. (다음 실행이 있어야 확인) / v4 python tools/Harness/verify/engine_selfcheck.py: 반영 전 미측정 → 반영 뒤 share5xx.selftest.js 실패 없음. (engine_selfcheck.py 전체 실행은 묶음 지시로 금지(묶음 마지막 안 뒤 VMO 게이트가 1회 ) / v7 차이 난 시험은 Doc/verify/<ID>/session_share_off.json 에 적음 (차이 난 시험은 다음 CheckList 실행이 있어야 나옴. 이번 반영에서 화면 시험은 실행하지 않음. se)"
+    },
+    {
+      "at": "2026-12-01T18:38:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 2건, 반영 뒤 확인 1건. 12-01 18:19:40~18:21:23 실행. share5xx.selftest.js: 파일 없음 → 14/14 exit 0. selftest 파일 수 40 → 41. grep -c \"sh.dirty = '서버 5xx'\" test.ts 1 → 0. e2e_shard.py --selftest ALL PASS → ALL PASS. 버림 건수 반영 전 값 59(SCP0005.log). typescript transpileModule 구문 진단 test.ts 0, nscm.ts 0, share5xx.ts 0. node --check sh · 변경 7개 파일 · 대상 목록 밖 변경 5개: tools/Harness/gate_baseline.tsv, Doc/통합테스트_SSP/SSP_ANL_SHIP_PLAN_C_차이_점검쿼리_MSSQL_20261201.sql, Doc/통합테스트_SSP/SSP_ANL_SHIP_PLAN_C_차이_점검쿼리_ORACLE_20261201.sql, tools/E2E/lib/share5xx.selftest.js, tools/E2E/lib/share5xx.ts",
+      "log": ".vibe\\logs\\2026-12-01T18-19-30_20261201021803SELF_claude_orch.log",
+      "sec": 134,
+      "costUsd": 1.7510763000000003,
+      "files": [
+        "tools/E2E/fixtures/test.ts",
+        "tools/E2E/lib/nscm.ts",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/통합테스트_SSP/SSP_ANL_SHIP_PLAN_C_차이_점검쿼리_MSSQL_20261201.sql",
+        "Doc/통합테스트_SSP/SSP_ANL_SHIP_PLAN_C_차이_점검쿼리_ORACLE_20261201.sql",
+        "tools/E2E/lib/share5xx.selftest.js",
+        "tools/E2E/lib/share5xx.ts"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "repairOf": "20261130233509_VISION",
+  "repairRoot": "20261130233509_VISION",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796116724653,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796116769716,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "다음 CheckList 의 버림 건수, 첫 조회 재사용, 읽기 결과 대조는 반영 게이트가 아닌 사용 뒤 확인으로 둠.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-01T18:21:48+09:00"
+    },
+    {
+      "n": 4,
+      "text": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 미측정 → 반영 뒤 share5xx.selftest.js 실패 없음.",
+      "why": "engine_selfcheck.py 전체 실행은 묶음 지시로 금지(묶음 마지막 안 뒤 VMO 게이트가 1회 실행). engine_selfcheck.py:186 이 lib/*.selftest.js 를 돌리므로 새 파일은 대상에 들어가고, 단독 실행은 exit 0",
+      "status": "open",
+      "at": "2026-12-01T18:21:48+09:00"
+    },
+    {
+      "n": 7,
+      "text": "차이 난 시험은 Doc/verify/<ID>/session_share_off.json 에 적음",
+      "why": "차이 난 시험은 다음 CheckList 실행이 있어야 나옴. 이번 반영에서 화면 시험은 실행하지 않음. session_share_off 를 다루는 코드는 tools/Harness/verify/e2e_shard.py 에 있음(grep -rl)",
+      "status": "open",
+      "at": "2026-12-01T18:21:48+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T18:21:48+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1819",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796117907006,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/E2E/lib/share5xx.selftest.js: 반영 전 파일 없음(ls No such file) → 반영 뒤 'selftest 14/14', exit 0. 표본 5건 PASS: 공지 첨부 GET 500 = 버리지 않음, 같은 주소 POST 500 = 버림, SCP0005 call-proc 500 = 버림, 공지 첨부 GET 과 call-proc 섞임 = 버림, 메서드 없음 = 버림"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "ls tools/E2E/lib/*.selftest.js | wc -l: 반영 전 40 → 반영 뒤 41"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "grep -c \"sh.dirty = '서버 5xx'\" tools/E2E/fixtures/test.ts: 반영 전 1 → 반영 뒤 0. python tools/Harness/verify/e2e_shard.py --selftest: 반영 전 ALL PASS(exit 0) → 반영 뒤 ALL PASS(exit 0)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체 실행은 묶음 지시로 금지(묶음 마지막 안 뒤 VMO 게이트가 1회 실행). engine_selfcheck.py:186 이 lib/*.selftest.js 를 돌리므로 새 파일은 대상에 들어가고, 단독 실행은 exit 0"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "grep -c '버림(서버 5xx' .vibe/jobs/J20261130_220739/SCP0005.log = 59"
+      },
+      {
+        "n": 7,
+        "result": "blocked",
+        "note": "차이 난 시험은 다음 CheckList 실행이 있어야 나옴. 이번 반영에서 화면 시험은 실행하지 않음. session_share_off 를 다루는 코드는 tools/Harness/verify/e2e_shard.py 에 있음(grep -rl)"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/fixtures/test.ts",
+      "tools/E2E/lib/nscm.ts",
+      "tools/E2E/lib/share5xx.ts",
+      "tools/E2E/lib/share5xx.selftest.js"
+    ],
+    "verify_result": "12-01 18:19:40~18:21:23 실행. share5xx.selftest.js: 파일 없음 → 14/14 exit 0. selftest 파일 수 40 → 41. grep -c \"sh.dirty = '서버 5xx'\" test.ts 1 → 0. e2e_shard.py --selftest ALL PASS → ALL PASS. 버림 건수 반영 전 값 59(SCP0005.log). typescript transpileModule 구문 진단 test.ts 0, nscm.ts 0, share5xx.ts 0. node --check share5xx.selftest.js 통과. engine_selfcheck.py 전체는 미실행(묶음 지시)",
+    "note": "예외 조건 = GET 이고 주소의 첫 /api/ 부터 경로가 /api/notice/<숫자>/attachments 와 같음(쿼리 제외). 사유 문구는 버릴 건 중 첫 건의 상태와 주소. dberr 주석과 그 아래 판정은 고치지 않음. test.ts, nscm.ts 줄 끝 CRLF 유지. 작업 모드 DB_ONLY, 대상이 tools/E2E 라 hook 차단 없음. 기록의 공지 첨부 메서드는 미확인이라 다음 CheckList 의 버림 건수로 확인 필요. followups 없음"
+  },
+  "snap": "prop_20261201021803_SELF"
+}

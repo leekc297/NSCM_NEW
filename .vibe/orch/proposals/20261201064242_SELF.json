@@ -1,0 +1,37 @@
+{
+  "id": "20261201064242_SELF",
+  "at": "2026-12-01T06:42:42+09:00",
+  "ms": 1796074962076,
+  "source": "self",
+  "status": "pending",
+  "sig": "검사기 판정 결함 진단 지시문에 kn kn 설명 없음",
+  "title": "검사기 판정 결함 진단 지시문에 K6, K7 설명 없음",
+  "evidence": "tools/VibeManager/orch-checkerscan.js:85 는 K1~K5 만 적고 3번째 줄 주석도 K1~K5. checker_defect_scan.py 는 K1~K7",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "before_after": "전: 진단 지시문 K1~K5. 후: K6 표시 칸 그리드 없음, K7 증거 색 코드 글자 추가",
+  "verify": "node --check tools/VibeManager/orch-checkerscan.js, node tools/VibeManager/test/t_checkerscan.js",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130224536_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

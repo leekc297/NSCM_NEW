@@ -20,6 +20,8 @@
     - 복원 실패(restored=N)는 ERROR + '[수동 복원 확인 필요]'
     - 실행 예외 없이 저장 요청이 갔는데 반영·삭제가 확인되지 않으면 FAIL
     - 결과 기록이 없는 종류는 e2e_suite.json 의 사유로 ERROR 행 1개(미검증)를 만든다
+    - 실행했으나 요약이 갱신되지 않은 종류(e2e_suite.json fresh=false)는 지난 행을 쓰지 않고 ERROR 행 1개를 만든다(T770)
+  python tools/Harness/verify/e2e_suite_ingest.py --selftest
 """
 import csv, hashlib, io, json, os, re, sys
 
@@ -44,6 +46,13 @@ def crud_verdict(ann, errors, status):
     d = kv(ann); errs = (errors or '').strip(); both = f'{ann} {errs}'
     if (status or '').upper() == 'PASS' and d.get('restored', 'Y') != 'N':
         return 'PASS', f"저장 왕복 확인 · {ann[:300]}"
+    # T786(2026-12-01 SCP0028 ES-9df30e6a): 첫 시도가 화면 업무 검증(시험 값 문제)에 막혀 저장 요청이 없었고 재시도에서 저장·재조회·원복이 모두 확인된 FLAKY = 통과.
+    #   첫 시도 오류가 저장 오류(ORA·HTTP·서버 실패)이거나 사유 기록이 없으면 종전 FAIL 그대로
+    if (status or '').upper() == 'FLAKY' and all(d.get(k) == 'Y' for k in ('saved', 'found', 'restored')) and (d.get('saveCalls') or '0') not in ('0',):
+        f1 = [re.sub(r'^\[첫 시도\]\s*(?:Error:\s*)?', '', p.strip()) for p in errs.split('||') if p.strip().startswith('[첫 시도]')]
+        blk = [p for p in f1 if re.match(r'수정 저장 성공 SAVE: \S', p)]
+        if blk and not re.search(r'ORA-|PLS-|HTTP \d|Exception|실패|오류|에러|fail|error|call-proc 없음', blk[0][len('수정 저장 성공 '):], re.I):
+            return 'PASS', f"저장 왕복 확인(재시도 통과 · 첫 시도는 화면 업무 검증에 막혀 저장 요청 없음: {blk[0][len('수정 저장 성공 SAVE: '):][:120]}) · {ann[:300]}"
     if d.get('restored') == 'N':
         return 'ERROR', f"[수동 복원 확인 필요] 시험 값 복원 실패 · {ann[:300]} · 오류: {errs[:300]}"
     if RX_EXC.search(both):
@@ -55,6 +64,13 @@ def crud_verdict(ann, errors, status):
     if (d.get('saveCalls') in ('0', None) or d.get('saved') == 'N') and (not parts or all(RX_MARKER.search(p) for p in parts)):
         return 'ERROR', f"[측정 전제 미충족: 시험 행 저장 요청 없음(saveCalls={d.get('saveCalls', '?')})] 화면 검증·필수 칸에 막혔을 수 있음 · {ann[:300]} · 오류: {errs[:300]}"
     return 'FAIL', f"저장 왕복 실패 · {ann[:300]} · 오류: {errs[:400]}"
+
+
+def not_fresh(rec):
+    """T770: 실행을 시도했으나 그 종류의 요약이 갱신되지 않은 기록(e2e_suite.py fresh=False). fresh 가 없던 때의 기록은 재사용이 아니고 실행기가 0, 1 밖의 코드로 끝난 것"""
+    if 'fresh' in rec:
+        return rec['fresh'] is False
+    return not rec.get('reused') and not str(rec.get('reason') or '').startswith('최신 결과 재사용') and rec.get('rc') not in (None, 0, 1)
 
 
 def main():
@@ -85,11 +101,17 @@ def main():
         r = {k: '' for k in fields}
         r.update({'row_id': rid(mid, key), 'source': 'RULE_SCREEN', 'family': rule[:1], 'rule_id': rule, 'target': target, 'condition': cond, 'expected': expected,
                   'asis_ref': asis, 'method': 'E2E', 'result': 'NOT_RUN', 'area': tag})
+        evidence = evidence[:1400] + reuse_note.get(tag.replace('e2e-', '', 1), '')   # 근거 첫 낱말([미측정] 등)로 거르는 곳이 있어 끝에 붙임
         rows.append(r); out[r['row_id']] = {'row_id': r['row_id'], 'result': result, 'evidence': evidence[:1500], 'tobe_ref': f'E2E @{tag}'}
 
     have = {k: 0 for k in ('crud', 'auth', 'authcrud')}
+    # T770(2026-12-01 SCP0005 11-30 auth rc 6 · crud 결과 파일 쓰기 실패): 갱신되지 않은 종류의 지난 행은 반입하지 않음 → 아래 [미측정] 행 1개. 재사용은 실제 측정 시각을 근거 끝에 적음
+    skip = {k for k in have if not_fresh(suite.get(k) or {})}
+    reuse_note = {k: f" [최신 결과 재사용, 측정 {v.get('measured_at') or '시각 미확인'}]" for k, v in suite.items() if isinstance(v, dict) and v.get('reused') and k not in skip}
     for i, x in enumerate(summ):
         kind = x.get('kind') or ''; st = x.get('status') or ''; errs = x.get('errors') or ''
+        if kind in skip:
+            continue
         if kind in have:
             have[kind] += 1
         acc = ''; roster = (re.search(r'roster=(\S+(?: \S+)*?) \(', x.get('annotations') or '') or [None, ''])[1]
@@ -173,10 +195,8 @@ def main():
     w = csv.DictWriter(buf, fieldnames=fields); w.writeheader(); w.writerows(rows)
     safe_io.write_text(lp, buf.getvalue(), 'utf-8-sig', log=print)
     ej = os.path.join(vd, 'e2e_results.json')
-    try:
-        prev = json.load(open(ej, encoding='utf-8'))
-    except Exception:
-        prev = []
+    # 2026-12-02 T821(SSP0005 03:38 e2e_results.json 763건 → 156건): 잠긴 파일을 못 읽은 것을 '이전 결과 없음'으로 보고 덮어써 시험 판정이 사라졌다 → 못 읽으면 멈춘다(T284 와 같은 유형, safe_io)
+    prev = safe_io.read_json_list(ej)
     keep = [e for e in prev if not str(e.get('row_id', '')).startswith('ES-')]
     safe_io.write_text(ej, json.dumps(keep + list(out.values()), ensure_ascii=False, indent=1).replace('\n', os.linesep), 'utf-8', log=print)
     import collections
@@ -185,5 +205,47 @@ def main():
     return 0
 
 
+def selftest():
+    """python e2e_suite_ingest.py --selftest : 임시 폴더 표본(지난 요약 1행 + e2e_suite.json 기록별 판정). DB, 브라우저, 화면 파일을 쓰지 않음"""
+    import tempfile
+    import e2e_paths
+    global ROOT
+    mid = 'ZZT0001'; keep = (ROOT, e2e_paths.RES, sys.argv); ok = True
+    cases = [('지난 요약 + rc 6(갱신 안 됨)', {'ran': False, 'rc': 6, 'fresh': False, 'reason': '실행 실패 rc=6'}, 'ERROR', '[미측정]'),
+             ('지난 요약 + rc 1 + 갱신 안 됨', {'ran': False, 'rc': 1, 'fresh': False, 'reason': '요약 갱신 안 됨'}, 'ERROR', '[미측정]'),
+             ('rc 1 + 갱신됨 = 종전 판정', {'ran': True, 'rc': 1, 'fresh': True, 'reason': '실행'}, 'PASS', '저장 왕복 확인'),
+             ('재사용 = 종전 판정 + 실제 측정 시각', {'ran': False, 'rc': 0, 'reused': True, 'measured_at': '2026-11-25 23:41:46', 'reason': '최신 결과 재사용'}, 'PASS', '[최신 결과 재사용, 측정 2026-11-25 23:41:46]'),
+             ('fresh 없는 옛 기록 rc 6', {'ran': False, 'rc': 6, 'reason': '실행 실패 rc=6'}, 'ERROR', '[미측정]'),
+             ('fresh 없는 옛 기록 rc 0 = 종전 판정', {'ran': True, 'rc': 0, 'reason': '실행 · 전부 PASS'}, 'PASS', '저장 왕복 확인')]
+    try:
+        for name, rec, want, text in cases:
+            with tempfile.TemporaryDirectory() as d:
+                ROOT = d; e2e_paths.RES = os.path.join(d, 'res'); vd = os.path.join(d, 'Doc', 'verify', mid)
+                os.makedirs(vd); os.makedirs(os.path.join(e2e_paths.RES, mid))
+                with open(os.path.join(vd, 'verify_ledger.csv'), 'w', encoding='utf-8-sig') as f:
+                    f.write('row_id,source,family,rule_id,axis,area,target,condition,expected,asis_ref,method,tobe_ref,result,evidence,applicable,applicable_why\n')
+                with open(os.path.join(e2e_paths.RES, mid, '_summary.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+                    w = csv.writer(f); w.writerow('menu_id,kind,account,status,duration_ms,soft_fails,errors,annotations'.split(','))
+                    w.writerow([mid, 'crud', '', 'PASS', 1, 0, '', 'crud: mode=insert saved=Y found=Y restored=Y saveCalls=2'])
+                with open(os.path.join(vd, 'e2e_suite.json'), 'w', encoding='utf-8') as f:
+                    json.dump({'crud': rec}, f)
+                sys.argv = ['e2e_suite_ingest.py', mid]
+                main()
+                with open(os.path.join(vd, 'e2e_results.json'), encoding='utf-8') as f:
+                    got = [(x['result'], x['evidence']) for x in json.load(f) if x['tobe_ref'] == 'E2E @e2e-crud']
+            good = len(got) == 1 and got[0][0] == want and text in got[0][1]
+            ok = ok and good
+            print(f"[{'PASS' if good else 'FAIL'}] {name}: {got} (기대 1행 {want} '{text}')")
+    finally:
+        ROOT, e2e_paths.RES, sys.argv = keep
+    fa = 'mode=edit-save saved=Y found=Y restored=Y saveCalls=2'
+    for name, er, want in (('FLAKY 첫 시도 업무 검증', '[첫 시도] Error: 수정 저장 성공 SAVE: Increment은 Lot Size 보다 클 수 없습니다. || [첫 시도] Error: 원래 값으로', 'PASS'), ('FLAKY 첫 시도 저장 오류', '[첫 시도] Error: 수정 저장 성공 SAVE: ORA-00001', 'FAIL'),
+                           ('FLAKY 사유 없음', '', 'FAIL'), ('FLAKY 첫 시도 저장 요청 없음', '[첫 시도] Error: 수정 저장 성공 SAVE: SAVE call-proc 없음', 'FAIL')):
+        got = crud_verdict(fa, er, 'FLAKY')[0]; ok = ok and got == want
+        print(f"[{'PASS' if got == want else 'FAIL'}] {name}: {got} (기대 {want})")
+    print('ALL PASS' if ok else 'FAIL')
+    return 0 if ok else 1
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(selftest() if '--selftest' in sys.argv else main())

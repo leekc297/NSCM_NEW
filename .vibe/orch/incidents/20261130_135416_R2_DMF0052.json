@@ -1,0 +1,45 @@
+{
+  "id": "20261130_135416_R2_DMF0052",
+  "at": "2026-11-30T13:54:16+09:00",
+  "ms": 1796014456497,
+  "rule": "R2",
+  "ruleName": "같은 오류 반복",
+  "title": "같은 오류 반복 전 화면 3회: 준비 실패 (exit 4) — 📐 UI 설계서",
+  "screen": "DMF0052",
+  "sig": "UD.prep | [FAIL] <ID> UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행",
+  "count": 1,
+  "repeat": {
+    "same": 1,
+    "all": 3,
+    "screens": [
+      "DMF0022",
+      "DMF0051",
+      "DMF0052"
+    ],
+    "dup": false
+  },
+  "detail": "[FAIL] DMF0052 UI 캡처 없음. Doc/UserManual/*/captures/DMF0052.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행",
+  "evidence": {
+    "runId": "DMF0052_1796014455480",
+    "task": "UD.prep",
+    "actor": "script",
+    "failFrom": "run",
+    "repairs": 0
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T14:20:50+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단, 사용자 확인 필요"
+    },
+    {
+      "at": "2026-11-30T14:21:36+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "shownAt": "2026-11-30T14:20:56+09:00",
+  "shownMs": 1796016056644
+}

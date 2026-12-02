@@ -1,0 +1,33 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,txtVersion,DMF0043_Contribute_View.txtVersion,여러 줄 입력,DMF0043_Contribute_View:37
+AC002,C,btnSPVer,DMF0043_Contribute_View.btnSPVer,버튼,DMF0043_Contribute_View:38
+AC003,C,usrYear,DMF0043_Contribute_View.usrYear,콤보,DMF0043_Contribute_View:39
+AC004,C,chkM,DMF0043_Contribute_View.chkM,체크박스,DMF0043_Contribute_View:40
+AC005,C,usrBiz,DMF0043_Contribute_View.usrBiz,콤보,DMF0043_Contribute_View:41
+AC006,C,usrCust,DMF0043_Contribute_View.usrCust,여러 줄 입력,DMF0043_Contribute_View:42
+AC007,C,usrChk,DMF0043_Contribute_View.usrChk,체크박스,DMF0043_Contribute_View:43
+AC008,C,btnColumn,DMF0043_Contribute_View.btnColumn,버튼,DMF0043_Contribute_View:44
+AC009,C,usrType,DMF0043_Contribute_View.usrType,콤보,DMF0043_Contribute_View:45
+AC010,C,spdMain,DMF0043_Contribute_View.spdMain,그리드,DMF0043_Contribute_View:57
+AC011,C,spdMain_Sheet1,DMF0043_Contribute_View.spdMain_Sheet1,그리드,DMF0043_Contribute_View:58
+AE001,E,btnSPVer_Click,DMF0043_Contribute_View.btnSPVer Click,처리 함수 btnSPVer_Click,DMF0043_Contribute_View.InitializeComponent:199
+AE002,E,btnColumn_Click,DMF0043_Contribute_View.btnColumn Click,처리 함수 btnColumn_Click,DMF0043_Contribute_View.InitializeComponent:412
+AE003,E,Form_Load,DMF0043_Contribute_View.this Load,처리 함수 Form_Load,DMF0043_Contribute_View..ctor:88
+AS001,S,DM.DMF0043_GET_MAIN_VARSION_DATA,DM.DMF0043_GET_MAIN_VARSION_DATA,"SP DMF0043_GET_MAIN_VARSION_DATA EXEC:DMF0043_GET_MAIN_VARSION_DATA, SELECT:DM_MST_CONTRIBUTE_VER",DMF0043_Contribute_Main.GetVersionData:716
+AS002,S,CommonData.CommonDataList [code=DMF0005_REPORT_GROUP3],CommonData.CommonDataList [code=DMF0005_REPORT_GROUP3], ,DMF0043_Contribute_View.InitControls:114
+AS003,S,CommonData.CommonDataList [code=DM_BIZ_TYPE],CommonData.CommonDataList [code=DM_BIZ_TYPE], ,DMF0043_Contribute_View.InitControls:117
+AS004,S,DM.DMF0043_GET_SALES_LIST_SPREAD_TITLE,DM.DMF0043_GET_SALES_LIST_SPREAD_TITLE,"SP DMF0043_GET_SALES_LIST_SPREAD_TITLE EXEC:DMF0043_GET_SALES_LIST_SPREAD_TITLE, INSERT:#TEMP, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT, SELECT:#TEMP",DMF0043_Contribute_View.InitSpread:146
+AS005,S,DM.DMF0043_GET_CONTRIBUTION_SALES_LIST,DM.DMF0043_GET_CONTRIBUTION_SALES_LIST,"SP DMF0043_GET_CONTRIBUTION_SALES_LIST EXEC:DMF0043_GET_CONTRIBUTION_SALES_LIST, SELECT:SCM_MST_TITLESET_USER, INSERT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, CREATE:#TMP_PLAN_REPORT_C, INSERT:#TMP_PLAN_REPORT_C, SELECT:DM_PLN_BP_FCST_REPORT_C, SELECT:SCM_MST_COMPANY_SN, SELECT:DM_MST_CONTRIBUTE_VER, SELECT:DM_PLN_SALES_PLAN_REPORT_C, INSERT:#TMP_SALES_LIST_C, SELECT:#TMP_PLAN_REPORT_C",DMF0043_Contribute_View.FindData:358
+AS006,S,SCM.SCM0001_GET_LOOKUP_VALUES,SCM.SCM0001_GET_LOOKUP_VALUES,"SP SCM0001_GET_LOOKUP_VALUES EXEC:SCM0001_GET_LOOKUP_VALUES, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0043_Contribute_View.GetLookupData:479
+AB001,B,FindButton,DMF0043_Contribute_View.FindButton,LOCAL:36 GRID_INIT:13 DATA_OP:11 BRANCH:6 EXPR:6 ENDPOINT:5 LOG:4 CALL_LOCAL:3 MESSAGE:3 UI_MISC:3 RETURN:2 POPUP:2 UI_PROP:2 RESOURCE:2 GRID_BIND:1 GRID_LOCK:1,DMF0043_Contribute_View.FindButton
+AB002,B,InsertButton,DMF0043_Contribute_View.InsertButton,CALL_LOCAL:1 EXPR:1 BRANCH:1,DMF0043_Contribute_View.InsertButton
+AB003,B,DeleteButton,DMF0043_Contribute_View.DeleteButton,,DMF0043_Contribute_View.DeleteButton
+AB004,B,EditButton,DMF0043_Contribute_View.EditButton,BRANCH:1,DMF0043_Contribute_View.EditButton
+AB005,B,SaveButton,DMF0043_Contribute_View.SaveButton,POPUP:2 CALL_LOCAL:1 EXPR:1 BRANCH:1 UI_MISC:1,DMF0043_Contribute_View.SaveButton
+AB006,B,ExcelButton,DMF0043_Contribute_View.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0043_Contribute_View.ExcelButton
+AP001,P,DM0002_TitleSetForm_Popup,DM0002_TitleSetForm_Popup,,DMF0043_Contribute_View.btnColumn_Click:525
+AP002,P,DMF0043_ContributeRatePopup,DMF0043_ContributeRatePopup,,DMF0043_Contribute_View.btnCutOff_Click:496
+AP003,P,DMF0043_VersionPopup,DMF0043_VersionPopup,,DMF0043_Contribute_View.btnSPVer_Click:511
+AM001,M,MSG00283,DMF0043_Contribute_View.FindData MSG00283,"if (txtVersion.Text == """")",DMF0043_Contribute_View.FindData:337
+AM002,M,MSG00307,DMF0043_Contribute_View.FindData MSG00307,"try ▸ if (strCnt != ""0"")",DMF0043_Contribute_View.FindData:385
+AL001,L,FindData.LockColumn,"DMF0043_Contribute_View.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",try,DMF0043_Contribute_View.FindData:392

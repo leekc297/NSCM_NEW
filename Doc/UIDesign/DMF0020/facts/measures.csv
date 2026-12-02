@@ -1,0 +1,5 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,small_class_label_name,large_class_label_name,default_flag,user_selectable_flag,division_id,valid_yn,created_by,creation_date,last_updated_by,last_update_date,attribute1,attribute2,attribute3,attribute4,attribute5,attribute6,attribute7,attribute8,attribute9,attribute10,input_tp_cd
+DMF0020,Sales Price,RTF_SYS_RP,RTF,1,,,Y,Y,,Y,kcw3408,2024-06-21 10:02:29,kcw3408,2024-06-21 10:02:29,,,,,,,,,,,S
+DMF0020,Sales Price,LOC,LOC,99,,,Y,Y,,Y,greenzun,2018-07-17 13:05:25,greenzun,2018-07-17 13:05:25,,,,,,,,,,,S
+DMF0020,Sales Price,KRW,KRW,2,,,Y,Y,,Y,greenzun,2018-07-17 13:05:25,kjj0070,2025-01-21 12:36:01,,,,,,,,,,,S
+DMF0020,Sales Price,USD,USD,3,,,Y,Y,,Y,greenzun,2018-07-17 13:05:25,kcw3408,2024-06-21 10:02:29,,,,,,,,,,,S

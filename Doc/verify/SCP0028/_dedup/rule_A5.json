@@ -1,407 +1,443 @@
 {
  "rule_id": "A5",
- "hash": "4b60572df0e2ad49",
+ "hash": "01e7d94bbc6c3761",
  "groups": [
   {
    "rows": [
     "EG-87c80432",
     "EG-b60a525b"
    ],
-   "why": "Both rows check the same Measure button for all Divisions and expect the same result ('Measure 버튼'); only the rule ID (EG022/EG402) differs."
+   "why": "EG022와 EG402는 대상(Measure 버튼 전체 Div)과 기대가 같고, eg_auth.spec.ts:440에서 같은 측정(anyMeasure) 한 번으로 두 결과를 함께 기록한다."
   },
   {
    "rows": [
     "AD-0a4372ab"
    ],
-   "why": "Popup call #37 has its own arguments, and the truncated fromSite value cannot be confirmed to match any other call."
+   "why": "단독: 팝업 호출 #37은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "AD-0f45ca72"
    ],
-   "why": "Popup call #38 has its own arguments (operationGroup=P)."
+   "why": "단독: 팝업 호출 #38은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "AD-1758a5a7"
    ],
-   "why": "Main call #9 has its own arguments (operationGroup=P)."
+   "why": "단독: 메인 호출 #9(Div 82)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-1e8379a1"
    ],
-   "why": "Popup call #34 has its own arguments (fromSite=HQ05-W, actionFlag=D)."
-  },
-  {
-   "rows": [
-    "AD-21405464"
-   ],
-   "why": "Main call #23 has its own arguments (itemId=APCAN0981A)."
-  },
-  {
-   "rows": [
-    "AD-28733ab0"
-   ],
-   "why": "Main call #47 has its own arguments (itemId=AAEF1001I-A1-000)."
+   "why": "단독: 팝업 호출 #34(소문자 itemId, D)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-2a517e33"
    ],
-   "why": "Main call #16 has its own arguments (multi-value toSite)."
+   "why": "단독: 메인 호출 #16(toSite 단일)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-2cd9480f"
    ],
-   "why": "Main call #15 has its own arguments (toSite=HKI_KR_WJU)."
-  },
-  {
-   "rows": [
-    "AD-2d4079e6"
-   ],
-   "why": "Popup call #30 has its own arguments (itemId=APVCC517H-A4, D)."
+   "why": "단독: 메인 호출 #15(transMode 5종)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-2d8b9b41"
    ],
-   "why": "Main call #7 has its own arguments (valid=N)."
+   "why": "단독: 메인 호출 #7(valid Y)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-3526dace"
    ],
-   "why": "Main call #1 uses the default arguments (divisionId=81, all other conditions empty)."
+   "why": "단독: 메인 호출 #1(Div 81 기본 조회)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-358e3c3f"
+   ],
+   "why": "단독: 메인 호출 #53(itemId AAEF1001I-A1-000)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-35cdafc7"
    ],
-   "why": "Popup call #42 has its own arguments (two itemIds, actionFlag=I)."
+   "why": "단독: 팝업 호출 #42(HQ05-W, 부분 itemId, I)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-3d85319a"
    ],
-   "why": "Main call #18 has its own arguments (divisionId=81_HM)."
+   "why": "단독: 메인 호출 #18(Div 81_UC)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-3eb6e91c"
+   ],
+   "why": "단독: 팝업 호출 #46은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "AD-43541b17"
    ],
-   "why": "Main call #28 has its own arguments (two itemIds)."
+   "why": "단독: 메인 호출 #28(소문자 itemId)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-44809ea7"
+   ],
+   "why": "단독: 팝업 호출 #5(EG01_81-W,HQ05-W 순서)는 #45와 fromSite 순서가 달라 같은 조건이라고 확신할 수 없다."
   },
   {
    "rows": [
     "AD-4bc0f704"
    ],
-   "why": "Main call #26 has its own arguments (lowercase itemId)."
+   "why": "단독: 메인 호출 #26(transMode AIR,FRY)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-4bc8f42f"
    ],
-   "why": "Main call #6 has its own arguments (valid=Y)."
+   "why": "단독: 메인 호출 #6(Div 40)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-55237e4e"
    ],
-   "why": "Main call #11 has its own arguments (fromSite=MI03-P)."
+   "why": "단독: 메인 호출 #11(operationGroup A)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-55873ba0"
+   ],
+   "why": "단독: 팝업 호출 #45(HQ05-W,EG01_81-W 순서)는 #5와 fromSite 순서가 달라 같은 조건이라고 확신할 수 없다."
   },
   {
    "rows": [
     "AD-617bf24c"
    ],
-   "why": "Main call #14 has its own arguments (five transModes)."
+   "why": "단독: 메인 호출 #14(transMode AIR)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-6ed5f21c"
    ],
-   "why": "Main call #12 has its own arguments (multi-value fromSite)."
+   "why": "단독: 메인 호출 #12(fromSite MI03-P)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-790518bd"
    ],
-   "why": "Main call #29 has its own arguments (itemId=E2E)."
+   "why": "단독: 메인 호출 #29(부분 itemId)는 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-7a607e91"
+   ],
+   "why": "단독: 팝업 호출 #44(HQ05-W, 다중 itemId, I)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-7e2c444a"
    ],
-   "why": "Main call #10 has its own arguments (operationGroup=A)."
+   "why": "단독: 메인 호출 #10(operationGroup P)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-7f65688c"
+   ],
+   "why": "단독: 메인 호출 #31(itemId E2E)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-802e6862"
+   ],
+   "why": "단독: 메인 호출 #22(Div 81_HG)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-81f9457d"
    ],
-   "why": "Popup call #39 has its own arguments (itemId=APVCC519H-A1, I)."
+   "why": "단독: 팝업 호출 #39는 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "AD-886d8c26"
    ],
-   "why": "Popup call #32 has its own arguments (lowercase itemId, D)."
+   "why": "단독: 팝업 호출 #32(itemId APVCC517H-A4, D)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
-    "AD-8bf40bb8"
+    "AD-8d76b850"
    ],
-   "why": "Main call #25 has its own arguments (itemId=ACPP1015U-B1-001)."
+   "why": "단독: 메인 호출 #30(다중 itemId)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-9c0ca10d"
    ],
-   "why": "Main call #21 has its own arguments (divisionId=81_HG)."
+   "why": "단독: 메인 호출 #21(Div 81_HD)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-a0aa4a91"
+   ],
+   "why": "단독: 팝업 호출 #47은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "AD-a87e4641"
    ],
-   "why": "Popup call #3 has its own arguments (all empty, actionFlag=D)."
+   "why": "단독: 팝업 호출 #3(기본 조건, D)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-aaa1e40c"
    ],
-   "why": "Main call #19 has its own arguments (divisionId=81_ST)."
+   "why": "단독: 메인 호출 #19(Div 81_HM)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-adc62326"
    ],
-   "why": "Popup call #36 has its own arguments, and the truncated fromSite value cannot be confirmed to match any other call."
-  },
-  {
-   "rows": [
-    "AD-aedc14d0"
-   ],
-   "why": "Main call #5 has its own arguments (divisionId=40), and it checks the result-set column set, not the displayed grid columns."
+   "why": "단독: 팝업 호출 #36(EG01_81-W, D)은 #4와 actionFlag가 다르다."
   },
   {
    "rows": [
     "AD-b097262d"
    ],
-   "why": "Popup call #35 has its own arguments, and the truncated fromSite value cannot be confirmed to match any other call."
+   "why": "단독: 팝업 호출 #35(다중 itemId, D)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-c828d1ef"
    ],
-   "why": "Main call #27 has its own arguments (partial itemId)."
+   "why": "단독: 메인 호출 #27(itemId ACPP1015U-B1-001)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-d7e8e8dc"
    ],
-   "why": "Popup call #33 has its own arguments (two itemIds, D)."
+   "why": "단독: 팝업 호출 #33(부분 itemId, D)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-d8d8d288"
    ],
-   "why": "Main call #20 has its own arguments (divisionId=81_HD)."
+   "why": "단독: 메인 호출 #20(Div 81_ST)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-d9428c6a"
    ],
-   "why": "Popup call #41 has its own arguments (lowercase itemId, I)."
+   "why": "단독: 팝업 호출 #41(HQ05-W, itemId APVCC519H-A1, I)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-dd13845e"
    ],
-   "why": "Main call #24 has its own arguments (transMode=AIR,FRY)."
+   "why": "단독: 메인 호출 #24(itemId APCAN0981A)는 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-e2e97257"
+   ],
+   "why": "단독: 팝업 호출 #43(HQ05-W, 소문자 itemId, I)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-e38b49fc"
    ],
-   "why": "Main call #8 has its own arguments (divisionId=82), and it checks the result-set column set, not the displayed grid columns."
+   "why": "단독: 메인 호출 #8(valid N)은 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-e4f51c47"
    ],
-   "why": "Popup call #4 has its own arguments (fromSite=HQ05-W, I)."
+   "why": "단독: 팝업 호출 #4(EG01_81-W, I)는 #36과 actionFlag가 다르다."
   },
   {
    "rows": [
     "AD-ecbe5161"
    ],
-   "why": "Main call #17 has its own arguments (divisionId=81_UC)."
+   "why": "단독: 메인 호출 #17(다중 toSite)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-ed608550"
+   ],
+   "why": "단독: 팝업 호출 #25(HQ05-W, itemId 없음, I)는 조회 인자가 다른 호출과 다르다."
   },
   {
    "rows": [
     "AD-ef929e9b"
    ],
-   "why": "Main call #13 has its own arguments (transMode=AIR)."
+   "why": "단독: 메인 호출 #13(다중 fromSite)은 조회 인자가 다른 호출과 다르다."
+  },
+  {
+   "rows": [
+    "AD-f1c0069f"
+   ],
+   "why": "단독: 팝업 호출 #48(operationGroup P)은 인자 문장이 잘려 #40과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "AD-f2a6cb89"
    ],
-   "why": "Popup call #40 has its own arguments (partial itemId, I)."
-  },
-  {
-   "rows": [
-    "AD-fcd3cf86"
-   ],
-   "why": "Popup call #31 has its own arguments (partial itemId, D)."
+   "why": "단독: 팝업 호출 #40(operationGroup P)은 인자 문장이 잘려 #48과 같은 조건인지 확인할 수 없다."
   },
   {
    "rows": [
     "EG-13d34768"
    ],
-   "why": "Checks the Division value in the query body for Div 40; the other Div 40 rows expect something different."
-  },
-  {
-   "rows": [
-    "EG-a5d95def"
-   ],
-   "why": "Checks the Division value in the query body for Div 81; the Div 81 column-display row expects something different."
+   "why": "단독: 조회 본문 Division=40 확인으로 Div 81 행과 조건·기대가 다르다."
   },
   {
    "rows": [
     "EG-a37537bf"
    ],
-   "why": "Checks that the header matches the original after switching 81→40→81, which is a different expectation from Div default column differences."
+   "why": "단독: 81→40→81 복귀 시 헤더 동일 확인은 이 행뿐이다."
+  },
+  {
+   "rows": [
+    "EG-a5d95def"
+   ],
+   "why": "단독: 조회 본문 Division=81 확인으로 Div 40 행과 조건·기대가 다르다."
   },
   {
    "rows": [
     "EG-f4a61ba4"
    ],
-   "why": "Checks DEFAULT column differences between Div 81 and Div 40, which no other row expects."
+   "why": "단독: 81과 40 사이의 DEFAULT 컬럼 차이를 보므로 Div별 AS-IS 표시 확인과 기대가 다르다."
   },
   {
    "rows": [
     "T-2173d3e1"
    ],
-   "why": "Trace row confirming the SwitchLock implementation (canEdit) exists."
+   "why": "단독: SwitchLock 미이식(상시편집) 대조표 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-2696413d"
    ],
-   "why": "Trace row confirming the SmartColMerge implementation exists."
+   "why": "단독: 셀 병합(SmartColMerge) 대조표 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-333f0c00"
    ],
-   "why": "Trace row confirming the checkValidSize implementation exists."
+   "why": "단독: checkValidSize 검증 대조표 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-504dde67"
    ],
-   "why": "Trace row confirming the LockColumn implementation exists."
+   "why": "단독: LockColumn 편집 잠금 대조표 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-66d50cfd"
    ],
-   "why": "Trace row confirming the default-value revert implementation exists."
+   "why": "단독: 기본값 회귀 시 CRUD 해제 대조표 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-69768704"
    ],
-   "why": "Trace row for the LOT_SIZE column metadata."
+   "why": "단독: LOT_SIZE 컬럼 확인으로 다른 컬럼 행과 요소가 다르다."
   },
   {
    "rows": [
     "T-74c096a6"
    ],
-   "why": "Trace row confirming the INSERT/DELETE button visibility gate exists."
+   "why": "단독: INSERT/DELETE 버튼 노출 조건 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-7f8e5dae"
    ],
-   "why": "Trace row confirming the popup OK SaveData implementation exists."
+   "why": "단독: 팝업 OK SaveData 처리 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-b4d82292"
    ],
-   "why": "Trace row confirming the required-field check implementation exists."
+   "why": "단독: 필수값 검증(checkRequiredOfSpread) 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-d98b1bc1"
    ],
-   "why": "Trace row confirming the new-row-only Delete implementation exists."
+   "why": "단독: 신규행만 삭제하는 Delete() 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "T-e1e924a8"
    ],
-   "why": "Trace row for the VALID_YN column metadata."
+   "why": "단독: VALID_YN 컬럼 확인으로 다른 컬럼 행과 요소가 다르다."
   },
   {
    "rows": [
     "T-e56e8da0"
    ],
-   "why": "Trace row for the INCREMENT column metadata."
+   "why": "단독: INCREMENT 컬럼 확인으로 다른 컬럼 행과 요소가 다르다."
   },
   {
    "rows": [
     "T-ed99a75c"
    ],
-   "why": "Trace row for the SPLIT_YN column metadata."
+   "why": "단독: SPLIT_YN 컬럼 확인으로 다른 컬럼 행과 요소가 다르다."
   },
   {
    "rows": [
     "T-fc9d26c9"
    ],
-   "why": "Trace row matching the CreateSpread entry to the AS-IS column list."
+   "why": "단독: CreateSpread 진입점의 컬럼 구성 추적으로 화면 규칙 행과 확인 방법이 같다고 확신할 수 없다."
   },
   {
    "rows": [
     "T-ff3fb8d5"
    ],
-   "why": "Trace row confirming the query binding implementation exists."
+   "why": "단독: Query 결과 바인딩 추적으로 대상이 다르다."
   },
   {
    "rows": [
     "V-08715b17"
    ],
-   "why": "Checks the displayed grid columns for Div 81 only."
+   "why": "단독: Div 81의 그리드 컬럼 표시 확인으로 Div 40·82와 조건이 다르다."
   },
   {
    "rows": [
     "V-118f6d1e"
    ],
-   "why": "Checks the displayed grid columns for Div 40 only."
-  },
-  {
-   "rows": [
-    "V-fcbaeab9"
-   ],
-   "why": "Checks the displayed grid columns for Div 82 only."
+   "why": "단독: Div 40의 그리드 컬럼 표시 확인으로 Div 81·82와 조건이 다르다."
   },
   {
    "rows": [
     "V-49982211"
    ],
-   "why": "Checks overall screen rules (default columns with no personalization, required columns, rebuild on Div switch), which no other row expects together."
+   "why": "단독: 개인화·필수·숨김·Div 전환을 아우르는 화면 전체 확인으로 Div별 행보다 기대 범위가 넓다."
   },
   {
    "rows": [
     "V-6ee36520"
    ],
-   "why": "Checks column order after a search, which is a different expectation from the column set."
+   "why": "단독: 컬럼 표시 순서 확인은 이 행뿐이다."
+  },
+  {
+   "rows": [
+    "V-fcbaeab9"
+   ],
+   "why": "단독: Div 82의 그리드 컬럼 표시 확인으로 Div 81·40과 조건이 다르다."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-25 02:06:40",
- "cost": 0.2622946
+ "at": "2026-12-01 21:40:34",
+ "cost": 0.3550623
 }

@@ -30,6 +30,9 @@ fb1fbaaf 11-26 SSP0020 메뉴 0건 → warm_menu)을 VMO 가 찾도록 실행 �
 import csv, collections, datetime, glob, hashlib, json, os, re, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 BASE = os.path.join(ROOT, 'Doc', 'asislive')
 OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_asislive.json')
@@ -338,7 +341,7 @@ def main():
             print(f"[asislive_scan] 실측 기록 변화 없음 · 지난 결과 유지({prev.get('at')})"); return 0
     r = scan(top)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    _w(out + '.tmp', r); os.replace(out + '.tmp', out)
+    write_json(out, r, indent=1)
     print(f"[asislive_scan] 실행 {r['runs']}건 · 실패 " + ' · '.join(f'{k} {v}' for k, v in r['totals'].items())
           + ' · 남은 화면 ' + ' · '.join(f'{k} {v}' for k, v in r['remain_screens'].items() if v)
           + f" · 묶음 {r['cluster_count']}개 · 예외 {sum(r['ignored'].values())} → {os.path.relpath(out, ROOT)}")

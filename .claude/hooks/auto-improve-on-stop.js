@@ -19,6 +19,8 @@ const improveSession = tp => { let txt = ''; try { const s = fs.statSync(tp); co
 if (orch.autoImproveScope !== 'all' && !improveSession(String(input.transcript_path || ''))) process.exit(0);
 const maxN = Number(orch.autoImproveMaxPerSession) > 0 ? Number(orch.autoImproveMaxPerSession) : 20;
 const pdir = path.join(root, '.vibe', 'orch', 'proposals'); const now = Date.now();
+let batchIds = new Set(); // 진행 중 BATCH JOB 목록(.vibe/orch/batch.json order, ids)
+try { const b = JSON.parse(fs.readFileSync(path.join(root, '.vibe', 'orch', 'batch.json'), 'utf8').replace(/^﻿/, '')); batchIds = new Set([...(b.order || []), ...(b.ids || [])].map(String)); } catch { /* 진행 중 BATCH JOB 없음 */ }
 let cand = [];
 try {
   for (const f of fs.readdirSync(pdir)) {
@@ -26,6 +28,7 @@ try {
     let p; try { p = JSON.parse(fs.readFileSync(path.join(pdir, f), 'utf8')); } catch { continue; }
     if (!p || p.status !== 'pending' || p.userHold || p.approvedWait) continue; // approvedWait = 사람 승인 뒤 VMO 가 반영 대기(orch-improve.js pumpApprovals)
     if (p.claimedBy && Number(p.autoWaitMs || 0) > now) continue;
+    if (p.batchWait || batchIds.has(p.id)) continue; // 2026-11-30 개선안 20261130104101_SELF(규칙 R286, 사용자 승인): BATCH JOB 목록의 안과 마무리 뒤로 미룬 안은 VMO 가 순서대로 반영
     cand.push(p);
   }
 } catch { process.exit(0); }

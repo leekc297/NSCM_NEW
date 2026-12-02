@@ -1,0 +1,151 @@
+[
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "OPEN",
+  "egs": [
+   "EG441",
+   "EG093"
+  ],
+  "result": "FAIL",
+  "expected": "AS-IS spdMain_CellDoubleClick 팝업(SCP0005_DistributionRoutePopup) 열림",
+  "actual": "신규행 ROUTE_ID 더블클릭: 클릭 후 대화상자 없음",
+  "basis": "SCP0005_DistributionRoute.cs:1100",
+  "at": "2026-11-30T14:02:35.651Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "PICK",
+  "egs": [
+   "EG093"
+  ],
+  "result": "ERROR",
+  "expected": "선택 시험",
+  "actual": "신규행 ROUTE_ID 더블클릭: 안 열림",
+  "basis": "",
+  "at": "2026-11-30T14:02:58.010Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "CELL_TYPE",
+  "egs": [
+   "EG137"
+  ],
+  "result": "판정필요",
+  "expected": "AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1100) → 메타 FPModal/FPTextModal",
+  "actual": "ROUTE_ID 메타 입력 방식 [FPText,] · 직접 편집 false (행 0)",
+  "basis": "문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1100",
+  "at": "2026-11-30T14:03:10.387Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "CELL_ICON",
+  "egs": [
+   "EG137"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 아이콘 셀 [FROM_CITY,FROM_COUNTRY,TO_CITY,TO_COUNTRY] 에 ROUTE_ID 없음 → 아이콘 없음",
+  "actual": "아이콘 false · 셀 클래스 'wj-cell wj-frozen wj-frozen-col-left wj-frozen-col wj-align-right wj-state-active wj-state-selected' · 메타 [FPText,]",
+  "basis": "cell_rules.csv SCP0005_DistributionRoute.cs:591 CellType=cellTypeImage(TextCellType",
+  "at": "2026-11-30T14:03:10.400Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "CELL_DELETE",
+  "egs": [
+   "EG104"
+  ],
+  "result": "NA",
+  "expected": "Delete 키 값 삭제 허용",
+  "actual": "'9917'→'9917'",
+  "basis": "문서 DM-18",
+  "at": "2026-11-30T14:03:11.164Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "CELL_PASTE",
+  "egs": [
+   "EG104",
+   "EG159"
+  ],
+  "result": "NA",
+  "expected": "붙여넣기 → ROUTE_ID = 원천값 · 코드 컬럼 동반(문서 DM-18)",
+  "actual": "값 '9917'→'9917' (원천 '11212') · 바뀐 컬럼 [] · 원천과 같은 []",
+  "basis": "문서 DM-18",
+  "at": "2026-11-30T14:03:12.796Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0005",
+  "call": 4,
+  "cls": "SCP0005_DistributionRoutePopup",
+  "trig": "CELL:ROUTE_ID",
+  "check": "CELL_BADKEY",
+  "egs": [
+   "EG176"
+  ],
+  "result": "NA",
+  "expected": "Key-in 잘못된 값",
+  "actual": "FPTextModal 아님/편집 불가 (메타 FPText, · 편집 false)",
+  "basis": "",
+  "at": "2026-11-30T14:03:12.796Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ }
+]

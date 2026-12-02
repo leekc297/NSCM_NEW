@@ -1,0 +1,25 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0072,NNMasterMapping,FCST_TYPE,FCST Type,110,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,65,N
+DMF0072,main,DATA_TYPE_CODE,ERP/SCM,1,Y,Y,Y,Y,,S,FPText,100,N
+DMF0072,main,DIVISION_ID,Div,2,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0072,main,COMPANY_ID,Company ID,3,Y,Y,Y,Y,,IM,FPComboBox,90,N
+DMF0072,main,END_CUSTOMER,End Customer,4,Y,Y,Y,Y,,IM,FPComboBox,130,N
+DMF0072,main,UNLOADING_POINT,Cust. Unload,5,Y,Y,Y,Y,,IO,FPText,130,N
+DMF0072,main,CUSTOMER_PLANT,Cust. Plant,6,Y,Y,Y,Y,,IO,FPText,130,N
+DMF0072,main,SOLDTO_CODE,Sold-To,7,Y,Y,Y,Y,,IM,FPModal,110,N
+DMF0072,main,SHIPTO_CODE,Ship-To,8,Y,Y,Y,Y,,IM,FPModal,110,N
+DMF0072,main,SCM_SITE_ID,Sales Site,9,Y,Y,Y,Y,,IM,FPComboBox,160,N
+DMF0072,main,PROJECT_CODE,Project Code,10,Y,Y,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",IM,FPModal,110,N
+DMF0072,main,FCST_TYPE,FCST Type,11,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",IM,FPComboBox,65,N
+DMF0072,main,INCOTERMS,Incoterms,12,Y,Y,Y,Y,,IM,FPComboBox,90,N
+DMF0072,main,DOM_EXP,Customer Handbook,13,Y,Y,Y,Y,,IM,FPComboBox,80,N
+DMF0072,main,CUSTOMER_ITEM_ID,Cust. Item ID,14,Y,Y,Y,Y,,IO,FPText,140,N
+DMF0072,main,ITEM_ID,MDM CODE,15,Y,Y,Y,Y,,IM,FPModal,140,N
+DMF0072,main,MAPPING_ITEM_ID,MAPPING_ITEM_ID,16,Y,Y,Y,Y,,M,FPModal,140,N
+DMF0072,main,MAPPING_ITEM_ID_ORIGINAL,Mapping Item (Org),17,N,Y,Y,Y,,S,FPText,160,N
+DMF0072,main,DC_LEVEL,DC_LEVEL,18,Y,Y,Y,Y,,O,FPText,90,N
+DMF0072,main,VALID_START_DATE,Valid From,19,Y,Y,Y,Y,,M,FPNumberText,110,N
+DMF0072,main,VALID_END_DATE,Valid To,20,Y,Y,Y,Y,,M,FPNumberText,110,N
+DMF0072,main,ACTIVE_YN,Active Flag,21,Y,Y,Y,Y,,M,FPComboBox,70,N
+DMF0072,main,LAST_UPDATE_DATE,Last Update,22,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0072,main,LAST_UPDATED_BY,Last Updated By,23,Y,Y,Y,Y,,S,FPText,110,N

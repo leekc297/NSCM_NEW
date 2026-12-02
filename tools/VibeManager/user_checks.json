@@ -1,6 +1,6 @@
 {
  "about": "사용자 지적 원장(2026-11-20 사용자 지시: 상황을 보고 입력한 지적은 VMO 감시가 자가진단하고 보완). 항목 = 지적 원문 + 감지기. orch-usercheck.js 가 자가진단 S13 으로 실행. 새 지적은 학습기가 더함. purpose = 목적 키(진단 사다리 L4 가 같은 목적 키 지적을 묶음, 없으면 감지기 이름이 목적 키)",
- "coveredUntil": "2026-11-30T08:50:38+09:00",
+ "coveredUntil": "2026-12-01T23:20:48+09:00",
  "items": [
   {
    "id": "U1",
@@ -414,6 +414,66 @@
    },
    "status": "active",
    "why": "고친 파일(orch-consult.js, orchestra.js, workbench.js)이 있음. 컨설팅 요청, 응답 기록이 events.jsonl 에 0건이어서 지금 감지기로는 판정할 수 없음"
+  },
+  {
+   "id": "U34",
+   "at": "2026-11-30 11:26",
+   "quote": "VMW 에서 UI설계서 작성 중 BATCH JOB 속도개선을 추가 기동했는데 이전에 실행중이던 UI 설계서 작성 중이 보이지 않습니다. 기능 확인 요청 합니다.",
+   "symptom": "VMW 에서 UI 설계서 작업 실행 중 BATCHJOB 속도 점검을 시작하니 먼저 돌던 작업이 화면에 보이지 않음",
+   "detector": "runningJobShown",
+   "params": {},
+   "status": "active",
+   "why": "jobListShown 은 job-runner.list 와 폴더만 비교하고 resumedJobShown 은 중단 뒤 재개만 봐서 잡지 못함. J20261130_112133 은 running, J20261130_112457 은 done. CHANGELOG 11:28 항목에 runBar 반영 기록이 있고 실화면은 미확인. 목적 키 reloadResume 은 창 다시 로드 뒤 재개라 다름"
+  },
+  {
+   "id": "U35",
+   "at": "2026-11-30 13:40",
+   "quote": "VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.",
+   "symptom": "VMO 개선안 2건을 사용자가 승인했는데 계속 대기 상태로 남음",
+   "detector": "approvedNotApplied",
+   "params": {},
+   "status": "active",
+   "why": "VMO 승인 처리 동작 지적. repairRetry(U11)는 반영 실패 안, vmoCadence 는 자동 반영 대상 안을 보므로 맞지 않음. orch-usercheck.js, orch-watch.js, orch-agent.js 에 approvedWait 판정 0건. 20261130104058_SELF_2 는 13:48:18 세션 1a09d305 가 반영 완료로 기록. 나머지 1건과 멈춘 원인은 미확인"
+  },
+  {
+   "id": "U36",
+   "at": "2026-11-30 16:10",
+   "quote": "VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.",
+   "symptom": "VMW 작업 시작 뒤 작업 진도와 소요 시간이 보이지 않고, 상태가 바뀌어도 목록이 작업 중 카드로 이동하지 않음",
+   "detector": "jobCardTimeShown",
+   "params": {},
+   "status": "active",
+   "why": "progressShown(orch-usercheck.js:69)은 actor script 만 봐 AI 단계와 화면에 그린 값을 잡지 못함. J20261130_115214 는 AI 단계 대기 ms_wait 536378~943889 가 16:00~16:20 에 기록됨. jobs.js:460~463 gridKeep, :467 진도와 경과, CHANGELOG.md:19~21 반영 기록이 있음. 실화면 미확인"
+  },
+  {
+   "id": "U37",
+   "at": "2026-11-30 16:18",
+   "quote": "VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?",
+   "symptom": "VMO 상황판 지금 실행 중에 진행 중인 BATCH JOB 이 보이지 않아 작업 여부를 알 수 없음",
+   "detector": "batchRunShown",
+   "params": {},
+   "status": "active",
+   "why": "B20261130_104034 는 단계 run 이었고 16:03:15 1건 반영, 다음 항목은 사본 태그 1615 로 시작해 16:37 반영(CHANGELOG.md:7~13)이라 16:18 에 작업 중이었음. 표시 누락이 원인임. orchestra.js:1139~1146 bjRunCards, CHANGELOG.md:15~17 반영 기록이 있음. uiShown 은 개선안과 사건 목록만, jobListShown 은 VMW 작업만 봐 잡지 못함. 실화면 미확인"
+  },
+  {
+   "id": "U38",
+   "at": "2026-11-30 21:53",
+   "quote": "vmw 에서 checklist  작업 오류 발생합니다. 원인 확인 해주세요",
+   "symptom": "VMW CheckList SCP0005 가 11-30 21:44, 21:52 두 번 1단계 측정에서 엔진 변경 게이트 실패(exit 3)로 끝났고, VMO 조치 실패(21:50 exit 1) 뒤 need-user 로 남아 사용자가 원인 확인을 지시함",
+   "detector": "engineGateBlocked",
+   "params": {},
+   "status": "active",
+   "why": "세션 cb30e3d5 가 22:03 에 확인한 원인은 11:52:15 UI 설계서 체인이 Doc/gen/DMF0004 폴더를 만들어 t_gen_check_smoke.js 기준 화면이 DMF0005 에서 DMF0004 로 바뀌고 MS1 1건이 신규 실패가 된 것임. 22:04 반영 뒤 22:06:28 engine_selfcheck 전체 통과. vmoCadence 의 need-user 판정은 shownAt 있는 사건을 빼는데 20261130_214418_R2_SCP0005 는 shownAt 21:51:10 이 있어 빠짐. chainAf"
+  },
+  {
+   "id": "U39",
+   "at": "2026-12-01 07:38",
+   "quote": "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.",
+   "symptom": "VMW 에서 실행한 뒤 실행 여부가 보이지 않아 다시 누르면 같은 업무, 같은 화면이 두 번 실행됨",
+   "detector": "duplicateJobRun",
+   "params": {},
+   "status": "pending-detector",
+   "why": "events.jsonl 11899, 11912행에 같은 업무(CheckList 전체기능 재점검, 화면 3개) 작업이 약 3초 간격으로 2개 시작됨. SSP0005 는 11932행에서 끝난 뒤 11933행에서 둘째 작업이 다시 실행함. 기존 감지기 중 중복 실행을 판정하는 것이 없음. 글에는 고친 파일이 없으나 jobs.js:31~34, 118~123, 134~135, 440~441 과 job-runner.js:74, 84~85 에 차단과 알림 코드가 있음. 코드 동작 시험은 미실행. R17 은 잠금 방식과 재실행 결과, R256 은"
   }
  ]
 }

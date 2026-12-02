@@ -1,0 +1,61 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0004,column,PROGRAM_ID,Program ID,10,Y,Y,Y,Y,,IM,,120,N
+SYS0004,column,PROGRAM_NAME,Program Name,20,Y,Y,Y,Y,,S,,180,N
+SYS0004,column,SHEET_NAME,Sheet Name,30,Y,Y,Y,Y,,IM,,160,N
+SYS0004,column,COLUMN_NAME,Column Name,40,Y,Y,Y,Y,,IM,,160,N
+SYS0004,column,COLUMN_LABEL_NAME,Column Label Name,50,Y,Y,Y,Y,,M,,160,N
+SYS0004,column,SORT_ORDER_NO,Sort Order No,60,Y,Y,Y,Y,,M,,80,N
+SYS0004,column,DATA_SORT_METHOD_CODE,Data Sort Method,70,Y,Y,Y,Y,,O,FPComboBox,80,N
+SYS0004,column,SMALL_CLASS_LABEL_NAME,Small Label,80,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,LARGE_CLASS_LABEL_NAME,Large Label,90,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,FIXED_FLAG,Fixed,100,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0004,column,COLUMN_WIDTH,Column Width,110,Y,Y,Y,Y,,M,,80,N
+SYS0004,column,CELL_CONTROL_OBJECT_TYPE_CODE,Cell object,120,Y,Y,Y,Y,,O,FPComboBox,120,N
+SYS0004,column,CELL_COMBO_DATA_TYPE,Cell Combo Data Type,130,Y,Y,Y,Y,,O,,120,N
+SYS0004,column,DATA_SCALE_NUMBER,Data Scale Num,140,Y,Y,Y,Y,,O,,120,N
+SYS0004,column,DATA_MAX_LENGTH,Data Max Length,150,Y,Y,Y,Y,,O,,120,N
+SYS0004,column,HORIZONTAL_ALIGN_CODE,Horizontal Align,160,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,column,UPPERCASE_APPLY_FLAG,Uppercase Apply,170,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,column,VISIBLE_FLAG,Visible,180,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0004,column,DEFAULT_FLAG,Default,190,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0004,column,USER_SELECTABLE_FLAG,User Selected Flag,200,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,column,VALID_YN,Valid,220,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,column,INPUT_TP_CD,Input Type,230,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,column,DIVISION_ID,Div,235,Y,Y,Y,Y, ,O,,100,N
+SYS0004,column,ATTRIBUTE1,Column param1,240,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE2,Column param2,250,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE3,Column param3,260,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE4,Column param4,270,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE5,Column param5,280,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE6,Column param6,290,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE7,Column param7,300,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE8,Column param8,310,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE9,Column param9,320,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,ATTRIBUTE10,Column param10,330,Y,Y,Y,Y,,O,,80,N
+SYS0004,column,CREATED_BY,Created By,340,Y,Y,Y,Y,,S,,120,N
+SYS0004,column,CREATION_DATE,Creation Date,350,Y,Y,Y,Y,,S,,140,N
+SYS0004,column,LAST_UPDATED_BY,Last Updated By,360,Y,Y,Y,Y,,S,,140,N
+SYS0004,column,LAST_UPDATE_DATE,Last Updated Date,370,Y,Y,Y,Y,,S,,140,N
+SYS0004,measure,PROGRAM_ID,Program ID,10,Y,Y,Y,Y,,IM,,120,N
+SYS0004,measure,PROGRAM_NAME,Program Name,20,Y,Y,Y,Y,,IM,,180,N
+SYS0004,measure,SHEET_NAME,Sheet Name,30,Y,Y,Y,Y,,IM,,160,N
+SYS0004,measure,COLUMN_NAME,Column Name,40,Y,Y,Y,Y,,IM,,160,N
+SYS0004,measure,COLUMN_LABEL_NAME,Column Label Name,50,Y,Y,Y,Y,,M,,160,N
+SYS0004,measure,SORT_ORDER_NO,Sort Order No,60,Y,Y,Y,Y,,M,,80,N
+SYS0004,measure,SMALL_CLASS_LABEL_NAME,Small Label,70,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,LARGE_CLASS_LABEL_NAME,Large Label,80,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,USER_SELECTABLE_FLAG,User Selected Flag,100,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,measure,DIVISION_ID,Div,110,Y,Y,Y,Y,,O,,100,N
+SYS0004,measure,VALID_YN,Valid,120,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,measure,INPUT_TP_CD,Input Type,130,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0004,measure,DEFAULT_FLAG,Default,140,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0004,measure,MEASURE_COLOR,Measure Color,150,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,ATTRIBUTE1,Column param1,160,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,ATTRIBUTE2,Column param2,170,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,ATTRIBUTE4,Column param4,180,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,ATTRIBUTE5,Column param5,190,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,ATTRIBUTE6,Column param6,200,Y,Y,Y,Y,,O,,80,N
+SYS0004,measure,CREATED_BY,Created By,240,Y,Y,Y,Y,,S,,120,N
+SYS0004,measure,CREATION_DATE,Creation Date,250,Y,Y,Y,Y,,S,,140,N
+SYS0004,measure,LAST_UPDATED_BY,Last Updated By,260,Y,Y,Y,Y,,S,,140,N
+SYS0004,measure,LAST_UPDATE_DATE,Last Updated Date,270,Y,Y,Y,Y,,S,,140,N

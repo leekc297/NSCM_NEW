@@ -115,16 +115,30 @@ def facts():
         pc[(rj(f, {}) or {}).get('status', '?')] += 1
     put('vmo.proposals', sum(pc.values()), '건', 'VMO 개선안', '.vibe/orch/proposals')
     put('vmo.applied', pc.get('applied', 0), '건', 'VMO 개선안 반영', '.vibe/orch/proposals')
-    try:  # 전환 대상 화면 = 사내 TO-BE 메뉴 중 사용 메뉴(상위까지 USE_YN Y + 사용 권한 그룹 연결)의 SCREEN
+    try:  # 전환 대상 화면 = 사내 TO-BE 메뉴 중 사용 메뉴(상위까지 USE_YN Y + 사용 권한 그룹 연결)의 SCREEN. 화면 범위 규칙(vmw_screen_rules.csv)의 keep 은 USE_YN N 이어도 넣고 exclude 는 뺌(2026-11-30 사용자: 사내 DB USE_YN 은 임시 작업 값)
         sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from dbconn import connect
+        from user_manual import scope_rules
+        keep, drop, _ = scope_rules()
+        kb = {f'k{i}': x for i, x in enumerate(sorted(keep))}
+        use = "M.USE_YN = 'Y'" + (' OR M.MNU_ID IN (' + ', '.join(':' + n for n in kb) + ')' if kb else '')
         with connect('tobe') as cx:
             cx.call_timeout = 60000; cur = cx.cursor()
-            cur.execute("""SELECT COUNT(*) FROM (SELECT M.MNU_ID, M.MNU_TP_CD FROM SCM_MGR.SCM_ADM_MNU_M M
+            cur.execute(f"""SELECT MNU_ID, USE_YN FROM (SELECT M.MNU_ID, M.MNU_TP_CD, M.USE_YN FROM SCM_MGR.SCM_ADM_MNU_M M
                             WHERE M.MNU_TP_CD <> 'SCREEN' OR EXISTS (SELECT 1 FROM SCM_MGR.SCM_ADM_USER_GR_MNU_MPG_M X JOIN SCM_MGR.SCM_ADM_USER_GR_M G ON G.USER_GR_ID = X.USER_GR_ID
                                                                    WHERE X.MNU_ID = M.MNU_ID AND NVL(X.USE_YN,'Y') = 'Y' AND NVL(G.USE_YN,'Y') = 'Y')
-                            START WITH M.UPPR_MNU_ID IS NULL AND M.USE_YN = 'Y' CONNECT BY PRIOR M.MNU_ID = M.UPPR_MNU_ID AND M.USE_YN = 'Y') WHERE MNU_TP_CD = 'SCREEN'""")
-            put('scope.screens', int(cur.fetchone()[0]), '개', '전환 대상 화면(사용 메뉴)', '사내 TO-BE SCM_ADM_MNU_M')
+                            START WITH M.UPPR_MNU_ID IS NULL AND M.USE_YN = 'Y' CONNECT BY PRIOR M.MNU_ID = M.UPPR_MNU_ID AND ({use})) WHERE MNU_TP_CD = 'SCREEN'""", kb)
+            menu = {str(m).strip(): yn for m, yn in cur.fetchall()}
+        ids = [m for m in menu if m not in drop]
+        kept = sorted(m for m in keep if menu.get(m, 'Y') != 'Y'); cut = sorted(m for m in menu if m in drop); lost = sorted(m for m in keep if m not in menu)
+        put('scope.screens', len(ids), '개', '전환 대상 화면(사용 메뉴)', '사내 TO-BE SCM_ADM_MNU_M + tools/Harness/rules/vmw_screen_rules.csv')
+        if kept:
+            out(f"[확인] 사내 메뉴 USE_YN N, 화면 범위 규칙 keep 으로 넣음: {', '.join(kept)}")
+        if cut:
+            out(f"[확인] 사내 메뉴 USE_YN Y, 화면 범위 규칙 exclude 로 뺌: {', '.join(cut)}")
+        if lost:
+            out(f"[확인] 화면 범위 규칙 keep, 사용 메뉴에서 못 찾아 세지 않음(상위 메뉴 USE_YN N, 권한 그룹 연결 없음, 메뉴 없음 중 하나): {', '.join(lost)}")
     except Exception as e:
         out(f'[WARN] 전환 대상 화면 수 측정 못 함(사내 DB): {str(e)[:120]} → 예상 효과 장표는 미측정으로 둠')
     jc = collections.Counter((rj(f, {}) or {}).get('status', '?') for f in glob.glob(os.path.join(ROOT, '.vibe', 'jobs', '*', 'job.json')))

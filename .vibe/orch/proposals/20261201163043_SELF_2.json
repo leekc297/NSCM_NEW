@@ -1,0 +1,29 @@
+{
+  "id": "20261201163043_SELF_2",
+  "at": "2026-12-01T16:30:43+09:00",
+  "ms": 1796110243805,
+  "source": "self",
+  "status": "pending",
+  "sig": "playwright results.json 쓰기 unknown 재시도 확인",
+  "title": "Playwright results.json 쓰기 UNKNOWN 재시도 확인",
+  "evidence": "Doc/e2e/logs/SCP0005/run_20261130_221025_crud.log 끝 'Error: UNKNOWN: unknown error, open ...results.json'. playwright.config.ts 는 writeFileSync, appendFileSync, renameSync, copyFileSync 만 감쌈. results.json 을 쓰는 함수는 미확인",
+  "targets": [
+    "tools/E2E/playwright.config.ts"
+  ],
+  "before_after": "변경 전: results.json 쓰기 1회 실패로 측정 결과를 잃음. 변경 후: results.json 을 쓰는 함수를 확인해 같은 재시도를 적용",
+  "verify": "results.json 쓰기 UNKNOWN 2회 뒤 성공 표본",
+  "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130233508_VISION",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

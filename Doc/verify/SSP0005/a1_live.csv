@@ -1,2 +1,2 @@
 ﻿menu_id,sheet,asis_sp,verdict,asis_rows,tobe_rows,detail,note
-SSP0005,calendar,SCP0009_GET_SHEET_CALENDAR_3SPAN,FAIL,434,0,AS-IS 434행 · TO-BE 0행 · 키 대조 없음,
+SSP0005,Shipment Working Day,SSP0005_GET_SHIPMENT_WORKING_DAY,PASS,3,3,"AS-IS 3행 · TO-BE 3행 · 키 ['company_id', 'D_20261202', 'D_20261203', 'D_20261204', 'D_20261205', 'D_20261206', 'D_20261207', 'D_20261208'] AS-IS 전용 0 · TO-BE 전용 0 · 값 대조 1칸(숫자 컬럼 1) · 불일치 컬럼 0",

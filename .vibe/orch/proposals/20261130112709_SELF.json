@@ -1,0 +1,177 @@
+{
+  "id": "20261130112709_SELF",
+  "at": "2026-11-30T11:27:09+09:00",
+  "ms": 1796005629322,
+  "source": "self",
+  "status": "applied",
+  "sig": "사용자 지시 규칙의 이미 고친 곳 fixedin 에 실제 파일이 아닌 값이 들어가는 결함",
+  "title": "사용자 지시 규칙의 이미 고친 곳(fixedIn)에 실제 파일이 아닌 값이 들어가는 결함",
+  "evidence": "user_rules.json R281 'tools/Harness/verify/old.py'(Glob 결과 없음), R282 'tools/VibeManager/CHANGELOG.md.$T', R283 'orch-ladder.js\"', 'orch-history-old.js'. R287 은 T759 로 Program.cs, CsExtractor.cs 를 고쳤는데 fixedIn 이 빈 값. 원인 = orch-usercheck.js:1005~1009 editedFiles 가 셸 글에서 나온 이름의 존재를 확인하지 않음. user_rules.json 은 세션 1a09d305 가 고치는 중이라 건드리지 않음. 대기 안 20261130104103_SELF_3 은 같은 파일의 1116~1141",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "전: 명령 글의 변수, 따옴표, 임시 사본 이름이 fixedIn 에 들어감. 후: 셸 글에서 나온 이름은 따옴표와 $ 를 떼고 저장소에 있는 파일만 넣음. 이름만 있으면 tools/VibeManager 에서 찾음. Edit, Write 도구의 경로는 종전대로. .cs 파일도 tools 아래면 넣음",
+  "verify": "t_orch_usercheck.js 사례: 'CHANGELOG.md.$T', 'orch-ladder.js\"', 'old.py' 는 빠지고 'orch-history.js', 'tools/AsisFacts/src/Program.cs' 는 남음(반영 전 앞 3개 들어감)",
+  "rollback": "두 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:33:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:33:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:32:25), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261130_self1333"
+    },
+    {
+      "at": "2026-11-30T13:33:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T13:49:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2670, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-11-30T13:49:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-11-30 13:34:04~13:35:08. 반영 전: 새 사례 3건 중 FAIL 2건, 출력 edits [tools/VibeManager/CHANGELOG.md.$T, orch-ladder.js\", tools/Harness/verify/old.py, orch-history-old.js, orch-history.js, tools/Harness/verify/gone.py] → 반영 뒤: 3건 PASS, 출력 [orch-ladder.js, orch-history.js, tools/AsisFacts/src/Program.cs,  · 변경 37개 파일 · 대상 목록 밖 변경 33개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/Harness/gate_baseline.tsv, Doc/UIDesign/DMF0042/content/analysis.json, Doc/UIDesign/DMF0043_01/_inputs.json, Doc/UIDesign/DMF0043_01/_run_view.py",
+      "log": ".vibe\\logs\\2026-11-30T13-33-21_20261130112709SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.1339095,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_ccwork.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/UIDesign/DMF0042/content/analysis.json",
+        "Doc/UIDesign/DMF0043_01/_inputs.json",
+        "Doc/UIDesign/DMF0043_01/_run_view.py",
+        "Doc/UIDesign/DMF0043_01/captures/DMF0043_01.png",
+        "Doc/UIDesign/DMF0043_01/content/_fp.json",
+        "Doc/UIDesign/DMF0043_01/facts/asis_diff.csv",
+        "Doc/UIDesign/DMF0043_01/facts/asis_items.csv",
+        "Doc/UIDesign/DMF0043_01/facts/auth.csv",
+        "Doc/UIDesign/DMF0043_01/facts/calls.csv",
+        "Doc/UIDesign/DMF0043_01/facts/grid.csv",
+        "Doc/UIDesign/DMF0043_01/facts/measures.csv",
+        "Doc/UIDesign/DMF0043_01/facts/procs/DMF0002_GET_TITLESET_POPUP.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_SCM_USER_MNU.PR_SCM_EDIT_YN.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_asis_refs.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_controls.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_endpoints.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_events.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_files.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_grid_columns.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_items.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_messages.csv",
+        "Doc/UIDesign/DMF0043_01/facts/wiring.csv",
+        "Doc/UIDesign/DMF0043_01/plan.json",
+        "Doc/gen/DMF0042/FULLRUN.md",
+        "Doc/화면분석서/DMF0042_BusinessPlan_분석서_v1.0.xlsx"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796013182164,
+  "autoFp": "3dcd155940",
+  "applyStartMs": 1796013201511,
+  "verifyJudge": {
+    "at": "2026-11-30T13:35:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2670, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261130_self1333",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796014141657,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager. 반영 전 edits = CHANGELOG.md.$T, orch-ladder.js\", old.py, orch-history-old.js, orch-history.js, gone.py(FAIL 2건, SOME FAIL). 반영 뒤 edits = orch-ladder.js, orch-history.js, tools/AsisFacts/src/Program.cs, tools/Harness/verify/gone.py(Edit 도구 경로), ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js",
+      "tools/VibeManager/test/t_orch_ccwork.js"
+    ],
+    "verify_result": "2026-11-30 13:34:04~13:35:08. 반영 전: 새 사례 3건 중 FAIL 2건, 출력 edits [tools/VibeManager/CHANGELOG.md.$T, orch-ladder.js\", tools/Harness/verify/old.py, orch-history-old.js, orch-history.js, tools/Harness/verify/gone.py] → 반영 뒤: 3건 PASS, 출력 [orch-ladder.js, orch-history.js, tools/AsisFacts/src/Program.cs, tools/Harness/verify/gone.py], t_orch_usercheck.js ALL PASS. t_orch_ccwork.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(표본 파일 추가 뒤). t_usercheck_u17_u28.js, t_orch_userrule.js 반영 뒤 ALL PASS(반영 전 미실행). node --check orch-usercheck.js 오류 출력 없음. doc_style.py orch-usercheck.js: '문장 220 | 위반 0 | 제외 1'(반영 전 0)",
+    "note": "run_all.js 는 지시에 따라 미실행. user_rules.json 의 기존 R281, R282, R283 값은 그대로임. R287 fixedIn 이 빈 값이던 원인은 T759 기록을 열지 않아 미확인. 시험한 것은 셸 글의 저장소 경로 tools/AsisFacts/src/Program.cs 뿐이고 Program.cs 처럼 이름만 적힌 .cs 는 종전대로 빠짐. .vibe 의 시험 출력 파일 2개는 삭제함",
+    "followups": []
+  },
+  "snap": "prop_20261130112709_SELF"
+}

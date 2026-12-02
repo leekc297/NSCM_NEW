@@ -141,3 +141,40 @@
 - V-16ab0403: AS-IS 화면 표시 미확인. 결정 D2
 - V-3bb51520: 스냅샷 승인 대기. 결정 D1
 - 추가 확인 후보: snap 버튼 기대 목록이 btn_auth 의 화면 밖 권한 코드(USER_CHECK)를 넣는 규칙(다른 화면 같은 유형 여부 미확인) · SCP0028 sp_pair.csv 짝은 그 화면 다음 CheckList diff 단계에서 재생성
+
+## 라운드 5 (2026-12-01 21:18~21:55 · 행 단위 해소)
+
+- 입력: CheckList 2026-12-01 20:09~21:18 측정, 해소 원장 21:13:22(22행 = 검사기 4, AI후보 11, 집계 7). 행별 조치 `_unverified_plan.md`, 결정 `_unverified_decisions.md`(5건 38행)
+- 실행 로그: `_rowrun_20261201.log`(21:31, 15행), `_rowrun_20261201b.log`(E4 3행 2번째), `_rowrun_20261201c.log`(V-12443416 문구 보완 뒤)
+
+| 묶음 | 행 | 원인(실측 근거) | 고친 파일 | 재측정 결과 |
+|---|---|---|---|---|
+| P1 등록되지 않은 사용자 알림 MSG00251 | V-4f7d4689, T-327f2225, T-cd08042f | AS-IS 조건 iCnt 는 SSP0014_GET_USER_ID_CHECK 결과에 없는 사용자 수(cs:562~595)라 칸과 이어지지 않음. 1번째 재측정은 원문 목록이 비어 실패(files.csv variant 'only' 를 빼고 읽음) | T771 tools/E2E/lib/lookupguard.ts(신규), _trace.spec.ts. T776 _trace.spec.ts ASIS_SRC | 1번째 3행 미검증, 2번째 3행 PASS. USER_ID 등 8칸에 'ZZE2ENONE' 입력 뒤 Save 하면 같은 알림, 저장 요청 없음 |
+| P2 필수 칸 화면 단위 | V-12443416 | AS-IS DataUtil.cs:23 은 머리글 '*' 칸마다 확인. 검사기가 비울 칸을 못 정함 | T775 _verify.spec.ts | 1번째 PASS. USER_ID, VALID_YN 각각 저장 차단 |
+| P3 칸별 저장 왕복 | V-9bcbf1f5 | TEAM_LEADER 는 'kwonl' 차단, 'pantaonj' 차단 뒤 'sethlee' 저장. 비교는 처음 값 'kwonl' 로 함. 원복 값 'guoxiaoliang' 은 원복 불일치 | T772 saveprobe.ts | 1번째 PASS. DB 조회 21:43 TEAM_LEADER 'guoxiaoliang' 복원 확인 |
+| P4 User ID 콤마 입력 | V-a70af79e, V-3809bf77 | 저장 전 확인 SP SSP0014_GET_USER_ID_CHECK 의 '^' 나누기를 조회조건 나누기로 셈. 조회 SP 86~88줄은 LIKE | T773 judge.py _search_sps | 1번째 2행 PASS |
+| P5 셀 형식 사실 | FACT- 8행 | 칸 단위 대입(cs:225~233)을 읽지 않음. SetImageCell 은 호출(cs:365)이 주석인데 사실로 적음 | T774 facts_cellrules.py | 1번째 8행 후보 없음 |
+| P6 집계 | 7행 | 하위 행 따라감 | 없음 | 하위 PASS 뒤 미검증 아님 |
+
+### 작업 중 생긴 문제와 처리
+
+- T775 1차 문구에 'Insert 없음(수정 저장형)' 이 빠져 신규행 조건 12행(B1~B4)과 그 집계가 미검증이 됨(21:40 원장 ERROR 34). judge.py 가 이 문구를 AS-IS 근거로 읽음. T777 judge.py(AS-IS Insert 본문이 빈 원문 사실을 먼저 씀)와 문구 보완으로 되돌림. 21:53 원장 확인
+- T774 1차 판에서 '//*****' 를 블록 주석 시작으로 읽어 DMF0004 InsertRow(호출 있음)를 호출 없음으로 잡음. 문자열, 줄 주석, 블록 주석 순서로 읽게 고침. 이 판으로 만든 사실 파일은 SSP0014 뿐이고 최종판으로 다시 만든 결과와 행 수가 같음
+- 결함 유형 행 19개가 '오류 없음' 에서 '해당없음' 으로 바뀜(B2, B4, B5). 12행이 미검증인 동안 검색 0건 근거로 대상 없음이 적용됨. 다음 전체 CheckList 가 다시 판정
+- 시험 저장 행 MAMM9314U0A1-016 은 값이 시험 전과 같음. LAST_UPDATED_BY 는 minyonglee1 이며 20:36 측정 시작 기록에도 같은 값
+
+### 확인
+
+- lookupguard 12/12, facts_cellrules --selftest 8/8, tsc 오류 0, engine_selfcheck PASS 3회(마지막 21:50 · JS 42, PY 93)
+- 다른 화면 영향: 셀 형식 사실 445화면 비교 = 18화면 53행 바뀜. cell_type 이 바뀐 6행은 SSP0015, SSP0026, SSP0029 의 호출 없는 SetImageCell 이고 나머지는 근거와 이미지 표시. 조회 SP 근거에서 빠진 SP 는 9화면 17개(저장, 삭제 버튼에서만 호출). T776 은 사본이 1개인 화면의 E4 시험 전부에 원문을 읽힘(바뀌는 행 수 미측정). 다른 화면 판정은 다음 CheckList 에서 확인
+- 백업: 고친 파일 옆 *.bak_20261201_ssp14u
+
+### 남은 사유
+
+- 미검증 6행은 결정 대기(D1, D7, D10)
+- 추가 확인 후보: G2, G9 증거가 조회 SP 머리 주석 줄을 인용함(86~88줄이 본문). judge.py 사용 줄 찾기가 주석을 빼지 않음
+
+### 추가 기록(12-01 22:03)
+
+- 해소 원장이 문서 단계 시각(21:15:40)을 새 판으로 읽어 21:55:42 에 9행으로 다시 고정됨. V-9bcbf1f5, V-a70af79e, V-3809bf77 이 21:09 검토 결과로 다시 올라옴. T778 unverified_resolve.py(지금 원장 판정이 PASS, 해당없음이면 처리 대상에서 뺌). 3행 row_run 재측정 PASS(로그 `_rowrun_20261201d.log`, 5.8분), 분류 재실행 22:02:42 처리 대상 0
+- 추가 확인 후보: 문서 단계가 run_mode.json 시각을 바꿔 해소 원장이 다시 고정됨(원인 위치 미확인)

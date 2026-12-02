@@ -1,0 +1,64 @@
+{
+ "id": "SYS0002",
+ "name": "User",
+ "menuPath": "Admin > Admin Menu > User",
+ "route": "admin/admin-menu/user-management",
+ "asisId": "GSCM_USERINFO",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 14:41",
+ "fp": "0c44ef5865e603b3",
+ "captures": [
+  {
+   "file": "captures/SYS0002.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0002.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/user-management/components/AssignGroupModal.module.scss",
+  "nscm-fe/features/admin/src/pages/user-management/components/AssignGroupModal.tsx",
+  "nscm-fe/features/admin/src/pages/user-management/components/UserManagementForm.module.scss",
+  "nscm-fe/features/admin/src/pages/user-management/components/UserManagementForm.tsx",
+  "nscm-fe/features/admin/src/pages/user-management/components/UserManagementGrid.module.scss",
+  "nscm-fe/features/admin/src/pages/user-management/components/UserManagementGrid.tsx",
+  "nscm-fe/features/admin/src/pages/user-management/index.ts",
+  "nscm-fe/features/admin/src/pages/user-management/user-management.constants.ts",
+  "nscm-fe/features/admin/src/pages/user-management/UserManagement.tsx",
+  "nscm-fe/features/admin/src/pages/user-management/useUserManagementStore.ts"
+ ],
+ "pageDir": "",
+ "docs": [
+  "Doc/verify/SYS0002/mapping_trace.csv",
+  "Doc/asisfacts/screens/GSCM_USERINFO/GSCM_USERINFO_summary.md",
+  "Doc/asislive/GSCM_USERINFO/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0002/facts/procs/PKG_SYS0002.SYS0002_SAVE_MAIN_DATA.sql",
+  "Doc/UIDesign/SYS0002/facts/procs/PKG_SYS0002.SYS0002_GET_MAIN_DATA.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0002.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 6,
+  "E": 2,
+  "S": 19,
+  "B": 5,
+  "P": 2,
+  "M": 5,
+  "L": 9
+ },
+ "tobeCounts": {
+  "W": 2,
+  "B": 4,
+  "G": 1,
+  "M": 1,
+  "E": 7,
+  "P": 3,
+  "R": 2
+ },
+ "wiring": 2,
+ "noSource": []
+}

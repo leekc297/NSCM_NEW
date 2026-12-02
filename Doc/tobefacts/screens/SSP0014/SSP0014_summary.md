@@ -7,7 +7,7 @@
 ## 1. 파일
 | file | role | lines |
 |---|---|---|
-| features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | component | 251 |
+| features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | component | 252 |
 | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicGrid.tsx | component | 234 |
 | features/shipping/src/pages/shipment-model-pic/hooks/useShipmentModelPicValidation.ts | hook | 68 |
 | features/shipping/src/pages/shipment-model-pic/index.ts | index | 2 |
@@ -49,7 +49,7 @@
 | CustomDropdown | onChange | <arrow> set,String | jsx | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | 188 |
 | InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | 224 |
 | Button | onClick | onItemSearch | jsx | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | 214 |
-| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | 241 |
+| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx | 242 |
 | g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicGrid.tsx | 107 |
 | g | cellEditEnded | deriveName | addHandler | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicGrid.tsx | 161 |
 | g | pastedCell | deriveName | addHandler | features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicGrid.tsx | 162 |

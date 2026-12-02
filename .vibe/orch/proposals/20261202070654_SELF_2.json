@@ -1,0 +1,104 @@
+{
+  "id": "20261202070654_SELF_2",
+  "at": "2026-12-02T07:06:54+09:00",
+  "ms": 1796162814773,
+  "source": "self",
+  "status": "applied",
+  "sig": "같은 as is sp 같은 인자의 시간 초과를 원문 지문이 같으면 다시 n초 기다리지 않음",
+  "title": "같은 AS-IS SP, 같은 인자의 시간 초과를 원문 지문이 같으면 다시 300초 기다리지 않음",
+  "evidence": "SCP0028 diff_verify 1462.3초. #46 21:21~21:26, #48 21:27~21:32 AS-IS 시간 초과 300초씩. diff_verify.py 주석에 같은 SP 가 11-20 에도 832초, 'From Site 30개' 로 기록됨. 같은 세트 (40:PASS, 48:ERR) 인자가 같음",
+  "targets": [
+    "tools/Harness/verify/diff_verify.py"
+  ],
+  "before_after": "전: 시간 초과 호출을 매번 다시 실행. 후: Doc/verify/<ID>/asis_timeout.json 에 (AS-IS SP, 인자, AS-IS SP 원문 지문, 시각, 초)를 남기고, 지문과 인자가 같고 7일 안이면 실행하지 않고 같은 ERR 문구 + '앞 실행 시간 초과 재사용(시각)' 을 적음. 판정은 종전과 같은 ERR. 같은 실행에서 인자가 같은 호출이 앞에서 PASS, DIFF 로 끝났으면 그 결과를 인용. 원문 지문이 바뀌거나 --force 면 다시 실행. AS-IS SP 지문은 기존 수집 함수(asis_sp_src.py 등)를 쓰고 없으면 재사용하지 않음. 20261202065118_SELF_2 뒤에 반영",
+  "verify": "python -m py_compile tools/Harness/verify/diff_verify.py, --selftest(신설: 지문 같음 재사용, 지문 다름 재실행, 7일 경과 재실행, 같은 실행 앞 판정 인용), engine_selfcheck PASS",
+  "rollback": "diff_verify.py 사본으로 되돌리고 asis_timeout.json 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T07:42:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T07:43:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:39:47), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0742"
+    },
+    {
+      "at": "2026-12-02T07:44:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T07:59:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T07:59:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(07:44:10~07:44:56): py_compile COMPILE_OK, --selftest 는 시험 없이 도움말만 출력. 반영 뒤(07:46:47 이전): py_compile 오류 없음, --selftest 20/20 PASS. 가짜 DB 와 임시 폴더로 main() 3회(/Temp/dv_wire_test.py): 1회 AS-IS 실행 I, D 와 기록 1건 → 2회 실행 D 만, #1 ERR '앞 실행 시간 초과 재사용(2026-12-02 06:46:46)' → 3회 --force 실행 I, D, D. 1, 2회의  · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-02T07-44-01_20261202070654SELF2_claude_orch.log",
+      "sec": 181,
+      "costUsd": 1.6181922999999998,
+      "files": [
+        "tools/E2E/lib/pagereg.selftest.js",
+        "tools/E2E/lib/pagereg.ts",
+        "tools/E2E/lib/popk3run.ts",
+        "tools/E2E/lib/probe.ts",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/verify/diff_verify.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796164941539,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796165040836,
+  "verifyJudge": {
+    "at": "2026-12-02T07:47:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796165990234,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile diff_verify.py 오류 출력 없음. --selftest 'selftest 20/20'(지문 같음 재사용, 지문 다름 재실행, 7일 경과 재실행, 같은 실행 앞 판정 인용 포함). engine_selfcheck 전체는 묶음 지시로 실행하지 않음(blocked, 묶음 끝 VMO 게이트 대상)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/diff_verify.py"
+    ],
+    "verify_result": "반영 전(07:44:10~07:44:56): py_compile COMPILE_OK, --selftest 는 시험 없이 도움말만 출력. 반영 뒤(07:46:47 이전): py_compile 오류 없음, --selftest 20/20 PASS. 가짜 DB 와 임시 폴더로 main() 3회(/Temp/dv_wire_test.py): 1회 AS-IS 실행 I, D 와 기록 1건 → 2회 실행 D 만, #1 ERR '앞 실행 시간 초과 재사용(2026-12-02 06:46:46)' → 3회 --force 실행 I, D, D. 1, 2회의 #3 은 '같은 실행 #2 판정 인용'. AS-IS DB 지문 조회(읽기) SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 09d776945c12, 없는 SP 는 빈 값(재사용 안 함). CRLF 671 = LF 671, 0x08 0.",
+    "note": "개선안 근거의 '40:PASS, 48:ERR 인자가 같음'은 원문과 다름. Doc/verify/SCP0028/calls 원문에서 actionFlag 가 #40 D, #48 I 임(diff_summary 는 800자에서 잘림). 비교는 잘리지 않은 인자 전체로 하므로 #48 은 인용 대상이 아님. 지문에 AS-IS DB 현재 원문을 더함. 호출되는 함수(스칼라 함수)와 데이터 변경은 지문에 없음, 7일 기한과 --force 로만 다시 잼. 상한 90% 전에 난 HYT00 은 기록하지 않음. 기록은 실행 뒤 생기므로 SCP0028 다음 실행에서 #46, #48 은 300초 1회씩 더 기다림. 화면 실측과 단축 시간은 미측정. 임시 시험 파일 C:/Users/LG/AppData/Local/Temp/dv_wire_test.py 와 그 시험이 만든 임시 폴더는 저장소 밖에 남아 있음."
+  },
+  "snap": "prop_20261202070654_SELF_2"
+}

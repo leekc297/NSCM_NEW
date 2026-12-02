@@ -1,0 +1,33 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,cboValid,SCM0004MOD_UI_CategorySetup.cboValid,콤보,SCM0004MOD_UI_CategorySetup:36
+AC002,C,txtColumnLavelName,SCM0004MOD_UI_CategorySetup.txtColumnLavelName,입력칸,SCM0004MOD_UI_CategorySetup:37
+AC003,C,txtColumnName,SCM0004MOD_UI_CategorySetup.txtColumnName,입력칸,SCM0004MOD_UI_CategorySetup:38
+AC004,C,txtSheetName,SCM0004MOD_UI_CategorySetup.txtSheetName,입력칸,SCM0004MOD_UI_CategorySetup:39
+AC005,C,txtProgramID,SCM0004MOD_UI_CategorySetup.txtProgramID,입력칸,SCM0004MOD_UI_CategorySetup:40
+AC006,C,spdMain,SCM0004MOD_UI_CategorySetup.spdMain,그리드,SCM0004MOD_UI_CategorySetup:49
+AC007,C,spdMain_Sheet1,SCM0004MOD_UI_CategorySetup.spdMain_Sheet1,그리드,SCM0004MOD_UI_CategorySetup:50
+AE001,E,Form_Load,SCM0004MOD_UI_CategorySetup.this Load,처리 함수 Form_Load,SCM0004MOD_UI_CategorySetup..ctor:132
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0004MOD_UI_CategorySetup.InitControls:151
+AS002,S,CommonData.CommonDataList [code=DATA_SORT_METHOD],CommonData.CommonDataList [code=DATA_SORT_METHOD], ,SCM0004MOD_UI_CategorySetup.InitControls:156
+AS003,S,CommonData.CommonDataList [code=DEFAULT_FLAG],CommonData.CommonDataList [code=DEFAULT_FLAG], ,SCM0004MOD_UI_CategorySetup.InitControls:157
+AS004,S,CommonData.CommonDataList [code=CELL_CONTROL_OBJECT_TYPE_CODE],CommonData.CommonDataList [code=CELL_CONTROL_OBJECT_TYPE_CODE], ,SCM0004MOD_UI_CategorySetup.InitControls:159
+AS005,S,CommonData.CommonDataList [code=HORIZONTAL_ALIGN_CODE],CommonData.CommonDataList [code=HORIZONTAL_ALIGN_CODE], ,SCM0004MOD_UI_CategorySetup.InitControls:160
+AS006,S,SCM.GET_UI_CATEGORY_SETUP_COLUMN_EX,SCM.GET_UI_CATEGORY_SETUP_COLUMN_EX,[statement] foxquery_sql\SCM.GET_UI_CATEGORY_SETUP_COLUMN_EX.sql SELECT:SCM_MST_SHEET_COLUMNS,SCM0004MOD_UI_CategorySetup.Find_Column:345
+AS007,S,SCM.SCM0004_GET_UI_CATEGORY_SETUP_MEASURE,SCM.SCM0004_GET_UI_CATEGORY_SETUP_MEASURE,"SP SCM0004_GET_UI_CATEGORY_SETUP_MEASURE EXEC:SCM0004_GET_UI_CATEGORY_SETUP_MEASURE, SELECT:SCM_MST_SHEET_MEASURE, SELECT:TB_FX_MENUITEMINFO",SCM0004MOD_UI_CategorySetup.Find_Measure:385
+AS008,S,SCM.SCM0004_SAVE_UI_CATEGORY_SETUP_COLUMN,SCM.SCM0004_SAVE_UI_CATEGORY_SETUP_COLUMN,"SP SCM0004_SAVE_UI_CATEGORY_SETUP_COLUMN EXEC:SCM0004_SAVE_UI_CATEGORY_SETUP_COLUMN, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, MERGE:SCM_MST_SHEET_COLUMNS, INSERT:SCM_SYS_LOG_BATCH",SCM0004MOD_UI_CategorySetup.Save_Data:546
+AS009,S,SCM.SCM0004_SAVE_UI_CATEGORY_SETUP_MEASURE,SCM.SCM0004_SAVE_UI_CATEGORY_SETUP_MEASURE,"SP SCM0004_SAVE_UI_CATEGORY_SETUP_MEASURE EXEC:SCM0004_SAVE_UI_CATEGORY_SETUP_MEASURE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, MERGE:SCM_MST_SHEET_MEASURE, INSERT:SCM_SYS_LOG_BATCH",SCM0004MOD_UI_CategorySetup.Save_Data:681
+AB001,B,FindButton,SCM0004MOD_UI_CategorySetup.FindButton,GRID_INIT:66 EXPR:13 DATA_OP:12 CALL_LOCAL:9 BRANCH:9 LOCAL:6 ENDPOINT:6 RETURN:4 UI_MISC:3 CALL_EXT:2 RESOURCE:2 GRID_BIND:2 GRID_LOCK:2 GRID_SET:1,SCM0004MOD_UI_CategorySetup.FindButton
+AB002,B,InsertButton,SCM0004MOD_UI_CategorySetup.InsertButton,DATA_OP:13 BRANCH:2 LOCAL:2 GRID_SET:2 GRID_LOCK:2 CALL_LOCAL:1 EXPR:1,SCM0004MOD_UI_CategorySetup.InsertButton
+AB003,B,SaveButton,SCM0004MOD_UI_CategorySetup.SaveButton,EXPR:73 GRID_INIT:66 LOCAL:62 DATA_OP:59 BRANCH:22 ENDPOINT:12 CALL_LOCAL:10 RETURN:9 RESOURCE:4 FLOW:3 MESSAGE:3 UI_MISC:3 VALIDATE:2 CALL_EXT:2 GRID_BIND:2 GRID_LOCK:2 GRID_SET:1,SCM0004MOD_UI_CategorySetup.SaveButton
+AB004,B,EditButton,SCM0004MOD_UI_CategorySetup.EditButton,GRID_LOCK:6 BRANCH:2 FLAG:2,SCM0004MOD_UI_CategorySetup.EditButton
+AM001,M,MSG00004,SCM0004MOD_UI_CategorySetup.Save_Data MSG00004,if (siMain.SheetName == SpdSheet.shtColumn) ▸ if (iCount > 0) ▸ if (tran.Success),SCM0004MOD_UI_CategorySetup.Save_Data:588
+AM002,M,MSG00052,SCM0004MOD_UI_CategorySetup.Save_Data MSG00052,"if (siMain.SheetName == SpdSheet.shtMeasure) ▸ for (i <= siMain.GetMaxRowIndex()) ▸ if (null!= cp_measure_Color && cp_measure_Color != """") ▸ if (null== svalue || svalue.Length!=3)",SCM0004MOD_UI_CategorySetup.Save_Data:668
+AL001,L,EditButton.SwitchLock,SCM0004MOD_UI_CategorySetup.EditButton siMain.SwitchLock(),if (spdMain != null) ▸ if (spdMain.ActiveSheetIndex == 0),SCM0004MOD_UI_CategorySetup.EditButton:298
+AL002,L,EditButton.LockColumn,"SCM0004MOD_UI_CategorySetup.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefCols_Column.Program_ID), siMain.GetCo",if (spdMain != null) ▸ if (spdMain.ActiveSheetIndex == 0),SCM0004MOD_UI_CategorySetup.EditButton:299
+AL003,L,EditButton.LockColumn,"SCM0004MOD_UI_CategorySetup.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefCols_Column.Created_By), siMain.GetCo",if (spdMain != null) ▸ if (spdMain.ActiveSheetIndex == 0),SCM0004MOD_UI_CategorySetup.EditButton:300
+AL004,L,EditButton.LockColumn,"SCM0004MOD_UI_CategorySetup.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefCols_Measure.Program_ID), siMain.GetC",if (spdMain != null) ▸ else of (spdMain.ActiveSheetIndex == 0),SCM0004MOD_UI_CategorySetup.EditButton:305
+AL005,L,EditButton.LockColumn,"SCM0004MOD_UI_CategorySetup.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefCols_Measure.Created_By), siMain.GetC",if (spdMain != null) ▸ else of (spdMain.ActiveSheetIndex == 0),SCM0004MOD_UI_CategorySetup.EditButton:306
+AL006,L,Find_Column.LockColumn,"SCM0004MOD_UI_CategorySetup.Find_Column siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,SCM0004MOD_UI_CategorySetup.Find_Column:359
+AL007,L,Find_Measure.LockColumn,"SCM0004MOD_UI_CategorySetup.Find_Measure siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,SCM0004MOD_UI_CategorySetup.Find_Measure:399
+AL008,L,Insert_Row.LockRange,"SCM0004MOD_UI_CategorySetup.Insert_Row siMain.LockRange(insCell, siMain.GetColumnIndex(DefCols_Column.Created_By), siMa",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtColumn),SCM0004MOD_UI_CategorySetup.Insert_Row:430
+AL009,L,Insert_Row.LockRange,"SCM0004MOD_UI_CategorySetup.Insert_Row siMain.LockRange(insCell, siMain.GetColumnIndex(DefCols_Measure.Created_By), siM",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMeasure),SCM0004MOD_UI_CategorySetup.Insert_Row:439

@@ -1,0 +1,11 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,main,REJECT
+ADMIN,System Administrator,main,APPROVE
+DM ADMIN,DM Administrator,main,APPROVE
+DM ADMIN,DM Administrator,main,REJECT
+DM ADMIN,DM Administrator,main,SEARCH
+DM Viewer,DM Viewer,main,SEARCH
+SCM PI Admin,SCM PI Admin,main,SEARCH
+SCM PI Admin,SCM PI Admin,main,REJECT
+SCM PI Admin,SCM PI Admin,main,APPROVE

@@ -12,6 +12,9 @@ facts_lockrules.py 가 만든 화면별 잠금 사실(Doc/asisfacts/screens/<ID>
   L3 근사 칸 범위       expand = LOOP~ (for 반복 칸 범위를 근사로 둔 문장)
   L4 칸 미해석 문장     expand = UNRESOLVED (어느 칸을 잠그는지 못 정한 문장)
   L5 탐지기 자체 점검   예외 행의 열 밀림 · 정규식 오류 · 일치 0건(--ids 로 일부 화면만 스캔하면 내지 않음) · 짝이 안 맞는 RAW 원자
+  L6 잠금 문장 대조      actions.csv GRID_LOCK 중 lock_rules.csv 에 빠진 문장, lock_rules.csv 에만 있는 문장(파일, 줄, 컨트롤, 원문으로 비교).
+                        생성기가 빼는 문장(호출되지 않는 메서드, 빌드 안 되는 사본, legacy, 본체 아닌 파일, 팝업 클래스)은 ignored 에 'L6 <사유>' 로 셈.
+                        actions.csv, files.csv 가 없는 화면은 l6_unmeasured. 예외 행 문구는 '빠짐 <원문>', '남음 <원문>'
 예외 = tools/Harness/rules/lockfacts_scan_ignore.csv(원문 확인 뒤 '화면 값으로 평가할 수 없음'으로 판정한 곳 · 근거 필수)
 
   python tools/Harness/verify/lockfacts_scan.py [--out <json>] [--top N] [--if-changed]   (--top 기본 0 = 전체 묶음)
@@ -23,6 +26,9 @@ facts_lockrules.py 가 만든 화면별 잠금 사실(Doc/asisfacts/screens/<ID>
 import csv, collections, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 SCR = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens')
 GEN = os.path.join(HERE, 'facts_lockrules.py')
@@ -170,10 +176,97 @@ def rule_src(sm, r):
     return (sm.get(k + (f,)) if f else None) or sm.get(k, '')
 
 
+SRC_FILES = ('actions.csv', 'files.csv', 'actions_entries.csv')  # L6 이 읽는 원문 사실
+
+
+def lock_stmt(a):
+    """actions.csv GRID_LOCK 행 → facts_lockrules.lock_id 와 같은 (파일 기본 이름, 줄, 컨트롤, 원문)"""
+    tgt, val = a.get('target') or '', a.get('value') or ''
+    ctl = tgt.split('.')[0]
+    if re.fullmatch(r'\w*Utils?', ctl):  # facts_lockrules T683: SheetUtils.X(_siSop, …) 의 컨트롤 = 첫 인자
+        m = re.match(r'\s*\(\s*(?:this\.)?(\w+)\s*,', val)
+        ctl = m.group(1) if m else ctl
+    return (base_name(a.get('file')), str(a.get('line')), ctl, tgt + val)
+
+
+def lock_gap(acts, frows, rules, main, cur, dead, copy_drop):
+    """L6 잠금 문장 대조(2026-11-30 VMO 20261130112712_SELF_2 · T688, T696, T753).
+    acts = actions.csv 행 · frows = files.csv 행 · rules = lock_rules.csv 행 · main, cur = 본체, 현행 파일 집합 · dead = dead_methods() · copy_drop = facts_lockrules.copy_drop
+    반환 {'miss': [GRID_LOCK 행], 'extra': [(규칙 행, 사유)], 'skip': Counter(사유)}.
+    문장 식별은 lock_stmt 네 값. 원문이 길이 제한으로 잘린 행(…)은 잘린 데까지, 공백은 빼고 비교.
+    대상 클래스는 facts_lockrules.main 과 같음: 동작 수가 가장 많은 본체 클래스 + 본체 파일의 다른 클래스('Popup' 제외).
+    한계: 이름이 같은 파일이 두 폴더에 있으면 구분하지 못함(file 칸 = 기본 이름)"""
+    nz = lambda s: re.sub(r'\s+', '', s or '')
+    live = [a for a in acts if (not cur or a['file'] in cur) and (a['class'], a['method']) not in dead]
+    cnt = collections.Counter(a['class'] for a in live if a['file'] in main)
+    sid = (acts[0].get('screen_id') or '').upper() if acts else ''
+    mc = max(cnt, key=cnt.get) if cnt else next((a['class'] for a in live if a['class'].upper().startswith(sid + '_') and 'Popup' not in a['class']), '')
+    drop = copy_drop(live, mc, main, frows)[1]
+
+    def why(a):
+        if cur and a['file'] not in cur:
+            return '현행 아닌 파일(legacy)'
+        if (a['class'], a['method']) in dead:
+            return '호출되지 않는 메서드'
+        if a['class'] == mc:
+            return '빌드 안 되는 사본' if a['file'] in drop else ''
+        if 'Popup' in a['class']:
+            return '팝업 클래스'
+        return '' if a['file'] in main else '본체 아닌 파일(shared)'
+    want, skip, skipped = [], collections.Counter(), {}
+    for a in acts:
+        if a.get('kind') != 'GRID_LOCK':
+            continue
+        w = why(a); k = lock_stmt(a); t = (k[:3], nz(k[3]))
+        if w:
+            skip[w] += 1; skipped.setdefault(t, w)
+        else:
+            want.append((a, t))
+    have = {}  # (파일, 줄, 컨트롤) → [[규칙 행, 원문, 쓴 여부]]
+    for r in rules:
+        have.setdefault((r.get('file') or '', str(r.get('line')), r.get('control') or ''), []).append([r, nz(r.get('raw')), False])
+    seen, miss = set(), []
+
+    def take(a, t):
+        key, raw = t
+        for kk in (key, ('',) + key[1:]):  # file 칸이 빈 종전 행은 줄·컨트롤·원문으로
+            xs = have.get(kk, [])
+            hit = [x for x in xs if x[1] == raw] or ([x for x in xs if x[1].startswith(raw[:-1])] if raw.endswith('…') else [])
+            free = [x for x in hit if not x[2]]
+            if free:
+                free[0][2] = True; return True
+            if hit and t in seen:
+                return True  # 한 줄에 같은 문장이 되풀이됨(merge_variant 가 1행으로 묶음)
+        return False
+    for a, t in sorted(want, key=lambda z: z[1][1].endswith('…')):  # 온전한 원문부터 맞춤
+        if not take(a, t):
+            miss.append(a)
+        seen.add(t)
+    extra = []
+    for (f, ln, ctl), xs in have.items():
+        for r, raw, used in xs:
+            if not used:
+                extra.append((r, skipped.get(((f, ln, ctl), raw)) or 'actions.csv 에 그 문장 없음'))
+    miss.sort(key=lambda a: (a['file'], int(a.get('line') or 0)))
+    return {'miss': miss, 'extra': extra, 'skip': skip}
+
+
+def screen_gap(sid, rules=None):
+    """화면 사실 파일로 lock_gap. actions.csv 나 files.csv 가 없으면 None(미측정). rules 를 주면 lock_rules.csv 대신 그 행"""
+    sd = os.path.join(SCR, sid)
+    acts, frows = rd(os.path.join(sd, 'actions.csv')), rd(os.path.join(sd, 'files.csv'))
+    if not acts or not frows:
+        return None
+    from facts_lockrules import copy_drop, dead_methods, is_cur, is_main  # 제외 규칙은 생성기 것을 그대로 씀
+    return lock_gap(acts, frows, rd(os.path.join(sd, 'lock_rules.csv')) if rules is None else rules,
+                    {f['file'] for f in frows if is_main(f, sd) and f['file'].endswith('.cs') and not f['file'].endswith('.Designer.cs')},
+                    {f['file'] for f in frows if is_cur(f)}, dead_methods(sid), copy_drop)
+
+
 def fingerprint(ids):
     h = hashlib.sha1()
     for sid in ids:
-        for fn in FILES:
+        for fn in FILES + SRC_FILES:
             p = os.path.join(SCR, sid, fn)
             if os.path.exists(p):
                 st = os.stat(p); h.update(f'{sid}/{fn}:{st.st_size}:{int(st.st_mtime)}'.encode())
@@ -224,7 +317,7 @@ def scan(top=0, ids=None):
     """top 0 = 전체 묶음(2026-11-29 VMO 20261129170151_SELF: 20개만 내면 21위 뒤 묶음이 진단에 오르지 않음)"""
     full = not ids; ids = ids or screens()
     irows = ignore_rows(); use = [r for r in irows if r['rx']]; ign = [r['rx'] for r in use]; hits = collections.Counter()
-    cl = {}; ign_cnt = collections.Counter()
+    cl = {}; ign_cnt = collections.Counter(); no_l6 = []
 
     def add(kind, name, sid, ref, src, n=1, sample=''):
         k = f'{kind}|{name[:80]}'
@@ -245,7 +338,7 @@ def scan(top=0, ids=None):
                     why = (r.get(why_k) or '').strip() or '(사유 없음)'
                     mref = re.search(r'(\w+):(\d+)', why); ref = f'{mref.group(1)}:{mref.group(2)}' if mref else side
                     name = f"{sid} {side} {norm(why)[:70]}"
-                    w = ignored(ign, sid, ref, why, hits)
+                    w = ignored(ign, sid, ref, f"{why} [{r.get('column', '')}]", hits)  # 문구 끝 칸 이름 = 예외를 칸 단위로(VMO 20261130181534_SELF_2)
                     if w:
                         ign_cnt[w[:60]] += 1; continue
                     add('L1', name, sid, ref, sm.get((mref.group(1), mref.group(2))) if mref else '', 1, f"{r.get('sheet', '')}.{r.get('column', '')} {why}")
@@ -273,18 +366,35 @@ def scan(top=0, ids=None):
                     ign_cnt[w[:60]] += 1
                 else:
                     add('L4', f"{sid} {ref} {norm(r.get('raw', ''))[:60]}", sid, ref, src, 1, r.get('raw', ''))
+        gap = screen_gap(sid)
+        if gap is None:
+            no_l6.append(sid); continue
+        for w, n in gap['skip'].items():
+            ign_cnt[f'L6 {w}'] += n
+        for a in gap['miss']:
+            _, ln, _, raw = lock_stmt(a); ref = f"{a['method']}:{ln}"
+            w = ignored(ign, sid, ref, '빠짐 ' + raw, hits)
+            if w:
+                ign_cnt[w[:60]] += 1; continue
+            add('L6', f"{sid} 규칙에 빠짐 {base_name(a['file'])}", sid, ref, a['file'], 1, raw)
+        for r, why in gap['extra']:
+            ref = f"{r.get('method')}:{r.get('line')}"
+            w = ignored(ign, sid, ref, '남음 ' + (r.get('raw') or ''), hits)
+            if w:
+                ign_cnt[w[:60]] += 1; continue
+            add('L6', f"{sid} 규칙에만 있음 {r.get('file')} {why}", sid, ref, rule_src(sm, r), 1, r.get('raw') or '')
     for r, why, desc in ignore_issues(irows, {use[i]['line']: n for i, n in hits.items()} if full else None):
         k = f"L5|예외 {r['line']} {why}"; rf = f"{os.path.basename(IGN)}:{r['line']}"
         cl[k] = {'key': k, 'kind': 'L5', 'what': f"예외 {r['line']}행 {why} {desc}"[:200], 'count': 1, 'screens': set(), 'refs': [rf],
                  'samples': [{'screen': r['screen'], 'ref': rf, 'file': 'tools/Harness/rules/' + os.path.basename(IGN), 'text': r['text'][:240]}]}
     cls = split_keys(sorted(cl.values(), key=lambda c: (-c['count'], c['key'])))
-    tot = collections.Counter({'L5': 0})
+    tot = collections.Counter({'L5': 0, 'L6': 0})
     for c in cls:
         tot[c['kind']] += c['count']
     for c in cls:
         c['screens'] = sorted(c['screens'])
     return {'at': now(), 'screens': len(ids), 'fingerprint': fingerprint(ids), 'totals': dict(tot), 'clusters': cls[:top] if top > 0 else cls,'cluster_count': len(cls),
-            'ignored': dict(ign_cnt), 'tool': 'tools/Harness/verify/lockfacts_scan.py'}
+            'ignored': dict(ign_cnt), 'l6_unmeasured': no_l6, 'tool': 'tools/Harness/verify/lockfacts_scan.py'}
 
 
 def compare(before, after):
@@ -421,8 +531,42 @@ def selftest():
             r_ = scan(0); x = sorted((c['refs'][0], c['what']) for c in r_['clusters'] if c['kind'] == 'L5')
             chk('짝 안 맞는 원자 = L5(종전 정규식으로 읽은 것 · 못 읽은 것) · 짝 맞는 30원자는 안 나옴', [a_ for a_, _ in x] == ['T1 InsertRow:100', 'T1 InsertRow:99'] and all(w_.endswith('a(b') for _, w_ in x)
                 and r_['totals']['L2'] == 31)
+            # 2026-12-01 VMO 20261130181534_SELF_2: L1 예외를 칸 이름으로(표본 칸 2개, 같은 사유)
+            os.makedirs(os.path.join(g['SCR'], 'T2'))
+            with open(os.path.join(g['SCR'], 'T2', 'edit_expect.csv'), 'w', encoding='utf-8', newline='') as f:
+                csv.writer(f).writerows([['sheet', 'column', 'new_row', 'existing_row', 'new_row_cond', 'existing_cond']]
+                                        + [['', c_, 'UNKNOWN', 'Y', '메타 칸 순서에 없는 칸(미확인)', ''] for c_ in ('KWH_CELL', 'KWH_CELL_X')])
+
+            def l1(pat):
+                with open(g['IGN'], 'w', encoding='utf-8', newline='') as f_:
+                    f_.write(head + f'T2,new_row|existing_row,{pat},사유,2026-12-01,시험\n')
+                r_ = scan(0, ['T2'])
+                return r_['totals'].get('L1', 0), sum(r_['ignored'].values())
+            chk('칸 이름으로 예외를 건다(이름이 앞부분만 같은 칸은 남음)', l1(r'메타 칸 순서에 없는 칸.*\[(?:KWH_CELL)\]') == (1, 1))
+            chk('칸 이름이 다르면 안 걸린다', l1(r'메타 칸 순서에 없는 칸.*\[(?:KWH_PACK)\]') == (2, 0))
         finally:
             g.update(keep)
+    # 2026-11-30 VMO 20261130112712_SELF_2: L6
+    from facts_lockrules import copy_drop as cd_
+    M, M2, CP, PP = 'F\\A.cs', 'F\\A_1.cs', 'P\\A - 복사본.cs', 'P\\A_Pop.cs'
+    act = lambda f, c_, ln, v, m='EditButton', t='siMain.LockColumn': {'screen_id': 'A', 'file': f, 'class': c_, 'method': m, 'line': str(ln), 'kind': 'GRID_LOCK', 'target': t, 'value': v}
+    rule = lambda f, ln, raw, ctl='siMain': {'file': f, 'line': str(ln), 'control': ctl, 'raw': raw, 'method': 'EditButton'}
+    ac = [act(M, 'A', 10, '(0, 1, true)'), act(M, 'A', 11, '(2, 2, true)'), act(M2, 'A_1', 10, '(0, 1, true)'), act(M, 'A', 12, '(3, 3, true)', m='Old'),
+          act(CP, 'A', 10, '(0, 1, true)'), act(PP, 'APopup', 5, '(0, 1, true)'), act(M, 'A', 13, '(siMain.GetColumnIndex(DefColumns.MEA…'),
+          act(M, 'A', 14, '(_siSop, true)', t='SheetUtils.SetLockAllRows')]
+    fr = [{'file': M, 'variant': 'current', 'project': 'p'}, {'file': M2, 'variant': 'current', 'project': 'p'}, {'file': CP, 'variant': 'shared', 'project': 'p'}, {'file': PP, 'variant': 'shared', 'project': 'p'}]
+    full_r = [rule('A', 10, 'siMain.LockColumn(0, 1, true)'), rule('A', 11, 'siMain.LockColumn(2, 2, true)'), rule('A_1', 10, 'siMain.LockColumn(0, 1, true)'),
+              rule('A', 13, 'siMain.LockColumn(siMain.GetColumnIndex(DefColumns.MEASURE), 3, true)'), rule('A', 14, 'SheetUtils.SetLockAllRows(_siSop, true)', '_siSop')]
+    gap = lambda rs_: lock_gap(ac, fr, rs_, {M, M2}, {M, M2, CP, PP}, {('A', 'Old'): '참조 없음'}, lambda a_, c_, m_, f_: cd_(a_, c_, m_, f_, lambda p_, fn_: False if fn_ == CP else True))
+    at_ = lambda g_: [(base_name(x['file']), x['line']) for x in g_['miss']]
+    g0 = gap(full_r)
+    chk('L6 전부 있으면 빠짐 0 · 남음 0(잘린 원문, SheetUtils 컨트롤 포함)', not g0['miss'] and not g0['extra'])
+    chk('L6 호출되지 않는 메서드 1 · 빌드 안 되는 사본 1 · 팝업 클래스 1 은 제외로 셈', g0['skip'] == {'호출되지 않는 메서드': 1, '빌드 안 되는 사본': 1, '팝업 클래스': 1})
+    chk('L6 빠짐 1(같은 줄 번호의 다른 본체 파일 · T753)', at_(gap([r for r in full_r if r['file'] != 'A_1'])) == [('A_1', '10')])
+    g1 = gap(full_r + [rule('A', 99, 'siMain.LockColumn(9, 9, true)')])
+    chk('L6 남음 1(actions.csv 에 없는 문장)', not g1['miss'] and [(r['line'], w_) for r, w_ in g1['extra']] == [('99', 'actions.csv 에 그 문장 없음')])
+    chk('L6 남음 = 사본 문장이 규칙에 섞임(T696) · 같은 행 2번도 남음', [w_ for _, w_ in gap(full_r + [rule('A - 복사본', 10, 'siMain.LockColumn(0, 1, true)')])['extra']] == ['빌드 안 되는 사본']
+        and len(gap(full_r + full_r[:1])['extra']) == 1)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 
@@ -439,7 +583,7 @@ def main():
         r = regen_compare(ids)
         out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'lockfacts_regen.json')
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
+        write_json(out, r, indent=1)
         print(f"[lockfacts_regen] {r['screens']}화면 · 실패 {len(r['fail'])} · 행 수 차이 {len(r['row_diff'])} · 바뀐 칸 {r['changed_cells']} {r['changed_by_screen']} · "
               f"UNKNOWN {r['unknown_before']} → {r['unknown_after']} · RAW 규칙 {r['raw_rules_before']} → {r['raw_rules_after']} · RAW 원자 {r['raw_atoms_before']} → {r['raw_atoms_after']} · "
               f"근사 범위 {r['loop_approx_before']} → {r['loop_approx_after']} · 칸 미해석 {r['unresolved_before']} → {r['unresolved_after']} → {os.path.relpath(out, ROOT)}")
@@ -461,8 +605,9 @@ def main():
             pass
     r = scan(top, ids)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
-    print(f"[lockfacts_scan] {r['screens']}화면 · " + ' · '.join(f'{k} {v}' for k, v in sorted(r['totals'].items())) + f" · 묶음 {r['cluster_count']}개 · 예외 {sum(r['ignored'].values())} → {os.path.relpath(out, ROOT)}")
+    write_json(out, r, indent=1)
+    print(f"[lockfacts_scan] {r['screens']}화면 · " + ' · '.join(f'{k} {v}' for k, v in sorted(r['totals'].items())) + f" · 묶음 {r['cluster_count']}개 · 예외 {sum(n for k, n in r['ignored'].items() if not k.startswith('L6 '))}"
+          f" · L6 제외 {sum(n for k, n in r['ignored'].items() if k.startswith('L6 '))}" + (f" · L6 미측정 {','.join(r['l6_unmeasured'])}" if r['l6_unmeasured'] else '') + f" → {os.path.relpath(out, ROOT)}")
     return 0
 
 

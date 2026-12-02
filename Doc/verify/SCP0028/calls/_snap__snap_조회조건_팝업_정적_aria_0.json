@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
   "status": 200,
   "rows": 9753,
-  "dur": 771,
-  "at": "2026-11-24T17:57:20.995Z",
+  "dur": 777,
+  "at": "2026-12-01T11:46:59.844Z",
   "user": "minyonglee1",
   "test": "@snap 조회조건 팝업 정적 aria"
  }

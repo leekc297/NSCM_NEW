@@ -1,0 +1,31 @@
+{
+  "id": "20261202064324_SELF",
+  "at": "2026-12-02T06:43:24+09:00",
+  "ms": 1796161404195,
+  "source": "self",
+  "status": "pending",
+  "sig": "switch 칸 값 변수 case 가드를 col 칸 값 의 합으로 해석 dmfn setlockrange n n n",
+  "title": "switch(칸 값 변수) case 가드를 COL(칸)==\"값\" 의 합으로 해석(DMF0082 SetLockRange:9261, 9271, 9276)",
+  "evidence": "입력 key L2|switch (sMeasure) case \"MKT_FCST\": case \"SCM_FCST\": case \"VMI_In_Req\":(2원자). 같은 원인인 L2|switch (sMeasure) case \"LOC\": 1원자(lock_rules.csv SetLockRange:9261) 포함. DMF0082_FcstNPrice_Mgmt.cs:9210 string sMeasure = string.Empty, 루프 안 sMeasure = siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.Measure)).ToString(), :9257~9279 foreach 안 switch (sMeasure). C# switch 의 case 는 상수 일치이고 case 묶음은 OR 임. Resolver.lhs, origin 은 이 변수를 COL(MEASURE) 로 이미 풀지만 expr 에 switch 절 처리가 없어 RAW 로 남음",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: RAW(switch (sMeasure) case \"MKT_FCST\": case \"SCM_FCST\": case \"VMI_In_Req\":). 후: (COL(MEASURE)==\"MKT_FCST\" || COL(MEASURE)==\"SCM_FCST\" || COL(MEASURE)==\"VMI_In_Req\"). expr() 에서 'switch (이름) case \"값\": …' 만(문자열 case 만, default 없음) 대상. 그 변수의 assigns() 에서 빈 값 초기화(\"\", string.Empty)를 뺀 대입식이 1종이고 여러 줄, ref, out 이 아니며 origin 결과가 ToUpper 없는 COL(이름) 전체일 때만 풂. 그 밖(spdMain_Changed 의 switch (e.Type) 포함)은 RAW 유지. 잠금 규칙의 RAW(bLockFlag), RAW(루프 칸 범위 근사), RAW(list_EDIT_Month_M4.Contains(idx)) 는 그대로라 평가 불가 유지",
+  "verify": "1) selftest 추가: case 1개, case 3개, 대조(e.Type, 대입 2종, ref 전달, default, ToUpper) → RAW 유지. --selftest ALL PASS 2) lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸은 DMF0082 <DYNAMIC:LOOP> 조건 문구만이고 new_row, existing_row 상태값은 전후 같음. 비교 대상이 아닌 color_rules.csv 는 재생성 전후 차이를 따로 확인(Grep 결과 color_rules.csv 의 RAW(switch 0건이라 기대 차이 0) 3) engine_selfcheck.py PASS 4) lockfacts_scan.py 에서 switch (sMeasure) 묶음 3원자 → 0",
+  "rollback": "facts_lockrules.py 의 switch 처리와 시험을 되돌리고 facts_lockrules.py DMF0082 재실행",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "한 가드 구조의 해석 누락 3원자(입력 2원자와 같은 원인인 case LOC 1원자)",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "lockfacts-switch-cell-value",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

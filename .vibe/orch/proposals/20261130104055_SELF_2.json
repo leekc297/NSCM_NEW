@@ -1,0 +1,147 @@
+{
+  "id": "20261130104055_SELF_2",
+  "at": "2026-11-30T10:40:55+09:00",
+  "ms": 1796002855520,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/history.js|단독revision창에서행을열면n행select처리가n행render",
+  "title": "사용자 지시 R282 같은 문제: tools/VibeManager/history.js:224 단독 Revision 창에서 행을 열면 174 행 select 처리가 167 행 render 로 webview.html 을 다시 넣어 초점이 사라짐",
+  "evidence": "규칙 R282 \"웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임\" (원래 지시 2026-11-30 09:00 \"계속 개선항목 찾아서 진행\") · tools/VibeManager/history.js:224 vscode.postMessage({type:'select',dir:e.dataset.dir});",
+  "targets": [
+    "tools/VibeManager/history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "flow-panel.js 의 fKey, fRestore 방식으로 초점 요소의 data-dir, data-file 을 vscode.setState 에 적고 다시 그린 뒤 같은 요소에 focus 함. 기존 setState 값(q, lw, collapsed)은 유지함",
+  "verify": "node --check tools/VibeManager/history.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/history.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:23:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:24:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2643, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:17:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1323"
+    },
+    {
+      "at": "2026-11-30T13:24:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T13:32:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T13:32:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-11-30 13:24:31) → 반영 뒤(13:25:09 시작). node --check: CHECK_OK → CHECK_OK. t_webview_syntax.js: ALL PASS → ALL PASS. t_hist_console.js: ALL PASS(R282 시험 없음) → ALL PASS(R282 4건, Revision 창 스크립트 구문 1건 추가, 같은 요소 초점 되돌림 100000,010000,001000,000100,000010,000001). 초점 코드 6줄을 뺀 사본에 새 시험을 돌린 결과: exit · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T13-24-13_20261130104055SELF2_claude_orch.log",
+      "sec": 92,
+      "costUsd": 1.1143914000000001,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T16:55:52+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T16:55:03+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임 규칙을 tools/VibeManager/history.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R282|tools/VibeManager/history.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796012623274,
+  "autoFp": "dbb7b8a1dd",
+  "applyStartMs": 1796012653451,
+  "verifyJudge": {
+    "at": "2026-11-30T13:25:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1323",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "history.js"
+  ],
+  "appliedMs": 1796013149052,
+  "synced": [
+    "history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/history.js CHECK_OK, node tools/VibeManager/test/t_webview_syntax.js ALL PASS. run_all.js 는 묶음 지시에 따라 실행하지 않음(blocked, VMO 게이트가 1회 실행). 대신 t_hist_console, t_webview_kit, t_fs_retry, t_job_mirror, t_webview_theme_sel 실행: ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/history.js",
+      "tools/VibeManager/test/t_hist_console.js"
+    ],
+    "verify_result": "반영 전(2026-11-30 13:24:31) → 반영 뒤(13:25:09 시작). node --check: CHECK_OK → CHECK_OK. t_webview_syntax.js: ALL PASS → ALL PASS. t_hist_console.js: ALL PASS(R282 시험 없음) → ALL PASS(R282 4건, Revision 창 스크립트 구문 1건 추가, 같은 요소 초점 되돌림 100000,010000,001000,000100,000010,000001). 초점 코드 6줄을 뺀 사본에 새 시험을 돌린 결과: exit 1, FAIL R282 2건. doc_style.py history.js: 문장 51, 위반 0 → 문장 51, 위반 0. t_webview_kit, t_fs_retry, t_job_mirror, t_webview_theme_sel 은 반영 뒤만 실행: ALL PASS. CR 은 반영 뒤 284줄로 전체 줄(종전 278줄 + 6줄)과 같음. 초점 시험은 모의 요소로 실행함",
+    "note": "run_all.js 미실행, 실제 VS Code 창 미확인(창 다시 로드 필요). t_orch_histauto, t_orch_history, t_orch_selfapply, t_orch_usercheck 는 history.js 초점 코드와 관계가 없어 개별 실행하지 않음. git diff 의 252행(data-id) 변경은 이번 안 전부터 있던 변경임. 임시 파일 C:/Users/LG/AppData/Local/Temp/r282_red/red.py 는 남아 있음",
+    "followups": []
+  },
+  "snap": "prop_20261130104055_SELF_2",
+  "effectiveMs": 1796025303045,
+  "effectiveAt": "2026-11-30T16:55:03+09:00"
+}

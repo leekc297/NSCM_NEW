@@ -1,0 +1,29 @@
+{
+  "id": "20261201163042_SELF",
+  "at": "2026-12-01T16:30:42+09:00",
+  "ms": 1796110242380,
+  "source": "self",
+  "status": "pending",
+  "sig": "ene_suite.py 재사용 기준 시각에서 실패한 로그 제외",
+  "title": "e2e_suite.py 재사용 기준 시각에서 실패한 로그 제외",
+  "evidence": "e2e_suite.py last_at = run_logs 파일 시각이라 run-e2e.cmd 를 직접 돌려 실패한 로그도 최신으로 셈(prereq.py smoke 는 T762 로 고침). 이번 안은 재사용 기준을 종전대로 두라는 조건이라 측정 시각 표기와 e2e_suite 로 돌린 실패만 처리함",
+  "targets": [
+    "tools/Harness/verify/e2e_suite.py"
+  ],
+  "before_after": "변경 전: 실패한 로그 시각으로 최신 판정. 변경 후: log_measured_at 값으로 최신 판정",
+  "verify": "e2e_suite.py --selftest 에 직접 실행 실패 로그만 새로운 표본 추가",
+  "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130233508_VISION",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,80 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,columns,SEARCH
+ADMIN,System Administrator,columns,INSERT
+ADMIN,System Administrator,columns,SAVE
+ADMIN,System Administrator,columns,DELETE
+ADMIN,System Administrator,history,SEARCH
+ADMIN,System Administrator,lookupDetail,SAVE
+ADMIN,System Administrator,lookupDetail,SEARCH
+ADMIN,System Administrator,lookupMaster,SAVE
+ADMIN,System Administrator,main,SAVE
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,main,INSERT
+ADMIN,System Administrator,main,DELETE
+ADMIN,System Administrator,parameters,INSERT
+ADMIN,System Administrator,parameters,DELETE
+ADMIN,System Administrator,parameters,SEARCH
+ADMIN,System Administrator,parameters,SAVE
+ADMIN,System Administrator,result,EXECUTE
+CAPA Planner,CAPA Planner,columns,SEARCH
+CAPA Planner,CAPA Planner,history,SEARCH
+CAPA Planner,CAPA Planner,main,SEARCH
+CAPA Planner,CAPA Planner,parameters,SEARCH
+DM ADMIN,DM Administrator,columns,INSERT
+DM ADMIN,DM Administrator,columns,DELETE
+DM ADMIN,DM Administrator,columns,SEARCH
+DM ADMIN,DM Administrator,columns,SAVE
+DM ADMIN,DM Administrator,history,SEARCH
+DM ADMIN,DM Administrator,main,SAVE
+DM ADMIN,DM Administrator,main,SEARCH
+DM ADMIN,DM Administrator,main,INSERT
+DM ADMIN,DM Administrator,main,DELETE
+DM ADMIN,DM Administrator,parameters,SAVE
+DM ADMIN,DM Administrator,parameters,DELETE
+DM ADMIN,DM Administrator,parameters,SEARCH
+DM ADMIN,DM Administrator,parameters,INSERT
+DM ADMIN,DM Administrator,result,EXECUTE
+DM Planner,DM Planner,columns,SEARCH
+DM Planner,DM Planner,history,SEARCH
+DM Planner,DM Planner,main,SEARCH
+DM Planner,DM Planner,parameters,SEARCH
+DM Planner (W/S),DM Planner (W/S),columns,SEARCH
+DM Planner (W/S),DM Planner (W/S),history,SEARCH
+DM Planner (W/S),DM Planner (W/S),main,SEARCH
+DM Planner (W/S),DM Planner (W/S),parameters,SEARCH
+DM Viewer,DM Viewer,columns,SEARCH
+DM Viewer,DM Viewer,history,SEARCH
+DM Viewer,DM Viewer,main,SEARCH
+DM Viewer,DM Viewer,parameters,SEARCH
+FP Planner,FP Planner,columns,SEARCH
+FP Planner,FP Planner,history,SEARCH
+FP Planner,FP Planner,main,SEARCH
+FP Planner,FP Planner,parameters,SEARCH
+FP Viewer,FP Viewer,columns,SEARCH
+FP Viewer,FP Viewer,history,SEARCH
+FP Viewer,FP Viewer,main,SEARCH
+FP Viewer,FP Viewer,parameters,SEARCH
+GUEST,Guest,columns,SAVE
+GUEST,Guest,main,SAVE
+GUEST,Guest,parameters,SAVE
+GUEST,Guest,result,EXECUTE
+SCM PI Admin,SCM PI Admin,columns,SEARCH
+SCM PI Admin,SCM PI Admin,history,SEARCH
+SCM PI Admin,SCM PI Admin,main,SEARCH
+SCM PI Admin,SCM PI Admin,parameters,SEARCH
+SCM Viewer,SCM Viewer,columns,SEARCH
+SCM Viewer,SCM Viewer,history,SEARCH
+SCM Viewer,SCM Viewer,main,SEARCH
+SCM Viewer,SCM Viewer,parameters,SEARCH
+SCP Planner,SCP Planner,columns,SEARCH
+SCP Planner,SCP Planner,history,SEARCH
+SCP Planner,SCP Planner,main,SEARCH
+SCP Planner,SCP Planner,parameters,SEARCH
+SCP Tester,SCP Tester,columns,SEARCH
+SCP Tester,SCP Tester,history,SEARCH
+SCP Tester,SCP Tester,main,SEARCH
+SCP Tester,SCP Tester,parameters,SEARCH
+SSP Planner,SSP Planner,columns,SEARCH
+SSP Planner,SSP Planner,history,SEARCH
+SSP Planner,SSP Planner,main,SEARCH
+SSP Planner,SSP Planner,parameters,SEARCH

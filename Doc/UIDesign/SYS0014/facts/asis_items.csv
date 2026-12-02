@@ -1,0 +1,43 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,txtSearch,GroupUserInfo.txtSearch,입력칸,GroupUserInfo:34
+AC002,C,spdMain,GroupUserInfo.spdMain,그리드,GroupUserInfo:39
+AC003,C,spdMain_Sheet1,GroupUserInfo.spdMain_Sheet1,그리드,GroupUserInfo:40
+AC004,C,spdUserInfo,GroupUserInfo.spdUserInfo,그리드,GroupUserInfo:42
+AC005,C,spdUserInfo_Sheet1,GroupUserInfo.spdUserInfo_Sheet1,그리드,GroupUserInfo:43
+AC006,C,spdDivision,GroupUserInfo.spdDivision,그리드,GroupUserInfo:45
+AC007,C,spdDivision_Sheet1,GroupUserInfo.spdDivision_Sheet1,그리드,GroupUserInfo:46
+AE001,E,Form_Load,GroupUserInfo.this Load,처리 함수 Form_Load,GroupUserInfo..ctor:97
+AE002,E,SpdMain_CellDoubleClick,GroupUserInfo.spdMain CellDoubleClick,처리 함수 SpdMain_CellDoubleClick,GroupUserInfo..ctor:99
+AE003,E,SpdUserInfo_CellDoubleClick,GroupUserInfo.spdUserInfo CellDoubleClick,처리 함수 SpdUserInfo_CellDoubleClick,GroupUserInfo..ctor:100
+AE004,E,SpdDivision_CellDoubleClick,GroupUserInfo.spdDivision CellDoubleClick,처리 함수 SpdDivision_CellDoubleClick,GroupUserInfo..ctor:101
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,GroupUserInfo.<field:dtYesOrNo>:52
+AS002,S,SystemManager.UP_FX_GetGroupInfoList,SystemManager.UP_FX_GetGroupInfoList,"SP UP_FX_GetGroupInfoList EXEC:UP_FX_GETGROUPINFOLIST, SELECT:TB_FX_GROUPINFO",GroupUserInfo.FindData:317
+AS003,S,SystemManager.UP_FX_GetUserGroupInfoList,SystemManager.UP_FX_GetUserGroupInfoList,"SP UP_FX_GetUserGroupInfoList EXEC:UP_FX_GETUSERGROUPINFOLIST, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_USER",GroupUserInfo.FindData_User:355
+AS004,S,SystemManager.UP_FX_GetUserGroupAuthExtentionList,SystemManager.UP_FX_GetUserGroupAuthExtentionList,"SP UP_FX_GetUserGroupAuthExtentionList EXEC:UP_FX_GETUSERGROUPAUTHEXTENTIONLIST, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:SCM_MST_SITE",GroupUserInfo.FindData_Division:388
+AS005,S,SystemManager.UP_FX_SaveUserGroupInfo,SystemManager.UP_FX_SaveUserGroupInfo,"SP UP_FX_SaveUserGroupInfo EXEC:UP_FX_SAVEUSERGROUPINFO, MERGE:TB_FX_USERGROUPINFO",GroupUserInfo.SaveData:535
+AS006,S,SystemManager.UP_FX_DeleteUserGroupInfo,SystemManager.UP_FX_DeleteUserGroupInfo,"SP UP_FX_DeleteUserGroupInfo EXEC:UP_FX_DELETEUSERGROUPINFO, DELETE:TB_FX_USERGROUPINFO, DELETE:TB_FX_USERGROUPAUTHEXTENTION, DELETE:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_USERGROUPINFO, UPDATE:TB_FX_USER",GroupUserInfo.SaveData:536
+AS007,S,SystemManager.UP_FX_SaveUserGroupAuthExtention,SystemManager.UP_FX_SaveUserGroupAuthExtention,"SP UP_FX_SaveUserGroupAuthExtention EXEC:UP_FX_SAVEUSERGROUPAUTHEXTENTION, MERGE:TB_FX_USERGROUPAUTHEXTENTION",GroupUserInfo.SaveData:604
+AS008,S,SystemManager.UP_FX_DeleteUserGroupAuthExtention,SystemManager.UP_FX_DeleteUserGroupAuthExtention,"SP UP_FX_DeleteUserGroupAuthExtention EXEC:UP_FX_DELETEUSERGROUPAUTHEXTENTION, DELETE:TB_FX_USERGROUPAUTHEXTENTION, DELETE:SCM_MST_AUTH_REQUEST",GroupUserInfo.SaveData:605
+AB001,B,FindButton,GroupUserInfo.FindButton,GRID_INIT:33 CALL_LOCAL:4 BRANCH:4 LOCAL:3 ENDPOINT:3 FLAG:3 RESOURCE:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1 COMBO_DATA:1,GroupUserInfo.FindButton
+AB002,B,InsertButton,GroupUserInfo.InsertButton,DATA_OP:18 UI_PROP:17 EXPR:12 BRANCH:10 RETURN:8 POPUP:8 MESSAGE:7 LOCAL:4 GRID_SET:4 CALL_LOCAL:1 GRID_INIT:1,GroupUserInfo.InsertButton
+AB003,B,DeleteButton,GroupUserInfo.DeleteButton,DATA_OP:4 FLOW:4 BRANCH:2,GroupUserInfo.DeleteButton
+AB004,B,EditButton,GroupUserInfo.EditButton,GRID_LOCK:8 BRANCH:6 FLAG:2,GroupUserInfo.EditButton
+AB005,B,SaveButton,GroupUserInfo.SaveButton,DATA_OP:72 GRID_INIT:37 BRANCH:31 EXPR:18 FLOW:16 UI_PROP:16 ENDPOINT:16 LOCAL:12 CALL_EXT:12 CALL_LOCAL:10 RESOURCE:7 RETURN:6 STATE_RESET:4 MESSAGE:4 FLAG:4 GRID_BIND:3 GRID_LOCK:3 UI_MISC:2 COMBO_DATA:1,GroupUserInfo.SaveButton
+AP001,P,UserInfoPopup,UserInfoPopup,"if (fps.Name == ""spdUserInfo"") ▸ if (siUserInfo != null && siUserInfo.IsLock(siUserInfo.SheetName) == false)",GroupUserInfo.InsertRow:786
+AP002,P,CommonDataPopup,CommonDataPopup,"if (fps.Name == ""spdDivision"") ▸ if (siDivision != null && siDivision.IsLock(siDivision.SheetName) == false)",GroupUserInfo.InsertRow:834
+AP003,P,JVPlantDataPopup,JVPlantDataPopup,if (JV_ColumnIndex == e.Column) ▸ if (cr.Row == -1),GroupUserInfo.SpdDivision_CellDoubleClick:1019
+AM001,M,MSG00093,GroupUserInfo.InsertRow MSG00093,"if (fps.Name == ""spdUserInfo"") ▸ if (string.IsNullOrEmpty(groupID))",GroupUserInfo.InsertRow:780
+AM002,M,MSG00004,GroupUserInfo.SaveData MSG00004,"if (fps.Name == ""spdUserInfo"") ▸ if (siUserInfo != null && siUserInfo.IsLock(siUserInfo.SheetName) == false) ▸ if (siUserInfo.SheetName == SpdSheet.shtUserInfo)",GroupUserInfo.SaveData:551
+AL001,L,EditButton.SwitchLock,GroupUserInfo.EditButton siUserInfo.SwitchLock(),"if (this.fps != null) ▸ if (fps.Name == ""spdUserInfo"")",GroupUserInfo.EditButton:270
+AL002,L,EditButton.LockColumn,"GroupUserInfo.EditButton siUserInfo.LockColumn(0, siUserInfo.GetColumnIndex(DefColumns.Dept_Name), true)","if (this.fps != null) ▸ if (fps.Name == ""spdUserInfo"")",GroupUserInfo.EditButton:272
+AL003,L,EditButton.SwitchLock,GroupUserInfo.EditButton siDivision.SwitchLock(),"if (this.fps != null) ▸ if (fps.Name == ""spdDivision"")",GroupUserInfo.EditButton:278
+AL004,L,EditButton.LockColumn,"GroupUserInfo.EditButton siDivision.LockColumn(siDivision.GetColumnIndex(DefColumns.JV_Plant), true)","if (this.fps != null) ▸ if (fps.Name == ""spdDivision"") ▸ if (groupID == ""JV Planner"")",GroupUserInfo.EditButton:280
+AL005,L,EditButton.SwitchLock,GroupUserInfo.EditButton siPlant.SwitchLock(),"if (this.fps != null) ▸ if (fps.Name == ""spdPlant"")",GroupUserInfo.EditButton:285
+AL006,L,EditButton.LockColumn,"GroupUserInfo.EditButton siPlant.LockColumn(0, siPlant.GetColumnIndex(DefColumns.Code), true)","if (this.fps != null) ▸ if (fps.Name == ""spdPlant"")",GroupUserInfo.EditButton:286
+AL007,L,EditButton.SwitchLock,GroupUserInfo.EditButton siCustomer.SwitchLock(),"if (this.fps != null) ▸ if (fps.Name == ""spdCustomer"")",GroupUserInfo.EditButton:291
+AL008,L,EditButton.LockColumn,"GroupUserInfo.EditButton siCustomer.LockColumn(0, siCustomer.GetColumnIndex(DefColumns.Code), true)","if (this.fps != null) ▸ if (fps.Name == ""spdCustomer"")",GroupUserInfo.EditButton:292
+AL009,L,FindData.LockColumn,"GroupUserInfo.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,GroupUserInfo.FindData:325
+AL010,L,FindData_Customer.LockColumn,"GroupUserInfo.FindData_Customer siCustomer.LockColumn(0, siCustomer.GetMaxColumnIndex(), true)",,GroupUserInfo.FindData_Customer:476
+AL011,L,FindData_Division.LockColumn,"GroupUserInfo.FindData_Division siDivision.LockColumn(0, siDivision.GetMaxColumnIndex(), true)",,GroupUserInfo.FindData_Division:401
+AL012,L,FindData_Plant.LockColumn,"GroupUserInfo.FindData_Plant siPlant.LockColumn(0, siPlant.GetMaxColumnIndex(), true)",,GroupUserInfo.FindData_Plant:442
+AL013,L,FindData_User.LockColumn,"GroupUserInfo.FindData_User siUserInfo.LockColumn(0, siUserInfo.GetMaxColumnIndex(), true)",,GroupUserInfo.FindData_User:364

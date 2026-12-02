@@ -1292,13 +1292,13 @@
 | btnDppWppCopyDwSubmit_Click | CopySubmit.Filter | SUBMIT_TYPE, MASTER_ID, INSTANCE_ID, BUCKET_FROM, BUCKET_TO, PLAN_ID, PLAN_DATE, PLANT_ID, SITE_ID, FACTORY_ID, DIVISION_ID, USER_ID |
 | btnDwSubmit_Click | Filter | PLAN_ID, PLAN_TYPE, INSTANCE_ID, BUCKET_FROM, BUCKET_TO, PLAN_DATE, PLANT_ID, SITE_ID, FACTORY_ID, DIVISION_ID |
 | btnDwSubmit_Click | DwSubmit.Filter | SUBMIT_TYPE, MASTER_ID, INSTANCE_ID, BUCKET_FROM, BUCKET_TO, PLAN_ID, PLAN_DATE, PLANT_ID, SITE_ID, FACTORY_ID, DIVISION_ID, USER_ID |
-| btnExcelImport_Click | popFilter | PLAN_ID, FP_PLAN_ID |
 | btnExcelImport_Click | colPopup.KeyColumns | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, ELECTRODE_TYPE, VERSION, PLM_EC_NO |
-| btnExcelImport_Click | Filter | IS_PDS |
-| btnExcelImport_Click | colPopup.ColumnTitle | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, NICK_NAME, ITEM_TYPE, VERSION, PLM_EC_NO, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, LINE_NAME, ELECTRODE_TYPE |
-| btnExcelImport_Click | rowPopup.KeyColumns | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, VERSION, PLM_EC_NO, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, ELECTRODE_TYPE, PLAN_DATE, QTY |
-| btnExcelImport_Click | rowPopup.ColumnTitle | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, NICK_NAME, ITEM_TYPE, VERSION, PLM_EC_NO, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, LINE_NAME, ELECTRODE_TYPE, PLAN_DATE, QTY, MESSAGE |
+| btnExcelImport_Click | colPopup.ColumnTitle | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, NICK_NAME, ITEM_TYPE, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, LINE_NAME, ELECTRODE_TYPE, VERSION, PLM_EC_NO |
+| btnExcelImport_Click | rowPopup.KeyColumns | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, ELECTRODE_TYPE, PLAN_DATE, QTY, VERSION, PLM_EC_NO |
+| btnExcelImport_Click | rowPopup.ColumnTitle | DIVISION_ID, SITE_ID, PLANT_ID, TOP_ITEM_ID, ITEM_ID, NICK_NAME, ITEM_TYPE, OPERATION_ID, FACTORY_ID, LOCATION, PRODUCTION_TYPE, MARKET, LINE_ID, LINE_NAME, ELECTRODE_TYPE, PLAN_DATE, QTY, MESSAGE, VERSION, PLM_EC_NO |
 | btnExcelImport_Click | rowPopup.ColumnWidth | COMPANY_ID, SEQ |
+| btnExcelImport_Click | popFilter | PLAN_ID, FP_PLAN_ID |
+| btnExcelImport_Click | Filter | IS_PDS |
 | btnFind_Click | Filter | PLAN_DATE, PLAN_TYPE, CURR_DATE |
 | btnItem_Click | popup.Filter | INSTANCE_ID, SITE_ID, TOP_ITEM_ID, DATE |
 | btnItem_Click | Filter | INSTANCE_ID, SITE_ID, PLAN_DATE, TOP_ITEM_ID, MODEL_ID, ITEM_ID, NICK_NAME, ITEM_TYPE, DIVISION_ID, PLANT_ID |
@@ -1351,7 +1351,7 @@
 | CheckAndGetMeasure | measure.Data | chk_week, chk_day, chk_month |
 | CreateDataLine | material_column | P_IN, P_IN_CELL, P_OUT, P_OUT_CELL |
 | CreateFilterDataSet | result_row | _MM_ |
-| CreateFilterDataSet | measure | chk_uom, chk_inqty, chk_outqty, chk_result, chk_mpp_inqty, chk_mpp_outqty, chk_wpp_inqty, chk_wpp_outqty, chk_target, chk_inventory, chk_cell, chk_memo, chk_off, chk_setup, chk_capa, chk_total, chk_wpp_inqty_tot, chk_wpp_outqty_tot, chk_mpp_inqty_tot, chk_mpp_outqty_tot, chk_inqty_tot, chk_outqty_tot, chk_result_tot, chk_target_tot, chk_inventory_tot, chk_subTotal, chk_memo_tot |
+| CreateFilterDataSet | measure | chk_uom, chk_inqty, chk_outqty, chk_result, chk_mpp_inqty, chk_mpp_outqty, chk_wpp_inqty, chk_wpp_outqty, chk_target, chk_cell, chk_total, chk_off, chk_setup, chk_capa, chk_wpp_inqty_tot, chk_wpp_outqty_tot, chk_mpp_inqty_tot, chk_mpp_outqty_tot, chk_inqty_tot, chk_outqty_tot, chk_result_tot, chk_target_tot, chk_subTotal, chk_inventory, chk_memo, chk_inventory_tot, chk_memo_tot |
 | CreateFilterDataSet | x | _MM_ |
 | dateRange_ValueChanged | Filter | BUCKET_FROM, BUCKET_TO |
 | dpPlanDate_ValueChanged | dtCheckPlanDate.Rows[0] | CREATE_PLAN_FIX_DATE |
@@ -1368,7 +1368,7 @@
 | FindData | valrow | _VALID |
 | FindData | Filter | MODEL_ID, ITEM_ID, NICK_NAME, PRODUCTION_TYPE, CONFIRM_AREA, LINE_ID, CTRL_OPERATION, CTRL_NICK, CTRL_ITEM, CTRL_LINE |
 | FindData | dtInstType.Tables[0].Rows[0] | CONFIRM_AREA |
-| FindMainData | Filter | ALT_LINE, FP_PLAN_ID, PLAN_ID |
+| FindMainData | Filter | FP_PLAN_ID, PLAN_ID, ALT_LINE |
 | Form_Load | Filter | BUCKET |
 | GetBasisTime | dtPeriod.Rows[0] | BASIS_TIME |
 | GetDivision | Filter | INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID |
@@ -1379,32 +1379,32 @@
 | GetMppWpp | x | DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, TOP_ITEM_ID, ITEM_ID |
 | GetMppWpp | clicked_row | DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, TOP_ITEM_ID, ITEM_ID |
 | GetMppWpp | related_row | CATEGORY_ID, MEASURE_NAME |
-| GetPlanGroup | Filter | USER_ID, MASTER_ID, INSTANCE_ID, USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, AMEND_INSTANCE |
+| GetPlanGroup | Filter | INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, AMEND_INSTANCE, USER_ID, MASTER_ID, USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID |
 | GetPlanGroup | dtInstance.Rows[cbo_plan_group.SelectedIndex] | USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID |
 | GetPlanner | row | NAME, DEFAULT_CHECK |
 | GetPlant | Filter | INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID |
 | GetSite | Filter | INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID |
 | GoEditMode | Filter | PLAN_TYPE |
 | GoEditMode | row | DATA_TYPE, MEASURE_ID, CATEGORY_ID, EDIT_YN |
-| InitControls | Filter | AMEND_INSTANCE, PLAN_DATE, AMEND_FLAG, ALL_LINE, AMEND_MAIN_FLAG, USER_ID, LOOKUP_TYPE_CODE, MENU_KEY, MASTER_ID, INSTANCE_ID, BUCKET_FROM, BUCKET_TO, PLAN_TYPE, UI_END_DATE, CURR_DATE, MPP_WPP, TOP_ITEM_ID, AMENDUI, USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID, FP_PLAN_DATE, NICK_NAME, OPERATON_ID, DIVISION_ID, PRODTYPE_ID, ITEM_TYPE, ITEM_ID, FACTORY_ID, ELECTRODE_TYPE, LOCATION, SITE_ID, PLANT_ID, OPERATION_ID, LINE_ID, MARKET, PRODUCTION_TYPE, COMPANY_ID |
+| InitControls | Filter | AMEND_INSTANCE, PLAN_DATE, AMEND_FLAG, ALL_LINE, AMEND_MAIN_FLAG, USER_ID, INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID, MASTER_ID, BUCKET_FROM, BUCKET_TO, LOOKUP_TYPE_CODE, MENU_KEY, AMENDUI, PLAN_TYPE, UI_END_DATE, CURR_DATE, MPP_WPP, TOP_ITEM_ID, FP_PLAN_DATE, NICK_NAME, OPERATON_ID, PRODTYPE_ID, ITEM_TYPE, ITEM_ID, FACTORY_ID, ELECTRODE_TYPE, LOCATION, OPERATION_ID, LINE_ID, MARKET, PRODUCTION_TYPE |
 | InitControls | dtInstance.Rows[cbo_plan_group.SelectedIndex] | USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID |
 | InitControls | dtCheckPlanDate.Rows[0] | CREATE_PLAN_FIX_DATE |
 | InitControls | InitRow | NICK_NAME, OPERATION_ID, PRODUCTION_TYPE, ITEM_TYPE, TOP_ITEM_ID, ITEM_ID, FACTORY_ID, ELECTRODE_TYPE, LOCATION, MARKET |
 | InsertButton | Filter | DONOTEDIT |
 | InsertButton | row | TOP_ITEM_ID, DIVISION_ID, SITE_ID, PLANT_ID |
 | InsertButton | popup.Filter | DIVISION_ID, SITE_ID, PLANT_ID |
+| MakeMemoBold | dsMainFiltered.Tables[0].Rows[i] | CATE |
 | MakeMemoBold | Filter | INSTANCE_ID |
 | MakeMemoBold | row | UI_PARAM, UI_COLOR, ELECTRODE_TYPE, EQUIPMENT_ID, PRODUCTION_TYPE |
 | MakeMemoBold | r | DIVISION_ID, SITE_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, LINE_ID, ELECTRODE_TYPE, EQUIPMENT_ID, ITEM_ID, TOP_ITEM_ID, PRODUCTION_TYPE, MARKET |
 | MakeMemoBold | memo[0] | ATTR1 |
-| MakeMemoBold | dsMainFiltered.Tables[0].Rows[i] | CATE |
 | mcbo_operation_changed | Filter | OPERATION_ID, ALL_LINE |
 | mcbo_prodtype_changed | Filter | PRODTYPE_ID |
 | onAlarmMenu | row | PRODUCTION_TYPE |
 | onAlarmMenu | frm.Filter | MEMO_TYPE |
-| onMemoMenu | row | PRODUCTION_TYPE |
 | onMemoMenu | frm.Filter | MEMO_TYPE |
-| onNLFAmendMenu | frm.Filter | MASTER_ID, FP_PLAN_ID, INSTANCE_ID, PLAN_ID |
+| onMemoMenu | row | PRODUCTION_TYPE |
+| onNLFAmendMenu | frm.Filter | MASTER_ID, INSTANCE_ID, FP_PLAN_ID, PLAN_ID |
 | onNLFAmendMenu | Filter | INSTANCE_ID, PLAN_ID |
 | onZeroBucketMenu | row_to_test | CATEGORY_ID |
 | onZeroMaterialMenu | row_to_test | CATEGORY_ID |
@@ -1419,15 +1419,15 @@
 | radioMPP_CheckedChanged | Filter | MPP_WPP |
 | radioWPP_CheckedChanged | Filter | MPP_WPP |
 | rdo_uom_SelectedIndexChanged | Filter | MPP_WPP |
-| RefreshHeader | row | DATA_TYPE |
 | RefreshHeader | Filter | BUCKET_FROM |
 | RefreshHeader | measure.Data | chk_day, chk_week, chk_month |
+| RefreshHeader | row | DATA_TYPE |
 | RefreshSpreadSheet | Filter | DONOTEDIT |
 | Save_Data | Filter | INSTANCE_ID, FP_PLAN_ID, PLAN_ID, PLAN_TYPE, PLAN_DATE, PLM_EC_NO, VERSION, MARKET, PRODUCTION_TYPE, DATE, USER_ID, DIVISION_ID, SITE_ID, PLANT_ID, FACTORY_ID, TOP_ITEM_ID, ITEM_ID, ITEM_TYPE, NICK_NAME, MPP_WPP |
-| Save_Data | enum_row_from_Saving | CATEGORY_ID, EQTY, EDATE, DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, TOP_ITEM_ID, ITEM_ID, ITEM_TYPE, PLM_EC_NO, VERSION, EIDX |
+| Save_Data | enum_row_from_Saving | CATEGORY_ID, EQTY, EDATE, DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, TOP_ITEM_ID, ITEM_ID, ITEM_TYPE, EIDX, PLM_EC_NO, VERSION |
 | Save_Data | x | INSTANCE_ID, FP_PLAN_ID, DIVISION_ID, CATEGORY_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, PLAN_DATE, TOP_ITEM_ID, ITEM_ID, ITEM_TYPE, PLM_EC_NO, VERSION |
 | Save_Data | selected | ORG_WPP_OUT_QTY, ORG_MPP_OUT_QTY, MPP_OUT_QTY, WPP_OUT_QTY, ORIG_OUT_QTY, IN_QTY, OUT_QTY, M |
-| Save_Data | newrow | CATEGORY_ID, INSTANCE_ID, FP_PLAN_ID, DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, PLAN_DATE, TOP_ITEM_ID, ITEM_ID, ITEM_TYPE, PLM_EC_NO, VERSION, MPP_OUT_QTY, WPP_OUT_QTY, ORG_MPP_OUT_QTY, ORG_WPP_OUT_QTY, IN_QTY, OUT_QTY, M, USER_ID |
+| Save_Data | newrow | CATEGORY_ID, INSTANCE_ID, FP_PLAN_ID, DIVISION_ID, COMPANY_ID, SITE_ID, PLANT_ID, OPERATION_ID, PRODUCTION_TYPE, MARKET, FACTORY_ID, LINE_ID, ELECTRODE_TYPE, LOCATION, PLAN_DATE, TOP_ITEM_ID, ITEM_ID, ITEM_TYPE, MPP_OUT_QTY, WPP_OUT_QTY, IN_QTY, OUT_QTY, M, USER_ID, PLM_EC_NO, VERSION, ORG_MPP_OUT_QTY, ORG_WPP_OUT_QTY |
 | Save_Data | checkSave.Tables[0].Rows[0] | _TYPE |
 | Save_Data | BohSet | PLAN_DATE, MASTER_ID, PLAN_ID, AMEND_CUTOFF_BOH_TABLE |
 | Save_Data | res.Rows[0] | RESULT, COUNT |
@@ -1437,10 +1437,10 @@
 | SaveExcelRows | nSeq.Tables[0].Rows[0] | NEW_SEQ |
 | SaveExcelRows | data.Tables[0].Rows[ii] | JOB_ORDER, NEW_SEQ |
 | SaveExcelRows | dtRes.Rows[0] | RESULT |
-| SaveExcelRows | ro | _VALID |
 | SaveExcelRows | row | JOB_ORDER, MPP_WPP, NEW_SEQ, IN_QTY, OUT_QTY, CELL_IN_QTY, CELL_OUT_QTY, QTY |
 | SaveExcelRows | BohSet | PLAN_DATE, MASTER_ID, PLAN_ID, AMEND_CUTOFF_BOH_TABLE |
 | SaveExcelRows | data.Tables[0].Rows[0] | FP_PLAN_ID |
+| SaveExcelRows | ro | _VALID |
 | SaveToDB | main.Tables[0].Rows[i] | USER_ID, JOB_ORDER |
 | SaveToDB | eachRow | _VALID |
 | SaveToDB | dr | NEW_SEQ, INSTANCE_ID, FP_PLAN_ID |
@@ -1452,8 +1452,8 @@
 | SetBohQty | row | DATA_TYPE, OPERATION_ID, BOH_QTY, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, ITEM_ID, TOP_ITEM_ID |
 | SetBohQty | each_row | _TYPE, OPERATION_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, ITEM_ID, TOP_ITEM_ID |
 | SetBohQty | result.First() | QTY |
+| SetChangeControl | Filter | INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, PLAN_TYPE, CONFIRM_AREA, MASTER_ID, PLAN_ID, FACTORY_ID, OPERATION_ID, LINE_ID, PRODTYPE_ID, PRODUCTION_TYPE, PROD_TYPE, PLANNER_ID, USER_LT, FP_PLAN_ID |
 | SetChangeControl | dtInstance.Rows[cbo_plan_group.SelectedIndex] | USE_WOW_STATUS, CONFIRM_AREA, IS_SAME_PLAN_ID |
-| SetChangeControl | Filter | PLANT_ID, FACTORY_ID, OPERATION_ID, LINE_ID, PRODTYPE_ID, PRODUCTION_TYPE, PROD_TYPE, PLANNER_ID, USER_LT, PLAN_ID, FP_PLAN_ID, INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLAN_TYPE, CONFIRM_AREA, MASTER_ID |
 | SetFpPlanId | Filter | PLAN_TYPE, FP_PLAN_ID, PLAN_ID, UI_END_DATE, BUCKET_FROM, BUCKET_TO |
 | SetFpPlanId | dtPlanId.Rows[selected] | PLAN_START_DATE, PLAN_END_DATE, SITE_ID, CODE, NAME, PLAN_TYPE, UI_END_DATE, READ_ONLY, BASIS_PLAN_ID, DESCRIPTION, INSERT_ID, INSERT_Time, BASIC_VERSION, FACTORY_LT |
 | SetMemoCell | set | BUCKET_FROM, BUCKET_TO, MEMO |
@@ -1467,37 +1467,37 @@
 | SetReleaseProcess | ds_isCurrWeek.Tables[0].Rows[0] | CURR_DATE, IS_LATEST_PLAN, RELEASE_VALUE |
 | SetReleaseProcess | row | _DATE, IS_PLAN |
 | spdMain_CellClick | row | LINE_ID, PRODUCTION_TYPE, DATA_TYPE, OPERATION_ID, TOP_ITEM_ID |
-| spdMain_CellClick2 | row | PRODUCTION_TYPE, DATA_TYPE, OPERATION_ID, TOP_ITEM_ID |
+| spdMain_CellClick2 | row | DATA_TYPE, OPERATION_ID, TOP_ITEM_ID, PRODUCTION_TYPE |
 | SwitchMemo | r | DIVISION_ID, SITE_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, LINE_ID, ELECTRODE_TYPE, EQUIPMENT_ID, ITEM_ID, TOP_ITEM_ID, PRODUCTION_TYPE, MARKET |
 | SwitchMemo | memoRow | PRODUCTION_TYPE, ITEM_ID |
 | SwitchMemo | memo[k] | ITEM_ID |
 | SwitchMemo | materialRow | PRODUCTION_TYPE |
 | tbNickName_OnSearchConditionChanged | Filter | ITEM_NAME, NICK_NAME |
-| UIFindData | Filter | PLAN_ID, FP_PLAN_ID, IS_PDS, DONOTEDIT, USE_WOW_STATUS, PLAN_TYPE, UI_END_DATE |
+| UIFindData | Filter | DONOTEDIT, PLAN_ID, USE_WOW_STATUS, PLAN_TYPE, UI_END_DATE, FP_PLAN_ID, IS_PDS |
 | UIFindData | dtPlanId.Rows[0] | UI_END_DATE |
 
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetMeasure | Measure:184, InitControl:263, CheckAndGetMeasure:434, CheckAndGetMeasure:528, InitControl:262, CheckAndGetMeasure:431, CheckAndGetMeasure:427 | MeasureService.GetMeasure | FLAG, MEA_ID, MEA_NAME, MEA_VALUE, MENU_ID, TYPE, USER_ID |
-| GetCheckedListValue | InitControls:230, SetChangeControl:277, SetChangeControl:289, SetChangeControl:297, SetChangeControl:305, SetChangeControl:314, SetChangeControl:322, SetChangeControl:330 | CString.GetCheckedListValue | CODE |
-| SetFilter | GetBasisTime:257, SetChangePlanDate:262, SetChangeControl:278, SetChangeControl:279, SetChangeControl:280, SetChangeControl:281, UIFindData:760, Save_Data:1594 | BaseForm.SetFilter | AllYn, Col, SheetName, Value |
+| GetCheckedListValue | InitControls:217, InitControls:226, SetChangeControl:274, SetChangeControl:280, SetChangeControl:286, SetChangeControl:295, SetChangeControl:311, SetChangeControl:317 | CString.GetCheckedListValue | CODE |
+| SetFilter | GetBasisTime:250, SetChangePlanDate:255, SetChangeControl:274, SetChangeControl:277, SetChangeControl:280, SetChangeControl:286, SetChangeControl:295, SetChangeControl:311 | BaseForm.SetFilter | AllYn, Col, SheetName, Value |
+| GetMeasure | CheckAndGetMeasure:427, CheckAndGetMeasure:434, CheckAndGetMeasure:528, CheckAndGetMeasure:431, Measure:184, InitControl:263, InitControl:262 | MeasureService.GetMeasure | FLAG, MEA_ID, MEA_NAME, MEA_VALUE, MENU_ID, TYPE, USER_ID |
+| LoadAmendColumn | RefreshHeader:598 | MeasureService.LoadAmendColumn | DAYTAG, MONTHTAG, WEEKTAG |
+| EditQuery | RefreshHeader:628, RefreshHeader:472, Query:660, RefreshHeader:566, Query:779, RefreshHeader:469, RefreshHeader:478 | FPExtensions.EditQuery | ROW_ID |
+| GetChanges | Save_Data:1280, Save_Data:1357, Save_Data:1469, Save_Data:1304 | FPExtensions.GetChanges | ROW_ID |
+| FP_UpdateBatch | Save_Data:1528, SaveExcelRows:3012, call_Excel_Row_Validation:3558, Save_Data:1618, SaveExcelRows:3028, Save_Data:1730, SaveExcelRows:3182, Save_Data:1552 | DataService.FP_UpdateBatch | COUNT, RESULT |
+| SetManualCondition | btnSql_Click:1647, btnSql_Click:1648, btnSql_Click:1649, btnSql_Click:1650, btnSql_Click:1651, btnSql_Click:1652, btnSql_Click:1653, btnSql_Click:1654 | BaseForm.SetManualCondition | ControlName, ControlValue |
+| SetRowVisibleOnMeasureDatatypeCategory | CreateFilterDataSet:1928, CreateFilterDataSet:2020, CreateFilterDataSet:2119, CreateFilterDataSet:1952 | MeasureService.SetRowVisibleOnMeasureDatatypeCategory | CATEGORY_ID, DATA_TYPE, MEASURE_ID, _MM_ |
+| SetRowVisibleOnDatatypeCategory | CreateFilterDataSet:1929, CreateFilterDataSet:2021, CreateFilterDataSet:2120, CreateFilterDataSet:1953 | MeasureService.SetRowVisibleOnDatatypeCategory | CATEGORY_ID, DATA_TYPE, _MM_ |
+| FP_Log | call_Excel_Col_Save:2896, call_Excel_Col_Save:2917, call_Excel_Col_Save:2962, call_Excel_Col_Save:2965, call_Excel_Col_Save:2968, SaveExcelRows:2985, SaveExcelRows:3011, SaveExcelRows:3015 | DataService.FP_Log | LOGTYPE, NOTE, USER_ID |
+| FP_PseudoBatch | call_Excel_Col_Validation:3215, call_Excel_Row_Validation:3504, call_Excel_Row_Validation:3470, call_Excel_Row_Validation:3629, call_Excel_Col_Validation:3242, call_Excel_Row_Validation:3539, Save_Data:696, Save_Data:697 | DataService.FP_PseudoBatch | COUNT, EXCEPTION, RESULT |
+| GetProdType | mcbo_division_changed:4848, GetProdType:2456, mcbo_division_changed:5417, mcbo_plant_changed:5433, GetProdType:2552, mcbo_plant_changed:4747, mcbo_division_changed:4770 | DataService.GetProdType | CODE, DIVISION_ID, NAME |
 | GetInnerTable | SetChangeControl:273, SetChangeControl:282, SetChangeControl:290, SetChangeControl:298, SetChangeControl:306, SetChangeControl:315, SetChangeControl:323, GetPlanGroup:2303 | DataService.GetInnerTable | ACTIVE_FLAG, ALL_LINE, AMEND_FLAG, AMEND_INSTANCE, AMEND_MAIN_FLAG, AMEND_UI_NAME, CODE, CONFIRM_AREA, DIVISION_ID, DIVISION_NAME, FACTORY_ID, FACTORY_NAME, INSTANCE_ID, INSTANCE_NAME, IN_ACT, IS_SAME_PLAN_ID, LINE_AUTH, LINE_ID, LINE_NAME, NAME, OPERATION_ID, OPERATION_NAME, PLANT_ID, PLANT_NAME, SHOP_GROUP_ID, SITE_ID, SITE_NAME, SORT_ORDER, USE_FLAG, USE_WOW_STATUS, VERSION_YN |
-| EditQuery | RefreshHeader:472, Query:660, RefreshHeader:566, Query:779, RefreshHeader:469, RefreshHeader:478, RefreshHeader:628 | FPExtensions.EditQuery | ROW_ID |
 | ShowMemoLine | RefreshHeader:586, RefreshHeader:707 | MemoService.ShowMemoLine | ATTR1, ATTR2, ATTRIBUTE10, ATTRIBUTE2, COLOR_A, COLOR_B, DATA_TYPE, Default, ELECTRODE_TYPE, EQUIPMENT_ID, INSTANCE_ID, ITEM_ID, PRODUCTION_TYPE, SEGMENT1, UI_COLOR, UI_DESC, UI_PARAM, chk_day |
 | ApplyMemoTextLine | Query:659, Query:778 | MemoService.ApplyMemoTextLine | ATTR2, CATEGORY_ID, COMPANY_ID, DATA_TYPE, DIVISION_ID, ELECTRODE_TYPE, EQUIPMENT_ID, FACTORY_ID, ITEM_ID, LINE_ID, MARKET, MEMO, OPERATION_ID, PLANT_ID, PLAN_DATE, PRODUCTION_TYPE, TOP_ITEM_ID |
 | ApplyMemoTagLine | Query:662, Query:781 | MemoService.ApplyMemoTagLine | CATEGORY_ID, COMPANY_ID, DATA_TYPE, DIVISION_ID, ELECTRODE_TYPE, FACTORY_ID, ITEM_ID, LINE_ID, MARKET, OPERATION_ID, PLANT_ID, PLAN_DATE, PRODUCTION_TYPE, TOP_ITEM_ID |
-| GetChanges | Save_Data:1357, Save_Data:1469, Save_Data:1304, Save_Data:1280 | FPExtensions.GetChanges | ROW_ID |
-| FP_UpdateBatch | Save_Data:1618, SaveExcelRows:3028, Save_Data:1730, SaveExcelRows:3182, Save_Data:703, Save_Data:1552, SaveExcelRows:3039, call_Excel_Row_Validation:3593 | DataService.FP_UpdateBatch | COUNT, RESULT |
-| SetRowVisibleOnMeasureDatatypeCategory | CreateFilterDataSet:2020, CreateFilterDataSet:2119, CreateFilterDataSet:1952, CreateFilterDataSet:1928 | MeasureService.SetRowVisibleOnMeasureDatatypeCategory | CATEGORY_ID, DATA_TYPE, MEASURE_ID, _MM_ |
-| SetRowVisibleOnDatatypeCategory | CreateFilterDataSet:2021, CreateFilterDataSet:2120, CreateFilterDataSet:1953, CreateFilterDataSet:1929 | MeasureService.SetRowVisibleOnDatatypeCategory | CATEGORY_ID, DATA_TYPE, _MM_ |
-| GetProdType | GetProdType:2456, mcbo_division_changed:5417, mcbo_plant_changed:5433, GetProdType:2552, mcbo_plant_changed:4747, mcbo_division_changed:4770, mcbo_division_changed:4848 | DataService.GetProdType | CODE, DIVISION_ID, NAME |
-| FP_Log | call_Excel_Col_Save:2904, call_Excel_Col_Save:2925, call_Excel_Col_Save:2978, call_Excel_Col_Save:2981, call_Excel_Col_Save:2984, SaveExcelRows:3001, SaveExcelRows:3027, SaveExcelRows:3031 | DataService.FP_Log | LOGTYPE, NOTE, USER_ID |
-| FP_PseudoBatch | call_Excel_Row_Validation:3470, call_Excel_Row_Validation:3629, Save_Data:696, Save_Data:697, call_Excel_Col_Validation:3242, call_Excel_Row_Validation:3539, call_Excel_Col_Validation:3215, call_Excel_Row_Validation:3504 | DataService.FP_PseudoBatch | COUNT, EXCEPTION, RESULT |
 | FP_Log2 | cbo_plan_group_changed:5386, cbo_plan_group_changed:5392 | DataService.FP_Log2 | LOGTYPE, NOTE, USER_ID |
 | CommonDefaultLineCheck | DefaultLineCheck:819, DefaultLineCheck:730 | ExcelService.CommonDefaultLineCheck | BUCKET_FROM, BUCKET_TO, MESSAGE, QTY |
-| SetManualCondition | btnSql_Click:1671, btnSql_Click:1672, btnSql_Click:1673, btnSql_Click:1674, btnSql_Click:1675, btnSql_Click:1676, btnSql_Click:1677, btnSql_Click:1678 | BaseForm.SetManualCondition | ControlName, ControlValue |
-| LoadAmendColumn | RefreshHeader:598 | MeasureService.LoadAmendColumn | DAYTAG, MONTHTAG, WEEKTAG |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
@@ -1506,250 +1506,6 @@
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:320 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:321 |
 | this | Load | Form_Load | .ctor:158 |
-| this | Load | Form_Load | .ctor:150 |
-| cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:356 |
-| mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:357 |
-| sCalendar_planday | ValueChanged | planday_changed | InitEvent:358 |
-| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | InitEvent:359 |
-| mcbo_division | SelectedIndexChanged | mcbo_division_changed | InitEvent:361 |
-| mcbo_site | SelectedIndexChanged | mcbo_site_changed | InitEvent:362 |
-| mcbo_plant | SelectedIndexChanged | mcbo_plant_changed | InitEvent:363 |
-| mcbo_factory | SelectedIndexChanged | mcbo_factory_changed | InitEvent:364 |
-| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitEvent:365 |
-| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitEvent:366 |
-| edt_PjtGroup | TextChanged | edtPjtGroup_TextChanged | InitEvent:368 |
-| edt_topItem | TextChanged | edt_topItem_TextChanged | InitEvent:369 |
-| edt_item | TextChanged | edt_item_TextChanged | InitEvent:370 |
-| tbNickName | BeforeOpenSearch | tbNickName_BeforeOpenSearch | InitEvent:372 |
-| tbNickName | OnSearchConditionChanged | tbNickName_OnSearchConditionChanged | InitEvent:373 |
-| mcbo_prodtype | SelectedIndexChanged | mcbo_prodtype_changed | InitEvent:375 |
-| dCalendar_planrange | ValueChanged | dCalendar_changed | InitEvent:377 |
-| chk_all_line | CheckedChanged | chk_allLine_CheckedChanged | InitEvent:379 |
-| chk_Info | CheckedChanged | chk_Info_CheckedChanged | InitEvent:380 |
-| popSql | OnSql | RunSqlSource | btnSql_Click:1730 |
-| bucke_menu | Click | onZeroBucketMenu | spdMain_CellClick:5300 |
-| alarm_menu | Click | onAlarmMenu | spdMain_CellClick:5314 |
-| memo_menu | Click | onMemoMenu | spdMain_CellClick:5321 |
-| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:5338 |
-| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:5350 |
-| nlfamend_menu | Click | onNLFAmendMenu | spdMain_CellClick:5357 |
-| sCalendar_planday | ValueChanged | planday_changed | btnCreatePlan_Click:5951 |
-| sCalendar_planday | DateTimeChanged | planday_changed | btnCreatePlan_Click:5953 |
-| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | cbo_fpplanid_DropDown:6483 |
-| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | cbo_fpplanid_DropDown:6486 |
-| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:439 |
-| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:477 |
-| this | Load | MeasureSetForm_Load | InitializeComponent:503 |
-| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:504 |
-| this | Load | Form_Load | .ctor:156 |
-| dateRange | ValueChanged | dateRange_ValueChanged | Form_Load:171 |
-| this.radioMPP | CheckedChanged | radioMPP_CheckedChanged | InitializeComponent:267 |
-| this.radioWPP | CheckedChanged | radioWPP_CheckedChanged | InitializeComponent:305 |
-| this.btnSave | Click | btnSave_Click | InitializeComponent:379 |
-| this.btnClose | Click | btnClose_Click | InitializeComponent:429 |
-| this.btnFind | Click | btnFind_Click | InitializeComponent:468 |
-| this.btnDownload | Click | btnDownload_Click | InitializeComponent:507 |
-| this.btnUpload | Click | btnUpload_Click | InitializeComponent:546 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:757 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:758 |
-| this.btnToggleSave | Click | btnToggleSave_Click | InitializeComponent:309 |
-| this.chk_Info | CheckedChanged | chk_Info_CheckedChanged_1 | InitializeComponent:482 |
-| this.cbo_fpplanid | DropDown | cbo_fpplanid_DropDown | InitializeComponent:786 |
-| this.btnSql | Click | btnSql_Click | InitializeComponent:1072 |
-| this.btnExcelImport | Click | btnExcelImport_Click | InitializeComponent:1112 |
-| this.btnStatus | Click | btnStatus_Click | InitializeComponent:1435 |
-| this.btnSSP | Click | btnSSP_Click | InitializeComponent:1472 |
-| this.btnMRP | Click | btnMRP_Click | InitializeComponent:1509 |
-| this.btnReplan | Click | btnReplan_Click | InitializeComponent:1546 |
-| this.btnMemo | Click | btnMemo_Click | InitializeComponent:1583 |
-| this.spdMain | ClipboardChanged | spdMain_ClipboardChanged | InitializeComponent:1595 |
-| this.spdMain | ChildControlDeactivated | spdMain_ChildControlDeactivated | InitializeComponent:1596 |
-| this.spdMain | EditModeOn | spdMain_EditModeOn | InitializeComponent:1597 |
-| this.spdMain | EditModeOff | spdMain_EditModeOff | InitializeComponent:1598 |
-| this.spdMain | ClipboardPasting | spdMain_ClipboardPasting | InitializeComponent:1599 |
-| this.spdMain | ClipboardPasted | spdMain_ClipboardPasted | InitializeComponent:1600 |
-| this.spdMain | ActiveSheetChanged | spdMain_ActiveSheetChanged | InitializeComponent:1601 |
-| this.spdMain | TableChanged | spdMain_TableChanged | InitializeComponent:1602 |
-| this.spdMain | Change | spdMain_Change | InitializeComponent:1603 |
-| this.spdMain | DragFillBlockCompleted | spdMain_DragFillBlockCompleted | InitializeComponent:1604 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:1605 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:1606 |
-| this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:1607 |
-| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:1608 |
-| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:1609 |
-| this.spdMain | EditorFocused | spdMain_EditorFocused | InitializeComponent:1610 |
-| this.spdMain | SubEditorClosed | spdMain_SubEditorClosed | InitializeComponent:1611 |
-| this.spdMain | SubEditorOpening | spdMain_SubEditorOpening | InitializeComponent:1612 |
-| this.spdMain | ClipboardChanging | spdMain_ClipboardChanging | InitializeComponent:1613 |
-| this.spdMain | TextChanged | spdMain_TextChanged | InitializeComponent:1614 |
-| this.spdMain | Enter | spdMain_Enter | InitializeComponent:1615 |
-| this.spdMain | KeyDown | spdMain_KeyDown | InitializeComponent:1616 |
-| this.spdMain | Leave | spdMain_Leave | InitializeComponent:1617 |
-| this.spdMain | Validating | spdMain_Validating | InitializeComponent:1618 |
-| this.spdMain | Validated | spdMain_Validated | InitializeComponent:1619 |
-| this.button1 | Click | button1_Click | InitializeComponent:1748 |
-| this.btnDppWppCopyDwSubmit | Click | btnDppWppCopyDwSubmit_Click | InitializeComponent:1934 |
-| this.btnMenu | Click | btnMenu_Click | InitializeComponent:2135 |
-| this.btnRelease | Click | btnRelease_Click | InitializeComponent:2173 |
-| this.btnCreatePlan | Click | btnCreatePlan_Click | InitializeComponent:2211 |
-| this.btn_bucket | Click | btnBucket_Click | InitializeComponent:2249 |
-| this.btn_category | Click | btnCatagory_Click | InitializeComponent:2287 |
-| this.btn_column | Click | btnColumn_Click | InitializeComponent:2325 |
-| this.btnDWSubmit | Click | btnDwSubmit_Click | InitializeComponent:2406 |
-| this | Resize | FP00602_Plan_Amend_Line_Assy_Resize | InitializeComponent:2419 |
-| this | Load | Form_Load | .ctor:158 |
-| this.btnClose | Click | btnClose_Click | InitializeComponent:152 |
-| this.btnDownload | Click | btnDownload_Click | InitializeComponent:192 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:245 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:246 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:274 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:354 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:355 |
-| this | Load | Form_Load | .ctor:95 |
-| this | Load | Form_Load | .ctor:146 |
-| cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:450 |
-| mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:451 |
-| sCalendar_planday | ValueChanged | planday_changed | InitEvent:452 |
-| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | InitEvent:453 |
-| mcbo_division | SelectedIndexChanged | mcbo_division_changed | InitEvent:455 |
-| mcbo_site | SelectedIndexChanged | mcbo_site_changed | InitEvent:456 |
-| mcbo_plant | SelectedIndexChanged | mcbo_plant_changed | InitEvent:457 |
-| mcbo_factory | SelectedIndexChanged | mcbo_factory_changed | InitEvent:458 |
-| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitEvent:459 |
-| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitEvent:460 |
-| edt_PjtGroup | TextChanged | edtPjtGroup_TextChanged | InitEvent:462 |
-| edt_topItem | TextChanged | edt_topItem_TextChanged | InitEvent:463 |
-| edt_item | TextChanged | edt_item_TextChanged | InitEvent:464 |
-| tbNickName | BeforeOpenSearch | tbNickName_BeforeOpenSearch | InitEvent:466 |
-| tbNickName | OnSearchConditionChanged | tbNickName_OnSearchConditionChanged | InitEvent:467 |
-| mcbo_prodtype | SelectedIndexChanged | mcbo_prodtype_changed | InitEvent:469 |
-| dCalendar_planrange | ValueChanged | dCalendar_changed | InitEvent:471 |
-| chk_allLine | CheckedChanged | chk_allLine_CheckedChanged | InitEvent:473 |
-| chk_Info | CheckedChanged | chk_Info_CheckedChanged | InitEvent:474 |
-| popSql | OnSql | RunSqlSource | btnSql_Click:1842 |
-| bucke_menu | Click | onZeroBucketMenu | spdMain_CellClick:6138 |
-| alarm_menu | Click | onAlarmMenu | spdMain_CellClick:6152 |
-| memo_menu | Click | onMemoMenu | spdMain_CellClick:6159 |
-| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:6176 |
-| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:6188 |
-| nlfamend_menu | Click | onNLFAmendMenu | spdMain_CellClick:6195 |
-| this | Load | Form_Load | .ctor:112 |
-| cbo_market | SelectedIndexChanged | cbo_market_changed | InitEvent:368 |
-| cbo_prodtype | SelectedIndexChanged | cbo_prodtype_changed | InitEvent:369 |
-| rdo_uom | SelectedIndexChanged | rdo_uom_SelectedIndexChanged | InitEvent:371 |
-| this.dpPlanDate | ValueChanged | dpPlanDate_ValueChanged | InitEvent:373 |
-| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_market_changed:387 |
-| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_market_changed:389 |
-| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_prodtype_changed:444 |
-| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_prodtype_changed:446 |
-| cbo_prodtype | SelectedIndexChanged | cbo_prodtype_changed | cbo_prodtype_changed:452 |
-| cbo_prodtype | SelectedIndexChanged | cbo_prodtype_changed | cbo_prodtype_changed:454 |
-| dpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:787 |
-| dpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:805 |
-| this.btnToggleSave | Click | btnToggleSave_Click | InitializeComponent:310 |
-| this.chk_Info | CheckedChanged | chk_Info_CheckedChanged_1 | InitializeComponent:483 |
-| this.cbo_fpplanid | DropDown | cbo_fpplanid_DropDown | InitializeComponent:787 |
-| this.btnSql | Click | btnSql_Click | InitializeComponent:1073 |
-| this.btnExcelImport | Click | btnExcelImport_Click | InitializeComponent:1113 |
-| this.btnStatus | Click | btnStatus_Click | InitializeComponent:1436 |
-| this.btnSSP | Click | btnSSP_Click | InitializeComponent:1473 |
-| this.btnMRP | Click | btnMRP_Click | InitializeComponent:1510 |
-| this.btnMemo | Click | btnMemo_Click | InitializeComponent:1547 |
-| this.spdMain | ClipboardChanged | spdMain_ClipboardChanged | InitializeComponent:1559 |
-| this.spdMain | ChildControlDeactivated | spdMain_ChildControlDeactivated | InitializeComponent:1560 |
-| this.spdMain | EditModeOn | spdMain_EditModeOn | InitializeComponent:1561 |
-| this.spdMain | EditModeOff | spdMain_EditModeOff | InitializeComponent:1562 |
-| this.spdMain | ClipboardPasting | spdMain_ClipboardPasting | InitializeComponent:1563 |
-| this.spdMain | ClipboardPasted | spdMain_ClipboardPasted | InitializeComponent:1564 |
-| this.spdMain | ActiveSheetChanged | spdMain_ActiveSheetChanged | InitializeComponent:1565 |
-| this.spdMain | TableChanged | spdMain_TableChanged | InitializeComponent:1566 |
-| this.spdMain | Change | spdMain_Change | InitializeComponent:1567 |
-| this.spdMain | DragFillBlockCompleted | spdMain_DragFillBlockCompleted | InitializeComponent:1568 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:1569 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:1570 |
-| this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:1571 |
-| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:1572 |
-| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:1573 |
-| this.spdMain | EditorFocused | spdMain_EditorFocused | InitializeComponent:1574 |
-| this.spdMain | SubEditorClosed | spdMain_SubEditorClosed | InitializeComponent:1575 |
-| this.spdMain | SubEditorOpening | spdMain_SubEditorOpening | InitializeComponent:1576 |
-| this.spdMain | ClipboardChanging | spdMain_ClipboardChanging | InitializeComponent:1577 |
-| this.spdMain | TextChanged | spdMain_TextChanged | InitializeComponent:1578 |
-| this.spdMain | Enter | spdMain_Enter | InitializeComponent:1579 |
-| this.spdMain | KeyDown | spdMain_KeyDown | InitializeComponent:1580 |
-| this.spdMain | Leave | spdMain_Leave | InitializeComponent:1581 |
-| this.spdMain | Validating | spdMain_Validating | InitializeComponent:1582 |
-| this.spdMain | Validated | spdMain_Validated | InitializeComponent:1583 |
-| this.button1 | Click | button1_Click | InitializeComponent:1711 |
-| this.btnDWSubmit | Click | btnDwSubmit_Click | InitializeComponent:1897 |
-| this.btnDppWppCopyDwSubmit | Click | btnDppWppCopyDwSubmit_Click | InitializeComponent:1935 |
-| this.btnMenu | Click | btnMenu_Click | InitializeComponent:2136 |
-| this.btnRelease2 | Click | btnRelease_Click | InitializeComponent:2174 |
-| this.btnCreatePlan2 | Click | btnCreatePlan_Click | InitializeComponent:2212 |
-| this.btn_bucket | Click | btnBucket_Click | InitializeComponent:2250 |
-| this.btn_category | Click | btnCatagory_Click | InitializeComponent:2288 |
-| this.btn_column | Click | btnColumn_Click | InitializeComponent:2326 |
-| this | Resize | FP00602_Plan_Amend_Line_Assy_Resize | InitializeComponent:2381 |
-| this.btnLine | Click | btnLine_Click | InitializeComponent:463 |
-| this.btnItem | Click | btnItem_Click | InitializeComponent:518 |
-| this.btnClose | Click | btnClose_Click | InitializeComponent:1476 |
-| this.btnSave | Click | btnSave_Click | InitializeComponent:1515 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:135 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:136 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected_1 | InitializeComponent:321 |
-| this | Load | Form_Load | .ctor:95 |
-| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:427 |
-| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:465 |
-| this | Load | MeasureSetForm_Load | InitializeComponent:491 |
-| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:492 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:210 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:265 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:266 |
-| this | Load | Form_Load | .ctor:95 |
-| this | Load | Form_Load | .ctor:116 |
-| cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:353 |
-| mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:354 |
-| sCalendar_planday | ValueChanged | planday_changed | InitEvent:355 |
-| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | InitEvent:356 |
-| mcbo_division | SelectedIndexChanged | mcbo_division_changed | InitEvent:358 |
-| mcbo_site | SelectedIndexChanged | mcbo_site_changed | InitEvent:359 |
-| mcbo_plant | SelectedIndexChanged | mcbo_plant_changed | InitEvent:360 |
-| mcbo_factory | SelectedIndexChanged | mcbo_factory_changed | InitEvent:361 |
-| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitEvent:362 |
-| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitEvent:363 |
-| edt_PjtGroup | TextChanged | edtPjtGroup_TextChanged | InitEvent:365 |
-| edt_topItem | TextChanged | edt_topItem_TextChanged | InitEvent:366 |
-| edt_item | TextChanged | edt_item_TextChanged | InitEvent:367 |
-| tbNickName | BeforeOpenSearch | tbNickName_BeforeOpenSearch | InitEvent:369 |
-| tbNickName | OnSearchConditionChanged | tbNickName_OnSearchConditionChanged | InitEvent:370 |
-| mcbo_prodtype | SelectedIndexChanged | mcbo_prodtype_changed | InitEvent:372 |
-| dCalendar_planrange | ValueChanged | dCalendar_changed | InitEvent:374 |
-| chk_allLine | CheckedChanged | chk_allLine_CheckedChanged | InitEvent:376 |
-| chk_Info | CheckedChanged | chk_Info_CheckedChanged | InitEvent:377 |
-| spdMain | CellClick | spdMain_CellClick2 | InitEvent:379 |
-| popSql | OnSql | RunSqlSource | btnSql_Click:1663 |
-| bucke_menu | Click | onZeroBucketMenu | spdMain_CellClick2:4517 |
-| memo_menu | Click | onMemoMenu | spdMain_CellClick2:4532 |
-| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick2:4547 |
-| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick2:4559 |
-| nlfamend_menu | Click | onNLFAmendMenu | spdMain_CellClick2:4566 |
-| this | Load | Form_Load | .ctor:143 |
-| dateRange | ValueChanged | dateRange_ValueChanged | Form_Load:158 |
-| this.radioMPP | CheckedChanged | radioMPP_CheckedChanged | InitializeComponent:266 |
-| this.radioWPP | CheckedChanged | radioWPP_CheckedChanged | InitializeComponent:304 |
-| this.btnSave | Click | btnSave_Click | InitializeComponent:378 |
-| this.btnClose | Click | btnClose_Click | InitializeComponent:428 |
-| this.btnFind | Click | btnFind_Click | InitializeComponent:467 |
-| this.btnDownload | Click | btnDownload_Click | InitializeComponent:506 |
-| this.btnUpload | Click | btnUpload_Click | InitializeComponent:545 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:758 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:759 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:175 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:222 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:223 |
-| this | Load | Form_Load | .ctor:97 |
-| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitControls:132 |
-| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitControls:133 |
 | this | Load | Form_Load | .ctor:118 |
 | cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:343 |
 | mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:344 |
@@ -1820,39 +1576,283 @@
 | this.btn_category | Click | btnCatagory_Click | InitializeComponent:2221 |
 | this.btn_column | Click | btnColumn_Click | InitializeComponent:2259 |
 | this | Resize | FP00602_Plan_Amend_Line_Assy_Resize | InitializeComponent:2314 |
+| this | Load | Form_Load | .ctor:150 |
+| cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:356 |
+| mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:357 |
+| sCalendar_planday | ValueChanged | planday_changed | InitEvent:358 |
+| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | InitEvent:359 |
+| mcbo_division | SelectedIndexChanged | mcbo_division_changed | InitEvent:361 |
+| mcbo_site | SelectedIndexChanged | mcbo_site_changed | InitEvent:362 |
+| mcbo_plant | SelectedIndexChanged | mcbo_plant_changed | InitEvent:363 |
+| mcbo_factory | SelectedIndexChanged | mcbo_factory_changed | InitEvent:364 |
+| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitEvent:365 |
+| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitEvent:366 |
+| edt_PjtGroup | TextChanged | edtPjtGroup_TextChanged | InitEvent:368 |
+| edt_topItem | TextChanged | edt_topItem_TextChanged | InitEvent:369 |
+| edt_item | TextChanged | edt_item_TextChanged | InitEvent:370 |
+| tbNickName | BeforeOpenSearch | tbNickName_BeforeOpenSearch | InitEvent:372 |
+| tbNickName | OnSearchConditionChanged | tbNickName_OnSearchConditionChanged | InitEvent:373 |
+| mcbo_prodtype | SelectedIndexChanged | mcbo_prodtype_changed | InitEvent:375 |
+| dCalendar_planrange | ValueChanged | dCalendar_changed | InitEvent:377 |
+| chk_all_line | CheckedChanged | chk_allLine_CheckedChanged | InitEvent:379 |
+| chk_Info | CheckedChanged | chk_Info_CheckedChanged | InitEvent:380 |
+| popSql | OnSql | RunSqlSource | btnSql_Click:1730 |
+| bucke_menu | Click | onZeroBucketMenu | spdMain_CellClick:5300 |
+| alarm_menu | Click | onAlarmMenu | spdMain_CellClick:5314 |
+| memo_menu | Click | onMemoMenu | spdMain_CellClick:5321 |
+| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:5338 |
+| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:5350 |
+| nlfamend_menu | Click | onNLFAmendMenu | spdMain_CellClick:5357 |
+| sCalendar_planday | ValueChanged | planday_changed | btnCreatePlan_Click:5951 |
+| sCalendar_planday | DateTimeChanged | planday_changed | btnCreatePlan_Click:5953 |
+| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | cbo_fpplanid_DropDown:6483 |
+| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | cbo_fpplanid_DropDown:6486 |
+| this.btnToggleSave | Click | btnToggleSave_Click | InitializeComponent:309 |
+| this.chk_Info | CheckedChanged | chk_Info_CheckedChanged_1 | InitializeComponent:482 |
+| this.cbo_fpplanid | DropDown | cbo_fpplanid_DropDown | InitializeComponent:786 |
+| this.btnSql | Click | btnSql_Click | InitializeComponent:1072 |
+| this.btnExcelImport | Click | btnExcelImport_Click | InitializeComponent:1112 |
+| this.btnStatus | Click | btnStatus_Click | InitializeComponent:1435 |
+| this.btnSSP | Click | btnSSP_Click | InitializeComponent:1472 |
+| this.btnMRP | Click | btnMRP_Click | InitializeComponent:1509 |
+| this.btnReplan | Click | btnReplan_Click | InitializeComponent:1546 |
+| this.btnMemo | Click | btnMemo_Click | InitializeComponent:1583 |
+| this.spdMain | ClipboardChanged | spdMain_ClipboardChanged | InitializeComponent:1595 |
+| this.spdMain | ChildControlDeactivated | spdMain_ChildControlDeactivated | InitializeComponent:1596 |
+| this.spdMain | EditModeOn | spdMain_EditModeOn | InitializeComponent:1597 |
+| this.spdMain | EditModeOff | spdMain_EditModeOff | InitializeComponent:1598 |
+| this.spdMain | ClipboardPasting | spdMain_ClipboardPasting | InitializeComponent:1599 |
+| this.spdMain | ClipboardPasted | spdMain_ClipboardPasted | InitializeComponent:1600 |
+| this.spdMain | ActiveSheetChanged | spdMain_ActiveSheetChanged | InitializeComponent:1601 |
+| this.spdMain | TableChanged | spdMain_TableChanged | InitializeComponent:1602 |
+| this.spdMain | Change | spdMain_Change | InitializeComponent:1603 |
+| this.spdMain | DragFillBlockCompleted | spdMain_DragFillBlockCompleted | InitializeComponent:1604 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:1605 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:1606 |
+| this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:1607 |
+| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:1608 |
+| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:1609 |
+| this.spdMain | EditorFocused | spdMain_EditorFocused | InitializeComponent:1610 |
+| this.spdMain | SubEditorClosed | spdMain_SubEditorClosed | InitializeComponent:1611 |
+| this.spdMain | SubEditorOpening | spdMain_SubEditorOpening | InitializeComponent:1612 |
+| this.spdMain | ClipboardChanging | spdMain_ClipboardChanging | InitializeComponent:1613 |
+| this.spdMain | TextChanged | spdMain_TextChanged | InitializeComponent:1614 |
+| this.spdMain | Enter | spdMain_Enter | InitializeComponent:1615 |
+| this.spdMain | KeyDown | spdMain_KeyDown | InitializeComponent:1616 |
+| this.spdMain | Leave | spdMain_Leave | InitializeComponent:1617 |
+| this.spdMain | Validating | spdMain_Validating | InitializeComponent:1618 |
+| this.spdMain | Validated | spdMain_Validated | InitializeComponent:1619 |
+| this.button1 | Click | button1_Click | InitializeComponent:1748 |
+| this.btnDppWppCopyDwSubmit | Click | btnDppWppCopyDwSubmit_Click | InitializeComponent:1934 |
+| this.btnMenu | Click | btnMenu_Click | InitializeComponent:2135 |
+| this.btnRelease | Click | btnRelease_Click | InitializeComponent:2173 |
+| this.btnCreatePlan | Click | btnCreatePlan_Click | InitializeComponent:2211 |
+| this.btn_bucket | Click | btnBucket_Click | InitializeComponent:2249 |
+| this.btn_category | Click | btnCatagory_Click | InitializeComponent:2287 |
+| this.btn_column | Click | btnColumn_Click | InitializeComponent:2325 |
+| this.btnDWSubmit | Click | btnDwSubmit_Click | InitializeComponent:2406 |
+| this | Resize | FP00602_Plan_Amend_Line_Assy_Resize | InitializeComponent:2419 |
+| this | Load | Form_Load | .ctor:146 |
+| cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:450 |
+| mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:451 |
+| sCalendar_planday | ValueChanged | planday_changed | InitEvent:452 |
+| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | InitEvent:453 |
+| mcbo_division | SelectedIndexChanged | mcbo_division_changed | InitEvent:455 |
+| mcbo_site | SelectedIndexChanged | mcbo_site_changed | InitEvent:456 |
+| mcbo_plant | SelectedIndexChanged | mcbo_plant_changed | InitEvent:457 |
+| mcbo_factory | SelectedIndexChanged | mcbo_factory_changed | InitEvent:458 |
+| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitEvent:459 |
+| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitEvent:460 |
+| edt_PjtGroup | TextChanged | edtPjtGroup_TextChanged | InitEvent:462 |
+| edt_topItem | TextChanged | edt_topItem_TextChanged | InitEvent:463 |
+| edt_item | TextChanged | edt_item_TextChanged | InitEvent:464 |
+| tbNickName | BeforeOpenSearch | tbNickName_BeforeOpenSearch | InitEvent:466 |
+| tbNickName | OnSearchConditionChanged | tbNickName_OnSearchConditionChanged | InitEvent:467 |
+| mcbo_prodtype | SelectedIndexChanged | mcbo_prodtype_changed | InitEvent:469 |
+| dCalendar_planrange | ValueChanged | dCalendar_changed | InitEvent:471 |
+| chk_allLine | CheckedChanged | chk_allLine_CheckedChanged | InitEvent:473 |
+| chk_Info | CheckedChanged | chk_Info_CheckedChanged | InitEvent:474 |
+| popSql | OnSql | RunSqlSource | btnSql_Click:1842 |
+| bucke_menu | Click | onZeroBucketMenu | spdMain_CellClick:6138 |
+| alarm_menu | Click | onAlarmMenu | spdMain_CellClick:6152 |
+| memo_menu | Click | onMemoMenu | spdMain_CellClick:6159 |
+| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:6176 |
+| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick:6188 |
+| nlfamend_menu | Click | onNLFAmendMenu | spdMain_CellClick:6195 |
+| this.btnToggleSave | Click | btnToggleSave_Click | InitializeComponent:310 |
+| this.chk_Info | CheckedChanged | chk_Info_CheckedChanged_1 | InitializeComponent:483 |
+| this.cbo_fpplanid | DropDown | cbo_fpplanid_DropDown | InitializeComponent:787 |
+| this.btnSql | Click | btnSql_Click | InitializeComponent:1073 |
+| this.btnExcelImport | Click | btnExcelImport_Click | InitializeComponent:1113 |
+| this.btnStatus | Click | btnStatus_Click | InitializeComponent:1436 |
+| this.btnSSP | Click | btnSSP_Click | InitializeComponent:1473 |
+| this.btnMRP | Click | btnMRP_Click | InitializeComponent:1510 |
+| this.btnMemo | Click | btnMemo_Click | InitializeComponent:1547 |
+| this.spdMain | ClipboardChanged | spdMain_ClipboardChanged | InitializeComponent:1559 |
+| this.spdMain | ChildControlDeactivated | spdMain_ChildControlDeactivated | InitializeComponent:1560 |
+| this.spdMain | EditModeOn | spdMain_EditModeOn | InitializeComponent:1561 |
+| this.spdMain | EditModeOff | spdMain_EditModeOff | InitializeComponent:1562 |
+| this.spdMain | ClipboardPasting | spdMain_ClipboardPasting | InitializeComponent:1563 |
+| this.spdMain | ClipboardPasted | spdMain_ClipboardPasted | InitializeComponent:1564 |
+| this.spdMain | ActiveSheetChanged | spdMain_ActiveSheetChanged | InitializeComponent:1565 |
+| this.spdMain | TableChanged | spdMain_TableChanged | InitializeComponent:1566 |
+| this.spdMain | Change | spdMain_Change | InitializeComponent:1567 |
+| this.spdMain | DragFillBlockCompleted | spdMain_DragFillBlockCompleted | InitializeComponent:1568 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:1569 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:1570 |
+| this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:1571 |
+| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:1572 |
+| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:1573 |
+| this.spdMain | EditorFocused | spdMain_EditorFocused | InitializeComponent:1574 |
+| this.spdMain | SubEditorClosed | spdMain_SubEditorClosed | InitializeComponent:1575 |
+| this.spdMain | SubEditorOpening | spdMain_SubEditorOpening | InitializeComponent:1576 |
+| this.spdMain | ClipboardChanging | spdMain_ClipboardChanging | InitializeComponent:1577 |
+| this.spdMain | TextChanged | spdMain_TextChanged | InitializeComponent:1578 |
+| this.spdMain | Enter | spdMain_Enter | InitializeComponent:1579 |
+| this.spdMain | KeyDown | spdMain_KeyDown | InitializeComponent:1580 |
+| this.spdMain | Leave | spdMain_Leave | InitializeComponent:1581 |
+| this.spdMain | Validating | spdMain_Validating | InitializeComponent:1582 |
+| this.spdMain | Validated | spdMain_Validated | InitializeComponent:1583 |
+| this.button1 | Click | button1_Click | InitializeComponent:1711 |
+| this.btnDWSubmit | Click | btnDwSubmit_Click | InitializeComponent:1897 |
+| this.btnDppWppCopyDwSubmit | Click | btnDppWppCopyDwSubmit_Click | InitializeComponent:1935 |
+| this.btnMenu | Click | btnMenu_Click | InitializeComponent:2136 |
+| this.btnRelease2 | Click | btnRelease_Click | InitializeComponent:2174 |
+| this.btnCreatePlan2 | Click | btnCreatePlan_Click | InitializeComponent:2212 |
+| this.btn_bucket | Click | btnBucket_Click | InitializeComponent:2250 |
+| this.btn_category | Click | btnCatagory_Click | InitializeComponent:2288 |
+| this.btn_column | Click | btnColumn_Click | InitializeComponent:2326 |
+| this | Resize | FP00602_Plan_Amend_Line_Assy_Resize | InitializeComponent:2381 |
+| this | Load | Form_Load | .ctor:116 |
+| cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:353 |
+| mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:354 |
+| sCalendar_planday | ValueChanged | planday_changed | InitEvent:355 |
+| cbo_fpplanid | SelectedIndexChanged | cbo_fpplanid_changed | InitEvent:356 |
+| mcbo_division | SelectedIndexChanged | mcbo_division_changed | InitEvent:358 |
+| mcbo_site | SelectedIndexChanged | mcbo_site_changed | InitEvent:359 |
+| mcbo_plant | SelectedIndexChanged | mcbo_plant_changed | InitEvent:360 |
+| mcbo_factory | SelectedIndexChanged | mcbo_factory_changed | InitEvent:361 |
+| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitEvent:362 |
+| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitEvent:363 |
+| edt_PjtGroup | TextChanged | edtPjtGroup_TextChanged | InitEvent:365 |
+| edt_topItem | TextChanged | edt_topItem_TextChanged | InitEvent:366 |
+| edt_item | TextChanged | edt_item_TextChanged | InitEvent:367 |
+| tbNickName | BeforeOpenSearch | tbNickName_BeforeOpenSearch | InitEvent:369 |
+| tbNickName | OnSearchConditionChanged | tbNickName_OnSearchConditionChanged | InitEvent:370 |
+| mcbo_prodtype | SelectedIndexChanged | mcbo_prodtype_changed | InitEvent:372 |
+| dCalendar_planrange | ValueChanged | dCalendar_changed | InitEvent:374 |
+| chk_allLine | CheckedChanged | chk_allLine_CheckedChanged | InitEvent:376 |
+| chk_Info | CheckedChanged | chk_Info_CheckedChanged | InitEvent:377 |
+| spdMain | CellClick | spdMain_CellClick2 | InitEvent:379 |
+| popSql | OnSql | RunSqlSource | btnSql_Click:1663 |
+| bucke_menu | Click | onZeroBucketMenu | spdMain_CellClick2:4517 |
+| memo_menu | Click | onMemoMenu | spdMain_CellClick2:4532 |
+| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick2:4547 |
+| bucke_menu | Click | onZeroMaterialMenu | spdMain_CellClick2:4559 |
+| nlfamend_menu | Click | onNLFAmendMenu | spdMain_CellClick2:4566 |
+| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:439 |
+| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:477 |
+| this | Load | MeasureSetForm_Load | InitializeComponent:503 |
+| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:504 |
+| this | Load | Form_Load | .ctor:156 |
+| dateRange | ValueChanged | dateRange_ValueChanged | Form_Load:171 |
+| this.radioMPP | CheckedChanged | radioMPP_CheckedChanged | InitializeComponent:267 |
+| this.radioWPP | CheckedChanged | radioWPP_CheckedChanged | InitializeComponent:305 |
+| this.btnSave | Click | btnSave_Click | InitializeComponent:379 |
+| this.btnClose | Click | btnClose_Click | InitializeComponent:429 |
+| this.btnFind | Click | btnFind_Click | InitializeComponent:468 |
+| this.btnDownload | Click | btnDownload_Click | InitializeComponent:507 |
+| this.btnUpload | Click | btnUpload_Click | InitializeComponent:546 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:757 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:758 |
+| this | Load | Form_Load | .ctor:158 |
+| this.btnClose | Click | btnClose_Click | InitializeComponent:152 |
+| this.btnDownload | Click | btnDownload_Click | InitializeComponent:192 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:245 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:246 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:274 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:354 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:355 |
+| this | Load | Form_Load | .ctor:95 |
+| this | Load | Form_Load | .ctor:112 |
+| cbo_market | SelectedIndexChanged | cbo_market_changed | InitEvent:368 |
+| cbo_prodtype | SelectedIndexChanged | cbo_prodtype_changed | InitEvent:369 |
+| rdo_uom | SelectedIndexChanged | rdo_uom_SelectedIndexChanged | InitEvent:371 |
+| this.dpPlanDate | ValueChanged | dpPlanDate_ValueChanged | InitEvent:373 |
+| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_market_changed:387 |
+| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_market_changed:389 |
+| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_prodtype_changed:444 |
+| cbo_market | SelectedIndexChanged | cbo_market_changed | cbo_prodtype_changed:446 |
+| cbo_prodtype | SelectedIndexChanged | cbo_prodtype_changed | cbo_prodtype_changed:452 |
+| cbo_prodtype | SelectedIndexChanged | cbo_prodtype_changed | cbo_prodtype_changed:454 |
+| dpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:787 |
+| dpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:805 |
+| this.btnLine | Click | btnLine_Click | InitializeComponent:463 |
+| this.btnItem | Click | btnItem_Click | InitializeComponent:518 |
+| this.btnClose | Click | btnClose_Click | InitializeComponent:1476 |
+| this.btnSave | Click | btnSave_Click | InitializeComponent:1515 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:135 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:136 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected_1 | InitializeComponent:321 |
+| this | Load | Form_Load | .ctor:95 |
+| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:427 |
+| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:465 |
+| this | Load | MeasureSetForm_Load | InitializeComponent:491 |
+| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:492 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:210 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:265 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:266 |
+| this | Load | Form_Load | .ctor:95 |
+| this | Load | Form_Load | .ctor:143 |
+| dateRange | ValueChanged | dateRange_ValueChanged | Form_Load:158 |
+| this.radioMPP | CheckedChanged | radioMPP_CheckedChanged | InitializeComponent:266 |
+| this.radioWPP | CheckedChanged | radioWPP_CheckedChanged | InitializeComponent:304 |
+| this.btnSave | Click | btnSave_Click | InitializeComponent:378 |
+| this.btnClose | Click | btnClose_Click | InitializeComponent:428 |
+| this.btnFind | Click | btnFind_Click | InitializeComponent:467 |
+| this.btnDownload | Click | btnDownload_Click | InitializeComponent:506 |
+| this.btnUpload | Click | btnUpload_Click | InitializeComponent:545 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:758 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:759 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:175 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:222 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:223 |
+| this | Load | Form_Load | .ctor:97 |
+| mcbo_operation | SelectedIndexChanged | mcbo_operation_changed | InitControls:132 |
+| mcbo_line | SelectedIndexChanged | mcbo_line_changed | InitControls:133 |
 
 ## 6. 컨트롤 (575개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 141 | layoutControlItem1, layoutControlItem2, layoutControlItem4, layoutControlItem2, layoutControlItem4, layoutControlItem5, layoutControlItem6, layoutControlItem7, lciMpphead, lciWpp, lciMpp, layoutControlItem3, planRange, layoutControlItem16, layoutControlItem5 … |
-| UsrButton | 70 | usrButton2, usrButton1, usrButton2, btnSave, btnClose, btnFind, btnDownload, btnUpload, btnToggleSave, btnSql, btnExcelImport, btnStatus, btnSSP, btnMRP, btnReplan … |
+| LayoutControlItem | 141 | layoutControlItem1, layoutControlItem2, layoutControlItem4, layoutControlItem16, layoutControlItem5, layoutControlItem7, lblSql, layoutControlItem2, layoutControlItem29, layoutControlItem22, lblData, layoutControlItem8, layoutControlItem19, layoutControlItem6, layoutControlItem20 … |
+| UsrButton | 70 | btnToggleSave, btnSql, btnExcelImport, btnStatus, btnDWSubmit, btnDppCopy, btnSSP, btnMRP, btnRelease, btnReplan, btnCreatePlan, btnMemo, usrButton2, btn_bucket, btn_category … |
 | CheckBox | 51 | chk_inventory, chk_capa, chk_target, chk_setup, chk_off, chk_result, chk_outqty, chk_inqty, chk_mpp_outqty, chk_mpp_inqty, chk_wpp_outqty, chk_wpp_inqty, chk_cell, chk_uom, chk_inventory_tot … |
-| Label | 43 | label8, label1, label4, label2, label3, txtBuilding, txtBasic, txtDesc, txtCreation, txtCreator, label7, label6, label5, label4, label2 … |
-| UsrTextBox | 30 | txtUserID, txtUserName, edt_PjtGroup, edt_item, edt_topItem, txtNickName, txtMaterial, txtModel, edt_PjtGroup, edt_item, edt_topItem, txtLocation, txtItem, txtElectrodType, txtBuilding … |
-| UsrLabel | 30 | usrLabel2, usrLabel1, txtReleaseAlert, txtPlanId, usrLabel2, txtReleaseAlert, txtPlanId, usrLabel2, usrLabel17, usrLabel16, usrLabel15, usrLabel14, usrLabel13, usrLabel12, usrLabel11 … |
-| Panel | 26 | panel6, panel1, panel2, panel3, infoPanel, menuPanel, panel2, panel5, panel3, panel4, panel1, infoPanel, menuPanel, panel2, panel5 … |
+| Label | 43 | label3, txtBuilding, txtBasic, txtDesc, txtCreation, txtCreator, label7, label6, label5, label4, label2, label1, label3, txtBuilding, txtBasic … |
+| UsrTextBox | 30 | txtUserID, txtUserName, edt_PjtGroup, edt_item, edt_topItem, edt_PjtGroup, edt_item, edt_topItem, edt_PjtGroup, edt_item, edt_topItem, txtNickName, txtMaterial, txtModel, txtLocation … |
+| UsrLabel | 30 | txtPlanId, usrLabel2, txtReleaseAlert, txtPlanId, usrLabel2, txtReleaseAlert, txtPlanId, usrLabel2, usrLabel2, usrLabel1, usrLabel17, usrLabel16, usrLabel15, usrLabel14, usrLabel13 … |
 | UsrCheckedList2 | 26 | mcbo_line, mcbo_division, mcbo_prodtype, mcbo_operation, mcbo_factory, mcbo_plant, mcbo_planner, mcbo_site, mcbo_line, mcbo_division, mcbo_prodtype, mcbo_operation, mcbo_factory, mcbo_plant, mcbo_planner … |
+| Panel | 26 | infoPanel, menuPanel, panel2, panel4, panel1, infoPanel, menuPanel, panel2, panel5, panel3, panel4, panel1, infoPanel, menuPanel, panel2 … |
 | UsrLayoutControl | 24 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1 … |
 | LayoutControlGroup | 24 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1 … |
-| EmptySpaceItem | 16 | emptySpaceItem3, emptySpaceItem1, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1, emptySpaceItem4, emptySpaceItem5 … |
+| EmptySpaceItem | 16 | emptySpaceItem3, emptySpaceItem1, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1 … |
 | UsrConditionPanel | 12 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
 | FpSpread | 11 | spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain |
 | SheetView | 11 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
-| UsrCombo | 8 | cbo_plan_group, cbo_fpplanid, cbo_plan_group, cbo_fpplanid, cbo_prodtype, cbo_market, cbo_plan_group, cbo_fpplanid |
+| UsrCombo | 8 | cbo_plan_group, cbo_fpplanid, cbo_plan_group, cbo_fpplanid, cbo_plan_group, cbo_fpplanid, cbo_prodtype, cbo_market |
 | ImageList | 7 | imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1 |
-| UsrCheckBox | 6 | chk_Info, chk_all_line, chk_Info, chk_allLine, chk_Info, chk_allLine |
+| UsrCheckBox | 6 | chk_Info, chk_allLine, chk_Info, chk_all_line, chk_Info, chk_allLine |
 | UsrButtonList | 5 | btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList |
-| UsrDateRangePicker2 | 4 | dateRange, rangePlanPeriod, dateRange, dCalendar_planrange |
+| UsrDateRangePicker2 | 4 | dCalendar_planrange, dateRange, rangePlanPeriod, dateRange |
+| Button | 4 | button1, btnMenu, button1, button1 |
 | UsrRadio | 4 | radioMPP, radioWPP, radioMPP, radioWPP |
-| Button | 4 | button1, button1, button1, btnMenu |
 | UsrPopupTextBox | 3 | tbNickName, tbNickName, tbNickName |
 | SplitContainer | 3 | splitter, splitter, splitter |
 | GroupBox | 3 | groupBox1, groupBox1, groupBox1 |
 | TextBox | 3 | tbLog, tbLog, tbLog |
 | DataGridView | 3 | dgEdit, dgEdit, dgEdit |
+| UsrDatePicker2 | 2 | sCalendar_planday, dpPlanDate |
 | UsrDatePickerWtWeek | 2 | sCalendar_planday, sCalendar_planday |
 | UsrDateRangePickerWtWeek | 2 | dCalendar_planrange, dCalendar_planrange |
-| UsrDatePicker2 | 2 | dpPlanDate, sCalendar_planday |
 | RadioGroup | 1 | rdo_uom |
 
 ## 7. 확인 필요 (12건)
@@ -1902,8 +1902,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: UserFindPopup, Amend, AutoExcelPopup, InvalidExcel, MaterialPopup, LinePopup, AddPdsPopup, Main
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:231, SetSheetHeaderColumn_FP@RefreshHeaderOnly:670, SetSheetHeaderColumn_FP@SetSpreadInit:225, SetSheetHeaderColumn_FP@SetSpreadInit:163, SetSheetHeaderColumn_FP@RefreshHeaderOnly:789, SetSheetHeaderColumn_FP@SetSpreadInit:155, SetSheetHeaderColumn_FP@RefreshHeaderOnly:784, SetSheetHeaderColumn_FP@SetSpreadInit:168, SetSheetHeaderColumn_FP@DrawNoDateHeader:832
+- 코드에서 생성하는 시트: UserFindPopup, Main, Amend, AutoExcelPopup, InvalidExcel, MaterialPopup, LinePopup, AddPdsPopup
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:231, SetSheetHeaderColumn_FP@DrawNoDateHeader:832, SetSheetHeaderColumn_FP@RefreshHeaderOnly:670, SetSheetHeaderColumn_FP@RefreshHeaderOnly:789, SetSheetHeaderColumn_FP@RefreshHeaderOnly:784, SetSheetHeaderColumn_FP@SetSpreadInit:225, SetSheetHeaderColumn_FP@SetSpreadInit:163, SetSheetHeaderColumn_FP@SetSpreadInit:155, SetSheetHeaderColumn_FP@SetSpreadInit:168
 - 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSheet
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

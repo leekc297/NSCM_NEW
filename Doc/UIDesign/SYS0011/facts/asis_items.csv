@@ -1,0 +1,48 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,btnRequest,SCM0008_Auth_Request.btnRequest,버튼,SCM0008_Auth_Request:35
+AC002,C,spdDivision,SCM0008_Auth_Request.spdDivision,그리드,SCM0008_Auth_Request:39
+AC003,C,spdDivision_Sheet1,SCM0008_Auth_Request.spdDivision_Sheet1,그리드,SCM0008_Auth_Request:40
+AC004,C,spdMain,SCM0008_Auth_Request.spdMain,그리드,SCM0008_Auth_Request:41
+AC005,C,spdMain_Sheet1,SCM0008_Auth_Request.spdMain_Sheet1,그리드,SCM0008_Auth_Request:42
+AC006,C,txtCellPhone,SCM0008_Auth_Request.txtCellPhone,입력칸,SCM0008_Auth_Request:45
+AC007,C,txtEMail,SCM0008_Auth_Request.txtEMail,입력칸,SCM0008_Auth_Request:46
+AC008,C,txtDeptName,SCM0008_Auth_Request.txtDeptName,입력칸,SCM0008_Auth_Request:47
+AC009,C,txtUserName,SCM0008_Auth_Request.txtUserName,입력칸,SCM0008_Auth_Request:48
+AC010,C,txtUserId,SCM0008_Auth_Request.txtUserId,입력칸,SCM0008_Auth_Request:49
+AC011,C,cboTimeZone,SCM0008_Auth_Request.cboTimeZone,콤보,SCM0008_Auth_Request:50
+AC012,C,cboLanguage,SCM0008_Auth_Request.cboLanguage,콤보,SCM0008_Auth_Request:51
+AC013,C,spdMyAuthList,SCM0008_Auth_Request.spdMyAuthList,그리드,SCM0008_Auth_Request:63
+AC014,C,spdMyAuthList_Sheet1,SCM0008_Auth_Request.spdMyAuthList_Sheet1,그리드,SCM0008_Auth_Request:64
+AC015,C,btnAdd,SCM0008_Auth_Request.btnAdd,버튼,SCM0008_Auth_Request:67
+AC016,C,btnAuthDelete,SCM0008_Auth_Request.btnAuthDelete,버튼,SCM0008_Auth_Request:68
+AE001,E,SCM0008_Auth_Request_Resize,SCM0008_Auth_Request.this Resize,처리 함수 SCM0008_Auth_Request_Resize,SCM0008_Auth_Request.InitializeComponent:943
+AE002,E,Form_Load,SCM0008_Auth_Request.this Load,처리 함수 Form_Load,SCM0008_Auth_Request..ctor:138
+AE003,E,SpdDivision_CellClick,SCM0008_Auth_Request.spdDivision CellClick,처리 함수 SpdDivision_CellClick,SCM0008_Auth_Request.InitEvent:342
+AE004,E,SpdMyAuthList_CellClick,SCM0008_Auth_Request.spdMyAuthList CellClick,처리 함수 SpdMyAuthList_CellClick,SCM0008_Auth_Request.InitEvent:348
+AE005,E,BtnAdd_Click,SCM0008_Auth_Request.btnAdd Click,처리 함수 BtnAdd_Click,SCM0008_Auth_Request.InitEvent:352
+AE006,E,BtnAuthRemove_Click,SCM0008_Auth_Request.btnAuthDelete Click,처리 함수 BtnAuthRemove_Click,SCM0008_Auth_Request.InitEvent:353
+AE007,E,BtnRequest_Click,SCM0008_Auth_Request.btnRequest Click,처리 함수 BtnRequest_Click,SCM0008_Auth_Request.InitEvent:354
+AS001,S,CommonData.CommonDataList [code=Language],CommonData.CommonDataList [code=Language], ,SCM0008_Auth_Request.InitControls:155
+AS002,S,CommonData.CommonDataList [code=TimeZone],CommonData.CommonDataList [code=TimeZone], ,SCM0008_Auth_Request.InitControls:159
+AS003,S,SystemManager.UP_FX_DeleteReqAuthAddedMyList,SystemManager.UP_FX_DeleteReqAuthAddedMyList,"SP UP_FX_DeleteReqAuthAddedMyList EXEC:UP_FX_DELETEREQAUTHADDEDMYLIST, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, DELETE:SCM_MST_AUTH_REQUEST",SCM0008_Auth_Request.DelMyAuthList:423
+AS004,S,SystemManager.UP_FX_SaveReqAuthRequestMyList,SystemManager.UP_FX_SaveReqAuthRequestMyList,"SP UP_FX_SaveReqAuthRequestMyList EXEC:UP_FX_SAVEREQAUTHREQUESTMYLIST, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, UPDATE:SCM_MST_AUTH_REQUEST, EXEC:UP_FX_SAVEUSERINFO, SELECT:TB_FX_USERLOCKLIST, UPDATE:TB_FX_USERLOCKLIST, EXEC:SCM_AUTH_REQ_MAIL_SEND, INSERT:SCM_SYS_LOG_BATCH, SELECT:TB_FX_USER, MERGE:TB_FX_USER, SELECT:SCM_MST_SSO_USER_INFO, EXEC:UP_FX_SAVEUSERGROUPINFO, ",SCM0008_Auth_Request.RequestAuthList:514
+AS005,S,SystemManager.UP_FX_SaveReqAuthAddMyList,SystemManager.UP_FX_SaveReqAuthAddMyList,"SP UP_FX_SaveReqAuthAddMyList EXEC:UP_FX_SAVEREQAUTHADDMYLIST, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, MERGE:SCM_MST_AUTH_REQUEST, INSERT:SCM_SYS_LOG_BATCH",SCM0008_Auth_Request.AddMyAuthList:700
+AS006,S,SystemManager.UP_FX_GetReqAuthCurrentUser,SystemManager.UP_FX_GetReqAuthCurrentUser,"SP UP_FX_GetReqAuthCurrentUser EXEC:UP_FX_GETREQAUTHCURRENTUSER, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO",SCM0008_Auth_Request.GetInsertedUserInfo:802
+AS007,S,SystemManager.UP_FX_GetReqAuthGroupInfo,SystemManager.UP_FX_GetReqAuthGroupInfo,"SP UP_FX_GetReqAuthGroupInfo EXEC:UP_FX_GETREQAUTHGROUPINFO, SELECT:TB_FX_GROUPINFO, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0008_Auth_Request.FindData:845
+AS008,S,SystemManager.UP_FX_GetReqAuthMyListAdded,SystemManager.UP_FX_GetReqAuthMyListAdded,"SP UP_FX_GetReqAuthMyListAdded EXEC:UP_FX_GETREQAUTHMYLISTADDED, SELECT:SCM_MST_AUTH_REQUEST, SELECT:TB_FX_GROUPINFO, SELECT:SCM_MST_DIVISION, SELECT:TB_FX_USER, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, SELECT:TB_FX_USERGROUPAUTHEXTENTION",SCM0008_Auth_Request.FindData_MyAddedAuthList:893
+AS009,S,SystemManager.UP_FX_GetNewUserAuthRequestList,SystemManager.UP_FX_GetNewUserAuthRequestList,"SP UP_FX_GetNewUserAuthRequestList EXEC:UP_FX_GETNEWUSERAUTHREQUESTLIST, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR",SCM0008_Auth_Request.FindData_Division:944
+AB001,B,FindButton,SCM0008_Auth_Request.FindButton,GRID_INIT:28 LOCAL:15 EXPR:13 GRID_SET:11 CALL_LOCAL:10 VALUE_SET:9 ENDPOINT:8 BRANCH:7 GRID_LOCK:5 DATA_OP:5 RESOURCE:3 RETURN:3 GRID_BIND:3 UI_PROP:3 STATE:2 CALL_EXT:2 FLAG:1 FLOW:1,SCM0008_Auth_Request.FindButton
+AB002,B,InsertButton,SCM0008_Auth_Request.InsertButton,,SCM0008_Auth_Request.InsertButton
+AB003,B,DeleteButton,SCM0008_Auth_Request.DeleteButton,,SCM0008_Auth_Request.DeleteButton
+AB004,B,EditButton,SCM0008_Auth_Request.EditButton,,SCM0008_Auth_Request.EditButton
+AB005,B,SaveButton,SCM0008_Auth_Request.SaveButton,,SCM0008_Auth_Request.SaveButton
+AM001,M,MSG00002,SCM0008_Auth_Request.BtnRequest_Click MSG00002,if (message.ToString() != string.Empty),SCM0008_Auth_Request.BtnRequest_Click:462
+AM002,M,MSG00154,SCM0008_Auth_Request.CheckIsNormalUser MSG00154,if (_userinfo.UserID != null) ▸ if (_userinfo.Dept_ID == null || _userinfo.Dept_ID.Length <= 0),SCM0008_Auth_Request.CheckIsNormalUser:1121
+AM003,M,MSG00031,SCM0008_Auth_Request.DelMyAuthList MSG00031,if (tran.Success),SCM0008_Auth_Request.DelMyAuthList:438
+AM004,M,MSG00158,SCM0008_Auth_Request.RequestAuthList MSG00158,if (tran.Success),SCM0008_Auth_Request.RequestAuthList:538
+AL001,L,FindData.LockColumn,"SCM0008_Auth_Request.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,SCM0008_Auth_Request.FindData:855
+AL002,L,FindData_Division.SetLockFlag,"SCM0008_Auth_Request.FindData_Division siDivision.SetLockFlag(SpdSheet.shtDivision, false)",,SCM0008_Auth_Request.FindData_Division:956
+AL003,L,FindData_Division.LockColumn,"SCM0008_Auth_Request.FindData_Division siDivision.LockColumn(1, siDivision.GetMaxColumnIndex(), true)",,SCM0008_Auth_Request.FindData_Division:957
+AL004,L,FindData_MyAddedAuthList.LockRange,"SCM0008_Auth_Request.FindData_MyAddedAuthList siMyAuthList.LockRange(i, 0, i, siMyAuthList.GetMaxColumnIndex(), true)","for (i <= siMyAuthList.GetMaxRowIndex()) ▸ if (!result.Equals(""REQUESTING"") && result.Length > 0) ▸ else of (result.Equals(""REJECT""))",SCM0008_Auth_Request.FindData_MyAddedAuthList:922
+AL005,L,FindData_Plant.LockColumn,"SCM0008_Auth_Request.FindData_Plant siPlant.LockColumn(1, siPlant.GetMaxColumnIndex(), true)",,SCM0008_Auth_Request.FindData_Plant:980
+AL006,L,InitSpread.LockColumn,"SCM0008_Auth_Request.InitSpread spread.LockColumn(siMyAuthList.GetColumnIndex(DefMyAuthList.AUTHORITY) , siMyAut",else of (sheetName == SpdSheet.shtMain) ▸ else of (sheetName == SpdSheet.shtDivision) ▸ if (sheetName == SpdSheet.shtMyAuthList),SCM0008_Auth_Request.InitSpread:324

@@ -1,0 +1,31 @@
+{
+  "id": "20261201172544_SELF",
+  "at": "2026-12-01T17:25:44+09:00",
+  "ms": 1796113544914,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_testcases.build 와 asis_live_doc.add_sheet 가 화면id 그대로 호출됨",
+  "title": "make_testcases.build 와 asis_live_doc.add_sheet 가 화면ID 그대로 호출됨",
+  "evidence": "make_docs.py 의 asis_live_doc.add_sheet(wb, ID, ...), make_testcases.build(ID). 2026-12-01 17:25 SYS0019 실행 출력 '흐름형 단위테스트 생략 — 원천 없음(컬럼 메타·정합검증 원장 둘 다 없음)', '부록.AS-IS 실행 화면: 없음(AS-IS 실행 기록 없음)'. 두 파일 안의 ID 사용 위치는 미확인",
+  "targets": [
+    "tools/Docs/make_testcases.py",
+    "tools/Harness/verify/asis_live_doc.py",
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "화면ID 로만 자료를 찾음 → 컬럼 메타는 ui_design_split.csv meta_id, AS-IS 실행 기록은 asis_id_of 값으로 찾음. 산출물 이름은 화면ID 그대로",
+  "verify": "python tools/Docs/make_docs.py SYS0019 를 임시 출력 폴더로 실행해 원천 없음 문구 확인",
+  "rollback": "고친 파일의 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161441_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

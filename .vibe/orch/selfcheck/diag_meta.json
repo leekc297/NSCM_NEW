@@ -1,10 +1,10 @@
 {
- "lastMs": 1795988202546,
- "lastAt": "2026-11-30T06:36:42+09:00",
+ "lastMs": 1796156135550,
+ "lastAt": "2026-12-02T05:15:35+09:00",
  "manual": false,
- "log": ".vibe\\logs\\2026-11-30T06-32-32_claude_orch.log",
- "sec": 250,
- "costUsd": 2.4693889,
- "lastResult": "개선안 4건 등록",
- "summary": "S9 에서 집계 오판 3종(기록 문서 README.md 결함 13건, 상위 3개 밖 묶음 거짓 해결, '. 파일 ' 목록 해석)과 S6 미확인에 잘못 쌓이는 검증 조각 1종을 확인해 개선안 4건을 올림. 여러 번 고친 파일은 README.md 만 worklog.jsonl 파일 목록으로 대조했고, 나머지 파일의 CHANGELOG 절은 전부 읽지 못함(facts_lockrules.py 는 변경 줄 앞부분만, workbench.js 와 orch-usercheck.js 는 ladder.json 진단 요약만). 같은 원인으로 묶지 못한 이유는 절 원문 대조 미완료이며 미확인으로 둠. S4(REGISTRY)는 autoRegistry 코드가 저장소와 설치본에 있고 마지막 창 로드(11-27 12:57)가 그 반영 전이라 창 다시 로드 대기(환경), S10 BE 로그 사본(nscm-be/logs *.log.bak_* 11개, 합계 약 152GB)은 대기 중인 20261126223020_SELF_2 와 같은 내용, 실패 2건(20261128235138_SELF, 20261126153056_SELF)은 사용자 판단 대상이라 올리지 않음."
+ "log": ".vibe\\logs\\2026-12-02T05-13-13_claude_orch.log",
+ "sec": 142,
+ "costUsd": 2.4190594,
+ "lastResult": "개선안 1건 등록",
+ "summary": "입력 checks 6종, errors 9종, repeatFiles, repeatAsks, failed, 열린 사건 1건을 대조했고 개선안은 1건임. 대기 안이 187건까지 쌓인 원인 중 하나로, 반영 중 추가 항목이 기존 대기 안과 같은 내용인데 새로 등록되는 중복 4쌍을 확인함(문구가 같을 때만 막고 대기 목록을 주지 않음). 변경 기록 대조: 11-26 이후 결함 절을 원본 파일별로 orch-selfcheck.js 16, orch-history.js 14, orch-usercheck.js 10, orch-improve.js 10, workbench.js 10, orch-watch.js 8, orch-ladder.js 8, orch-batch.js 6, orch-vision.js 6, facts_lockrules.py 18, checker_defect_scan.py 13, session_work_scan.py 10, improve_discover.py 8, lockfacts_scan.py 8, vmo_work_areas.csv 9 절의 제목과 변경 줄 앞부분으로 대조함(본문 전체는 읽지 않음). 이 절들은 화면별 조건 해석, 글 해석 오판, 쓰기 재시도 등"
 }

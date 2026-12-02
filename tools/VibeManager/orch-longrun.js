@@ -39,19 +39,21 @@ function imp() { return opts.imp || require('./orch-improve'); }
 const hist = (pr, what) => (pr.history = pr.history || []).push({ at: nowLocal(), by: 'VMO', what });
 
 // ── 반영 지시문과 요청 ──
-/** 대상에 tools/AsisFacts 가 있는 안 */
-const isFacts = targets => (targets || []).some(t => rel0(t).startsWith(`${TOOL}/`));
-/** 반영 지시문 줄. AsisFacts 대상이 아니거나 꺼져 있으면 [] */
+/** 대상에 tools/AsisFacts 또는 재추출 결과(Doc/asisfacts, 바로 아래 csv, screens)가 있는 안. db, agent 는 재추출이 쓰지 않아 제외(개선안 20261202062339_SELF) */
+const OUT = /^Doc\/asisfacts(?:\/?|\/[^/]+\.csv|\/screens(?:\/.*)?)$/;
+const isFacts = targets => (targets || []).some(t => { const r = rel0(t); return r.startsWith(`${TOOL}/`) || OUT.test(r); });
+/** 반영 지시문 줄. isFacts 대상이 아니거나 꺼져 있으면 [] */
 function promptLines(targets) {
   if (!isFacts(targets) || !enabled()) return [];
   return [
-    '', '[재추출] 대상에 tools/AsisFacts 가 있다. 이번 세션은 코드 수정과 추출기 자체 시험만 한다. tools/AsisFacts/run.ps1 전체 실행과 전체 scan 을 하지 않는다(30분을 넘어 끊기면 Doc/asisfacts 결과 파일이 섞임).',
+    '', '[재추출] 대상에 tools/AsisFacts 또는 Doc/asisfacts 가 있다. 이번 세션은 코드 수정과 추출기 자체 시험만 한다. tools/AsisFacts/run.ps1 전체 실행과 전체 scan 을 하지 않는다(30분을 넘어 끊기면 Doc/asisfacts 결과 파일이 섞임).',
     '재추출 뒤에 잴 수 있는 검증 항목은 blocked(사유: 재추출 대기)로 내고, 결과 JSON 에 longrun 을 더한다. VMO 가 임시 폴더로 재추출한 뒤 checks 를 잰다. 코드 수정 없이 재추출만 필요하면 applied 를 false 로 내고 longrun 을 적는다.',
-    '"longrun": { "why": "재추출이 필요한 이유", "checks": [{ "label": "", "file": "endpoint_usage.csv", "where": { "status": "UNRESOLVED", "via~": "DataNoSql" }, "op": "eq|max|min", "expect": 0 }] }  where 는 열 이름과 값이고 열 이름 끝 ~ 는 포함, 없으면 값이 같음. file 은 Doc/asisfacts 바로 아래 csv',
+    '"longrun": { "why": "재추출이 필요한 이유", "checks": [{ "label": "", "file": "endpoint_usage.csv", "where": { "status": "UNRESOLVED", "via~": "DataNoSql" }, "op": "eq|max|min", "expect": 0 }, { "total": "INPUT_MIXED", "op": "eq", "expect": 0 }] }  where 는 열 이름과 값이고 열 이름 끝 ~ 는 포함, 없으면 값이 같음. file 은 Doc/asisfacts 바로 아래 csv. total 은 facts_scan.py totals 의 INPUT_MIXED, INPUT_STALE, INPUT_ORDER',
     '',
   ];
 }
-const okCheck = c => !!(c && /^[\w.-]+\.csv$/.test(String(c.file || '')) && c.where && typeof c.where === 'object' && Number.isFinite(Number(c.expect)));
+const TOTAL = /^INPUT_(?:MIXED|STALE|ORDER)$/;
+const okCheck = c => !!(c && (c.total ? TOTAL.test(String(c.total)) : /^[\w.-]+\.csv$/.test(String(c.file || '')) && c.where && typeof c.where === 'object') && Number.isFinite(Number(c.expect)));
 /** 반영 결과의 longrun 요청을 대기열에 넣는다. 반환 = 이력에 적을 글, 넣지 않으면 '' */
 function request(pr, lr) {
   if (!ready() || !pr || !lr || typeof lr !== 'object' || !isFacts(pr.targets) || !enabled()) return '';
@@ -84,16 +86,23 @@ function deriveChecks(pr) {
   const out = []; const t = `${pr.before_after || ''} ${pr.verify || ''}`; const seen = new Set();
   if (/0건/.test(t)) for (const m of t.matchAll(/UNRESOLVED\s+via\s+([A-Za-z_]\w*)/g)) { if (seen.has(m[1])) continue; seen.add(m[1]); out.push({ label: `UNRESOLVED via ${m[1]}`, file: 'endpoint_usage.csv', where: { status: 'UNRESOLVED', commented: '0', 'via~': m[1] }, op: 'eq', expect: 0 }); }
   for (const m of String(pr.selfKey || '').matchAll(/\b([UWBC]\|[0-9a-f]{8})\b/g)) if (!seen.has(m[1])) { seen.add(m[1]); out.push({ label: `묶음 ${m[1]}`, group: m[1], op: 'eq', expect: 0 }); }
+  for (const m of t.matchAll(/\b(INPUT_(?:MIXED|STALE|ORDER))\s+0(?![\d.]|\s*→)/g)) if (!seen.has(m[1])) { seen.add(m[1]); out.push({ label: m[1], total: m[1], op: 'eq', expect: 0 }); }
   return out;
 }
-/** facts_scan.py 묶음 전체. 반환 { 'U|hash8': 건수 }, 못 재면 null */
+/** facts_scan.py 결과를 { 'U|hash8': 건수, 'T|totals 이름': 값 } 으로. totals 값이 null 이면 키 없음, clusters 가 없으면 null */
+function groupMap(j) {
+  if (!j || !Array.isArray(j.clusters)) return null;
+  const m = {}; for (const c of j.clusters) { const k = String(c.key).slice(0, 10); m[k] = (m[k] || 0) + c.count; }
+  for (const [k, v] of Object.entries(j.totals || {})) if (v !== null && Number.isFinite(Number(v))) m[`T|${k}`] = Number(v);
+  return m;
+}
+/** facts_scan.py 묶음 전체와 totals. 못 재면 null */
 function groupCounts() {
   if (opts.groups) return Promise.resolve(opts.groups());
   const dir = path.dirname(stateFile()); fs.mkdirSync(dir, { recursive: true }); const out = path.join(dir, 'facts_groups.json'); try { fs.unlinkSync(out); } catch { }
   return new Promise(res => {
     cp.execFile('python', [path.join(P().root, 'tools', 'Harness', 'verify', 'facts_scan.py'), '--out', out, '--top', '1000000'], { cwd: P().root, windowsHide: true, timeout: 300000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, err => {
-      const j = err ? null : readJson(out, null); if (!j || !Array.isArray(j.clusters)) return res(null);
-      const m = {}; for (const c of j.clusters) { const k = String(c.key).slice(0, 10); m[k] = (m[k] || 0) + c.count; } res(m);
+      res(err ? null : groupMap(readJson(out, null)));
     });
   });
 }
@@ -104,8 +113,13 @@ async function measure(pr) {
   const cache = {}; const L = []; let bad = 0, unk = 0; let grp;
   for (const c of list) {
     let n = null, why = '';
-    try { if (c.group) { if (grp === undefined) grp = await groupCounts(); if (grp) n = grp[c.group] || 0; else why = 'facts_scan.py 실행 실패'; } else n = countRows(c, cache); } catch (e) { why = e.message; }
-    const label = c.label || `${c.file} ${JSON.stringify(c.where)}`;
+    try {
+      if (c.group || c.total) {
+        if (grp === undefined) grp = await groupCounts();
+        if (!grp) why = 'facts_scan.py 실행 실패'; else if (!c.total) n = grp[c.group] || 0; else if (Object.hasOwn(grp, `T|${c.total}`)) n = grp[`T|${c.total}`]; else why = `totals 에 ${c.total} 값 없음`;
+      } else n = countRows(c, cache);
+    } catch (e) { why = e.message; }
+    const label = c.label || c.total || `${c.file} ${JSON.stringify(c.where)}`;
     if (n === null) { unk++; L.push(`${label} 미측정(${why})`); continue; }
     const e = Number(c.expect); const pass = c.op === 'max' ? n <= e : c.op === 'min' ? n >= e : n === e; if (!pass) bad++;
     L.push(`${label} ${n}건(기대 ${c.op === 'max' ? '최대 ' : c.op === 'min' ? '최소 ' : ''}${e})`);
@@ -290,4 +304,4 @@ async function tick(x) {
 /** o = { paths, notify?, imp?, 시험용: command, otherRunning, groups, onMove, ignoreOwner } */
 function init(o) { getPaths = o.paths; opts = o; }
 
-module.exports = { init, ready, tick, request, promptLines, isFacts, deriveChecks, measure, settle, recheckDue, recheckStopped, recover, swap, rollback, parseCsv, load, DEF };
+module.exports = { init, ready, tick, request, promptLines, isFacts, deriveChecks, groupMap, measure, settle, recheckDue, recheckStopped, recover, swap, rollback, parseCsv, load, DEF };

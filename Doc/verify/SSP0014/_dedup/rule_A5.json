@@ -1,443 +1,491 @@
 {
  "rule_id": "A5",
- "hash": "3067e518afbb9988",
+ "hash": "c2a5e29d29291fe8",
  "groups": [
-  {
-   "rows": [
-    "EG-080b70d3",
-    "EG-a57c6eef"
-   ],
-   "why": "두 행 모두 '전체 Div'에서 같은 Measure 버튼을 확인하고 기대 결과도 'Measure 버튼'으로 같다. 출처 규칙 번호(EG022, EG402)만 다르다."
-  },
   {
    "rows": [
     "AD-02913504"
    ],
-   "why": "SEARCH 호출 #2의 인자(Div 40, KO, 나머지 빈 값)는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-0468492f"
+    "AD-068b1c6d"
    ],
-   "why": "USER_CHECK 호출 #17의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-07e6862e"
+    "AD-06aeb1f3"
    ],
-   "why": "SEARCH 호출 #39의 itemId 조건(MAMM9314U0A1-016)은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-0db93b07"
    ],
-   "why": "USER_CHECK 호출 #31의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-1844208e"
+    "AD-0f730071"
    ],
-   "why": "USER_CHECK 호출 #55의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-13b079cd"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-1b67816c"
    ],
-   "why": "SEARCH 호출 #26의 itemId 조건(MTR465768A10)은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-1be5613c"
    ],
-   "why": "USER_CHECK 호출 #38의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-1db946c1"
+    "AD-1f65cab4"
    ],
-   "why": "USER_CHECK 호출 #56의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-1fcaa759"
    ],
-   "why": "SEARCH 호출 #33의 language=CN 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-26d897f9"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-282fc716"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-32989d9e"
    ],
-   "why": "SEARCH 호출 #9의 operationGroup=E 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-40c68570"
+    "AD-33795711"
    ],
-   "why": "SEARCH 호출 #19의 Div 82 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-467a8ea9"
+    "AD-39a9f68a"
    ],
-   "why": "SEARCH 호출 #47의 itemId=E2E 조건은 다른 행과 겹치지 않아 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-475cf91b"
-   ],
-   "why": "USER_CHECK 호출 #15의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-49d82fe5"
    ],
-   "why": "SEARCH 호출 #12의 validYn=Y 조건은 다른 행과 겹치지 않아 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-4daf7c41"
-   ],
-   "why": "SEARCH 호출 #43의 userId=eunjin.choi 조건은 다른 행과 겹치지 않아 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-4f177c26"
-   ],
-   "why": "USER_CHECK 호출 #54의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-50baa457"
    ],
-   "why": "USER_CHECK 호출 #32의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-57cb338c"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-589f2292"
    ],
-   "why": "SEARCH 호출 #13의 validYn=N 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-604a3809"
    ],
-   "why": "SEARCH 호출 #20의 Div 81_HG 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-61173a5c"
    ],
-   "why": "USER_CHECK 호출 #18의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-62ca9690"
+    "AD-66307edb"
    ],
-   "why": "SEARCH 호출 #42의 다중 itemId 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-6c42c204"
+    "AD-6f40e36c"
    ],
-   "why": "USER_CHECK 호출 #52의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-6fde857b"
+    "AD-78c33b8e"
    ],
-   "why": "SEARCH 호출 #48의 Div 81_HM·EN 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-82520ecd"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-82bf5564"
    ],
-   "why": "SEARCH 호출 #37의 Div 40·EN 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-8acc9f35"
    ],
-   "why": "SEARCH 호출 #8의 operationGroup=A 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-8b590fa8"
+    "AD-91d81f44"
    ],
-   "why": "SEARCH 호출 #41의 부분 itemId 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-9394466f"
    ],
-   "why": "SEARCH 호출 #22의 Div 81_ST 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-94dd5896"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-9b878c2d"
    ],
-   "why": "USER_CHECK 호출 #28의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-9e11d3bf"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-a256c2d8"
    ],
-   "why": "USER_CHECK 호출 #29의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-a4922c34"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-a5cecb11"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-a8e7400e"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-ab66d15b"
    ],
-   "why": "SEARCH 호출 #21의 Div 81_HM·KO 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-abfa8134"
+   ],
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-b19a7389"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-bfe6d488"
    ],
-   "why": "SEARCH 호출 #23의 Div 81_UC 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-c1f47ce6"
    ],
-   "why": "USER_CHECK 호출 #30의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-c94e134d"
+    "AD-c591e535"
    ],
-   "why": "SEARCH 호출 #40의 소문자 itemId 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-cf851c63"
    ],
-   "why": "SEARCH 호출 #7의 Div 81_HD 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "AD-d90ec5be"
    ],
-   "why": "SEARCH 호출 #10의 fromSite 단일값 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "AD-dcf40e1c"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "AD-de8df197"
    ],
-   "why": "SEARCH 호출 #11의 fromSite 다중값 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-e202d9b9"
+    "AD-e210f44b"
    ],
-   "why": "SEARCH 호출 #65의 itemId=AMDAU0348A 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-e4e243e2"
+    "AD-e8facb15"
    ],
-   "why": "SEARCH 호출 #44의 대문자 userId 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-e6617d4c"
+    "AD-ec569099"
    ],
-   "why": "USER_CHECK 호출 #50의 userId 인자는 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
-    "AD-e6fa68c9"
+    "EG-080b70d3"
    ],
-   "why": "SEARCH 호출 #6의 Div 81 조건은 다른 행과 겹치지 않아 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-e71ffc67"
-   ],
-   "why": "SEARCH 호출 #46의 다중 userId 조건은 다른 행과 겹치지 않아 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-f97db233"
-   ],
-   "why": "SEARCH 호출 #45의 부분 userId 조건은 다른 행과 겹치지 않아 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "EG-2b1a929b"
    ],
-   "why": "조회 본문의 Division=40 값을 확인하는 행으로, 컬럼 구성을 보는 행과 대상이 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "EG-81cbf073"
    ],
-   "why": "조회 본문의 Division=81 값을 확인하는 행으로, Div 40 행과 조건이 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "EG-83f8fc90"
    ],
-   "why": "Div를 40→81→40으로 바꾼 뒤 헤더가 처음과 같은지 보는 전환 시나리오라 다른 행과 상태가 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "EG-a0f87f72"
    ],
-   "why": "Div 40과 81의 DEFAULT 컬럼 차이를 기대하므로, Div별 표시를 보는 V 행과 기대가 달라 단독으로 둔다."
+   "why": "단독"
+  },
+  {
+   "rows": [
+    "EG-a57c6eef"
+   ],
+   "why": "단독"
   },
   {
    "rows": [
     "T-0abc9b21"
    ],
-   "why": "MAIL_USER1 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-173cd344"
    ],
-   "why": "MAIL_USER4 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-1ac550f6"
    ],
-   "why": "MAIL_USER2 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-1fba34c5"
    ],
-   "why": "InitSpread의 SmartColMerge 구현을 추적하는 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-24b22484"
    ],
-   "why": "수정 중 재조회 confirm(UC-02) 추적 행이라 컬럼 구성 행과 성질이 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-38efaa3a"
    ],
-   "why": "TEAM_LEADER 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-6895278f"
    ],
-   "why": "조회 후/TopChange 시 SmartColMerge 구현을 추적하는 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-7d716ef7"
    ],
-   "why": "spdMain 그리드 컨트롤(D00-1-020) 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-95224101"
    ],
-   "why": "MAIL_USER5 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-a11b5a19"
    ],
-   "why": "CreateSpread 진입점의 AS-IS 컬럼 목록 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-a4f09b56"
    ],
-   "why": "TopChange 스크롤 재병합 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-a51f6d3e"
    ],
-   "why": "조건 패널(D00-1-003) 컨트롤 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-c1939cf1"
    ],
-   "why": "PART_LEADER 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-c9ffad9c"
    ],
-   "why": "MAIL_USER3 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-ceeaf903"
    ],
-   "why": "OPERATION_GROUP 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-d2c30b3a"
    ],
-   "why": "DIVISION_ID 컬럼의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-e220e06a"
    ],
-   "why": "필수 컬럼인 USER_ID의 대조표 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-e9713b15"
    ],
-   "why": "spdMain_Sheet1 시트(D00-1-021) 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-f2160003"
    ],
-   "why": "btnItemId 레이아웃 셀(D00-1-009) 추적 행이라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "T-fd9416e1"
    ],
-   "why": "필터 유지 재조회(UC-07) 추적 행이라 컬럼 구성 행과 성질이 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-aabcb490"
    ],
-   "why": "개인화·필수·숨김·Div 전환을 한꺼번에 보는 화면 전체 규칙이라 특정 Div 행과 범위가 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-be134f28"
    ],
-   "why": "Div 40 선택 후 그리드 컬럼 표시를 확인하는 행으로, 다른 Div 행과 조건이 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-c865de19"
    ],
-   "why": "Div 81 선택 후 그리드 컬럼 표시를 확인하는 행으로, 다른 Div 행과 조건이 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-f3ef6e73"
    ],
-   "why": "컬럼 표시 여부가 아니라 컬럼 순서를 확인하는 행이라 기대가 달라 단독으로 둔다."
+   "why": "단독"
   },
   {
    "rows": [
     "V-ffb39093"
    ],
-   "why": "Div 82 선택 후 그리드 컬럼 표시를 확인하는 행으로, 다른 Div 행과 조건이 달라 단독으로 둔다."
+   "why": "단독"
   }
  ],
- "why": "",
- "by": "AI",
- "at": "2026-11-25 02:13:33",
- "cost": 0.291477
+ "why": "미측정 행 없음 — 중복 판단 생략",
+ "by": "코드",
+ "at": "2026-12-01 21:08:14",
+ "cost": 0,
+ "open": 0
 }

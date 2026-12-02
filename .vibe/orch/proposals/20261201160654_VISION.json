@@ -1,0 +1,39 @@
+{
+  "id": "20261201160654_VISION",
+  "at": "2026-12-01T16:06:54+09:00",
+  "ms": 1796108814320,
+  "source": "vision",
+  "status": "pending",
+  "sig": "fe screen gate scan work area",
+  "title": "UI/DB MODE 화면 게이트 탐지기 추가: 기준선 이후 바뀐 화면의 막힌 항목을 VMO 작업 영역 FE 로 올림",
+  "evidence": "tools/Harness/rules/vmo_work_areas.csv:16 'FE, human, 작업 모드를 따름' 이고 detector, scan_cmd 빈 값. orch-sessionwork.js:48 areaOn 은 status covered 와 scan_cmd 가 있는 영역만 탐지. 자동 반영은 이미 DB_FE 에서 FE 를 고칠 수 있음(orch-selfcheck.js:903-911). 화면 게이트는 세션 종료 hook(harness-stop-gate.ps1), 체인 단계, 반영 게이트 G-FE(orch-selfcheck.js:687)에서만 돌고 기준선 gate_baseline.tsv(2171개 파일, at 2026-12-01 15:27:46)를 읽는 탐지기는 없음(flow-panel.js 는 화면 표시용). 세션 밖에서 고친 화면(VS Code 직접 편집, 사용자 Download & Merge)의 막힌 항목은 그 화면 체인을 돌릴 때까지 VMO 가 모름",
+  "targets": [
+    "tools/Harness/verify/fe_gate_scan.py",
+    "tools/Harness/rules/vmo_work_areas.csv",
+    "tools/Harness/rules/fe_gate_scan_ignore.csv",
+    "tools/Harness/prompts/vmo_work_fegate.md"
+  ],
+  "before_after": "변경 전: FE 영역은 사람 몫이고 탐지기 없음. 변경 후: 1) fe_gate_scan.py = harness.json repairScope 가 DB_FE 일 때만 gate_baseline.tsv 와 내용이 다른 파일이 있는 페이지 폴더를 찾아 node tools/Harness/check.js --page <폴더> --json 을 실행(타입 검사, 린트, --final 안 함 2026-09-02 지시)하고 막힌 항목을 화면, 규칙별 묶음으로 출력. DB MODE 는 'DB MODE 라 재지 않음' 과 묶음 0건, 측정 실패 화면은 ERROR 로 따로 셈 2) 다른 영역 탐지기와 같은 옵션(--if-changed, --out, --selftest, 모르는 옵션이면 사용법만) 3) vmo_work_areas.csv 의 FE 행을 covered 로 바꾸고 scan_cmd, hint 지정. 대조표 누락, 참조 화면 DMF0004~0006 패턴 차이, 신규 화면 필수 3종 확인 절차를 진단 지시에 적음 4) 화면 소스 수정은 자동 반영 기준(UI/DB MODE 에서만)을 그대로 따름",
+  "verify": "1) python tools/Harness/verify/fe_gate_scan.py --selftest: 반영 전 파일 없음 → 반영 뒤 ALL PASS(표본: 바뀐 화면 1개 막힘 1건, 바뀌지 않은 화면 제외, 측정 실패 ERROR, DB MODE 0건, 예외 행 적용). 2) 작업 모드 DB_ONLY 에서 python tools/Harness/verify/fe_gate_scan.py --out <임시 파일>: 반영 전 미측정 → 반영 뒤 묶음 0건, 출력에 'DB MODE' 포함. 3) Grep vmo_work_areas.csv '^FE,': 반영 전 ',human,' 1건 → 반영 뒤 ',covered,' 와 fe_gate_scan.py 1건",
+  "rollback": "vmo_work_areas.csv 를 사본으로 되돌리고 새 파일 3개를 지움",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "UI/DB MODE 에서 개발한 화면을 VMO 가 스스로 찾아보는 탐지기 없음(작업 영역 FE 가 human). 같은 사례 반복 기록은 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/Harness/verify/fe_gate_scan.py",
+    "tools/Harness/rules/fe_gate_scan_ignore.csv",
+    "tools/Harness/prompts/vmo_work_fegate.md"
+  ],
+  "plain": {
+    "what": "UI/DB MODE 로 바뀌면 최근 고친 화면에 구현 누락이 남았는지 VMO 가 주기적으로 찾아 개선안으로 올림. DB MODE 에서는 동작하지 않음",
+    "risk": "바뀐 화면이 많으면 검사 시간이 늘어남(소요 미측정). 화면 소스 수정은 UI/DB MODE 에서만 자동으로 되므로 잘못 고쳤을 때 되돌리기가 필요함",
+    "undo": "작업 영역 표의 FE 행을 종전 값으로 되돌리면 탐지가 멈춤"
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

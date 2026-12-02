@@ -1,0 +1,147 @@
+{
+  "id": "20261202011202_SELF_2",
+  "at": "2026-12-02T01:12:02+09:00",
+  "ms": 1796141522797,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/ene/lib/smoke extra.ts|findrowacrossdivisions가찾은division을파일에남기지",
+  "title": "사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:661 findRowAcrossDivisions 가 찾은 Division 을 파일에 남기지 않고 0행 후보도 건너뛰지 않음(findMemo, saveMemo, zeroS",
+  "evidence": "규칙 R333 \"시험이 순회해 찾은 값(행이 나온 조회조건, 서버가 0행을 준 후보)은 화면별 파일에 남겨 다른 작업자, 다시 뜬 작업자, 다음 실행이 먼저 쓰고, 다시 조회해 필요한 행 수가 나온 때만 채택하며 아니면 원래 순회를 그대로 함\" (원래 지시 2026-12-01 23:20 \"찾은 조건을 다음 시험이 다시 쓰도록 수정해주세요\") · tools/E2E/lib/smoke-extra.ts:661 for (const code of codes) {",
+  "targets": [
+    "tools/E2E/lib/smoke-extra.ts"
+  ],
+  "before_after": "findRowAcrossDivisions 에 key(화면 ID + '#row:' + 찾는 칸) 인자를 더함. 순회 전 findMemo([key]) 의 div 로 setDivision, 조회한 뒤 pick() 이 0 이상일 때만 채택하고 아니면 전체 순회. 찾으면 saveMemo(key, {via, div}), 0행은 candZero 일 때만 noteZero(key, 'div:'+code+':0', nscm.curUser), 다음 순회는 zeroSet 으로 건너뜀. 서버가 0행이 아니고 pick 만 -1 인 Division 은 건너뛰지 않음. sweepCondCombos 를 단독 호출할 때는 key 에 화면, 시트, Division 을 넣어 같은 방식으로 저장하고 행이 minRows 이상일 때만 채택. 호출부 4곳에 key 를 넘김",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/E2E/lib/smoke-extra.ts.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T08:14:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T08:16:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:06:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0814"
+    },
+    {
+      "at": "2026-12-02T08:16:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 08:19:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202081936_SELF"
+    },
+    {
+      "at": "2026-12-02T08:27:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T08:27:19+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 같은 묶음 반영 중 실행 금지 지시로 실행하지 않음. 반영 전 값도 같은 이)"
+    },
+    {
+      "at": "2026-12-02T08:27:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-02 08:18:56~08:19:15 실행. 반영 전 = smoke-extra.ts.bak_20261202_self0814, 반영 뒤 = smoke-extra.ts. (1) typescript 구문 오류 0 → 0, 형 진단 15 → 16(node 형 선언 없이 돌려 나온 것. 늘어난 1건은 process 이름, 나머지 동일). (2) CR/LF 1056/1056 → 1123/1123, 제어 문자 0 → 0. (3) nscm 을 흉내 낸 시험(Temp/r333_check.js), 조회 횟수: 같은 조건 둘째 작업자 f · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-02T08-16-09_20261202011202SELF2_claude_orch.log",
+      "sec": 203,
+      "costUsd": 1.4840382,
+      "files": [
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/verify/run_verify.py"
+      ]
+    },
+    {
+      "at": "2026-12-02T08:34:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-02T08:26:22+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "시험이 순회해 찾은 값(행이 나온 조회조건, 서버가 0행을 준 후보)은 화면별 파일에 남겨 다른 작업자, 다시 뜬 작업자, 다음 실행이 먼저 쓰고, 다시 조회해 필요한 행 수가 나온 때만 채택하며 아니면 원래 순회를 그대로 함 규칙을 tools/E2E/lib/smoke-extra.ts 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R333|tools/E2E/lib/smoke-extra.ts",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796166886321,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796166969154,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 같은 묶음 반영 중 실행 금지 지시로 실행하지 않음. 반영 전 값도 같은 이유로 미측정. 웹뷰 파일 아님. VMO 게이트가 묶음 끝에 1회 실행",
+      "status": "closed",
+      "at": "2026-12-02T08:19:37+09:00",
+      "closedAt": "2026-12-02T08:34:08+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-02T08:26:22+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-02T08:19:37+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0814",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796167639759,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 같은 묶음 반영 중 실행 금지 지시로 실행하지 않음. 반영 전 값도 같은 이유로 미측정. 웹뷰 파일 아님. VMO 게이트가 묶음 끝에 1회 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/smoke-extra.ts"
+    ],
+    "verify_result": "2026-12-02 08:18:56~08:19:15 실행. 반영 전 = smoke-extra.ts.bak_20261202_self0814, 반영 뒤 = smoke-extra.ts. (1) typescript 구문 오류 0 → 0, 형 진단 15 → 16(node 형 선언 없이 돌려 나온 것. 늘어난 1건은 process 이름, 나머지 동일). (2) CR/LF 1056/1056 → 1123/1123, 제어 문자 0 → 0. (3) nscm 을 흉내 낸 시험(Temp/r333_check.js), 조회 횟수: 같은 조건 둘째 작업자 findRowAcrossDivisions 4 → 1, 다른 실행 2 → 1, key 없는 둘째 호출 4 → 1, sweepCondCombos 둘째 작업자 3 → 1, 기록 없는 다른 Division 3 → 3, minRows 5 미달이면 순회 4 → 3(0행 후보 2개 건너뜀), ensureRows 안의 호출 2 → 2(memo 추가 0), 실행 번호 없음 3 → 3. 해당 행 없음(다른 계정) 4 → 5(메모 1회 + 후보 4개 전부), 같은 계정 4 → 4(메모 1회 + 서버 0행 40 건너뜀 + 81, 82, 83 다시 조회). 행 결과(row, rows, idx)는 반영 전과 같음. (4) node tools/E2E/lib/condmemo.selftest.js = ALL PASS. 실제 화면 미측정",
+    "note": "호출부는 Doc/e2e/specs/_verify.spec.ts(3곳)와 eg_popup.spec.ts(1곳)로 targets 밖이라 고치지 않음. key 없는 호출은 화면 ID + '#row:' + 시트로 저장하고 다시 조회해 pick() 이 0 이상일 때만 채택. 남은 것: 호출부 key, 흉내 시험의 정식 시험 등록. 임시 파일 C:/Users/LG/AppData/Local/Temp/r333_check.js 는 삭제 명령이 승인 대기로 막혀 남음",
+    "followups": [
+      {
+        "title": "findRowAcrossDivisions 호출부 3곳에 key(화면 ID + '#row:' + 찾는 칸)를 넘김",
+        "evidence": "20261202011202_SELF_2 before_after 의 '호출부 4곳에 key 를 넘김' 이 targets(smoke-extra.ts) 밖. 호출부 = Doc/e2e/specs/_verify.spec.ts:1229, 2121, Doc/e2e/specs/eg_popup.spec.ts:202. 네 번째인 _verify.spec.ts:2550 의 sweepCondCombos 는 key 를 스스로 만들어 고칠 것 없음",
+        "targets": [
+          "Doc/e2e/specs/_verify.spec.ts",
+          "Doc/e2e/specs/eg_popup.spec.ts"
+        ],
+        "before_after": "findRowAcrossDivisions(nscm, pick) → findRowAcrossDivisions(nscm, pick, `${ID}#row:${col}`), 2121 은 `${ID}#row:${c0.b}`. 지금은 key 가 없어 칸이 달라도 화면과 시트가 같으면 같은 기록을 씀",
+        "verify": "두 파일 구문 검사, 호출 3곳에 '#row:' 가 있는지 검색",
+        "rollback": "두 파일의 .bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202011202_SELF_2"
+}

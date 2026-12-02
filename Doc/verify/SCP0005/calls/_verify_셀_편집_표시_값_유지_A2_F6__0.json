@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 3638,
-  "at": "2026-11-27T02:09:59.887Z",
-  "user": "minyonglee1",
+  "dur": 1903,
+  "at": "2026-11-30T13:28:30.693Z",
+  "user": "cnsytchoi",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1030,
-  "at": "2026-11-27T02:10:02.505Z",
-  "user": "minyonglee1",
+  "dur": 704,
+  "at": "2026-11-30T13:28:33.326Z",
+  "user": "cnsytchoi",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  }
 ]

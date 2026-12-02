@@ -1,0 +1,29 @@
+{
+  "id": "20261201130153_SELF",
+  "at": "2026-12-01T13:01:53+09:00",
+  "ms": 1796097713944,
+  "source": "self",
+  "status": "pending",
+  "sig": "명령 편집을 세면서 새로 나온 w 묶음 n개 other .vibe/orch other tools/cloudpkg 의 영역 지정",
+  "title": "명령 편집을 세면서 새로 나온 W 묶음 2개(OTHER:.vibe/orch, OTHER:tools/CloudPkg)의 영역 지정",
+  "evidence": "12-01 13:00 session_work.json: W|OTHER:.vibe/orch 7회(개선안, 사건, 답변 기록 파일을 명령으로 고침, 세션 4), W|OTHER:tools/CloudPkg 2회(cloud_pkg.py, patchgen.py, 세션 1a09d305, 83b3c64c)",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: 두 경로가 영역 목록에 없어 이어받을 작업으로 오름. 후: .vibe/ = ignore(기록), tools/CloudPkg/ = 영역 행 1개(담당 여부는 진단에서 정함)",
+  "verify": "python tools/Harness/verify/session_work_scan.py 실행 뒤 W 0, --selftest ALL PASS",
+  "rollback": "추가한 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130183519_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

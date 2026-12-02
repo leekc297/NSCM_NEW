@@ -1,0 +1,728 @@
+{
+ "purpose": "Sales Site 별 고객 PJT, 고객 Model 을 사내 Model 과 연결하고 Pack, Module, Cell 환산 수량을 관리함",
+ "overview": [
+  "위쪽 조회 조건, 아래 Customer Model Mapping 그리드 1개. 프로젝트 팝업과 모델 팝업을 씀",
+  "조회 → 노란 칸 수정 또는 Insert 로 행 추가 → Save 순서. 저장된 행은 삭제하지 않고 Active N 으로 관리함",
+  "키는 Division, Customer PJT, Customer Model, Sales Site 4개. 저장할 때 행마다 이력을 1건 남김",
+  "Sales Site 는 SCM_MST_SITE, Team 은 SCM_MST_SITE_ITEM, PJT 와 Model 은 SCM_MST_PROJECT, DM_MST_ITEM_SINGLE_V 에서 받음",
+  "저장한 DM_MST_CUSTOMER_MODEL 은 DMF0014 고객 FCST 프로그램(PKG_DMF0014)이 읽음"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "Sales Site 등록",
+   "desc": "판매 거점을 등록함",
+   "related": "DMF0004",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "SSPM 등록",
+   "desc": "Sales Site 에 Project, Model, 담당 Team 을 연결함",
+   "related": "DMF0005",
+   "here": false
+  },
+  {
+   "step": "3",
+   "name": "고객 Model 연결",
+   "desc": "고객 PJT, 고객 Model 을 사내 Model 과 연결함",
+   "related": "DMF0006",
+   "here": true
+  },
+  {
+   "step": "4",
+   "name": "고객 FCST 등록",
+   "desc": "고객 FCST 를 올릴 때 고객 Model 연결을 읽음",
+   "related": "DMF0014",
+   "here": false
+  },
+  {
+   "step": "5",
+   "name": "MKT FCST 입력",
+   "desc": "고객 FCST 를 보며 수요를 입력함",
+   "related": "DMF0003",
+   "here": false
+  }
+ ],
+ "flowSummary": "Sales Site, SSPM, Project, 품목 기준 정보를 받아 고객 Model 연결을 등록하고 고객 FCST 등록으로 넘김",
+ "sps": {
+  "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA": "조회 조건에 맞는 고객 Model 연결과 Team, PJT, Model 이름, 권한 값을 조회",
+  "PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA": "I 는 같은 키를 지우고 추가, M 은 수정, D 는 삭제. 행마다 이력 추가 뒤 한 번에 확정",
+  "PKG_DMF0006.P_PR_DM_MST_CUSTOMER_MODEL_MAPPING_HIST": "저장한 값을 HISTORY_SEQ 를 붙여 이력에 추가",
+  "PKG_SCM_USER_MNU.PR_SCM_EDIT_YN": "사용자와 메뉴 기준 Division 별 EDIT_YN 조회",
+  "PR_SCM_SYS_LOG_BATCH": "프로그램 시작, 종료, 오류 기록. 별도 트랜잭션으로 저장"
+ },
+ "tables": {
+  "DM_MST_CUSTOMER_MODEL": "고객 PJT, 고객 Model 과 사내 Model 연결, 환산 수량",
+  "DM_MST_CUSTOMER_MODEL_H": "고객 Model 연결 저장 이력",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 기록",
+  "DM_MST_ITEM_SINGLE_V": "품목 대표 정보 뷰",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "공통 코드. 관리자 그룹 GET_ADMIN_GROUP",
+  "SCM_MST_DIVISION": "Division 이름",
+  "SCM_MST_PROJECT": "Project 이름. 최대 PROJECT_VER_SEQ 사용",
+  "SCM_MST_SITE": "Sales Site 와 End Customer. SITE_TYPE SALES",
+  "SCM_MST_SITE_ITEM": "Site, Project, 품목 조합과 담당 Team",
+  "SCM_MST_SSO_DEPT_INFO": "부서",
+  "SCM_ADM_USER_MNU_EDIT_AUTH_V": "사용자, 메뉴별 Division 편집 권한"
+ },
+ "saveTargets": [
+  {
+   "item": "DIVISION_ID, CUSTOMER_PROJECT_CODE, CUSTOMER_MODEL, SCM_SITE_ID",
+   "rule": "키 4개. 저장 뒤 바꾸지 않음. NULL 불가"
+  },
+  {
+   "item": "PROJECT_CODE, ITEM_ID, VALID_YN",
+   "rule": "화면 값 그대로 저장"
+  },
+  {
+   "item": "CONVERT_QTY_PACK, CONVERT_QTY_MODULE, CONVERT_QTY_CELL",
+   "rule": "신규 행 초기값 0. 음수는 0 으로 바꿔 저장"
+  },
+  {
+   "item": "CUSTOMER_MODEL_TYPE",
+   "rule": "조회 컬럼에 없어 화면이 값을 만들지 않음. AS-IS 는 빈 값을 보냄"
+  },
+  {
+   "item": "CREATED_BY, LAST_UPDATED_BY",
+   "rule": "로그인 사용자. 신규는 두 값, 수정은 LAST_UPDATED_BY 만 바꿈"
+  },
+  {
+   "item": "CREATION_DATE, LAST_UPDATE_DATE",
+   "rule": "SYSDATE. 신규는 두 값, 수정은 LAST_UPDATE_DATE 만 바꿈"
+  },
+  {
+   "item": "ATTRIBUTE1 ~ ATTRIBUTE10",
+   "rule": "신규, 수정 때 NULL 로 저장"
+  },
+  {
+   "item": "DM_MST_CUSTOMER_MODEL_H",
+   "rule": "저장 행마다 1건 추가. HISTORY_SEQ 는 SEQ1_DM_MST_CUSTOMER_MODEL_H"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "Division",
+   "item": "40",
+   "rule": "Project 조건과 팝업 잠금. PROJECT_CODE, PROJECT_NAME 컬럼 없음. End Customer, Sales Site 조건은 40 전용 목록"
+  },
+  {
+   "axis": "Division",
+   "item": "81, 81_UC, 81_HM, 81_ST, 81_HD, 81_HG, 82",
+   "rule": "PJT Code 필수. 입력과 팝업을 쓸 수 있음"
+  },
+  {
+   "axis": "Division",
+   "item": "82",
+   "rule": "CUSTOMER_MODEL 컬럼 메타 DIVISION_ID 목록에 82 가 없음"
+  },
+  {
+   "axis": "권한",
+   "item": "ADMIN, DM ADMIN, DM Planner",
+   "rule": "조회, 저장, 행 추가, 행 삭제 버튼 권한이 있음"
+  },
+  {
+   "axis": "권한",
+   "item": "SAVE 권한이 없는 그룹",
+   "rule": "저장 버튼이 없고 그리드 전체 잠금"
+  },
+  {
+   "axis": "권한",
+   "item": "조회 행",
+   "rule": "SCM_ADM_USER_MNU_EDIT_AUTH_V 에 있는 Division 행만 조회함"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Model Type MODULE",
+   "rule": "Convert Qty(Cell) 잠금, 회색 표시"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Model Type PACK",
+   "rule": "Convert Qty(Module), Convert Qty(Cell) 잠금, 회색 표시"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Model Type CELL, 그 밖",
+   "rule": "Convert Qty 3개 입력. MODULE, CELL, PACK 순서로 판정함"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "AUTHORITY_YN",
+   "rule": "컬럼 메타 VISIBLE_FLAG N"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Div 조건",
+   "source": "FilterMyDivision",
+   "rule": "권한 있는 Division. 초기값은 세션 Division"
+  },
+  {
+   "item": "Team 조건",
+   "source": "FilterTeambyDivision",
+   "rule": "Division 으로 화면에서 좁힘. 다중 선택"
+  },
+  {
+   "item": "End Customer 조건",
+   "source": "EndCustomerByDivisionDept, 40 은 EndCustomerByDivision40",
+   "rule": "Division, Team 으로 조회. 다중 선택"
+  },
+  {
+   "item": "Sales Site 조건",
+   "source": "SiteByEndCustomer, 40 은 ScmSitebyEndCustomer40",
+   "rule": "End Customer 를 고르지 않으면 현재 End Customer 목록 전체를 넘김. 40 은 넘기지 않음"
+  },
+  {
+   "item": "Active 조건, VALID_YN",
+   "source": "YesOrNo",
+   "rule": "Y, N. 조건은 ALL 포함"
+  },
+  {
+   "item": "DIVISION_ID",
+   "source": "Division",
+   "rule": "조회 전용"
+  },
+  {
+   "item": "DEPT_ID",
+   "source": "TeambyDivision",
+   "rule": "신규 행만 입력. 표시와 후보 목록을 합쳐 씀"
+  },
+  {
+   "item": "END_CUSTOMER",
+   "source": "EndCustomerByDivisionDept",
+   "rule": "신규 행만 입력. 좁힘 기준 ATTRIBUTE2 는 DIVISION_ID, DEPT_ID"
+  },
+  {
+   "item": "SCM_SITE_ID",
+   "source": "SiteByEndCustomer",
+   "rule": "신규 행만 입력, 필수. 좁힘 기준 ATTRIBUTE2 는 DIVISION_ID, END_CUSTOMER"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Div 콤보와 하위 조건 초기화",
+   "asis": "권한 있는 Division 만 나옴. 바꾸면 Team, End Customer, Sales Site 목록과 그리드 제목을 다시 만듦. 비면 MSG00097",
+   "tobe": "FilterMyDivision 목록. 바꾸면 하위 조건 8개와 그리드를 비우고 컬럼 메타를 다시 받음. 바뀐 행이 있으면 MSG00704 로 물음",
+   "status": "방식 변경",
+   "note": "세션 Division 또는 목록 첫 값을 자동 선택해 빈 값이 없으므로 MSG00097 없음",
+   "ids": [
+    "AC009",
+    "AE012",
+    "AS001",
+    "AM002"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "features/master/src/pages/customer-model-mapping/useCustomerModelMappingStore.ts",
+    "packages/shared/src/stores/useDirtyRegistry.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Team 콤보",
+   "asis": "Division 의 Team 다중 선택. 바꾸면 End Customer, Sales Site 목록을 다시 조회함",
+   "tobe": "FilterTeambyDivision 을 한 번 받아 Division 으로 좁힘. 바꾸면 End Customer, Sales Site, 입력 조건 4개, Active 를 초기화함",
+   "status": "방식 변경",
+   "note": "AS-IS 는 입력 조건과 Active 를 유지함",
+   "ids": [
+    "AC011",
+    "AE007"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "End Customer, Sales Site 콤보",
+   "asis": "End Customer 는 Division, Team 기준. Sales Site 는 Division, End Customer 기준. 40 은 EndCustomerByDivision40 사용",
+   "tobe": "조건이 바뀔 때 다시 조회함. 40 은 EndCustomerByDivision40, ScmSitebyEndCustomer40. End Customer 를 바꾸면 Sales Site 를 ALL 로 되돌림",
+   "status": "방식 변경",
+   "note": "AS-IS 40 은 Team 변경 때 공통 목록을 씀. TO-BE 40 은 늘 전용 목록을 씀",
+   "ids": [
+    "AC012",
+    "AC008",
+    "AE008",
+    "AS002"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Project 조건과 프로젝트 팝업",
+   "asis": "여러 줄 입력. 버튼이나 Enter 로 팝업을 열어 다중 선택함. 40 으로 바꾸면 입력과 버튼을 막음",
+   "tobe": "한 줄 입력, 쉼표로 구분. 버튼이나 칸 더블클릭으로 팝업을 엶. 40 은 화면을 열 때부터 막음",
+   "status": "방식 변경",
+   "note": "Enter 로 여는 동작 없음. 조회는 코드 일치에서 코드, 이름 부분 일치로 넓어짐",
+   "ids": [
+    "AC003",
+    "AC007",
+    "AE005",
+    "AE010",
+    "AP002"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx",
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Model / Nickname 조건과 모델 팝업",
+   "asis": "여러 줄 입력. 버튼이나 Enter 로 팝업을 열어 다중 선택함. ITEM_ID 부분 일치로 조회함",
+   "tobe": "한 줄 입력, 쉼표로 구분. 버튼이나 칸 더블클릭으로 팝업을 엶. ITEM_ID 를 대문자로 바꿔 부분 일치로 조회함",
+   "status": "방식 변경",
+   "note": "Enter 로 여는 동작 없음",
+   "ids": [
+    "AC006",
+    "AC010",
+    "AE006",
+    "AE011",
+    "AP001"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx",
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Customer PJT, Customer Model 입력",
+   "asis": "여러 줄 입력. 쉼표로 나눈 값마다 부분 일치로 조회함",
+   "tobe": "한 줄 입력. 쉼표로 나눈 값마다 부분 일치로 조회함. 대문자로 바꿔 비교함",
+   "status": "방식 변경",
+   "note": "여러 줄 입력이 한 줄 입력으로 바뀜",
+   "ids": [
+    "AC004",
+    "AC005"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Active 콤보",
+   "asis": "ALL, Y, N. 초기값 Y",
+   "tobe": "ALL, Y, N. 초기값 Y. 확장 조건 영역에 있음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC013",
+    "AS003"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+    "features/master/src/pages/customer-model-mapping/useCustomerModelMappingStore.ts",
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "화면 열기",
+   "asis": "조회 조건 목록, 그리드 제목을 만듦. 자동 조회 없음",
+   "tobe": "컬럼 메타와 저장해 둔 조회 조건을 읽음. 자동 조회 없음",
+   "status": "방식 변경",
+   "note": "사용자별 저장 조회 조건 적용이 추가됨",
+   "ids": [
+    "AE009"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "features/master/src/pages/customer-model-mapping/useCustomerModelMappingStore.ts"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "그리드 컬럼 구성",
+   "asis": "DM0000_GET_COMMON_SPREAD_TITLE 로 제목을 받음. 40 으로 바꾸면 PROJECT_CODE 를 숨김",
+   "tobe": "컬럼 메타 customerModelMapping 19개(AUTHORITY_YN 숨김)를 Division 별로 받음. 40 은 PROJECT_CODE, PROJECT_NAME 이 없음",
+   "status": "방식 변경",
+   "note": "AS-IS 40 은 PROJECT_NAME 이 보임. 82 는 CUSTOMER_MODEL 이 없음",
+   "ids": [
+    "AC001",
+    "AC002",
+    "AS006"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/useCustomerModelMappingStore.ts",
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "Customer Model Mapping 조회",
+   "asis": "조회 조건 9개로 조회. 담당 Team 은 SCM_MST_SITE_ITEM 의 OWNER 첫 사용자 부서",
+   "tobe": "조회 조건 9개로 조회. 담당 Team 은 SCM_MST_SITE_ITEM 의 DEPT_ID. SCM_ADM_USER_MNU_EDIT_AUTH_V 에 있는 Division 행만 나옴",
+   "status": "방식 변경",
+   "note": "Division 권한 조인과 EDIT_YN 추가, Team 기준 변경. 코드, 이름 조건 4개는 대소문자 구분 없음",
+   "ids": [
+    "AB001",
+    "AS004"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA",
+    "PKG_SCM_USER_MNU.PR_SCM_EDIT_YN"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "조회, 저장 중복 실행 막기",
+   "asis": "조회나 저장이 끝나기 전에 다시 누르면 MSG00137",
+   "tobe": "실행 중에 진행 표시가 화면을 덮어 클릭을 막음. 메시지 없음",
+   "status": "방식 변경",
+   "note": "메시지 대신 공통 진행 표시를 씀",
+   "ids": [
+    "AM001",
+    "AM003"
+   ],
+   "src": [
+    "apps/web/src/mdi/MDIContainer.tsx"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "같은 값 병합",
+   "asis": "조회와 스크롤 때 같은 값을 병합함. PROJECT_CODE 는 병합하지 않음",
+   "tobe": "같은 값을 병합함. 신규 행은 병합하지 않음",
+   "status": "방식 변경",
+   "note": "PROJECT_CODE 병합 제외가 화면 소스에 없음",
+   "ids": [
+    "AE003"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "packages/foundation/src/utils/mergeManager.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "복사, 붙여넣기",
+   "asis": "Ctrl+C, Ctrl+V 로 숨긴 컬럼을 빼고 복사, 붙여넣기함",
+   "tobe": "그리드 공통 붙여넣기. 병합 칸은 왼쪽 위 칸에 씀. 콤보 후보 밖 값은 비움",
+   "status": "방식 변경",
+   "note": "숨긴 AUTHORITY_YN 이 있을 때 결과는 미확인",
+   "ids": [
+    "AE004"
+   ],
+   "src": [
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가와 신규 행 컬럼 잠금",
+   "asis": "Edit 상태에서만 추가. Div 는 조회 조건 값, Convert Qty 3개와 KW/h 는 0, Active 는 Y. Team 등 콤보는 권한 목록",
+   "tobe": "Insert 로 바로 추가. Div, Convert Qty, KW/h, Active 초기값이 같음. Team 후보는 TeambyDivision",
+   "status": "방식 변경",
+   "note": "Update By, Update Date 는 채우지 않고 저장 뒤 조회로 보임. 신규 행 전용 권한 목록 호출 없음",
+   "ids": [
+    "AB002",
+    "AL019",
+    "AL022",
+    "AL023",
+    "AL024",
+    "AL025",
+    "AL026",
+    "AL027",
+    "AL028"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.gridCombos.ts",
+    "packages/foundation/src/utils/gridAction.ts",
+    "컬럼 메타",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Division 별 PJT Code 잠금",
+   "asis": "신규 행은 40 이면 PJT Code 를 잠그고 그 밖은 엶",
+   "tobe": "40 은 PJT Code 컬럼이 없음. 컬럼 메타 ATTRIBUTE1 목록 밖 Division 은 입력과 팝업을 막음",
+   "status": "방식 변경",
+   "note": "허용 Division 을 컬럼 메타에서 관리함",
+   "ids": [
+    "AL020",
+    "AL021"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "상위 셀 변경 때 하위 셀 비우기",
+   "asis": "Div, Team, End Customer, Sales Site 를 바꾸면 하위 셀을 비우고 콤보 목록을 다시 받음. 40 은 전용 End Customer 목록",
+   "tobe": "Team, End Customer, Sales Site 를 바꾸면 하위 셀을 비움. PJT Code 직접 입력 때도 PJT, Model 을 비움. 붙여넣기도 같음",
+   "status": "방식 변경",
+   "note": "Div 는 입력 불가. Model Name 도 비움. 40 그리드도 EndCustomerByDivisionDept 를 씀",
+   "ids": [
+    "AE002"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 삭제",
+   "asis": "신규 행만 지움",
+   "tobe": "신규 행만 지움. 저장된 행은 Active N 으로 관리함",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AB003"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Edit 버튼과 조회 뒤 잠금",
+   "asis": "조회하면 전체 잠금. Edit 버튼으로 편집과 잠금을 바꿈",
+   "tobe": "Edit 버튼 없음. 조회하면 입력 구분에 따라 바로 편집함. SAVE 권한이 없으면 그리드 전체 잠금",
+   "status": "방식 변경",
+   "note": "TO-BE 공통 규칙. 조회 즉시 편집",
+   "ids": [
+    "AB004",
+    "AL001",
+    "AL018"
+   ],
+   "src": [
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "packages/foundation/src/utils/gridUtils.ts",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "컬럼별 편집 잠금",
+   "asis": "저장된 행은 Div~Sales Site, PJT~Customer Model, Model Type~KW/h 를 잠금. 신규 행은 PJT Code, Model 을 엶",
+   "tobe": "신규 행만 입력: Team, End Customer, Sales Site, Customer PJT, Customer Model. 조회 전용: Div, PJT, Model Type, Model Name, KW/h",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL002",
+    "AL003",
+    "AL004",
+    "AL005",
+    "AL006",
+    "AL007",
+    "AL008",
+    "AL009",
+    "AL010",
+    "AL011",
+    "AL012",
+    "AL013",
+    "AL014"
+   ],
+   "src": [
+    "packages/foundation/src/utils/gridUtils.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Model Type 별 Convert Qty 잠금",
+   "asis": "저장된 행과 팝업으로 고른 행에서 MODULE 은 Cell, PACK 은 Module, Cell 을 잠금",
+   "tobe": "행의 Model Type 값으로 MODULE 은 Cell, PACK 은 Module, Cell 을 잠그고 회색으로 표시함",
+   "status": "방식 변경",
+   "note": "잠금을 값으로 매번 판정해 Model 을 바꾸면 이전 잠금이 풀림. 수량은 유지함",
+   "ids": [
+    "AL015",
+    "AL016",
+    "AL029",
+    "AL030"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "권한 없는 행 잠금",
+   "asis": "AUTHORITY_YN 이 N 이면 행 전체를 잠금",
+   "tobe": "",
+   "status": "미구현",
+   "note": "조회 프로그램은 AUTHORITY_YN, EDIT_YN 을 돌려주지만 화면이 쓰지 않음. EDIT_FLAG 컬럼 없음",
+   "ids": [
+    "AL017"
+   ],
+   "src": []
+  },
+  {
+   "category": "팝업",
+   "title": "그리드 PJT, Model 팝업",
+   "asis": "PJT Code, PJT 더블클릭은 프로젝트, Model, Model Type 더블클릭은 모델 팝업. 닫기만 해도 값을 바꿈",
+   "tobe": "PJT Code 는 프로젝트, Model 은 모델 팝업을 엶. 여러 줄을 고르면 첫 값만 씀. PJT 를 고르면 Model 을 비움",
+   "status": "방식 변경",
+   "note": "PJT, Model Type 칸은 조회 전용이라 열리지 않음. 닫기만 하면 값 유지",
+   "ids": [
+    "AE001"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Convert Qty 음수 처리",
+   "asis": "Convert Qty 3개에 음수를 넣으면 0 으로 바꿈",
+   "tobe": "Convert Qty 3개에 음수를 입력하거나 붙여넣으면 0 으로 바꿈",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AE013"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "packages/foundation/src/utils/editTracker.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장 필수 확인",
+   "asis": "신규 행의 Customer PJT, Customer Model, Sales Site, Model 을 확인. 40 이 아니면 Project Code 도 확인. MSG00002",
+   "tobe": "컬럼 메타 입력 구분 M, IM 컬럼을 확인. 빈 첫 컬럼 이름을 MSG00429 로 알림",
+   "status": "방식 변경",
+   "note": "수정 행의 PJT Code, Model, Active 도 확인함. 82 는 Customer Model 컬럼이 없어 확인하지 않음",
+   "ids": [
+    "AM004"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "packages/shared/src/hooks/useSaveWithValidation.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "신규 행 중복 확인",
+   "asis": "신규 행의 Division, Customer PJT, Customer Model, Sales Site 가 DM_MST_CUSTOMER_MODEL 에 있으면 MSG00060",
+   "tobe": "그리드 안 다른 행과 먼저 비교하고 조회 프로그램으로 저장된 행과 비교함. 같으면 MSG01092 와 키 값을 보임",
+   "status": "방식 변경",
+   "note": "문구는 같고 메시지 ID 가 다름. 조회에 실패하면 MSG00618 을 띄우고 저장하지 않음",
+   "ids": [
+    "AM005"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "features/master/src/pages/customer-model-mapping/customer-model-mapping.duplicateCheck.ts"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "저장",
+   "asis": "I, M, D 행을 모아 저장. 성공하면 건수를 MSG00004 로 알리고 다시 조회함. 수정이면 마지막 수정 행으로 이동함",
+   "tobe": "I, M 행만 저장. 성공하면 MSG00002 를 띄우고 다시 조회함. 바뀐 행이 없으면 MSG00004",
+   "status": "방식 변경",
+   "note": "저장 건수 안내와 수정 행 이동이 화면 소스에 없음. 이력은 저장과 함께 확정됨",
+   "ids": [
+    "AB005",
+    "AS005",
+    "AM006"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "packages/shared/src/hooks/useCustomQueryClient.ts",
+    "PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA",
+    "PKG_DMF0006.P_PR_DM_MST_CUSTOMER_MODEL_MAPPING_HIST"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "엑셀 다운로드",
+   "asis": "화면 ID 와 시각 파일명. 병합 없이 전체 테두리와 천 단위 형식으로 저장함",
+   "tobe": "Customer-Model-Mapping 과 시각 파일명. 공통 다운로드로 저장함",
+   "status": "방식 변경",
+   "note": "공통 다운로드 서식 적용. AS-IS 의 0 표시 설정과 같은지는 미확인",
+   "ids": [
+    "AB006"
+   ],
+   "src": [
+    "features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "item": "82 는 CUSTOMER_MODEL 컬럼이 없음. DM_MST_CUSTOMER_MODEL 에는 NULL 불가 키이고 82 자료가 27건 있음(2026-11-30 조회)",
+   "rule": "82 신규 행은 값을 넣을 칸이 없음. 컬럼 메타 DIVISION_ID 목록에 82 추가 여부 확인 필요"
+  },
+  {
+   "item": "AS-IS 의 AUTHORITY_YN N 행 잠금이 TO-BE 에 없음",
+   "rule": "SAVE 그룹 3개는 GET_ADMIN_GROUP 의 ALL 그룹에 있음. Division EDIT_YN 과 함께 행 잠금 여부 결정 필요"
+  },
+  {
+   "item": "P_USERINFO 가 화면 요청값에 없음",
+   "rule": "AUTHORITY_YN 관리자 판정에 쓰는 값. 서버가 채우는지 미확인. 행 잠금을 넣기 전에 확인 필요"
+  },
+  {
+   "item": "40 그리드 END_CUSTOMER 목록이 조회 조건과 다름. 조건은 EndCustomerByDivision40, 그리드는 EndCustomerByDivisionDept",
+   "rule": "AS-IS 는 40 그리드도 EndCustomerByDivision40 사용. 컬럼 메타 콤보 확인 필요"
+  },
+  {
+   "item": "Team 표시 콤보 값이 다름. 소스 주석은 DeptId, 컬럼 메타는 TeambyDivision",
+   "rule": "주석대로면 권한 밖 Team 이름 표시용으로 DeptId 를 씀. 컬럼 메타 값 확인 필요"
+  },
+  {
+   "item": "담당 Team 기준이 다름. AS-IS 는 OWNER 첫 사용자 부서, TO-BE 는 SCM_MST_SITE_ITEM.DEPT_ID",
+   "rule": "Team 조건 조회 건수 비교 필요(미확인)"
+  },
+  {
+   "item": "Convert Qty 를 지우고 저장할 때 값이 다름. AS-IS 는 0 을 넣지만 구분 문자가 빠져 뒤 행 값이 밀림",
+   "rule": "TO-BE 빈 값 저장 결과 미확인. 0 저장 여부 결정 필요"
+  },
+  {
+   "item": "조회가 SCM_ADM_USER_MNU_EDIT_AUTH_V 를 조인해 뷰에 없는 Division 은 나오지 않음",
+   "rule": "조회 전용 사용자의 결과 확인 필요"
+  },
+  {
+   "item": "프로젝트, 모델 팝업 Enter 열기, 저장 건수 안내, 수정 행 이동이 없음",
+   "rule": "업무 담당 확인 필요"
+  },
+  {
+   "item": "AS-IS 필수 메시지는 Sales Site 가 비면 [Currency] 로 나옴",
+   "rule": "TO-BE 는 컬럼 제목으로 안내함"
+  },
+  {
+   "item": "화면 폴더에 AS-IS 대조표 파일이 없고 GSCM_20260512 폴더도 없음",
+   "rule": "GSCM 소스와 직접 대조함. 이전 소스 비교는 미확인"
+  },
+  {
+   "item": "업무 흐름 마인드맵에 DMF0006 단계가 없음",
+   "rule": "마인드맵 기준정보 단계와 PKG_DMF0014 의 DM_MST_CUSTOMER_MODEL 사용으로 작성함. 업무 담당 확인 필요"
+  },
+  {
+   "item": "대조 기록 mapping_trace 563행 중 537행이 미검증(2026-11-03)",
+   "rule": "상태는 소스 대조 결과임. 화면 실행 확인은 별도 CheckList 필요"
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+  "id": "J20261201_200901",
+  "itemLabel": "🔎 CheckList 전체기능 재점검",
+  "kind": "chain",
+  "status": "done",
+  "mode": "par",
+  "maxPar": 5,
+  "onFail": "continue",
+  "autoAnswer": false,
+  "model": "",
+  "unit": "screen",
+  "inputs": {},
+  "createdAt": "2026-12-01T20:09:01+09:00",
+  "startedAt": "2026-12-01T20:09:01+09:00",
+  "endedAt": "2026-12-02T04:20:49+09:00",
+  "note": "VMO 조치 완료. 이어서 진행",
+  "screens": [
+    {
+      "id": "SCP0028",
+      "status": "done",
+      "step": "",
+      "actor": "",
+      "sec": 9947,
+      "summary": "체인 완료: 9단계 중 OK 9 · 9947s",
+      "why": "",
+      "md": "Doc\\gen\\SCP0028\\FULLRUN.md",
+      "startedAt": "2026-12-01T20:09:01+09:00",
+      "endedAt": "2026-12-01T22:54:48+09:00",
+      "tries": 1,
+      "prog": "",
+      "unv": null,
+      "flow": {
+        "at": "2026-12-01T20:09:01+09:00",
+        "steps": [
+          {
+            "no": 1,
+            "name": "1. CheckList 측정",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T20:09:01+09:00",
+            "end": "2026-12-01T21:45:40+09:00",
+            "sec": 5798,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 2,
+            "name": "2. 문서 1판",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T21:45:40+09:00",
+            "end": "2026-12-01T21:49:05+09:00",
+            "sec": 205,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 3,
+            "name": "3. 검사기 보완 준비",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T21:49:05+09:00",
+            "end": "2026-12-01T22:04:32+09:00",
+            "sec": 926,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 4,
+            "name": "4. 미검증 보완",
+            "actor": "claude",
+            "st": "ok",
+            "start": "2026-12-01T22:04:32+09:00",
+            "end": "2026-12-01T22:37:30+09:00",
+            "sec": 1978,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 5,
+            "name": "5. 검사기 게이트",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:37:30+09:00",
+            "end": "2026-12-01T22:38:09+09:00",
+            "sec": 39,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 6,
+            "name": "6. 해소 원장 점검",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:38:09+09:00",
+            "end": "2026-12-01T22:38:10+09:00",
+            "sec": 0,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 11,
+            "name": "7. 미검증 해소 게이트",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:38:10+09:00",
+            "end": "2026-12-01T22:38:10+09:00",
+            "sec": 0,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 12,
+            "name": "8. 퇴행 확인",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:38:10+09:00",
+            "end": "2026-12-01T22:54:09+09:00",
+            "sec": 959,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 13,
+            "name": "9. 문서 갱신",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:54:09+09:00",
+            "end": "2026-12-01T22:54:48+09:00",
+            "sec": 40,
+            "prog": "",
+            "code": 0
+          }
+        ]
+      },
+      "actorNote": "실행 주체: Script 8단계 · AI Agent 1회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 17회 호출 · 482행 · 10.50 USD(상한 없음)",
+      "log": ".vibe\\jobs\\J20261201_200901\\SCP0028.log",
+      "outputs": [
+        "Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_CheckList_v20.xlsx",
+        "Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_ActionItemList_v20.xlsx",
+        "Doc/UI_TEST(SCP&SSP)/☆NSCME_SCP&SSP 테스트_SCP0028(Shipment Lot Size).xlsx"
+      ]
+    },
+    {
+      "id": "SSP0005",
+      "status": "fail",
+      "step": "",
+      "actor": "",
+      "sec": 29508,
+      "summary": "✖ 체인 중단: 11/11 '7. 미검증 해소 게이트' FAIL · 완료 10단계 · 29508s",
+      "why": "[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법",
+      "md": "Doc\\gen\\SSP0005\\FULLRUN.md",
+      "startedAt": "2026-12-01T20:09:02+09:00",
+      "endedAt": "2026-12-02T04:20:49+09:00",
+      "tries": 1,
+      "prog": "",
+      "unv": null,
+      "flow": {
+        "at": "2026-12-01T20:09:02+09:00",
+        "steps": [
+          {
+            "no": 1,
+            "name": "1. CheckList 측정",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T20:09:02+09:00",
+            "end": "2026-12-02T00:57:43+09:00",
+            "sec": 17321,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 2,
+            "name": "2. 문서 1판",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T00:57:43+09:00",
+            "end": "2026-12-02T01:01:08+09:00",
+            "sec": 205,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 3,
+            "name": "3. 검사기 보완 준비",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T01:01:08+09:00",
+            "end": "2026-12-02T01:01:09+09:00",
+            "sec": 1,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 4,
+            "name": "4. 미검증 보완",
+            "actor": "claude",
+            "st": "ok",
+            "start": "2026-12-02T01:01:09+09:00",
+            "end": "2026-12-02T04:08:16+09:00",
+            "sec": 11228,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 5,
+            "name": "5. 검사기 게이트",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T04:08:16+09:00",
+            "end": "2026-12-02T04:09:03+09:00",
+            "sec": 47,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 6,
+            "name": "6. 해소 원장 점검",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T04:09:03+09:00",
+            "end": "2026-12-02T04:09:04+09:00",
+            "sec": 1,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 7,
+            "name": "3. 검사기 보완 준비 · 2회차",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T04:09:04+09:00",
+            "end": "2026-12-02T04:09:05+09:00",
+            "sec": 1,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 8,
+            "name": "4. 미검증 보완 · 2회차",
+            "actor": "claude",
+            "st": "ok",
+            "start": "2026-12-02T04:09:05+09:00",
+            "end": "2026-12-02T04:20:05+09:00",
+            "sec": 660,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 9,
+            "name": "5. 검사기 게이트 · 2회차",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T04:20:05+09:00",
+            "end": "2026-12-02T04:20:48+09:00",
+            "sec": 43,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 10,
+            "name": "6. 해소 원장 점검 · 2회차",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-02T04:20:48+09:00",
+            "end": "2026-12-02T04:20:49+09:00",
+            "sec": 1,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 15,
+            "name": "7. 미검증 해소 게이트",
+            "actor": "script",
+            "st": "fail",
+            "start": "2026-12-02T04:20:49+09:00",
+            "end": "2026-12-02T04:20:49+09:00",
+            "sec": 0,
+            "prog": "",
+            "code": 1
+          }
+        ]
+      },
+      "actorNote": "실행 주체: Script 9단계 · AI Agent 2회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 49회 호출 · 837행 · 16.24 USD(상한 없음)",
+      "log": ".vibe\\jobs\\J20261201_200901\\SSP0005.log",
+      "outputs": [
+        "Doc/UI_CHECKLIST/SSP0005_ShipmentWorkingDay_CheckList_v8.xlsx",
+        "Doc/UI_CHECKLIST/SSP0005_ShipmentWorkingDay_ActionItemList_v8.xlsx",
+        "Doc/UI_TEST(SCP&SSP)/☆NSCME_SCP&SSP 테스트_SSP0005(Shipment Working Day).xlsx"
+      ]
+    },
+    {
+      "id": "SSP0014",
+      "status": "warn",
+      "step": "",
+      "actor": "",
+      "sec": 7362,
+      "summary": "체인 완료: 9단계 중 OK 8 · 경고 1 · 7362s",
+      "why": "",
+      "md": "Doc\\gen\\SSP0014\\FULLRUN.md",
+      "startedAt": "2026-12-01T20:09:02+09:00",
+      "endedAt": "2026-12-01T22:11:44+09:00",
+      "tries": 1,
+      "prog": "",
+      "unv": null,
+      "flow": {
+        "at": "2026-12-01T20:09:02+09:00",
+        "steps": [
+          {
+            "no": 1,
+            "name": "1. CheckList 측정",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T20:09:02+09:00",
+            "end": "2026-12-01T21:14:22+09:00",
+            "sec": 3921,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 2,
+            "name": "2. 문서 1판",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T21:14:22+09:00",
+            "end": "2026-12-01T21:18:16+09:00",
+            "sec": 234,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 3,
+            "name": "3. 검사기 보완 준비",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T21:18:16+09:00",
+            "end": "2026-12-01T21:18:19+09:00",
+            "sec": 3,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 4,
+            "name": "4. 미검증 보완",
+            "actor": "claude",
+            "st": "ok",
+            "start": "2026-12-01T21:18:19+09:00",
+            "end": "2026-12-01T22:03:38+09:00",
+            "sec": 2719,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 5,
+            "name": "5. 검사기 게이트",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:03:38+09:00",
+            "end": "2026-12-01T22:04:30+09:00",
+            "sec": 52,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 6,
+            "name": "6. 해소 원장 점검",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:04:30+09:00",
+            "end": "2026-12-01T22:04:30+09:00",
+            "sec": 1,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 11,
+            "name": "7. 미검증 해소 게이트",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:04:30+09:00",
+            "end": "2026-12-01T22:04:32+09:00",
+            "sec": 1,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 12,
+            "name": "8. 퇴행 확인",
+            "actor": "script",
+            "st": "warn",
+            "start": "2026-12-01T22:04:32+09:00",
+            "end": "2026-12-01T22:11:08+09:00",
+            "sec": 396,
+            "prog": "",
+            "code": 2
+          },
+          {
+            "no": 13,
+            "name": "9. 문서 갱신",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-12-01T22:11:08+09:00",
+            "end": "2026-12-01T22:11:44+09:00",
+            "sec": 36,
+            "prog": "",
+            "code": 0
+          }
+        ]
+      },
+      "actorNote": "실행 주체: Script 8단계 · AI Agent 1회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 9회 호출 · 322행 · 7.56 USD(상한 없음)",
+      "log": ".vibe\\jobs\\J20261201_200901\\SSP0014.log",
+      "outputs": [
+        "Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_CheckList_v12.xlsx",
+        "Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_ActionItemList_v12.xlsx",
+        "Doc/UI_TEST(SCP&SSP)/☆NSCME_SCP&SSP 테스트_SSP0014(Shipment Model PIC).xlsx"
+      ]
+    }
+  ],
+  "pausedBy": "",
+  "pausedInc": "20261202_001312_R6_ALL"
+}

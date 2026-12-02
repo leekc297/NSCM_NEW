@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 333,
-  "at": "2026-11-24T18:09:22.661Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 295,
+  "at": "2026-12-01T11:31:50.737Z",
+  "user": "hwayoung.lim",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 417,
-  "at": "2026-11-24T18:09:28.179Z",
-  "user": "minyonglee1",
+  "dur": 342,
+  "at": "2026-12-01T11:31:56.169Z",
+  "user": "hwayoung.lim",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -32,10 +32,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 315,
-  "at": "2026-11-24T18:09:32.001Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 333,
+  "at": "2026-12-01T11:31:59.390Z",
+  "user": "hwayoung.lim",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  }
 ]

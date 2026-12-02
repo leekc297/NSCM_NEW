@@ -1,0 +1,69 @@
+{
+ "id": "DMF0072",
+ "name": "N: N Master Mapping",
+ "menuPath": "Demand > Demand Master > N: N Master Mapping",
+ "route": "demand/demand-master/nn-master-mapping",
+ "asisId": "DMF0072",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 14:04",
+ "fp": "a3d1cc3bd6af2c69",
+ "captures": [
+  {
+   "file": "captures/DMF0072.png",
+   "from": "Doc/UserManual/DM/captures/DMF0072.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.module.scss",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/index.ts",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/nn-master-mapping.constants.ts",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/nn-master-mapping.types.ts",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/NnMasterMapping.module.scss",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/NnMasterMapping.tsx",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/useNnMasterMappingStore.ts",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/utils/nn-master-mapping.merge.ts",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/utils/searchCombos.ts",
+  "nscm-fe/features/master/src/pages/nn-master-mapping/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/master/src/pages/nn-master-mapping",
+ "docs": [
+  "Doc/asisfacts/screens/DMF0072/DMF0072_summary.md",
+  "Doc/asislive/DMF0072/latest.json",
+  "Doc/verify/DMF0072/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0072/facts/procs/PKG_DMF0072.P_DMF0072_GET_DATA_TYPE_LIST.sql",
+  "Doc/UIDesign/DMF0072/facts/procs/PKG_DMF0072.P_DMF0072_SAVE_NNMASTER_MAPPING.sql",
+  "Doc/UIDesign/DMF0072/facts/procs/PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING_WRAPPER.sql",
+  "Doc/UIDesign/DMF0072/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0072/facts/procs/PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0072.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 11,
+  "E": 12,
+  "S": 7,
+  "B": 6,
+  "P": 3,
+  "M": 9,
+  "L": 11
+ },
+ "tobeCounts": {
+  "W": 3,
+  "B": 5,
+  "G": 2,
+  "M": 13,
+  "E": 15,
+  "P": 3,
+  "R": 2
+ },
+ "wiring": 3,
+ "noSource": []
+}

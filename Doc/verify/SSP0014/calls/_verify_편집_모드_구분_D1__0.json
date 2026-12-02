@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 388,
-  "at": "2026-11-24T18:13:00.615Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 323,
+  "at": "2026-12-01T11:33:44.693Z",
+  "user": "hwayoung.lim",
   "test": "편집 모드 구분(D1)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 388,
-  "at": "2026-11-24T18:13:03.895Z",
-  "user": "minyonglee1",
+  "dur": 358,
+  "at": "2026-12-01T11:33:48.085Z",
+  "user": "hwayoung.lim",
   "test": "편집 모드 구분(D1)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"user\":\"eunjin.choi\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 118,
-  "at": "2026-11-24T18:13:04.906Z",
-  "user": "minyonglee1",
+  "dur": 106,
+  "at": "2026-12-01T11:33:49.019Z",
+  "user": "hwayoung.lim",
   "test": "편집 모드 구분(D1)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"user\":\"sethlee\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 112,
-  "at": "2026-11-24T18:13:04.973Z",
-  "user": "minyonglee1",
+  "dur": 102,
+  "at": "2026-12-01T11:33:49.093Z",
+  "user": "hwayoung.lim",
   "test": "편집 모드 구분(D1)"
  }
 ]

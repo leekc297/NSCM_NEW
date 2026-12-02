@@ -1,0 +1,90 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,division,SEARCH
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,main,STATUS_UPDATE
+ADMIN,System Administrator,project,DELETE
+ADMIN,System Administrator,project,SAVE
+ADMIN,System Administrator,project,SEARCH
+ADMIN,System Administrator,repair,SEARCH
+ADMIN,System Administrator,repair,DELETE
+ADMIN,System Administrator,repair,SAVE
+ADMIN,System Administrator,salesSite,SAVE
+ADMIN,System Administrator,salesSite,INSERT
+ADMIN,System Administrator,salesSite,DELETE
+ADMIN,System Administrator,salesSite,SEARCH
+ADMIN,System Administrator,site,SEARCH
+ADMIN,System Administrator,sspm,INSERT
+ADMIN,System Administrator,sspm,DELETE
+ADMIN,System Administrator,sspm,SAVE
+ADMIN,System Administrator,sspm,SEARCH
+ADMIN,System Administrator,summary,SEARCH
+ADMIN,System Administrator,updateHistory,SEARCH
+DM ADMIN,DM Administrator,division,SEARCH
+DM ADMIN,DM Administrator,main,SEARCH
+DM ADMIN,DM Administrator,main,STATUS_UPDATE
+DM ADMIN,DM Administrator,project,DELETE
+DM ADMIN,DM Administrator,project,SEARCH
+DM ADMIN,DM Administrator,project,SAVE
+DM ADMIN,DM Administrator,repair,SEARCH
+DM ADMIN,DM Administrator,repair,DELETE
+DM ADMIN,DM Administrator,repair,SAVE
+DM ADMIN,DM Administrator,salesSite,INSERT
+DM ADMIN,DM Administrator,salesSite,DELETE
+DM ADMIN,DM Administrator,salesSite,SAVE
+DM ADMIN,DM Administrator,salesSite,SEARCH
+DM ADMIN,DM Administrator,site,SEARCH
+DM ADMIN,DM Administrator,sspm,SAVE
+DM ADMIN,DM Administrator,sspm,INSERT
+DM ADMIN,DM Administrator,sspm,DELETE
+DM ADMIN,DM Administrator,sspm,SEARCH
+DM ADMIN,DM Administrator,summary,SEARCH
+DM ADMIN,DM Administrator,updateHistory,SEARCH
+DM Planner,DM Planner,division,SEARCH
+DM Planner,DM Planner,main,STATUS_UPDATE
+DM Planner,DM Planner,main,SEARCH
+DM Planner,DM Planner,project,SAVE
+DM Planner,DM Planner,project,SEARCH
+DM Planner,DM Planner,project,DELETE
+DM Planner,DM Planner,repair,DELETE
+DM Planner,DM Planner,repair,SAVE
+DM Planner,DM Planner,repair,SEARCH
+DM Planner,DM Planner,salesSite,SEARCH
+DM Planner,DM Planner,salesSite,INSERT
+DM Planner,DM Planner,salesSite,SAVE
+DM Planner,DM Planner,salesSite,DELETE
+DM Planner,DM Planner,site,SEARCH
+DM Planner,DM Planner,sspm,SEARCH
+DM Planner,DM Planner,sspm,DELETE
+DM Planner,DM Planner,sspm,INSERT
+DM Planner,DM Planner,sspm,SAVE
+DM Planner,DM Planner,summary,SEARCH
+DM Planner,DM Planner,updateHistory,SEARCH
+DM Planner (W/S),DM Planner (W/S),division,SEARCH
+DM Planner (W/S),DM Planner (W/S),main,STATUS_UPDATE
+DM Planner (W/S),DM Planner (W/S),main,SEARCH
+DM Planner (W/S),DM Planner (W/S),project,DELETE
+DM Planner (W/S),DM Planner (W/S),project,SEARCH
+DM Planner (W/S),DM Planner (W/S),project,SAVE
+DM Planner (W/S),DM Planner (W/S),repair,SAVE
+DM Planner (W/S),DM Planner (W/S),repair,DELETE
+DM Planner (W/S),DM Planner (W/S),repair,SEARCH
+DM Planner (W/S),DM Planner (W/S),salesSite,DELETE
+DM Planner (W/S),DM Planner (W/S),salesSite,SEARCH
+DM Planner (W/S),DM Planner (W/S),salesSite,INSERT
+DM Planner (W/S),DM Planner (W/S),salesSite,SAVE
+DM Planner (W/S),DM Planner (W/S),site,SEARCH
+DM Planner (W/S),DM Planner (W/S),sspm,INSERT
+DM Planner (W/S),DM Planner (W/S),sspm,SAVE
+DM Planner (W/S),DM Planner (W/S),sspm,DELETE
+DM Planner (W/S),DM Planner (W/S),sspm,SEARCH
+DM Planner (W/S),DM Planner (W/S),summary,SEARCH
+DM Planner (W/S),DM Planner (W/S),updateHistory,SEARCH
+DM Viewer,DM Viewer,division,SEARCH
+DM Viewer,DM Viewer,main,SEARCH
+DM Viewer,DM Viewer,project,SEARCH
+DM Viewer,DM Viewer,repair,SEARCH
+DM Viewer,DM Viewer,salesSite,SEARCH
+DM Viewer,DM Viewer,site,SEARCH
+DM Viewer,DM Viewer,sspm,SEARCH
+DM Viewer,DM Viewer,summary,SEARCH
+DM Viewer,DM Viewer,updateHistory,SEARCH

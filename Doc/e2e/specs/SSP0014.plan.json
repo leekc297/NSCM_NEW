@@ -337,10 +337,10 @@
   "accountSource": "users.json",
   "expectedBtnsByGroup": {
     "ADMIN": [
-      "EDIT",
       "SAVE",
-      "USER_CHECK",
-      "SEARCH"
+      "SEARCH",
+      "EDIT",
+      "USER_CHECK"
     ],
     "CAPA Planner": [
       "SEARCH",
@@ -353,64 +353,64 @@
       "USER_CHECK"
     ],
     "DM Planner": [
-      "USER_CHECK",
       "SAVE",
+      "USER_CHECK",
       "SEARCH"
     ],
     "DM Planner (W/S)": [
+      "SEARCH",
+      "SAVE",
+      "USER_CHECK"
+    ],
+    "DM Viewer": [
       "SAVE",
       "USER_CHECK",
       "SEARCH"
     ],
-    "DM Viewer": [
+    "FP Planner": [
+      "EDIT",
+      "SAVE",
+      "SEARCH",
+      "USER_CHECK"
+    ],
+    "FP Viewer": [
       "USER_CHECK",
       "SEARCH",
       "SAVE"
     ],
-    "FP Planner": [
-      "SEARCH",
+    "SCM PI Admin": [
+      "EDIT",
       "USER_CHECK",
-      "SAVE",
-      "EDIT"
+      "SEARCH",
+      "SAVE"
     ],
-    "FP Viewer": [
+    "SCM Viewer": [
       "USER_CHECK",
       "SAVE",
       "SEARCH"
     ],
-    "SCM PI Admin": [
+    "SCP Planner": [
+      "SAVE",
+      "SEARCH",
+      "EDIT",
+      "USER_CHECK"
+    ],
+    "SCP Tester": [
       "EDIT",
       "SEARCH",
       "USER_CHECK",
       "SAVE"
     ],
-    "SCM Viewer": [
-      "SAVE",
-      "SEARCH",
-      "USER_CHECK"
-    ],
-    "SCP Planner": [
-      "SAVE",
-      "SEARCH",
-      "USER_CHECK",
-      "EDIT"
-    ],
-    "SCP Tester": [
-      "SAVE",
-      "SEARCH",
-      "USER_CHECK",
-      "EDIT"
-    ],
     "SSP ADMIN": [
-      "USER_CHECK",
       "SEARCH",
+      "USER_CHECK",
       "SAVE"
     ],
     "SSP Planner": [
       "USER_CHECK",
       "EDIT",
-      "SAVE",
-      "SEARCH"
+      "SEARCH",
+      "SAVE"
     ],
     "SSP Viewer": [
       "SEARCH",
@@ -419,10 +419,10 @@
     ]
   },
   "menuBtnCodes": [
-    "EDIT",
     "SAVE",
-    "USER_CHECK",
-    "SEARCH"
+    "SEARCH",
+    "EDIT",
+    "USER_CHECK"
   ],
   "menuAuth": "menu.csv",
   "authSource": {

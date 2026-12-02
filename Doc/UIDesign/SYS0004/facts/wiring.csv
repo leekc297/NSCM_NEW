@@ -1,0 +1,4 @@
+﻿sheet,btn,proc,params,write,read,source
+column,SAVE,PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN,"data, sesUserId",SCM_MST_SHEET_COLUMNS,,Y
+column,SEARCH,PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP,"programId, sheetName, columnName, columnLabelName, defaultFlag, valid, sesUserId, mnuId",,"SCM_ADM_MNU_M, SCM_MST_SHEET_COLUMNS, SCM_MST_SHEET_MEASURE",Y
+measure,SAVE,PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE,"data, sesUserId",SCM_MST_SHEET_MEASURE,,Y

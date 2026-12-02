@@ -1,0 +1,32 @@
+{
+  "id": "20261201065648_REVIEW_2",
+  "at": "2026-12-01T06:56:48+09:00",
+  "ms": 1796075808517,
+  "source": "review",
+  "status": "pending",
+  "sig": "digest selfchecks 게이트 소요",
+  "title": "측정 추가: 개선안 반영 게이트와 자가진단의 실행 시간, 재사용 횟수를 7일 집계에 넣음",
+  "evidence": "집계 JSON 에는 AI 호출 시간(개선안 반영 329회, 141,535초)만 있고 게이트 시간이 없음. orch-improve.js digest(257~277줄)는 selfcheck 사건을 읽지 않음. events.jsonl 실측: 2026-11-25 00시~12-01 06:49 '개선안 반영 게이트' 554줄. 12-01 00:00~06:49 에서 S2 를 포함한 게이트 27회 합 9,577초(345~366초), S2 를 뺀 게이트 10회(1~2초), S2 포함 정기 점검 5회. 같은 구간 배치 목록은 01:46:34~06:39:10 에 24/147건 진행(B20261130_112040.md)",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js"
+  ],
+  "before_after": "변경 전: 집계에 자가진단 실행 시간 없음 → 변경 후: digest 에 selfchecks 배열 추가. why 별로 S2 포함 여부를 나눠 n, 합(초), 중앙값, 최대, fail 건수를 셈. 개선안 반영 건당 값은 (S2 포함 게이트 합 + 개선안 반영 AI 시간 합) / 개선안 반영 호출 수로 계산해 applyCost 에 {aiSec, gateSec, n} 로 남김",
+  "verify": "1) t_orch_improve.js 에 selfcheck 사건 4줄 표본(게이트 S1,S2,S4 sec 300, 360 / 게이트 S1,S4 sec 2 / 정기 S2 포함 sec 372) 추가. 반영 전 digest 결과에 selfchecks 없음 → 반영 뒤 게이트 S2 포함 n 2 합 660, S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372. 시험 실행은 반영 전 미측정. 2) .vibe/orch/digest.json 다시 생성 뒤 '\"selfchecks\"' 키: 반영 전 0개(위 집계 JSON 에 없음) → 반영 뒤 1개",
+  "rollback": "대상 2개 파일을 반영 전 백업으로 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "기록은 있으나 집계에 없는 수치. 기능 변경 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

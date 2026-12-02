@@ -1,0 +1,137 @@
+{
+  "id": "20261130210934_SELF",
+  "at": "2026-11-30T21:09:34+09:00",
+  "ms": 1796040574280,
+  "source": "self",
+  "status": "superseded",
+  "sig": "input_mixed n 원인 확인",
+  "title": "INPUT_MIXED 13 원인 확인",
+  "evidence": "Doc/asisfacts files.csv, calls.csv, members.csv 2026-11-30 14:40:11, endpoint_usage.csv 10:38:56. 추출기 소스 변경 없음(INPUT_STALE 0). 14:40 에 무엇이 썼는지 미확인",
+  "targets": [
+    "Doc/asisfacts"
+  ],
+  "before_after": "전: 13종 csv 가 endpoint_usage.csv 보다 새것. 후: 14:40 에 쓴 실행을 찾고 run.ps1 전체 실행 1회로 판을 맞춤",
+  "verify": "facts_scan.py INPUT_MIXED 0",
+  "rollback": "해당 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T18:18:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:19:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:10:53), 정의 정합 통과 · 백업 태그 20261201_self1818"
+    },
+    {
+      "at": "2026-12-01T18:19:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 18:22:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201182200_SELF, 20261201182200_SELF_2"
+    },
+    {
+      "at": "2026-12-01T18:22:01+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 원인 확인 끝: 업무 작업 J20261130_115214 의 UI 설계서 준비(ui_design.py prep SYS0001, 14:39:16 시작, events.jsonl 10146행)가 prereq.py:225 로 tools/AsisFacts/run.ps1 을 실행(run-log.txt start 14:39:29). 전체 스캔이 foxquery 3종 csv 를 14:39:34, 나머지 10종 csv 를 14:40:11 에 쓴 뒤 VMO 가 14:55:02 에 중지(events.jsonl 10234행)해 endpoi · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-01T18-19-16_20261130210934SELF_claude_orch.log",
+      "sec": 159,
+      "costUsd": 2.647213,
+      "files": [
+        "tools/E2E/fixtures/test.ts",
+        "tools/E2E/lib/nscm.ts",
+        "tools/Harness/README.md",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/통합테스트_SSP/SSP_ANL_SHIP_PLAN_C_차이_점검쿼리_MSSQL_20261201.sql",
+        "Doc/통합테스트_SSP/SSP_ANL_SHIP_PLAN_C_차이_점검쿼리_ORACLE_20261201.sql",
+        "tools/E2E/lib/share5xx.selftest.js",
+        "tools/E2E/lib/share5xx.ts"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:11:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T06:11:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3519, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:09:54), 정의 정합 통과 · 백업 태그 20261202_self0611"
+    },
+    {
+      "at": "2026-12-02T06:11:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T06:13:56+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 원인: ui_design.py prep SYS0001(events.jsonl 10146행)이 prereq.py:225 경로로 run.ps1 실행(run-log.txt 14:39:29), VMO 가 14:55:02 중지(10234행)해 endpoint_usage.csv 를 못 씀. 재발 방지 분기는 ui_design.py:101 에 있음. 미실행: run.p · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-02T06-11-44_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.4059887,
+      "files": []
+    },
+    {
+      "at": "2026-12-02T06:23:39+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261202062339_SELF 로 다시 올림(자동 반영). 원인 안 자체 문제. verify 'INPUT_MIXED 0' 은 run.ps1 전체 실행이 끝나야 바뀌는데 반영 세션 제한은 30분(harness.json:46). 세션 밖 재추출 대기열은 대상이 tools/AsisFacts/ 로 시작하는 안만 받아(orch-longrun.js:43, 57) Doc/asisfacts 대상인 이 안을 거절함. 확인 항목도 csv 행 수와 묶음 건수뿐(orch-longrun.js:54, 82~89, 101~115)이라 INPUT_MIXED 를 재지 못해 unknown 으로 남고 pass 일 때만 종결(:121). 2026-12-01 18:22:01, 2026-12-02 06:13:56 두 번 같은 이유로 반영 안 됨. Doc/asisfacts 13종 csv 2026-11-30 14:39:34, 14:40:11, endpoint_usage.csv 10:38:56(2026-12-02 06:22 조회)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130112713_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796159493783,
+  "autoFp": "2e28fd3c98",
+  "applyStartMs": 1796159503583,
+  "verifyJudge": {
+    "at": "2026-12-02T06:13:55+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "noWave": true,
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python tools/Harness/verify/facts_scan.py --out .vibe/orch/longrun/facts_groups.json 실행. INPUT_MIXED 13, 기대 0. run.ps1 전체 실행을 하지 않아 값이 그대로임"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/longrun/facts_groups.json"
+    ],
+    "verify_result": "facts_scan.py 2회 실행(06:13:10 무렵, 06:13:36 직전). INPUT_MIXED 13 → 13(대상 변경 없음), INPUT_STALE 0, INPUT_ORDER 0. facts_scan.py --selftest ALL PASS",
+    "note": "원인: ui_design.py prep SYS0001(events.jsonl 10146행)이 prereq.py:225 경로로 run.ps1 실행(run-log.txt 14:39:29), VMO 가 14:55:02 중지(10234행)해 endpoint_usage.csv 를 못 씀. 재발 방지 분기는 ui_design.py:101 에 있음. 미실행: run.ps1 전체 실행. 사유: 반영 제한 30분(harness.json:46) 중 28.1분 남음, 의미 분석만 1437.6초(_run.log), 과거 전체 실행 22분 46초(_ENGINE_MASTER.md:1981)와 33.5분(2026-12-01 반영 로그의 계산값). 끊기면 Doc/asisfacts 가 다시 섞임. 이 안 대상은 Doc/asisfacts 라 longrun 요청을 받지 않음(orch-longrun.js:43, 57). 후속 안 20261201182200_SELF(재추출 대기열), 20261201182200_SELF_2(중지 때 섞임 방지)가 pending. 20261201182200_SELF 를 먼저 진행해야 이 안 v1 이 0 이 됨. changed_files 의 facts_groups.json 은 측정 출력 파일이고 개선안 대상이 아님"
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-02T06:23:39+09:00",
+    "decision": "revise",
+    "cause": "안 자체 문제. verify 'INPUT_MIXED 0' 은 run.ps1 전체 실행이 끝나야 바뀌는데 반영 세션 제한은 30분(harness.json:46). 세션 밖 재추출 대기열은 대상이 tools/AsisFacts/ 로 시작하는 안만 받아(orch-longrun.js:43, 57) Doc/asisfacts 대상인 이 안을 거절함. 확인 항목도 csv 행 수와 묶음 건수뿐(orch-longrun.js:54, 82~89, 101~115)이라 INPUT_MIXED 를 재지 못해 unknown 으로 남고 pass 일 때만 종결(:121). 2026-12-01 18:22:01, 2026-12-02 06:13:56 두 번 같은 이유로 반영 안 됨. Doc/asisfacts 13종 csv 2026-11-30 14:39:34, 14:40:11, endpoint_usage.csv 10:38:56(2026-12-02 06:22 조회)",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-02T06-21-32_claude_orch.log",
+    "costUsd": 1.2436691000000002,
+    "sec": 126
+  },
+  "supersededBy": "20261202062339_SELF"
+}

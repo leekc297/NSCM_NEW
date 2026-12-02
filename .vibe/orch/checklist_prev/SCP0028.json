@@ -1,10 +1,10 @@
 {
-  "started": "2026-11-21 01:01:39",
-  "ts": "2026-11-21T01:55:50+09:00",
+  "started": "2026-12-01 20:09:04",
+  "ts": "2026-12-01T22:54:48+09:00",
   "fail": 50,
-  "review": 25,
-  "unverified": 5,
-  "actionable": 2,
+  "review": 22,
+  "unverified": 16,
+  "actionable": 1,
   "issues": [
     "EG-2644dff3|H6",
     "T-0891c714|X-ROW",
@@ -29,7 +29,6 @@
     "T-916f876d|H2",
     "T-9466f72f|G1",
     "T-b2cff1d9|X-ROW",
-    "T-b3755ed5|A1",
     "T-b5cbb882|G1",
     "T-c25bebfb|X-ROW",
     "T-c9e36f25|G1",
@@ -55,6 +54,7 @@
     "V-b4192f37|E1",
     "V-be29b7a4|F5",
     "V-c145c351|H6",
-    "V-c4a9dc2c|H6"
+    "V-c4a9dc2c|H6",
+    "V-db0f51c6|H6"
   ]
 }

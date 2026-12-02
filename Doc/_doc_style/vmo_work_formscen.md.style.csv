@@ -1,0 +1,6 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L10,기호,es 에 화면 · 시나리오 id · msg · m,가운뎃점 나열 → 쉼표,- samples 에 화면 · 시나리오 id · msg · meth · why,문장
+,L10,기호,d · msg · meth · why,가운뎃점 나열 → 쉼표,- samples 에 화면 · 시나리오 id · msg · meth · why,문장
+,L11,기호,_gen.py · 실행기 = tools/E2E/lib/formscen.ts · 범위 원장 =,가운뎃점 나열 → 쉼표,- 생성기 = tools/Harness/verify/form_scen_gen.py · 실행기 = tools/E2E/lib/formscen.ts · 범위 원장 = tools/Harness/rules/form_scen_scope.csv(사용자 확정),문장
+,L31,추측,고치는 중일 수 있다. 반영,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 같은 파일을 다른 세션이 고치는 중일 수 있다. 반영 직전에 파일을 다시 읽고 해당 부분만 고친다.,문장
+,L39,기호,번호 행(결함 · 원인 · 수정 · 검증,가운뎃점 나열 → 쉼표,- Doc/verify/_checker_defects.md 표 끝에 새 T번호 행(결함 · 원인 · 수정 · 검증 수치),문장

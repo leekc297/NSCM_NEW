@@ -6,7 +6,7 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 // claim_proposal.js 는 __dirname/../../.vibe 를 쓰므로 임시 저장소 구조(tools/VibeManager)에 복사해 돌린다
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claim-')); const vm = path.join(root, 'tools', 'VibeManager'); fs.mkdirSync(vm, { recursive: true });
-fs.copyFileSync(path.join(dir, 'claim_proposal.js'), path.join(vm, 'claim_proposal.js'));
+for (const n of ['claim_proposal.js', 'orch-busy.js']) fs.copyFileSync(path.join(dir, n), path.join(vm, n)); // claim 이 orch-busy.js 로 겹침을 봄(2026-11-30 R285)
 const pd = path.join(root, '.vibe', 'orch', 'proposals'); fs.mkdirSync(pd, { recursive: true });
 const mk = (id, st) => fs.writeFileSync(path.join(pd, `${id}.json`), JSON.stringify({ id, status: st, impact: 'fix', title: `t ${id}`, history: [] }));
 mk('20261126000001_SELF', 'pending'); mk('20261126000002_SELF', 'apply-failed'); mk('20261126000003_SELF', 'applied'); mk('20261126000004_SELF', 'pending');
@@ -14,6 +14,7 @@ const run = (...a) => cp.spawnSync(process.execPath, [path.join(vm, 'claim_propo
 const rd = id => JSON.parse(fs.readFileSync(path.join(pd, `${id}.json`), 'utf8'));
 const out = run('claim', 'S-T', '20261126000001_SELF', '20261126000002_SELF', '20261126000003_SELF');
 chk('claim = pending, apply-failed 만 맡음', /OK claim 20261126000001_SELF/.test(out) && /OK claim 20261126000002_SELF/.test(out) && /SKIP 20261126000003_SELF/.test(out), out.replace(/\n/g, ' | '));
+chk('claim 이 겹침 목록을 읽음(확인 못 함 경고 없음)', !/확인 못 함/.test(out), out.replace(/\n/g, ' | '));
 const sc = require(path.join(dir, 'orch-selfcheck'));
 chk('맡은 apply-failed 안 = claimedNow true(반영 실패 진단·재시도에서 빠짐)', sc._claimedNow(rd('20261126000002_SELF')) === true);
 chk('맡지 않은 안 = claimedNow false', sc._claimedNow(rd('20261126000004_SELF')) === false && sc._claimedNow({ claimedBy: 'x', autoWaitMs: Date.now() - 1000 }) === false);

@@ -58,5 +58,32 @@ const uc = require(path.join(dir, 'orch-usercheck')); uc.init({ paths: () => p, 
   const s2 = await ur.sweep(true); chk('같은 곳 다시 찾으면 개선안 중복 없음', s2.ok && s2.added === 0 && s2.dup === 2, JSON.stringify(s2));
   const st = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'userrule', 'state.json'), 'utf8')); st.lastMs = Date.now() - 25 * 3600000; fs.writeFileSync(path.join(vibeDir, 'orch', 'userrule', 'state.json'), JSON.stringify(st));
   chk('24시간 지나면 전체 다시 점검', ur.sweepDue().due === true && /주기/.test(ur.sweepDue().why));
+  // 6) 새 규칙 번호 = 마지막 번호 + 1(2026-11-30 개선안 20261130104103_SELF_2)
+  const lf = path.join(vm, 'user_rules.json'); const setL = ids => fs.writeFileSync(lf, JSON.stringify({ about: '', items: ids.map(i => ({ id: i, rule: `규칙 ${i}`, status: 'active' })) }));
+  setL(['R1', 'R3']); const g1 = ur.addRule({ rule: '빈 번호 뒤 새 규칙' });
+  chk('번호를 건너뛴 원장(R1, R3) = R4', g1.id === 'R4', g1.id);
+  setL(['R1', 'R2', 'R5']); const g2 = ur.addRule({ rule: '지운 항목 뒤 새 규칙' });
+  chk('지운 항목이 있는 원장(R1, R2, R5) = R6', g2.id === 'R6', g2.id);
+  // 첫 읽기 뒤 다른 창이 R3 을 넣은 상황
+  setL(['R1', 'R2']); const rd = fs.readFileSync; let n = 0;
+  fs.readFileSync = function (f) { const v = rd.apply(fs, arguments); if (String(f) === lf && ++n === 1) setL(['R1', 'R2', 'R3']); return v; };
+  let g3; try { g3 = ur.addRule({ rule: '동시에 넣은 규칙' }); } finally { fs.readFileSync = rd; }
+  chk('쓰기 직전 원장에 같은 번호 = 다시 정함, 다른 창 항목 유지', g3.id === 'R4' && ur.ledger().items.map(r => r.id).join() === 'R1,R2,R3,R4', `${g3.id} ${ur.ledger().items.map(r => r.id).join()}`);
+  // 7) 원장이 있는데 못 읽으면 쓰지 않음(개선안 20261130120626_SELF)
+  const errlog = require(path.join(dir, 'orch-errlog')); const note0 = errlog.note; const notes = []; errlog.note = (m, f) => { notes.push(`${m}.${f}`); return null; };
+  const txt = () => rd.call(fs, lf, 'utf8'); const tryAdd = rule => { try { return ur.addRule({ rule }); } catch (e) { return { thrown: e.message }; } };
+  const noWrite = (name, body, rule) => { fs.writeFileSync(lf, body); notes.length = 0; const r = tryAdd(rule); chk(name, !!r.error && !r.id && txt() === body && notes.includes('orch-userrule.addRule'), `${JSON.stringify(r)} ${notes.join()}`); };
+  noWrite('깨진 JSON = 쓰지 않음, error, 오류 기록', '{"about":"","items":[{"id":"R1",', '깨진 원장에 넣는 규칙');
+  noWrite('빈 파일 = 쓰지 않음', '', '빈 파일에 넣는 규칙');
+  noWrite('items 가 배열이 아님 = 쓰지 않음', '{"items":{"R1":1}}', '형식이 다른 원장에 넣는 규칙');
+  const failAt = (name, when) => { // when(n) = n번째 원장 읽기를 EBUSY 로 실패시킴
+    setL(['R1', 'R2']); const b0 = txt(); let k = 0; notes.length = 0;
+    fs.readFileSync = function (f) { if (String(f) === lf && when(++k)) { const e = new Error('EBUSY: resource busy'); e.code = 'EBUSY'; throw e; } return rd.apply(fs, arguments); };
+    let r; try { r = tryAdd(`잠긴 원장 ${name}`); } finally { fs.readFileSync = rd; }
+    chk(`${name} = 쓰지 않음, 기존 항목 유지`, !!r.error && !r.id && txt() === b0 && notes.length === 1, `${JSON.stringify(r)} ${notes.join()}`);
+  };
+  failAt('읽기 전부 실패', () => true); failAt('다시 읽기만 실패', k => k === 2);
+  fs.unlinkSync(lf); notes.length = 0; const g4 = tryAdd('원장 파일 없음'); chk('원장 파일이 없으면 새로 만듦(R1)', g4.id === 'R1' && ur.ledger().items.length === 1 && !notes.length, JSON.stringify(g4));
+  errlog.note = note0;
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

@@ -1,0 +1,41 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,Division,DELETE
+ADMIN,System Administrator,Division,SEARCH
+ADMIN,System Administrator,Division,INSERT
+ADMIN,System Administrator,DivisionPopup,SEARCH
+ADMIN,System Administrator,GroupInfo,SEARCH
+ADMIN,System Administrator,GroupInfo,DELETE
+ADMIN,System Administrator,GroupInfo,SAVE
+ADMIN,System Administrator,GroupInfo,INSERT
+ADMIN,System Administrator,UserInfo,DELETE
+ADMIN,System Administrator,UserInfo,INSERT
+ADMIN,System Administrator,UserInfo,SEARCH
+ADMIN,System Administrator,customer,SEARCH
+ADMIN,System Administrator,division,SEARCH
+ADMIN,System Administrator,main,SAVE
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,plant,SEARCH
+ADMIN,System Administrator,userInfo,SEARCH
+GUEST,Guest,Division,INSERT
+GUEST,Guest,Division,DELETE
+GUEST,Guest,GroupInfo,INSERT
+GUEST,Guest,GroupInfo,DELETE
+GUEST,Guest,UserInfo,DELETE
+GUEST,Guest,UserInfo,INSERT
+SCM PI Admin,SCM PI Admin,Division,SEARCH
+SCM PI Admin,SCM PI Admin,Division,DELETE
+SCM PI Admin,SCM PI Admin,Division,INSERT
+SCM PI Admin,SCM PI Admin,DivisionPopup,SEARCH
+SCM PI Admin,SCM PI Admin,GroupInfo,DELETE
+SCM PI Admin,SCM PI Admin,GroupInfo,SAVE
+SCM PI Admin,SCM PI Admin,GroupInfo,SEARCH
+SCM PI Admin,SCM PI Admin,GroupInfo,INSERT
+SCM PI Admin,SCM PI Admin,UserInfo,SEARCH
+SCM PI Admin,SCM PI Admin,UserInfo,DELETE
+SCM PI Admin,SCM PI Admin,UserInfo,INSERT
+SCM PI Admin,SCM PI Admin,customer,SEARCH
+SCM PI Admin,SCM PI Admin,division,SEARCH
+SCM PI Admin,SCM PI Admin,main,SEARCH
+SCM PI Admin,SCM PI Admin,main,SAVE
+SCM PI Admin,SCM PI Admin,plant,SEARCH
+SCM PI Admin,SCM PI Admin,userInfo,SEARCH

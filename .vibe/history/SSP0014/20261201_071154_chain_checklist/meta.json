@@ -1,0 +1,21 @@
+{
+  "id": "SSP0014",
+  "task": "chain_checklist",
+  "scope": "none",
+  "note": "🔎 CheckList 전체기능 재점검",
+  "start": "2026-12-01T07:11:54+09:00",
+  "end": "2026-12-01T07:21:05+09:00",
+  "exit": 1,
+  "sources": [],
+  "source": "menu",
+  "label": "🔎 CheckList 전체기능 재점검",
+  "text": "1. 1. CheckList 측정\n2. 2. 문서 1판\n3. 3. 검사기 보완 준비\n4. 4. 미검증 보완\n5. 5. 검사기 게이트\n6. 6. 해소 원장 점검\n7. 7. 미검증 해소 게이트\n8. 8. 퇴행 확인\n9. 9. 문서 갱신",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261201_065734",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-01T07-11-54_SSP0014_9_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

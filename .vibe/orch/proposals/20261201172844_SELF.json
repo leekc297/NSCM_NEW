@@ -1,0 +1,29 @@
+{
+  "id": "20261201172844_SELF",
+  "at": "2026-12-01T17:28:44+09:00",
+  "ms": 1796113724610,
+  "source": "self",
+  "status": "pending",
+  "sig": "perf_check.py reply 자체 시험을 t_perf_job.js 에 추가",
+  "title": "perf_check.py reply 자체 시험을 t_perf_job.js 에 추가",
+  "evidence": "tools/VibeManager/test/t_perf_job.js 에 reply 시험 없음. 자체 시험은 perf_check.py --selftest",
+  "targets": [
+    "tools/VibeManager/test/t_perf_job.js"
+  ],
+  "before_after": "--selftest 를 실행해 종료 코드 0 과 ALL PASS 를 확인하는 항목 추가",
+  "verify": "node tools/VibeManager/test/t_perf_job.js",
+  "rollback": "t_perf_job.js 의 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225445_SELF_2",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

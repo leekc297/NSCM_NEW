@@ -1,0 +1,55 @@
+{
+  "id": "20261130233509_VISION",
+  "at": "2026-11-30T23:35:09+09:00",
+  "ms": 1796049309161,
+  "source": "vision",
+  "status": "superseded",
+  "sig": "컨설팅 읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 nxx 로는 버리지 않고 버린 사유에 주소를 남김",
+  "title": "컨설팅: 읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 5xx 로는 버리지 않고, 버린 사유에 주소를 남김",
+  "evidence": "J20261130_220739/SCP0005.log '[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀' 59건, 같은 로그 '세션 공유 시험 59개'. test.ts:320 은 serverErrors 1건이면 dirty. nscm.ts:90 은 주소와 상태만 담고 메서드가 없음. E2E 결과 기록의 5xx 는 notice/44/attachments 가 대부분. e2e_suite_ingest.py 는 화면 밖 공통 경로 5xx 를 화면 판정 대상 아님으로 이미 처리함",
+  "targets": [
+    "tools/E2E/fixtures/test.ts",
+    "tools/E2E/lib/nscm.ts",
+    "tools/E2E/lib/share5xx.ts",
+    "tools/E2E/lib/share5xx.test.js"
+  ],
+  "before_after": "변경 전: /api/ 의 5xx 1건이면 공유 화면을 버림. 변경 후: GET 이고 주소가 /api/notice/<번호>/attachments 인 5xx 만 예외로 하여 공유를 이어 씀. 화면 ID 주소, call-proc, 그 밖의 5xx 는 종전대로 버림. 예외 건도 dberr 기록에는 그대로 남기고 버림 문구에 상태와 주소를 붙임. 공유를 실제로 이어 쓰는 첫 실행이므로 읽기 결과를 종전과 대조함",
+  "verify": "반영 때: 예외 함수 시험(공지 첨부 GET 500 = 유지, 같은 주소 POST = 버림, SCP0005 call-proc 500 = 버림, 두 종류가 섞임 = 버림), python tools/Harness/verify/e2e_shard.py --selftest, python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 다음 CheckList 의 버림 건수, read_min, 통과 못 해 차례 실행으로 간 시험 수를 이번 값(59건, 13.0분, 0개)과 비교하고 원장 전후 차이를 확인. 차이 난 시험은 session_share_off.json 에 적음",
+  "rollback": "대상 파일을 반영 전으로 되돌리고 새 파일을 지움. 바로 끄려면 harness.json e2eReadShare false",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T01:54:31+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/E2E/lib/share5xx.ts, tools/E2E/lib/share5xx.test.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-01T02:18:03+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261201021803_SELF 로 다시 올림(자동 반영). 원인 12-01 01:54:32 events.jsonl selfcheck.preflight kind retarget '대상 파일 없음: tools/E2E/lib/share5xx.ts, tools/E2E/lib/share5xx.test.js'. 두 파일은 새로 만들 파일인데 targets, before_after 에 신규 표시가 없음. orch-selfcheck.js:883 newMark 와 857~873 newFileTarget 의 근거(신규 표시, tools/VibeManager/test/t_*.js) 어느 것에도 안 걸려 885줄에서 막힘. Claude 호출과 게이트 실행 없음(result null, gate null). 추가 결함: engine_selfcheck.py:186 은 tools/E2E/lib/*.selftest.js 만 돌리므로 share5xx.test.js 는 안이 적은 engine_selfcheck.py 로 실행되지 않음. 안의 검증에는 다음 CheckList 실행이 있어야 나오는 값(버림 59건, 13.0분)이 들어 있어 반영 직후 확인할 수 없음"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "25ea47ada6",
+  "preflight": {
+    "at": "2026-12-01T01:54:31+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/E2E/lib/share5xx.ts, tools/E2E/lib/share5xx.test.js"
+  },
+  "repair": {
+    "at": "2026-12-01T02:18:03+09:00",
+    "decision": "revise",
+    "cause": "12-01 01:54:32 events.jsonl selfcheck.preflight kind retarget '대상 파일 없음: tools/E2E/lib/share5xx.ts, tools/E2E/lib/share5xx.test.js'. 두 파일은 새로 만들 파일인데 targets, before_after 에 신규 표시가 없음. orch-selfcheck.js:883 newMark 와 857~873 newFileTarget 의 근거(신규 표시, tools/VibeManager/test/t_*.js) 어느 것에도 안 걸려 885줄에서 막힘. Claude 호출과 게이트 실행 없음(result null, gate null). 추가 결함: engine_selfcheck.py:186 은 tools/E2E/lib/*.selftest.js 만 돌리므로 share5xx.test.js 는 안이 적은 engine_selfcheck.py 로 실행되지 않음. 안의 검증에는 다음 CheckList 실행이 있어야 나오는 값(버림 59건, 13.0분)이 들어 있어 반영 직후 확인할 수 없음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-01T02-16-47_claude_orch.log",
+    "costUsd": 1.1044801,
+    "sec": 76
+  },
+  "supersededBy": "20261201021803_SELF"
+}

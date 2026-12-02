@@ -70,12 +70,12 @@ def oev(type_, **fields):
 #   세부 수(M)는 아래 STAGES 의 예정 수 — run() 을 추가·삭제하면 여기도 고친다(어긋나면 단계 끝에 [WARN] 으로 알린다 · 판정 영향 없음).
 #   사전 작업의 세부는 prereq.py 가 항목마다 '[세부 j/M]' 을 낸다(M=None). E2E 단계의 세부 = Playwright 테스트(M=0).
 STAGES = [('pre', '사전 작업(DB·Fact Pack·메타·스펙·smoke)', None),
-          ('facts', 'AS-IS 사실 보강·자동 기대 행·검증 원장', 19),  # +form_scen_gen(2026-11-26 R241)  # +sheet_nav_gen(2026-11-26 T662)  # +criteria_build(2026-11-20 기준 원장)  # +llm_facts(2026-11-19 AI 검토)  # 2026-11-13 점검: 실제 run() 15(로그 '실행 15 ≠ 예정 14' 29회) ·  # +facts_defcols(2026-11-12 T266)  # +facts_prereq(2026-11-09 T176) · +facts_popup_meta(2026-11-10 T178)
+          ('facts', 'AS-IS 사실 보강·자동 기대 행·검증 원장', 20),  # +cond_plan(2026-12-02)  # +form_scen_gen(2026-11-26 R241)  # +sheet_nav_gen(2026-11-26 T662)  # +criteria_build(2026-11-20 기준 원장)  # +llm_facts(2026-11-19 AI 검토)  # 2026-11-13 점검: 실제 run() 15(로그 '실행 15 ≠ 예정 14' 29회) ·  # +facts_defcols(2026-11-12 T266)  # +facts_prereq(2026-11-09 T176) · +facts_popup_meta(2026-11-10 T178)
           ('static', '정적 검사·골든·대조표 추적', 10),
           ('e2e', 'E2E 검증엔진(@verify·@trace)', 0),
           ('eg', 'E2E 팝업·권한 검사기(eg_chain)', 1),
           ('diff', '차등 검증(AS-IS↔TO-BE 결과 비교)', 8),  # +sheet_data_cond(2026-11-26 R241)  # +asis_live_screen(2026-11-13 · 6 → 7)  # +asis_live_auto(2026-11-13)  # +asis_live_ingest(2026-11-12 · 실제 run() 4 + 1 = 5 — 종전 2 는 sqllog_calls·gen_param_map 추가 때 안 고쳐진 값) · 2026-11-06 플랜 2-4: 포착 call-proc 인자로 AS-IS SP ↔ TO-BE PROC 실행·키 기반 비교 → 원장 ASIS_DIFF 행
-          ('post', '사후 검사·판정·추적', 48),  # 2026-11-26 실측 48(SCP0005 J20261125_210634 3회 모두 '세부 실행 48 ≠ 예정 42')  # +dedup_screen(2026-11-20 중복 정리 G2)  # +llm_review(2026-11-19 AI 검토)  # 2026-11-18 +menu_auth_sync(SCP0111 J4) · 실측 39(SCP0096 로그 '실행 39 ≠ 예정 33' · e2e_suite_ingest 2 포함)  # +snap_expect·snap_validate(2026-11-17 SCP0111)  # +asis_live_rows(2026-11-13)  # +oracle_class --check(2026-11-06) · +db_orphan_sessions(2026-11-12 T250)
+          ('post', '사후 검사·판정·추적', 34),  # 2026-12-02 되풀이를 뺀 34 = judge 까지 29 + 뒤 5(dedup_screen, llm_review, mapping_trace, impl_engine, coverage). 되풀이(mapping_trace, eg_ingest, judge)는 회차 시작마다 3 을 더함  # 2026-11-26 실측 48(SCP0005 J20261125_210634 3회 모두 '세부 실행 48 ≠ 예정 42')  # +dedup_screen(2026-11-20 중복 정리 G2)  # +llm_review(2026-11-19 AI 검토)  # 2026-11-18 +menu_auth_sync(SCP0111 J4) · 실측 39(SCP0096 로그 '실행 39 ≠ 예정 33' · e2e_suite_ingest 2 포함)  # +snap_expect·snap_validate(2026-11-17 SCP0111)  # +asis_live_rows(2026-11-13)  # +oracle_class --check(2026-11-06) · +db_orphan_sessions(2026-11-12 T250)
           ('docs', '문서 생성·회귀 점검', 6)]  # +make_verify_docs --plan-only(2026-11-20 문서 1회 생성)  # +llm_desc(2026-11-19 AI 검토)  # +precision.py(2026-11-06)
 _PG = {'i': 0, 'j': 0, 'm': 0}
 
@@ -243,7 +243,7 @@ def run(cmd, env=None, cwd=None):
 DELTA = False; DSTAGES = set()  # 2026-11-20 수정분 재점검(main 에서 설정)
 # 2026-11-25 사용자(SCP0005 해소 확인 재측정 93분): checklist_run.py --settle 이 VERIFY_SETTLE=1 로 부름. 판정 영향 없는 AS-IS 실측, 처리 대상 없는 사실 검토 생략, E2E 4종 한 번만
 SETTLE = False; SUITE_RAN = set()
-_TM = {'mid': '', 'run_at': time.strftime('%Y-%m-%d %H:%M:%S'), 'rows': [], 'stage': '', 'stage_t0': 0.0, 't0': time.time(), 'stage_wall': {}}
+_TM = {'mid': '', 'run_at': time.strftime('%Y-%m-%d %H:%M:%S'), 'rows': [], 'stage': 'pre', 'stage_t0': 0.0, 't0': time.time(), 'stage_wall': {}}
 
 
 def guard_servers(where):
@@ -302,6 +302,16 @@ def timing_add(name, t0, rc=''):
     print(f"[시간] {name} · 시작 {time.strftime('%H:%M:%S', time.localtime(t0))} · {sec:.1f}s · rc={rc}", flush=True)
     if _TM['mid']:
         timing_live_write(os.path.join(ROOT, 'Doc', 'verify', _TM['mid']))
+
+
+def timing_call(name, fn, rc_of=lambda r: r):
+    """2026-11-30 개선안 20261130100354_SELF: 단계 밖 시작 구간(엔진 점검, 화면 소스 받기, 진입 확인) 소요를 행으로 기록. 첫 stage() 전 행의 단계 = 'pre'. 예외는 rc 'ERROR' 로 적고 그대로 올림"""
+    t0 = time.time(); rc = 'ERROR'
+    try:
+        r = fn(); rc = rc_of(r)
+        return r
+    finally:
+        timing_add(name, t0, rc)
 
 
 # 2026-11-27 개선안 20261127220208_REVIEW: 중지 버튼으로 프로세스가 끝나면 메모리 행(_TM['rows'])이 사라져 중지된 실행의 단계 시간이 남지 않았음
@@ -468,8 +478,193 @@ def selftest():
     finally:
         _es.STATE.clear(); _es.STATE.update(_st); _TM.clear(); _TM.update(_tm); _PG.update(_pg); shutil.rmtree(_d, ignore_errors=True)
     src = open(os.path.abspath(__file__), encoding='utf-8').read()
+    # 2026-11-30 개선안 20261130100354_SELF: 시작 구간 3행 pre 단계
+    global ROOT
+    _d = tempfile.mkdtemp(); _tm = dict(_TM); _root = ROOT; _v = os.path.join(_d, 'Doc', 'verify', 'ZZZ0001')
+    _has = lambda n: os.path.exists(os.path.join(_v, n))
+    try:
+        ROOT = _d
+        with contextlib.redirect_stdout(io.StringIO()):
+            chk0 = _TM['stage'] == 'pre'
+            _TM.update(mid='', rows=[], stage='pre', stage_t0=0.0, stage_wall={})
+            class _R: returncode = 0
+            timing_call('engine_selfcheck.py', lambda: _R, lambda r: r.returncode); _live0 = _has(TIMING_LIVE)
+            _TM['mid'] = 'ZZZ0001'
+            _ret = timing_call('screen_sync.py', lambda: 0)
+            _op = timing_call('진입 확인', lambda: True, lambda r: 0 if r else 7)
+            try:
+                timing_call('예외 표본', lambda: 1 / 0); _exc = False
+            except ZeroDivisionError:
+                _exc = True
+        _rw = _TM['rows']
+        chk('시작 구간 3행 pre 단계(엔진 점검, 화면 소스 받기, 진입 확인 · rc 0)', chk0 and [(r[0], r[1], r[4]) for r in _rw[:3]] == [('pre', 'engine_selfcheck.py', 0), ('pre', 'screen_sync.py', 0), ('pre', '진입 확인', 0)] and _ret == 0 and _op is True)
+        chk('시작 구간: 화면ID 를 모르는 행은 메모리에만 있다가 다음 기록에 함께 씀', not _live0 and _has(TIMING_LIVE))
+        chk("시작 구간: 예외는 그대로 올리고 rc 'ERROR' 행", _exc and _rw[3][4] == 'ERROR')
+        with contextlib.redirect_stdout(io.StringIO()):
+            timing_write()
+        chk('첫 단계 전에 끝난 실행 = _timing.csv 만(run_timing.json 없음, live 삭제)', _has('_timing.csv') and not _has('run_timing.json') and not _has(TIMING_LIVE))
+        with contextlib.redirect_stdout(io.StringIO()):
+            _TM['stage_wall'] = {'pre': 1.0}; timing_write()
+        chk('단계가 돈 실행 = run_timing.json 1건, 단계 pre 만', list(json.load(open(os.path.join(_v, 'run_timing.json'), encoding='utf-8'))[0]['stage_min']) == ['pre'])
+    finally:
+        ROOT = _root; _TM.clear(); _TM.update(_tm); shutil.rmtree(_d, ignore_errors=True)
+    _mn = src[src.index('\ndef main():'):]
+    chk('시작 구간 3곳이 timing_call 로 기록, --resume-docs 는 docs 단계', all(_mn.count(f"timing_call('{n}'") == 1 for n in ('engine_selfcheck.py', 'screen_sync.py', '진입 확인')) and "if a.resume_docs:\n        _TM['stage'] = 'docs'" in _mn)
     chk('E2E 차례 실행도 timing_add 로 기록', "timing_add('playwright (E2E 차례 실행)'" in src and "timing_add('e2e_shard (E2E 나눠 실행)'" in src)
-    print('selftest', 'OK' if ok else 'FAIL'); return 0 if ok else 1
+    # 2026-12-01 개선안 20261130215841_VISION_2: 엔진 점검 차단 = 13(종료 코드 3 과 나눔), 차단 표시 켜짐, 화면 기록은 쓰지 않음
+    global GATE_BLOCKED
+    _d = tempfile.mkdtemp(); _tm = dict(_TM); _root = ROOT; _gb = GATE_BLOCKED; _av = list(sys.argv); _sr = subprocess.run; _sk = os.environ.pop('VERIFY_SKIP_SELFCHECK', None)
+    try:
+        ROOT = _d; sys.argv = ['run_verify.py', 'ZZZ0001']; GATE_BLOCKED = False
+        class _Bad: returncode = 1; stdout = '[selfcheck] full · JS_SYNTAX 0(신규 0) · GEN_SMOKE 2(신규 2)\n  [신규 실패] GEN_SMOKE: MS1 ' + 'x' * 300 + '\n  [신규 실패] GEN_SMOKE: MS2'; stderr = ''
+        subprocess.run = lambda *x, **k: _Bad
+        _buf = io.StringIO()
+        with contextlib.redirect_stdout(_buf):
+            _rc13 = main()
+        _fl = [x for x in _buf.getvalue().splitlines() if x.startswith('[FAIL]')]
+        chk('엔진 점검 차단 문구 = 검사 이름, 첫 신규 실패 160자, 건수', _fl == ['[FAIL] 엔진 점검 차단: GEN_SMOKE MS1 ' + 'x' * 156 + '(2건)'])
+        chk('신규 실패 1건 = 건수 없음', gate_block_line('[selfcheck] A 1(신규 1)\n  [신규 실패] A: b', '', 1) == '[FAIL] 엔진 점검 차단: A b')
+        chk('신규 실패 줄 없음 = 종료 코드와 마지막 출력 줄', gate_block_line('', 'Traceback\nKeyError: 1\n', 1) == '[FAIL] 엔진 점검 차단: 검사 이름 없음 KeyError: 1(점검 종료 코드 1)')
+        chk('엔진 점검 차단 = 13, 차단 표시, 화면 기록 없음, 단계 이름 있음', _rc13 == 13 and GATE_BLOCKED and not os.path.exists(os.path.join(_d, 'Doc')) and STEP_OF_RC.get(13) == '엔진 점검 차단')
+    finally:
+        subprocess.run = _sr; ROOT = _root; GATE_BLOCKED = _gb; sys.argv = _av; _TM.clear(); _TM.update(_tm)
+        if _sk is not None:
+            os.environ['VERIFY_SKIP_SELFCHECK'] = _sk
+        shutil.rmtree(_d, ignore_errors=True)
+    # 2026-12-01 개선안 20261130161443_SELF_2(R310): AS-IS 연결 순서, 대응표와 사내 메뉴 명칭 대조
+    chk('AS-IS 연결: SYS0016 = SCM0010(사용자가 정한 연결)', asis_of('SYS0016') == 'SCM0010')
+    _first = {}
+    for _r in _rows_of('tools', 'Harness', 'rules', 'map_screen.csv'):
+        _first.setdefault((_r.get('tobe_id') or '').upper(), _r['asis_id'].upper())
+    _bad = [k for k, v in _first.items() if not _split_asis(k) and asis_of(k) != v]
+    chk(f'AS-IS 연결: 사용자가 정한 연결이 없는 화면은 map_screen 첫 행과 같음({len(_first)}화면)', _first and not _bad)
+    chk('AS-IS 연결: 대응표에 없는 화면 = 같은 ID', asis_of('ZZZ9999') == 'ZZZ9999')
+    _d = tempfile.mkdtemp(); _root = ROOT; _gw = list(GATE_WARN)
+    try:
+        ROOT = _d
+        def _put(rel, *rows):
+            _f = os.path.join(_d, *rel.split('/')); os.makedirs(os.path.dirname(_f), exist_ok=True)
+            with open(_f, 'w', encoding='utf-8-sig', newline='') as _h:
+                csv.writer(_h).writerows(rows)
+        _put('tools/Harness/rules/map_screen.csv', ['asis_id', 'tobe_id', 'title'], ['BASE', 'ZZZ0001', 'Code'], ['OLD1', 'ZZZ0009', 'Notice Setup'], ['AAA0002', 'ZZZ0002', 'Batch  log'], ['AAA0003', 'ZZZ0003', 'Old Name'], ['AAA0004', 'ZZZ0004', 'No Menu'])
+        _put('tools/Harness/rules/ui_design_split.csv', ['id', 'asis_id'], ['ZZZ0002', ''], ['ZZZ0001', 'old1'])
+        chk('메뉴 원장 없음 = 확인 필요', '없음' in screen_map_issue('ZZZ0002', 'AAA0002'))
+        _put('Doc/tobefacts/db/menu.csv', ['mnu_id', 'mnu_desc'], ['ZZZ0001', 'Notice Setup'], ['ZZZ0002', 'Batch Log'], ['ZZZ0003', 'New Name'], ['ZZZ0005', 'New Screen'])
+        chk('연결 순서: split 우선, 빈 split 은 대응표', asis_of('ZZZ0001') == 'OLD1' and asis_of('ZZZ0002') == 'AAA0002')
+        chk('명칭 일치(사용자가 정한 연결, 띄어쓰기와 대소문자 차이, 대응표 행 없음) = 확인 없음', not any(screen_map_issue(i, asis_of(i)) for i in ('ZZZ0001', 'ZZZ0002', 'ZZZ0005')))
+        with contextlib.redirect_stdout(io.StringIO()) as _o:
+            screen_map_check('ZZZ0003', 'AAA0003'); screen_map_check('ZZZ0004', 'AAA0004')
+        _cf = os.path.join(_d, 'Doc', 'verify', 'ZZZ0003', 'screen_map_check.csv')
+        chk('명칭 다름, 메뉴 없음 = [확인 필요] 2줄, 확인 목록, 경고 2건', _o.getvalue().count('[확인 필요]') == 2 and os.path.exists(_cf) and len(GATE_WARN) - len(_gw) == 2)
+        _put('Doc/tobefacts/db/menu.csv', ['mnu_id', 'mnu_desc'], ['ZZZ0003', 'Old Name'])
+        screen_map_check('ZZZ0003', 'AAA0003')
+        chk('명칭이 맞으면 지난 확인 목록 삭제', not os.path.exists(_cf))
+    finally:
+        ROOT = _root; GATE_WARN[:] = _gw; shutil.rmtree(_d, ignore_errors=True)
+    # 2026-12-02 개선안 20261201072653_INC: 부하 입장 순서(임시 폴더, 가짜 시계, 이벤트 기록 없음)
+    import types
+    _g = globals(); _d = tempfile.mkdtemp(); _root = ROOT; _gl = {k: _g[k] for k in ('time', 'load_now', '_alive', 'oev', 'run')}; _e2 = os.path.join(_d, 'Doc', 'e2e'); os.makedirs(_e2)
+    _T = lambda h, m, s: 1796076000.0 + h * 3600 + m * 60 + s
+    _A, _B = _T(7, 6, 49), _T(7, 17, 13)
+    _cl = {'t': 0.0, 'load': (30.0, 3317), 'hook': None, 'n': 0}
+    class _Stop(Exception): pass
+    def _slp(s):
+        _cl['t'] += s
+        if s >= 30:
+            _cl['n'] += 1
+            if _cl['hook']:
+                _cl['hook']()
+            if _cl['n'] > 8:
+                raise _Stop()
+    _lk = lambda kind, k, **v: json.dump(dict({'pid': 111}, **v), open(os.path.join(_e2, f'_run.{kind}.{k}.lock'), 'w', encoding='utf-8'))
+    _wl = lambda k: os.path.join(_e2, f'_run.admitwait.{k}.lock')
+    def _fresh(t, load=(30.0, 3317)):
+        for f in os.listdir(_e2):
+            os.remove(os.path.join(_e2, f))
+        _cl.update(t=t, load=load, hook=None, n=0)
+        for k in ('SCP0028', 'SSP0014', 'SSP0005'):
+            _lk('verify', k)
+    def _go(k, **cfg):
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            try:
+                r = admit_by_load(k, cfg)
+            except _Stop:
+                r = 'stop'
+        return r, o.getvalue()
+    def _stop():
+        raise _Stop()
+    try:
+        ROOT = _d; _rn = []
+        _g.update(time=types.SimpleNamespace(time=lambda: _cl['t'], sleep=_slp), load_now=lambda: _cl['load'], _alive=lambda p: p in (111, os.getpid()),
+                  oev=lambda *x, **k: None, run=lambda *x, **k: _rn.append(1) or 0)
+        # 1) 11-30 사건 순서
+        _fresh(_B); _lk('admitwait', 'SCP0028', since=_A, at=_B); _sn = []
+        def _h(): _sn.append(json.load(open(_wl('SSP0014'), encoding='utf-8'))); _stop()
+        _cl['hook'] = _h; _r, _o = _go('SSP0014')
+        chk('입장 1: 여유 메모리 3317MB 에서 SSP0014 양보, 사유에 SCP0028', _r == 'stop' and '먼저 기다린 화면(SCP0028)' in _o)
+        chk('입장 1: 첫 대기 표식 pid, since(07:17:13), at', _sn and _sn[0] == {'pid': os.getpid(), 'since': _B, 'at': _B})
+        chk('입장 4: 오류로 끝나면 표식 없음', not os.path.exists(_wl('SSP0014')))
+        _fresh(_A, (30.0, 2591)); _sn = []
+        def _h():
+            _sn.append(json.load(open(_wl('SCP0028'), encoding='utf-8')))
+            if len(_sn) == 2:
+                _cl.update(t=_T(7, 18, 19), load=(30.0, 3317)); _lk('admitwait', 'SSP0014', since=_B, at=_cl['t'])
+        _cl['hook'] = _h; _r, _o = _go('SCP0028')
+        chk('입장 1: SCP0028 입장, 실행 중 = SSP0005 만', _r is True and '실행 중 1개(SSP0005)' in _o)
+        chk('입장 1: since 는 그대로, at 은 30초마다 갱신', [(x['since'], x['at'] - _A) for x in _sn] == [(_A, 0.0), (_A, 30.0)])
+        chk('입장 4: 입장하면 표식 없음', not os.path.exists(_wl('SCP0028')))
+        # 2) 대기 표식만 있는 화면 2개, 실행 중 0개
+        def _two():
+            _fresh(_B, (99.0, 100)); os.remove(os.path.join(_e2, '_run.verify.SSP0005.lock')); _cl['hook'] = _stop
+            _lk('admitwait', 'SCP0028', since=_A, at=_B); _lk('admitwait', 'SSP0014', since=_B, at=_B)
+        _two(); _r1, _o1 = _go('SSP0014'); _two()
+        os.remove(_wl('SCP0028')); _sn = []
+        def _h(): _lk('admitwait', 'SSP0014', since=_B + 5, at=_cl['t']); _sn.append(1)
+        # SCP0028 도 첫 대기를 거치게 입장 잠금을 20초 잡아 둠
+        json.dump({'pid': 111, 'id': 'ZZZ0001', 'until': _B + 20}, open(os.path.join(_e2, '_run.admit.lock'), 'w', encoding='utf-8'))
+        _cl['hook'] = _h; _r2, _o2 = _go('SCP0028')
+        chk('입장 2: 대기 화면 2개, 실행 중 0개 = 먼저 기다린 SCP0028 입장, SSP0014 양보', _r1 == 'stop' and '먼저 기다린 화면(SCP0028)' in _o1 and _r2 is True and _sn == [1] and '다른 E2E 없음' in _o2)
+        # 3) 죽은 주인, 90초 넘은 표식
+        _fresh(_B); _lk('admitwait', 'SCP0028', pid=999, since=_A, at=_B); _lk('admitwait', 'SSP0005', since=_A, at=_B - 91)
+        _r, _o = _go('SSP0014')
+        chk('입장 3: 죽은 PID, 91초 멈춘 표식 무시(양보 없음, 실행 중 2개로 셈)', _r is True and '실행 중 2개' in _o)
+        _fresh(_B); _lk('admitwait', 'SSP0005', since=_A, at=_B - 90); _cl['hook'] = _stop; _r, _o = _go('SSP0014')
+        chk('입장 3: 90초 표식은 유효', _r == 'stop' and '먼저 기다린 화면(SSP0005)' in _o)
+        # 4) 포기
+        _fresh(_B, (99.0, 100)); _sn = []; _cl['hook'] = lambda: _sn.append(os.path.exists(_wl('SSP0014'))); _r, _o = _go('SSP0014', verifyLoadWaitMaxMin=1)
+        chk('입장 4: 포기하면 표식 없음(기다리는 동안은 있음)', isinstance(_r, str) and _r.startswith('1분 대기') and _sn == [True, True] and not os.path.exists(_wl('SSP0014')))
+        # 5) 측정 실패
+        _fresh(_B, (None, None)); os.remove(os.path.join(_e2, '_run.verify.SCP0028.lock')); _r1, _o1 = _go('SSP0014')
+        _fresh(_B, (None, None)); _cl['hook'] = _stop; _r2, _o2 = _go('SSP0014')
+        chk('입장 5: 부하 측정 실패 = 실행 중 1개 입장, 2개 대기', _r1 is True and '1개 이하라 입장' in _o1 and _r2 == 'stop' and '측정 복구까지 대기' in _o2)
+        # 7) 개선안 20261201204534_INC: 부하 측정이 4초 걸려도 sec_wait = wait.start 부터 wait.end 까지의 초
+        def _slow():
+            _cl['t'] += 4
+            return _cl['load']
+        _ev = []
+        _g.update(load_now=_slow, oev=lambda t, **k: _ev.append((t, _cl['t'], k.get('sec_wait'), k.get('gave_up'))))
+        _fresh(_B, (99.0, 100))
+        def _h():
+            if _cl['n'] == 3:
+                _cl['load'] = (30.0, 3317)
+        _cl['hook'] = _h; _r, _o = _go('SSP0014')
+        chk('입장 7: 측정 지연 4초, 입장 = sec_wait 는 경과 102초', _r is True and [x[0] for x in _ev] == ['wait.start', 'wait.end'] and _ev[1][1] - _ev[0][1] == _ev[1][2] == 102 and _ev[1][3] is False and '1분 42초 대기 후' in _o)
+        _ev.clear(); _fresh(_B, (99.0, 100)); _r, _o = _go('SSP0014', verifyLoadWaitMaxMin=1)
+        chk('입장 7: 측정 지연 4초, 포기(최대 1분) = sec_wait 는 경과 68초', isinstance(_r, str) and [x[0] for x in _ev] == ['wait.start', 'wait.end'] and _ev[1][1] - _ev[0][1] == _ev[1][2] == 68 and _ev[1][3] is True)
+        _g.update(load_now=lambda: _cl['load'], oev=lambda *x, **k: None)
+        # 6) lang_retry 는 입장 대기 표식을 보지 않음
+        json.dump({'ko': {'why': 'T200'}}, open(os.path.join(_d, 'lang_texts.json'), 'w', encoding='utf-8'))
+        def _lang():
+            with contextlib.redirect_stdout(io.StringIO()) as o:
+                lang_retry('SSP0014', {}, _d, {'langRetryMaxMin': 0})
+            return o.getvalue()
+        _fresh(_B); _l0 = _lang(); _lk('admitwait', 'SCP0028', since=_A, at=_B); _lk('admitwait', 'SSP0005', since=_A, at=_B); _l1 = _lang()
+        chk('입장 6: lang_retry busy 결과는 입장 대기 표식 유무와 무관', _l0 == _l1 and '재실행 못 함' in _l1 and 'SCP0028' in _l1 and 'SSP0005' in _l1 and not _rn)
+        _lk('langwait', 'SCP0028'); _lk('langwait', 'SSP0005'); _lang()
+        chk('입장 6: 언어 전환 대기 표식이 있으면 종전처럼 I2 재실행', _rn == [1])
+    finally:
+        ROOT = _root; _g.update(_gl); shutil.rmtree(_d, ignore_errors=True)
+    print('selftest','OK' if ok else 'FAIL'); return 0 if ok else 1
 
 
 def timing_write():
@@ -490,6 +685,10 @@ def timing_write():
         tot = {}
         for st, _n, _s, sec, _rc in _TM['rows']:
             tot[st] = tot.get(st, 0) + sec
+        if not _TM.get('stage_wall'):   # 2026-11-30 개선안 20261130100354_SELF: 첫 단계 전에 끝난 실행(잠금 대기, 진입 불가)은 종전처럼 run_timing.json 에 넣지 않음(orch-vision.js 가 측정 1회로 셈). _timing.csv 행만 남김
+            print(f"[시간] 첫 단계 전에 끝남 · 시작 구간 {sum(tot.values()) / 60:.1f}분 → {os.path.relpath(p, ROOT)}", flush=True)
+            timing_live_clear(d)
+            return
         # 2026-11-20 E2 구간별 소요표(속도 개선 비교용): 실제 경과(시작~끝)와 단계별 도구 시간 합, 오래 걸린 도구 10개 → run_timing.json(최근 20회)
         try:
             _rp = os.path.join(d, 'run_timing.json'); _hist = []
@@ -535,14 +734,66 @@ def timing_write():
         print(f"[WARN] 시간 기록 실패({e}) — 판정 영향 없음", flush=True)
 
 
+def _rows_of(*rel):
+    p = os.path.join(ROOT, *rel)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def _split_asis(mid):
+    """사용자가 정한 연결(ui_design_split.csv asis_id). 없으면 ''"""
+    return next(((r.get('asis_id') or '').strip().upper() for r in _rows_of('tools', 'Harness', 'rules', 'ui_design_split.csv')
+                 if (r.get('id') or '').strip().upper() == mid and (r.get('asis_id') or '').strip()), '')
+
+
 def asis_of(mid):
-    p = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')
-    if os.path.exists(p):
-        with open(p, encoding='utf-8-sig') as f:
-            for r in csv.DictReader(f):
-                if r.get('tobe_id', '').upper() == mid:
-                    return r['asis_id'].upper()
+    """TO-BE 화면 ID → AS-IS 화면 ID. 순서: ui_design_split.csv asis_id, map_screen.csv, 같은 ID
+    2026-12-01 개선안 20261130161443_SELF_2(R310): SYS0016 은 map_screen 첫 행이 GSCM_BASECODE 라 사용자가 정한 SCM0010 을 먼저 씀"""
+    sp = _split_asis(mid)
+    if sp:
+        return sp
+    for r in _rows_of('tools', 'Harness', 'rules', 'map_screen.csv'):
+        if (r.get('tobe_id') or '').upper() == mid:
+            return r['asis_id'].upper()
     return mid
+
+
+def screen_map_issue(mid, asis):
+    """화면 대응표 명칭과 사내 메뉴 명칭 대조(R310). 어긋나면 확인할 내용 1줄, 아니면 ''. 대응표에 행이 없으면 명칭은 비교하지 않음"""
+    menu = _rows_of('Doc', 'tobefacts', 'db', 'menu.csv')
+    if not menu:
+        return '사내 메뉴 원장(Doc/tobefacts/db/menu.csv) 없음. 대응표 명칭 미확인'
+    m = next((r for r in menu if (r.get('mnu_id') or '').upper() == mid), None)
+    if m is None:
+        return f'사내 메뉴에 {mid} 없음(AS-IS 연결 {asis})'
+    # 사용자가 정한 연결은 AS-IS ID 가 같은 행, 나머지는 asis_of 가 고른 행의 명칭
+    key = 'asis_id' if _split_asis(mid) else 'tobe_id'
+    val = asis if key == 'asis_id' else mid
+    row = next((r for r in _rows_of('tools', 'Harness', 'rules', 'map_screen.csv') if (r.get(key) or '').upper() == val), None)
+    title = ((row or {}).get('title') or '').strip(); name = (m.get('mnu_desc') or '').strip()
+    norm = lambda s: re.sub(r'[\W_]+', '', s).lower()
+    if title and norm(title) != norm(name):
+        return f'{mid} 명칭이 다름: 대응표 {title}, 사내 메뉴 {name}(AS-IS 연결 {asis})'
+    return ''
+
+
+def screen_map_check(mid, asis):
+    """어긋나면 [확인 필요] 줄, 확인 목록(Doc/verify/<ID>/screen_map_check.csv), 봉투 경고에 남김. 일치하면 지난 확인 목록 삭제. 판정과 종료 코드에는 반영하지 않음"""
+    p = os.path.join(ROOT, 'Doc', 'verify', mid, 'screen_map_check.csv')
+    try:
+        msg = screen_map_issue(mid, asis)
+        if msg:
+            print(f'[확인 필요] 화면 대응표: {msg}', flush=True)
+            GATE_WARN.append(f'화면 대응표 확인 필요: {msg}')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, 'w', encoding='utf-8-sig', newline='') as f:
+                csv.writer(f).writerows([['tobe_id', 'asis_id', 'issue', 'at'], [mid, asis, msg, time.strftime('%Y-%m-%d %H:%M:%S')]])
+        elif os.path.exists(p):
+            os.remove(p)
+    except (OSError, ValueError, csv.Error) as e:
+        print(f'[WARN] 화면 대응표 대조 실패({e})', flush=True)
 
 
 def reachable(url, tries=12, wait=5):
@@ -1021,6 +1272,19 @@ def rs_skip(st, m=None):
     print(f"\n[이어서] 단계 {i}/{len(STAGES)} {STAGES[i - 1][1]} · 지난 실행 결과 사용", flush=True)
 
 
+def gate_block_line(out, err, rc):
+    """2026-12-01 개선안 20261130215842_VISION: 엔진 점검 차단 문구 = 검사 이름 + 첫 신규 실패 앞 160자(여러 건이면 건수). 종전 고정 문장은 원인이 달라도 사건 서명이 같았다.
+       신규 실패 줄이 없으면(점검이 예외로 끝남) 종료 코드와 마지막 출력 줄을 적는다"""
+    hits = re.findall(r'^[ \t]*\[신규 실패\] (\w+): ?(.*)$', out or '', re.M)
+    if not hits:
+        last = ([x.strip() for x in f'{out or ""}\n{err or ""}'.splitlines() if x.strip()] or ['출력 없음'])[-1]
+        return f'[FAIL] 엔진 점검 차단: 검사 이름 없음 {last[:160]}(점검 종료 코드 {rc})'
+    # 점검 출력은 검사마다 20건까지라 건수는 요약 줄의 '(신규 n)' 합을 쓴다
+    total = sum(int(x) for x in re.findall(r'\(신규 (\d+)\)', next((s for s in out.splitlines() if s.startswith('[selfcheck]')), '')))
+    n = max(total, len(hits))
+    return f'[FAIL] 엔진 점검 차단: {hits[0][0]} {hits[0][1].strip()[:160]}' + (f'({n}건)' if n > 1 else '')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
@@ -1038,17 +1302,20 @@ def main():
     # 2026-11-11 EN-00 엔진 변경 게이트: 검증 도구가 마지막 전체 통과 뒤 바뀌었으면 전체 검사(tsc·selftest), 아니면 빠른 검사 —
     #   미정의 이름·문법 오류·제어 문자·스펙 파일 급감을 E2E 를 띄우기 전에 잡는다(11-10 --only 3건이 E2E 직전 NameError 로 중단 · T220).
     #   실패하면 실행하지 않는다(run_mode·결과 봉투 기록 전에 검사). 우회는 VERIFY_SKIP_SELFCHECK=1(사유를 로그에 남김)
-    _sc = subprocess.run([sys.executable, os.path.join(HERE, 'engine_selfcheck.py'), '--if-changed'], capture_output=True, text=True, encoding='utf-8', errors='replace',
-                         env=dict(os.environ, VM_TEST_PRIORITY='normal'))   # 2026-11-30: CheckList 가 이 점검을 기다리므로 우선순위를 낮추지 않음(세션이 따로 돌리는 점검만 낮춤)
+    if a.resume_docs:
+        _TM['stage'] = 'docs'   # 2026-11-30 개선안 20261130100354_SELF: 문서만 다시 만드는 실행에 pre 행이 생기면 orch-vision.js 가 측정으로 세므로 docs 로 적음
+    _sc = timing_call('engine_selfcheck.py', lambda: subprocess.run([sys.executable, os.path.join(HERE, 'engine_selfcheck.py'), '--if-changed'], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                      env=dict(os.environ, VM_TEST_PRIORITY='normal')), lambda r: r.returncode)   # 2026-11-30: CheckList 가 이 점검을 기다리므로 우선순위를 낮추지 않음(세션이 따로 돌리는 점검만 낮춤)
     print((_sc.stdout or '').rstrip())
     if _sc.returncode:
         if os.environ.get('VERIFY_SKIP_SELFCHECK') == '1':
             print('[WARN] 엔진 변경 게이트 실패를 VERIFY_SKIP_SELFCHECK=1 로 우회 — 이번 결과는 검증 도구 결함의 영향을 받을 수 있음')
         else:
-            print('[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)')
+            print(gate_block_line(_sc.stdout, _sc.stderr, _sc.returncode))
+            print('[INFO] 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)')
             global GATE_BLOCKED
             GATE_BLOCKED = True  # 게이트 차단은 화면에 대한 판정이 아니다 — run_mode·결과 봉투를 덮어쓰지 않는다(11-11 SSP0005 봉투 덮어쓰기 사고)
-            return 3
+            return 13  # 2026-12-01 개선안 20261130215841_VISION_2: 3(--only 로 잴 시험 없음)과 나눔 — checklist_run.py 가 재시도·분류를 하지 않음
     if a.static:
         a.skip_e2e = True
     only = {x.strip().upper() for x in a.only.split(',') if x.strip()}
@@ -1067,7 +1334,11 @@ def main():
     # 2026-11-08: 실행 모드 기록 — CheckList 요약 시트가 '부분 재판정(--only …)' 임을 표기해 판 수치 오독을 막는다(사용자 11-07 '판 생성이 목적 아님')
     try:
         os.makedirs(os.path.join(ROOT, 'Doc', 'verify', mid), exist_ok=True)
-        with open(os.path.join(ROOT, 'Doc', 'verify', mid, 'run_mode.json'), 'w', encoding='utf-8') as _mf:
+        _rmf = os.path.join(ROOT, 'Doc', 'verify', mid, 'run_mode.json')
+        # T790(2026-12-01 SCP0028 T-a9985ef6 F4 호출 기록 판정 사라짐 · SSP0014 해소 원장 다시 고정): 문서만 다시 만드는 실행(--resume-docs)이 측정 시각(at)을 문서 시각으로 바꿔
+        #   그 뒤 판정 반입이 앞 측정의 호출 기록(calls/*.json)을 지난 실행으로 버렸다 → 측정 기록이 있으면 그대로 둔다
+        if not (a.resume_docs and os.path.exists(_rmf)):
+          with open(_rmf, 'w', encoding='utf-8') as _mf:
             json.dump({'mode': 'static' if a.static else ('only' if only else ('skip-e2e' if a.skip_e2e else 'full')), 'rules': sorted(only), 'tier': a.tier, 'delta': DELTA, 'stages': sorted(DSTAGES), 'at': time.strftime('%Y-%m-%d %H:%M:%S'),
                        **({'resumed': RS['p'].get('run_id'), 'resumed_done': list(RS['p'].get('done') or [])} if RS['on'] else {})}, _mf, ensure_ascii=False)
     except OSError:
@@ -1078,6 +1349,7 @@ def main():
     asis =(a.asis or asis_of(mid)).upper()
     py = sys.executable
     print(f'== UI CheckList {mid} (AS-IS {asis}) ==')
+    screen_map_check(mid, asis)   # 2026-12-01 개선안 20261130161443_SELF_2(R310)
 
     if a.resume_docs:
         # 문서 단계 재개(2026-10-30 SCP0100: K1 증거의 제어문자로 xlsx 쓰기 중단 exit 8 — E2E 57분·판정은 모두 유효). 원장·E2E 결과가 있어야만 허용.
@@ -1121,7 +1393,7 @@ def main():
     #   --recheck(--only, VERIFY_DELTA 없음)는 종전처럼 소스를 바꾸지 않는다. DB MODE 판별은 screen_sync.py 가 한다(DB_ONLY 일 때만 받음)
     if not only or DELTA:
         try:
-            _ss = subprocess.call([py, os.path.join(ROOT, 'tools', 'CommonSync', 'screen_sync.py'), mid], cwd=ROOT, timeout=600)
+            _ss = timing_call('screen_sync.py', lambda: subprocess.call([py, os.path.join(ROOT, 'tools', 'CommonSync', 'screen_sync.py'), mid], cwd=ROOT, timeout=600))
             if _ss == 6:
                 # 2026-11-20 SCP0028 · SSP0014 사고: 화면이 쓰는 공용 파일이 없어 화면이 열리지 않는데 시험 80개와 AI 판정 검토를 끝까지 돌았다(화면 열기 실패 109회 · 미검증 1,314행 · AI 묶음 224개).
                 #   화면이 열리지 않는 것이 확정이면 측정을 시작하지 않는다. 원장은 직전 판을 그대로 둔다
@@ -1147,7 +1419,7 @@ def main():
     # 2026-11-20 A1 진입 확인 선행 — 화면이 열리지 않으면 측정(사전 작업 · E2E 80개 · AI 검토)을 시작하지 않는다. 끄기 = VERIFY_PREFLIGHT=off
     if not only and not a.static and os.environ.get('VERIFY_PREFLIGHT', 'on') != 'off':
         try:
-            if not preflight_open(mid):
+            if not timing_call('진입 확인', lambda: preflight_open(mid), lambda r: 0 if r else 7):
                 return 7
         except Exception as _e:
             print(f'[WARN] 진입 확인 실행 오류({type(_e).__name__}: {str(_e)[:120]}) — 종전처럼 측정 진행', flush=True)
@@ -1255,6 +1527,13 @@ def stage_facts(py, mid, asis, a, only):
     # 2026-11-05 W8-5: 데이터 전제 프로필(Doc/verify/<ID>/scenario_env.json) — 시나리오 '조회 0행' ERROR 근거에 전제 요약 첨부용 · 실패해도 판정 영향 없음(근거 문구만 빠짐)
     if run([py, os.path.join(HERE, 'scenario_env.py'), mid]):
         print('[WARN] 데이터 전제 프로필 생성 실패(scenario_env.py) — 0행 ERROR 근거에 전제 요약이 빠진다')
+    # 2026-12-02 개선안 20261202070651_SELF_2: 조회조건 계획(Doc/verify/<ID>/cond_plan.json)을 E2E 앞에서 만든다 — diff 단계 sheet_data_cond 는 E2E 뒤라 그 실행이 읽지 못함.
+    #   호출 기록은 앞 실행이 남긴 sqllog_calls.json 을 읽는다. 조회 PROC 만, 화면 180초 상한 · 실패해도 중단하지 않음(있는 계획 또는 종전 순회)
+    #   --static, --only, 해소 재측정(--only 로만 돎)은 있는 cond_plan.json 을 그대로 씀
+    if a.static or only:
+        sub('cond_plan.py', '정적 게이트, 있는 cond_plan.json 사용' if a.static else '부분 재측정, 있는 cond_plan.json 사용')
+    elif run([py, os.path.join(HERE, 'cond_plan.py'), mid]):
+        print('[WARN] 조회조건 계획 생성 실패(cond_plan.py), 새 계획 없이 진행(판정 영향 없음)')
     _led = os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv')
     if DELTA and only and os.path.exists(_led):
         shutil.copy2(_led, _led + '.prev')
@@ -1640,7 +1919,7 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
             elif a.tier in ('all', 'slow'):  # 엔진 갭 팝업·권한 검사기 — 오래 걸려 fast 에서는 돌지 않는다. 화면 잠금을 쥔 채 실행(2026-11-01)
                 stage('eg'); rs_stage_start('eg')
                 guard_servers('팝업·권한 검사기')
-                run([py, os.path.join(HERE, 'eg_chain.py'), mid, '--asis', asis])
+                run([py, os.path.join(HERE, 'eg_chain.py'), mid, '--asis', asis], env=dict(os.environ, COND_RUN_ID=RS['p']['run_id']))  # 2026-12-02 20261202065118_SELF: condmemo 가 같은 실행의 조회조건을 씀
             else:
                 stage('eg', '건너뜀(--tier fast — 팝업·권한 검사기는 slow/all 에서만)', m=0)
             if not rs_done('eg'):
@@ -1789,7 +2068,10 @@ def stage_post(py, mid, asis, a, only, blocked):
             _auto = False
         if _auto and not os.environ.get('CL_MUTATE'):
             run([py, os.path.join(HERE, 'snap_approve.py'), mid, '--by', '사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove)', '--opinion', 'CheckList 자동 승인: snap_validate OK·NA 수신본'])
-        sub('snap_expect.py', '스냅샷 결과 snap/results.json 없음'); sub('snap_validate.py', '스냅샷 결과 snap/results.json 없음')
+        else:
+            sub('snap_approve.py', '자동 승인 꺼짐(harness.json snapAutoApprove 또는 CL_MUTATE)')
+    else:
+        sub('snap_expect.py', '스냅샷 결과 snap/results.json 없음'); sub('snap_validate.py', '스냅샷 결과 snap/results.json 없음'); sub('snap_approve.py', '스냅샷 결과 snap/results.json 없음')
     # CRUD 실제 저장 마커 행 정리(사내 DB) — 백업·건수 단언·SQL 기록. 정의 없는 화면은 SKIP(2026-10-24 BOD 잔존 행 사고 재발 방지)
     if not a.skip_e2e and not blocked:
         run([py, os.path.join(HERE, 'db_orphan_sessions.py'), mid, '--kill'])  # 2026-11-12 T250: 시간 초과로 끝난 저장 시험이 DB 에 남긴 장시간 세션 종료(SCP0111 5개·6시간 잠금) — 복원보다 먼저(잠금에 걸리지 않게)
@@ -1838,6 +2120,8 @@ def stage_post(py, mid, asis, a, only, blocked):
             return None
     _sig0 = None
     for _it in range(3):
+        if _PG['m']:
+            _PG['m'] += 3  # 되풀이 회차의 세부 3개(mapping_trace, eg_ingest, judge)
         if run([py, os.path.join(HERE, 'mapping_trace.py'), mid, '--asis', asis, '--to-ledger']):
             return 9
         run([py, os.path.join(HERE, 'eg_ingest.py'), mid])
@@ -1866,6 +2150,8 @@ def stage_post(py, mid, asis, a, only, blocked):
     subprocess.call([py, os.path.join(HERE, 'dedup_pre.py'), mid], cwd=ROOT)
     if llm_step('judge', [py, os.path.join(HERE, 'llm_review.py'), mid], skip='정적 게이트' if a.static else '') and _rv_sig() != _rv0:
         for _it in range(2):
+            if _PG['m']:
+                _PG['m'] += 3  # 되풀이 회차의 세부 3개(mapping_trace, eg_ingest, judge)
             if run([py, os.path.join(HERE, 'mapping_trace.py'), mid, '--asis', asis, '--to-ledger']):
                 return 9
             run([py, os.path.join(HERE, 'eg_ingest.py'), mid])
@@ -1946,7 +2232,7 @@ def main_docs(py, mid, asis, a, only):
     return 0
 
 
-STEP_OF_RC = {2: '인자', 3: 'E2E 판정(결과 파일 없음)', 4: 'E2E 잠금(다른 E2E 실행 중)', 5: 'E2E 서버 미기동', 6: 'AS-IS 사실 보강·원장·사전 작업', 7: '판정(judge)', 8: '문서 생성', 9: '대조표 추적', 10: '검사기 회귀 오라클 위반(문서는 생성됨)'}
+STEP_OF_RC = {2: '인자', 3: 'E2E 판정(결과 파일 없음)', 4: 'E2E 잠금(다른 E2E 실행 중)', 5: 'E2E 서버 미기동', 6: 'AS-IS 사실 보강·원장·사전 작업', 7: '판정(judge)', 8: '문서 생성', 9: '대조표 추적', 10: '검사기 회귀 오라클 위반(문서는 생성됨)', 13: '엔진 점검 차단'}
 
 
 GATE_BLOCKED = False
@@ -2123,8 +2409,67 @@ def lang_retry(mid, env, out_dir, cfg):
     print(f"[INFO] {mid} I2 재실행 rc={rc2} · {round((time.time() - t0) / 60, 1)}분 · 생략 남은 언어 {','.join(left) or '없음'}", flush=True)
 
 
+ADMIT_WAIT_SEC = 90   # 개선안 20261201072653_INC: 입장 대기 표식 유효 시간(표식은 30초마다 갱신)
+
+
+def _admit_wait_path(mid):
+    return os.path.join(ROOT, 'Doc', 'e2e', f'_run.admitwait.{mid.upper()}.lock')
+
+
+def _admit_wait_put(mid, since):
+    """입장 대기 표식 쓰기. 다른 화면이 반쯤 쓴 내용을 읽지 않게 임시 파일에 쓰고 바꿈. 실패는 다음 갱신 때 다시 씀"""
+    p = _admit_wait_path(mid); t = p + f'.{os.getpid()}.tmp'
+    try:
+        with open(t, 'w', encoding='utf-8') as fh:
+            json.dump({'pid': os.getpid(), 'since': since, 'at': time.time()}, fh)
+        os.replace(t, p)
+    except OSError:
+        try:
+            os.remove(t)
+        except OSError:
+            pass
+
+
+def _admit_wait_drop(mid):
+    for _ in range(10):   # Windows 는 다른 화면이 읽는 순간 삭제가 막힘
+        try:
+            os.remove(_admit_wait_path(mid)); return
+        except FileNotFoundError:
+            return
+        except OSError:
+            time.sleep(0.1)
+
+
+def admit_waiters(mid):
+    """다른 화면의 유효한 입장 대기 표식 {화면 ID: 대기 시작 시각}. at 이 90초 넘게 멈췄거나 주인이 죽은 표식은 뺌"""
+    import glob
+    out = {}
+    for f in glob.glob(os.path.join(ROOT, 'Doc', 'e2e', '_run.admitwait.*.lock')):
+        k = os.path.basename(f)[len('_run.admitwait.'):-len('.lock')].upper()
+        if k == mid.upper():
+            continue
+        try:
+            with open(f, encoding='utf-8') as fh:
+                j = json.load(fh)
+            if time.time() - float(j['at']) <= ADMIT_WAIT_SEC and _alive(int(j.get('pid') or 0)):
+                out[k] = float(j['since'])
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+    return out
+
+
 def admit_by_load(mid, cfg):
+    """입장, 포기, 오류 어느 쪽으로 끝나도 입장 대기 표식을 지움"""
+    try:
+        return _admit_loop(mid, cfg)
+    finally:
+        _admit_wait_drop(mid)
+
+
+def _admit_loop(mid, cfg):
     """2026-11-06 부하 기반 동시 E2E 입장(verifyMaxConcurrent 0).
+    · 2026-12-02 개선안 20261201072653_INC: 첫 대기 때 표식 _run.admitwait.<ID>.lock(pid, since, at)을 만들고 30초마다 at 갱신. 유효 표식의 화면은
+      실행 중으로 세지 않고, 자신보다 먼저 기다린 화면이 있으면 부하와 무관하게 양보(표식이 아직 없는 화면은 표식 있는 화면 전부에 양보)
     · 다른 E2E 가 없으면 즉시 입장
     · 있으면 CPU 사용률 < verifyLoadCpuMax(기본 80%) 이고 여유 메모리 ≥ verifyLoadMemFreeMinMB(기본 3072MB) 일 때만 입장 — 아니면 30초마다 다시 잼
     · 입장 잠금 Doc/e2e/_run.admit.lock(원자적 생성): 입장한 실행이 verifyAdmitRampSec(기본 120초) 동안 쥔다 — 방금 시작한 E2E 의 부하가 오르기 전에
@@ -2133,7 +2478,11 @@ def admit_by_load(mid, cfg):
     cpu_max = float(cfg.get('verifyLoadCpuMax', 80)); mem_min = int(cfg.get('verifyLoadMemFreeMinMB', 3072))
     ramp = int(cfg.get('verifyAdmitRampSec', 120)); wait_max = int(cfg.get('verifyLoadWaitMaxMin', 240)) * 60
     adm = os.path.join(ROOT, 'Doc', 'e2e', '_run.admit.lock'); waited, last_why, last_print = 0, '', -1
+    since = None
     while True:
+        if since is not None:
+            _admit_wait_put(mid, since)
+            waited = int(time.time() - since)
         got = False
         try:
             fd = os.open(adm, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.close(fd); got = True
@@ -2149,9 +2498,15 @@ def admit_by_load(mid, cfg):
             except FileNotFoundError:
                 continue
         if got:
-            others = running_e2e(mid)
-            cpu, mem = load_now() if others else (None, None)
-            if not others:
+            wt = admit_waiters(mid)
+            others = [k for k in running_e2e(mid) if k.upper() not in wt]
+            me = (float('inf') if since is None else since, mid.upper())
+            ahead = sorted((s, k) for k, s in wt.items() if (s, k) < me)
+            cpu, mem = load_now() if others and not ahead else (None, None)
+            waited = 0 if since is None else int(time.time() - since)  # 2026-12-02 개선안 20261201204534_INC: 부하 측정 시간 포함
+            if ahead:
+                ok, why = False, f'먼저 기다린 화면({",".join(k for _, k in ahead)})에 양보'
+            elif not others:
                 ok, why = True, '다른 E2E 없음'
             elif cpu is None:
                 ok, why = len(others) <= 1, f'부하 측정 실패 — 실행 중 {len(others)}개({",".join(others)})' + (' · 1개 이하라 입장' if len(others) <= 1 else ' · 측정 복구까지 대기')
@@ -2174,7 +2529,9 @@ def admit_by_load(mid, cfg):
         if waited >= wait_max:
             oev('wait.end', kind='admit', screen=mid, sec_wait=waited, gave_up=True, why=why[:300])
             return f'{wait_max // 60}분 대기 — 마지막 사유: {why}'
-        time.sleep(30); waited += 30
+        since = time.time() if since is None else since
+        _admit_wait_put(mid, since)
+        time.sleep(30)
 
 
 def _checklist_dir():

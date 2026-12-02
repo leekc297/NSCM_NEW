@@ -1,88 +1,93 @@
 ﻿rule_id,group_id,row_id,rep_row_id,source,target,size,why,judged_by,judged_at
-A1,A1-G001,AD-153865e0,AD-153865e0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 100 · AS-IS 전용 180 · TO-BE 전용 40),1,"호출 #8 main 조회(divisionId=82)로, 인자가 같은 다른 호출이 없어 단독으로 둔다.",AI,2026-11-25 02:06:56
-A1,A1-G002,AD-16ed9f6d,AD-16ed9f6d,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,호출 #37 popup 조회다. fromSite가 잘려 있어 #35·#36과 인자가 같은지 확인할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:56
-A1,A1-G003,AD-176ef7aa,AD-176ef7aa,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,호출 #35 popup 조회다. fromSite가 잘려 있어 #36·#37과 인자가 같은지 확인할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:56
-A1,A1-G004,AD-1a87a9b8,AD-1a87a9b8,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #3 popup 조회(actionFlag=D, 다른 조건 없음)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G005,AD-1c8f6c98,AD-1c8f6c98,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #20 main 조회(divisionId=81_HD)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G006,AD-20975e7d,AD-20975e7d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 776 · AS-IS 전용 0 · TO-BE 전용 20),1,"호출 #24 main 조회(transMode=AIR,FRY)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G007,AD-2a3defff,AD-2a3defff,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1270 · AS-IS 전용 0 · TO-BE 전용 30),1,"호출 #9 main 조회(operationGroup=P)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G008,AD-2f776860,AD-2f776860,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #40 popup 조회(itemId=PVCC519H-A, actionFlag=I)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G009,AD-31891e7c,AD-31891e7c,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #4 popup 조회(fromSite=HQ05-W, actionFlag=I)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G010,AD-3598781f,AD-3598781f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #29 main 조회(itemId=E2E)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G011,AD-3e960610,AD-3e960610,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #18 main 조회(divisionId=81_HM)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G012,AD-4ada955f,AD-4ada955f,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #30 popup 조회(itemId=APVCC517H-A4, actionFlag=D)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G013,AD-4d86b892,AD-4d86b892,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #47 main 조회(itemId=AAEF1001I-A1-000)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G014,AD-66e90678,AD-66e90678,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 5 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #15 main 조회(toSite=HKI_KR_WJU)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G015,AD-6952e31a,AD-6952e31a,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #39 popup 조회(itemId=APVCC519H-A1, actionFlag=I)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G016,AD-797bbc41,AD-797bbc41,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 10),1,"호출 #28 main 조회(itemId 다중값)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G017,AD-7ff32f05,AD-7ff32f05,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1866 · AS-IS 전용 0 · TO-BE 전용 46),1,"호출 #6 main 조회(valid=Y)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G018,AD-82545d74,AD-82545d74,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1940 · AS-IS 전용 0 · TO-BE 전용 50),1,"호출 #14 main 조회(transMode 전체 다중값)로, 결과 건수가 #1과 같아도 조회 조건이 다르다.",AI,2026-11-25 02:06:56
-A1,A1-G019,AD-854fc98d,AD-854fc98d,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #42 popup 조회(itemId 다중값, actionFlag=I)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G020,AD-89b11727,AD-89b11727,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #31 popup 조회(itemId=PVCC517H-A, actionFlag=D)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G021,AD-8a3fb20c,AD-8a3fb20c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 15 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #11 main 조회(fromSite=MI03-P)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G022,AD-8c6de956,AD-8c6de956,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 670 · AS-IS 전용 0 · TO-BE 전용 20),1,"호출 #10 main 조회(operationGroup=A)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G023,AD-9ce43e53,AD-9ce43e53,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,호출 #36 popup 조회다. fromSite가 잘려 있어 #35·#37과 인자가 같은지 확인할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:56
-A1,A1-G024,AD-b0c074fc,AD-b0c074fc,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 5),1,"호출 #26 main 조회(itemId 소문자)로, 대문자로 조회한 #25와 대소문자 처리를 따로 확인하는 조건이다.",AI,2026-11-25 02:06:56
-A1,A1-G025,AD-b36657a8,AD-b36657a8,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #41 popup 조회(itemId 소문자)로, 대문자로 조회한 #39와 대소문자 처리를 따로 확인하는 조건이다.",AI,2026-11-25 02:06:56
-A1,A1-G026,AD-b8f770fd,AD-b8f770fd,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 5 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #21 main 조회(divisionId=81_HG)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G027,AD-bd5d241e,AD-bd5d241e,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #38 popup 조회(operationGroup=P, fromSite 다중값)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G028,AD-c0e3f1b6,AD-c0e3f1b6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 74 · AS-IS 전용 0 · TO-BE 전용 4),1,"호출 #7 main 조회(valid=N)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G029,AD-c2e07056,AD-c2e07056,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1735 · AS-IS 전용 0 · TO-BE 전용 50),1,"호출 #16 main 조회(toSite 다중값)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G030,AD-c40b6458,AD-c40b6458,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 388 · AS-IS 전용 0 · TO-BE 전용 10),1,"호출 #13 main 조회(transMode=AIR)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G031,AD-c51f3d15,AD-c51f3d15,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 50 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #19 main 조회(divisionId=81_ST)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G032,AD-cab0d67b,AD-cab0d67b,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #32 popup 조회(itemId 소문자, actionFlag=D)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G033,AD-cd4564ea,AD-cd4564ea,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 215 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #17 main 조회(divisionId=81_UC)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G034,AD-ce973ed6,AD-ce973ed6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 5),1,"호출 #27 main 조회(itemId 부분문자열)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G035,AD-d4d24fa8,AD-d4d24fa8,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 265 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #5 main 조회(divisionId=40)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G036,AD-d81d48bb,AD-d81d48bb,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #33 popup 조회(itemId 다중값, actionFlag=D)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G037,AD-e4aeaab1,AD-e4aeaab1,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"호출 #23 main 조회(itemId=APCAN0981A)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G038,AD-e6233df3,AD-e6233df3,ASIS_DIFF,SCP0028 (짝 없음) 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,"호출 #34 popup 조회(fromSite=HQ05-W, actionFlag=D)로, actionFlag=I인 #4와 다르다.",AI,2026-11-25 02:06:56
-A1,A1-G039,AD-e64a6e82,AD-e64a6e82,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1940 · AS-IS 전용 0 · TO-BE 전용 50),1,"호출 #12 main 조회(fromSite 다중값)로, 결과 건수가 #1과 같아도 조회 조건이 다르다.",AI,2026-11-25 02:06:56
-A1,A1-G040,AD-f2fb9661,AD-f2fb9661,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1940 · AS-IS 전용 0 · TO-BE 전용 50),1,"호출 #1 main 기본 조회(divisionId=81, 다른 조건 없음)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G041,AD-f64a6a8b,AD-f64a6a8b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 5),1,"호출 #25 main 조회(itemId=ACPP1015U-B1-001)로, 조건이 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G042,EG-111359ef,EG-111359ef,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCP Tester,1,EG007 권한 범위 조회를 40/SCP Tester 사용자로 한다. 기대 범위가 같은 다른 역할이 있어도 사용자가 달라 조회 상태가 다르다.,AI,2026-11-25 02:06:56
-A1,A1-G043,EG-1332e81d,EG-1332e81d,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/81/SCM Viewer,1,"EG368 행 범위 검사를 81/SCM Viewer 사용자로 하며, 사용자·기대 범위가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G044,EG-476015e5,EG-476015e5,RULE_SCREEN,SCP0028 콤보 SQL 실존 PKG_SCP0028,1,콤보 SQL이 실존하는지 소스·메타를 정적 점검하는 행이라 결과 비교 행과 성질이 다르다.,AI,2026-11-25 02:06:56
-A1,A1-G045,EG-5184e4d9,EG-5184e4d9,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCM Viewer,1,EG007 권한 범위 조회를 40/SCM Viewer 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G046,EG-5e1c5326,EG-5e1c5326,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCM PI Admin,1,"EG368 행 범위 검사를 40/SCM PI Admin 사용자로 하며, 사용자가 달라 다른 행과 묶지 않는다.",AI,2026-11-25 02:06:56
-A1,A1-G047,EG-5e6aebde,EG-5e6aebde,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/ADMIN,1,"EG007 권한 범위 조회를 40/ADMIN 사용자로 하며, 사용자가 달라 다른 행과 묶지 않는다.",AI,2026-11-25 02:06:56
-A1,A1-G048,EG-6e87bcf8,EG-6e87bcf8,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/81/SCP Planner,1,EG007 권한 범위 조회를 81/SCP Planner 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G049,EG-6fe47e2f,EG-6fe47e2f,RULE_SCREEN,SCP0028 실전송 건수 main|같은 사용자,1,"main 실전송 건수를 '같은 사용자'로 한정해 비교하므로, 사용자를 한정하지 않은 EG-e15844cc와 같은지 확신할 수 없어 단독으로 둔다.",AI,2026-11-25 02:06:56
-A1,A1-G050,EG-78055f79,EG-78055f79,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCP Planner,1,EG007 권한 범위 조회를 40/SCP Planner 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G051,EG-8dbd5f36,EG-8dbd5f36,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCM PI Admin,1,"EG007 권한 범위 조회를 40/SCM PI Admin 사용자로 하며, 사용자가 달라 다른 행과 묶지 않는다.",AI,2026-11-25 02:06:56
-A1,A1-G052,EG-a02da1d0,EG-a02da1d0,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/81/SCM Viewer,1,EG007 권한 범위 조회를 81/SCM Viewer 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G053,EG-a1d40109,EG-a1d40109,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/82/SCM Viewer,1,EG007 권한 범위 조회를 82/SCM Viewer 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G054,EG-a73c321b,EG-a73c321b,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCP Planner,1,EG368 행 범위 검사를 40/SCP Planner 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G055,EG-ade81c53,EG-ade81c53,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/81/SCM PI Admin,1,EG368 행 범위 검사를 81/SCM PI Admin 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G056,EG-b34d4456,EG-b34d4456,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/ADMIN,1,"EG368 행 범위 검사를 40/ADMIN 사용자로 하며, 사용자가 달라 다른 행과 묶지 않는다.",AI,2026-11-25 02:06:56
-A1,A1-G057,EG-c6297d9f,EG-c6297d9f,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCM Viewer,1,EG368 행 범위 검사를 40/SCM Viewer 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G058,EG-cce1d3cb,EG-cce1d3cb,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/81/SCP Planner,1,EG368 행 범위 검사를 81/SCP Planner 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G059,EG-e15844cc,EG-e15844cc,RULE_SCREEN,SCP0028 실전송 건수 main,1,main 실전송 건수 비교에 사용자 한정이 없어 '같은 사용자' 행과 조건이 같은지 확신할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:56
-A1,A1-G060,EG-eb10cca1,EG-eb10cca1,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCP Tester,1,"EG368 행 범위 검사를 40/SCP Tester 사용자로 하며, 사용자가 달라 다른 행과 묶지 않는다.",AI,2026-11-25 02:06:56
-A1,A1-G061,EG-fd452ae1,EG-fd452ae1,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/82/SCM Viewer,1,EG368 행 범위 검사를 82/SCM Viewer 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G062,EG-ffe87d61,EG-ffe87d61,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/81/SCM PI Admin,1,EG007 권한 범위 조회를 81/SCM PI Admin 사용자로 한다.,AI,2026-11-25 02:06:56
-A1,A1-G063,T-023e949d,T-023e949d,TRACE,clbToSite `ToSiteByDivision` (cs:169) · To Site multi(+ALL),1,"To Site 조회조건의 대조표 추적 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G064,T-0cc9c7d1,T-0cc9c7d1,TRACE,"clbTransMode `LookupCommon(""TRANSPORT_MODE_CODE"")` (cs:44,14 · Trans Mode multi(+ALL)",1,"Trans Mode 조회조건의 대조표 추적 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G065,T-0d12e24f,T-0d12e24f,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,Delete 버튼 구현을 추적하는 행이라 조회 결과 비교와 성질이 다르다.,AI,2026-11-25 02:06:56
-A1,A1-G066,T-18793b28,T-18793b28,TRACE,PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION,1,"SCM0002 자재 SP를 추적하는 행으로, 대상 SP가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G067,T-2907d478,T-2907d478,TRACE,clbFromSite `FromSiteByDivision` (cs:166) · From Site multi(+ALL),1,"From Site 조회조건의 대조표 추적 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G068,T-3badcc5b,T-3badcc5b,TRACE,**팝업 Find — From Site 필수** (SCM0002 팝업 cs:261~266) · `ShipmentLotSizeBatchModal.handleFind` 가드 — `mode==='I' && (!fromSi,1,"팝업 Find의 From Site 필수 가드를 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G069,T-3ecb1c2d,T-3ecb1c2d,TRACE,"SetDivisionAuthCheck (cs:131~132, R1) · Form `noAuth` 시 조회영역 disable + 안내, handleSearch Division 필수 가드",1,"Division 권한 체크와 필수 가드를 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G070,T-5869ab26,T-5869ab26,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,"팝업 진입 시 자동조회 동작을 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G071,T-666b17d1,T-666b17d1,TRACE,"cboOperationGroup `LookupCommon(""OPERATION_GROUP"")` (cs:137) · Operation Group select(+ALL)",1,"Operation Group 조회조건의 대조표 추적 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G072,T-6797ba6f,T-6797ba6f,TRACE,팝업 검색영역 + Find 버튼 (cs 상단 검색영역) · 공용 `SearchArea`(conditions 5칸 **size=4** = 한 줄 3칸) + 표준 Search 버튼 `LBL,1,"팝업 검색영역 배치를 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G073,T-844199b4,T-844199b4,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,1,main 조회 SP의 대조표 추적 행이다. 구현 위치 실존이라는 다른 성질을 확인하므로 AD 비교 행과 묶지 않는다.,AI,2026-11-25 02:06:56
-A1,A1-G074,T-85737798,T-85737798,TRACE,PR_GET_MNU_BTN_AUTH,1,"버튼 권한 SP를 추적하는 행으로, 대상 SP가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G075,T-871717ab,T-871717ab,TRACE,FindButton (cs) · `hotkeyConfig.search` → handleSearch,1,"Find 버튼과 handleSearch 연결을 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G076,T-8f397015,T-8f397015,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,"INPUT 조회 SP를 추적하는 행으로, 대상 SP가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G077,T-a690e1a4,T-a690e1a4,TRACE,`SetChangedControl` cascade (cs:158~171) · Division 변경 → From/To Site 재조회(divisionId 키) + reset,1,"Division 변경 시 연쇄 재조회를 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G078,T-b31bbec5,T-b31bbec5,TRACE,"btnInput ""Input"" 일괄입력 팝업 (cs:260~286, R5) · BtnArea 커스텀 버튼(SubTitle `customButtons`) → 팝업 → GET_INPUT 후보(상시편집)",1,"Input 일괄입력 팝업 버튼을 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G079,T-b3755ed5,T-b3755ed5,TRACE,PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP,1,"SCM0002 품목 팝업 SP를 추적하는 행으로, 대상 SP가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G080,T-c1421566,T-c1421566,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,"FindData의 o_rc1 바인딩을 추적하는 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G081,T-e351edc9,T-e351edc9,TRACE,"cboValid `DataBind(Type.YesOrNo,true)` (cs:135) · Valid select(+ALL)",1,"Valid 조회조건의 대조표 추적 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G082,T-ea1f18e5,T-ea1f18e5,TRACE,cboDivision `Data_SCP.Common(Type.Division)` + GetDivisionWi · `ShipmentLotSizeForm` Division select,1,"Division select의 대조표 추적 행으로, 대상 요소가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G083,T-f658cb62,T-f658cb62,TRACE,PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,1,"팝업 조회 SP를 추적하는 행으로, 대상 SP가 고유하다.",AI,2026-11-25 02:06:56
-A1,A1-G084,V-195df708,V-195df708,RULE_SCREEN,SCP0028 화면,1,화면 전체를 대상으로 한 포괄 비교 규칙이라 main 전용 행(EG-e15844cc 등)과 범위가 같은지 확신할 수 없어 단독으로 둔다.,AI,2026-11-25 02:06:56
+A1,A1-G001,EG-e15844cc,EG-e15844cc,RULE_SCREEN,SCP0028 실전송 건수 main,2,둘 다 메인 조회 SP(P_SCP0028_GET_SHIPMENT_LOT_SIZE) 결과의 행수·키 집합을 같은 인자의 AS-IS SP 논리와 비교하고 기대도 같다.,AI,2026-12-01 21:40:18
+A1,A1-G001,T-844199b4,EG-e15844cc,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,2,둘 다 메인 조회 SP(P_SCP0028_GET_SHIPMENT_LOT_SIZE) 결과의 행수·키 집합을 같은 인자의 AS-IS SP 논리와 비교하고 기대도 같다.,AI,2026-12-01 21:40:18
+A1,A1-G002,AD-0859db5d,AD-0859db5d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 966 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 I, From Site 2개를 역순(HQ05-W,EG01_81-W)으로 넣은 조건이라 순서 무관성 확인일 수 있어 #5 와 묶지 않는다.",AI,2026-12-01 21:40:18
+A1,A1-G003,AD-153865e0,AD-153865e0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 78 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 valid=N 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G004,AD-16d3677c,AD-16d3677c,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #46 은 인자가 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G005,AD-16ed9f6d,AD-16ed9f6d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 393 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 팝업 호출 #37 은 인자가 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G006,AD-176ef7aa,AD-176ef7aa,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 2),1,"단독: 팝업 D, 품목 2개 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G007,AD-1a87a9b8,AD-1a87a9b8,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 393 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 D, 사이트·품목 조건이 없는 호출이다.",AI,2026-12-01 21:40:18
+A1,A1-G008,AD-1c8f6c98,AD-1c8f6c98,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 50 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 81_ST 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G009,AD-1db425b1,AD-1db425b1,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 69),1,"단독: 팝업 I, HQ05-W 와 품목 2개 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G010,AD-20975e7d,AD-20975e7d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 품목 APCAN0981A 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G011,AD-21bdac53,AD-21bdac53,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 966 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 I, From Site EG01_81-W,HQ05-W 순서 조건이라 역순인 #45 와 묶지 않는다.",AI,2026-12-01 21:40:18
+A1,A1-G012,AD-21ed1ed9,AD-21ed1ed9,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 팝업 호출 #47 은 인자가 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G013,AD-2a3defff,AD-2a3defff,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 140 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 82 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G014,AD-2f776860,AD-2f776860,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 241 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 팝업 호출 #40(Operation Group P)은 인자가 잘려 #48 과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G015,AD-31891e7c,AD-31891e7c,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 I, From Site EG01_81-W 단일 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G016,AD-3598781f,AD-3598781f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 5),1,단독: 메인 조회 품목 부분 문자열 CPP1015U-B1-00 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G017,AD-3e960610,AD-3e960610,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 215 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 81_UC 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G018,AD-66e90678,AD-66e90678,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1990 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Trans Mode 5개 다중 선택 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G019,AD-6952e31a,AD-6952e31a,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 352 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 팝업 호출 #39 는 인자가 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G020,AD-797bbc41,AD-797bbc41,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 5 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 품목 소문자 입력 조건이라 대문자 입력(#27)과 다르다.,AI,2026-12-01 21:40:18
+A1,A1-G021,AD-7a568201,AD-7a568201,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 5 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 81_HG 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G022,AD-7ff32f05,AD-7ff32f05,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 265 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 40 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G023,AD-82545d74,AD-82545d74,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 398 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Trans Mode AIR 단일 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G024,AD-82a10fa2,AD-82a10fa2,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 품목 E2E 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G025,AD-854fc98d,AD-854fc98d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 46),1,"단독: 팝업 I, HQ05-W 와 품목 부분 문자열 PVCC519H-A 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G026,AD-8a3fb20c,AD-8a3fb20c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 690 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Operation Group A 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G027,AD-8c6de956,AD-8c6de956,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1300 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Operation Group P 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G028,AD-9ce43e53,AD-9ce43e53,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 D, From Site EG01_81-W 조건이라 I 호출(#4)과 다르다.",AI,2026-12-01 21:40:18
+A1,A1-G029,AD-a9d03a28,AD-a9d03a28,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 966 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 I, From Site HQ05-W 단일 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G030,AD-b05fec1a,AD-b05fec1a,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 46 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 I, 품목 소문자 입력 조건이라 대문자 입력(#41)과 다르다.",AI,2026-12-01 21:40:18
+A1,A1-G031,AD-b0c074fc,AD-b0c074fc,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 796 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 메인 조회 Trans Mode AIR,FRY 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G032,AD-b36657a8,AD-b36657a8,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 46 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 I, 품목 대문자 APVCC519H-A1 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G033,AD-b893c40f,AD-b893c40f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 10 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 품목 2개 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G034,AD-b8f770fd,AD-b8f770fd,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 81_HD 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G035,AD-bd5d241e,AD-bd5d241e,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 팝업 호출 #38 은 인자가 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G036,AD-c0e3f1b6,AD-c0e3f1b6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1912 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 valid=Y 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G037,AD-c2e07056,AD-c2e07056,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 5 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 To Site HKI_KR_WJU 단일 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G038,AD-c40b6458,AD-c40b6458,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1990 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 From Site 다중 선택 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G039,AD-c51f3d15,AD-c51f3d15,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 81_HM 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G040,AD-cab0d67b,AD-cab0d67b,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 1 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 D, 품목 대문자 APVCC517H-A4 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G041,AD-cd4564ea,AD-cd4564ea,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1785 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 To Site 다중 선택 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G042,AD-ce973ed6,AD-ce973ed6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 5 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 품목 대문자 ACPP1015U-B1-001 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G043,AD-d81d48bb,AD-d81d48bb,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 8),1,"단독: 팝업 D, 품목 부분 문자열 PVCC517H-A 조건이다.",AI,2026-12-01 21:40:18
+A1,A1-G044,AD-e6233df3,AD-e6233df3,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통 1 · AS-IS 전용 0 · TO-BE 전용 0),1,"단독: 팝업 D, 품목 소문자 입력 조건이라 대문자 입력(#32)과 다르다.",AI,2026-12-01 21:40:18
+A1,A1-G045,AD-e64a6e82,AD-e64a6e82,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 15 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 From Site MI03-P 단일 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G046,AD-f1266f6f,AD-f1266f6f,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 행·키 집합(공통  · AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #48(Operation Group P)은 인자가 잘려 #40 과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:18
+A1,A1-G047,AD-f2fb9661,AD-f2fb9661,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 1990 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 Division 81 기본 조건이며 행·키 차이를 판정에서 빼는 기대(CR-105)라 다른 출처의 행수·키 비교와 다르다.,AI,2026-12-01 21:40:18
+A1,A1-G048,AD-f38b1a6c,AD-f38b1a6c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 행·키 집합(공통 0 · AS-IS 전용 0 · TO-BE 전용 0),1,단독: 메인 조회 품목 AAEF1001I-A1-000 조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G049,EG-111359ef,EG-111359ef,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCP Tester,1,단독: EG007 SCP/40/SCP Tester 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G050,EG-1332e81d,EG-1332e81d,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/81/SCM Viewer,1,단독: EG368 SCP/81/SCM Viewer 의 행 범위 포함 확인이라 EG007 의 범위 일치와 기대가 다르다.,AI,2026-12-01 21:40:18
+A1,A1-G051,EG-476015e5,EG-476015e5,RULE_SCREEN,SCP0028 콤보 SQL 실존 PKG_SCP0028,1,단독: 콤보 SQL 실존을 보는 정적 점검이다.,AI,2026-12-01 21:40:18
+A1,A1-G052,EG-5184e4d9,EG-5184e4d9,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCM Viewer,1,단독: EG007 SCP/40/SCM Viewer 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G053,EG-5e1c5326,EG-5e1c5326,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCM PI Admin,1,단독: EG368 SCP/40/SCM PI Admin 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G054,EG-5e6aebde,EG-5e6aebde,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/ADMIN,1,단독: EG007 SCP/40/ADMIN 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G055,EG-6e87bcf8,EG-6e87bcf8,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/81/SCP Planner,1,단독: EG007 SCP/81/SCP Planner 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G056,EG-78055f79,EG-78055f79,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCP Planner,1,단독: EG007 SCP/40/SCP Planner 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G057,EG-8dbd5f36,EG-8dbd5f36,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/40/SCM PI Admin,1,단독: EG007 SCP/40/SCM PI Admin 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G058,EG-a02da1d0,EG-a02da1d0,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/81/SCM Viewer,1,단독: EG007 SCP/81/SCM Viewer 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G059,EG-a1d40109,EG-a1d40109,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/82/SCM Viewer,1,단독: EG007 SCP/82/SCM Viewer 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G060,EG-a73c321b,EG-a73c321b,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCP Planner,1,단독: EG368 SCP/40/SCP Planner 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G061,EG-ade81c53,EG-ade81c53,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/81/SCM PI Admin,1,단독: EG368 SCP/81/SCM PI Admin 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G062,EG-b34d4456,EG-b34d4456,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/ADMIN,1,단독: EG368 SCP/40/ADMIN 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G063,EG-c6297d9f,EG-c6297d9f,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCM Viewer,1,단독: EG368 SCP/40/SCM Viewer 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G064,EG-cce1d3cb,EG-cce1d3cb,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/81/SCP Planner,1,단독: EG368 SCP/81/SCP Planner 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G065,EG-eb10cca1,EG-eb10cca1,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/40/SCP Tester,1,단독: EG368 SCP/40/SCP Tester 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G066,EG-fd452ae1,EG-fd452ae1,RULE_SCREEN,SCP0028 EG368 조회 행 범위 SCP/82/SCM Viewer,1,단독: EG368 SCP/82/SCM Viewer 의 행 범위 포함 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G067,EG-ffe87d61,EG-ffe87d61,RULE_SCREEN,SCP0028 EG007 권한 범위 조회 SCP/81/SCM PI Admin,1,단독: EG007 SCP/81/SCM PI Admin 권한 조합이다.,AI,2026-12-01 21:40:18
+A1,A1-G068,T-023e949d,T-023e949d,TRACE,clbToSite `ToSiteByDivision` (cs:169) · To Site multi(+ALL),1,단독: To Site 조회조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G069,T-0cc9c7d1,T-0cc9c7d1,TRACE,"clbTransMode `LookupCommon(""TRANSPORT_MODE_CODE"")` (cs:44,14 · Trans Mode multi(+ALL)",1,단독: Trans Mode 조회조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G070,T-0d12e24f,T-0d12e24f,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,단독: 툴바 Delete 버튼 동작이다.,AI,2026-12-01 21:40:18
+A1,A1-G071,T-18793b28,T-18793b28,TRACE,PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION,1,단독: GET_MATERIAL_BY_DIVISION SP 이다.,AI,2026-12-01 21:40:18
+A1,A1-G072,T-2907d478,T-2907d478,TRACE,clbFromSite `FromSiteByDivision` (cs:166) · From Site multi(+ALL),1,단독: From Site 조회조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G073,T-3badcc5b,T-3badcc5b,TRACE,**팝업 Find — From Site 필수** (SCM0002 팝업 cs:261~266) · `ShipmentLotSizeBatchModal.handleFind` 가드 — `mode==='I' && (!fromSi,1,단독: 팝업 Find 의 From Site 필수 가드이다.,AI,2026-12-01 21:40:18
+A1,A1-G074,T-3ecb1c2d,T-3ecb1c2d,TRACE,"SetDivisionAuthCheck (cs:131~132, R1) · Form `noAuth` 시 조회영역 disable + 안내, handleSearch Division 필수 가드",1,단독: Division 권한이 없을 때의 조회영역 비활성·필수 가드이다.,AI,2026-12-01 21:40:18
+A1,A1-G075,T-5869ab26,T-5869ab26,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,단독: 팝업 진입 시 자동조회 여부이다.,AI,2026-12-01 21:40:18
+A1,A1-G076,T-666b17d1,T-666b17d1,TRACE,"cboOperationGroup `LookupCommon(""OPERATION_GROUP"")` (cs:137) · Operation Group select(+ALL)",1,단독: Operation Group 조회조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G077,T-6797ba6f,T-6797ba6f,TRACE,팝업 검색영역 + Find 버튼 (cs 상단 검색영역) · 공용 `SearchArea`(conditions 5칸 **size=4** = 한 줄 3칸) + 표준 Search 버튼 `LBL,1,단독: 팝업 검색영역 구성과 Search 버튼이다.,AI,2026-12-01 21:40:18
+A1,A1-G078,T-85737798,T-85737798,TRACE,PR_GET_MNU_BTN_AUTH,1,단독: 메뉴 버튼 권한 SP(PR_GET_MNU_BTN_AUTH)이다.,AI,2026-12-01 21:40:18
+A1,A1-G079,T-871717ab,T-871717ab,TRACE,FindButton (cs) · `hotkeyConfig.search` → handleSearch,1,단독: Find 버튼과 조회 핸들러 연결 확인이다.,AI,2026-12-01 21:40:18
+A1,A1-G080,T-8f397015,T-8f397015,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,단독: GET_SHIPMENT_LOT_SIZE_INPUT SP 이다.,AI,2026-12-01 21:40:18
+A1,A1-G081,T-a690e1a4,T-a690e1a4,TRACE,`SetChangedControl` cascade (cs:158~171) · Division 변경 → From/To Site 재조회(divisionId 키) + reset,1,단독: Division 변경 시 From/To Site 연쇄 재조회·초기화이다.,AI,2026-12-01 21:40:18
+A1,A1-G082,T-b31bbec5,T-b31bbec5,TRACE,"btnInput ""Input"" 일괄입력 팝업 (cs:260~286, R5) · BtnArea 커스텀 버튼(SubTitle `customButtons`) → 팝업 → GET_INPUT 후보(상시편집)",1,단독: Input 일괄입력 버튼과 팝업 진입이다.,AI,2026-12-01 21:40:18
+A1,A1-G083,T-b3755ed5,T-b3755ed5,TRACE,PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP,1,단독: GET_ITEM_BY_DIVISION_POPUP SP 이다.,AI,2026-12-01 21:40:18
+A1,A1-G084,T-c1421566,T-c1421566,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,단독: 조회 결과의 o_rc1 바인딩 구현 추적이라 SP 결과 비교와 성질이 다를 수 있어 묶지 않는다.,AI,2026-12-01 21:40:18
+A1,A1-G085,T-e351edc9,T-e351edc9,TRACE,"cboValid `DataBind(Type.YesOrNo,true)` (cs:135) · Valid select(+ALL)",1,단독: Valid 조회조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G086,T-ea1f18e5,T-ea1f18e5,TRACE,cboDivision `Data_SCP.Common(Type.Division)` + GetDivisionWi · `ShipmentLotSizeForm` Division select,1,단독: Division 조회조건이다.,AI,2026-12-01 21:40:18
+A1,A1-G087,T-f658cb62,T-f658cb62,TRACE,PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,1,단독: 팝업 조회 SP 전체가 대상이라 특정 인자의 개별 팝업 호출과 묶지 않는다.,AI,2026-12-01 21:40:18
+A1,A1-G088,V-195df708,V-195df708,RULE_SCREEN,SCP0028 화면,1,단독: 대상이 화면 전체이고 조건이 비어 있어 메인 조회만을 뜻하는지 확실하지 않다.,AI,2026-12-01 21:40:18
 A10,A10-G001,T-e438eb9a,T-e438eb9a,TRACE,SCP0028 화면,1,단독,코드,2026-11-20 12:59:56
 A10,A10-G002,V-08ffa5e0,V-08ffa5e0,RULE_SCREEN,SCP0028 조회 전 합계 행,1,단독,코드,2026-11-20 12:59:56
 A2,A2-G001,V-06335300,V-06335300,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 12:59:56
@@ -93,169 +98,190 @@ A2,A2-G005,V-ac1a6185,V-ac1a6185,COLUMN,Shipment Lot Size.VALID_YN (Active*),1,�
 A2,A2-G006,V-f7a0b89e,V-f7a0b89e,RULE_SCREEN,SCP0028 편집기 표시값,1,단독,코드,2026-11-20 12:59:56
 A3,A3-G001,V-3615e93d,V-3615e93d,RULE_SCREEN,SCP0028 합계 값,1,단독,코드,2026-11-20 12:59:56
 A4,A4-G001,V-b431e23a,V-b431e23a,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 12:59:56
-A5,A5-G001,EG-87c80432,EG-87c80432,RULE_SCREEN,SCP0028 EG022 Measure 버튼 전체 Div,2,Both rows check the same Measure button for all Divisions and expect the same result ('Measure 버튼'); only the rule ID (EG022/EG402) differs.,AI,2026-11-25 02:06:40
-A5,A5-G001,EG-b60a525b,EG-87c80432,RULE_SCREEN,SCP0028 EG402 Measure 버튼 전체 Div,2,Both rows check the same Measure button for all Divisions and expect the same result ('Measure 버튼'); only the rule ID (EG022/EG402) differs.,AI,2026-11-25 02:06:40
-A5,A5-G002,AD-0a4372ab,AD-0a4372ab,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #37 has its own arguments, and the truncated fromSite value cannot be confirmed to match any other call.",AI,2026-11-25 02:06:40
-A5,A5-G003,AD-0f45ca72,AD-0f45ca72,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Popup call #38 has its own arguments (operationGroup=P).,AI,2026-11-25 02:06:40
-A5,A5-G004,AD-1758a5a7,AD-1758a5a7,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #9 has its own arguments (operationGroup=P).,AI,2026-11-25 02:06:40
-A5,A5-G005,AD-1e8379a1,AD-1e8379a1,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #34 has its own arguments (fromSite=HQ05-W, actionFlag=D).",AI,2026-11-25 02:06:40
-A5,A5-G006,AD-21405464,AD-21405464,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #23 has its own arguments (itemId=APCAN0981A).,AI,2026-11-25 02:06:40
-A5,A5-G007,AD-28733ab0,AD-28733ab0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #47 has its own arguments (itemId=AAEF1001I-A1-000).,AI,2026-11-25 02:06:40
-A5,A5-G008,AD-2a517e33,AD-2a517e33,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #16 has its own arguments (multi-value toSite).,AI,2026-11-25 02:06:40
-A5,A5-G009,AD-2cd9480f,AD-2cd9480f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #15 has its own arguments (toSite=HKI_KR_WJU).,AI,2026-11-25 02:06:40
-A5,A5-G010,AD-2d4079e6,AD-2d4079e6,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #30 has its own arguments (itemId=APVCC517H-A4, D).",AI,2026-11-25 02:06:40
-A5,A5-G011,AD-2d8b9b41,AD-2d8b9b41,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #7 has its own arguments (valid=N).,AI,2026-11-25 02:06:40
-A5,A5-G012,AD-3526dace,AD-3526dace,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Main call #1 uses the default arguments (divisionId=81, all other conditions empty).",AI,2026-11-25 02:06:40
-A5,A5-G013,AD-35cdafc7,AD-35cdafc7,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #42 has its own arguments (two itemIds, actionFlag=I).",AI,2026-11-25 02:06:40
-A5,A5-G014,AD-3d85319a,AD-3d85319a,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #18 has its own arguments (divisionId=81_HM).,AI,2026-11-25 02:06:40
-A5,A5-G015,AD-43541b17,AD-43541b17,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #28 has its own arguments (two itemIds).,AI,2026-11-25 02:06:40
-A5,A5-G016,AD-4bc0f704,AD-4bc0f704,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #26 has its own arguments (lowercase itemId).,AI,2026-11-25 02:06:40
-A5,A5-G017,AD-4bc8f42f,AD-4bc8f42f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #6 has its own arguments (valid=Y).,AI,2026-11-25 02:06:40
-A5,A5-G018,AD-55237e4e,AD-55237e4e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #11 has its own arguments (fromSite=MI03-P).,AI,2026-11-25 02:06:40
-A5,A5-G019,AD-617bf24c,AD-617bf24c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #14 has its own arguments (five transModes).,AI,2026-11-25 02:06:40
-A5,A5-G020,AD-6ed5f21c,AD-6ed5f21c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #12 has its own arguments (multi-value fromSite).,AI,2026-11-25 02:06:40
-A5,A5-G021,AD-790518bd,AD-790518bd,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #29 has its own arguments (itemId=E2E).,AI,2026-11-25 02:06:40
-A5,A5-G022,AD-7e2c444a,AD-7e2c444a,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #10 has its own arguments (operationGroup=A).,AI,2026-11-25 02:06:40
-A5,A5-G023,AD-81f9457d,AD-81f9457d,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #39 has its own arguments (itemId=APVCC519H-A1, I).",AI,2026-11-25 02:06:40
-A5,A5-G024,AD-886d8c26,AD-886d8c26,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #32 has its own arguments (lowercase itemId, D).",AI,2026-11-25 02:06:40
-A5,A5-G025,AD-8bf40bb8,AD-8bf40bb8,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #25 has its own arguments (itemId=ACPP1015U-B1-001).,AI,2026-11-25 02:06:40
-A5,A5-G026,AD-9c0ca10d,AD-9c0ca10d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #21 has its own arguments (divisionId=81_HG).,AI,2026-11-25 02:06:40
-A5,A5-G027,AD-a87e4641,AD-a87e4641,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #3 has its own arguments (all empty, actionFlag=D).",AI,2026-11-25 02:06:40
-A5,A5-G028,AD-aaa1e40c,AD-aaa1e40c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #19 has its own arguments (divisionId=81_ST).,AI,2026-11-25 02:06:40
-A5,A5-G029,AD-adc62326,AD-adc62326,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #36 has its own arguments, and the truncated fromSite value cannot be confirmed to match any other call.",AI,2026-11-25 02:06:40
-A5,A5-G030,AD-aedc14d0,AD-aedc14d0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Main call #5 has its own arguments (divisionId=40), and it checks the result-set column set, not the displayed grid columns.",AI,2026-11-25 02:06:40
-A5,A5-G031,AD-b097262d,AD-b097262d,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #35 has its own arguments, and the truncated fromSite value cannot be confirmed to match any other call.",AI,2026-11-25 02:06:40
-A5,A5-G032,AD-c828d1ef,AD-c828d1ef,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #27 has its own arguments (partial itemId).,AI,2026-11-25 02:06:40
-A5,A5-G033,AD-d7e8e8dc,AD-d7e8e8dc,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #33 has its own arguments (two itemIds, D).",AI,2026-11-25 02:06:40
-A5,A5-G034,AD-d8d8d288,AD-d8d8d288,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #20 has its own arguments (divisionId=81_HD).,AI,2026-11-25 02:06:40
-A5,A5-G035,AD-d9428c6a,AD-d9428c6a,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #41 has its own arguments (lowercase itemId, I).",AI,2026-11-25 02:06:40
-A5,A5-G036,AD-dd13845e,AD-dd13845e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Main call #24 has its own arguments (transMode=AIR,FRY).",AI,2026-11-25 02:06:40
-A5,A5-G037,AD-e38b49fc,AD-e38b49fc,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Main call #8 has its own arguments (divisionId=82), and it checks the result-set column set, not the displayed grid columns.",AI,2026-11-25 02:06:40
-A5,A5-G038,AD-e4f51c47,AD-e4f51c47,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #4 has its own arguments (fromSite=HQ05-W, I).",AI,2026-11-25 02:06:40
-A5,A5-G039,AD-ecbe5161,AD-ecbe5161,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #17 has its own arguments (divisionId=81_UC).,AI,2026-11-25 02:06:40
-A5,A5-G040,AD-ef929e9b,AD-ef929e9b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,Main call #13 has its own arguments (transMode=AIR).,AI,2026-11-25 02:06:40
-A5,A5-G041,AD-f2a6cb89,AD-f2a6cb89,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #40 has its own arguments (partial itemId, I).",AI,2026-11-25 02:06:40
-A5,A5-G042,AD-fcd3cf86,AD-fcd3cf86,ASIS_DIFF,SCP0028 (짝 없음) 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"Popup call #31 has its own arguments (partial itemId, D).",AI,2026-11-25 02:06:40
-A5,A5-G043,EG-13d34768,EG-13d34768,RULE_SCREEN,SCP0028 EG257 조회 본문 Division Div 40,1,Checks the Division value in the query body for Div 40; the other Div 40 rows expect something different.,AI,2026-11-25 02:06:40
-A5,A5-G044,EG-a5d95def,EG-a5d95def,RULE_SCREEN,SCP0028 EG257 조회 본문 Division Div 81,1,Checks the Division value in the query body for Div 81; the Div 81 column-display row expects something different.,AI,2026-11-25 02:06:40
-A5,A5-G045,EG-a37537bf,EG-a37537bf,RULE_SCREEN,SCP0028 EG024 복귀 헤더 81→40→81,1,"Checks that the header matches the original after switching 81→40→81, which is a different expectation from Div default column differences.",AI,2026-11-25 02:06:40
-A5,A5-G046,EG-f4a61ba4,EG-f4a61ba4,RULE_SCREEN,SCP0028 EG024 Div 전용 컬럼 81/40,1,"Checks DEFAULT column differences between Div 81 and Div 40, which no other row expects.",AI,2026-11-25 02:06:40
-A5,A5-G047,T-2173d3e1,T-2173d3e1,TRACE,"SwitchLock (cs:232, gridSignals#4) · **미이식(NSCM 상시편집 표준)** — Edit 토글 state 없음. 편집권한 `canEdit=hasButton('EDI",1,Trace row confirming the SwitchLock implementation (canEdit) exists.,AI,2026-11-25 02:06:40
-A5,A5-G048,T-2696413d,T-2696413d,TRACE,"SmartColMerge (cs:371,438,721, #9/#12/#15) · `CustomMergeManager` allowMerging Cells, MERGE_COLUMNS 6",1,Trace row confirming the SmartColMerge implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G049,T-333f0c00,T-333f0c00,TRACE,checkValidSize LOT<INC / 0값 (cs:762~773) · `useShipmentLotSizeValidation`,1,Trace row confirming the checkValidSize implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G050,T-504dde67,T-504dde67,TRACE,"LockColumn(DIV..TRANS,234)/(audit,235)/(0..max,369) · `canEdit && isLotSizeCellEditable(binding)` beginningEdit cancel",1,Trace row confirming the LockColumn implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G051,T-66d50cfd,T-66d50cfd,TRACE,"SetValue/BGColor 기본값 회귀 CRUD 해제 (cs:594,595, #13/#14) · `isDefaultRevertRow` — handleSave 에서 M 제외",1,Trace row confirming the default-value revert implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G052,T-69768704,T-69768704,TRACE,LOT_SIZE / Lot Size,1,Trace row for the LOT_SIZE column metadata.,AI,2026-11-25 02:06:40
-A5,A5-G053,T-74c096a6,T-74c096a6,TRACE,두 버튼 **노출** 조건 · `hasButton('INSERT'/'DELETE')` 게이트 유지(AUTH-01),1,Trace row confirming the INSERT/DELETE button visibility gate exists.,AI,2026-11-25 02:06:40
-A5,A5-G054,T-7f8e5dae,T-7f8e5dae,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,Trace row confirming the popup OK SaveData implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G055,T-b4d82292,T-b4d82292,TRACE,checkRequiredOfSpread · `useSaveWithValidation`(메타 INPUT_TP_CD='M'),1,Trace row confirming the required-field check implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G056,T-d98b1bc1,T-d98b1bc1,TRACE,"Delete() 신규행만 (cs:213~224, #3) · (아래 §3 버튼 consolidation 참조)",1,Trace row confirming the new-row-only Delete implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G057,T-e1e924a8,T-e1e924a8,TRACE,VALID_YN / Valid,1,Trace row for the VALID_YN column metadata.,AI,2026-11-25 02:06:40
-A5,A5-G058,T-e56e8da0,T-e56e8da0,TRACE,INCREMENT / Increment,1,Trace row for the INCREMENT column metadata.,AI,2026-11-25 02:06:40
-A5,A5-G059,T-ed99a75c,T-ed99a75c,TRACE,SPLIT_YN / Container Split,1,Trace row for the SPLIT_YN column metadata.,AI,2026-11-25 02:06:40
-A5,A5-G060,T-fc9d26c9,T-fc9d26c9,TRACE,SCP0028_Shipment_Lot_Size.CreateSpread,1,Trace row matching the CreateSpread entry to the AS-IS column list.,AI,2026-11-25 02:06:40
-A5,A5-G061,T-ff3fb8d5,T-ff3fb8d5,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,Trace row confirming the query binding implementation exists.,AI,2026-11-25 02:06:40
-A5,A5-G062,V-08715b17,V-08715b17,RULE_SCREEN,SCP0028 Division 컬럼 81/Shipment Lot Size,1,Checks the displayed grid columns for Div 81 only.,AI,2026-11-25 02:06:40
-A5,A5-G063,V-118f6d1e,V-118f6d1e,RULE_SCREEN,SCP0028 Division 컬럼 40/Shipment Lot Size,1,Checks the displayed grid columns for Div 40 only.,AI,2026-11-25 02:06:40
-A5,A5-G064,V-fcbaeab9,V-fcbaeab9,RULE_SCREEN,SCP0028 Division 컬럼 82/Shipment Lot Size,1,Checks the displayed grid columns for Div 82 only.,AI,2026-11-25 02:06:40
-A5,A5-G065,V-49982211,V-49982211,RULE_SCREEN,SCP0028 화면,1,"Checks overall screen rules (default columns with no personalization, required columns, rebuild on Div switch), which no other row expects together.",AI,2026-11-25 02:06:40
-A5,A5-G066,V-6ee36520,V-6ee36520,RULE_SCREEN,SCP0028 컬럼 순서,1,"Checks column order after a search, which is a different expectation from the column set.",AI,2026-11-25 02:06:40
-A6,A6-G001,AD-03fd5b01,AD-03fd5b01,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #12 메인 조회(fromSite 다중)의 결과 순서로, 조회조건이 달라 결과 집합이 다르므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G002,AD-072c6abe,AD-072c6abe,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #1 메인 조회(조건 비움)의 결과 순서로, 다른 호출과 조회조건이 다르므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G003,AD-0b566aea,AD-0b566aea,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #27 메인 조회(itemId=CPP1015U-B1-00)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G004,AD-0e7943c1,AD-0e7943c1,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #41 팝업 조회(I, 소문자 itemId)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G005,AD-125dcd3f,AD-125dcd3f,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #34 팝업 조회(D, fromSite=HQ05-W)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G006,AD-13db7f49,AD-13db7f49,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #42 팝업 조회(I, itemId 2건)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G007,AD-244b08bb,AD-244b08bb,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #4 팝업 조회(I, fromSite=HQ05-W)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G008,AD-2af1bd7e,AD-2af1bd7e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #9 메인 조회(operationGroup=P)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G009,AD-305c8e11,AD-305c8e11,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #35 팝업 조회의 결과 순서로, 인자가 잘려 있어 #36·#37과 같은 조건인지 확인할 수 없으므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G010,AD-34e30c64,AD-34e30c64,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #7 메인 조회(valid=N)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G011,AD-36e52665,AD-36e52665,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #37 팝업 조회의 결과 순서로, 인자가 잘려 있어 #35·#36과 같은 조건인지 확인할 수 없으므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G012,AD-4c7a11a9,AD-4c7a11a9,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #11 메인 조회(fromSite=MI03-P)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G013,AD-5220bfed,AD-5220bfed,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #25 메인 조회(itemId=ACPP1015U-B1-001)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G014,AD-62e23a4b,AD-62e23a4b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #6 메인 조회(valid=Y)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G015,AD-638f7dd3,AD-638f7dd3,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #23 메인 조회(itemId=APCAN0981A)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G016,AD-6e5cd70c,AD-6e5cd70c,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #33 팝업 조회(D, itemId 2건)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G017,AD-7307a8c7,AD-7307a8c7,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #18 메인 조회(divisionId=81_HM)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G018,AD-7abad1a0,AD-7abad1a0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #19 메인 조회(divisionId=81_ST)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G019,AD-7abe0c89,AD-7abe0c89,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #3 팝업 조회(D, 조건 비움)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G020,AD-84391a07,AD-84391a07,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #39 팝업 조회(I, itemId=APVCC519H-A1)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G021,AD-8ee9253d,AD-8ee9253d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #17 메인 조회(divisionId=81_UC)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G022,AD-9abf4233,AD-9abf4233,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #16 메인 조회(toSite 다중)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G023,AD-9d1865fa,AD-9d1865fa,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #40 팝업 조회(I, 부분 itemId)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G024,AD-a44b9f91,AD-a44b9f91,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #13 메인 조회(transMode=AIR)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G025,AD-a6692d80,AD-a6692d80,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #28 메인 조회(itemId 2건)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G026,AD-a75595d7,AD-a75595d7,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #31 팝업 조회(D, 부분 itemId)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G027,AD-afab4d83,AD-afab4d83,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #32 팝업 조회(D, 소문자 itemId)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G028,AD-b43f90c6,AD-b43f90c6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #29 메인 조회(itemId=E2E)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G029,AD-b6390373,AD-b6390373,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #10 메인 조회(operationGroup=A)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G030,AD-b6e03e8a,AD-b6e03e8a,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #5 메인 조회(divisionId=40)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G031,AD-bbcfd07e,AD-bbcfd07e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #14 메인 조회(transMode 5건)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G032,AD-cde75381,AD-cde75381,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #15 메인 조회(toSite=HKI_KR_WJU)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G033,AD-d1ba0b6b,AD-d1ba0b6b,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #38 팝업 조회(operationGroup=P, fromSite 다중)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G034,AD-d410c886,AD-d410c886,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #47 메인 조회(itemId=AAEF1001I-A1-000)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G035,AD-d4749e15,AD-d4749e15,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #30 팝업 조회(D, itemId=APVCC517H-A4)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G036,AD-d8bd10b2,AD-d8bd10b2,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #8 메인 조회(divisionId=82)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G037,AD-e50c244e,AD-e50c244e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #24 메인 조회(transMode=AIR,FRY)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G038,AD-e8b7b67e,AD-e8b7b67e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #21 메인 조회(divisionId=81_HG)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G039,AD-eb77d44f,AD-eb77d44f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #20 메인 조회(divisionId=81_HD)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G040,AD-f0d1102c,AD-f0d1102c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"호출 #26 메인 조회(소문자 itemId)의 결과 순서로, 조회조건이 고유하므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G041,AD-f8013ee3,AD-f8013ee3,ASIS_DIFF,SCP0028 (짝 없음) 공통·유일 행 상대 순서,1,"호출 #36 팝업 조회의 결과 순서로, 인자가 잘려 있어 #35·#37과 같은 조건인지 확인할 수 없으므로 단독으로 둔다.",AI,2026-11-25 02:06:43
-A6,A6-G042,EG-3da46b0f,EG-3da46b0f,RULE_SCREEN,SCP0028 EG032 SCP0028 계정쌍,1,정렬이 아니라 권한(TITLESET_USER) 계정쌍을 확인하는 행이라 다른 행과 성질이 다르므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G043,EG-78281d4c,EG-78281d4c,RULE_SCREEN,SCP0028 문자 정렬 PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,1,문자 키의 대소문자 무시·NULL 먼저(콜레이션)를 기대하는 행이라 키 순서 동일 여부와 기대 결과가 다르므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G044,T-073acab9,T-073acab9,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,_INPUT SP 대조표 행의 구현 위치 실존을 추적하는 행이라 V-871ad348과 확인 성질이 다르므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G045,T-2c20a3fc,T-2c20a3fc,TRACE,PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP,1,SCM0002 품목 팝업 SP의 대조표 추적 행이며 대상 SP가 고유하므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G046,T-427c462f,T-427c462f,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,1,메인 SP 대조표 41행의 구현 위치 실존을 추적하는 행이라 V-cb9cf45f의 정렬 실측과 성질이 다르므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G047,T-653f1a5d,T-653f1a5d,TRACE,PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION,1,SCM0002 자재 SP의 대조표 추적 행이며 대상 SP가 고유하므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G048,T-6dc0e2d5,T-6dc0e2d5,TRACE,PR_GET_MNU_BTN_AUTH,1,버튼 권한 SP의 대조표 추적 행이며 대상 SP가 고유하므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G049,T-c6aefa56,T-c6aefa56,TRACE,PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,1,팝업 SP의 대조표 추적 행이며 대상 SP가 고유하므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G050,T-e57376d2,T-e57376d2,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,팝업 Form_Load 자동조회(D만 진입 자동조회)를 추적하는 행이라 대상 요소가 다르므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G051,T-f4dca6bb,T-f4dca6bb,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,FindData의 o_rc1 바인딩 구현 위치를 추적하는 행이라 대상 요소가 다르므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G052,V-871ad348,V-871ad348,SP,SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,_INPUT SP가 ORDER BY 없이 임의 정렬을 추가하지 않았는지 확인하는 행이라 기대 결과가 고유하므로 단독으로 둔다.,AI,2026-11-25 02:06:43
-A6,A6-G053,V-cb9cf45f,V-cb9cf45f,SP,SCP0028_GET_SHIPMENT_LOT_SIZE,1,"메인 SP의 ORDER BY 6개 키 동일 여부(정적)와 E2E 실측을 확인하는 행이며, 호출별 AD 행과 측정 단위가 달라 단독으로 둔다.",AI,2026-11-25 02:06:43
-A7,A7-G001,AD-a8d58ff3,AD-a8d58ff3,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1940행 · 불일치 셀 0),1,"호출 #1 main 기본 조회(사업부 81, 나머지 조건 공란)로 인자가 같은 다른 행이 없어 단독으로 둔다.",AI,2026-11-25 02:06:37
-A7,A7-G002,AD-1eb9cb71,AD-1eb9cb71,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #3 popup 조회(actionFlag D, 조건 공란)로 인자가 같은 다른 행이 없다.",AI,2026-11-25 02:06:37
-A7,A7-G003,AD-5079c1a8,AD-5079c1a8,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #4 popup 조회(fromSite HQ05-W, actionFlag I)로 인자가 같은 다른 행이 없다.",AI,2026-11-25 02:06:37
-A7,A7-G004,AD-e88e6cb7,AD-e88e6cb7,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 265행 · 불일치 셀 0),1,호출 #5 main 조회(사업부 40)로 사업부 조건이 다른 행과 다르다.,AI,2026-11-25 02:06:37
-A7,A7-G005,AD-a57667af,AD-a57667af,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1866행 · 불일치 셀 0),1,호출 #6 main 조회(valid Y)로 valid 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G006,AD-b7f35300,AD-b7f35300,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 74행 · 불일치 셀 0),1,호출 #7 main 조회(valid N)로 valid 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G007,AD-15417ce8,AD-15417ce8,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 100행 · 불일치 셀 0),1,호출 #8 main 조회(사업부 82)로 사업부 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G008,AD-969177a5,AD-969177a5,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1270행 · 불일치 셀 0),1,호출 #9 main 조회(operationGroup P)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G009,AD-11ab971b,AD-11ab971b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 670행 · 불일치 셀 0),1,호출 #10 main 조회(operationGroup A)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G010,AD-5ad26b5f,AD-5ad26b5f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 15행 · 불일치 셀 0),1,호출 #11 main 조회(fromSite MI03-P)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G011,AD-2ceb212b,AD-2ceb212b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1940행 · 불일치 셀 0),1,"호출 #12 main 조회(fromSite 다중값)로 조건이 고유하고, 인자가 잘려 있어 다른 행과 같다고 확인할 수 없다.",AI,2026-11-25 02:06:37
-A7,A7-G012,AD-26c48730,AD-26c48730,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 388행 · 불일치 셀 0),1,호출 #13 main 조회(transMode AIR)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G013,AD-a78da743,AD-a78da743,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1940행 · 불일치 셀 0),1,호출 #14 main 조회(transMode 5종 다중값)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G014,AD-c6b8b7b9,AD-c6b8b7b9,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 5행 · 불일치 셀 0),1,호출 #15 main 조회(toSite HKI_KR_WJU)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G015,AD-86c8e05f,AD-86c8e05f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1735행 · 불일치 셀 0),1,호출 #16 main 조회(toSite 다중값)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G016,AD-4ccd4e88,AD-4ccd4e88,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 215행 · 불일치 셀 0),1,호출 #17 main 조회(사업부 81_UC)로 사업부 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G017,AD-67a2549b,AD-67a2549b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #18 main 조회(사업부 81_HM)로 사업부 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G018,AD-a7590165,AD-a7590165,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 50행 · 불일치 셀 0),1,호출 #19 main 조회(사업부 81_ST)로 사업부 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G019,AD-bf9240c6,AD-bf9240c6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #20 main 조회(사업부 81_HD)로 사업부 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G020,AD-973a1a5f,AD-973a1a5f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 5행 · 불일치 셀 0),1,호출 #21 main 조회(사업부 81_HG)로 사업부 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G021,AD-df394103,AD-df394103,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #23 main 조회(itemId APCAN0981A)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G022,AD-bfa0da1e,AD-bfa0da1e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 776행 · 불일치 셀 0),1,"호출 #24 main 조회(transMode AIR,FRY)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G023,AD-4fe005ee,AD-4fe005ee,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,"호출 #25 main 조회(itemId 대문자 ACPP1015U-B1-001)로, 소문자 조회와는 대소문자 처리를 확인하는 다른 조건이다.",AI,2026-11-25 02:06:37
-A7,A7-G024,AD-ac6f799d,AD-ac6f799d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #26 main 조회(itemId 소문자)로 대소문자 처리를 확인하는 고유한 조건이다.,AI,2026-11-25 02:06:37
-A7,A7-G025,AD-73dcb10b,AD-73dcb10b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #27 main 조회(itemId 부분값 CPP1015U-B1-00)로 부분일치를 확인하는 고유한 조건이다.,AI,2026-11-25 02:06:37
-A7,A7-G026,AD-f4bf26b0,AD-f4bf26b0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #28 main 조회(itemId 다중값)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G027,AD-9177a9cf,AD-9177a9cf,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #29 main 조회(itemId E2E)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G028,AD-1c7fd9d9,AD-1c7fd9d9,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,호출 #47 main 조회(itemId AAEF1001I-A1-000)로 조건이 고유하다.,AI,2026-11-25 02:06:37
-A7,A7-G029,AD-eca4c0ee,AD-eca4c0ee,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #30 popup 조회(itemId APVCC517H-A4, actionFlag D)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G030,AD-9e43972e,AD-9e43972e,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #31 popup 조회(itemId 부분값, actionFlag D)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G031,AD-88332dd0,AD-88332dd0,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #32 popup 조회(itemId 소문자, actionFlag D)로 대소문자 처리를 확인하는 고유한 조건이다.",AI,2026-11-25 02:06:37
-A7,A7-G032,AD-7f5c41f3,AD-7f5c41f3,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #33 popup 조회(itemId 다중값, actionFlag D)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G033,AD-f377f227,AD-f377f227,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #34 popup 조회(fromSite HQ05-W, actionFlag D)로, 같은 fromSite의 I 조회(#4)와 actionFlag가 다르다.",AI,2026-11-25 02:06:37
-A7,A7-G034,AD-44898b71,AD-44898b71,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,호출 #35 popup 조회(fromSite 다중값)로 인자가 잘려 있어 #36·#37과 같은지 확인할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:37
-A7,A7-G035,AD-51dde9b2,AD-51dde9b2,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,호출 #36 popup 조회로 인자가 잘려 있어 #35·#37과 같은지 확인할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:37
-A7,A7-G036,AD-7031951d,AD-7031951d,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,호출 #37 popup 조회로 인자가 잘려 있어 #35·#36과 같은지 확인할 수 없으므로 단독으로 둔다.,AI,2026-11-25 02:06:37
-A7,A7-G037,AD-0d4ddf6c,AD-0d4ddf6c,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #38 popup 조회(operationGroup P, fromSite 다중값)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G038,AD-42fb59be,AD-42fb59be,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #39 popup 조회(itemId APVCC519H-A1, actionFlag I)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G039,AD-d8901eb3,AD-d8901eb3,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #40 popup 조회(itemId 부분값, actionFlag I)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G040,AD-ce275074,AD-ce275074,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #41 popup 조회(itemId 소문자, actionFlag I)로 대소문자 처리를 확인하는 고유한 조건이다.",AI,2026-11-25 02:06:37
-A7,A7-G041,AD-28da6f65,AD-28da6f65,ASIS_DIFF,SCP0028 (짝 없음) 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,"호출 #42 popup 조회(itemId 다중값, actionFlag I)로 조건이 고유하다.",AI,2026-11-25 02:06:37
-A7,A7-G042,V-ee003a13,V-ee003a13,SP,SCP0028_GET_SHIPMENT_LOT_SIZE,1,SCP0028_GET_SHIPMENT_LOT_SIZE 전체에 거는 일반 규칙이라 조건이 특정 호출과 같다고 확정할 수 없어 단독으로 둔다.,AI,2026-11-25 02:06:37
-A7,A7-G043,V-8da88867,V-8da88867,SP,SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,"다른 프로시저(SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT)가 대상이고, 이 프로시저와 짝지어진 호출 행이 없어 단독으로 둔다.",AI,2026-11-25 02:06:37
+A5,A5-G001,EG-87c80432,EG-87c80432,RULE_SCREEN,SCP0028 EG022 Measure 버튼 전체 Div,2,"EG022와 EG402는 대상(Measure 버튼 전체 Div)과 기대가 같고, eg_auth.spec.ts:440에서 같은 측정(anyMeasure) 한 번으로 두 결과를 함께 기록한다.",AI,2026-12-01 21:40:34
+A5,A5-G001,EG-b60a525b,EG-87c80432,RULE_SCREEN,SCP0028 EG402 Measure 버튼 전체 Div,2,"EG022와 EG402는 대상(Measure 버튼 전체 Div)과 기대가 같고, eg_auth.spec.ts:440에서 같은 측정(anyMeasure) 한 번으로 두 결과를 함께 기록한다.",AI,2026-12-01 21:40:34
+A5,A5-G002,AD-0a4372ab,AD-0a4372ab,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #37은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G003,AD-0f45ca72,AD-0f45ca72,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #38은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G004,AD-1758a5a7,AD-1758a5a7,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #9(Div 82)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G005,AD-1e8379a1,AD-1e8379a1,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #34(소문자 itemId, D)는 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G006,AD-2a517e33,AD-2a517e33,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #16(toSite 단일)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G007,AD-2cd9480f,AD-2cd9480f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #15(transMode 5종)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G008,AD-2d8b9b41,AD-2d8b9b41,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #7(valid Y)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G009,AD-3526dace,AD-3526dace,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #1(Div 81 기본 조회)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G010,AD-358e3c3f,AD-358e3c3f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #53(itemId AAEF1001I-A1-000)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G011,AD-35cdafc7,AD-35cdafc7,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #42(HQ05-W, 부분 itemId, I)는 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G012,AD-3d85319a,AD-3d85319a,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #18(Div 81_UC)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G013,AD-3eb6e91c,AD-3eb6e91c,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #46은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G014,AD-43541b17,AD-43541b17,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #28(소문자 itemId)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G015,AD-44809ea7,AD-44809ea7,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #5(EG01_81-W,HQ05-W 순서)는 #45와 fromSite 순서가 달라 같은 조건이라고 확신할 수 없다.",AI,2026-12-01 21:40:34
+A5,A5-G016,AD-4bc0f704,AD-4bc0f704,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 메인 호출 #26(transMode AIR,FRY)은 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G017,AD-4bc8f42f,AD-4bc8f42f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #6(Div 40)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G018,AD-55237e4e,AD-55237e4e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #11(operationGroup A)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G019,AD-55873ba0,AD-55873ba0,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #45(HQ05-W,EG01_81-W 순서)는 #5와 fromSite 순서가 달라 같은 조건이라고 확신할 수 없다.",AI,2026-12-01 21:40:34
+A5,A5-G020,AD-617bf24c,AD-617bf24c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #14(transMode AIR)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G021,AD-6ed5f21c,AD-6ed5f21c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #12(fromSite MI03-P)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G022,AD-790518bd,AD-790518bd,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #29(부분 itemId)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G023,AD-7a607e91,AD-7a607e91,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #44(HQ05-W, 다중 itemId, I)는 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G024,AD-7e2c444a,AD-7e2c444a,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #10(operationGroup P)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G025,AD-7f65688c,AD-7f65688c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #31(itemId E2E)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G026,AD-802e6862,AD-802e6862,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #22(Div 81_HG)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G027,AD-81f9457d,AD-81f9457d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #39는 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G028,AD-886d8c26,AD-886d8c26,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #32(itemId APVCC517H-A4, D)는 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G029,AD-8d76b850,AD-8d76b850,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #30(다중 itemId)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G030,AD-9c0ca10d,AD-9c0ca10d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #21(Div 81_HD)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G031,AD-a0aa4a91,AD-a0aa4a91,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #47은 인자 문장이 잘려 다른 호출과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G032,AD-a87e4641,AD-a87e4641,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #3(기본 조건, D)은 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G033,AD-aaa1e40c,AD-aaa1e40c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #19(Div 81_HM)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G034,AD-adc62326,AD-adc62326,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #36(EG01_81-W, D)은 #4와 actionFlag가 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G035,AD-b097262d,AD-b097262d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #35(다중 itemId, D)는 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G036,AD-c828d1ef,AD-c828d1ef,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #27(itemId ACPP1015U-B1-001)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G037,AD-d7e8e8dc,AD-d7e8e8dc,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #33(부분 itemId, D)은 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G038,AD-d8d8d288,AD-d8d8d288,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #20(Div 81_ST)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G039,AD-d9428c6a,AD-d9428c6a,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #41(HQ05-W, itemId APVCC519H-A1, I)은 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G040,AD-dd13845e,AD-dd13845e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #24(itemId APCAN0981A)는 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G041,AD-e2e97257,AD-e2e97257,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #43(HQ05-W, 소문자 itemId, I)은 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G042,AD-e38b49fc,AD-e38b49fc,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #8(valid N)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G043,AD-e4f51c47,AD-e4f51c47,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #4(EG01_81-W, I)는 #36과 actionFlag가 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G044,AD-ecbe5161,AD-ecbe5161,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #17(다중 toSite)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G045,AD-ed608550,AD-ed608550,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,"단독: 팝업 호출 #25(HQ05-W, itemId 없음, I)는 조회 인자가 다른 호출과 다르다.",AI,2026-12-01 21:40:34
+A5,A5-G046,AD-ef929e9b,AD-ef929e9b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 메인 호출 #13(다중 fromSite)은 조회 인자가 다른 호출과 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G047,AD-f1c0069f,AD-f1c0069f,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #48(operationGroup P)은 인자 문장이 잘려 #40과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G048,AD-f2a6cb89,AD-f2a6cb89,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 결과 컬럼 집합(AS-IS 전용  · TO-BE 전용 ),1,단독: 팝업 호출 #40(operationGroup P)은 인자 문장이 잘려 #48과 같은 조건인지 확인할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G049,EG-13d34768,EG-13d34768,RULE_SCREEN,SCP0028 EG257 조회 본문 Division Div 40,1,단독: 조회 본문 Division=40 확인으로 Div 81 행과 조건·기대가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G050,EG-a37537bf,EG-a37537bf,RULE_SCREEN,SCP0028 EG024 복귀 헤더 81→40→81,1,단독: 81→40→81 복귀 시 헤더 동일 확인은 이 행뿐이다.,AI,2026-12-01 21:40:34
+A5,A5-G051,EG-a5d95def,EG-a5d95def,RULE_SCREEN,SCP0028 EG257 조회 본문 Division Div 81,1,단독: 조회 본문 Division=81 확인으로 Div 40 행과 조건·기대가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G052,EG-f4a61ba4,EG-f4a61ba4,RULE_SCREEN,SCP0028 EG024 Div 전용 컬럼 81/40,1,단독: 81과 40 사이의 DEFAULT 컬럼 차이를 보므로 Div별 AS-IS 표시 확인과 기대가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G053,T-2173d3e1,T-2173d3e1,TRACE,"SwitchLock (cs:232, gridSignals#4) · **미이식(NSCM 상시편집 표준)** — Edit 토글 state 없음. 편집권한 `canEdit=hasButton('EDI",1,단독: SwitchLock 미이식(상시편집) 대조표 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G054,T-2696413d,T-2696413d,TRACE,"SmartColMerge (cs:371,438,721, #9/#12/#15) · `CustomMergeManager` allowMerging Cells, MERGE_COLUMNS 6",1,단독: 셀 병합(SmartColMerge) 대조표 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G055,T-333f0c00,T-333f0c00,TRACE,checkValidSize LOT<INC / 0값 (cs:762~773) · `useShipmentLotSizeValidation`,1,단독: checkValidSize 검증 대조표 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G056,T-504dde67,T-504dde67,TRACE,"LockColumn(DIV..TRANS,234)/(audit,235)/(0..max,369) · `canEdit && isLotSizeCellEditable(binding)` beginningEdit cancel",1,단독: LockColumn 편집 잠금 대조표 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G057,T-66d50cfd,T-66d50cfd,TRACE,"SetValue/BGColor 기본값 회귀 CRUD 해제 (cs:594,595, #13/#14) · `isDefaultRevertRow` — handleSave 에서 M 제외",1,단독: 기본값 회귀 시 CRUD 해제 대조표 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G058,T-69768704,T-69768704,TRACE,LOT_SIZE / Lot Size,1,단독: LOT_SIZE 컬럼 확인으로 다른 컬럼 행과 요소가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G059,T-74c096a6,T-74c096a6,TRACE,두 버튼 **노출** 조건 · `hasButton('INSERT'/'DELETE')` 게이트 유지(AUTH-01),1,단독: INSERT/DELETE 버튼 노출 조건 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G060,T-7f8e5dae,T-7f8e5dae,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,단독: 팝업 OK SaveData 처리 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G061,T-b4d82292,T-b4d82292,TRACE,checkRequiredOfSpread · `useSaveWithValidation`(메타 INPUT_TP_CD='M'),1,단독: 필수값 검증(checkRequiredOfSpread) 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G062,T-d98b1bc1,T-d98b1bc1,TRACE,"Delete() 신규행만 (cs:213~224, #3) · (아래 §3 버튼 consolidation 참조)",1,단독: 신규행만 삭제하는 Delete() 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G063,T-e1e924a8,T-e1e924a8,TRACE,VALID_YN / Valid,1,단독: VALID_YN 컬럼 확인으로 다른 컬럼 행과 요소가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G064,T-e56e8da0,T-e56e8da0,TRACE,INCREMENT / Increment,1,단독: INCREMENT 컬럼 확인으로 다른 컬럼 행과 요소가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G065,T-ed99a75c,T-ed99a75c,TRACE,SPLIT_YN / Container Split,1,단독: SPLIT_YN 컬럼 확인으로 다른 컬럼 행과 요소가 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G066,T-fc9d26c9,T-fc9d26c9,TRACE,SCP0028_Shipment_Lot_Size.CreateSpread,1,단독: CreateSpread 진입점의 컬럼 구성 추적으로 화면 규칙 행과 확인 방법이 같다고 확신할 수 없다.,AI,2026-12-01 21:40:34
+A5,A5-G067,T-ff3fb8d5,T-ff3fb8d5,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,단독: Query 결과 바인딩 추적으로 대상이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G068,V-08715b17,V-08715b17,RULE_SCREEN,SCP0028 Division 컬럼 81/Shipment Lot Size,1,단독: Div 81의 그리드 컬럼 표시 확인으로 Div 40·82와 조건이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G069,V-118f6d1e,V-118f6d1e,RULE_SCREEN,SCP0028 Division 컬럼 40/Shipment Lot Size,1,단독: Div 40의 그리드 컬럼 표시 확인으로 Div 81·82와 조건이 다르다.,AI,2026-12-01 21:40:34
+A5,A5-G070,V-49982211,V-49982211,RULE_SCREEN,SCP0028 화면,1,단독: 개인화·필수·숨김·Div 전환을 아우르는 화면 전체 확인으로 Div별 행보다 기대 범위가 넓다.,AI,2026-12-01 21:40:34
+A5,A5-G071,V-6ee36520,V-6ee36520,RULE_SCREEN,SCP0028 컬럼 순서,1,단독: 컬럼 표시 순서 확인은 이 행뿐이다.,AI,2026-12-01 21:40:34
+A5,A5-G072,V-fcbaeab9,V-fcbaeab9,RULE_SCREEN,SCP0028 Division 컬럼 82/Shipment Lot Size,1,단독: Div 82의 그리드 컬럼 표시 확인으로 Div 81·40과 조건이 다르다.,AI,2026-12-01 21:40:34
+A6,A6-G001,V-978f9625,V-978f9625,SP,SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,3,"같은 팝업 조회 SP(SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP)의 결과 행 순서가 AS-IS ORDER BY 와 같은지 보는 행이다. V 두 행은 문구가 완전히 같고, TRACE 행도 분기 조건 없이 DIVISION_ID 로 시작하는 정렬 키를 같은 기대로 확인한다.",AI,2026-12-01 21:40:48
+A6,A6-G001,V-ee7c600b,V-978f9625,SP,SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,3,"같은 팝업 조회 SP(SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP)의 결과 행 순서가 AS-IS ORDER BY 와 같은지 보는 행이다. V 두 행은 문구가 완전히 같고, TRACE 행도 분기 조건 없이 DIVISION_ID 로 시작하는 정렬 키를 같은 기대로 확인한다.",AI,2026-12-01 21:40:48
+A6,A6-G001,T-c6aefa56,V-978f9625,TRACE,PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,3,"같은 팝업 조회 SP(SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP)의 결과 행 순서가 AS-IS ORDER BY 와 같은지 보는 행이다. V 두 행은 문구가 완전히 같고, TRACE 행도 분기 조건 없이 DIVISION_ID 로 시작하는 정렬 키를 같은 기대로 확인한다.",AI,2026-12-01 21:40:48
+A6,A6-G002,V-cb9cf45f,V-cb9cf45f,SP,SCP0028_GET_SHIPMENT_LOT_SIZE,2,같은 메인 조회 SP(SCP0028_GET_SHIPMENT_LOT_SIZE)의 결과 행 순서가 분기 조건 없이 DIVISION_ID 로 시작하는 AS-IS ORDER BY 키 순과 같은지 확인하는 행이다.,AI,2026-12-01 21:40:48
+A6,A6-G002,T-427c462f,V-cb9cf45f,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,2,같은 메인 조회 SP(SCP0028_GET_SHIPMENT_LOT_SIZE)의 결과 행 순서가 분기 조건 없이 DIVISION_ID 로 시작하는 AS-IS ORDER BY 키 순과 같은지 확인하는 행이다.,AI,2026-12-01 21:40:48
+A6,A6-G003,V-871ad348,V-871ad348,SP,SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,"INPUT SP 에 ORDER BY 가 없을 때 TO-BE 가 임의 정렬을 추가했는지 보는 행으로, TRACE 행과 기대가 같다는 확신이 없어 단독이다.",AI,2026-12-01 21:40:48
+A6,A6-G004,T-073acab9,T-073acab9,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,"INPUT SP 의 대조표 추적 행으로, 임의 정렬 미추가를 보는 V 행과 기대 문구가 달라 단독이다.",AI,2026-12-01 21:40:48
+A6,A6-G005,T-2c20a3fc,T-2c20a3fc,TRACE,PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP,1,품목 팝업 SP(GET_ITEM_BY_DIVISION_POPUP)를 보는 유일한 행이다.,AI,2026-12-01 21:40:48
+A6,A6-G006,T-653f1a5d,T-653f1a5d,TRACE,PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION,1,자재 조회 SP(GET_MATERIAL_BY_DIVISION)를 보는 유일한 행이다.,AI,2026-12-01 21:40:48
+A6,A6-G007,T-6dc0e2d5,T-6dc0e2d5,TRACE,PR_GET_MNU_BTN_AUTH,1,버튼 권한 SP(PR_GET_MNU_BTN_AUTH)를 보는 유일한 행이다.,AI,2026-12-01 21:40:48
+A6,A6-G008,T-e57376d2,T-e57376d2,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,팝업 진입 시 자동조회 여부를 요지로 하는 추적 행이라 성질이 다르다.,AI,2026-12-01 21:40:48
+A6,A6-G009,T-f4dca6bb,T-f4dca6bb,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,FindData 의 o_rc1 바인딩을 요지로 하는 추적 행이라 성질이 다르다.,AI,2026-12-01 21:40:48
+A6,A6-G010,EG-01c8faf5,EG-01c8faf5,RULE_SCREEN,SCP0028 문자 정렬 PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,1,"팝업 SP 문자 키의 콜레이션(대소문자 무시·NULL 먼저)을 보는 행으로, 키 순서 확인과 기대가 다르다.",AI,2026-12-01 21:40:48
+A6,A6-G011,EG-78281d4c,EG-78281d4c,RULE_SCREEN,SCP0028 문자 정렬 PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,1,"메인 SP 문자 키의 콜레이션(대소문자 무시·NULL 먼저)을 보는 행으로, 키 순서 확인과 기대가 다르다.",AI,2026-12-01 21:40:48
+A6,A6-G012,EG-3da46b0f,EG-3da46b0f,RULE_SCREEN,SCP0028 EG032 SCP0028 계정쌍,1,EG032 계정쌍(TITLESET_USER 보유·미보유) 조건을 보는 유일한 행이다.,AI,2026-12-01 21:40:48
+A6,A6-G013,AD-03fd5b01,AD-03fd5b01,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #12(fromSite MI03-P)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G014,AD-072c6abe,AD-072c6abe,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"메인 호출 #1(사업부 81, 나머지 조건 없음)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G015,AD-0b566aea,AD-0b566aea,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #27(itemId ACPP1015U-B1-001)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G016,AD-0e7943c1,AD-0e7943c1,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #41(HQ05-W, APVCC519H-A1, I)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G017,AD-125dcd3f,AD-125dcd3f,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #34(소문자 itemId apvcc517h-a4, D)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G018,AD-13db7f49,AD-13db7f49,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #42(HQ05-W, 부분 itemId PVCC519H-A, I)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G019,AD-18433a5d,AD-18433a5d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #22(사업부 81_HG)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G020,AD-244b08bb,AD-244b08bb,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #4(EG01_81-W, I)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G021,AD-24d809c1,AD-24d809c1,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #43(HQ05-W, 소문자 itemId, I)으로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G022,AD-26bd623d,AD-26bd623d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #48(operationGroup P, 다중 fromSite)로 인자가 잘려 있어 #40 과 같은지 확신할 수 없다.",AI,2026-12-01 21:40:48
+A6,A6-G023,AD-2af1bd7e,AD-2af1bd7e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #9(사업부 82)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G024,AD-305c8e11,AD-305c8e11,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #35(itemId 2건, D)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G025,AD-34e30c64,AD-34e30c64,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #7(valid Y)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G026,AD-356fb68d,AD-356fb68d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #44(HQ05-W, itemId 2건, I)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G027,AD-36e52665,AD-36e52665,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,팝업 호출 #37(다중 fromSite)로 인자가 잘려 있어 다른 호출과 같은지 확신할 수 없다.,AI,2026-12-01 21:40:48
+A6,A6-G028,AD-40133a74,AD-40133a74,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #30(itemId 2건)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G029,AD-4c7a11a9,AD-4c7a11a9,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #11(operationGroup A)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G030,AD-4fc793d7,AD-4fc793d7,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,팝업 호출 #46(다중 fromSite)으로 인자가 잘려 있어 다른 호출과 같은지 확신할 수 없다.,AI,2026-12-01 21:40:48
+A6,A6-G031,AD-53ff7a0b,AD-53ff7a0b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #31(itemId E2E)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G032,AD-62e23a4b,AD-62e23a4b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #6(사업부 40)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G033,AD-6e5cd70c,AD-6e5cd70c,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #33(부분 itemId PVCC517H-A, D)으로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G034,AD-7307a8c7,AD-7307a8c7,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #18(사업부 81_UC)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G035,AD-7abad1a0,AD-7abad1a0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #19(사업부 81_HM)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G036,AD-7abe0c89,AD-7abe0c89,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #3(사업부 81, 사이트·품목 조건 없음, D)으로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G037,AD-84391a07,AD-84391a07,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,팝업 호출 #39(다중 fromSite)로 인자가 잘려 있어 다른 호출과 같은지 확신할 수 없다.,AI,2026-12-01 21:40:48
+A6,A6-G038,AD-8c986746,AD-8c986746,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #53(itemId AAEF1001I-A1-000)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G039,AD-8ee9253d,AD-8ee9253d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #17(다중 toSite)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G040,AD-9abf4233,AD-9abf4233,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #16(toSite HKI_KR_WJU)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G041,AD-9d1865fa,AD-9d1865fa,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #40(operationGroup P, 다중 fromSite)으로 인자가 잘려 있어 #48 과 같은지 확신할 수 없다.",AI,2026-12-01 21:40:48
+A6,A6-G042,AD-a44b9f91,AD-a44b9f91,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #13(다중 fromSite)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G043,AD-a6692d80,AD-a6692d80,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #28(소문자 itemId)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G044,AD-ac04359f,AD-ac04359f,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #25(HQ05-W, I)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G045,AD-afab4d83,AD-afab4d83,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #32(itemId APVCC517H-A4, D)로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G046,AD-b11d5ca1,AD-b11d5ca1,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,팝업 호출 #47(다중 fromSite)로 인자가 잘려 있어 다른 호출과 같은지 확신할 수 없다.,AI,2026-12-01 21:40:48
+A6,A6-G047,AD-b43f90c6,AD-b43f90c6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #29(부분 itemId CPP1015U-B1-00)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G048,AD-b6390373,AD-b6390373,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #10(operationGroup P)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G049,AD-bbcfd07e,AD-bbcfd07e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #14(transMode AIR)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G050,AD-cde75381,AD-cde75381,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #15(transMode 5종)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G051,AD-d066b9dc,AD-d066b9dc,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #5(EG01_81-W,HQ05-W 순)로 #45 와 인자 순서가 달라 단독이다.",AI,2026-12-01 21:40:48
+A6,A6-G052,AD-d1ba0b6b,AD-d1ba0b6b,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,팝업 호출 #38(다중 fromSite)로 인자가 잘려 있어 다른 호출과 같은지 확신할 수 없다.,AI,2026-12-01 21:40:48
+A6,A6-G053,AD-d8bd10b2,AD-d8bd10b2,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #8(valid N)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G054,AD-e50c244e,AD-e50c244e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #24(itemId APCAN0981A)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G055,AD-e5d99079,AD-e5d99079,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #45(HQ05-W,EG01_81-W 순)로 #5 와 인자 순서가 달라 단독이다.",AI,2026-12-01 21:40:48
+A6,A6-G056,AD-e8b7b67e,AD-e8b7b67e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #21(사업부 81_HD)로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G057,AD-eb77d44f,AD-eb77d44f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,메인 호출 #20(사업부 81_ST)으로 조회조건이 다른 차등 비교다.,AI,2026-12-01 21:40:48
+A6,A6-G058,AD-f0d1102c,AD-f0d1102c,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통·유일 행 상대 순서,1,"메인 호출 #26(transMode AIR,FRY)으로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A6,A6-G059,AD-f8013ee3,AD-f8013ee3,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통·유일 행 상대 순서,1,"팝업 호출 #36(EG01_81-W, D)으로 조회조건이 다른 차등 비교다.",AI,2026-12-01 21:40:48
+A7,A7-G001,AD-0d4ddf6c,AD-0d4ddf6c,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,팝업 #38: fromSite 다중 인자가 잘려 있어 다른 호출과 같은 조건인지 확인할 수 없으므로 단독.,AI,2026-12-01 21:40:01
+A7,A7-G002,AD-11ab971b,AD-11ab971b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1300행 · 불일치 셀 0),1,메인 #10: operationGroup=P 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G003,AD-15417ce8,AD-15417ce8,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 78행 · 불일치 셀 0),1,메인 #8: valid=N 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G004,AD-1920d1f8,AD-1920d1f8,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,메인 #53: itemId=AAEF1001I-A1-000 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G005,AD-1eb9cb71,AD-1eb9cb71,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 393행 · 불일치 셀 0),1,팝업 #3: fromSite·itemId 없이 actionFlag=D 인 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G006,AD-26c48730,AD-26c48730,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1990행 · 불일치 셀 0),1,"메인 #13: fromSite 다중 선택 조건으로, 공통 행 수가 #1 과 같아도 조건이 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G007,AD-28da6f65,AD-28da6f65,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,팝업 #42: HQ05-W 와 부분 품번 PVCC519H-A 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G008,AD-29ba399b,AD-29ba399b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,메인 #31: itemId=E2E 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G009,AD-2ceb212b,AD-2ceb212b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 15행 · 불일치 셀 0),1,메인 #12: fromSite=MI03-P 단일 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G010,AD-42fb59be,AD-42fb59be,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 352행 · 불일치 셀 0),1,팝업 #39: 인자가 잘려 있고 공통 행 수(352)도 다른 호출과 달라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G011,AD-44898b71,AD-44898b71,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,"팝업 #35: 품번 2건(APVCC517H-A4,APBMW12V0-A1-D01)과 actionFlag=D 조건은 이 행뿐이라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G012,AD-4ccd4e88,AD-4ccd4e88,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1785행 · 불일치 셀 0),1,메인 #17: toSite 다중 선택 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G013,AD-5079c1a8,AD-5079c1a8,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,"팝업 #4: fromSite=EG01_81-W 와 actionFlag=I 조건으로, #36 과는 actionFlag 가 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G014,AD-51dde9b2,AD-51dde9b2,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,"팝업 #36: fromSite=EG01_81-W 와 actionFlag=D 조건으로, #4 와는 actionFlag 가 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G015,AD-59b6e690,AD-59b6e690,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,팝업 #44: HQ05-W 와 품번 2건 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G016,AD-5ad26b5f,AD-5ad26b5f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 690행 · 불일치 셀 0),1,메인 #11: operationGroup=A 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G017,AD-67a2549b,AD-67a2549b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 215행 · 불일치 셀 0),1,메인 #18: divisionId=81_UC 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G018,AD-7031951d,AD-7031951d,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 393행 · 불일치 셀 0),1,팝업 #37: 인자가 잘려 있고 fromSite 조건이 있어 #3 과 달라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G019,AD-73dcb10b,AD-73dcb10b,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 5행 · 불일치 셀 0),1,"메인 #27: 대문자 전체 품번 조건으로, 소문자 입력 #28 과 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G020,AD-76c33fa0,AD-76c33fa0,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 966행 · 불일치 셀 0),1,"팝업 #45: 사이트 순서가 HQ05-W,EG01_81-W 라 #5 와 입력값이 다르고, 순서에 따른 처리 차이를 따로 확인해야 하므로 단독.",AI,2026-12-01 21:40:01
+A7,A7-G021,AD-7f5c41f3,AD-7f5c41f3,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,팝업 #33: 부분 품번 PVCC517H-A 와 actionFlag=D 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G022,AD-7fce1600,AD-7fce1600,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 5행 · 불일치 셀 0),1,메인 #22: divisionId=81_HG 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G023,AD-86c8e05f,AD-86c8e05f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 5행 · 불일치 셀 0),1,메인 #16: toSite=HKI_KR_WJU 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G024,AD-88332dd0,AD-88332dd0,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 1행 · 불일치 셀 0),1,"팝업 #32: 대문자 전체 품번 APVCC517H-A4 조건으로, 소문자 입력 #34 와 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G025,AD-892df8df,AD-892df8df,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 966행 · 불일치 셀 0),1,"팝업 #5: 사이트 순서가 EG01_81-W,HQ05-W 라 #45 와 입력값이 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G026,AD-9177a9cf,AD-9177a9cf,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,메인 #29: 부분 품번 CPP1015U-B1-00 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G027,AD-94c828c1,AD-94c828c1,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,팝업 #46: 인자가 잘려 있고 공통 행·불일치 셀 값이 비어 있어 단독.,AI,2026-12-01 21:40:01
+A7,A7-G028,AD-969177a5,AD-969177a5,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 140행 · 불일치 셀 0),1,메인 #9: divisionId=82 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G029,AD-973a1a5f,AD-973a1a5f,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,메인 #21: divisionId=81_HD 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G030,AD-a57667af,AD-a57667af,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 265행 · 불일치 셀 0),1,메인 #6: divisionId=40 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G031,AD-a7590165,AD-a7590165,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,메인 #19: divisionId=81_HM 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G032,AD-a78da743,AD-a78da743,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 398행 · 불일치 셀 0),1,메인 #14: transMode=AIR 단일 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G033,AD-a8d58ff3,AD-a8d58ff3,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1990행 · 불일치 셀 0),1,"메인 #1: divisionId=81 외 조건 없는 조회는 이 행뿐이고, V-ee003a13 과는 공란 컬럼 검사 여부와 기대 결과가 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G034,AD-a8ff4f94,AD-a8ff4f94,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,팝업 #47: 인자가 잘려 있어 #38 등과 같은 조건인지 확인할 수 없으므로 단독.,AI,2026-12-01 21:40:01
+A7,A7-G035,AD-ab35c7bf,AD-ab35c7bf,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 행 · 불일치 셀 ),1,팝업 #48: operationGroup=P 이지만 인자가 잘려 있고 공통 행 값이 비어 있어 #40 과 같다고 볼 수 없으므로 단독.,AI,2026-12-01 21:40:01
+A7,A7-G036,AD-ac6f799d,AD-ac6f799d,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 796행 · 불일치 셀 0),1,"메인 #26: transMode=AIR,FRY 조건은 이 행뿐이라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G037,AD-b7f35300,AD-b7f35300,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1912행 · 불일치 셀 0),1,메인 #7: valid=Y 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G038,AD-bf9240c6,AD-bf9240c6,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 50행 · 불일치 셀 0),1,메인 #20: divisionId=81_ST 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G039,AD-bfa0da1e,AD-bfa0da1e,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 0행 · 불일치 셀 0),1,메인 #24: itemId=APCAN0981A 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G040,AD-c6b8b7b9,AD-c6b8b7b9,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 1990행 · 불일치 셀 0),1,"메인 #15: transMode 5종 선택 조건으로, 공통 행 수가 #1 과 같아도 조건이 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G041,AD-ce275074,AD-ce275074,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 46행 · 불일치 셀 0),1,"팝업 #41: HQ05-W 와 대문자 품번 조건으로, 소문자 입력 #43 과 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G042,AD-cf949fe7,AD-cf949fe7,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 46행 · 불일치 셀 0),1,"팝업 #43: HQ05-W 와 소문자 품번 조건으로, 대소문자 처리를 확인하는 행이라 #41 과 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G043,AD-d8901eb3,AD-d8901eb3,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 241행 · 불일치 셀 0),1,팝업 #40: operationGroup=P 이지만 인자가 잘려 있어 #48 과 같은 조건인지 확인할 수 없으므로 단독.,AI,2026-12-01 21:40:01
+A7,A7-G044,AD-dcb47713,AD-dcb47713,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 10행 · 불일치 셀 0),1,메인 #30: 품번 2건 조건은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G045,AD-f377f227,AD-f377f227,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 1행 · 불일치 셀 0),1,"팝업 #34: 소문자 품번 조건으로, 대소문자 처리를 확인하는 행이라 #32 와 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G046,AD-f4bf26b0,AD-f4bf26b0,ASIS_DIFF,SCP0028 SCP0028_GET_SHIPMENT_LOT_SIZE 공통행 컬럼 값(공통 5행 · 불일치 셀 0),1,"메인 #28: 소문자 품번 조건으로, 대소문자 처리를 확인하는 행이라 #27 과 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G047,AD-f800fff2,AD-f800fff2,ASIS_DIFF,SCP0028 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 공통행 컬럼 값(공통 966행 · 불일치 셀 0),1,"팝업 #25: fromSite=HQ05-W 단일 조건으로, 공통 행 수가 #5·#45 와 같아도 조건이 달라 단독.",AI,2026-12-01 21:40:01
+A7,A7-G048,V-8da88867,V-8da88867,SP,SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,대상 프로시저가 SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT 인 행은 이 행뿐이라 단독.,AI,2026-12-01 21:40:01
+A7,A7-G049,V-ee003a13,V-ee003a13,SP,SCP0028_GET_SHIPMENT_LOT_SIZE,1,"메인 프로시저의 공란 컬럼 0 을 함께 보는 SP 행으로, 특정 호출의 값만 비교하는 ASIS_DIFF 행들과 기대 결과가 달라 단독.",AI,2026-12-01 21:40:01
 A8,A8-G001,EG-4d1d3641,EG-4d1d3641,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DYN_COLS,1,단독,코드,2026-11-20 12:59:56
 A8,A8-G002,EG-a44d4d31,EG-a44d4d31,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DYN_COLS,1,단독,코드,2026-11-20 12:59:56
 A8,A8-G003,EG-c00a3159,EG-c00a3159,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DYN_COLS,1,단독,코드,2026-11-20 12:59:56
@@ -416,34 +442,35 @@ D3,D3-G020,T-d3fac0ba,T-d3fac0ba,TRACE,Query(ds) FindData (cs:368) · `useTabPro
 D3,D3-G021,T-e1abe0cf,T-e1abe0cf,TRACE,"LockColumn(DIV..TRANS,234)/(audit,235)/(0..max,369) · `canEdit && isLotSizeCellEditable(binding)` beginningEdit cancel",1,단독,코드,2026-11-20 21:41:39
 D3,D3-G022,T-e9e792b4,T-e9e792b4,TRACE,"SmartColMerge (cs:371,438,721, #9/#12/#15) · `CustomMergeManager` allowMerging Cells, MERGE_COLUMNS 6",1,단독,코드,2026-11-20 21:41:39
 D3,D3-G023,T-ef36c4d3,T-ef36c4d3,TRACE,**저장대상 = 편집행만** (cs:582~603·631~654) · 일괄입력 후보에 `CRUD_TYPE` 미주입 → EditTracker 가 편집행만 'M' 표시(원복 시 해제),1,단독,코드,2026-11-20 21:41:39
-D4,D4-G001,EG-2ae4d809,EG-2ae4d809,RULE_SCREEN,SCP0028 EG126 Sort 유지 Insert 정렬 OPERATION_GROUP_ID asc · 선택 r2,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G002,EG-6e7f354b,EG-6e7f354b,RULE_SCREEN,SCP0028 EG315 헤더 병합 SCP0028,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G003,EG-ab8129bb,EG-ab8129bb,RULE_SCREEN,SCP0028 EG140 병합 그룹 위 삽입 병합 DIVISION_ID r0~36 · 선택 r1,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G004,EG-cfe1f9a1,EG-cfe1f9a1,RULE_SCREEN,SCP0028 EG319 병합 그룹 위 삽입 병합 DIVISION_ID r0~36 · 선택 r1,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G005,T-03ff2f8e,T-03ff2f8e,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-11-20 13:00:10
-D4,D4-G006,T-32e9d118,T-32e9d118,TRACE,P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT · 6 (division/opGroup/from/to/item/userId),1,단독,코드,2026-11-20 13:00:10
-D4,D4-G007,T-4460c3a4,T-4460c3a4,TRACE,두 버튼 **노출** 조건 · `hasButton('INSERT'/'DELETE')` 게이트 유지(AUTH-01),1,단독,코드,2026-11-20 13:00:10
-D4,D4-G008,T-4a966fcf,T-4a966fcf,TRACE,"SetValue/BGColor 기본값 회귀 CRUD 해제 (cs:594,595, #13/#14) · `isDefaultRevertRow` — handleSave 에서 M 제외",1,단독,코드,2026-11-20 13:00:10
-D4,D4-G009,T-566e4214,T-566e4214,TRACE,"**toolbar InsertButton no-op (cs:200~203, R10)** · `hotkeyConfig.insert = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-11-20 13:00:10
-D4,D4-G010,T-8e0c6de4,T-8e0c6de4,TRACE,INCREMENT / Increment,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G011,T-a221b18f,T-a221b18f,TRACE,**저장대상 = 편집행만** (cs:582~603·631~654) · 일괄입력 후보에 `CRUD_TYPE` 미주입 → EditTracker 가 편집행만 'M' 표시(원복 시 해제),1,단독,코드,2026-11-20 13:00:10
-D4,D4-G012,T-ce022866,T-ce022866,TRACE,**SAVE SP 분기 = M/D 2종** · `toSaveRow.activeFlag = 'M'` 고정,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G013,T-e0206256,T-e0206256,TRACE,LOT_SIZE / Lot Size,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G014,V-a005cb70,V-a005cb70,RULE_SCREEN,SCP0028 Insert 행 Division,1,단독,코드,2026-11-20 13:00:10
-D4,D4-G015,V-b48e5d97,V-b48e5d97,ASIS,DeleteButton 전제 fps,1,단독,코드,2026-11-20 13:00:10
-D5,D5-G001,EG-42a2c7ad,EG-42a2c7ad,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input IDENTITY,1,단독,코드,2026-11-25 02:06:37
-D5,D5-G002,EG-be9d2e58,EG-be9d2e58,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model IDENTITY,1,단독,코드,2026-11-25 02:06:37
-D5,D5-G003,EG-dcd1c347,EG-dcd1c347,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete IDENTITY,1,단독,코드,2026-11-25 02:06:37
-D5,D5-G004,T-a53e3cf6,T-a53e3cf6,TRACE,LOT_SIZE / Lot Size,1,단독,코드,2026-11-25 02:06:37
-D5,D5-G005,T-facf1db7,T-facf1db7,TRACE,INCREMENT / Increment,1,단독,코드,2026-11-25 02:06:37
-D5,D5-G006,T-fbb53708,T-fbb53708,TRACE,SCP0028_Shipment_Lot_Size.CreateSpread,1,단독,코드,2026-11-25 02:06:37
-D5,D5-G007,V-2bdf7955,V-2bdf7955,COLUMN,Shipment Lot Size.INCREMENT (Increment*),1,단독,코드,2026-11-25 02:06:37
-D5,D5-G008,V-2ce779cb,V-2ce779cb,COLUMN,Shipment Lot Size.LAST_UPDATE_DATE (Last Update Date),1,단독,코드,2026-11-25 02:06:37
-D5,D5-G009,V-3ae7c623,V-3ae7c623,COLUMN,Shipment Lot Size.CREATION_DATE (Creation Date),1,단독,코드,2026-11-25 02:06:37
-D5,D5-G010,V-618e561f,V-618e561f,COLUMN,Shipment Lot Size.VALID_YN (Active*),1,단독,코드,2026-11-25 02:06:37
-D5,D5-G011,V-66b1a489,V-66b1a489,COLUMN,Shipment Lot Size.OPERATION_GROUP_ID (Operation Group),1,단독,코드,2026-11-25 02:06:37
-D5,D5-G012,V-77100d57,V-77100d57,COLUMN,Shipment Lot Size.LOT_SIZE (Lot Size*),1,단독,코드,2026-11-25 02:06:37
-D5,D5-G013,V-aa075cf2,V-aa075cf2,COLUMN,Shipment Lot Size.SPLIT_YN (Container Split*),1,단독,코드,2026-11-25 02:06:37
+D4,D4-G001,EG-2ae4d809,EG-2ae4d809,RULE_SCREEN,SCP0028 EG126 Sort 유지 Insert 정렬 OPERATION_GROUP_ID asc · 선택 r2,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G002,EG-6e7f354b,EG-6e7f354b,RULE_SCREEN,SCP0028 EG315 헤더 병합 SCP0028,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G003,EG-b4b2f2fd,EG-b4b2f2fd,RULE_SCREEN,SCP0028 EG140 병합 그룹 위 삽입 병합 DIVISION_ID r0~35 · 선택 r1,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G004,EG-eed20aa8,EG-eed20aa8,RULE_SCREEN,SCP0028 EG319 병합 그룹 위 삽입 병합 DIVISION_ID r0~35 · 선택 r1,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G005,T-03ff2f8e,T-03ff2f8e,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-12-01 21:40:01
+D4,D4-G006,T-32e9d118,T-32e9d118,TRACE,P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT · 6 (division/opGroup/from/to/item/userId),1,단독,코드,2026-12-01 21:40:01
+D4,D4-G007,T-4460c3a4,T-4460c3a4,TRACE,두 버튼 **노출** 조건 · `hasButton('INSERT'/'DELETE')` 게이트 유지(AUTH-01),1,단독,코드,2026-12-01 21:40:01
+D4,D4-G008,T-4a966fcf,T-4a966fcf,TRACE,"SetValue/BGColor 기본값 회귀 CRUD 해제 (cs:594,595, #13/#14) · `isDefaultRevertRow` — handleSave 에서 M 제외",1,단독,코드,2026-12-01 21:40:01
+D4,D4-G009,T-566e4214,T-566e4214,TRACE,"**toolbar InsertButton no-op (cs:200~203, R10)** · `hotkeyConfig.insert = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-12-01 21:40:01
+D4,D4-G010,T-8e0c6de4,T-8e0c6de4,TRACE,INCREMENT / Increment,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G011,T-a221b18f,T-a221b18f,TRACE,**저장대상 = 편집행만** (cs:582~603·631~654) · 일괄입력 후보에 `CRUD_TYPE` 미주입 → EditTracker 가 편집행만 'M' 표시(원복 시 해제),1,단독,코드,2026-12-01 21:40:01
+D4,D4-G012,T-ce022866,T-ce022866,TRACE,**SAVE SP 분기 = M/D 2종** · `toSaveRow.activeFlag = 'M'` 고정,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G013,T-e0206256,T-e0206256,TRACE,LOT_SIZE / Lot Size,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G014,V-a005cb70,V-a005cb70,RULE_SCREEN,SCP0028 Insert 행 Division,1,단독,코드,2026-12-01 21:40:01
+D4,D4-G015,V-b48e5d97,V-b48e5d97,ASIS,DeleteButton 전제 fps,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G001,EG-42a2c7ad,EG-42a2c7ad,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input IDENTITY,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G002,EG-be9d2e58,EG-be9d2e58,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model IDENTITY,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G003,EG-dcd1c347,EG-dcd1c347,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete IDENTITY,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G004,EG-fbe06cfe,EG-fbe06cfe,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model TEXT_INPUT,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G005,T-a53e3cf6,T-a53e3cf6,TRACE,LOT_SIZE / Lot Size,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G006,T-facf1db7,T-facf1db7,TRACE,INCREMENT / Increment,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G007,T-fbb53708,T-fbb53708,TRACE,SCP0028_Shipment_Lot_Size.CreateSpread,1,단독,코드,2026-12-01 21:40:01
+D5,D5-G008,V-2bdf7955,V-2bdf7955,COLUMN,Shipment Lot Size.INCREMENT (Increment*),1,단독,코드,2026-12-01 21:40:01
+D5,D5-G009,V-2ce779cb,V-2ce779cb,COLUMN,Shipment Lot Size.LAST_UPDATE_DATE (Last Update Date),1,단독,코드,2026-12-01 21:40:01
+D5,D5-G010,V-3ae7c623,V-3ae7c623,COLUMN,Shipment Lot Size.CREATION_DATE (Creation Date),1,단독,코드,2026-12-01 21:40:01
+D5,D5-G011,V-618e561f,V-618e561f,COLUMN,Shipment Lot Size.VALID_YN (Active*),1,단독,코드,2026-12-01 21:40:01
+D5,D5-G012,V-66b1a489,V-66b1a489,COLUMN,Shipment Lot Size.OPERATION_GROUP_ID (Operation Group),1,단독,코드,2026-12-01 21:40:01
+D5,D5-G013,V-77100d57,V-77100d57,COLUMN,Shipment Lot Size.LOT_SIZE (Lot Size*),1,단독,코드,2026-12-01 21:40:01
+D5,D5-G014,V-aa075cf2,V-aa075cf2,COLUMN,Shipment Lot Size.SPLIT_YN (Container Split*),1,단독,코드,2026-12-01 21:40:01
 D6,D6-G001,T-234d08f7,T-234d08f7,TRACE,SCP0028 화면,1,단독,코드,2026-11-20 13:00:10
 D6,D6-G002,V-0c97a0f1,V-0c97a0f1,RULE_SCREEN,SCP0028 시나리오 [자동] 선택 행 위로 Insert,1,단독,코드,2026-11-20 13:00:10
 D6,D6-G003,V-1fa717cd,V-1fa717cd,RULE_SCREEN,SCP0028 정렬 상태 Insert,1,단독,코드,2026-11-20 13:00:10
@@ -471,20 +498,20 @@ E2,E2-G003,V-69b08565,V-69b08565,RULE_SCREEN,SCP0028 기간 칸 글자 입력,1,
 E2,E2-G004,V-6b31d27e,V-6b31d27e,RULE_SCREEN,SCP0028 기간 역전 조회,1,단독,코드,2026-11-20 13:00:24
 E2,E2-G005,V-7f38f199,V-7f38f199,COLUMN,Shipment Lot Size.LAST_UPDATE_DATE (Last Update Date),1,단독,코드,2026-11-20 13:00:24
 E2,E2-G006,V-ec6ddaea,V-ec6ddaea,RULE_SCREEN,SCP0028 입력검증 날짜 LAST_UPDATE_DATE,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G001,EG-0bd6821c,EG-0bd6821c,RULE_SCREEN,SCP0028 EG160 Column 버튼 전체 Div,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G002,T-4bd5c596,T-4bd5c596,TRACE,checkValidSize LOT<INC / 0값 (cs:762~773) · `useShipmentLotSizeValidation`,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G003,T-8c1cb108,T-8c1cb108,TRACE,**저장대상 = 편집행만** (cs:582~603·631~654) · 일괄입력 후보에 `CRUD_TYPE` 미주입 → EditTracker 가 편집행만 'M' 표시(원복 시 해제),1,단독,코드,2026-11-20 13:00:24
-E3,E3-G004,T-9bafae9c,T-9bafae9c,TRACE,checkRequiredOfSpread · `useSaveWithValidation`(메타 INPUT_TP_CD='M'),1,단독,코드,2026-11-20 13:00:24
-E3,E3-G005,V-4667febc,V-4667febc,ASIS,DataUtil.checkRequiredOfSearch,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G006,V-483219d8,V-483219d8,ASIS,DataUtil.checkRequiredOfSpread,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G007,V-729a8243,V-729a8243,RULE_SCREEN,SCP0028 Excel 필수 칸 빈 업로드,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G008,V-992e7085,V-992e7085,ASIS,DataUtil.checkRequiredOfSearch,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G009,V-a5e26726,V-a5e26726,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.SPLIT_YN,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G010,V-cc3d7061,V-cc3d7061,RULE_SCREEN,SCP0028 신규행 필수 공란 저장,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G011,V-d7cde174,V-d7cde174,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.LOT_SIZE,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G012,V-d9f71764,V-d9f71764,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.INCREMENT,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G013,V-ed697b1a,V-ed697b1a,RULE_SCREEN,SCP0028 시나리오 [자동] 빈 신규 행 저장 → 필수 안내·저장 요청 0,1,단독,코드,2026-11-20 13:00:24
-E3,E3-G014,V-fbb3bbaf,V-fbb3bbaf,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.VALID_YN,1,단독,코드,2026-11-20 13:00:24
+E3,E3-G001,V-cc3d7061,V-cc3d7061,RULE_SCREEN,SCP0028 신규행 필수 공란 저장,2,"둘 다 조회 후 Insert 한 빈 신규 행을 그대로 Save 하여 같은 필수 4칸(LOT_SIZE, INCREMENT, VALID_YN, SPLIT_YN)의 필수 안내와 저장 요청 0 을 확인한다.",AI,2026-12-01 21:40:28
+E3,E3-G001,V-ed697b1a,V-cc3d7061,RULE_SCREEN,SCP0028 시나리오 [자동] 빈 신규 행 저장 → 필수 안내·저장 요청 0,2,"둘 다 조회 후 Insert 한 빈 신규 행을 그대로 Save 하여 같은 필수 4칸(LOT_SIZE, INCREMENT, VALID_YN, SPLIT_YN)의 필수 안내와 저장 요청 0 을 확인한다.",AI,2026-12-01 21:40:28
+E3,E3-G002,EG-0bd6821c,EG-0bd6821c,RULE_SCREEN,SCP0028 EG160 Column 버튼 전체 Div,1,Column Setting 버튼 존재 확인으로 다른 행과 요소가 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G003,T-4bd5c596,T-4bd5c596,TRACE,checkValidSize LOT<INC / 0값 (cs:762~773) · `useShipmentLotSizeValidation`,1,LOT<INC 및 0값 검증의 대조표 추적 행으로 필수 공란 검증과 기대가 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G004,T-8c1cb108,T-8c1cb108,TRACE,**저장대상 = 편집행만** (cs:582~603·631~654) · 일괄입력 후보에 `CRUD_TYPE` 미주입 → EditTracker 가 편집행만 'M' 표시(원복 시 해제),1,편집행만 저장 대상이 되는지에 대한 대조표 추적 행이라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G005,T-9bafae9c,T-9bafae9c,TRACE,checkRequiredOfSpread · `useSaveWithValidation`(메타 INPUT_TP_CD='M'),1,메타 INPUT_TP_CD='M' 기반 구현을 보는 대조표 추적 행이라 성질이 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G006,V-4667febc,V-4667febc,ASIS,DataUtil.checkRequiredOfSearch,1,"V-992e7085 와 문장은 같지만, AS-IS 소스에 호출이 FindData(cs:325)와 FindInput(cs:400) 두 곳이고 V-992e7085 가 FindInput 이므로 진입점이 다른 것으로 보아 단독으로 둔다.",AI,2026-12-01 21:40:28
+E3,E3-G007,V-992e7085,V-992e7085,ASIS,DataUtil.checkRequiredOfSearch,1,Input 일괄입력 팝업 뒤 FindInput(cs:400)에서 호출되는 검증이라 조회 버튼 경로와 진입점이 달라 단독으로 둔다.,AI,2026-12-01 21:40:28
+E3,E3-G008,V-483219d8,V-483219d8,ASIS,DataUtil.checkRequiredOfSpread,1,SaveData 의 시트 필수값 검증 문장으로 신규행에 한정되지 않고 특정 컬럼 조건도 없어 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G009,V-729a8243,V-729a8243,RULE_SCREEN,SCP0028 Excel 필수 칸 빈 업로드,1,Excel 업로드 경로의 필수 공란 검증이라 화면 Save 경로와 방법이 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G010,V-a5e26726,V-a5e26726,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.SPLIT_YN,1,SPLIT_YN 컬럼만 비우는 검증으로 대상 컬럼이 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G011,V-d7cde174,V-d7cde174,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.LOT_SIZE,1,LOT_SIZE 컬럼만 비우는 검증으로 대상 컬럼이 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G012,V-d9f71764,V-d9f71764,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.INCREMENT,1,INCREMENT 컬럼만 비우는 검증으로 대상 컬럼이 달라 단독이다.,AI,2026-12-01 21:40:28
+E3,E3-G013,V-fbb3bbaf,V-fbb3bbaf,RULE_SCREEN,SCP0028 필수 공란 Shipment Lot Size.VALID_YN,1,VALID_YN 컬럼만 비우는 검증으로 대상 컬럼이 달라 단독이다.,AI,2026-12-01 21:40:28
 E4,E4-G001,T-1572ce8c,T-1572ce8c,TRACE,MSG00006,2,"두 행 모두 SaveData:700의 MSG00006(저장 실패) 대조표 추적이고 기대 결과도 같으며, 원장 유형(LEDGER/MSG)만 다르다.",AI,2026-11-20 13:00:52
 E4,E4-G001,T-239d320f,T-1572ce8c,TRACE,MSG00006,2,"두 행 모두 SaveData:700의 MSG00006(저장 실패) 대조표 추적이고 기대 결과도 같으며, 원장 유형(LEDGER/MSG)만 다르다.",AI,2026-11-20 13:00:52
 E4,E4-G002,T-16ce7bee,T-16ce7bee,TRACE,MSG00084,2,"두 행 모두 checkValidSize:771의 MSG00084(0보다 큰 정수) 대조표 추적이고 기대 결과도 같으며, 원장 유형만 다르다.",AI,2026-11-20 13:00:52
@@ -530,18 +557,18 @@ E5,E5-G008,V-d38085a4,V-d38085a4,RULE_SCREEN,SCP0028 입력검증 콤보붙여�
 E5,E5-G009,V-e90b8442,V-e90b8442,COLUMN,Shipment Lot Size.SPLIT_YN (Container Split*),1,단독,코드,2026-11-20 13:00:25
 E6,E6-G001,V-1a2e3f52,V-1a2e3f52,RULE_SCREEN,SCP0028 텍스트 부분 선택 삭제,1,단독,코드,2026-11-20 13:00:25
 E6,E6-G002,V-e9ab7986,V-e9ab7986,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 13:00:25
-F1,F1-G001,ES-9df30e6a,ES-9df30e6a,RULE_SCREEN,SCP0028 E2E crud 저장 왕복(edit-save),1,단독,코드,2026-11-20 13:00:25
-F1,F1-G002,ES-b56b1da4,ES-b56b1da4,RULE_SCREEN,SCP0028 E2E authcrud 저장 왕복(edit-save) jooyong026,1,단독,코드,2026-11-20 13:00:25
-F1,F1-G003,ES-b81c0f8c,ES-b81c0f8c,RULE_SCREEN,SCP0028 E2E authcrud 저장 왕복(no-save) zhangjiali,1,단독,코드,2026-11-20 13:00:25
-F1,F1-G004,V-28f35ca2,V-28f35ca2,RULE_SCREEN,SCP0028 컬럼별 저장 왕복,1,단독,코드,2026-11-20 13:00:25
-F1,F1-G005,V-4121e73d,V-4121e73d,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 13:00:25
-F1,F1-G006,V-76f53419,V-76f53419,RULE_SCREEN,SCP0028 저장 실패 처리,1,단독,코드,2026-11-20 13:00:25
-F1,F1-G007,V-eef8848c,V-eef8848c,RULE_SCREEN,SCP0028 2행 동시 저장,1,단독,코드,2026-11-20 13:00:25
+F1,F1-G001,ES-9df30e6a,ES-9df30e6a,RULE_SCREEN,SCP0028 E2E crud 저장 왕복(edit-save),1,"기본 계정의 crud 저장 왕복(edit-save)으로, 권한 계정별 행과 실행 계정·상태가 달라 단독으로 둔다.",AI,2026-12-01 21:40:27
+F1,F1-G002,ES-b56b1da4,ES-b56b1da4,RULE_SCREEN,SCP0028 E2E authcrud 저장 왕복(edit-save) jooyong026,1,"jooyong026 계정의 authcrud 저장 왕복(edit-save)으로, 계정 권한에 따라 결과가 달라질 수 있어 단독으로 둔다.",AI,2026-12-01 21:40:27
+F1,F1-G003,ES-b81c0f8c,ES-b81c0f8c,RULE_SCREEN,SCP0028 E2E authcrud 저장 왕복(no-save) zhangjiali,1,"zhangjiali 계정의 authcrud 왕복(no-save)으로, 계정과 저장 모드가 다른 행과 달라 단독으로 둔다.",AI,2026-12-01 21:40:27
+F1,F1-G004,V-28f35ca2,V-28f35ca2,RULE_SCREEN,SCP0028 컬럼별 저장 왕복,1,"편집 가능 컬럼 전부를 컬럼별로 저장·재조회·원복하는 검사로, 대상 범위가 다른 행과 달라 단독으로 둔다.",AI,2026-12-01 21:40:27
+F1,F1-G005,V-4121e73d,V-4121e73d,RULE_SCREEN,SCP0028 화면,1,"성공 메시지 후 DB 원장에 입력값이 그대로 있는지 직접 확인하는 검사로, 재조회 반영을 보는 행과 확인 방법·기대가 달라 단독으로 둔다.",AI,2026-12-01 21:40:27
+F1,F1-G006,V-76f53419,V-76f53419,RULE_SCREEN,SCP0028 저장 실패 처리,1,"서버 실패 응답을 강제해 실패 문구를 확인하는 검사로, 상태와 기대가 정상 저장 행과 달라 단독으로 둔다.",AI,2026-12-01 21:40:27
+F1,F1-G007,V-eef8848c,V-eef8848c,RULE_SCREEN,SCP0028 2행 동시 저장,1,"두 행을 저장 1회로 동시 반영하고 칸 밀림이 없는지 보는 검사로, 조건과 기대가 다른 행과 달라 단독으로 둔다.",AI,2026-12-01 21:40:27
 F10,F10-G001,V-072aeef0,V-072aeef0,SP,PKG_SCP0028.P_SCP0028_SAVE_SHIPMENT_LOT_SIZE,2,"두 행 모두 같은 저장 PROC P_SCP0028_SAVE_SHIPMENT_LOT_SIZE와 그 1단계 하위 호출에서 COMMIT·TRUNCATE·DDL·DBMS_STATS·자율 트랜잭션이 0건인지 보는 같은 정적 검사이고 기대 결과도 같으므로, 트리거가 DELETE와 SAVE로 달라도 한 번 측정해 결과를 나눠 쓸 수 있다.",AI,2026-11-20 07:18:33
 F10,F10-G001,V-ddc8b74f,V-072aeef0,SP,PKG_SCP0028.P_SCP0028_SAVE_SHIPMENT_LOT_SIZE,2,"두 행 모두 같은 저장 PROC P_SCP0028_SAVE_SHIPMENT_LOT_SIZE와 그 1단계 하위 호출에서 COMMIT·TRUNCATE·DDL·DBMS_STATS·자율 트랜잭션이 0건인지 보는 같은 정적 검사이고 기대 결과도 같으므로, 트리거가 DELETE와 SAVE로 달라도 한 번 측정해 결과를 나눠 쓸 수 있다.",AI,2026-11-20 07:18:33
 F10,F10-G002,V-9496af63,V-9496af63,SP,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,대상이 저장 PROC가 아닌 조회용 PROC P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT이고 조건도 main/INSERT라서 검사 요소가 다르므로 단독으로 둔다.,AI,2026-11-20 07:18:33
-F2,F2-G001,V-970e2243,V-970e2243,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 13:00:25
-F2,F2-G002,V-e20fb714,V-e20fb714,RULE_SCREEN,SCP0028 붙여넣기 저장 인식,1,단독,코드,2026-11-20 13:00:25
+F2,F2-G001,V-970e2243,V-970e2243,RULE_SCREEN,SCP0028 화면,1,"직접 입력 후 Save 1회로 저장되고 '수정한 내용 없음' 오탐이 없는지 보는 행으로, 붙여넣기 행과 입력 방법 및 기대 결과가 달라 단독으로 둔다.",AI,2026-12-01 21:40:33
+F2,F2-G002,V-e20fb714,V-e20fb714,RULE_SCREEN,SCP0028 붙여넣기 저장 인식,1,"Ctrl+C·Ctrl+V로 붙여넣은 값이 변경으로 인식돼 저장 요청에 포함되는지 보는 행으로, 확인 방법과 기대 결과가 달라 단독으로 둔다.",AI,2026-12-01 21:40:33
 F3,F3-G001,V-1f325f76,V-1f325f76,RULE_SCREEN,SCP0028 시나리오 [자동] SPLIT_YN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조),1,단독,코드,2026-11-20 13:00:25
 F3,F3-G002,V-1f9a60bb,V-1f9a60bb,RULE_SCREEN,SCP0028 시나리오 [자동] SPLIT_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부,1,단독,코드,2026-11-20 13:00:25
 F3,F3-G003,V-477a4f36,V-477a4f36,RULE_SCREEN,SCP0028 시나리오 [자동] SPLIT_YN 신규 행 콤보 붙여넣기 — 후보 값 반영,1,단독,코드,2026-11-20 13:00:25
@@ -554,32 +581,34 @@ F3,F3-G009,V-de7a1fc2,V-de7a1fc2,RULE_SCREEN,SCP0028 시나리오 [자동] VALID
 F3,F3-G010,V-eac62d82,V-eac62d82,RULE_SCREEN,SCP0028 시나리오 [자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부,1,단독,코드,2026-11-20 13:00:25
 F3,F3-G011,V-eb42dcc1,V-eb42dcc1,RULE_SCREEN,SCP0028 시나리오 [자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영,1,단독,코드,2026-11-20 13:00:25
 F3,F3-G012,V-eeb010ff,V-eeb010ff,RULE_SCREEN,SCP0028 시나리오 [자동] SPLIT_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사,1,단독,코드,2026-11-20 13:00:25
-F4,F4-G001,EG-49d8560d,EG-49d8560d,RULE_SCREEN,SCP0028 콤보 SQL 실존 PKG_SCP0028,2,"대상(콤보 SQL 실존 PKG_SCP0028), 조건(소스·메타 정적 점검), 기대(TB_FX_* 참조 0 · ATTRIBUTE9 = 실존 콤보 SQL_ID)가 모두 똑같은 중복 행이다.",AI,2026-11-20 13:00:41
-F4,F4-G001,EG-f71f5543,EG-49d8560d,RULE_SCREEN,SCP0028 콤보 SQL 실존 PKG_SCP0028,2,"대상(콤보 SQL 실존 PKG_SCP0028), 조건(소스·메타 정적 점검), 기대(TB_FX_* 참조 0 · ATTRIBUTE9 = 실존 콤보 SQL_ID)가 모두 똑같은 중복 행이다.",AI,2026-11-20 13:00:41
-F4,F4-G002,EG-00969b92,EG-00969b92,RULE_SCREEN,SCP0028 EG212 Division 전환 후보 8개 순회,1,"Division 후보 8개를 순회하며 세션 오류(401/403)가 0인지 보는 행이라, ORA 오류를 보는 V-d41df035와 기대가 달라 단독으로 둔다.",AI,2026-11-20 13:00:41
-F4,F4-G003,V-d41df035,V-d41df035,RULE_SCREEN,SCP0028 Division별 조회 오류,1,"Division 값마다 조회해 HTTP 오류와 ORA 오류가 0인지 보는 행으로, 세션 오류(401/403)만 보는 EG-00969b92와 기대가 달라 단독으로 둔다.",AI,2026-11-20 13:00:41
-F4,F4-G004,V-899509b0,V-899509b0,RULE_SCREEN,SCP0028 화면,1,"조회·저장·버킷 전환을 반복하는 복합 시나리오에 Max 값 저장 기대까지 붙어 있어, 다른 행과 대상·기대가 같다고 보기 어렵다.",AI,2026-11-20 13:00:41
-F4,F4-G005,V-98001dbc,V-98001dbc,RULE_SCREEN,SCP0028 경계값 저장,1,"AS-IS 최대값으로 저장하고 재조회한 뒤 원복하는 경계값 시나리오이고 재조회 값 일치를 기대하므로, 기대가 같은 행이 없다.",AI,2026-11-20 13:00:41
-F4,F4-G006,T-0159f9dc,T-0159f9dc,TRACE,PKG_SCP0028.P_SCP0028_SAVE_SHIPMENT_LOT_SIZE,1,저장 SP P_SCP0028_SAVE_SHIPMENT_LOT_SIZE 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G007,T-6b9a8ce8,T-6b9a8ce8,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,SP P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G008,T-c9c9823b,T-c9c9823b,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,1,메인 조회 SP P_SCP0028_GET_SHIPMENT_LOT_SIZE 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G009,T-f43dac0f,T-f43dac0f,TRACE,PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,1,팝업 조회 SP P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G010,T-a9985ef6,T-a9985ef6,TRACE,PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION,1,자재 콤보 SP P_SCM0002_GET_MATERIAL_BY_DIVISION(COM0013) 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G011,T-fad117f6,T-fad117f6,TRACE,PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP,1,품목 팝업 SP P_SCM0002_GET_ITEM_BY_DIVISION_POPUP 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G012,T-c770299c,T-c770299c,TRACE,PR_GET_MNU_BTN_AUTH,1,버튼 권한 SP PR_GET_MNU_BTN_AUTH 하나만 추적하는 행이라 대상 요소가 다른 행과 다르다.,AI,2026-11-20 13:00:41
-F4,F4-G013,T-14732ce2,T-14732ce2,TRACE,SaveButton SaveData (cs:574~) · `hotkeyConfig.save` → handleSave,1,"메인 저장 버튼에서 hotkey가 handleSave로 이어지는 경로를 추적하는 행으로, 대상이 다른 행과 다르다.",AI,2026-11-20 13:00:41
-F4,F4-G014,T-98554096,T-98554096,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,"메인 조회 FindData가 useTabProcQuery의 o_rc1에 바인딩되는 경로를 추적하는 행으로, 대상이 다른 행과 다르다.",AI,2026-11-20 13:00:41
-F4,F4-G015,T-80e70b77,T-80e70b77,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,"팝업 Form_Load에서 'D'만 자동조회하는 동작을 추적하는 행이라, 팝업 진입 상태가 걸린 다른 대상이다.",AI,2026-11-20 13:00:41
-F4,F4-G016,T-f7a95dc6,T-f7a95dc6,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,"팝업 OK(handleConfirm)의 메시지 분기와 체크행 반환을 추적하는 행으로, 대상이 다른 행과 다르다.",AI,2026-11-20 13:00:41
+F4,F4-G001,EG-49d8560d,EG-49d8560d,RULE_SCREEN,SCP0028 콤보 SQL 실존 PKG_SCP0028,2,"대상(콤보 SQL 실존 PKG_SCP0028), 조건(소스·메타 정적 점검), 기대 결과가 완전히 같다.",AI,2026-12-01 21:40:43
+F4,F4-G001,EG-f71f5543,EG-49d8560d,RULE_SCREEN,SCP0028 콤보 SQL 실존 PKG_SCP0028,2,"대상(콤보 SQL 실존 PKG_SCP0028), 조건(소스·메타 정적 점검), 기대 결과가 완전히 같다.",AI,2026-12-01 21:40:43
+F4,F4-G002,EG-00969b92,EG-00969b92,RULE_SCREEN,SCP0028 EG212 Division 전환 후보 8개 순회,1,"Division 전환 중 세션 오류(401/403)를 보는 행으로, Division별 조회의 HTTP·ORA 오류 확인과 기대가 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G003,T-0159f9dc,T-0159f9dc,TRACE,PKG_SCP0028.P_SCP0028_SAVE_SHIPMENT_LOT_SIZE,1,"저장 SP의 SQL 오류 확인으로, 저장 버튼 핸들러 행과 같은 측정인지 확신할 수 없어 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G004,T-14732ce2,T-14732ce2,TRACE,SaveButton SaveData (cs:574~) · `hotkeyConfig.save` → handleSave,1,저장 버튼·단축키의 handleSave 연결을 대상으로 하여 단독이다.,AI,2026-12-01 21:40:43
+F4,F4-G005,T-6b9a8ce8,T-6b9a8ce8,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,1,"INPUT 조회 SP로, 다른 조회 SP와 대상이 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G006,T-80e70b77,T-80e70b77,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,팝업 진입 시 자동조회 여부('D'/'I')를 대상으로 하여 단독이다.,AI,2026-12-01 21:40:43
+F4,F4-G007,T-98554096,T-98554096,TRACE,Query(ds) FindData (cs:368) · `useTabProcQuery` o_rc1 바인딩,1,"FindData 조회의 o_rc1 바인딩 행으로, 어느 조회 SP와 같은 측정인지 확신할 수 없어 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G008,T-a9985ef6,T-a9985ef6,TRACE,PKG_SCM0002.P_SCM0002_GET_MATERIAL_BY_DIVISION,1,"Division별 자재 조회 SP로, 대상이 같은 행이 없어 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G009,T-c770299c,T-c770299c,TRACE,PR_GET_MNU_BTN_AUTH,1,"버튼 권한 조회 SP로, 대상이 같은 행이 없어 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G010,T-c9c9823b,T-c9c9823b,TRACE,PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE,1,"메인 조회 SP로, INPUT 조회 SP나 FindData 행과 같은 측정인지 확신할 수 없어 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G011,T-f43dac0f,T-f43dac0f,TRACE,PKG_SCP0028.P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,1,"SHIPMENT_LOT_SIZE 팝업 조회 SP로, 팝업 진입 동작 행과 확인 내용이 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G012,T-f7a95dc6,T-f7a95dc6,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,팝업 OK 버튼의 handleConfirm 동작을 대상으로 하여 단독이다.,AI,2026-12-01 21:40:43
+F4,F4-G013,T-fad117f6,T-fad117f6,TRACE,PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP,1,"Division별 품목 팝업 조회 SP로, 대상이 같은 행이 없어 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G014,V-1a8016b2,V-1a8016b2,GENERAL,[SCP0007 결함 유형] Period 날짜,1,"잘못된 날짜의 저장 차단과 조회 오류를 확인하는 행으로, 기대가 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G015,V-899509b0,V-899509b0,RULE_SCREEN,SCP0028 화면,1,"조회·저장·버킷 전환 반복과 Max 자릿수 저장을 함께 보는 행으로, 범위가 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G016,V-98001dbc,V-98001dbc,RULE_SCREEN,SCP0028 경계값 저장,1,"AS-IS 최대값 저장 후 재조회 값 일치와 원복까지 확인하는 행으로, 기대가 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G017,V-d41df035,V-d41df035,RULE_SCREEN,SCP0028 Division별 조회 오류,1,"Division 값마다 조회하여 HTTP 오류·ORA 0을 확인하는 행으로, 전환 중 세션 오류 확인과 달라 단독이다.",AI,2026-12-01 21:40:43
+F4,F4-G018,V-ed10d388,V-ed10d388,GENERAL,[DMF0044 결함 유형] 저장 자릿수 · 계산값(RTF×Unit Price) 초과 메시지,1,"Div 40의 양수·음수 Max 자릿수와 계산값 초과 메시지를 확인하는 행으로, 조건과 기대가 달라 단독이다.",AI,2026-12-01 21:40:43
 F5,F5-G001,T-8e194f95,T-8e194f95,TRACE,SCP0028 화면,1,단독,코드,2026-11-20 13:00:29
 F5,F5-G002,V-4b34e536,V-4b34e536,RULE_SCREEN,SCP0028 원값 복원 상태 해제,1,단독,코드,2026-11-20 13:00:29
 F5,F5-G003,V-564a1ac4,V-564a1ac4,RULE_SCREEN,SCP0028 병합 셀 Delete 범위,1,단독,코드,2026-11-20 13:00:29
 F5,F5-G004,V-be29b7a4,V-be29b7a4,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 13:00:29
-F6,F6-G001,V-1b743800,V-1b743800,RULE_SCREEN,SCP0028 저장 행 수 불변,1,단독,코드,2026-11-20 13:00:29
-F6,F6-G002,V-7a589536,V-7a589536,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 13:00:29
-F6,F6-G003,V-83e14b5f,V-83e14b5f,RULE_SCREEN,SCP0028 빈값 저장,1,단독,코드,2026-11-20 13:00:29
-F6,F6-G004,V-c82c6754,V-c82c6754,RULE_SCREEN,SCP0028 다른 셀 편집 값 유지,1,단독,코드,2026-11-20 13:00:29
-F6,F6-G005,V-f0336498,V-f0336498,RULE_SCREEN,SCP0028 0 값 저장,1,단독,코드,2026-11-20 13:00:29
+F6,F6-G001,V-1b743800,V-1b743800,RULE_SCREEN,SCP0028 저장 행 수 불변,1,"기존행 수정 저장 1회 후 업무 표 행 수 불변만 확인하는 행으로, 값 변형·자동 재설정까지 보는 V-7a589536과 기대 범위가 달라 단독으로 둔다.",AI,2026-12-01 21:40:42
+F6,F6-G002,V-7a589536,V-7a589536,RULE_SCREEN,SCP0028 화면,1,"화면 전체의 저장·재조회 후 값 변형·중복·자동 재설정 없음을 확인하는 포괄 행으로, 조건이 비어 있어 특정 조건의 다른 행과 같은 측정이라고 확신할 수 없어 단독으로 둔다.",AI,2026-12-01 21:40:42
+F6,F6-G003,V-83e14b5f,V-83e14b5f,RULE_SCREEN,SCP0028 빈값 저장,1,"숫자 셀을 비워 저장하는 조건으로, 0 저장(V-f0336498)과 입력값 및 재조회 기대값이 달라 단독으로 둔다.",AI,2026-12-01 21:40:42
+F6,F6-G004,V-c82c6754,V-c82c6754,RULE_SCREEN,SCP0028 다른 셀 편집 값 유지,1,"저장 전 다른 셀 편집 시 입력 수량 유지 여부를 확인하는 행으로, 저장 후를 보는 다른 행과 상태와 기대가 달라 단독으로 둔다.",AI,2026-12-01 21:40:42
+F6,F6-G005,V-f0336498,V-f0336498,RULE_SCREEN,SCP0028 0 값 저장,1,"숫자 셀에 0을 저장하는 조건으로, 빈값 저장(V-83e14b5f)과 입력값 및 재조회 기대값이 달라 단독으로 둔다.",AI,2026-12-01 21:40:42
 F7,F7-G001,V-7f511bed,V-7f511bed,RULE_SCREEN,SCP0028 2회 저장 행 수,1,단독,코드,2026-11-20 13:00:29
 F7,F7-G002,V-aa162d7d,V-aa162d7d,RULE_SCREEN,SCP0028 저장 연계 테이블,1,단독,코드,2026-11-20 13:00:29
 F7,F7-G003,V-ba558c2a,V-ba558c2a,RULE_SCREEN,SCP0028 저장 연계·이력 표,1,단독,코드,2026-11-20 13:00:29
@@ -587,35 +616,35 @@ F8,F8-G001,V-8576fe4c,V-8576fe4c,RULE_SCREEN,SCP0028 수정 감사 컬럼,1,단�
 F8,F8-G002,V-db5046d9,V-db5046d9,RULE_SCREEN,SCP0028 저장 감사 필드,1,단독,코드,2026-11-20 13:00:29
 F8,F8-G003,V-eb542cf8,V-eb542cf8,RULE_SCREEN,SCP0028 이력 행 값,1,단독,코드,2026-11-20 13:00:29
 G03-WIRE,G03-WIRE-G001,T-522ba284,T-522ba284,TRACE,SCP0028 화면,1,단독,코드,2026-11-20 07:18:58
-G1,G1-G001,EG-0c9c840e,EG-0c9c840e,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_ROWS,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G002,EG-69d74bd7,EG-69d74bd7,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_LIKE,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G003,EG-6bc5611a,EG-6bc5611a,RULE_SCREEN,SCP0028 NULL 행 탈락 LIKE PKG_SCP0028,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G004,EG-7bf5ec98,EG-7bf5ec98,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_LIKE,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G005,EG-7bf74510,EG-7bf74510,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_ALL,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G006,EG-8c049599,EG-8c049599,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_LIKE,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G007,EG-9e42ccfd,EG-9e42ccfd,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_ALL,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G008,EG-a84a7224,EG-a84a7224,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_ALL,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G009,EG-af83b337,EG-af83b337,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_ROWS,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G010,EG-b6943f3b,EG-b6943f3b,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model PICK_SEARCH,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G011,EG-e7bd767e,EG-e7bd767e,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_ROWS,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G012,T-59af1afb,T-59af1afb,TRACE,`SetChangedControl` cascade (cs:158~171) · Division 변경 → From/To Site 재조회(divisionId 키) + reset,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G013,T-6c69b6ac,T-6c69b6ac,TRACE,"btnInput ""Input"" 일괄입력 팝업 (cs:260~286, R5) · BtnArea 커스텀 버튼(SubTitle `customButtons`) → 팝업 → GET_INPUT 후보(상시편집)",1,단독,코드,2026-11-25 02:06:37
-G1,G1-G014,T-7754adb7,T-7754adb7,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,단독,코드,2026-11-25 02:06:37
-G1,G1-G015,T-8c1a9dab,T-8c1a9dab,TRACE,FindButton (cs) · `hotkeyConfig.search` → handleSearch,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G016,T-9466f72f,T-9466f72f,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-11-25 02:06:37
-G1,G1-G017,T-b5cbb882,T-b5cbb882,TRACE,팝업 검색영역 + Find 버튼 (cs 상단 검색영역) · 공용 `SearchArea`(conditions 5칸 **size=4** = 한 줄 3칸) + 표준 Search 버튼 `LBL,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G018,T-c9e36f25,T-c9e36f25,TRACE,"SetDivisionAuthCheck (cs:131~132, R1) · Form `noAuth` 시 조회영역 disable + 안내, handleSearch Division 필수 가드",1,단독,코드,2026-11-25 02:06:37
-G1,G1-G019,V-602d9026,V-602d9026,SEARCH,조회조건 Valid,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G020,V-6f2c58ff,V-6f2c58ff,RULE_SCREEN,SCP0028 텍스트 부분일치 Model,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G021,V-86e7f1e2,V-86e7f1e2,ASIS,MSG00031,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G022,V-8968fb50,V-8968fb50,SEARCH,조회조건 Division*,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G023,V-8e065123,V-8e065123,SEARCH,조회조건 To Site,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G024,V-9e2b9258,V-9e2b9258,SEARCH,조회조건 Model,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G025,V-a89007be,V-a89007be,ASIS,MSG00284,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G026,V-a9349c2a,V-a9349c2a,SEARCH,조회조건 Operation Group,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G027,V-b56a59fa,V-b56a59fa,RULE_SCREEN,SCP0028 ALL 상태 조회,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G028,V-c096b37d,V-c096b37d,SEARCH,조회조건 Trans Mode,1,단독,코드,2026-11-25 02:06:37
-G1,G1-G029,V-dd4f9db4,V-dd4f9db4,SEARCH,조회조건 From Site,1,단독,코드,2026-11-25 02:06:37
+G1,G1-G001,EG-0c9c840e,EG-0c9c840e,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_ROWS,1,"ItembyDivision 팝업(Model)의 Material 전체값 필터(값 포함 행만)로, 같은 확인을 하는 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G002,EG-69d74bd7,EG-69d74bd7,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_LIKE,1,"ShipmentLotSize 팝업(Delete)의 LIKE 부분 일치로, Input 팝업과 대상 및 기대 행 수가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G003,EG-6bc5611a,EG-6bc5611a,RULE_SCREEN,SCP0028 NULL 행 탈락 LIKE PKG_SCP0028,1,"소스·메타 정적 점검(TB_FX_* 참조 0, ATTRIBUTE9 콤보 실존)으로, 화면 조회 측정과 방법이 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G004,EG-7bf5ec98,EG-7bf5ec98,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_LIKE,1,"ItembyDivision 팝업(Model)의 LIKE 부분 일치로, 메인 조회의 Model 부분일치와 대상이 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G005,EG-7bf74510,EG-7bf74510,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_ALL,1,"ShipmentLotSize 팝업(Input)의 조건 비움 재조회(기준 966행)로, 같은 기대의 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G006,EG-8c049599,EG-8c049599,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_LIKE,1,"ShipmentLotSize 팝업(Input)의 LIKE 부분 일치로, 전체값 필터 행과 입력 및 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G007,EG-9e42ccfd,EG-9e42ccfd,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_ALL,1,"ItembyDivision 팝업(Model)의 조건 비움 재조회(기준 9752행)로, 같은 기대의 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G008,EG-a84a7224,EG-a84a7224,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_ALL,1,"ShipmentLotSize 팝업(Delete)의 조건 비움 재조회(기준 393행)로, Input 팝업과 대상 및 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G009,EG-af83b337,EG-af83b337,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_ROWS,1,"ShipmentLotSize 팝업(Input)의 Model/Nickname 전체값 필터로, Delete 팝업과 대상 및 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G010,EG-b6943f3b,EG-b6943f3b,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model PICK_SEARCH,1,"팝업 선택값으로 메인 조회할 때 본문 키의 괄호 없음과 행 존재를 보는 확인으로, 일반 Model 조건 검사와 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G011,EG-e7bd767e,EG-e7bd767e,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_ROWS,1,"ShipmentLotSize 팝업(Delete)의 Model/Nickname 전체값 필터로, Input 팝업과 대상 및 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G012,T-59af1afb,T-59af1afb,TRACE,`SetChangedControl` cascade (cs:158~171) · Division 변경 → From/To Site 재조회(divisionId 키) + reset,1,"Division 변경 시 From/To Site 재조회와 reset을 보는 cascade 추적으로, 조건별 결과 행 검사와 성질이 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G013,T-6c69b6ac,T-6c69b6ac,TRACE,"btnInput ""Input"" 일괄입력 팝업 (cs:260~286, R5) · BtnArea 커스텀 버튼(SubTitle `customButtons`) → 팝업 → GET_INPUT 후보(상시편집)",1,"Input 버튼의 팝업 열림과 GET_INPUT 후보 상시편집 추적으로, 팝업 필터 검사와 성질이 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G014,T-7754adb7,T-7754adb7,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,"팝업 진입 시 'D'만 자동조회하고 'I'는 하지 않는지 보는 추적으로, 같은 확인을 하는 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G015,T-8c1a9dab,T-8c1a9dab,TRACE,FindButton (cs) · `hotkeyConfig.search` → handleSearch,1,"FindButton의 handleSearch 연결 추적으로, 같은 확인을 하는 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G016,T-9466f72f,T-9466f72f,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,"툴바 DeleteButton의 노출과 무동작 추적으로, Delete 팝업 행과 대상 요소가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G017,T-b5cbb882,T-b5cbb882,TRACE,팝업 검색영역 + Find 버튼 (cs 상단 검색영역) · 공용 `SearchArea`(conditions 5칸 **size=4** = 한 줄 3칸) + 표준 Search 버튼 `LBL,1,"팝업 검색영역 배치와 표준 Search 버튼 구성 추적으로, 팝업 조회 결과 검사와 성질이 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G018,T-c9e36f25,T-c9e36f25,TRACE,"SetDivisionAuthCheck (cs:131~132, R1) · Form `noAuth` 시 조회영역 disable + 안내, handleSearch Division 필수 가드",1,"권한 없을 때의 조회영역 disable·안내와 Division 필수 가드 추적으로, Division 값 변경 결과 검사와 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G019,V-602d9026,V-602d9026,SEARCH,조회조건 Valid,1,"Valid 조회조건의 결과 만족 검사로, 같은 조건을 보는 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G020,V-6f2c58ff,V-6f2c58ff,RULE_SCREEN,SCP0028 텍스트 부분일치 Model,1,"메인 Model 조건에 값의 일부만 입력하는 부분일치 검사로, 일반 Model 조건 변경 검사와 입력 방법 및 기대가 같다고 확신할 수 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G021,V-86e7f1e2,V-86e7f1e2,ASIS,MSG00031,1,"처리 결과가 'S'일 때의 MSG00031 메시지 검사로, MSG00284와 조건 및 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G022,V-8968fb50,V-8968fb50,SEARCH,조회조건 Division*,1,"Division 조회조건의 결과 만족 검사로, Division cascade·권한 추적 행과 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G023,V-8e065123,V-8e065123,SEARCH,조회조건 To Site,1,"To Site 조회조건의 결과 만족 검사로, From Site와 대상 조건이 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G024,V-9e2b9258,V-9e2b9258,SEARCH,조회조건 Model,1,"Model 조회조건의 일반적인 결과 만족 검사로, 부분일치 및 팝업 선택 행과 방법이 같다고 확신할 수 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G025,V-a89007be,V-a89007be,ASIS,MSG00284,1,"처리 결과가 'S'가 아닐 때의 MSG00284 메시지 검사로, MSG00031과 조건 및 기대가 달라 단독.",AI,2026-12-01 21:40:57
+G1,G1-G026,V-a9349c2a,V-a9349c2a,SEARCH,조회조건 Operation Group,1,"Operation Group 조회조건의 결과 만족 검사로, 같은 조건을 보는 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G027,V-b56a59fa,V-b56a59fa,RULE_SCREEN,SCP0028 ALL 상태 조회,1,"ALL 상태 그대로 필수 안내 없이 조회되는지 보는 검사로, 같은 기대의 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G028,V-c096b37d,V-c096b37d,SEARCH,조회조건 Trans Mode,1,"Trans Mode 조회조건의 결과 만족 검사로, 같은 조건을 보는 다른 행이 없어 단독.",AI,2026-12-01 21:40:57
+G1,G1-G029,V-dd4f9db4,V-dd4f9db4,SEARCH,조회조건 From Site,1,"From Site 조회조건의 결과 만족 검사로, To Site와 대상 조건이 달라 단독.",AI,2026-12-01 21:40:57
 G2,G2-G001,V-0a1e0c9f,V-0a1e0c9f,SEARCH,조회조건 Division*,1,"조회조건 Division*만 대상으로 하는 행이고, 이 조건을 대상으로 하는 다른 행은 없다.",AI,2026-11-20 13:00:50
 G2,G2-G002,V-0cb5ad1c,V-0cb5ad1c,SEARCH,조회조건 Operation Group,1,조회조건 Operation Group만 대상으로 하는 행이라 다른 조건 행과 요소가 다르다.,AI,2026-11-20 13:00:50
 G2,G2-G003,V-506dfa50,V-506dfa50,SEARCH,조회조건 Trans Mode,1,조회조건 Trans Mode만 대상으로 하는 행이라 다른 조건 행과 요소가 다르다.,AI,2026-11-20 13:00:50
@@ -646,35 +675,38 @@ G4,G4-G017,T-c84f6550,T-c84f6550,TRACE,cboDivision / Division / Div. / Div,1,메
 G4,G4-G018,T-d8b53e0a,T-d8b53e0a,TRACE,cboOperationGroup / Operation Group / Operation group,1,메인 화면 Operation Group 조건 단독 추적 행이다.,AI,2026-11-20 13:01:12
 G4,G4-G019,T-f67deb05,T-f67deb05,TRACE,clbTransMode / Trans Mode,1,메인 화면 Trans Mode 조건 단독 추적 행이다.,AI,2026-11-20 13:01:12
 G4,G4-G020,V-6ba6160a,V-6ba6160a,RULE_SCREEN,SCP0028 돋보기 위치,1,돋보기 버튼 위치를 보는 시각 확인으로 다른 행과 기대가 다르다.,AI,2026-11-20 13:01:12
-G5,G5-G001,EG-30a77e98,EG-30a77e98,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete PERIOD,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G002,EG-3312dae6,EG-3312dae6,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model CORNERS,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G003,EG-4271840d,EG-4271840d,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_ARG,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G004,EG-6ce9009f,EG-6ce9009f,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_ARG,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G005,EG-6f00d86c,EG-6f00d86c,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DIV_FIXED,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G006,EG-7070bcc6,EG-7070bcc6,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input PERIOD,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G007,EG-8bbf1461,EG-8bbf1461,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DIV_FIXED,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G008,EG-8dca56be,EG-8dca56be,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model PERIOD,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G009,EG-a6dd5cd7,EG-a6dd5cd7,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_ARG,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G010,EG-c404de5e,EG-c404de5e,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DIV_FIXED,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G011,T-247bdc3c,T-247bdc3c,TRACE,clbFromSite / From Site,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G012,T-3a8b1d0e,T-3a8b1d0e,TRACE,팝업 검색영역 + Find 버튼 (cs 상단 검색영역) · 공용 `SearchArea`(conditions 5칸 **size=4** = 한 줄 3칸) + 표준 Search 버튼 `LBL,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G013,T-3dbd9fe5,T-3dbd9fe5,TRACE,TRANS_MODE_CODE / Trans Mode,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G014,T-47a23fbe,T-47a23fbe,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G015,T-484c739b,T-484c739b,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,단독,코드,2026-11-25 02:06:37
-G5,G5-G016,T-4c9f8629,T-4c9f8629,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-11-25 02:06:37
-G5,G5-G017,T-57afcab2,T-57afcab2,TRACE,clbToSite / To Site,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G018,T-a806b129,T-a806b129,TRACE,P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP · 6 (division/opGroup/from/to/item/actionFlag),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G019,V-26b0134a,V-26b0134a,ASIS,new SCM0002_ItembyDivisionPopup(),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G020,V-46f73ab8,V-46f73ab8,ASIS,popItem.ShowDialog(),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G021,V-480372c9,V-480372c9,ASIS,"popItem.Form_Load(""D"", sDivision_id.ToString())",1,단독,코드,2026-11-25 02:06:37
-G5,G5-G022,V-4ad19f40,V-4ad19f40,ASIS,new SCM0002_ShipmentLotSizePopup(),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G023,V-86b2f489,V-86b2f489,ASIS,"popItem.Form_Load(""I"", sDivision_id.ToString())",1,단독,코드,2026-11-25 02:06:37
-G5,G5-G024,V-99331be4,V-99331be4,SEARCH,조회조건 Model,1,단독,코드,2026-11-25 02:06:37
-G5,G5-G025,V-99c509aa,V-99c509aa,ASIS,new SCM0002_ShipmentLotSizePopup(),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G026,V-b9f0504a,V-b9f0504a,ASIS,popItem.ShowDialog(),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G027,V-dc8f2fac,V-dc8f2fac,ASIS,"popItem.Form_Load(true, division, sScmSite, sProject, sItemId)",1,단독,코드,2026-11-25 02:06:37
-G5,G5-G028,V-e06826aa,V-e06826aa,ASIS,popItem.ShowDialog(),1,단독,코드,2026-11-25 02:06:37
-G5,G5-G029,V-f7f4012a,V-f7f4012a,RULE_SCREEN,SCP0028 Excel 양식 버킷,1,단독,코드,2026-11-25 02:06:37
+G5,G5-G001,EG-30a77e98,EG-30a77e98,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete PERIOD,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G002,EG-3312dae6,EG-3312dae6,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model CORNERS,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G003,EG-4271840d,EG-4271840d,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model FILTER_ARG,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G004,EG-6ce9009f,EG-6ce9009f,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete FILTER_ARG,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G005,EG-6f00d86c,EG-6f00d86c,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DIV_FIXED,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G006,EG-7070bcc6,EG-7070bcc6,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input PERIOD,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G007,EG-7f5aeace,EG-7f5aeace,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model TEXT_PASS,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G008,EG-8bbf1461,EG-8bbf1461,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DIV_FIXED,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G009,EG-8dca56be,EG-8dca56be,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model PERIOD,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G010,EG-a6dd5cd7,EG-a6dd5cd7,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input FILTER_ARG,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G011,EG-c404de5e,EG-c404de5e,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DIV_FIXED,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G012,EG-c8e7c2ee,EG-c8e7c2ee,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input CORNERS,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G013,EG-ee3ec347,EG-ee3ec347,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete CORNERS,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G014,T-247bdc3c,T-247bdc3c,TRACE,clbFromSite / From Site,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G015,T-3a8b1d0e,T-3a8b1d0e,TRACE,팝업 검색영역 + Find 버튼 (cs 상단 검색영역) · 공용 `SearchArea`(conditions 5칸 **size=4** = 한 줄 3칸) + 표준 Search 버튼 `LBL,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G016,T-3dbd9fe5,T-3dbd9fe5,TRACE,TRANS_MODE_CODE / Trans Mode,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G017,T-47a23fbe,T-47a23fbe,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G018,T-484c739b,T-484c739b,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,단독,코드,2026-12-01 21:40:42
+G5,G5-G019,T-4c9f8629,T-4c9f8629,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,단독,코드,2026-12-01 21:40:42
+G5,G5-G020,T-57afcab2,T-57afcab2,TRACE,clbToSite / To Site,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G021,T-a806b129,T-a806b129,TRACE,P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP · 6 (division/opGroup/from/to/item/actionFlag),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G022,V-26b0134a,V-26b0134a,ASIS,new SCM0002_ItembyDivisionPopup(),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G023,V-46f73ab8,V-46f73ab8,ASIS,popItem.ShowDialog(),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G024,V-480372c9,V-480372c9,ASIS,"popItem.Form_Load(""D"", sDivision_id.ToString())",1,단독,코드,2026-12-01 21:40:42
+G5,G5-G025,V-4ad19f40,V-4ad19f40,ASIS,new SCM0002_ShipmentLotSizePopup(),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G026,V-86b2f489,V-86b2f489,ASIS,"popItem.Form_Load(""I"", sDivision_id.ToString())",1,단독,코드,2026-12-01 21:40:42
+G5,G5-G027,V-99331be4,V-99331be4,SEARCH,조회조건 Model,1,단독,코드,2026-12-01 21:40:42
+G5,G5-G028,V-99c509aa,V-99c509aa,ASIS,new SCM0002_ShipmentLotSizePopup(),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G029,V-b9f0504a,V-b9f0504a,ASIS,popItem.ShowDialog(),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G030,V-dc8f2fac,V-dc8f2fac,ASIS,"popItem.Form_Load(true, division, sScmSite, sProject, sItemId)",1,단독,코드,2026-12-01 21:40:42
+G5,G5-G031,V-e06826aa,V-e06826aa,ASIS,popItem.ShowDialog(),1,단독,코드,2026-12-01 21:40:42
+G5,G5-G032,V-f7f4012a,V-f7f4012a,RULE_SCREEN,SCP0028 Excel 양식 버킷,1,단독,코드,2026-12-01 21:40:42
 G6,G6-G001,T-085f39dd,T-085f39dd,TRACE,clbFromSite / From Site,1,단독,코드,2026-11-20 13:00:51
 G6,G6-G002,T-38f907e2,T-38f907e2,TRACE,txtItemId / Model / Item Id,1,단독,코드,2026-11-20 13:00:51
 G6,G6-G003,T-482ab29e,T-482ab29e,TRACE,`SetChangedControl` cascade (cs:158~171) · Division 변경 → From/To Site 재조회(divisionId 키) + reset,1,단독,코드,2026-11-20 13:00:51
@@ -776,34 +808,34 @@ H3,H3-G014,T-8f5bdd5a,T-8f5bdd5a,TRACE,Query(ds) FindData (cs:368) · `useTabPro
 H3,H3-G015,T-a49f8dfc,T-a49f8dfc,TRACE,"LockColumn(DIV..TRANS,234)/(audit,235)/(0..max,369) · `canEdit && isLotSizeCellEditable(binding)` beginningEdit cancel",1,단독,코드,2026-11-20 13:00:59
 H3,H3-G016,V-4edb4ebc,V-4edb4ebc,RULE_SCREEN,SCP0028 입력 중 병합 해제,1,단독,코드,2026-11-20 13:00:59
 H3,H3-G017,V-67a5a89e,V-67a5a89e,RULE_SCREEN,SCP0028 계층 병합 중간 미병합,1,단독,코드,2026-11-20 13:00:59
-H4,H4-G001,EG-176fe5e0,EG-176fe5e0,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input LAYOUT_SCROLL,1,"ShipmentLotSizePopup을 Input 버튼으로 열었을 때의 스크롤 검사이며, Delete로 연 팝업은 상태가 다를 수 있어 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G002,EG-1a5a4d45,EG-1a5a4d45,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input LAYOUT_VIEW,1,"ShipmentLotSizePopup을 Input 버튼으로 열었을 때 뷰포트 안에 있는지 보는 검사이며, Delete로 연 경우와 상태가 다를 수 있어 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G003,EG-1b00a92f,EG-1b00a92f,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete LAYOUT_SCROLL,1,"ShipmentLotSizePopup을 Delete 버튼으로 열었을 때의 스크롤 검사로, Input 쪽과 상태가 다를 수 있어 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G004,EG-3c0db5c9,EG-3c0db5c9,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model RESIZE_MAX,1,"ItembyDivisionPopup 최대 크기 조절 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G005,EG-45768452,EG-45768452,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DRAG,1,"ItembyDivisionPopup을 화면 밖으로 드래그하는 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G006,EG-5387cb21,EG-5387cb21,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model RESIZE_W,1,"ItembyDivisionPopup 가로 조절 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G007,EG-598dcb4c,EG-598dcb4c,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete LAYOUT_VIEW,1,"ShipmentLotSizePopup을 Delete 버튼으로 열었을 때 뷰포트 안에 있는지 보는 검사로, 여는 버튼(상태)이 달라 Input 쪽과 묶지 않는다.",AI,2026-11-25 02:07:01
-H4,H4-G008,EG-62b99a40,EG-62b99a40,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input RESIZE_MAX,1,"Input 버튼으로 연 팝업의 최대 조절 검사이며, 기대 결과가 '뷰포트 제한'으로 Delete 쪽('닫기 보임' 포함)과 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G009,EG-6484f732,EG-6484f732,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input RESIZE_W,1,"Input 버튼으로 연 팝업의 가로 조절 검사이며, 기대 결과에 높이 810이 없어 Delete 쪽과 기대가 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G010,EG-69e6afb2,EG-69e6afb2,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DRAG_BACK,1,"Input 버튼으로 연 팝업의 반대 방향 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G011,EG-7aff185e,EG-7aff185e,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DRAG_BACK,1,"ItembyDivisionPopup 반대 방향 드래그 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G012,EG-7c065345,EG-7c065345,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DRAG,1,"Input 버튼으로 연 팝업의 화면 밖 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G013,EG-89567901,EG-89567901,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete RESIZE_MIN,1,"Delete 버튼으로 연 팝업의 축소 검사로, 여는 버튼(상태)이 달라 Input 쪽과 묶지 않는다.",AI,2026-11-25 02:07:01
-H4,H4-G014,EG-9a56f5ab,EG-9a56f5ab,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DRAG,1,"Delete 버튼으로 연 팝업의 화면 밖 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G015,EG-a8934499,EG-a8934499,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model LAYOUT_VIEW,1,"ItembyDivisionPopup이 뷰포트 안에 있는지 보는 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G016,EG-d52e6cd3,EG-d52e6cd3,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete RESIZE_MAX,1,"Delete 버튼으로 연 팝업의 크게 조절 검사이며, 기대 결과가 Input 쪽 RESIZE_MAX와 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G017,EG-e793d7c4,EG-e793d7c4,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model LAYOUT_SCROLL,1,"ItembyDivisionPopup 스크롤 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G018,EG-ede85c8d,EG-ede85c8d,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DRAG_BACK,1,"Delete 버튼으로 연 팝업의 반대 방향 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G019,EG-ef7af61a,EG-ef7af61a,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model RESIZE_MIN,1,"ItembyDivisionPopup 축소 검사로, 대상 팝업이 다르므로 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G020,EG-f094b59b,EG-f094b59b,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input RESIZE_MIN,1,"Input 버튼으로 연 팝업의 축소 검사로, 여는 버튼(상태)이 달라 Delete 쪽과 묶지 않는다.",AI,2026-11-25 02:07:01
-H4,H4-G021,EG-f1dcb664,EG-f1dcb664,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete RESIZE_W,1,"Delete 버튼으로 연 팝업의 가로 조절(810 유지) 검사로, Input 쪽과 기대가 달라 단독으로 둔다.",AI,2026-11-25 02:07:01
-H4,H4-G022,T-ece165f6,T-ece165f6,TRACE,SCP0028 화면,1,대조표 컬럼 너비(as-is/to-be)를 추적하는 행이라 성질이 달라 묶지 않는다.,AI,2026-11-25 02:07:01
-H4,H4-G023,V-1dd68872,V-1dd68872,RULE_SCREEN,SCP0028 화면,1,"스크롤바, 최소 크기, 조회조건 높이 36px를 한 번에 보는 복합 기대이고 조회 전후 조건도 없어, 조회 뒤 스크롤 검사와 다르다.",AI,2026-11-25 02:07:01
-H4,H4-G024,V-225e806d,V-225e806d,RULE_SCREEN,SCP0028 헤더 글자 잘림,1,"조회 뒤 헤더 글자가 잘리는지 보는 검사로, 다른 행과 대상이 다르다.",AI,2026-11-25 02:07:01
-H4,H4-G025,V-5b9b110e,V-5b9b110e,RULE_SCREEN,SCP0028 불필요 스크롤,1,"조회 뒤 페이지·그리드 바깥 스크롤만 보는 검사로, 상태와 기대가 V-1dd68872와 다르다.",AI,2026-11-25 02:07:01
-H4,H4-G026,V-8a4bb82a,V-8a4bb82a,RULE_SCREEN,SCP0028 헤더 높이 유지,1,"조회·Division 전환 전후 헤더 높이를 비교하는 검사로, 대상과 기대가 다르다.",AI,2026-11-25 02:07:01
-H4,H4-G027,V-9e35a1d4,V-9e35a1d4,RULE_SCREEN,SCP0028 조회조건 겹침 1920,1,"화면 폭 1920에서 조회조건 칸 겹침을 보는 검사로, 폭 조건이 1366과 다르다.",AI,2026-11-25 02:07:01
-H4,H4-G028,V-abf7496d,V-abf7496d,RULE_SCREEN,SCP0028 조회조건 겹침 1366,1,"화면 폭 1366에서 조회조건 칸 겹침을 보는 검사로, 폭 조건이 1920과 다르다.",AI,2026-11-25 02:07:01
+H4,H4-G001,EG-176fe5e0,EG-176fe5e0,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input LAYOUT_SCROLL,1,"ShipmentLotSize 팝업 Input 모드의 스크롤 확인이며, Input 은 From Site 필수 표시·자동조회 없음으로 Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G002,EG-1a5a4d45,EG-1a5a4d45,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input LAYOUT_VIEW,1,"ShipmentLotSize 팝업 Input 모드의 뷰포트 확인으로, Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G003,EG-1b00a92f,EG-1b00a92f,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete LAYOUT_SCROLL,1,"ShipmentLotSize 팝업 Delete 모드의 스크롤 확인이며, Delete 는 열릴 때 자동조회로 그리드가 채워져 Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G004,EG-3c0db5c9,EG-3c0db5c9,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model RESIZE_MAX,1,ItembyDivision 팝업의 최대 크기 조절 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G005,EG-45768452,EG-45768452,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DRAG,1,ItembyDivision 팝업의 화면 밖 드래그 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G006,EG-5387cb21,EG-5387cb21,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model RESIZE_W,1,ItembyDivision 팝업의 가로 조절 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G007,EG-598dcb4c,EG-598dcb4c,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete LAYOUT_VIEW,1,"ShipmentLotSize 팝업 Delete 모드의 뷰포트 확인으로, Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G008,EG-62b99a40,EG-62b99a40,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input RESIZE_MAX,1,"ShipmentLotSize 팝업 Input 모드의 최대 크기 조절 확인으로, Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G009,EG-6484f732,EG-6484f732,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input RESIZE_W,1,"ShipmentLotSize 팝업 Input 모드의 가로 조절 확인으로, Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G010,EG-69e6afb2,EG-69e6afb2,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DRAG_BACK,1,"ShipmentLotSize 팝업 Input 모드의 반대 방향 드래그 확인으로, Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G011,EG-7aff185e,EG-7aff185e,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model DRAG_BACK,1,ItembyDivision 팝업의 반대 방향 드래그 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G012,EG-7c065345,EG-7c065345,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input DRAG,1,"ShipmentLotSize 팝업 Input 모드의 화면 밖 드래그 확인으로, Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G013,EG-89567901,EG-89567901,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete RESIZE_MIN,1,"ShipmentLotSize 팝업 Delete 모드의 축소 겹침 확인으로, 필수 표시가 없는 등 Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G014,EG-9a56f5ab,EG-9a56f5ab,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DRAG,1,"ShipmentLotSize 팝업 Delete 모드의 화면 밖 드래그 확인으로, Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G015,EG-a8934499,EG-a8934499,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model LAYOUT_VIEW,1,ItembyDivision 팝업의 뷰포트 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G016,EG-d52e6cd3,EG-d52e6cd3,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete RESIZE_MAX,1,"ShipmentLotSize 팝업 Delete 모드의 최대 크기 조절 확인으로, Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G017,EG-e793d7c4,EG-e793d7c4,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model LAYOUT_SCROLL,1,ItembyDivision 팝업의 스크롤 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G018,EG-ede85c8d,EG-ede85c8d,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete DRAG_BACK,1,"ShipmentLotSize 팝업 Delete 모드의 반대 방향 드래그 확인으로, Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G019,EG-ef7af61a,EG-ef7af61a,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model RESIZE_MIN,1,ItembyDivision 팝업의 축소 겹침 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G020,EG-f094b59b,EG-f094b59b,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input RESIZE_MIN,1,"ShipmentLotSize 팝업 Input 모드의 축소 겹침 확인으로, 필수 표시가 있는 등 Delete 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G021,EG-f1dcb664,EG-f1dcb664,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete RESIZE_W,1,"ShipmentLotSize 팝업 Delete 모드의 가로 조절 확인으로, Input 모드와 상태가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G022,T-ece165f6,T-ece165f6,TRACE,SCP0028 화면,1,대조표 4행(컬럼 폭 등)을 추적하는 행으로 화면 스크롤·높이 규칙과 확인 성질이 달라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G023,V-1dd68872,V-1dd68872,RULE_SCREEN,SCP0028 화면,1,스크롤바·최소 크기·조회조건 높이를 함께 보는 복합 행으로 기대가 같은 행이 없어 단독.,AI,2026-12-01 21:41:26
+H4,H4-G024,V-225e806d,V-225e806d,RULE_SCREEN,SCP0028 헤더 글자 잘림,1,헤더 글자 잘림 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G025,V-5b9b110e,V-5b9b110e,RULE_SCREEN,SCP0028 불필요 스크롤,1,"조회 뒤의 불필요 스크롤만 보는 행으로, 복합 행 V-1dd68872 와 조건·기대 범위가 달라 단독.",AI,2026-12-01 21:41:26
+H4,H4-G026,V-8a4bb82a,V-8a4bb82a,RULE_SCREEN,SCP0028 헤더 높이 유지,1,조회·Division 전환 전후의 헤더 높이 확인은 이 행뿐이라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G027,V-9e35a1d4,V-9e35a1d4,RULE_SCREEN,SCP0028 조회조건 겹침 1920,1,폭 1920 의 조회조건 겹침 확인으로 폭 1366 행과 상태가 달라 단독.,AI,2026-12-01 21:41:26
+H4,H4-G028,V-abf7496d,V-abf7496d,RULE_SCREEN,SCP0028 조회조건 겹침 1366,1,폭 1366 의 조회조건 겹침 확인으로 폭 1920 행과 상태가 달라 단독.,AI,2026-12-01 21:41:26
 H5,H5-G001,EG-45e90381,EG-45e90381,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model TITLE,1,단독,코드,2026-11-20 13:01:12
 H5,H5-G002,EG-6361a825,EG-6361a825,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete TITLE,1,단독,코드,2026-11-20 13:01:12
 H5,H5-G003,EG-c81d145e,EG-c81d145e,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input TITLE,1,단독,코드,2026-11-20 13:01:12
@@ -998,7 +1030,8 @@ K1,K1-G011,V-1f6042d3,V-1f6042d3,RULE_SCREEN,SCP0028 정렬 상태 Copy·Hide,1,
 K1,K1-G012,V-46adcb8d,V-46adcb8d,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-20 21:41:46
 K1,K1-G013,V-a6d2a7df,V-a6d2a7df,RULE_SCREEN,SCP0028 필터 유지 재조회,1,단독,코드,2026-11-20 21:41:46
 K1,K1-G014,V-e0f9b50c,V-e0f9b50c,RULE_SCREEN,SCP0028 필터 편집기 항목,1,단독,코드,2026-11-20 21:41:46
-K2,K2-G001,V-b685dddf,V-b685dddf,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-11-25 02:06:43
+K2,K2-G001,EG-45863dbe,EG-45863dbe,RULE_SCREEN,SCP0028 EG395 SCP0028 저장 후 비움,1,단독,코드,2026-12-01 21:40:43
+K2,K2-G002,V-b685dddf,V-b685dddf,RULE_SCREEN,SCP0028 화면,1,단독,코드,2026-12-01 21:40:43
 K3,K3-G001,EG-c86c09ca,EG-c86c09ca,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Input GRID_KEYS,1,단독,코드,2026-11-20 21:41:46
 K3,K3-G002,EG-d437848c,EG-d437848c,RULE_SCREEN,SCP0028 팝업 SCM0002_ItembyDivisionPopup COND:Model GRID_KEYS,1,단독,코드,2026-11-20 21:41:46
 K3,K3-G003,EG-e192f929,EG-e192f929,RULE_SCREEN,SCP0028 팝업 SCM0002_ShipmentLotSizePopup BTN:Delete GRID_KEYS,1,단독,코드,2026-11-20 21:41:46
@@ -1061,16 +1094,16 @@ M4,M4-G011,T-8ef356b6,T-8ef356b6,TRACE,btnInput,1,"btnInput 버튼의 추적 행
 M4,M4-G012,T-8f84f97b,T-8f84f97b,TRACE,"**toolbar DeleteButton remove-new (cs:213~224, R4)** · `hotkeyConfig.delete = () => undefined` (버튼 노출+무동작)",1,툴바 Delete 버튼이 보이기만 하고 동작하지 않는지 확인하는 행이라 기대가 다르다.,AI,2026-11-20 13:01:30
 M4,M4-G013,T-beee3244,T-beee3244,TRACE,"팝업 Form_Load `//FindData();` (cs:146) · **'D' 만 진입 자동조회, 'I' 는 자동조회 없음**(AS-IS 파리티 복원)",1,"팝업이 열릴 때 자동조회하는지('D'만 조회, 'I'는 조회 없음) 확인하는 행으로, 상태와 기대가 다르다.",AI,2026-11-20 13:01:30
 M4,M4-G014,T-fde69078,T-fde69078,TRACE,**팝업 OK `SaveData` (cs:308~369)** · `handleConfirm` — 그리드 0행→`MSG01091` / 체크 0건→`MSG00014` / 'D' 삭제확인→`MSG,1,팝업 OK의 검증 메시지(MSG01091/MSG00014/MSG00683)와 체크한 행 반환을 확인하는 행이라 PICK_OK의 '대상 칸에 선택값' 기대와 다르다. 확신이 없어 단독으로 둔다.,AI,2026-11-20 13:01:30
-MS1,MS1-G001,V-08ec4f80,V-08ec4f80,MSG,MSG00004,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G002,V-1a428856,V-1a428856,MSG,MSG00284,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G003,V-1c79fc25,V-1c79fc25,MSG,MSG00006,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G004,V-2692f262,V-2692f262,MSG,MSG00031,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G005,V-285fe540,V-285fe540,MSG,MSG00084,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G006,V-43018ae7,V-43018ae7,MSG,MSG00004,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G007,V-6102c1f2,V-6102c1f2,MSG,MSG00133,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G008,V-98e58390,V-98e58390,MSG,MSG00004,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G009,V-bbc7bc80,V-bbc7bc80,MSG,MSG00133,1,단독,코드,2026-11-20 16:01:46
-MS1,MS1-G010,V-ff130081,V-ff130081,MSG,MSG00099,1,단독,코드,2026-11-20 16:01:46
+MS1,MS1-G001,V-08ec4f80,V-08ec4f80,MSG,MSG00004,1,"SaveData 경로의 MSG00004 이며, BRANCH 행과 같은 호출인지 확인되지 않아 단독으로 둔다.",AI,2026-12-01 21:41:20
+MS1,MS1-G002,V-98e58390,V-98e58390,MSG,MSG00004,1,"SaveData 경로(BRANCH)의 MSG00004 이며, 분기 조건이 달라 별도 발생 지점일 수 있어 단독으로 둔다.",AI,2026-12-01 21:41:20
+MS1,MS1-G003,V-43018ae7,V-43018ae7,MSG,MSG00004,1,"FindDelete 경로(BRANCH)의 MSG00004 로, SaveData 의 MSG00004 와 실행 경로가 달라 단독으로 둔다.",AI,2026-12-01 21:41:20
+MS1,MS1-G004,V-6102c1f2,V-6102c1f2,MSG,MSG00133,1,"SaveData 경로(BRANCH)의 MSG00133 이며, 저장 시 MSG00133 검사가 base 흐름과 화면에 각각 있어 일반 경로 행과 같은 지점인지 확신할 수 없어 단독으로 둔다.",AI,2026-12-01 21:41:20
+MS1,MS1-G005,V-bbc7bc80,V-bbc7bc80,MSG,MSG00133,1,"SaveData 경로의 MSG00133 이며, BRANCH 행과 같은 검사 지점인지 확신할 수 없어 단독으로 둔다.",AI,2026-12-01 21:41:20
+MS1,MS1-G006,V-1a428856,V-1a428856,MSG,MSG00284,1,"FindDelete 경로의 MSG00284 로, 같은 메시지를 다루는 다른 행이 없다.",AI,2026-12-01 21:41:20
+MS1,MS1-G007,V-1c79fc25,V-1c79fc25,MSG,MSG00006,1,"SaveData 경로의 MSG00006 으로, 같은 메시지를 다루는 다른 행이 없다.",AI,2026-12-01 21:41:20
+MS1,MS1-G008,V-2692f262,V-2692f262,MSG,MSG00031,1,"FindDelete 경로의 MSG00031 로, 같은 메시지를 다루는 다른 행이 없다.",AI,2026-12-01 21:41:20
+MS1,MS1-G009,V-285fe540,V-285fe540,MSG,MSG00084,1,"checkValidSize 경로의 MSG00084 로, 같은 메시지를 다루는 다른 행이 없다.",AI,2026-12-01 21:41:20
+MS1,MS1-G010,V-ff130081,V-ff130081,MSG,MSG00099,1,"checkValidSize 경로의 MSG00099 로, 같은 경로의 MSG00084 와 검증 조건과 메시지가 다르다.",AI,2026-12-01 21:41:20
 N1,N1-G001,EG-e18fa1ad,EG-e18fa1ad,RULE_SCREEN,SCP0028 기준정보 키 존재 SCM_ADM_LOOKUP_MASTER_DETAIL,1,단독,코드,2026-11-20 13:01:23
 N1,N1-G002,V-965ac2dd,V-965ac2dd,RULE_SCREEN,SCP0028 조건 후보 기호 일색,1,단독,코드,2026-11-20 13:01:23
 N1,N1-G003,V-c80495b1,V-c80495b1,RULE_SCREEN,SCP0028 센티널 표시,1,단독,코드,2026-11-20 13:01:23

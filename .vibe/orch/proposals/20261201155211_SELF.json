@@ -1,0 +1,30 @@
+{
+  "id": "20261201155211_SELF",
+  "at": "2026-12-01T15:52:11+09:00",
+  "ms": 1796107931976,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn editbutton n 월 칸 비교 해석 추가 n자리 월 칸",
+  "title": "DMF0020 EditButton:1002 월 칸 비교 해석 추가(8자리 월 칸)",
+  "evidence": "DMF0020_SalesFuturePrice.cs:964~1002 비교 왼쪽 6자리, 오른쪽은 M_ 뒤 8자리(dbo.DMF0020_GET_SPREAD_TITLE.sql:126, 266, 저장 결과 M_20261001). TO-BE SP 사본 P_DMF0020_GET_SCM_MST_FUTURE_PRICE:1035, 1062 도 8자리. LockColumn2 는 T765 해석 대상 밖",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "condeval.ts(저장소 안 위치 미확인)"
+  ],
+  "before_after": "전: RAW 로 남아 평가 불가. 후: 최신 DB 원문으로 TO-BE 자릿수를 확인한 뒤, 8자리 칸 이름과 6자리 값의 비교를 원문 그대로 거짓으로 해석",
+  "verify": "facts_lockrules.py --selftest, condeval selftest, lockfacts_scan.py --regen-compare --ids DMF0020, L2 1건 감소",
+  "rollback": "추가한 해석과 시험을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

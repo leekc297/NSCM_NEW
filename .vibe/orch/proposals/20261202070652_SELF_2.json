@@ -1,0 +1,29 @@
+{
+  "id": "20261202070652_SELF_2",
+  "at": "2026-12-02T07:06:52+09:00",
+  "ms": 1796162812705,
+  "source": "self",
+  "status": "pending",
+  "sig": "조건 계획을 팝업 권한 저장 시험에도 적용 findrowacrossdivisions popknrun 팝업 필수 콤보",
+  "title": "조건 계획을 팝업, 권한, 저장 시험에도 적용(findRowAcrossDivisions, popk3run, 팝업 필수 콤보)",
+  "evidence": "findRowAcrossDivisions 호출 _verify.spec.ts:1229, 2121 이 Division 후보를 전부 25초 대기로 순회. 팝업은 popk3run.ts:107 fillPopRows 가 후보 6개 순회. SSP0005 eg_chain 1273.9초(앞 5회 중앙값 665초)",
+  "targets": [
+    "tools/E2E/lib/condplan.ts (신규)",
+    "tools/E2E/lib/popk3run.ts",
+    "tools/E2E/lib/smoke-extra.ts"
+  ],
+  "before_after": "전: 팝업과 행 찾기는 계획을 보지 않음. 후: cond_plan.json 에 있는 팝업 조회 조건과 Division 별 행 수를 순서대로 먼저 시도하고, 채택은 다시 조회해 행이 나온 때만. 없으면 종전 순회. 20261202011202_SELF_2, 20261202011203_SELF 뒤에 반영",
+  "verify": "node tools/E2E/lib/condplan.selftest.js 팝업 표본 추가분 통과, 기존 popk3run 관련 selftest 가 있으면 통과",
+  "rollback": "두 파일 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/E2E/lib/condplan.ts(VMO 반영 20261202070652_SELF), tools/E2E/lib/smoke-extra.ts(VMO 반영 20261202070652_SELF)"
+}

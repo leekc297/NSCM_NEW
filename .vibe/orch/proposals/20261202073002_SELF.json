@@ -1,0 +1,29 @@
+{
+  "id": "20261202073002_SELF",
+  "at": "2026-12-02T07:30:02+09:00",
+  "ms": 1796164202354,
+  "source": "self",
+  "status": "pending",
+  "sig": "n화면 적용 전후 비교 집계를 timing_report.py 에 추가",
+  "title": "4화면 적용 전후 비교 집계를 timing_report.py 에 추가",
+  "evidence": "이번 집계 스크립트는 C:/Users/LG/AppData/Local/Temp/ckspeed_gen.py 에만 있음",
+  "targets": [
+    "tools/Harness/verify/timing_report.py"
+  ],
+  "before_after": "전: 실행 1회 집계만. 후: 두 run_at 을 받아 단계, 시험, waitWhy 합을 비교 출력",
+  "verify": "이번 문서 값과 같은 run_at 으로 돌려 대조",
+  "rollback": "함수 제거",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070657_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

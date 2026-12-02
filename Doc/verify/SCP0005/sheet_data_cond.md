@@ -1,6 +1,6 @@
 # SCP0005 시트별 데이터 조건
 
-- 측정 2026-11-27 12:21:50 · sqllog_calls.json GET 호출 재실행(TO-BE 사내 Oracle · AS-IS MSSQL .env.asis)
+- 측정 2026-11-30 23:03:26 · sqllog_calls.json GET 호출 재실행(TO-BE 사내 Oracle · AS-IS MSSQL .env.asis)
 - Division 후보(combo_runtime.json) 없음
 
 | 시트 | 양쪽 행 있는 Div | TO-BE 행 있는 Div | TO-BE 최대 | AS-IS 최대 |

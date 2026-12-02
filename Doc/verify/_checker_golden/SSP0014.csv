@@ -4,6 +4,6 @@ V-ff3dfb86,G4,스냅샷 조회조건 공용 기간 칸 구조·아이콘,NOT_RUN
 V-a0fe69cd,G4,SSP0014 스냅샷 조회조건 Div 40,PASS,[재실측 스냅샷 조회조건] 기준 Doc\verify\SSP0014\snap\golden\조회조건_Div_40.aria.yml ↔ 실측 일치 · ,2026-11-25 02:19,사용자(대화),2026-11-25 02:19,user
 V-3bb51520,K4,SSP0014 스냅샷 버튼 Div 40,NOT_RUN,,2026-11-25 02:11,,,checker
 V-37ad8c90,A5,SSP0014 스냅샷 헤더 Shipment Model PIC,PASS,[재실측 스냅샷 헤더] 기준 Doc\verify\SSP0014\snap\golden\헤더_Shipment_Model_PIC.txt ↔ 실측 일치,2026-11-25 02:19,사용자(대화),2026-11-25 02:19,user
-V-808a747c,H6,SSP0014 스냅샷 팝업 Model/Nickname,FAIL,[재실측 스냅샷 팝업] 기준 Doc\verify\SSP0014\snap\golden\팝업_Model_Nickname.aria.yml ↔ 실측 D,2026-11-25 02:19,사용자(대화),2026-11-25 02:19,user
+V-808a747c,H6,SSP0014 스냅샷 팝업 Model/Nickname,PASS,[재실측 스냅샷 팝업] 기준 Doc\verify\SSP0014\snap\golden\팝업_Model_Nickname.aria.yml ↔ 실측 일,2026-12-01 21:18,사용자(대화),2026-12-01 21:18,user
 V-fe0f17f8,H4,SSP0014 스냅샷 화면샷 1920,PASS,[재실측 스냅샷 화면샷] 기준 Doc\verify\SSP0014\snap\golden\화면샷_1920.png ↔ 실측 C:\Projects\NS,2026-11-25 02:19,사용자(대화),2026-11-25 02:19,user
 V-e3dd4ef7,H4,SSP0014 스냅샷 화면샷 1366,PASS,[재실측 스냅샷 화면샷] 기준 Doc\verify\SSP0014\snap\golden\화면샷_1366.png ↔ 실측 C:\Projects\NS,2026-11-25 02:19,사용자(대화),2026-11-25 02:19,user

@@ -1,0 +1,67 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,spdMain,DMF0048_SalesMonitoring.spdMain,그리드,DMF0048_SalesMonitoring:35
+AC002,C,spdMain_Sheet1,DMF0048_SalesMonitoring.spdMain_Sheet1,그리드,DMF0048_SalesMonitoring:36
+AC003,C,InternalYN,DMF0048_SalesMonitoring.InternalYN,체크박스,DMF0048_SalesMonitoring:39
+AC004,C,btnItemId,DMF0048_SalesMonitoring.btnItemId,버튼,DMF0048_SalesMonitoring:40
+AC005,C,chkSum,DMF0048_SalesMonitoring.chkSum,체크박스,DMF0048_SalesMonitoring:41
+AC006,C,btnMeasure,DMF0048_SalesMonitoring.btnMeasure,버튼,DMF0048_SalesMonitoring:42
+AC007,C,btnColumn,DMF0048_SalesMonitoring.btnColumn,버튼,DMF0048_SalesMonitoring:43
+AC008,C,btnProject,DMF0048_SalesMonitoring.btnProject,버튼,DMF0048_SalesMonitoring:44
+AC009,C,txtProject,DMF0048_SalesMonitoring.txtProject,여러 줄 입력,DMF0048_SalesMonitoring:45
+AC010,C,cboBucketType,DMF0048_SalesMonitoring.cboBucketType,콤보,DMF0048_SalesMonitoring:46
+AC011,C,drpPeriod,DMF0048_SalesMonitoring.drpPeriod,기간,DMF0048_SalesMonitoring:47
+AC012,C,clbSalesSite,DMF0048_SalesMonitoring.clbSalesSite,다중 선택,DMF0048_SalesMonitoring:48
+AC013,C,txtItemId,DMF0048_SalesMonitoring.txtItemId,여러 줄 입력,DMF0048_SalesMonitoring:49
+AC014,C,clbBizType,DMF0048_SalesMonitoring.clbBizType,다중 선택,DMF0048_SalesMonitoring:50
+AC015,C,clbCustomer,DMF0048_SalesMonitoring.clbCustomer,다중 선택,DMF0048_SalesMonitoring:51
+AC016,C,clbTeam,DMF0048_SalesMonitoring.clbTeam,다중 선택,DMF0048_SalesMonitoring:52
+AC017,C,clbPlantSite,DMF0048_SalesMonitoring.clbPlantSite,다중 선택,DMF0048_SalesMonitoring:53
+AC018,C,clbItemType,DMF0048_SalesMonitoring.clbItemType,다중 선택,DMF0048_SalesMonitoring:54
+AC019,C,clbDivision,DMF0048_SalesMonitoring.clbDivision,콤보,DMF0048_SalesMonitoring:55
+AC020,C,txtOwner,DMF0048_SalesMonitoring.txtOwner,여러 줄 입력,DMF0048_SalesMonitoring:56
+AC021,C,btnOwner,DMF0048_SalesMonitoring.btnOwner,버튼,DMF0048_SalesMonitoring:57
+AC022,C,cboCellQty,DMF0048_SalesMonitoring.cboCellQty,체크박스,DMF0048_SalesMonitoring:58
+AC023,C,chkColor,DMF0048_SalesMonitoring.chkColor,체크박스,DMF0048_SalesMonitoring:84
+AE001,E,spdMain_TopChange,DMF0048_SalesMonitoring.spdMain TopChange,처리 함수 spdMain_TopChange,DMF0048_SalesMonitoring.InitializeComponent:151
+AE002,E,btnItemId_Click,DMF0048_SalesMonitoring.btnItemId Click,처리 함수 btnItemId_Click,DMF0048_SalesMonitoring.InitializeComponent:309
+AE003,E,chkSum_CheckedChanged,DMF0048_SalesMonitoring.chkSum CheckedChanged,처리 함수 chkSum_CheckedChanged,DMF0048_SalesMonitoring.InitializeComponent:348
+AE004,E,btnMeasure_Click,DMF0048_SalesMonitoring.btnMeasure Click,처리 함수 btnMeasure_Click,DMF0048_SalesMonitoring.InitializeComponent:386
+AE005,E,btnColumn_Click,DMF0048_SalesMonitoring.btnColumn Click,처리 함수 btnColumn_Click,DMF0048_SalesMonitoring.InitializeComponent:424
+AE006,E,btnProject_Click,DMF0048_SalesMonitoring.btnProject Click,처리 함수 btnProject_Click,DMF0048_SalesMonitoring.InitializeComponent:461
+AE007,E,cboBucketType_SelectedIndexChanged,DMF0048_SalesMonitoring.cboBucketType SelectedIndexChanged,처리 함수 cboBucketType_SelectedIndexChanged,DMF0048_SalesMonitoring.InitializeComponent:532
+AE008,E,cboBucketType_Click,DMF0048_SalesMonitoring.cboBucketType Click,처리 함수 cboBucketType_Click,DMF0048_SalesMonitoring.InitializeComponent:533
+AE009,E,clbCustomer_SelectedIndexChanged,DMF0048_SalesMonitoring.clbCustomer SelectedIndexChanged,처리 함수 clbCustomer_SelectedIndexChanged,DMF0048_SalesMonitoring.InitializeComponent:731
+AE010,E,clbTeam_SelectedIndexChanged,DMF0048_SalesMonitoring.clbTeam SelectedIndexChanged,처리 함수 clbTeam_SelectedIndexChanged,DMF0048_SalesMonitoring.InitializeComponent:772
+AE011,E,btnOwner_Click,DMF0048_SalesMonitoring.btnOwner Click,처리 함수 btnOwner_Click,DMF0048_SalesMonitoring.InitializeComponent:959
+AE012,E,btnProject_Click,DMF0048_SalesMonitoring.layoutControlItem3 Click,처리 함수 btnProject_Click,DMF0048_SalesMonitoring.InitializeComponent:1104
+AE013,E,chkColor_CheckedChanged,DMF0048_SalesMonitoring.chkColor CheckedChanged,처리 함수 chkColor_CheckedChanged,DMF0048_SalesMonitoring.InitializeComponent:1341
+AE014,E,Form_Load,DMF0048_SalesMonitoring.this Load,처리 함수 Form_Load,DMF0048_SalesMonitoring..ctor:223
+AE015,E,txtProject_KeyDown,DMF0048_SalesMonitoring.txtProject KeyDown,처리 함수 txtProject_KeyDown,DMF0048_SalesMonitoring.DefineProperty:439
+AE016,E,txtItemId_KeyDown,DMF0048_SalesMonitoring.txtItemId KeyDown,처리 함수 txtItemId_KeyDown,DMF0048_SalesMonitoring.DefineProperty:440
+AE017,E,clbDivision_SelectedIndexChanged,DMF0048_SalesMonitoring.clbDivision SelectedIndexChanged,처리 함수 clbDivision_SelectedIndexChanged,DMF0048_SalesMonitoring.DefineProperty:441
+AE018,E,Dsdm_Changed,DMF0048_SalesMonitoring.dsdm Changed,처리 함수 Dsdm_Changed,DMF0048_SalesMonitoring.CreateSpread:470
+AS001,S,CommonData.CommonDataList [code=SALES_PLAN_ITEM_ID],CommonData.CommonDataList [code=SALES_PLAN_ITEM_ID], ,DMF0048_SalesMonitoring.InitControls:412
+AS002,S,CommonData.CommonDataList [code=CURRENCY_LIST],CommonData.CommonDataList [code=CURRENCY_LIST], ,DMF0048_SalesMonitoring.InitControls:415
+AS003,S,DM.DMF0048_GET_SPREAD_TITLE,DM.DMF0048_GET_SPREAD_TITLE,"SP DMF0048_GET_SPREAD_TITLE EXEC:DMF0048_GET_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M",DMF0048_SalesMonitoring.GetSpdTitle:540
+AS004,S,DM.DMF0048_GET_DM_PLN_SALES_MONITORING,DM.DMF0048_GET_DM_PLN_SALES_MONITORING,"SP DMF0048_GET_DM_PLN_SALES_MONITORING EXEC:DMF0048_GET_DM_PLN_SALES_MONITORING, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:TB_FX_USER, SELECT:SCM_MST_TITLESET_USER, INSERT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_MEASURE, INSERT:#SELECT_MEASURE, SELECT:#SELECT_MEASURE, CREATE:#RAW_DATA, CREATE:#TEMP_SHIPMENT_SITE, INSERT:#RAW_DATA, SELECT:DM_PLN_SALES_PLAN, SELECT:S",DMF0048_SalesMonitoring.FindData:693
+AS005,S,SCM.SCM0001_GET_DIVISION,SCM.SCM0001_GET_DIVISION,"SP SCM0001_GET_DIVISION EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION",DMF0048_SalesMonitoring.GetDivision:962
+AS006,S,SCM.SCM0001_GET_SITE_BY_DIVISION,SCM.SCM0001_GET_SITE_BY_DIVISION,"SP SCM0001_GET_SITE_BY_DIVISION EXEC:SCM0001_GET_SITE_BY_DIVISION, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES",DMF0048_SalesMonitoring.GetScmSitebyDivision:976
+AS007,S,DM.PR_GET_DAY_RANGE,DM.PR_GET_DAY_RANGE,"SP PR_GET_DAY_RANGE EXEC:PR_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE",DMF0048_SalesMonitoring.GetDayRange:992
+AS008,S,DM.DMF0003_GET_BUCKET_TYPE_CODE,DM.DMF0003_GET_BUCKET_TYPE_CODE,"SP DMF0003_GET_BUCKET_TYPE_CODE EXEC:DMF0003_GET_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0048_SalesMonitoring.GetBucketType:1008
+AS009,S,SCM.SCM0001_GET_LOOKUP_VALUES,SCM.SCM0001_GET_LOOKUP_VALUES,"SP SCM0001_GET_LOOKUP_VALUES EXEC:SCM0001_GET_LOOKUP_VALUES, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0048_SalesMonitoring.GetItemType:1020
+AS010,S,SCM.SCM0001_GET_TEAM_BY_DIVISION,SCM.SCM0001_GET_TEAM_BY_DIVISION,"SP SCM0001_GET_TEAM_BY_DIVISION EXEC:SCM0001_GET_TEAM_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES",DMF0048_SalesMonitoring.GetTeambyDivision:1034
+AS011,S,SCM.SCM0001_GET_CUSTOMER_BY_DIVISION,SCM.SCM0001_GET_CUSTOMER_BY_DIVISION,"SP SCM0001_GET_CUSTOMER_BY_DIVISION EXEC:SCM0001_GET_CUSTOMER_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES",DMF0048_SalesMonitoring.GetCustomerbyDivision:1047
+AS012,S,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,"SP SCM0001_GET_BIZ_TYPE_BY_DIVISION EXEC:SCM0001_GET_BIZ_TYPE_BY_DIVISION, SELECT:SCM_MST_PROJECT, REF:VALUE, REF:NODES",DMF0048_SalesMonitoring.GetBizTypebyDivision:1061
+AS013,S,SCM.SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER,SCM.SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER,"SP SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER EXEC:SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES",DMF0048_SalesMonitoring.GetPlantSitebyEndCustomer:1787
+AB001,B,FindButton,DMF0048_SalesMonitoring.FindButton,EXPR:75 LOCAL:58 GRID_SET:30 BRANCH:27 DATA_OP:25 GRID_INIT:17 FLAG:14 CALL_LOCAL:8 RETURN:7 MESSAGE:6 GRID_STYLE:6 CALL_EXT:6 ENDPOINT:5 UI_MISC:4 UI_PROP:3 LOG:3 POPUP:2 RESOURCE:2 THROW:2 GRID_BIND:1 GRID_LOCK:1 STATE_RESET:1,DMF0048_SalesMonitoring.FindButton
+AB002,B,ExcelButton,DMF0048_SalesMonitoring.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0048_SalesMonitoring.ExcelButton
+AP001,P,DM0002_TitleSetForm_Popup,DM0002_TitleSetForm_Popup,,DMF0048_SalesMonitoring.btnColumn_Click:1758
+AP002,P,DM0002_ItembyDivisionPopupEx,DM0002_ItembyDivisionPopupEx,,DMF0048_SalesMonitoring.btnItemId_Click:1112
+AP003,P,DM0020_OwnerbyDivisionPopup,DM0020_OwnerbyDivisionPopup,,DMF0048_SalesMonitoring.btnOwner_Click:2157
+AP004,P,SCM0002_ProjectbyDivisionPopupEx,SCM0002_ProjectbyDivisionPopupEx,"if ((clbDivision.SelectedValue.ToString().Substring(0, 2) == ""81"") || (clbDivision.SelectedValue.ToString() == ""82""))",DMF0048_SalesMonitoring.btnProject_Click:1092
+AM001,M,MSG00137,DMF0048_SalesMonitoring.FindData MSG00137,try ▸ if (blnWork),DMF0048_SalesMonitoring.FindData:625
+AM002,M,MSG00108,DMF0048_SalesMonitoring.FindData MSG00108,try ▸ if (int.Parse(sPeriod[0]) > int.Parse(sPeriod[1])),DMF0048_SalesMonitoring.FindData:638
+AM003,M,MSG00164,DMF0048_SalesMonitoring.FindData MSG00164,try ▸ if (drpPeriod.Value1.AddYears(3) < drpPeriod.Value2),DMF0048_SalesMonitoring.FindData:645
+AM004,M,MSG00097,DMF0048_SalesMonitoring.FindData MSG00097,"try ▸ if (p_division_id == """")",DMF0048_SalesMonitoring.FindData:671
+AM005,M,MSG00227,DMF0048_SalesMonitoring.cboBucketType_Click MSG00227,"for (iRow <= siMain.GetMaxRowIndex()) ▸ if (siMain.GetText(iRow, 0) == CAppSetting.FlagI)",DMF0048_SalesMonitoring.cboBucketType_Click:2173
+AL001,L,FindData.LockColumn,"DMF0048_SalesMonitoring.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)","try ▸ if (ds.Tables[0].Rows[ds.Tables[0].Rows.Count - 1][""MEASURE""].ToString() != """")",DMF0048_SalesMonitoring.FindData:735

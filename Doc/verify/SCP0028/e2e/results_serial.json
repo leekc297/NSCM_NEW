@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )검증엔진\\ SCP0028\\ @trace\\ BTN\\ 팝업\\ 경로\\(F4·E4·G1\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ 팝업\\ →\\ OK\\ →\\ 후속\\ 메서드(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ CRUD\\ —\\ 필수\\ 공란\\ 실제\\ 저장\\ 시도\\(E3\\)\\ →\\ 필수\\ 채워\\ 실제\\ 저장·재조회·값\\ 보존·정리\\(F1·F2·F4·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 저장\\ 세부\\(F1·F6\\)\\ —\\ 컬럼별\\ 왕복·0\\ 값\\ 저장(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 저장\\ 경로\\(F1\\ 실패·H10\\ 취소·H11\\ 로딩·F2\\ 붙여넣기\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 입력\\ 검증\\ 저장\\(E1\\ 음수·소수·E2\\ 날짜·E5\\ 콤보\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 언어\\ 전환\\ 문구\\ 덤프\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 문서\\ 시나리오(?: @\\S+)*$)",
+      "(?:(?:^| )검증엔진\\ SCP0028\\ @trace\\ BTN\\ 팝업\\ 경로\\(F4·E4·G1\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ 팝업\\ →\\ OK\\ →\\ 후속\\ 메서드(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ CRUD\\ —\\ 필수\\ 공란\\ 실제\\ 저장\\ 시도\\(E3\\)\\ →\\ 필수\\ 채워\\ 실제\\ 저장·재조회·값\\ 보존·정리\\(F1·F2·F4·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 저장\\ 세부\\(F1·F6\\)\\ —\\ 컬럼별\\ 왕복·0\\ 값\\ 저장(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 저장\\ 경로\\(F1\\ 실패·H10\\ 취소·H11\\ 로딩·F2\\ 붙여넣기\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 언어\\ 전환\\ 문구\\ 덤프\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 문서\\ 시나리오\\ 2/4(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 문서\\ 시나리오\\ 4/4(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 문서\\ 시나리오\\ 언어(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,7 +116,7 @@
         {
           "title": "검증엔진 SCP0028 @trace",
           "file": "_trace.spec.ts",
-          "line": 347,
+          "line": 742,
           "column": 6,
           "specs": [
             {
@@ -143,27 +137,14 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 117930,
+                      "duration": 169552,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:17:18.941Z",
+                      "startTime": "2026-12-01T11:51:56.505Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_trace-검증엔진-SCP0028-trace--798fc-AS-IS-버튼-→-팝업-→-OK-→-후속-메서드-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -171,7 +152,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-ba1bebfb033fdc0d89a8",
               "file": "_trace.spec.ts",
-              "line": 2866,
+              "line": 3599,
               "column": 7
             }
           ]
@@ -188,7 +169,7 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
@@ -203,7 +184,7 @@
                   "annotations": [
                     {
                       "type": "crud",
-                      "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 수정 저장 경로 강제(edit-save) · 필수 칸(LOT_SIZE,INCREMENT,VALID_YN,SPLIT_YN) 채워진 행 후보 8셀 우선 · 입력 글자 누락 '2,484' → 재입력(키보드) '24,841'(T432) · [1s] 수정 입력 완료 · [2s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"divisionId\":\"81\",\"operationGroup\":\"A\",\"fromSite\":\"HQ07-A\",\"toSite\":\"BAE_US_ENC\",\"itemId\":\"ACPP1015U-B1-001\",\"transportMode\":\"SEA\",\"lotSize\":\"24841\",\"increment\":\" 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"RESULT_CNT\":1,\"RESULT_CODE\":\"S\"}],\"DATARESULT\":[]}} | SEARCH:200 알림=성공적으로 저장되었습니다. · [4s] 재조회 · [5s] 행 찾기 3 · 행 [SEA|24,841|2,484] LOT_SIZE: '24,840' → '24841' 저장 성공 · 재조회 값 '24,841' 반영 확인 · [7s] 원복 입력 · [8s] 원복 저장 응답 · 원복 '24,840' 저장 성공 · 재조회 값 '24,840' 복원 확인"
+                      "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=N found=Y updated=Y cleaned=Y restored=N saveCalls=0 errors=SAVE: Increment은 Lot Size 보다 클 수 없습니다. · 수정 저장 경로 강제(edit-save) · 필수 칸(LOT_SIZE,INCREMENT,VALID_YN,SPLIT_YN) 채워진 행 후보 8셀 우선 · 입력 글자 누락 '24' → 재입력(키보드) '24,841'(T432) · [0s] 수정 입력 완료 · [3s] 저장 응답 call-proc 없음 알림=Increment은 Lot Size 보다 클 수 없습니다. · [9s] 재조회 · [10s] 행 찾기 3 · 행 [SEA|24,840|24,841] INCREMENT: '24,840' → '24841' 저장 실패 · 재조회 값 '24,841' 반영 확인 · 저장 요청 없음/실패 — 원복 저장 생략 · 재조회 값 '24,841' ⚠ 원값과 다름"
                     }
                   ],
                   "expectedStatus": "passed",
@@ -214,29 +195,26 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 51484,
+                      "duration": 48147,
                       "errors": [],
                       "stdout": [
                         {
                           "text": "[save-sheet] AS-IS Save 대상 시트 'Shipment Lot Size'(SaveButton→SaveData · shtMain=\"Shipment Lot Size\" (SCP0028_Shipment_Lot_Size.cs)) 그리드에서 측정 · 메타 정의 대조 — 그리드 컬럼 15개 중 100% 가 'Shipment Lot Size'(정의 18컬럼) · DOM 그리드 #0(T224)\n"
+                        },
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:19:19.800Z",
+                      "startTime": "2026-12-01T11:54:48.764Z",
                       "annotations": [
                         {
                           "type": "crud",
-                          "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 수정 저장 경로 강제(edit-save) · 필수 칸(LOT_SIZE,INCREMENT,VALID_YN,SPLIT_YN) 채워진 행 후보 8셀 우선 · 입력 글자 누락 '2,484' → 재입력(키보드) '24,841'(T432) · [1s] 수정 입력 완료 · [2s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"divisionId\":\"81\",\"operationGroup\":\"A\",\"fromSite\":\"HQ07-A\",\"toSite\":\"BAE_US_ENC\",\"itemId\":\"ACPP1015U-B1-001\",\"transportMode\":\"SEA\",\"lotSize\":\"24841\",\"increment\":\" 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"RESULT_CNT\":1,\"RESULT_CODE\":\"S\"}],\"DATARESULT\":[]}} | SEARCH:200 알림=성공적으로 저장되었습니다. · [4s] 재조회 · [5s] 행 찾기 3 · 행 [SEA|24,841|2,484] LOT_SIZE: '24,840' → '24841' 저장 성공 · 재조회 값 '24,841' 반영 확인 · [7s] 원복 입력 · [8s] 원복 저장 응답 · 원복 '24,840' 저장 성공 · 재조회 값 '24,840' 복원 확인"
+                          "description": "mode=edit-save save=Y insert=N delete=Y editable=Y inserted=N saved=N found=Y updated=Y cleaned=Y restored=N saveCalls=0 errors=SAVE: Increment은 Lot Size 보다 클 수 없습니다. · 수정 저장 경로 강제(edit-save) · 필수 칸(LOT_SIZE,INCREMENT,VALID_YN,SPLIT_YN) 채워진 행 후보 8셀 우선 · 입력 글자 누락 '24' → 재입력(키보드) '24,841'(T432) · [0s] 수정 입력 완료 · [3s] 저장 응답 call-proc 없음 알림=Increment은 Lot Size 보다 클 수 없습니다. · [9s] 재조회 · [10s] 행 찾기 3 · 행 [SEA|24,840|24,841] INCREMENT: '24,840' → '24841' 저장 실패 · 재조회 값 '24,841' 반영 확인 · 저장 요청 없음/실패 — 원복 저장 생략 · 재조회 값 '24,841' ⚠ 원값과 다름"
                         }
                       ],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0028-verif-f6e55-저장·재조회·값-보존·정리-F1·F2·F4·F6--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -244,7 +222,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-ed96ea3ab5a3c1d97216",
               "file": "_verify.spec.ts",
-              "line": 1021,
+              "line": 1269,
               "column": 7
             },
             {
@@ -265,35 +243,41 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 166825,
+                      "duration": 139775,
                       "errors": [],
                       "stdout": [
                         {
                           "text": "[save-sheet] AS-IS Save 대상 시트 'Shipment Lot Size'(SaveButton→SaveData · shtMain=\"Shipment Lot Size\" (SCP0028_Shipment_Lot_Size.cs)) 그리드에서 측정 · 메타 정의 대조 — 그리드 컬럼 15개 중 100% 가 'Shipment Lot Size'(정의 18컬럼) · DOM 그리드 #0(T224)\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:23 LOT_SIZE r3 시작\n"
+                          "text": "[저장 세부] 11:56:38 LOT_SIZE r3 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:34 LOT_SIZE 끝\n"
+                          "text": "[저장 세부] 11:56:48 LOT_SIZE 끝 · 입력 1.5초 · 저장 응답 1.3초 · 재조회 1.7초 · 원복 4.6초 · DB 스냅샷 0.5초\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:35 INCREMENT r3 시작\n"
+                          "text": "[저장 세부] 11:56:49 INCREMENT r3 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:46 INCREMENT 끝\n"
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:47 VALID_YN r3 시작\n"
+                          "text": "[저장 세부] 11:57:10 INCREMENT 끝 · 입력 3.1초 · 저장 응답 4.3초 · 재조회 8.8초 · 원복 4.6초\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:55 VALID_YN 끝\n"
+                          "text": "[저장 세부] 11:57:10 VALID_YN r3 시작\n"
                         },
                         {
-                          "text": "[저장 세부] 16:21:55 SPLIT_YN r3 시작\n"
+                          "text": "[저장 세부] 11:57:17 VALID_YN 끝 · 입력 0.4초 · 저장 응답 1.3초 · 재조회 1.7초 · 원복 3.6초\n"
                         },
                         {
-                          "text": "[저장 세부] 16:22:04 SPLIT_YN 끝\n"
+                          "text": "[저장 세부] 11:57:17 SPLIT_YN r3 시작\n"
+                        },
+                        {
+                          "text": "[저장 세부] 11:57:24 SPLIT_YN 끝 · 입력 0.4초 · 저장 응답 1.3초 · 재조회 1.7초 · 원복 3.4초\n"
+                        },
+                        {
+                          "text": "[저장 세부] 11:57:24 구간 합계 4칸 · 입력 5.5초 · 저장 응답 8.3초 · 재조회 13.9초 · 원복 16.1초 · DB 스냅샷 0.5초\n"
                         },
                         {
                           "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
@@ -301,15 +285,9 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:20:14.865Z",
+                      "startTime": "2026-12-01T11:55:39.077Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0028-verify-저장-세부-F1·F6-—-컬럼별-왕복·0-값-저장-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -317,7 +295,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-9bb726994e2458b4a524",
               "file": "_verify.spec.ts",
-              "line": 1707,
+              "line": 1966,
               "column": 7
             },
             {
@@ -338,33 +316,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 122188,
+                      "duration": 90198,
                       "errors": [],
                       "stdout": [
                         {
                           "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:23:05.870Z",
+                      "startTime": "2026-12-01T11:58:01.070Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0028-verif-68d5c-1-실패·H10-취소·H11-로딩·F2-붙여넣기--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -372,65 +335,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-16a79b876eb6b9a89f6b",
               "file": "_verify.spec.ts",
-              "line": 1842,
-              "column": 7
-            },
-            {
-              "title": "입력 검증 저장(E1 음수·소수·E2 날짜·E5 콤보)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 1500000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 122521,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
-                        },
-                        {
-                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T16:25:11.248Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0028-verify-입력-검증-저장-E1-음수·소수·E2-날짜·E5-콤보--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-08660f2fc0212d614ab5",
-              "file": "_verify.spec.ts",
-              "line": 2126,
+              "line": 2127,
               "column": 7
             },
             {
@@ -451,27 +356,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 33630,
+                      "duration": 21936,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] SCP0028 I2: 언어 시험 계정 jungyu9.kim 로 로그인(다른 화면 대기 없음)\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
+                          "text": "[langacct] SCP0028 I2: 언어 시험 계정 hwayoung.lim 로 로그인(다른 화면 대기 없음)\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:27:18.345Z",
+                      "startTime": "2026-12-01T11:59:33.433Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0028-verify-언어-전환-문구-덤프-I2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -479,11 +375,11 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-66620e4d6bef6570fa6c",
               "file": "_verify.spec.ts",
-              "line": 2445,
+              "line": 2806,
               "column": 7
             },
             {
-              "title": "문서 시나리오",
+              "title": "문서 시나리오 2/4",
               "ok": true,
               "tags": [
                 "verify"
@@ -500,99 +396,137 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 805174,
+                      "duration": 43385,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[시나리오] SCP0028 'CN 언어 조회 건수 총/건 표기' 시작 01:28:00\n"
+                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 21:00:00\n"
                         },
                         {
-                          "text": "[langlock] SCP0028 시나리오: 다른 화면 E2E 실행 중(SCP0005,SSP0005,SSP0014) — 끝날 때까지 언어 전환 대기\n"
+                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 21:00:11\n"
                         },
                         {
-                          "text": "[시나리오] SCP0028 'KO 변경 없이 저장 → KO 수정사항 없음 알림' 시작 01:36:16\n"
+                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 21:00:21\n"
                         },
                         {
-                          "text": "[langlock] SCP0028 시나리오: 다른 화면 E2E 실행 중(SCP0005,SSP0005,SSP0014) — 끝날 때까지 언어 전환 대기\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 'KO Increment > Lot Size 저장 → KO 검증 문구' 시작 01:36:49\n"
-                        },
-                        {
-                          "text": "[langlock] SCP0028 시나리오: 다른 화면 E2E 실행 중(SCP0005,SSP0005,SSP0014) — 끝날 때까지 언어 전환 대기\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] 조회 중 Loading 토스트 없음' 시작 01:37:21\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] 선택 행 위로 Insert' 시작 01:37:29\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:37:38\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:37:49\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:38:01\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:38:12\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:38:24\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:38:36\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 01:38:46\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 신규 행 콤보 붙여넣기 — 후보 값 반영' 시작 01:38:57\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 01:39:09\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 신규 행 콤보 직접 입력 — 후보 값 반영(붙여넣기 대조)' 시작 01:39:21\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 01:39:32\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 밖 값(비활성 등) 행에서 복사' 시작 01:39:44\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] 기존 행 LOT_SIZE 수정 저장 → 입력된 필수 칸 오탐 없음' 시작 01:39:53\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] 빈 신규 행 저장 → 필수 안내·저장 요청 0' 시작 01:40:06\n"
-                        },
-                        {
-                          "text": "[시나리오] SCP0028 '[자동] 조회조건 콤보 6종 = 콤보' 시작 01:41:18\n"
+                          "text": "[시나리오] SCP0028 '[자동] 기존 행 LOT_SIZE 수정 저장 → 입력된 필수 칸 오탐 없음' 시작 21:00:32\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:27:56.170Z",
+                      "startTime": "2026-12-01T11:59:57.716Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\serial\\artifacts\\_verify-정합검증-SCP0028-verify-문서-시나리오-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-5a2030dae99662721778",
+              "id": "d557cdbda6ec1bc6afb1-de95fe4c907270b225bd",
               "file": "_verify.spec.ts",
-              "line": 2774,
-              "column": 7
+              "line": 3151,
+              "column": 48
+            },
+            {
+              "title": "문서 시나리오 4/4",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 3000000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 46952,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[시나리오] SCP0028 '[자동] 조회 중 Loading 토스트 없음' 시작 21:00:45\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0028 '[자동] VALID_YN 신규 행 콤보 붙여넣기 — 후보 밖 값 거부' 시작 21:00:53\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 셀 콤보 후보 = 서버 콤보 YesOrNo' 시작 21:01:03\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0028 '[자동] SPLIT_YN 기존 행 셀 Copy → 신규 행 붙여넣기 — 후보 안 값 반영' 시작 21:01:14\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0028 '[자동] 조회조건 콤보 6종 = 콤보' 시작 21:01:25\n"
+                        },
+                        {
+                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e_results.json — UNKNOWN\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T12:00:43.410Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-c4ac291cdaec3dd9403e",
+              "file": "_verify.spec.ts",
+              "line": 3151,
+              "column": 48
+            },
+            {
+              "title": "문서 시나리오 언어",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 3000000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 107496,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[시나리오] SCP0028 'CN 언어 조회 건수 총/건 표기' 시작 21:01:35\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0028 'KO 변경 없이 저장 → KO 수정사항 없음 알림' 시작 21:02:40\n"
+                        },
+                        {
+                          "text": "[시나리오] SCP0028 'KO Increment > Lot Size 저장 → KO 검증 문구' 시작 21:03:00\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T12:01:32.736Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-ae19388be27003e9afdf",
+              "file": "_verify.spec.ts",
+              "line": 3151,
+              "column": 48
             }
           ]
         }
@@ -601,9 +535,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T16:17:17.960Z",
-    "duration": 1450860.1549999998,
-    "expected": 7,
+    "startTime": "2026-12-01T11:51:55.439Z",
+    "duration": 688095.302,
+    "expected": 8,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

@@ -1,0 +1,1938 @@
+{
+ "purpose": "Division 별 고객, Sales Site, Model 단위 MKT FCST 수량을 일, 주, 월로 입력하고 RTF 와 비교함",
+ "overview": [
+  "위쪽 조회 조건, 아래 MKT FCST 그리드 1개. 왼쪽은 식별 컬럼과 Measure, 오른쪽은 기간 수량 칸",
+  "조회 → 수량 입력 또는 Insert 로 행 추가 → Save 순서. 현재 편집 가능한 Division 은 82",
+  "DMF0014 에서 올린 고객 FCST 를 CUST_FCST 행으로 보여주고 MKT FCST 를 입력함",
+  "저장하면 RTF Balance 를 다시 만들고 82 는 Sales Plan(DMF0021) 수량과 금액에 반영함",
+  "컬럼과 Measure 는 사용자별로 고름. 바꾸면 조회 결과를 비우고 다시 조회함"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "고객 FCST 등록",
+   "desc": "고객 FCST 를 Excel, EDI, RPA 로 받음",
+   "related": "DMF0014",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "MKT FCST 입력",
+   "desc": "고객 FCST 와 RTF 를 보며 MKT FCST 수량을 입력함",
+   "related": "DMF0003",
+   "here": true
+  },
+  {
+   "step": "3",
+   "name": "RTF Balance 생성",
+   "desc": "저장한 수량으로 RTF 와 Balance 를 다시 만듦",
+   "related": "PR_DM_PLN_MKT_FCST_QTY_BALANCE_CREATE",
+   "here": false
+  },
+  {
+   "step": "4",
+   "name": "Sales Plan 반영",
+   "desc": "82 는 저장과 함께 Sales Plan 을 맞춤. 40 은 금액 재계산",
+   "related": "DMF0021",
+   "here": false
+  }
+ ],
+ "flowSummary": "고객 FCST 와 실적, 단가, RTF 를 받아 MKT FCST 를 입력하고 RTF Balance 와 Sales Plan 으로 넘김",
+ "sps": {
+  "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA": "MKT FCST 행을 일, 주, 월 칸으로 펼쳐 조회. EDIT_FLAG, 8주 기준, 현재 주를 함께 돌려줌",
+  "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST": "바뀐 일자 수량을 확인하고 MKT FCST 와 이력에 저장. RTF Balance 와 Sales Plan 을 다시 만듦",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_CAR_REF": "차량 Maker, Model 별 월 수요 조회. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_CAR_PROPERTY": "차량 수요의 Maker, Model 콤보 조회. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE_CAR": "차량 수요 그리드 제목 조회. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_SAVE_DM_ANL_MKT_PSI_DETAIL": "고객 수요 증감 사유 저장. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DPINIT": "고객 수요 증감 첫 입력값 조회. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DPRESULT": "고객 수요 증감 결과 조회. 월 MKT FCST 값을 갱신함. TO-BE 화면에서 부르지 않음",
+  "PR_GET_DAY_RANGE": "사용자 시간대 기준 조회 기간 초기값",
+  "PKG_DMF0003.P_DMF0003_GET_PR_HISTORY_POPUP": "PR 발행 이력 조회",
+  "PKG_DMF0003.P_DMF0003_SAVE_PRPOPUP": "PR 발행 저장, SSP 요청 생성, 담당자 메일 발송",
+  "PKG_DMF0003.P_DMF0003_GET_PRPOPUP": "PR 발행 대상과 발행된 PR 조회",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DATA": "고객 수요 증감 PSI 조회. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_AN_LOGIC": "기간별 PSI 시뮬레이션 계산. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE_PSI": "PSI 그리드 제목 조회. TO-BE 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE": "기간 칸 제목 조회. 처음 열 때 DM 권한자에 AS From Site 개인 컬럼 추가",
+  "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_COMPARE_POPUP": "SSP 동기화, Carry Over, 미동기 MKT FCST 수량 비교",
+  "SCM0002_SET_TITLESET_POPUP": "사용자별 컬럼, Measure 설정 저장",
+  "DMF0002_GET_TITLESET_POPUP": "사용자별 컬럼, Measure 설정 조회",
+  "PR_DM_SYS_LOG_BATCH": "DM 프로그램 시작, 종료, 오류 기록",
+  "PR_DM_PLN_MKT_FCST_QTY_BALANCE_CREATE": "저장한 MKT FCST 로 RTF 와 Balance 를 다시 만듦",
+  "PKG_DMF0003.P_DMF0003_MKT_FCST_SALES_PLAN_SYNC": "Division 82 MKT FCST 를 Sales Plan 에 맞춤. 이번 주 이후만",
+  "PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW_MKT_FCST_SAVE": "Division 40 저장 때 Sales Plan 금액을 다시 계산",
+  "PR_SCM_SYS_LOG_BATCH": "SCM 프로그램 시작, 종료, 오류 기록",
+  "PR_SSP_ANL_ESS_REQ": "PR 로 발행한 ESS 입고 요청을 SSP 에 생성",
+  "PKG_DMF0003.P_SCM_ADM_MAIL_SEND": "메일 제목, 본문을 만들어 발송 프로그램 호출",
+  "PR_DM_DNM_CREATE_WS_RTF": "W/S Sales Site RTF 생성. 출하 계획을 참조",
+  "PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW": "Sales Plan 현지 통화, KRW 금액 생성",
+  "PR_DM_PLN_MKT_FCST_C_QTY_BALANCE_CREATE": "MKT FCST 주간 확정 때 확정 RTF, Balance 생성",
+  "PR_DM_PLN_SALES_PLAN_C_QTY_BALANCE_CREATE": "Sales Plan 주간 확정. 81 은 목요일, 40 과 82 는 금요일",
+  "PR_SSP_ANL_ESS_REQ_NET": "ESS 입고 요청에서 재고를 뺀 필요 수량 계산",
+  "PKG_SEND_MAIL.P_SEND_MAIL": "메일 발송",
+  "PR_DM_DNM_CREATE_C_WS_RTF": "확정 시점 W/S Sales Site RTF 생성",
+  "PR_DM_PLN_VERSION_CREATE": "확정 버전 번호 생성",
+  "PR_SCM_MST_FUTURE_PRICE_CUTOFF": "확정 시점 Sales Price 복사",
+  "PR_DM_MST_EXCHANGE_RATE_CUTOFF": "확정 시점 환율 복사",
+  "PR_DM_IRREGULAR_SALES_PLAN_CUTOFF_MAIL_SEND": "정기 외 Sales Plan 확정 알림 메일",
+  "PKG_SEND_MAIL.P_LOG_MAIL": "메일 발송 기록"
+ },
+ "tables": {
+  "DM_ANL_CAR_FCST_REF": "차량 Maker, Model 별 수요 참고 자료",
+  "DM_ANL_MKT_PSI": "고객 수요 증감 PSI",
+  "DM_ANL_MKT_PSI_DETAIL": "고객 수요 증감 사유 상세",
+  "DM_MST_BUCKET_CONVERSION": "주, 월 수량을 나눌 요일",
+  "DM_MST_CUSTOMER_FCST": "고객 FCST(업로드, EDI, RPA)",
+  "DM_MST_EXCHANGE_RATE": "환율",
+  "DM_MST_EXCHANGE_RATE_C": "확정 시점 환율",
+  "DM_MST_ITEM_SINGLE_V": "품목 대표 정보 뷰",
+  "DM_MST_VERSION": "확정 버전",
+  "DM_PLN_CFM_MKT_DEMAND_PLAN": "RTF 와 Balance 결과",
+  "DM_PLN_CFM_MKT_DEMAND_PLAN_C": "확정 시점 RTF 와 Balance",
+  "DM_PLN_CFM_SELLING_PRICE": "판매 단가",
+  "DM_PLN_CFM_SELLING_PRICE_C": "확정 시점 판매 단가",
+  "DM_PLN_MKT_FCST": "MKT FCST 일자별 수량",
+  "DM_PLN_MKT_FCST_C": "확정 시점 MKT FCST",
+  "DM_PLN_MKT_FCST_CONFIRM": "SSP 출하 확정 수량과 MKT FCST 연결",
+  "DM_PLN_MKT_FCST_H": "MKT FCST 변경 이력",
+  "DM_PLN_MKT_FCST_RESULT": "MKT FCST 실적",
+  "DM_PLN_MKT_FCST_RESULT_C": "확정 시점 MKT FCST 실적",
+  "DM_PLN_PR_DETAIL": "PR 발행 상세",
+  "DM_PLN_SALES_ETC_PLAN": "기타 매출 계획",
+  "DM_PLN_SALES_ETC_PLAN_C": "확정 시점 기타 매출 계획",
+  "DM_PLN_SALES_PLAN": "Sales Plan 수량과 금액",
+  "DM_PLN_SALES_PLAN_C": "확정 시점 Sales Plan",
+  "DM_PLN_SALES_PLAN_RESULT": "Sales Plan 실적",
+  "DM_PLN_SALES_PLAN_RESULT_C": "확정 시점 Sales Plan 실적",
+  "NERP_CONV_MASTER": "ERP 구코드 변환표",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "공통 코드",
+  "SCM_ADM_USER_GR_MPG_M": "사용자 소속 그룹",
+  "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M": "사용자 그룹별 Division 권한",
+  "SCM_ADM_USER_M": "사용자",
+  "SCM_DNM_INTRANSIT_C": "운송 중 수량",
+  "SCM_DNM_STOCK_SALES": "판매 재고",
+  "SCM_DNM_STOCK_SN": "재고",
+  "SCM_MST_BOM_ENG_SN": "BOM",
+  "SCM_MST_CITY": "도시",
+  "SCM_MST_COUNTRY": "국가",
+  "SCM_MST_DIVISION": "Division",
+  "SCM_MST_FINAL_ITEM_V": "완제품 품목 뷰",
+  "SCM_MST_FUTURE_PRICE": "주별 Sales Price",
+  "SCM_MST_FUTURE_PRICE_C": "확정 시점 Sales Price",
+  "SCM_MST_ITEM_SN": "품목",
+  "SCM_MST_PLAN": "계획 버전",
+  "SCM_MST_PLAN_DETAIL": "계획 버전 상세",
+  "SCM_MST_PROJECT": "Project",
+  "SCM_MST_PROJECT_ITEM": "Project 별 품목",
+  "SCM_MST_SHEET_COLUMNS": "컬럼 메타",
+  "SCM_MST_SHEET_MEASURE": "Measure 메타",
+  "SCM_MST_SITE": "Sales Site, Plant Site",
+  "SCM_MST_SITE_CUSTOMER": "Site 별 Ship-To 고객",
+  "SCM_MST_SITE_ITEM": "Site, Project, 품목 조합",
+  "SCM_MST_SSO_DEPT_INFO": "부서",
+  "SCM_MST_SSO_USER_INFO": "사용자 인사 정보",
+  "SCM_MST_TITLESET_USER": "사용자별 컬럼, Measure 설정",
+  "SCM_SYS_CALENDAR_M": "일, 주, 월 달력",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 기록",
+  "SCP_ANL_PSI_GLOBAL_V": "SCP 글로벌 PSI 뷰",
+  "SCP_MST_BOD_N_V": "공급 경로 뷰(신규)",
+  "SCP_MST_BOD_V": "공급 경로 뷰",
+  "SCP_MST_DIO": "기준 재고 일수",
+  "SCP_MST_DISTRIBUTION_ROUTE": "운송 경로",
+  "SCP_MST_FINAL_ITEM": "완제품 품목",
+  "SCP_MST_ITEM_GROUP_DETAIL": "품목 그룹 상세",
+  "SCP_PLN_INTERFACE_YN": "SCP 결과 연결 여부",
+  "SCP_PLN_RTF_ALLOCATION_V": "RTF 배분 결과 뷰",
+  "SSP_ANL_ESS_REQ": "ESS 입고 요청",
+  "SSP_ANL_ESS_REQ_H": "ESS 입고 요청 이력",
+  "SSP_ANL_ESS_REQ_NET": "ESS 입고 필요 수량",
+  "SSP_ANL_ESS_STOCK": "ESS 재고",
+  "SSP_ANL_SHIP_CONFIRM": "출하 확정",
+  "SSP_DNM_STOCK_C": "SSP 재고",
+  "TB_MAIL_LOG": "메일 발송 기록"
+ },
+ "saveTargets": [
+  {
+   "item": "DM_PLN_MKT_FCST.QTY",
+   "rule": "바뀐 일자만 보냄. 같은 키와 일자를 지우고 다시 넣음. 빈 칸은 0, 소수는 버림"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST 키",
+   "rule": "Division, Project, Sales Site, Model, Customs Handbook, FCST Type, Incoterms, Measure, Plant Site, 일자"
+  },
+  {
+   "item": "MEASURE",
+   "rule": "화면 Measure 코드를 보냄. MKT_FCST_RP 는 저장 프로그램이 따로 처리함"
+  },
+  {
+   "item": "YYYYMMDD",
+   "rule": "이번 주 월요일 이후 일자만 저장함"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST.ATTRIBUTE10(AS From Site)",
+   "rule": "빈 값은 NULL. 화면 표시값 / 는 NULL 로 바꿈. Sales Site 와 같으면 비움"
+  },
+  {
+   "item": "VMI_In_Req",
+   "rule": "81 계열 VMI Site 는 MKT_FCST 와 같이 저장. 82 는 저장한 MKT_FCST 로 다시 계산함"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST_H",
+   "rule": "저장한 수량을 변경 이력에 넣음"
+  },
+  {
+   "item": "DM_PLN_SALES_PLAN",
+   "rule": "82 는 이번 주 이후 Sales Plan 을 다시 맞춤. 40 은 금액을 다시 계산함"
+  },
+  {
+   "item": "DM_PLN_PR_DETAIL",
+   "rule": "PR 팝업 저장. 우클릭 메뉴를 꺼 두어 화면에서 열 수 없음"
+  },
+  {
+   "item": "SCM_MST_TITLESET_USER",
+   "rule": "컬럼은 C, Measure 는 M 으로 사용자별 저장. 표시하는 것만 넣음"
+  },
+  {
+   "item": "저장 확인: 단가",
+   "rule": "지정 Measure 는 52주 구간 Sales Price 가 없으면 막음. 예외 FCST Type 과 모델은 공통 코드로 관리"
+  },
+  {
+   "item": "저장 확인: 기준 정보",
+   "rule": "Project, Site 별 품목이 없으면 막음. 82 는 Sales Company, Sales Plant 도 확인함"
+  },
+  {
+   "item": "저장 확인: 수량 부호",
+   "rule": "RMA 는 음수만, 그 밖은 0 이상만 저장함"
+  },
+  {
+   "item": "저장 확인: PR, SSP",
+   "rule": "PR 이 있는 수량과 SSP 동기화 수량보다 작은 수량은 막음"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "Division",
+   "item": "82",
+   "rule": "현재 편집 가능 Division. 편집 가능 목록이 비면 82 를 씀. MKT FCST 미등록 행은 빼고 조회"
+  },
+  {
+   "axis": "Division",
+   "item": "40",
+   "rule": "Project Code 자리에 End Customer 를 씀. Project 입력 비활성, Cell Qty 사용, SSP 비교 팝업 사용"
+  },
+  {
+   "axis": "Division",
+   "item": "81, 81_UC, 81_HM, 81_ST, 81_HD, 81_HG",
+   "rule": "Plant Site 표시, 필수, 중복 키에 포함"
+  },
+  {
+   "axis": "Division",
+   "item": "81",
+   "rule": "Sender Code 사용"
+  },
+  {
+   "axis": "Division",
+   "item": "81 계열, 82",
+   "rule": "Project, Sales Site, Model 이 키. AS From Site 입력과 확인 대상"
+  },
+  {
+   "axis": "권한",
+   "item": "SCP Planner",
+   "rule": "82, 40 은 입력과 저장 불가, 81 은 행 추가 불가. 81 은 등록된 시간에만 저장"
+  },
+  {
+   "axis": "권한",
+   "item": "SCP Planner 겸직",
+   "rule": "ADMIN, DM ADMIN, DM Planner, DM Planner (W/S) 를 함께 가지면 제한 없음"
+  },
+  {
+   "axis": "권한",
+   "item": "DM Planner (W/S)",
+   "rule": "Division 권한 그룹이 DM Planner (W/S) 1개이면 AS Measure 와 W/S FCST Type 으로 조회"
+  },
+  {
+   "axis": "권한",
+   "item": "버튼 권한",
+   "rule": "Save 는 Mkt Fcst 시트 권한으로 표시. Insert, Delete, Save 는 편집 가능 Division 일 때만 표시"
+  },
+  {
+   "axis": "권한",
+   "item": "기간 칸",
+   "rule": "GET_ADMIN_GROUP 그룹이거나 담당 부서 행이고 편집 Measure 이면 EDIT_FLAG Y"
+  },
+  {
+   "axis": "Measure",
+   "item": "CUST_FCST",
+   "rule": "고르면 EDI, Excel, RPA 하위 Measure 를 조회 프로그램이 붙임"
+  },
+  {
+   "axis": "Measure",
+   "item": "MKT_FCST_RP",
+   "rule": "82 는 RTF_SYS_RP, VMI_In_Plan, VMI_In_Req, VMI_Inv 를 함께 보여줌. 신규 행 기본값"
+  },
+  {
+   "axis": "Measure",
+   "item": "NOTATION",
+   "rule": "INTEGER 는 정수, POINT3 은 소수 3자리로 표시. 음수는 빨간 글자"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Daily",
+   "rule": "일 칸만 입력. 이번 주 월요일 이전은 잠금. 일요일에는 다음 주부터 입력"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Weekly",
+   "rule": "주 칸만 입력. 현재 주 이전은 잠금. 월 경계로 나뉜 같은 주의 앞 조각은 입력"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Monthly",
+   "rule": "월 칸만 입력. 지난달 이전은 잠금"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "조회 기간",
+   "rule": "시작일 + 2년까지"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "일, 주, 월 칸",
+   "rule": "고른 Bucket 칸을 보여줌. 상위 합계는 Sum 체크, 하위 칸은 제목 더블클릭으로 펼침"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "SSP 동기화 칸",
+   "rule": "Division 40, 82 에서 전체 동기화와 일부 동기화를 다른 색으로 표시"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Div",
+   "source": "FilterMyDivision",
+   "rule": "사용자 권한 Division"
+  },
+  {
+   "item": "Team",
+   "source": "FilterTeambyDivision",
+   "rule": "Division 으로 좁힘"
+  },
+  {
+   "item": "End Customer",
+   "source": "FilterEndCustomerByDivision",
+   "rule": "Division, Team 으로 좁힘. 40 은 Project Code 가 코드"
+  },
+  {
+   "item": "Sales Site(81 계열, 82)",
+   "source": "SiteByEndCustomer_DM",
+   "rule": "Division, End Customer 로 조회"
+  },
+  {
+   "item": "Sales Site(그 밖)",
+   "source": "SiteByEndCustomer40_DM",
+   "rule": "Division, Team, End Customer 로 조회"
+  },
+  {
+   "item": "Biz Type",
+   "source": "FilterBizType",
+   "rule": "40 은 공통 코드, 그 밖은 Project 의 Biz Type"
+  },
+  {
+   "item": "Sender Code",
+   "source": "FilterEdiSender",
+   "rule": "EDI_SENDER_CODE 중 81"
+  },
+  {
+   "item": "Bucket",
+   "source": "BucketType",
+   "rule": "코드 첫 글자 D, W, M 을 값으로 씀"
+  },
+  {
+   "item": "Plant Site",
+   "source": "FilterPlantSiteByEndCustomer",
+   "rule": "Division 으로 좁힘"
+  },
+  {
+   "item": "Item Type",
+   "source": "ItemType",
+   "rule": "ITEM_TYPE_CODE"
+  },
+  {
+   "item": "그리드 End Customer",
+   "source": "EndCustomerByDivisionDeptAuth",
+   "rule": "신규 행 후보. Division, Team 으로 좁힘. 40 은 EndCustomerByDivision40"
+  },
+  {
+   "item": "그리드 Sales Site",
+   "source": "SiteByEndCustomerAuth",
+   "rule": "신규 행 후보. Division, End Customer 로 좁힘. 40 은 행 값으로 다시 조회"
+  },
+  {
+   "item": "그리드 Incoterms",
+   "source": "AS_INCOTERMS",
+   "rule": "비축향 Sales Site 는 AS 목록, 그 밖은 일반 목록"
+  },
+  {
+   "item": "그리드 FCST Type",
+   "source": "FCST_TYPE_DM",
+   "rule": "신규 행 후보. 조회 표시는 FCST_TYPE_NOT_ETC"
+  },
+  {
+   "item": "그리드 Customs Handbook",
+   "source": "CustomsHandbook",
+   "rule": "DM_CUSTOMS_HANDBOOK_40"
+  },
+  {
+   "item": "그리드 Measure",
+   "source": "MktFcstEditMeasure",
+   "rule": "신규 행 후보. 행의 Division, Sales Site, Project, 로그인 사용자로 조회"
+  },
+  {
+   "item": "그리드 AS From Site",
+   "source": "AS_FROM_SITE",
+   "rule": "AS_SITE_PLANT 중 행의 Division"
+  },
+  {
+   "item": "그리드 Plant Site",
+   "source": "PlantSiteByItem",
+   "rule": "81 계열. Division, Project, Model 로 조회"
+  },
+  {
+   "item": "기본 배분 요일",
+   "source": "DefaultBucketDay",
+   "rule": "DEFAULT_BUCKET_DAY. 행에 요일이 없을 때 씀"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Div 콤보와 하위 조건 초기화",
+   "asis": "권한 있는 Division 만 나옴. 바꾸면 Team, End Customer, Sales Site, Biz Type 목록을 다시 만들고 Project, Model, Owner 를 비움",
+   "tobe": "FilterMyDivision 목록. 바꾸면 하위 조건과 그리드를 비움. 저장 안 한 변경이 있으면 MSG00704 로 물음",
+   "status": "방식 변경",
+   "note": "Item Type, Bucket 초기화와 그리드 비움이 추가됨. SCM0001_GET_DIVISION 은 부르는 곳 없음",
+   "ids": [
+    "AC021",
+    "AC064",
+    "AE036",
+    "AE061",
+    "AS002",
+    "AS013"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts",
+    "packages/shared/src/stores/useDirtyRegistry.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Div 필수 확인",
+   "asis": "Division 이 비면 MSG00097 을 띄우고 조회하지 않음",
+   "tobe": "화면을 열 때 세션 Division, 없으면 목록 첫 행을 자동 선택함. MSG00097 확인은 주석으로 막혀 있음",
+   "status": "방식 변경",
+   "note": "자동 선택으로 빈 값이 생기지 않게 함",
+   "ids": [
+    "AM003",
+    "AM023"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Team 콤보",
+   "asis": "Division 의 Team 목록. 바꾸면 End Customer, Sales Site 목록을 다시 만듦",
+   "tobe": "Division 으로 좁힌 목록. 바꾸면 Biz Type, Project, Model, Owner 등 하위 조건과 Bucket 을 초기화함",
+   "status": "방식 변경",
+   "note": "초기화 범위가 AS-IS 보다 넓음. SCM0001_GET_TEAM_BY_DIVISION 은 부르는 곳 없음",
+   "ids": [
+    "AC020",
+    "AC063",
+    "AE014",
+    "AE050",
+    "AS022"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "End Customer 콤보",
+   "asis": "Division 과 Team 으로 좁힘. Division 40 은 Project Code 가 값임. 바꾸면 Sales Site 를 다시 조회함",
+   "tobe": "FilterEndCustomerByDivision 을 Division, Team 으로 좁힘. 바꾸면 Sales Site, Plant Site 를 비움",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC019",
+    "AC062",
+    "AE012",
+    "AE013",
+    "AE049",
+    "AS004",
+    "AS023"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Sales Site 콤보",
+   "asis": "화면 열기, Division 변경, 고객 변경마다 목록 출처가 다름. W/S 권한이면 구분값 Y 를 보냄",
+   "tobe": "81 계열과 82 는 SiteByEndCustomer_DM, 그 밖은 SiteByEndCustomer40_DM 으로 다시 조회함",
+   "status": "방식 변경",
+   "note": "목록 출처를 2개로 통일함(2026-08-29). W/S 구분값은 보내지 않음. SCM0001_GET_SITE_BY_DIVISION 은 부르는 곳 없음",
+   "ids": [
+    "AC016",
+    "AC059",
+    "AS008",
+    "AS014"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Biz Type 콤보",
+   "asis": "Division 40 은 DM_BIZ_TYPE, 그 밖은 Project 의 Biz Type. 그리드 Div 를 바꿔도 다시 채움",
+   "tobe": "FilterBizType 을 Division 으로 좁힘",
+   "status": "방식 변경",
+   "note": "신규 행 Div 는 조회 조건 값으로 고정됨",
+   "ids": [
+    "AC018",
+    "AC061",
+    "AS003",
+    "AS024"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Sender Code 콤보",
+   "asis": "EDI 송신처 다중 선택. Division 81 일 때만 사용",
+   "tobe": "FilterEdiSender 목록. Division 81 일 때만 사용, 그 밖은 비활성",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC024",
+    "AC067"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Period 초기값",
+   "asis": "PR_GET_DAY_RANGE 로 당월 1일부터 6개월 뒤 말일까지 채움",
+   "tobe": "같은 프로그램의 두 번째 결과를 넣음. Reset Condition 뒤에도 다시 적용함",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC015",
+    "AC058",
+    "AS016"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "features/master/src/components/searchFields/SearchFields.tsx",
+    "PR_GET_DAY_RANGE"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "조회 기간 시작, 종료 확인",
+   "asis": "시작일이 종료일보다 늦으면 MSG00108 을 띄우고 조회하지 않음",
+   "tobe": "같은 확인. 8자리 날짜가 아니면 MSG00665 를 띄움",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AM004",
+    "AM024"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "조회 기간 한도",
+   "asis": "3년을 넘으면 MSG00164 를 띄우고 종료일을 시작일 + 2년으로 바꿈",
+   "tobe": "2년을 넘으면 MSG01505 를 띄우고 종료일을 시작일 + 2년으로 바꿈",
+   "status": "방식 변경",
+   "note": "일자 데이터까지 받는 화면은 2년으로 제한함(2026-11-24 결정)",
+   "ids": [
+    "AM005",
+    "AM025"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts",
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Bucket 초기값",
+   "asis": "Division 82 는 Daily, 그 밖은 Weekly",
+   "tobe": "Division 과 관계없이 Weekly",
+   "status": "방식 변경",
+   "note": "초기값 Weekly 지정(2026-06-29)",
+   "ids": [
+    "AB001",
+    "AB008"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Bucket 변경",
+   "asis": "기간 칸 표시를 바꾸고 현재 주 강조를 다시 그림. 수정 중이면 잠금을 다시 계산함",
+   "tobe": "일, 주, 월 칸 표시와 잠금, 현재 주 강조를 다시 계산함",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC014",
+    "AC057",
+    "AE010",
+    "AE037",
+    "AE047",
+    "AE062",
+    "AS020"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.editLock.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "신규 행이 있을 때 Bucket 변경",
+   "asis": "신규 행이 있으면 MSG00227 만 띄움. 값 변경은 막지 않음",
+   "tobe": "MSG00227 을 띄우고 이전 Bucket 으로 되돌림",
+   "status": "방식 변경",
+   "note": "메시지와 동작을 맞춤",
+   "ids": [
+    "AE011",
+    "AE048",
+    "AM014",
+    "AM032"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Project 입력과 팝업",
+   "asis": "직접 입력 또는 Project 팝업. Division 40 은 비활성",
+   "tobe": "공통 Project 입력칸과 팝업(다중 선택). Division 40 은 비활성",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC011",
+    "AC012",
+    "AC054",
+    "AC055",
+    "AE008",
+    "AE045",
+    "AP007"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/master/src/components/searchFields/SearchFields.tsx",
+    "features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Model/Nickname 입력과 팝업",
+   "asis": "직접 입력 또는 Model 팝업. 앞 조건으로 좁혀 엶",
+   "tobe": "공통 Model 입력칸과 팝업(다중 선택). 앞 조건을 함께 보냄",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC013",
+    "AC017",
+    "AC056",
+    "AC060",
+    "AE009",
+    "AE046",
+    "AP005"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/master/src/components/searchFields/SearchFields.tsx",
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Owner 입력과 팝업",
+   "asis": "직접 입력 또는 Owner 팝업",
+   "tobe": "공통 Owner 입력칸과 팝업(다중 선택)",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC004",
+    "AC022",
+    "AC047",
+    "AC065",
+    "AE003",
+    "AE040",
+    "AP006"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/master/src/components/searchFields/SearchFields.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Plant Site 콤보",
+   "asis": "81 계열만 목록을 채움. 40, 82 는 비활성",
+   "tobe": "FilterPlantSiteByEndCustomer 를 Division 으로 좁힘. 81 계열만 사용",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC008",
+    "AC051",
+    "AS015"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.searchCombos.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Item Type 콤보",
+   "asis": "ITEM_TYPE_CODE 다중 선택",
+   "tobe": "ItemType 콤보 다중 선택",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC006",
+    "AC049",
+    "AS021"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Qty ≥ 0 체크",
+   "asis": "체크하면 p_qty_yn 을 Y 로 보냄",
+   "tobe": "P_QTY_YN 에 Y 또는 N 을 보냄. 조회 프로그램은 이 값을 쓰지 않음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC003",
+    "AC046"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Cell Qty 체크",
+   "asis": "컨트롤이 숨김이라 화면에 나오지 않음. Division 40 만 사용 설정",
+   "tobe": "화면에 표시하고 Division 40 만 사용. Y 면 Cell Pack Count 를 곱한 수량을 보여줌",
+   "status": "방식 변경",
+   "note": "AS-IS 에서 숨긴 항목을 표시함",
+   "ids": [
+    "AC023",
+    "AC066"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "AS 체크",
+   "asis": "E20260211-001189 로 숨김 처리함. AS 구분은 W/S 권한으로 정함",
+   "tobe": "체크박스 없음. 조회 프로그램이 로그인 사용자의 Division 권한 그룹으로 AS 구분을 정함",
+   "status": "제외",
+   "note": "AS-IS 화면에서 숨긴 항목",
+   "ids": [
+    "AC002",
+    "AC045",
+    "AE002",
+    "AE039"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "Search(F5)",
+   "asis": "조회 프로그램을 불러 그리드를 채우고 8주 기준과 현재 주를 받아 둠",
+   "tobe": "기간 제목과 데이터를 함께 조회함. 저장 안 한 변경이 있으면 MSG00704 로 물음",
+   "status": "방식 변경",
+   "note": "화면을 열거나 조건만 바꿔서는 조회하지 않음",
+   "ids": [
+    "AB002",
+    "AB009",
+    "AS005"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "packages/shared/src/stores/useDirtyRegistry.ts",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "화면 열림",
+   "asis": "콤보, 그리드 제목, 버튼 권한, 저장용 자료를 준비함",
+   "tobe": "컬럼, Measure, 저장된 조건, 버튼 권한, 개인 컬럼 설정을 받아 화면을 준비함",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AE034",
+    "AE059"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "packages/shared/src/hooks/useTabBtnPermissions.ts"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "조회 뒤 그리드 상태",
+   "asis": "조회하면 전체 칸을 잠그고 수정 버튼을 눌러야 풀림",
+   "tobe": "수정 버튼이 없음. 편집 가능한 Division 이면 조회 직후 입력 가능",
+   "status": "방식 변경",
+   "note": "TO-BE 화면은 수정 버튼을 두지 않음",
+   "ids": [
+    "AL030",
+    "AL072"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.editLock.ts"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "MKT FCST 그리드와 합계 행",
+   "asis": "식별 컬럼 + 일, 주, 월 기간 칸. 아래 합계 행 있음",
+   "tobe": "같은 구성. 식별 컬럼은 컬럼 메타로 만들고 기간 칸마다 합계를 아래 행에 보여줌",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC042",
+    "AC043",
+    "AC068",
+    "AC069"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "기간 칸 제목",
+   "asis": "DMF0003_GET_SPREAD_TITLE 로 월, 주, 일 3단 제목을 만듦. 처음 열 때 AS From Site 를 추가함",
+   "tobe": "같은 이름의 프로그램으로 3단 제목을 만듦. 처음 조회만 LOAD, 다음은 COLUMN 을 보냄",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AS017"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/useMktFcstStore.ts",
+    "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "Sum 체크",
+   "asis": "체크하면 상위 Bucket 합계 칸을 보여줌",
+   "tobe": "체크하면 주, 월 합계 칸을 보여줌",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC007",
+    "AC050",
+    "AE005",
+    "AE042"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "Color 체크와 과거 구간 색",
+   "asis": "ADMIN, DM ADMIN 만 보임. 체크하면 과거 구간 회색, 끄면 현재 주 초록 선",
+   "tobe": "체크박스 없음. 과거 구간 회색과 현재 주 초록 표시를 함께 씀",
+   "status": "방식 변경",
+   "note": "2026-07-03 체크박스 삭제",
+   "ids": [
+    "AC001",
+    "AC044",
+    "AE001",
+    "AE038"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.editLock.ts"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "스크롤 때 셀 병합",
+   "asis": "스크롤할 때마다 병합을 다시 계산함",
+   "tobe": "그리드 공통 병합이 자동으로 처리함",
+   "status": "방식 변경",
+   "note": "그리드 제품 변경",
+   "ids": [
+    "AE031",
+    "AE056"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "TO-BE 컬럼 메타에 없는 컬럼",
+   "asis": "Project Status, Project Owner, Cust Group Detail, Route, Project(S&OP Report) 를 신규 행에서 잠금",
+   "tobe": "컬럼 메타에 5개 컬럼이 없어 표시하지 않음",
+   "status": "미구현",
+   "note": "PROJECT_STATUS, PROJECT_OWNER, CUST_GROUP_DTL, ROUTE, PROJECT_S_OP_REPORT 가 AS-IS 메타에만 있음",
+   "ids": [
+    "AL009",
+    "AL022",
+    "AL038",
+    "AL039",
+    "AL044",
+    "AL047",
+    "AL080",
+    "AL093",
+    "AL108",
+    "AL109",
+    "AL114",
+    "AL117",
+    "AL133"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "수정 모드 전환",
+   "asis": "수정 버튼으로 입력을 엶. 조회하지 않았으면 MSG00259",
+   "tobe": "수정 버튼 없음. 조회 없이 Insert, Save 를 누르면 MSG00662",
+   "status": "방식 변경",
+   "note": "수정 버튼을 두지 않음",
+   "ids": [
+    "AB005",
+    "AB012",
+    "AM002",
+    "AM022",
+    "AL002",
+    "AL073"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "편집 가능 Division",
+   "asis": "DM_UI_EDITABLE_DIVISION 값이 N 이면 MSG00448 을 띄우고 수정을 막음",
+   "tobe": "편집 가능 목록과 사용자 Division 편집 권한이 맞지 않으면 Insert, Delete, Save 버튼을 숨기고 셀을 잠금",
+   "status": "방식 변경",
+   "note": "메시지 대신 버튼 숨김",
+   "ids": [
+    "AM018"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.division.ts",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.editLock.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "SCP Planner 편집 제한",
+   "asis": "82, 40 은 수정, 81 은 행 추가를 MSG00096 으로 막음. 81 은 허용 시간 밖이면 MSG00477",
+   "tobe": "같은 제한을 소속 그룹으로 확인함. 82, 40 은 버튼을 숨기고 81 은 메시지를 띄움",
+   "status": "방식 변경",
+   "note": "ADMIN, DM ADMIN, DM Planner, DM Planner (W/S) 를 함께 가진 사용자는 제한하지 않음",
+   "ids": [
+    "AM017",
+    "AM019",
+    "AM026"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/mkt-fcst.constants.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "DM Planner 편집 시간 제한",
+   "asis": "DM_PLANNER_EDIT_FLAG 시간에 걸리면 수정할 때 MSG00478",
+   "tobe": "화면 확인은 주석으로 막혀 있음. 저장 프로그램이 GET_ADMIN_GROUP_MEASURE 시간으로 확인함",
+   "status": "방식 변경",
+   "note": "입력한 뒤 저장할 때 막힘",
+   "ids": [
+    "AM020"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "필수 컬럼 표시 확인",
+   "asis": "키 컬럼 8개(81 은 9개) 가 화면에 없거나 DM 그룹에 AS From Site 가 없으면 MSG00113",
+   "tobe": "DM 그룹의 81 계열, 82 에서 AS From Site 컬럼이 없을 때만 MSG00113",
+   "status": "방식 변경",
+   "note": "키 컬럼은 사용자가 숨길 수 없게 메타로 고정함",
+   "ids": [
+    "AM001",
+    "AM021"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "조회된 행의 식별 칸",
+   "asis": "조회된 행은 Measure 까지 잠금",
+   "tobe": "신규 행이 아니면 식별 칸에 입력할 수 없음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL004",
+    "AL075"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Measure 별 입력 가능 여부",
+   "asis": "EDIT_FLAG 가 Y 가 아닌 조회 행은 기간 칸 전체를 잠금",
+   "tobe": "EDIT_FLAG 가 Y 인 행만 기간 칸 입력 가능. 신규 행은 EDIT_FLAG 를 보지 않음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL005",
+    "AL076"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.editLock.ts",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "기간 칸 입력 가능 구간",
+   "asis": "Bucket 칸만 열고 이번 주 월요일 이전과 지난달은 잠금. 40 Monthly 는 8주 기준 월까지 잠금",
+   "tobe": "Bucket 칸만 열고 같은 기준으로 과거를 잠금. 40 Monthly 는 8주 기준 월 이전만 잠금",
+   "status": "방식 변경",
+   "note": "40 은 기준 월 당월이 AS-IS 는 잠금, TO-BE 는 열림. 현재 40 은 편집 대상 Division 아님",
+   "ids": [
+    "AL003",
+    "AL026",
+    "AL027",
+    "AL064",
+    "AL065",
+    "AL074",
+    "AL097",
+    "AL098",
+    "AL138",
+    "AL139"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.editLock.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Insert(F8) 행 추가",
+   "asis": "선택 행에 신규 행을 넣고 Division, Measure MKT_FCST_RP 를 채움. 컬럼마다 편집용 콤보를 붙임",
+   "tobe": "선택한 병합 블록 위에 신규 행을 넣고 같은 초기값을 채움. 편집용 콤보는 컬럼 메타로 붙임",
+   "status": "방식 변경",
+   "note": "FCST Type 은 ETC 제외 목록, Incoterms 는 Sales Site 구분에 따라 다름",
+   "ids": [
+    "AB003",
+    "AB010",
+    "AS026"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "packages/foundation/src/utils/gridAction.ts",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.gridCombos.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 Project, Model 입력",
+   "asis": "신규 행은 Project, Model 칸을 열어 둠",
+   "tobe": "신규 행만 입력과 팝업 선택 가능. 기존 행은 잠금",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL007",
+    "AL017",
+    "AL018",
+    "AL078",
+    "AL088",
+    "AL089"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 Division 고정",
+   "asis": "신규 행의 Division 을 조회 조건 값으로 채우고 잠금",
+   "tobe": "조회 조건 값으로 채우고 컬럼 메타 조회 전용으로 잠금",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL028",
+    "AL029",
+    "AL031",
+    "AL032",
+    "AL099",
+    "AL100",
+    "AL101",
+    "AL102"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 Team 잠금",
+   "asis": "E20260311 로 Team, Team Name 입력을 막음",
+   "tobe": "두 컬럼 다 컬럼 메타 조회 전용",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL136",
+    "AL137"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 조회 전용 칸",
+   "asis": "이름, 국가, 도시, 고객 그룹, Forecast 정보, VMI, 수정 정보 칸을 잠금",
+   "tobe": "컬럼 메타 조회 전용이라 입력할 수 없음. Sender Code, Country, City 코드는 메타에 없음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL006",
+    "AL008",
+    "AL010",
+    "AL011",
+    "AL012",
+    "AL013",
+    "AL014",
+    "AL015",
+    "AL019",
+    "AL020",
+    "AL021",
+    "AL023",
+    "AL024",
+    "AL025",
+    "AL033",
+    "AL034",
+    "AL035",
+    "AL036",
+    "AL037",
+    "AL040",
+    "AL041",
+    "AL042",
+    "AL043",
+    "AL045",
+    "AL046",
+    "AL048",
+    "AL049",
+    "AL050",
+    "AL051",
+    "AL052",
+    "AL053",
+    "AL054",
+    "AL055",
+    "AL056",
+    "AL057",
+    "AL059",
+    "AL060",
+    "AL061",
+    "AL062",
+    "AL077",
+    "AL079",
+    "AL081",
+    "AL082",
+    "AL083",
+    "AL084",
+    "AL085",
+    "AL086",
+    "AL090",
+    "AL091",
+    "AL092",
+    "AL094",
+    "AL095",
+    "AL096",
+    "AL103",
+    "AL104",
+    "AL105",
+    "AL106",
+    "AL107",
+    "AL110",
+    "AL111",
+    "AL112",
+    "AL113",
+    "AL115",
+    "AL116",
+    "AL118",
+    "AL119",
+    "AL120",
+    "AL121",
+    "AL122",
+    "AL123",
+    "AL124",
+    "AL125",
+    "AL126",
+    "AL127",
+    "AL129",
+    "AL130",
+    "AL131",
+    "AL132",
+    "AL134"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Measure 칸 잠금",
+   "asis": "신규 행만 Measure 를 고를 수 있음",
+   "tobe": "컬럼 메타 신규 행 필수 입력. 조회 행은 잠금",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL016",
+    "AL063",
+    "AL087",
+    "AL135"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 Measure 후보",
+   "asis": "비축향 Site 는 AS_In_Req, 고객향은 MKT_FCST_RP 만 남김. W/S 가 아니면 AS_In_Req 제외",
+   "tobe": "행의 Division, Sales Site, Project 로 MktFcstEditMeasure 를 조회한 목록을 그대로 씀",
+   "status": "방식 변경",
+   "note": "화면에서 후보를 줄이지 않기로 함(2026-09-15)",
+   "ids": [
+    "AE052",
+    "AS001"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.gridCombos.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 값 변경 때 하위 값 초기화",
+   "asis": "Sales Site 를 바꾸면 Project 4개 칸을 비움. Measure 를 바꾸면 Model 5개 칸을 비움",
+   "tobe": "고객, Sales Site, Project 변경마다 정한 하위 칸을 비움. Measure 변경 때 Model 5개 칸을 비움",
+   "status": "방식 변경",
+   "note": "End Customer, Sales Site 변경 때 비우는 칸이 늘어남(2026-08-14)",
+   "ids": [
+    "AE029",
+    "AE054"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.gridCombos.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Division 82 VMI 값 자동 입력",
+   "asis": "Sales Site 를 바꾸면 DM_VMI_YN 을 조회해 VMI, 기준 DIO 를 채움",
+   "tobe": "Sales Site 변경 때 같은 조회로 2개 값을 채움. 값이 없으면 N",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AS011"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.gridCombos.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Plant Site 입력",
+   "asis": "81 계열만 입력. 셀을 누르면 Division, Project, Model 로 후보를 다시 조회함",
+   "tobe": "81 계열 메타에만 있음. PlantSiteByItem 을 같은 3개 값으로 조회함",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AE027",
+    "AS012",
+    "AS025",
+    "AL069",
+    "AL070",
+    "AL143",
+    "AL144"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.gridCombos.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "AS From Site 입력 조건",
+   "asis": "81 계열, 82 의 고객향 Site 이고 FCST Type 이 W/S 4종이면 입력. 아니면 비우고 잠금",
+   "tobe": "같은 조건으로 신규 행만 입력. 조건에서 벗어나면 값을 비움",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL058",
+    "AL128",
+    "AL145",
+    "AL146"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.gridCombos.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "수량 자동 계산",
+   "asis": "일 입력은 주, 월 합계. 주와 월 입력은 요일 기준으로 일에 나눔. 요일이 없으면 기본 배분 요일에 넣음",
+   "tobe": "같은 규칙으로 계산. 수량은 정수로 자름",
+   "status": "방식 변경",
+   "note": "Division 40 동기화 하한 확인에서 FCST Type RMA 제외(E20241210)가 빠짐",
+   "ids": [
+    "AE060",
+    "AS006"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.recalc.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 키 변경 때 수량",
+   "asis": "키 칸을 바꾸면 입력한 기간 수량을 비움",
+   "tobe": "입력한 수량을 그대로 둠",
+   "status": "방식 변경",
+   "note": "2026-08-27 요청으로 비우는 동작을 뺌",
+   "ids": [
+    "AE035"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "실적보다 작은 월 수량",
+   "asis": "월 수량이 지난 일자 합계 이하이면 MSG00225 를 띄우고 나누지 않음",
+   "tobe": "같은 조건에서 MSG00666 을 띄우고 나누지 않음",
+   "status": "방식 변경",
+   "note": "메시지 ID 변경",
+   "ids": [
+    "AM016",
+    "AM034"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.recalc.ts",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "입력 중 붙여넣기 구분",
+   "asis": "기간 칸 편집이 시작되면 이후 오류 메시지를 띄울 수 있게 표시함",
+   "tobe": "같은 구분값을 두지만 메시지 판정에 쓰지 않음",
+   "status": "방식 변경",
+   "note": "오류 확인을 저장 때 함",
+   "ids": [
+    "AE030",
+    "AE055"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "붙여넣기",
+   "asis": "Sales Site 를 붙이면 Measure, Incoterms 후보와 AS From Site 잠금을 다시 정함",
+   "tobe": "잠긴 기간 칸은 막음. Measure, Plant Site, AS From Site 는 조회한 후보에 없는 값을 비움. 뒤에 하위 값과 수량을 다시 계산함",
+   "status": "방식 변경",
+   "note": "후보를 조회하기 전이면 비우지 않음. W/S FCST Type 은 AS-IS 붙여넣기 6종(EDIT_MODE), TO-BE 4종",
+   "ids": [
+    "AE026",
+    "AE051",
+    "AL141",
+    "AL142"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "복사, 붙여넣기 단축키",
+   "asis": "Model 칸에 Ctrl+V 하면 붙인 뒤 Model 팝업을 바로 엶",
+   "tobe": "그리드 공통 복사, 붙여넣기. Model 팝업을 자동으로 열지 않음",
+   "status": "방식 변경",
+   "note": "대조표에는 팝업 검색으로 바꿨다고 적혀 있음",
+   "ids": [
+    "AE032",
+    "AE057"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/__asis-mapping__.md"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Delete(F9)",
+   "asis": "신규 행만 지움. 조회된 행이면 아무 반응 없음",
+   "tobe": "신규 행만 지움. 조회된 행이면 LBL00666 안내를 띄움",
+   "status": "방식 변경",
+   "note": "안내 추가",
+   "ids": [
+    "AB004",
+    "AB011"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "셀 더블클릭: Project, Model 선택",
+   "asis": "신규 행에서 팝업을 열어 이름, 상태, Biz Type, Owner, Item Type 을 채움. 월, 주 제목은 하위 칸을 펼침",
+   "tobe": "같은 팝업으로 채움. Model 은 1건만 받음. ESS 는 Project, Model 이 둘 다 3자 미만이면 MSG01165. 제목 동작 같음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AE028",
+    "AE053"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx",
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Column Setting",
+   "asis": "표시 컬럼과 순서를 사용자별로 저장하고 그리드 제목을 다시 만듦",
+   "tobe": "공통 팝업에서 폭, 색까지 저장. 저장하면 조회 결과를 비움",
+   "status": "방식 변경",
+   "note": "다시 Search 해야 데이터가 나옴",
+   "ids": [
+    "AC010",
+    "AC053",
+    "AE007",
+    "AE044",
+    "AP002"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "packages/shared/src/components/templates/modals/column-layout-modal/ColumnLayoutModal.tsx",
+    "packages/shared/src/components/organisms/data-grid/titleSetApi.ts",
+    "SCM0002_SET_TITLESET_POPUP",
+    "DMF0002_GET_TITLESET_POPUP"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Measure 선택",
+   "asis": "표시 Measure 를 사용자별로 저장하고 그리드 제목을 다시 만듦",
+   "tobe": "공통 Measure 팝업. 저장하면 조회 결과를 비우고 다음 조회부터 반영함",
+   "status": "방식 변경",
+   "note": "하위 Measure 는 조회 프로그램이 붙임",
+   "ids": [
+    "AC009",
+    "AC052",
+    "AE006",
+    "AE043"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/master/src/components/measureSelectModal/MeasureSelectModal.tsx",
+    "packages/shared/src/components/organisms/data-grid/titleSetApi.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "SSP 동기화 수량 비교",
+   "asis": "Division 40, MKT_FCST_RP 행의 동기화 색 칸을 더블클릭하면 비교 팝업",
+   "tobe": "같은 조건에서 SSP Sync Compare 팝업을 엶",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AS010",
+    "AP010"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.sspSync.ts",
+    "features/demand/src/pages/mkt-fcst/components/modals/SspSyncCompareModal.tsx",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_COMPARE_POPUP"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "SSP 동기화 저장 결과",
+   "asis": "저장 오류와 함께 동기화 수량보다 작은 건을 팝업으로 보여줌",
+   "tobe": "팝업은 있으나 저장 성공 때만 열고, 목록은 오류 응답에만 실림",
+   "status": "미구현",
+   "note": "오류 메시지에서 끝나 목록까지 가지 않음. 화면 실행 확인은 미확인",
+   "ids": [
+    "AP001"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "packages/foundation/src/apis/axios-interceptors.ts",
+    "features/demand/src/pages/mkt-fcst/components/modals/SspSyncResultModal.tsx",
+    "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "우클릭 PR 메뉴",
+   "asis": "Request PR, View PR, Add History, View History 로 PR 팝업과 이력 팝업을 엶",
+   "tobe": "팝업과 프로그램은 있으나 우클릭 메뉴 연결을 꺼 둠",
+   "status": "미구현",
+   "note": "2026-07-27 요청으로 임시 중지",
+   "ids": [
+    "AE015",
+    "AE058",
+    "AP008",
+    "AP009"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.prContext.ts",
+    "features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx",
+    "features/demand/src/pages/mkt-fcst/components/modals/PrHistoryModal.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Master Change",
+   "asis": "E20260323-000132 로 버튼을 숨김",
+   "tobe": "버튼과 팝업 없음",
+   "status": "제외",
+   "note": "AS-IS 숨김 버튼. 2026-07-13 삭제 결정",
+   "ids": [
+    "AC005",
+    "AC048",
+    "AE004",
+    "AE041",
+    "AP004"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/components/modals/index.ts"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "Save(F7)",
+   "asis": "바뀐 일자 수량을 ^ 로 이어 저장 프로그램에 보냄. 성공하면 MSG00004 와 건수를 띄우고 다시 조회함",
+   "tobe": "MSG00001 로 확인한 뒤 같은 값을 보냄. 성공하면 MSG00606 을 띄우고 다시 조회, 스크롤 위치를 되돌림",
+   "status": "방식 변경",
+   "note": "저장 전 확인 추가. Bucket 값은 AS-IS WEEKLY, TO-BE W 로 다름",
+   "ids": [
+    "AB006",
+    "AB013",
+    "AS007",
+    "AM010",
+    "AM030"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.save.ts",
+    "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "AS From Site 필수",
+   "asis": "W/S 권한만 확인. 고객향 Site 에 FCST Type 이 AS, WS 이고 AS From Site 가 비면 MSG00476",
+   "tobe": "권한과 관계없이 신규 행을 같은 조건으로 확인함",
+   "status": "방식 변경",
+   "note": "입력을 전 권한에 열어 확인 대상도 넓힘(2026-08-14)",
+   "ids": [
+    "AM029",
+    "AS030"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "AS From Site ALL 저장 막음",
+   "asis": "DMF0003_1 은 AS 체크와 ALL 이면 MSG00366. DMF0003 은 주석 처리함",
+   "tobe": "AS 구분이 Y 이고 Sales Site 가 ALL 이면 MSG00663",
+   "status": "방식 변경",
+   "note": "AS 체크박스가 없어 W/S 사용자만 해당",
+   "ids": [
+    "AM009"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts",
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "저장 뒤 행 색 되돌리기",
+   "asis": "저장된 행의 표시와 색을 되돌림",
+   "tobe": "",
+   "status": "제외",
+   "note": "부르는 곳 없음",
+   "ids": [
+    "AL067",
+    "AL140"
+   ],
+   "src": []
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "필수 값 확인",
+   "asis": "수량을 넣을 때 키 값이 비면 MSG00002 를 띄우고 수량을 지움",
+   "tobe": "저장할 때 확인해 MSG00429 를 띄움. 81 계열은 Plant Site 포함",
+   "status": "방식 변경",
+   "note": "확인 시점을 저장으로 옮김",
+   "ids": [
+    "AM011",
+    "AM031"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.division.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "입력 중 키 중복",
+   "asis": "신규 행에 수량을 넣을 때 같은 키가 2건이면 MSG00260 을 띄우고 값을 지움",
+   "tobe": "입력 중에는 확인하지 않고 저장할 때 한 번에 확인함",
+   "status": "방식 변경",
+   "note": "MSG00260 은 정의만 있고 쓰는 곳 없음",
+   "ids": [
+    "AM015",
+    "AM033"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts",
+    "features/demand/src/pages/mkt-fcst/mkt-fcst.constants.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장할 때 키 중복",
+   "asis": "신규 행 키를 그리드 전체 행과 비교해 같으면 MSG00043",
+   "tobe": "신규 행끼리만 비교해 같으면 MSG00043",
+   "status": "방식 변경",
+   "note": "조회된 행과 같은 키는 막지 않음. 저장 프로그램이 같은 키 일자를 지우고 다시 넣음",
+   "ids": [
+    "AM007",
+    "AM027"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts",
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.division.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "수량 없는 신규 행",
+   "asis": "일 수량이 없는 신규 행이 있거나 저장할 건이 없으면 MSG00034",
+   "tobe": "일 수량이 없으면 MSG00660, 바뀐 건이 없으면 MSG00004 또는 MSG00152",
+   "status": "방식 변경",
+   "note": "경우별로 문구를 나눔",
+   "ids": [
+    "AM008",
+    "AM028"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/utils/mkt-fcst.validate.ts",
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "AS From Site 컬럼 없음 안내",
+   "asis": "FCST Type 을 W/S 로 바꿀 때 AS From Site 컬럼이 없으면 MSG00472",
+   "tobe": "FCST Type 변경 때 안내 없음. DM 그룹은 Insert, Save 에서 MSG00113",
+   "status": "방식 변경",
+   "note": "MSG00664 는 정의만 있고 쓰는 곳 없음",
+   "ids": [
+    "AM035"
+   ],
+   "src": [
+    "features/demand/src/pages/mkt-fcst/MktFcst.tsx",
+    "features/demand/src/pages/mkt-fcst/mkt-fcst.constants.ts"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "Excel(F11)",
+   "asis": "화면에 보이는 그리드를 xlsx 로 저장함",
+   "tobe": "공통 Excel 내려받기. 파일 이름 MktFcst",
+   "status": "방식 변경",
+   "note": "공통 기능 사용",
+   "ids": [
+    "AB007",
+    "AB014"
+   ],
+   "src": [
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "기타",
+   "title": "고객 수요 증감(PSI) 분석",
+   "asis": "DMF0003_1 위쪽 PSI 그리드. 조회, 시뮬레이션, 리포트, 고객 수요 분석 팝업",
+   "tobe": "",
+   "status": "제외",
+   "note": "DMF0003_1 은 메뉴를 쓰지 않는 다른 화면. TO-BE 분석 영역은 2026-07-03 삭제 결정",
+   "ids": [
+    "AC025",
+    "AC026",
+    "AC027",
+    "AC028",
+    "AC029",
+    "AC030",
+    "AE016",
+    "AE017",
+    "AE018",
+    "AE019",
+    "AS009",
+    "AS018",
+    "AS029",
+    "AM006",
+    "AL066",
+    "AL068",
+    "AL071"
+   ],
+   "src": [
+    "Doc/화면분석서/DMF0003_MktFcst_상세분석서_v2.0.md"
+   ]
+  },
+  {
+   "category": "기타",
+   "title": "차량 수요 계산",
+   "asis": "DMF0003_1 위쪽 차량 수요 그리드. Maker, Model, 점유율로 계산하고 Excel 로 올림",
+   "tobe": "",
+   "status": "제외",
+   "note": "DMF0003_1 에만 있는 기능",
+   "ids": [
+    "AC031",
+    "AC032",
+    "AC033",
+    "AC034",
+    "AC035",
+    "AC036",
+    "AC037",
+    "AC038",
+    "AC039",
+    "AC040",
+    "AE020",
+    "AE021",
+    "AE022",
+    "AE023",
+    "AE024",
+    "AS019",
+    "AS027",
+    "AS028",
+    "AP003",
+    "AM012",
+    "AM013",
+    "AL001"
+   ],
+   "src": [
+    "Doc/화면분석서/DMF0003_MktFcst_상세분석서_v2.0.md"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "위쪽 분석 영역 접기",
+   "asis": "DMF0003_1 분석 영역의 높이를 바꾸거나 접음",
+   "tobe": "",
+   "status": "제외",
+   "note": "분석 영역이 없어 해당 동작 없음",
+   "ids": [
+    "AC041",
+    "AE025",
+    "AE033"
+   ],
+   "src": [
+    "Doc/화면분석서/DMF0003_MktFcst_상세분석서_v2.0.md"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "item": "저장 Bucket 값이 다름. 화면은 D, W, M 을 보내고 저장 프로그램은 MONTHLY, WEEKLY 로 비교함",
+   "rule": "주, 월 저장 전 기존 수량을 0 으로 바꾸는 처리가 실행되지 않음. 화면 또는 프로그램 값을 맞춰야 함"
+  },
+  {
+   "item": "우클릭 PR 메뉴가 꺼져 있는데 저장 프로그램은 PR 있는 수량을 ADD History 팝업에서 고치라고 안내함",
+   "rule": "PR 메뉴 복구 여부 결정 필요"
+  },
+  {
+   "item": "SSP 동기화 저장 결과 팝업이 저장 성공 때만 열림. 목록은 오류 응답에만 실림",
+   "rule": "오류 응답에서 목록을 꺼내 팝업을 열지 결정. Division 40 편집이 열리면 필요"
+  },
+  {
+   "item": "82 는 MKT FCST 미등록 제외가 Y 로 고정됨. AS-IS 는 82 에서 체크를 끌 수 있음",
+   "rule": "미등록 행을 보는 업무가 남아 있는지 확인 필요"
+  },
+  {
+   "item": "편집 시간 확인 공통 코드가 다름. 화면은 SCP_PLANNER_EDIT_FLAG, 저장 프로그램은 GET_ADMIN_GROUP_MEASURE",
+   "rule": "한쪽 기준으로 맞출지 확인 필요. 화면의 DM Planner 시간 확인은 주석 상태"
+  },
+  {
+   "item": "Division 40 컬럼 이름이 다름. 그리드는 END_CUSTOMER40, SCM_SITE_ID40, ITEM_ID40, 저장과 필수 확인은 CUSTOMER_40, SCM_SITE_ID_40, ITEM_ID_40",
+   "rule": "40 편집을 열기 전에 이름을 맞춰야 함"
+  },
+  {
+   "item": "Division 40 Monthly 잠금이 다름. AS-IS 는 8주 기준 월까지, TO-BE 는 그 이전 월까지 잠금",
+   "rule": "40 편집을 열 때 기준 확인 필요"
+  },
+  {
+   "item": "Division 40 동기화 하한 확인에서 FCST Type RMA 제외(E20241210)가 TO-BE 에 없음",
+   "rule": "40 편집을 열 때 추가 여부 확인 필요"
+  },
+  {
+   "item": "BNPIn 은 삭제 요청(No.52, 2026-08-05)으로 82 후보에서 뺌. PR 메뉴는 BNPIn 행에서만 동작함",
+   "rule": "PR 메뉴를 복구하려면 BNPIn 사용 여부를 함께 정해야 함"
+  },
+  {
+   "item": "TMM_FCST(81 계열) Measure 가 AS-IS 메타에만 있음",
+   "rule": "TO-BE 사용 여부 확인 필요"
+  },
+  {
+   "item": "82 FCST Type 의 WS, WSF 제외가 다름. 결함 대조 No.54 는 제외, 현재 소스는 컬럼 메타 목록을 그대로 씀",
+   "rule": "2026-09-11 화면 제외를 삭제함. 82 목록에 나와도 되는지 확인 필요"
+  },
+  {
+   "item": "신규 행 키 변경 때 수량이 다름. 대조표 CG-05 와 테스트 시나리오 T8 은 비움, 현재 소스는 유지",
+   "rule": "2026-08-27 변경을 두 문서에 반영해야 함"
+  },
+  {
+   "item": "Bucket 초기값과 기간 한도가 다름. 테스트 시나리오는 82 Daily, 3년, 현재 소스는 Weekly, 2년",
+   "rule": "테스트 시나리오 T1, T3 을 고쳐야 함"
+  },
+  {
+   "item": "컬럼 5개가 AS-IS 메타에만 있음. PROJECT_STATUS, PROJECT_OWNER, CUST_GROUP_DTL, ROUTE, PROJECT_S_OP_REPORT",
+   "rule": "컬럼 메타 등록 여부 확인 필요"
+  },
+  {
+   "item": "저장 때 키 중복 비교 범위가 다름. AS-IS 는 전체 행, TO-BE 는 신규 행끼리",
+   "rule": "조회된 행과 같은 키를 신규로 저장하면 기존 일자 수량이 바뀜. 허용 여부 확인 필요"
+  },
+  {
+   "item": "AS 구분 판정이 다름. 화면은 W/S 소속이면 Y 를 보내고 조회 프로그램은 보낸 값을 쓰지 않고 Division 권한 그룹으로 정함",
+   "rule": "조회 프로그램 값이 적용됨. 화면 값은 사용하지 않음"
+  },
+  {
+   "item": "P_QTY_YN 을 조회 프로그램이 쓰지 않음",
+   "rule": "Qty ≥ 0 체크가 결과에 영향을 주지 않음. AS-IS 프로그램도 선언만 있음"
+  },
+  {
+   "item": "고객 수요 증감, 차량 수요 프로그램 9개가 배선에 있으나 TO-BE 화면에서 부르지 않음",
+   "rule": "배선 삭제 여부 확인 필요"
+  },
+  {
+   "item": "소스 비교 폴더 GSCM_20260512 가 없어 이전 소스와 비교하지 못함. 상세분석서 v2.0 은 차이 10건으로 적음",
+   "rule": "차이 10건은 v2.0 값. 다시 비교하지 못해 미확인"
+  },
+  {
+   "item": "업무 흐름 문서에 화면 사이 순서가 적혀 있지 않음. 사용자 매뉴얼의 DMF0014, DMF0021 연결로 작성함",
+   "rule": "업무 담당 확인 필요"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,columns/SAVE,columns/SAVE,PKG_SYS0013.P_SYS0013_SAVE_COLUMNS,
+TW002,W,columns/SEARCH,columns/SEARCH,PKG_SYS0013.P_SYS0013_GET_COLUMNS,
+TW003,W,history/SEARCH,history/SEARCH,SYS0013_GET_HISTORY,
+TW004,W,main/SAVE,main/SAVE,PKG_SYS0013.P_SYS0013_SAVE_QUERY_LIST,
+TW005,W,main/SEARCH,main/SEARCH,PKG_SYS0013.P_SYS0013_GET_QUERY_LIST,
+TW006,W,parameters/SAVE,parameters/SAVE,PKG_SYS0013.P_SYS0013_SAVE_PARAMETERS,
+TW007,W,parameters/SEARCH,parameters/SEARCH,PKG_SYS0013.P_SYS0013_GET_PARAMETERS,
+TW008,W,result/EXECUTE,result/EXECUTE,PKG_SYS0013.P_SYS0013_EXECUTE_QUERY,
+TB001,B,columns/DELETE,columns/DELETE,프로그램 없음,
+TB002,B,columns/INSERT,columns/INSERT,프로그램 없음,
+TB003,B,columns/SAVE,columns/SAVE,PKG_SYS0013.P_SYS0013_SAVE_COLUMNS,
+TB004,B,columns/SEARCH,columns/SEARCH,PKG_SYS0013.P_SYS0013_GET_COLUMNS,
+TB005,B,history/SEARCH,history/SEARCH,SYS0013_GET_HISTORY,
+TB006,B,main/DELETE,main/DELETE,프로그램 없음,
+TB007,B,main/INSERT,main/INSERT,프로그램 없음,
+TB008,B,main/SAVE,main/SAVE,PKG_SYS0013.P_SYS0013_SAVE_QUERY_LIST,
+TB009,B,main/SEARCH,main/SEARCH,PKG_SYS0013.P_SYS0013_GET_QUERY_LIST,
+TB010,B,parameters/DELETE,parameters/DELETE,프로그램 없음,
+TB011,B,parameters/INSERT,parameters/INSERT,프로그램 없음,
+TB012,B,parameters/SAVE,parameters/SAVE,PKG_SYS0013.P_SYS0013_SAVE_PARAMETERS,
+TB013,B,parameters/SEARCH,parameters/SEARCH,PKG_SYS0013.P_SYS0013_GET_PARAMETERS,
+TB014,B,result/EXECUTE,result/EXECUTE,PKG_SYS0013.P_SYS0013_EXECUTE_QUERY,
+TG001,G,columns,columns,컬럼 9개,
+TG002,G,history,history,컬럼 5개,
+TG003,G,main,main,컬럼 10개,
+TG004,G,parameters,parameters,컬럼 9개,
+TG005,G,popupColumns,popupColumns,컬럼 9개,
+TG006,G,popupParameters,popupParameters,컬럼 9개,
+TM001,M,MSG01486,MSG01486,SQL 구문이 틀렸습니다.,DynamicQueryModal.tsx:300 failWithSyntaxError
+TM002,M,MSG00013,MSG00013,필수 입력란을 입력해 주세요.,DynamicQueryModal.tsx:330 guardSqlThenValidate | DynamicQueryModal.tsx:342 handleParsing | DynamicQueryModal.tsx:402 handleSave | DynamicQueryModal.tsx:406 handleSave
+TM003,M,MSG01166,MSG01166,SQL구문이 확인되었습니다.,DynamicQueryModal.tsx:362 handleParsing
+TM004,M,MSG00628,MSG00628,실행할 Query 를 선택하세요.,DynamicQuery.tsx:223 excuteQuery
+TM005,M,MSG00630,MSG00630,Query 를 선택하세요.,DynamicQuery.tsx:385 handleDelete
+TM006,M,MSG00003,MSG00003,저장에 실패하였습니다.,DynamicQuery.tsx:494 handleSave
+TM007,M,MSG00617,MSG00617,{0} 행을 저장하시겠습니까?,DynamicQuery.tsx:501 handleSave
+TE001,E,gotFocus,DynamicQueryColumnsGrid.tsx DynamicQueryColumnsGrid DataGrid.gotFocus,gotFocus,features/admin/src/pages/dynamic-query/components/DynamicQueryColumnsGrid.tsx:46
+TE002,E,onSearch,DynamicQueryForm.tsx DynamicQueryForm SearchArea.onSearch,onSearch,features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx:29
+TE003,E,<arrow> setSearchCondition,DynamicQueryForm.tsx DynamicQueryForm InputField.onChange,<arrow> setSearchCondition,features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx:41
+TE004,E,<arrow> setSearchCondition,DynamicQueryForm.tsx DynamicQueryForm CustomDropdown.onChange,<arrow> setSearchCondition,features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx:73
+TE005,E,handleSelectionChanged,DynamicQueryMainGrid.tsx DynamicQueryMainGrid DataGrid.selectionChanged,handleSelectionChanged,features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx:134
+TE006,E,handleCellEditEnded,DynamicQueryMainGrid.tsx DynamicQueryMainGrid DataGrid.cellEditEnded,handleCellEditEnded,features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx:135
+TE007,E,"<arrow> gridRef.current?.collectionView.refresh,gridRef.current?.invalidate",DynamicQueryMainGrid.tsx DynamicQueryMainGrid DynamicQueryModal.onSaved,"<arrow> gridRef.current?.collectionView.refresh,gridRef.current?.invalidate",features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx:145
+TE008,E,<arrow> setReportNm,DynamicQueryModal.tsx DynamicQueryModal InputField.onChange,<arrow> setReportNm,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:488
+TE009,E,<arrow> setDescription,DynamicQueryModal.tsx DynamicQueryModal InputField.onChange,<arrow> setDescription,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:503
+TE010,E,<arrow> setRole,DynamicQueryModal.tsx DynamicQueryModal CustomDropdown.onChange,<arrow> setRole,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:522
+TE011,E,<arrow> handleParsing,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,<arrow> handleParsing,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:544
+TE012,E,<arrow> setSqlText,DynamicQueryModal.tsx DynamicQueryModal textarea.onChange,<arrow> setSqlText,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:554
+TE013,E,<arrow> handleColumnInsert,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,<arrow> handleColumnInsert,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:576
+TE014,E,handleColumnDelete,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,handleColumnDelete,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:584
+TE015,E,<arrow> handleConditionInsert,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,<arrow> handleConditionInsert,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:607
+TE016,E,handleConditionDelete,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,handleConditionDelete,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:615
+TE017,E,<arrow> handleSave,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,<arrow> handleSave,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:638
+TE018,E,<arrow> modalClose,DynamicQueryModal.tsx DynamicQueryModal Button.onClick,<arrow> modalClose,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx:645
+TE019,E,gotFocus,DynamicQueryParametersGrid.tsx DynamicQueryParametersGrid DataGrid.gotFocus,gotFocus,features/admin/src/pages/dynamic-query/components/DynamicQueryParametersGrid.tsx:48
+TE020,E,gotFocus,DynamicQueryResultGrid.tsx DynamicQueryResultGrid DataGrid.gotFocus,gotFocus,features/admin/src/pages/dynamic-query/components/DynamicQueryResultGrid.tsx:114
+TE021,E,handleSearch,DynamicQuery.tsx DynamicQuery DynamicQueryForm.onSearch,handleSearch,features/admin/src/pages/dynamic-query/DynamicQuery.tsx:670
+TE022,E,<arrow> setFocusedViewSheet,DynamicQuery.tsx DynamicQuery DynamicQueryColumnsGrid.gotFocus,<arrow> setFocusedViewSheet,features/admin/src/pages/dynamic-query/DynamicQuery.tsx:715
+TE023,E,<arrow> setFocusedViewSheet,DynamicQuery.tsx DynamicQuery DynamicQueryParametersGrid.gotFocus,<arrow> setFocusedViewSheet,features/admin/src/pages/dynamic-query/DynamicQuery.tsx:738
+TE024,E,<arrow> setFocusedViewSheet,DynamicQuery.tsx DynamicQuery DynamicQueryResultGrid.gotFocus,<arrow> setFocusedViewSheet,features/admin/src/pages/dynamic-query/DynamicQuery.tsx:771
+TE025,E,handleDblClick,DynamicQueryMainGrid.tsx dblClick,handleDblClick,features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx:136
+TP001,P,DynamicQueryModal,DynamicQueryModal,,features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx
+TP002,P,DynamicQueryModalColumnsGrid,DynamicQueryModalColumnsGrid,,features/admin/src/pages/dynamic-query/components/DynamicQueryModalColumnsGrid.tsx
+TP003,P,DynamicQueryModalParametersGrid,DynamicQueryModalParametersGrid,,features/admin/src/pages/dynamic-query/components/DynamicQueryModalParametersGrid.tsx
+TR001,R,"PKG_SYS0013.P_SYS0013_SAVE_COLUMNS#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_SAVE_COLUMNS,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE",
+TR002,R,"PKG_SYS0013.P_SYS0013_GET_COLUMNS#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_GET_COLUMNS,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_SYS0013.P_SYS0013_SAVE_QUERY_LIST#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_SAVE_QUERY_LIST,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE",
+TR004,R,"PKG_SYS0013.P_SYS0013_GET_QUERY_LIST#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_GET_QUERY_LIST,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR005,R,"PKG_SYS0013.P_SYS0013_SAVE_PARAMETERS#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_SAVE_PARAMETERS,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE",
+TR006,R,"PKG_SYS0013.P_SYS0013_GET_PARAMETERS#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_GET_PARAMETERS,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"PKG_SYS0013.P_SYS0013_EXECUTE_QUERY#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0013.P_SYS0013_EXECUTE_QUERY,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

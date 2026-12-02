@@ -1,0 +1,11 @@
+{"t":1796005497568,"m":{"type":"out","stream":"task","text":"▶ BATCHJOB 속도 점검 쿼리 생성(Doc/PERF_점검/BATCH/<모듈>) \n  $ python C:\\Projects\\NSCM/tools/Analysis/perf_check/perf_check.py batch --module SSP\n","cls":"cmd"}}
+{"t":1796005499262,"m":{"type":"out","stream":"task","text":"[OUT] Doc/PERF_점검/BATCH/SSP/BATCH_속도점검_PR_SSP_PLN_SHIP_PLAN_CUTOFF_20261130_1124.sql\n","cls":""}}
+{"t":1796005499262,"m":{"type":"out","stream":"task","text":"대상 객체 : PR_SSP_PLN_SHIP_PLAN_CUTOFF · JOB : JOB_PR_SSP_PLN_SHIP_PLAN_81_82 · PROGRAM_NAME : PR_SSP_PLN_SHIP_PLAN_CUTOFF\n","cls":""}}
+{"t":1796005499284,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T11-24-57_SSP_2_BATCHJOB_____________Doc_PERF____BATCH______.log\n","cls":"ok"}}
+{"t":1796005499347,"m":{"type":"fb","state":"step","id":2,"no":1,"status":"OK","code":0,"sec":2,"repairs":0}}
+{"t":1796005499349,"m":{"type":"out","stream":"task","text":"✅ [1/2] 점검 쿼리 생성 — OK (exit 0) · 2s\n","cls":"ok"}}
+{"t":1796005499350,"m":{"type":"out","stream":"task","text":"\n── [2/2] ZIOUI1 에서 쿼리 실행 확인\n","cls":"cmd"}}
+{"t":1796005499351,"m":{"type":"fb","state":"step","id":2,"no":2,"status":"RUN"}}
+{"t":1796005499361,"m":{"type":"out","stream":"task","text":"▶ BATCHJOB 속도 점검 쿼리 ZIOUI1 실행 확인 \n  $ python C:\\Projects\\NSCM/tools/Analysis/perf_check/perf_check.py verify --module SSP --kind batch\n","cls":"cmd"}}
+{"t":1796005499724,"m":{"type":"out","stream":"task","text":"ZIOUI1 ('2026-11-30 11:24:59', 'SCM_MGR')\n","cls":""}}
+{"t":1796005499744,"m":{"type":"out","stream":"task","text":"[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR\n","cls":""}}

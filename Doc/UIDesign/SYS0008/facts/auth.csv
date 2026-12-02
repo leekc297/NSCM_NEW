@@ -1,0 +1,11 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,button,SEARCH
+ADMIN,System Administrator,button,SAVE
+ADMIN,System Administrator,group,SEARCH
+ADMIN,System Administrator,menu,SAVE
+ADMIN,System Administrator,menu,SEARCH
+SCM PI Admin,SCM PI Admin,button,SAVE
+SCM PI Admin,SCM PI Admin,button,SEARCH
+SCM PI Admin,SCM PI Admin,group,SEARCH
+SCM PI Admin,SCM PI Admin,menu,SEARCH
+SCM PI Admin,SCM PI Admin,menu,SAVE

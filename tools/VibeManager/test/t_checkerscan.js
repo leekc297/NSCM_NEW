@@ -44,4 +44,33 @@ sc.dispose && sc.dispose();
 sc = loadSc(mk('DB_FE'));
 chk('④ UI/DB MODE 에서 FE·BE 자동', sc.autoEligible(pr('nscm-fe/features/a/b.tsx')).ok === true && sc.autoEligible(pr('nscm-be/src/main/A.java')).ok === true);
 sc.dispose && sc.dispose();
-console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+
+// 2026-12-01 개선안 20261201014606_SELF_2: 다시 진단 기준(seen.rows) 낮춤, 결과가 다른 묶음 키 나눔(임시 폴더, Claude 호출 없음)
+(async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'chkscan-low-')); const vibeDir = path.join(root, '.vibe'); const sd = path.join(vibeDir, 'orch', 'selfcheck');
+  fs.mkdirSync(sd, { recursive: true });
+  cs.init({ paths: () => ({ root, vibeDir }) });
+  const mf = path.join(sd, 'checker_diag.json'); const rd = () => JSON.parse(fs.readFileSync(mf, 'utf8'));
+  const put = (f, v) => fs.writeFileSync(path.join(sd, f), JSON.stringify(v));
+  const det = (id, rows) => ({ id, name: id, rows, screens: ['A'], samples: [] });
+  const cl = (result, rows) => ({ rule_id: 'X-LOC', result, sig: '구현 위치 열이 없음', rows, screens: ['A'], samples: [] });
+  const gone = 'S16|C|D1|상위 밖으로 빠진 묶음';
+  let runs = 0; const agent = { withLock: async (_, fn) => fn(), runClaude: async () => { runs++; return { text: '' }; }, lastJsonBlock: () => ({ summary: 's', proposals: [] }) };
+  const imp = { add: () => ({ id: 'x' }) };
+  const kErr = cs.clusterKey(cl('ERROR')); const kNeed = cs.clusterKey(cl('판정필요'));
+  chk('⑥ ERROR 키 = 종전 키, 판정필요 키는 다름', kErr === 'S16|C|X-LOC|구현 위치 열이 없음' && kNeed === kErr + '|판정필요', kNeed);
+  put('checker_diag.json', { lastMs: Date.now(), seen: { 'S16|K1': { rows: 94 }, 'S16|K2': { rows: 1069 }, [gone]: { rows: 687 }, [kErr]: { rows: 293 } } });
+  put('checker_scan.json', { at: 'a', detectors: [det('K1', 0), det('K2', 2)], clusters: [cl('ERROR', 290)] });
+  let r = await cs.diagLedger({ agent, imp, cfg: {} }); let m = rd();
+  chk('⑥ 간격 안: K2 1069 → 2 로 낮춰 저장, 진단 안 함', r.why === '진단 간격 전' && m.seen['S16|K2'].rows === 2 && runs === 0, JSON.stringify(r));
+  chk('⑥ K1 행 없음 → 0, 상위 밖 묶음 유지, 있는 묶음 293 → 290', m.seen['S16|K1'].rows === 0 && m.seen[gone].rows === 687 && m.seen[kErr].rows === 290, JSON.stringify(m.seen));
+  put('checker_diag.json', Object.assign(m, { lastMs: 0 }));
+  r = await cs.diagLedger({ agent, imp, cfg: {} });
+  chk('⑥ 간격 뒤 현재 2 = 새 항목 없음, 진단 안 함', r.why === '새 항목 없음' && runs === 0, JSON.stringify(r));
+  put('checker_scan.json', { at: 'b', detectors: [det('K1', 0), det('K2', 5)], clusters: [cl('ERROR', 290), cl('판정필요', 100)] });
+  r = await cs.diagLedger({ agent, imp, cfg: {} }); m = rd();
+  const din = JSON.parse(fs.readFileSync(path.join(sd, 'checker_diag_in.json'), 'utf8')).items;
+  chk('⑥ 현재 5 = 새 항목으로 진단, 판정필요 묶음도 따로 진단', r.ok && runs === 1 && din.map(x => x.key).sort().join() === [kNeed, 'S16|K2'].sort().join() && din.find(x => x.key === kNeed).result === '판정필요' && m.seen['S16|K2'].rows === 5 && m.seen[kNeed].rows === 100 && m.seen[kErr].rows === 290, JSON.stringify(din.map(x => x.key)));
+  chk('⑥ 스캔 결과 없음, 탐지기 목록 없음 = 낮추지 않음', cs.lowerSeen(null, { 'S16|K1': { rows: 3 } }).length === 0 && cs.lowerSeen({}, { 'S16|K1': { rows: 3 } }).length === 0);
+  fs.rmSync(root, { recursive: true, force: true });
+})().catch(e => chk('⑥ 예외', false, e.stack)).then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });

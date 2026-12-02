@@ -1,0 +1,171 @@
+{
+  "id": "20261201015105_SELF",
+  "at": "2026-12-01T01:51:05+09:00",
+  "ms": 1796057465072,
+  "source": "self",
+  "status": "superseded",
+  "sig": "toolhealth_scan.py gen_candidate_scan.py 결과 쓰기에 scan_io.write_json 적용",
+  "title": "toolhealth_scan.py, gen_candidate_scan.py 결과 쓰기에 scan_io.write_json 적용",
+  "evidence": "toolhealth_scan.py main 의 json.dump 후 os.replace(501행 부근), gen_candidate_scan.py:279. 다른 탐지기 6개는 scan_io.write_json 을 씀(20261130112707_SELF). B20261130_104034.md 마무리 '플랜이 적은 범위 밖'에 적힘",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py",
+    "tools/Harness/verify/gen_candidate_scan.py"
+  ],
+  "before_after": "전: 쓰기 실패 때 다시 시도하지 않고 임시 파일이 남음. 후: scan_io.write_json 사용. 20261201014325_SELF_2, 20261201013944_SELF 가 같은 파일을 고치므로 그 뒤에 함",
+  "verify": "두 파일 --selftest, 실행 뒤 결과 JSON 이 같은 묶음 수인지 확인",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T14:21:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T14:22:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:17:35), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1421"
+    },
+    {
+      "at": "2026-12-01T14:22:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 14:24:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201142446_SELF"
+    },
+    {
+      "at": "2026-12-01T14:24:47+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 2026-12-01 14:23:25~14:23:32, 반영 뒤 14:23:43~14:23:49, 원인 확인 14:24:21 이전. 명령: 임시 폴더 m.py 로 두 도구의 --selftest 와 --out <임시 파일> 실행. toolhealth 'ALL PASS' PASS 20 → 20, '묶음 93개 · T5 1 · T6 92 · 예외 13' → '묶음 92개 · T5 1 · T6 91 · 예외 13'. gen_candidate 'ALL PASS' PASS 19 → 19, \"묶 · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-01T14-22-44_20261201015105SELF_claude_orch.log",
+      "sec": 117,
+      "costUsd": 0.8650458000000001,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:47:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T14:55:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/149개 파일 통과(PASS 3120, FAIL 1), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1447"
+    },
+    {
+      "at": "2026-12-01T14:55:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 14:58:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201145837_SELF, 20261201145838_SELF"
+    },
+    {
+      "at": "2026-12-01T14:58:40+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 2026-12-01 14:58:08 마침. --selftest 반영 전 'ALL PASS' 2개 → 반영 뒤 'ALL PASS' 2개. 키 비교 출력: \"th 93 92 {'T6|tools/Harness/verify/gen_candidate_scan.py|argv'}\", \"gc 36 36 set()\", 남은 .tmp []. 반영 전 출력 '[toolheal · 대상 파일 2개 복원(toolhealth_scan.py AI 편집 2건만 되돌림(반영 전과 같음) / gen_candidate_scan.py 사본으로 복원(셸 명령으로 이 파일을 쓴 흔적: python -c \"import toolhealth_scan as t;s=open('gen_candidate_scan.py',encoding='utf-8').read();print('전',t.t6_check(s));). 덮기 전 파일 tools/Harness/verify/gen_candidate_scan.py.bak_prerestore_20261201_145840) · 대상 밖 변경 Doc/verify/_engine_selfcheck.json 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-01T14-55-41_claude_orch.log",
+      "sec": 168,
+      "costUsd": 1.0732691,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T15:05:43+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261201150541_SELF 로 다시 올림(자동 반영). 원인 tools/Harness/verify/toolhealth_scan.py:157~172 write_line 이 open 쓰기, WRITE_ATTR, WRITE_MOD 만 쓰기로 세고 write_json 호출을 세지 않음. gen_candidate_scan.py:313~316 을 write_json 으로 바꾸면 이 파일의 쓰기 줄이 없어져 T6|tools/Harness/verify/gen_candidate_scan.py|argv 가 빠짐(2026-12-01 14:24, 14:58 반영 실패, 15:04:45 메모리 사본에서 T6 92 → 91 재현). 안의 검증 '같은 묶음 수'가 안의 변경만으로는 성립하지 않고 targets 의 before_after 에 T6 수정이 빠져 있었음"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_112040",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796104031654,
+  "autoFp": "4117cba48a",
+  "applyStartMs": 1796104540215,
+  "verifyJudge": {
+    "at": "2026-12-01T14:58:40+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "noWave": true,
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u <두 파일> --selftest: 반영 전 ALL PASS(20건, 19건), 반영 뒤 ALL PASS(20건, 19건). 결과 JSON 묶음 수(--out 임시 파일, 키 비교): gen_candidate_scan 36 → 36 차이 0, toolhealth_scan 93 → 92 차이 1 = T6|tools/Harness/verify/gen_candidate_scan.py|argv. write_json 호출을 T6 write_line 이 쓰기로 세지 않아 빠짐"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/toolhealth_scan.py",
+      "tools/Harness/verify/gen_candidate_scan.py"
+    ],
+    "verify_result": "2026-12-01 14:58:08 마침. --selftest 반영 전 'ALL PASS' 2개 → 반영 뒤 'ALL PASS' 2개. 키 비교 출력: \"th 93 92 {'T6|tools/Harness/verify/gen_candidate_scan.py|argv'}\", \"gc 36 36 set()\", 남은 .tmp []. 반영 전 출력 '[toolhealth_scan] 묶음 93개 · T5 1 · T6 92 · 예외 13' → 반영 뒤 '묶음 92개 · T5 1 · T6 91 · 예외 13'. python engine_selfcheck.py(반영 뒤 1회, 반영 전 미측정): '[selfcheck] PASS', 항목 신규 0, 64.5초. CR 수 0, 0",
+    "note": "toolhealth 묶음 1개 감소는 결함 해소가 아닌 탐지 누락임. 선행 안 20261201013944_SELF 는 applied, 20261201014325_SELF_2 는 superseded 임. 쓰기 실패 재시도 자체는 이번에 실측하지 않음. 임시 결과 4개(C:/Users/LG/AppData/Local/Temp/rb015105_*.json) 남음",
+    "followups": [
+      {
+        "title": "toolhealth_scan.py T6 가 scan_io.write_json 호출을 쓰기로 세도록 함",
+        "evidence": "t6_check(gen_candidate_scan.py): 반영 전 (324, 314), write_json 으로 바꾼 글은 None. toolhealth 묶음 93 → 92. write_json 을 쓰는 다른 탐지기는 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan), 이 파일들의 T6 판정 변화는 미측정",
+        "targets": [
+          "tools/Harness/verify/toolhealth_scan.py"
+        ],
+        "before_after": "전: write_line 이 write_json 호출을 세지 않음. 후: 이름이 write_json 인 호출(ast.Name, ast.Attribute)을 쓰기로 셈, 자체 시험에 표본 추가",
+        "verify": "toolhealth_scan.py --selftest, 실행 결과에 T6|tools/Harness/verify/gen_candidate_scan.py|argv 가 있음",
+        "rollback": "toolhealth_scan.py 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "gen_candidate_scan.py 모르는 옵션을 막는 분기 추가",
+        "evidence": "main 이 모르는 '-' 인자를 막지 않고 work_GENCAND.json 을 씀. 반영 전 T6 묶음에 나옴",
+        "targets": [
+          "tools/Harness/verify/gen_candidate_scan.py"
+        ],
+        "before_after": "전: 모르는 옵션을 무시하고 실행. 후: --selftest, --out, --if-changed, --days 밖의 '-' 인자면 사용법을 출력하고 종료 코드 2",
+        "verify": "gen_candidate_scan.py --selftest, 모르는 옵션으로 실행해 종료 코드 2 와 결과 파일 변경 없음 확인",
+        "rollback": "gen_candidate_scan.py 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-01T15:05:41+09:00",
+    "decision": "revise",
+    "cause": "tools/Harness/verify/toolhealth_scan.py:157~172 write_line 이 open 쓰기, WRITE_ATTR, WRITE_MOD 만 쓰기로 세고 write_json 호출을 세지 않음. gen_candidate_scan.py:313~316 을 write_json 으로 바꾸면 이 파일의 쓰기 줄이 없어져 T6|tools/Harness/verify/gen_candidate_scan.py|argv 가 빠짐(2026-12-01 14:24, 14:58 반영 실패, 15:04:45 메모리 사본에서 T6 92 → 91 재현). 안의 검증 '같은 묶음 수'가 안의 변경만으로는 성립하지 않고 targets 의 before_after 에 T6 수정이 빠져 있었음",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-01T15-03-52_claude_orch.log",
+    "costUsd": 1.0617846,
+    "sec": 109
+  },
+  "supersededBy": "20261201150541_SELF"
+}

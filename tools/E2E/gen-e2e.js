@@ -4,6 +4,12 @@
 //   node gen-e2e.js [ID ...] [--all]      ID 없고 --all 이면 Doc/gen/*/e2e_plan.json 전부
 //   산출: Doc/e2e/specs/<ID>.smoke.spec.ts / <ID>.crud.spec.ts / <ID>.auth.spec.ts / <ID>.authcrud.spec.ts(2026-10-20 계정별 권한 CRUD) / <ID>.plan.json, _index.csv, _matrix.csv
 const fs = require('fs'); const path = require('path');
+// 2026-12-01 T762: 스펙 쓰기가 'UNKNOWN: unknown error, open …plan.json' 으로 끝남(SSP0005 06:58, SCP0028 06:59 smoke 실행 로그, 파일을 잡은 프로세스 미확인).
+//   playwright.config.ts(T275)와 같은 재시도(최대 8회, 0.25초씩 늘림). 끝내 실패하면 원래 오류를 던진다
+for (const name of ['writeFileSync', 'renameSync']) {
+  const orig = fs[name];
+  fs[name] = (...x) => { for (let i = 0; ; i++) { try { return orig.apply(fs, x); } catch (e) { if (i >= 8 || !/^(UNKNOWN|EBUSY|EPERM|EACCES|EINVAL)$/.test(e.code || '')) throw e; if (i === 0) console.error(`[파일 쓰기 재시도] ${name} ${String(x[0]).slice(-80)} ${e.code}`); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250 * (i + 1)); } } };
+}
 const VARIANT = require('../Harness/lib/variant');  // 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'e2e.config.json'), 'utf8').replace(/^﻿/, ''));
 const a = process.argv.slice(2);
@@ -435,6 +441,7 @@ test.describe(\`\${MENU} ${esc(P.asisName)} CRUD @crud\`, () => {
   // ── auth (계정 × Division)
   for (const acc of plan.accounts) for (const d of acc.divisions) matrixRows.push([MENU, acc.id, acc.groups.join('|'), d, (acc.roles || {})[d] || (acc.adminOf || []).join('|') || acc.screenGroup]);
   fs.writeFileSync(path.join(specs, `${id}.auth.spec.ts`), head + `
+import { sweepCondCombos } from '${path.relative(specs, path.join(__dirname, 'lib', 'smoke-extra')).replace(/\\/g, '/')}';  // 2026-12-02 T812
 // 계정별(권한그룹) × Division 매트릭스 — 로그인은 dev-login(id) 이라 비밀번호가 필요 없다
 // 2026-10-20: btn_auth 의 코드 중 실제 '버튼' 으로 뜨는 것만 노출 대조 — EDIT(셀 편집 권한)·SEARCH(조회 버튼은 항상) 등은 버튼이 아니거나 항상 있어 제외
 const BUTTON_CODES: Record<string, RegExp> = { SAVE: /^Save/i, INSERT: /^Insert/i, DELETE: /^Delete/i, EXCEL: /Excel/i, EXCEL_UPLOAD: /Excel\\s*Upload/i, EXCEL_DOWNLOAD: /Excel\\s*Download/i, COPY: /^Copy/i, PRINT: /^Print/i, EXECUTE: /^Execute/i, CONFIRM: /^Confirm/i, APPROVE: /^Approve/i, TRANSFER: /^Transfer/i, ACTION: /^Action/i };
@@ -463,10 +470,12 @@ for (const acc of PLAN.accounts) {
         const calls = await nscm.search();
         for (const c of calls) expect.soft(c.status, \`[\${d}] call-proc \${c.sheet}/\${c.btn}\`).toBeLessThan(400);
         const alert = await nscm.alertText(); if (alert) await nscm.closeAlert();
+        // T812(2026-12-02 SSP0005 ES-b745a06c Division 40 조회 0행): 기본 조회조건(Company 등 첫 후보)에 데이터가 없으면 화면 후보를 차례로 골라 행이 나오는 조건으로 범위를 본다
+        let via = ''; if (ok && (await nscm.gridRowCount(0)) === 0) { const sw = await sweepCondCombos(nscm, 1).catch(() => null); via = sw ? sw.req.label + ' ' + (sw.req.idx + 1) + '번째 후보' : '후보 전부 0행'; }
         // DIVISION 컬럼이 있으면 값이 선택 Division 과 같아야 한다
         const divVals = (await nscm.gridColumnValues('DIVISION')).concat(await nscm.gridColumnValues('DIVISION_ID')).concat(await nscm.gridColumnValues('Division'));
         if (divVals.length) expect.soft(divVals.every(v => !v || v.startsWith(d)), \`[\${d}] 그리드 DIVISION 값 범위\`).toBeTruthy();
-        test.info().annotations.push({ type: 'division', description: \`\${d} set=\${ok} rows=\${await nscm.gridRowCount(0)} alert=\${alert.slice(0, 80)}\` });
+        test.info().annotations.push({ type: 'division', description: \`\${d} set=\${ok} rows=\${await nscm.gridRowCount(0)} alert=\${(via ? '[' + via + '] ' : '') + alert.slice(0, 80)}\` });
       }
     });
   });
@@ -534,7 +543,7 @@ for (const acc of PLAN.accounts) {
 //   잠금(specs/_index.lock) 안에서 읽고-합치고-원자 교체(임시 파일 → rename, 다른 프로세스가 잠깐 열고 있으면 재시도).
 const sleepMs = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const atomicWrite = (f, s) => { const t = f + '.' + process.pid + '.tmp'; fs.writeFileSync(t, s, 'utf8'); for (let i = 0; ; i++) { try { fs.renameSync(t, f); return; } catch (e) { if (i >= 40 || !/^(EPERM|EBUSY|EACCES)$/.test(e.code || '')) { try { fs.unlinkSync(t); } catch { } throw e; } sleepMs(250); } } };  // 2026-10-28 창별 동시 실행 — 공용 색인 반쯤 쓰인 파일을 다른 실행이 읽지 않게
-const withIdxLock = fn => { const lf = path.join(specs, '_index.lock'); let fd = null; for (let i = 0; i < 480 && fd === null; i++) { try { fd = fs.openSync(lf, 'wx'); } catch (e) { if (e.code !== 'EEXIST') throw e; try { if (Date.now() - fs.statSync(lf).mtimeMs > 120000) { fs.unlinkSync(lf); continue; } } catch { } sleepMs(250); } } if (fd === null) throw new Error('색인 잠금 획득 실패(120초): ' + lf); try { return fn(); } finally { try { fs.closeSync(fd); } catch { } try { fs.unlinkSync(lf); } catch { } } };
+const withIdxLock = fn => { const lf = path.join(specs, '_index.lock'); let fd = null; for (let i = 0; i < 480 && fd === null; i++) { try { fd = fs.openSync(lf, 'wx'); } catch (e) { if (i < 40 && /^(UNKNOWN|EBUSY|EPERM|EACCES|EINVAL)$/.test(e.code || '')) { sleepMs(250); continue; } if (e.code !== 'EEXIST') throw e; try { if (Date.now() - fs.statSync(lf).mtimeMs > 120000) { fs.unlinkSync(lf); continue; } } catch { } sleepMs(250); } } if (fd === null) throw new Error('색인 잠금 획득 실패(120초): ' + lf); try { return fn(); } finally { try { fs.closeSync(fd); } catch { } try { fs.unlinkSync(lf); } catch { } } };
 const mergeIdx = (file, head, rowsNew, col) => {
   const mine = new Set(rowsNew.map(r => String(r[col] || '').toUpperCase()));
   let keep = [];

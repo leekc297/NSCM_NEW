@@ -5,7 +5,6 @@
   "target": "new SCM0002_ItembyDivisionPopup()",
   "same": [
    "V-c8cc2ced",
-   "V-808a747c",
    "EG-dc100d71"
   ]
  },
@@ -14,6 +13,20 @@
   "rule_id": "H6",
   "target": "popItem.ShowDialog()",
   "same": []
+ },
+ {
+  "row_id": "EG-c788094d",
+  "rule_id": "K1",
+  "target": "SSP0014 팝업 UserInfoPopup CELL:USER_ID GRID_FILTER_COUNT",
+  "same": [
+   "EG-1250673f",
+   "EG-79684cf4",
+   "EG-4543f990",
+   "EG-08be1b0d",
+   "EG-e3289c95",
+   "EG-7787b986",
+   "EG-ad2cc9ff"
+  ]
  },
  {
   "row_id": "V-ceb0b8e0",
@@ -41,23 +54,12 @@
    "EG-44a30740",
    "EG-4b9ecb8b",
    "EG-4129ef6d",
+   "EG-371d5661",
    "EG-f7021f11"
   ]
  },
  {
-  "row_id": "V-d62e8e18",
-  "rule_id": "H11",
-  "target": "SSP0014 저장 중 로딩",
-  "same": []
- },
- {
   "row_id": "V-c8cc2ced",
-  "rule_id": "H6",
-  "target": "",
-  "folded_into": "V-27dc9413"
- },
- {
-  "row_id": "V-808a747c",
   "rule_id": "H6",
   "target": "",
   "folded_into": "V-27dc9413"
@@ -67,6 +69,48 @@
   "rule_id": "H6",
   "target": "",
   "folded_into": "V-27dc9413"
+ },
+ {
+  "row_id": "EG-1250673f",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
+ },
+ {
+  "row_id": "EG-79684cf4",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
+ },
+ {
+  "row_id": "EG-4543f990",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
+ },
+ {
+  "row_id": "EG-08be1b0d",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
+ },
+ {
+  "row_id": "EG-e3289c95",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
+ },
+ {
+  "row_id": "EG-7787b986",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
+ },
+ {
+  "row_id": "EG-ad2cc9ff",
+  "rule_id": "K1",
+  "target": "",
+  "folded_into": "EG-c788094d"
  },
  {
   "row_id": "V-b877a560",
@@ -190,6 +234,12 @@
  },
  {
   "row_id": "EG-4129ef6d",
+  "rule_id": "H6",
+  "target": "",
+  "folded_into": "V-ceb0b8e0"
+ },
+ {
+  "row_id": "EG-371d5661",
   "rule_id": "H6",
   "target": "",
   "folded_into": "V-ceb0b8e0"

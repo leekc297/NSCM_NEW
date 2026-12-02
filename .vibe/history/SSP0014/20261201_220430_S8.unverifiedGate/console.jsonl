@@ -1,0 +1,11 @@
+{"t":1796130270975,"m":{"type":"out","stream":"task","text":"▶ 미검증 해소 게이트 — 해소 확인 결과(unverified_settle.json) 처리 대상 전체 해소 전이면 남은 행·사유를 적고 오류(재검증 안 함) \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0014 --gate\n","cls":"cmd"}}
+{"t":1796130271114,"m":{"type":"out","stream":"task","text":"[OK] 미검증 해소 게이트 통과: 해소 원장 9행 중 열린 행 0 · 닫힘·결정 8 · AI 후보 열림 0(판정 영향 없음, 보완 후보)\n","cls":""}}
+{"t":1796130272248,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-12-01T22-04-30_SSP0014_10_______________________unverified_settle.json_________________________________________.log\n","cls":"ok"}}
+{"t":1796130272309,"m":{"type":"fb","state":"step","id":3,"no":11,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796130272315,"m":{"type":"out","stream":"task","text":"✅ [7/7] 7. 미검증 해소 게이트 — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796130272317,"m":{"type":"fb","state":"add","id":3,"step":{"no":12,"name":"8. 퇴행 확인","kind":"task","optional":true}}}
+{"t":1796130272317,"m":{"type":"out","stream":"task","text":"\n── [8/8] 8. 퇴행 확인\n","cls":"cmd"}}
+{"t":1796130272318,"m":{"type":"fb","state":"step","id":3,"no":12,"status":"RUN"}}
+{"t":1796130273278,"m":{"type":"out","stream":"task","text":"🔌 선행 확인: BE 8080 · FE 5173 기동 중(LISTEN)\n","cls":"ok"}}
+{"t":1796130273278,"m":{"type":"chat","role":"meta","text":"🔌 E2E 선행: BE·FE 기동 확인"}}
+{"t":1796130273296,"m":{"type":"out","stream":"task","text":"▶ 퇴행 확인 — 이번 해소에서 row_run 이 돈 시험만 행 제한 없이 1회, 판정이 나 있던 행이 미검증으로 바뀌었는지 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/row_run.py SSP0014 --regress auto\n","cls":"cmd"}}

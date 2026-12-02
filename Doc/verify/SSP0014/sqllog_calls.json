@@ -1,23 +1,23 @@
 {
  "menu_id": "SSP0014",
- "at": "2026-11-25 01:53:59",
+ "at": "2026-12-01 20:50:41",
  "windows": [
   [
-   7072017,
-   7107129,
-   "2026-11-24 23:50",
-   "2026-11-25 01:57"
+   7343842,
+   7368948,
+   "2026-12-01 18:47",
+   "2026-12-01 20:55"
   ]
  ],
- "rows_scanned": 35113,
+ "rows_scanned": 25107,
  "pkgs": [
   "PKG_SSP0014"
  ],
  "user": "",
  "calls": [
   {
-   "seq": 7073446,
-   "at": "2026-11-25 00:58:23",
+   "seq": 7344993,
+   "at": "2026-12-01 20:11:07",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -38,8 +38,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073557,
-   "at": "2026-11-25 00:58:32",
+   "seq": 7345101,
+   "at": "2026-12-01 20:11:15",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -60,8 +60,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073627,
-   "at": "2026-11-25 00:58:37",
+   "seq": 7345121,
+   "at": "2026-12-01 20:11:18",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -82,8 +82,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073649,
-   "at": "2026-11-25 00:58:40",
+   "seq": 7345130,
+   "at": "2026-12-01 20:11:21",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -104,8 +104,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073669,
-   "at": "2026-11-25 00:58:43",
+   "seq": 7345144,
+   "at": "2026-12-01 20:11:24",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -126,8 +126,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073697,
-   "at": "2026-11-25 00:58:46",
+   "seq": 7345158,
+   "at": "2026-12-01 20:11:28",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -148,8 +148,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073787,
-   "at": "2026-11-25 00:58:56",
+   "seq": 7345204,
+   "at": "2026-12-01 20:11:32",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -170,8 +170,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073800,
-   "at": "2026-11-25 00:58:59",
+   "seq": 7345217,
+   "at": "2026-12-01 20:11:35",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -192,8 +192,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073894,
-   "at": "2026-11-25 00:59:09",
+   "seq": 7345297,
+   "at": "2026-12-01 20:11:44",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -214,8 +214,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7073911,
-   "at": "2026-11-25 00:59:12",
+   "seq": 7345302,
+   "at": "2026-12-01 20:11:47",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -236,8 +236,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7075051,
-   "at": "2026-11-25 00:59:54",
+   "seq": 7346100,
+   "at": "2026-12-01 20:12:28",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -258,8 +258,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7075070,
-   "at": "2026-11-25 00:59:57",
+   "seq": 7346146,
+   "at": "2026-12-01 20:12:32",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -274,8 +274,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076563,
-   "at": "2026-11-25 01:01:00",
+   "seq": 7347429,
+   "at": "2026-12-01 20:13:35",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -290,8 +290,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076567,
-   "at": "2026-11-25 01:01:00",
+   "seq": 7347433,
+   "at": "2026-12-01 20:13:35",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
    "kind": "SAVE",
@@ -319,8 +319,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076571,
-   "at": "2026-11-25 01:01:00",
+   "seq": 7347437,
+   "at": "2026-12-01 20:13:35",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -341,8 +341,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076578,
-   "at": "2026-11-25 01:01:02",
+   "seq": 7347451,
+   "at": "2026-12-01 20:13:37",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -363,8 +363,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076639,
-   "at": "2026-11-25 01:01:06",
+   "seq": 7347514,
+   "at": "2026-12-01 20:13:42",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -379,8 +379,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076643,
-   "at": "2026-11-25 01:01:06",
+   "seq": 7347518,
+   "at": "2026-12-01 20:13:42",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
    "kind": "SAVE",
@@ -408,8 +408,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076647,
-   "at": "2026-11-25 01:01:06",
+   "seq": 7347522,
+   "at": "2026-12-01 20:13:42",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -430,8 +430,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7076652,
-   "at": "2026-11-25 01:01:08",
+   "seq": 7347527,
+   "at": "2026-12-01 20:13:43",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -452,224 +452,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7077033,
-   "at": "2026-11-25 01:01:23",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077066,
-   "at": "2026-11-25 01:01:26",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "njlilian^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077437,
-   "at": "2026-11-25 01:02:28",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077441,
-   "at": "2026-11-25 01:02:28",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
-   "kind": "SAVE",
-   "fe": {
-    "mailUser4": "",
-    "mailUser5": "",
-    "mailUser2": "",
-    "mailUser3": "",
-    "partLeader": "sethlee",
-    "teamLeader": "",
-    "userId": "luping",
-    "itemId": "MAMM9314U0A1-016",
-    "createId": "minyonglee1",
-    "validYn": "Y",
-    "divisionId": "40",
-    "mailUser1": "junha.hwang",
-    "fromSite": "AZ00-A",
-    "activeFlag": "M"
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077445,
-   "at": "2026-11-25 01:02:29",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077450,
-   "at": "2026-11-25 01:02:30",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077479,
-   "at": "2026-11-25 01:02:34",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077486,
-   "at": "2026-11-25 01:02:34",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
-   "kind": "SAVE",
-   "fe": {
-    "mailUser4": "",
-    "mailUser5": "",
-    "mailUser2": "",
-    "mailUser3": "",
-    "partLeader": "sethlee",
-    "teamLeader": "",
-    "userId": "eunjin.choi",
-    "itemId": "MAMM9314U0A1-016",
-    "createId": "minyonglee1",
-    "validYn": "Y",
-    "divisionId": "40",
-    "mailUser1": "junha.hwang",
-    "fromSite": "AZ00-A",
-    "activeFlag": "M"
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077506,
-   "at": "2026-11-25 01:02:35",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077512,
-   "at": "2026-11-25 01:02:36",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7077817,
-   "at": "2026-11-25 01:03:01",
+   "seq": 7348126,
+   "at": "2026-12-01 20:14:03",
    "by": "kijung03.kim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -690,8 +474,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7078150,
-   "at": "2026-11-25 01:03:20",
+   "seq": 7348502,
+   "at": "2026-12-01 20:14:22",
    "by": "kijung03.kim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -712,8 +496,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7083105,
-   "at": "2026-11-25 01:18:06",
+   "seq": 7348934,
+   "at": "2026-12-01 20:16:44",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -734,123 +518,13 @@
    "params_parsed": true
   },
   {
-   "seq": 7083167,
-   "at": "2026-11-25 01:18:30",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083172,
-   "at": "2026-11-25 01:18:32",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083177,
-   "at": "2026-11-25 01:18:33",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "E2E",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083269,
-   "at": "2026-11-25 01:18:56",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083278,
-   "at": "2026-11-25 01:18:59",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083295,
-   "at": "2026-11-25 01:19:02",
+   "seq": 7349003,
+   "at": "2026-12-01 20:17:05",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
    "fe": {
-    "userId": "njlilian^sethlee^junha.hwang"
+    "userId": "ZZ_E2E_BAD_POPUP_KEY^sethlee^junha.hwang"
    },
    "ses": {
     "sesUserId": "minyonglee1",
@@ -860,9 +534,89 @@
    "params_parsed": true
   },
   {
-   "seq": 7083334,
-   "at": "2026-11-25 01:19:07",
-   "by": "brightboy",
+   "seq": 7349037,
+   "at": "2026-12-01 20:17:09",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^ZZ_E2E_BAD_POPUP_KEY^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349049,
+   "at": "2026-12-01 20:17:14",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^ZZ_E2E_BAD_POPUP_KEY^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349111,
+   "at": "2026-12-01 20:17:19",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^ZZ_E2E_BAD_POPUP_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349120,
+   "at": "2026-12-01 20:17:23",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349145,
+   "at": "2026-12-01 20:17:28",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349183,
+   "at": "2026-12-01 20:17:32",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -876,15 +630,47 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083339,
-   "at": "2026-11-25 01:19:10",
-   "by": "brightboy",
+   "seq": 7349187,
+   "at": "2026-12-01 20:17:32",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349191,
+   "at": "2026-12-01 20:17:37",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349289,
+   "at": "2026-12-01 20:17:48",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -898,15 +684,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083359,
-   "at": "2026-11-25 01:19:13",
-   "by": "brightboy",
+   "seq": 7349326,
+   "at": "2026-12-01 20:17:51",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -920,15 +706,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083414,
-   "at": "2026-11-25 01:19:17",
-   "by": "brightboy",
+   "seq": 7349339,
+   "at": "2026-12-01 20:17:54",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -936,64 +722,20 @@
     "userId": "",
     "itemId": "",
     "validYn": "",
-    "divisionId": "81_HD",
+    "divisionId": "82",
     "operationGroup": "",
     "fromSite": ""
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083419,
-   "at": "2026-11-25 01:19:19",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083513,
-   "at": "2026-11-25 01:19:26",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083523,
-   "at": "2026-11-25 01:19:28",
+   "seq": 7349438,
+   "at": "2026-12-01 20:18:11",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -1014,9 +756,9 @@
    "params_parsed": true
   },
   {
-   "seq": 7083529,
-   "at": "2026-11-25 01:19:29",
-   "by": "brightboy",
+   "seq": 7349519,
+   "at": "2026-12-01 20:18:27",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1030,31 +772,147 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083583,
-   "at": "2026-11-25 01:19:32",
+   "seq": 7349558,
+   "at": "2026-12-01 20:18:36",
    "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
-    "userId": "luping^sethlee^junha.hwang"
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
    },
    "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083590,
-   "at": "2026-11-25 01:19:32",
-   "by": "brightboy",
+   "seq": 7349563,
+   "at": "2026-12-01 20:18:38",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349576,
+   "at": "2026-12-01 20:18:41",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349616,
+   "at": "2026-12-01 20:18:45",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81_HD",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349655,
+   "at": "2026-12-01 20:18:54",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349660,
+   "at": "2026-12-01 20:18:56",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7349718,
+   "at": "2026-12-01 20:19:00",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1068,15 +926,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083596,
-   "at": "2026-11-25 01:19:36",
-   "by": "brightboy",
+   "seq": 7349732,
+   "at": "2026-12-01 20:19:04",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1090,31 +948,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083725,
-   "at": "2026-11-25 01:19:43",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "ZZ_E2E_BAD_POPUP_KEY^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083762,
-   "at": "2026-11-25 01:19:45",
-   "by": "brightboy",
+   "seq": 7349771,
+   "at": "2026-12-01 20:19:12",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1128,31 +970,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083783,
-   "at": "2026-11-25 01:19:47",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^ZZ_E2E_BAD_POPUP_KEY^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083788,
-   "at": "2026-11-25 01:19:48",
-   "by": "brightboy",
+   "seq": 7349803,
+   "at": "2026-12-01 20:19:15",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1166,69 +992,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083832,
-   "at": "2026-11-25 01:19:52",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^ZZ_E2E_BAD_POPUP_KEY^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083881,
-   "at": "2026-11-25 01:19:57",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^ZZ_E2E_BAD_POPUP_KEY"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083886,
-   "at": "2026-11-25 01:19:58",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
     "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083942,
-   "at": "2026-11-25 01:20:01",
-   "by": "brightboy",
+   "seq": 7349817,
+   "at": "2026-12-01 20:19:28",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1242,47 +1014,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7083946,
-   "at": "2026-11-25 01:20:01",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7083961,
-   "at": "2026-11-25 01:20:03",
+   "seq": 7349883,
+   "at": "2026-12-01 20:19:36",
    "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^njzhoumengwei^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084010,
-   "at": "2026-11-25 01:20:05",
-   "by": "bindy122678",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1296,31 +1036,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7084019,
-   "at": "2026-11-25 01:20:06",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084096,
-   "at": "2026-11-25 01:20:10",
-   "by": "brightboy",
+   "seq": 7349888,
+   "at": "2026-12-01 20:19:38",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1334,75 +1058,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7084107,
-   "at": "2026-11-25 01:20:11",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084113,
-   "at": "2026-11-25 01:20:11",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084123,
-   "at": "2026-11-25 01:20:12",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084135,
-   "at": "2026-11-25 01:20:16",
-   "by": "brightboy",
+   "seq": 7349893,
+   "at": "2026-12-01 20:19:41",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1416,31 +1080,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7084146,
-   "at": "2026-11-25 01:20:17",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_POPUP_KEY"
-   },
-   "ses": {
-    "sesUserId": "candoism",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084264,
-   "at": "2026-11-25 01:20:20",
-   "by": "brightboy",
+   "seq": 7349898,
+   "at": "2026-12-01 20:19:45",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1454,36 +1102,14 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7084288,
-   "at": "2026-11-25 01:20:24",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084395,
-   "at": "2026-11-25 01:20:30",
+   "seq": 7350050,
+   "at": "2026-12-01 20:20:04",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -1504,222 +1130,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7084400,
-   "at": "2026-11-25 01:20:30",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084445,
-   "at": "2026-11-25 01:20:31",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084537,
-   "at": "2026-11-25 01:20:36",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "njzhoumengwei^kwonl"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084588,
-   "at": "2026-11-25 01:20:39",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084622,
-   "at": "2026-11-25 01:20:42",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084627,
-   "at": "2026-11-25 01:20:42",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084709,
-   "at": "2026-11-25 01:20:48",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084757,
-   "at": "2026-11-25 01:20:53",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084767,
-   "at": "2026-11-25 01:20:55",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084809,
-   "at": "2026-11-25 01:20:58",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084832,
-   "at": "2026-11-25 01:21:02",
+   "seq": 7350113,
+   "at": "2026-12-01 20:20:18",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -1740,69 +1152,9 @@
    "params_parsed": true
   },
   {
-   "seq": 7084885,
-   "at": "2026-11-25 01:21:05",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084924,
-   "at": "2026-11-25 01:21:06",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084927,
-   "at": "2026-11-25 01:21:06",
+   "seq": 7350417,
+   "at": "2026-12-01 20:21:26",
    "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "njzhoumengwei^pantaonj"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7084969,
-   "at": "2026-11-25 01:21:07",
-   "by": "crjung",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1816,15 +1168,81 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "crjung"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7084970,
-   "at": "2026-11-25 01:21:07",
-   "by": "cnsytchoi",
+   "seq": 7350456,
+   "at": "2026-12-01 20:21:30",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7350504,
+   "at": "2026-12-01 20:21:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7350588,
+   "at": "2026-12-01 20:21:40",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7350593,
+   "at": "2026-12-01 20:21:42",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -1838,278 +1256,14 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7085110,
-   "at": "2026-11-25 01:21:18",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085115,
-   "at": "2026-11-25 01:21:20",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "MAMM9314U0A1-016",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085124,
-   "at": "2026-11-25 01:21:21",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "mamm9314u0a1-016",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085134,
-   "at": "2026-11-25 01:21:22",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "AMM9314U0A1-01",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085140,
-   "at": "2026-11-25 01:21:23",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085161,
-   "at": "2026-11-25 01:21:23",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "MAMM9314U0A1-016,MAMM9314U0A1-018",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085171,
-   "at": "2026-11-25 01:21:24",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085177,
-   "at": "2026-11-25 01:21:25",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085184,
-   "at": "2026-11-25 01:21:25",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "eunjin.choi",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085195,
-   "at": "2026-11-25 01:21:26",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "EUNJIN.CHOI",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085205,
-   "at": "2026-11-25 01:21:28",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "unjin.cho",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085225,
-   "at": "2026-11-25 01:21:29",
-   "by": "crjung",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "eunjin.choi,njzhoumengwei",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "crjung"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085258,
-   "at": "2026-11-25 01:21:32",
+   "seq": 7350616,
+   "at": "2026-12-01 20:21:57",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -2130,332 +1284,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7085266,
-   "at": "2026-11-25 01:21:33",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "82",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085324,
-   "at": "2026-11-25 01:21:37",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "njzhoumengwei^sethlee"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085457,
-   "at": "2026-11-25 01:21:41",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085479,
-   "at": "2026-11-25 01:21:42",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085539,
-   "at": "2026-11-25 01:21:44",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085541,
-   "at": "2026-11-25 01:21:44",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085551,
-   "at": "2026-11-25 01:21:46",
-   "by": "cnsytchoi",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "cnsytchoi"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085565,
-   "at": "2026-11-25 01:21:47",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "82",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085572,
-   "at": "2026-11-25 01:21:47",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085600,
-   "at": "2026-11-25 01:21:50",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085626,
-   "at": "2026-11-25 01:21:52",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81_HD",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085644,
-   "at": "2026-11-25 01:21:55",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81_HG",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085679,
-   "at": "2026-11-25 01:21:58",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81_HM",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085728,
-   "at": "2026-11-25 01:22:00",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81_ST",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085835,
-   "at": "2026-11-25 01:22:03",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81_UC",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085837,
-   "at": "2026-11-25 01:22:03",
+   "seq": 7350709,
+   "at": "2026-12-01 20:22:14",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -2476,134 +1306,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7085856,
-   "at": "2026-11-25 01:22:05",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "82",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085907,
-   "at": "2026-11-25 01:22:07",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7085923,
-   "at": "2026-11-25 01:22:09",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086070,
-   "at": "2026-11-25 01:22:24",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086148,
-   "at": "2026-11-25 01:22:29",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086153,
-   "at": "2026-11-25 01:22:30",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086246,
-   "at": "2026-11-25 01:22:35",
+   "seq": 7350748,
+   "at": "2026-12-01 20:22:18",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -2624,178 +1328,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7086248,
-   "at": "2026-11-25 01:22:35",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086255,
-   "at": "2026-11-25 01:22:36",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086371,
-   "at": "2026-11-25 01:22:42",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086412,
-   "at": "2026-11-25 01:22:42",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086433,
-   "at": "2026-11-25 01:22:44",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086526,
-   "at": "2026-11-25 01:22:47",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086540,
-   "at": "2026-11-25 01:22:49",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086666,
-   "at": "2026-11-25 01:22:55",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086843,
-   "at": "2026-11-25 01:23:07",
+   "seq": 7351132,
+   "at": "2026-12-01 20:23:14",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -2816,178 +1350,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7086852,
-   "at": "2026-11-25 01:23:09",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086890,
-   "at": "2026-11-25 01:23:10",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086970,
-   "at": "2026-11-25 01:23:14",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7086997,
-   "at": "2026-11-25 01:23:16",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087093,
-   "at": "2026-11-25 01:23:20",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087108,
-   "at": "2026-11-25 01:23:22",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087206,
-   "at": "2026-11-25 01:23:34",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087277,
-   "at": "2026-11-25 01:23:39",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087282,
-   "at": "2026-11-25 01:23:40",
+   "seq": 7351236,
+   "at": "2026-12-01 20:23:25",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3008,46 +1372,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7087312,
-   "at": "2026-11-25 01:23:46",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087372,
-   "at": "2026-11-25 01:23:55",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087441,
-   "at": "2026-11-25 01:24:12",
+   "seq": 7351316,
+   "at": "2026-12-01 20:23:53",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3068,69 +1394,119 @@
    "params_parsed": true
   },
   {
-   "seq": 7087475,
-   "at": "2026-11-25 01:24:15",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087484,
-   "at": "2026-11-25 01:24:16",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087491,
-   "at": "2026-11-25 01:24:18",
+   "seq": 7351399,
+   "at": "2026-12-01 20:24:04",
    "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang"
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
    },
    "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7087599,
-   "at": "2026-11-25 01:24:39",
-   "by": "candoism",
+   "seq": 7351433,
+   "at": "2026-12-01 20:24:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351556,
+   "at": "2026-12-01 20:24:17",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351623,
+   "at": "2026-12-01 20:24:34",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351628,
+   "at": "2026-12-01 20:24:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351651,
+   "at": "2026-12-01 20:24:57",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -3144,14 +1520,14 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "candoism"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7087636,
-   "at": "2026-11-25 01:24:43",
+   "seq": 7351776,
+   "at": "2026-12-01 20:25:06",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3172,13 +1548,651 @@
    "params_parsed": true
   },
   {
-   "seq": 7087650,
-   "at": "2026-11-25 01:24:46",
+   "seq": 7351781,
+   "at": "2026-12-01 20:25:08",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "MAMM9314U0A1-016",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351786,
+   "at": "2026-12-01 20:25:09",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "mamm9314u0a1-016",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351791,
+   "at": "2026-12-01 20:25:10",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "AMM9314U0A1-01",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351796,
+   "at": "2026-12-01 20:25:11",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "MAMM9314U0A1-016,MAMM9314U0A1-018",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351810,
+   "at": "2026-12-01 20:25:12",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351815,
+   "at": "2026-12-01 20:25:13",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "eunjin.choi",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351820,
+   "at": "2026-12-01 20:25:14",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "EUNJIN.CHOI",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351825,
+   "at": "2026-12-01 20:25:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "unjin.cho",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7351830,
+   "at": "2026-12-01 20:25:16",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "eunjin.choi,njzhoumengwei",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352185,
+   "at": "2026-12-01 20:26:00",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352280,
+   "at": "2026-12-01 20:26:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352355,
+   "at": "2026-12-01 20:26:10",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352394,
+   "at": "2026-12-01 20:26:14",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352468,
+   "at": "2026-12-01 20:26:19",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352532,
+   "at": "2026-12-01 20:26:27",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352537,
+   "at": "2026-12-01 20:26:30",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352550,
+   "at": "2026-12-01 20:26:32",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352563,
+   "at": "2026-12-01 20:26:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81_HD",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352576,
+   "at": "2026-12-01 20:26:37",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81_HG",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352589,
+   "at": "2026-12-01 20:26:39",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81_HM",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352611,
+   "at": "2026-12-01 20:26:42",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81_ST",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352624,
+   "at": "2026-12-01 20:26:44",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81_UC",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352646,
+   "at": "2026-12-01 20:26:47",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "82",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352851,
+   "at": "2026-12-01 20:27:11",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7352981,
+   "at": "2026-12-01 20:27:19",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353044,
+   "at": "2026-12-01 20:27:31",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353128,
+   "at": "2026-12-01 20:27:41",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353230,
+   "at": "2026-12-01 20:28:01",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353380,
+   "at": "2026-12-01 20:28:26",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353427,
+   "at": "2026-12-01 20:28:31",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
    "fe": {
-    "userId": "eunjin.choi^sethlee^junha.hwang"
+    "userId": "njlilian^sethlee^junha.hwang"
    },
    "ses": {
     "sesUserId": "minyonglee1",
@@ -3188,8 +2202,30 @@
    "params_parsed": true
   },
   {
-   "seq": 7087756,
-   "at": "2026-11-25 01:25:12",
+   "seq": 7353477,
+   "at": "2026-12-01 20:28:37",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353576,
+   "at": "2026-12-01 20:28:52",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3210,52 +2246,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7087907,
-   "at": "2026-11-25 01:25:18",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087956,
-   "at": "2026-11-25 01:25:24",
-   "by": "candoism",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "candoism"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7087972,
-   "at": "2026-11-25 01:25:27",
+   "seq": 7353632,
+   "at": "2026-12-01 20:28:55",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -3270,30 +2262,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7088190,
-   "at": "2026-11-25 01:25:51",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088204,
-   "at": "2026-11-25 01:25:53",
+   "seq": 7353696,
+   "at": "2026-12-01 20:29:03",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3314,9 +2284,9 @@
    "params_parsed": true
   },
   {
-   "seq": 7088321,
-   "at": "2026-11-25 01:26:07",
-   "by": "minyonglee1",
+   "seq": 7353721,
+   "at": "2026-12-01 20:29:06",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -3330,102 +2300,14 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7088386,
-   "at": "2026-11-25 01:26:14",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088486,
-   "at": "2026-11-25 01:26:26",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088501,
-   "at": "2026-11-25 01:26:30",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088560,
-   "at": "2026-11-25 01:26:37",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088640,
-   "at": "2026-11-25 01:26:41",
+   "seq": 7353725,
+   "at": "2026-12-01 20:29:07",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -3440,30 +2322,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7088666,
-   "at": "2026-11-25 01:26:43",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088701,
-   "at": "2026-11-25 01:26:49",
+   "seq": 7353818,
+   "at": "2026-12-01 20:29:15",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3484,8 +2344,74 @@
    "params_parsed": true
   },
   {
-   "seq": 7088776,
-   "at": "2026-11-25 01:26:53",
+   "seq": 7353832,
+   "at": "2026-12-01 20:29:17",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353837,
+   "at": "2026-12-01 20:29:18",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353842,
+   "at": "2026-12-01 20:29:18",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353871,
+   "at": "2026-12-01 20:29:23",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -3500,8 +2426,30 @@
    "params_parsed": true
   },
   {
-   "seq": 7088800,
-   "at": "2026-11-25 01:27:02",
+   "seq": 7353884,
+   "at": "2026-12-01 20:29:25",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "82",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7353959,
+   "at": "2026-12-01 20:29:32",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3522,112 +2470,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7088810,
-   "at": "2026-11-25 01:27:04",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088822,
-   "at": "2026-11-25 01:27:06",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088861,
-   "at": "2026-11-25 01:27:10",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7088978,
-   "at": "2026-11-25 01:27:19",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7089027,
-   "at": "2026-11-25 01:27:22",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7089033,
-   "at": "2026-11-25 01:27:22",
+   "seq": 7353975,
+   "at": "2026-12-01 20:29:34",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -3642,8 +2486,52 @@
    "params_parsed": true
   },
   {
-   "seq": 7089348,
-   "at": "2026-11-25 01:27:43",
+   "seq": 7354094,
+   "at": "2026-12-01 20:29:46",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354156,
+   "at": "2026-12-01 20:29:54",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354161,
+   "at": "2026-12-01 20:29:55",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3664,8 +2552,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7089353,
-   "at": "2026-11-25 01:27:44",
+   "seq": 7354166,
+   "at": "2026-12-01 20:29:56",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3686,30 +2574,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7089697,
-   "at": "2026-11-25 01:28:11",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7090119,
-   "at": "2026-11-25 01:28:48",
+   "seq": 7354255,
+   "at": "2026-12-01 20:30:05",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3730,162 +2596,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7090186,
-   "at": "2026-11-25 01:28:52",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7090228,
-   "at": "2026-11-25 01:28:55",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7090480,
-   "at": "2026-11-25 01:29:11",
-   "by": "bindy122678",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7090498,
-   "at": "2026-11-25 01:29:12",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7090801,
-   "at": "2026-11-25 01:29:31",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7091035,
-   "at": "2026-11-25 01:29:46",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7091046,
-   "at": "2026-11-25 01:29:47",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7091117,
-   "at": "2026-11-25 01:29:53",
+   "seq": 7354297,
+   "at": "2026-12-01 20:30:07",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3906,9 +2618,31 @@
    "params_parsed": true
   },
   {
-   "seq": 7091254,
-   "at": "2026-11-25 01:30:01",
-   "by": "brightboy",
+   "seq": 7354302,
+   "at": "2026-12-01 20:30:08",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "E2E",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354307,
+   "at": "2026-12-01 20:30:10",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -3922,14 +2656,124 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7091311,
-   "at": "2026-11-25 01:30:04",
+   "seq": 7354455,
+   "at": "2026-12-01 20:30:32",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354503,
+   "at": "2026-12-01 20:30:37",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354582,
+   "at": "2026-12-01 20:30:42",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354639,
+   "at": "2026-12-01 20:30:47",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354810,
+   "at": "2026-12-01 20:31:03",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7354985,
+   "at": "2026-12-01 20:31:40",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3950,9 +2794,9 @@
    "params_parsed": true
   },
   {
-   "seq": 7091461,
-   "at": "2026-11-25 01:30:14",
-   "by": "brightboy",
+   "seq": 7354990,
+   "at": "2026-12-01 20:31:43",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -3966,14 +2810,14 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7091485,
-   "at": "2026-11-25 01:30:16",
+   "seq": 7355130,
+   "at": "2026-12-01 20:31:54",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -3994,9 +2838,9 @@
    "params_parsed": true
   },
   {
-   "seq": 7091616,
-   "at": "2026-11-25 01:30:25",
-   "by": "brightboy",
+   "seq": 7355144,
+   "at": "2026-12-01 20:31:56",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -4010,14 +2854,14 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "brightboy"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7091830,
-   "at": "2026-11-25 01:30:42",
+   "seq": 7355294,
+   "at": "2026-12-01 20:32:08",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4038,30 +2882,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7091914,
-   "at": "2026-11-25 01:30:48",
-   "by": "brightboy",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "brightboy"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7091985,
-   "at": "2026-11-25 01:30:53",
+   "seq": 7355330,
+   "at": "2026-12-01 20:32:11",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4082,8 +2904,404 @@
    "params_parsed": true
   },
   {
-   "seq": 7092255,
-   "at": "2026-11-25 01:31:18",
+   "seq": 7355344,
+   "at": "2026-12-01 20:32:14",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355426,
+   "at": "2026-12-01 20:32:24",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355572,
+   "at": "2026-12-01 20:32:36",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355711,
+   "at": "2026-12-01 20:32:46",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355726,
+   "at": "2026-12-01 20:32:49",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355791,
+   "at": "2026-12-01 20:32:57",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355796,
+   "at": "2026-12-01 20:32:58",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7355858,
+   "at": "2026-12-01 20:33:04",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356042,
+   "at": "2026-12-01 20:33:24",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356103,
+   "at": "2026-12-01 20:33:34",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356228,
+   "at": "2026-12-01 20:33:42",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356299,
+   "at": "2026-12-01 20:33:48",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356389,
+   "at": "2026-12-01 20:33:55",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356435,
+   "at": "2026-12-01 20:34:00",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356492,
+   "at": "2026-12-01 20:34:04",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356557,
+   "at": "2026-12-01 20:34:16",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356758,
+   "at": "2026-12-01 20:34:33",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7356911,
+   "at": "2026-12-01 20:34:50",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7357525,
+   "at": "2026-12-01 20:35:35",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4104,8 +3322,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7092544,
-   "at": "2026-11-25 01:31:51",
+   "seq": 7357814,
+   "at": "2026-12-01 20:36:03",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4126,8 +3344,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7092679,
-   "at": "2026-11-25 01:31:57",
+   "seq": 7357919,
+   "at": "2026-12-01 20:36:08",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4148,8 +3366,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7092781,
-   "at": "2026-11-25 01:32:05",
+   "seq": 7358041,
+   "at": "2026-12-01 20:36:14",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4170,8 +3388,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7092839,
-   "at": "2026-11-25 01:32:09",
+   "seq": 7358094,
+   "at": "2026-12-01 20:36:18",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -4186,8 +3404,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093497,
-   "at": "2026-11-25 01:33:12",
+   "seq": 7358773,
+   "at": "2026-12-01 20:37:20",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -4202,8 +3420,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093516,
-   "at": "2026-11-25 01:33:12",
+   "seq": 7358777,
+   "at": "2026-12-01 20:37:21",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
    "kind": "SAVE",
@@ -4231,8 +3449,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093521,
-   "at": "2026-11-25 01:33:12",
+   "seq": 7358781,
+   "at": "2026-12-01 20:37:21",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4253,8 +3471,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093532,
-   "at": "2026-11-25 01:33:15",
+   "seq": 7358786,
+   "at": "2026-12-01 20:37:22",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4275,8 +3493,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093570,
-   "at": "2026-11-25 01:33:20",
+   "seq": 7358833,
+   "at": "2026-12-01 20:37:27",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -4291,8 +3509,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093575,
-   "at": "2026-11-25 01:33:20",
+   "seq": 7358840,
+   "at": "2026-12-01 20:37:27",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
    "kind": "SAVE",
@@ -4320,8 +3538,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093594,
-   "at": "2026-11-25 01:33:21",
+   "seq": 7358846,
+   "at": "2026-12-01 20:37:27",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4342,8 +3560,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093620,
-   "at": "2026-11-25 01:33:22",
+   "seq": 7358855,
+   "at": "2026-12-01 20:37:29",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4364,8 +3582,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7093758,
-   "at": "2026-11-25 01:33:33",
+   "seq": 7359127,
+   "at": "2026-12-01 20:37:40",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4386,8 +3604,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7094330,
-   "at": "2026-11-25 01:34:28",
+   "seq": 7359636,
+   "at": "2026-12-01 20:38:34",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4408,8 +3626,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7094451,
-   "at": "2026-11-25 01:34:35",
+   "seq": 7359707,
+   "at": "2026-12-01 20:38:39",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
    "kind": "GET",
@@ -4424,8 +3642,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7094455,
-   "at": "2026-11-25 01:34:35",
+   "seq": 7359711,
+   "at": "2026-12-01 20:38:39",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
    "kind": "SAVE",
@@ -4453,8 +3671,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7094476,
-   "at": "2026-11-25 01:34:35",
+   "seq": 7359715,
+   "at": "2026-12-01 20:38:39",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4475,8 +3693,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7094487,
-   "at": "2026-11-25 01:34:37",
+   "seq": 7359720,
+   "at": "2026-12-01 20:38:41",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -4497,9 +3715,54 @@
    "params_parsed": true
   },
   {
-   "seq": 7094712,
-   "at": "2026-11-25 01:34:56",
-   "by": "bindy122678",
+   "seq": 7359832,
+   "at": "2026-12-01 20:38:46",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7359836,
+   "at": "2026-12-01 20:38:46",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7359840,
+   "at": "2026-12-01 20:38:46",
+   "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -4513,15 +3776,1730 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
+    "sesUserId": "minyonglee1"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7094794,
-   "at": "2026-11-25 01:35:01",
-   "by": "bindy122678",
+   "seq": 7359845,
+   "at": "2026-12-01 20:38:47",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7359939,
+   "at": "2026-12-01 20:38:53",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^njzhoumengwei^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7359943,
+   "at": "2026-12-01 20:38:53",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "njzhoumengwei",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7359950,
+   "at": "2026-12-01 20:38:53",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7359957,
+   "at": "2026-12-01 20:38:55",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360015,
+   "at": "2026-12-01 20:38:59",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360019,
+   "at": "2026-12-01 20:38:59",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360027,
+   "at": "2026-12-01 20:38:59",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360042,
+   "at": "2026-12-01 20:39:01",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360067,
+   "at": "2026-12-01 20:39:06",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "njzhoumengwei^kwonl"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360343,
+   "at": "2026-12-01 20:39:31",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360392,
+   "at": "2026-12-01 20:39:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "njzhoumengwei^pantaonj"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360616,
+   "at": "2026-12-01 20:40:01",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360683,
+   "at": "2026-12-01 20:40:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "njzhoumengwei^sethlee"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360687,
+   "at": "2026-12-01 20:40:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "njzhoumengwei",
+    "teamLeader": "sethlee",
+    "userId": "njzhoumengwei",
+    "itemId": "MIF489266C11-I03",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "",
+    "fromSite": "CN003256_40-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360701,
+   "at": "2026-12-01 20:40:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360718,
+   "at": "2026-12-01 20:40:07",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360769,
+   "at": "2026-12-01 20:40:11",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "njzhoumengwei^guoxiaoliang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360940,
+   "at": "2026-12-01 20:40:37",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7360952,
+   "at": "2026-12-01 20:40:39",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361009,
+   "at": "2026-12-01 20:40:43",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361013,
+   "at": "2026-12-01 20:40:43",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "sethlee",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361017,
+   "at": "2026-12-01 20:40:43",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361022,
+   "at": "2026-12-01 20:40:44",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361086,
+   "at": "2026-12-01 20:40:49",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361104,
+   "at": "2026-12-01 20:40:49",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361125,
+   "at": "2026-12-01 20:40:50",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361134,
+   "at": "2026-12-01 20:40:51",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361199,
+   "at": "2026-12-01 20:40:56",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361203,
+   "at": "2026-12-01 20:40:56",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "sethlee",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361207,
+   "at": "2026-12-01 20:40:56",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361257,
+   "at": "2026-12-01 20:40:58",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361297,
+   "at": "2026-12-01 20:41:02",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361301,
+   "at": "2026-12-01 20:41:02",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361308,
+   "at": "2026-12-01 20:41:02",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361315,
+   "at": "2026-12-01 20:41:04",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361369,
+   "at": "2026-12-01 20:41:09",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361373,
+   "at": "2026-12-01 20:41:09",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "sethlee",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361405,
+   "at": "2026-12-01 20:41:09",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361413,
+   "at": "2026-12-01 20:41:11",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361492,
+   "at": "2026-12-01 20:41:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361496,
+   "at": "2026-12-01 20:41:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361500,
+   "at": "2026-12-01 20:41:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361569,
+   "at": "2026-12-01 20:41:17",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361660,
+   "at": "2026-12-01 20:41:22",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361664,
+   "at": "2026-12-01 20:41:22",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "sethlee",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361668,
+   "at": "2026-12-01 20:41:22",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361678,
+   "at": "2026-12-01 20:41:24",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361739,
+   "at": "2026-12-01 20:41:28",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361743,
+   "at": "2026-12-01 20:41:28",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361747,
+   "at": "2026-12-01 20:41:28",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361789,
+   "at": "2026-12-01 20:41:30",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361903,
+   "at": "2026-12-01 20:41:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361907,
+   "at": "2026-12-01 20:41:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "sethlee",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361911,
+   "at": "2026-12-01 20:41:35",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7361977,
+   "at": "2026-12-01 20:41:37",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362058,
+   "at": "2026-12-01 20:41:41",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362062,
+   "at": "2026-12-01 20:41:41",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362066,
+   "at": "2026-12-01 20:41:42",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362077,
+   "at": "2026-12-01 20:41:43",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362145,
+   "at": "2026-12-01 20:41:46",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362153,
+   "at": "2026-12-01 20:41:47",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "N",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362157,
+   "at": "2026-12-01 20:41:47",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362203,
+   "at": "2026-12-01 20:41:48",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362276,
+   "at": "2026-12-01 20:41:51",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362283,
+   "at": "2026-12-01 20:41:51",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "",
+    "mailUser5": "",
+    "mailUser2": "",
+    "mailUser3": "",
+    "partLeader": "sethlee",
+    "teamLeader": "",
+    "userId": "eunjin.choi",
+    "itemId": "MAMM9314U0A1-016",
+    "createId": "minyonglee1",
+    "validYn": "Y",
+    "divisionId": "40",
+    "mailUser1": "junha.hwang",
+    "fromSite": "AZ00-A",
+    "activeFlag": "M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362289,
+   "at": "2026-12-01 20:41:51",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362303,
+   "at": "2026-12-01 20:41:52",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362370,
+   "at": "2026-12-01 20:41:57",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362462,
+   "at": "2026-12-01 20:42:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "njzhoumengwei^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362466,
+   "at": "2026-12-01 20:42:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "^",
+    "mailUser5": "^",
+    "mailUser2": "^",
+    "mailUser3": "^",
+    "partLeader": "sethlee^sethlee",
+    "teamLeader": "^",
+    "userId": "njzhoumengwei^njzhoumengwei",
+    "itemId": "MAMM9314U0A1-016^MAMM9314U0A1-018",
+    "createId": "minyonglee1",
+    "validYn": "Y^Y",
+    "divisionId": "40^40",
+    "mailUser1": "junha.hwang^junha.hwang",
+    "fromSite": "AZ00-A^AZ00-A",
+    "activeFlag": "M^M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362470,
+   "at": "2026-12-01 20:42:05",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362504,
+   "at": "2026-12-01 20:42:07",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362597,
+   "at": "2026-12-01 20:42:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362601,
+   "at": "2026-12-01 20:42:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC",
+   "kind": "SAVE",
+   "fe": {
+    "mailUser4": "^",
+    "mailUser5": "^",
+    "mailUser2": "^",
+    "mailUser3": "^",
+    "partLeader": "sethlee^sethlee",
+    "teamLeader": "^",
+    "userId": "eunjin.choi^eunjin.choi",
+    "itemId": "MAMM9314U0A1-016^MAMM9314U0A1-018",
+    "createId": "minyonglee1",
+    "validYn": "Y^Y",
+    "divisionId": "40^40",
+    "mailUser1": "junha.hwang^junha.hwang",
+    "fromSite": "AZ00-A^AZ00-A",
+    "activeFlag": "M^M"
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362605,
+   "at": "2026-12-01 20:42:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362610,
+   "at": "2026-12-01 20:42:16",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362761,
+   "at": "2026-12-01 20:42:30",
+   "by": "hwayoung.lim",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "hwayoung.lim"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7362816,
+   "at": "2026-12-01 20:42:34",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -4535,15 +5513,15 @@
    },
    "ses": {
     "sesLangCd": "EN",
-    "sesUserId": "bindy122678"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7094872,
-   "at": "2026-11-25 01:35:06",
-   "by": "bindy122678",
+   "seq": 7362873,
+   "at": "2026-12-01 20:42:39",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -4557,15 +5535,15 @@
    },
    "ses": {
     "sesLangCd": "CN",
-    "sesUserId": "bindy122678"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7095301,
-   "at": "2026-11-25 01:35:35",
-   "by": "bindy122678",
+   "seq": 7363335,
+   "at": "2026-12-01 20:43:11",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -4579,15 +5557,15 @@
    },
    "ses": {
     "sesLangCd": "KO",
-    "sesUserId": "bindy122678"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7096357,
-   "at": "2026-11-25 01:37:02",
-   "by": "bindy122678",
+   "seq": 7363686,
+   "at": "2026-12-01 20:43:31",
+   "by": "hwayoung.lim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
    "fe": {
@@ -4601,824 +5579,14 @@
    },
    "ses": {
     "sesLangCd": "CN",
-    "sesUserId": "bindy122678"
+    "sesUserId": "hwayoung.lim"
    },
    "rows": 0,
    "params_parsed": true
   },
   {
-   "seq": 7096573,
-   "at": "2026-11-25 01:37:14",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7096981,
-   "at": "2026-11-25 01:37:43",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7097394,
-   "at": "2026-11-25 01:38:25",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7097636,
-   "at": "2026-11-25 01:38:42",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7097693,
-   "at": "2026-11-25 01:38:47",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "ZZ_E2E_BAD_KEY^sethlee^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7097869,
-   "at": "2026-11-25 01:39:10",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7098329,
-   "at": "2026-11-25 01:39:52",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7098540,
-   "at": "2026-11-25 01:40:08",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7098623,
-   "at": "2026-11-25 01:40:12",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^ZZ_E2E_BAD_KEY^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7098779,
-   "at": "2026-11-25 01:40:24",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7098970,
-   "at": "2026-11-25 01:41:03",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7099122,
-   "at": "2026-11-25 01:41:18",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7099180,
-   "at": "2026-11-25 01:41:22",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^ZZ_E2E_BAD_KEY^junha.hwang"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7099296,
-   "at": "2026-11-25 01:41:34",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7099794,
-   "at": "2026-11-25 01:42:14",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7100093,
-   "at": "2026-11-25 01:42:31",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7100142,
-   "at": "2026-11-25 01:42:34",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^ZZ_E2E_BAD_KEY"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7100397,
-   "at": "2026-11-25 01:42:47",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7101055,
-   "at": "2026-11-25 01:43:27",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7101311,
-   "at": "2026-11-25 01:43:43",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7101333,
-   "at": "2026-11-25 01:43:46",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7101524,
-   "at": "2026-11-25 01:43:57",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7102044,
-   "at": "2026-11-25 01:44:39",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7102229,
-   "at": "2026-11-25 01:44:56",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7102279,
-   "at": "2026-11-25 01:44:58",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7102459,
-   "at": "2026-11-25 01:45:14",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7102868,
-   "at": "2026-11-25 01:46:09",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7103167,
-   "at": "2026-11-25 01:46:30",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7103196,
-   "at": "2026-11-25 01:46:32",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7103373,
-   "at": "2026-11-25 01:46:46",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7103744,
-   "at": "2026-11-25 01:47:29",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7103886,
-   "at": "2026-11-25 01:47:45",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7103890,
-   "at": "2026-11-25 01:47:47",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
-   "kind": "GET",
-   "fe": {
-    "userId": "luping^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
-   },
-   "ses": {
-    "sesUserId": "minyonglee1",
-    "sesLangCd": "KO"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7104329,
-   "at": "2026-11-25 01:48:47",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "AMDAU0348A",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7104621,
-   "at": "2026-11-25 01:49:48",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7104626,
-   "at": "2026-11-25 01:49:49",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "MAMM9314U0A1-016",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7105364,
-   "at": "2026-11-25 01:50:53",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7105404,
-   "at": "2026-11-25 01:50:55",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "81",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7105417,
-   "at": "2026-11-25 01:50:56",
-   "by": "minyonglee1",
-   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
-   "kind": "GET",
-   "fe": {
-    "language": "KO",
-    "userId": "",
-    "itemId": "",
-    "validYn": "",
-    "divisionId": "40",
-    "operationGroup": "",
-    "fromSite": ""
-   },
-   "ses": {
-    "sesLangCd": "KO",
-    "sesUserId": "minyonglee1"
-   },
-   "rows": 0,
-   "params_parsed": true
-  },
-  {
-   "seq": 7105516,
-   "at": "2026-11-25 01:51:10",
+   "seq": 7364220,
+   "at": "2026-12-01 20:44:10",
    "by": "jinhuannj",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5439,8 +5607,74 @@
    "params_parsed": true
   },
   {
-   "seq": 7105680,
-   "at": "2026-11-25 01:51:20",
+   "seq": 7364235,
+   "at": "2026-12-01 20:44:12",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7364279,
+   "at": "2026-12-01 20:44:14",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "81",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7364310,
+   "at": "2026-12-01 20:44:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7364368,
+   "at": "2026-12-01 20:44:20",
    "by": "kijung03.kim",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5461,8 +5695,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7105903,
-   "at": "2026-11-25 01:51:31",
+   "seq": 7364580,
+   "at": "2026-12-01 20:44:29",
    "by": "iqromoh",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5483,8 +5717,30 @@
    "params_parsed": true
   },
   {
-   "seq": 7106132,
-   "at": "2026-11-25 01:51:42",
+   "seq": 7364799,
+   "at": "2026-12-01 20:44:38",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7364804,
+   "at": "2026-12-01 20:44:39",
    "by": "caizedan",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5505,8 +5761,30 @@
    "params_parsed": true
   },
   {
-   "seq": 7106264,
-   "at": "2026-11-25 01:51:52",
+   "seq": 7364955,
+   "at": "2026-12-01 20:44:49",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "AMDAU0348A",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7364960,
+   "at": "2026-12-01 20:44:49",
    "by": "hoseoknam",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5527,8 +5805,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7106608,
-   "at": "2026-11-25 01:52:15",
+   "seq": 7364965,
+   "at": "2026-12-01 20:44:51",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5549,8 +5827,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7106808,
-   "at": "2026-11-25 01:52:30",
+   "seq": 7365048,
+   "at": "2026-12-01 20:45:02",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5571,8 +5849,8 @@
    "params_parsed": true
   },
   {
-   "seq": 7106969,
-   "at": "2026-11-25 01:52:43",
+   "seq": 7365311,
+   "at": "2026-12-01 20:45:20",
    "by": "minyonglee1",
    "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
    "kind": "GET",
@@ -5588,6 +5866,766 @@
    "ses": {
     "sesLangCd": "KO",
     "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7365313,
+   "at": "2026-12-01 20:45:21",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7365582,
+   "at": "2026-12-01 20:45:50",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7365587,
+   "at": "2026-12-01 20:45:50",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "MAMM9314U0A1-016",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7365788,
+   "at": "2026-12-01 20:46:00",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7365814,
+   "at": "2026-12-01 20:46:00",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366059,
+   "at": "2026-12-01 20:46:15",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366079,
+   "at": "2026-12-01 20:46:17",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366108,
+   "at": "2026-12-01 20:46:19",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366124,
+   "at": "2026-12-01 20:46:19",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "ZZ_E2E_BAD_KEY^sethlee^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366285,
+   "at": "2026-12-01 20:46:32",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366333,
+   "at": "2026-12-01 20:46:33",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366490,
+   "at": "2026-12-01 20:46:47",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366855,
+   "at": "2026-12-01 20:47:11",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7366874,
+   "at": "2026-12-01 20:47:12",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367173,
+   "at": "2026-12-01 20:47:24",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367183,
+   "at": "2026-12-01 20:47:25",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367209,
+   "at": "2026-12-01 20:47:26",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367230,
+   "at": "2026-12-01 20:47:29",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367234,
+   "at": "2026-12-01 20:47:29",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^ZZ_E2E_BAD_KEY^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367393,
+   "at": "2026-12-01 20:47:39",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367419,
+   "at": "2026-12-01 20:47:41",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367424,
+   "at": "2026-12-01 20:47:42",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367507,
+   "at": "2026-12-01 20:47:47",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367613,
+   "at": "2026-12-01 20:47:58",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367823,
+   "at": "2026-12-01 20:48:19",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7367887,
+   "at": "2026-12-01 20:48:25",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368086,
+   "at": "2026-12-01 20:48:33",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368174,
+   "at": "2026-12-01 20:48:36",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368178,
+   "at": "2026-12-01 20:48:36",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^ZZ_E2E_BAD_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368188,
+   "at": "2026-12-01 20:48:39",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368209,
+   "at": "2026-12-01 20:48:42",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^ZZ_E2E_BAD_KEY^junha.hwang"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368268,
+   "at": "2026-12-01 20:48:50",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368273,
+   "at": "2026-12-01 20:48:52",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368403,
+   "at": "2026-12-01 20:49:04",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368611,
+   "at": "2026-12-01 20:49:42",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368720,
+   "at": "2026-12-01 20:49:56",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_MODEL_PIC",
+   "kind": "GET",
+   "fe": {
+    "language": "KO",
+    "userId": "",
+    "itemId": "",
+    "validYn": "",
+    "divisionId": "40",
+    "operationGroup": "",
+    "fromSite": ""
+   },
+   "ses": {
+    "sesLangCd": "KO",
+    "sesUserId": "minyonglee1"
+   },
+   "rows": 0,
+   "params_parsed": true
+  },
+  {
+   "seq": 7368724,
+   "at": "2026-12-01 20:49:58",
+   "by": "minyonglee1",
+   "proc": "PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK",
+   "kind": "GET",
+   "fe": {
+    "userId": "eunjin.choi^sethlee^junha.hwang^ZZ_E2E_BAD_KEY"
+   },
+   "ses": {
+    "sesUserId": "minyonglee1",
+    "sesLangCd": "KO"
    },
    "rows": 0,
    "params_parsed": true

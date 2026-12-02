@@ -161,6 +161,9 @@ def run_input(host, mid, group, inp, max_cols=8):
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). --only= 는 asis_live_screen.py 실측 묶음이 붙이는 인자. 종전에는 <ID> --오타 도 런처를 실행했음
+    bad = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--tabs", "--input") and not x.startswith("--only=")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     av = sys.argv[1:]; ids = [a.upper() for a in av if not a.startswith("-")]
     do_t = "--tabs" in av or "--input" not in av; do_i = "--input" in av or "--tabs" not in av
     if not ids: print(__doc__); return 2

@@ -1,0 +1,49 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,cmbUseYN,UserInfo.cmbUseYN,콤보,UserInfo:34
+AC002,C,cmbGroup,UserInfo.cmbGroup,콤보,UserInfo:35
+AC003,C,txtDept,UserInfo.txtDept,입력칸,UserInfo:36
+AC004,C,txtSearch,UserInfo.txtSearch,입력칸,UserInfo:37
+AC005,C,spdMain_Sheet1,UserInfo.spdMain_Sheet1,그리드,UserInfo:44
+AC006,C,spdMain,UserInfo.spdMain,그리드,UserInfo:45
+AE001,E,Form_Load,UserInfo.this Load,처리 함수 Form_Load,UserInfo..ctor:106
+AE002,E,SpdMain_CellClick,UserInfo.spdMain CellClick,처리 함수 SpdMain_CellClick,UserInfo..ctor:107
+AS001,S,MenuContainer.UP_FX_GetGSCMUserAuthenctication,MenuContainer.UP_FX_GetGSCMUserAuthenctication,"SP UP_FX_GetGSCMUserAuthenctication EXEC:UP_FX_GETGSCMUSERAUTHENCTICATION, UPDATE:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_GROUPINFO, SELECT:TB_FX_USER",UserInfo.GetUserAuthenctication:29
+AS002,S,MenuContainer.UP_FX_GetGSCMGuestUserAuthenctication,MenuContainer.UP_FX_GetGSCMGuestUserAuthenctication,"SP UP_FX_GetGSCMGuestUserAuthenctication EXEC:UP_FX_GETGSCMGUESTUSERAUTHENCTICATION, UPDATE:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_GROUPINFO, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USERLOCKLIST",UserInfo.GetUserGuestAuthenctication:42
+AS003,S,MenuContainer.UP_FX_GetGSCMSecurityACL,MenuContainer.UP_FX_GetGSCMSecurityACL,"SP UP_FX_GetGSCMSecurityACL EXEC:UP_FX_GETGSCMSECURITYACL, SELECT:TB_FX_USER, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_GROUPMENUAUTH, SELECT:TB_FX_USERMENUAUTH, SELECT:TB_FX_EXTENSIONAUTHINFO, SELECT:TB_FX_GROUPMENUAUTHEXTENSION, SELECT:TB_FX_USERMENUAUTHEXTENSION",UserInfo.GetSecurityACL:48
+AS004,S,SystemManager.UP_FX_SavePersonalSetting,SystemManager.UP_FX_SavePersonalSetting,"SP UP_FX_SavePersonalSetting EXEC:UP_FX_SAVEPERSONALSETTING, UPDATE:TB_FX_USER",UserInfo.SavePersonalSetting:54
+AS005,S,MenuContainer.UP_FX_SaveFavorite,MenuContainer.UP_FX_SaveFavorite,"SP UP_FX_SaveFavorite EXEC:UP_FX_SAVEFAVORITE, MERGE:TB_FX_FAVORITE",UserInfo.SaveFavorite:59
+AS006,S,MenuContainer.UP_FX_DeleteFavorite,MenuContainer.UP_FX_DeleteFavorite,"SP UP_FX_DeleteFavorite EXEC:UP_FX_DELETEFAVORITE, DELETE:TB_FX_FAVORITE",UserInfo.DeleteFavorite:64
+AS007,S,MenuContainer.UP_FX_SaveSearchCondition,MenuContainer.UP_FX_SaveSearchCondition,"SP UP_FX_SaveSearchCondition EXEC:UP_FX_SAVESEARCHCONDITION, MERGE:TB_FX_SEARCHCONDITION",UserInfo.SaveSearchCondition:69
+AS008,S,MenuContainer.UP_FX_ResetSearchCondition,MenuContainer.UP_FX_ResetSearchCondition,"SP UP_FX_ResetSearchCondition EXEC:UP_FX_RESETSEARCHCONDITION, DELETE:TB_FX_SEARCHCONDITION",UserInfo.ResetSearchCondition:75
+AS009,S,SCM.SCM_ADM_SAVE_NOTICE_CONFIRM,SCM.SCM_ADM_SAVE_NOTICE_CONFIRM,"SP SCM_ADM_SAVE_NOTICE_CONFIRM EXEC:SCM_ADM_SAVE_NOTICE_CONFIRM, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCM_ADM_NOTICE_CONFIRM_HIST, SELECT:SCM_ADM_NOTICE_CONFIRM, INSERT:SCM_ADM_NOTICE_CONFIRM, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_NOTICE_CONFIRM_H",UserInfo.SaveNoticeConfirm:81
+AS010,S,MenuContainer.UP_FX_SaveUserConnect,MenuContainer.UP_FX_SaveUserConnect,"SP UP_FX_SaveUserConnect EXEC:UP_FX_SAVEUSERCONNECT, MERGE:TB_FX_USERCONNECT, INSERT:TB_FX_USERCONNECTLOG",UserInfo.SaveUserConnect:86
+AS011,S,MenuContainer.UP_FX_SaveMenuConnect,MenuContainer.UP_FX_SaveMenuConnect,"SP UP_FX_SaveMenuConnect EXEC:UP_FX_SAVEMENUCONNECT, MERGE:TB_FX_MENUCONNECT, INSERT:TB_FX_MENUCONNECTLOG",UserInfo.SaveMenuConnect:91
+AS012,S,CommonData.CommonDataList [code=Language],CommonData.CommonDataList [code=Language], ,UserInfo.<field:dtLanguage>:45
+AS013,S,CommonData.CommonDataList [code=TimeZone],CommonData.CommonDataList [code=TimeZone], ,UserInfo.<field:dtTimeZone>:46
+AS014,S,CommonData.YesOrNo,CommonData.YesOrNo, ,UserInfo.<field:dtYesOrNo>:47
+AS015,S,CommonData.CommonDataList [code=GroupID],CommonData.CommonDataList [code=GroupID], ,UserInfo.<field:dtGroupID>:48
+AS016,S,SystemManager.UP_FX_GetUserInfoSearchList,SystemManager.UP_FX_GetUserInfoSearchList,"SP UP_FX_GetUserInfoSearchList EXEC:UP_FX_GETUSERINFOSEARCHLIST, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:TB_FX_USER, SELECT:TB_FX_USERGROUPINFO",UserInfo.FindData:260
+AS017,S,SystemManager.UP_FX_SaveUserInfo,SystemManager.UP_FX_SaveUserInfo,"SP UP_FX_SaveUserInfo EXEC:UP_FX_SAVEUSERINFO, SELECT:TB_FX_USER, MERGE:TB_FX_USER, SELECT:SCM_MST_SSO_USER_INFO, EXEC:UP_FX_SAVEUSERGROUPINFO, UPDATE:TB_FX_USER, MERGE:TB_FX_USERGROUPINFO",UserInfo.SaveData:402
+AS018,S,SystemManager.UP_FX_DeleteUserInfo,SystemManager.UP_FX_DeleteUserInfo,"SP UP_FX_DeleteUserInfo EXEC:UP_FX_DELETEUSERINFO, DELETE:TB_FX_USER, DELETE:TB_FX_USERGROUPINFO, DELETE:TB_FX_USERMENUAUTH, DELETE:TB_FX_USERMENUAUTHEXTENSION, DELETE:TB_FX_USERGROUPAUTHEXTENTION",UserInfo.SaveData:403
+AS019,S,CommonData.CommonDataList [code=MyGroupIDALL],CommonData.CommonDataList [code=MyGroupIDALL], ,UserInfo.SpdMain_CellClick:527
+AB001,B,FindButton,UserInfo.FindButton,GRID_INIT:39 LOCAL:9 EXPR:6 DATA_OP:6 ENDPOINT:3 CALL_EXT:3 CALL_LOCAL:2 RESOURCE:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1 FLAG:1,UserInfo.FindButton
+AB002,B,InsertButton,UserInfo.InsertButton,DATA_OP:4 GRID_LOCK:3 CALL_LOCAL:1 EXPR:1 BRANCH:1 LOCAL:1 GRID_SET:1,UserInfo.InsertButton
+AB003,B,DeleteButton,UserInfo.DeleteButton,DATA_OP:1,UserInfo.DeleteButton
+AB004,B,EditButton,UserInfo.EditButton,GRID_LOCK:5 FLAG:1,UserInfo.EditButton
+AB005,B,SaveButton,UserInfo.SaveButton,DATA_OP:61 GRID_INIT:39 EXPR:17 LOCAL:15 BRANCH:11 RETURN:9 FLOW:6 CALL_EXT:6 ENDPOINT:5 CALL_LOCAL:4 UI_PROP:4 MESSAGE:3 FLAG:2 RESOURCE:2 STATE_RESET:1 VALIDATE:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1,UserInfo.SaveButton
+AP001,P,UserInfoPopup,UserInfoPopup,if (siMain.ActiveSheet.Columns[CAppSetting.StringAction].Visible) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.UserPopup)),UserInfo.SpdMain_CellClick:470
+AP002,P,DeptPopup,DeptPopup,if (siMain.ActiveSheet.Columns[CAppSetting.StringAction].Visible) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.DeptPopup)),UserInfo.SpdMain_CellClick:505
+AM001,M,MSG00060,UserInfo.CheckValidation MSG00060,try ▸ for (i < dt.Rows.Count) ▸ for (j < dt.Rows.Count) ▸ if (!string.IsNullOrWhiteSpace(sUserID)) ▸ if (sUserID == schkUserID),UserInfo.CheckValidation:579
+AM002,M,MSG00002,UserInfo.SaveData MSG00002,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (cnt > 0),UserInfo.SaveData:386
+AM003,M,MSG00004,UserInfo.SaveData MSG00004,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),UserInfo.SaveData:418
+AM004,M,MSG00098,UserInfo.SpdMain_CellClick MSG00098,if (siMain.ActiveSheet.Columns[CAppSetting.StringAction].Visible) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.UserPopup)) ▸ if (string.IsNullOrEmpty(language)),UserInfo.SpdMain_CellClick:466
+AM005,M,MSG00097,UserInfo.SpdMain_CellClick MSG00097,if (e.Column == siMain.GetColumnIndex(DefColumns.MyGroupID)) ▸ else of (dt.Rows.Count > 0),UserInfo.SpdMain_CellClick:540
+AL001,L,EditButton.SwitchLock,UserInfo.EditButton siMain.SwitchLock(),,UserInfo.EditButton:215
+AL002,L,EditButton.LockColumn,"UserInfo.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.UserID), siMain.GetColumnInde",,UserInfo.EditButton:217
+AL003,L,EditButton.LockColumn,"UserInfo.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.Dept_ID), siMain.GetColumnInd",,UserInfo.EditButton:218
+AL004,L,EditButton.LockColumn,"UserInfo.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.LastLoginDateTime), siMain.Ge",,UserInfo.EditButton:219
+AL005,L,EditButton.LockColumn,"UserInfo.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.RegtUserID), siMain.GetColumn",,UserInfo.EditButton:220
+AL006,L,FindData.LockColumn,"UserInfo.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,UserInfo.FindData:273
+AL007,L,InsertRow.LockRange,"UserInfo.InsertRow siMain.LockRange(insCell, siMain.GetColumnIndex(DefColumns.Dept_ID), siMain.GetC",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),UserInfo.InsertRow:441
+AL008,L,InsertRow.LockRange,"UserInfo.InsertRow siMain.LockRange(insCell, siMain.GetColumnIndex(DefColumns.LastLoginDateTime), s",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),UserInfo.InsertRow:442
+AL009,L,InsertRow.LockRange,"UserInfo.InsertRow siMain.LockRange(insCell, siMain.GetColumnIndex(DefColumns.RegtUserID), siMain.G",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),UserInfo.InsertRow:443

@@ -8,6 +8,7 @@
 //     R9  죽은 잠금(주인 프로세스 없음)           R10 CheckList 판정 정체(연속 2회 FAIL·미검증 행 집합 같음)
 //     R11 Claude 없이 끝난 체인에 FAIL·미검증 남음
 //     R14 중지 뒤 계속 실행(2026-11-20 사용자 지적: 업무 작업 중지 09:57 뒤에도 4화면이 다음 단계를 띄움) · 업무 작업 기록은 중지인데 화면 체인이 stopLeakSec 넘게 살아 있음
+//     R17 시험 시간 초과 연쇄(실행 중 로그에서 시간 초과 시험 5개 이상, 같은 소스 위치 3개 이상) 알림만, 실행당 1건
 //     R16 FE 개발 서버 CPU 높음(실행 중 체인이 없는데 5173 이 코어 90% 이상 두 번) 알림만
 //   기준값: tools/Harness/harness.json 의 orch 절(없으면 아래 DEF). 같은 사건(규칙+서명+화면)은 dedupeMin 분 안에는 새로 만들지 않고 횟수만 올린다.
 'use strict';
@@ -17,7 +18,7 @@ let errlog = { note() { return null; }, init() { return ''; } }; try { errlog = 
 const state = require('./orch-state');
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 
-const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60, feCpuWatch: true, feCpuMin: 30 };
+const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, burstTests: 5, burstSameLoc: 3, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60, feCpuWatch: true, feCpuMin: 30 };
 const LG = () => { try { const l = require('./orch-ledger'); if (!l.ready() && root) l.init({ paths: () => ({ root, vibeDir: path.dirname(orchDir) }) }); return l; } catch (e) { return { note() { return ''; }, observing() { return false; } }; } }; // 2026-11-20 개입 장부
 const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음' }; // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
 
@@ -43,7 +44,7 @@ let initMs = 0;                    // 감시기 init 시각. 이보다 이른 �
 const two = n => String(n).padStart(2, '0');
 const stamp = (ms) => { const d = new Date(ms || Date.now()); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return dflt; } };
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-26 쓰기 일시 실패 재시도(fs-retry.js) */ return true; } catch (e) { errlog.note('orch-watch', 'writeJson', e); return false; } };
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-26 쓰기 일시 실패 재시도(fs-retry.js) */ return true; } catch (e) { errlog.note('orch-watch', 'writeJson', e); return false; } };
 function loadCfg() { const h = readJson(path.join(root, 'tools', 'Harness', 'harness.json'), {}); cfg = Object.assign({}, DEF, (h && h.orch) || {}); return cfg; }
 
 // ── 사건 저장·조회 ──
@@ -70,7 +71,7 @@ function raise(rule, o) {
   // 같은 사건이 열려 있으면 횟수만 올린다
   const open = list(60).find(x => x.rule === rule && x.sig === sig && (x.screen || '') === screen && x.status !== 'closed' && x.status !== 'resolved' && now - (x.ms || 0) < cfg.dedupeMin * 60000);
   if (open) { if (o.evidence) open.evidence = o.evidence; if (o.title && /반복 \d+회/.test(o.title)) open.title = o.title; open.count = (open.count || 1) + 1; open.lastAt = orchEv ? orchEv.nowLocal(now) : ''; open.lastMs = now; if (o.detail) open.detail = o.detail; save(open); for (const fn of listeners) { try { fn(open, false); } catch (ex) { errlog.note('orch-watch', 'listener', ex); } } return open; }
-  const inc = { id: `${stamp(now)}_${rule}_${screen || 'ALL'}`, at: orchEv ? orchEv.nowLocal(now) : new Date(now).toISOString(), ms: now, rule, ruleName: TITLE[rule] || rule, title: o.title || TITLE[rule] || rule, screen, sig, count: 1, repeat: o.repeat || null, detail: o.detail || '', evidence: o.evidence || {}, status: o.notice ? 'resolved' : 'open', notice: !!o.notice, ...(o.reload ? { reload: o.reload } : {}), actions: o.notice ? [{ at: orchEv ? orchEv.nowLocal(now) : '', by: 'VMO', what: '알림(사건 아님). Claude 조치 없음' }] : [] };
+  const inc = { id: `${stamp(now)}_${rule}_${screen || 'ALL'}`, at: orchEv ? orchEv.nowLocal(now) : new Date(now).toISOString(), ms: now, rule, ruleName: TITLE[rule] || o.ruleName || rule, title: o.title || TITLE[rule] || rule, screen, sig, count: 1, repeat: o.repeat || null, detail: o.detail || '', evidence: o.evidence || {}, status: o.notice ? 'resolved' : 'open', notice: !!o.notice, ...(o.reload ? { reload: o.reload } : {}), actions: o.notice ? [{ at: orchEv ? orchEv.nowLocal(now) : '', by: 'VMO', what: '알림(사건 아님). Claude 조치 없음' }] : [] };
   let n = 1; while (fs.existsSync(path.join(incDir, `${inc.id}.json`))) inc.id = `${stamp(now)}_${rule}_${screen || 'ALL'}_${++n}`;
   if (isPushInc(inc)) { try { pushInfoOf(inc, { force: true }); } catch (ex) { errlog.note('orch-watch', 'pushInfo', ex); } } // 2026-11-26 개선안 20261126164446_VISION: push 실패 원인 분류
   save(inc);
@@ -210,6 +211,14 @@ function resultAfterChainStart(cur, ev) {
   let t = parse(cur && cur.ts); if (!Number.isFinite(t)) t = parse(cur && cur.started); if (!Number.isFinite(t)) return true;
   return t >= ev.ms - ev.ms_run - 1000; // 결과 시각은 초 단위라 1초 여유
 }
+// 개선안 20261130232852_INC: 이번 체인이 쓴 해소 원장의 열린 행 0 = 미검증 보완(AI 단계) 건너뜀이 정상(quick.json loops.fix.first open > 0)
+//   (실측: 사건 20261130_231403_R11_SCP0005 · open 0, open_ai 5, total 9). 원장 없음, 체인 시작 시각 모름, 지난 원장, ok false 는 종전대로 R11
+function aiSkipByWorklist(id, ev) {
+  if (ev.ok !== true || !ev.ms || !ev.ms_run) return false;
+  const w = readJson(path.join(root, 'Doc', 'verify', id, 'unverified_worklist.json'), null); if (!w || w.open !== 0) return false;
+  const t = Date.parse(String(w.at || '').trim().replace(' ', 'T'));
+  return Number.isFinite(t) && t >= ev.ms - ev.ms_run - 1000; // 원장 시각은 초 단위라 1초 여유
+}
 function checkChecklist(ev, beforeInit) {
   const id = String(ev.screen || '').toUpperCase(); if (!id) return;
   const cur = checklistSnap(id); if (!cur) return;
@@ -220,7 +229,7 @@ function checkChecklist(ev, beforeInit) {
   if (prev && prev.started !== cur.started && cur.issues.length && prev.issues.join(',') === cur.issues.join(',') && prev.unverified === cur.unverified)
     raise('R10', { screen: id, sig: `R10|${id}`, title: `CheckList 판정 정체. ${id} 연속 2회 FAIL ${cur.fail} · 미검증 ${cur.unverified} 행 집합 같음`, detail: `직전 실행 ${prev.started} → 이번 ${cur.started}. FAIL·미검증 행 ${cur.issues.length}개가 그대로. 처리 대상(actionable) ${prev.actionable} → ${cur.actionable}`, evidence: { result: `Doc/verify/${id}/run_verify.result.json`, fixlist: `Doc/verify/${id}/fixlist.csv`, issues: cur.issues.slice(0, 80) } });
   if (!prev || prev.started !== cur.started) writeJson(f, cur);
-  if (!beforeInit && ev.claudeRan === 0 && !userStopped(ev.wb) && (cur.fail > 0 || cur.unverified > 0))
+  if (!beforeInit && ev.claudeRan === 0 && !userStopped(ev.wb) && (cur.fail > 0 || cur.unverified > 0) && !aiSkipByWorklist(id, ev))
     raise('R11', { screen: id, sig: `R11|${id}|${ev.chain}`, title: `AI Agent 없이 끝난 체인. ${id} FAIL ${cur.fail} · 미검증 ${cur.unverified} 남음`, detail: `체인 ${ev.chainLabel}: 스크립트 단계 ${ev.scriptRan}개 실행, Claude 단계 실행 0, 건너뜀 ${ev.claudeSkipped}`, evidence: { md: ev.md, result: `Doc/verify/${id}/run_verify.result.json` } });
 }
 
@@ -274,6 +283,31 @@ function stopRecordCheck(snap) {
   }
 }
 
+// ── CheckList 밖 체인의 단계 실패 기록(개선안 20261130124850_INC) ──
+//   실측: 20261130_123722_R1_DMF0022 와 R11_DMF0022 가 같은 runId 같은 1단계 실패인데 사건 2건, Claude 조치 2회.
+//   step.end FAIL 처리 뒤 'runId|단계 번호' → 사건 ID 를 남긴다. 사건 없이 끝난 것(대상 아님 안내)은 빈 값으로 남긴다
+const stepFails = new Map();
+const stepFailKey = (runId, no) => (runId && no != null ? `${runId}|${no}` : '');
+function noteStepFail(ev, inc) {
+  const k = stepFailKey(ev.runId, ev.no); if (!k) return;
+  stepFails.set(k, (inc && inc.id) || stepFails.get(k) || ''); // 같은 단계를 다시 받으면(사건 없음) 앞 사건 ID 유지
+  if (stepFails.size > 500) stepFails.delete(stepFails.keys().next().value);
+}
+/** chain.end 의 실패 단계를 step.end 가 이미 처리했으면 true. 그 사건 evidence 에 체인 결과를 더한다 */
+function coveredByStep(ev) {
+  const k = stepFailKey(ev.runId, ev.failNo); if (!k || !stepFails.has(k)) return false;
+  const inc = stepFails.get(k) ? get(stepFails.get(k)) : null;
+  if (inc) update(inc.id, { evidence: Object.assign({}, inc.evidence, { md: ev.md, claudeSkipped: ev.claudeSkipped, scriptRan: ev.scriptRan }) });
+  return true;
+}
+
+/** 개선안 20261130114223_SELF: 실행 끝 기록(proc.end, step.end, chain.end, claude.end) 1건의 판정. 4곳이 이 함수만 씀
+ *   'skip' = 감시기 init 전 또는 중지된 실행(끝 기록의 stopped, stoppedBy, runId 의 user.stop, 화면과 창의 중지 시각), 'cut' = 기록을 남긴 VM 프로세스가 없음(창 다시 로드), '' = 판정 대상 */
+function runEndOf(ev, beforeInit) {
+  if (beforeInit || ev.stopped === true || ev.stoppedBy || runStopped(ev) || userStopped(ev.wb, ev.screen)) return 'skip'; // 개선안 20261120131344_SELF: 끝 기록의 중지 표시 먼저. userStopped 는 그 필드가 없는 옛 기록용
+  return ev.src === 'vm' && !!ev.pid && ev.pid !== process.pid && !state.pidAlive(ev.pid) ? 'cut' : ''; // 실측: jobs/J20261120_003352 'VS Code 종료로 중단됨'. 반복 집계에서 뺌
+}
+
 function onEvent(ev) {
   try {
     if (cfg.enabled === false) return; // VMO 꺼짐(harness.json orch.enabled false) = 사건을 만들지 않는다
@@ -289,26 +323,26 @@ function onEvent(ev) {
     if (t === 'step.start' || t === 'proc.start' || t === 'claude.start' || t === 'claude.wait') stopLeak(ev);
     // 2026-11-20 개선안 20261120005059_INC: 감시기 init 전 사건 = 상태 반영만(orch-state.apply 가 이미 함). R1, R2, R7, R11 판정 안 함
     const beforeInit = !!(ev.ms && initMs && ev.ms < initMs);
-    // 실패를 보낸 VM 프로세스가 처리 시점에 없음 = VS Code 종료, 창 다시 로드로 끊긴 실행(실측: jobs/J20261120_003352 'VS Code 종료로 중단됨'). 반복 집계에서 뺀다
-    const cutRun = ev.src === 'vm' && !!ev.pid && ev.pid !== process.pid && !state.pidAlive(ev.pid);
     if (t === 'proc.end' && ev.exit !== 0 && ev.exit != null && !ev.server) {
-      if (beforeInit || ev.stopped === true || runStopped(ev) || userStopped(ev.wb, ev.screen)) return; // 개선안 20261120131344_SELF: 끝 기록의 중지 표시 먼저. userStopped 는 stopped 필드 없는 옛 기록용
+      const end = runEndOf(ev, beforeInit); if (end === 'skip') return;
       const inChain = state.snapshot().chains.some(c => c.wb === ev.wb && c.screen === ev.screen);
       if (inChain) return;                               // 체인 안 실패는 step.end 가 판정(okCodes · verify 반영)
-      failure({ screen: ev.screen, sig: ev.sig || `proc|${ev.label}`, key: `${ev.ms || ''}|${ev.pid || ''}`, cut: cutRun, title: `${ev.label} 실패 (exit ${ev.exit})`, detail: ev.why || '', evidence: { log: ev.log, exit: ev.exit, whySrc: ev.whySrc, pid: ev.pid } });
+      failure({ screen: ev.screen, sig: ev.sig || `proc|${ev.label}`, key: `${ev.ms || ''}|${ev.pid || ''}`, cut: end === 'cut', title: `${ev.label} 실패 (exit ${ev.exit})`, detail: ev.why || '', evidence: { log: ev.log, exit: ev.exit, whySrc: ev.whySrc, pid: ev.pid } });
     }
     else if (t === 'step.end') {
       noteStep(ev);
-      if (ev.status === 'FAIL' && !beforeInit && ev.stopped !== true && !runStopped(ev) && !userStopped(ev.wb, ev.screen)) failure({ screen: ev.screen, sig: ev.sig || `step|${ev.task || ev.name}`, key: ev.runId ? `${ev.runId}|${ev.no != null ? ev.no : ''}` : `${ev.ms || ''}|${ev.pid || ''}`, cut: cutRun, title: `${ev.name} 실패${ev.exit != null ? ` (exit ${ev.exit})` : ''} — ${ev.chainLabel || ''}`, detail: ev.why || ev.note || '', evidence: { runId: ev.runId, task: ev.task, actor: ev.actor, failFrom: ev.failFrom, repairs: ev.repairs } });
+      const end = ev.status === 'FAIL' ? runEndOf(ev, beforeInit) : 'skip';
+      if (end !== 'skip') { const inc = failure({ screen: ev.screen, sig: ev.sig || `step|${ev.task || ev.name}`, key: ev.runId ? `${ev.runId}|${ev.no != null ? ev.no : ''}` : `${ev.ms || ''}|${ev.pid || ''}`, cut: end === 'cut', title: `${ev.name} 실패${ev.exit != null ? ` (exit ${ev.exit})` : ''} — ${ev.chainLabel || ''}`, detail: ev.why || ev.note || '', evidence: { runId: ev.runId, task: ev.task, actor: ev.actor, failFrom: ev.failFrom, repairs: ev.repairs } }); noteStepFail(ev, inc); }
     }
     else if (t === 'chain.end') {
-      if (ev.stopped === true || runStopped(ev) || userStopped(ev.wb, ev.screen)) return; // 사용자(또는 사용자 지시를 받은 에이전트, VMO 자가 복구)가 멈춘 체인 = 실패 사건 없음
+      if (runEndOf(ev, false) === 'skip') return; // beforeInit 이어도 R10 비교는 함(checkChecklist). cut 은 chain.end 판정을 바꾸지 않음. 사용자(또는 사용자 지시를 받은 에이전트, VMO 자가 복구)가 멈춘 체인 = 실패 사건 없음
       if (/^checklist$/i.test(ev.chain || '') || /CheckList/i.test(ev.chainLabel || '')) checkChecklist(ev, beforeInit);
-      else if (!beforeInit && ev.claudeRan === 0 && ev.ok === false && !userStopped(ev.wb)) raise('R11', { screen: ev.screen, sig: `R11|${ev.screen}|${ev.chain}`, title: `AI Agent 없이 끝난 체인. ${ev.chainLabel} ${ev.failNo ? `${ev.failNo}단계에서 중단` : '미완료'}`, detail: `스크립트 단계 ${ev.scriptRan}개 실행, Claude 단계 실행 0, 건너뜀 ${ev.claudeSkipped}`, evidence: { md: ev.md } });
+      else if (!beforeInit && ev.claudeRan === 0 && ev.ok === false && !userStopped(ev.wb) && !coveredByStep(ev)) raise('R11', { screen: ev.screen, sig: `R11|${ev.screen}|${ev.chain}`, title: `AI Agent 없이 끝난 체인. ${ev.chainLabel} ${ev.failNo ? `${ev.failNo}단계에서 중단` : '미완료'}`, detail: `스크립트 단계 ${ev.scriptRan}개 실행, Claude 단계 실행 0, 건너뜀 ${ev.claudeSkipped}`, evidence: { md: ev.md } });
     }
     else if (t === 'claude.end' && ev.exit !== 0 && ev.exit != null) {
       // 개선안 20261120094530_REVIEW_3: 중지 주체(stoppedBy: 시간 초과, 중지 요청, VS Code 종료)가 있는 끝 기록은 R7 대상 아님
-      if (beforeInit || ev.stoppedBy || userStopped(ev.wb)) return;
+      const end = runEndOf(ev, beforeInit); if (end === 'skip') return;
+      if (end === 'cut') { raise('R7', { screen: ev.screen, sig: 'R7|cut', notice: true, reload: 'cut', title: `Claude 종료 (exit ${ev.exit}). 창 다시 로드로 끊긴 실행 알림`, detail: ev.stderrTail || '(stderr 없음)', evidence: { log: ev.log, label: ev.label, source: ev.source, runId: ev.runId || '', pid: ev.pid } }); return; }
       const w = ev.stderrTail || ''; let cls = /No conversation found|session.*not found|resume/i.test(w) ? '세션 이어받기 실패' : /not logged in|authentication|401|login/i.test(w) ? '로그인 만료' : /is not recognized|ENOENT|cannot find/i.test(w) ? 'CLI 경로' : /ETIMEDOUT|ECONNRESET|fetch failed|network|EAI_AGAIN/i.test(w) ? '네트워크' : '';
       // 결과 줄(type result)을 받지 못하고 끝남 = 마지막 stream 줄 종류를 분류에 붙인다. hasResult 가 없는 종전 기록은 종전 분류
       let clsKey = cls;
@@ -335,6 +369,57 @@ function e2eTraceMs(screen) {
 /** 실행 로그 끝 256KB 에서 화면 진입 실패 줄 수(tools/E2E/lib/nscm.ts openScreen 이 찍는 문구) */
 function openFailCount(file) {
   try { const st = fs.statSync(file); const len = Math.min(st.size, 262144); const fd = fs.openSync(file, 'r'); const buf = Buffer.alloc(len); try { fs.readSync(fd, buf, 0, len, st.size - len); } finally { fs.closeSync(fd); } const t = buf.toString('utf8'); if (/\[진입 실패\]/.test(t)) return 999; /* 2026-11-20 A1: run_verify 진입 확인이 측정을 멈춘 경우 = 바로 사건 */ return (t.match(/화면 진입 실패로 처리/g) || []).length; } catch { return 0; /* 로그 없음 = 0회 */ }
+}
+// ── R17 시험 시간 초과 연쇄(개선안 20261202043220_VISION_2) ──
+//   근거: SSP0005.log 읽기 단계 시간 초과 15줄, 차례 단계 14건(시험 상한 합 7,020초)인데 단계가 끝날 때까지 사건 없음
+//   작업자 앞머리([작업자 n 계정], [차례])별로 시험 머리줄(n) [chromium] › 파일:줄:칸 › 이름)과 'Test timeout of' 줄, 그 뒤 첫 소스 위치를 묶음. 시험 이름이 같으면 1개로 셈
+const BURST_TAIL = 1024 * 1024;
+const BURST_RULE = '시험 시간 초과 연쇄';
+const BURST_NEXT = ['계속 진행', '화면 중지 후 보완'];
+const locOf = line => {
+  const m = /\bat\s+(?:.*\()?([^()\s][^()]*?\.[cm]?[jt]sx?):(\d+)(?::\d+)?\)?\s*$/.exec(line); if (!m) return '';
+  const p = m[1].replace(/\\/g, '/'); if (/node_modules\//.test(p)) return '';
+  const k = /(?:^|\/)((?:tools\/E2E|Doc\/e2e|nscm-fe)\/.*)$/i.exec(p); return `${k ? k[1] : p.replace(/^(?:\.\.?\/)+/, '')}:${m[2]}`;
+};
+/** 로그 글 → { tests: [{ name, locs }], capSec, top: { loc, names }, load }. 시험 이름을 모르는 시간 초과 줄은 세지 않음 */
+function timeoutBurst(text) {
+  const tests = new Map(); const byLoc = new Map(); const cur = new Map(); let capSec = 0; let load = '';
+  for (const raw of String(text || '').split(/\r?\n/)) {
+    const ln = raw.replace(/\x1b\[[0-9;]*m/g, ''); if (/^\[부하 (?:기록|조절)\]/.test(ln)) { load = ln.slice(0, 200); continue; }
+    const pm = /^\[(?:작업자 [^\]]*|차례)\] ?/.exec(ln); const px = pm ? pm[0].trim() : ''; const body = pm ? ln.slice(pm[0].length) : ln;
+    const hm = /^\s*\d+\) (?:\[[^\]]+\] › )?\S.*?:\d+:\d+ › (.+)$/.exec(body);
+    if (hm) { cur.set(px, { name: hm[1].replace(/[\s─]+$/, ''), open: false }); continue; }
+    const c = cur.get(px); if (!c) continue;
+    if (/^\s*Retry #\d+/.test(body)) { c.open = false; continue; }
+    const tm = /^\s*Test timeout of (\d+)ms exceeded/.exec(body);
+    if (tm) { capSec += Number(tm[1]) / 1000; c.open = true; if (!tests.has(c.name)) tests.set(c.name, new Set()); continue; }
+    if (!c.open) continue;
+    const loc = locOf(body); if (!loc) continue;
+    c.open = false; tests.get(c.name).add(loc); if (!byLoc.has(loc)) byLoc.set(loc, new Set()); byLoc.get(loc).add(c.name);
+  }
+  let top = { loc: '', names: [] }; for (const [loc, set] of byLoc) if (set.size > top.names.length) top = { loc, names: [...set] };
+  return { tests: [...tests].map(([name, locs]) => ({ name, locs: [...locs] })), capSec, top, load };
+}
+const burstSize = new Map(); // 로그 → 앞 판정 때 크기. 크기가 같으면 다시 읽지 않음
+function timeoutBurstOf(file) {
+  try {
+    const st = fs.statSync(file); if (burstSize.get(file) === st.size) return null;
+    const len = Math.min(st.size, BURST_TAIL); const buf = Buffer.alloc(len); const fd = fs.openSync(file, 'r'); try { fs.readSync(fd, buf, 0, len, st.size - len); } finally { fs.closeSync(fd); }
+    burstSize.set(file, st.size); if (burstSize.size > 200) burstSize.delete(burstSize.keys().next().value);
+    return timeoutBurst(buf.toString('utf8'));
+  } catch { return null; /* 로그 없음 = 판정 안 함 */ }
+}
+/** 실행 중 프로세스의 로그마다 판정. 알림만 올리고 실행, 판정은 바꾸지 않음. 창을 다시 로드해도 같은 로그는 다시 올리지 않음 */
+function timeoutBurstCheck(snap) {
+  for (const pr of snap.procs) {
+    if (!pr.log || !pr.screen) continue; const k = `R17|${pr.log}`; if (seenOnce.has(k)) continue;
+    const b = timeoutBurstOf(path.join(root, pr.log)); if (!b || b.tests.length < cfg.burstTests || b.top.names.length < cfg.burstSameLoc) continue;
+    seenOnce.add(k); if (list(1000).some(x => x.rule === 'R17' && x.evidence && x.evidence.log === pr.log)) continue;
+    const capMin = Math.round(b.capSec / 6) / 10; const ld = snap.load || {}; const cpu = ld.cpu != null ? ld.cpu : null; const mem = ld.memFreeMB != null ? ld.memFreeMB : null;
+    raise('R17', { notice: true, ruleName: BURST_RULE, screen: pr.screen, sig: `R17|${String(pr.screen).toUpperCase()}`, title: `${BURST_RULE}. ${pr.screen} 시험 ${b.tests.length}개, 같은 위치 ${b.top.loc} ${b.top.names.length}개`,
+      detail: [`쓴 상한 합 ${capMin}분`, `부하 CPU ${cpu != null ? `${cpu}%` : '미측정'}, 여유 메모리 ${mem != null ? `${mem}MB` : '미측정'}`, ...(b.load ? [b.load] : []), `다음 행동: ${BURST_NEXT.join(' 또는 ')}`, ...b.tests.map(t => `${t.name}${t.locs.length ? ` (${t.locs.join(', ')})` : ''}`)].join(String.fromCharCode(10)),
+      evidence: { log: pr.log, pid: pr.pid, tests: b.tests, loc: b.top.loc, locTests: b.top.names, cap_min: capMin, load: { cpu, memFreeMB: mem, line: b.load }, next: BURST_NEXT } });
+  }
 }
 /** 화면 FE 페이지 폴더의 ts, tsx 를 FE 개발 서버에 변환 요청해 오류가 나는 첫 파일을 돌려준다. { file, msg } 또는 null(오류 없음 · 서버 꺼짐 · 폴더 모름) */
 async function feCompileError(screen) {
@@ -373,6 +458,15 @@ function feStormRun() {
   });
 }
 const feIdle = snap => !(snap.chains || []).length && !(snap.procs || []).length && !(snap.claudes || []).length && !!serverSvc && serverSvc.stateList().some(s => s.port === 5173 && s.state === 'up');
+/** 개선안 20261130181918_SELF: 측정 1회 = .vibe/orch/fe_cpu.json 1건(최근 20건). 건너뛴 회차는 적지 않음. 쓰기 실패는 errlog 만 남기고 판정에 영향 없음 */
+function feCpuNote(r, used, now) {
+  try {
+    if (!orchDir) return;
+    const f = path.join(orchDir, 'fe_cpu.json'); const old = readJson(f, []);
+    const rec = { at: orchEv ? orchEv.nowLocal(now) : new Date(now).toISOString(), code: r.code, out: (String(r.out || '').split(/\r?\n/).find(s => s.trim()) || '').trim().slice(0, 200), used, hits: fe.hits };
+    writeJson(f, (Array.isArray(old) ? old : []).concat(rec).slice(-20));
+  } catch (ex) { errlog.note('orch-watch', 'feCpuNote', ex); }
+}
 async function feCpuCheck(snap, nowMs) {
   const now = nowMs || Date.now();
   if (cfg.feCpuWatch === false || fe.busy || now < fe.nextAt) return;
@@ -380,8 +474,10 @@ async function feCpuCheck(snap, nowMs) {
   fe.busy = true; fe.nextAt = now + Math.max(5, cfg.feCpuMin || 30) * 60000;
   try {
     const r = await (fe.run || feStormRun)();
-    if (r.code !== 2 || !feIdle(state.snapshot())) { fe.hits = 0; return; } // 재는 동안 실행이 시작됐으면 그 값은 쓰지 않음
-    fe.hits++;
+    const used = feIdle(state.snapshot()); // 재는 동안 실행이 시작됐으면 그 값은 쓰지 않음
+    fe.hits = r.code === 2 && used ? fe.hits + 1 : 0;
+    feCpuNote(r, used, now);
+    if (!fe.hits) return;
     if (fe.hits < 2) { fe.nextAt = now + FE_GAP_MS; return; }
     fe.hits = 0;
     const sig = 'R16|fecpu'; if (list(1000).some(x => x.sig === sig && now - (x.ms || 0) < FE_DAY_MS)) return;
@@ -413,6 +509,7 @@ function tick() {
       feCompileError(scr).then(fe => { raise('R13', { screen: scr, sig: `R13|${scr}`, title: `화면 진입 실패 반복. ${scr} ${n >= 999 ? '진입 확인에서 열리지 않음' : n + '회'}${fe ? ' (FE 변환 오류)' : ''}`, detail: fe ? `FE 개발 서버 변환 오류: ${fe.file}
 ${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으로 확인', evidence: { log: pr.log, pid: pr.pid, count: n, fe: fe || null, fix: fe && /Failed to resolve import/.test(fe.msg) ? `python tools/CommonSync/screen_sync.py ${scr}` : '' } }); }).catch(e => errlog.note('orch-watch', 'R13', e));
     }
+    try { timeoutBurstCheck(snap); } catch (ex) { errlog.note('orch-watch', 'R17', ex); }
     for (const pr of snap.procs) {
       if (pr.sec < cfg.stallSec || !pr.log) continue;
       let quiet = null; try { quiet = awakeSec(fs.statSync(path.join(root, pr.log)).mtimeMs, Date.now()); } catch { quiet = null; }
@@ -578,4 +675,4 @@ function dispose() { if (timer) { clearInterval(timer); timer = null; } started 
 
 function health() { return { started, lastTickMs, initMs, tickSec: Math.max(5, cfg.tickSec) }; }
 
-module.exports = { _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, get, update, raise, tick, onEvent, health, TITLE, DEF };
+module.exports = { _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, get, update, raise, tick, onEvent, health, TITLE, DEF };

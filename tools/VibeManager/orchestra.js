@@ -314,8 +314,9 @@ button.sec{padding:2px 8px;font-size:10.5px;border-radius:5px}
 /* ── 2026-11-20 상황판 A 관제실 ── */
 .adash{gap:12px}
 .a-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1.35fr);gap:10px}
-.needtop{border:1px solid var(--warn);border-left-width:4px;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:12px;display:flex;flex-direction:column;gap:4px}
-.needtop .nh{font-weight:700;color:var(--warn)}.needtop .nr{cursor:pointer;display:flex;flex-direction:column}.needtop .nr:hover{background:var(--g2)}.needtop .nn{color:var(--mut)}
+.needtop{border:1px solid var(--warn);border-left-width:4px;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:12px;display:flex;flex-direction:column;gap:4px;max-height:96px;overflow-y:auto;scroll-padding-top:24px}
+.needtop>.nh{position:sticky;top:0;z-index:1;flex:none;background:var(--vscode-editor-background)}#bNeed .nr>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* 2026-12-01 R303 높이 제한, 건수 줄 고정, 줄마다 한 줄 말줄임(전체 문구 = title) */
+.needtop .nh{font-weight:700;color:var(--warn)}.needtop .nr{flex:none;cursor:pointer;display:flex;flex-direction:column}.needtop .nr:hover{background:var(--g2)}.needtop .nn{color:var(--mut)}
 .a-srvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .a-srv{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--g1);border:1px solid var(--gb)}
 .a-srv .a-ic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}
@@ -325,6 +326,7 @@ button.sec{padding:2px 8px;font-size:10.5px;border-radius:5px}
 .a-ai .a-h{font-weight:700;margin-bottom:6px;display:flex;gap:8px;align-items:center}.a-run-chip{margin-left:auto}
 .a-row{display:flex;gap:16px}.a-n{display:flex;flex-direction:column}.a-n b{font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}.a-n small{color:var(--mut);font-size:11px}
 .a-go{cursor:pointer}.a-go:hover b,.a-tl li.a-go:hover{opacity:.85}
+.needtop .nr:focus-visible,.kpi[data-go]:focus-visible,.a-go:focus-visible{outline:2px solid var(--vscode-focusBorder,var(--acc));outline-offset:1px;border-radius:6px}.tle:focus-visible,.hc-it:focus-visible{outline:2px solid var(--vscode-focusBorder,var(--acc));outline-offset:-2px} /* 2026-11-30 R282 키보드로 고른 요소 테두리. 목록 칸은 스크롤 상자에 잘리지 않게 안쪽 */
 .a-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:12px;align-items:start}
 .a-col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .a-sp{margin-left:auto}
@@ -370,8 +372,9 @@ button.sec{padding:2px 8px;font-size:10.5px;border-radius:5px}
 .tle .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:11px;color:var(--mut)}.flow{display:flex;gap:3px;align-items:center;flex-wrap:wrap;margin-top:5px;font-size:10.5px;color:var(--mut)}.flow i{font-style:normal;padding:1px 7px;border-radius:5px;background:rgba(128,128,128,.16);white-space:nowrap}.flow .ar{font-weight:400;opacity:.6}
 .flow i.ok{background:rgba(63,185,80,.16);color:var(--ok,#3fb950)}.flow i.ag{background:rgba(163,113,247,.18);color:var(--vscode-charts-purple,#a371f7)}.flow i.wt{background:rgba(210,153,34,.16);color:var(--warn,#d29922)}.flow i.bad{background:rgba(248,81,73,.16);color:var(--bad,#f85149)}
 .s-open{background:var(--bad,#f85149)}.s-act{background:var(--vscode-charts-blue,#58a6ff);box-shadow:0 0 0 3px rgba(88,166,255,.18)}.s-need{background:var(--warn,#d29922)}.s-res{background:var(--ok,#3fb950)}.s-close{background:rgba(128,128,128,.55)}
-.hb{display:grid;grid-template-columns:62px 1fr 26px;gap:6px;align-items:center;font-size:11px;margin-bottom:5px;cursor:pointer;border-radius:5px;padding:1px 3px}.hb:hover{background:var(--vscode-list-hoverBackground,rgba(128,128,128,.08))}.hb i{height:7px;border-radius:4px;background:var(--vscode-charts-blue,#4c9aff);display:block}.hb.on{outline:1px solid var(--vscode-focusBorder,#4c9aff)}.hb span:last-child{text-align:right;color:var(--mut)}
+.hb{display:grid;grid-template-columns:62px 1fr 26px;gap:6px;align-items:center;font-size:11px;margin-bottom:5px;cursor:pointer;border-radius:5px;padding:1px 3px}.hb:hover{background:var(--vscode-list-hoverBackground,rgba(128,128,128,.08))}.hb i{height:7px;border-radius:4px;background:var(--vscode-charts-blue,#4c9aff);display:block}.hb.on{outline:1px solid var(--vscode-focusBorder,#4c9aff)}.kchip:focus-visible,.hb:focus-visible{outline:2px solid var(--vscode-focusBorder,var(--acc));outline-offset:1px}.hb span:last-child{text-align:right;color:var(--mut)}
 .sm{font-size:11.5px;margin:2px 0}.sm .dt{margin:0 4px 0 0;vertical-align:0}.mutx{color:var(--mut)}.kico.pri{background:var(--vscode-button-background);color:var(--vscode-button-foreground);border-color:transparent}.pr-kv{display:grid;grid-template-columns:86px 1fr;gap:8px;font-size:11.5px;padding:2px 0}.pr-kv span:first-child{color:var(--mut)}.pr-kv span:last-child{white-space:pre-wrap;word-break:break-word}
+.bj-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.bj-steps{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.bj-steps span{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid rgba(128,128,128,.35);color:var(--mut)}.bj-steps .d{color:var(--ok,#3fb950)}.bj-steps .n{color:inherit;border-color:#4c9aff;font-weight:600}.bj-bar{height:8px;border-radius:4px;background:rgba(128,128,128,.25);overflow:hidden}.bj-bar i{display:block;height:100%;background:#4c9aff}.bj-cnt{font-size:12px;margin:4px 0 6px}.pbody.bj-box{max-height:none;overflow:visible}.bj-tw{max-height:380px;overflow:auto}.bj-t th:nth-child(1),.bj-t td:nth-child(1){width:28px}.bj-t th:nth-child(3){width:64px}.bj-t th:nth-child(4){width:150px}.bj-t th:nth-child(5){width:80px}.bj-t th:nth-child(6){width:90px}.bj-par{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;margin:2px 0 8px}.bj-par span:first-child{color:var(--mut)}.bj-par label{display:inline-flex;gap:4px;align-items:center}.bj-t{width:100%;border-collapse:collapse;font-size:12px}.bj-t th,.bj-t td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top}.bj-t th{position:sticky;top:0;background:var(--vscode-editor-background,#1e1e1e)}.bj-t td:nth-child(n+3){white-space:nowrap}.bj-t tr.run td{background:rgba(76,154,255,.15)}.bj-t tr.ok td:nth-child(4){color:var(--ok,#3fb950)}.bj-t tr.bad td:nth-child(4){color:#f85149}
 .vs-l1{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vs-kv{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:12px;padding:2px 0}.vs-kv span:first-child{color:var(--mut)}.vs-kv .ok{color:var(--ok,#3fb950);font-weight:600}.vs-kv .bad{color:var(--bad,#f85149);font-weight:600}.vs-sum{font-size:12px;margin:6px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.vs-p{margin-top:6px;font-size:11.5px}.vs-p summary{cursor:pointer;color:var(--mut)}.vs-pi{padding:4px 0;border-bottom:1px solid var(--b)}.vs-pi .ok{color:var(--ok,#3fb950)}.vs-pi .bad{color:var(--bad,#f85149)}
 .dc{display:flex;gap:16px;align-items:flex-start}.dc-nav{width:220px;flex:none;position:sticky;top:0;display:flex;flex-direction:column;gap:2px;border:1px solid var(--b);border-radius:10px;padding:8px;background:var(--vscode-sideBar-background,rgba(128,128,128,.04))}.dc-nav button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;background:transparent;border:0;border-radius:7px;padding:6px 9px;color:inherit;cursor:pointer;font:inherit;font-size:12px}.dc-nav button:hover{background:var(--vscode-list-hoverBackground,rgba(128,128,128,.1))}.dc-nav button.on{background:var(--vscode-list-activeSelectionBackground,rgba(76,154,255,.2));font-weight:600}.dc-nav button b{font-family:var(--vscode-editor-font-family,Consolas,monospace);font-size:10.5px;min-width:26px;padding:0 5px;border-radius:5px;background:rgba(128,128,128,.2);text-align:center}.dc-nav .c{color:var(--mut);font-size:11px}
 .dc-main{flex:1;min-width:0}.dc-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}.dc-q{width:min(420px,100%)}.dc-h{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.dc-h h3{margin:0;font-size:14px}.dc-h span{color:var(--mut);font-size:11px;font-family:var(--vscode-editor-font-family,Consolas,monospace)}.dc-g{border:1px solid var(--b);border-radius:10px;overflow:hidden;margin-bottom:14px}.dc-r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 12px;border-top:1px solid var(--b)}.dc-r:first-child{border-top:0}.dc-r:hover{background:var(--vscode-list-hoverBackground,rgba(128,128,128,.06))}.dc-code{font-family:var(--vscode-editor-font-family,Consolas,monospace);font-size:12px;font-weight:700;align-self:start;padding:1px 7px;border-radius:6px;background:rgba(76,154,255,.14);color:var(--vscode-textLink-foreground,#4c9aff);justify-self:start;word-break:break-all}.dc-nm{font-weight:600;font-size:12.5px}.dc-ds{font-size:12px;margin-top:2px;word-break:break-word}.dc-ex{font-size:11px;color:var(--mut);margin-top:3px;word-break:break-word}.dc-r mark{background:rgba(210,153,34,.35);color:inherit;border-radius:3px}
@@ -506,10 +509,12 @@ button.sec:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
 
 <div class="pane" id="board"><div class="dash adash">
   <div class="needtop" id="bNeed" hidden></div>
+  <div class="needtop" id="bEng" hidden></div>
   <div class="a-top"><div class="a-srvs" id="bSrv"></div><div id="bKpi"></div></div>
   <div class="a-grid">
     <div class="a-col">
       <section class="panel glass"><h2>${T('지금 실행 중', 'Running now')}<small id="bRunN"></small><span class="a-sp"></span><small id="bAt"></small></h2><div class="a-body" id="bRun"></div></section>
+      <section class="panel glass"><h2 title="${T('BATCH JOB: 요청 글, Claude 세션(데스크톱, VS Code)에서 하던 작업, 대기 개선안을 한 목록으로 확정하고 플랜대로 하나씩 반영한 뒤 마무리. 중간에 나온 추가 항목은 마무리 뒤 일괄', 'Batch work: fix scope, plan, apply one by one, then handle extras together')}">${'BATCH JOB'}<small id="bjN"></small><span class="a-sp"></span><button class="sec" id="bjNew">${T('새 BATCH JOB', 'New BATCH JOB')}</button></h2><div class="pbody bj-box"><div id="bjForm" hidden><textarea id="bjText" rows="4" style="width:100%;box-sizing:border-box;resize:vertical;background:var(--vscode-input-background,transparent);color:inherit;border:1px solid var(--vscode-input-border,rgba(128,128,128,.4));border-radius:6px;padding:6px;font:inherit" placeholder="${T('할 일을 적습니다. 2건 이상이면 줄을 나눕니다', 'What to do, one item per line')}"></textarea><div class="vs-l1" style="margin-top:6px"><label><input type="checkbox" id="bjPend" checked> ${T('지금 대기 개선안 포함', 'Include pending')}</label> <label><input type="checkbox" id="bjConf"> ${T('플랜 확인 뒤 진행', 'Confirm plan first')}</label></div><details id="bjSesBox"><summary>${T('Claude 세션에서 하던 작업 가져오기', 'Bring work from Claude sessions')}</summary><div id="bjSes"></div></details><div class="vs-l1" style="margin-top:6px"><button class="sec" id="bjGo">${T('시작', 'Start')}</button> <button class="sec" id="bjCancel">${T('닫기', 'Close')}</button></div></div><div class="bj-par" id="bjPar" role="radiogroup" aria-label="${T('진행 방식', 'Mode')}"><span>${T('진행 방식', 'Mode')}</span><label><input type="radio" name="bjPar" value="1"> ${T('순차(1건씩)', 'One by one')}</label><label><input type="radio" name="bjPar" value="2"> ${T('병렬', 'Parallel')} <select id="bjParSel" aria-label="${T('동시 건수', 'At once')}">${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option value="${n}">${n}${T('건', '')}</option>`).join('')}</select></label><small id="bjParN" class="mutx"></small></div><div id="bjBody"></div></div></section>
       <section class="panel glass"><h2>${T('대기와 잠금', 'Waits and locks')}<small id="bWaitN"></small></h2><div class="a-body" id="bWait"></div><div id="bLock" hidden></div></section>
     </div>
     <div class="a-col">
@@ -613,6 +618,13 @@ const $ = id => document.getElementById(id);
 const KO = ${ko ? 'true' : 'false'};
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cur = '';
+// 2026-11-30 R282(개선안 20261130104052_SELF): 클릭으로 여는 칸을 Tab 으로 고르고 Enter, Space 로 엶. 칸 안의 단추, 입력칸에 초점이 있으면 그 요소의 기본 동작. 누르고 있으면 1번만
+const KB_SEL='.nr[data-inc],.kpi[data-go],.a-go[data-go],.tle,.hc-it,.kchip[data-ch],.hb';
+document.addEventListener('keydown',e=>{ if((e.key!=='Enter'&&e.key!==' ')||e.ctrlKey||e.altKey||e.metaKey) return; const t=e.target; if(!t||!t.matches||!t.matches(KB_SEL)) return; e.preventDefault(); if(!e.repeat) t.click(); });
+// 다시 그린 뒤 초점 되돌림: 기준 = data-* 값. 값이 같은 칸이 여럿이면 글자가 같은 칸, 없으면 같은 순번. 초점이 그 상자 밖이면 옮기지 않음. 창에 초점이 없으면 편집기 입력을 뺏지 않게 되돌리지 않음
+function kbKey(t){ const d=t.dataset; return [d.inc,d.go,d.kc,d.pk,d.sp,d.sv,d.hid,d.ch,d.kr,d.ps].map(v=>v||'').join('|'); }
+function kbGet(id){ const a=document.activeElement, b=$(id); if(!a||!b||a===b||!b.contains(a)||!a.matches(KB_SEL)||!document.hasFocus()) return null; const k=kbKey(a); return {id:id,k:k,tx:a.textContent,n:[...b.querySelectorAll(KB_SEL)].filter(x=>kbKey(x)===k).indexOf(a)}; }
+function kbBack(f){ if(!f) return; const l=[...$(f.id).querySelectorAll(KB_SEL)].filter(x=>kbKey(x)===f.k); if(!l.length) return; (l.find(x=>l.length>1&&x.textContent===f.tx)||l[Math.min(f.n,l.length-1)]).focus({preventScroll:true}); }
 // 2026-11-25 R94: Log 탭 = BE, FE, Task Log 세로 3단. 하위 탭 전환 없음. 칸 크기는 분할 막대로 조절하고 localStorage(vmoLsz)에 남김
 const LBOX=['belogB','felogB','taskB'], LSEC=['lsBe','lsFe','lsTask'];
 let lsz=null; try{ const v=JSON.parse(localStorage.getItem('vmoLsz')||'null'); if(Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&n>0)) lsz=v; }catch(e){}
@@ -671,15 +683,20 @@ let lastBoard=null;
 // 2026-11-26 개선안 20261126164446_VISION: 요약 맨 위 '사람 확인 필요' 줄 = need-user 사건 1줄(push 실패면 원인, HTTP 응답, 미push 커밋 수) + 다음 행동 1줄.
 //   줄이 보이면(요약 탭, 창 보임) 사건에 보인 시각을 남김(orch:needShown, 처음 1번만) = 자가진단 U3 가 알림 여부를 나눔
 let needTop=[];
-function paintNeed(){ const b=$('bNeed'); if(!b) return; if(!needTop.length){ b.hidden=true; b.innerHTML=''; return; } b.hidden=false;
-  b.innerHTML='<div class="nh">'+(KO?'사람 확인 필요 ':'Needs you ')+needTop.length+(KO?'건':'')+'</div>'+needTop.map(function(x){ return '<div class="nr" data-inc="'+esc(x.id)+'" title="'+esc(x.id)+'"><span>'+esc(x.line)+'</span><span class="nn">'+(KO?'다음 행동: ':'Next: ')+esc(x.next)+'</span></div>'; }).join('');
-  b.querySelectorAll('[data-inc]').forEach(function(r){ r.onclick=function(){ show('inc'); }; });
+function paintNeed(){ const b=$('bNeed'); if(!b) return; if(!needTop.length){ b.hidden=true; b.innerHTML=''; return; } b.hidden=false; const kf=kbGet('bNeed'), sy=b.scrollTop;
+  b.innerHTML='<div class="nh">'+(KO?'사람 확인 필요 ':'Needs you ')+needTop.length+(KO?'건':'')+'</div>'+needTop.map(function(x){ return '<div class="nr" tabindex="0" role="button" data-inc="'+esc(x.id)+'" title="'+esc(x.line+' · '+(KO?'다음 행동: ':'Next: ')+x.next+' · '+x.id)+'"><span>'+esc(x.line)+'</span><span class="nn">'+(KO?'다음 행동: ':'Next: ')+esc(x.next)+'</span></div>'; }).join('');
+  b.querySelectorAll('[data-inc]').forEach(function(r){ r.onclick=function(){ show('inc'); }; }); kbBack(kf); b.scrollTop=sy;
   const ids=needTop.filter(function(x){ return !x.shownAt; }).map(function(x){ return x.id; });
   if(ids.length&&cur==='board'&&document.visibilityState!=='hidden'){ vscode.postMessage({type:'orch:needShown',ids:ids}); needTop.forEach(function(x){ if(!x.shownAt) x.shownAt='sent'; }); } }
+// 개선안 20261130215842_VISION_2: '엔진 점검' 줄 = 막힘일 때만(통과면 숨김). 자료 = selfcheck status.engine, 사건 상태는 사건 목록의 값
+function engLine(x,list){ const i=(list||[]).find(function(v){ return v.id===x.inc; }); const st=i?i.status:(x.incStatus||''); return {st:st,next:/^(open|acting)$/.test(st)?(KO?'자동 진단 중, 누르면 사건 열기':'diagnosing, click to open'):x.inc?(KO?'사건 열기':'open incident'):(KO?'자가진단 열기':'open self check')}; }
+function paintEng(){ const b=$('bEng'); if(!b) return; const x=scSt&&scSt.engine; if(!x){ b.hidden=true; b.innerHTML=''; return; } const kf=kbGet('bEng'); const l=engLine(x,incs); b.hidden=false;
+  b.innerHTML='<div class="nr" tabindex="0" role="button" data-inc="'+esc(x.inc||'engine')+'" title="'+esc((x.check||'')+' '+(x.cause||''))+'"><span><b class="nh">'+(KO?'엔진 점검 막힘':'Engine check blocked')+'</b> '+esc(x.check||'')+(x.n>1?' '+(KO?'외 ':'+')+(x.n-1)+(KO?'건':''):'')+': '+esc(x.cause||'')+'</span><span class="nn">'+(KO?'잰 시각 ':'measured ')+esc(fmtD(x.at,true))+' · '+(KO?'다음 행동: ':'Next: ')+esc(l.next)+'</span></div>';
+  b.querySelector('.nr').onclick=function(){ show(x.inc?'inc':'self'); }; kbBack(kf); }
 function paintKpi(){ const d=lastBoard||{}; const run=(d.jobs||[]).length+(d.chains||[]).length+(d.claudes||[]).filter(c=>!(d.chains||[]).some(x=>x.wb===c.wb&&x.screen===c.screen)).length+(d.procs||[]).filter(p=>!(d.chains||[]).some(x=>x.wb===p.wb&&x.screen===p.screen)).length;
   const cl=(d.claudes||[]).length, wt=(d.waits||[]).length; const wmax=(d.waits||[]).reduce((a,w)=>Math.max(a,w.sec||0),0);
   const io=incs.filter(x=>x.status==='open'||x.status==='acting').length, iu=incs.filter(x=>x.status==='need-user').length, pp=props.filter(x=>x.status==='pending').length;
-  const k=(cls,label,val,sub,tab)=>'<div class="kpi '+cls+'"'+(tab?' data-go="'+tab+'" style="cursor:pointer"':'')+'><span class="kl">'+label+'</span><span class="kv">'+val+'</span><span class="ks">'+sub+'</span></div>';
+  const k=(cls,label,val,sub,tab)=>'<div class="kpi '+cls+'"'+(tab?' tabindex="0" role="button" data-go="'+tab+'" style="cursor:pointer"':'')+'><span class="kl">'+label+'</span><span class="kv">'+val+'</span><span class="ks">'+sub+'</span></div>';
   $('bKpi').innerHTML = k(run?'on':'',KO?'실행 중':'Running',run,(d.chains||[]).length?(KO?'체인 ':'chains ')+(d.chains||[]).length+((d.jobs||[]).length?' · VMW '+(d.jobs||[]).length:''):(KO?'실행 중인 체인 없음':'no chains'))
     +k(cl?'on':'','AI Agent',cl,cl?(d.claudes||[]).map(c=>c.screen||(c.wb===0?'VMO':'')).filter(Boolean).join(', ')||(KO?'세션 실행 중':'sessions'):(KO?'실행 중인 세션 없음':'no sessions'))
     +k(wmax>600?'warn':'',KO?'대기':'Waiting',wt,wt?(KO?'가장 오래 ':'longest ')+sec(wmax):(KO?'대기 없음':'none'))
@@ -718,7 +735,7 @@ function hhmm(ms){ const d=new Date(ms); return p2(d.getHours())+':'+p2(d.getMin
 function hourKey(ms){ const d=new Date(ms); return p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+(KO?'시':':00'); }
 function incLast(x){ let m=Math.max(x.ms||0, x.lastMs||0, tsOf(x.at), tsOf(x.lastAt)); for(const a of x.actions||[]){ const t=tsOf(a.at); if(t>m) m=t; } return m; }
 function uiStat(tab,list,lastOf){ let n=0; for(const x of list){ const t=lastOf(x); if(t>n) n=t; } const k=list.length+'|'+n; if(uiSent[tab]===k) return; uiSent[tab]=k; vscode.postMessage({type:'orch:uiStat',tab:tab,received:list.length,newestMs:n}); }
-function tlBar(id,chips,cur,q,ph){ const b=$(id); if(!b.querySelector('.tlq')){ b.innerHTML='<span class="tlchips"></span><input class="tlq" placeholder="'+ph+'"><span class="sp"></span>'; } const cs=b.querySelector('.tlchips'); cs.innerHTML=chips.map(function(c){ return '<span class="kchip'+(c[0]===cur?' on':'')+'" data-ch="'+c[0]+'" title="'+esc(c[2]||'')+'">'+esc(c[1])+'</span>'; }).join(''); return b; }
+function tlBar(id,chips,cur,q,ph){ const b=$(id); if(!b.querySelector('.tlq')){ b.innerHTML='<span class="tlchips"></span><input class="tlq" placeholder="'+ph+'"><span class="sp"></span>'; } const kf=kbGet(id), cs=b.querySelector('.tlchips'); cs.innerHTML=chips.map(function(c){ return '<span class="kchip'+(c[0]===cur?' on':'')+'" tabindex="0" role="button" data-ch="'+c[0]+'" title="'+esc(c[2]||'')+'">'+esc(c[1])+'</span>'; }).join(''); kbBack(kf); return b; }
 function flowPill(cls,text,full){ return '<i class="'+cls+'" title="'+esc(full||text)+'">'+esc(String(text).slice(0,26))+'</i>'; }
 function paintInc(){
   const all=$('incAll').checked; const now=Date.now(); const d0=new Date(); d0.setHours(0,0,0,0);
@@ -738,7 +755,7 @@ function paintInc(){
     const btnA=(x.status!=='acting'&&x.status!=='closed')?'<button class="kico" data-ia="'+esc(x.id)+'" title="'+(KO?'이 사건을 에이전트가 지금 조치':'Let the agent handle this now')+'">🤖</button>':'';
     const btnR=(x.snap&&!x.reverted)?'<button class="kico" data-ir="'+esc(x.id)+'" title="'+(KO?'에이전트가 고친 파일을 조치 전으로 되돌림':'Revert files changed by the agent')+'">↶</button>':'';
     const hist=acts.map(a=>'<div class="'+(/에이전트|Claude|agent/i.test(String(a.by||''))?'ag':'vmo')+'">'+esc(dtm(a.at||''))+' '+esc(a.by||'')+' · '+esc(a.what||'')+'</div>').join('');
-    return '<div class="tle'+(open?' open':'')+'" data-kc="'+esc(x.id)+'"><span class="tm" title="'+esc((KO?'발생 ':'raised ')+dtm(x.at||''))+'">'+hhmm(incLast(x))+'</span><span class="dt '+stCls(x.status)+'" title="'+esc(KO?(stKo[x.status]||x.status):x.status)+'"></span>'
+    return '<div class="tle'+(open?' open':'')+'" tabindex="0" role="button" data-kc="'+esc(x.id)+'"><span class="tm" title="'+esc((KO?'발생 ':'raised ')+dtm(x.at||''))+'">'+hhmm(incLast(x))+'</span><span class="dt '+stCls(x.status)+'" title="'+esc(KO?(stKo[x.status]||x.status):x.status)+'"></span>'
       +'<div class="tb"><div class="tt">'+(can?'<input type="checkbox" data-is="'+esc(x.id)+'"'+(incSel.has(x.id)?' checked':'')+' title="'+(KO?'일괄 닫기 대상':'Select for bulk close')+'"> ':'')+esc(x.title)+(x.count>1?' <span class="kcnt">×'+x.count+'</span>':'')+'</div>'
       +'<div class="meta"><span class="krule" title="'+esc(x.ruleName||'')+'">'+esc(x.rule)+'</span>'+(x.screen?'<span>'+esc(x.screen)+'</span>':'')+(x.reload?'<span>'+(KO?'창 로드':'reload')+'</span>':'')+'</div>'
       +'<div class="flow">'+flow+'</div>'
@@ -746,10 +763,10 @@ function paintInc(){
       +'<div class="kb">'+btnA+btnR+'<button class="kico" data-io="'+esc(x.id)+'" title="'+(KO?'원문(JSON) 열기':'Open JSON')+'">{ }</button>'+(x.status!=='closed'?'<button class="kico" data-ic="'+esc(x.id)+'" title="'+(KO?'닫기':'Close')+'">✕</button>':'')+'</div></div>'; };
   let h=''; let lastH=''; for(const x of rows.slice(0,200)){ const hk=hourKey(incLast(x)); if(hk!==lastH){ h+='<div class="tlh">'+esc(hk)+'</div>'; lastH=hk; } h+=ev(x); }
   const mx=Math.max(1,...Object.values(rules)); const st={}; for(const x of base) st[x.status]=(st[x.status]||0)+1;
-  const side='<h5>'+(KO?'규칙별':'By rule')+'</h5>'+(Object.keys(rules).length?Object.keys(rules).sort((a,b)=>rules[b]-rules[a]).map(r=>'<div class="hb'+(incRule===r?' on':'')+'" data-kr="'+esc(r)+'" title="'+esc(r)+(KO?' 만 보기 · 다시 누르면 전체':' only · click again for all')+'"><span>'+esc(r)+'</span><i style="width:'+Math.max(4,Math.round(100*rules[r]/mx))+'%"></i><span>'+rules[r]+'</span></div>').join(''):'<div class="empty">'+(KO?'없음':'None')+'</div>')
+  const side='<h5>'+(KO?'규칙별':'By rule')+'</h5>'+(Object.keys(rules).length?Object.keys(rules).sort((a,b)=>rules[b]-rules[a]).map(r=>'<div class="hb'+(incRule===r?' on':'')+'" tabindex="0" role="button" data-kr="'+esc(r)+'" title="'+esc(r)+(KO?' 만 보기 · 다시 누르면 전체':' only · click again for all')+'"><span>'+esc(r)+'</span><i style="width:'+Math.max(4,Math.round(100*rules[r]/mx))+'%"></i><span>'+rules[r]+'</span></div>').join(''):'<div class="empty">'+(KO?'없음':'None')+'</div>')
     +'<h5 style="margin-top:14px">'+(KO?'상태':'Status')+'</h5>'+['open','acting','need-user','resolved','closed'].filter(k=>st[k]).map(k=>'<div class="sm"><span class="dt '+stCls(k)+'"></span> '+esc(KO?(stKo[k]||k):k)+' '+st[k]+'</div>').join('')
     +(!all&&(st.resolved||st.closed)?'<div class="sm mutx" style="margin-top:6px">'+(KO?'해결·닫음은 해결 포함을 켜면 보임':'Turn on Include resolved to list them')+'</div>':'');
-  $('incList').innerHTML='<div class="tlw" data-side="inc"><div class="tlm">'+(h||'<div class="empty">'+(KO?'없음':'None')+'</div>')+'</div><button class="sideT" data-k="inc"></button><div class="tls">'+side+'</div></div>'; sideApply();
+  const kf=kbGet('incList'); $('incList').innerHTML='<div class="tlw" data-side="inc"><div class="tlm">'+(h||'<div class="empty">'+(KO?'없음':'None')+'</div>')+'</div><button class="sideT" data-k="inc"></button><div class="tls">'+side+'</div></div>'; sideApply();
   incBulk(rows);
   $('incList').querySelectorAll('[data-kr]').forEach(b=>b.onclick=()=>{ incRule=incRule===b.dataset.kr?'':b.dataset.kr; paintInc(); });
   $('incList').querySelectorAll('[data-kc]').forEach(el=>el.onclick=e=>{ if(e.target.closest('button,input')) return; const id=el.dataset.kc; if(incOpenCard.has(id)) incOpenCard.delete(id); else incOpenCard.add(id); paintInc(); });
@@ -757,7 +774,7 @@ function paintInc(){
   $('incList').querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>vscode.postMessage({type:'orch:incStatus',id:b.dataset.ic,status:'closed'}));
   $('incList').querySelectorAll('[data-ia]').forEach(b=>b.onclick=()=>{vscode.postMessage({type:'orch:incAgent',id:b.dataset.ia});show('agent');});
   $('incList').querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>vscode.postMessage({type:'orch:incRevert',id:b.dataset.ir}));
-  uiStat('inc',incs,incLast);
+  kbBack(kf); uiStat('inc',incs,incLast);
 }
 let props=[]; const prKo={superseded:'고친 안으로 대체',pending:'승인 대기',approved:'승인',applying:'반영 중',applied:'반영 완료','apply-failed':'반영 실패',rejected:'반려'};
 // 2026-11-20 사용자 지시 'Fixes 도 기능은 유지하고 C 타임라인': 시간 순 흐름(마지막 활동 시각) · 안마다 등록 → 경과 → 상태 단계 표시 · 보기 칩(승인 필요 · 자동 반영 · Overall · 전체) · 오른쪽 출처별 막대와 상태 건수
@@ -770,6 +787,10 @@ function prSrcKey(x){ return x.source==='review'?'review':x.source==='self'?'sel
 const prSrcKo={review:'상시 분석',self:'자가진단',vision:VS_SHORT,incident:'사건'}; const prSrcEn={review:'Review',self:'Self-check',vision:VS_SHORT,incident:'Incident'};
 function prSrc(x){ const k=prSrcKey(x); return (KO?prSrcKo[k]:prSrcEn[k])+(k==='self'&&x.check?' '+x.check:'')+(k==='incident'&&x.incident?' '+x.incident:''); }
 function autoSt(x){ return x.status==='superseded'?(KO?'고친 안으로 대체':'superseded'):x.needsUser?(KO?'사람 확인 필요':'needs you'):x.repair&&x.repair.decision?(KO?'진단 ':'diag ')+x.repair.decision:x.status==='applied'?(KO?'반영':'applied'):x.status==='apply-failed'?(KO?'되돌림':'reverted'):x.status==='applying'||x.status==='approved'?(KO?'반영 중':'applying'):x.waitNote?(KO?'대기':'waiting'):(KO?'자동 대기':'queued'); }
+/* 개선안 20261130154212_SELF_2(R305): 승인된 안의 대기 사유와 다음 시도 시각(approvedWait.why, nextMs). 승인 대기가 아니면 null */
+function prWaitInfo(x){ const w=x.approvedWait; if(!w||!/^(pending|apply-failed)$/.test(x.status)) return null; const n=Number(w.nextMs)||0; return { why:String(w.why||x.waitNote||'').trim()||(KO?'대기 사유 기록 없음':'no wait reason recorded'), next:n?(KO?'다음 시도 ':'next try ')+hhmm(n)+(n<Date.now()?(KO?' 지남':' overdue'):''):(KO?'다음 시도 시각 기록 없음':'no next try time recorded'), nextMs:n }; }
+function prWaitMeta(x){ const w=prWaitInfo(x); return w?'<span class="pr-wait" title="'+esc(w.why)+'">'+(KO?'대기 사유: ':'waiting: ')+esc(w.why.length>80?w.why.slice(0,80)+'…':w.why)+'</span><span class="pr-next"'+(w.nextMs?' title="'+esc(dtm(w.nextMs))+'"':'')+'>'+esc(w.next)+'</span>':''; }
+function prWaitDet(x){ const w=prWaitInfo(x); return w?w.why+' · '+w.next:x.status==='pending'?x.waitNote||'':''; }
 function paintProp(){
   const all=$('prAll').checked; const lastAt=function(x){ const h=(x.history||[]).slice(-1)[0]; return String((h&&h.at)||x.at||''); };
   const pn=props.filter(x=>x.status==='pending'&&!isAutoP(x)).length; const c=$('prN'); c.style.display=pn?'':'none'; c.textContent=pn;
@@ -795,22 +816,22 @@ function paintProp(){
       +(au&&x.status==='apply-failed'?'<button class="kico" data-pa="'+esc(x.id)+'" title="'+(KO?'다시 반영':'Retry')+'">↻</button>':'')
       +(x.status==='applied'&&(!au||x.snap)?'<button class="kico" data-pv="'+esc(x.id)+'" title="'+(KO?'반영 전으로 되돌리기':'Revert')+'">↶</button>':'')
       +'<button class="kico" data-po="'+esc(x.id)+'" title="'+(KO?'원문(JSON) 열기':'Open JSON')+'">{ }</button>';
-    const det=open?'<div class="kd">'+(x.plain&&(x.plain.what||x.plain.risk||x.plain.undo)?row(KO?'달라지는 것':'What changes',x.plain.what)+row(KO?'잘못되면':'If it goes wrong',x.plain.risk)+row(KO?'되돌리려면':'To undo',x.plain.undo):'')+row(KO?'근거':'Evidence',x.evidence)+row(KO?'대상':'Targets',(x.targets||[]).join(', '))+row(KO?'변경':'Change',x.before_after)+row(KO?'검증':'Verify',x.verify)+row(KO?'되돌리기':'Rollback',x.rollback)+(x.reason?row(KO?'반려 사유':'Reason',x.reason):'')+(x.waitNote&&x.status==='pending'?row(KO?'대기':'Waiting',x.waitNote):'')
+    const det=open?'<div class="kd">'+(x.plain&&(x.plain.what||x.plain.risk||x.plain.undo)?row(KO?'달라지는 것':'What changes',x.plain.what)+row(KO?'잘못되면':'If it goes wrong',x.plain.risk)+row(KO?'되돌리려면':'To undo',x.plain.undo):'')+row(KO?'근거':'Evidence',x.evidence)+row(KO?'대상':'Targets',(x.targets||[]).join(', '))+row(KO?'변경':'Change',x.before_after)+row(KO?'검증':'Verify',x.verify)+row(KO?'되돌리기':'Rollback',x.rollback)+(x.reason?row(KO?'반려 사유':'Reason',x.reason):'')+row(KO?'대기':'Waiting',prWaitDet(x))
       +(hs.length?'<div class="kacts">'+hs.map(h=>'<div class="'+(/Claude|에이전트/i.test(String(h.by||''))?'ag':'vmo')+'">'+esc(dtm(h.at||''))+' '+esc(h.by||'')+' · '+esc(h.what||'')+'</div>').join('')+'</div>':'')+'</div>':'';
-    return '<div class="tle'+(open?' open':'')+'" data-pk="'+esc(x.id)+'"><span class="tm" title="'+esc((KO?'등록 ':'filed ')+dtm(x.at||''))+'">'+hhmm(prLast(x))+'</span><span class="dt '+stCls(x.status)+'" title="'+esc(stTxt)+'"></span>'
-      +'<div class="tb"><div class="tt">'+esc(x.title)+'</div><div class="meta"><span class="krule">'+esc(prSrc(x))+'</span><span'+(x.status==='apply-failed'?' style="color:var(--bad)"':x.status==='applied'?' style="color:var(--ok)"':'')+'>'+esc(stTxt)+'</span>'+(au?'<span>'+(KO?'자동':'auto')+'</span>':'')+(x.needsApproval?'<span>'+(KO?'승인 필요 ':'needs approval ')+esc(x.needsApproval)+'</span>':'')+(x.needsReload?'<span>'+(KO?'창 다시 로드 대기':'reload pending')+'</span>':'')+(x.screen?'<span>'+esc(x.screen)+'</span>':'')+'</div>'
+    return '<div class="tle'+(open?' open':'')+'" tabindex="0" role="button" data-pk="'+esc(x.id)+'"><span class="tm" title="'+esc((KO?'등록 ':'filed ')+dtm(x.at||''))+'">'+hhmm(prLast(x))+'</span><span class="dt '+stCls(x.status)+'" title="'+esc(stTxt)+'"></span>'
+      +'<div class="tb"><div class="tt">'+esc(x.title)+'</div><div class="meta"><span class="krule">'+esc(prSrc(x))+'</span><span'+(x.status==='apply-failed'?' style="color:var(--bad)"':x.status==='applied'?' style="color:var(--ok)"':'')+'>'+esc(stTxt)+'</span>'+prWaitMeta(x)+(au?'<span>'+(KO?'자동':'auto')+'</span>':'')+(x.needsApproval?'<span>'+(KO?'승인 필요 ':'needs approval ')+esc(x.needsApproval)+'</span>':'')+(x.needsReload?'<span>'+(KO?'창 다시 로드 대기':'reload pending')+'</span>':'')+(x.screen?'<span>'+esc(x.screen)+'</span>':'')+'</div>'
       +'<div class="flow">'+flow+'</div>'+det+'</div><div class="kb">'+btn+'</div></div>'; };
   let h=''; let lastH=''; for(const x of rows.slice(0,200)){ const hk=hourKey(prLast(x)); if(hk!==lastH){ h+='<div class="tlh">'+esc(hk)+'</div>'; lastH=hk; } h+=ev(x); }
   const mx=Math.max(1,...Object.values(srcs)); const st={}; for(const x of base) st[x.status]=(st[x.status]||0)+1;
-  const side='<h5>'+(KO?'출처별':'By source')+'</h5>'+(Object.keys(srcs).length?Object.keys(srcs).sort((a,b)=>srcs[b]-srcs[a]).map(k=>'<div class="hb'+(prSrcF===k?' on':'')+'" data-ps="'+k+'" title="'+esc(KO?'이 출처만 보기 · 다시 누르면 전체':'Only this source · click again for all')+'"><span>'+esc(KO?prSrcKo[k]:prSrcEn[k])+'</span><i style="width:'+Math.max(4,Math.round(100*srcs[k]/mx))+'%"></i><span>'+srcs[k]+'</span></div>').join(''):'<div class="empty">'+(KO?'없음':'None')+'</div>')
+  const side='<h5>'+(KO?'출처별':'By source')+'</h5>'+(Object.keys(srcs).length?Object.keys(srcs).sort((a,b)=>srcs[b]-srcs[a]).map(k=>'<div class="hb'+(prSrcF===k?' on':'')+'" tabindex="0" role="button" data-ps="'+k+'" title="'+esc(KO?'이 출처만 보기 · 다시 누르면 전체':'Only this source · click again for all')+'"><span>'+esc(KO?prSrcKo[k]:prSrcEn[k])+'</span><i style="width:'+Math.max(4,Math.round(100*srcs[k]/mx))+'%"></i><span>'+srcs[k]+'</span></div>').join(''):'<div class="empty">'+(KO?'없음':'None')+'</div>')
     +'<h5 style="margin-top:14px">'+(KO?'상태':'Status')+'</h5>'+['pending','approved','applying','apply-failed','applied','rejected','superseded'].filter(k=>st[k]).map(k=>'<div class="sm"><span class="dt '+stCls(k)+'"></span> '+esc(KO?(prKo[k]||k):k)+' '+st[k]+'</div>').join('')
     +'<div class="sm mutx" style="margin-top:10px">'+(prMode==='auto'?(KO?'VM 코드, 점검 도구 보완은 구문, 시험, 정합 게이트를 통과해야 남고 되돌릴 수 있습니다.':'Code repairs stay only after passing gates.'):(KO?'반려한 안과 같은 안은 다시 올리지 않습니다.':'Rejected ones are not proposed again.'))+'</div>';
-  $('prList').innerHTML='<div class="tlw" data-side="pr"><div class="tlm">'+(h||'<div class="empty">'+(KO?'없음':'None')+(!all&&prMode!=='auto'?(KO?' · 끝난 것 포함을 켜면 지난 안도 보임':' · turn on Include finished'):'')+'</div>')+'</div><button class="sideT" data-k="pr"></button><div class="tls">'+side+'</div></div>'; sideApply();
+  const kf=kbGet('prList'); $('prList').innerHTML='<div class="tlw" data-side="pr"><div class="tlm">'+(h||'<div class="empty">'+(KO?'없음':'None')+(!all&&prMode!=='auto'?(KO?' · 끝난 것 포함을 켜면 지난 안도 보임':' · turn on Include finished'):'')+'</div>')+'</div><button class="sideT" data-k="pr"></button><div class="tls">'+side+'</div></div>'; sideApply();
   $('prList').querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{ prSrcF=prSrcF===b.dataset.ps?'':b.dataset.ps; paintProp(); });
   $('prList').querySelectorAll('[data-pk]').forEach(el=>el.onclick=e=>{ if(e.target.closest('button,input')) return; const id=el.dataset.pk; if(prOpen.has(id)) prOpen.delete(id); else prOpen.add(id); paintProp(); });
   const q=(sel,type)=>document.querySelectorAll('#prList '+sel).forEach(b=>b.onclick=()=>vscode.postMessage({type,id:b.dataset.pa||b.dataset.pr||b.dataset.pv||b.dataset.po}));
   q('[data-pa]','orch:propApprove'); q('[data-pr]','orch:propReject'); q('[data-pv]','orch:propRevert'); q('[data-po]','orch:propOpen');
-  uiStat('prop',props,prLast);
+  kbBack(kf); uiStat('prop',props,prLast);
 }
 // 2026-11-20 Overall Review(큰 그림 점검) Overview 패널: 적용 여부 · 주기 · 마지막 점검 · 목적 판단 건수 · 다음 점검 · 지금 점검 단추
 let vsMeta=null;
@@ -829,7 +850,7 @@ function csBind(){ document.querySelectorAll('[data-csf]').forEach(a=>a.onclick=
 /* 개선안 20261126173842_SELF 후속: 효력 뒤 CheckList 1판 원장(orch-vision checklistEffect) 최근 3건. 1판, 목표, 단계 밖 비율(10% 넘으면 귀속 부족), 동시 실행 */
 function clEffRows(ce){ if(!ce||!ce.proposal) return ''; var rs=(ce.runsAfter||[]).slice(-3).reverse(); var head='<div class="vs-kv"><span title="'+esc((KO?'CheckList 시간 목적 판정 자료: 기준 개선안 ':'CheckList time purpose: base proposal ')+ce.proposal+(KO?' 효력 ':' effective ')+(ce.effAt||'-'))+'">'+(KO?'CheckList 1판':'CheckList 1st doc')+'</span><span>'+(rs.length?(KO?'효력 뒤 ':'after effect ')+(ce.runsAfter||[]).length+(KO?'건':' runs'):esc(ce.note||(KO?'실측 대기':'waiting')))+'</span></div>';
   return head+rs.map(function(r){ var fd=r.firstDocMin; var over=fd!=null&&fd>ce.targetMin; var pct=r.outsidePct; return '<div class="vs-kv"><span>'+esc(r.screen)+'</span><span title="'+esc('runId '+r.runId+(r.stageMin?', '+Object.keys(r.stageMin).map(function(k){return k+' '+r.stageMin[k];}).join(', '):''))+'">'+(fd!=null?(KO?'1판 ':'1st ')+fd+(KO?'분':'m'):(KO?'1판 없음, 체인 ':'no 1st doc, chain ')+r.chainMin+(KO?'분':'m'))+(KO?' (목표 ':' (target ')+ce.targetMin+(KO?'분)':'m)')+(over?(KO?' 초과':' over'):'')+(pct!=null?(KO?', 단계 밖 ':', outside ')+pct+'%'+(pct>10?(KO?'(귀속 부족)':'(unattributed)'):''):'')+(r.concurrent?(KO?', 동시 ':', concurrent ')+(r.concurrent+1)+(KO?'화면':''):'')+', '+esc(fmtD(r.at||''))+'</span></div>'; }).join(''); }
-function paintVision(m){ if(!m) return; vsMeta=m; const p=m.purposes||[]; const cnt=k=>p.filter(x=>x&&x.verdict===k).length;
+function paintVision(m){ if(!m) return; vsMeta=m; vsTrack(m); const p=m.purposes||[]; const cnt=k=>p.filter(x=>x&&x.verdict===k).length;
   const b=$('vsBody'); const run=$('vsRun'); run.disabled=!!m.running; run.textContent=m.running?(KO?'점검 중':'Running'):(KO?'지금 점검':'Run now');
   b.innerHTML='<div class="vs-l1"><span class="chip" title="'+esc(KO?'환경설정 vibeManager.orch.visionEnabled · 미적용이면 주기 점검 안 함(단추는 됨)':'Setting vibeManager.orch.visionEnabled')+'">'+(m.enabled?(KO?'적용':'On'):(KO?'미적용':'Off'))+'</span><span class="chip" title="vibeManager.orch.visionEveryDays">'+(KO?m.everyDays+'일마다':'every '+m.everyDays+'d')+'</span><span class="chip" title="harness.json orch.visionAutoApply">'+(m.autoApply?(KO?'자동 반영':'auto apply'):(KO?'승인 뒤 반영':'apply after approval'))+'</span></div>'
     +'<div class="vs-kv"><span>'+(KO?'마지막':'Last')+'</span><span>'+(m.lastAt?esc(dtm(m.lastAt))+' · '+esc(m.lastResult||''):(KO?'점검 이력 없음':'never'))+'</span></div>'
@@ -840,7 +861,7 @@ function paintVision(m){ if(!m) return; vsMeta=m; const p=m.purposes||[]; const 
     +csBlock(m.consult)
     +vsHist(m.history)
     +(p.length?'<details class="vs-p"><summary>'+(KO?'목적별 판단 ':'Purposes ')+p.length+'</summary>'+p.map(x=>'<div class="vs-pi"><span class="'+(x.verdict==='맞음'?'ok':x.verdict==='어긋남'?'bad':'mutx')+'">'+esc(x.verdict||'')+'</span> '+esc(x.purpose||'')+'<div class="mutx">'+esc(x.evidence||'')+'</div></div>').join('')+'</details>':'');
-  csBind(); vsHistBind(); vsLadBind();
+  csBind(); vsHistBind(); vsLadBind(); if(lastBoard) aRun(lastBoard);
 }
 // 2026-11-28 개선안 20261128162908_SELF(R273): '지금 올림 점검'(vsLad) 단추는 837행 진단 사다리 줄 안에 있어 다시 그릴 때마다 새로 생김. 종전 vsFix 단추를 누를 때만 연결해 다시 그린 뒤 눌러도 orch:ladder 가 안 감. 그린 직후 매번 연결함
 function vsLadBind(){ const lb=$('vsLad'); if(lb) lb.onclick=function(){ lb.disabled=true; vscode.postMessage({type:'orch:ladder'}); }; }
@@ -853,6 +874,59 @@ function vsHistBind(){ document.querySelectorAll('[data-vsf]').forEach(a=>a.oncl
   document.querySelectorAll('[data-vsids]').forEach(b=>b.onclick=()=>{ prMode='all'; prQ='id:'+b.dataset.vsids; prSrcF=''; paintProp(); show('prop'); }); }
 $('csRun').onclick=()=>{ vscode.postMessage({type:'orch:consult'}); }; // 2026-11-26: 주제 입력창은 확장이 띄움 · 진행 표시는 Overall Review 카드 컨설팅 줄(종전 60초 뒤 단추만 되돌려 진행 여부를 알 수 없었음)
 $('vsRun').onclick=()=>{ vscode.postMessage({type:'orch:vision'}); $('vsRun').disabled=true; $('vsRun').textContent=KO?'점검 중':'Running'; };
+// 2026-11-30 사용자 지시: BATCH JOB 카드(orch-batch.js). 입력 칸은 다시 그리지 않음
+const BJP={intake:['전체 범위 확정 중','fixing scope'],scope:['범위 확정 중','fixing scope'],plan:['플랜 수립 중','planning'],confirm:['플랜 확인 대기','waiting for your OK'],run:['순차 진행','applying one by one']};
+let bjSesShown=false;
+function bjSes(list){ const b=$('bjSes'); const on=new Set([...b.querySelectorAll('input:checked')].map(i=>i.value)); b.innerHTML=(list||[]).length?list.map(s=>'<label class="vs-pi" style="display:block"><input type="checkbox" value="'+esc(s.id)+'"'+(on.has(s.id)?' checked':'')+'> '+esc(s.title)+' <span class="mutx">'+esc(dtm(s.at))+(s.editing?(KO?' · 최근 30분 안에 고침 ':' · editing ')+s.editing:'')+'</span>'+(s.ask?'<div class="mutx">'+esc(s.ask)+'</div>':'')+'</label>').join(''):'<div class="mutx">'+(KO?'최근 7일 세션 없음':'No sessions in 7 days')+'</div>'; }
+let bjD=null, bjOpenD={items:true,human:true,extra:false,past:false};
+function bjDur(sec){ if(!(sec>0)) return '-'; const m=Math.floor(sec/60); return m>=60?Math.floor(m/60)+(KO?'시간 ':'h ')+(m%60)+(KO?'분':'m'):m>0?m+(KO?'분 ':'m ')+(sec%60)+(KO?'초':'s'):sec+(KO?'초':'s'); }
+function bjHm(ms){ if(!ms) return '-'; const d=new Date(ms); const z=n=>String(n).padStart(2,'0'); const t=new Date(); return (d.toDateString()===t.toDateString()?'':z(d.getMonth()+1)+'-'+z(d.getDate())+' ')+z(d.getHours())+':'+z(d.getMinutes()); }
+function bjSt(r,cur){ if(cur&&cur.id===r.id) return ['run',KO?r.step:'working']; const m={pending:KO?'대기':'waiting',applying:KO?'AI 가 고치는 중':'applying',approved:KO?'반영 전 점검':'checking','apply-failed':KO?'실패, 다시 세우는 중':'failed',superseded:KO?'다시 세움':'reworked'}; if(r.ended) return [r.ended==='반영'?'ok':'hold',KO?r.ended:({'반영':'applied'}[r.ended]||r.ended)]; return [r.status==='apply-failed'?'bad':'wait',m[r.status]||r.status]; }
+// 2026-12-01 R311: 항목 상태가 바뀐 때만 실행 중 행으로 스크롤. 같으면 보던 위치 유지. 접힌 목록은 서명을 비워 펼친 뒤 다시 맞춤
+let bjSig='';
+function bjKeep(tw,s,R,top){ const sig=s.id+'|'+R.map(r=>r.id+':'+r.status+':'+(r.step||'')).join(','); const same=bjSig.split('|')[0]===s.id, chg=sig!==bjSig; if(!tw.clientHeight){ bjSig=''; return; } bjSig=sig; if(same) tw.scrollTop=top; if(!chg) return;
+  const t=tw.querySelector('tr.run'); if(!t) return; const th=tw.querySelector('thead'), hd=th?th.getBoundingClientRect().height:0, b=tw.getBoundingClientRect(), r=t.getBoundingClientRect(); if(r.top<b.top+hd||r.bottom>b.top+tw.clientHeight) tw.scrollTop+=r.top-b.top-hd; }
+function paintBatch(d){ if(!d) return; if(d.sessions) bjSes(d.sessions); if(d.started){ $('bjForm').hidden=true; $('bjText').value=''; } bjD=d;
+  const s=d.st, p=d.prog; const R=(s&&s.rows)||[]; { const pi=(p&&p.par)||null; document.querySelectorAll('input[name=bjPar]').forEach(i=>{ i.checked=(Number(i.value)>1)===((d.par||1)>1); i.disabled=!!(pi&&pi.why&&s&&(s.phase==='run'||s.phase==='confirm')&&Number(i.value)>1&&(d.par||1)===1); }); { const ps=$('bjParSel'); if((d.par||1)>1 && document.activeElement!==ps) ps.value=String(d.par); } $('bjParN').textContent=pi?(pi.why?pi.why:(KO?'남은 '+pi.left+'건 중 같이 할 수 있는 항목 '+pi.can+'건':pi.can+' of '+pi.left+' can run together')+(pi.cap?(KO?' · 지금 부하로 '+(pi.cap.n>1?pi.cap.n+'건까지':'1건씩')+(pi.cap.why?'('+pi.cap.why+')':''):' · now limited to '+pi.cap.n):'')):(KO?'다음 BATCH JOB 에도 적용':'applies to next batches'); if(d.parNote) $('bjParN').textContent=d.parNote+' · '+$('bjParN').textContent; }
+  $('bjN').textContent=p?' '+p.done+'/'+p.total:''; let h='';
+  if(d.on===false) h+='<div class="mutx">'+(KO?'꺼짐(harness.json orch.batchMode)':'Off (orch.batchMode)')+'</div>';
+  if(s&&p){ const ph=BJP[s.phase]||[s.phase,s.phase];
+    h+='<div class="bj-top"><b>'+esc(s.title||((KO?({'속도':'속도 BATCH JOB','보완':'보완 BATCH JOB'}[s.topic]||s.topic):s.topic)))+'</b><span class="mutx">'+(KO?'시작 ':'start ')+esc(bjHm(p.since))+' · '+(KO?'지난 시간 ':'elapsed ')+elT(p.since,0)+'</span></div>';
+    h+='<div class="bj-steps">'+p.stages.map((n,i)=>'<span class="'+(i<p.stage?'d':i===p.stage?'n':'')+'">'+(i+1)+'. '+esc(n)+'</span>').join('')+'</div>';
+    h+='<div class="bj-bar" role="progressbar" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p.pct+'%"></i></div>';
+    h+='<div class="bj-cnt"><b>'+p.done+'/'+p.total+'</b> ('+p.pct+'%) · '+(KO?'반영 ':'applied ')+p.applied+' · '+(KO?'그 밖 끝 ':'other ')+p.other+' · '+(KO?'실패 ':'failed ')+p.failed+' · '+(KO?'남음 ':'left ')+(p.total-p.done)+'</div>';
+    const ag=d.agent; let nowT=''; if(s.paused) nowT=KO?'멈춤(다시 진행을 누르면 이어서 함)':'paused';
+    else if((p.curs||[]).length>1) nowT='<b>'+(KO?'병렬 ':'parallel ')+p.curs.length+(KO?'건':'')+'</b> '+p.curs.map(r=>r.no+(KO?'번 ':'. ')+esc(r.title)+' · '+esc(KO?r.step:'working')+' '+elT(bjT0(r,p.now),r.sec)).join('<br>');
+    else if(p.cur) nowT=p.cur.no+(KO?'번 ':'. ')+esc(p.cur.title)+' · <b>'+esc(KO?p.cur.step:'working')+'</b> '+elT(bjT0(p.cur,p.now),p.cur.sec)+((p.cur.targets||[]).length?'<div class="mutx">'+esc(p.cur.targets.join(', '))+'</div>':'');
+    else if(s.phase==='scope') nowT=(KO?'새 항목이 더 없는지 봄. 지금 ':'collecting ')+p.total+(KO?'건, 확정 ':', fixed at ')+bjHm(p.scopeTo)+(KO?' 이후':'');
+    else if(s.phase==='intake') nowT=KO?'요청과 세션 기록을 읽어 전체 목록을 만드는 중':'reading request and sessions';
+    else if(s.phase==='plan') nowT=KO?'목록 '+p.total+'건의 진행 순서를 정하는 중':'ordering items';
+    else if(s.phase==='confirm') nowT=KO?'플랜 확인 대기. 아래 목록을 보고 진행을 누름':'waiting for your OK';
+    else if(p.next) nowT=(KO?'다음 차례 ':'next ')+p.next.no+(KO?'번 ':'. ')+esc(p.next.title)+(p.next.wait?'<div class="mutx">'+esc(p.next.wait)+'</div>':'');
+    h+='<div class="vs-kv"><span>'+(KO?'지금':'Now')+'</span><span>'+nowT+'</span></div>';
+    if(p.cur&&p.next) h+='<div class="vs-kv"><span>'+(KO?'다음':'Next')+'</span><span>'+p.next.no+(KO?'번 ':'. ')+esc(p.next.title)+'</span></div>';
+    if(p.eta) h+='<div class="vs-kv"><span>'+(KO?'끝':'Ends')+'</span><span>'+(p.eta.why?esc(p.eta.why):'<b>'+bjHm(p.eta.at)+'</b> <span class="mutx">'+(KO?'남은 '+p.eta.n+'건'+(p.eta.turns<p.eta.n?'(병렬 '+p.eta.turns+'차례)':'')+' x '+p.eta.from+' '+p.eta.samples+'건 중앙값 '+bjDur(p.eta.med)+' 로 계산한 값':p.eta.n+' left x median '+bjDur(p.eta.med)+' ('+p.eta.samples+' samples)')+'</span>')+'</span></div>';
+    if(ag) h+='<div class="vs-kv"><span>AI</span><span>'+(ag.busy?(KO?'작업 중':'busy'):(KO?'쉬는 중':'idle'))+(ag.queued?' · '+(KO?'줄 ':'queued ')+ag.queued:'')+(ag.last?' · <span class="mutx">'+esc(ag.last.at)+' '+esc(ag.last.text)+'</span>':'')+'</span></div>';
+    if(s.scopeNote) h+='<div class="vs-kv"><span>'+(KO?'범위':'Scope')+'</span><span>'+esc(s.scopeNote)+'</span></div>';
+    if(s.planNote) h+='<div class="vs-kv"><span>'+(KO?'플랜':'Plan')+'</span><span>'+esc(s.planNote)+'</span></div>';
+    h+='<div class="vs-l1">'+(s.phase==='confirm'?'<button class="sec" data-bj="confirm">'+(KO?'이 플랜으로 진행':'Proceed')+'</button> ':'')+(s.paused?'<button class="sec" data-bj="resume">'+(KO?'다시 진행':'Resume')+'</button> ':'<button class="sec" data-bj="pause">'+(KO?'멈춤':'Pause')+'</button> ')+'<button class="sec" data-bj="close">'+(KO?'여기서 마무리':'Close now')+'</button> <button class="sec" data-bjf="'+esc(s.file)+'">'+(KO?'전체 기록':'Record')+'</button></div>';
+    if(R.length) h+='<details class="vs-p" data-bjd="items"'+(bjOpenD.items?' open':'')+'><summary>'+(KO?'전체 목록 ':'All items ')+p.done+'/'+p.total+'</summary><div class="bj-tw"><table class="bj-t"><thead><tr><th>#</th><th>'+(KO?'항목':'Item')+'</th><th>'+(KO?'같이':'With')+'</th><th>'+(KO?'상태':'Status')+'</th><th>'+(KO?'시작':'Start')+'</th><th>'+(KO?'걸린 시간':'Took')+'</th></tr></thead><tbody>'+R.map(r=>{ const t=bjSt(r,(p.curs||[]).find(c=>c.id===r.id)||p.cur); return '<tr class="'+t[0]+'" title="'+esc(r.id+((r.targets||[]).length?' · '+r.targets.join(', '):'')+(r.wait?' · '+r.wait:''))+'"><td>'+r.no+'</td><td>'+esc(r.title)+'</td><td title="'+esc(r.noPar||'')+'">'+(r.wave?(KO?'병렬 ':'G')+r.wave:r.ended?'':(KO?'단독':'alone'))+'</td><td>'+esc(t[1])+'</td><td>'+bjHm(r.start)+'</td><td>'+(r.ended?bjDur(r.sec):r.step?elT(bjT0(r,p.now),r.sec):'-')+'</td></tr>'; }).join('')+'</tbody></table></div></details>';
+    if((s.human||[]).length) h+='<details class="vs-p" data-bjd="human"'+(bjOpenD.human?' open':'')+'><summary>'+(KO?'사람 결정 ':'Decisions ')+s.human.length+'</summary>'+s.human.map(q=>'<div class="vs-pi">'+esc(q.title)+'<div class="mutx">'+esc(q.question||'')+'</div></div>').join('')+'</details>';
+    if((p.deferredRows||[]).length) h+='<details class="vs-p" data-bjd="extra"'+(bjOpenD.extra?' open':'')+'><summary>'+(KO?'추가 항목(마무리 뒤 일괄) ':'Extras, after this batch ')+p.deferredRows.length+'</summary>'+p.deferredRows.map(r=>'<div class="vs-pi" title="'+esc(r.id)+'">'+esc(r.title)+'</div>').join('')+'</details>';
+  } else h+='<div class="mutx">'+(KO?'진행 중인 BATCH JOB 없음':'No batch running')+(d.agent&&d.agent.busy?(KO?' · AI 는 다른 일 중 ':' · AI busy ')+esc((d.agent.last&&d.agent.last.text)||d.agent.current):'')+'</div>';
+  if((d.reqs||[]).length) h+='<div class="vs-kv"><span>'+(KO?'대기':'Queue')+'</span><span>'+d.reqs.map(r=>esc(r.title)+' <a href="#" data-bjq="'+esc(r.id)+'">'+(KO?'취소':'cancel')+'</a>').join('<br>')+'</span></div>';
+  if((d.hist||[]).length) h+='<details class="vs-p" data-bjd="past"'+(bjOpenD.past?' open':'')+'><summary>'+(KO?'지난 BATCH JOB ':'Past ')+d.hist.length+'</summary>'+d.hist.map(x=>'<div class="vs-pi"><a href="#" data-bjf=".vibe/orch/batches/'+esc(x.id)+'.md">'+esc(x.id)+'</a> · '+esc(x.topic)+' · '+(KO?'반영 ':'applied ')+x.done+'/'+x.n+(x.deferred&&x.deferred.length?(KO?' · 추가 ':' · extra ')+x.deferred.length:'')+' · '+esc(x.at||'')+' ~ '+esc(x.end||'')+'</div>').join('')+'</details>';
+  if(lastBoard) aRun(lastBoard);
+  const bd=$('bjBody'); const tw=bd.querySelector('.bj-tw'); const st=tw?tw.scrollTop:0; bd.innerHTML=h; const t2=bd.querySelector('.bj-tw'); if(t2) bjKeep(t2,s,R,st);
+  bd.querySelectorAll('[data-bjd]').forEach(e=>e.ontoggle=()=>{ bjOpenD[e.dataset.bjd]=e.open; });
+  bd.querySelectorAll('[data-bj]').forEach(b=>b.onclick=()=>{ b.disabled=true; vscode.postMessage({type:'orch:batchCtl',act:b.dataset.bj}); });
+  bd.querySelectorAll('[data-bjq]').forEach(a=>a.onclick=e=>{ e.preventDefault(); vscode.postMessage({type:'orch:batchCtl',act:'cancelReq',id:a.dataset.bjq}); });
+  bd.querySelectorAll('[data-bjf]').forEach(a=>a.onclick=e=>{ e.preventDefault(); vscode.postMessage({type:'orch:batchOpen',file:a.dataset.bjf}); }); drawBusy(); }
+document.querySelectorAll('input[name=bjPar]').forEach(i=>i.onchange=()=>{ if(i.checked) vscode.postMessage({type:'orch:batchCtl',act:'par',n:Number(i.value)>1?Number($('bjParSel').value):1}); }); $('bjParSel').onchange=()=>{ const r=[...document.querySelectorAll('input[name=bjPar]')].find(i=>i.value==='2'); if(r.disabled) return; r.checked=true; vscode.postMessage({type:'orch:batchCtl',act:'par',n:Number($('bjParSel').value)}); };
+$('bjNew').onclick=()=>{ $('bjForm').hidden=!$('bjForm').hidden; if(!$('bjForm').hidden) $('bjText').focus(); };
+$('bjCancel').onclick=()=>{ $('bjForm').hidden=true; };
+$('bjSesBox').ontoggle=()=>{ if($('bjSesBox').open) vscode.postMessage({type:'orch:batchSessions'}); };
+$('bjGo').onclick=()=>{ vscode.postMessage({type:'orch:batchStart',text:$('bjText').value,pending:$('bjPend').checked,confirm:$('bjConf').checked,sessions:[...$('bjSes').querySelectorAll('input:checked')].map(i=>i.value)}); };
 $('vsFix').onclick=()=>{ prMode='vision'; paintProp(); show('prop'); };
 // 2026-11-20 Dictionary 탭(사용자 지시: VM, VMO 가 쓰는 약자 전체 설명). 자료 = 확장(orch-dict.js)이 원천 파일에서 만든 묶음
 let dcGroups=[]; let dcSel='R'; let dcQ='';
@@ -938,7 +1012,7 @@ function infoLine(id,k){ if(!k||!k.info) return ''; const i=k.info;
   if(id==='S13') return (KO?'지적 ':'issues ')+(i.active||0)+'/'+(i.ledger||0)+(KO?' · 새 프롬프트 ':' · new prompts ')+(i.newPrompts||0)+(i.lastLearnAt?(KO?' · 학습 ':' · learned ')+dtm(i.lastLearnAt):'');
   return ''; }
 function paintSelf(m){
-  if(m.status) scSt=m.status; if(m.ledger) scLedRows=m.ledger; if(!scSt) return;
+  if(m.status) scSt=m.status; scTrack(m); if(m.ledger) scLedRows=m.ledger; if(!scSt) return;
   const r=scSt.result||{checks:{}}; r.checks=r.checks||{}; const names=scSt.names||{}; const ids=Object.keys(names); const sm=r.summary||{};
   const c=$('scN'); const nf=sm.failItems||0; c.style.display=nf?'':'none'; c.textContent=nf;
   $('scMeta').textContent=(scSt.running?(KO?'점검 중 … ':'running … '):'')+(m.progress?m.progress+' · ':'')+(r.at?(KO?'마지막 점검 ':'last ')+dtm(r.at)+(r.why?' ('+r.why+')':''):(KO?'점검 기록 없음':'no run yet'))+(scSt.diag&&scSt.diag.lastAt?' · '+(KO?'마지막 진단 ':'diag ')+dtm(scSt.diag.lastAt)+' '+(scSt.diag.lastResult||''):'')+(scSt.cfg?' · '+(KO?'자동 보완 ':'auto-repair ')+(scSt.cfg.selfAutoApply?(KO?'켬':'on'):(KO?'끔':'off'))+(scSt.applying?(KO?'(반영 중)':'(applying)'):scSt.autoSkip?(KO?'(건너뜀: ':'(skipped: ')+scSt.autoSkip.skipped+(scSt.autoSkip.waiting?(KO?', 대기 ':', waiting ')+scSt.autoSkip.waiting:'')+(scSt.autoSkip.nextAt?(KO?', 다시 가능 ':', next ')+dtm(scSt.autoSkip.nextAt):'')+')':''):'');
@@ -946,10 +1020,10 @@ function paintSelf(m){
   const okN=ids.filter(function(id){ return r.checks[id]&&r.checks[id].status==='ok'; }).length; const ranN=ids.filter(function(id){ return !!r.checks[id]; }).length;
   $('scRing').innerHTML='<div class="hc-ring" style="--p:'+(ids.length?Math.round(100*okN/ids.length):0)+'" title="'+(KO?'정상 항목 수 / 전체 항목 수 · 실행한 항목 ':'ok / all · ran ')+ranN+'"><div><div><b>'+okN+'</b><span class="mutx">/'+ids.length+'</span><div class="mutx" style="font-size:11px">'+(KO?'정상':'ok')+'</div></div></div></div>';
   if(!scPick||!names[scPick]) scPick=ids.find(function(id){ return r.checks[id]&&r.checks[id].status==='fail'; })||ids.find(function(id){ return r.checks[id]&&r.checks[id].status==='warn'; })||ids[0];
-  $('scCards').innerHTML=ids.map(function(id){ const k=r.checks[id]; const s=k?k.status:'none'; return '<div class="hc-it'+(scView==='check'&&scPick===id?' on':'')+'" data-sp="'+id+'" title="'+esc(k?(KO?(scStKo[s]||s):s):(KO?'미실행':'not run'))+'"><span class="dt '+scDot(s)+'"></span><b>'+id+'</b>'+esc(names[id])+'<span class="n">'+(k&&k.count?k.count:'')+'</span></div>'; }).join('');
+  const kfC=kbGet('scCards'), kfN=kbGet('scNavX'); $('scCards').innerHTML=ids.map(function(id){ const k=r.checks[id]; const s=k?k.status:'none'; return '<div class="hc-it'+(scView==='check'&&scPick===id?' on':'')+'" tabindex="0" role="button" data-sp="'+id+'" title="'+esc(k?(KO?(scStKo[s]||s):s):(KO?'미실행':'not run'))+'"><span class="dt '+scDot(s)+'"></span><b>'+id+'</b>'+esc(names[id])+'<span class="n">'+(k&&k.count?k.count:'')+'</span></div>'; }).join('');
   scBadN=0; ids.forEach(function(id){ const k=r.checks[id]; if(k&&id!=='S6') scBadN+=(k.items||[]).length; });
   const errTop=(r.checks.S5&&r.checks.S5.info&&r.checks.S5.info.top)||[]; const ledOpen=scLedRows.filter(function(x){return x.status==='open';}).length;
-  $('scNavX').innerHTML=[['all',KO?'어긋난 항목 전체':'All findings',scBadN,scBadN?'s-need':'s-res'],['led',KO?'미확인 원장':'Unverified ledger',ledOpen,ledOpen?'s-need':'s-res'],['err',KO?'실행 오류':'Runtime errors',errTop.length,errTop.length?'s-open':'s-res']].map(function(x){ return '<div class="hc-it'+(scView===x[0]?' on':'')+'" data-sv="'+x[0]+'"><span class="dt '+x[3]+'"></span>'+esc(x[1])+'<span class="n">'+x[2]+'</span></div>'; }).join('');
+  $('scNavX').innerHTML=[['all',KO?'어긋난 항목 전체':'All findings',scBadN,scBadN?'s-need':'s-res'],['led',KO?'미확인 원장':'Unverified ledger',ledOpen,ledOpen?'s-need':'s-res'],['err',KO?'실행 오류':'Runtime errors',errTop.length,errTop.length?'s-open':'s-res']].map(function(x){ return '<div class="hc-it'+(scView===x[0]?' on':'')+'" tabindex="0" role="button" data-sv="'+x[0]+'"><span class="dt '+x[3]+'"></span>'+esc(x[1])+'<span class="n">'+x[2]+'</span></div>'; }).join('');
   const k=r.checks[scPick]; const st=k?k.status:'none'; const dsc=(scSt.desc&&scSt.desc[scPick])||[]; const hist=scSt.hist||[];
   const spark=hist.map(function(h){ const v=String((h.status||{})[scPick]||'').split(':')[0]; return '<i title="'+esc(dtm(h.at)+' '+(h.why||'')+' '+((h.status||{})[scPick]||(KO?'실행 안 함':'not run')))+'" style="'+(v==='ok'?'background:var(--ok,#3fb950)':v==='warn'?'background:var(--warn,#d29922)':v==='fail'?'background:var(--bad,#f85149)':'')+'"></i>'; }).join('');
   const its=(k&&k.items)||[];
@@ -959,13 +1033,14 @@ function paintSelf(m){
   $('scDetail').querySelectorAll('[data-rr]').forEach(function(b){ b.onclick=function(){ vscode.postMessage({type:'orch:ruleRelease',rule:b.dataset.rr}); }; });
   document.querySelectorAll('#self .hc-v').forEach(function(v){ v.hidden=v.dataset.v!==scView; });
   $('scCards').querySelectorAll('[data-sp]').forEach(function(b){ b.onclick=function(){ scPick=b.dataset.sp; scView='check'; paintSelf({}); }; });
-  $('scNavX').querySelectorAll('[data-sv]').forEach(function(b){ b.onclick=function(){ scView=b.dataset.sv; paintSelf({}); }; });
+  $('scNavX').querySelectorAll('[data-sv]').forEach(function(b){ b.onclick=function(){ scView=b.dataset.sv; paintSelf({}); }; }); kbBack(kfC); kbBack(kfN);
   const bad=[]; ids.forEach(function(id){ const k=r.checks[id]; if(!k||id==='S6') return; (k.items||[]).forEach(function(it){ bad.push({id:id,it:it}); }); });
   bad.sort(function(a,b){ return (a.it.level==='warn'?1:0)-(b.it.level==='warn'?1:0); });
   $('scItems').innerHTML = bad.length ? '<table><tr><th>'+(KO?'항목':'Check')+'</th><th>'+(KO?'구분':'Level')+'</th><th>'+(KO?'내용':'What')+'</th><th>'+(KO?'근거':'Detail')+'</th></tr>'+bad.slice(0,150).map(function(x){ return '<tr><td style="white-space:nowrap">'+x.id+' '+esc(names[x.id]||'')+'</td><td class="'+(x.it.level==='warn'?'lv-w':'lv-f')+'" style="white-space:nowrap">'+(x.it.level==='warn'?(KO?'주의':'warn'):(KO?'어긋남':'fail'))+'</td><td>'+esc(x.it.what)+'</td><td style="white-space:pre-wrap">'+esc(x.it.detail)+'</td></tr>'; }).join('')+'</table>' : '<div class="empty">'+(KO?'없음':'None')+'</div>';
   paintLedger();
   const top=(r.checks.S5&&r.checks.S5.info&&r.checks.S5.info.top)||[];
   $('scErr').innerHTML = top.length ? '<table><tr><th>'+(KO?'횟수':'Count')+'</th><th>'+(KO?'마지막':'Last')+'</th><th>'+(KO?'위치와 문구':'Where and message')+'</th></tr>'+top.map(function(g){ return '<tr><td class="n">'+g.count+'</td><td style="white-space:nowrap">'+dtm(g.lastAt)+'</td><td>'+esc(g.sig)+'</td></tr>'; }).join('')+'</table>' : '<div class="empty">'+(KO?'기록 없음':'None')+'</div>';
+  if(m.status&&lastBoard) aRun(lastBoard);
 }
 function paintLedger(){ const all=$('scLedAll').checked; const rows=scLedRows.filter(function(x){return all||x.status==='open';}); const open=scLedRows.filter(function(x){return x.status==='open';}).length;
   $('scLedN').textContent=(KO?'열림 ':'open ')+open+' / '+scLedRows.length;
@@ -999,15 +1074,15 @@ function paintHistList(m){ const rows=m.items||[]; $('hsCnt').textContent=(KO?'�
   rows.forEach(function(e){ if(e.date!==ld){ h+='<div class="hs-day">'+esc(e.date)+' <span class="mutx">'+dayN[e.date]+(KO?'건':'')+'</span><span class="sp"></span><button class="kico" data-hw="'+wkOf(e.date)+'" title="'+(KO?'이 주 주제별 정리 보기':'Weekly summary of this week')+'">'+(KO?'이 주 주제별 정리':'Week summary')+'</button></div>'; ld=e.date; lh=null; }
     const hh=String(e.time||'').slice(0,2); if(hh!==lh){ h+='<div class="tlh">'+esc(hh||'--')+(KO?'시':':00')+'</div>'; lh=hh; }
     const kn=KO?(hsKindKo[e.kind]||e.kind):e.kind; const sc=(e.screens||[]).slice(0,4); // 2026-11-26 R153: Events·Fixes 와 같은 타임라인 행(tle · tm · dt · tb · kb)
-    h+='<div class="tle hs-e" data-hid="'+esc(e.id)+'"><span class="tm">'+esc(String(e.time||'').slice(0,5))+'</span><span class="dt hd-'+esc(e.kind)+'" title="'+esc(kn)+'"></span>'
+    h+='<div class="tle hs-e" tabindex="0" role="button" data-hid="'+esc(e.id)+'"><span class="tm">'+esc(String(e.time||'').slice(0,5))+'</span><span class="dt hd-'+esc(e.kind)+'" title="'+esc(kn)+'"></span>'
       +'<div class="tb"><div class="tt">'+esc(e.title)+'</div>'
       +'<div class="meta"><span class="hk hk-'+esc(e.kind)+'">'+esc(kn)+'</span>'+(sc.length?'<span>'+esc(sc.join(', '))+'</span>':'')+(e.area?'<span>'+esc(e.area)+'</span>':'')+(e.files?'<span>'+(KO?'파일 ':'files ')+e.files+'</span>':'')+(e.unverified?'<span>'+(KO?'미확인 ':'unverified ')+e.unverified+'</span>':'')+'</div>'
       +'<div class="kd hdet" style="display:none"><div></div></div></div>'
       +'<div class="kb">'+sc.map(function(s){ return aWbIco(s); }).join('')+'</div></div>'; });
-  $('hsList').innerHTML = h || '<div class="empty">'+(KO?'없음':'None')+'</div>';
+  const kf=kbGet('hsList'); $('hsList').innerHTML = h || '<div class="empty">'+(KO?'없음':'None')+'</div>';
   $('hsList').querySelectorAll('.tle[data-hid]').forEach(function(tr){ tr.onclick=function(ev){ if(ev.target.closest('button,a,input,.hdet')) return; const d=tr.querySelector('.hdet'); if(d.style.display===''){ d.style.display='none'; tr.classList.remove('open'); return; } d.style.display=''; tr.classList.add('open'); if(!d.dataset.ok){ d.firstChild.textContent='…'; vscode.postMessage({type:'orch:histGet',id:tr.dataset.hid}); } }; });
   $('hsList').querySelectorAll('[data-wbopen]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); vscode.postMessage({type:'orch:openWb',screen:b.dataset.wbopen,wb:b.dataset.wbn===''?null:Number(b.dataset.wbn)}); }; });
-  $('hsList').querySelectorAll('[data-hw]').forEach(function(b){ b.onclick=function(){ const w=b.dataset.hw; const x=(hsWeeks||[]).find(function(y){ return y.week===w; }); if(x&&x.done) vscode.postMessage({type:'orch:histSummary',week:w}); $('hsWeeks').scrollIntoView({block:'start'}); }; });
+  $('hsList').querySelectorAll('[data-hw]').forEach(function(b){ b.onclick=function(){ const w=b.dataset.hw; const x=(hsWeeks||[]).find(function(y){ return y.week===w; }); if(x&&x.done) vscode.postMessage({type:'orch:histSummary',week:w}); $('hsWeeks').scrollIntoView({block:'start'}); }; }); kbBack(kf);
 }
 function paintHistItem(m){ const e=m.item; if(!e) return; let tr=null; $('hsList').querySelectorAll('.tle[data-hid]').forEach(function(x){ if(x.dataset.hid===e.id) tr=x; }); if(!tr) return; const d=tr.querySelector('.hdet'); d.dataset.ok='1';
   const row=function(k,v){ return v?'<div style="margin:2px 0"><span style="color:var(--mut)">'+k+'</span> <span style="white-space:pre-wrap">'+v+'</span></div>':''; };
@@ -1041,6 +1116,15 @@ idInput($('hsScr')); // 2026-11-23 한글 입력 상태에서도 영문 대문�
 $('hsGo').onclick=hsQuery; $('hsQ').onkeydown=function(ev){ if(ev.key==='Enter') hsQuery(); }; $('hsScr').onkeydown=function(ev){ if(ev.key==='Enter') hsQuery(); };
 /* ── 2026-11-20 상황판 A 관제실(사용자 선택): 서버 카드 · VMO 오늘 · 실행 카드와 단계 막대 · 대기와 잠금 · 부하 원형 계기 · 오늘 흐름 ── */
 function aDur(s){ s=Math.max(0,Math.round(s||0)); const m=Math.floor(s/60), r=s%60; if(m>=60) return Math.floor(m/60)+(KO?'시간 ':'h ')+(m%60)+(KO?'분':'m'); return m?(m+(KO?'분 ':'m ')+String(r).padStart(2,'0')+(KO?'초':'s')):(r+(KO?'초':'s')); }
+/* 2026-12-01 R311(개선안 20261130173528_SELF): 실행 중 경과 = 시작 시각 기준 1초 갱신. 시작 시각이 없으면 종전 값(sec) */
+function elT(t0,sec){ return t0>0?'<span class="el" data-t0="'+Math.round(t0)+'">'+aDur((Date.now()-t0)/1000)+'</span>':aDur(sec); }
+/* 상황판 자료에 t0 가 있으면 그 값, 없으면 자료 시각(at) - sec. sec 반올림(0.5초) 때문에 다시 그릴 때 시각이 뒤로 가지 않게 같은 항목은 앞 값을 씀 */
+const elK={};
+function elAt(k,x,at){ if(x.t0>0) return x.t0; if(!(at>0)||x.sec==null) return 0; const t=at-x.sec*1000; if(elK[k]&&Math.abs(elK[k]-t)<1500) return elK[k]; elK[k]=t; return t; }
+/* BATCH JOB 항목: 다시 세운 안은 start(첫 시작)와 sec(이번 시작 기준)가 다르므로 sec 와 맞을 때만 start 를 씀 */
+function bjT0(r,now){ if(!(r.start>0)) return 0; if(!(now>0)||r.sec==null) return r.start; return Math.abs((now-r.start)/1000-r.sec)<=1?r.start:elAt('bj'+(r.id||r.no),{sec:r.sec},now); }
+function elTick(){ document.querySelectorAll('#bRun .el,#bjBody .el').forEach(function(e){ const t=aDur((Date.now()-Number(e.dataset.t0))/1000); if(e.textContent!==t) e.textContent=t; }); }
+setInterval(elTick,1000);
 function aToday(ms){ if(!ms) return false; const d=new Date(ms), n=new Date(); return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate(); }
 function aMs(at){ const t=Date.parse(at||''); return isNaN(t)?0:t; }
 function aWin(w){ return w==null?'':(w===0?'VMO':'VM#'+w); }
@@ -1054,15 +1138,16 @@ function aVmo(){
   const rv=props.filter(function(x){ return x.auto&&x.status==='apply-failed'&&aToday(x.autoMs); }).length;
   const io=incs.filter(function(x){ return x.status==='open'||x.status==='acting'||x.status==='need-user'; }).length;
   const ap2=props.filter(function(x){ return x.status==='pending'&&!x.auto&&!x.autoTarget; }).length;
-  const d=lastBoard||{}; const cl=(d.claudes||[]).length;
-  const c=function(v,l,cls,go){ return '<div class="a-n'+(go?' a-go':'')+'"'+(go?' data-go="'+go+'"':'')+'><b class="'+cls+'">'+v+'</b><small>'+l+'</small></div>'; };
-  $('bKpi').innerHTML='<div class="a-ai"><div class="a-h"><span class="a-cl">●</span> '+(KO?'VMO 오늘':'VMO today')+(cl?'<span class="chip a-run-chip">AI Agent '+cl+(KO?' 실행 중':' running')+'</span>':'')+'</div><div class="a-row">'
+  const c=function(v,l,cls,go){ return '<div class="a-n'+(go?' a-go':'')+'"'+(go?' tabindex="0" role="button" data-go="'+go+'"':'')+'><b class="'+cls+'">'+v+'</b><small>'+l+'</small></div>'; };
+  const kf=kbGet('bKpi'); $('bKpi').innerHTML='<div class="a-ai"><div class="a-h"><span class="a-cl">●</span> '+(KO?'VMO 오늘':'VMO today')+'<span class="chip a-run-chip" id="aRunChip" style="display:none"></span></div><div class="a-row">'
     +c(ap,KO?'자동 보완':'auto-repaired','a-ok','prop')+c(rv,KO?'되돌림':'reverted',rv?'a-wa':'','prop')+c(io,KO?'열린 사건':'open incidents',io?'a-ba':'','inc')+c(ap2,KO?'승인 필요':'need approval',ap2?'a-wa':'','prop')+'</div></div>';
-  $('bKpi').querySelectorAll('[data-go]').forEach(function(e){ e.onclick=function(){ show(e.dataset.go); }; });
+  $('bKpi').querySelectorAll('[data-go]').forEach(function(e){ e.onclick=function(){ show(e.dataset.go); }; }); kbBack(kf); aRunChip();
 }
 // 개선안 20261124040952_SELF(규칙 R110): 막대 칸 수·분모 = 실행이 정해진 단계(c.shown 에 chain.add 추가 단계를 더한 orch-state total). 조건부 단계는 추가될 때만 칸이 생김
 //   shown 이 없는 옛 사건(total = 정의 전체)은 조건부가 아닌 plan 단계 수. 정의 전체 수는 막대 title 에만 둠
 function aShown(c){ if(c.shown!=null) return Math.max(c.total||0,Number(c.shown)||0); const p=(c.plan||[]).filter(function(x){ return !x.cond; }).length; return p||c.total||0; }
+// 개선안 20261130173528_SELF_2(규칙 R311): VMW 작업 진도 = (끝난 화면 + 실행 중 화면의 끝난 단계 비율 합) / 전체 화면. 남은 화면이 있으면 99% 까지. jobs.js jobPct 와 같은 기준
+function aJobPct(d,j){ if(!j.total) return 0; if(j.done>=j.total) return 100; const r=(d.chains||[]).reduce(function(a,c){ if(c.job!==j.job) return a; const n=aShown(c); return a+(n?Math.min(1,(c.doneN||0)/n):0); },0); return Math.min(99,Math.floor(100*((j.done||0)+r)/j.total)); }
 function aSteps(c){
   const n=Math.max(aShown(c),(c.doneN||0)+(c.step?1:0),1); let h='';
   for(let i=1;i<=n;i++){ const dn=(c.done||[]).find(function(x){ return x.no===i; }); const pa=(c.plan||[]).find(function(x){ return x.no===i; });
@@ -1076,16 +1161,40 @@ function aWbIco(scr,wb){ const id=String(scr||'').toUpperCase(); if(!/^[A-Z]{2,4
 // 2026-11-20 사용자 지시 'VMO 에도 미검증 건수 표기': 이번 실행 측정이 만든 분류 결과(chain.unv 사건)만. 측정 전·다른 실행 결과는 표시 안 함
 function aUnv(u){ if(!u) return ''; const t=(KO?(u.round>1?(u.round-1)+'회차 재측정 뒤':'측정 뒤')+' 분류 '+(u.at||'')+' · '+(u.go?u.round+'회차 보완 진행':'보완 반복 끝')+' · 사람 확인 '+u.human:'classified '+(u.at||'')+' · round '+u.round+(u.go?' running':' done')+' · human '+u.human);
   return '<span class="chip a-unv'+(u.total?'':' ok')+'" title="'+esc(t)+'">'+(KO?'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건':'unverified '+u.total+' · actionable '+u.actionable)+'</span>'; }
-function drawBusy(){ const m=window._ob||{}; const c=$('cbusy'); if(!c) return; const own=(m.procs||0)+(m.claude?1:0); const v=window._vmw||0; const n=own+v; c.style.display=n?'':'none'; c.textContent=n?((KO?'실행 중 ':'Running ')+(m.labels||[]).concat(v?[(KO?'VMW 화면 ':'VMW screens ')+v]:[]).join(', ')):''; }
+function drawBusy(){ const m=window._ob||{}; const c=$('cbusy'); if(!c) return; const own=(m.procs||0)+(m.claude?1:0); const v=window._vmw||0, w=((lastBoard||{}).chains||[]).filter(function(x){ return !x.job; }).length, b=bjBusy(); const n=own+v+w+(b?1:0); c.style.display=n?'':'none'; c.title=b; const b2=b.length>60?b.slice(0,60)+'…':b; c.textContent=n?((KO?'실행 중 ':'Running ')+(m.labels||[]).concat(v?[(KO?'VMW 화면 ':'VMW screens ')+v]:[],w?[(KO?'Workbench 체인 ':'Workbench chains ')+w]:[],b2?[b2]:[]).join(', ')):''; aRunChip(); }
+/* 2026-12-01 R312(개선안 20261130173533_SELF): 상단 실행 중 표시와 VMO 오늘 칩에 BATCH JOB 포함. 게이트, 대기 구간도 완료 수, 지금 항목, 대기 사유를 보임. VMW 화면의 체인(c.job)은 VMW 수에만 셈 */
+function bjBusy(){ const s=bjD&&bjD.st, p=bjD&&bjD.prog; if(!s||!p) return ''; const ph=BJP[s.phase]||[s.phase,s.phase], curs=(p.curs&&p.curs.length)?p.curs:(p.cur?[p.cur]:[]), no=function(r){ return r.no+(KO?'번 ':'. '); };
+  const t=curs.length?curs.map(function(r){ return no(r)+(KO?(r.step||''):'working'); }).join(' / '):(s.paused?(KO?'멈춤':'paused'):(KO?ph[0]:ph[1]))+(p.next?' · '+(KO?'다음 ':'next ')+no(p.next)+(p.next.wait||''):'');
+  return 'BATCH JOB '+p.done+'/'+p.total+' '+String(t).trim(); }
+function aRunChip(){ const e=$('aRunChip'); if(!e) return; const n=((lastBoard||{}).claudes||[]).length, s=bjD&&bjD.st, p=bjD&&bjD.prog; const t=n?'AI Agent '+n+(KO?' 실행 중':' running'):(s&&p?'BATCH JOB '+p.done+'/'+p.total:''); e.textContent=t; e.style.display=t?'':'none'; }
+/* 2026-11-30 사용자: '지금 실행 중'에 진행 중인 BATCH JOB 을 보임. 반영 전 점검(전체 시험)처럼 AI 가 돌지 않는 구간도 나옴. 자료 = BATCH JOB 카드와 같은 5초 주기 bjD */
+function bjRunCards(act){ const s=bjD&&bjD.st, p=bjD&&bjD.prog; if(!s||!p) return []; const ag=bjD.agent, ph=BJP[s.phase]||[s.phase,s.phase], curs=(p.curs&&p.curs.length)?p.curs:(p.cur?[p.cur]:[]); const ai=r=>/AI/.test(r.step||'');
+  let L=curs.map(r=>act(ai(r)?'claude':'script')+' '+r.no+(KO?'번 ':'. ')+esc(r.title)+' · <b>'+esc(KO?r.step:'working')+'</b> · '+elT(bjT0(r,p.now),r.sec)+(KO?'째':''));
+  if(!L.length) L=[(s.paused?(KO?'멈춤':'paused'):esc(KO?ph[0]:ph[1]))+(p.next?' · '+(KO?'다음 ':'next ')+p.next.no+(KO?'번 ':'. ')+esc(p.next.title)+(p.next.wait?' · '+esc(p.next.wait):''):'')+(ag&&ag.busy?(KO?' · AI 는 다른 일 중 ':' · AI busy ')+esc((ag.last&&ag.last.text)||ag.current||''):'')+(p.since>0?' · '+(KO?'경과 ':'elapsed ')+elT(p.since,0):'')];
+  return ['<div class="a-card jb" data-bjrun="1"><div class="a-l1"><b>BATCH JOB</b><span>'+esc(s.title||s.topic)+'</span><span class="chip">VMO</span><span class="a-sp">'+p.done+'/'+p.total+(KO?' 완료':' done')+'</span></div><div class="a-bar"><i style="width:'+p.pct+'%"></i></div>'+L.map(x=>'<div class="a-l3">'+x+'</div>').join('')+(curs.length&&p.next?'<div class="a-l3">'+(KO?'다음 ':'next ')+p.next.no+(KO?'번 ':'. ')+esc(p.next.title)+'</div>':'')+'</div>']; }
+/* 2026-12-02 R312(개선안 20261130173533_SELF_2): AI 가 돌지 않는 일도 '지금 실행 중'에 보임. 자가진단 점검, BATCH JOB 밖 반영 게이트, 큰 그림 점검, 컨설팅. 끝 알림 때 running 이 아직 참이라 마지막 시각(at)이 바뀌면 끝난 것으로 봄 */
+const rtS={},rtV={},rtC={};
+function rtk(o,run,at,name){ const now=Date.now(); o.seen=now; if(!run){ o.on=false; o.idle=true; return; } if(o.on&&o.at===at){ if(name) o.n=name; return; }
+  if(o.on&&!name){ o.on=false; o.idle=true; o.end=at; o.endMs=now; return; } if(!name&&o.end===at&&now-o.endMs<120000) return; o.on=true; o.at=at; o.n=name||''; o.t0=o.idle?now:0; o.idle=false; }
+function scTrack(m){ const s=m.status; if(s) rtk(rtS,!!s.running,(s.result&&s.result.at)||'',m.progress||''); }
+function vsTrack(m){ const c=m.consult||{}; rtk(rtV,!!m.running,m.lastAt||'',''); rtk(rtC,!!c.running,c.lastAt||'',''); }
+function etcRunCards(act,d){ const out=[], cl=(d&&d.claudes)||[], p=bjD&&bjD.st&&bjD.prog, now=Date.now(); const has=function(t){ return cl.some(function(c){ return String(c.label||'').indexOf(t.slice(0,120))===0; }); };
+  const card=function(k,nm,tx,t0,l3){ out.push('<div class="a-card sc" data-etcrun="'+k+'"><div class="a-l1"><b>'+nm+'</b><span>'+esc(tx)+'</span><span class="chip">VMO</span><span class="a-sp">'+(t0>0?(KO?'경과 ':'elapsed ')+elT(t0,0):'')+'</span></div><div class="a-l3">'+l3+'</div></div>'); };
+  if(scSt&&scSt.running&&rtS.on) card('self',KO?'자가진단':'Self check',rtS.n||'',rtS.t0,act('script')+' '+(KO?'점검 중':'checking'));
+  if(scSt&&scSt.applying&&!(p&&((p.curs&&p.curs.length)||p.cur))) props.forEach(function(x){ if(!x.auto||!/^(approved|applying)$/.test(x.status)||has('개선안 반영 '+x.title)) return; card('apply',KO?'개선안 반영':'Apply',x.title,x.autoMs,act('script')+' '+(x.status==='approved'?(KO?'반영 전 게이트':'gate before apply'):(KO?'반영 게이트':'apply gate'))+' · '+esc(x.id)); });
+  /* 큰 그림 점검과 컨설팅은 AI 카드가 있으면 그 카드만 보임. AI 카드도 알림(컨설팅 대기는 20초마다)도 2분 없으면 끝난 것으로 봄 */
+  const m=vsMeta||{}, c=m.consult||{}; if(m.running&&rtV.on&&now-rtV.seen<120000&&!has('큰 그림 점검')) card('vision',KO?'큰 그림 점검':'Overall Review','',rtV.t0,act('script')+' '+(KO?'진행 중':'running'));
+  if(c.running&&rtC.on&&now-rtC.seen<120000&&!has('VMO 컨설팅 검토')) card('consult',KO?'컨설팅':'Consult',c.runTopic||'',aMs(c.runSince)||rtC.t0,act('script')+' '+(c.runWait?(KO?'대기 중 · ':'waiting · ')+esc(c.runWait):(KO?'진행 중':'running')));
+  return out; }
 function aRun(d){
   window._vmw=(d.jobs||[]).reduce(function(a,j){ return a+(j.running||0); },0); drawBusy(); /* 2026-11-26 R232(개선안 20261125211759_SELF_4): 상단 실행 중 표시에 VMW 실행 화면 수를 더함 */
-  const cards=[]; const act=function(a){ return a==='claude'?'<span class="a-cl">● AI Agent</span>':'<span class="a-sc">● Script</span>'; };
-  for(const c of d.chains||[]){ const st=c.step; cards.push('<div class="a-card '+(st&&st.actor==='claude'?'cl':'sc')+'"><div class="a-l1"><b>'+esc(c.screen||'-')+'</b><span>'+esc(c.label||'')+'</span>'+(aWin(c.wb)?'<span class="chip">'+aWin(c.wb)+'</span>':'')+(c.job?'<span class="chip">'+'VMW'+'</span>':'')+aUnv(c.unv)+'<span class="a-sp">'+(KO?'경과 ':'elapsed ')+aDur(c.sec)+'</span>'+aWbIco(c.screen,c.wb)+(c.job?'<button class="a-wb" data-jstop="'+esc(c.screen)+'" title="'+(KO?'이 VMW 화면 실행 중지':'Stop this VMW screen')+'">⏹</button>':'')+'</div>'+aSteps(c)
-    +'<div class="a-l3">'+(st?act(st.actor)+' '+st.no+'/'+(Math.max(aShown(c),st.no||0)||'?')+' '+esc(st.name)+' · '+aDur(st.sec)+(KO?'째':''):(KO?'단계 사이':'between steps'))+(c.resumeFrom>1?' · <span class="a-pv" title="'+esc(KO?'창 다시 로드로 끊긴 실행을 이어받음. 앞 단계는 이전 실행 결과':'Resumed: earlier steps are from the previous run')+'">'+(KO?'재개 '+c.resumeFrom+'단계부터':'resumed from '+c.resumeFrom)+'</span>':'')+((c.done||[]).length?' · '+(KO?'끝난 단계 ':'done ')+(c.done||[]).length+((c.done||[]).some(function(x){return x.status==='FAIL';})?' <span class="a-ba">'+(KO?'실패 포함':'has failure')+'</span>':''):'')+'</div></div>'); }
-  for(const j of d.jobs||[]) cards.push('<div class="a-card jb"><div class="a-l1"><b>'+'VMW'+'</b><span>'+esc(j.label||j.job)+'</span><span class="a-sp">'+j.done+'/'+j.total+(KO?' 완료':' done')+'</span><button class="a-wb" data-jstopjob="'+esc(j.job)+'" title="'+(KO?'이 VMW 작업 중지':'Stop this VMW job')+'">⏹</button></div><div class="a-bar"><i style="width:'+(j.total?Math.round(100*j.done/j.total):0)+'%"></i></div><div class="a-l3">'+(KO?'실행 중 ':'running ')+j.running+' · '+aDur(j.sec)+'</div></div>');
+  const cards=[]; const act=function(a){ return a==='claude'?'<span class="a-cl">● AI Agent</span>':'<span class="a-sc">● Script</span>'; }; for(const x of bjRunCards(act)) cards.push(x); for(const x of etcRunCards(act,d)) cards.push(x);
+  for(const c of d.chains||[]){ const st=c.step; cards.push('<div class="a-card '+(st&&st.actor==='claude'?'cl':'sc')+'"><div class="a-l1"><b>'+esc(c.screen||'-')+'</b><span>'+esc(c.label||'')+'</span>'+(aWin(c.wb)?'<span class="chip">'+aWin(c.wb)+'</span>':'')+(c.job?'<span class="chip">'+'VMW'+'</span>':'')+aUnv(c.unv)+'<span class="a-sp">'+(KO?'경과 ':'elapsed ')+elT(elAt('c'+c.runId,c,d.at),c.sec)+'</span>'+aWbIco(c.screen,c.wb)+(c.job?'<button class="a-wb" data-jstop="'+esc(c.screen)+'" title="'+(KO?'이 VMW 화면 실행 중지':'Stop this VMW screen')+'">⏹</button>':'')+'</div>'+aSteps(c)
+    +'<div class="a-l3">'+(st?act(st.actor)+' '+st.no+'/'+(Math.max(aShown(c),st.no||0)||'?')+' '+esc(st.name)+' · '+elT(elAt('s'+c.runId+'.'+st.no,st,d.at),st.sec)+(KO?'째':''):(KO?'단계 사이':'between steps'))+(c.resumeFrom>1?' · <span class="a-pv" title="'+esc(KO?'창 다시 로드로 끊긴 실행을 이어받음. 앞 단계는 이전 실행 결과':'Resumed: earlier steps are from the previous run')+'">'+(KO?'재개 '+c.resumeFrom+'단계부터':'resumed from '+c.resumeFrom)+'</span>':'')+((c.done||[]).length?' · '+(KO?'끝난 단계 ':'done ')+(c.done||[]).length+((c.done||[]).some(function(x){return x.status==='FAIL';})?' <span class="a-ba">'+(KO?'실패 포함':'has failure')+'</span>':''):'')+'</div></div>'); }
+  for(const j of d.jobs||[]) cards.push('<div class="a-card jb"><div class="a-l1"><b>'+'VMW'+'</b><span>'+esc(j.label||j.job)+'</span><span class="a-sp">'+j.done+'/'+j.total+(KO?' 완료':' done')+'</span><button class="a-wb" data-jstopjob="'+esc(j.job)+'" title="'+(KO?'이 VMW 작업 중지':'Stop this VMW job')+'">⏹</button></div><div class="a-bar"><i style="width:'+aJobPct(d,j)+'%"></i></div><div class="a-l3">'+(KO?'실행 중 ':'running ')+j.running+' · '+elT(elAt('j'+j.job,j,d.at),j.sec)+'</div></div>');
   const inChain=function(x){ return (d.chains||[]).some(function(c){ return c.wb===x.wb&&c.screen===x.screen; }); };
-  for(const c of (d.claudes||[]).filter(function(x){ return !inChain(x); })) cards.push('<div class="a-card cl"><div class="a-l1"><b>'+esc(c.screen||(c.wb===0?'VMO':'-'))+'</b><span>'+esc(c.label||c.source||'AI Agent')+'</span>'+(aWin(c.wb)?'<span class="chip">'+aWin(c.wb)+'</span>':'')+'<span class="a-sp">'+aDur(c.sec)+'</span>'+aWbIco(c.screen,c.wb)+'</div><div class="a-l3">'+act('claude')+' PID '+(c.pid||'-')+'</div></div>');
-  for(const p of (d.procs||[]).filter(function(x){ return !inChain(x); })) cards.push('<div class="a-card sc"><div class="a-l1"><b>'+esc(p.screen||'-')+'</b><span>'+esc(p.label||'')+'</span>'+(aWin(p.wb)?'<span class="chip">'+aWin(p.wb)+'</span>':'')+'<span class="a-sp">'+aDur(p.sec)+'</span>'+aWbIco(p.screen,p.wb)+'</div><div class="a-l3">'+act('script')+' PID '+(p.pid||'-')+(p.log?' · '+esc(p.log):'')+'</div></div>');
+  for(const c of (d.claudes||[]).filter(function(x){ return !inChain(x); })) cards.push('<div class="a-card cl"><div class="a-l1"><b>'+esc(c.screen||(c.wb===0?'VMO':'-'))+'</b><span>'+esc(c.label||c.source||'AI Agent')+'</span>'+(aWin(c.wb)?'<span class="chip">'+aWin(c.wb)+'</span>':'')+'<span class="a-sp">'+elT(elAt('a'+(c.pid||c.screen+c.label),c,d.at),c.sec)+'</span>'+aWbIco(c.screen,c.wb)+'</div><div class="a-l3">'+act('claude')+' PID '+(c.pid||'-')+'</div></div>');
+  for(const p of (d.procs||[]).filter(function(x){ return !inChain(x); })) cards.push('<div class="a-card sc"><div class="a-l1"><b>'+esc(p.screen||'-')+'</b><span>'+esc(p.label||'')+'</span>'+(aWin(p.wb)?'<span class="chip">'+aWin(p.wb)+'</span>':'')+'<span class="a-sp">'+elT(elAt('p'+(p.pid||p.screen+p.label),p,d.at),p.sec)+'</span>'+aWbIco(p.screen,p.wb)+'</div><div class="a-l3">'+act('script')+' PID '+(p.pid||'-')+(p.log?' · '+esc(p.log):'')+'</div></div>');
   // 2026-11-20 재개 대기: 창 다시 로드로 끊긴 체인(24시간 안). ↗ = 그 화면 Workbench(재개 띠의 작업 재개 단추)
   for(const r of d.resume||[]) cards.push('<div class="a-card" style="border-style:dashed"><div class="a-l1"><b>'+esc(r.screen)+'</b><span>'+esc(r.label)+'</span>'+(r.job?'<span class="chip">VMW</span>':'')+'<span class="chip" style="color:var(--warn)">'+(KO?'재개 대기':'resumable')+'</span><span class="a-sp">'+esc(r.at)+'</span>'+aWbIco(r.screen,null)+'<button class="a-wb" data-rdrop="'+esc(r.runId)+'" title="'+(KO?'재개 기록 삭제(재개할 수 없게 됨)':'Delete resume record')+'">🗑</button></div><div class="a-l3">↻ '+(KO?'창 다시 로드로 끊김 · '+r.from+'/'+r.of+' 단계부터 재개 가능':'interrupted · resume from step '+r.from+'/'+r.of)+'</div></div>');
   $('bRunN').textContent=cards.length?(cards.length+(KO?'건':'')):'';
@@ -1131,8 +1240,8 @@ function aFlow(){
     const t0=aMs(p.at); if(aToday(t0)) ev.push({t:t0,ic:'+',cls:'a-mu',tx:(KO?'개선안 등록 · ':'proposal · ')+String(p.title||'').slice(0,80),go:'prop'}); }
   ev.sort(function(a,b){ return b.t-a.t; }); const top=ev.slice(0,14);
   $('bFlowN').textContent=ev.length?((KO?'오늘 ':'today ')+ev.length+(KO?'건':'')):'';
-  $('bFlow').innerHTML=top.length?'<ul class="a-tl">'+top.map(function(e){ const d=new Date(e.t); return '<li class="a-go" data-go="'+e.go+'"><span class="a-tm">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span><span class="a-ic2 '+e.cls+'">'+e.ic+'</span><span>'+esc(e.tx)+'</span></li>'; }).join('')+'</ul>':'<div class="a-empty">'+(KO?'오늘 기록 없음':'Nothing today')+'</div>';
-  $('bFlow').querySelectorAll('[data-go]').forEach(function(e){ e.onclick=function(){ show(e.dataset.go); }; });
+  const kf=kbGet('bFlow'); $('bFlow').innerHTML=top.length?'<ul class="a-tl">'+top.map(function(e){ const d=new Date(e.t); return '<li class="a-go" tabindex="0" role="button" data-go="'+e.go+'"><span class="a-tm">'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span><span class="a-ic2 '+e.cls+'">'+e.ic+'</span><span>'+esc(e.tx)+'</span></li>'; }).join('')+'</ul>':'<div class="a-empty">'+(KO?'오늘 기록 없음':'Nothing today')+'</div>';
+  $('bFlow').querySelectorAll('[data-go]').forEach(function(e){ e.onclick=function(){ show(e.dataset.go); }; }); kbBack(kf);
 }
 /* ── 2026-11-20 하단 시간별 흐름 차트(관제실 + B 시안의 메인 차트) ── */
 let tlMin=60;
@@ -1153,15 +1262,16 @@ function aTl(){
 document.querySelectorAll('[data-tlm]').forEach(function(b){ b.onclick=function(){ tlMin=Number(b.dataset.tlm)||60; document.querySelectorAll('[data-tlm]').forEach(function(x){ x.classList.toggle('on',x===b); }); vscode.postMessage({type:'orch:timeline',min:tlMin}); }; });
 function paintA(){ const d=lastBoard||{}; try{ aSrv(); aVmo(); aRun(d); aWait(d); aLoad(d); aFlow(); aTl(); }catch(e){ try{ vscode.postMessage({type:'vmerr',kind:'error',msg:'paintA: '+e.message,stack:String(e.stack||'')}); }catch(_){} } }
 
-(function(){ const pk=paintKpi; paintKpi=function(){ pk(); paintA(); }; const ps=paintServers; paintServers=function(){ ps(); try{ aSrv(); }catch(_){} }; })();
+(function(){ const pk=paintKpi; paintKpi=function(){ const kf=kbGet('bKpi'); pk(); paintA(); kbBack(kf); }; /* R282: pk 와 aVmo 가 이어서 다시 그리므로 처음 초점을 끝에 되돌림 */ const ps=paintServers; paintServers=function(){ ps(); try{ aSrv(); }catch(_){} }; })();
 window.addEventListener('message', e=>{ const m=e.data||{};
-  if(m.type==='selfcheck'){ paintSelf(m); if(m.fresh) mark('self'); return; }
+  if(m.type==='selfcheck'){ paintSelf(m); paintEng(); if(m.fresh) mark('self'); return; }
   if(m.type==='history'){ paintHist(m); return; }
   if(m.type==='histList'){ paintHistList(m); return; }
   if(m.type==='histItem'){ paintHistItem(m); return; }
   if(m.type==='histSummary'){ paintSummary(m); return; }
-  if(m.type==='incidents'){ incs=m.items||[]; needTop=m.needTop||[]; paintInc(); paintKpi(); paintNeed(); if(m.fresh) mark('inc'); return; }
+  if(m.type==='incidents'){ incs=m.items||[]; needTop=m.needTop||[]; paintInc(); paintKpi(); paintNeed(); paintEng(); if(m.fresh) mark('inc'); return; }
   if(m.type==='vision'){ paintVision(m.meta); return; }
+  if(m.type==='batch'){ paintBatch(m.data); return; }
   if(m.type==='dict'){ dcGroups=m.groups||[]; paintDict(); return; }
   if(m.type==='proposals'){ props=m.items||[]; paintProp(); paintKpi(); propMeta(m.meta); if(m.fresh) mark('prop'); return; }
   if(m.type==='agent'){ agAdd(m); mark('agent'); return; }

@@ -1,0 +1,205 @@
+{
+  "id": "20261201150350_SELF",
+  "at": "2026-12-01T15:03:50+09:00",
+  "ms": 1796105030651,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch agent restorequeue 실행 중 사건 건너뜀",
+  "title": "에이전트 대기열 되살리기(restoreQueue)가 실행 중인 사건까지 '열림'으로 바꾸는 결함: 지금 조치 중인 사건은 건너뜀",
+  "evidence": "openIncidents 20261201_145411_R12_ALL, checks S2|t_orch_agent.js. 소스 경로: orch-agent.js:555 init 5초 뒤(restoreDelayMs 기본 5000) restoreQueue 호출 → orch-agent.js:450 saveQueue 가 실행 중 사건도 running:true 로 agent_queue.json 에 적음 → orch-agent.js:451 restoreQueue 는 상태가 acting 이면 current 인지 보지 않고 open 으로 바꿈(enqueue 는 452 에서 current 라 false) → 그 조치가 개선안을 올리면 orch-improve.js:117~120 linkIncidents 가 open 사건에 handler(by agent)를 적음 → orch-agent.js:399 의 need-user 갱신은 handler 를 지우지 않음. 시험 (마)의 조건 need(t_orch_agent.js:97)는 !handler 라 실패함. 실패 출력에 '허용 범위 밖 파일 변경 2개'가 있어 조건 가운데 상태와 handler 만 남음. t_orch_agent.js:32 는 restoreDelayMs 를 주지 않음(다른 시험 5곳은 600000). 창이 켜진 뒤 5초 안에 시작한 사내 사건 조치에도 같은 경로가 적용됨. 사내 사건 파일에서 '에이전트 대기열 되살림' 기록은 0건. 재현 실행은 미실행(node 시험 명령이 권한 승인에 막힘), 실패 시각이 기동 5초와 겹쳤는지는 미확인",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "변경 전: restoreQueue 가 agent_queue.json 의 모든 사건을 봄. 지금 조치 중인 사건(current)도 acting → open 으로 바뀌고, 조치 중에 올린 개선안이 그 사건에 handler 를 붙임 → 변경 후: restoreQueue 의 반복에서 current 의 id 와 같은 사건은 상태를 바꾸지 않고 건너뜀. 이전 창이 남긴 running 사건은 current 가 아니므로 종전처럼 열림으로 되살림. 시험: t_orch_agent_persist.js 의 실행 중 사건(hang 모드) 구간에 restoreQueue 호출 뒤 사건 상태가 acting 그대로이고 '대기열 되살림' 기록 0건인 확인을 추가. t_orch_agent.js 는 agent.init 에 restoreDelayMs 1500 을 주고, 되살리기 시각에 조치가 돌고 있는 상태에서도 (마) 조건이 성립하는 것을 시험 안에서 확인하는 줄을 추가(여러 조치 중 어느 것이 걸려도 handler 없음). 그 값으로 되살리기가 조치와 겹치지 않으면 겹치게 시각을 정함",
+  "verify": "node tools/VibeManager/test/t_orch_agent_persist.js tools/VibeManager: 반영 전 미측정 → 반영 뒤 ALL PASS, 새 확인 2건 추가. node tools/VibeManager/test/t_orch_agent.js tools/VibeManager 를 5회 반복: 반영 전 미측정(12-01 자가진단에서 실패 3회) → 반영 뒤 5회 ALL PASS. restoreQueue 의 current 비교: 반영 전 0곳('current && current.id === q.id' 검색, 2026-12-01 15시) → 반영 뒤 1곳",
+  "rollback": "orch-agent.js, t_orch_agent_persist.js, t_orch_agent.js 를 반영 전 백업(.bak_)으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 시험 실패 사건 3건(20261201_122027, 143601, 145411_R12_ALL)이 같은 문구. 수정 이력 0건이라 재발로 세지 않고, 원인이 함수 1개라 L2",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T15:08:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T15:15:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self1508"
+    },
+    {
+      "at": "2026-12-01T15:15:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T15:31:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T15:31:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-01 15:15~15:24 실행. v1 반영 전 ALL PASS(새 확인 없음), 새 확인은 소스 수정 전 FAIL 2 → 반영 뒤 ALL PASS. v2 반영 전 1회 SOME FAIL → 반영 뒤 5회 'ALL PASS'. v3 0곳 → 1곳. 문장 규칙: 'orch-agent.js | 문장 109 | 위반 0' → '문장 109 | 위반 0'. 구문: node --check orch-agent.js 오류 출력 없음. 전체 시험 run_all.js(반영 뒤, 다른 명령과 함께 호출): 'ALL OK 파일 149/1 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-01T15-15-17_claude_orch.log",
+      "sec": 553,
+      "costUsd": 1.2974609,
+      "files": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_orch_agent.js",
+        "tools/VibeManager/test/t_orch_agent_persist.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:03:28+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T18:02:41+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S2",
+  "selfKey": "S2|t_orch_agent.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796105294767,
+  "autoFp": "4117cba48a",
+  "applyStartMs": 1796105715928,
+  "verifyJudge": {
+    "at": "2026-12-01T15:24:34+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self1508",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1796106663415,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node t_orch_agent_persist.js tools/VibeManager: 반영 전(15:15) 기존 확인 ALL PASS, 새 확인만 넣고 소스 수정 전(15:16) 새 확인 2건 FAIL(open, 되살림 기록 있음) → 반영 뒤(15:23) ALL PASS, 새 확인 2건 PASS(acting, 기록 0건)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node t_orch_agent.js tools/VibeManager: 반영 전 1회(15:15) SOME FAIL((마) FAIL), 새 확인만 넣고 소스 수정 전(15:16) SOME FAIL(도는 중 되살리기 status open) → 반영 뒤(15:23~15:24) 5회 ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "orch-agent.js 에서 'current && current.id === q.id' 검색: 반영 전 0곳 → 반영 뒤 1곳"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_agent.js",
+      "tools/VibeManager/test/t_orch_agent_persist.js"
+    ],
+    "verify_result": "2026-12-01 15:15~15:24 실행. v1 반영 전 ALL PASS(새 확인 없음), 새 확인은 소스 수정 전 FAIL 2 → 반영 뒤 ALL PASS. v2 반영 전 1회 SOME FAIL → 반영 뒤 5회 'ALL PASS'. v3 0곳 → 1곳. 문장 규칙: 'orch-agent.js | 문장 109 | 위반 0' → '문장 109 | 위반 0'. 구문: node --check orch-agent.js 오류 출력 없음. 전체 시험 run_all.js(반영 뒤, 다른 명령과 함께 호출): 'ALL OK 파일 149/149 PASS 3124 FAIL 0 재실행 0 384.6s', 건너뜀 2개(t_orch_agent_real.js, t_orch_agent_diag.js). S4 는 단독 실행하지 않음",
+    "note": "restoreDelayMs 1500 이 조치와 겹치는지는 미측정. 부하에 따라 달라져 (마)에서 restoreQueue 를 직접 부르는 확인 1건으로 겹침을 만듦(o0 앞에 둠). targets 의 다른 시험 36개는 변경 내용이 없어 고치지 않음. 수정 전 handler 값은 출력하지 않아 미확인. 묶음 명령 3회가 권한 승인에 막혀 단일 명령과 Edit 로 나눠 실행함"
+  },
+  "snap": "prop_20261201150350_SELF",
+  "effectiveMs": 1796115761378,
+  "effectiveAt": "2026-12-01T18:02:41+09:00"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "20261201160653_VISION",
+  "at": "2026-12-01T16:06:53+09:00",
+  "ms": 1796108813253,
+  "source": "vision",
+  "status": "pending",
+  "sig": "followups hold until applied or repaired",
+  "title": "반영이 실패하거나 되돌려진 안의 추가 항목(followups)은 바로 등록하지 않고 실패 진단과 함께 정리해 한 번만 등록",
+  "evidence": "orch-improve.js:729 takeFollowups 호출이 성공 판정(749행) 앞에 있음. waveBack(670행)으로 되돌려 다시 할 때도 매번 등록. repairFailedNext(orch-selfcheck.js:979-1012)는 추가 항목을 입력에 받지 않고 새 안을 만듦. 사례: 1) 014325_SELF_2 → 추가 항목 141102_SELF(taint, bad 를 함수와 이름으로 구분), 고친 안 142113_SELF(같은 내용) 2) 015105_SELF → 14:24 묶음에서 되돌려지며 142446_SELF, 14:58 실패로 145837_SELF(둘 다 write_json 을 쓰기로 셈), 고친 안 150541_SELF(같은 내용) 3) 221219_SELF → 추가 항목 153402_SELF(README 표기), 고친 안 154155_SELF. 겹침을 막는 orch-improve.js:93-95 는 서명 글자가 같을 때만 걸러 세 사례의 서명이 모두 다름. 추가 항목 중 145838_SELF(gen_candidate_scan.py 모르는 옵션)처럼 고친 안에 없는 것도 있어 버리면 안 됨. 고친 안은 목록에 들어가고 추가 항목은 마무리 뒤 일괄 97건에 포함됨(B20261130_112040.md)",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_followups_failed.js"
+  ],
+  "before_after": "변경 전: 반영 결과가 나오면 성공, 실패, 되돌림과 상관없이 추가 항목을 등록. 변경 후: 1) 성공 판정과 게이트 통과 뒤(786행 applied)에 등록 2) 실패, 되돌림, 창 종료 때는 안의 heldFollowups 에 제목, 근거, 대상을 누적하고 제목이 같은 것은 한 번만 보관 3) 실패 진단 입력에 heldFollowups 를 넣고 결과 JSON 에 covered(고친 안이 이미 담은 추가 항목 제목)를 받음 4) revise 로 새 안을 올릴 때 covered 는 새 안 이력에 '포함됨'으로 적고, 나머지는 그때 등록 5) retry 로 다시 하면 다음 결과까지 보관하고 성공하면 등록 6) stop, 반려, 대체로 끝나면 보관한 것을 모두 등록 7) 병렬에서 1건씩 다시(waveBack) 하는 안도 2) 와 같음. 추가 항목은 빠지지 않고 등록 시각만 늦춰짐. 이미 등록된 142446, 145837, 141102, 153402 는 대상이 아님",
+  "verify": "1) node tools/VibeManager/test/t_followups_failed.js: 반영 전 파일 없음 → 반영 뒤 PASS. 실제 사례 3건(014325_SELF_2, 015105_SELF, 221219_SELF) 모양으로 반영 실패 → 등록 0건, 고친 안 covered 포함분 0건 등록, covered 밖 추가 항목(145838_SELF 모양) 1건 등록, waveBack 2회에 같은 제목 1건만 보관, 성공하면 전부 등록, 진단 stop 이면 보관분 전부 등록. 2) node tools/VibeManager/test/t_orch_batch.js: 반영 전 미측정(이번 세션에서 node 실행 권한 막힘) → 반영 뒤 새 실패 0건",
+  "rollback": "대상 3개 파일을 .bak_<yyyymmdd>_self 사본으로 되돌리고 새 시험 파일을 지움. 보관 중인 heldFollowups 는 안 JSON 에 남음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(orch-improve.js:729 가 반영 판정 전에 추가 항목을 등록) 3건: 20261201014325_SELF_2, 20261201015105_SELF, 20261130221219_SELF 가 각각 같은 내용의 고친 안과 추가 항목을 남김",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_followups_failed.js"
+  ],
+  "plain": {
+    "what": "반영에 실패한 개선안이 같은 내용을 두세 번 새 개선안으로 올려 할 일 수가 부풀려짐. 실패가 정리된 뒤 빠진 것만 한 번 올림",
+    "risk": "실패 진단이 잘못 '포함됨'으로 적은 추가 항목은 새 안에 들어가지 않으면 등록이 빠짐. 포함 목록을 안 이력에 남겨 확인할 수 있게 함",
+    "undo": "대상 파일 사본으로 되돌리면 종전처럼 바로 등록함"
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

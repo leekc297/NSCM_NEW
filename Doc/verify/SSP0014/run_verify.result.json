@@ -1,25 +1,13 @@
 {
  "schema": "vibe-result/1",
- "ts": "2026-11-25T02:19:33+09:00",
+ "ts": "2026-12-01T22:11:43+09:00",
  "producer": "run_verify",
  "id": "SSP0014",
  "skip_e2e": false,
- "started": "2026-11-25 00:56:02",
+ "started": "2026-12-01 20:09:04",
  "state": "completed",
  "verdict": "fail",
  "issues": [
-  {
-   "id": "V-d62e8e18",
-   "class": "H11",
-   "msg": "SSP0014 저장 중 로딩",
-   "evidence": [
-    {
-     "kind": "exec",
-     "ref": "AI 검토(근거 확인)"
-    }
-   ],
-   "grade": "hard"
-  },
   {
    "id": "V-ceb0b8e0",
    "class": "H6",
@@ -27,7 +15,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -39,7 +27,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -51,7 +39,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -63,7 +51,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -75,7 +63,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -87,7 +75,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -99,7 +87,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -111,7 +99,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -123,7 +111,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -135,7 +123,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -147,7 +135,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -159,7 +147,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -171,7 +159,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -183,7 +171,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -195,7 +183,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -207,7 +195,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:17"
+     "ref": "E2E @verify @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -321,18 +309,6 @@
    "grade": "hard"
   },
   {
-   "id": "V-808a747c",
-   "class": "H6",
-   "msg": "SSP0014 스냅샷 팝업 Model/Nickname",
-   "evidence": [
-    {
-     "kind": "exec",
-     "ref": "E2E @snap 팝업 @11-25 02:17"
-    }
-   ],
-   "grade": "hard"
-  },
-  {
    "id": "T-287025ff",
    "class": "H6",
    "msg": "D00-2-003 · §2 spdMain / CellDoubleClick(UserInfoPopup)",
@@ -423,7 +399,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-c788094d",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:USER_ID GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -435,7 +423,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-1250673f",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:PART_LEADER GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -447,7 +447,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-79684cf4",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:TEAM_LEADER GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -459,7 +471,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-4543f990",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:MAIL_USER1 GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -471,7 +495,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-08be1b0d",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:MAIL_USER2 GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -483,7 +519,43 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-e3289c95",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:MAIL_USER3 GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-371d5661",
+   "class": "H6",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:MAIL_USER4 BTN_ORDER",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-7787b986",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:MAIL_USER4 GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -495,7 +567,19 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "EG-ad2cc9ff",
+   "class": "K1",
+   "msg": "SSP0014 팝업 UserInfoPopup CELL:MAIL_USER5 GRID_FILTER_COUNT",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
@@ -507,44 +591,41 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:17"
+     "ref": "E2E @eg-popup @12-01 22:10"
     }
    ],
    "grade": "hard"
   }
  ],
- "warnings": [
-  "검사기 회귀 오라클 위반 — Doc/verify/SSP0014/_regress_report.md 확인(검사기 결함 재발 가능성)"
- ],
+ "warnings": [],
  "summary": {
-  "rows": 2104,
-  "PASS": 1150,
-  "FAIL": 42,
-  "판정필요": 22,
-  "미검증": 127,
-  "해당없음": 763,
+  "rows": 2168,
+  "PASS": 1270,
+  "FAIL": 49,
+  "판정필요": 26,
+  "미검증": 6,
+  "해당없음": 817,
   "AI판단만_강등": 0,
   "grade": {
-   "기계": 1459,
-   "AI 작성·인용 확인": 28,
+   "기계": 1754,
    "사람": 2,
-   "없음(미검증)": 127,
-   "기계(상속·집계)": 460,
-   "출처 미기록": 6,
-   "없음(판정 대기)": 22
+   "없음(판정 대기)": 26,
+   "기계(상속·집계)": 375,
+   "없음(미검증)": 6,
+   "출처 미기록": 5
   },
-  "fail_listed": 42,
+  "fail_listed": 49,
   "coverage": {
    "rules": 91,
-   "measured": 866,
-   "not_run_error": 127,
-   "na": 256,
+   "measured": 1023,
+   "not_run_error": 16,
+   "na": 292,
    "suspect_na100": []
   }
  },
  "docs": {
-  "CheckList": "Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_CheckList_v10.xlsx",
-  "ActionItemList": "Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_ActionItemList_v10.xlsx"
+  "CheckList": "Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_CheckList_v12.xlsx",
+  "ActionItemList": "Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_ActionItemList_v12.xlsx"
  },
  "evidence": [
   {
@@ -556,5 +637,5 @@
    "ref": "Doc/verify/SSP0014/e2e_results.json"
   }
  ],
- "note": "문서 단계 재개(--resume-docs 2026-11-25 02:17:56) — E2E·판정은 원 실행 2026-11-25 00:56:02 결과⚠ 경고(오류 아님): 검사기 회귀 오라클 위반 — Doc/verify/SSP0014/_regress_report.md 확인(검사기 결함 재발 가능성)"
+ "note": "문서 단계 재개(--resume-docs 2026-12-01 22:11:09) — E2E·판정은 원 실행 2026-12-01 20:09:04 결과"
 }

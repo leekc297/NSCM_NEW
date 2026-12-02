@@ -35,7 +35,7 @@ export function judgeDup(s: { calls: number; msg: string; fillFails: string[]; a
 /** AS-IS Insert 진입점에 실제 동작 문장이 없으면(빈 구현) TO-BE 무동작이 정상 — 신규 행 없음을 FAIL 로 내면 허위(2026-11-01 SCP0028 InsertRow 빈 구현) */
 export function asisInsertNoop(acts: Record<string, string>[], ents: Record<string, string>[]): { noop: boolean; ref: string } {
   const ms = new Set(ents.filter(z => /insert/i.test(z.entry || '')).map(z => z.method)); if (!ms.size) return { noop: true, ref: 'AS-IS Insert 진입점 없음' };
-  const body = acts.filter(z => ms.has(z.method) && !['CALL_LOCAL', 'RETURN', 'BRANCH', 'LOCAL'].includes(z.kind));
+  const body = acts.filter(z => ms.has(z.method) && !['CALL_LOCAL', 'RETURN', 'BRANCH', 'LOCAL', 'MESSAGE' /* T758 안내 문구만 = 신규 행 없음(DMF0014) */].includes(z.kind));
   return { noop: body.length === 0, ref: body.length ? `${body[0].method}:${body[0].line}` : `AS-IS ${[...ms].join(',')} 실행 문장 0` };
 }
 

@@ -1,0 +1,82 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,Category,SCM0007_SMS_Setup.Category,그리드,SCM0007_SMS_Setup:34
+AC002,C,Category_Sheet1,SCM0007_SMS_Setup.Category_Sheet1,그리드,SCM0007_SMS_Setup:35
+AC003,C,cboModule,SCM0007_SMS_Setup.cboModule,콤보,SCM0007_SMS_Setup:38
+AC004,C,cboSubModule,SCM0007_SMS_Setup.cboSubModule,콤보,SCM0007_SMS_Setup:39
+AC005,C,cboActive,SCM0007_SMS_Setup.cboActive,콤보,SCM0007_SMS_Setup:40
+AC006,C,Message,SCM0007_SMS_Setup.Message,그리드,SCM0007_SMS_Setup:48
+AC007,C,Message_Sheet1,SCM0007_SMS_Setup.Message_Sheet1,그리드,SCM0007_SMS_Setup:49
+AC008,C,All_Receiver,SCM0007_SMS_Setup.All_Receiver,그리드,SCM0007_SMS_Setup:52
+AC009,C,All_Receiver_Sheet1,SCM0007_SMS_Setup.All_Receiver_Sheet1,그리드,SCM0007_SMS_Setup:53
+AC010,C,btnRDel,SCM0007_SMS_Setup.btnRDel,버튼,SCM0007_SMS_Setup:55
+AC011,C,btnRAdd,SCM0007_SMS_Setup.btnRAdd,버튼,SCM0007_SMS_Setup:56
+AC012,C,txtGroup,SCM0007_SMS_Setup.txtGroup,입력칸,SCM0007_SMS_Setup:59
+AC013,C,txtPhone,SCM0007_SMS_Setup.txtPhone,입력칸,SCM0007_SMS_Setup:60
+AC014,C,Sel_Receiver,SCM0007_SMS_Setup.Sel_Receiver,그리드,SCM0007_SMS_Setup:66
+AC015,C,Sel_Receiver_Sheet1,SCM0007_SMS_Setup.Sel_Receiver_Sheet1,그리드,SCM0007_SMS_Setup:67
+AE001,E,Form_Load,SCM0007_SMS_Setup.this Load,처리 함수 Form_Load,SCM0007_SMS_Setup..ctor:126
+AE002,E,SprCategory_CellClick,SCM0007_SMS_Setup.Category CellClick,처리 함수 SprCategory_CellClick,SCM0007_SMS_Setup..ctor:127
+AE003,E,SprCategory_ComboSelChange,SCM0007_SMS_Setup.Category ComboSelChange,처리 함수 SprCategory_ComboSelChange,SCM0007_SMS_Setup..ctor:128
+AE004,E,SprCategory_CellDoubleClick,SCM0007_SMS_Setup.Category CellDoubleClick,처리 함수 SprCategory_CellDoubleClick,SCM0007_SMS_Setup..ctor:129
+AE005,E,SprMessage_CellClick,SCM0007_SMS_Setup.Message CellClick,처리 함수 SprMessage_CellClick,SCM0007_SMS_Setup..ctor:131
+AE006,E,SprMessage_CellDoubleClick,SCM0007_SMS_Setup.Message CellDoubleClick,처리 함수 SprMessage_CellDoubleClick,SCM0007_SMS_Setup..ctor:132
+AE007,E,BtnRAdd_Click,SCM0007_SMS_Setup.btnRAdd Click,처리 함수 BtnRAdd_Click,SCM0007_SMS_Setup..ctor:133
+AE008,E,BtnRDel_Click,SCM0007_SMS_Setup.btnRDel Click,처리 함수 BtnRDel_Click,SCM0007_SMS_Setup..ctor:134
+AE009,E,Tx_Click,SCM0007_SMS_Setup.txtPhone Click,처리 함수 Tx_Click,SCM0007_SMS_Setup..ctor:135
+AE010,E,Tx_Click,SCM0007_SMS_Setup.txtGroup Click,처리 함수 Tx_Click,SCM0007_SMS_Setup..ctor:136
+AE011,E,Tx_Click,SCM0007_SMS_Setup.txtPhone TextChanged,처리 함수 Tx_Click,SCM0007_SMS_Setup..ctor:137
+AE012,E,Tx_Click,SCM0007_SMS_Setup.txtGroup TextChanged,처리 함수 Tx_Click,SCM0007_SMS_Setup..ctor:138
+AE013,E,Message_EditChange,SCM0007_SMS_Setup.Message EditChange,처리 함수 Message_EditChange,SCM0007_SMS_Setup..ctor:139
+AE014,E,All_Receiver_CellDoubleClick,SCM0007_SMS_Setup.All_Receiver CellDoubleClick,처리 함수 All_Receiver_CellDoubleClick,SCM0007_SMS_Setup..ctor:140
+AE015,E,All_Receiver_KeyPress,SCM0007_SMS_Setup.All_Receiver KeyPress,처리 함수 All_Receiver_KeyPress,SCM0007_SMS_Setup..ctor:141
+AE016,E,All_Receiver_EditChange,SCM0007_SMS_Setup.All_Receiver EditChange,처리 함수 All_Receiver_EditChange,SCM0007_SMS_Setup..ctor:142
+AE017,E,CboModule_SelectedIndexChanged,SCM0007_SMS_Setup.cboModule SelectedIndexChanged,처리 함수 CboModule_SelectedIndexChanged,SCM0007_SMS_Setup.InitControls:173
+AS001,S,CommonData.CommonDataList [code=Module],CommonData.CommonDataList [code=Module], ,SCM0007_SMS_Setup.<field:dtModule>:37
+AS002,S,CommonData.CommonDataList [code=SubModule],CommonData.CommonDataList [code=SubModule], ,SCM0007_SMS_Setup.<field:dtSubModule>:38
+AS003,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0007_SMS_Setup.<field:dtYesOrNo>:39
+AS004,S,CommonData.CommonDataList [code=Cycle],CommonData.CommonDataList [code=Cycle], ,SCM0007_SMS_Setup.<field:dtCycle>:41
+AS005,S,CommonData.CommonDataList [code=CycleSub1],CommonData.CommonDataList [code=CycleSub1], ,SCM0007_SMS_Setup.<field:dtCycleSub1>:42
+AS006,S,CommonData.CommonDataList [code=CycleSub2],CommonData.CommonDataList [code=CycleSub2], ,SCM0007_SMS_Setup.<field:dtCycleSub2>:43
+AS007,S,CommonData.CommonDataList [code=LookupCommon],CommonData.CommonDataList [code=LookupCommon], ,SCM0007_SMS_Setup.<field:dtLang>:44
+AS008,S,SCM.SCM0006_GET_RECIPIENT_MASTER,SCM.SCM0006_GET_RECIPIENT_MASTER,"SP SCM0006_GET_RECIPIENT_MASTER EXEC:SCM0006_GET_RECIPIENT_MASTER, SELECT:SCM_ADM_RECIPIENT_LIST, REF:VALUE, REF:NODES",SCM0007_SMS_Setup.FindData_Main:341
+AS009,S,SCM.SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,SCM.SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,"SP SCM0007_GET_RECIPIENT_SMS_GROUP_LIST EXEC:SCM0007_GET_RECIPIENT_SMS_GROUP_LIST, SELECT:SCM_ADM_RECIPIENT_SMS_GROUP",SCM0007_SMS_Setup.FindData_AllReceiver:380
+AS010,S,SCM.SCM0006_SAVE_RECIPIENT_MASTER,SCM.SCM0006_SAVE_RECIPIENT_MASTER,"SP SCM0006_SAVE_RECIPIENT_MASTER EXEC:SCM0006_SAVE_RECIPIENT_MASTER, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_SCM_ADM_RECIPIENT_LIST_HIST, MERGE:SCM_ADM_RECIPIENT_LIST, DELETE:SCM_ADM_RECIPIENT_LIST, DELETE:SCM_ADM_RECIPIENT_MESSAGE, DELETE:SCM_ADM_RECIPIENT_SMS_ASSIGN, DELETE:SCM_ADM_RECIPIENT_ASSIGN, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_RECIPIENT_LIST_H",SCM0007_SMS_Setup.SaveData:468
+AS011,S,SCM.SCM0006_SAVE_RECIPIENT_MESSAGE,SCM.SCM0006_SAVE_RECIPIENT_MESSAGE,"SP SCM0006_SAVE_RECIPIENT_MESSAGE EXEC:SCM0006_SAVE_RECIPIENT_MESSAGE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_SCM_ADM_RECIPIENT_MESSAGE_HIST, MERGE:SCM_ADM_RECIPIENT_MESSAGE, DELETE:SCM_ADM_RECIPIENT_MESSAGE, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_RECIPIENT_MESSAGE_H",SCM0007_SMS_Setup.SaveData:564
+AS012,S,SCM.SCM0007_SAVE_RECIPIENT_SMS_GROUP,SCM.SCM0007_SAVE_RECIPIENT_SMS_GROUP,"SP SCM0007_SAVE_RECIPIENT_SMS_GROUP EXEC:SCM0007_SAVE_RECIPIENT_SMS_GROUP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, MERGE:SCM_ADM_RECIPIENT_SMS_GROUP, DELETE:SCM_ADM_RECIPIENT_SMS_GROUP, INSERT:SCM_SYS_LOG_BATCH",SCM0007_SMS_Setup.SaveData:647
+AS013,S,SCM.SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,SCM.SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,"SP SCM0007_SAVE_RECIPIENT_SMS_ASSIGN EXEC:SCM0007_SAVE_RECIPIENT_SMS_ASSIGN, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, MERGE:SCM_ADM_RECIPIENT_SMS_ASSIGN, DELETE:SCM_ADM_RECIPIENT_SMS_ASSIGN, INSERT:SCM_SYS_LOG_BATCH",SCM0007_SMS_Setup.SaveData:729
+AS014,S,SCM.SCM0006_GET_RECIPIENT_MESSAGE,SCM.SCM0006_GET_RECIPIENT_MESSAGE,"SP SCM0006_GET_RECIPIENT_MESSAGE EXEC:SCM0006_GET_RECIPIENT_MESSAGE, SELECT:SCM_ADM_RECIPIENT_MESSAGE, SELECT:SCM_ADM_RECIPIENT_LIST, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0007_SMS_Setup.ShowMessage:1262
+AS015,S,SCM.SCM0007_GET_RECIPIENT_SMS_ASSIGN,SCM.SCM0007_GET_RECIPIENT_SMS_ASSIGN,"SP SCM0007_GET_RECIPIENT_SMS_ASSIGN EXEC:SCM0007_GET_RECIPIENT_SMS_ASSIGN, SELECT:SCM_ADM_RECIPIENT_SMS_ASSIGN",SCM0007_SMS_Setup.ShowReceiver:1302
+AB001,B,FindButton,SCM0007_SMS_Setup.FindButton,GRID_INIT:35 CALL_LOCAL:7 LOCAL:6 ENDPOINT:6 DATA_OP:6 BRANCH:5 CALL_EXT:5 RESOURCE:2 RETURN:2 GRID_BIND:2 GRID_LOCK:2 UI_MISC:2,SCM0007_SMS_Setup.FindButton
+AB002,B,InsertButton,SCM0007_SMS_Setup.InsertButton,DATA_OP:7 BRANCH:3 LOCAL:3 GRID_SET:3 CALL_LOCAL:1 GRID_LOCK:1,SCM0007_SMS_Setup.InsertButton
+AB003,B,DeleteButton,SCM0007_SMS_Setup.DeleteButton,BRANCH:5 DATA_OP:4,SCM0007_SMS_Setup.DeleteButton
+AB004,B,EditButton,SCM0007_SMS_Setup.EditButton,GRID_LOCK:7 BRANCH:5,SCM0007_SMS_Setup.EditButton
+AB005,B,SaveButton,SCM0007_SMS_Setup.SaveButton,LOCAL:92 EXPR:81 DATA_OP:45 GRID_INIT:37 BRANCH:36 ENDPOINT:24 RETURN:18 CALL_LOCAL:16 MESSAGE:15 FLOW:11 RESOURCE:8 CALL_EXT:6 GRID_BIND:4 GRID_LOCK:4 UI_MISC:4 VALIDATE:3 VALUE_SET:1,SCM0007_SMS_Setup.SaveButton
+AP001,P,SCM0007_PopContent,SCM0007_PopContent,else of (e.Column != siMessage.GetColumnIndex(DefColumns.MESSAGE_CONTENT)) ▸ if (this.siMessage.IsLock(siMessage.SheetName) == false && e.Column == siMessage.GetColumnIndex(DefColumns.MESSAGE_CONTENT)),SCM0007_SMS_Setup.SprMessage_CellDoubleClick:1099
+AM001,M,MSG00122,SCM0007_SMS_Setup.ChkCategoryValidation MSG00122,"try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (!string.IsNullOrEmpty(strMain)) ▸ if (strMain == ""MONTH"" || strMain == ""WEEK"") ▸ if (string.IsNullOrEmpty(strDetail) || string.IsNullOrEmpty(strTime))",SCM0007_SMS_Setup.ChkCategoryValidation:1360
+AM002,M,MSG00123,SCM0007_SMS_Setup.ChkCategoryValidation MSG00123,"try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (!string.IsNullOrEmpty(strMain)) ▸ else of (strMain == ""MONTH"" || strMain == ""WEEK"") ▸ if (string.IsNullOrEmpty(strDetail))",SCM0007_SMS_Setup.ChkCategoryValidation:1372
+AM003,M,MSG00124,SCM0007_SMS_Setup.ChkCategoryValidation MSG00124,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ else of (!string.IsNullOrEmpty(strMain)),SCM0007_SMS_Setup.ChkCategoryValidation:1381
+AM004,M,MSG00060,SCM0007_SMS_Setup.ChkCategoryValidation MSG00060,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (cntDuplicate > 1),SCM0007_SMS_Setup.ChkCategoryValidation:1420
+AM005,M,MSG00002,SCM0007_SMS_Setup.ChkMsgValidation MSG00002,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (string.IsNullOrWhiteSpace(str)),SCM0007_SMS_Setup.ChkMsgValidation:1188
+AM006,M,MSG00060,SCM0007_SMS_Setup.ChkMsgValidation MSG00060,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (cntDuplicate > 1),SCM0007_SMS_Setup.ChkMsgValidation:1228
+AM007,M,MSG00165,SCM0007_SMS_Setup.Message_EditChange MSG00165,if (this.siMessage.IsLock(siMessage.SheetName) == false) ▸ if (e.Column == siMessage.GetColumnIndex(DefColumns.MESSAGE_CONTENT)) ▸ if (Encoding.Default.GetByteCount(sContent) > 80),SCM0007_SMS_Setup.Message_EditChange:1140
+AM008,M,MSG00121,SCM0007_SMS_Setup.SaveData MSG00121,if (siCategory != null && siCategory.IsLock(siCategory.SheetName) == false) ▸ if (siCategory.SheetName == SpdSheet.siCategory) ▸ if (iCount > 0) ▸ if (isDelete),SCM0007_SMS_Setup.SaveData:466
+AM009,M,MSG00004,SCM0007_SMS_Setup.SaveData MSG00004,"if (siCategory != null && siCategory.IsLock(siCategory.SheetName) == false) ▸ if (siCategory.SheetName == SpdSheet.siCategory) ▸ if (iCount > 0) ▸ if (t.Success) ▸ if (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0007_SMS_Setup.SaveData:501
+AM010,M,MSG00006,SCM0007_SMS_Setup.SaveData MSG00006,"if (siCategory != null && siCategory.IsLock(siCategory.SheetName) == false) ▸ if (siCategory.SheetName == SpdSheet.siCategory) ▸ if (iCount > 0) ▸ if (t.Success) ▸ else of (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0007_SMS_Setup.SaveData:510
+AM011,M,MSG00060,SCM0007_SMS_Setup.SetSelData MSG00060,if (SourceSp.GetMaxRowIndex() >= 0 && SourceSp.ActiveSheet.ActiveRowIndex > -1 && !string.IsNullOrEmpty(strCategory)) ▸ if (crs != null) ▸ foreach (FarPoint.Win.Spread.Model.CellRange cr in crs) ▸ for (iRow < cr.Row + cr.RowCount) ▸ if (TartgetSp.SpreadObject.DataSource != null) ▸ if (iCheck > 0),SCM0007_SMS_Setup.SetSelData:1573
+AM012,M,MSG00111,SCM0007_SMS_Setup.SprCategory_CellClick MSG00111,if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(DefColumns.SUB_MODULE_CODE)) ▸ if (String.IsNullOrEmpty(strModule)),SCM0007_SMS_Setup.SprCategory_CellClick:839
+AM013,M,MSG00112,SCM0007_SMS_Setup.SprCategory_CellClick MSG00112,"if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(""DETAIL_CLASS_CODE"")) ▸ if (String.IsNullOrEmpty(strMain))",SCM0007_SMS_Setup.SprCategory_CellClick:864
+AM014,M,MSG00111,SCM0007_SMS_Setup.SprCategory_CellDoubleClick MSG00111,if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(DefColumns.SUB_MODULE_CODE)) ▸ if (String.IsNullOrEmpty(strModule)),SCM0007_SMS_Setup.SprCategory_CellDoubleClick:962
+AM015,M,MSG00112,SCM0007_SMS_Setup.SprCategory_CellDoubleClick MSG00112,"if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(""DETAIL_CLASS_CODE"")) ▸ if (String.IsNullOrEmpty(strMain))",SCM0007_SMS_Setup.SprCategory_CellDoubleClick:987
+AL001,L,EditButton.SwitchLock,SCM0007_SMS_Setup.EditButton siCategory.SwitchLock(),if (fps != null) ▸ if (fps.Name == SpdSheet.siCategory),SCM0007_SMS_Setup.EditButton:297
+AL002,L,EditButton.LockColumn,"SCM0007_SMS_Setup.EditButton siCategory.LockColumn(siCategory.GetColumnIndex(DefColumns.MODULE_CODE), siCateg",if (fps != null) ▸ if (fps.Name == SpdSheet.siCategory),SCM0007_SMS_Setup.EditButton:298
+AL003,L,EditButton.SwitchLock,SCM0007_SMS_Setup.EditButton siMessage.SwitchLock(),if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ if (fps.Name == SpdSheet.siMessage),SCM0007_SMS_Setup.EditButton:302
+AL004,L,EditButton.LockColumn,"SCM0007_SMS_Setup.EditButton siMessage.LockColumn(siMessage.GetColumnIndex(DefColumns.CATEGORY_ID), siMessage",if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ if (fps.Name == SpdSheet.siMessage),SCM0007_SMS_Setup.EditButton:303
+AL005,L,EditButton.SwitchLock,SCM0007_SMS_Setup.EditButton siAllReceiver.SwitchLock(),if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ else of (fps.Name == SpdSheet.siMessage) ▸ if (fps.Name == SpdSheet.siAllReceiver),SCM0007_SMS_Setup.EditButton:307
+AL006,L,EditButton.SwitchLock,SCM0007_SMS_Setup.EditButton siSelReceiver.SwitchLock(),if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ else of (fps.Name == SpdSheet.siMessage) ▸ else of (fps.Name == SpdSheet.siAllReceiver) ▸ if (fps.Name == SpdSheet.siSelReceiver),SCM0007_SMS_Setup.EditButton:311
+AL007,L,EditButton.LockColumn,"SCM0007_SMS_Setup.EditButton siSelReceiver.LockColumn(siSelReceiver.GetColumnIndex(DefColumns.CATEGORY_ID), t",if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ else of (fps.Name == SpdSheet.siMessage) ▸ else of (fps.Name == SpdSheet.siAllReceiver) ▸ if (fps.Name == SpdSheet.siSelReceiver),SCM0007_SMS_Setup.EditButton:312
+AL008,L,FindData_AllReceiver.LockColumn,"SCM0007_SMS_Setup.FindData_AllReceiver siAllReceiver.LockColumn(0, siAllReceiver.GetMaxColumnIndex(), true)",,SCM0007_SMS_Setup.FindData_AllReceiver:391
+AL009,L,FindData_Main.LockColumn,"SCM0007_SMS_Setup.FindData_Main siCategory.LockColumn(0, siCategory.GetMaxColumnIndex(), true)",,SCM0007_SMS_Setup.FindData_Main:354
+AL010,L,InsertRow.LockRange,"SCM0007_SMS_Setup.InsertRow siMessage.LockRange(insCell, siMessage.GetColumnIndex(DefColumns.CATEGORY_DESC),",else of (fps.Name == SpdSheet.siCategory) ▸ if (fps.Name == SpdSheet.siMessage),SCM0007_SMS_Setup.InsertRow:794
+AL011,L,SetSelData.SwitchLock,SCM0007_SMS_Setup.SetSelData TartgetSp.SwitchLock(),if (SourceSp.GetMaxRowIndex() >= 0 && SourceSp.ActiveSheet.ActiveRowIndex > -1 && !string.IsNullOrEmpty(strCategory)) ▸ if (TartgetSp.IsLock(TartgetSp.SheetName)),SCM0007_SMS_Setup.SetSelData:1544
+AL012,L,ShowMessage.LockColumn,"SCM0007_SMS_Setup.ShowMessage siMessage.LockColumn(0, siMessage.GetMaxColumnIndex(), true)",,SCM0007_SMS_Setup.ShowMessage:1273
+AL013,L,ShowReceiver.LockColumn,"SCM0007_SMS_Setup.ShowReceiver siSelReceiver.LockColumn(0, siSelReceiver.GetMaxColumnIndex(), true)",,SCM0007_SMS_Setup.ShowReceiver:1313

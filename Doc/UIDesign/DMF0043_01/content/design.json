@@ -1,0 +1,540 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0043_01.png",
+   "title": "메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.145,
+     "y": 0.152,
+     "name": "조회 조건",
+     "desc": [
+      "Year, Version, Product Group, Customer Group, Biz, M$",
+      "Year, Version 필수. Version 은 돋보기로 선택"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.915,
+     "y": 0.197,
+     "name": "Search(F5)",
+     "desc": [
+      "기여 매출 조회"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.172,
+     "y": 0.246,
+     "name": "건수",
+     "desc": [
+      "그리드 행 수"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.728,
+     "y": 0.246,
+     "name": "그리드 버튼",
+     "desc": [
+      "컬럼 설정 아이콘, Sort, Filter, Condition, Reset Condition, Excel 아이콘"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.19,
+     "y": 0.2866,
+     "name": "기준 컬럼",
+     "desc": [
+      "년월 ~ Biz 왼쪽 고정. 같은 값 셀 합침",
+      "캡처(2026-11-09)의 고객군(보고), 제품군은 현재 메타에서 제외"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.6405,
+     "y": 0.2685,
+     "name": "지역별 금액",
+     "desc": [
+      "대만, 중국-화남, 중국-화북, 미주, 유럽 아래 Commission, Markup",
+      "나머지 지역은 가로 스크롤"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "Version Popup",
+   "entry": "Version 칸의 돋보기 또는 칸 더블클릭",
+   "desc": [
+    "조건 Div, Report Type, 기간, Description 과 Search",
+    "목록 Version, Description, Type, Create By, Create Date",
+    "고른 VERSION_NO 가 Version 칸에 들어감"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "Column Setting",
+   "entry": "그리드 위 컬럼 설정 아이콘",
+   "desc": [
+    "Invisible, Visible 두 목록에서 컬럼을 옮기고 순서, 너비, 색을 정함",
+    "Default, Save 버튼"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Year",
+   "type": "콤보",
+   "required": true,
+   "default": "목록 첫 버전",
+   "source": "DM_MST_CONTRIBUTE_VER, VALID_YN Y",
+   "behavior": "바꾸면 Version, Product Group, Customer Group, Biz, M$ 를 초기값으로 되돌림"
+  },
+  {
+   "place": "기본",
+   "name": "Version",
+   "type": "팝업 선택(읽기 전용)",
+   "required": true,
+   "default": "빈 값",
+   "source": "Version Popup",
+   "behavior": "비어 있으면 조회하지 않음"
+  },
+  {
+   "place": "기본",
+   "name": "Product Group",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "공통 코드 REPORT_GROUP3",
+   "behavior": "전체 선택은 조건 없음"
+  },
+  {
+   "place": "기본",
+   "name": "Customer Group",
+   "type": "입력칸",
+   "required": false,
+   "default": "빈 값",
+   "source": "직접 입력",
+   "behavior": "고객군 END_CUST_REPORT 에 입력값이 든 행. 대소문자 구분 없음"
+  },
+  {
+   "place": "기본",
+   "name": "Biz",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "공통 코드 DM_BIZ_TYPE",
+   "behavior": "전체 선택은 조건 없음"
+  },
+  {
+   "place": "기본",
+   "name": "M$",
+   "type": "체크박스",
+   "required": false,
+   "default": "해제",
+   "source": "",
+   "behavior": "체크하면 금액을 1,000,000 으로 나눔. 소수 없이 표시함"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열기",
+   "trigger": "메뉴 선택",
+   "when": "",
+   "checks": [
+    {
+     "ids": [
+      "TR001"
+     ],
+     "cond": "Year 목록 프로그램 오류",
+     "action": "오류를 SCM_SYS_LOG_BATCH 에 남기고 돌려줌"
+    }
+   ],
+   "steps": [
+    "Year 콤보를 채우고 저장한 조회 조건을 복원함",
+    "복원한 Year 가 목록에 없으면 첫 버전으로 바꿈",
+    "DMF0043 ContributeSalesList 컬럼 메타와 사용자 컬럼 설정을 읽어 기준 컬럼을 만듦",
+    "다시 들어왔을 때 Version 값이 있으면 조회 조건을 다시 만들어 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA",
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "조회 조건과 기준 컬럼 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB003",
+    "TB004"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회 조건 변경",
+   "trigger": "조회 조건 선택, 입력",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Year 를 바꾸면 다른 조건을 초기값으로 되돌림",
+    "Product Group, Biz, Customer Group, M$ 는 값만 바꾸고 조회하지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "Search 를 눌러야 반영됨"
+   ],
+   "diff": "",
+   "ids": [
+    "TE002",
+    "TE005",
+    "TE006",
+    "TE007"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "기여 매출 조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "DMF0043 SEARCH 버튼 권한",
+   "checks": [
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "Version 이 빔",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "결과가 0행",
+     "action": "번호 MSG01023 과 화면 문구를 띄움. 합계 행이 있으면 뜨지 않음"
+    },
+    {
+     "text": "[MSG01023] 조회 결과가 없습니다.",
+     "cond": "결과가 0행일 때 화면 문구",
+     "action": "메시지 마스터 문구 대신 고정 문구를 띄움"
+    },
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "기여율 확인 값 Y 이고 미등록 1건 이상",
+     "action": "화면이 N 만 보내 뜨지 않음"
+    }
+   ],
+   "steps": [
+    "Version 확인 뒤 컬럼 메타, 지역 제목, 조회 프로그램을 부름",
+    "컬럼 설정이 0건인 사용자는 DEFAULT_FLAG Y 컬럼을 등록함",
+    "버전이 BP 로 시작하면 DM_PLN_BP_FCST_REPORT_C, 그 외는 DM_PLN_SALES_PLAN_REPORT_C 를 읽음",
+    "SalesAmt_USD 중 Year 연도 값만 쓰고 사내 법인 Site 는 뺌",
+    "월, 부문, 팀, 고객군, 판매처, 제품군, Biz 로 매출을 모음. 빈 값은 / 로 바꿈",
+    "같은 키의 DM_MST_CONTRIBUTE_RATIO_DTL 과 묶음. 기여율이 없는 행은 나오지 않음",
+    "매출 x 기여율 / 100 을 지역, 구분별로 합함. Total 은 지역 합계",
+    "합계 행을 더하고 사용자 컬럼 순서로 정렬함. 대소문자 무시"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST",
+    "PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE"
+   ],
+   "result": [
+    "조회 결과와 건수 표시"
+   ],
+   "diff": "Division 40 만 조회함",
+   "ids": [
+    "TE001",
+    "TE016",
+    "TB001",
+    "TB002"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "그리드 값 표시",
+   "trigger": "조회 결과 수신",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "지역 제목 아래 Commission, Markup 칸을 만듦. 이름에 B_ 가 든 컬럼은 숨김",
+    "금액은 정수로 표시함. 음수는 빨간 글자",
+    "사용자가 정한 셀 색, 글자 색을 칠함. 음수 빨간 글자가 먼저임"
+   ],
+   "proc": [],
+   "result": [
+    "기준 컬럼과 지역 금액 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE008"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Version 찾기 열기, 조회",
+   "trigger": "돋보기, Version 칸 더블클릭, 팝업 Search",
+   "when": "",
+   "checks": [
+    {
+     "ids": [
+      "TR002"
+     ],
+     "cond": "버전 목록 프로그램 오류",
+     "action": "오류를 SCM_SYS_LOG_BATCH 에 남기고 돌려줌"
+    },
+    {
+     "text": "검색 기간 종료일을 선택해주세요.",
+     "cond": "기간 종료일이 빔",
+     "action": "조회하지 않음"
+    }
+   ],
+   "steps": [
+    "팝업을 열면 Div 40, Sales Plan Week, 오늘 앞뒤 3개월로 바로 조회함",
+    "조건을 바꾸면 Search 를 눌러 다시 조회함",
+    "DM_MDF_VERSION 에서 Div, Report Type, 기간이 맞고 설명에 입력값이 든 버전을 조회함",
+    "SEND_YN D, ATTRIBUTE1 MOVE 버전은 뺌. 사용자 Division 권한이 있는 버전만 나옴",
+    "닫으면 조건을 초기값으로 되돌림"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP"
+   ],
+   "result": [
+    "버전 목록을 최신 순으로 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE003",
+    "TE004",
+    "TE010",
+    "TE011",
+    "TE012",
+    "TE013",
+    "TE015",
+    "TE017",
+    "TE018",
+    "TB005"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Version 선택",
+   "trigger": "팝업 OK 버튼, 목록 행 더블클릭",
+   "when": "",
+   "checks": [
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "고른 행 없음",
+     "action": "팝업을 그대로 둠"
+    },
+    {
+     "text": "유효한 Version No 가 없습니다.",
+     "cond": "OK 때 VERSION_NO 가 빔",
+     "action": "팝업을 그대로 둠"
+    }
+   ],
+   "steps": [
+    "OK 는 고른 행의 VERSION_NO, 더블클릭은 그 행의 VERSION_NO 를 Version 칸에 넣음",
+    "팝업을 닫음. 바로 조회하지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "Version 칸 값이 바뀜"
+   ],
+   "diff": "",
+   "ids": [
+    "TE009",
+    "TE014",
+    "TE019"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "컬럼 설정 저장",
+   "trigger": "Column Setting 팝업 Save 버튼",
+   "when": "바뀐 설정이 있음",
+   "checks": [
+    {
+     "msg": [
+      "MSG01031"
+     ],
+     "cond": "표시 컬럼 0개",
+     "action": "저장하지 않음"
+    },
+    {
+     "msg": [
+      "MSG01028"
+     ],
+     "cond": "고정 컬럼을 숨기려 함",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01029",
+      "MSG01030"
+     ],
+     "cond": "고른 컬럼 없이 이동 버튼을 누름",
+     "action": "옮기지 않음"
+    },
+    {
+     "ids": [
+      "TM005"
+     ],
+     "cond": "저장 실패",
+     "action": "문구를 띄움. 화면에 적용한 설정은 남음"
+    }
+   ],
+   "steps": [
+    "바뀐 것이 없으면 저장하지 않고 닫음",
+    "그리드를 비우고 표시, 순서, 너비, 색을 바로 적용함",
+    "SCM0002_SET_TITLESET_POPUP 이 표시 컬럼을 SCM_MST_TITLESET_USER 에 저장함"
+   ],
+   "proc": [
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "다음에 열 때 저장한 설정으로 표시. Search 로 다시 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE020"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "name": "엑셀 내려받기",
+   "trigger": "Excel 아이콘",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "화면의 컬럼과 제목 2줄을 그대로 내려받음"
+   ],
+   "proc": [],
+   "result": [
+    "ContributeView 이름의 엑셀 파일"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 공통",
+   "name": "정렬, 필터",
+   "trigger": "Sort(F3), Filter(F4) 버튼",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Sort: 고른 컬럼의 제목 클릭 정렬을 켜거나 끔",
+    "Filter: 고른 컬럼의 필터를 켜거나 끔"
+   ],
+   "proc": [],
+   "result": [
+    "그리드 정렬, 필터"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 공통",
+   "name": "조회 조건 저장, 초기화",
+   "trigger": "Condition(F6), Reset Condition(F10) 버튼",
+   "when": "",
+   "checks": [
+    {
+     "msg": [
+      "MSG00010"
+     ],
+     "cond": "조회 조건 저장 성공",
+     "action": "다음에 화면을 열 때 복원함"
+    },
+    {
+     "msg": [
+      "MSG00009"
+     ],
+     "cond": "Reset Condition 을 누름",
+     "action": "확인하면 저장한 조건을 지움"
+    },
+    {
+     "msg": [
+      "MSG00011"
+     ],
+     "cond": "초기화 완료 또는 조건 저장 실패",
+     "action": "문구만 띄움"
+    }
+   ],
+   "steps": [
+    "Condition: 현재 조회 조건을 사용자별로 저장함",
+    "Reset Condition: 저장한 조건만 지움. 현재 조건과 그리드는 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "화면을 다시 열 때 적용"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {},
+ "grids": {
+  "ContributeSalesList": {
+   "title": "기여 매출",
+   "summary": [
+    "월, 부문, 팀, 고객군, 판매처, Biz 별 1행과 합계 행. 조회 전용",
+    "왼쪽 기준 컬럼은 컬럼 메타, 오른쪽 지역 컬럼은 제목 프로그램이 정함",
+    "지역 대만, 중국-화남, 중국-화북, 미주, 유럽, 일본, 인도, 기타와 합계",
+    "지역마다 Commission, Markup 2칸. 합계는 Total 1칸",
+    "지역 칸 너비 104, 오른쪽 정렬, 정수 표시",
+    "고객군(보고), 제품군은 VALID_YN N 이라 메타 목록에 없음"
+   ],
+   "groups": [
+    {
+     "name": "기간",
+     "edit": "조회 전용",
+     "columns": [
+      "YYYYMM"
+     ],
+     "rule": "매출 월. 숨길 수 없음"
+    },
+    {
+     "name": "조직",
+     "edit": "조회 전용",
+     "columns": [
+      "DEPARTMENT_NAME",
+      "DEPT_NAME"
+     ],
+     "rule": "Site 품목 DEPT_ID 의 부서와 상위 부서"
+    },
+    {
+     "name": "고객, 판매처",
+     "edit": "조회 전용",
+     "columns": [
+      "END_CUST_REPORT",
+      "SHIPTO_CODE",
+      "SOLDTO_CUST_REPORT"
+     ],
+     "rule": "값이 없으면 / 로 표시"
+    },
+    {
+     "name": "구분",
+     "edit": "조회 전용",
+     "columns": [
+      "DM_BIZ_TYPE"
+     ],
+     "rule": "품목 Biz 구분. 이 컬럼까지 왼쪽 고정"
+    }
+   ],
+   "notes": {},
+   "unused": ""
+  }
+ }
+}

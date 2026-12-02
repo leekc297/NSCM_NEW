@@ -869,5 +869,150 @@
     "min": 0.0
    }
   ]
+ },
+ {
+  "run_at": "2026-11-30 22:07:40",
+  "wall_min": 64.0,
+  "stage_sum_min": 62.9,
+  "unattributed_min": 1.1,
+  "e2e_tests": 116,
+  "e2e_retries": 0,
+  "stage_min": {
+   "pre": 5.6,
+   "facts": 2.5,
+   "static": 0.6,
+   "e2e": 41.7,
+   "eg": 4.4,
+   "diff": 1.5,
+   "post": 6.6
+  },
+  "top": [
+   {
+    "stage": "e2e",
+    "tool": "e2e_shard (E2E 나눠 실행)",
+    "start": "22:16:54",
+    "min": 41.7
+   },
+   {
+    "stage": "eg",
+    "tool": "eg_chain.py",
+    "start": "22:58:53",
+    "min": 4.4
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "22:10:25",
+    "min": 3.0
+   },
+   {
+    "stage": "post",
+    "tool": "llm_review.py",
+    "start": "23:08:22",
+    "min": 2.9
+   },
+   {
+    "stage": "facts",
+    "tool": "llm_facts.py",
+    "start": "22:13:48",
+    "min": 2.3
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "22:08:18",
+    "min": 1.9
+   },
+   {
+    "stage": "diff",
+    "tool": "asis_live_auto.py",
+    "start": "23:03:40",
+    "min": 1.1
+   },
+   {
+    "stage": "post",
+    "tool": "master_sweep.py",
+    "start": "23:05:52",
+    "min": 0.9
+   },
+   {
+    "stage": "post",
+    "tool": "sort_ci_check.py",
+    "start": "23:05:09",
+    "min": 0.6
+   },
+   {
+    "stage": "post",
+    "tool": "dedup_screen.py",
+    "start": "23:07:51",
+    "min": 0.5
+   }
+  ],
+  "e2e_workers": {
+   "set_max": 10,
+   "acct_n": 10,
+   "workers_max": 5,
+   "workers_avg": 3.36,
+   "hold_n": 21,
+   "hold_cpu_n": 1,
+   "hold_mem_n": 21,
+   "read_min": 13.0,
+   "seq_min": 28.5
+  }
+ },
+ {
+  "run_at": "2026-11-30 23:11:49",
+  "wall_min": 2.2,
+  "stage_sum_min": 2.2,
+  "unattributed_min": 0.0,
+  "e2e_tests": 0,
+  "e2e_retries": 0,
+  "stage_min": {
+   "docs": 2.2
+  },
+  "top": [
+   {
+    "stage": "docs",
+    "tool": "llm_desc.py",
+    "start": "23:12:09",
+    "min": 1.5
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "23:13:40",
+    "min": 0.3
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "23:11:56",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "engine_selfcheck.py",
+    "start": "23:11:49",
+    "min": 0.1
+   },
+   {
+    "stage": "docs",
+    "tool": "regress.py",
+    "start": "23:13:56",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "precision.py",
+    "start": "23:13:58",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "checker_regress.py",
+    "start": "23:13:58",
+    "min": 0.0
+   }
+  ]
  }
 ]

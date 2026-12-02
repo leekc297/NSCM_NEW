@@ -1,0 +1,14 @@
+﻿page_key,menu_id,file,line,kind,snippet
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,369,code,기존 `staticColumns.filter(col => col.visible).length` 는 렌더 기준(`display`)이 아닌
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,62,code,useEffect(() => {
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,63,code,if (yearOptions.length === 0) return;
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,64,code,if (searchParams.verSeq) return;
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,69,code,});
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,70,code,"}, [yearOptions]);"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,72,code,useEffect(() => {
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,78,code,});
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,80,code,"}, [searchParams.verSeq]);"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,26,code,const object — enum 대체 (NSCM 단일 cursor 표준 'o_rc1' 다수 중복 허용)
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,310,code,useEffect(() => {
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,312,code,setFilters();
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,314,code,"}, [searchParams.verSeq]);"

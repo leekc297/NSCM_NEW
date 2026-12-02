@@ -1,0 +1,15 @@
+{"t":1796022700833,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py prep SYS0018\n","cls":"cmd"}}
+{"t":1796022701379,"m":{"type":"out","stream":"task","text":"[제외] SYS0018 대상 아님: 사용하지 않는 메뉴. Notice Setup 은 SYS0016\n","cls":""}}
+{"t":1796022702400,"m":{"type":"out","stream":"task","text":"■ 종료 exit 1, 중지됨(사용자 지시), 로그 .vibe\\logs\\2026-11-30T16-11-40_SYS0018_161_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log\n","cls":"warn"}}
+{"t":1796022702400,"m":{"type":"chat","role":"meta","text":"⏹ UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) 중지됨(사용자 지시) (exit 1)\n로그: .vibe\\logs\\2026-11-30T16-11-40_SYS0018_161_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log"}}
+{"t":1796022702465,"m":{"type":"fb","state":"step","id":41,"no":1,"status":"CANCEL","code":1,"sec":2,"repairs":0}}
+{"t":1796022702468,"m":{"type":"out","stream":"task","text":"✖ [1/7] 준비 — CANCEL (exit 1) · 2s\n","cls":"bad"}}
+{"t":1796022702471,"m":{"type":"fb","state":"step","id":41,"no":2,"status":"NOT_RUN"}}
+{"t":1796022702472,"m":{"type":"fb","state":"step","id":41,"no":3,"status":"NOT_RUN"}}
+{"t":1796022702474,"m":{"type":"fb","state":"step","id":41,"no":4,"status":"NOT_RUN"}}
+{"t":1796022702475,"m":{"type":"fb","state":"step","id":41,"no":5,"status":"NOT_RUN"}}
+{"t":1796022702477,"m":{"type":"fb","state":"step","id":41,"no":6,"status":"NOT_RUN"}}
+{"t":1796022702479,"m":{"type":"fb","state":"step","id":41,"no":7,"status":"NOT_RUN"}}
+{"t":1796022702481,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/7 '준비 — 취소 사유: 사용자 중지' CANCEL · 완료 0단계 · 2s\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 2\n   → Doc\\gen\\SYS0018\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796022702481,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 2"}}
+{"t":1796022702483,"m":{"type":"fb","state":"end","id":41,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/7 '준비 — 취소 사유: 사용자 중지' CANCEL · 완료 0단계 · 2s","sec":2}}

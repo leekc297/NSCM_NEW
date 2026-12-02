@@ -1,0 +1,29 @@
+{
+  "id": "20261202074620_SELF",
+  "at": "2026-12-02T07:46:20+09:00",
+  "ms": 1796165180946,
+  "source": "self",
+  "status": "pending",
+  "sig": "메모 재적용만 하고 순회를 하나도 못 한 때 none 메모가 남음",
+  "title": "메모 재적용만 하고 순회를 하나도 못 한 때 none 메모가 남음",
+  "evidence": "tools/E2E/lib/smoke-extra.ts ensureRows 끝의 'if (beOk && tried.length && ...) ENSURE_MEMO.set(key, { via, none: true })'. tried 에 '메모 재적용:N행' 이 들어가 Division 콤보를 못 읽은 때도 tried.length 가 1 이 됨(소스로 확인, 재현 시험 안 함). 바로 위 주석의 '대안을 하나도 시도하지 못한 경우 메모하지 않는다' 와 다름. '앞 시험 조건:N행' 도 같음",
+  "targets": [
+    "tools/E2E/lib/smoke-extra.ts"
+  ],
+  "before_after": "none 메모 조건을 tried.length 대신 '메모 재적용', '앞 시험 조건' 을 뺀 시도 수로 바꿈",
+  "verify": "Division 후보를 못 읽는 가짜 화면에서 메모 재적용 0행 뒤 다음 호출이 '재시도 생략' 이 아닌지 확인",
+  "rollback": "tools/E2E/lib/smoke-extra.ts.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202011202_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

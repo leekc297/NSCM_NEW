@@ -1,0 +1,32 @@
+{
+  "id": "20261202043220_VISION",
+  "at": "2026-12-02T04:32:20+09:00",
+  "ms": 1796153540150,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청 resume 추가",
+  "title": "컨설팅: 실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청(resume) 추가",
+  "evidence": "workbench.js:1667 은 정상 종료와 실패를 같이 진행 기록 삭제(normalEnd)로 처리해 실패 뒤 재개 기록이 없음. resumable()(132~146)은 끊긴 기록만 돌려줌. job-runner.js:366~375 requeueScreen 은 화면을 처음부터 다시 실행함. FULLRUN.md 안내는 '이 체인을 다시 누르면 처음부터'. SSP0005 는 29,508초 뒤 게이트 1개에서 끝나 남은 2단계를 사용자가 명령으로 실행해야 함(사건 20261202_042049_R1 next_for_user). 재개 기구(resumeFrom, carried, loopRounds)는 1319, 1363~1381 에 있음",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_resume_failed.js"
+  ],
+  "before_after": "전: 실패 = 기록 삭제, 다시 누르면 1단계부터. 후: 스크립트 단계 실패로 끝난 체인은 진행 기록을 failed 상태로 남기고(사용자 중지, 확장 재시작은 종전대로) resumeFrom = 실패 단계, loopRounds 포함. 체인 정의가 바뀌어 sig 가 다르면 이어서 실행하지 않고 사유를 보임. failed 기록은 resumable() 기본 목록에 넣지 않아 자동 재개되지 않음. VMW 카드에 단계 이름이 든 '7. 미검증 해소 게이트부터 이어서' 버튼(키보드 초점 가능)을 두고, stop_requests 에 action resume 을 추가함. resume 은 재수행 한도(orch.rerunMax)를 함께 쓰고 화면 전체 측정을 다시 하지 않음. 화면 구성: 카드 = 상태 줄 / 판정 줄 / 실패 원인 1줄 / [이어서 실행] [처음부터 다시]. 장점 남은 단계만 실행, 단점 앞 단계 결과가 오래되면 다시 측정이 필요하므로 기록 시각을 버튼 설명에 적음",
+  "verify": "반영할 때: node tools/VibeManager/test/t_resume_failed.js(실패 → 기록 남음, 이어서 = 실패 단계부터, 앞 단계 결과 사용, 2회차 반복 포함, sig 다름 = 거절, 사용자 중지 = 기록 없음, 자동 재개 목록 제외), node tools/VibeManager/test/run_all.js, node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager. 반영 뒤 확인: VS Code 다시 로드 뒤 시험 체인에서 버튼 동작(실화면)",
+  "rollback": "workbench.js 의 failed 기록 분기, job-runner.js resume 요청, jobs.js 버튼을 지움. 남은 .vibe 진행 기록은 설정 시간 뒤 삭제됨",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_resume_failed.js"
+  ],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

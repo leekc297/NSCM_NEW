@@ -1,0 +1,189 @@
+{
+  "id": "20261130173533_SELF",
+  "at": "2026-11-30T17:35:33+09:00",
+  "ms": 1796027733378,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|상단실행중표시cbusy가vmo창의프로세스ai호출vmw화면수만셈batchj",
+  "title": "사용자 지시 R312 같은 문제: tools/VibeManager/orchestra.js:1138 상단 '실행 중' 표시(cbusy)가 VMO 창의 프로세스, AI 호출, VMW 화면 수만 셈. BATCH JOB 이 게이트나 대기 구간이면 표시가 사라짐. 'V",
+  "evidence": "규칙 R312 \"실행 중을 보이는 화면은 AI 호출이 없는 구간(반영 전 점검, 게이트, 대기)을 포함해 진행 중인 묶음 작업(BATCH JOB)을 완료 수, 지금 하는 항목, 대기 사유와 함께 보임\" (원래 지시 2026-11-30 16:18 \"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?\") · tools/VibeManager/orchestra.js:1138 const own=(m.procs||0)+(m.claude?1:0); const v=window._vmw||0; const n=own+v; c.style.display=n?'':'none';",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "drawBusy 에 bjD 의 st, prog 가 있으면 'BATCH JOB 완료/전체 단계(또는 지금 항목, 대기 사유)' 를 더하고 paintBatch 끝에서도 drawBusy 호출. Workbench 체인(d.chains) 수도 더하되 VMW 와 이중 집계는 c.job 으로 뺌. 1118줄 칩은 AI 가 없고 BATCH JOB 이 있으면 'BATCH JOB n/N' 을 보임",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T21:14:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T21:21:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3238, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self2114"
+    },
+    {
+      "at": "2026-12-01T21:21:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T21:31:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3261, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T21:31:47+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/te (node --check orchestra.js 는 SYNTAX_OK, t_webview_syntax.js 는)"
+    },
+    {
+      "at": "2026-12-01T21:31:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 21:22:02): node --check SYNTAX_OK, doc_style 'orchestra.js | 문장 94 | 위반 0', t_orch_bjrun.js ALL PASS 28건, t_webview_syntax.js ALL PASS. 나머지 시험 15개의 반영 전 값은 미측정(명령이 막힘). → 반영 뒤(21:23:01): node --check SYNTAX_OK, doc_style 'orchestra.js | 문장 94 | 위반 0', t_orch_bjrun.js ALL PASS 36건, t_ · 변경 15개 파일 · 대상 목록 밖 변경 8개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/verify/SSP0014/_unverified_plan.md, tools/Harness/plan_state.json, Doc/verify/SCP0028/diff/P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP__45.md",
+      "log": ".vibe\\logs\\2026-12-01T21-21-35_20261130173533SELF_claude_orch.log",
+      "sec": 208,
+      "costUsd": 1.0478291,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/SSP0014/_unverified_plan.md",
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/verify/SCP0028/diff/P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP__45.md",
+        "Doc/verify/SCP0028/e2e/load_samples.csv",
+        "Doc/verify/SSP0005/e2e/load_samples.csv",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T21:32:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T21:31:42+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    },
+    {
+      "at": "2026-12-02T06:54:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중을 보이는 화면은 AI 호출이 없는 구간(반영 전 점검, 게이트, 대기)을 포함해 진행 중인 묶음 작업(BATCH JOB)을 완료 수, 지금 하는 항목, 대기 사유와 함께 보임 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R312|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796127245580,
+  "autoFp": "90778f53f0",
+  "applyStartMs": 1796127694807,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node --check orchestra.js 는 SYNTAX_OK, t_webview_syntax.js 는 rc 0 으로 통과. node test/run_all.js 는 같은 묶음의 안과 편집이 섞여 실행 금지라 VMO 게이트 몫. 대신 targets 의 시험 17개를 하나씩 실행해 17개 rc 0, FAIL 줄 0",
+      "status": "closed",
+      "at": "2026-12-01T21:25:06+09:00",
+      "closedAt": "2026-12-01T21:32:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T21:31:42+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T21:25:06+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3261, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self2114",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796128307689,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check orchestra.js 는 SYNTAX_OK, t_webview_syntax.js 는 rc 0 으로 통과. node test/run_all.js 는 같은 묶음의 안과 편집이 섞여 실행 금지라 VMO 게이트 몫. 대신 targets 의 시험 17개를 하나씩 실행해 17개 rc 0, FAIL 줄 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_bjrun.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 21:22:02): node --check SYNTAX_OK, doc_style 'orchestra.js | 문장 94 | 위반 0', t_orch_bjrun.js ALL PASS 28건, t_webview_syntax.js ALL PASS. 나머지 시험 15개의 반영 전 값은 미측정(명령이 막힘). → 반영 뒤(21:23:01): node --check SYNTAX_OK, doc_style 'orchestra.js | 문장 94 | 위반 0', t_orch_bjrun.js ALL PASS 36건, t_webview_syntax.js rc 0, targets 시험 17개 rc 0(시각 미기록). 새 시험을 반영 전 백업 orchestra.js.bak_20261201_self2114 에 돌리면 R312 8건 FAIL(rc 1) → 반영 뒤 8건 PASS. 줄바꿈: orchestra.js CR 1304, LF 1304 → CR 1308, LF 1308, 0x08 0개.",
+    "note": "evidence 의 줄 번호 1138(drawBusy)은 반영 전 1164, 칩 1118줄은 반영 전 1142였음. VM 창을 다시 로드한 실화면은 미확인. 임시 파일 C:/Users/LG/AppData/Local/Temp/r312_tests.py 와 백업을 복사한 임시 폴더 1개가 저장소 밖에 남음."
+  },
+  "snap": "prop_20261130173533_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

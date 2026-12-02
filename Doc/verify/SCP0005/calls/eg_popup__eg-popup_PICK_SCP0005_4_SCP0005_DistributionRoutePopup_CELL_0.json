@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1938,
-  "at": "2026-11-27T03:15:15.521Z",
+  "dur": 1435,
+  "at": "2026-11-30T14:02:40.207Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 862,
-  "at": "2026-11-27T03:15:19.303Z",
+  "dur": 487,
+  "at": "2026-11-30T14:02:44.059Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID"
  }

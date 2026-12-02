@@ -207,3 +207,20 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 | DMF0082 단가 월 SUM 칸, 그 달에 수량이 없는 경우(11-26 13:3x) | 종전처럼 그 달 단가 전체 평균을 표시. Monthly 조회에서는 이 칸이 단가 입력 칸이라 빈칸으로 두면 수량 없는 달의 단가가 안 보임 | 사용자 요청은 '수량 없으면 평균 대상에서 제외'. 15행 기대값 798.260 은 수량 있는 달 사례 | PKG_DMF0082 M_ 단가 식에서 ELSE 를 NULL 로 바꾸면 빈칸 | 미확인 |
 | DMF0082 단가 주(W_) SUM 칸 | 바꾸지 않음. Weekly 조회에서 W_ 칸이 단가 입력 칸이고, SP 는 조회 Bucket 값을 받지 않아 Daily 조회 때만 다르게 계산할 수 없음 | P_DMF0082_GET_MAIN_DATA 인자 16개에 Bucket 없음 | W_ 단가 식도 M_ 과 같은 CASE 로 바꿈 | 미확인 |
 | DMF0082 평균 판단에 쓰는 수량 메저 | MKT_FCST, MKT_FCST_PP, MKT_FCST_RP_CAR, MKT_FCST_RP_CELL, SCM_FCST, RTF_SYS_RP, RTF_SYS_RP_CAR, RTF_SYS_RP_CELL, RTF_SCP, TMM_FCST(값 0 제외). Cust. FCST, Balance, In-Transit, VMI, AS, Fcst Gap, Amt 는 넣지 않음 | 사용자 예시 'MKT_FCST, SCM_FCST, RTF 등' · SCM_MST_SHEET_MEASURE DMF0082 26행 | PKG QW_ 목록 수정 | 미확인 |
+
+## 2026-11-30 11:4x SSP0003 승인자 빈 값 보완 권장안 진행
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| 승인자가 사용자 마스터에 없는 요청 1건(R20261106553066, yeji.yang) | SCM_ADM_USER_M 에 yeji.yang 1행 적재, 권한 그룹 없음 | AS-IS TB_FX_User 에 있고 TO-BE SCM_ADM_USER_M 에 없음. AS-IS 화면 값 양예지(yeji.yang) | Doc/verify/SSP0003/apply_20261130_1145/99_ROLLBACK_USER_M.sql | 미확인 |
+| 승인자가 사용 안 함인 요청(85,750건, 예 R20261103552519 pokal)의 목록 Approval | 빈 값 유지 | AS-IS 조회 SP 가 UseYN = 'Y' 만 이름 표시. AS-IS 도 같은 85,750건 빈 값 | 변경 없음 | 미확인 |
+| TO-BE 사용자 마스터에 없는 나머지 37명 | 적재 안 함 | 승인자로 쓰인 유효 요청 0건. 계정 37건 추가는 요청 밖 | 변경 없음 | 미확인 |
+| 목록 부서명 3열 빈 값(SSP0003, SSP0202 공용 Dept 콤보) | 화면이 언어 값을 안 보내면 로그인 언어를 씀 | 11-30 11:41 호출 로그 CASE '' WHEN 'KO', 부서명 21,518건 NULL | Doc/verify/SSP0003/apply_20261130_1145/98_ROLLBACK_CMBO_DEPT.sql | 미확인 |
+| 11-30 13:37 Contribution Sales 분석서, UI 설계서의 화면 ID | 메뉴 ID DMF0043_01 로 작성. 화면 대응표의 DMF0043_02 는 고치지 않음 | 사내 메뉴 DMF0043_01, DMF0043_02 0건. 캡처 = 화면 정의서 11쪽, 매뉴얼 DMF0043_01.png 와 SHA1 같음 | Doc/UIDesign/DMF0043_01 과 문서 2개 삭제 | 미확인 |
+
+## 2026-12-01 21:55 SSP0014 미검증 해소 라운드 5 권장안 진행
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| 등록되지 않은 사용자 알림을 8칸 모두 없는 값으로 확인 | 저장 요청은 막고 확인 조회만 보냄 | SSP0014_ShipmentModelPIC.cs:441~493 | lookupguard.ts, _trace.spec.ts 백업 bak_20261201_ssp14u |
+| 저장 버튼에서만 부르는 조회는 조회조건 근거에서 뺌 | 전 화면 적용(9화면 17개) | actions_entries.csv, endpoints.csv | judge.py 백업 bak_20261201_ssp14u |
+| 부르는 곳 없는 메서드의 셀 형식은 사실에서 뺌 | 전 화면 적용(18화면 53행) | SSP0014_ShipmentModelPIC.cs:365 주석 | facts_cellrules.py 백업 bak_20261201_ssp14u |

@@ -1,0 +1,4 @@
+﻿sheet,btn,proc,params,write,read,source
+dataType,SEARCH,PKG_DMF0072.P_DMF0072_GET_DATA_TYPE_LIST,,,SCM_ADM_LOOKUP_MASTER_DETAIL,Y
+main,SAVE,PKG_DMF0072.P_DMF0072_SAVE_NNMASTER_MAPPING,"divisionId, companyId, actType, custFcstType, endCustomer, custUnload, custPlant, soldto, shipto, projectCode, scmSiteId, fcstType, incoterms, domExp, custItemId, mdmCode, mappingItemId, mappingItemIdOriginal, activeFlag, validFrom, validTo, sesUserId",DM_CUST_MODEL_MAPPING_M,,Y
+main,SEARCH,PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING_WRAPPER,"dataTypeCode, divisionId, deptId, endCustomer, scmSiteId, projectCode, itemId, sesUserId, mnuId",,,Y

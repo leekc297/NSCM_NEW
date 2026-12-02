@@ -1,0 +1,29 @@
+{
+  "id": "20261201145838_SELF",
+  "at": "2026-12-01T14:58:38+09:00",
+  "ms": 1796104718911,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen_candidate_scan.py 모르는 옵션을 막는 분기 추가",
+  "title": "gen_candidate_scan.py 모르는 옵션을 막는 분기 추가",
+  "evidence": "main 이 모르는 '-' 인자를 막지 않고 work_GENCAND.json 을 씀. 반영 전 T6 묶음에 나옴",
+  "targets": [
+    "tools/Harness/verify/gen_candidate_scan.py"
+  ],
+  "before_after": "전: 모르는 옵션을 무시하고 실행. 후: --selftest, --out, --if-changed, --days 밖의 '-' 인자면 사용법을 출력하고 종료 코드 2",
+  "verify": "gen_candidate_scan.py --selftest, 모르는 옵션으로 실행해 종료 코드 2 와 결과 파일 변경 없음 확인",
+  "rollback": "gen_candidate_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

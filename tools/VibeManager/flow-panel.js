@@ -31,15 +31,23 @@ const has = f => fs.existsSync(f);
 const rd = f => has(f) ? fs.readFileSync(f, 'utf8') : '';
 
 function targets(p) {
-  // 대상 = Recon 대조표 in_target=Y 또는 status 가 누락-ToBe/OK/재확인 + Doc/gen 에 있는 ID (검증용 포함)
+  // 대상 = Recon 대조표 in_target=Y 또는 status 가 누락-ToBe/OK/재확인 + Doc/gen/<ID>/register.json 이 있는 ID (검증용 포함 · R316 폴더 이름만으로는 넣지 않음)
   const rec = csvObjs(path.join(p.reconOutDir, '대사표_화면.csv'));
   const ids = new Map();
   for (const r of rec) { const id = (r.tobe_id || r.asis_id || '').toUpperCase(); if (!id) continue; const tgt = r.in_target === 'Y' || /누락-ToBe|^OK|재확인|검토필요/.test(r.status || ''); if (tgt) ids.set(id, { id, asis: r.asis_id, title: r.title || '', status: r.status || '', reason: r.reason || '' }); }
-  if (has(p.genDir)) for (const d of fs.readdirSync(p.genDir)) if (/^[A-Z]{2,4}\d{4}/.test(d) && !ids.has(d)) ids.set(d, { id: d, asis: d, title: '', status: '(Doc/gen)', reason: '' });
+  if (has(p.genDir)) for (const d of fs.readdirSync(p.genDir)) if (/^[A-Z]{2,4}\d{4}/.test(d) && !ids.has(d) && has(path.join(p.genDir, d, 'register.json'))) ids.set(d, { id: d, asis: d, title: '', status: '(Doc/gen)', reason: '' });
   // 2026-11-20 사용자 지시 'UI 명칭 누락분 현재 메뉴에서 찾아 채움': 대사표에 없어 명칭이 빈 화면(Doc/gen 만 있는 화면 41개 실측)은 TO-BE 메뉴(Doc/tobefacts/db/menu.csv mnu_desc) 명칭으로
   try { const mf = path.join(p.tobeOutDir || path.join(p.root || '', 'Doc', 'tobefacts'), 'db', 'menu.csv'); if ([...ids.values()].some(x => !x.title) && has(mf)) { const mn = new Map(csvObjs(mf).map(r => [String(r.mnu_id || '').toUpperCase(), String(r.mnu_desc || '').trim()])); for (const x of ids.values()) if (!x.title && mn.get(x.id)) x.title = mn.get(x.id); } } catch { /* 메뉴 파일 없음 = 명칭 비움 유지 */ }
-  return [...ids.values()].sort((a, b) => a.id.localeCompare(b.id));
+  // 개선안 20261130154216_SELF(R306): 화면 범위 규칙의 제외, ID 바꿈을 여기서 한 번 적용(FLOW, VMW, 화면 명칭 점검이 같은 목록을 씀). 바꿀 ID 가 이미 목록에 있으면 옛 ID 만 뺌. 유지(keep)는 빼지 않음
+  //   사내 메뉴(menu.csv)에 없는 ID 는 빼지 않고 noMenu 표시 → FLOW 머리 확인 목록. 메뉴 파일을 못 읽으면 표시하지 않음
+  const menu = new Map(); try { for (const r of csvObjs(path.join(p.tobeOutDir || path.join(p.root || '', 'Doc', 'tobefacts'), 'db', 'menu.csv'))) { const k = String(r.mnu_id || '').trim().toUpperCase(); if (k) menu.set(k, String(r.mnu_desc || '').trim()); } } catch { /* 메뉴 자료 없음 */ }
+  const rules = screenRules(p); const seen = new Set(ids.keys()); const out = [];
+  for (const t of ids.values()) { const r = rules.get(t.id); if (!r || r.rule === 'keep') { out.push(t); continue; } if (r.rule === 'exclude' || !r.to || seen.has(r.to)) continue; seen.add(r.to); out.push(Object.assign({}, t, { id: r.to, title: menu.get(r.to) || t.title })); }
+  if (menu.size) for (const t of out) if (!menu.has(t.id)) t.noMenu = true;
+  return out.sort((a, b) => a.id.localeCompare(b.id));
 }
+/** 화면 범위 규칙 tools/Harness/rules/vmw_screen_rules.csv(id, rule exclude|alias|keep, to, reason) → Map(id → { rule, to, reason }). 파일 없음 = 규칙 없음 */
+function screenRules(p) { const m = new Map(); const U = s => String(s || '').trim().toUpperCase(); try { for (const r of csvObjs(path.join(p.root || '', 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv'))) if (U(r.id) && /^(exclude|alias|keep)$/.test(r.rule || '')) m.set(U(r.id), { rule: r.rule, to: U(r.to), reason: r.reason || '' }); } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
 function pageDirOf(p, id) { try { const r = JSON.parse(rd(path.join(p.genDir, id, 'register.json'))); return path.join(p.tobeDir, 'features', r.feature, 'src', 'pages', r.pageDir); } catch { return ''; } }
 // 개선안 20261124043431_SELF: UI/DB MODE 게이트 대상 = tools/Harness/gate_baseline.tsv 와 내용이 다른 파일이 있는 화면 폴더(harness-stop-gate.ps1 과 같은 계산).
 //   nscm-fe git status(-uall) 중 features/<f>/src/pages/<dir>/ 파일의 SHA1(없는 파일 = D)이 기준선과 다르면 그 폴더를 바뀐 화면으로 본다. 15초 동안 재사용.
@@ -250,6 +258,7 @@ function body(p, rows, filter, opts) {
   // 2026-11-12 사용자: DB MODE 에서는 Batch Run 을 실행하지 않는다 — 버튼을 흐리게 하고 이유를 툴팁에 적는다(실제 차단은 workbench.flowEnd)
   let dbMode = true; try { dbMode = (JSON.parse(fs.readFileSync(path.join(p.root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^\uFEFF/, '')).repairScope || 'DB_ONLY') !== 'DB_FE'; } catch { }
   const calc = rows.map(r => ({ r, cs: COLS.map(c => cell(c, r.s, en)) }));
+  const noMenu = rows.filter(r => r.noMenu).map(r => r.id);
   const total = rows.length; const done = calc.filter(x => x.cs.every(c => c.v === 'ok')).length; const pct = total ? Math.round(done * 100 / total) : 0;
   const per = COLS.map((c, i) => ({ c, n: calc.filter(x => x.cs[i].v === 'ok').length }));
   const trs = calc.map(({ r, cs }) => `<tr data-id="${esc(r.id)}"><td class="id">${esc(r.id)}${r.asis && r.asis !== r.id ? `<div class="sub">As-is ${esc(r.asis)}</div>` : ''}</td><td class="t">${esc(r.title)}<div class="sub">${esc(r.status)}</div></td>${COLS.map((c, i) => { const x = cs[i]; const name = c.en; return `<td class="fc c ${CLS[x.v]}" tabindex="0" role="button" onkeydown="${FC_KEY}" aria-label="${esc(r.id)} ${esc(name)} ${STN[x.v][en ? 1 : 0]}${x.n ? ' ' + esc(x.n) : ''}" title="${esc(name)}${x.tip ? ' — ' + esc(x.tip) : ''} — ${L('클릭', 'click')}: ${esc(x.task)}" data-task="${esc(x.task)}" data-id="${esc(r.id)}"><span class="dot ${CLS[x.v]}"></span>${x.n ? `<div class="n">${esc(x.n)}</div>` : ''}</td>`; }).join('')}<td class="fact act"><button class="fbtn${dbMode ? ' off' : ''}" data-act="pipeline" data-id="${esc(r.id)}" title="${dbMode ? L('DB MODE 에서는 실행하지 않습니다. 환경설정에서 작업 모드를 UI/DB MODE 로 바꾸세요', 'Not run in DB MODE — switch Work Mode to UI/DB MODE in Settings') : L('일괄 작업. 페이지가 있으면 자동 보완, 테스트, 문서까지. 없으면 새 화면 전체', 'Batch run — existing page → auto fix → tests & docs / none → whole new-screen flow')}">${IC.play}Batch Run</button></td></tr>`).join('');
@@ -260,7 +269,8 @@ function body(p, rows, filter, opts) {
       <button class="fl-ib" id="flow-rf" title="${L('새로고침', 'Refresh')}">${IC.refresh}${L('새로고침', 'Refresh')}</button>${opts && opts.csv ? `<button class="fl-ib" id="flow-csv" title="CSV">${IC.save}CSV</button>` : ''}</div>
     <div class="bar"><div style="width:${pct}%"></div></div>
     <div class="stages">${per.map(x => `<div class="sg" title="${esc(x.c.en)}${en ? '' : ' (' + esc(x.c.ko) + ')'} ${x.n}/${total}"><span class="sl">${esc(x.c.en)}</span><span class="sv">${x.n}<i> / ${total}</i></span><span class="sb"><span style="width:${total ? Math.round(x.n * 100 / total) : 0}%"></span></span></div>`).join('')}</div>
-    <div class="legend"><span><i class="dot ok"></i>${L('완료', 'Done')}</span><span><i class="dot warn"></i>${L('부분/확인', 'Partial / check')}</span><span><i class="dot bad"></i>${L('실패(BLOCK/NEEDS_HUMAN)', 'Failed (BLOCK/NEEDS_HUMAN)')}</span><span><i class="dot none"></i>${L('없음', 'None')}</span><span>${L('셀 클릭 = 그 단계 작업 실행', 'Click a cell to run that stage')}</span></div>
+    <div class="legend"><span><i class="dot ok"></i>${L('완료', 'Done')}</span><span><i class="dot warn"></i>${L('부분/확인', 'Partial / check')}</span><span><i class="dot bad"></i>${L('실패(BLOCK/NEEDS_HUMAN)', 'Failed (BLOCK/NEEDS_HUMAN)')}</span><span><i class="dot none"></i>${L('없음', 'None')}</span><span>${L('셀 클릭 = 그 단계 작업 실행', 'Click a cell to run that stage')}</span></div>${noMenu.length ? `
+    <div class="legend"><span>${L('확인 목록(사내 메뉴에 없는 ID)', 'To check (not in menu)')} <b>${noMenu.length}</b>: ${esc(noMenu.join(', '))}</span></div>` : ''}
   </div>
   <div class="fl-wrap"><table class="flow-tbl"><thead><tr><th>Screen</th><th>Title / Status</th>${COLS.map(c => `<th class="c">${esc(c.en)}</th>`).join('')}<th></th></tr></thead><tbody>${trs || `<tr><td colspan="99" class="hint">${L('대상 없음. 대조표/Doc/gen 미생성', 'No targets — recon table / Doc/gen not generated')}</td></tr>`}</tbody></table></div>
 </div>`;
@@ -327,4 +337,4 @@ function refresh() { if (panel) open._api && open(open._api); }
 // 워크벤치 내부 탭용: 전체 HTML 문서가 아닌 콘텐츠 영역만 반환
 function innerHtml(p, filter) { return body(p, loadRows(p, filter), filter, {}); }
 
-module.exports = { open, html, refresh, STAGES, COLS, stageStatus, targets, innerHtml, FLOW_CSS };
+module.exports = { open, html, refresh, STAGES, COLS, stageStatus, targets, screenRules, innerHtml, FLOW_CSS };

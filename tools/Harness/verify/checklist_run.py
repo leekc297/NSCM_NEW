@@ -16,7 +16,7 @@
     - 그 행들이 --only 가 다시 돌리는 E2E 시험(@verify·@trace·@snap)으로 판정되는 행: 차등 검증(source ASIS_DIFF)·팝업 권한 검사기(EG-)·E2E 4종(ES-) 행이 없음
       (--only 는 eg·diff 단계와 E2E 4종을 건너뛴다 · run_verify.py --only 설명)
     - run_verify --only 가 시험을 찾음(종료코드 3 = 이 규칙 시험 없음 → 전체로 다시)
-  종료코드 = run_verify 종료코드(0 정상 · 10 검사기 게이트 경고) · 분류 실패는 무시(결과 파일 없음은 체인 검증이 잡는다)
+  종료코드 = run_verify 종료코드(0 정상 · 10 검사기 게이트 경고 · 13 엔진 점검 차단 = 재시도, 미검증 분류 없음) · 분류 실패는 무시(결과 파일 없음은 체인 검증이 잡는다)
 
   작업 재개(2026-11-20, --resume 또는 환경변수 VM_RESUME=1): Doc/verify/<ID>/_cl_resume.json(인자, 시작 시각, 범위 결정, CheckList 측정 끝 여부)으로
     CheckList 측정(run_verify)이 같은 실행에서 끝났으면(run_verify.result.json 완료, 시작 시각 이후) 미검증 분류부터. 아니면 run_verify 에 재개 신호(VM_RESUME=1)를 넘겨 끊긴 단계부터.
@@ -27,6 +27,7 @@ import argparse, csv, datetime, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 WORK = ('엔진', '대조표', '판단', '자동')
+RC_BLOCKED = 13   # run_verify 엔진 점검 차단(2026-12-01 개선안 20261130215841_VISION_2) — 재시도, 미검증 분류를 하지 않고 이 코드로 끝냄
 
 
 # 2026-11-26 개선안 20261126083525_SELF_3(R234): 하위 단계(수정분 범위 결정, 측정, 미검증 분류, 문서 생성)마다 시작 시각과 소요를
@@ -155,7 +156,9 @@ def settle_state(mid, kind, rc):
         rows = [r for r in csv.DictReader(open(os.path.join(vd, 'unverified_triage.csv'), encoding='utf-8-sig')) if r.get('actor') in WORK]
     except OSError:
         rows = []
-    if act == 0:
+    if rc == RC_BLOCKED:   # 측정 전 차단이라 지난 분류 값으로 통과시키지 않음
+        ready, why = 0, f'엔진 점검 차단(rc {rc})으로 해소 확인 재측정 못 함 · 남은 처리 대상 {act}행(지난 분류)'
+    elif act == 0:
         ready, why = 1, '처리 대상 0 · 재검증 진행'
     elif act is None:
         ready, why = 0, '분류 결과 없음'
@@ -210,10 +213,14 @@ def gate(mid):
     """2026-11-25 해소 게이트: 해소 원장(unverified_worklist) 열린 행 0 이면 통과. 원장이 없으면 종전 해소 확인 결과(unverified_settle.json)"""
     rows, m = wl_refresh(mid)
     if rows:
+        import unverified_resolve as U
+        gd = [w for w in rows if w['state'] == 'open' and w['kind'] == '가이드']
         if not m['open']:
             print(f"[OK] 미검증 해소 게이트 통과: 해소 원장 {m['total']}행 중 열린 행 0 · 닫힘·결정 {m['closed']} · AI 후보 열림 {m.get('open_ai', 0)}(판정 영향 없음, 보완 후보)", flush=True)
+            if gd:
+                print(f"[INFO] FE 가이드로 남긴 {len(gd)}행은 미검증 그대로(DB MODE, 화면 폴더 수정 뒤 재측정): {', '.join(w['row_id'] for w in gd[:20])}", flush=True)
             return 0
-        op = [w for w in rows if w['state'] == 'open' and w['kind'] not in ('집계', 'AI후보', '다음측정')]
+        op = U.wl_blocking(mid, rows)
         print(f"[ERROR] 미검증 해소 전: 열린 행 {len(op)} — 행마다 시도 횟수와 닫는 방법", flush=True)
         for w in op[:40]:
             print(f"  - {w['row_id']} {w['rule_id']} · 유형 {w['kind']} · 시도 {w.get('tries') or 0}회 · {w.get('close_by', '')[:80]}", flush=True)
@@ -410,7 +417,7 @@ def main():
                 print('[INFO] --only 로 잴 시험이 없는 규칙이 있음(rc 3) → 이 단계는 재측정 없이 분류만. 남은 행은 전체 재측정으로만 잼', flush=True); rc = 0; settle_kind = 'fullonly'
             elif rc in (0, 10):
                 settle_measured = True; settle_kind = 'measured'
-            else:
+            elif rc != RC_BLOCKED:
                 print(f'[ERROR] 해소 확인 재측정 rc={rc} → 반복 끝, 남은 행은 재검증 단계에서 잼', flush=True)
         else:
             print(f'[INFO] 해소 확인 재측정 없음 — {why}', flush=True); rc = 0; settle_kind = 'fullonly' if '규칙 ID 없음' in why else 'measured'
@@ -438,10 +445,13 @@ def main():
     if rc is None:
         print(f'[작업 {jobs - 1}/{jobs}] CheckList 전체(run_verify)', flush=True)
         rc = run_rv([])
-    print(f'[작업 {jobs}/{jobs}] 미검증 분류(unverified_resolve)', flush=True)
-    t0_ur = time.time()
-    rc_ur = run(['py', ur, mid] + (['--settle'] if a.settle else []))   # 2026-11-25 사용자 1단계: CheckList 단계에서도 미검증을 스스로 보완 → 담당 '자동'(시간 초과·측정 경로 실패·결과 없음) 행을 바로 다시 잼
-    tm_add('미검증 분류', 'unverified_resolve.py', t0_ur, rc_ur)
+    if rc == RC_BLOCKED:
+        print(f'[ERROR] 엔진 점검 차단(rc {rc}) → 재시도, 미검증 분류, 재측정 없이 끝냄. 검증 도구를 고친 뒤 다시 실행', flush=True)
+    else:
+        print(f'[작업 {jobs}/{jobs}] 미검증 분류(unverified_resolve)', flush=True)
+        t0_ur = time.time()
+        rc_ur = run(['py', ur, mid] + (['--settle'] if a.settle else []))   # 2026-11-25 사용자 1단계: CheckList 단계에서도 미검증을 스스로 보완 → 담당 '자동'(시간 초과·측정 경로 실패·결과 없음) 행을 바로 다시 잼
+        tm_add('미검증 분류', 'unverified_resolve.py', t0_ur, rc_ur)
     if a.settle and not settle_measured:
         tp = os.path.join(ROOT, 'Doc', 'verify', mid, 'unverified_triage.json')
         try:
@@ -455,6 +465,8 @@ def main():
     if a.settle:
         st = settle_state(mid, settle_kind, rc)
         print(f"[{'OK' if st['ready'] else 'INFO'}] 해소 상태: {st['why']}", flush=True)
+    if rc == RC_BLOCKED:
+        return rc   # 아래 건수는 지난 분류 값이라 적지 않음
     if rc == 0:
         try:
             os.remove(cl_path(mid))   # 2026-11-20 작업 재개: 정상 종료면 진행 기록 삭제(실패로 끝나면 남겨 다음 재개가 씀)
@@ -471,5 +483,85 @@ def main():
     return rc
 
 
+def selftest():
+    """2026-12-01 개선안 20261130215841_VISION_2: 가짜 run_verify, unverified_resolve 로 13(엔진 점검 차단)과 3(잴 시험 없음) 갈래 시험. 임시 폴더만 씀"""
+    import contextlib, io, shutil, tempfile
+    global HERE, ROOT
+    ok = True
+
+    def chk(n, c, x=''):
+        nonlocal ok
+        print('PASS' if c else 'FAIL', n, '' if c else x); ok &= bool(c)
+    d = tempfile.mkdtemp(); sv = (HERE, ROOT, list(sys.argv), list(sys.path), dict(TM)); mid = 'ZZZ0001'
+    vd = os.path.join(d, 'Doc', 'verify', mid); lg = os.path.join(d, 'calls.txt')
+    ev = {k: os.environ.pop(k, None) for k in ('VM_RESUME', 'VERIFY_SKIP_DOCS', 'FAKE_RV_ONLY', 'FAKE_RV_FULL')}
+    old_m = {k: sys.modules.pop(k, None) for k in ('delta_scope', 'unverified_resolve')}
+
+    def w(name, text):
+        with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
+            f.write(text)
+
+    def case(opts, only, full, acts=2):
+        """(종료 코드, run_verify 호출 목록, 분류 호출 수, unverified_settle.json)"""
+        shutil.rmtree(vd, ignore_errors=True); os.makedirs(vd)
+        if os.path.exists(lg):
+            os.remove(lg)
+        json.dump({'actionable': acts, 'stalled': False, 'continue': 1, 'human': 0, 'after': {'total': 2}}, open(os.path.join(vd, 'unverified_triage.json'), 'w', encoding='utf-8'))
+        with open(os.path.join(vd, 'unverified_triage.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+            cw = csv.DictWriter(f, fieldnames=['row_id', 'rule_id', 'class', 'actor', 'remedy', 'source', 'target', 'evidence']); cw.writeheader()
+            for i in range(2):
+                cw.writerow({'row_id': f'V-{i}', 'rule_id': 'A1', 'class': '검사기공백', 'actor': '엔진', 'source': 'RULE'})
+        os.environ.update(FAKE_RV_ONLY=str(only), FAKE_RV_FULL=str(full)); sys.argv = ['checklist_run.py', mid, *opts]
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = main()
+        ls = open(lg, encoding='utf-8').read().split('\n') if os.path.exists(lg) else []
+        try:
+            st = json.load(open(os.path.join(vd, 'unverified_settle.json'), encoding='utf-8'))
+        except (OSError, ValueError):
+            st = {}
+        return rc, [x for x in ls if x.startswith('rv')], sum(x.startswith('ur') for x in ls), st
+    try:
+        HERE = ROOT = d
+        w('run_verify.py', f"import os, sys\nopen({lg!r}, 'a', encoding='utf-8').write('rv ' + ' '.join(sys.argv[2:]) + '\\n')\nsys.exit(int(os.environ['FAKE_RV_ONLY' if '--only' in sys.argv else 'FAKE_RV_FULL']))\n")
+        w('unverified_resolve.py', f"def wl_read(mid):\n    return [], {{}}\n\n\nif __name__ == '__main__':\n    open({lg!r}, 'a', encoding='utf-8').write('ur\\n')\n")
+        w('delta_scope.py', "def decide(mid):\n    return {'mode': 'partial', 'rules': ['A1'], 'stages': [], 'stage_rules': [], 'why': '시험'}\n")
+        for nm, opts in (('전체', []), ('수정분', ['--delta']), ('재수행', ['--recheck']), ('해소 확인', ['--settle']), ('문서', ['--docs'])):
+            r = case(opts, 13, 13)
+            chk(f'차단 13({nm}): run_verify 1회, 분류 0회, 종료 코드 13', r[0] == 13 and len(r[1]) == 1 and r[2] == 0, str(r[:3]))
+            if '--settle' in opts:
+                chk('차단 13(해소 확인): kind failed, ready 0, 반복 끝(continue 0)', r[3].get('kind') == 'failed' and r[3].get('ready') == 0 and r[3].get('continue') == 0, str(r[3]))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    g_ = gate(mid)
+                chk('차단 13(해소 확인): 게이트 종료 코드 1', g_ == 1)
+        r = case(['--settle'], 13, 13, acts=0)
+        chk('차단 13(해소 확인): 지난 분류가 처리 대상 0 이어도 ready 0', r[0] == 13 and r[3].get('ready') == 0, str(r[3]))
+        r = case(['--settle'], 3, 0)
+        chk('3(해소 확인): 종전대로 fullonly, ready 1, 분류 1회, 종료 코드 0', r[0] == 0 and len(r[1]) == 1 and r[2] == 1 and r[3].get('kind') == 'fullonly' and r[3].get('ready') == 1, str(r))
+        for nm, opts in (('수정분', ['--delta']), ('재수행', ['--recheck'])):
+            r = case(opts, 3, 0)
+            chk(f'3({nm}): 종전대로 전체 1회 더, 분류 1회', r[0] == 0 and len(r[1]) == 2 and '--only' not in r[1][1] and r[2] == 1, str(r[:3]))
+            r = case(opts, 3, 13)
+            chk(f'3 뒤 전체에서 차단 13({nm}): 분류 0회, 종료 코드 13', r[0] == 13 and len(r[1]) == 2 and r[2] == 0, str(r[:3]))
+        r = case([], 0, 7)
+        chk('다른 실패 7: 종전대로 분류 1회', r[0] == 7 and r[2] == 1, str(r[:3]))
+        r = case([], 0, 0)
+        chk('정상 0: 분류 1회', r[0] == 0 and r[2] == 1, str(r[:3]))
+    finally:
+        HERE, ROOT = sv[0], sv[1]; sys.argv = sv[2]; sys.path[:] = sv[3]; TM.clear(); TM.update(sv[4])
+        for k, v in old_m.items():
+            sys.modules.pop(k, None)
+            if v is not None:
+                sys.modules[k] = v
+        for k, v in ev.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+        shutil.rmtree(d, ignore_errors=True)
+    print('selftest', 'OK' if ok else 'FAIL')
+    return 0 if ok else 1
+
+
 if __name__ == '__main__':
+    if '--selftest' in sys.argv[1:2]:   # engine_selfcheck SELFTEST_PY 가 부름
+        sys.exit(selftest())
     sys.exit(main())

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 4069,
-  "at": "2026-11-27T02:06:36.375Z",
-  "user": "brightboy",
+  "dur": 1455,
+  "at": "2026-11-30T13:25:38.466Z",
+  "user": "bindy122678",
   "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 3136,
-  "at": "2026-11-27T02:06:41.278Z",
-  "user": "brightboy",
+  "dur": 580,
+  "at": "2026-11-30T13:25:41.862Z",
+  "user": "bindy122678",
   "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
  }
 ]

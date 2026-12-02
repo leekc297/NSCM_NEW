@@ -18,7 +18,7 @@
       소량 기준 기본값 ABS=10건 · PCT=5%  (환경변수 VERIFY_LIVE_ROWS_ABS · VERIFY_LIVE_ROWS_PCT 로 바꾼다)
 산출  Doc/verify/<ID>/a1_live.csv 에 '<시트> · AS-IS 실구동' 행 추가(eg_ingest 가 A1 행으로 반입 · 다시 돌리면 그 행만 교체)
       Doc/verify/<ID>/asis_live/live_rows.csv  판정·사유 기록(행을 만들지 않은 경우 포함)
-종료코드: 0 판정 행 기록 · 3 미측정(실측 없음·조건 다름·TO-BE 건수 없음) · 2 인자 오류
+종료코드: 0 판정 행 기록 · 3 미측정(실측 없음·AS-IS 조회 시간 초과·조건 다름·건수 한쪽 없음) · 6 조건 대조 예외(toolhealth_rc.csv 에 넣지 않음) · 2 인자 오류
 """
 import csv, json, os, re, sys
 
@@ -29,6 +29,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception: pass
 ABS = int(os.environ.get('VERIFY_LIVE_ROWS_ABS', '10')); PCT = float(os.environ.get('VERIFY_LIVE_ROWS_PCT', '5')) / 100.0
 TAG = ' · AS-IS 실구동'
+RC_COND_ERROR = 6
 FIELDS = ['menu_id', 'sheet', 'asis_sp', 'verdict', 'asis_rows', 'tobe_rows', 'detail', 'note']
 
 
@@ -109,7 +110,27 @@ def selftest():
     for args, exp in tcases:
         n = timeout_note(*args); ok = bool(n) == exp and (not n or ('원인 SP 확인 필요: ' + (args[2] or '미확인')) in n); bad += 0 if ok else 1
         print(f"{'OK  ' if ok else 'FAIL'} timeout_note{args} = {n!r} (기대 {'미검증' if exp else '없음'})")
-    total = len(cases) + len(tcases)
+    # 종료코드: 임시 폴더를 저장소로 두고 main() 의 조건 대조만 바꿔 끼움
+    import shutil, tempfile, types
+    g = globals(); old_p, old_argv, old_path, old_c = P, sys.argv, list(sys.path), sys.modules.get('asis_live_cond'); tmp = tempfile.mkdtemp()
+
+    def boom(*_a): raise ValueError('x')
+    ecases = [('실측 기록 없음', False, None, 3), ('조건 대조 예외', True, boom, RC_COND_ERROR), ('조건 다름', True, lambda *_a: {'cond': '다름'}, 3),
+              ('건수 한쪽 없음', True, lambda *_a: {'cond': '같은 조건', 'asis_rows': 1}, 3)]
+    try:
+        g['P'] = lambda *a: os.path.join(tmp, *a); sys.argv = ['asis_live_rows.py', 'ZZSELFTEST']
+        for name, has, one, exp in ecases:
+            if has:
+                os.makedirs(P('Doc', 'asislive', 'ZZSELFTEST'), exist_ok=True)
+                with open(P('Doc', 'asislive', 'ZZSELFTEST', 'latest.json'), 'w', encoding='utf-8') as f: f.write('{}')
+                sys.modules['asis_live_cond'] = types.SimpleNamespace(one=one)
+            got = main(); ok = got == exp; bad += 0 if ok else 1
+            print(f"{'OK  ' if ok else 'FAIL'} 종료코드 {name} = {got} (기대 {exp})")
+    finally:
+        g['P'] = old_p; sys.argv = old_argv; sys.path[:] = old_path; shutil.rmtree(tmp, ignore_errors=True)
+        if old_c is None: sys.modules.pop('asis_live_cond', None)
+        else: sys.modules['asis_live_cond'] = old_c
+    total = len(cases) + len(tcases) + len(ecases)
     print(f'selftest {total - bad}/{total}')
     return 1 if bad else 0
 
@@ -142,7 +163,7 @@ def main():
         import asis_live_cond as C
         s = C.one(mid, False)
     except Exception as e:
-        rec['note'] = f'조건 대조 실패: {str(e)[:160]}'; return save(3)
+        rec['note'] = f'조건 대조 실패: {type(e).__name__} {str(e)[:160]}'; return save(RC_COND_ERROR)   # 2026-12-01 VMO 20261130213609_SELF: 예외는 설계된 미측정(3)과 구별
     rec['sheet'] = s.get('main_sheet') or ''; rec['asis_sp'] = s.get('main_asis_sp') or ''; rec['asis_rows'] = s.get('asis_rows'); rec['tobe_rows'] = s.get('tobe_rows')
     # R263: 판정 전에 AS-IS 조회 완료 판단과 짝 SP 오류 표시 확인 · 시간 초과 계열이면 비교 행을 만들지 않고 미검증으로 끝냄
     run_dir = s.get('asis_run')

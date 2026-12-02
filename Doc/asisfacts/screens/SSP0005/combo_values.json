@@ -1,6 +1,6 @@
 {
  "screen": "SSP0005",
- "generated": "2026-11-25 01:04:01",
+ "generated": "2026-12-01 20:13:26",
  "vars": {
   "dtMyDivision": {
    "sp": "UP_FX_GetCommonDataList",

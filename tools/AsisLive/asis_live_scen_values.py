@@ -178,6 +178,9 @@ def one(mid, groups, all_values=False):
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). --only= 는 asis_live_screen.py 실측 묶음이 붙이는 인자. 종전에는 --help 도 전 화면 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--run", "--all-values") and not x.startswith("--only=")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     av = sys.argv[1:]; ids = [a.upper() for a in av if not a.startswith("-")]; run = "--run" in av; ALL = not ids; allv = "--all-values" in av
     if not ids: ids = sorted(os.path.basename(os.path.dirname(f)) for f in glob.glob(P("Doc", "asislive", "*", "scenarios_cov.csv")))
     try: groups = [x.get("code") for x in json.load(open(P("Doc", "asislive", "_groups.json"), encoding="utf-8")).get("items") or []]

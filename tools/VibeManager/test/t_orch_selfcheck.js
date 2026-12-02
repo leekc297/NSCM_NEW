@@ -44,6 +44,19 @@ const keys = (r, id) => r.checks[id].items.map(i => i.key);
   r = await sc.run(['S1', 'S3'], '시험 3회');
   incs = watch.list().filter(x => x.rule === 'R12');
   chk('고친 뒤 S1 · S3 통과 · 그 사건 2건 해결 · S4 사건 4건 그대로', r.checks.S1.status === 'ok' && r.checks.S3.status === 'ok' && incs.filter(x => x.status === 'resolved').length === 2 && incs.filter(x => x.status === 'open').length === 4, incs.map(x => `${x.evidence.check}:${x.status}`).join(','));
+  // 개선안 20261201011251_SELF: raised.json 에 없는 열린 R12 사건도 이번 점검 결과로 닫음. 시험 사건은 확인 뒤 지움(뒤 시험의 R12 건수가 바뀌지 않게)
+  { const orphan = (n, check, key, patch) => { const x = watch.raise('R12', { screen: '', sig: `R12|${key}|${n}`, key: check, title: n, detail: '', evidence: { check, key, file: '', result: '' } }); if (patch) watch.update(x.id, patch, null); return x.id; };
+    const stOf = id => watch.get(id).status; const raisedF = path.join(vibeDir, 'orch', 'selfcheck', 'raised.json');
+    const a = orphan('orphanA', 'S1', 'S1|gone.js'); const b = orphan('orphanB', 'S4', 'S4|task|S9.nope'); const c = orphan('orphanC', 'S2', 'S2|t_gone.js');
+    const d = orphan('orphanD', 'S1', 'S1|gone2.js', { status: 'acting', handler: { by: 'autoapply', ref: 'P', at: '' } }); const e = orphan('orphanE', 'S1', 'S1|gone3.js', { status: 'need-user' });
+    const rd0 = fs.readFileSync(raisedF, 'utf8'); r = await sc.run(['S1', 'S4'], '시험 장부에 없는 사건'); const rd1 = fs.readFileSync(raisedF, 'utf8');
+    const la = (watch.get(a).actions || []).slice(-1)[0] || {};
+    chk('(가) 장부에 없는 open R12 사건, 이번 결과에 키 없음 = resolved · 문구 같음', stOf(a) === 'resolved' && la.what === '다시 점검한 결과 S1 항목에서 사라짐', JSON.stringify([stOf(a), la]));
+    chk('(나) 같은 키가 이번 결과에 fail 로 있음 = open 유지', keys(r, 'S4').includes('S4|task|S9.nope') && stOf(b) === 'open', stOf(b));
+    chk('(다) 그 점검이 ran 에 없음 = open 유지', stOf(c) === 'open', stOf(c));
+    chk('(라) handler autoapply 인 acting 사건 = acting 유지', stOf(d) === 'acting', stOf(d));
+    chk('(마) need-user 사건 = need-user 유지 · raised.json 그대로', stOf(e) === 'need-user' && rd0 === rd1, stOf(e));
+    for (const id of [a, b, c, d, e]) fs.rmSync(path.join(vibeDir, 'orch', 'incidents', `${id}.json`), { force: true }); }
   // S5 실행 오류: 새 서명 1건 → fail, 같은 서명 다시 점검 = 기준 미만이면 통과
   errlog.note('orch-watch', 'tick', new Error('boom 12'));
   r = await sc.run(['S5'], '시험'); chk('S5 새 오류 서명 = 실패 1건', r.checks.S5.status === 'fail' && r.checks.S5.count === 1 && /새 서명/.test(r.checks.S5.items[0].what), JSON.stringify(r.checks.S5.items));

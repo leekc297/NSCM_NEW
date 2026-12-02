@@ -1,0 +1,148 @@
+{
+  "id": "20261130225443_SELF",
+  "at": "2026-11-30T22:54:43+09:00",
+  "ms": 1796046883271,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/ssp_it_precheck/gen_sql_files.py|사전점검검증쿼리oraclemssql파일이쿼리마다손으로실행하고결과를옮기는방",
+  "title": "사용자 지시 R315 같은 문제: tools/Analysis/ssp_it_precheck/gen_sql_files.py:39 사전점검 검증쿼리 Oracle, MSSQL 파일이 쿼리마다 손으로 실행하고 결과를 옮기는 방식. 일괄 실행, SPOOL, 쿼리별 결과 파일이 없음",
+  "evidence": "규칙 R315 \"로컬, 사내에서 시험한 케이스를 클라우드에서 다시 실행할 SQL 생성기는 종류별 일괄 실행 파일과 케이스별 결과 증빙 파일 추출을 함께 만들고, 한 케이스가 오류여도 다음 케이스로 진행하며 멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀\" (원래 지시 2026-11-30 21:23 \"오늘 로컬 오라클에서의 작업의 항목으로 내일 클라우드에서 종류별로 1.건너뜀, 2.오류, 3.알림에 대한 케이스별 실행을 하고 결과에 대한 증빙을 추출할 예정입니다. 이를 위해서 클라우드에서 일괄 실행할 수 있는 쿼리를 생성해주세요. 지금 생성해도 되고 아니면 22시 이후 실행 하고 결\") · tools/Analysis/ssp_it_precheck/gen_sql_files.py:39 '-- 실행 : DBeaver 에서 쿼리 하나씩(커서를 쿼리 안에 두고 Ctrl+Enter). 값을 바꿀 때는 각 쿼리 맨 위 WITH PRM 줄만 고침',",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+  ],
+  "before_after": "Oracle 검증쿼리에 일괄 실행 파일을 추가함. 쿼리마다 PROMPT [VQ-번호], SPOOL 로 결과를 남기고 WHENEVER SQLERROR CONTINUE 로 다음 쿼리를 진행함. 현재 DBeaver 파일과 데이터 산출 실행 명령 파일(한꺼번에 실행 금지)은 그대로 둠",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/ssp_it_precheck/gen_sql_files.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:44:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:45:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:37:06), 정의 정합 통과 · 백업 태그 20261201_self1744"
+    },
+    {
+      "at": "2026-12-01T17:45:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:47:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201174743_SELF"
+    },
+    {
+      "at": "2026-12-01T18:00:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T18:00:00+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 1회 실행). 웹뷰 파일이 아니라 t_we)"
+    },
+    {
+      "at": "2026-12-01T18:00:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 → 반영 뒤. 일괄 실행 파일 0개 → 1개(python gen_sql_files.py 20261201 ... --no-db, 출력: 쿼리 27 · PROMPT 27 · SPOOL 27 · SPOOL OFF 27 · 원문 불일치 0 · 2499 초과 줄 0). 기존 3개 파일은 chk.py 비교에서 반영 전후 같음(생성 시각 줄 제외). sqlplus_dryrun.py(ZIOUI1, 2026-12-01 17:46): 종료코드 0 · 오류 줄 1(테이블명을 틀리게 바꾼 쿼리의 ORA-00942), 뒤의 VQ-33, VQ-34 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-01T17-45-16_20261130225443SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.2508578999999997,
+      "files": [
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/ssp_it_precheck/lookup_merge_gen.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Analysis/ssp_batch_vt/gen.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "로컬, 사내에서 시험한 케이스를 클라우드에서 다시 실행할 SQL 생성기는 종류별 일괄 실행 파일과 케이스별 결과 증빙 파일 추출을 함께 만들고, 한 케이스가 오류여도 다음 케이스로 진행하며 멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀 규칙을 tools/Analysis/ssp_it_precheck/gen_sql_files.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R315|tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796114654612,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796114716070,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 1회 실행). 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 생성기 --no-db 실행과 SQL*Plus 시험을 함",
+      "status": "closed",
+      "at": "2026-12-01T17:47:44+09:00",
+      "closedAt": "2026-12-01T18:12:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:47:44+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1744",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796115600852,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 1회 실행). 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 생성기 --no-db 실행과 SQL*Plus 시험을 함"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 일괄 실행 파일 0개 → 1개(python gen_sql_files.py 20261201 ... --no-db, 출력: 쿼리 27 · PROMPT 27 · SPOOL 27 · SPOOL OFF 27 · 원문 불일치 0 · 2499 초과 줄 0). 기존 3개 파일은 chk.py 비교에서 반영 전후 같음(생성 시각 줄 제외). sqlplus_dryrun.py(ZIOUI1, 2026-12-01 17:46): 종료코드 0 · 오류 줄 1(테이블명을 틀리게 바꾼 쿼리의 ORA-00942), 뒤의 VQ-33, VQ-34 실행됨, 결과 파일 3개. 파일 CR 0, 0x08 0건. run_all.js 미실행",
+    "note": "SQL*Plus 실행은 쿼리 2개와 틀린 쿼리 1개만 확인, 나머지 25개는 미검증. R315 의 끝난 쿼리 건너뛰기는 before_after 에 없어 미반영",
+    "followups": [
+      {
+        "title": "Oracle 검증쿼리 일괄 실행 파일에 끝난 쿼리 건너뛰기 추가 여부 확인",
+        "evidence": "R315 규칙 문구 '끝난 케이스는 건너뜀'. 현재 일괄 실행 파일은 다시 실행하면 결과 파일을 덮어씀",
+        "targets": [
+          "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+        ],
+        "before_after": "다시 실행하면 쿼리 27개를 처음부터 실행 → 결과 파일이 끝난 쿼리는 건너뜀",
+        "verify": "생성한 일괄 실행 파일을 중간에 멈춘 뒤 다시 실행해 끝난 쿼리가 건너뛰어지는지 확인",
+        "rollback": "추가한 부분 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130225443_SELF"
+}

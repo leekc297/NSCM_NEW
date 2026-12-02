@@ -1,0 +1,97 @@
+PROCEDURE P_SYS0013_SAVE_QUERY_LIST
+  (
+    P_DATA          IN  CLOB,
+    P_USER_ID       IN  VARCHAR2,
+    O_RC1           OUT SYS_REFCURSOR,
+    O_RC2           OUT SYS_REFCURSOR,
+    O_RESULT_CURSOR OUT SYS_REFCURSOR
+  )
+  AS
+    V_SQL_CODE    VARCHAR2(100 CHAR);
+    V_SQL_ERRMSG  VARCHAR2(1000 CHAR);
+    V_BACKTRACE   VARCHAR2(4000 CHAR);
+    V_NEW_DQ_ID   NUMBER;
+    V_AFFECTED    NUMBER := 0;
+    V_USER        VARCHAR2(600 CHAR) := NVL(P_USER_ID, 'admin');
+  	V_INDEX       NUMBER := 0;
+  	V_NEW_DQ_ID_LIST  VARCHAR2(4000 CHAR);
+  BEGIN
+    FOR rec IN (
+      SELECT *
+        FROM JSON_TABLE(P_DATA, '$[*]' COLUMNS (
+            CRUD_TYPE       VARCHAR2(10)   PATH '$.CRUD_TYPE',
+            DQ_ID           NUMBER         PATH '$.DQ_ID',
+            DIVISION_ID     VARCHAR2(50)   PATH '$.DIVISION_ID',
+            DQ_NAME         VARCHAR2(2000) PATH '$.DQ_NAME',
+            DESCRIPTION     VARCHAR2(4000) PATH '$.DESCRIPTION',
+            DQ_TEXT         CLOB           PATH '$.DQ_TEXT',
+            VALID_YN        VARCHAR2(4)    PATH '$.VALID_YN',
+            ADMIN_ONLY_YN   VARCHAR2(4)    PATH '$.ADMIN_ONLY_YN'
+        ))
+    ) LOOP
+      IF rec.CRUD_TYPE = 'I' THEN
+        SELECT NVL(MAX(DQ_ID), 0) + 1 INTO V_NEW_DQ_ID FROM SCM_ADM_DQ_LIST;
+        INSERT INTO SCM_ADM_DQ_LIST (
+          DQ_ID, DIVISION_ID, DQ_NAME, DESCRIPTION, DQ_TEXT,
+          VALID_YN, ADMIN_ONLY_YN,
+          CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE
+        ) VALUES (
+          V_NEW_DQ_ID,
+--          NVL(NULLIF(RTRIM(rec.DIVISION_ID),''), '/'),
+          NVL(NULLIF(RTRIM(rec.DIVISION_ID),''), '-'),
+          NVL(rec.DQ_NAME, ''),
+          NVL(rec.DESCRIPTION, ''),
+          rec.DQ_TEXT,
+          NVL(rec.VALID_YN, 'Y'),
+          NVL(rec.ADMIN_ONLY_YN, 'N'),
+          V_USER, SYSDATE, V_USER, SYSDATE
+        );
+        V_AFFECTED := V_AFFECTED + 1;
+
+		IF V_INDEX = 0 THEN
+			V_NEW_DQ_ID_LIST := TO_CHAR(V_NEW_DQ_ID);
+		ELSE
+			V_NEW_DQ_ID_LIST := ',' || TO_CHAR(V_NEW_DQ_ID);
+		END IF;
+
+   		V_INDEX := V_INDEX + 1;
+      ELSIF rec.CRUD_TYPE = 'M' THEN
+        UPDATE SCM_ADM_DQ_LIST
+           SET DIVISION_ID      = NVL(rec.DIVISION_ID, DIVISION_ID),
+               DQ_NAME          = NVL(rec.DQ_NAME, DQ_NAME),
+               DESCRIPTION      = NVL(rec.DESCRIPTION, DESCRIPTION),
+               DQ_TEXT          = NVL(rec.DQ_TEXT, DQ_TEXT),
+               VALID_YN         = NVL(rec.VALID_YN, VALID_YN),
+               ADMIN_ONLY_YN    = NVL(rec.ADMIN_ONLY_YN, ADMIN_ONLY_YN),
+               LAST_UPDATED_BY  = V_USER,
+               LAST_UPDATE_DATE = SYSDATE
+         WHERE DQ_ID = rec.DQ_ID;
+        V_AFFECTED := V_AFFECTED + SQL%ROWCOUNT;
+      ELSIF rec.CRUD_TYPE = 'D' THEN
+        DELETE FROM SCM_ADM_DQ_LIST WHERE DQ_ID = rec.DQ_ID;
+   		DELETE FROM SCM_ADM_DQ_COLUMN WHERE DQ_ID = rec.DQ_ID;
+   		DELETE FROM SCM_ADM_DQ_PARAMETER WHERE DQ_ID = rec.DQ_ID;
+        V_AFFECTED := V_AFFECTED + SQL%ROWCOUNT;
+      END IF;
+    END LOOP;
+
+
+
+    OPEN O_RC1 FOR
+      SELECT V_AFFECTED AS AFFECTED FROM DUAL;
+    OPEN O_RC2 FOR
+      SELECT LISTAGG(V_NEW_DQ_ID_LIST, ',') AS DQ_ID FROM DUAL;
+    OPEN O_RESULT_CURSOR FOR
+      SELECT '0' AS CODE, 'SUCCESS' AS MSG, CASE WHEN 1=2 THEN '-' ELSE NULL END AS EVENT FROM DUAL;
+
+  EXCEPTION
+    WHEN OTHERS THEN
+      ROLLBACK;
+      V_SQL_CODE   := TO_CHAR(SQLCODE);
+      V_SQL_ERRMSG := SQLERRM;
+      V_BACKTRACE  := DBMS_UTILITY.FORMAT_ERROR_BACKTRACE;
+      RAISE_APPLICATION_ERROR(-20001,
+        '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE ||
+        ' / SQLERRM=' || V_SQL_ERRMSG ||
+        ' / BACKTRACE=' || V_BACKTRACE);
+  END P_SYS0013_SAVE_QUERY_LIST;

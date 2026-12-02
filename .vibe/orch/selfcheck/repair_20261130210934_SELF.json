@@ -1,0 +1,46 @@
+{
+ "proposal": {
+  "id": "20261130210934_SELF",
+  "title": "INPUT_MIXED 13 원인 확인",
+  "evidence": "Doc/asisfacts files.csv, calls.csv, members.csv 2026-11-30 14:40:11, endpoint_usage.csv 10:38:56. 추출기 소스 변경 없음(INPUT_STALE 0). 14:40 에 무엇이 썼는지 미확인",
+  "targets": [
+   "Doc/asisfacts"
+  ],
+  "before_after": "전: 13종 csv 가 endpoint_usage.csv 보다 새것. 후: 14:40 에 쓴 실행을 찾고 run.ps1 전체 실행 1회로 판을 맞춤",
+  "verify": "facts_scan.py INPUT_MIXED 0",
+  "sig": "input_mixed n 원인 확인",
+  "check": "FU",
+  "selfKey": "FU|20261130112713_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python tools/Harness/verify/facts_scan.py --out .vibe/orch/longrun/facts_groups.json 실행. INPUT_MIXED 13, 기대 0. run.ps1 전체 실행을 하지 않아 값이 그대로임"
+   }
+  ],
+  "changed_files": [
+   ".vibe/orch/longrun/facts_groups.json"
+  ],
+  "verify_result": "facts_scan.py 2회 실행(06:13:10 무렵, 06:13:36 직전). INPUT_MIXED 13 → 13(대상 변경 없음), INPUT_STALE 0, INPUT_ORDER 0. facts_scan.py --selftest ALL PASS",
+  "note": "원인: ui_design.py prep SYS0001(events.jsonl 10146행)이 prereq.py:225 경로로 run.ps1 실행(run-log.txt 14:39:29), VMO 가 14:55:02 중지(10234행)해 endpoint_usage.csv 를 못 씀. 재발 방지 분기는 ui_design.py:101 에 있음. 미실행: run.ps1 전체 실행. 사유: 반영 제한 30분(harness.json:46) 중 28.1분 남음, 의미 분석만 1437.6초(_run.log), 과거 전체 실행 22분 46초(_ENGINE_MASTER.md:1981)와 33.5분(2026-12-01 반영 로그의 계산값). 끊기면 Doc/asisfacts 가 다시 섞임. 이 안 대상은 Doc/asisfacts 라 longrun 요청을 받지 않음(orch-longrun.js:43, 57). 후속 안 20261201182200_SELF(재추출 대기열), 20261201182200_SELF_2(중지 때 섞임 방지)가 pending. 20261201182200_SELF 를 먼저 진행해야 이 안 v1 이 0 이 됨. changed_files 의 facts_groups.json 은 측정 출력 파일이고 개선안 대상이 아님"
+ },
+ "gate": null,
+ "history": [
+  "18:19:11 VMO: 반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:10:53), 정의 정합 통과 · 백업 태그 20261201_self1818",
+  "18:19:16 VMO: 반영 시작",
+  "18:22:01 VMO: 반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201182200_SELF, 20261201182200_SELF_2",
+  "18:22:01 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 원인 확인 끝: 업무 작업 J20261130_115214 의 UI 설계서 준비(ui_design.py prep SYS0001, 14:39:16 시작, events.jsonl 10146행)가 prereq.py:225 로 tools/AsisFacts/run.ps1 을 실행(run-log.txt start 14:39:29). 전체 스캔이 foxquery 3종 csv 를 14:39:34, 나머지 10종 csv 를 14:40:11 에 쓴 뒤 VMO 가 14:55:02 에 중지(events.jsonl 10234행)해 endpoi · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+  "06:11:34 VMO 자동(게이트 통과 조건): 승인",
+  "06:11:39 VMO: 반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3519, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:09:54), 정의 정합 통과 · 백업 태그 20261202_self0611",
+  "06:11:43 VMO: 반영 시작",
+  "06:13:56 VMO: 반영 실패. 반영 안 됨: 원인: ui_design.py prep SYS0001(events.jsonl 10146행)이 prereq.py:225 경로로 run.ps1 실행(run-log.txt 14:39:29), VMO 가 14:55:02 중지(10234행)해 endpoint_usage.csv 를 못 씀. 재발 방지 분기는 ui_design.py:101 에 있음. 미실행: run.p · 대상 파일 0개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261130210934_SELF"
+}

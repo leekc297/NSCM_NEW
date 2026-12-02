@@ -1,0 +1,32 @@
+{
+  "id": "20261201064117_SELF",
+  "at": "2026-12-01T06:41:17+09:00",
+  "ms": 1796074877483,
+  "source": "self",
+  "status": "pending",
+  "sig": "남은 진단 지시 n개 파일도 남은 원인 목록을 summary 끝에 적게 함",
+  "title": "남은 진단 지시 4개 파일도 남은 원인 목록을 summary 끝에 적게 함",
+  "evidence": "Grep: vmo_work_asislive.md:22, vmo_work_facts.md:27, vmo_work_formscen.md:24 'summary 끝에 남은 원인', vmo_work_gencand.md:26 'summary 끝에 남은 후보'",
+  "targets": [
+    "tools/Harness/prompts/vmo_work_asislive.md",
+    "tools/Harness/prompts/vmo_work_facts.md",
+    "tools/Harness/prompts/vmo_work_formscen.md",
+    "tools/Harness/prompts/vmo_work_gencand.md"
+  ],
+  "before_after": "전: summary 끝. 후: summary 둘째 줄",
+  "verify": "네 파일에서 'summary 둘째 줄' 문구 검색 각 1건, node tools/VibeManager/test/t_orch_sessionwork.js ALL PASS",
+  "rollback": "대상 파일 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130205023_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

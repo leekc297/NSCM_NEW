@@ -1,0 +1,13 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0014,Division,UNIT_ID,Name,10,Y,Y,Y,Y,,IM,FPComboBox,180,N
+SYS0014,Division,JV_PLANT_ID,JV Plant,20,N,Y,Y,Y,,S,S,180,N
+SYS0014,GroupInfo,USER_GR_ID,Group ID,10,Y,Y,Y,Y,,S,S,140,Y
+SYS0014,GroupInfo,USER_GR_NM,Group Name,20,Y,Y,Y,Y,,S,S,170,N
+SYS0014,UserInfo,USER_ID,User ID,10,Y,Y,Y,Y,,IM,FPModal,80,N
+SYS0014,UserInfo,USER_NM,User Name,20,Y,Y,Y,Y,,S,S,120,N
+SYS0014,UserInfo,USER_ENG_NM,English Name,30,Y,Y,Y,Y,,S,S,120,N
+SYS0014,UserInfo,DEPT_NM,Dept Name,60,Y,Y,Y,Y,,S,S,220,N
+SYS0014,UserInfo,CREATED_BY,Create By,80,Y,Y,Y,Y,,S,S,110,N
+SYS0014,UserInfo,CREATION_DATE,Create Date,90,Y,Y,Y,Y,,S,S,150,N
+SYS0014,UserInfo,LAST_UPDATED_BY,Last Update By,100,Y,Y,Y,Y,,S,S,120,N
+SYS0014,UserInfo,LAST_UPDATE_DATE,Last Update Date,110,Y,Y,Y,Y,,S,S,150,N

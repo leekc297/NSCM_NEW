@@ -1,12 +1,8 @@
 {
  "menu_id": "SSP0014",
- "at": "2026-11-25 02:56:37",
- "state": "latest",
- "path": "features/shipping/src/pages/shipment-model-pic",
- "tip": "7507d22d3508b22a6322be747349f99b1b0d10ab",
- "files": 13,
- "deps": {
-  "added": [],
-  "missing": []
- }
+ "at": "2026-12-01 20:09:59",
+ "state": "error",
+ "step": "dry-run",
+ "rc": 2,
+ "path": "features/shipping/src/pages/shipment-model-pic"
 }

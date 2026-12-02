@@ -14,7 +14,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'SSP Lot Size - Delete'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:41:46.017Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -35,7 +35,7 @@
   "expected": "AS-IS 팝업 'ShipmentLotSize Input/Delete Popup'(SCM0002_ShipmentLotSizePopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'SSP Lot Size - Delete' · 제목 공통 토큰 [shipmentlotsize,delete] · 클래스 공통 토큰 [lot,size] · 호출 ",
   "basis": "SCP0028_Shipment_Lot_Size.cs:299 · 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -56,7 +56,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [OK, Close] · 비교 제외(조회영역 등) [Open, Open, Open, Open, Search(F5)]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -77,7 +77,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [​] · 첫 컬럼 'No' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -98,7 +98,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(27px, 393행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 56px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -120,7 +120,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총393'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -141,7 +141,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.816Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -162,7 +162,7 @@
   "expected": "팝업 조건 'Division*' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Div' disabled=false · 값 [81 Automotive Battery]",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:41",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -183,7 +183,7 @@
   "expected": "팝업 Div 고정",
   "actual": "AS-IS 비활성 문장 없음 · TO-BE disabled=false",
   "basis": "",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -204,7 +204,7 @@
   "expected": "팝업 조건 'Operation Group' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Operation group' disabled=false · 값 [ALL]",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:43",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -225,7 +225,7 @@
   "expected": "팝업 조건 'From Site' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'From Site' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:44",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -246,7 +246,7 @@
   "expected": "팝업 조건 'To Site' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'To Site' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:56",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -268,7 +268,7 @@
   "expected": "AS-IS 조건 라벨 [Division*, Operation Group, From Site, To Site]",
   "actual": "TO-BE [Div:combo, From Site:combo, To Site:combo, Model/Nickname:text, Operation group:combo] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -290,7 +290,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Div, From Site, To Site, Model/Nickname, Operation group]",
   "basis": "",
-  "at": "2026-11-24T16:41:46.018Z",
+  "at": "2026-12-01T12:04:33.817Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -313,7 +313,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 7건 · 행 393 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:41:46.059Z",
+  "at": "2026-12-01T12:04:33.851Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -335,7 +335,7 @@
   "expected": "AS-IS ORDER BY a.DIVISION_ID, OPERATION_GROUP_ID, a.from_site, TO_SITE, a.ITEM_ID",
   "actual": "대조 키 [DIVISION_ID,OPERATION_GROUP_ID,FROM_SITE,TO_SITE,ITEM_ID] · 행 393 · 위반 없음",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql:97",
-  "at": "2026-11-24T16:41:46.063Z",
+  "at": "2026-12-01T12:04:33.853Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -357,7 +357,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:41:46.063Z",
+  "at": "2026-12-01T12:04:33.853Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -379,7 +379,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → OPERATION_GROUP_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 OPERATION_GROUP_ID ASC · 2회 OPERATION_GROUP_ID DESC · 첫 행 'A'→'P'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:48.303Z",
+  "at": "2026-12-01T12:04:36.096Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -401,7 +401,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 393→9→393 · 건수 문구 '총9' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:41:55.682Z",
+  "at": "2026-12-01T12:04:43.394Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -422,7 +422,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총9'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:55.682Z",
+  "at": "2026-12-01T12:04:43.394Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -443,7 +443,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:56.075Z",
+  "at": "2026-12-01T12:04:43.774Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -464,7 +464,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_ShipmentLotSizePopup.cs:223 siMain.LockColumn(siMain.GetColumnIndex(DefColumns.DIVISION_)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_ShipmentLotSizePopup.cs:223",
-  "at": "2026-11-24T16:41:56.076Z",
+  "at": "2026-12-01T12:04:43.776Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -487,7 +487,7 @@
   "expected": "'Model/Nickname'='APVCC517H-A4' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"APVCC517H-A4\",\"actionFlag\":\"D\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:42:00.043Z",
+  "at": "2026-12-01T12:04:47.554Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -510,7 +510,7 @@
   "expected": "'Model/Nickname'='APVCC517H-A4' → 값 포함 행만(기준 393행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'Model'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:42:00.043Z",
+  "at": "2026-12-01T12:04:47.554Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -533,7 +533,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'PVCC517H-A' → 포함 행(≥ 1)",
   "actual": "8행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:42:02.214Z",
+  "at": "2026-12-01T12:04:49.554Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -555,7 +555,7 @@
   "expected": "대소문자 무시 — 'apvcc517h-a4' 행수 = 'APVCC517H-A4' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:42:04.301Z",
+  "at": "2026-12-01T12:04:51.632Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -578,7 +578,7 @@
   "expected": "콤마 'APVCC517H-A4,APBMW12V0-A1-D01' → 두 값 모두 조회",
   "actual": "2행 · 'APVCC517H-A4' true · 'APBMW12V0-A1-D01' true · AS-IS 콤마 분해=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:42:06.317Z",
+  "at": "2026-12-01T12:04:53.685Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -599,7 +599,7 @@
   "expected": "조건 비우고 재조회 → 기준 393행",
   "actual": "393행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:42:08.600Z",
+  "at": "2026-12-01T12:04:55.787Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -620,7 +620,7 @@
   "expected": "AS-IS UsrCombo(다중=false)",
   "actual": "TO-BE 'Div' 다중=false · 후보 8 · ALL false — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:41",
-  "at": "2026-11-24T16:42:09.246Z",
+  "at": "2026-12-01T12:04:56.398Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -642,7 +642,7 @@
   "expected": "'Div'='81 Automotive Battery' 재조회 요청에 값",
   "actual": "Search true · 요청 1 · 값 포함 true · 행 393→393 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
   "basis": "",
-  "at": "2026-11-24T16:42:12.095Z",
+  "at": "2026-12-01T12:04:59.136Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -663,7 +663,7 @@
   "expected": "ALL 재선택 재조회 → 전체(≥ 393)",
   "actual": "단일 393행 → ALL -1행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:42:12.095Z",
+  "at": "2026-12-01T12:04:59.136Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -684,7 +684,7 @@
   "expected": "AS-IS UsrCheckedList(다중=true)",
   "actual": "TO-BE 'From Site' 다중=true · 후보 14 · ALL true — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:44",
-  "at": "2026-11-24T16:42:12.734Z",
+  "at": "2026-12-01T12:04:59.774Z",
   "mut": "",
   "mctx": {
    "calls": 8,
@@ -703,10 +703,10 @@
    "EG069"
   ],
   "result": "PASS",
-  "expected": "'From Site'='HQ05-W' 재조회 요청에 값",
-  "actual": "Search true · 요청 1 · 값 포함 true · 행 393→0 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "expected": "'From Site'='EG01_81-W' 재조회 요청에 값",
+  "actual": "Search true · 요청 1 · 값 포함 true · 행 393→0 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"EG01_81-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
   "basis": "",
-  "at": "2026-11-24T16:42:17.953Z",
+  "at": "2026-12-01T12:05:04.795Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -727,7 +727,7 @@
   "expected": "ALL 재선택 재조회 → 전체(≥ 0)",
   "actual": "단일 0행 → ALL 393행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:42:17.954Z",
+  "at": "2026-12-01T12:05:04.795Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -748,7 +748,7 @@
   "expected": "AS-IS UsrCheckedList(다중=true)",
   "actual": "TO-BE 'To Site' 다중=true · 후보 14 · ALL true — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:56",
-  "at": "2026-11-24T16:42:18.642Z",
+  "at": "2026-12-01T12:05:05.422Z",
   "mut": "",
   "mctx": {
    "calls": 10,
@@ -768,9 +768,9 @@
   ],
   "result": "PASS",
   "expected": "'To Site'='EG00' 재조회 요청에 값",
-  "actual": "Search true · 요청 1 · 값 포함 true · 행 393→0 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W,HQ07-A,HQ07-E,HQ07-P,HQ11-A,HQ11-E,HQ11-P,KR02239900_81-P,EG01_81-W,MI00_81-W,MI00-A,MI00-E,MI00-P,MI0",
+  "actual": "Search true · 요청 1 · 값 포함 true · 행 393→0 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"EG01_81-W,HQ05-W,HQ07-A,HQ07-E,HQ07-P,MI02-A,MI02-E,MI03_81-W,MI03-P,NA00-A,NA00-E,NA00-P,NB01-A,NB01-E,NB01-",
   "basis": "",
-  "at": "2026-11-24T16:42:24.016Z",
+  "at": "2026-12-01T12:05:10.572Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -791,7 +791,7 @@
   "expected": "ALL 재선택 재조회 → 전체(≥ 0)",
   "actual": "단일 0행 → ALL 352행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:42:24.016Z",
+  "at": "2026-12-01T12:05:10.572Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -812,7 +812,7 @@
   "expected": "AS-IS UsrCombo(다중=false)",
   "actual": "TO-BE 'Operation group' 다중=false · 후보 4 · ALL true — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:43",
-  "at": "2026-11-24T16:42:24.622Z",
+  "at": "2026-12-01T12:05:11.157Z",
   "mut": "",
   "mctx": {
    "calls": 12,
@@ -832,9 +832,9 @@
   ],
   "result": "판정필요",
   "expected": "'Operation group'='Pack' 재조회 요청에 값",
-  "actual": "Search true · 요청 1 · 값 포함 false · 행 352→241 · {\"divisionId\":\"81\",\"operationGroup\":\"P\",\"fromSite\":\"HQ05-W,HQ07-A,HQ07-E,HQ07-P,HQ11-A,HQ11-E,HQ11-P,KR02239900_81-P,EG01_81-W,MI00_81-W,MI00-A,MI00-E,MI00-P,MI",
+  "actual": "Search true · 요청 1 · 값 포함 false · 행 352→241 · {\"divisionId\":\"81\",\"operationGroup\":\"P\",\"fromSite\":\"EG01_81-W,HQ05-W,HQ07-A,HQ07-E,HQ07-P,MI02-A,MI02-E,MI03_81-W,MI03-P,NA00-A,NA00-E,NA00-P,NB01-A,NB01-E,NB01",
   "basis": "",
-  "at": "2026-11-24T16:42:29.832Z",
+  "at": "2026-12-01T12:05:15.836Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -855,7 +855,7 @@
   "expected": "ALL 재선택 재조회 → 전체(≥ 241)",
   "actual": "단일 241행 → ALL 352행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:42:29.832Z",
+  "at": "2026-12-01T12:05:15.836Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -877,7 +877,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:29.833Z",
+  "at": "2026-12-01T12:05:15.836Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -899,7 +899,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 206px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:42:29.833Z",
+  "at": "2026-12-01T12:05:15.836Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -920,7 +920,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1300,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:42:29.833Z",
+  "at": "2026-12-01T12:05:15.836Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -941,7 +941,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:42:29.833Z",
+  "at": "2026-12-01T12:05:15.836Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -963,7 +963,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:30.904Z",
+  "at": "2026-12-01T12:05:16.736Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -984,7 +984,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:31.764Z",
+  "at": "2026-12-01T12:05:17.444Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -1006,7 +1006,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":173,\"y\":135,\"w\":1575,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:32.860Z",
+  "at": "2026-12-01T12:05:18.367Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -1028,7 +1028,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:33.761Z",
+  "at": "2026-12-01T12:05:19.222Z",
   "mut": "",
   "mctx": {
    "calls": 14,
@@ -1049,10 +1049,32 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-24T16:42:34.666Z",
+  "at": "2026-12-01T12:05:20.088Z",
   "mut": "",
   "mctx": {
    "calls": 14,
+   "rows": 394,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0028",
+  "call": 0,
+  "cls": "SCM0002_ShipmentLotSizePopup",
+  "trig": "BTN:Delete",
+  "check": "CORNERS",
+  "egs": [
+   "EG286",
+   "EG340"
+  ],
+  "result": "PASS",
+  "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
+  "actual": "TO-BE 버튼 'Delete' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 56x28",
+  "basis": "문서 SCPSSP-4",
+  "at": "2026-12-01T12:05:35.211Z",
+  "mut": "",
+  "mctx": {
+   "calls": 5,
    "rows": 394,
    "req": 0
   }
@@ -1072,10 +1094,10 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'SSP Lot Size - 입력'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:43:13.121Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1093,10 +1115,10 @@
   "expected": "AS-IS 팝업 'ShipmentLotSize Input/Delete Popup'(SCM0002_ShipmentLotSizePopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'SSP Lot Size - 입력' · 제목 공통 토큰 [shipmentlotsize] · 클래스 공통 토큰 [lot,size] · 호출 ",
   "basis": "SCP0028_Shipment_Lot_Size.cs:271 · 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs",
-  "at": "2026-11-24T16:43:13.121Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1114,10 +1136,10 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [OK, Close] · 비교 제외(조회영역 등) [Open, Open, Open, Open, Search(F5)]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1135,10 +1157,10 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [​] · 첫 컬럼 'No' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1156,10 +1178,10 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(27px, 966행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 56px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1178,10 +1200,10 @@
   "expected": "조회 건수 표시",
   "actual": "'총966'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1199,10 +1221,10 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.032Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1220,10 +1242,10 @@
   "expected": "팝업 조건 'Division*' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Div' disabled=false · 값 [81 Automotive Battery]",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:41",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1241,10 +1263,10 @@
   "expected": "팝업 Div 고정",
   "actual": "AS-IS 비활성 문장 없음 · TO-BE disabled=false",
   "basis": "",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1262,10 +1284,10 @@
   "expected": "팝업 조건 'Operation Group' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'Operation group' disabled=false · 값 [ALL]",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:43",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1283,10 +1305,10 @@
   "expected": "팝업 조건 'From Site' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'From Site' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:44",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1304,10 +1326,10 @@
   "expected": "팝업 조건 'To Site' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'To Site' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:56",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1326,10 +1348,10 @@
   "expected": "AS-IS 조건 라벨 [Division*, Operation Group, From Site, To Site]",
   "actual": "TO-BE [Div:combo, From Site:combo, To Site:combo, Model/Nickname:text, Operation group:combo] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1348,10 +1370,10 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Div, From Site, To Site, Model/Nickname, Operation group]",
   "basis": "",
-  "at": "2026-11-24T16:43:13.122Z",
+  "at": "2026-12-01T12:04:42.033Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1369,12 +1391,12 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 6건 · Search 0건 · 필수 알림 'From Site 값은 필수 입력 항목입니다. Confirm' → Search → 0행 · 알림 'From Site 값은 필수 입력 항목입니다. Confirm' · From Site 'HQ05-W' 선택 → Search 966행 · 행 966 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 6건 · Search 0건 · 필수 알림 'From Site 값은 필수 입력 항목입니다. Confirm' → Search → 0행 · 알림 'From Site 값은 필수 입력 항목입니다. Confirm' · From Site 'EG01_81-W' 선택 → Search 0행 · From Site 'HQ05-W' 선택 → Search 966행 · 행 966 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:43:13.190Z",
+  "at": "2026-12-01T12:04:42.107Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1393,10 +1415,10 @@
   "expected": "AS-IS ORDER BY a.DIVISION_ID, OPERATION_GROUP_ID, a.from_site, TO_SITE, a.ITEM_ID",
   "actual": "대조 키 [DIVISION_ID,OPERATION_GROUP_ID,FROM_SITE,TO_SITE,ITEM_ID] · 행 966 · 위반 없음",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql:97",
-  "at": "2026-11-24T16:43:13.193Z",
+  "at": "2026-12-01T12:04:42.109Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1415,10 +1437,10 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:43:13.193Z",
+  "at": "2026-12-01T12:04:42.109Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1437,10 +1459,10 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → TO_SITE_DESCRIPTION 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 TO_SITE_DESCRIPTION ASC · 2회 TO_SITE_DESCRIPTION DESC · 첫 행 'Audi_SK_BTS'→'Volvo_US_CHS'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:43:15.440Z",
+  "at": "2026-12-01T12:04:44.348Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1459,10 +1481,10 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 966→598→966 · 건수 문구 '총598' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:43:22.802Z",
+  "at": "2026-12-01T12:04:51.657Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1480,10 +1502,10 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총598'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:43:22.802Z",
+  "at": "2026-12-01T12:04:51.657Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1501,10 +1523,10 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:43:23.196Z",
+  "at": "2026-12-01T12:04:52.056Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1522,10 +1544,10 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_ShipmentLotSizePopup.cs:223 siMain.LockColumn(siMain.GetColumnIndex(DefColumns.DIVISION_)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_ShipmentLotSizePopup.cs:223",
-  "at": "2026-11-24T16:43:23.199Z",
+  "at": "2026-12-01T12:04:52.063Z",
   "mut": "",
   "mctx": {
-   "calls": 1,
+   "calls": 2,
    "rows": 967,
    "req": 0
   }
@@ -1545,10 +1567,10 @@
   "expected": "'Model/Nickname'='APVCC519H-A1' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W\",\"toSite\":\"\",\"itemId\":\"APVCC519H-A1\",\"actionFlag\":\"I\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:43:29.984Z",
+  "at": "2026-12-01T12:04:59.105Z",
   "mut": "",
   "mctx": {
-   "calls": 3,
+   "calls": 4,
    "rows": 967,
    "req": 0
   }
@@ -1568,10 +1590,10 @@
   "expected": "'Model/Nickname'='APVCC519H-A1' → 값 포함 행만(기준 966행 중)",
   "actual": "46행 · 전행 포함 true · 컬럼 'Model'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:43:29.984Z",
+  "at": "2026-12-01T12:04:59.105Z",
   "mut": "",
   "mctx": {
-   "calls": 3,
+   "calls": 4,
    "rows": 967,
    "req": 0
   }
@@ -1591,10 +1613,10 @@
   "expected": "AS-IS LIKE 부분 일치 — 'PVCC519H-A' → 포함 행(≥ 46)",
   "actual": "46행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:43:33.382Z",
+  "at": "2026-12-01T12:05:02.754Z",
   "mut": "",
   "mctx": {
-   "calls": 4,
+   "calls": 5,
    "rows": 967,
    "req": 0
   }
@@ -1613,10 +1635,10 @@
   "expected": "대소문자 무시 — 'apvcc519h-a1' 행수 = 'APVCC519H-A1' 행수",
   "actual": "46 vs 46 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:43:36.862Z",
+  "at": "2026-12-01T12:05:06.344Z",
   "mut": "",
   "mctx": {
-   "calls": 5,
+   "calls": 6,
    "rows": 967,
    "req": 0
   }
@@ -1636,10 +1658,10 @@
   "expected": "콤마 'APVCC519H-A1,APVCCCMA0-A2-A01' → 두 값 모두 조회",
   "actual": "69행 · 'APVCC519H-A1' true · 'APVCCCMA0-A2-A01' true · AS-IS 콤마 분해=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:43:40.335Z",
+  "at": "2026-12-01T12:05:09.972Z",
   "mut": "",
   "mctx": {
-   "calls": 6,
+   "calls": 7,
    "rows": 967,
    "req": 0
   }
@@ -1657,10 +1679,10 @@
   "expected": "조건 비우고 재조회 → 기준 966행",
   "actual": "966행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:43:43.871Z",
+  "at": "2026-12-01T12:05:13.571Z",
   "mut": "",
   "mctx": {
-   "calls": 7,
+   "calls": 8,
    "rows": 967,
    "req": 0
   }
@@ -1678,10 +1700,10 @@
   "expected": "AS-IS UsrCombo(다중=false)",
   "actual": "TO-BE 'Div' 다중=false · 후보 8 · ALL false — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:41",
-  "at": "2026-11-24T16:43:44.504Z",
+  "at": "2026-12-01T12:05:14.165Z",
   "mut": "",
   "mctx": {
-   "calls": 7,
+   "calls": 8,
    "rows": 967,
    "req": 0
   }
@@ -1700,10 +1722,10 @@
   "expected": "'Div'='81 Automotive Battery' 재조회 요청에 값",
   "actual": "Search true · 요청 1 · 값 포함 true · 행 966→966 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
   "basis": "",
-  "at": "2026-11-24T16:43:48.732Z",
+  "at": "2026-12-01T12:05:18.455Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 9,
    "rows": 967,
    "req": 0
   }
@@ -1721,10 +1743,10 @@
   "expected": "ALL 재선택 재조회 → 전체(≥ 966)",
   "actual": "단일 966행 → ALL -1행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:43:48.732Z",
+  "at": "2026-12-01T12:05:18.455Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 9,
    "rows": 967,
    "req": 0
   }
@@ -1742,10 +1764,10 @@
   "expected": "AS-IS UsrCheckedList(다중=true)",
   "actual": "TO-BE 'From Site' 다중=true · 후보 14 · ALL true — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:44",
-  "at": "2026-11-24T16:43:49.350Z",
+  "at": "2026-12-01T12:05:19.036Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 9,
    "rows": 967,
    "req": 0
   }
@@ -1760,14 +1782,14 @@
    "EG261",
    "EG069"
   ],
-  "result": "판정필요",
-  "expected": "'From Site'='HQ05-W' 재조회 요청에 값",
-  "actual": "Search true · 요청 0 · 값 포함 false · 행 966→966 · ",
+  "result": "PASS",
+  "expected": "'From Site'='EG01_81-W' 재조회 요청에 값",
+  "actual": "Search true · 요청 1 · 값 포함 true · 행 966→966 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W,EG01_81-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
   "basis": "",
-  "at": "2026-11-24T16:43:55.099Z",
+  "at": "2026-12-01T12:05:40.252Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 11,
    "rows": 967,
    "req": 0
   }
@@ -1781,14 +1803,14 @@
   "egs": [
    "EG261"
   ],
-  "result": "NA",
+  "result": "PASS",
   "expected": "ALL 재선택 재조회 → 전체(≥ 966)",
-  "actual": "단일 966행 → ALL -1행",
+  "actual": "단일 966행 → ALL 546709행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:43:55.099Z",
+  "at": "2026-12-01T12:05:40.252Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 11,
    "rows": 967,
    "req": 0
   }
@@ -1802,14 +1824,14 @@
   "egs": [
    "EG069"
   ],
-  "result": "판정필요",
+  "result": "PASS",
   "expected": "AS-IS UsrCheckedList(다중=true)",
-  "actual": "TO-BE 'To Site' 다중=false · 후보 0 · ALL false — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
+  "actual": "TO-BE 'To Site' 다중=true · 후보 14 · ALL true — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:56",
-  "at": "2026-11-24T16:43:58.641Z",
+  "at": "2026-12-01T12:05:40.891Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 11,
    "rows": 967,
    "req": 0
   }
@@ -1819,18 +1841,40 @@
   "call": 1,
   "cls": "SCM0002_ShipmentLotSizePopup",
   "trig": "BTN:Input",
-  "check": "COMBO",
+  "check": "COMBO_ARG",
+  "egs": [
+   "EG261",
+   "EG069"
+  ],
+  "result": "PASS",
+  "expected": "'To Site'='EG00' 재조회 요청에 값",
+  "actual": "Search true · 요청 1 · 값 포함 true · 행 546709→0 · {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"EG01_81-W,HQ05-W,HQ07-A,HQ07-E,HQ07-P,MI02-A,MI02-E,MI03_81-W,MI03-P,NA00-A,NA00-E,NA00-P,NB01-A,NB01-E,NB01-",
+  "basis": "",
+  "at": "2026-12-01T12:06:34.391Z",
+  "mut": "",
+  "mctx": {
+   "calls": 12,
+   "rows": 967,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0028",
+  "call": 1,
+  "cls": "SCM0002_ShipmentLotSizePopup",
+  "trig": "BTN:Input",
+  "check": "COMBO_ALL",
   "egs": [
    "EG261"
   ],
-  "result": "NA",
-  "expected": "'To Site' 값 선택 재조회",
-  "actual": "후보 []",
-  "basis": "",
-  "at": "2026-11-24T16:43:58.653Z",
+  "result": "PASS",
+  "expected": "ALL 재선택 재조회 → 전체(≥ 0)",
+  "actual": "단일 0행 → ALL 0행",
+  "basis": "문서 DM-P29",
+  "at": "2026-12-01T12:06:34.391Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 12,
    "rows": 967,
    "req": 0
   }
@@ -1846,12 +1890,12 @@
   ],
   "result": "PASS",
   "expected": "AS-IS UsrCombo(다중=false)",
-  "actual": "TO-BE 'Operation group' 다중=false · 후보 0 · ALL false — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
+  "actual": "TO-BE 'Operation group' 다중=false · 후보 4 · ALL true — 다르면 개선 확정 CR 여부 확인(문서 DM-2·DM-83)",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ShipmentLotSizePopup.cs:SCM0002_ShipmentLotSizePopup.Designer.cs:43",
-  "at": "2026-11-24T16:44:02.175Z",
+  "at": "2026-12-01T12:06:34.969Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 12,
    "rows": 967,
    "req": 0
   }
@@ -1861,18 +1905,40 @@
   "call": 1,
   "cls": "SCM0002_ShipmentLotSizePopup",
   "trig": "BTN:Input",
-  "check": "COMBO",
+  "check": "COMBO_ARG",
+  "egs": [
+   "EG261",
+   "EG069"
+  ],
+  "result": "판정필요",
+  "expected": "'Operation group'='Pack' 재조회 요청에 값",
+  "actual": "Search true · 요청 0 · 값 포함 false · 행 0→0 · ",
+  "basis": "",
+  "at": "2026-12-01T12:08:07.372Z",
+  "mut": "",
+  "mctx": {
+   "calls": 13,
+   "rows": 967,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0028",
+  "call": 1,
+  "cls": "SCM0002_ShipmentLotSizePopup",
+  "trig": "BTN:Input",
+  "check": "COMBO_ALL",
   "egs": [
    "EG261"
   ],
-  "result": "NA",
-  "expected": "'Operation group' 값 선택 재조회",
-  "actual": "후보 []",
-  "basis": "",
-  "at": "2026-11-24T16:44:02.178Z",
+  "result": "PASS",
+  "expected": "ALL 재선택 재조회 → 전체(≥ 0)",
+  "actual": "단일 0행 → ALL 0행",
+  "basis": "문서 DM-P29",
+  "at": "2026-12-01T12:08:07.372Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -1891,10 +1957,10 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:02.178Z",
+  "at": "2026-12-01T12:08:07.372Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -1913,10 +1979,10 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 206px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:44:02.178Z",
+  "at": "2026-12-01T12:08:07.372Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -1934,10 +2000,10 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1300,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:44:02.178Z",
+  "at": "2026-12-01T12:08:07.372Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -1955,10 +2021,10 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:44:02.178Z",
+  "at": "2026-12-01T12:08:07.372Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -1977,10 +2043,10 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:03.029Z",
+  "at": "2026-12-01T12:08:08.315Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -1998,10 +2064,10 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:03.765Z",
+  "at": "2026-12-01T12:08:09.224Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -2016,14 +2082,14 @@
    "EG322",
    "EG337"
   ],
-  "result": "NA",
-  "expected": "가로만 조절 → 세로 불변",
-  "actual": "리사이즈 핸들 없음(draggable 아님)",
-  "basis": "",
-  "at": "2026-11-24T16:44:03.782Z",
+  "result": "PASS",
+  "expected": "가로만 조절 → 세로 불변(810)",
+  "actual": "조절 후 {\"x\":173,\"y\":135,\"w\":1575,\"h\":810}",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T12:08:10.146Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -2038,14 +2104,14 @@
    "EG322",
    "EG337"
   ],
-  "result": "NA",
-  "expected": "최대 조절 → 뷰포트 제한",
-  "actual": "리사이즈 핸들 없음",
-  "basis": "",
-  "at": "2026-11-24T16:44:03.793Z",
+  "result": "PASS",
+  "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
+  "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T12:08:11.075Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
    "req": 0
   }
@@ -2059,15 +2125,37 @@
   "egs": [
    "EG337"
   ],
-  "result": "NA",
-  "expected": "축소 → 조건·버튼 간섭 없음",
-  "actual": "리사이즈 핸들 없음",
-  "basis": "",
-  "at": "2026-11-24T16:44:03.802Z",
+  "result": "PASS",
+  "expected": "축소 → 조건·버튼 겹침 없음",
+  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
+  "basis": "문서 DM-166",
+  "at": "2026-12-01T12:08:11.990Z",
   "mut": "",
   "mctx": {
-   "calls": 8,
+   "calls": 13,
    "rows": 967,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0028",
+  "call": 1,
+  "cls": "SCM0002_ShipmentLotSizePopup",
+  "trig": "BTN:Input",
+  "check": "CORNERS",
+  "egs": [
+   "EG286",
+   "EG340"
+  ],
+  "result": "PASS",
+  "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
+  "actual": "TO-BE 버튼 '입력' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 40x28",
+  "basis": "문서 SCPSSP-4",
+  "at": "2026-12-01T12:08:27.013Z",
+  "mut": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
    "req": 0
   }
  },
@@ -2086,7 +2174,7 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Material by Division'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:44:19.562Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2107,7 +2195,7 @@
   "expected": "AS-IS 팝업 'Model by DivisionPopup'(SCM0002_ItembyDivisionPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'Material by Division' · 제목 공통 토큰 [division] · 클래스 공통 토큰 [division] · 호출 ",
   "basis": "SCP0028_Shipment_Lot_Size.cs:248 · 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs",
-  "at": "2026-11-24T16:44:19.562Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2128,7 +2216,7 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Open, Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:44:19.562Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2149,7 +2237,7 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [​] · 첫 컬럼 'No' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2170,7 +2258,7 @@
   "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 9752행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 56px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2192,7 +2280,7 @@
   "expected": "조회 건수 표시",
   "actual": "'총9,752'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2213,7 +2301,7 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.231Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2234,7 +2322,7 @@
   "expected": "AS-IS Division 비활성(SCM0002_ItembyDivisionPopup.cs:164) → 팝업 Div 메인값 고정·수정 불가",
   "actual": "disabled=true · 값 [Automotive Battery] · 메인 Div '81'",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs:SCM0002_ItembyDivisionPopup.cs:164",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.232Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2256,7 +2344,7 @@
   "expected": "AS-IS 조건 라벨 [Model, Division, Site, Project]",
   "actual": "TO-BE [Div:combo:비활성, Operation Group:text:비활성, Material:text] · 누락 [Model, Site, Project] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.232Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2278,7 +2366,7 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Div, Operation Group, Material]",
   "basis": "",
-  "at": "2026-11-24T16:44:19.563Z",
+  "at": "2026-12-01T12:03:38.232Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2301,7 +2389,7 @@
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
   "actual": "자동 조회 2건 · 행 9752 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:44:19.739Z",
+  "at": "2026-12-01T12:03:38.454Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2323,7 +2411,7 @@
   "expected": "AS-IS ORDER BY D.DIVISION_ID, S.SCM_SITE_ID, S.SITE_DESCRIPTION, I.ITEM_ID, T.ITEM_NAME",
   "actual": "대조 키 [DIVISION_ID] · 미대조 [SCM_SITE_ID] · 행 3000 · 위반 없음",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql:64",
-  "at": "2026-11-24T16:44:19.740Z",
+  "at": "2026-12-01T12:03:38.455Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2345,7 +2433,7 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:44:19.741Z",
+  "at": "2026-12-01T12:03:38.455Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2367,7 +2455,7 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → ITEM_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 ITEM_ID ASC · 2회 ITEM_ID DESC · 첫 행 'AAEF1001I-A1-000'→'ECR6480F1-01-C01'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:21.980Z",
+  "at": "2026-12-01T12:03:40.707Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2389,7 +2477,7 @@
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
   "actual": "아이콘 0→2 · 행 9752→1871→9752 · 건수 문구 '총1,871' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:44:29.307Z",
+  "at": "2026-12-01T12:03:47.911Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2410,7 +2498,7 @@
   "expected": "필터 후 건수 표시",
   "actual": "'총1,871'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:29.307Z",
+  "at": "2026-12-01T12:03:47.911Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2431,7 +2519,7 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:29.704Z",
+  "at": "2026-12-01T12:03:48.295Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2452,7 +2540,7 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_ItembyDivisionPopup.cs:264 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_ItembyDivisionPopup.cs:264",
-  "at": "2026-11-24T16:44:29.706Z",
+  "at": "2026-12-01T12:03:48.296Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2475,7 +2563,7 @@
   "expected": "'Material'='ECR6480F1-01-C01' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ECR6480F1-01-C01\",\"scpModuleType\":\"SCP0028\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:44:34.882Z",
+  "at": "2026-12-01T12:03:53.097Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2498,7 +2586,7 @@
   "expected": "'Material'='ECR6480F1-01-C01' → 값 포함 행만(기준 9752행 중)",
   "actual": "2행 · 전행 포함 true · 컬럼 'Material Code'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:44:34.882Z",
+  "at": "2026-12-01T12:03:53.097Z",
   "mut": "",
   "mctx": {
    "calls": 3,
@@ -2521,7 +2609,7 @@
   "expected": "AS-IS LIKE 부분 일치 — 'CR6480F1-01-C0' → 포함 행(≥ 2)",
   "actual": "6행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:44:37.330Z",
+  "at": "2026-12-01T12:03:55.617Z",
   "mut": "",
   "mctx": {
    "calls": 4,
@@ -2543,7 +2631,7 @@
   "expected": "대소문자 무시 — 'ecr6480f1-01-c01' 행수 = 'ECR6480F1-01-C01' 행수",
   "actual": "2 vs 2 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:44:39.793Z",
+  "at": "2026-12-01T12:03:58.162Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -2566,7 +2654,7 @@
   "expected": "콤마 'ECR6480F1-01-C01,ECR6480F1-01-C00' → 두 값 모두 조회",
   "actual": "6행 · 'ECR6480F1-01-C01' true · 'ECR6480F1-01-C00' true · AS-IS 콤마 분해=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:44:42.591Z",
+  "at": "2026-12-01T12:04:00.924Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -2587,7 +2675,7 @@
   "expected": "조건 비우고 재조회 → 기준 9752행",
   "actual": "9752행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:44:45.481Z",
+  "at": "2026-12-01T12:04:03.570Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2609,7 +2697,7 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Div:combo:비활성, Operation Group:text:비활성, Material:text]",
   "basis": "",
-  "at": "2026-11-24T16:44:45.481Z",
+  "at": "2026-12-01T12:04:03.571Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2631,7 +2719,7 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:45.481Z",
+  "at": "2026-12-01T12:04:03.571Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2653,7 +2741,7 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 165px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:44:45.481Z",
+  "at": "2026-12-01T12:04:03.571Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2674,7 +2762,7 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1300,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:44:45.481Z",
+  "at": "2026-12-01T12:04:03.571Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2695,7 +2783,7 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:44:45.481Z",
+  "at": "2026-12-01T12:04:03.571Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2717,7 +2805,7 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:46.535Z",
+  "at": "2026-12-01T12:04:04.437Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2738,7 +2826,7 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:47.265Z",
+  "at": "2026-12-01T12:04:05.118Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2760,7 +2848,7 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":173,\"y\":135,\"w\":1575,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:48.344Z",
+  "at": "2026-12-01T12:04:06.042Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2782,7 +2870,7 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:49.220Z",
+  "at": "2026-12-01T12:04:06.806Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2803,7 +2891,7 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-24T16:44:50.130Z",
+  "at": "2026-12-01T12:04:07.652Z",
   "mut": "",
   "mctx": {
    "calls": 7,
@@ -2824,7 +2912,7 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:45:03.653Z",
+  "at": "2026-12-01T12:04:18.543Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2845,7 +2933,7 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:45:04.705Z",
+  "at": "2026-12-01T12:04:19.464Z",
   "mut": "",
   "mctx": {
    "calls": 1,
@@ -2868,7 +2956,7 @@
   "expected": "AS-IS _bMultiSelect=true",
   "actual": "행 체크박스 있음 — 체크 다중 선택 팝업",
   "basis": "SCP0028_Shipment_Lot_Size.cs:248 · 문서 GAPPI-27",
-  "at": "2026-11-24T16:45:07.671Z",
+  "at": "2026-12-01T12:04:21.879Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -2887,9 +2975,9 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'AAEF1001I-A1-000' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [ITEM_ID,ROW_NO]",
+  "actual": "대상 '' → 'AAEF1001I-A1-000' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [ITEM_ID]",
   "basis": "SCP0028_Shipment_Lot_Size.cs:248",
-  "at": "2026-11-24T16:45:09.578Z",
+  "at": "2026-12-01T12:04:23.677Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -2910,7 +2998,7 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:45:09.580Z",
+  "at": "2026-12-01T12:04:23.678Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -2933,7 +3021,7 @@
   "expected": "칸 표시 = 선택 행의 키 값만(설명 미부착)",
   "actual": "칸 'AAEF1001I-A1-000' · 행 값 일치 true · 괄호 false",
   "basis": "문서 DM-95·GAP-332",
-  "at": "2026-11-24T16:45:09.581Z",
+  "at": "2026-12-01T12:04:23.678Z",
   "mut": "",
   "mctx": {
    "calls": 2,
@@ -2955,7 +3043,7 @@
   "expected": "선택값으로 메인 조회 — 본문 키에 표시용 괄호 없음 · 행 > 0",
   "actual": "요청 값 포함 true · 괄호 false · 행 0 · 대조군 'Model/Nickname'='ACPP1015U-B1-001'(기본 조회 ITEM_ID 값) 조회 → 요청 값 포함 true · 5행 — 칸 연동·조회 정상(선택 품목은 이 조건 데이터 없음) · 본문 {\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"AAEF1001I-A1-000\",\"valid\":\"\"}",
   "basis": "문서 GAP-439",
-  "at": "2026-11-24T16:46:12.658Z",
+  "at": "2026-12-01T12:05:26.436Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -2976,7 +3064,7 @@
   "expected": "AS-IS 팝업 후 재조회·재정렬",
   "actual": "AS-IS 후처리 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:46:12.658Z",
+  "at": "2026-12-01T12:05:26.436Z",
   "mut": "",
   "mctx": {
    "calls": 5,
@@ -2997,7 +3085,7 @@
   "expected": "더블클릭 = OK 동일",
   "actual": "행 체크박스 다중 선택 팝업 — 더블클릭 확정 경로 아님",
   "basis": "",
-  "at": "2026-11-24T16:46:14.822Z",
+  "at": "2026-12-01T12:05:28.595Z",
   "mut": "",
   "mctx": {
    "calls": 6,
@@ -3017,13 +3105,55 @@
   ],
   "result": "PASS",
   "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
-  "actual": "좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
+  "actual": "TO-BE 칸 'Model/Nickname' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
   "basis": "문서 SCPSSP-4",
-  "at": "2026-11-24T16:46:37.331Z",
+  "at": "2026-12-01T12:05:43.538Z",
   "mut": "",
   "mctx": {
    "calls": 5,
    "rows": 9753,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0028",
+  "call": 2,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "TEXT_INPUT",
+  "egs": [
+   "EG137"
+  ],
+  "result": "PASS",
+  "expected": "텍스트 입력 + 아이콘 팝업 공통 입력 칸",
+  "actual": "입력 가능 true · 칸 'Model/Nickname'",
+  "basis": "문서 GAPPI-1·GAPPI-16",
+  "at": "2026-12-01T12:05:53.906Z",
+  "mut": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 5,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SCP0028",
+  "call": 2,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "TEXT_PASS",
+  "egs": [
+   "EG288"
+  ],
+  "result": "PASS",
+  "expected": "메인 입력 'ELFP-000' → 팝업 조건·요청 전달 · 그 기준 조회",
+  "actual": "입력값 = 같은 실행 MAIN 팝업 관측(popup_rowsets.json) · 팝업 조건 표시 [Material] · 요청 포함 true · 행 4 · 전행 포함 true · 본문 {\"sheetNm\":\"materialByDivisionPopup\"} {\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ELFP-000\",\"scpModuleType\":\"SCP0028\"} · AS-IS 인자 [_bMultiSelect=LITERAL,_DivisionID=CONTROL,_ScmSiteId=LITERAL,_ProjectCode=LITERAL,_ItemID=CONTROL]",
+  "basis": "SCP0028_Shipment_Lot_Size.cs:248",
+  "at": "2026-12-01T12:05:53.906Z",
+  "mut": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 5,
    "req": 0
   }
  }

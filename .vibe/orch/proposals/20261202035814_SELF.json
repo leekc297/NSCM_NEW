@@ -1,0 +1,37 @@
+{
+  "id": "20261202035814_SELF",
+  "at": "2026-12-02T03:58:14+09:00",
+  "ms": 1796151494201,
+  "source": "self",
+  "status": "pending",
+  "sig": "vs code 작업으로 실행한 이력 행의 경과 표시",
+  "title": "VS Code 작업으로 실행한 이력 행의 경과 표시",
+  "evidence": "extension.js:215 는 history.begin 만 부르고, 이번에 본 proc.start 를 쓰는 곳은 workbench.js:890, server-service.js:260 뿐이라 orch-state 실행 중 목록에 없음. 이 경로의 진행 중 행은 경과가 나오지 않음",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "작업 시작, 종료 때 proc.start, proc.end 사건을 남겨 실행 중 목록에 들어가게 함",
+  "verify": "VS Code 작업 실행 중 History 행에 경과 표시, node --check tools/VibeManager/extension.js",
+  "rollback": "extension.js 백업",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130173531_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

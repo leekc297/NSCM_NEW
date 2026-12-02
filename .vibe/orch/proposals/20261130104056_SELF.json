@@ -1,0 +1,143 @@
+{
+  "id": "20261130104056_SELF",
+  "at": "2026-11-30T10:40:56+09:00",
+  "ms": 1796002856637,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch worklist.js|사람판단대기를직접적은식으로판정함orchpropstatestateof와달리",
+  "title": "사용자 지시 R283 같은 문제: tools/VibeManager/orch-worklist.js:111 사람 판단 대기를 직접 적은 식으로 판정함. orch-propstate.stateOf 와 달리 userHold 를 보지 않고, 재진단 stop 뒤 새 반영 실패가",
+  "evidence": "규칙 R283 \"VMO 집계와 재진단 판정은 집계 시각 기준 기간(최근 7일)과 앞선 진단 뒤의 새 기록만 세고, 여러 감지기가 보는 같은 상태는 판정 함수 1곳을 같이 씀\" (원래 지시 2026-11-30 09:01 \"계속 개선항목 찾아서 진행해줘\") · tools/VibeManager/orch-worklist.js:111 if (p.needsUser || (p.repair && p.repair.decision === 'stop')) wait = '사용자 확인(자동 해결 중단)';",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "propState.stateOf(p, id => props.find(q => q && q.id === id)) === 'hold' 로 판정함. needsUser 만 있는 안의 처리를 stateOf 에 넣을지 정해 한 곳에 둠. t_orch_propstate.js 에 표본을 더함",
+  "verify": "node --check tools/VibeManager/orch-worklist.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-worklist.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T12:04:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T12:04:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 139/139개 파일 통과(PASS 2604, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:03:59), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1204"
+    },
+    {
+      "at": "2026-11-30T12:04:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 12:06:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130120614_SELF"
+    },
+    {
+      "at": "2026-11-30T12:19:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-11-30T12:19:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(12:05:29): CHECK_OK, t_orch_worklist.js ALL PASS, t_orch_propstate.js ALL PASS(검사 11건), 'orch-worklist.js | 문장 58 | 위반 0' → 반영 뒤(12:05:42~12:05:52): CHECK_OK, t_orch_worklist.js ALL PASS, t_orch_propstate.js ALL PASS(검사 13건, 'PASS 장부 사람 판단 대기 = userHold(H), 실패 뒤 stop(R1), 재추출 사람 확인(N1). 새 실패가 난 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-11-30T12-04-54_20261130104056SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 1.0390623,
+      "files": [
+        "tools/VibeManager/orch-userrule.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_orch_userrule.js"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "VMO 집계와 재진단 판정은 집계 시각 기준 기간(최근 7일)과 앞선 진단 뒤의 새 기록만 세고, 여러 감지기가 보는 같은 상태는 판정 함수 1곳을 같이 씀 규칙을 tools/VibeManager/orch-worklist.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R283|tools/VibeManager/orch-worklist.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796007872010,
+  "autoFp": "ed9ec7f9d4",
+  "applyStartMs": 1796007894332,
+  "verifyJudge": {
+    "at": "2026-11-30T12:06:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2626, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1204",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796008755320,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orch-worklist.js 오류 없음(CHECK_OK). run_all.js 는 이 요청 지시대로 실행하지 않음(blocked, 묶음 뒤 VMO 게이트가 1회 실행). 대신 대상 시험 5개 개별 실행 = ALL PASS 5개. 웹뷰 파일 아님"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_propstate.js"
+    ],
+    "verify_result": "반영 전(12:05:29): CHECK_OK, t_orch_worklist.js ALL PASS, t_orch_propstate.js ALL PASS(검사 11건), 'orch-worklist.js | 문장 58 | 위반 0' → 반영 뒤(12:05:42~12:05:52): CHECK_OK, t_orch_worklist.js ALL PASS, t_orch_propstate.js ALL PASS(검사 13건, 'PASS 장부 사람 판단 대기 = userHold(H), 실패 뒤 stop(R1), 재추출 사람 확인(N1). 새 실패가 난 stop(R2, R4)은 대기 아님 H,N1,R1'), t_fs_retry.js ALL PASS, t_orch_hotreload.js ALL PASS 34, t_orch_plans.js ALL PASS, 'orch-worklist.js | 문장 58 | 위반 0'. 뒤 3개 시험의 반영 전 값은 미측정. run_all.js 미실행. 옛 코드에서 새 시험 실패 확인은 명령 승인 필요로 미실행",
+    "note": "needsUser 는 stateOf 에 넣지 않고 orch-worklist.js userWait 에 둠(stop 이 아닌 안만 대기).",
+    "followups": [
+      {
+        "title": "재진단 stop 뒤 새 반영 실패가 난 안을 다시 진단 대상으로 되돌릴지 정함",
+        "evidence": "orch-worklist.js tick 은 repair.decision 이 retry 일 때만 repair 를 비움. orch-selfcheck.js:992 repairDue 는 retry 만 다시 고름. 이번 반영으로 이 안은 대기 사유가 없어져 시한 60분 뒤 다시 넘김 기록만 3번 남고 진단은 되지 않으며 그 뒤 막힘으로 표시됨(코드 읽기로 확인, 실데이터 건수 미측정)",
+        "targets": [
+          "tools/VibeManager/orch-worklist.js",
+          "tools/VibeManager/test/t_orch_worklist.js"
+        ],
+        "before_after": "tick 의 repair 담당 다시 넘김이 retry 일 때만 repair 를 비움 → 마지막 실패 뒤 재진단이 없는(orch-propstate.repairAfterFail 이 0) stop 도 repair 를 비움. 또는 orch-selfcheck.js repairDue 의 'stop 은 다시 보지 않음' 원칙을 유지하고 장부에서 막힘으로 바로 표시",
+        "verify": "node --check tools/VibeManager/orch-worklist.js · node tools/VibeManager/test/t_orch_worklist.js",
+        "rollback": "tools/VibeManager/orch-worklist.js 백업 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130104056_SELF"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "20261130100355_SELF_2",
+  "at": "2026-11-30T10:03:55+09:00",
+  "ms": 1796000635671,
+  "source": "self",
+  "status": "applied",
+  "sig": "chkspeed_scan 의 pn 비교 기준에서 실패 rc n n 실행과 n초 미만 실행을 뺌",
+  "title": "chkspeed_scan 의 P1 비교 기준에서 실패(rc 2, 3) 실행과 5초 미만 실행을 뺌",
+  "evidence": "입력 P1 SCP0028 'asis_live_screen.py 14.5분(앞 5회 중앙값 1.6분)'. _timing.csv 714, 799, 887, 975, 1060행이 rc=2, 93.6~104.7초이고 실행 로그 727행 '[PARTIAL] 실패 2'. 정상 종료 rc=0 은 11-19 284.9초(359행), 11-20 264.9초(440행). chkspeed_scan.py:150 은 rc 를 보지 않음. SSP0014 asis_live_auto 앞 실행 4회는 rc 0 이라 영향 없음",
+  "targets": [
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 실패해 빨리 끝난 실행이 기준이 되어 증가폭 771초로 셈. 후: 이번 실행 rc 가 0 이면 앞 실행 중 rc 0, 5초 이상 행만 최대 5회 모아 중앙값을 구함. 기준이 0회면 묶음을 내지 않고 ignored 에 건수로 남김. 1.5배와 180초 조건은 그대로이고 SCP0028 은 중앙값 274.9초, 증가 594초로 여전히 올라옴",
+  "verify": "1) chkspeed_scan --selftest 에 rc 2 앞 실행 5회 시험 추가 ALL PASS 2) --out 임시 파일로 재실행해 SCP0028 P1 유지(증가 594초), SSP0014 P1 유지 확인 3) engine_selfcheck.py PASS",
+  "rollback": "chkspeed_scan.py.bak_<날짜>_orch 로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "비교 기준 5회가 모두 실패 실행인 사례 1건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T10:09:16+09:00",
+      "by": "S-B",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T10:11:18+09:00",
+      "by": "S-B",
+      "what": "반영 완료(세션 직접 보완) · chkspeed_scan.py tool_rc, base_runs. SCP0028 앞 2회 중앙값 274.9초로 유지, SSP0014 변화 없음, selftest ALL PASS, engine_selfcheck PASS. 백업 .bak_20261130_sb"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "P1|SCP0028|26-11-25 00:56|asis_live_screen.py",
+  "kind": "fix",
+  "claimedBy": "S-B",
+  "waitNote": "",
+  "appliedMs": 1796001078620
+}

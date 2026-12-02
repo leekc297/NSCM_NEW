@@ -1,0 +1,212 @@
+{
+  "id": "20261130104059_SELF",
+  "at": "2026-11-30T10:40:59+09:00",
+  "ms": 1796002859456,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/workbench.js|vmvmw의claude호출jobrunner실행포함앞에runrule만붙고o",
+  "title": "사용자 지시 R285 같은 문제: tools/VibeManager/workbench.js:1159 VM, VMW 의 Claude 호출(job-runner 실행 포함) 앞에 run-rule 만 붙고 orch-busy 목록이 없어, VMO 와 다른 세션이 고치는 ",
+  "evidence": "규칙 R285 \"VMO 와 AI 세션은 파일을 고치기 전에 VMO 반영 중 대상, 세션이 맡은 개선안 대상, 최근 30분 안에 다른 세션이 고친 파일을 확인하고 겹치면 이번 차례에 고치지 않음\" (원래 지시 2026-11-30 09:49 \"그리고 VMO 나 다른 세션에서 작업중인 것 까지 확인하면서 보완 진행할 수 있도록 해주세요.\") · tools/VibeManager/workbench.js:1159 let ruleNote = ''; try { ruleNote = require('./run-rule').NOTE + '\\n'; }",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "ruleNote 뒤에 require('./orch-busy').note({ root: p.root, vibeDir: p.vibeDir }) 를 붙임. 실패는 errlog.note 로 남기고 실행은 계속함",
+  "verify": "node --check tools/VibeManager/workbench.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/workbench.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T23:54:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T00:00:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261130_self2354"
+    },
+    {
+      "at": "2026-12-01T00:00:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 00:13:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201001316_SELF"
+    },
+    {
+      "at": "2026-12-01T00:19:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T00:19:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. node --check: CHECK_OK → CHECK_OK. run_all.js: \"pass\":2797,\"fail\":5 (344.1초) → \"pass\":2797,\"fail\":5 (343.3초), FAIL 파일은 화면에 나온 범위에서 t_jobs_focus.js 1개로 같음(출력 가운데가 잘림). doc_style.py workbench.js --quiet: 문장 648, 위반 0 → 문장 650, 위반 0. t_webview_syntax.js: ALL PASS. 저장소 값으로 note() 글만 따로 불러 확 · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T00-00-49_claude_orch.log",
+      "sec": 742,
+      "costUsd": 0.8247966,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:05+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VMO 와 AI 세션은 파일을 고치기 전에 VMO 반영 중 대상, 세션이 맡은 개선안 대상, 최근 30분 안에 다른 세션이 고친 파일을 확인하고 겹치면 이번 차례에 고치지 않음 규칙을 tools/VibeManager/workbench.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R285|tools/VibeManager/workbench.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796050492921,
+  "autoFp": "7ee6cc96a3",
+  "applyStartMs": 1796050849591,
+  "verifyJudge": {
+    "at": "2026-12-01T00:13:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self2354",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1796051942959,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/workbench.js: CHECK_OK → CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager: 종료 코드 1, pass 2797, fail 5 → 종료 코드 1, pass 2797, fail 5. fail 5는 '반영 전부터 어긋난 항목'에 적힌 t_jobs_focus.js(PASS 7, FAIL 5)의 건수와 같음. 두 번 모두 건너뛴 시험 t_orch_agent_real.js, t_orch_agent_diag.js. t_webview_syntax.js: 49 PASS → 49 PASS, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. node --check: CHECK_OK → CHECK_OK. run_all.js: \"pass\":2797,\"fail\":5 (344.1초) → \"pass\":2797,\"fail\":5 (343.3초), FAIL 파일은 화면에 나온 범위에서 t_jobs_focus.js 1개로 같음(출력 가운데가 잘림). doc_style.py workbench.js --quiet: 문장 648, 위반 0 → 문장 650, 위반 0. t_webview_syntax.js: ALL PASS. 저장소 값으로 note() 글만 따로 불러 확인: 119 ms, 'VMO 반영 20261130104059_SELF: tools/VibeManager/workbench.js' 출력, VMO 표시 글 없음(marked false). workbench.js 를 거친 Claude 호출은 실행하지 않아 미확인. 확인 끝 2026-12-01 00:12:58",
+    "note": "before_after 와 다른 점 1건: note() 결과의 머리글 '[지금 다른 작업이 고치는 파일('을 '[다른 작업이 지금 고치는 파일('로 바꿔 붙임. orch-busy.js:27 VMO_MARK 가 원래 머리글을 VMO 실행 표시로 써서 그대로 붙이면 VM, VMW 실행의 편집이 목록에서 빠짐(t_orch_busy.js:37 이 이 머리글을 빼는 시험임). orch-busy.js 와 시험 파일은 고치지 않음. 추가 확인 후보: 같은 세션을 이어 쓰는 다음 호출에서 자기 세션이 고친 파일이 '다른 작업' 목록에 나오는지(제외할 세션 ID 를 받는 인자가 collect 에 없음). 오래 걸린 단계: run_all.js 2회 687초. 전체 소요 시간은 시작 시각 기록 명령이 차단되어 미측정.",
+    "followups": [
+      {
+        "title": "orch-busy.js note(): VM, VMW 용 머리글과 자기 세션 제외를 인자로 받기",
+        "evidence": "tools/VibeManager/orch-busy.js:27 VMO_MARK 가 머리글을 VMO 표시로 씀. tools/VibeManager/workbench.js 는 머리글을 replace 로 바꿔 붙임. orch-busy.js:37 sessionEdits 에 제외할 세션 ID 인자 없음",
+        "targets": [
+          "tools/VibeManager/orch-busy.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/test/t_orch_busy.js"
+        ],
+        "before_after": "머리글 replace 문자열 → note(x, { wb: true, excludeSession }) 인자로 머리글을 고르고 자기 세션 편집을 뺌",
+        "verify": "node tools/VibeManager/test/t_orch_busy.js tools/VibeManager",
+        "rollback": "대상 파일의 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130104059_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

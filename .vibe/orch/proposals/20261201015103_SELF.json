@@ -1,0 +1,117 @@
+{
+  "id": "20261201015103_SELF",
+  "at": "2026-12-01T01:51:03+09:00",
+  "ms": 1796057463537,
+  "source": "self",
+  "status": "applied",
+  "sig": "반영 결과 followups 를 n건까지만 등록하고 나머지를 알림 없이 버리는 결함",
+  "title": "반영 결과 followups 를 5건까지만 등록하고 나머지를 알림 없이 버리는 결함",
+  "evidence": "tools/VibeManager/orch-batch.js:258 a.slice(0, 5). 조사 20261130112714_SELF 의 보완 유형 F1~F9 중 F1~F5 만 개선안이 됨(20261130224534_SELF, 20261130224534_SELF_2, 20261130224535_SELF, 20261130224536_SELF, 20261130224536_SELF_2). F6, F8, F9 는 proposals 에 없음(Doc/verify/_REPORT_session_vs_detector_20261130.md 6절)",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "전: 앞 5건만 등록, 나머지는 기록 없음. 후: 유효한 항목 전부 등록(상한 40). 상한을 넘은 제목과 제목, 근거, 대상이 없어 뺀 제목을 cur.history 와 BATCH JOB 추가 항목 목록에 적음. 20261130142048_INC, 20261130153320_INC 의 사건 조치 쪽 5건 상한도 같은 함수를 쓰게 맞춤",
+  "verify": "t_orch_batch.js 에 followups 7건 → 7건 등록, 근거 없는 1건은 제목만 기록 표본 추가. node tools/VibeManager/test/run_all.js",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T01:54:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T02:00:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self0154"
+    },
+    {
+      "at": "2026-12-01T02:00:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T02:08:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2801, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T02:08:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 게이트 판정 1건. 2026-12-01 02:00:47~02:02:37. 같은 표본(유효 7건 + 근거 없는 1건)을 반영 전 원본과 반영 뒤 코드에 실행: '반영 전 등록 5 제목 기록 []' → '반영 뒤 등록 7 제목 기록 [\"등록하지 않은 추가 항목 1건: 근거 빠진 것(근거 없음)\"]'. t_orch_batch.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(표본 4개 추가). t_orch_wave.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. t_orch_improve.js 반영 뒤 ALL PASS(반영 전 미측정) · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-01T02-00-39_claude_orch.log",
+      "sec": 131,
+      "costUsd": 1.2176537999999997,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:29:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_112040",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796057682043,
+  "autoFp": "25ea47ada6",
+  "applyStartMs": 1796058038824,
+  "verifyJudge": {
+    "at": "2026-12-01T02:02:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2801, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0154",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796058520831,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js: PASS followups 7건 = 7건 등록, 근거 없는 1건은 제목만 기록 / PASS 상한 40, 넘은 2건과 빈 1건은 제목 기록 / PASS 등록하지 않은 제목이 BATCH JOB 추가 항목 목록과 기록 문서에 있음 / ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-01 02:00:47~02:02:37. 같은 표본(유효 7건 + 근거 없는 1건)을 반영 전 원본과 반영 뒤 코드에 실행: '반영 전 등록 5 제목 기록 []' → '반영 뒤 등록 7 제목 기록 [\"등록하지 않은 추가 항목 1건: 근거 빠진 것(근거 없음)\"]'. t_orch_batch.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(표본 4개 추가). t_orch_wave.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. t_orch_improve.js 반영 뒤 ALL PASS(반영 전 미측정). node --check orch-batch.js 오류 없음. doc_style.py orch-batch.js: 위반 0 → '문장 84 | 위반 0'. 두 파일 CR 0, 0x08 0. run_all.js 는 VMO 게이트 판정이라 실행하지 않음. 반영 전 원본에 새 시험 파일 전체를 돌리는 실행은 폴더 복사 권한 차단으로 하지 않고 위 표본 비교로 대신함",
+    "note": "사건 조치 쪽은 takeFollowups 를 부르는 코드가 아직 없음(20261130142048_INC, 20261130153320_INC 대기). 상한은 함수 안 FOLLOW_MAX 40 이라 두 안이 이 함수를 쓰면 같은 상한이 됨. 20261130142048_INC 본문의 '최대 5건' 문구는 대상 밖이라 고치지 않음. t_orch_wave.js 는 변경 없음. 이미 있는 안과 제목이 같아 등록되지 않은 항목은 기록하지 않음(종전과 같음)"
+  },
+  "snap": "prop_20261201015103_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

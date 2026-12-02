@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 369,
-  "at": "2026-11-24T18:15:30.775Z",
-  "user": "jssbae",
+  "rows": 8615,
+  "dur": 346,
+  "at": "2026-12-01T11:17:28.790Z",
+  "user": "hwayoung.lim",
   "test": "Insert 행 Division(D4)"
  },
  {
@@ -21,8 +21,8 @@
   "status": 200,
   "rows": 7711,
   "dur": 382,
-  "at": "2026-11-24T18:15:34.072Z",
-  "user": "jssbae",
+  "at": "2026-12-01T11:17:32.116Z",
+  "user": "hwayoung.lim",
   "test": "Insert 행 Division(D4)"
  }
 ]

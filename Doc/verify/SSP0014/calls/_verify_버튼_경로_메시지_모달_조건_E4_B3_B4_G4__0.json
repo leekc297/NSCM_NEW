@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 413,
-  "at": "2026-11-24T18:12:49.940Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 358,
+  "at": "2026-12-01T11:33:31.051Z",
+  "user": "hwayoung.lim",
   "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 458,
-  "at": "2026-11-24T18:12:53.328Z",
-  "user": "minyonglee1",
+  "dur": 341,
+  "at": "2026-12-01T11:33:34.410Z",
+  "user": "hwayoung.lim",
   "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
  }
 ]

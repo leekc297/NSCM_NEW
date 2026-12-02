@@ -1,6 +1,6 @@
 {
  "screen": "SCP0028",
- "generated": "2026-11-25 02:34:58",
+ "generated": "2026-12-01 20:14:36",
  "vars": {
   "dtMyDivision": {
    "sp": "UP_FX_GetCommonDataList_SCP",
@@ -20,6 +20,10 @@
    "ref": "SCP0028_Shipment_Lot_Size.cs:138 ← SCP0028_Shipment_Lot_Size.cs:137",
    "rows": [
     {
+     "CODE": "ALL",
+     "NAME": "ALL"
+    },
+    {
      "CODE": "P",
      "NAME": "Pack"
     },
@@ -31,6 +35,9 @@
      "CODE": "E",
      "NAME": "Electrode"
     }
+   ],
+   "added": [
+    "SCP0028_Shipment_Lot_Size.cs:138 setListBox(…, true, …) → CControl.cs:344-377 blnAllFlag=true → 0번 행 모든 칸 CConstVariable.FlagAll=\"ALL\"(CConstVariable.cs:42 · Decimal 칸은 0)"
    ]
   },
   "dtTransMode": {
@@ -81,14 +88,27 @@
    "ref": "SCP0028_Shipment_Lot_Size.cs:170 ← SCP0028_Shipment_Lot_Size.cs:169",
    "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2, @Param3"
   },
-  "<meta Data.Type.LookupCommon>": {
+  "<meta Data.Type.LookupCommon OPERATION_GROUP>": {
    "sp": "UP_FX_GetCommonDataList",
    "code": "LookupCommon",
    "targets": [
     "GRID:OPERATION_GROUP_ID"
    ],
-   "ref": "SCM_MST_SHEET_COLUMNS SCP0028/Shipment Lot Size/OPERATION_GROUP_ID ← SCM_MST_SHEET_COLUMNS SCP0028/Shipment Lot Size/OPERATION_GROUP_ID",
-   "rows": []
+   "ref": "SCM_MST_SHEET_COLUMNS SCP0028/Shipment Lot Size/OPERATION_GROUP_ID ← SCM_MST_SHEET_COLUMNS SCP0028/Shipment Lot Size/OPERATION_GROUP_ID ATTRIBUTE1~5 · SpreadInfo.cs:1975-1981",
+   "rows": [
+    {
+     "CODE": "P",
+     "NAME": "Pack"
+    },
+    {
+     "CODE": "A",
+     "NAME": "Cell"
+    },
+    {
+     "CODE": "E",
+     "NAME": "Electrode"
+    }
+   ]
   }
  }
 }

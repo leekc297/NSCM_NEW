@@ -1,0 +1,3 @@
+﻿row_id,rule_id,target,status,recommend,confidence,reason,evidence_ref,alternatives,action,at
+V-dd7c2ad9,G4,SSP0005 스냅샷 조회조건 Div 40,kept,,,권장안으로 풀 수 없음(스냅샷승인),,,snap_validate.py 결과를 보고 snap_approve.py 로 승인,2026-12-02 00:57:42
+V-d9d87624,K4,SSP0005 스냅샷 버튼 Div 40,kept,,,권장안으로 풀 수 없음(스냅샷승인),,,snap_validate.py 결과를 보고 snap_approve.py 로 승인,2026-12-02 00:57:42

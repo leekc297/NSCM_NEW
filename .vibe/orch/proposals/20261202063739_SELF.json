@@ -1,0 +1,29 @@
+{
+  "id": "20261202063739_SELF",
+  "at": "2026-12-02T06:37:39+09:00",
+  "ms": 1796161059303,
+  "source": "self",
+  "status": "pending",
+  "sig": "고친 결함 목록에 x loc 코드 식별자 확인 n n n 이 없어 n n 전 원장 n행이 탐지마다 다시 올라옴",
+  "title": "고친 결함 목록에 X-LOC 코드 식별자 확인(2026-11-17)이 없어 11-17 전 원장 387행이 탐지마다 다시 올라옴",
+  "evidence": "입력 S16|C|X-LOC|…(294행), S16|C|X-LOC|…|판정필요(99행). 고친 곳 tools/Harness/verify/mapping_trace.py:139~186, 1415~1420. 고친 기록 Doc/verify/_ENGINE_MASTER.md:1452(2026-11-17 20:34), 1455(loc_by_identifier). mapping_trace.py.bak_20261117_uvprev(15:37)에는 loc_by_identifier 가 없음. 원장 시각: 판정필요 9화면 11-02~11-04, 미검증 SCP0016 11-14 11:10(judge.py 11-14 11:09, _timing.csv:671), SSP0200 11-15 08:53(_timing.csv:252) 등 11화면 11-14~11-15. 예시 SCP0016 T-3ba7861f(원장 1557줄, 대조표 waterfall-shipment-plan-fg/__asis-mapping__.md:151 에 `ProjectByDivisionModal` 이 있음), DMF0035 T-a5d844b6(원장 2241줄), DMF0040 T-46fa7d3d(원장 1675줄, 대조표에 `buildComboOptions` 있음). 고친 뒤 판정한 DMF0042(11-27), SSP0005(12-02)는 합계 6행. tools/Harness/rules/checker_scan_fixed.csv 에 이 문구를 잡는 행 없음. 같은 종류 선례 = T652(VMO 20261128095422_SELF). level L2, 같은 원인 사례 수로 올린 조건 없음.",
+  "targets": [
+    "tools/Harness/rules/checker_scan_fixed.csv"
+  ],
+  "before_after": "변경 전: 11-17 전 판정 원장의 X-LOC 행이 미검증, 판정필요 묶음으로 매 탐지마다 올라옴. 변경 후: 1행 추가. defect=XLOC1117, pattern=^이 표에 구현 위치 열이 없고, fixed_at=2026-11-17 20:34, basis=judge, result=ERROR;판정필요, where=mapping_trace.py loc_by_identifier(X-LOC 코드 식별자 확인), screen·target 빈 칸. 판정 시각이 11-17 20:34 전인 화면만 '재측정 대기'로 셈. 그 뒤 판정한 화면의 같은 문구 행은 그대로 탐지됨",
+  "verify": "python tools/Harness/verify/checker_defect_scan.py --selftest ALL PASS(보완 목록 실파일 읽힘, 못 읽은 행 0). python tools/Harness/verify/engine_selfcheck.py PASS. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인. 그 전에는 checker_defect_scan.py --out <임시 파일> 결과의 fixed_bad 0, X-LOC 묶음 2개 없음, awaiting_rerun.XLOC1117 의 화면에 DMF0042, SSP0005 없음을 확인",
+  "rollback": "checker_scan_fixed.csv 추가 1행 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "고친 결함 미등록 1건. 올림 조건에 해당하는 재발 기록 확인 안 함",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

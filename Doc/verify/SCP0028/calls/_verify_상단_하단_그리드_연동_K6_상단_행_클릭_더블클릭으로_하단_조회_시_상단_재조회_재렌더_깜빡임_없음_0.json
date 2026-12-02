@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 235,
-  "at": "2026-11-24T17:58:39.074Z",
+  "dur": 220,
+  "at": "2026-12-01T11:51:22.969Z",
   "user": "minyonglee1",
   "test": "상단·하단 그리드 연동(K6) — 상단 행 클릭/더블클릭으로 하단 조회 시 상단 재조회·재렌더(깜빡임) 없음"
  }

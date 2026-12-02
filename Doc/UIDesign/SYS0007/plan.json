@@ -1,0 +1,56 @@
+{
+ "id": "SYS0007",
+ "name": "Group",
+ "menuPath": "Admin > System > Group",
+ "route": "admin/system/group-management",
+ "asisId": "GSCM_GROUPINFO",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 15:07",
+ "fp": "83d115949d0a5a0b",
+ "captures": [
+  {
+   "file": "captures/SYS0007.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0007.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/group-management/components/GroupManagementGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-management/group-management.constants.ts",
+  "nscm-fe/features/admin/src/pages/group-management/GroupManagement.tsx",
+  "nscm-fe/features/admin/src/pages/group-management/index.ts",
+  "nscm-fe/features/admin/src/pages/group-management/useGroupManagementStore.test.tsx",
+  "nscm-fe/features/admin/src/pages/group-management/useGroupManagementStore.ts"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/group-management",
+ "docs": [
+  "Doc/verify/SYS0007/mapping_trace.csv",
+  "Doc/asisfacts/screens/GSCM_GROUPINFO/GSCM_GROUPINFO_summary.md",
+  "Doc/asislive/GSCM_GROUPINFO/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0007/facts/procs/PKG_SYS0007.SYS0007_SAVE_MAIN_DATA.sql",
+  "Doc/UIDesign/SYS0007/facts/procs/PKG_SYS0007.SYS0007_GET_MAIN_DATA.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0007.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 3,
+  "E": 1,
+  "S": 4,
+  "B": 5,
+  "M": 2,
+  "L": 3
+ },
+ "tobeCounts": {
+  "W": 2,
+  "B": 4,
+  "G": 1,
+  "R": 2
+ },
+ "wiring": 2,
+ "noSource": []
+}

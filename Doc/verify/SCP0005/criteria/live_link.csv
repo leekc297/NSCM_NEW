@@ -48,7 +48,7 @@ COL:DAYS_TUE,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.days_tue,,Y,Y,SAME,�
 COL:DAYS_WED,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.days_wed,,Y,Y,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 ,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.debug_mode,,F,,ASIS_ONLY,판단 대기,Doc/asislive/SCP0005/save_compare.csv
 COL:FROM_CITY,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.from_city,,CAWND,CAWND,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
-COL:FROM_CITY_NAME,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.from_city_name,,"WINDSOR, CANADA",,DIFF,판단 대기,Doc/asislive/SCP0005/save_compare.csv
+COL:FROM_CITY_NAME,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.from_city_name,,"WINDSOR, CANADA","WINDSOR, CANADA",SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 COL:FROM_COUNTRY,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.from_country,,CA,CA,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 COL:LT_ARRIVAL_INLAND,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.lt_arrival_inland,,0,0,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 COL:LT_DEPARTURE_INLAND,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.lt_departure_inland,,0,0,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
@@ -59,7 +59,7 @@ COL:LT_WAIT_SHIPPING,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.lt_wait_shipp
 COL:ONE_SEGMENT_COST,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.one_segment_cost,,,,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 COL:PRIORITY,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.priority,,2,1,DIFF,판단 대기,Doc/asislive/SCP0005/save_compare.csv
 COL:ROUTE_ID,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.route_id,,9917,9917,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
-COL:SHIP_DOC_PREPARATION_DATE,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.ship_doc_preparation_date,,,,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
+COL:SHIP_DOC_PREPARATION_DATE,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.ship_doc_preparation_date,,,0,DIFF,판단 대기,Doc/asislive/SCP0005/save_compare.csv
 COL:SHIPPING_COMPANY,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.shipping_company,,-,-,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 COL:THREE_SEGMENT_COST,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.three_segment_cost,,,,SAME,확정,Doc/asislive/SCP0005/save_compare.csv
 COL:TO_CITY,저장 인자,SCP0005_SAVE_DISTRIBUTION_ROUTE.to_city,,CAWND,CAWND,SAME,확정,Doc/asislive/SCP0005/save_compare.csv

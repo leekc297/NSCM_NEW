@@ -5,13 +5,25 @@
 //   hold   <id> <사유>          : 사람 판단이 필요한 안 = impact core, userHold, autoWaitMs 10년(coreAutoApply 가 켜져 있어도 VMO 자동 반영 안 함)
 //   list   [맡은 세션]          : 맡은 안 목록
 //   사용: node tools/VibeManager/claim_proposal.js claim S-A 20261126115652_SELF 20261126115652_SELF_2
+//   --session <세션 id> : 자기 세션 id 를 직접 적음(없으면 CLAUDE_CODE_SESSION_ID)
 //   --root <저장소 폴더> : 시험용(그 폴더의 .vibe/orch/proposals 를 씀)
 //   2026-11-26 개선안 20261126180320_VISION: claim 때 다른 세션이 지금 맡은 안과 대상 파일(targets)이 겹치면 'WARN 대상 파일 겹침 …' 을 출력하고 이력에 남김(맡기는 막지 않음). list 에 대상 파일 앞 3개
+//   2026-11-30 개선안 20261130104100_SELF(규칙 R285): claim 때 orch-busy.js 목록(VMO 반영 중 안, 다른 세션이 맡은 안, 최근 30분 세션 편집)과 대상 파일이 겹치면 맡지 않고 SKIP 과 사유를 출력함.
+//     자기 세션 편집은 뺌(CLAUDE_CODE_SESSION_ID 또는 --session <세션 id>). 시험 파일과 기록 문서 겹침은 종전대로 WARN 만 냄. 끄기 = harness.json orch.busyCheck false(종전 WARN 만 남음)
 const fs = require('fs'); const path = require('path');
 const argv0 = process.argv.slice(2); const ri = argv0.indexOf('--root'); const rootArg = ri >= 0 ? argv0.splice(ri, 2)[1] : '';
 const root = rootArg ? path.resolve(rootArg) : path.resolve(__dirname, '..', '..'); const dir = path.join(root, '.vibe', 'orch', 'proposals');
+const si = argv0.indexOf('--session'); const mySession = String((si >= 0 ? argv0.splice(si, 2)[1] : process.env.CLAUDE_CODE_SESSION_ID) || '').slice(0, 8);
 const normT = t => String(t || '').replace(/\\/g, '/').replace(/\s*\(.*$/, '').trim().replace(/^\.\//, '');
 const activeClaims = (exceptId, who) => { const out = []; for (const n of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) { let q; try { q = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch { continue; } if (q.id !== exceptId && q.claimedBy && q.claimedBy !== who && Number(q.autoWaitMs) > Date.now() && /^(pending|apply-failed|approved)$/.test(q.status) && !q.userHold) out.push(q); } return out; };
+/** 대상 파일이 겹치는 다른 작업 [{file, by, how}]. 자기가 맡은 안과 자기 세션 편집은 뺌. 목록을 읽지 못하면 WARN 을 출력하고 빈 목록 */
+const busyHits = (p, who) => {
+  try {
+    const ob = require('./orch-busy');
+    const self = b => (b.how === 'claim' && b.by.slice(0, b.by.lastIndexOf(' ')) === who) || (b.how === 'session' && mySession && b.by === mySession);
+    return ob.overlap((p.targets || []).map(normT), ob.collect({ root, vibeDir: path.join(root, '.vibe') }, { excludeId: p.id })).filter(b => !self(b));
+  } catch (e) { console.log(`WARN ${p.id} 다른 작업 겹침 확인 못 함: ${e.message}`); return []; }
+};
 const pad = n => String(n).padStart(2, '0');
 const nowLocal = (d = new Date()) => { const o = -d.getTimezoneOffset(); const s = o >= 0 ? '+' : '-'; return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${s}${pad(Math.floor(Math.abs(o) / 60))}:${pad(Math.abs(o) % 60)}`; };
 const file = id => { if (!/^\d{14}_[A-Z]+(_\d+)?$/.test(id)) throw new Error(`개선안 번호 형식 아님: ${id}`); return path.join(dir, `${id}.json`); };
@@ -26,6 +38,8 @@ try {
       const p = read(id);
       if (!/^(pending|apply-failed)$/.test(p.status)) { console.log(`SKIP ${id} 상태 ${p.status}`); continue; }
       if (p.claimedBy && p.claimedBy !== who && (p.autoWaitMs || 0) > Date.now()) { console.log(`SKIP ${id} 이미 ${p.claimedBy} 가 맡음`); continue; }
+      const hits = busyHits(p, who);
+      if (hits.length) { console.log(`SKIP ${id} 다른 작업이 같은 파일을 고치는 중: ${hits.slice(0, 6).map(b => `${b.file} (${b.how === 'session' ? `세션 ${b.by} 최근 편집` : b.by})`).join(', ')}${hits.length > 6 ? ` 외 ${hits.length - 6}` : ''}`); continue; }
       const mine = new Set((p.targets || []).map(normT).filter(Boolean)); const over = [];
       for (const q of activeClaims(id, who)) for (const t of (q.targets || []).map(normT)) if (mine.has(t)) over.push(`${t} (${q.claimedBy} ${q.id})`);
       p.claimedBy = who; p.autoWaitMs = Date.now() + 8 * 3600000; p.waitNote = `Claude Code 세션 ${who} 가 직접 보완 중`; hist(p, who, '세션이 맡음(VMO 자동 반영 8시간 보류)');

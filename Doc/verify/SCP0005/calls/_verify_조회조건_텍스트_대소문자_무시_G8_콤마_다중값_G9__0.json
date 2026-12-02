@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2921,
-  "at": "2026-11-27T02:19:47.320Z",
-  "user": "candoism",
+  "dur": 1563,
+  "at": "2026-11-30T13:30:00.030Z",
+  "user": "bindy122678",
   "test": "조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1483,
-  "at": "2026-11-27T02:19:50.372Z",
-  "user": "candoism",
+  "dur": 494,
+  "at": "2026-11-30T13:30:02.750Z",
+  "user": "bindy122678",
   "test": "조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9)"
  }
 ]

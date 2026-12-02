@@ -1,0 +1,21 @@
+{
+  "id": "SYS0015",
+  "task": "UD.prep",
+  "scope": "none",
+  "note": "ui_design.py prep SYS0015",
+  "start": "2026-11-30T15:49:59+09:00",
+  "end": "2026-11-30T15:50:01+09:00",
+  "exit": 1,
+  "sources": [],
+  "source": "chain",
+  "label": "UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>)",
+  "text": "",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261130_115214",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T15-49-59_SYS0015_148_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 246,
-  "at": "2026-11-24T17:53:08.084Z",
-  "user": "bindy122678",
+  "dur": 256,
+  "at": "2026-12-01T11:36:48.829Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 242,
-  "at": "2026-11-24T17:53:10.555Z",
-  "user": "bindy122678",
+  "dur": 245,
+  "at": "2026-12-01T11:36:51.253Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 266,
-  "dur": 121,
-  "at": "2026-11-24T17:53:13.016Z",
-  "user": "bindy122678",
+  "dur": 123,
+  "at": "2026-12-01T11:36:53.671Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"divisionId\":\"82\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 141,
-  "dur": 147,
-  "at": "2026-11-24T17:53:15.542Z",
-  "user": "bindy122678",
+  "dur": 223,
+  "at": "2026-12-01T11:36:56.267Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"divisionId\":\"81_UC\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 216,
-  "dur": 382,
-  "at": "2026-11-24T17:53:18.269Z",
-  "user": "bindy122678",
+  "dur": 136,
+  "at": "2026-12-01T11:36:58.614Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"divisionId\":\"81_HM\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1,
-  "dur": 332,
-  "at": "2026-11-24T17:53:20.676Z",
-  "user": "bindy122678",
+  "dur": 91,
+  "at": "2026-12-01T11:37:01.073Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"divisionId\":\"81_ST\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 51,
-  "dur": 307,
-  "at": "2026-11-24T17:54:23.852Z",
-  "user": "bindy122678",
+  "dur": 102,
+  "at": "2026-12-01T11:38:04.103Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -98,9 +98,9 @@
   "postData": "{\"divisionId\":\"81_HD\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1,
-  "dur": 97,
-  "at": "2026-11-24T17:54:26.337Z",
-  "user": "bindy122678",
+  "dur": 94,
+  "at": "2026-12-01T11:38:06.639Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"divisionId\":\"81_HG\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 6,
-  "dur": 117,
-  "at": "2026-11-24T17:55:29.504Z",
-  "user": "bindy122678",
+  "dur": 104,
+  "at": "2026-12-01T11:39:09.368Z",
+  "user": "jungyu9.kim",
   "test": "Division별 조회 오류·콤보 이름(F4·A2)"
  }
 ]

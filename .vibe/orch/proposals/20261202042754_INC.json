@@ -1,0 +1,26 @@
+{
+  "id": "20261202042754_INC",
+  "at": "2026-12-02T04:27:54+09:00",
+  "ms": 1796153274053,
+  "source": "incident",
+  "status": "pending",
+  "sig": "대조표 상태 해당 없음 띄어쓰기 을 제외 행으로 인식",
+  "title": "대조표 상태 '해당 없음'(띄어쓰기)을 제외 행으로 인식",
+  "evidence": "tools/Harness/verify/mapping_trace.py:540 RX_EXCL_ST 는 '해당없음'만 받음. SSP0005 대조표 79줄 상태 '해당 없음'이 X-LOC 검사로 감(T-9c47fb04 AI 판정 검토 메모와 일치). 다른 화면 영향 건수 미측정",
+  "targets": [
+    "tools/Harness/verify/mapping_trace.py"
+  ],
+  "before_after": "해당없음 → 해당 ?없음(540, 440, 2507줄 함께 확인)",
+  "verify": "mapping_trace.py --selftest 추가 사례, 바꾸기 전후 화면별 제외 행 수 비교",
+  "rollback": "정규식 원복",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "오판 1건",
+  "incident": "20261202_042049_R1_SSP0005",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

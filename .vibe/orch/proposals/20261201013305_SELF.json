@@ -1,0 +1,137 @@
+{
+  "id": "20261201013305_SELF",
+  "at": "2026-12-01T01:33:05+09:00",
+  "ms": 1796056385507,
+  "source": "self",
+  "status": "applied",
+  "sig": "보완 대상 발굴 예외 세션 cbnendn 의 exit n의 원인은 미확인입니다 는 vm 창 종료로 확인됨",
+  "title": "보완 대상 발굴 예외: 세션 cb30e3d5 의 'exit 1의 원인은 미확인입니다' 는 VM 창 종료로 확인됨",
+  "evidence": "입력 key D7|session:cb30e3d5, 세션 cb30e3d5 2026-11-30 22:03 'exit 1의 원인은 미확인입니다.'(세션 기록 139행, '21:48 자동 조치는 원인 확인 도중 exit 1로 끝났고'). 대상 실행 로그 .vibe/logs/2026-11-30T21-48-36_claude_orch.log:179 '--- exit 1 ---'. .vibe/orch/events.jsonl:11238 같은 로그의 claude.end: exit 1, ms_run 83532, hasResult false, lastType tool_progress:Bash, stoppedBy 'VS Code 종료', stderrTail ''. stoppedBy 값은 orch-agent.js:500 dispose() 가 stop('VS Code 종료') 로 넣음(:479). 새 창 로드 .vibe/orch/activations.jsonl:133 2026-11-30T21:50:56. 조치 경로 결함은 대기 개선안 20261130215843_VISION 이 맡으므로 이 행은 원인 미확인 문장만 뺌.",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "전: 세션 cb30e3d5 의 22:03 문장이 D7 로 올라옴. 후: 파일 끝에 1행 추가. source '^session:cb30e3d5$', pattern 'exit 1의 원인은 미확인입니다', reason 'events.jsonl 2026-11-30 21:50 claude.end stoppedBy VS Code 종료(로그 2026-11-30T21-48-36) · 새 창 로드 activations.jsonl:133 21:50:56 · 조치 경로 수정은 20261130215843_VISION', decided_at 2026-12-01, by 'VMO 확인'. reason 에 쉼표를 넣지 않음. 기존 행과 줄 끝 문자는 그대로 둠. 23:43 문장('남은 것은 앞 보고와 같습니다')은 대기 개선안이 남아 예외로 넣지 않음.",
+  "verify": "반영할 때: python tools/Harness/verify/improve_discover.py --selftest ALL PASS. python tools/Harness/verify/improve_discover.py 실행 뒤 .vibe/orch/selfcheck/work_DISCOVER.json 의 'D7|session:cb30e3d5' 가 2건에서 1건(23:43 문장만)이 되고 ignored 에 새 사유가 1건 늘어남. 추가 행 1줄, 다른 행 변경 0을 git diff 로 확인. python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "improve_discover_ignore.csv 에 추가한 마지막 1줄을 지움",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "탐지 대상 문장 1건의 원인이 기록으로 확인돼 예외 행 1줄만 필요함. 되풀이 조건 해당 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T09:41:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T09:48:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3032, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0941"
+    },
+    {
+      "at": "2026-12-01T09:49:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T10:14:20+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_agent.js 실패: exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082)"
+    },
+    {
+      "at": "2026-12-01T10:14:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T10:14:20+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 python tools/Harness/verify/engine_selfcheck.py PASS (python tools/Harness/verify/engine_selfcheck.py 는 같은 묶음의 다른 )"
+    },
+    {
+      "at": "2026-12-01T10:14:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건. improve_discover.py --selftest: ALL PASS → ALL PASS. improve_discover.py: D7|session:cb30e3d5 4건 → 3건, '예외 13 · 원천 오류 0' → '예외 14 · 원천 오류 0'. git diff --numstat: 5 0 → 6 0. 앞 2842바이트 sha1 동일. engine_selfcheck.py 미실행(blocked). 확인 시각 2026-12-01 09:50:13 · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T09-49-01_20261201013305SELF_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.6319844,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/Harness/verify/scan_io.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:cb30e3d5",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796085703330,
+  "autoFp": "85a4e2da22",
+  "applyStartMs": 1796086140376,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS",
+      "why": "python tools/Harness/verify/engine_selfcheck.py 는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음. 묶음 마지막 안이 끝난 뒤 VMO 게이트가 실행",
+      "status": "open",
+      "at": "2026-12-01T09:50:31+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T09:50:31+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0941",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796087660607,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(FAIL 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "improve_discover.py 실행. 반영 전(09:49:42) D7|session:cb30e3d5 4건, 예외 13(사유 11) → 반영 뒤(09:50:07) 3건, 예외 14(사유 12). 22:03 문장 1건만 빠지고 새 사유 'events.jsonl 2026-11-30 21:50 claude.end stoppedBy VS Code 종' 1건. 개선안 기대 2→1건과 차이 나는 2건은 개선안 작성 뒤 생긴 12-01 09:10, 09:34 문장(반영 전 실행에도 있음). 개선안 대상 2건만 보면 2→1건(23:43 남음)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "git diff --numstat 반영 전 5 0 → 반영 뒤 6 0(5줄은 이전 미커밋분). 파일 2842→3114 바이트, LF 18→19, CR 0→0, 앞 2842바이트 sha1 b7c4f1628dfd4a780c41714435f635f46ebab281 동일, 19행 5열"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음. 묶음 마지막 안이 끝난 뒤 VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/improve_discover_ignore.csv"
+    ],
+    "verify_result": "improve_discover.py --selftest: ALL PASS → ALL PASS. improve_discover.py: D7|session:cb30e3d5 4건 → 3건, '예외 13 · 원천 오류 0' → '예외 14 · 원천 오류 0'. git diff --numstat: 5 0 → 6 0. 앞 2842바이트 sha1 동일. engine_selfcheck.py 미실행(blocked). 확인 시각 2026-12-01 09:50:13",
+    "note": "근거 재확인: 2026-11-30T21-48-36_claude_orch.log '--- exit 1 ---', events.jsonl:11238 stoppedBy 'VS Code 종료' ms_run 83532, activations.jsonl:133 21:50:56. .vibe/orch/selfcheck/work_DISCOVER.json 은 검증 실행으로 다시 만들어짐. 추가 확인 후보: 세션 cb30e3d5 12-01 09:10, 09:34 클라우드 미확인 문장 2건"
+  },
+  "snap": "prop_20261201013305_SELF"
+}

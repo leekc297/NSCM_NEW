@@ -1,0 +1,31 @@
+﻿page_key,menu_id,file,line,screen_ids,sp_names,cs_lines,tables,comment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,54,,,204,,AS-IS DMF0043_Contribute_Main.cs L204 `LockRange(... EDIT_FLAG='N')` 의 TO-BE 대응.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,176,DMF0007,,,,DMF0007 customer-forecast-master 패턴 — 각 leaf 마다 별도 group (1:1) 으로 분리.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,286,,,283,,"isEditableCell 을 걸어 두므로(`dataGridUtils.ts` L283), 여기서 덮어쓰지 않으면"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,374,,,881,,"편집으로 지운 기여율 칸은 '0' 으로 채운다 (AS-IS spdMain_Changed .cs L881~895: M 행의 빈 칸 → ""0"")."
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,36,,,861,,"- 서로 배타(AS-IS usrHis_CheckedChanged / usrDiscard_Click 이 상대를 false 로 되돌림 .cs L861~870), 체크 변경 즉시 조회"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,37,,,138,,(AS-IS InitSpread → 칸 제목 재구성 + FindData .cs L138~156). TO-BE onSearch 가 setFilters + fetchStaticColumns + refetch 로
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,39,,,220 295,,"- 참고: 레포의 AS-IS Designer 는 두 컨트롤이 Visible=false(L220, L295)다. 운영 AS-IS 화면에 보인다는 통합테스트 보고를 따른다."
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,47,,DMF0043_GET_MAIN_VARSION_DATA,,,년도 콤보 — DMF0043_GET_MAIN_VARSION_DATA standalone SP (combo 가 admin DB 미등재).
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,40,,,,SCM_ADM_MSG_M,2026-10-08 정정: AS-IS 번호 MSG00303/MSG00308 은 TO-BE DB(SCM_ADM_MSG_M)에 미등록이라 ID 가 그대로 노출되거나
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,53,,DMF0043_GET_CONTRIBUTE_MAIN_DATA,,,메인 grid 조회 — DMF0043_GET_CONTRIBUTE_MAIN_DATA
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,62,,P_DMF0043_GET_MAIN_SPREAD_TITLE,,,"칸 제목 조회 — P_DMF0043_GET_MAIN_SPREAD_TITLE (시트 mainTitle, AS-IS InitSpread 1:1)."
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,78,,DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,,,저장 — DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,111,DMF0014,,,,Grid 초기화 규약 — ContributeView / CustomerFcstUpload(DMF0014) resetGrid 1:1.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,128,,,333,,AS-IS SaveData() 1:1 매핑 (DMF0043_Contribute_Main.cs L333~):
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,130,,,394,,"- chkYear=false → M# 셀, chkYear=true → Y# 셀 (As-Is L394~395)"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,131,,,388,,- RBU_0999 (구분 컬럼) skip (As-Is L388)
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,133,,,872,,- contributionType = 같은 row + 같은 period 의 RBU_0999 셀 값 (As-Is RetConType L872)
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,194,,,343,,"전송 단위 = 수정(M) 행의 ""값이 있는 칸"" 전부 (AS-IS SaveData .cs L343~393 1:1: 모든 M 행의"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,201,,P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,1063,,필수: 손대지 않은 달의 값도 함께 보낸다. 저장 SP(P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO L1063~1087)는
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,286,SYS0009,,,,동적 권한 (admin SYS0009 USE_YN + USER_GR 권한 동시 반영). hasButton('SEARCH'/'SAVE') 적용.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/types.ts,23,,P_DMF0043_GET_MAIN_SPREAD_TITLE,,,"칸 제목 SP(P_DMF0043_GET_MAIN_SPREAD_TITLE, 시트 mainTitle) o_rc1 행."
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/useContributeMainStore.ts,85,,P_CREATED_BY,,SCM_MST_TITLESET_USER,칸 제목 SP 는 P_CREATED_BY 로 사용자 칸 설정(SCM_MST_TITLESET_USER)을 찾는다.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/useContributeMainStore.ts,120,DMF0007,,,,F6 personalizeCondition / F10 reset 으로 저장된 조회조건 복원 (DMF0007 패턴).
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,21,,,767,,AS-IS ValidChk L767 `ValidChkCol.Count != 12` — 월별 모드 수정 행은 12개월 전부 값이 있어야 저장한다.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,47,,,722,,AS-IS .cs ValidChk() L722~ — 각 row 의 동적 컬럼 합 = 100% 검증
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,51,,,767,,- chkYear=false 추가 조건: 수정 행에서 값이 있는 달 수 == 12 (AS-IS L767 `ValidChkCol.Count != 12` → 실패)
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,57,,,726,,AS-IS ValidChk 월 모드(.cs L726~771)는 `String.IsNullOrEmpty(GetText)==true` 인 빈 칸을 continue 로
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,87,,,707 754,,(예: -50 + 150 = 100). AS-IS ValidChk 는 합계만 봤다(.cs L707/L754) — 2026-11-22 개선 요청으로 추가.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,105,,,767,,월별 모드 — 값이 있는 달 수 != 12 이면 실패 (AS-IS L767). 메시지는 합계 검사와 같은 MSG01306.
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/utils/validators.ts,120,,,816,,AS-IS .cs ValidChk2() L816~ 1:1 매핑 — 셀에 값이 있는데 같은 period 의 RBU_0999 가 비어 있으면 false

@@ -1,0 +1,27 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,main/APPROVE,main/APPROVE,PKG_SYS0012.P_SYS0012_APPROVE,
+TW002,W,main/REJECT,main/REJECT,PKG_SYS0012.P_SYS0012_REJECT,
+TW003,W,main/SEARCH,main/SEARCH,PKG_SYS0012.P_SYS0012_GET_APPROVAL_LIST,
+TB001,B,main/APPROVE,main/APPROVE,PKG_SYS0012.P_SYS0012_APPROVE,
+TB002,B,main/REJECT,main/REJECT,PKG_SYS0012.P_SYS0012_REJECT,
+TB003,B,main/SEARCH,main/SEARCH,PKG_SYS0012.P_SYS0012_GET_APPROVAL_LIST,
+TG001,G,main,main,컬럼 15개,
+TM001,M,MSG00619,MSG00619,승인할 항목을 선택해 주십시오.,AuthApproval.tsx:82 handleApprove | AuthApproval.tsx:101 handleApprove
+TM002,M,MSG00621,MSG00621,승인대기중인 항목만 선택 해 주십시오.,AuthApproval.tsx:88 handleApprove | AuthApproval.tsx:95 handleApprove | AuthApproval.tsx:177 handleReject | AuthApproval.tsx:184 handleReject
+TM003,M,MSG00622,MSG00622,승인 완료,AuthApproval.tsx:111 handleApprove
+TM004,M,MSG00003,MSG00003,저장에 실패하였습니다.,AuthApproval.tsx:116 handleApprove | AuthApproval.tsx:123 handleApprove | AuthApproval.tsx:157 doReject | AuthApproval.tsx:163 doReject
+TM005,M,MSG00181,MSG00181,Reject Reason을 입력하세요.,AuthApproval.tsx:132 doReject | AuthRejectPopup.tsx:27 handleSave
+TM006,M,MSG00620,MSG00620,반려할 항목을 선택해 주십시오.,AuthApproval.tsx:137 doReject | AuthApproval.tsx:171 handleReject
+TM007,M,MSG00623,MSG00623,반려 완료,AuthApproval.tsx:152 doReject
+TE001,E,handleSearch,AuthApproval.tsx AuthApproval AuthApprovalForm.onSearch,handleSearch,features/authority/src/pages/auth-approval/AuthApproval.tsx:218
+TE002,E,doReject,AuthApproval.tsx AuthApproval AuthRejectPopup.onReject,doReject,features/authority/src/pages/auth-approval/AuthApproval.tsx:231
+TE003,E,onSearch,AuthApprovalForm.tsx AuthApprovalForm SearchArea.onSearch,onSearch,features/authority/src/pages/auth-approval/components/AuthApprovalForm.tsx:50
+TE004,E,<arrow> setSc,AuthApprovalForm.tsx AuthApprovalForm CustomDropdown.onChange,<arrow> setSc,features/authority/src/pages/auth-approval/components/AuthApprovalForm.tsx:63
+TE005,E,<arrow> setSc,AuthApprovalForm.tsx AuthApprovalForm InputField.onChange,<arrow> setSc,features/authority/src/pages/auth-approval/components/AuthApprovalForm.tsx:79
+TE006,E,<arrow> setSc,AuthApprovalForm.tsx AuthApprovalForm PeriodField.onChange,<arrow> setSc,features/authority/src/pages/auth-approval/components/AuthApprovalForm.tsx:121
+TE007,E,onSelectionchange,AuthApprovalGrid.tsx AuthApprovalGrid DataGrid.selectionChanged,onSelectionchange,features/authority/src/pages/auth-approval/components/AuthApprovalGrid.tsx:53
+TE008,E,handleFormatItem,AuthApprovalGrid.tsx AuthApprovalGrid DataGrid.formatItem,handleFormatItem,features/authority/src/pages/auth-approval/components/AuthApprovalGrid.tsx:54
+TE009,E,<arrow> setReason,AuthRejectPopup.tsx AuthRejectPopup InputField.onChange,<arrow> setReason,features/authority/src/pages/auth-approval/components/AuthRejectPopup.tsx:60
+TE010,E,handleSave,AuthRejectPopup.tsx AuthRejectPopup Button.onClick,handleSave,features/authority/src/pages/auth-approval/components/AuthRejectPopup.tsx:74
+TE011,E,<arrow> setOpen,AuthRejectPopup.tsx AuthRejectPopup Button.onClick,<arrow> setOpen,features/authority/src/pages/auth-approval/components/AuthRejectPopup.tsx:81
+TP001,P,AuthRejectPopup,AuthRejectPopup,,features/authority/src/pages/auth-approval/components/AuthRejectPopup.tsx

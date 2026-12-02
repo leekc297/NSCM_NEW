@@ -54,6 +54,11 @@
       "files": [
         "tools/CommonSync/common_sync.py"
       ]
+    },
+    {
+      "at": "2026-11-30T17:05:06+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-11-28T13:32:43+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "plain": {
@@ -77,8 +82,11 @@
       "n": 1,
       "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
       "why": "node tools/VibeManager/test/run_all.js tools/VibeManager 실행이 4회 모두 권한 승인 대기로 막힘(PowerShell, Bash). 반영 전 값, 반영 뒤 값 모두 미측정. 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 대상 아님",
-      "status": "open",
-      "at": "2026-11-28T13:27:58+09:00"
+      "status": "closed",
+      "at": "2026-11-28T13:27:58+09:00",
+      "closedAt": "2026-11-30T17:05:06+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-11-28T13:32:43+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "verifyJudge": {

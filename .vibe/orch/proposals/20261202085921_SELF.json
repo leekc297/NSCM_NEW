@@ -1,0 +1,27 @@
+{
+  "id": "20261202085921_SELF",
+  "at": "2026-12-02T08:59:21+09:00",
+  "ms": 1796169561539,
+  "source": "self",
+  "status": "pending",
+  "sig": "cond_plan.json 유무를 실행 당시 기준으로 기록",
+  "title": "cond_plan.json 유무를 실행 당시 기준으로 기록",
+  "evidence": "chkspeed_scan.py P8 은 탐지를 돌린 시각에 Doc/verify/<ID>/cond_plan.json 이 있는지만 봄. 실행 당시 유무는 _test_timing.jsonl 에 기록되지 않음",
+  "targets": [
+    "tools/E2E/fixtures/test.ts",
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 탐지 시각에 파일이 있는지로 판정. 후: 시험 기록에 condPlan 칸을 남기고 P8 이 그 값을 씀",
+  "verify": "chkspeed_scan.py --selftest, 다음 CheckList 뒤 P8 samples 확인",
+  "rollback": "사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070655_SELF",
+  "kind": "fix"
+}

@@ -1,0 +1,172 @@
+{
+  "id": "20261130154216_SELF",
+  "at": "2026-11-30T15:42:16+09:00",
+  "ms": 1796020936614,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/flow panel.js|targets가대사표와docgen으로화면목록을만들고vmwscreenrul",
+  "title": "사용자 지시 R306 같은 문제: tools/VibeManager/flow-panel.js:38 targets 가 대사표와 Doc/gen 으로 화면 목록을 만들고 vmw_screen_rules.csv 를 읽지 않음. WORKBENCH 화면 표(269 load",
+  "evidence": "규칙 R306 \"VMW, WORKBENCH, 문서 생성기의 화면 목록은 화면 범위 규칙 파일(vmw_screen_rules.csv) 1곳의 제외, ID 바꿈, 유지를 같이 따르고 목록마다 따로 거르지 않음\" (원래 지시 2026-11-30 13:43 \"VMW 에서 사용하는 UI 목록 중 DMF0043_02 는 없고 실제는 DMF0043_01 이 사용되는 것으로 보입니다. DMF0022, DMF0051도 사용하지 않는 메뉴 입니다.\") · tools/VibeManager/flow-panel.js:38 if (has(p.genDir)) for (const d of fs.readdirSync(p.genDir)) if (/^[A-Z]{2,4}\\d{4}/.test(d) && !ids.has(d)) ids.set(d, { id: d, asis: d, title: '', status: '(Doc/gen)', reason: '' });",
+  "targets": [
+    "tools/VibeManager/flow-panel.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "jobs.js:34~36 의 제외, ID 바꿈을 targets 끝으로 옮기고 jobs.js 는 targets 결과를 그대로 씀. 규칙 읽기는 job-runner.js screenRules 를 공용 모듈로 빼서 순환 require 를 피함. 사내 메뉴에 없는 ID 는 빼지 않고 확인 목록에 올림",
+  "verify": "node --check tools/VibeManager/flow-panel.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/flow-panel.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T18:41:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:49:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1841"
+    },
+    {
+      "at": "2026-12-01T18:49:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 18:51:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201185119_SELF"
+    },
+    {
+      "at": "2026-12-01T19:07:15+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 flow-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T19:07:15+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/flow-panel.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/t (run_all.js 는 묶음 지시(전체 시험 실행 금지)로 실행하지 않음. 실행한 부분은 통과: node -)"
+    },
+    {
+      "at": "2026-12-01T19:07:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 18:50:11) → 반영 뒤(18:50:43), 저장소 자료로 flow.targets 호출: 화면 86건 → 80건. 반영 전 목록의 DMF0022, DMF0051, DMF0052, DMF0081, SYS0015, SYS0018 은 반영 뒤 없음. DMF0043_02(해외법인 기여매출) → DMF0043_01(Contribution Sales). DMF0003, DMF0020(유지) 그대로. 중복 0 → 0. noMenu 표시 0건 → 5건(GSCM_MESSAGEINFO, SCP0014, SYS0019 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-01T18-49-08_20261130154216SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 1.3351545000000002,
+      "files": [
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T19:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T19:06:24+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    },
+    {
+      "at": "2026-12-02T06:55:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VMW, WORKBENCH, 문서 생성기의 화면 목록은 화면 범위 규칙 파일(vmw_screen_rules.csv) 1곳의 제외, ID 바꿈, 유지를 같이 따르고 목록마다 따로 거르지 않음 규칙을 tools/VibeManager/flow-panel.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R306|tools/VibeManager/flow-panel.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796118063890,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796118547677,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/flow-panel.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 지시(전체 시험 실행 금지)로 실행하지 않음. 실행한 부분은 통과: node --check tools/VibeManager/flow-panel.js 출력 없음(반영 전, 뒤 같음), node tools/VibeManager/test/t_webview_syntax.js ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL ",
+      "status": "closed",
+      "at": "2026-12-01T18:51:20+09:00",
+      "closedAt": "2026-12-01T19:12:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T19:06:24+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T18:51:20+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1841",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "flow-panel.js"
+  ],
+  "appliedMs": 1796119635804,
+  "synced": [
+    "flow-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시(전체 시험 실행 금지)로 실행하지 않음. 실행한 부분은 통과: node --check tools/VibeManager/flow-panel.js 출력 없음(반영 전, 뒤 같음), node tools/VibeManager/test/t_webview_syntax.js ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL PASS, R306 시험 6개 추가), t_webview_theme_sel.js, t_orch_coreauto.js, t_orch_usercheck.js 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/flow-panel.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 18:50:11) → 반영 뒤(18:50:43), 저장소 자료로 flow.targets 호출: 화면 86건 → 80건. 반영 전 목록의 DMF0022, DMF0051, DMF0052, DMF0081, SYS0015, SYS0018 은 반영 뒤 없음. DMF0043_02(해외법인 기여매출) → DMF0043_01(Contribution Sales). DMF0003, DMF0020(유지) 그대로. 중복 0 → 0. noMenu 표시 0건 → 5건(GSCM_MESSAGEINFO, SCP0014, SYS0019, SYS0020, SYS0021). node --check 출력 없음 → 출력 없음. t_webview_syntax.js 'ALL PASS' → 'ALL PASS'. doc_style.py 'flow-panel.js | 문장 25 | 위반 0 |' → 'flow-panel.js | 문장 26 | 위반 0 |'. flow-panel.js CR 0 → 0. t_webview_theme_sel.js, t_orch_coreauto.js, t_orch_usercheck.js 는 반영 뒤만 실행, 셋 다 'ALL PASS'(t_orch_usercheck.js FAIL 0줄). run_all.js 미실행",
+    "note": "jobs.js, job-runner.js 는 targets 밖이라 고치지 않음. 규칙 읽기는 flow-panel.js screenRules(p) 로 두고 내보냄(job-runner 를 require 하지 않아 순환 없음). jobs.js 에 남은 필터는 같은 규칙을 다시 적용하므로 빠지는 ID 가 더 없음(코드로 확인, jobs.screenList 실측은 안 함). 확인 목록은 FLOW 에만 표시. t_orch_coreauto.js, t_orch_usercheck.js, t_webview_theme_sel.js 는 고칠 것 없음",
+    "followups": [
+      {
+        "title": "jobs.js 의 화면 범위 규칙 중복 필터 삭제, job-runner.js screenRules 를 공용 읽기로 바꿈",
+        "evidence": "tools/VibeManager/jobs.js:39~41 이 flow.targets 결과에 같은 규칙을 다시 적용함. tools/VibeManager/job-runner.js:41 이 같은 CSV 를 따로 읽음(exclude, alias 만). 20261130154216_SELF 의 before_after 에 있으나 targets 밖이라 고치지 않음",
+        "targets": [
+          "tools/VibeManager/jobs.js",
+          "tools/VibeManager/job-runner.js",
+          "tools/VibeManager/flow-panel.js",
+          "tools/VibeManager/screen-rules.js(신규)"
+        ],
+        "before_after": "규칙 읽기를 screen-rules.js 로 옮기고 flow-panel.js 와 job-runner.js 가 씀. job-runner.js 는 exclude, alias 행만 써서 keep 행이 화면을 빼지 않게 함. jobs.js:39~41 삭제, VMW 화면 목록에 noMenu 표시",
+        "verify": "node --check tools/VibeManager/jobs.js · node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/t_jobs_focus.js · node tools/VibeManager/test/t_uidesign_job.js · node tools/VibeManager/test/t_webview_syntax.js",
+        "rollback": "대상 파일의 .bak 으로 되돌리고 screen-rules.js 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130154216_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

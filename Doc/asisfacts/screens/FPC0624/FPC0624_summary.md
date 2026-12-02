@@ -56,11 +56,6 @@
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
-| this.txtMaterial | TextChanged | txtMaterial_TextChanged | InitializeComponent:138 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:196 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:252 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:253 |
-| this | Load | Form_Load | .ctor:94 |
 | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:320 |
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:417 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:418 |
@@ -73,17 +68,22 @@
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:252 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:253 |
 | this | Load | Form_Load | .ctor:94 |
+| this.txtMaterial | TextChanged | txtMaterial_TextChanged | InitializeComponent:138 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:196 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:252 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:253 |
+| this | Load | Form_Load | .ctor:94 |
 
 ## 6. 컨트롤 (42개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 9 | layoutControlItem1, layoutControlItem4, layoutControlItem1, layoutControlItem2, lblFactory, layoutControlItem4, layoutControlItem3, layoutControlItem1, layoutControlItem4 |
+| LayoutControlItem | 9 | layoutControlItem1, layoutControlItem2, lblFactory, layoutControlItem4, layoutControlItem3, layoutControlItem1, layoutControlItem4, layoutControlItem1, layoutControlItem4 |
 | UsrLayoutControl | 6 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
 | LayoutControlGroup | 6 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
 | UsrConditionPanel | 3 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
-| UsrTextBox | 3 | txtMaterial, txtOperation, txtMaterial |
+| UsrTextBox | 3 | txtOperation, txtMaterial, txtMaterial |
 | UsrButtonList | 3 | btnButtonList, btnButtonList, btnButtonList |
-| EmptySpaceItem | 3 | emptySpaceItem1, emptySpaceItem3, emptySpaceItem1 |
+| EmptySpaceItem | 3 | emptySpaceItem3, emptySpaceItem1, emptySpaceItem1 |
 | FpSpread | 3 | spdMain, spdMain, spdMain |
 | SheetView | 3 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
 | UsrCombo | 2 | cboFactory, cboSite |
@@ -113,8 +113,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: ItemPopup, WorkCenterOperationPopup || {?pSheetName}
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:152, SetSheetHeaderColumn_FP@SetSpreadInit:296
+- 코드에서 생성하는 시트: WorkCenterOperationPopup || {?pSheetName}, ItemPopup
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:296, SetSheetHeaderColumn_FP@SetSpreadInit:152
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
 |---|---|---:|---|---|---|---|---|

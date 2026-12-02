@@ -1,0 +1,3 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L41,기호,9 잠금 삭제 · 해결 · Claude,가운뎃점 나열 → 쉼표,R9 잠금 삭제 · 해결 · Claude 호출 0,문장
+,L93,기호,exit 1 · hasResult false · lastTyp,가운뎃점 나열 → 쉼표,결과 줄 없이 exit 1 → claude.end exit 1 · hasResult false · lastType · stoppedBy 빈 값,문장

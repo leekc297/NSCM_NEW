@@ -1,0 +1,29 @@
+{
+  "id": "20261201174728_SELF",
+  "at": "2026-12-01T17:47:28+09:00",
+  "ms": 1796114848550,
+  "source": "self",
+  "status": "pending",
+  "sig": "dedup.apart 를 vt 번호 사유 로 바꾸고 erp n erp n 를 merge 또는 apart 로 정함",
+  "title": "dedup.APART 를 {VT 번호: 사유}로 바꾸고 ERP-13, ERP-14 를 MERGE 또는 APART 로 정함",
+  "evidence": "tools/Analysis/ssp_batch_vt/dedup.py:14 APART 는 사유 없는 집합. 2026-12-01 17:47:01 gen.dup_check 출력 'PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH 101-120 / ON PR_NO, PO_NO, PO_ITEM_ID / ERP-13, ERP-14 / APART 에 없음'. cases/ERP.py:101 ERP-13 은 문서 2건이면 ORA-00001(종류 2), 103 ERP-14 는 앞 문서 행을 덮어씀(종류 1). dedup.py:40 묶음 키에 kind 가 있어 나뉨",
+  "targets": [
+    "tools/Analysis/ssp_batch_vt/dedup.py"
+  ],
+  "before_after": "APART 집합 → {'CUTOFF-20': 사유, 'CUTOFF-21': 사유, 'SEND-05': 사유, 'SEND-07': 사유}. 사유는 cases 의 title, force 를 근거로 적음. ERP-13, ERP-14 는 같은 MERGE 조건에서 결과와 종류가 다르므로 권장안은 APART 에 두 번호와 사유를 추가. 지킬 것: DROP, MERGE, x['id'] in APART 판정",
+  "verify": "gen.dup_check(dedup.rows(vt.cases())[0], dedup.APART) 출력이 '목록 중복 0 묶음, APART 2 묶음'이고 멈추지 않음. 목록 378행, 대조용 27건 유지. gen.apart_rows 결과에 '사유 미기재' 0건",
+  "rollback": "tools/Analysis/ssp_batch_vt/dedup.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130205953_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

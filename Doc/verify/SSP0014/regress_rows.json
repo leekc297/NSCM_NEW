@@ -1,0 +1,32 @@
+[
+ {
+  "row_id": "V-62f2170d",
+  "before": "판정필요",
+  "after": "ERROR",
+  "evidence": "[화면 초기(선택 Div=40)] TO-BE 표시값 1건을 AS-IS 코드로 환산 못 함(표현 NAME) 예: ['?Warranty'] · AS-IS만 ['W'] · AS-IS 화면 하드코딩 항목 ['W:Warrnaty @SSP0014_Shipment"
+ },
+ {
+  "row_id": "V-3bb51520",
+  "before": "판정필요",
+  "after": "ERROR",
+  "evidence": "[재실측 스냅샷 버튼] 골든 없음(승인 전) · 골든 없음 — 수신본 Doc\\verify\\SSP0014\\snap\\received\\버튼_Div_40.aria.yml 를 snap_validate.py 로 AS-IS 기대와 대조한 뒤 snap_approve"
+ },
+ {
+  "row_id": "T-d1bd8978",
+  "before": "판정필요",
+  "after": "ERROR",
+  "evidence": "실측[T-d1bd8978]: [대조표 오기 의심] PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP — 배선 메뉴 SCM0002,SCP0033,SSP0019 · 이 화면 실행 중 호출 0건(Doc/verify/SS"
+ },
+ {
+  "row_id": "T-bab6f023",
+  "before": "판정필요",
+  "after": "ERROR",
+  "evidence": "PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP: SCM0002/ModelPopup/SEARCH, SCP0033/popup/SEARCH, SSP0019/popup/SEARCH — 화면 진입·조회 중 호출 없음(셀"
+ },
+ {
+  "row_id": "T-f5883fbb",
+  "before": "판정필요",
+  "after": "ERROR",
+  "evidence": "행 집계 — 대조표 ProgressForm(FindData/SaveData) '2' 의 F4 4요소: PASS:3 · ERROR:1"
+ }
+]

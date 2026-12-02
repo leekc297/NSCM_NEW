@@ -13,7 +13,7 @@ user_manual: 모듈별 사용자 매뉴얼 PPTX 생성 (VMW 업무 '📘 사용�
 
   산출물 = Doc/UserManual/<모듈>/SCM_IM_사용자매뉴얼_<모듈>_v<버전>.pptx
 """
-import argparse, copy, datetime, io, json, os, re, sys, zipfile
+import argparse, copy, csv, datetime, io, json, os, re, sys, zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
@@ -184,6 +184,90 @@ def norm(s):
 
 
 # ───────────────────────── 메뉴 트리(사내 DB) ─────────────────────────
+def scope_rules():
+    """화면 범위 규칙(tools/Harness/rules/vmw_screen_rules.csv). 반환 (넣을 ID 목록, 뺄 ID → 사유, 바꿀 ID → 새 ID). 2026-11-30 사용자: 사내 DB 메뉴 USE_YN 은 임시 작업 값이라 DM 범위 = DMF0003, DMF0020 포함, DMF0003_01, DMF0020_01(ESS 별도 문서) 제외"""
+    keep, drop, alias = [], {}, {}
+    try:
+        with open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv'), encoding='utf-8-sig') as fh:
+            for c in (ln.strip().split(',') for ln in fh):
+                if len(c) > 1 and re.fullmatch(r'[A-Z]{2,4}\d{4}(_\d{1,2})?', c[0]):
+                    if c[1] == 'keep':
+                        keep.append(c[0])
+                    elif c[1] == 'exclude':
+                        drop[c[0]] = ','.join(c[3:-2]).strip('"')
+                    elif c[1] == 'alias' and len(c) > 2 and c[2].strip():
+                        alias[c[0]] = c[2].strip().upper()
+    except OSError:
+        pass
+    return keep, drop, alias
+
+
+SPLIT_CSV = ('tools', 'Harness', 'rules', 'ui_design_split.csv')
+
+
+def capture_moves(drop):
+    """제외 화면 ID → 그 캡처를 쓰는 화면 ID(ui_design_split.csv capture_id. SYS0018 → SYS0016). 새 이름 캡처를 만들어 capture_id 가 바뀐 뒤에는 Doc/UserManual/_capture_ids.json 기록으로 찾음(2026-12-01 R310)"""
+    try:
+        with open(os.path.join(ROOT, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
+            rows = {(r.get('id') or '').strip().upper(): (r.get('capture_id') or '').strip().upper() for r in csv.DictReader(fh)}
+    except OSError:
+        return {}
+    pairs = {c: sid for sid, c in rows.items() if c and c != sid}
+    for c, sid in (rj(os.path.join(ROOT, 'Doc', 'UserManual', '_capture_ids.json'), None) or {}).items():
+        if rows.get(sid) == sid:
+            pairs.setdefault(c, sid)
+    return {c: sid for c, sid in pairs.items() if c in drop and sid not in drop}
+
+
+def set_capture_id(raw, code):
+    """새 이름 캡처(code)를 만든 뒤 ui_design_split.csv capture_id 를 raw → code 로 바꿈. 그 칸 말고는 원문 그대로. 바꾸기 전 짝은 Doc/UserManual/_capture_ids.json 에 적음"""
+    p = os.path.join(ROOT, *SPLIT_CSV)
+    try:
+        with open(p, 'rb') as fh:
+            lines = fh.read().decode('utf-8').splitlines(keepends=True)
+        k = lines[0].lstrip('﻿').strip().split(',').index('capture_id')
+        for i, ln in enumerate(lines[1:], 1):
+            c = ln.split(',')
+            if c[0].strip().upper() != code or len(c) <= k or c[k].strip().upper() != raw:
+                continue
+            if '"' in ','.join(c[:k + 1]):  # 따옴표 칸은 쉼표로 나눌 수 없음
+                raise ValueError('따옴표 칸이 있는 줄')
+            c[k] = code
+            lines[i] = ','.join(c)
+            lf = os.path.join(ROOT, 'Doc', 'UserManual', '_capture_ids.json')
+            led = rj(lf, None) or {}
+            led[raw] = code
+            wj(lf, led)
+            with open(p + '.tmp', 'wb') as fh:
+                fh.write(''.join(lines).encode('utf-8'))
+            os.replace(p + '.tmp', p)
+            out(f'== ui_design_split.csv capture_id 바꿈: {code} 행 {raw} → {code}')
+    except (OSError, ValueError, IndexError) as e:
+        out(f'[확인 필요] ui_design_split.csv {code} 행 capture_id 를 {raw} → {code} 로 바꾸지 못함: {e}')
+
+
+def meta_ids():
+    """매뉴얼 화면 ID → 사내 메뉴 ID(ui_design_split.csv meta_id. SYS0019 → SCM0016). 두 ID 가 다른 화면만(2026-11-30 R309)"""
+    try:
+        with open(os.path.join(ROOT, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
+            rows = {(r.get('id') or '').strip().upper(): (r.get('meta_id') or '').strip().upper() for r in csv.DictReader(fh)}
+    except OSError:
+        return {}
+    return {sid: m for sid, m in rows.items() if sid and m and m != sid}
+
+
+SCOPE_DIFF = []  # 화면 범위 규칙과 사내 메뉴 USE_YN 이 다른 화면(마지막 menu_tree 조회 기준)
+
+
+def note_scope_diff(keep, drop, use):
+    """use = 조회한 화면ID → USE_YN. keep 인데 Y 아님(조회 결과 없음 포함), exclude 인데 Y 인 화면을 SCOPE_DIFF 에 둠. 목록이 바뀔 때만 출력. 화면 포함 여부는 규칙 파일 값 그대로(2026-11-30 사용자 지시 R308)"""
+    diff = [{'id': x, 'rule': 'keep', 'useYn': use.get(x) or '조회 결과 없음'} for x in keep if use.get(x) != 'Y']
+    diff += [{'id': x, 'rule': 'exclude', 'useYn': 'Y'} for x in drop if use.get(x) == 'Y']
+    if diff != SCOPE_DIFF:
+        SCOPE_DIFF[:] = diff
+        out(f'== [확인 필요] 화면 범위 규칙과 사내 메뉴 USE_YN 이 다른 화면 {len(diff)}: ' + ', '.join(f'{x["id"]}({x["rule"]}, USE_YN {x["useYn"]})' for x in diff))
+
+
 def menu_tree(mod, active=False):
     """active=True(운영자 매뉴얼, 2026-11-24 사용자: 사용하는 메뉴만) = 상위 메뉴까지 USE_YN 'Y' 이고 사용 중 권한 그룹(SCM_ADM_USER_GR_MNU_MPG_M, SCM_ADM_USER_GR_M USE_YN 'Y') 1개 이상 연결된 화면만"""
     from dbconn import connect
@@ -191,7 +275,7 @@ def menu_tree(mod, active=False):
     q = """select connect_by_root m.mnu_id top, m.mnu_id, m.uppr_mnu_id, m.mnu_lv_no, m.mnu_tp_cd, m.mnu_url, m.sort_ord,
                   (select msg_nm from scm_adm_msg_m g where g.msg_id = m.mnu_msg_id and g.lang_cd = 'KO' and rownum = 1) ko,
                   (select msg_nm from scm_adm_msg_m g where g.msg_id = m.mnu_msg_id and g.lang_cd = 'EN' and rownum = 1) en,
-                  m.mnu_desc
+                  m.mnu_desc, m.use_yn
              from scm_adm_mnu_m m
             where m.use_yn = 'Y'
             start with m.uppr_mnu_id is null connect by prior m.mnu_id = m.uppr_mnu_id
@@ -203,9 +287,14 @@ def menu_tree(mod, active=False):
             start with m.uppr_mnu_id is null and m.use_yn = 'Y'
             connect by prior m.mnu_id = m.uppr_mnu_id and m.use_yn = 'Y'
             order siblings by m.sort_ord"""
+    keep, drop, _ = scope_rules()
+    if keep:
+        q = q.replace("m.use_yn = 'Y'", "(m.use_yn = 'Y' or m.mnu_id in (" + ','.join(f"'{x}'" for x in keep) + '))')
     with connect('tobe') as cx:
         cx.call_timeout = 60000
         cur = cx.cursor(); cur.execute(q); rows = cur.fetchall()
+        note_scope_diff(keep, drop, {r[1]: r[10] for r in rows})
+        rows = [r for r in rows if r[1] not in drop]
         btn = {}
         try:
             cur.execute("""select b.mnu_id, b.sht_nm, b.mnu_btn_cd from scm_adm_mnu_btn_mpg_m b where nvl(b.use_yn,'Y') = 'Y' order by b.mnu_id, b.sht_nm, b.mnu_btn_cd""")
@@ -215,7 +304,7 @@ def menu_tree(mod, active=False):
             out(f'버튼 매핑 조회 실패(계속): {str(e)[:120]}')
     name = {r[1]: (r[8] or r[7] or r[9] or r[1]) for r in rows}
     groups, order = {}, []
-    for top, mid, up, lv, tp, url, so, ko, en, desc in rows:
+    for top, mid, up, lv, tp, url, so, ko, en, desc, _use in rows:
         if lv != 3 or tp != 'SCREEN':
             continue
         pre = (re.match(r'[A-Z]+', mid) or [''])[0]
@@ -430,16 +519,29 @@ def cmd_prep(a):
     os.makedirs(os.path.join(d, 'captures'), exist_ok=True); os.makedirs(os.path.join(d, 'content'), exist_ok=True)
     entries = []  # ((파일 순서, 장표 번호), code, slide, how, name) · 같은 화면이 여러 파일에 있으면 앞 파일
     seen = set()
+    _, drop, alias = scope_rules()
+    meta = meta_ids(); mid = lambda c: meta.get(c, c)  # 메뉴, 버튼, 소스는 사내 메뉴 ID 로 찾음. 장표와 파일 이름의 ID 는 매뉴얼 화면 ID 그대로(R309)
+    moves, moved = capture_moves(drop), {}  # 제외 화면 ID 로 적힌 캡처를 쓰는 화면(2026-12-01 R310), 이번에 바꾼 화면ID → 캡처에 적힌 ID
     for fi, cap in enumerate(caps, 1):
         part = []
         if cap['index']:
-            for code, pg in sorted(cap['index'].items(), key=lambda x: x[1]):
-                if code in seen or module_of(code, info.get(code)) not in mods:
+            # 화면 범위 규칙(2026-11-30 사용자): 바뀐 ID 는 새 ID 로, 제외 ID 는 건너뜀. 장표와 이름은 캡처에 적힌 원래 ID 로 찾음. 새 ID 행이 따로 있으면 그 행을 먼저 씀
+            for raw, pg in sorted(cap['index'].items(), key=lambda x: (x[0] in alias or x[0] in moves, x[1])):
+                code = alias.get(raw, raw)
+                code = moves.get(code, code)
+                if code in seen or code in {e[1] for e in part} or module_of(code, info.get(mid(code))) not in mods:
                     continue
-                sc = info.get(code) or {'id': code, 'name': cap['names'].get(code, code), 'en': '', 'ko': ''}
-                s, how = match_capture(cap, dict(sc, id=code))
+                if code in drop:
+                    out(f'== 화면 범위 규칙으로 뺌: {code} ({drop[code]})')
+                    continue
+                sc = info.get(mid(code)) or {'id': code, 'name': cap['names'].get(raw, code), 'en': '', 'ko': ''}
+                s, how = match_capture(cap, dict(sc, id=raw))
                 if s:
-                    part.append(((fi, s['no']), code, s, f'파일 {fi} {how}' if len(caps) > 1 else how, cap['names'].get(code) or s['title'] or sc['name']))
+                    if raw != code:
+                        out(f'== 화면 범위 규칙으로 ID 바꿈: {raw} → {code}')
+                    if alias.get(raw, raw) in moves:
+                        moved[code] = alias.get(raw, raw)
+                    part.append(((fi, s['no']), code, s, f'파일 {fi} {how}' if len(caps) > 1 else how, cap['names'].get(raw) or s['title'] or sc['name']))
         else:
             for sc in sorted(mine, key=lambda x: x.get('sort', 0)):
                 if sc['id'] in seen:
@@ -451,7 +553,7 @@ def cmd_prep(a):
             seen.add(e[1])
         entries += part
     # 화면 장표 순서 = 모듈 순서(DM, SCP, SSP, SYSTEM) → 같은 모듈 안에서 캡처 파일 순서
-    entries.sort(key=lambda x: (mods.index(module_of(x[1], info.get(x[1]))), x[0]))
+    entries.sort(key=lambda x: (mods.index(module_of(x[1], info.get(mid(x[1])))), x[0]))
     if not entries:
         raise SystemExit(f'캡처 파일에서 {mod} 화면을 찾지 못함(목록 표 프로그램 코드, 장표 제목 확인)')
     plan = {'module': mod, 'groups': [], 'captureFile': inp['captures'], 'sample': inp['sample'], 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
@@ -461,7 +563,7 @@ def cmd_prep(a):
     UNREG = '메뉴 미등록'
     scr = {}
     for (fno, no), code, s, how, name in entries:
-        di = info.get(code) or {}
+        di = info.get(mid(code)) or {}
         grp = di.get('group') or UNREG
         files = []
         for k, (blob, ext, w, h) in enumerate(s['pics'][:4], 1):
@@ -479,17 +581,23 @@ def cmd_prep(a):
                 old = rj(os.path.join(mdir(m), 'content', f'{code}.json'), None)
                 if old and old.get('pages'):
                     draft.update({k: old[k] for k in ('definition', 'pages', 'keyPoint') if k in old}); draft['reusedFrom'] = m; break
+        if not draft.get('pages') and code in moved:  # 캡처에 적힌 ID 로 이미 쓴 내용을 가져옴(AI 다시 쓰지 않음, 원래 파일은 그대로)
+            old = next((o for o in (rj(os.path.join(x, 'content', f'{moved[code]}.json'), None) for x in [d] + [mdir(m) for m in mods]) if o and o.get('pages')), None)
+            if old:
+                draft.update({k: old[k] for k in ('definition', 'overview', 'pages', 'keyPoint') if k in old}); draft['reusedFrom'] = moved[code]
         draft.pop('legacy', None)
         draft.update({'id': code, 'uiName': name, 'menuPath': mp, 'captures': files,
-                      'facts': [f for f in [f'Doc/tobefacts/screens/{code}/', f'Doc/asisfacts/screens/{code}/', f'Doc/gen/{code}/'] if os.path.isdir(os.path.join(ROOT, f))],
+                      'facts': [f for x in dict.fromkeys((mid(code), code)) for f in [f'Doc/tobefacts/screens/{x}/', f'Doc/asisfacts/screens/{x}/', f'Doc/gen/{x}/'] if os.path.isdir(os.path.join(ROOT, f))],
                       'buttons': di.get('buttons', [])})
         draft.setdefault('definition', ''); draft.setdefault('pages', [])
         wj(cf, draft)
+        if code in moved and files:
+            set_capture_id(moved[code], code)
     plan['order'] = [e[1] for e in entries]
     plan['orderRule'] = '화면 장표 = 최신 UI 캡처 파일 화면 목록 순서, 계층도 = 사내 메뉴(SCM_ADM_MNU_M) 묶음과 SORT_ORD'
     for m in mods:  # 계층도 = 모듈 순서 → 사내 메뉴 묶음, SORT_ORD
         for g in menu_tree(m):
-            ss = [scr[x['id']] for x in g['screens'] if x['id'] in scr]
+            ss = [scr[c] for x in g['screens'] for c in plan['order'] if mid(c) == x['id']]
             if ss:
                 plan['groups'].append({'top': g['top'], 'group': g['group'], 'screens': ss})
     for m in mods:
@@ -512,9 +620,10 @@ def cmd_prep(a):
         if not os.path.exists(cf):
             wj(cf, {'id': sp, 'uiName': 'Next SCM Layout' if sp == '_LAYOUT' else '공통기능', 'menuPath': f'{mod}> 공통', 'captures': [], 'definition': '', 'pages': [],
                     'note': '_LAYOUT = 화면 구성 영역 이름표(labels), _COMMON = 공통 버튼과 기능(sections, markers). 캡처는 화면 캡처 중 하나를 고름(captures 에 경로)'})
-    got = {e[1] for e in entries}
+    got = {mid(e[1]) for e in entries}
     plan['notInCapture'] = [{'id': x['id'], 'name': x['name'], 'group': x['group']} for x in mine if x['id'] not in got]
-    plan['notInMenu'] = [e[1] for e in entries if e[1] not in info]
+    plan['notInMenu'] = [e[1] for e in entries if mid(e[1]) not in info]
+    plan['scopeDiff'] = list(SCOPE_DIFF)
     for x in plan['notInCapture']:  # 이전 실행에서 만든 빈 초안 정리
         f = os.path.join(d, 'content', f'{x["id"]}.json')
         if os.path.exists(f) and not (rj(f, {}) or {}).get('pages'):

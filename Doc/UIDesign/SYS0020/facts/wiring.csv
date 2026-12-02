@@ -1,0 +1,16 @@
+﻿sheet,btn,proc,params,write,read,source
+allReceiver,DELETE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,"activeFlag, smsGroupName, smsPhone, createdBy, creationDate, lastUpdatedBy, sesUserId",SCM_ADM_RECIPIENT_SMS_GROUP,,Y
+allReceiver,INSERT,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,"group, phone",,SCM_ADM_RECIPIENT_SMS_GROUP,Y
+allReceiver,SAVE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,"activeFlag, smsGroupName, smsPhone, createdBy, creationDate, lastUpdatedBy, sesUserId",SCM_ADM_RECIPIENT_SMS_GROUP,,Y
+allReceiver,SEARCH,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,"group, phone",,SCM_ADM_RECIPIENT_SMS_GROUP,Y
+main,DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,"activeFlag, useType, module, submodule, categoryId, categoryDesc, cycleClassCode, detailClassCode, sendTimeText, sendMinTimeText, active, createdBy, creationDate, lastUpdatedBy","SCM_ADM_RECIPIENT_ASSIGN, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE, SCM_ADM_RECIPIENT_SMS_ASSIGN",,Y
+main,INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,"useType, module, submodule, active",,SCM_ADM_RECIPIENT_LIST,Y
+main,SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,"activeFlag, useType, module, submodule, categoryId, categoryDesc, cycleClassCode, detailClassCode, sendTimeText, sendMinTimeText, active, createdBy, creationDate, lastUpdatedBy","SCM_ADM_RECIPIENT_ASSIGN, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE, SCM_ADM_RECIPIENT_SMS_ASSIGN",,Y
+main,SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,"useType, module, submodule, active",,SCM_ADM_RECIPIENT_LIST,Y
+message,DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,"activeFlag, useType, categoryId, language, title, content, createdBy, creationDate, lastUpdatedBy",SCM_ADM_RECIPIENT_MESSAGE,,Y
+message,INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,"useType, categoryId",,"SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE",Y
+message,SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,"activeFlag, useType, categoryId, language, title, content, createdBy, creationDate, lastUpdatedBy",SCM_ADM_RECIPIENT_MESSAGE,,Y
+message,SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,"useType, categoryId",,"SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE",Y
+selReceiver,DELETE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,"activeFlag, categoryId, smsGroupName, smsPhone, createdBy, creationDate, lastUpdatedBy, sesUserId",SCM_ADM_RECIPIENT_SMS_ASSIGN,,Y
+selReceiver,SAVE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,"activeFlag, categoryId, smsGroupName, smsPhone, createdBy, creationDate, lastUpdatedBy, sesUserId",SCM_ADM_RECIPIENT_SMS_ASSIGN,,Y
+selReceiver,SEARCH,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN,categoryId,,SCM_ADM_RECIPIENT_SMS_ASSIGN,Y

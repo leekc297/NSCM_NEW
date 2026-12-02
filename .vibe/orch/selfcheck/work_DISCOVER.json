@@ -1,72 +1,30 @@
 {
- "at": "2026-11-30 09:53:49",
+ "at": "2026-12-02 08:53:58",
  "days": 3,
  "totals": {
   "D1": 2,
+  "D2": 2,
   "D4": 1,
-  "D7": 6
+  "D7": 14
  },
  "clusters": [
-  {
-   "key": "D1|CHANGELOG",
-   "kind": "D1",
-   "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 11,
-   "screens": [],
-   "refs": [
-    "tools/VibeManager/CHANGELOG.md:12",
-    "tools/VibeManager/CHANGELOG.md:20",
-    "tools/VibeManager/CHANGELOG.md:28",
-    "tools/VibeManager/CHANGELOG.md:36",
-    "tools/VibeManager/CHANGELOG.md:43",
-    "tools/VibeManager/CHANGELOG.md:50",
-    "tools/VibeManager/CHANGELOG.md:57",
-    "tools/VibeManager/CHANGELOG.md:65",
-    "tools/VibeManager/CHANGELOG.md:72",
-    "tools/VibeManager/CHANGELOG.md:79"
-   ],
-   "samples": [
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:12",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-W 세션: FE 5173 개발 서버 CPU 가 쉬는 동안에도 높으면 VMO 알림(R16)] 미확인: 창 다시 로드 뒤 실제 측정과 알림 표시."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:20",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-Z 세션 32차: 반복 수정 집계와 진단 사다리, 개선안 상태 판정(개선안 4건) (20] 미확인: 다음 이력 수집 뒤 stats.json 값과 S9 표시. 다음 진단 사다리 회차의 대기 표시."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:28",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-Z 세션 31차: 변경 기록의 남은 일 나누기 오판(괄호 안, 게이트 통과 절, 낱말 나] 미확인: 다음 이력 수집 뒤 S6 건수."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:36",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-Y 세션: VMO 자동 절의 승인 줄과 변경 줄을 남은 일로 세던 오판 (2026-11-] 미확인: 열린 VM 창의 이력 수집과 S6 건수(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:43",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) S-W 세션: VMW 상세 칸의 산출물 링크를 키보드로 열기 (2026-11-30 09:10] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:50",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R179 같은 문제: tools/VibeManager/job] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    }
-   ]
-  },
   {
    "key": "D1|ENGINE_MASTER",
    "kind": "D1",
    "what": "진행 기록의 남은 일·미확인",
-   "count": 8,
+   "count": 14,
    "screens": [],
    "refs": [
     "Doc/verify/_ENGINE_MASTER.md:1895",
     "Doc/verify/_ENGINE_MASTER.md:1923",
     "Doc/verify/_ENGINE_MASTER.md:1936",
     "Doc/verify/_ENGINE_MASTER.md:1937",
-    "Doc/verify/_ENGINE_MASTER.md:1939",
-    "Doc/verify/_ENGINE_MASTER.md:1940",
     "Doc/verify/_ENGINE_MASTER.md:1966",
-    "Doc/verify/_ENGINE_MASTER.md:1976"
+    "Doc/verify/_ENGINE_MASTER.md:1976",
+    "Doc/verify/_ENGINE_MASTER.md:1987",
+    "Doc/verify/_ENGINE_MASTER.md:1991",
+    "Doc/verify/_ENGINE_MASTER.md:1998",
+    "Doc/verify/_ENGINE_MASTER.md:2000"
    ],
    "samples": [
     {
@@ -86,12 +44,88 @@
      "text": "실제 CheckList 안 동작과 단축 시간은 미확인."
     },
     {
-     "ref": "Doc/verify/_ENGINE_MASTER.md:1939",
-     "text": "남은 것: 인자 없이 실행하면 종전대로 저장함."
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1966",
+     "text": "미확인: 4화면 CheckList 뒤 T691 0행, 창 다시 로드 뒤 S16 표시"
     },
     {
-     "ref": "Doc/verify/_ENGINE_MASTER.md:1940",
-     "text": "남은 것: 인자 없이 실행하면 종전대로 저장함."
+     "ref": "Doc/verify/_ENGINE_MASTER.md:1976",
+     "text": "selftest ALL PASS(가짜 실행기 전체 흐름 5건 포함), 실제 화면 실행 미확인(hook check-plan-before-test 가 계획 20261128171003_SELF 남은 4항목으로 막음)."
+    }
+   ]
+  },
+  {
+   "key": "D1|CHANGELOG",
+   "kind": "D1",
+   "what": "VM CHANGELOG 의 미확인 항목",
+   "count": 9,
+   "screens": [],
+   "refs": [
+    "tools/VibeManager/CHANGELOG.md:5",
+    "tools/VibeManager/CHANGELOG.md:12",
+    "tools/VibeManager/CHANGELOG.md:19",
+    "tools/VibeManager/CHANGELOG.md:32",
+    "tools/VibeManager/CHANGELOG.md:39",
+    "tools/VibeManager/CHANGELOG.md:58",
+    "tools/VibeManager/CHANGELOG.md:62",
+    "tools/VibeManager/CHANGELOG.md:71",
+    "tools/VibeManager/CHANGELOG.md:79"
+   ],
+   "samples": [
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:5",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 탐지기 P5 가 기록된 부하 입장 대기를 '도구 밖 빈 시간'으로 세지 ] 미확인: 반영 뒤 확인 1건: 1) --selftest 에 표본 추가: 대기와 겹친 간격 = 묶음 없음, 일부만 겹침 = 남은 초, 다른 화면 대기 = 빼지 않음, wait.end 없음 = 빼지 않음, events 파일 없음 = 종전과 같음. ALL PASS, engine_selfcheck.py PASS.."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:12",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: run_verify 가 E2E 전에 조건 계획을 만들고, 앞 실행 호출 ] 미확인: 반영 뒤 확인 1건: python tools/Harness/verify/run_verify.py --selftest 가 있으면 통과, node 없이 python -m py_compile, engine_selfcheck PASS, 실행 순서 확인용 grep 으로 cond_plan 이 E2E 단계 앞에 있음."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:19",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 다른 화면이 입장 대기 중이면 실행 중 화면이 읽기 작업자를 늘리지 않음] 미확인: 반영 뒤 확인 1건: 화면 3개 동시 실행의 화면별 소요를 적용 전후로 잼(사용자 실행).."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:32",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-e] 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:39",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: CheckList 부하 입장: 먼저 기다린 화면부터 입장, 입장 대기 중] 미확인: 반영 뒤 확인 1건: ⑥ lang_retry 의 busy 결과 종전과 같음. python tools/Harness/verify/run_verify.py --selftest 와 engine_selfcheck 실행."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:58",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/popk3ru] 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js."
+    }
+   ]
+  },
+  {
+   "key": "D2|node:Error:UNKNOWN: unknown error, open 'C:\\Project",
+   "kind": "D2",
+   "what": "실행 로그 JS 오류 Error",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    ".vibe/logs/2026-11-30T22-07-40_SCP0005_2_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"
+   ],
+   "samples": [
+    {
+     "ref": ".vibe/logs/2026-11-30T22-07-40_SCP0005_2_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log",
+     "text": "Error: UNKNOWN: unknown error, open 'C:\\Projects\\NSCM\\Doc\\e2e\\results\\SCP0005\\results.json'"
+    }
+   ]
+  },
+  {
+   "key": "D2|node:Error:page.origWait: Target page, context or b",
+   "kind": "D2",
+   "what": "실행 로그 JS 오류 Error",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    ".vibe/logs/2026-12-01T20-09-04_SSP0005_2_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"
+   ],
+   "samples": [
+    {
+     "ref": ".vibe/logs/2026-12-01T20-09-04_SSP0005_2_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log",
+     "text": "Error: page.origWait: Target page, context or browser has been closed"
     }
    ]
   },
@@ -103,23 +137,19 @@
    "screens": [],
    "refs": [
     "tools/Harness/verify/cleanup_marker.py",
-    "tools/Harness/verify/coverage.py",
     "tools/Harness/verify/doc_patterns.py",
     "tools/Harness/verify/doc_proof.py",
+    "tools/Harness/verify/eg_ingest.py",
     "tools/Harness/verify/engine_audit.py",
+    "tools/Harness/verify/facts_auth.py",
+    "tools/Harness/verify/facts_combosrc.py",
     "tools/Harness/verify/gap267_setprice_run.py",
-    "tools/Harness/verify/judge.py",
-    "tools/Harness/verify/timing_report.py",
-    "tools/Harness/verify/trace_all.py"
+    "tools/Harness/verify/judge.py"
    ],
    "samples": [
     {
      "ref": "tools/Harness/verify/cleanup_marker.py",
      "text": "tools/Harness/verify/cleanup_marker.py 221줄 · --selftest 없음"
-    },
-    {
-     "ref": "tools/Harness/verify/coverage.py",
-     "text": "tools/Harness/verify/coverage.py 123줄 · --selftest 없음"
     },
     {
      "ref": "tools/Harness/verify/doc_patterns.py",
@@ -130,12 +160,201 @@
      "text": "tools/Harness/verify/doc_proof.py 207줄 · --selftest 없음"
     },
     {
+     "ref": "tools/Harness/verify/eg_ingest.py",
+     "text": "tools/Harness/verify/eg_ingest.py 326줄 · --selftest 없음"
+    },
+    {
      "ref": "tools/Harness/verify/engine_audit.py",
      "text": "tools/Harness/verify/engine_audit.py 76줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/gap267_setprice_run.py",
-     "text": "tools/Harness/verify/gap267_setprice_run.py 124줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/facts_auth.py",
+     "text": "tools/Harness/verify/facts_auth.py 337줄 · --selftest 없음"
+    }
+   ]
+  },
+  {
+   "key": "D7|session:3f9fd101",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 3f9fd101 MSSQL 준비 상태 점검 쿼리 변환",
+   "count": 8,
+   "screens": [],
+   "refs": [
+    "세션 3f9fd101 2026-12-01 18:27",
+    "세션 3f9fd101 2026-12-01 18:34",
+    "세션 3f9fd101 2026-12-01 18:37",
+    "세션 3f9fd101 2026-12-01 18:41",
+    "세션 3f9fd101 2026-12-01 18:43"
+   ],
+   "samples": [
+    {
+     "ref": "세션 3f9fd101 2026-12-01 18:27",
+     "text": "클라우드 실행 결과는 미확인입니다."
+    },
+    {
+     "ref": "세션 3f9fd101 2026-12-01 18:34",
+     "text": "20270117 확정 6건을 어느 프로그램이 만들었는지, 두 DB에서 실행 순서가 왜 달랐는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 3f9fd101 2026-12-01 18:37",
+     "text": "근거는 AS-IS 원문이고, 클라우드와 MSSQL의 EE 로그는 미확인입니다."
+    },
+    {
+     "ref": "세션 3f9fd101 2026-12-01 18:37",
+     "text": "운영 일정에서 두 SP의 순서가 어느 쪽인지는 미확인입니다."
+    },
+    {
+     "ref": "세션 3f9fd101 2026-12-01 18:37",
+     "text": "그 사이에 무엇을 고쳤는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 3f9fd101 2026-12-01 18:41",
+     "text": "보내주신 차이 표에는 NB00만 있어 다른 4개 법인은 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:1a09d305",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 1a09d305 VMO TAGPAGE VM 기능 아이콘",
+   "count": 7,
+   "screens": [],
+   "refs": [
+    "세션 1a09d305 2026-12-01 07:26",
+    "세션 1a09d305 2026-12-01 07:38",
+    "세션 1a09d305 2026-12-01 07:46",
+    "세션 1a09d305 2026-12-01 09:44",
+    "세션 1a09d305 2026-12-01 23:19",
+    "세션 1a09d305 2026-12-01 23:40"
+   ],
+   "samples": [
+    {
+     "ref": "세션 1a09d305 2026-12-01 07:26",
+     "text": "실제 Claude 10건 동시 반영과 상황판 실화면은 미확인입니다."
+    },
+    {
+     "ref": "세션 1a09d305 2026-12-01 07:38",
+     "text": "창 로드로 끊긴 것인지는 미확인입니다."
+    },
+    {
+     "ref": "세션 1a09d305 2026-12-01 07:46",
+     "text": "토스트와 단추의 실화면은 창을 다시 로드하지 않아 미확인입니다."
+    },
+    {
+     "ref": "세션 1a09d305 2026-12-01 09:44",
+     "text": "실화면은 창을 다시 로드하지 않아 미확인입니다."
+    },
+    {
+     "ref": "세션 1a09d305 2026-12-01 23:19",
+     "text": "시간 초과 12개의 원인이 전부 이 대기인지는 시험별로 대조하지 않아 미확인입니다."
+    },
+    {
+     "ref": "세션 1a09d305 2026-12-01 23:40",
+     "text": "실제 화면에서 조건이 재사용되는 것은 아직 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:a734bd8c",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 a734bd8c SSP0003 클라우드 APPROVAL 누락 점검 쿼리",
+   "count": 6,
+   "screens": [],
+   "refs": [
+    "세션 a734bd8c 2026-11-30 17:58",
+    "세션 a734bd8c 2026-11-30 17:59",
+    "세션 a734bd8c 2026-11-30 18:08"
+   ],
+   "samples": [
+    {
+     "ref": "세션 a734bd8c 2026-11-30 17:58",
+     "text": "실제 창 동작은 다시 로드 전이라 미확인입니다."
+    },
+    {
+     "ref": "세션 a734bd8c 2026-11-30 17:59",
+     "text": "로그인, 권한 영향과 배치가 값을 되돌리는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 a734bd8c 2026-11-30 18:08",
+     "text": "AS-IS 실화면은 미확인입니다."
+    },
+    {
+     "ref": "세션 a734bd8c 2026-11-30 18:08",
+     "text": "| 메뉴 | Admin > Admin Menu > User | 메뉴 이름 미확인(조회 시간 초과) |"
+    },
+    {
+     "ref": "세션 a734bd8c 2026-11-30 18:08",
+     "text": "2026-07-12의 배치 실행 로그는 조회하지 않아 그날 이 배치가 바꿨는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 a734bd8c 2026-11-30 18:08",
+     "text": "배치의 클라우드 실행 일정은 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:cb30e3d5",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 cb30e3d5 Vmw 체크리스트 작업 오류",
+   "count": 5,
+   "screens": [],
+   "refs": [
+    "세션 cb30e3d5 2026-12-01 15:27",
+    "세션 cb30e3d5 2026-12-01 16:08",
+    "세션 cb30e3d5 2026-12-01 16:25"
+   ],
+   "samples": [
+    {
+     "ref": "세션 cb30e3d5 2026-12-01 15:27",
+     "text": "운영 DB 이름이 SP에 남은 것으로 판정합니다."
+    },
+    {
+     "ref": "세션 cb30e3d5 2026-12-01 15:27",
+     "text": "1차 실행에서 메일이 나갔는지는 미확인입니다."
+    },
+    {
+     "ref": "세션 cb30e3d5 2026-12-01 15:27",
+     "text": "클라우드 Oracle 결과는 회신에 없어 Oracle 쪽 원인은 미확인입니다."
+    },
+    {
+     "ref": "세션 cb30e3d5 2026-12-01 16:08",
+     "text": "SP 재실행과 클라우드 실행은 하지 않았으며, 클라우드 SP 원문이 개발 원문과 같은지는 미확인입니다."
+    },
+    {
+     "ref": "세션 cb30e3d5 2026-12-01 16:25",
+     "text": "SP와 위 확인 쿼리는 실행하지 않았고, 클라우드 원문과 LOOKUP 값은 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:f4cbc7c2",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 f4cbc7c2 SSP0003 DB 객체 수정 및 FE·BE 가이드 작성",
+   "count": 5,
+   "screens": [],
+   "refs": [
+    "세션 f4cbc7c2 2026-11-30 11:48"
+   ],
+   "samples": [
+    {
+     "ref": "세션 f4cbc7c2 2026-11-30 11:48",
+     "text": "어느 요청번호를 보신 것인지는 미확인입니다."
+    },
+    {
+     "ref": "세션 f4cbc7c2 2026-11-30 11:48",
+     "text": "이 요청의 상세 칸 화면 표시는 더블클릭이 반영되지 않아 미확인입니다."
+    },
+    {
+     "ref": "세션 f4cbc7c2 2026-11-30 11:48",
+     "text": "언어 값 EN 을 보낸 결과는 변경 전과 같았고, KO 와 CN 전달 결과와 SSP0202 실화면은 미확인입니다."
+    },
+    {
+     "ref": "세션 f4cbc7c2 2026-11-30 11:48",
+     "text": "클라우드는 적용하지 않았고 같은 증상인지 미확인입니다."
+    },
+    {
+     "ref": "세션 f4cbc7c2 2026-11-30 11:48",
+     "text": "이번 화면 확인이 만든 파일인지 미확인이라 지우지 않았습니다."
     }
    ]
   },
@@ -143,24 +362,21 @@
    "key": "D7|session:dd2cfcda",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 dd2cfcda VMO 개선안 보완 S-Z 반영 지시문·알림·생성기 시험 4건",
-   "count": 6,
+   "count": 5,
    "screens": [],
    "refs": [
+    "세션 dd2cfcda 2026-11-30 06:56",
     "세션 dd2cfcda 2026-11-30 07:27",
     "세션 dd2cfcda 2026-11-30 09:18"
    ],
    "samples": [
     {
+     "ref": "세션 dd2cfcda 2026-11-30 06:56",
+     "text": "VS Code 창 다시 로드 뒤 동작은 미확인입니다."
+    },
+    {
      "ref": "세션 dd2cfcda 2026-11-30 07:27",
      "text": "VS Code 창 다시 로드 뒤 실화면은 미확인입니다."
-    },
-    {
-     "ref": "세션 dd2cfcda 2026-11-30 09:18",
-     "text": "S6 남은 일 나누기 오판 1건을 새로 찾아 고쳤고, 대기 개선안 4건(20261130090551, 090553, 090916, 090917_SELF)도 반영해 done 처리했습니다."
-    },
-    {
-     "ref": "세션 dd2cfcda 2026-11-30 09:18",
-     "text": "게이트를 통과한 절의 run_all 실행 조각과 낱말 나열은 세지 않음 | 남은 일 831 → 809건(09:11:43) |"
     },
     {
      "ref": "세션 dd2cfcda 2026-11-30 09:18",
@@ -177,10 +393,65 @@
    ]
   },
   {
+   "key": "D7|session:a1e9e1e0",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 a1e9e1e0 SSP0046 AS-IS 액션 대조 및 DB 검증 쿼리",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "세션 a1e9e1e0 2026-11-30 10:43",
+    "세션 a1e9e1e0 2026-11-30 10:49"
+   ],
+   "samples": [
+    {
+     "ref": "세션 a1e9e1e0 2026-11-30 10:43",
+     "text": "클라우드 오류 원인은 미확인입니다."
+    },
+    {
+     "ref": "세션 a1e9e1e0 2026-11-30 10:43",
+     "text": "클라우드 이관 여부는 미확인"
+    },
+    {
+     "ref": "세션 a1e9e1e0 2026-11-30 10:49",
+     "text": "사내에는 SCMD_APP 계정이 없어 그 부분의 실행은 미확인입니다."
+    },
+    {
+     "ref": "세션 a1e9e1e0 2026-11-30 10:49",
+     "text": "사내 실행은 system 계정이라 확인 조회의 EXEC_YN 이 N 으로 나왔고, SCM_MGR 실행값은 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:d1e7f3cd",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 d1e7f3cd VM 기능개선2",
+   "count": 3,
+   "screens": [],
+   "refs": [
+    "세션 d1e7f3cd 2026-11-29 17:46",
+    "세션 d1e7f3cd 2026-11-29 21:36",
+    "세션 d1e7f3cd 2026-11-30 09:49"
+   ],
+   "samples": [
+    {
+     "ref": "세션 d1e7f3cd 2026-11-29 17:46",
+     "text": "결과가 이전과 같은지는 SCP0005, SCP0028 CheckList 를 돌린 뒤 대조해야 알 수 있어 미확인입니다."
+    },
+    {
+     "ref": "세션 d1e7f3cd 2026-11-29 21:36",
+     "text": "실제 VMO 반영에서는 아직 확인되지 않았고, 창을 다시 로드해야 적용됩니다."
+    },
+    {
+     "ref": "세션 d1e7f3cd 2026-11-30 09:49",
+     "text": "CheckList 속도 구현 D2~D4 의 전후 대조는 여전히 미확인입니다."
+    }
+   ]
+  },
+  {
    "key": "D7|session:8a8d6c8b",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 8a8d6c8b VMO 개선안 보완 S-W 웹뷰·서버 로그·체인 4건",
-   "count": 5,
+   "count": 3,
    "screens": [],
    "refs": [
     "세션 8a8d6c8b 2026-11-29 14:58",
@@ -199,45 +470,6 @@
     {
      "ref": "세션 8a8d6c8b 2026-11-30 09:41",
      "text": "미확인**: 창 다시 로드 뒤 실제 측정과 알림 표시."
-    },
-    {
-     "ref": "세션 8a8d6c8b 2026-11-30 09:41",
-     "text": "임시 출력에서 세션 4f30164e의 남은 일이 6건에서 5건이 됐고, `engine_selfcheck`는 PASS 신규 0입니다."
-    },
-    {
-     "ref": "세션 8a8d6c8b 2026-11-30 09:41",
-     "text": "같은 `session_work_scan.py`를 [S-C 세션](#local_5c300207-c85c-40e6-a665-11c183b8e4f8)이 20261130092536_SELF로 닫아 겹침 여부 미확인 |"
-    }
-   ]
-  },
-  {
-   "key": "D7|session:d1e7f3cd",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 d1e7f3cd VM 기능개선2",
-   "count": 4,
-   "screens": [],
-   "refs": [
-    "세션 d1e7f3cd 2026-11-29 17:46",
-    "세션 d1e7f3cd 2026-11-29 21:16",
-    "세션 d1e7f3cd 2026-11-29 21:36",
-    "세션 d1e7f3cd 2026-11-30 09:49"
-   ],
-   "samples": [
-    {
-     "ref": "세션 d1e7f3cd 2026-11-29 17:46",
-     "text": "결과가 이전과 같은지는 SCP0005, SCP0028 CheckList 를 돌린 뒤 대조해야 알 수 있어 미확인입니다."
-    },
-    {
-     "ref": "세션 d1e7f3cd 2026-11-29 21:16",
-     "text": "| 210411 | S-Z | 자가진단 S6 미확인 목록 묶기 |"
-    },
-    {
-     "ref": "세션 d1e7f3cd 2026-11-29 21:36",
-     "text": "실제 VMO 반영에서는 아직 확인되지 않았고, 창을 다시 로드해야 적용됩니다."
-    },
-    {
-     "ref": "세션 d1e7f3cd 2026-11-30 09:49",
-     "text": "CheckList 속도 구현 D2~D4 의 전후 대조는 여전히 미확인입니다."
     }
    ]
   },
@@ -248,15 +480,11 @@
    "count": 3,
    "screens": [],
    "refs": [
-    "세션 4f30164e 2026-11-30 07:25",
     "세션 4f30164e 2026-11-30 09:11",
-    "세션 4f30164e 2026-11-30 09:38"
+    "세션 4f30164e 2026-11-30 09:38",
+    "세션 4f30164e 2026-11-30 09:56"
    ],
    "samples": [
-    {
-     "ref": "세션 4f30164e 2026-11-30 07:25",
-     "text": "VS Code 실화면은 미확인입니다."
-    },
     {
      "ref": "세션 4f30164e 2026-11-30 09:11",
      "text": "열린 VM 창의 S6 건수는 미확인입니다."
@@ -264,6 +492,10 @@
     {
      "ref": "세션 4f30164e 2026-11-30 09:38",
      "text": "진입부를 읽은 것은 18개이고 나머지의 결함 여부는 미확인입니다."
+    },
+    {
+     "ref": "세션 4f30164e 2026-11-30 09:56",
+     "text": "나머지의 결함 여부는 미확인입니다."
     }
    ]
   },
@@ -274,17 +506,49 @@
    "count": 2,
    "screens": [],
    "refs": [
-    "세션 0af975be 2026-11-30 09:20",
-    "세션 0af975be 2026-11-30 09:37"
+    "세션 0af975be 2026-11-30 09:37",
+    "세션 0af975be 2026-11-30 10:36"
    ],
    "samples": [
     {
-     "ref": "세션 0af975be 2026-11-30 09:20",
-     "text": "계획 `20261128171003_SELF` 에 미완료 항목 4개가 남아 있다는 이유입니다."
-    },
-    {
      "ref": "세션 0af975be 2026-11-30 09:37",
      "text": "나눠 실행은 실제 화면에서 미확인입니다."
+    },
+    {
+     "ref": "세션 0af975be 2026-11-30 10:36",
+     "text": "오류 때 그 파일을 잡은 프로세스는 미확인입니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:dbd126e9",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 dbd126e9 DMF0043_02 화면 DB 모드 FE 가이드",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "세션 dbd126e9 2026-11-30 13:37"
+   ],
+   "samples": [
+    {
+     "ref": "세션 dbd126e9 2026-11-30 13:37",
+     "text": "문서 작업에서 남은 것은 없습니다."
+    }
+   ]
+  },
+  {
+   "key": "D7|session:f9277565",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 f9277565 VM Workbench 검증쿼리 회신 체계",
+   "count": 1,
+   "screens": [],
+   "refs": [
+    "세션 f9277565 2026-11-30 11:15"
+   ],
+   "samples": [
+    {
+     "ref": "세션 f9277565 2026-11-30 11:15",
+     "text": "창 다시 로드 뒤 실화면 확인, 클라우드에서 CLOUD_VQ 파일 실행은 미확인입니다."
     }
    ]
   },
@@ -305,17 +569,70 @@
    ]
   }
  ],
- "cluster_count": 9,
+ "cluster_count": 19,
  "ignored": {
-  "row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소": 1,
   "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
   "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
   "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
-  "activations.jsonl:129 창 로드 11-30 09:01:58 이 설치본 06:54:43 뒤": 1
+  "SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.m": 1,
+  "세션 0af975be 11-30 10:41 VMO 로 옮김, _ENGINE_MASTER.md:1991": 1,
+  "세션 d1e7f3cd 11-30 10:49 멈춤, B20261130_104034.md:26": 2,
+  "세션 0af975be 11-30 10:41 옮김, _ENGINE_MASTER.md:1991": 1,
+  "세션 8a8d6c8b 11-30 09:57 확인, _ENGINE_MASTER.md:1985": 1
  },
+ "ignore_zero": [
+  {
+   "source": "^unverified_resolve\\.py:KeyError$",
+   "pattern": "KeyError: +'order'",
+   "reason": "unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:2x --selftest OK(S-C 확인)",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:e0c530f6$",
+   "pattern": "hold 안이 VMO 자동 반영 대상",
+   "reason": "claim_proposal.js:45 autoWaitMs(2026-11-26 16:05) + orch-selfcheck.js:909 pend0 제외로 해소",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^ENGINE_MASTER$",
+   "pattern": "미구현: 데이터전제 행 1단계 재측정",
+   "reason": "row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^ENGINE_MASTER$",
+   "pattern": "실제 동시 작업자 수, 다중 계정 로그인",
+   "reason": "J20261125_210634 SCP0005.log:363·4058 동시 8, 읽기 8.0분, 합계 42.0분",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:4f30164e$",
+   "pattern": "이전 판과의 차이는 미확인입니다",
+   "reason": "세션 4f30164e 11-29 06:53 답변에서 값 같음으로 정정",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:4f30164e$",
+   "pattern": "facts_scan\\.py 는 VMO 가 20261129062611_SELF",
+   "reason": "facts_scan.py:259~262 · _ENGINE_MASTER.md:1945",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:4f30164e$",
+   "pattern": "새 orch-verify\\.js 를 다시 읽었는지는 미확인",
+   "reason": "activations.jsonl:129 창 로드 11-30 09:01:58 이 설치본 06:54:43 뒤",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:cb30e3d5$",
+   "pattern": "exit 1의 원인은 미확인입니다",
+   "reason": "events.jsonl 2026-11-30 21:50 claude.end stoppedBy VS Code 종료(로그 2026-11-30T21-48-36) · 새 창 로드 activations.jsonl:133 21:50:56 · 조치 경로 수정은 20261130215843_VISION",
+   "why": "가린 건수 0"
+  }
+ ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "fda0a26886b37d1942eee06d66c9d4b64361f9ad"
+ "fingerprint": "3c553fb881f75e82f308d8807c33017e96446e89"
 }

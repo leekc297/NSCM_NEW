@@ -1,0 +1,133 @@
+{
+  "id": "20261130104054_SELF_2",
+  "at": "2026-11-30T10:40:54+09:00",
+  "ms": 1796002854557,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/tabview.js|폴더목록과md링크ndataextdataopenndataopennda",
+  "title": "사용자 지시 R282 같은 문제: tools/VibeManager/tabview.js:98 폴더 목록과 md 링크(31 data-ext, data-open, 32 data-open, 98 data-open)에 href, tabindex 가 없어 Tab ",
+  "evidence": "규칙 R282 \"웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임\" (원래 지시 2026-11-30 09:00 \"계속 개선항목 찾아서 진행\") · tools/VibeManager/tabview.js:98 <a data-open=\"${esc(parent)}\">⬆ 상위 폴더</a>",
+  "targets": [
+    "tools/VibeManager/tabview.js"
+  ],
+  "before_after": "31, 32, 98 의 a 에 tabindex=\"0\" role=\"link\" 를 붙임. workbench.js bindTabContent 에 Enter 로 click 하는 keydown 과 a[data-open], a[data-ext] 의 :focus-visible 을 넣음",
+  "verify": "node --check tools/VibeManager/tabview.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/tabview.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T00:45:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T00:51:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self0045"
+    },
+    {
+      "at": "2026-12-01T00:51:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 01:04:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201010418_SELF"
+    },
+    {
+      "at": "2026-12-01T01:10:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 tabview.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T01:10:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(시작 2026-12-01 00:57, RESULT 기록 00:51:58): node --check 오류 없음 · run_all.js 파일 143/144 PASS 2797 FAIL 5, 341.4초, 실패 t_jobs_focus.js(5건) · t_webview_syntax.js ALL PASS · doc_style tabview.js 위반 0. 반영 뒤(01:03:58 date): node --check 오류 없음 · run_all.js PASS 2797 FAIL 5, 342초, 실패 t_jobs_focus.js PASS  · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-01T00-51-46_claude_orch.log",
+      "sec": 748,
+      "costUsd": 1.0608968,
+      "files": [
+        "tools/VibeManager/tabview.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:05+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임 규칙을 tools/VibeManager/tabview.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R282|tools/VibeManager/tabview.js",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796053550366,
+  "autoFp": "1f1bba9409",
+  "applyStartMs": 1796053905821,
+  "verifyJudge": {
+    "at": "2026-12-01T01:04:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0045",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "tabview.js"
+  ],
+  "appliedMs": 1796055004012,
+  "synced": [
+    "tabview.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/tabview.js 출력 없음(오류 없음). node tools/VibeManager/test/run_all.js exit 1: 파일 143/144 PASS 2797 FAIL 5, 반영 전과 같은 수이고 실패 파일은 반영 전부터 어긋난 t_jobs_focus.js(PASS 7, FAIL 열 때 실행 중 작업(J2)을 고름) 1개. node tools/VibeManager/test/t_webview_syntax.js ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/tabview.js"
+    ],
+    "verify_result": "반영 전(시작 2026-12-01 00:57, RESULT 기록 00:51:58): node --check 오류 없음 · run_all.js 파일 143/144 PASS 2797 FAIL 5, 341.4초, 실패 t_jobs_focus.js(5건) · t_webview_syntax.js ALL PASS · doc_style tabview.js 위반 0. 반영 뒤(01:03:58 date): node --check 오류 없음 · run_all.js PASS 2797 FAIL 5, 342초, 실패 t_jobs_focus.js PASS 7(실패 이름은 출력이 잘려 첫 건만 대조) · t_webview_syntax.js ALL PASS · doc_style '문장 8 | 위반 0'. 추가 확인: folderView(tools/VibeManager/test)와 mdToHtml 출력의 a 태그 1653개 중 tabindex 있음 1653개(반영 전 개수는 재지 않음). git diff --stat 3 insertions, 3 deletions.",
+    "note": "tabview.js 5곳(31행 2, 32행 1, 98행 2)에 tabindex=0 role=link 반영. before_after 의 workbench.js 부분은 targets 에 없어 하지 않음. 그 전까지 Tab 초점은 가지만 Enter 로 열리지 않음. 실제 창 Tab, Enter 동작 미확인. 반영 전 시각 00:57 은 시험과 함께 실행한 date 값이고 RESULT 의 at 은 2026-11-30T15:51:58Z 로 서로 어긋나며 원인은 확인하지 않음.",
+    "followups": [
+      {
+        "title": "R282 파일 탭 링크: workbench.js bindTabContent 에 Enter 열기와 초점 테두리 추가",
+        "evidence": "workbench.js:2929 bindTabContent 는 a[data-open], a[data-ext] 에 onclick 만 붙임. 개선안 20261130104054_SELF_2 의 before_after 에 있으나 targets 에 workbench.js 가 없음. href 없는 a 는 Enter 로 click 되지 않음. Status 탭은 workbench.js:2971 에 같은 처리가 있음",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "before_after": "bindTabContent 의 a[data-open], a[data-ext] 에 onkeydown 추가: ev.target 이 자신이고 Enter 또는 Space 이면 preventDefault 뒤 반복이 아닐 때 click. a[data-open]:focus-visible, a[data-ext]:focus-visible 에 outline 1px var(--vscode-focusBorder) 추가",
+        "verify": "node --check tools/VibeManager/workbench.js · node tools/VibeManager/test/run_all.js · node tools/VibeManager/test/t_webview_syntax.js",
+        "rollback": "VMO 가 만드는 tools/VibeManager/workbench.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130104054_SELF_2",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

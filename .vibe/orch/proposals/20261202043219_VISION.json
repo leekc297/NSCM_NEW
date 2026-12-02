@@ -1,0 +1,32 @@
+{
+  "id": "20261202043219_VISION",
+  "at": "2026-12-02T04:32:19+09:00",
+  "ms": 1796153539196,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함",
+  "title": "컨설팅: 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함",
+  "evidence": "Doc/verify/SSP0014/regress_rows.json 5행이 ai_recommend.csv 의 applied 5행(12-01 22:02:42)과 같음. judge.py:938~945 가 실행마다 되돌리고 '분류 뒤 decide_apply 가 다시 적용한다' 고 적혀 있으나 다시 적용하는 곳은 unverified_resolve.py:713 1곳이며 row_run.py:199 fold, 383 regress 에는 없음. 로그: REC_RESET 2, 판정 ERROR 4 → 6, 문서 v12 ERROR 6, 해소 게이트 열린 행 0",
+  "targets": [
+    "tools/Harness/verify/decide_apply.py",
+    "tools/Harness/verify/row_run.py",
+    "tools/Harness/verify/test_decide_reapply.py",
+    "Doc/verify/_checker_defects.md"
+  ],
+  "before_after": "전: 퇴행 확인의 judge 가 권장안을 되돌리고 끝나 applied 행이 ERROR 로 문서에 적힘. 후: decide_apply.reapply(mid) 가 ai_recommend.csv 의 applied 행 중 지금 ERROR 이고 실측 문구가 ai_recommend_base.json 의 적용 직전 값과 같은 행만 판정필요로 다시 적용함. 값이 달라진 행은 그대로 ERROR 로 두고 퇴행으로 보고함(검사를 약하게 하지 않음). fold 끝에서 한 번, regress 는 그 뒤에 before, after 를 비교함",
+  "verify": "반영할 때: python tools/Harness/verify/test_decide_reapply.py, python tools/Harness/verify/row_run.py --selftest, python tools/Harness/verify/decide_apply.py --selftest, python tools/Harness/verify/engine_selfcheck.py. 시험 사례: 실측 같음 = 다시 적용, 실측 다름 = ERROR 유지, base 없는 행 = 적용 안 함, 이미 PASS 로 바뀐 행 = 적용 안 함. 반영 뒤 확인: 다음 CheckList 의 regress_rows.json 과 ai_recommend.csv 를 대조",
+  "rollback": "decide_apply.reapply 와 row_run.py 호출 줄 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/Harness/verify/test_decide_reapply.py"
+  ],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

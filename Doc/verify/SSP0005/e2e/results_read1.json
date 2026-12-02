@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SSP0005\\ @verify\\ Division별\\ 조회\\ 오류·콤보\\ 이름\\(F4·A2\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SSP0005\\ @verify\\ CRUD\\ —\\ 필수\\ 공란\\ 실제\\ 저장\\ 시도\\(E3\\)\\ →\\ 필수\\ 채워\\ 실제\\ 저장·재조회·값\\ 보존·정리\\(F1·F2·F4·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0005\\ @verify\\ 신규행\\ 검증\\(E3\\ 컬럼별\\ 필수·E4\\ 키\\ 중복\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,18 +116,125 @@
         {
           "title": "정합검증 SSP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "Division별 조회 오류·콤보 이름(F4·A2)",
+              "title": "CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정리(F1·F2·F4·F6)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 1200000,
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "crud",
+                      "description": "mode=edit-save save=Y insert=N delete=N editable=Y inserted=N saved=N found=Y updated=Y cleaned=Y restored=N saveCalls=0 errors=SAVE: _서버에 연결할 수 없습니다. 네트워크 상태 또는 서버 기동 여부를 확인하세요. · 수정 저장 경로 강제(edit-save) · [2s] 수정 입력 완료 · [5s] 저장 응답 call-proc 없음 알림=_서버에 연결할 수 없습니다. 네트워크 상태 또는 서버 기동 여부를 확인하세요. · [10s] 재조회 · [11s] 행 찾기 0 · 행 [Ultium Cells LLC|81_UC|N] D_20261201: 'Y' → 'N' 저장 실패 · 재조회 값 'N' 반영 확인 · 저장 요청 없음/실패 — 원복 저장 생략 · 재조회 값 'N' ⚠ 원값과 다름"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 654559,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 1번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 2번째 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AU00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 3번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 4번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 5번째 → 1행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조회조건 'Company' 5번째 후보 대안 조회(Div SELECT:0행 · Div 81:0행 · Div 40:0행 · Div 82:0행 · Div 81_UC:0행 · Div 81_HM:0행 · Div 81_ST:0행 · Div 81_HD:0행 · Div 81_HG:0행 · Company 'LGES Arizona ESS Inc.'(후보 14개 중 1번째):0행 · Company 'LG CHEM AUSTRAILIA PTY LT'(후보 14개 중 2번째:0행 · Company 'LGES Arizona, Inc.'(후보 14개 중 3번째):0행 · Company 'LG Ensol Europe GmbH'(후보 14개 중 4번째):0행 · Company 'Ultium Cells LLC'(후보 14개 중 5번째):1행)\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 1행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조회조건 'Company' 5번째 후보 대안 조회(Div SELECT:0행 · Div 81:0행 · Div 40:0행 · Div 82:0행 · Div 81_UC:0행 · Div 81_HM:0행 · Div 81_ST:0행 · Div 81_HD:0행 · Div 81_HG:0행 · Company 'LGES Arizona ESS Inc.'(후보 14개 중 1번째):0행 · Company 'LG CHEM AUSTRAILIA PTY LT'(후보 14개 중 2번째:0행 · Company 'LGES Arizona, Inc.'(후보 14개 중 3번째):0행 · Company 'LG Ensol Europe GmbH'(후보 14개 중 4번째):0행 · Company 'Ultium Cells LLC'(후보 14개 중 5번째):1행) (메모 재적용 → 1행)\n"
+                        },
+                        {
+                          "text": "[동시 실행 보호] 쓰기 요청을 보내지 않음 POST /api/SSP0005/Shipment%20Working%20Day/SAVE/call-proc — 이 시험은 차례 실행 단계에서 다시 돈다\n"
+                        },
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(쓰기 요청), 시험 1개가 이어 씀\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:14:26.376Z",
+                      "annotations": [
+                        {
+                          "type": "crud",
+                          "description": "mode=edit-save save=Y insert=N delete=N editable=Y inserted=N saved=N found=Y updated=Y cleaned=Y restored=N saveCalls=0 errors=SAVE: _서버에 연결할 수 없습니다. 네트워크 상태 또는 서버 기동 여부를 확인하세요. · 수정 저장 경로 강제(edit-save) · [2s] 수정 입력 완료 · [5s] 저장 응답 call-proc 없음 알림=_서버에 연결할 수 없습니다. 네트워크 상태 또는 서버 기동 여부를 확인하세요. · [10s] 재조회 · [11s] 행 찾기 0 · 행 [Ultium Cells LLC|81_UC|N] D_20261201: 'Y' → 'N' 저장 실패 · 재조회 값 'N' 반영 확인 · 저장 요청 없음/실패 — 원복 저장 생략 · 재조회 값 'N' ⚠ 원값과 다름"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-dab0f671b1990e920917",
+              "file": "_verify.spec.ts",
+              "line": 1269,
+              "column": 7
+            },
+            {
+              "title": "신규행 검증(E3 컬럼별 필수·E4 키 중복)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 1800000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,28 +244,65 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 679861,
+                      "duration": 519044,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 1번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 2번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 3번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 4번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Company 5번째 → 1행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"GM00\",\"debugMode\":\"F\"}\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:22:54.809Z",
+                      "startTime": "2026-12-01T11:25:24.226Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read1\\artifacts\\_verify-정합검증-SSP0005-verify-Division별-조회-오류·콤보-이름-F4·A2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-a135e3d20a2737e6c06b",
+              "id": "d557cdbda6ec1bc6afb1-b3dd090f10e0fb4fbd5d",
               "file": "_verify.spec.ts",
-              "line": 2632,
+              "line": 2247,
               "column": 7
             }
           ]
@@ -174,9 +312,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T16:22:53.009Z",
-    "duration": 687988,
-    "expected": 1,
+    "startTime": "2026-12-01T11:14:24.893Z",
+    "duration": 1181889.796,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

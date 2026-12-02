@@ -2,7 +2,7 @@
  "menu_id": "SSP0005",
  "asis_id": "SSP0005",
  "area": "SSP",
- "generated": "2026-11-25 01:04:07",
+ "generated": "2026-12-01 20:13:31",
  "division_cond": {
   "present": true,
   "labels": [
@@ -72,10 +72,15 @@
  "popup_conds": [],
  "bucket_cond": "",
  "observed": {
-  "source": "e2e_results.json 2026-11-20 10:05 · 행 수 근거 0행",
-  "max_rows_after_search": null,
-  "zero_row_failures": [],
-  "zero_row_count": 0
+  "source": "e2e_results.json 2026-12-01 07:17 · 행 수 근거 1행",
+  "max_rows_after_search": 0,
+  "zero_row_failures": [
+   {
+    "row_id": "V-63c6cabf",
+    "via": "[측정 경로 없음] 조회 0행"
+   }
+  ],
+  "zero_row_count": 1
  },
  "warnings": []
 }

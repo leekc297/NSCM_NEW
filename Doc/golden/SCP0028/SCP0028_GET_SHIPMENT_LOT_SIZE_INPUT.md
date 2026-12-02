@@ -1,6 +1,6 @@
 # SCP0028 · SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT ↔ PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT
 
-- 실행: 2026-11-25 02:48:58
+- 실행: 2026-12-01 20:15:01
 - 파라미터: `{"p_division_id": "40", "p_operation_group": "A", "p_from_site": "HQ05-W", "p_to_site": "Audi_SK_BTS", "p_item_id": "MCCM134010A1", "p_user_id": "bpark416"}`
 - 종류: GET
 - 빈 인자 p_from_site, p_operation_group, p_to_site = TO-BE 호출 기록 sqllog_calls.json #7083192 실측 인자(2026-11-25 01:18:51)

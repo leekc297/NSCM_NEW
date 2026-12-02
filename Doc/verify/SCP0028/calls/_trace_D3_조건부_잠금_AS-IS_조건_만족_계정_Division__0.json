@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 249,
-  "at": "2026-11-24T18:09:32.574Z",
-  "user": "bindy122678",
+  "dur": 229,
+  "at": "2026-12-01T11:36:19.562Z",
+  "user": "minyonglee1",
   "test": "D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"
  }
 ]

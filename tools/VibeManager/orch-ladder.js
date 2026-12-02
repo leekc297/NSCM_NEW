@@ -19,7 +19,7 @@ const orchDir = () => path.join(P().vibeDir, 'orch');
 const ledgerFile = () => path.join(orchDir(), 'ladder.json');
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-ladder', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-ladder', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 /** events.jsonl 끝 maxBytes 를 읽어 JSON 줄 목록(개선안 20261124000457_VISION: L4-2 효력 뒤 CheckList 실측) */
 function readEventsTail(maxBytes) { const f = path.join(orchDir(), 'events.jsonl'); const out = []; try { const st = fs.statSync(f); const n = Math.min(st.size, maxBytes); const fd = fs.openSync(f, 'r'); const buf = Buffer.alloc(n); try { fs.readSync(fd, buf, 0, n, st.size - n); } finally { fs.closeSync(fd); } const lines = buf.toString('utf8').split(/\r?\n/); if (n < st.size) lines.shift(); for (const ln of lines) { if (!ln.trim()) continue; try { out.push(JSON.parse(ln)); } catch { /* 깨진 줄 */ } } } catch { /* 기록 없음 */ } return out; }
 const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ladder', `require ${n}`, e); return null; } };
@@ -56,15 +56,24 @@ function scan() {
   // L3-2 반복 수정(S9): 상위 l3FileTop 개 파일만
   //   개선안 20261122000646_SELF_2: 올림 건수 = 결함 수정 절(defect) 7일 건수. 이력 집계(.vibe/orch/history/stats.json repeatFiles)의 defect 를 쓰고, 없으면 S9 항목 건수
   //   요청(request), 문구(style) 건수는 근거와 제목에 표시만 함
-  const rf = {}; for (const r of ((readJson(path.join(orchDir(), 'history', 'stats.json'), null) || {}).repeatFiles || [])) if (r && r.file) rf[r.file] = r;
-  const s9All = ((res.checks.S9 || {}).items || []).filter(it => /^S9\|file\|/.test(it.key || '')).map(it => { const file = String(it.key).split('|')[2]; const r = rf[file]; const hasKind = r && Number.isFinite(Number(r.defect));
-    return { file, n: hasKind ? Number(r.defect) : (Number((/(\d+)건/.exec(it.what || '') || [])[1]) || 0), req: hasKind ? Number(r.request) || 0 : null, sty: hasKind ? Number(r.style) || 0 : null, prop: hasKind ? Number(r.propagate) || 0 : null, what: it.what, detail: it.detail }; }).filter(x => x.n >= c.l3FileEditsMin).sort((a, b) => b.n - a.n);
-  const s9 = s9All.slice(0, c.l3FileTop);
+  const hst = readJson(path.join(orchDir(), 'history', 'stats.json'), null) || {}; const rf = {}; for (const r of (hst.repeatFiles || [])) if (r && r.file) rf[r.file] = r;
+  //   개선안 20261130114222_SELF: 집계에 byFile, kindDays 가 있으면 후보와 결함 수를 집계에서만 얻음(repeatFiles, 그 목록이 없는 집계면 byFile 최근 7일 합). S9 문구 숫자는 옛 집계일 때만 씀
+  const bfKind = Object.entries(hst.byFile || {}).filter(([, v]) => v && v.kindDays && v.kindDays.defect); const statOnly = bfKind.length > 0;
+  const statRows = () => (Array.isArray(hst.repeatFiles) ? hst.repeatFiles.filter(r => r && r.file) : bfKind.map(([file, v]) => ({ file, defect: sum7(v.kindDays.defect), request: sum7(v.kindDays.request || {}), style: sum7(v.kindDays.style || {}), propagate: sum7(v.kindDays.propagate || {}) })))
+    .map(r => { const n = Number(r.defect) || 0; return { file: r.file, n, req: Number(r.request) || 0, sty: Number(r.style) || 0, prop: Number(r.propagate) || 0, what: `${r.file} 7일 결함 수정 ${n}건`, detail: r.from ? `${dfmt.fmtDate(r.from)} 부터, 전체 ${r.total}건, 세션 수정 ${r.edits}건` : '' }; });
+  const s9Rows = () => ((res.checks.S9 || {}).items || []).filter(it => /^S9\|file\|/.test(it.key || '')).map(it => { const file = String(it.key).split('|')[2]; const r = rf[file]; const hasKind = r && Number.isFinite(Number(r.defect));
+    return { file, n: hasKind ? Number(r.defect) : (Number((/(\d+)건/.exec(it.what || '') || [])[1]) || 0), req: hasKind ? Number(r.request) || 0 : null, sty: hasKind ? Number(r.style) || 0 : null, prop: hasKind ? Number(r.propagate) || 0 : null, what: it.what, detail: it.detail }; });
+  const d7 = new Date(); const last7 = [0, 1, 2, 3, 4, 5, 6].map(k => { const x = new Date(d7.getFullYear(), d7.getMonth(), d7.getDate() - k); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; });
+  const sum7 = dd => last7.reduce((s, d) => s + (Number(dd[d]) || 0), 0);
+  const s9All = (statOnly ? statRows() : s9Rows()).filter(x => x.n >= c.l3FileEditsMin).sort((a, b) => b.n - a.n);
+  const s9 =s9All.slice(0, c.l3FileTop);
   //   개선안 20261130063643_SELF: 원장에 open, wait 로 있는 파일이 상위 l3FileTop 개 밖으로 밀리면 대기 후보(wait)로 냄(종전 = 후보에서 빠져 resolved). 진단, L4 올림 대상 아님
   //   S9 항목은 12개까지라 그 밖의 파일은 이력 집계(repeatFiles)의 defect 로 봄. 결함 수가 기준 아래거나 원장에 없던 파일은 후보를 만들지 않음
-  if (res.checks.S9) { const top = new Set(s9.map(x => x.file)); const rest = {}; for (const r of Object.values(rf)) if (Number(r.defect) >= c.l3FileEditsMin) rest[r.file] = { n: Number(r.defect), what: `${r.file} 7일 결함 수정 ${r.defect}건` }; for (const x of s9All) rest[x.file] = x;
-    for (const b of Object.values(readLadder().bundles)) { const m = /^(L3|L4\|struct)\|edits\|(.+)$/.exec(b.key || ''); if (!m || (b.status !== 'open' && b.status !== 'wait') || top.has(m[2])) continue; const x = rest[m[2]]; if (!x) continue;
-      out.push({ key: b.key, level: m[1] === 'L3' ? 'L3' : 'L4', kind: 'edits', file: m[2], wait: true, waitLabel: `상위 ${c.l3FileTop}개 밖`, title: `${m[2]} 7일 결함 수정 ${x.n}건, 상위 ${c.l3FileTop}개 밖`, evidence: [{ src: 'S9', what: x.what, detail: x.detail, defect: x.n }], why: `결함 수정 ${x.n}건 ≥ ${c.l3FileEditsMin}, 상위 ${c.l3FileTop}개 밖이라 진단 안 함` }); } }
+  //   개선안 20261130112708_SELF: repeatFiles 는 결함 5건부터라 거기 없는 파일은 stats.json byFile 의 kindDays.defect 로 최근 7일(오늘과 그 앞 6일) 결함을 셈. 기준 이상이면 대기(종전 = 4건 파일이 resolved). S9 표의 5건 기준은 그대로
+  const offTable = f => { const v = (hst.byFile || {})[f]; const dd = !rf[f] && v && v.kindDays && v.kindDays.defect; if (!dd) return null; const n = sum7(dd); return n >= c.l3FileEditsMin ? { n, what: `${f} 7일 결함 수정 ${n}건`, where: '반복 수정 표 밖' } : null; };
+  if (res.checks.S9 || statOnly) { const top = new Set(s9.map(x => x.file)); const rest = {}; for (const r of Object.values(rf)) if (Number(r.defect) >= c.l3FileEditsMin) rest[r.file] = { n: Number(r.defect), what: `${r.file} 7일 결함 수정 ${r.defect}건` }; for (const x of s9All) rest[x.file] = x;
+    for (const b of Object.values(readLadder().bundles)) { const m = /^(L3|L4\|struct)\|edits\|(.+)$/.exec(b.key || ''); if (!m || (b.status !== 'open' && b.status !== 'wait') || top.has(m[2])) continue; const x = rest[m[2]] || offTable(m[2]); if (!x) continue; const where = x.where || `상위 ${c.l3FileTop}개 밖`;
+      out.push({ key: b.key, level: m[1] === 'L3' ? 'L3' : 'L4', kind: 'edits', file: m[2], wait: true, waitLabel: where, title: `${m[2]} 7일 결함 수정 ${x.n}건, ${where}`, evidence: [{ src: 'S9', what: x.what, detail: x.detail, defect: x.n }], why: `결함 수정 ${x.n}건 ≥ ${c.l3FileEditsMin}, ${where}이라 진단 안 함` }); } }
   for (const x of s9) { const extra = x.req == null ? '' : ` · 요청 ${x.req}건, 문구 ${x.sty}건${x.prop ? `, 지시 같은 방식 반영 ${x.prop}건` : ''}(표시만)`;
     out.push({ key: `L3|edits|${x.file}`, level: 'L3', kind: 'edits', file: x.file, title: `${x.file} 7일 결함 수정 ${x.n}건${extra}`, evidence: [{ src: 'S9', what: x.what, detail: x.detail, defect: x.n, request: x.req, style: x.sty, propagate: x.prop }], why: `결함 수정 ${x.n}건 ≥ ${c.l3FileEditsMin}(상위 ${c.l3FileTop}개)${extra}` }); }
   // L3-3 오판(개입 장부)
@@ -242,21 +251,21 @@ function update(cands) {
   writeJson(ledgerFile(), lad); return { ladder: lad, fresh };
 }
 
-const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": ["user.stop runId 없음 실행 중"] }, "plain": { "what": "", "risk": "", "undo": "" } } ] }';
+const OUT_FMT = '{ "summary": "3문장 이내", "causes": [ { "cause": "", "evidence": "파일:줄, 사건, 장부 줄", "refuted": "반증 시도와 결과" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L3|L4", "levelWhy": "", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "sig": "", "recurSig": { "rules": ["R14"], "funcs": ["workbench.js:endRun"], "events": ["user.stop runId 없음 실행 중"] }, "plain": { "what": "", "risk": "", "undo": "" } } ] }';
 function structPrompt(b) {
   return ['.claude/agents/vm-orchestra.md 의 지킬 것과 "진단 사다리" 절을 따른다. 이번 일은 L3 구조 진단이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 L3 구조 진단 방법을 따른다. 원인 찾기는 systematic-debugging 을 불러 근본 원인 단계를 따른다.',
     '아래 묶음은 같은 종류 결함이 되풀이된 것이다. 사례들이 공유하는 공통 원인(설계)을 찾아 없애는 구조 개선안을 1~2건 낸다. 사례 하나만 막는 안은 내지 않는다. 공통 원인 후보마다 반증 시도를 적는다.',
     '개선안마다 recurSig(재발 서명)를 적는다. rules = 이 원인이 다시 나면 올라올 사건 규칙, funcs = 고치는 함수 "파일:함수", events = 다시 나면 남을 이벤트 조건. 효력 뒤 재발은 이 서명으로만 센다. 모르면 빈 배열.',
     '근거는 소스 파일:줄, .vibe/orch/events.jsonl, .vibe/orch/incidents, .vibe/orch/interventions.jsonl, tools/VibeManager/CHANGELOG.md 에서 이번에 읽은 것만 쓴다. 못 확인했으면 미확인.',
-    require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', OUT_FMT, '```', '', '[묶음]', JSON.stringify(b, null, 1)].join('\n');
+    require('./orch-improve').IMPACT_RULE, require('./orch-improve').VERIFY_RULE, require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', OUT_FMT, '```', '', '[묶음]', JSON.stringify(b, null, 1)].join('\n');
 }
 function conceptPrompt(b) {
   const docs = (() => { try { const v = mod('orch-vision'); return v && v.purposeDocs ? v.purposeDocs().map(d => `--- ${d.src}\n${String(d.text).slice(0, 12000)}`).join('\n') : ''; } catch { return ''; } })();
   return ['.claude/agents/vm-orchestra.md 의 지킬 것과 "진단 사다리" 절을 따른다. 이번 일은 L4 개념 재정립이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-concept-review 를 불러 그 순서(목적 다시 읽기 → 지금 개념 → 어긋난 근거 → 대안 개념 2개 이상 → 권장안 → 전환 → 반증)를 따른다. 단계 판정 근거는 vmo-diagnosis-ladder 를 따른다.',
     '결과는 두 가지다. ① 개념 재정립 문서(마크다운, vmo-concept-review 의 결과 문서 형식)를 JSON 의 "doc" 에 문자열로. ② 개선안 1건(impact core, level L4, 제목 "개념 재정립: …").',
-    '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
+    require('./orch-proptarget').FIELDS_RULE, '마지막 출력은 JSON 코드 블록 1개다.', '```json', '{ "summary": "3문장 이내", "doc": "# 개념 재정립: …", "proposal": ' + OUT_FMT.replace(/^.*"proposals": \[ /, '').replace(/ \] \}$/, '') + ' }', '```', '', '[묶음]', JSON.stringify(b, null, 1), '', '[목적 문서]', docs].join('\n');
 }
 
 /** 묶음 1건 진단(AI 1회 · 읽기 전용). 반환 { ok, proposals:[id], doc } */

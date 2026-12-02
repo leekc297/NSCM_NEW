@@ -120,33 +120,33 @@
 | GetFpPlanId | dtPlanId.Rows[0] | CODE |
 | GetFpPlanId | dtFormInstance.Rows[cboFormInstance.SelectedIndex] | INSTANCE_ID |
 | GetFpPlanId | dtFormPlanId.Rows[0] | CODE |
-| GetPlantFactory | Filter | SEL_INSTANCE_ID, INSTANCE_ID, FORM_INSTANCE_ID, CATEGORY_TYPE, PACK_FACTORY_ID, CELL_FACTORY_ID, PACK_PLANT_ID, FORM_PLANT_ID, FORM_FACTORY_ID |
 | GetPlantFactory | dtInstance.Rows[cboInstance.SelectedIndex] | PACK_INSTANCE_ID |
 | GetPlantFactory | dtFormInstance.Rows[cboFormInstance.SelectedIndex] | INSTANCE_ID |
+| GetPlantFactory | Filter | PACK_PLANT_ID, FORM_PLANT_ID, PACK_FACTORY_ID, FORM_FACTORY_ID, SEL_INSTANCE_ID, INSTANCE_ID, FORM_INSTANCE_ID, CATEGORY_TYPE, CELL_FACTORY_ID |
 | GetPlantFactory | dtPlant.Rows[0] | CODE |
 | GetPlantFactory | dtFormPlant.Rows[0] | CODE |
 | GetPlantFactory | dtFactory.Rows[0] | CODE |
 | GetPlantFactory | dtFormFactory.Rows[0] | CODE |
 | GetSite | Filter | INSTANCE_ID, COMPANY_ID, DIVISION_ID |
 | GoEditMode | row | DATA_TYPE, CATEGORY_ID, EDIT_YN |
-| InitControls | Filter | PLAN_DATE, CATEGORY_TYPE, CELL_ITEM_ID, CELL_NICK_NAME, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, PACK_INSTANCE_ID, INSTANCE_ID, MASTER_ID, FORM_INSTANCE_ID, BUCKET_FROM, BUCKET_TO |
-| InitControls | InitRow | CELL_ITEM_ID, CELL_NICK_NAME, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID |
+| InitControls | Filter | MASTER_ID, INSTANCE_ID, FORM_INSTANCE_ID, PLAN_DATE, BUCKET_FROM, BUCKET_TO, CATEGORY_TYPE, CELL_ITEM_ID, CELL_NICK_NAME, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, PACK_INSTANCE_ID |
 | InitControls | dtInstance.Rows[cboInstance.SelectedIndex] | PACK_INSTANCE_ID |
 | InitControls | dtFormInstance.Rows[cboFormInstance.SelectedIndex] | INSTANCE_ID |
+| InitControls | InitRow | CELL_ITEM_ID, CELL_NICK_NAME, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID |
 | InitSpread | Filter | PROGRAM_ID, SHEET_NAME |
 | InsertButton | popup.Filter | FORM_INSTANCE_ID, INSTANCE_ID |
 | InsertButton | Filter | FORM_INSTANCE_ID, INSTANCE_ID |
 | RefreshHeader | row | DATA_TYPE |
-| Save_Data | Filter | PLAN_DATE, ITEM_ID, CELL_ITEM_ID, USER_ID, CATEGORY_TYPE, COMPANY_ID, INSTANCE_ID, PLAN_ID, DIVISION_ID, SITE_ID, PLANT_ID, CELL_FACTORY_ID, PACK_FACTORY_ID, FP_PLAN_ID |
-| Save_Data | dtDup.Rows[0] | CNT |
-| Save_Data | dtAuth.Rows[0] | PACK_FAC, FORM_FAC |
-| Save_Data | dtResult.Rows[0] | RESULT |
+| Save_Data | Filter | INSTANCE_ID, FP_PLAN_ID, PLAN_ID, PLAN_DATE, ITEM_ID, CELL_ITEM_ID, USER_ID, CATEGORY_TYPE, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, CELL_FACTORY_ID, PACK_FACTORY_ID |
 | Save_Data | enum_row_from_Saving | CATEGORY_ID, EQTY, EDATE, CATEGORY_TYPE, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, CELL_ITEM_ID, CELL_FACTORY_ID, PACK_FACTORY_ID |
 | Save_Data | x | CATEGORY_TYPE, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, CELL_ITEM_ID, PLAN_DATE, CELL_FACTORY_ID, PACK_FACTORY_ID |
 | Save_Data | selected | ORG_QTY, QTY, M |
 | Save_Data | newrow | CATEGORY_TYPE, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, CELL_ITEM_ID, PLAN_DATE, CELL_FACTORY_ID, PACK_FACTORY_ID, DESCRIPTION, INSTANCE_ID, QTY, ORG_QTY, M |
 | Save_Data | dr | USER_ID |
 | Save_Data | resultDT.Rows[0] | RESULT |
+| Save_Data | dtDup.Rows[0] | CNT |
+| Save_Data | dtAuth.Rows[0] | PACK_FAC, FORM_FAC |
+| Save_Data | dtResult.Rows[0] | RESULT |
 | SetBohQty | row | DATA_TYPE, OPERATION_ID, BOH_QTY, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, ITEM_ID, TOP_ITEM_ID |
 | SetBohQty | each_row | _TYPE, OPERATION_ID, COMPANY_ID, DIVISION_ID, SITE_ID, PLANT_ID, ITEM_ID, TOP_ITEM_ID |
 | SetBohQty | result.First() | QTY |
@@ -156,41 +156,19 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetMeasure | Measure:128, InitControl:150, Measure:150, InitControl:182, CheckAndGetMeasure:327, RefreshSpreadSheet:1513 | MeasureService.GetMeasure | FLAG, MEA_ID, MEA_NAME, MEA_VALUE, MENU_ID, TYPE, USER_ID |
-| GetCheckedListValue | InitControls:179, GetPlantFactory:233, GetPlantFactory:234, cboType_changed:240, cboPackFactory_changed:255, cboCellFactory_changed:260, ApplySearchCondition:1839, clbDivision_changed:2549 | CString.GetCheckedListValue | CODE |
-| FP_UpdateBatch2 | Save_Data:411 | DataService.FP_UpdateBatch2 | COUNT, EXCEPTION, RESULT |
 | SetFilter | InitControls:179, InitControls:180, InitControls:181, InitControls:194, InitControls:195, InitControls:200, InitControls:201, Save_Data:1071 | BaseForm.SetFilter | AllYn, Col, SheetName, Value |
+| GetMeasure | CheckAndGetMeasure:327, RefreshSpreadSheet:1513, Measure:128, InitControl:150, Measure:150, InitControl:182 | MeasureService.GetMeasure | FLAG, MEA_ID, MEA_NAME, MEA_VALUE, MENU_ID, TYPE, USER_ID |
 | EditQuery | RefreshHeader:368, RefreshHeader:378 | FPExtensions.EditQuery | ROW_ID |
 | GetChanges | Save_Data:947 | FPExtensions.GetChanges | ROW_ID |
 | FP_UpdateBatch | Save_Data:1084 | DataService.FP_UpdateBatch | COUNT, RESULT |
 | SetRowVisibleOnMeasureDatatypeCategory | CreateFilterDataSet:1371 | MeasureService.SetRowVisibleOnMeasureDatatypeCategory | CATEGORY_ID, DATA_TYPE, MEASURE_ID, _MM_ |
 | SetRowVisibleOnDatatypeCategory | CreateFilterDataSet:1372 | MeasureService.SetRowVisibleOnDatatypeCategory | CATEGORY_ID, DATA_TYPE, _MM_ |
+| GetCheckedListValue | ApplySearchCondition:1839, clbDivision_changed:2549, cboSite_changed:2557, InitControls:179, GetPlantFactory:233, GetPlantFactory:234, cboType_changed:240, cboPackFactory_changed:255 | CString.GetCheckedListValue | CODE |
+| FP_UpdateBatch2 | Save_Data:411 | DataService.FP_UpdateBatch2 | COUNT, EXCEPTION, RESULT |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
-| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:119 |
-| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:156 |
-| this | Load | MeasureSetForm_Load | InitializeComponent:170 |
-| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:171 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:235 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:303 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:304 |
-| this | Load | Form_Load | .ctor:95 |
-| this | Load | Form_Load | .ctor:109 |
-| cboType | SelectedIndexChanged | cboType_changed | InitEvent:206 |
-| cboPackFactory | SelectedIndexChanged | cboPackFactory_changed | InitEvent:207 |
-| cboCellFactory | SelectedIndexChanged | cboCellFactory_changed | InitEvent:208 |
-| drpPlanDate | ValueChanged | dpPlanDate_ValueChanged | InitEvent:210 |
-| drpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:451 |
-| drpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:480 |
-| this.btnCellItem | Click | btnCellItem_Click | InitializeComponent:553 |
-| this.btnClose | Click | btnClose_Click | InitializeComponent:826 |
-| this.btnSave | Click | btnSave_Click | InitializeComponent:865 |
-| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:176 |
-| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:213 |
-| this | Load | MeasureSetForm_Load | InitializeComponent:321 |
-| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:322 |
 | this | Load | Form_Load | .ctor:114 |
 | cboInstance | SelectedIndexChanged | cboInstance_changed | InitEvent:242 |
 | drpPlanDate | DateTimeChanged | drpPlanDate_changed | InitEvent:243 |
@@ -237,33 +215,55 @@
 | this.btnBucket | Click | btnBucket_Click | InitializeComponent:1233 |
 | this.btnCategory | Click | btnCatagory_Click | InitializeComponent:1271 |
 | this.btnColumn | Click | btnColumn_Click | InitializeComponent:1309 |
+| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:119 |
+| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:156 |
+| this | Load | MeasureSetForm_Load | InitializeComponent:170 |
+| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:171 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:235 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:303 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:304 |
+| this | Load | Form_Load | .ctor:95 |
+| this | Load | Form_Load | .ctor:109 |
+| cboType | SelectedIndexChanged | cboType_changed | InitEvent:206 |
+| cboPackFactory | SelectedIndexChanged | cboPackFactory_changed | InitEvent:207 |
+| cboCellFactory | SelectedIndexChanged | cboCellFactory_changed | InitEvent:208 |
+| drpPlanDate | ValueChanged | dpPlanDate_ValueChanged | InitEvent:210 |
+| drpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:451 |
+| drpPlanDate | ValueChanged | dpPlanDate_ValueChanged | dpPlanDate_ValueChanged:480 |
+| this.btnCellItem | Click | btnCellItem_Click | InitializeComponent:553 |
+| this.btnClose | Click | btnClose_Click | InitializeComponent:826 |
+| this.btnSave | Click | btnSave_Click | InitializeComponent:865 |
+| this.usrButton1 | Click | usrButton1_Click | InitializeComponent:176 |
+| this.usrButton2 | Click | usrButton2_Click | InitializeComponent:213 |
+| this | Load | MeasureSetForm_Load | InitializeComponent:321 |
+| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:322 |
 
 ## 6. 컨트롤 (141개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 38 | layoutControlItem1, layoutControlItem4, layoutControlItem2, layoutControlItem20, layoutControlItem10, layoutControlItem33, layoutControlItem6, layoutControlItem7, layoutControlItem14, layoutControlItem18, layoutControlItem1, layoutControlItem19, layoutControlItem28, layoutControlItem31, layoutControlItem3 … |
+| LayoutControlItem | 38 | lblSql, lblData, lblInstance, lblPlanDate, lblPlanID, lblFormPlanId, lblDivision, lblSite, lblItem, lblNickName, lblPlanPeriod, lblFormInstance, lblGroup, layoutControlItem2, layoutControlItem1 … |
 | CheckBox | 14 | chk_month, chk_week, chk_day, chk_request_eoh, chk_request_r, chk_request_p, chk_total_r, chk_moving_eoh, chk_moving_ship, chk_moving_do, chk_moving_p, chk_total_do, chk_total_meet, chk_total_eoh |
-| UsrButton | 13 | usrButton1, usrButton2, btnCellItem, btnClose, btnSave, usrButton1, usrButton2, btnToggleSave, btnSql, usrButton2, btnBucket, btnCategory, btnColumn |
+| UsrButton | 13 | btnToggleSave, btnSql, usrButton2, btnBucket, btnCategory, btnColumn, usrButton1, usrButton2, btnCellItem, btnClose, btnSave, usrButton1, usrButton2 |
 | UsrLabel | 9 | usrLabel6, lblType, usrLabel2, usrLabel16, usrLabel13, usrLabel7, usrLabel1, usrLabel3, usrLabel5 |
-| UsrTextBox | 8 | txtNickName, txtItem, txtNickName, txtItem, txtQty, txtGroupName, txtNickName, txtCellCode |
-| UsrCombo | 8 | cboCellFactory, cboPackFactory, cboType, cboSite, cboFormPlanId, cboFormInstance, cboInstance, cboPlanId |
-| Panel | 7 | panel1, panel1, panel3, panel2, panel2, panel4, panel1 |
+| UsrTextBox | 8 | txtGroupName, txtNickName, txtCellCode, txtNickName, txtItem, txtNickName, txtItem, txtQty |
+| UsrCombo | 8 | cboSite, cboFormPlanId, cboFormInstance, cboInstance, cboPlanId, cboCellFactory, cboPackFactory, cboType |
+| Panel | 7 | panel2, panel4, panel1, panel1, panel1, panel3, panel2 |
 | UsrLayoutControl | 6 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
 | LayoutControlGroup | 6 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
-| EmptySpaceItem | 4 | emptySpaceItem1, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2 |
-| FpSpread | 4 | spdMain, spdMain, spdEdit, spdInfo |
-| SheetView | 4 | spdMain_Sheet1, spdMain_Sheet1, spdEdit_Sheet1, spdInfo_Sheet1 |
-| Label | 4 | label1, label2, label3, label1 |
+| EmptySpaceItem | 4 | emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem1 |
+| FpSpread | 4 | spdMain, spdEdit, spdInfo, spdMain |
+| SheetView | 4 | spdMain_Sheet1, spdEdit_Sheet1, spdInfo_Sheet1, spdMain_Sheet1 |
+| Label | 4 | label1, label1, label2, label3 |
 | UsrConditionPanel | 3 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
 | UsrCheckBox | 3 | chkRelForm, chkLineAssign, chkRelPack |
 | UsrDatePicker2 | 2 | drpPlanDate, drpPlanDate |
 | ImageList | 2 | imageList1, imageList1 |
-| UsrButtonList | 1 | btnButtonList |
 | UsrDateRangePicker2 | 1 | drpPeriod |
 | UsrCheckedList2 | 1 | clbDivision |
 | SplitContainer | 1 | splitter |
 | TextBox | 1 | tbLog |
 | DataGridView | 1 | dgEdit |
+| UsrButtonList | 1 | btnButtonList |
 
 ## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
@@ -285,8 +285,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: ItemPopup, Amend
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@SetSpreadInit:160, SetSheetHeaderColumn_FP@InitSpread:301, SetSheetHeaderColumn_FP@RefreshHeaderOnly:490
+- 코드에서 생성하는 시트: Amend, ItemPopup
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@InitSpread:301, SetSheetHeaderColumn_FP@RefreshHeaderOnly:490, SetSheetHeaderColumn_FP@SetSpreadInit:160
 - 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSheet
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

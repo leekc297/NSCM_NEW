@@ -25,6 +25,9 @@ def windows(pid):
 
 
 def main():
+    # 2026-12-01 R281: 첫 인자가 '-' 로 시작하면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 를 로그 경로로 썼음
+    bad = [x for x in sys.argv[1:2] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     log = sys.argv[1]; idle = 0; mx = 0
     while idle < 20:                                  # 호스트가 10분 동안 없으면 끝
         ps = host_pids()

@@ -1,0 +1,65 @@
+{
+  "id": "20261130_135416_R11_DMF0052",
+  "at": "2026-11-30T13:54:16+09:00",
+  "ms": 1796014456699,
+  "rule": "R11",
+  "ruleName": "Claude 없이 끝난 체인에 오류 남음",
+  "title": "AI Agent 없이 끝난 체인. 📐 UI 설계서 1단계에서 중단",
+  "screen": "DMF0052",
+  "sig": "R11|DMF0052|uidesign",
+  "count": 1,
+  "repeat": null,
+  "detail": "스크립트 단계 1개 실행, Claude 단계 실행 0, 건너뜀 2",
+  "evidence": {
+    "md": "Doc\\gen\\DMF0052\\FULLRUN.md"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T14:20:50+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T14:21:40+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    },
+    {
+      "at": "2026-11-30T14:24:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 env: 업무 J20261130_115214 에 사용하지 않는 메뉴 DMF0052(Doc/tobefacts/db/menu.csv:67 USE_YN N)가 들어갔고 UI 캡처가 없어 준비 단계가 exit 4 로 끝남(tools/Docs/ui_design.py:342). 단계 실패 1건에 R2 와 R11 이 함께 생긴 것은 tools/VibeManager/orch-watch.js:307 결함이며 대기 개선안 20261130124850_INC 와 같음.",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T14-20-55_claude_orch.log",
+      "sec": 206,
+      "turns": 27,
+      "costUsd": 0.8414574,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "env",
+    "cause": "업무 J20261130_115214 에 사용하지 않는 메뉴 DMF0052(Doc/tobefacts/db/menu.csv:67 USE_YN N)가 들어갔고 UI 캡처가 없어 준비 단계가 exit 4 로 끝남(tools/Docs/ui_design.py:342). 단계 실패 1건에 R2 와 R11 이 함께 생긴 것은 tools/VibeManager/orch-watch.js:307 결함이며 대기 개선안 20261130124850_INC 와 같음.",
+    "level": "L2",
+    "levelWhy": "20261130124850_INC 와 같은 결함의 반영 전 발생. 고친 뒤 재발 0건",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "FULLRUN.md, events.jsonl, 사건 파일 2개, 개선안 1개 본문과 3개 상태, BATCH JOB 목록, vmw_screen_rules.csv, menu.csv 조회",
+        "result": "사용자 제외 결정(vmw_screen_rules.csv:4)과 사용자 사건 닫음(14:21:40) 확인"
+      },
+      {
+        "grade": "A",
+        "what": "실패한 스크립트 단독 재실행 ui_design.py prep DMF0052",
+        "result": "제외로 끝남(exit 4). 중지 요청 파일 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "python -u tools/Docs/ui_design.py prep DMF0052 → '[제외] DMF0052 대상 아님: 사용하지 않는 메뉴(USE_YN N)', exit 4, 14:24:06 이전 종료. VMW 작업 안에서 제외 화면이 중지로 끝나는 동작은 미확인",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": null,
+    "followups": []
+  }
+}

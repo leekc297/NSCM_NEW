@@ -1,0 +1,173 @@
+{
+  "id": "20261130113144_SELF",
+  "at": "2026-11-30T11:31:44+09:00",
+  "ms": 1796005904751,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|runningjobshown",
+  "title": "사용자 지적 감지기 추가 U34 runningJobShown: VMW 에서 UI 설계서 작업 실행 중 BATCHJOB 속도 점검을 시작하니 먼저 돌던 작업이 화면에 보이지 않음",
+  "evidence": "사용자 지적(2026-11-30T11:26:19+09:00) \"VMW 에서 UI설계서 작성 중 BATCH JOB 속도개선을 추가 기동했는데 이전에 실행중이던 UI 설계서 작성 중이 보이지 않습니다. 기능 확인 요청 합니다.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "DETECTORS 에 runningJobShown 없음 → 추가. 판정: .vibe/jobs/<작업>/job.json status 가 running 인 작업이 2개 이상일 때, 그 상태가 된 지 graceMin(2분) 지난 뒤 받은 VMW 보고의 카드 작업과 실행 중 작업 줄 작업에 빠진 작업이 있으면 fail. 줄 보고가 없으면 warn(판정 못 함). VMW 창이 닫혀 보고가 없으면 판정 안 함 · 읽을 기록: .vibe/jobs/*/job.json(id, status, createdAt)와 .vibe/orch/usercheck/ui.json jobs(ms, jobIds). jobs.js paintRunBar 에서 줄에 그린 작업 ID(barIds)를 uiStat job 보고에 더하고 orch-usercheck.js noteUi 가 저장해야 함. 현재 jobIds 는 카드로 그린 작업 1개만 들어 있음. user_checks.json U34 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T21:14:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T21:21:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3238, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self2114"
+    },
+    {
+      "at": "2026-12-01T21:21:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 21:23:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201212329_SELF"
+    },
+    {
+      "at": "2026-12-01T21:31:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3261, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-01T21:31:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-01 21:23:04 date 실행. 1) t_orch_usercheck.js: ALL PASS → ALL PASS. 'PASS U34 먼저 돌던 작업이 카드와 줄에 없음 = 실패 … VMW 화면에 실행 중 작업 없음 J20261130_112133', 'PASS U34 줄에 있음 = 통과', 'PASS U34 줄 보고 없음 = 경고(판정 못 함)', 'PASS U34 실행 중 1건 = 대상 아님'. 2) node --check orch-usercheck.js: 오류 출력 없음. 3) doc_style.py orch-u · 변경 13개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/verify/SCP0028/diff/P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP__45.md, Doc/verify/SCP0028/e2e/load_samples.csv, Doc/verify/SSP0005/e2e/load_samples.csv",
+      "log": ".vibe\\logs\\2026-12-01T21-21-29_20261130113144SELF_claude_orch.log",
+      "sec": 116,
+      "costUsd": 1.3444143999999998,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/verify/SCP0028/diff/P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP__45.md",
+        "Doc/verify/SCP0028/e2e/load_samples.csv",
+        "Doc/verify/SSP0005/e2e/load_samples.csv",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U34",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796127245265,
+  "autoFp": "90778f53f0",
+  "applyStartMs": 1796127689025,
+  "verifyJudge": {
+    "at": "2026-12-01T21:23:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3261, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self2114",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796128306485,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 ALL PASS(출력 337줄) → 반영 뒤 ALL PASS(출력 347줄, FAIL 줄 0). U34 표본: 먼저 돌던 작업이 카드와 줄에 없음 = fail, 줄에 있음 = 통과, 줄 보고 없음 = warn"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-01 21:23:04 date 실행. 1) t_orch_usercheck.js: ALL PASS → ALL PASS. 'PASS U34 먼저 돌던 작업이 카드와 줄에 없음 = 실패 … VMW 화면에 실행 중 작업 없음 J20261130_112133', 'PASS U34 줄에 있음 = 통과', 'PASS U34 줄 보고 없음 = 경고(판정 못 함)', 'PASS U34 실행 중 1건 = 대상 아님'. 2) node --check orch-usercheck.js: 오류 출력 없음. 3) doc_style.py orch-usercheck.js --quiet: 문장 244 위반 0 → 문장 249 위반 0. 4) t_usercheck_u17_u28.js ALL PASS, t_u33_consult.js ALL PASS(반영 전 값 미측정). 5) user_checks.json JSON.parse 통과. 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "before_after 중 jobs.js paintRunBar 의 barIds 송출은 하지 않음(targets 밖, R311 안이 반영 중이라 읽지도 고치지도 않음). noteUi 는 barIds 를 받으면 저장하고, 없으면 감지기가 warn 을 냄. 송출 전까지 U34 fail 은 나오지 않음. targets 의 나머지 시험 16개는 고칠 것이 없었고 그중 t_usercheck_u17_u28.js, t_u33_consult.js 만 실행함. 실화면 미확인(창 다시 로드 뒤 확인)",
+    "followups": [
+      {
+        "title": "U34 생산자: jobs.js paintRunBar 가 줄에 그린 작업 ID(barIds)를 uiStat job 보고에 실음",
+        "evidence": "개선안 20261130113144_SELF before_after 에 있으나 jobs.js 가 targets 밖이고 R311 안이 반영 중이라 고치지 않음. 2026-12-01 ui.json jobs 에 barIds 없음(jobIds 1건, runIds 0건)",
+        "targets": [
+          "tools/VibeManager/jobs.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "uiStat job 보고에 barIds 없음 → paintRunBar 가 그린 작업 ID 배열(없으면 빈 배열)을 barIds 로 실음. t_orch_usercheck.js 에 jobs.js job 송출 줄의 barIds 정적 검사 추가",
+        "verify": "node --check tools/VibeManager/jobs.js, node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS",
+        "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130113144_SELF"
+}

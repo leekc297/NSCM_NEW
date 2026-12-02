@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )검증엔진\\ SCP0028\\ @trace\\ A10\\ 조회\\ 전\\ 그리드\\ ·\\ K4\\ 버튼\\ 구성\\ ·\\ X\\-REOPEN\\ 닫기·재오픈(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 고정\\ 컬럼\\(H12\\)·동적\\ 헤더\\(A9\\)·로딩\\ 표시\\(H11\\)·팝업\\ Enter\\(G10\\)·특수\\ 버튼\\(M2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ Sort\\(F3\\)·Filter\\(F4\\)\\ 버튼·단축키\\(K1\\)\\ —\\ 정렬\\ 3단\\ 토글·필터\\ UI·적용/해제\\ 행수(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0028\\ @trace\\ D6\\ Insert\\ 위치·상태\\ =\\ AS\\-IS(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0028\\ @trace\\ W4\\ E4\\ 업무\\ 검증\\ 메시지\\ =\\ AS\\-IS\\(저장\\ 차단\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 합계\\ 값\\(A3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ Sum\\ 체크박스\\(A3\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0028\\ @trace\\ A6\\ 조회\\ 결과\\ 행\\ 순서\\ =\\ AS\\-IS\\ ORDER\\ BY(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 화면샷\\ 패널\\+헤더\\ 띠\\ 1920/1366(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -113,6 +107,91 @@
   },
   "suites": [
     {
+      "title": "_snap.spec.ts",
+      "file": "_snap.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@snap 스냅샷 형상 검사",
+          "file": "_snap.spec.ts",
+          "line": 66,
+          "column": 6,
+          "specs": [
+            {
+              "title": "@snap 화면샷 패널+헤더 띠 1920/1366",
+              "ok": true,
+              "tags": [
+                "snap",
+                "snap"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7982,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:43:11.517Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "SCP0028\\snap\\golden\\화면샷_1920-expected.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\snap\\golden\\화면샷_1920.png"
+                        },
+                        {
+                          "name": "SCP0028\\snap\\golden\\화면샷_1920-actual.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0028\\snap\\golden\\화면샷_1920-actual.png"
+                        },
+                        {
+                          "name": "SCP0028\\snap\\golden\\화면샷_1920-diff.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0028\\snap\\golden\\화면샷_1920-diff.png"
+                        },
+                        {
+                          "name": "SCP0028\\snap\\golden\\화면샷_1366-expected.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\snap\\golden\\화면샷_1366.png"
+                        },
+                        {
+                          "name": "SCP0028\\snap\\golden\\화면샷_1366-actual.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0028\\snap\\golden\\화면샷_1366-actual.png"
+                        },
+                        {
+                          "name": "SCP0028\\snap\\golden\\화면샷_1366-diff.png",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SCP0028\\snap\\golden\\화면샷_1366-diff.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6de4c50016f8c51fc199-0bf4274e8a15b8e9e175",
+              "file": "_snap.spec.ts",
+              "line": 151,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "_trace.spec.ts",
       "file": "_trace.spec.ts",
       "column": 0,
@@ -122,18 +201,18 @@
         {
           "title": "검증엔진 SCP0028 @trace",
           "file": "_trace.spec.ts",
-          "line": 347,
+          "line": 742,
           "column": 6,
           "specs": [
             {
-              "title": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈",
+              "title": "A6 조회 결과 행 순서 = AS-IS ORDER BY",
               "ok": true,
               "tags": [
                 "trace"
               ],
               "tests": [
                 {
-                  "timeout": 480000,
+                  "timeout": 300000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,120 +222,22 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 16153,
+                      "duration": 8008,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:55:02.964Z",
+                      "startTime": "2026-12-01T11:43:23.580Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_trace-검증엔진-SCP0028-trace--d28c7--K4-버튼-구성-·-X-REOPEN-닫기·재오픈-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "61ae7fb993b6ecef23da-a215b3e911d4d21983ab",
+              "id": "61ae7fb993b6ecef23da-5e84d56361bc014e91fa",
               "file": "_trace.spec.ts",
-              "line": 373,
-              "column": 7
-            },
-            {
-              "title": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)",
-              "ok": true,
-              "tags": [
-                "trace"
-              ],
-              "tests": [
-                {
-                  "timeout": 900000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 15779,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T17:55:24.600Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_trace-검증엔진-SCP0028-trace-W4-E4-업무-검증-메시지-AS-IS-저장-차단--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "61ae7fb993b6ecef23da-5df0e33aaa3fe3b9ec4b",
-              "file": "_trace.spec.ts",
-              "line": 1024,
-              "column": 7
-            },
-            {
-              "title": "D6 Insert 위치·상태 = AS-IS",
-              "ok": true,
-              "tags": [
-                "trace"
-              ],
-              "tests": [
-                {
-                  "timeout": 240000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 16317,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T17:55:43.796Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_trace-검증엔진-SCP0028-trace-D6-Insert-위치·상태-AS-IS-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "61ae7fb993b6ecef23da-7ff674e7f50e4d4dc552",
-              "file": "_trace.spec.ts",
-              "line": 1551,
+              "line": 1848,
               "column": 7
             }
           ]
@@ -273,18 +254,18 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "고정 컬럼(H12)·동적 헤더(A9)·로딩 표시(H11)·팝업 Enter(G10)·특수 버튼(M2)",
+              "title": "합계 값(A3)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 600000,
+                  "timeout": 300000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -294,39 +275,37 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 16545,
+                      "duration": 8571,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] SCP0028 합계 값(A3): 화면 지문 다름, 주소로 다시 엶\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:56:03.838Z",
+                      "startTime": "2026-12-01T11:43:34.867Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_verify-정합검증-SCP0028-verif-537d9-11-·팝업-Enter-G10-·특수-버튼-M2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-0f02d9a92f0c609243de",
+              "id": "d557cdbda6ec1bc6afb1-648772e8f6274a67e926",
               "file": "_verify.spec.ts",
-              "line": 3273,
+              "line": 2494,
               "column": 7
             },
             {
-              "title": "Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용/해제 행수",
+              "title": "Sum 체크박스(A3)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 600000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -336,28 +315,22 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 17318,
+                      "duration": 287,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:56:23.495Z",
+                      "startTime": "2026-12-01T11:43:43.482Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read12\\artifacts\\_verify-정합검증-SCP0028-verif-64c13-1-—-정렬-3단-토글·필터-UI·적용-해제-행수-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-b95816f84bf9504ab057",
+              "id": "d557cdbda6ec1bc6afb1-ce00ec2f5d01084b8781",
               "file": "_verify.spec.ts",
-              "line": 4205,
+              "line": 3110,
               "column": 7
             }
           ]
@@ -367,9 +340,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:55:01.210Z",
-    "duration": 103089.628,
-    "expected": 5,
+    "startTime": "2026-12-01T11:43:10.423Z",
+    "duration": 33755.978,
+    "expected": 4,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

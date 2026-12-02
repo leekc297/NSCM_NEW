@@ -1,0 +1,148 @@
+{
+  "id": "20261201021045_SELF",
+  "at": "2026-12-01T02:10:45+09:00",
+  "ms": 1796058645694,
+  "source": "self",
+  "status": "applied",
+  "sig": "ui 설계서 n단계 자료 찾기를 생성기로 옮김 tools/docs/ui_design_lookup.py 신규 rn",
+  "title": "UI 설계서 1단계 자료 찾기를 생성기로 옮김(tools/Docs/ui_design_lookup.py 신규)",
+  "evidence": "원래 안 20261130182556_SELF 근거 승계: key G2|분석 내용 작성, 37회, 평균 717초. 넓은 검색이 든 호출 합계: DMF0005 293초(로그 2026-11-30T11-54-33_claude_wbJ20261130_115214_DMF0005.log, 913초 중), DMF0006 257초(로그 2026-11-30T12-03-58_claude_wbJ20261130_115214_DMF0006.log, 737초 중). 이번 확인: 준비 확인 막힘 events.jsonl:11553. 선택 단계 있음(workbench.js:1583 st.optional 이면 WARN, :1593 은 FAIL 과 CANCEL 만 체인을 멈춤, chain-runner.js:72 가 같은 runChain 을 씀). steps.json:1020 UD.prep, quick.json uidesign 단계 7개. 쓸 자료 있음: Doc/asisfacts/screens/DMF0005/files.csv, Doc/tobefacts/db/msg_master.csv, combo_sql.csv, Doc/화면분석서/DM_분석_마인드맵.html. ui_design.py:482 fp 는 facts/*.csv 만 봄. vmo_generators.csv 는 머리글만 있음. gen_candidate_scan.py:203 은 FAIL 만 세므로 선택 단계 실패(WARN)는 단계 실패 건수에 들어가지 않음. 묶음 안 개별 명령의 초는 미측정 (반영 실패한 20261130182556_SELF 를 고친 안 · 원인 2026-12-01 01:54:37 준비 확인에서 막힘(.vibe/orch/events.jsonl:11553 retarget, '대상 파일 없음: tools/Gen/ui_design_lookup.py'). 새 파일에 (신규) 표시가 없고(orch-selfcheck.js:883 newMark 불성립, before_after 의 파일 이름 뒤 24자 안에 신규, 새로 만듦, 새 파일 없음), 상위 폴더 tools/Gen 이 저장소에 없어 newFileTarget(orch-selfcheck.js:859)도 거짓. 안 본문 문제: status=trial 은 gen_candidate_scan.py:136 이 active 만 읽어 verify 4 가 성립하지 않음. t_uidesign_job.js:54 단계 수 7 변경이 before_after 에 없음. tools/Gen 과 Doc/verify 는 이번 진단의 대상 폴더 밖.)",
+  "targets": [
+    "tools/Docs/ui_design_lookup.py(신규)",
+    "tools/Docs/ui_design_analysis.md",
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/Harness/rules/vmo_generators.csv"
+  ],
+  "before_after": "변경 전: UI 설계서 1단계에서 AI 가 화면마다 GSCM, nscm-fe/packages, _analysis 를 폴더째 검색함. 변경 후: 신규 ui_design_lookup.py 를 UD.prep 다음 단계 UD.lookup 으로 실행함. 1) steps.json 에 UD.lookup(kind python, script ${root}/tools/Docs/ui_design_lookup.py, args ${input:ids}, UD.prep 과 같은 inputs) 1건 추가 2) quick.json uidesign 체인에 UD.prep 바로 뒤 단계 {task UD.lookup, title 자료 찾기, optional true} 추가. 실패해도 WARN 으로 이어지고 종전 방식으로 AI 가 직접 찾음 3) 생성기 결과 = 작업 폴더의 facts/lookup/lookup.md, index.json(facts 바로 아래 csv 를 만들지 않아 prep 의 fp 에 들어가지 않음). 작업 폴더는 ui_design.py wdir 와 같은 규칙(UIDESIGN_DIR 포함). 내용: asis_items ref 의 GSCM 파일 경로와 줄(files.csv 로 찾고 폴더 검색 안 함), plan.json procFiles 와 calls.csv 의 AS-IS 프로시저 본문 경로, pageFiles import 를 따라간 공통 파일과 export 위치, MSG 코드 문구(msg_master.csv), 콤보 쿼리 본문(combo_sql.csv), 마인드맵과 _analysis/_phase3 에서 화면ID 와 AS-IS ID 가 나온 줄, ui_design.py check 조건 값. 못 찾은 항목은 '찾지 못함' 으로 적고 건수를 index.json 에 넣음. 입력이 없으면 이유를 출력하고 종료 코드 1. 시작할 때 지난 lookup.md, index.json 을 지워 실패 때 옛 결과가 남지 않음. 소스와 DB 는 고치지 않음 4) ui_design_analysis.md 에 '읽을 것 0: facts/lookup/lookup.md 가 있으면 먼저 읽음. 찾지 못함 항목과 lookup 에 없는 것만 검색하고, 폴더를 좁히고 timeout 20' 추가. 읽을 것 1~7 은 그대로 둠 5) t_uidesign_job.js 54행 단계 수 7 → 8, UD.lookup 이 UD.prep 다음이고 optional 임을 보는 시험 1건 추가 6) vmo_generators.csv 1행: key=G2|분석 내용 작성, name=UI 설계서 자료 찾기, generator=tools/Docs/ui_design_lookup.py, steps=UD.lookup, applied_at=반영 때 date 실행값, baseline_sec=717, baseline_n=37, status=active",
+  "verify": "1) python tools/Docs/ui_design_lookup.py --selftest: 반영 전 파일 없음 → 반영 뒤 ALL PASS(입력 없음 종료 코드 1, import 따라가기, 메시지 문구, 찾지 못함 건수, 시작 때 지난 결과 지움, facts 바로 아래 csv 미생성을 각각 확인) 2) UIDESIGN_DIR 을 시험 폴더로 두고 DMF0005, DMF0006 사본에서 실행해 evidence 의 두 로그에서 AI 가 찾은 GSCM 파일, 공통 파일, AS-IS 프로시저 파일, MSG 코드와 대조. 로그에는 있는데 lookup 에 없고 '찾지 못함' 에도 없는 항목: 반영 전 미측정 → 반영 뒤 0건. 1건이라도 있으면 되돌리고 목록을 보고 3) 같은 두 화면의 생성기 소요: 반영 전 미측정, 293초, 257초와 나란히 적음 4) quick.json uidesign 체인 단계 수: 반영 전 7 → 반영 뒤 8, 2번째 task = UD.lookup, optional true. steps.json 의 UD.* id: 반영 전 5개 → 반영 뒤 6개 5) node tools/VibeManager/test/t_uidesign_job.js: 반영 전 미측정 → 반영 뒤 단계 수 8 시험과 추가한 UD.lookup 시험 2건 PASS 6) vmo_generators.csv 자료 행: 반영 전 0행 → 반영 뒤 1행(status active). python tools/Harness/verify/gen_candidate_scan.py --out 시험 파일 실행 결과의 generators 에 key 'G2|분석 내용 작성' 행: 반영 전 없음 → 반영 뒤 1행",
+  "rollback": "대상 5개 기존 파일을 반영 전 사본으로 되돌리고 신규 tools/Docs/ui_design_lookup.py 를 지움. Doc/UIDesign/<화면ID>/facts/lookup 은 prep 과 AI 단계가 읽지 않으면 영향 없음",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T18:41:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:49:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1841"
+    },
+    {
+      "at": "2026-12-01T18:49:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T19:07:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T19:07:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-01 18:49~18:59 실행. 자기 시험 '파일 없음 → ALL PASS(17건)', t_uidesign_job.js '7단계 ALL PASS → 8단계 ALL PASS', 'quick 7 → 8', 'steps UD 5 → 6', gen_candidate_scan '적용 생성기 0개 → 1개', 로그 대조 남음 '미측정 → 0건(글자만 나온 2건 제외)', 생성기 소요 '미측정 → 17.1초, 6.5초'. doc_style.py 위반 0(ui_design_lookup.py, ui_design_analysis.md · 변경 9개 파일 · 대상 목록 밖 변경 1개: tools/Docs/ui_design_lookup.py",
+      "log": ".vibe\\logs\\2026-12-01T18-49-14_20261201021045SELF_claude_orch.log",
+      "sec": 630,
+      "costUsd": 4.2189167,
+      "files": [
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/Docs/ui_design_analysis.md",
+        "tools/Docs/ui_design_lookup.py",
+        "tools/Harness/rules/vmo_generators.csv",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/test/t_uidesign_job.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G2|분석 내용 작성",
+  "kind": "fix",
+  "repairOf": "20261130182556_SELF",
+  "repairRoot": "20261130182556_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796118064184,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796118553754,
+  "verifyJudge": {
+    "at": "2026-12-01T18:59:48+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1841",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796119636465,
+  "synced": [
+    "quick.json",
+    "steps.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 tools/Docs/ui_design_lookup.py --selftest: 반영 전 파일 없음 → 반영 뒤 17건 PASS, ALL PASS. 입력 없음 종료 코드 1, import 따라가기, 메시지 문구, 찾지 못함 건수, 지난 결과 지움, facts 바로 아래 csv 미생성 포함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "UIDESIGN_DIR 시험 폴더 사본으로 실행한 lookup.md 를 로그 2건과 대조. 반영 전 미측정 → AI 가 연 파일(도구 입력)과 검색 결과에서 남음 0건. DMF0005 입력 GSCM 2, 프로시저 4, TO-BE 파일 35, MSG 25 / 결과 6, 7, 65, 30. DMF0006 입력 2, 2, 33, 10 / 결과 9, 41, 39, 12. 결과 글에 이름만 나온 2건은 AI 가 찾은 파일로 세지 않음: SpreadInfo.cs(DMF0005 호출 60, CheckList 셀 글자), UserInfo.cs(DMF0006 호출 43, User.xml 주석). 이 2건을 세면 2건 남음. 대조에서 뺀 것: 저장소에 없는 파일, 결과 글의 다른 화면 src/pages 파일, 검색어 조각 MSG0035. 같은 이름 파일이 2개 이상이면 파일 이름만 비교"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "생성기 소요: 반영 전 미측정 → DMF0005 17.1초(AI 넓은 검색 293초), DMF0006 6.5초(257초). AI 단계 감소량은 미측정"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "quick.json uidesign 단계 7 → 8, 2번째 task=UD.lookup, optional=true. steps.json UD.* id 5 → 6"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_uidesign_job.js: 반영 전 7단계 기준 ALL PASS → 반영 뒤 ALL PASS(8단계 시험, UD.lookup 시험 2건 PASS)"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "vmo_generators.csv 자료 행 0 → 1(active). gen_candidate_scan.py --out 시험 파일: 적용 생성기 0개 → 1개, generators 에 key 'G2|분석 내용 작성' 1행(after_n 0, fails 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/ui_design_lookup.py",
+      "tools/Docs/ui_design_analysis.md",
+      "tools/VibeManager/quick.json",
+      "tools/VibeManager/steps.json",
+      "tools/VibeManager/test/t_uidesign_job.js",
+      "tools/Harness/rules/vmo_generators.csv"
+    ],
+    "verify_result": "2026-12-01 18:49~18:59 실행. 자기 시험 '파일 없음 → ALL PASS(17건)', t_uidesign_job.js '7단계 ALL PASS → 8단계 ALL PASS', 'quick 7 → 8', 'steps UD 5 → 6', gen_candidate_scan '적용 생성기 0개 → 1개', 로그 대조 남음 '미측정 → 0건(글자만 나온 2건 제외)', 생성기 소요 '미측정 → 17.1초, 6.5초'. doc_style.py 위반 0(ui_design_lookup.py, ui_design_analysis.md). 백업 대비 줄바꿈 방식 유지, 0x08 0. node --check 오류 없음",
+    "note": "run_all.js, engine_selfcheck.py 전체는 지시대로 실행하지 않음. lookup 에 안의 내용 외로 쓰는 테이블이 나오는 AS-IS 프로시저, 이름이 비슷한 프로시저, 화면을 여는 파일, 메뉴 경로 폴더, 소스 주석에 나온 파일을 더 넣음. 한계: 컬럼 메타의 콤보 이름은 sheet_columns.csv 에 없어 찾지 못함으로 적음. _phase3 은 .md 만 봄. 시험 폴더 C:/Users/LG/AppData/Local/Temp/udl 은 삭제 권한이 막혀 남음"
+  },
+  "snap": "prop_20261201021045_SELF"
+}

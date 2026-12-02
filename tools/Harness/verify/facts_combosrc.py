@@ -393,6 +393,34 @@ def listbox_all_row(ctype, args, depth=0):
     return None
 
 
+def databind_all_row(type_expr, flag, cat):
+    """T783(2026-12-01 SCP0028 FACT-e9f8884f cboValid): UsrComboBox.DataBind(Data.Type.X, isALL=true) = Data.Common(X, true) → case 가 isAddALL 을 BIZ 로 넘기고
+    BIZ 메서드(CommonData.<이름>)가 AddALL 로 0번에 ALL 행을 넣는다. 세 원문(Data.cs case 인자 · CommonData.cs 메서드 본문 · AddALL 본문)이 모두 확인될 때만 행을 돌려준다"""
+    if (flag or '').strip() != 'true':
+        return None
+    case = cat['data_cases'].get(type_expr.split('.')[-1].strip())
+    if not case or 'isAddALL' not in case.get('args', []):
+        return None
+    if 'AB' not in _LBX:
+        _LBX['AB'] = strip_comments(read_text(os.path.join(ROOT, 'GSCM', '03.BIZ', 'GSCM.Common', 'BLL', 'CommonData.cs')))
+    t = _LBX['AB']
+    biz = {'CallBizData': case['args'][0].strip('"'), 'CallBizBaseCodeData': 'BaseCode', 'CallBizCommonData': 'CommonDataList'}.get(case['fn'], '')
+    m = re.search(r'\bDataTable\s+' + re.escape(biz) + r'\s*\(', t) if biz else None
+    if not m:
+        return None
+    nx = re.search(r'\bpublic\s+\w+\s+\w+\s*\(', t[m.end():])
+    body = t[m.start():m.end() + (nx.start() if nx else len(t))]
+    a = re.search(r'\bDataTable\s+AddALL\s*\([^)]*\bisAddALL\b[^)]*\)\s*\{\s*if\s*\(\s*isAddALL\s*\)\s*\{(.*?)\}', t, re.S)
+    if not re.search(r'\bAddALL\s*\(\s*\w+\s*,\s*isAddALL\s*\)', body) or not a:
+        return None
+    cd = re.search(r'\[\s*"Code"\s*\]\s*=\s*"([^"]*)"', a.group(1), re.I)
+    nm = re.search(r'\[\s*"Name"\s*\]\s*=\s*"([^"]*)"', a.group(1), re.I)
+    if not cd or not nm or not re.search(r'\.InsertAt\s*\(\s*\w+\s*,\s*0\s*\)', a.group(1)):
+        return None
+    ln = lambda i: t.count(chr(10), 0, i) + 1
+    return {'CODE': cd.group(1), 'NAME': nm.group(1), 'pos': 0, 'ref': f"CommonData.cs:{ln(m.start())} {biz} → AddALL CommonData.cs:{ln(a.start())}-{ln(a.end())} isAddALL=true → 0번 행 {cd.group(1)}"}
+
+
 def designer_labels(text):
     """Designer.cs — layoutControlItem.Control = ctrl / .Text = "라벨" → {ctrl: 라벨}"""
     ctrl_of, text_of = {}, {}
@@ -547,6 +575,10 @@ def main():
             key = f'<bind {m.group(1)} {args[0].strip()}>'
             inline[key] = [('Data.Common', [a.strip() for a in args], f'{base}:{line(m.start())}')]
             binds.append(('SEARCH', m.group(1).replace('this.', ''), '', key, f'{base}:{line(m.start())}', method_at(m.start())))
+            ctd = re.search(r'\b' + re.escape(m.group(1)) + r'\s*=\s*new\s+([\w.]+)\s*\(', _all) or re.search(r'\b([\w.]+)\s+' + re.escape(m.group(1)) + r'\s*[;=]', _all)
+            ar = databind_all_row(args[0], args[1] if len(args) > 1 else 'false', cat) if ctd and ctd.group(1).split('.')[-1] == 'UsrComboBox' else None  # T783
+            if ar:
+                bind_add.setdefault((m.group(1).replace('this.', ''), f'{base}:{line(m.start())}'), []).append({**ar, 'ref': f'{base}:{line(m.start())} DataBind(…, true) → ' + ar['ref']})
         for m in re.finditer(r'\.SetCellTypeCombo\s*\(', t):
             args, _ = split_args(t[m.end():])
             c = re.search(r'DefColumns\.(\w+)', ' '.join(args[:-1]))

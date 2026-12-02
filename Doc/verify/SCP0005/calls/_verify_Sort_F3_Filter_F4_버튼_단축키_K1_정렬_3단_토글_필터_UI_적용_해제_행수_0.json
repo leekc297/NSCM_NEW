@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2408,
-  "at": "2026-11-27T02:11:19.827Z",
-  "user": "minyonglee1",
+  "dur": 1527,
+  "at": "2026-11-30T13:29:08.927Z",
+  "user": "cnsytchoi",
   "test": "Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용/해제 행수"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1101,
-  "at": "2026-11-27T02:11:22.836Z",
-  "user": "minyonglee1",
+  "dur": 546,
+  "at": "2026-11-30T13:29:11.863Z",
+  "user": "cnsytchoi",
   "test": "Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용/해제 행수"
  }
 ]

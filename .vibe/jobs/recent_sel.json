@@ -1,9 +1,75 @@
 [
  {
-  "at": "2026-11-27 10:39",
+  "at": "2026-12-01 20:09",
+  "itemLabel": "🔎 CheckList 전체기능 재점검",
+  "screens": [
+   "SCP0028",
+   "SSP0005",
+   "SSP0014"
+  ]
+ },
+ {
+  "at": "2026-11-30 22:07",
   "itemLabel": "🔎 CheckList 전체기능 재점검",
   "screens": [
    "SCP0005"
+  ]
+ },
+ {
+  "at": "2026-11-30 11:52",
+  "itemLabel": "📐 UI 설계서",
+  "screens": [
+   "DMF0004",
+   "DMF0005",
+   "DMF0006",
+   "DMF0007",
+   "DMF0008",
+   "DMF0014",
+   "DMF0020",
+   "DMF0021",
+   "DMF0035",
+   "DMF0040",
+   "DMF0042",
+   "DMF0043",
+   "DMF0043_01",
+   "DMF0044",
+   "DMF0048",
+   "DMF0049",
+   "DMF0053",
+   "DMF0068",
+   "DMF0072",
+   "DMF0074",
+   "DMF0082",
+   "SYS0001",
+   "SYS0002",
+   "SYS0003",
+   "SYS0004",
+   "SYS0007",
+   "SYS0008",
+   "SYS0010",
+   "SYS0011",
+   "SYS0012",
+   "SYS0013",
+   "SYS0014",
+   "SYS0016",
+   "SYS0017",
+   "SYS0019",
+   "SYS0020",
+   "SYS0021"
+  ]
+ },
+ {
+  "at": "2026-11-30 11:24",
+  "itemLabel": "⏱ BATCHJOB 속도 점검 쿼리",
+  "screens": [
+   "SSP"
+  ]
+ },
+ {
+  "at": "2026-11-30 11:21",
+  "itemLabel": "📐 UI 설계서",
+  "screens": [
+   "DMF0003"
   ]
  },
  {
@@ -43,23 +109,6 @@
   "screens": [
    "DM",
    "SYSTEM"
-  ]
- },
- {
-  "at": "2026-11-20 19:17",
-  "itemLabel": "🔎 CheckList 전체기능 재점검 (테스트: E2E 4종 포함 · AS-IS vs TO-BE → CheckList·ActionItemList)",
-  "screens": [
-   "SCP0028"
-  ]
- },
- {
-  "at": "2026-11-20 05:48",
-  "itemLabel": "🔎 CheckList (테스트: E2E 4종 포함 · AS-IS vs TO-BE → CheckList·ActionItemList)",
-  "screens": [
-   "SCP0005",
-   "SCP0028",
-   "SSP0005",
-   "SSP0014"
   ]
  }
 ]

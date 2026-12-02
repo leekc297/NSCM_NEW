@@ -351,41 +351,17 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| OnShown | OnShown:235, OnShown:221, OnShown:246, OnShown:192, OnShown:205 | BaseForm.OnShown | NowGroupID, USER_ID |
-| GetCheckedListValue | OnShown:237, InitControls:252, InitControls:260, InitControls:310, EditButton:565, FindData:753, FindData:754, cboDivision_SelectedIndexChanged:1487 | CString.GetCheckedListValue | CODE |
-| GetSpdTitle | InitSpread:387, InitSpread:373, InitSpread:398, InitSpread:364, InitSpread:345 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
-| CreateSheetHeaderColumnDtDiv | InitSpread:389, InitSpread:375, InitSpread:400, InitSpread:366 | SpreadInfo.CreateSheetHeaderColumnDtDiv | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
-| SaveData | SaveButton:701, SaveButton:677, SaveButton:703, SaveButton:640, SaveButton:575, SaveButton:379, SaveButton:371, btnButtonList_UsrButtonList_Click_Detected:650 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
-| LoadData | btnExchangeRate_Click:3057, btnExchangeRate_Click:2994, btnExchangeRate_Click:3108, btnExchangeRate_Click:3218, btnCutOff_Click:2126, btnExchangeRate_Click:2260 | UsrCheckedListBox.LoadData | APPLFACTORY, APPLSITE, CODE, FACTORY, NAME, OPERGROUP, PANELFACTORY, PANELSITE, RESOURCE, SCHGROUP, SHIFTTYPE, SITE, ShiftType |
+| OnShown | OnShown:221, OnShown:246, OnShown:235, OnShown:192, OnShown:205 | BaseForm.OnShown | NowGroupID, USER_ID |
+| GetCheckedListValue | OnShown:223, InitControls:238, InitControls:246, InitControls:296, EditButton:541, FindData:692, FindData:693, cboDivision_SelectedIndexChanged:1424 | CString.GetCheckedListValue | CODE |
+| GetSpdTitle | InitSpread:373, InitSpread:398, InitSpread:387, InitSpread:364, InitSpread:345 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| CreateSheetHeaderColumnDtDiv | InitSpread:375, InitSpread:400, InitSpread:389, InitSpread:366 | SpreadInfo.CreateSheetHeaderColumnDtDiv | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
+| SaveData | SaveButton:677, SaveButton:703, SaveButton:701, SaveButton:640, SaveButton:575, SaveButton:379, SaveButton:371, btnButtonList_UsrButtonList_Click_Detected:650 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+| LoadData | btnExchangeRate_Click:2994, btnExchangeRate_Click:3108, btnExchangeRate_Click:3057, btnExchangeRate_Click:3218, btnCutOff_Click:2126, btnExchangeRate_Click:2260 | UsrCheckedListBox.LoadData | APPLFACTORY, APPLSITE, CODE, FACTORY, NAME, OPERGROUP, PANELFACTORY, PANELSITE, RESOURCE, SCHGROUP, SHIFTTYPE, SITE, ShiftType |
 | CreateSheetHeaderColumn | InitSpread:346, InitSpread:250 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:158 |
-| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:159 |
-| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:160 |
-| this.spdMain | TopChange | spdMain_TopChange | InitializeComponent:161 |
-| this.spdMain | KeyUp | spdMain_KeyUp | InitializeComponent:162 |
-| this.btnReplace | Click | btnReplace_Click | InitializeComponent:285 |
-| this.btnItemId | Click | btnItemId_Click | InitializeComponent:321 |
-| this.chkSum | CheckedChanged | chkSum_CheckedChanged | InitializeComponent:359 |
-| this.btnMeasure | Click | btnMeasure_Click | InitializeComponent:396 |
-| this.btnColumn | Click | btnColumn_Click | InitializeComponent:433 |
-| this.btnProject | Click | btnProject_Click | InitializeComponent:469 |
-| this.cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | InitializeComponent:538 |
-| this.cboBucketType | Click | cboBucketType_Click | InitializeComponent:539 |
-| this.clbCustomer | SelectedIndexChanged | clbCustomer_SelectedIndexChanged | InitializeComponent:733 |
-| this.clbTeam | SelectedIndexChanged | clbTeam_SelectedIndexChanged | InitializeComponent:773 |
-| this.btnOwner | Click | btnOwner_Click | InitializeComponent:955 |
-| this.btnSetPrice | Click | btnSetPrice_Click | InitializeComponent:992 |
-| this.btnExchangeRate | Click | btnExchangeRate_Click | InitializeComponent:1029 |
-| this.btnCutOff | Click | btnCutOff_Click | InitializeComponent:1066 |
-| this.layoutControlItem3 | Click | btnProject_Click | InitializeComponent:1246 |
-| this | Load | Form_Load | .ctor:218 |
-| dsdm | Changed | spdMain_Changed | DefineProperty:370 |
-| clbDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | DefineProperty:372 |
-| cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | DefineProperty:373 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:157 |
 | this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:158 |
 | this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:159 |
@@ -434,6 +410,30 @@
 | dsdm | Changed | spdMain_Changed | DefineProperty:381 |
 | clbDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | DefineProperty:383 |
 | cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | DefineProperty:384 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:158 |
+| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:159 |
+| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:160 |
+| this.spdMain | TopChange | spdMain_TopChange | InitializeComponent:161 |
+| this.spdMain | KeyUp | spdMain_KeyUp | InitializeComponent:162 |
+| this.btnReplace | Click | btnReplace_Click | InitializeComponent:285 |
+| this.btnItemId | Click | btnItemId_Click | InitializeComponent:321 |
+| this.chkSum | CheckedChanged | chkSum_CheckedChanged | InitializeComponent:359 |
+| this.btnMeasure | Click | btnMeasure_Click | InitializeComponent:396 |
+| this.btnColumn | Click | btnColumn_Click | InitializeComponent:433 |
+| this.btnProject | Click | btnProject_Click | InitializeComponent:469 |
+| this.cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | InitializeComponent:538 |
+| this.cboBucketType | Click | cboBucketType_Click | InitializeComponent:539 |
+| this.clbCustomer | SelectedIndexChanged | clbCustomer_SelectedIndexChanged | InitializeComponent:733 |
+| this.clbTeam | SelectedIndexChanged | clbTeam_SelectedIndexChanged | InitializeComponent:773 |
+| this.btnOwner | Click | btnOwner_Click | InitializeComponent:955 |
+| this.btnSetPrice | Click | btnSetPrice_Click | InitializeComponent:992 |
+| this.btnExchangeRate | Click | btnExchangeRate_Click | InitializeComponent:1029 |
+| this.btnCutOff | Click | btnCutOff_Click | InitializeComponent:1066 |
+| this.layoutControlItem3 | Click | btnProject_Click | InitializeComponent:1246 |
+| this | Load | Form_Load | .ctor:218 |
+| dsdm | Changed | spdMain_Changed | DefineProperty:370 |
+| clbDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | DefineProperty:372 |
+| cboBucketType | SelectedIndexChanged | cboBucketType_SelectedIndexChanged | DefineProperty:373 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:158 |
 | this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:159 |
 | this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:160 |
@@ -553,7 +553,7 @@
 ## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + DB루프(코드) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
 - 코드에서 생성하는 시트: Biz Plan, RTF POPUP, Sales Price PopUp
-- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumnDtDiv@InitSpread:389, CreateSheetHeaderColumnDtDiv@InitSpread:375, CreateSheetHeaderColumnDtDiv@InitSpread:400, CreateSheetHeaderColumnDtDiv@InitSpread:366, CreateSheetHeaderColumn@InitSpread:346, CreateSheetHeaderColumn@InitSpread:250
+- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumnDtDiv@InitSpread:375, CreateSheetHeaderColumnDtDiv@InitSpread:400, CreateSheetHeaderColumnDtDiv@InitSpread:389, CreateSheetHeaderColumnDtDiv@InitSpread:366, CreateSheetHeaderColumn@InitSpread:346, CreateSheetHeaderColumn@InitSpread:250
 - 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): SetSpreadHeaderSpan, SetSpreadColumn, SetComboColumn
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

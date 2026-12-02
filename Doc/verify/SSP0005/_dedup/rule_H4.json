@@ -1,151 +1,52 @@
 {
  "rule_id": "H4",
- "hash": "e16a6976f9ff064a",
+ "hash": "ea1c18d04c059089",
  "groups": [
   {
    "rows": [
-    "V-0a012ab4",
-    "V-f46800f5"
+    "T-786cbaa7"
    ],
-   "why": "Both rows check the search conditions and scrolling when the browser is shrunk, and both expect the search conditions to keep their minimum size with only one scrollbar for the whole screen."
-  },
-  {
-   "rows": [
-    "V-ad028e16",
-    "V-e3998ea2"
-   ],
-   "why": "Both rows check the search condition and button layout and the combo dropdown at laptop resolution, and both expect no overlap and no clipped list items."
-  },
-  {
-   "rows": [
-    "V-c1e6f01f",
-    "V-cb99a7cc"
-   ],
-   "why": "Both rows check Main Grid column widths on screen open with no personal settings, and both expect the default width to come from the base column data (META width) and match at least the header text length."
+   "why": "대조표 7행(컬럼 폭 등 AS-IS/TO-BE 대조)을 추적하는 행으로 화면 규칙 행들과 확인 성질이 달라 단독으로 둔다."
   },
   {
    "rows": [
     "V-0a997734"
    ],
-   "why": "It is unclear whether this header is the page header or the grid header, so it stays apart from the grid header height row (H4-G04)."
-  },
-  {
-   "rows": [
-    "V-4bcbbb07"
-   ],
-   "why": "This checks only the Main Grid header height while the screen is opened, queried, the Division is changed and actions are repeated, and the target differs from the other header row."
+   "why": "조회·Division 전환 전후의 헤더 높이를 비교하는 유일한 행이라 단독이다."
   },
   {
    "rows": [
     "V-4941bae6"
    ],
-   "why": "This checks search condition overlap at 1920 width, which is a different condition from the 1366 check."
-  },
-  {
-   "rows": [
-    "V-d7c83f9c"
-   ],
-   "why": "This checks search condition overlap at 1366 width, which is a different condition from the 1920 check."
-  },
-  {
-   "rows": [
-    "V-78d9bc25"
-   ],
-   "why": "This checks the shared search condition component width against the design standard on screen open, which is a different condition and expectation from the width-specific overlap checks."
+   "why": "폭 1920에서의 조회조건 겹침 확인으로, 폭 1366 행과 측정 상태가 달라 단독이다."
   },
   {
    "rows": [
     "V-909c64fd"
    ],
-   "why": "This combined screen rule also requires a 36px search condition height, so its expectation differs from the other rows."
+   "why": "스크롤바 외에 최소 크기 유지와 조회조건 높이 36px까지 함께 기대하고 조건도 비어 있어, 조회 뒤 스크롤만 보는 V-edb955cc와 기대가 달라 단독이다."
+  },
+  {
+   "rows": [
+    "V-d7c83f9c"
+   ],
+   "why": "폭 1366에서의 조회조건 겹침 확인으로, 폭 1920 행과 측정 상태가 달라 단독이다."
   },
   {
    "rows": [
     "V-edb955cc"
    ],
-   "why": "This checks only for page scrolling outside the grid after a query, which is a different target from the upper and lower grid scrollbars."
-  },
-  {
-   "rows": [
-    "V-8498bb0e"
-   ],
-   "why": "This checks for unneeded scrollbars on the upper and lower grids, which is a different target from the page's outer scrolling."
-  },
-  {
-   "rows": [
-    "V-0896f465"
-   ],
-   "why": "This checks only that no loading popup message appears during a search."
-  },
-  {
-   "rows": [
-    "V-540d5f40"
-   ],
-   "why": "This checks the layout of the Project/Model/Owner search condition popup, a popup no other row covers."
-  },
-  {
-   "rows": [
-    "V-710a0604"
-   ],
-   "why": "This checks the specific layout of the Ver.Cutoff popup's search conditions."
-  },
-  {
-   "rows": [
-    "V-77d0d3a9"
-   ],
-   "why": "This is a rule about how pixel differences in screenshots are judged, which is a different kind of check from measuring layout."
-  },
-  {
-   "rows": [
-    "V-7d91cd48"
-   ],
-   "why": "This checks the left and right user area heights after Insert or a bottom tab action."
-  },
-  {
-   "rows": [
-    "V-9eca9110"
-   ],
-   "why": "This checks that popups stay inside the viewport when resized or dragged, and that the close button is always visible."
-  },
-  {
-   "rows": [
-    "V-a9d05cdb"
-   ],
-   "why": "This checks case-insensitive search and no flicker while typing in text search conditions."
-  },
-  {
-   "rows": [
-    "V-bc3e7021"
-   ],
-   "why": "This checks the popup search conditions and buttons when the popup is shrunk, which is a different state from the main screen at laptop resolution."
-  },
-  {
-   "rows": [
-    "V-cf84c50e"
-   ],
-   "why": "This checks Dynamic Query layout and that the result count matches the current system (AS-IS) for the Role DM and ALL condition."
-  },
-  {
-   "rows": [
-    "V-d12c7baa"
-   ],
-   "why": "This checks the Version popup's layout against the design standard."
-  },
-  {
-   "rows": [
-    "V-ef56a00d"
-   ],
-   "why": "This checks where the magnifier button sits on the Version search condition."
+   "why": "조회 뒤 페이지·그리드 바깥 스크롤만 확인하며 V-909c64fd의 기대 일부에만 해당하므로 단독이다."
   },
   {
    "rows": [
     "V-f2bd7c17"
    ],
-   "why": "This checks that header text is not cut off after a query, which differs from checking header height or column width."
+   "why": "조회 뒤 헤더 글자 잘림을 확인하는 유일한 행이며 헤더 높이 유지와 기대가 달라 단독이다."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-20 09:08:49",
- "cost": 0.0968587
+ "at": "2026-12-02 00:12:38",
+ "cost": 0.040267599999999994
 }

@@ -92,14 +92,14 @@
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this | Load | Form_Load | .ctor:164 |
+| cboOrderType | SelectedIndexChanged | CboOrderType_SelectedIndexChanged | InitControls:204 |
+| popSql | OnSql | RunSqlSource | btnSql_Click:414 |
 | this.btnSql | Click | btnSql_Click | InitializeComponent:177 |
 | this.btnClose | Click | btnClose_Click | InitializeComponent:325 |
 | this.btnSave | Click | btnSave_Click | InitializeComponent:374 |
 | this.btnFind | Click | btnFind_Click | InitializeComponent:413 |
 | this.chlAll | CheckedChanged | chlAll_CheckedChanged | InitializeComponent:602 |
-| this | Load | Form_Load | .ctor:164 |
-| cboOrderType | SelectedIndexChanged | CboOrderType_SelectedIndexChanged | InitControls:204 |
-| popSql | OnSql | RunSqlSource | btnSql_Click:414 |
 | this.spdMain | CellClick | SpdMain_CellClick | InitializeComponent:125 |
 | this.spdMain | CellDoubleClick | SpdMain_CellDoubleClick | InitializeComponent:126 |
 | this.btnChangeProd | Click | btnChangeProd_Click | InitializeComponent:201 |

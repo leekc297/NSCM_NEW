@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 317,
-  "at": "2026-11-24T18:05:32.710Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 312,
+  "at": "2026-12-01T11:18:22.030Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 517,
-  "at": "2026-11-24T18:05:38.230Z",
-  "user": "hyerakim",
+  "dur": 453,
+  "at": "2026-12-01T11:18:27.550Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -32,10 +32,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 477,
-  "at": "2026-11-24T18:05:42.794Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 338,
+  "at": "2026-12-01T11:18:31.523Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 512,
-  "at": "2026-11-24T18:05:47.345Z",
-  "user": "hyerakim",
+  "dur": 391,
+  "at": "2026-12-01T11:18:36.074Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 668,
-  "at": "2026-11-24T18:05:50.016Z",
-  "user": "hyerakim",
+  "dur": 382,
+  "at": "2026-12-01T11:18:38.460Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 5203,
-  "dur": 638,
-  "at": "2026-11-24T18:05:54.031Z",
-  "user": "hyerakim",
+  "dur": 262,
+  "at": "2026-12-01T11:18:41.802Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"divisionId\":\"81_HD\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 56,
-  "dur": 508,
-  "at": "2026-11-24T18:05:58.697Z",
-  "user": "hyerakim",
+  "dur": 92,
+  "at": "2026-12-01T11:18:45.494Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -97,10 +97,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 871,
-  "at": "2026-11-24T18:06:05.705Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 336,
+  "at": "2026-12-01T11:18:49.581Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 1230,
-  "at": "2026-11-24T18:06:11.433Z",
-  "user": "hyerakim",
+  "dur": 367,
+  "at": "2026-12-01T11:18:54.140Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -124,9 +124,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 995,
-  "at": "2026-11-24T18:06:15.914Z",
-  "user": "hyerakim",
+  "dur": 398,
+  "at": "2026-12-01T11:18:57.009Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -137,9 +137,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"A\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 4467,
-  "dur": 906,
-  "at": "2026-11-24T18:06:20.197Z",
-  "user": "hyerakim",
+  "dur": 292,
+  "at": "2026-12-01T11:19:00.352Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -150,9 +150,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"E\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 2417,
-  "dur": 349,
-  "at": "2026-11-24T18:06:24.631Z",
-  "user": "hyerakim",
+  "dur": 199,
+  "at": "2026-12-01T11:19:04.165Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -162,10 +162,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 499,
-  "at": "2026-11-24T18:06:29.289Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 293,
+  "at": "2026-12-01T11:19:08.147Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -176,9 +176,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 690,
-  "at": "2026-11-24T18:06:33.984Z",
-  "user": "hyerakim",
+  "dur": 341,
+  "at": "2026-12-01T11:19:12.614Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -189,9 +189,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"AZ00-E\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 9,
-  "dur": 467,
-  "at": "2026-11-24T18:06:38.378Z",
-  "user": "hyerakim",
+  "dur": 139,
+  "at": "2026-12-01T11:19:15.858Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -202,9 +202,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"AZ00-A,AZ00-E,CN00732500_40-P,TW00177500_40-P,KR03346900_40-P,KR00995200_40-P,CN02072800_40-P,IN00142000_40-P,KR01297200_40-P,KR40408500_40-P,KR04179400_40-E,HQ10-A,HQ10-P,PL01279700_40-P,KR04595000_40-P,KR02265100_40_KR-P,KR02265100_40-P,NJ01-P,NJ01-A,NJ01-E,HQ06-A,HQ06-E,HQ05_40-W,CN00254300_40-P,HQ10-E,KR00797800_40-P,KR00781800_40-P,VN00188600_40-P,KR02149300_40-A,KR00496300_40-P\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7577,
-  "dur": 636,
-  "at": "2026-11-24T18:06:50.968Z",
-  "user": "hyerakim",
+  "dur": 393,
+  "at": "2026-12-01T11:19:28.140Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -214,10 +214,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 445,
-  "at": "2026-11-24T18:06:54.807Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 328,
+  "at": "2026-12-01T11:19:31.592Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -228,9 +228,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 475,
-  "at": "2026-11-24T18:06:59.566Z",
-  "user": "hyerakim",
+  "dur": 339,
+  "at": "2026-12-01T11:19:36.014Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -241,9 +241,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 571,
-  "at": "2026-11-24T18:07:02.133Z",
-  "user": "hyerakim",
+  "dur": 342,
+  "at": "2026-12-01T11:19:38.266Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -254,9 +254,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"Y\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 2763,
-  "dur": 280,
-  "at": "2026-11-24T18:07:05.566Z",
-  "user": "hyerakim",
+  "dur": 279,
+  "at": "2026-12-01T11:19:41.537Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -267,9 +267,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"N\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 196,
-  "dur": 156,
-  "at": "2026-11-24T18:07:09.323Z",
-  "user": "hyerakim",
+  "dur": 155,
+  "at": "2026-12-01T11:19:45.215Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -279,10 +279,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 337,
-  "at": "2026-11-24T18:07:13.595Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 314,
+  "at": "2026-12-01T11:19:49.216Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -292,10 +292,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 395,
-  "at": "2026-11-24T18:07:19.380Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 317,
+  "at": "2026-12-01T11:19:54.570Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -305,10 +305,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 884,
-  "at": "2026-11-24T18:07:26.517Z",
-  "user": "hyerakim",
+  "rows": 8615,
+  "dur": 315,
+  "at": "2026-12-01T11:19:59.866Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  },
  {
@@ -319,9 +319,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 506,
-  "at": "2026-11-24T18:07:30.630Z",
-  "user": "hyerakim",
+  "dur": 347,
+  "at": "2026-12-01T11:20:04.341Z",
+  "user": "minyonglee1",
   "test": "W4c 정밀 판정 — 판정필요 해소"
  }
 ]

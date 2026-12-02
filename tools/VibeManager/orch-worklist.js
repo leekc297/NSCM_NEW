@@ -62,6 +62,17 @@ function needUserContract(inc, getProp) {
   return { owner: 'vmo', why: '사용자 행동 기록 없음', next: '원인 확인 이어 감', wait: '' };
 }
 
+/** 반영 실패 안의 사람 판단 대기(개선안 20261130104056_SELF). 판정 = orch-propstate.stateOf(U11, U21 과 같음). 재진단 stop 뒤 새 반영 실패가 있으면 대기 아님 */
+//   needsUser 는 stop 과 함께 켜져 새 실패 뒤에도 남으므로 stop 이 아닌 안(재추출 실패로 사람 확인, orch-longrun)만 봄. stateOf 에는 넣지 않음
+function userWait(p, props) { return require('./orch-propstate').stateOf(p, id => props.find(q => q && q.id === id)) === 'hold' || !!(p.needsUser && !(p.repair && p.repair.decision === 'stop')); }
+
+/** 이미 승인한 안(approvedWait)의 기다리는 사유(개선안 20261130154213_SELF, R305). 사유 기록이 없으면 '' = 시한이 지나면 자동 반영에 다시 넘김 */
+function approvedWaitText(p) {
+  const why = String((p.approvedWait && p.approvedWait.why) || p.waitNote || '').replace(/^승인됨\.\s*/, '');
+  let so = /^Claude Code 세션/.test(why); try { const sc = mod('orch-selfcheck'); if (sc && sc.sessionOnly) so = so || sc.sessionOnly(p).length > 0; } catch (e) { errlog.note('orch-worklist', 'sessionOnly', e); }
+  return so ? '승인됨. Claude Code 세션 반영 대기' : why ? `승인됨. ${why.slice(0, 200)}` : '';
+}
+
 /** 열린 일 목록을 만든다(파일을 고치지 않음). x = { now, lastDiagMs, autoEligible(p) → { ok, kind }, chainBusy, touchesRunTools(p), applying } */
 function build(x) {
   const c = cfg(); const now = x.now || Date.now(); const dueMs = c.worklistDueMin * 60000; const items = [];
@@ -103,12 +114,13 @@ function build(x) {
     if (!p || !/^(pending|apply-failed|approved|applying)$/.test(p.status || '')) continue;
     const e = elig(p); const last = Math.max(p.ms || 0, p.autoMs || 0, lastAt(p.history)); let owner = 'user', wait = '';
     if (/^(approved|applying)$/.test(p.status)) { owner = e.ok && e.kind === 'code' ? 'autoapply' : 'user'; wait = '반영 중'; }
+    else if (p.approvedWait) { owner = 'autoapply'; wait = approvedWaitText(p); } // pending, apply-failed 둘 다(반영 대기열 pumpApprovals 가 고르는 상태)
     else if (p.status === 'pending') {
       if (!(e.ok && e.kind === 'code')) { owner = e.ok && e.kind === 'delete' ? 'autoapply' : 'user'; if (owner === 'user') wait = '사용자 승인 대기'; }
       else { owner = 'autoapply'; if (x.applying) wait = '반영 중'; else if (p.autoWaitMs && p.autoWaitMs > now) wait = `반영 대기(${nowLocal(p.autoWaitMs).slice(11, 16)})`; else if (x.chainBusy && x.touchesRunTools && x.touchesRunTools(p)) wait = p.waitNote || '실행 중인 작업이 읽는 검증 도구 대상'; else if (!p.autoTried) wait = '자동 반영 대기열'; }
     } else { // apply-failed
       if (!(e.ok && e.kind === 'code') || p.reason) { owner = 'user'; wait = '사용자 판단(승인 대상 또는 반려 사유 있음)'; }
-      else { owner = 'repair'; if (p.needsUser || (p.repair && p.repair.decision === 'stop')) wait = '사용자 확인(자동 해결 중단)'; else if (!p.repair) wait = '반영 실패 진단 대기열'; }
+      else { owner = 'repair'; if (userWait(p, props)) wait = '사용자 확인(자동 해결 중단)'; else if (!p.repair) wait = '반영 실패 진단 대기열'; }
     }
     items.push({ id: p.id, kind: 'proposal', rule: p.source || '', title: String(p.title || '').slice(0, 120), status: p.status, owner, lastMs: last, dueMs: last + dueMs, wait, overdue: now >= last + dueMs });
   }
@@ -233,6 +245,8 @@ function tick(x) {
         const cur = imp && imp.get(it.id); if (!cur) continue;
         if (it.owner === 'autoapply') cur.autoTried = false; // 시도 표시가 남아 다시 집지 않던 안을 다시 대기로
         else if (cur.repair && cur.repair.decision === 'retry') cur.repair = null; // 새 반영 실패가 없어 다시 진단되지 않던 '다시 시도' 안을 다시 진단 대상으로
+        // 개선안 20261130120614_SELF: 재진단 stop 뒤 새 반영 실패가 난 안도 다시 진단 대상으로. stop 과 함께 켜진 needsUser 를 남기면 사람 판단 대기로 다시 보임
+        else if (cur.repair && cur.repair.decision === 'stop' && !require('./orch-propstate').repairAfterFail(cur)) { cur.repairPrev = cur.repair; cur.repair = null; cur.needsUser = false; }
         (cur.history = cur.history || []).push({ at: nowLocal(now), by: 'VMO', what }); imp.save(cur);
       }
       hand[it.id] = { n: h.n + 1, lastMs: now, owner: it.owner }; it.handed = h.n + 1; if (it.owner !== 'selfdiag' && !(it.owner === 'vmo' && it.rule === 'R12')) handed.push({ id: it.id, owner: it.owner });

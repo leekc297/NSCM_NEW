@@ -1,0 +1,70 @@
+{
+ "id": "SYS0014",
+ "name": "Group User",
+ "menuPath": "Admin > Admin Menu > Group User",
+ "route": "admin/admin-menu/group-user",
+ "asisId": "GSCM_GROUPUSERINFO",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 15:44",
+ "fp": "703c7e46ffd64215",
+ "captures": [
+  {
+   "file": "captures/SYS0014.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0014.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/group-user/components/GroupUserInfoGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-user/components/GroupUserMainGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-user/components/GroupUserUnitGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-user/components/modals/DivisionModal.module.scss",
+  "nscm-fe/features/admin/src/pages/group-user/components/modals/DivisionModal.tsx",
+  "nscm-fe/features/admin/src/pages/group-user/components/modals/divisionModalStore.ts",
+  "nscm-fe/features/admin/src/pages/group-user/group-user.constants.ts",
+  "nscm-fe/features/admin/src/pages/group-user/group-user.types.ts",
+  "nscm-fe/features/admin/src/pages/group-user/GroupUser.module.scss",
+  "nscm-fe/features/admin/src/pages/group-user/GroupUser.tsx",
+  "nscm-fe/features/admin/src/pages/group-user/index.ts",
+  "nscm-fe/features/admin/src/pages/group-user/useGroupUserStore.ts",
+  "nscm-fe/features/admin/src/pages/group-user/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/group-user",
+ "docs": [
+  "Doc/verify/SYS0014/mapping_trace.csv",
+  "Doc/asisfacts/screens/GSCM_GROUPUSERINFO/GSCM_GROUPUSERINFO_summary.md",
+  "Doc/asislive/GSCM_GROUPUSERINFO/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0014/facts/procs/PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M.sql",
+  "Doc/UIDesign/SYS0014/facts/procs/PKG_SYS0014.P_SYS0014_GET_DIVISION_DATA.sql",
+  "Doc/UIDesign/SYS0014/facts/procs/PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M.sql",
+  "Doc/UIDesign/SYS0014/facts/procs/PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M.sql",
+  "Doc/UIDesign/SYS0014/facts/procs/PKG_SYS0014.P_SYS0014_GET_USER_BY_GROUP_M.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0014.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 7,
+  "E": 4,
+  "S": 8,
+  "B": 5,
+  "P": 3,
+  "M": 2,
+  "L": 13
+ },
+ "tobeCounts": {
+  "W": 11,
+  "B": 17,
+  "G": 3,
+  "M": 4,
+  "E": 14,
+  "P": 2,
+  "R": 1
+ },
+ "wiring": 11,
+ "noSource": []
+}

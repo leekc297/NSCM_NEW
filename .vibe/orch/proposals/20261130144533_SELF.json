@@ -1,0 +1,37 @@
+{
+  "id": "20261130144533_SELF",
+  "at": "2026-11-30T14:45:33+09:00",
+  "ms": 1796017533768,
+  "source": "self",
+  "status": "pending",
+  "sig": "auto improve on stop.js 후보에서 다른 작업이 고치는 파일과 겹치는 안을 뺌 규칙 rn",
+  "title": "auto-improve-on-stop.js 후보에서 다른 작업이 고치는 파일과 겹치는 안을 뺌(규칙 R285)",
+  "evidence": "개선안 20261130104100_SELF before_after 의 뒷부분. .claude/hooks/auto-improve-on-stop.js 후보 조건은 status, userHold, approvedWait, claimedBy, batchWait, batchIds 만 보고 orch-busy 목록을 보지 않음",
+  "targets": [
+    ".claude/hooks/auto-improve-on-stop.js",
+    "tools/VibeManager/test/t_auto_improve_stop.js"
+  ],
+  "before_after": "전: 다른 작업이 고치는 파일의 안도 이어가기 후보로 제시 → 후: orch-busy.collect 와 overlap(excludeId = 안 id)으로 겹치는 안을 후보에서 뺌. 자기 세션(session_id 앞 8자) 편집은 뺌",
+  "verify": "node --check .claude/hooks/auto-improve-on-stop.js · node tools/VibeManager/test/t_auto_improve_stop.js",
+  "rollback": "auto-improve-on-stop.js 백업본 복원",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T15:15:03+09:00",
+      "by": "VMO",
+      "what": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104100_SELF",
+  "kind": "fix",
+  "lastBlock": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
+  "userHold": true,
+  "needsApproval": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
+  "waitNote": "세션 반영 필요(사용자 승인)"
+}

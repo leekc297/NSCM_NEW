@@ -1,70 +1,72 @@
 {
  "menu_id": "SSP0014",
- "at": "2026-11-25 02:54:33",
- "round": 1,
+ "at": "2026-12-01 22:02:42",
+ "round": 2,
  "ledger": "Doc\\verify\\SSP0014\\verify_ledger.csv",
  "before": {
-  "total": 127,
+  "total": 6,
   "by_actor": {
-   "판단": 1,
-   "엔진": 121,
-   "집계": 4,
-   "사람": 1
+   "엔진": 3,
+   "사람": 1,
+   "집계": 2
   },
   "by_class": {
-   "판단": 1,
-   "검사기공백": 8,
    "데이터전제": 1,
-   "집계": 4,
    "스냅샷승인": 1,
-   "차등짝": 112
+   "검사기공백": 2,
+   "집계": 2
   },
-  "actionable": 122,
+  "actionable": 3,
   "ai_review": 0,
   "human": 1,
-  "aggregate": 4,
+  "aggregate": 2,
   "blocked": 0,
   "guide": 0,
   "decide": 0
  },
  "after": {
-  "total": 127,
+  "total": 1,
   "by_actor": {
-   "결정": 7,
-   "엔진": 118,
-   "집계": 2
+   "집계": 1
   },
   "by_class": {
-   "판단": 1,
-   "검사기공백": 8,
-   "데이터전제": 1,
-   "집계": 4,
-   "스냅샷승인": 1,
-   "차등짝": 112
+   "집계": 1
   },
-  "actionable": 135,
-  "ai_review": 17,
+  "actionable": 0,
+  "ai_review": 0,
   "human": 0,
-  "aggregate": 2,
+  "aggregate": 1,
   "blocked": 0,
   "guide": 0,
-  "decide": 7,
-  "recommended": 0
+  "decide": 0,
+  "recommended": 5
  },
- "actionable": 135,
+ "worklist": {
+  "base": "2026-12-01 21:15:40",
+  "created": "2026-12-01 21:55:42",
+  "round": 0,
+  "closed_seen": 4,
+  "menu_id": "SSP0014",
+  "at": "2026-12-01 22:02:42",
+  "total": 9,
+  "open": 0,
+  "open_ai": 0,
+  "by_kind": {},
+  "closed": 8,
+  "new_after_base": 0
+ },
+ "actionable": 0,
  "human": 0,
  "rerun": null,
- "unverified_sheet": 500,
- "ledger_mtime": 1795540675.757,
- "prev_actionable": 139,
- "continue": 1,
+ "unverified_sheet": 385,
+ "ledger_mtime": 1796130162.407,
+ "prev_actionable": 3,
+ "continue": 0,
  "stalled": false,
  "resolved_actionable": [],
  "new_actionable": [],
- "pending_recheck": {
-  "fixed_at": "2026-11-25 02:54",
-  "ledger_at": "2026-11-25 02:17",
-  "note": "미검증 해소 보완 2026-11-25 02:54 · CheckList 재수행 전(보완 전 건수는 표시하지 않음, 재수행 뒤 표시)"
- },
+ "pending_recheck": null,
+ "prev_fix_failed": 0,
+ "deferred_ai": 0,
  "note": "미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치. 처리 대상은 원장 ERROR 행"
 }

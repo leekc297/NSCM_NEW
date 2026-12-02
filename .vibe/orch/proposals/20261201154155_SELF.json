@@ -1,0 +1,114 @@
+{
+  "id": "20261201154155_SELF",
+  "at": "2026-12-01T15:41:55+09:00",
+  "ms": 1796107315234,
+  "source": "self",
+  "status": "applied",
+  "sig": "작업 영역 표 verify 행 탐지 종류 표기 tn tn csv n개 파일 rn",
+  "title": "작업 영역 표 VERIFY 행의 탐지 종류 표기 T1~T5 → T1~T6",
+  "evidence": "tools/Harness/rules/vmo_work_areas.csv:12 VERIFY 행 '도구 결함(toolhealth_scan.py T1~T5)'. tools/Harness/verify/toolhealth_scan.py:28 KINDS 는 T1~T6. 같은 파일 15행의 T1~T5 는 T6 과 비교한 설명이라 유지. README.md 는 표기가 없고 자동 생성 구간(150행)이라 대상에서 뺌. README 표기는 20261201153402_SELF 에서 다룸. level L1, levelWhy 문구 1곳 (반영 실패한 20261130221219_SELF 를 고친 안 · 원인 안의 기대값과 대상이 틀림. tools/Harness/README.md 에 T1~T5 표기가 0건이라 '두 파일에서 T1~T6 표기 확인'이 성립하지 않음(2026-12-01 15:41 무렵 Grep 0건, 483행만 toolhealth_scan.py 를 적음). README.md:150 은 자동 생성 구간이고 483행 문구는 scripts/rules/inventory_check.py:263-278 docline 이 toolhealth_scan.py:2 첫 줄을 옮긴 것. 원래 안의 evidence 도 README 표기 내용을 '미확인'으로 적음. CSV 편집은 08:24:36 과 15:33:43 기록에서 T1~T6 1건, T1~T5 0건으로 맞았고 검증 실패로 복원됨. gate null)",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "전: 12행 '도구 결함(toolhealth_scan.py T1~T5)'. 후: 12행 '도구 결함(toolhealth_scan.py T1~T6)'. 다른 행과 줄끝(CRLF)은 그대로 둠. Edit 도구로 그 문자열만 바꿈",
+  "verify": "1) Grep 'toolhealth_scan.py T1~T6' tools/Harness/rules/vmo_work_areas.csv: 반영 전 0건 → 반영 뒤 기대 1건(12행). 2) Grep 'toolhealth_scan.py T1~T5' 같은 파일: 반영 전 1건(12행) → 반영 뒤 기대 0건. 3) Grep '\\r$' 같은 파일 줄 수: 반영 전 27 → 반영 뒤 기대 27",
+  "rollback": "vmo_work_areas.csv 사본 복원",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T18:41:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:49:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1841"
+    },
+    {
+      "at": "2026-12-01T18:49:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T18:49:53+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 12행이 이미 T1~T6 이라 고치지 않음. 바꾼 작업은 미확인. toolhealth_scan.py KINDS 는 다른 안이 반영 중이라 읽지 않음(미확인)). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-01T19:07:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T19:07:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-01 18:49:35 무렵(같은 호출의 date 출력). 실측 1회, 편집 없음: T1~T6 1건(12행), T1~T5 0건, CR 줄 27. 개선안에 적힌 반영 전 값(T1~T6 0건, T1~T5 1건, CR 27)과 비교하면 앞 2개는 이미 바뀐 상태. 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 지시로 미실행 · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-01T18-49-25_20261201154155SELF_claude_orch.log",
+      "sec": 22,
+      "costUsd": 0.48982500000000007,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130112710_SELF_2",
+  "kind": "fix",
+  "repairOf": "20261130221219_SELF",
+  "repairRoot": "20261130221219_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796118064750,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796118564868,
+  "verifyJudge": {
+    "at": "2026-12-01T18:49:53+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1841",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796119633849,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep 'toolhealth_scan.py T1~T6' tools/Harness/rules/vmo_work_areas.csv (count): 1건. Read 로 12행 확인. 기대 1건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "Grep 'toolhealth_scan.py T1~T5' 같은 파일: No matches found(0건). 기대 0건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "Grep '\\r$' 같은 파일 (count): 27. python 바이트 집계 CRLF 27, LF 27. 기대 27"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-01 18:49:35 무렵(같은 호출의 date 출력). 실측 1회, 편집 없음: T1~T6 1건(12행), T1~T5 0건, CR 줄 27. 개선안에 적힌 반영 전 값(T1~T6 0건, T1~T5 1건, CR 27)과 비교하면 앞 2개는 이미 바뀐 상태. 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 지시로 미실행",
+    "note": "12행이 이미 T1~T6 이라 고치지 않음. 바꾼 작업은 미확인. toolhealth_scan.py KINDS 는 다른 안이 반영 중이라 읽지 않음(미확인)",
+    "followups": []
+  },
+  "snap": "prop_20261201154155_SELF"
+}

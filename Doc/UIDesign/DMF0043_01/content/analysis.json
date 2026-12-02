@@ -1,0 +1,387 @@
+{
+ "purpose": "Sales Plan, Biz Plan 버전의 USD 매출을 해외법인 기여율로 나눠 지역별 Commission, Markup 금액을 조회함",
+ "overview": [
+  "조회 조건과 조회 전용 그리드 1개. 저장 기능 없음",
+  "Year 기여율 버전 선택 → Version 팝업에서 계획 버전 선택 → Search",
+  "기여율은 DMF0043 Contribution Rate Reg. 에 등록한 값을 씀",
+  "메뉴 DMF0043_01, 프로그램 호출과 버튼 권한은 DMF0043 을 씀",
+  "버전 찾기 팝업과 공통 컬럼 설정 팝업이 있음"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "기여율 등록",
+   "desc": "연도별 기여율 버전과 법인별 비율을 등록함",
+   "related": "DMF0043",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "계획 버전 마감",
+   "desc": "버전 목록 DM_MDF_VERSION 과 보고용 매출 테이블에 버전 값이 있음",
+   "related": "값을 남기는 배치 미확인",
+   "here": false
+  },
+  {
+   "step": "3",
+   "name": "기여 매출 조회",
+   "desc": "매출에 기여율을 곱해 지역별 금액을 보여줌",
+   "related": "DMF0043_01",
+   "here": true
+  }
+ ],
+ "flowSummary": "DMF0043 기여율과 마감 버전의 SalesAmt_USD 를 받아 조회함. 뒤로 넘기는 값 없음",
+ "sps": {
+  "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST": "기여율을 곱한 지역별 금액과 합계 행 조회. 컬럼 설정이 없는 사용자는 기본 컬럼을 등록함",
+  "PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE": "왼쪽 기준 컬럼과 지역별 Commission, Markup 컬럼 제목 조회",
+  "DMF0002_GET_TITLESET_POPUP": "사용자 컬럼 설정 조회",
+  "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA": "사용 중인 기여율 버전 목록 조회(Year 콤보)",
+  "PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP": "버전 찾기 팝업 목록 조회",
+  "PKG_SCM_USER_MNU.PR_SCM_EDIT_YN": "사용자, 메뉴의 Division 편집 권한 조회",
+  "PR_SCM_SYS_LOG_BATCH": "프로그램 오류를 로그에 기록"
+ },
+ "tables": {
+  "SCM_MST_TITLESET_USER": "사용자별 컬럼 설정",
+  "DM_MST_CONTRIBUTE_RATIO_DTL": "월, 법인, 구분별 기여율",
+  "DM_MST_CONTRIBUTE_RATIO_MST": "기여율 등록 대상(부문, 팀, 고객군, 판매처, 제품군, Biz)",
+  "DM_MST_CONTRIBUTE_VER": "기여율 버전",
+  "DM_MST_ITEM_SINGLE_V": "품목 정보(Biz 구분)",
+  "DM_PLN_BP_FCST_REPORT_C": "마감된 Biz Plan 보고용 매출",
+  "DM_PLN_SALES_PLAN_REPORT_C": "마감된 Sales Plan 보고용 매출",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "법인, 기여 구분 공통 코드",
+  "SCM_MST_COMPANY_SN": "사내 법인 목록. 매출에서 뺄 Site",
+  "SCM_MST_SHEET_COLUMNS": "컬럼 메타",
+  "SCM_MST_SITE": "Sales Site",
+  "SCM_MST_SITE_CUSTOMER": "Site 별 판매처. 대표 판매처(REP_YN Y) 사용",
+  "SCM_MST_SITE_ITEM": "Site, 품목별 팀, 고객군, 판매처, 제품군",
+  "SCM_MST_SSO_DEPT_INFO": "부서와 상위 부서",
+  "DM_MDF_VERSION": "마감 버전 목록",
+  "SCM_SYS_LOG_BATCH": "프로그램 오류 로그",
+  "SCM_ADM_USER_MNU_EDIT_AUTH_V": "사용자, 메뉴별 Division 권한"
+ },
+ "saveTargets": [
+  {
+   "item": "SCM_MST_TITLESET_USER",
+   "rule": "컬럼 설정 팝업 Save 때 표시 컬럼만 저장. 설정이 없는 사용자는 첫 조회 때 기본 컬럼을 등록함"
+  },
+  {
+   "item": "SCM_SYS_LOG_BATCH",
+   "rule": "Year, 버전 찾기 프로그램에서 오류가 나면 1건 남김"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "Division",
+   "item": "조회 대상",
+   "rule": "40 고정. 버전 찾기 팝업 Div 도 40 이고 바꿀 수 없음"
+  },
+  {
+   "axis": "권한",
+   "item": "Search",
+   "rule": "DMF0043 메뉴의 SEARCH 버튼 권한이 있어야 조회함"
+  },
+  {
+   "axis": "권한",
+   "item": "버전 찾기",
+   "rule": "사용자에게 DMF0043 의 Division 40 권한이 있어야 버전이 나옴"
+  },
+  {
+   "axis": "Measure",
+   "item": "SalesAmt_USD",
+   "rule": "USD 매출만 씀. 조회 조건에 통화 선택 없음"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "조회 기간",
+   "rule": "Year 로 고른 기여율 버전의 YYYY 연도 월만 조회함. 월 단위 행"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "버전 찾기 기간",
+   "rule": "오늘 앞뒤 3개월이 초기값"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "지역 컬럼",
+   "rule": "공통 코드 DM_OS_CORP_CD 의 SEGMENT3 Y 만 표시. 구분(RBU_0999)은 N 이라 표시하지 않음"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "고객군(보고), 제품군",
+   "rule": "컬럼 메타 CUST_REPORT, PRODUCT_GROUP 의 VALID_YN 이 2026-11-19 부터 N 이라 표시하지 않음"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Year",
+   "source": "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA",
+   "rule": "VALID_YN Y 버전을 연도 내림차순으로 표시. 값 VER_SEQ, 이름 연도(버전명)"
+  },
+  {
+   "item": "Product Group",
+   "source": "콤보 ReportGroup3",
+   "rule": "공통 코드 REPORT_GROUP3. ALL 행은 목록에서 뺌"
+  },
+  {
+   "item": "Biz",
+   "source": "콤보 DmBizType",
+   "rule": "공통 코드 DM_BIZ_TYPE"
+  },
+  {
+   "item": "Div(버전 찾기)",
+   "source": "콤보 MyDivision",
+   "rule": "사용자 권한 Division. 바꿀 수 없음"
+  },
+  {
+   "item": "Report Type(버전 찾기)",
+   "source": "공통 코드 MDF_TYPE",
+   "rule": "코드를 받지 못하면 REPORT_SP_W, REPORT_BP_M, REPORT_MF_D 를 씀"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Year",
+   "asis": "기여율 버전 콤보. 바꿔도 다른 조건은 남음",
+   "tobe": "같은 버전 콤보. 바꾸면 Version, Product Group, Customer Group, Biz, M$ 를 초기값으로 되돌림",
+   "status": "방식 변경",
+   "note": "공통 조회 조건 연동 규칙",
+   "ids": [
+    "AC003",
+    "AS001"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/components/ContributeViewForm.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Version 찾기",
+   "asis": "찾기 버튼으로 팝업을 열고 Report Type 을 골라 조회한 뒤 1개를 선택함",
+   "tobe": "돋보기 또는 칸 더블클릭으로 열림. Sales Plan 주간 유형으로 바로 조회하고 OK 나 더블클릭으로 선택함",
+   "status": "방식 변경",
+   "note": "칸 더블클릭 열기와 더블클릭 선택, 자동 조회",
+   "ids": [
+    "AC001",
+    "AC002",
+    "AE001",
+    "AP003"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Product Group, Biz",
+   "asis": "단일 선택 콤보",
+   "tobe": "복수 선택 콤보. 초기값 ALL",
+   "status": "방식 변경",
+   "note": "2026-06-01 사용자 요구",
+   "ids": [
+    "AC009",
+    "AC005",
+    "AS002",
+    "AS003"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/components/ContributeViewForm.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Customer Group",
+   "asis": "직접 입력. 입력값을 포함하는 고객군 조회",
+   "tobe": "직접 입력. 대소문자 구분 없이 포함하는 고객군 조회",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC006"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/components/ContributeViewForm.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "M$ 단위",
+   "asis": "체크박스를 숨김. 나누지 않은 금액으로만 조회",
+   "tobe": "체크박스를 보임. 체크하면 금액을 1,000,000 으로 나눔",
+   "status": "방식 변경",
+   "note": "AS-IS 는 화면 속성 Visible false",
+   "ids": [
+    "AC004"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/components/ContributeViewForm.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "기여율 미등록 확인",
+   "asis": "체크박스를 숨겨 확인하지 않음. 문구는 MSG00307",
+   "tobe": "체크박스 없음. N 을 보내 확인하지 않음. 문구는 MSG00631",
+   "status": "방식 변경",
+   "note": "메시지 번호가 다름. 두 화면 다 실행되지 않음",
+   "ids": [
+    "AC007",
+    "AM002"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/ContributeView.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "기여 매출 조회",
+   "asis": "부문, 팀을 품목 담당자의 부서로 정함",
+   "tobe": "부문, 팀을 Site 품목 DEPT_ID 로 정함. 키의 빈 값은 / 로 바꿔 기여율과 묶음. 정렬은 대소문자 무시",
+   "status": "방식 변경",
+   "note": "2026-09-06 부서 기준, 2026-09-28 정렬, 2026-10-11 빈 값 기준 변경",
+   "ids": [
+    "AB001",
+    "AS005"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/ContributeView.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "Version 미선택",
+   "asis": "조회하지 않고 MSG00283 을 띄움",
+   "tobe": "조회하지 않고 MSG00283 을 띄움",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AM001"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/hooks/useContributeViewValidation.ts"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "화면 열림과 컬럼 제목",
+   "asis": "열 때 콤보와 제목을 만들고 조회 때 제목을 다시 만듦",
+   "tobe": "열 때 컬럼 메타와 사용자 설정을 읽음. 지역 컬럼 제목은 조회 때 받음",
+   "status": "방식 변경",
+   "note": "조회 전에는 왼쪽 기준 컬럼만 보임",
+   "ids": [
+    "AE003",
+    "AS004"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/useContributeViewStore.ts",
+    "features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx",
+    "PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "조회 전용 그리드",
+   "asis": "조회 뒤 전체 컬럼을 잠금. 같은 값 셀을 합침",
+   "tobe": "조회 전용 그리드. 같은 값 셀을 합치고 음수는 빨간 글자",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC010",
+    "AC011",
+    "AL001"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "컬럼 설정",
+   "asis": "표시 여부와 순서를 저장함",
+   "tobe": "표시 여부, 순서, 너비, 셀 색, 글자 색을 저장하고 그리드를 비움",
+   "status": "방식 변경",
+   "note": "공통 컬럼 설정 팝업",
+   "ids": [
+    "AC008",
+    "AE002",
+    "AP001"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/ContributeView.tsx",
+    "DMF0002_GET_TITLESET_POPUP"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "엑셀 내려받기",
+   "asis": "머리글 합치기 없이 테두리를 넣어 내려받음",
+   "tobe": "공통 엑셀 기능으로 화면 머리글 그대로 ContributeView 파일에 내려받음",
+   "status": "방식 변경",
+   "note": "공통 엑셀 기능",
+   "ids": [
+    "AB006"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/ContributeView.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가, 삭제, 편집, 저장 버튼",
+   "asis": "버튼은 있으나 추가, 삭제 내용은 주석이고 편집, 저장은 처리 없음",
+   "tobe": "버튼을 쓰지 않음",
+   "status": "제외",
+   "note": "조회 전용 화면",
+   "ids": [
+    "AB002",
+    "AB003",
+    "AB004",
+    "AB005"
+   ],
+   "src": [
+    "features/master/src/pages/contribute-view/ContributeView.tsx"
+   ]
+  },
+  {
+   "category": "기타",
+   "title": "기여율 팝업, 공통 코드 조회",
+   "asis": "기여율 팝업 열기와 공통 코드 조회 코드가 있음",
+   "tobe": "",
+   "status": "제외",
+   "note": "부르는 곳 없음",
+   "ids": [
+    "AP002",
+    "AS006"
+   ],
+   "src": []
+  }
+ ],
+ "issues": [
+  {
+   "item": "개발 대상 목록의 TO-BE 화면 ID 는 DMF0043_02, 사내 메뉴는 DMF0043_01",
+   "rule": "화면 대응표 ID 확정 필요"
+  },
+  {
+   "item": "2026-11-09 캡처에는 고객군(보고), 제품군 컬럼이 있고 현재 컬럼 메타는 두 컬럼을 쓰지 않음",
+   "rule": "VALID_YN N 이 맞는지 확인 필요"
+  },
+  {
+   "item": "DMF0043_01 메뉴에도 main, mainTitle 등 조회 배선 5건이 있으나 화면은 DMF0043 배선을 부름",
+   "rule": "DMF0043_01 배선 사용 여부 확인 필요"
+  },
+  {
+   "item": "데이터가 없어도 조회 프로그램이 합계 행 1건을 돌려줘 조회 결과 없음 문구가 뜨지 않음(소스 기준)",
+   "rule": "문구 표시 조건 확인 필요"
+  },
+  {
+   "item": "조회 프로그램은 오류가 나도 빈 결과를 돌려줌",
+   "rule": "오류를 화면에 알릴지 확인 필요"
+  }
+ ]
+}

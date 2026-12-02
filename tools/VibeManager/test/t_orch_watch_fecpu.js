@@ -38,6 +38,26 @@ const r16 = () => got.filter(x => x.rule === 'R16');
   let n2 = 0; let rel; w._fe.run = () => { n2++; return new Promise(r => { rel = r; }); }; w._fe.nextAt = 0; w.tick(); w.tick(); chk('tick 이 부르고 도는 동안 겹치지 않음', n2 === 1, n2); if (rel) rel({ code: 0, out: '' }); await new Promise(r => setTimeout(r, 20)); chk('끝나면 풀림', w._fe.busy === false);
   // 스크립트가 없으면 -1(사건 없음)
   w._fe.run = null; w._fe.nextAt = 0; w._fe.hits = 1; await w._feCpuCheck(idle, t + 999 * M); chk('스크립트 없음 = 사건 없음', r16().length === n1, r16().length);
+  // 개선안 20261130181918_SELF: 측정 기록 .vibe/orch/fe_cpu.json
+  const rf = path.join(p.vibeDir, 'orch', 'fe_cpu.json'); const recs = () => { try { return JSON.parse(fs.readFileSync(rf, 'utf8')); } catch { return []; } };
+  const clear = () => { try { fs.rmSync(rf, { recursive: true, force: true }); } catch { } w._fe.hits = 0; w._fe.nextAt = 0; };
+  t += 5000 * M; clear(); w._fe.run = async () => ret;
+  ret = { code: 0, out: '\n첫 줄 ' + 'x'.repeat(300) + '\r\n둘째 줄' }; await go(null, 60); let rs = recs();
+  chk('종료 0 = 기록 1건 code 0', rs.length === 1 && rs[0].code === 0 && rs[0].used === true && rs[0].hits === 0 && !!rs[0].at, rs.map(x => [x.code, x.used, x.hits]));
+  chk('out = 첫 줄 200자', rs.length === 1 && rs[0].out.length === 200 && rs[0].out.startsWith('첫 줄') && !/둘째/.test(rs[0].out), rs[0] && rs[0].out.length);
+  await go(null, 1); await go(Object.assign({}, idle, { chains: [{}] }), 60); chk('건너뛴 회차 = 기록 없음', recs().length === 1, recs().length);
+  clear(); ret = { code: -1, out: '' }; await go(null, 60); rs = recs(); chk('종료 -1 = code -1', rs.length === 1 && rs[0].code === -1 && rs[0].hits === 0, rs);
+  clear(); ret = HOT; const n3 = r16().length; await go(null, 24 * 60 + 60); await go(null, 5); rs = recs();
+  chk('종료 2 두 번 = 기록 2건과 알림 1건', rs.length === 2 && rs.every(x => x.code === 2 && x.used === true) && rs[0].hits === 1 && rs[1].hits === 2 && r16().length === n3 + 1, [rs.map(x => x.hits), r16().length - n3]);
+  clear(); w._fe.hits = 1; const snap0 = st.snapshot; st.snapshot = () => Object.assign({}, snap0(), { chains: [{}] }); await go(null, 24 * 60 + 60); st.snapshot = snap0; rs = recs();
+  chk('재는 동안 실행 시작 = used false', rs.length === 1 && rs[0].code === 2 && rs[0].used === false && rs[0].hits === 0 && r16().length === n3 + 1, rs.map(x => [x.code, x.used, x.hits]));
+  clear(); w._fe.run = async () => ({ code: 0, out: `m${++n2}` }); n2 = 0; for (let i = 0; i < 25; i++) await go(null, 60); rs = recs();
+  chk('25회 측정 = 최근 20건', rs.length === 20 && rs[0].out === 'm6' && rs[19].out === 'm25', [rs.length, rs[0] && rs[0].out]);
+  // 쓰기 실패 = 같은 이름의 폴더가 있어 파일을 쓰지 못함
+  clear(); fs.mkdirSync(path.join(rf, 'x'), { recursive: true }); w._fe.run = async () => HOT; let thrown = ''; const n4 = r16().length;
+  try { await go(null, 24 * 60 + 60); await go(null, 5); } catch (e) { thrown = e.message; }
+  const ve = path.join(p.vibeDir, 'orch', 'vm_errors.jsonl'); const en = fs.existsSync(ve) ? (fs.readFileSync(ve, 'utf8').match(/"fn":"writeJson"/g) || []).length : 0;
+  chk('쓰기 실패 = 예외 없이 알림 1건, 오류 기록', !thrown && r16().length === n4 + 1 && en >= 1 && fs.statSync(rf).isDirectory(), [thrown, r16().length - n4, en]);
   const D = require(path.join(dir, 'orch-dict')); let txt = ''; try { txt = JSON.stringify(D.build(() => ({ root: path.resolve(dir, '..', '..'), vibeDir: p.vibeDir }))); } catch (e) { txt = e.message; } chk('사전에 R16 설명', /"code":"R16","name":"FE 개발 서버 CPU 높음","desc":"FE 개발 서버 CPU 높음\./.test(txt));
   st.dispose(); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

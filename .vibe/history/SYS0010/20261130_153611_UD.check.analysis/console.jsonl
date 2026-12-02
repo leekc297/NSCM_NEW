@@ -1,0 +1,8 @@
+{"t":1796020571856,"m":{"type":"out","stream":"task","text":"▶ 분석서 내용 검사: 빠진 항목, 근거, 문장 규칙 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py check SYS0010 --part analysis\n","cls":"cmd"}}
+{"t":1796020572411,"m":{"type":"out","stream":"task","text":"== SYS0010 analysis 검사: 고칠 것 0건 (AS-IS 항목 37, TO-BE 항목 30)\n","cls":""}}
+{"t":1796020572455,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T15-36-11_SYS0010_136____________________________.log\n","cls":"ok"}}
+{"t":1796020572703,"m":{"type":"fb","state":"step","id":33,"no":3,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796020572715,"m":{"type":"out","stream":"task","text":"✅ [3/7] 분석 내용 검사 — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796020572719,"m":{"type":"out","stream":"task","text":"\n── [4/7] 분석서 Excel\n","cls":"cmd"}}
+{"t":1796020572724,"m":{"type":"fb","state":"step","id":33,"no":4,"status":"RUN"}}
+{"t":1796020572756,"m":{"type":"out","stream":"task","text":"▶ 분석서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build SYS0010 --part analysis\n","cls":"cmd"}}

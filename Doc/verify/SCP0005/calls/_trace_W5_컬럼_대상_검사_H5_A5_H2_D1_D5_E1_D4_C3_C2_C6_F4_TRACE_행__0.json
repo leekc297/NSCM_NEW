@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2175,
-  "at": "2026-11-27T02:02:41.439Z",
-  "user": "minyonglee1",
+  "dur": 1581,
+  "at": "2026-11-30T13:22:39.565Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 876,
-  "at": "2026-11-27T02:02:45.973Z",
-  "user": "minyonglee1",
+  "dur": 537,
+  "at": "2026-11-30T13:22:44.483Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 236,
-  "at": "2026-11-27T02:02:57.508Z",
-  "user": "minyonglee1",
+  "dur": 98,
+  "at": "2026-11-30T13:22:52.208Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 139,
-  "at": "2026-11-27T02:02:58.605Z",
-  "user": "minyonglee1",
+  "dur": 246,
+  "at": "2026-11-30T13:22:52.900Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 141,
-  "at": "2026-11-27T02:03:09.173Z",
-  "user": "minyonglee1",
+  "dur": 88,
+  "at": "2026-11-30T13:22:58.633Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 120,
-  "at": "2026-11-27T02:03:10.679Z",
-  "user": "minyonglee1",
+  "dur": 128,
+  "at": "2026-11-30T13:22:59.980Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CNCKG\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 363,
-  "at": "2026-11-27T02:03:11.384Z",
-  "user": "minyonglee1",
+  "dur": 87,
+  "at": "2026-11-30T13:23:00.275Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -98,9 +98,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CNCKG\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 121,
-  "at": "2026-11-27T02:03:12.798Z",
-  "user": "minyonglee1",
+  "dur": 88,
+  "at": "2026-11-30T13:23:01.662Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 112,
-  "at": "2026-11-27T02:03:13.416Z",
-  "user": "minyonglee1",
+  "dur": 95,
+  "at": "2026-11-30T13:23:02.025Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -124,9 +124,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 162,
-  "at": "2026-11-27T02:03:15.484Z",
-  "user": "minyonglee1",
+  "dur": 92,
+  "at": "2026-11-30T13:23:03.648Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -137,9 +137,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 126,
-  "at": "2026-11-27T02:03:17.056Z",
-  "user": "minyonglee1",
+  "dur": 91,
+  "at": "2026-11-30T13:23:04.990Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -150,9 +150,9 @@
   "postData": "{\"country\":\"\",\"city\":\"KRCOJ\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 131,
-  "at": "2026-11-27T02:03:17.663Z",
-  "user": "minyonglee1",
+  "dur": 90,
+  "at": "2026-11-30T13:23:05.282Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -163,9 +163,9 @@
   "postData": "{\"country\":\"\",\"city\":\"KRCOJ\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 106,
-  "at": "2026-11-27T02:03:19.165Z",
-  "user": "minyonglee1",
+  "dur": 97,
+  "at": "2026-11-30T13:23:06.658Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  },
  {
@@ -176,9 +176,9 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 120,
-  "at": "2026-11-27T02:03:19.779Z",
-  "user": "minyonglee1",
+  "dur": 89,
+  "at": "2026-11-30T13:23:06.992Z",
+  "user": "candoism",
   "test": "W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)"
  }
 ]

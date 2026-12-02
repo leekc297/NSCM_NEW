@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 3137,
-  "at": "2026-11-27T02:19:01.371Z",
-  "user": "candoism",
+  "dur": 1478,
+  "at": "2026-11-30T13:29:30.102Z",
+  "user": "bindy122678",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1074,
-  "at": "2026-11-27T02:19:03.575Z",
-  "user": "candoism",
+  "dur": 494,
+  "at": "2026-11-30T13:29:32.875Z",
+  "user": "bindy122678",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  }
 ]

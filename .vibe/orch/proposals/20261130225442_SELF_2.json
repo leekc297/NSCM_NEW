@@ -1,0 +1,172 @@
+{
+  "id": "20261130225442_SELF_2",
+  "at": "2026-11-30T22:54:42+09:00",
+  "ms": 1796046882894,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/perf_check/perf_check.py|uin줄batchn줄점검파일이쿼리를하나씩실행하는방식이고일괄실행파일",
+  "title": "사용자 지시 R315 같은 문제: tools/Analysis/perf_check/perf_check.py:544 UI(544줄), BATCH(283줄) 점검 파일이 쿼리를 하나씩 실행하는 방식이고 일괄 실행 파일과 SPOOL 이 없음. call_block(446~450줄)은",
+  "evidence": "규칙 R315 \"로컬, 사내에서 시험한 케이스를 클라우드에서 다시 실행할 SQL 생성기는 종류별 일괄 실행 파일과 케이스별 결과 증빙 파일 추출을 함께 만들고, 한 케이스가 오류여도 다음 케이스로 진행하며 멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀\" (원래 지시 2026-11-30 21:23 \"오늘 로컬 오라클에서의 작업의 항목으로 내일 클라우드에서 종류별로 1.건너뜀, 2.오류, 3.알림에 대한 케이스별 실행을 하고 결과에 대한 증빙을 추출할 예정입니다. 이를 위해서 클라우드에서 일괄 실행할 수 있는 쿼리를 생성해주세요. 지금 생성해도 되고 아니면 22시 이후 실행 하고 결\") · tools/Analysis/perf_check/perf_check.py:544 '-- 실행 : DBeaver 에서 쿼리 하나씩(Ctrl+Enter). [U4-*] 블록은 출력 창(DBMS_OUTPUT)을 켜고 실행. 마지막 [U9] ROLLBACK',",
+  "targets": [
+    "tools/Analysis/perf_check/perf_check.py"
+  ],
+  "before_after": "write_out(115줄)에서 같은 블록을 SPOOL 로 감싼 일괄 실행 파일을 함께 만듦. call_block 에 WHEN OTHERS 로 '[키] 오류 SQLERRM' 출력을 넣고 다음 블록으로 진행함. 사내 verify 는 예외로 실패를 잡으므로 이 출력 줄도 실패로 세게 함(618줄 조건 확장). U4-0, U9, U9-1 순서와 COMMIT 막기는 유지함. 실행 중 감시 U4-M1~M4 는 일괄 파일에서 뺌",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/perf_check/perf_check.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T16:44:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T16:45:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:39:05), 정의 정합 통과 · 백업 태그 20261201_self1644"
+    },
+    {
+      "at": "2026-12-01T16:45:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 16:59:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261201165944_SELF, 20261201165946_SELF, 20261201165947_SELF"
+    },
+    {
+      "at": "2026-12-01T17:08:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:08:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 지시(다른 안의 편집이 섞임, 마지막에 VMO 게이트가 1회 실행)로 )"
+    },
+    {
+      "at": "2026-12-01T17:08:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-01. t_perf_job.js 반영 전 16:46 ALL PASS → 반영 뒤 16:59 ALL PASS. 구문(ast.parse) 통과, CRLF 677줄 → 710줄(LF 710 = CRLF 710), 0x08 0건. 16:59:09 임시 폴더 시험: 기존 _statements.json 으로 일괄 파일 생성 'ui 순서 일치 True 16 감시 제외 True guard 2', 'batch 순서 일치 True 11 guard 1'. 오류를 넣은 블록으로 사내 ZIOUI1 verify: 반영 전 이 출력 처리 없음  · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/make_docs.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T16-45-42_20261130225442SELF2_claude_orch.log",
+      "sec": 834,
+      "costUsd": 2.1678525000000004,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/verify_query/verify_query.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:45:41+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:37:06+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "로컬, 사내에서 시험한 케이스를 클라우드에서 다시 실행할 SQL 생성기는 종류별 일괄 실행 파일과 케이스별 결과 증빙 파일 추출을 함께 만들고, 한 케이스가 오류여도 다음 케이스로 진행하며 멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀 규칙을 tools/Analysis/perf_check/perf_check.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R315|tools/Analysis/perf_check/perf_check.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796111058649,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796111141572,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 지시(다른 안의 편집이 섞임, 마지막에 VMO 게이트가 1회 실행)로 실행하지 않음. 대신 node tools/VibeManager/test/t_perf_job.js: 반영 전(16:46) ALL PASS → 반영 뒤(16:59) ALL PASS. 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음(반",
+      "status": "closed",
+      "at": "2026-12-01T16:59:48+09:00",
+      "closedAt": "2026-12-01T17:45:41+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:37:06+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T16:59:48+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1644",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796112520776,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 지시(다른 안의 편집이 섞임, 마지막에 VMO 게이트가 1회 실행)로 실행하지 않음. 대신 node tools/VibeManager/test/t_perf_job.js: 반영 전(16:46) ALL PASS → 반영 뒤(16:59) ALL PASS. 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음(반영 전 16:46 ALL PASS)"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py"
+    ],
+    "verify_result": "2026-12-01. t_perf_job.js 반영 전 16:46 ALL PASS → 반영 뒤 16:59 ALL PASS. 구문(ast.parse) 통과, CRLF 677줄 → 710줄(LF 710 = CRLF 710), 0x08 0건. 16:59:09 임시 폴더 시험: 기존 _statements.json 으로 일괄 파일 생성 'ui 순서 일치 True 16 감시 제외 True guard 2', 'batch 순서 일치 True 11 guard 1'. 오류를 넣은 블록으로 사내 ZIOUI1 verify: 반영 전 이 출력 처리 없음 → 반영 뒤 '[U4-1] 오류 ORA-20001: TEST', '결과 : FAIL', 종료 코드 1. 같은 시험 파일을 sqlplus 로 실행: U4-1 오류, X2 ORA-00942 뒤에도 X3, U9 롤백, U9-1 까지 진행, UI_T_RESULT.log 저장, 오류 블록이 넣은 PLAN_TABLE 행 0건(되돌림 확인). 시험 블록은 짧은 문장이고 PLAN_TABLE(세션 임시 테이블)에만 씀",
+    "note": "before_after 밖 추가: SAVEPOINT SP_RUN 과 ROLLBACK TO(오류를 잡으면 남는 행 방지), 스키마 고정과 COMMIT 막기 블록만 오류 때 ROLLBACK 하고 멈춤, 2000자 넘는 줄 나누기. 미확인: gen_ui('DMF0045') 부터의 실제 생성 시험은 580초 동안 출력이 없어 TaskStop 으로 멈춤(원인 미확인, 생성 전 단계). 쿼리 파일 머리 문구, 실제 U4 조회 블록의 일괄 실행, SQL Developer F5 는 확인하지 못함. DBeaver 에서 SPOOL 이 되는지 미확인이라 일괄 파일 머리에 DBeaver 는 쿼리 파일을 쓰라고 적음",
+    "followups": [
+      {
+        "title": "t_perf_job.js 에 일괄 파일 시험 추가(블록 순서, U4-M 제외, SPOOL, 오류 줄 실패 집계)",
+        "evidence": "반영으로 write_out, call_block, verify 동작이 바뀌었으나 test/t_perf_job.js 가 targets 밖이라 고치지 않음",
+        "targets": [
+          "tools/VibeManager/test/t_perf_job.js"
+        ],
+        "before_after": "perf_check 를 불러 batch_text, call_block 결과를 확인하는 항목 추가",
+        "verify": "node tools/VibeManager/test/t_perf_job.js",
+        "rollback": "백업 파일",
+        "impact": "fix"
+      },
+      {
+        "title": "속도 점검 일괄 파일에 끝난 블록 건너뛰기",
+        "evidence": "R315 규칙의 '멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀' 중 이 부분은 before_after 에 없어 반영하지 않음. gen_run.py 의 F_DONE 은 원장 테이블을 쓰므로 조회 전용 점검 파일에는 방식 결정이 필요함",
+        "targets": [
+          "tools/Analysis/perf_check/perf_check.py"
+        ],
+        "before_after": "DB 에 쓰지 않는 건너뛰기 방식 결정 뒤 반영. 지금은 결과 파일에 이어 씀",
+        "verify": "node tools/VibeManager/test/t_perf_job.js",
+        "rollback": "백업 파일",
+        "impact": "fix"
+      },
+      {
+        "title": "gen_ui('DMF0045') 580초 무출력 원인 확인",
+        "evidence": "2026-12-01 16:48~16:58 임시 폴더에서 gen_ui 호출부터 실행했으나 첫 [OUT] 줄 전에 580초 경과. 원인 미확인, 접속 자체는 0.5초",
+        "targets": [
+          "tools/Analysis/perf_check/perf_check.py"
+        ],
+        "before_after": "원인 확인 뒤 결정(로그 표본 조회 SCM_COM_SQL_LOG 50만 행 범위 등 생성 전 조회의 소요를 잰 뒤)",
+        "verify": "python perf_check.py ui --module DMF0045 소요 측정",
+        "rollback": "없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130225442_SELF_2"
+}

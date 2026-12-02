@@ -1,0 +1,30 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,기호,ATE ──▶ SSP00,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+└─ FindData_Main ── SSP.SSP0020_GET_DELEGATE ──▶ SSP0020_GET_DELEGATE (동적 SQL)
+├─ Tables[0].Rows.Count > 0                       → Delegate 시트 바인딩
+├─ Tables[1].Rows.Count > 0 && isReLoad == false  → Delegated List 시트 바인딩
+└─ intActiveSheetIdx == 0 ? Delegate 활성 : Delegated List 활성",문장
+2.전체흐름,C9,기호,ist ──▶ UP_FX,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"btnSave → BtnSave_Click
+├─ UserName_Search ── SSP.UP_FX_GetSSPUserUseInfoList ──▶ UP_FX_GetSSPUserUseInfoList
+│        └─ Rows[0] UserID(791) / UserName(793)·UserName_E(795) → txtDelegatee.Text
+├─ Validation_Check (DIVISION_ID·VALID·FROM_DATE·TO_DATE·USER_ID·DELEGATEE_ID 읽기)
+├─ SaveData ── SSP.SSP0020_SAVE_DELEGATE ──▶ SSP0020_SAVE_DELEGATE
+│        └─ INSERT SSP_MST_DELEGATE / EXEC PR_SCM_SYS_LOG_BATCH_CALL_TRAN → INSERT SCM_SYS_LOG_BATCH
+└─ FindData_Main ── SSP.SSP0020_GET_DELEGATE (재조회)
+※ 단계 ",문장
+2.전체흐름,C9,기호,ATE ──▶ SSP00,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"btnSave → BtnSave_Click
+├─ UserName_Search ── SSP.UP_FX_GetSSPUserUseInfoList ──▶ UP_FX_GetSSPUserUseInfoList
+│        └─ Rows[0] UserID(791) / UserName(793)·UserName_E(795) → txtDelegatee.Text
+├─ Validation_Check (DIVISION_ID·VALID·FROM_DATE·TO_DATE·USER_ID·DELEGATEE_ID 읽기)
+├─ SaveData ── SSP.SSP0020_SAVE_DELEGATE ──▶ SSP0020_SAVE_DELEGATE
+│        └─ INSERT SSP_MST_DELEGATE / EXEC PR_SCM_SYS_LOG_BATCH_CALL_TRAN → INSERT SCM_SYS_LOG_BATCH
+└─ FindData_Main ── SSP.SSP0020_GET_DELEGATE (재조회)
+※ 단계 ",문장
+2.전체흐름,C10,기호,15) ──▶ SSP00,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"btnUnSet → BtnUnSet_Click
+├─ UnSet ── SSP.SSP0020_SAVE_UNSET (657 / 715) ──▶ SSP0020_SAVE_UNSET
+│        └─ UPDATE SSP_MST_DELEGATE / EXEC PR_SCM_SYS_LOG_BATCH_CALL_TRAN → INSERT SCM_SYS_LOG_BATCH
+└─ FindData_Main ── SSP.SSP0020_GET_DELEGATE (재조회)
+※ 657과 715의 분기 조건은 확인 필요",문장
+5.GRID,A26,수식어,컬럼은 모두 META(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),컬럼은 모두 META(SetSheetHeaderColumn InitSpread:199 / 207)에서 생성된다. 코드 하드코딩으로 추가한 컬럼은 없다.,문장
+5.GRID,A28,기호,에 값이 없음 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"컬럼 셀 타입(CELL_CONTROL_OBJECT_TYPE_CODE)과 편집 여부는 분석 자료에 값이 없음 → 확인 필요. 예외: CHK는 코드로 체크박스 셀 타입을 지정한다(216~218, 시트 추정 Delegated List).",문장
+7.VALIDATION,E17,기호,자료에 없음 → 확인 필요,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"날짜·버킷 규칙: drpPeriod(From~To)가 FROM_DATE/TO_DATE에 어떻게 매핑되는지, 날짜 형식은 무엇인지, 분석 자료에 없음 → 확인 필요",문장

@@ -1,0 +1,4 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,small_class_label_name,large_class_label_name,default_flag,user_selectable_flag,division_id,valid_yn,created_by,creation_date,last_updated_by,last_update_date,attribute1,attribute2,attribute3,attribute4,attribute5,attribute6,attribute7,attribute8,attribute9,attribute10,input_tp_cd
+DMF0040,Mkt Fcst Waterfall,Version(B),Version(B),20,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-27 00:30:34,admin,2026-08-27 00:30:34,,,,,,,,,,,S
+DMF0040,Mkt Fcst Waterfall,Version(A),Version(A),10,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-27 00:30:34,admin,2026-08-27 00:30:34,,,,,,,,,,,S
+DMF0040,Mkt Fcst Waterfall,Difference,Difference,30,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-27 00:30:34,admin,2026-08-27 00:30:34,,,,,,,,,,,S

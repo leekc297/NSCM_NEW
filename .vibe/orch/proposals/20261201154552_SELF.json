@@ -1,0 +1,29 @@
+{
+  "id": "20261201154552_SELF",
+  "at": "2026-12-01T15:45:52+09:00",
+  "ms": 1796107552066,
+  "source": "self",
+  "status": "pending",
+  "sig": "사용자 매뉴얼 system sysn 은 제외라 빠지는데 바꿀 id 가 없어 notice setup sysn 장표가 빠짐",
+  "title": "사용자 매뉴얼 SYSTEM: SYS0018 은 제외라 빠지는데 바꿀 ID 가 없어 Notice Setup(SYS0016) 장표가 빠짐",
+  "evidence": "tools/Harness/rules/vmw_screen_rules.csv 12행 SYS0018 exclude, 사유 'Notice Setup 은 SYS0016'. Doc/UserManual/SYSTEM/plan.json 352, 424행이 SYS0018 이고 content 에 SYS0018.json 은 있고 SYS0016.json 은 없음. 가짜 캡처 시험에서 SYS0018 이 빠지고 SYS0016 은 만들어지지 않음. 실제 캡처 파일의 목록 표에 SYS0016 이 있는지는 미확인",
+  "targets": [
+    "tools/Harness/rules/vmw_screen_rules.csv"
+  ],
+  "before_after": "SYS0018 exclude → SYS0018 alias SYS0016. 바꾸면 job-runner.js, jobs.js, ui_design.py 의 화면 목록에서도 SYS0018 이 SYS0016 으로 바뀌므로 함께 확인. 이미 쓴 content/SYS0018.json 내용을 SYS0016 으로 옮길지 정함",
+  "verify": "python tools/Docs/user_manual.py prep --module SYSTEM 뒤 plan.json 에 SYS0016 이 있고 SYS0018 이 없음",
+  "rollback": "vmw_screen_rules.csv 12행을 exclude 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130154218_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

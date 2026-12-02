@@ -1,227 +1,238 @@
 {
  "rule_id": "A1",
- "hash": "0aca97517f58c043",
+ "hash": "a7909490b069bb14",
  "groups": [
   {
    "rows": [
-    "EG-a2cf8306",
-    "EG-c0692cbc"
+    "AD-039c7265"
    ],
-   "why": "두 행 모두 SCP0005 route 실전송 건수를 같은 조건(화면에서 실제로 보낸 인자로 AS-IS 조회 SP 실행)으로 확인하고 기대(건수·키 집합 = AS-IS)도 같다. 'AS-IS 실구동'은 조건에 이미 적힌 실행 방식을 다시 적은 것이다."
-  },
-  {
-   "rows": [
-    "EG-e118048c"
-   ],
-   "why": "'같은 사용자'라는 추가 조건(사용자 맥락)이 별도 측정을 뜻하는지 확신이 없어 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "EG-343d8ad3"
-   ],
-   "why": "콤보 SQL이 실제로 있는지 보는 소스·메타 정적 점검이라 조회 결과 비교와 성질이 다르다."
-  },
-  {
-   "rows": [
-    "V-fd895574"
-   ],
-   "why": "화면 전체를 대상으로 한 포괄 규칙이라, 특정 호출 인자를 가진 행과 대상이 같다고 볼 수 없다."
-  },
-  {
-   "rows": [
-    "AD-6284734b"
-   ],
-   "why": "호출 #2(모든 조건 공란) route 조회로, 인자가 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-1ea5f923"
-   ],
-   "why": "호출 #7(transportMode 5종 전체 지정) 조회다. 건수는 #2와 같지만 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-b25ce69c"
-   ],
-   "why": "호출 #4(validYn=Y)로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-f3865ed3"
-   ],
-   "why": "호출 #5(validYn=N)로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-bd7b1d86"
-   ],
-   "why": "호출 #6(transportMode=RAI)으로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-24176521"
-   ],
-   "why": "호출 #9(AD→AD, AIR)로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-f7aa3c95"
-   ],
-   "why": "호출 #12(fromCountry ZW, fromCity ZWBAT)로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-07ed178a"
-   ],
-   "why": "호출 #13(ZW→ZW/ZWBAT)으로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-1d350bdf"
-   ],
-   "why": "호출 #19(fromCountry=E2E)로 조회조건이 다르다."
-  },
-  {
-   "rows": [
-    "AD-27475158"
-   ],
-   "why": "SEARCH_CITY 호출 #3(city=CAWND)으로, 도시 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-a23da796"
-   ],
-   "why": "SEARCH_CITY 호출 #10(city=CNCKG)으로, 도시 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-849be348"
-   ],
-   "why": "SEARCH_CITY 호출 #11(city=KRCOJ)로, 도시 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-f905b01e"
-   ],
-   "why": "SEARCH_CITY 호출 #14(city=ZZ_E2)로, 도시 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-a718e2e8"
-   ],
-   "why": "SEARCH_CITY 호출 #15(city=ADALV)로, 도시 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-9383422c"
-   ],
-   "why": "SEARCH_CITY 호출 #16(city=CNNKG)으로, 도시 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-f5e6055c"
-   ],
-   "why": "SEARCH_CITY 호출 #17(city=CLANF)로, 도시 조건이 다른 행과 다르다."
+   "why": "SEARCH_CITY city=KRCOJ 인자는 이 행뿐이라 단독."
   },
   {
    "rows": [
     "AD-03d05d6f"
    ],
-   "why": "SEARCH_CITY 호출 #18(city=PLWRO)로, 도시 조건이 다른 행과 다르다."
+   "why": "SEARCH_CITY city=CLANF 인자는 이 행뿐이라 단독."
   },
   {
    "rows": [
-    "AD-4f1197cf"
+    "AD-07ed178a"
    ],
-   "why": "SEARCH_CITY 호출 #27(city=ADCAN)로, 도시 조건이 다른 행과 다르다."
+   "why": "SEARCH fromCountry=ZW·fromCity=ZWBAT 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-16748ec9"
+   ],
+   "why": "SEARCH_CITY city=PLWRO 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-1ea5f923"
+   ],
+   "why": "SEARCH transportMode=RAI 단일 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-27475158"
+   ],
+   "why": "SEARCH_CITY city=CAWND 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-3d95f028"
+   ],
+   "why": "SEARCH_CITY city=ZZZZZ(0건) 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-3db780cd"
+   ],
+   "why": "SEARCH transportMode 5종 콤마 조인 조건으로, 결과 건수는 무필터(#2)와 같아도 인자가 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-4c99ab59"
+   ],
+   "why": "SEARCH AD→AD·AIR 복합 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-6284734b"
+   ],
+   "why": "SEARCH 전체 무필터 조건으로, 다중 운송모드(#8)와 인자가 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-849be348"
+   ],
+   "why": "SEARCH_CITY city=CNCKG 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-8d01a360"
+   ],
+   "why": "SEARCH fromCountry=E2E 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-9383422c"
+   ],
+   "why": "SEARCH_CITY city=ADALV 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-9db9b082"
+   ],
+   "why": "SEARCH_CITY city=ADCAN 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-a718e2e8"
+   ],
+   "why": "SEARCH_CITY city=ZZ_E2(0건) 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-bd7b1d86"
+   ],
+   "why": "SEARCH validYn=N 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-efbe0417"
+   ],
+   "why": "SEARCH fromCountry=ZW·toCountry=ZW·toCity=ZWBAT 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-f3865ed3"
+   ],
+   "why": "SEARCH validYn=Y 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-f5e6055c"
+   ],
+   "why": "SEARCH_CITY city=CNNKG 인자는 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "EG-343d8ad3"
+   ],
+   "why": "콤보 SQL 실존을 소스·메타로 정적 점검하는 행이라 조회 결과 비교와 성질이 달라 단독."
+  },
+  {
+   "rows": [
+    "EG-a2cf8306"
+   ],
+   "why": "실전송 건수 기본 행으로, 실구동·같은 사용자 변형과 측정 방식이 같다는 확신이 없어 단독."
+  },
+  {
+   "rows": [
+    "EG-c0692cbc"
+   ],
+   "why": "대상에 AS-IS 실구동이 명시되어 기본 행과 측정 방식이 다를 수 있어 단독."
+  },
+  {
+   "rows": [
+    "EG-e118048c"
+   ],
+   "why": "대상에 같은 사용자 조건이 명시되어 기본 행과 실행 조건이 다를 수 있어 단독."
   },
   {
    "rows": [
     "T-15c61cf0"
    ],
-   "why": "대조표에서 cboValidYN 콤보 한 요소만 추적하는 행이다."
+   "why": "cboValidYN 조회조건 추적은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-400e0530"
    ],
-   "why": "대조표에서 조회 파라미터 'ALL'→'' 변환 한 요소만 추적하는 행이다."
+   "why": "조회 파라미터 6종의 'ALL'→'' 변환은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-425e728c"
    ],
-   "why": "대조표에서 GET_COUNTRY_CITY SP 한 요소만 추적하는 행이다."
+   "why": "GET_COUNTRY_CITY SP 전체 추적으로, 개별 인자 호출 행과 범위·기대가 달라 단독."
   },
   {
    "rows": [
     "T-5539373c"
    ],
-   "why": "대조표에서 clbTransMode 다중 체크 한 요소만 추적하는 행이다."
+   "why": "clbTransMode 다중 체크 조회조건 추적은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-5bac20a1"
    ],
-   "why": "대조표에서 출발지 입력칸과 검색 팝업 한 요소만 추적하는 행이다."
+   "why": "From 국가·도시 조회조건은 To 쪽과 요소가 달라 단독."
   },
   {
    "rows": [
     "T-5e80b2ee"
    ],
-   "why": "대조표에서 필터가 걸린 상태로 재조회했을 때 필터 유지(UC-07) 한 요소만 추적하는 행이다."
+   "why": "필터가 걸린 상태의 재조회와 필터 유지를 보는 행은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-690a63d4"
    ],
-   "why": "대조표에서 Excel Upload 버튼 한 요소만 추적하는 행이다."
+   "why": "Excel Upload 버튼과 업로드 후 재조회를 보는 행은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-85a00387"
    ],
-   "why": "대조표에서 조회 데이터 바인딩 한 요소만 추적하는 행이다."
+   "why": "조회 결과 databind(o_rc1)를 보는 행으로, 조회 버튼·SP 추적과 요소가 달라 단독."
   },
   {
    "rows": [
     "T-94b3ad3d"
    ],
-   "why": "대조표에서 GET_DISTRIBUTION_ROUTEID SP 한 요소만 추적하는 행이다."
+   "why": "GET_DISTRIBUTION_ROUTEID SP 추적은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-ba2f69a6"
    ],
-   "why": "대조표에서 조회 버튼과 단축키 한 요소만 추적하는 행이다."
+   "why": "Search 버튼·단축키 동작 추적은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-c65db01b"
    ],
-   "why": "대조표에서 이력 팝업 SP 한 요소만 추적하는 행이다."
+   "why": "이력 팝업 SP(GET_DISTRIBUTION_HISTORY_ROUTEID) 추적은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "T-cc8abc78"
    ],
-   "why": "대조표에서 GET_DISTRIBUTION_ROUTE SP 한 요소만 추적하는 행이다."
+   "why": "GET_DISTRIBUTION_ROUTE SP 전체 추적으로, 개별 인자 호출·실전송 건수 행과 범위가 달라 단독."
   },
   {
    "rows": [
     "T-d2177f06"
    ],
-   "why": "대조표에서 도착지 입력칸과 검색 팝업 한 요소만 추적하는 행이다."
+   "why": "To 국가·도시 조회조건은 From 쪽과 요소가 달라 단독."
   },
   {
    "rows": [
     "T-f69d99a2"
    ],
-   "why": "대조표에서 국가→도시 cascade가 없음을 확인하는 한 요소만 추적하는 행이다."
+   "why": "무cascade(폐기) 확인은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "V-fd895574"
+   ],
+   "why": "화면 전체 규칙으로 조건이 비어 있고 차이 행 목록 증거를 요구해 실전송 건수 행과 같다는 확신이 없어 단독."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-27 12:36:29",
- "cost": 0.1849886
+ "at": "2026-11-30 23:08:18",
+ "cost": 0.1823732
 }

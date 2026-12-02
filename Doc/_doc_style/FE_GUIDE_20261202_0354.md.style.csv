@@ -1,0 +1,6 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L14,기호,| — | `fi,줄표 삭제 — 문장을 나누거나 쉼표로,| — | `filterCalls` | **0건**(`DBUtils.Filter`/`RowFilter` 미사용) — 클라 후처리 필터 재현 불요 | 해당 없음 |,문장
+,L14,기호,미사용) — 클라 후처,줄표 삭제 — 문장을 나누거나 쉼표로,| — | `filterCalls` | **0건**(`DBUtils.Filter`/`RowFilter` 미사용) — 클라 후처리 필터 재현 불요 | 해당 없음 |,문장
+,L14,기호,ls` | **0건**(`DBUt,굵은 글씨 표시 삭제,| — | `filterCalls` | **0건**(`DBUtils.Filter`/`RowFilter` 미사용) — 클라 후처리 필터 재현 불요 | 해당 없음 |,문장
+,L20,기호,| — | `fi,줄표 삭제 — 문장을 나누거나 쉼표로,"| — | `filterCalls` | **0건**(AS-IS 원문 근거 `SSP0005_ShipmentWorkingDay.cs:157-175` `InitControls` 에 `DBUtils.Filter`/`RowFilter` 없음. 구현 대상 없음, 콤보 원천 `components/ShipmentWorkingDayForm.tsx:49`) | 해당 없음 |",문장
+,L20,기호,ls` | **0건**(AS-IS,굵은 글씨 표시 삭제,"| — | `filterCalls` | **0건**(AS-IS 원문 근거 `SSP0005_ShipmentWorkingDay.cs:157-175` `InitControls` 에 `DBUtils.Filter`/`RowFilter` 없음. 구현 대상 없음, 콤보 원천 `components/ShipmentWorkingDayForm.tsx:49`) | 해당 없음 |",문장

@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
   "status": 200,
   "rows": 9753,
-  "dur": 895,
-  "at": "2026-11-24T18:05:51.925Z",
-  "user": "bindy122678",
+  "dur": 882,
+  "at": "2026-12-01T11:42:40.483Z",
+  "user": "kimcd",
   "test": "G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
   "status": 200,
   "rows": 394,
-  "dur": 881,
-  "at": "2026-11-24T18:05:54.301Z",
-  "user": "bindy122678",
+  "dur": 125,
+  "at": "2026-12-01T11:42:42.001Z",
+  "user": "kimcd",
   "test": "G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼"
  }
 ]

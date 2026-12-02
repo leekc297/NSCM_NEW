@@ -1,0 +1,33 @@
+{
+  "id": "20261202071254_SELF",
+  "at": "2026-12-02T07:12:54+09:00",
+  "ms": 1796163174239,
+  "source": "self",
+  "status": "pending",
+  "sig": "tools/dbconn n개 도구 사용법에 없는 옵션이면 db 접속과 쓰기 전에 사용법만 출력",
+  "title": "tools/DbConn 5개 도구: 사용법에 없는 옵션이면 DB 접속과 쓰기 전에 사용법만 출력",
+  "evidence": "입력 key T6|tools/DbConn/export_tobe_meta.py|argv, T6|tools/DbConn/gen_golden_cases.py|argv, T6|tools/DbConn/probe.py|argv, T6|tools/DbConn/run_sql.py|argv. run_sql.py:57 이 '--' 인자를 버려 'x.sql --help', 'x.sql --comit', 'x.sql --define=V_X=1' 이 65행 쓰기 접속과 74행 실행까지 감. CREATE 문은 97행 ROLLBACK 으로 되돌아가지 않음(meta_apply.py:8 'DDL 은 ROLLBACK 불가'). '--help' 만 주면 58행에서 끝남. export_tobe_meta.py: '--help' 가 51행 이름이 되어 52행 접속, 58행 KeyError, 65~66행 _export_log.md 추가. 'proc_meta --bogus' 는 59행 proc_meta.csv 도 다시 씀. gen_golden_cases.py: '--help' 가 64행 화면이 되어 93~94행이 golden_cases.csv 를 다시 씀(prereq.py:306 의 producer_lock 밖). probe.py: '--help' 가 16행 접속 이름이 되어 21~23행 설정 오류, 46~51행 probe_*.md 생성. 같은 폴더 같은 종류 meta_apply.py:44~45: 첫 인자만 검사하므로 'DMF0052 --commit --chek' 는 75행 비교만 하고 끝나는 분기를 지나 84행, 96행에서 커밋 실행. golden.py:744~752 는 반영돼 있어 같은 방식의 예로 씀",
+  "targets": [
+    "tools/DbConn/run_sql.py",
+    "tools/DbConn/export_tobe_meta.py",
+    "tools/DbConn/gen_golden_cases.py",
+    "tools/DbConn/probe.py",
+    "tools/DbConn/meta_apply.py"
+  ],
+  "before_after": "전: 모르는 '-' 인자가 무시되거나 이름으로 쓰여 DB 접속, SQL 실행, 파일 쓰기까지 감. 후: 접속과 쓰기보다 앞에서 검사해 사용법만 출력하고 끝냄(--help, -h 만이면 0). 허용 = run_sql.py: --commit, --define <값>(여러 번, 값 없으면 오류). export_tobe_meta.py, gen_golden_cases.py, probe.py: 옵션 없음('-' 로 시작하면 오류, 이름과 화면ID 인자, 빈 인자는 종전대로). meta_apply.py: --commit, --check, --force-pkg. 인자 오류 코드 = 앞 4개는 2, meta_apply.py 는 1(2 가 FRESH 중단이라 종전 인자 오류 코드 sys.exit(__doc__) 의 1 을 따름). run_sql.py 의 파일 인자 없음은 종전 1 그대로. 접속 정보, 계정, SQL 나누기, 커밋과 롤백 동작은 고치지 않음. 호출하는 쪽 인자(tools 검색): prereq.py:210, 245, 306, run-e2e.cmd:112(btn_auth user_group_user user_group_menu), ui_design.py:136, steps.json S2.probe, S2.export, 골든 케이스 생성, run_sql.py 파일과 --commit, meta_apply.py 화면ID 와 --commit, harness_pkg.cmd:11, 13, meta_apply.py:84, 96. verify_query.py:830, 1488 은 run_sql 을 import 만 하므로 main 안에서 검사함. 반영 때 Doc, _artifacts, .claude 의 호출 인자를 폴더별로 다시 검색해 빠진 옵션이 있으면 허용 목록에 넣음(저장소 전체 검색은 시간 제한으로 미확인)",
+  "verify": "1) python -m py_compile 5개 파일. 2) 임시 폴더 사본에 가짜 dbconn(connect, execute, commit 횟수 기록)을 두고 실행: run_sql 'x.sql --help' 와 'x.sql -h' rc 0, 'x.sql --bogus', 'x.sql --comit', 'x.sql --define=V=1', 'x.sql --define' rc 2, connect 0회. 반영 전 사본에서 'x.sql --bogus' 가 execute 를 부름을 먼저 확인. 3) export_tobe_meta, gen_golden_cases, probe 사본: --help, -h rc 0, --bogus 와 '정상 인자 --bogus' rc 2, connect 0회, 새 파일 0개, _export_log.md 와 golden_cases.csv 해시 그대로. 4) meta_apply 사본(subprocess.run 가짜): 'DMF0052 --commit --chek' rc 1 과 subprocess 0회, --help 와 -h rc 0, 'DMF0052', 'DMF0052 --check', 'DMF0052 --commit', 'DMF0052 --force-pkg' 의 rc 와 실행 명령이 전후 같음. 5) 정상 인자: run_sql 'x.sql', 'x.sql --commit', 'x.sql --define V_X=1 --commit', export 인자 없음과 'proc_meta', gen_golden 'DMF0003', probe 'tobe' 의 rc, 출력, 산출 파일이 전후 같음(실행 시각 글자 제외). 6) python tools/Analysis/verify_query/verify_query.py --selftest 결과 전후 같음. 7) python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS, t6_check 에서 4개 파일이 빠짐. 실제 DB 접속은 하지 않음",
+  "rollback": "대상 5개 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "R281 종류를 다른 도구에 반영. 재발 묶음 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/DbConn/run_sql.py|argv",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

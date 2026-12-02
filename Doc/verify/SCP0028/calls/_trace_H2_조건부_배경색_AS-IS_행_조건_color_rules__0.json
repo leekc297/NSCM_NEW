@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 266,
-  "dur": 119,
-  "at": "2026-11-24T17:59:35.777Z",
-  "user": "hoonlee_cns",
+  "dur": 129,
+  "at": "2026-12-01T13:42:24.985Z",
+  "user": "minyonglee1",
   "test": "H2 조건부 배경색 = AS-IS 행 조건(color_rules)"
  }
 ]

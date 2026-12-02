@@ -6,9 +6,9 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 398,
-  "at": "2026-11-24T18:13:10.864Z",
+  "rows": 8615,
+  "dur": 316,
+  "at": "2026-12-01T11:35:32.259Z",
   "user": "minyonglee1",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 435,
-  "at": "2026-11-24T18:13:14.168Z",
+  "dur": 360,
+  "at": "2026-12-01T11:35:35.775Z",
   "user": "minyonglee1",
   "test": "셀 편집 표시·값 유지(A2·F6)"
  }

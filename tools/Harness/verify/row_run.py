@@ -23,7 +23,7 @@ csv.field_size_limit(10 ** 8)
 PY = sys.executable
 SMOKE_RULES = {'SC1', 'SC2', 'G3', 'K1', 'K2', 'K4', 'H7', 'J1', 'J2', 'C1', 'I2', 'A5'}   # run_verify.py 와 같은 표: smoke/auth 요약으로 판정
 SNAP_RULES = {'H4', 'A5', 'G4', 'K4', 'H6'}
-SMOKE_SRC = re.compile(r'E2E smoke (?:cond|common)\b')   # T706: mapping_trace ev_e2e 가 붙이는 스모크 요약 출처 표지
+SMOKE_SRC = re.compile(r'E2E smoke (?:(?:cond|common)\b|공통|조건)')   # T706: mapping_trace ev_e2e 가 붙이는 스모크 요약 출처 표지
 ES_KIND = re.compile(r'E2E (authcrud|crud|auth)\b|\b(authcrud|crud|auth)\.spec')
 # 사후 정적 검사 묶음(run_verify stage_post 의 DB, 정적 검사. 화면 조작 없음)
 POST_STATIC = ['save_audit.py', 'menu_auth_sync.py', 'sp_branch_check.py', 'a1_live.py', 'asis_live_rows.py', 'sp_dml_check.py', 'i18n_static.py', 'lookup_check.py', 'sort_ci_check.py',
@@ -54,6 +54,9 @@ def run(cmd, env=None, cwd=None, tag=''):
     return rc
 
 
+ENGINE_DEAD = re.compile(r"\[검증엔진 미기동\] 검증엔진 테스트 '(.+?)' 이 측정 전에 실패|검사기\(.{0,120}?(?:_verify|_trace|@verify|@trace).{0,120}?\)가 이 대상을 실행하지 못함")
+
+
 def kind_of(r, res):
     """행 출처 → 재측정 방법"""
     rid = r.get('row_id') or ''
@@ -66,11 +69,30 @@ def kind_of(r, res):
     if r.get('source') == 'ASIS_DIFF' or (res.get(rid) or {}).get('tobe_ref', '').startswith('DB @diff'):
         return 'diff'
     ref = (res.get(rid) or {}).get('tobe_ref', '')
+    # T789(2026-12-01 SCP0028 T-85737798 A1 정적 판정 NA 인데 '이번 실행 미측정'): 대조표 정적 대조(mapping_trace)가 판정하는 행은 E2E 결과 항목이 없다 → 정적 묶음(반입 때 mapping_trace 재판정)
+    if r.get('source') == 'TRACE' and rid not in res and (r.get('tobe_ref') or '').startswith('STATIC mapping_trace'):
+        return 'static'
+    # 2026-12-02 T815(SSP0005 '검증엔진 미기동' 10행, V-fbce9494 가 정적 묶음으로 가서 다시 재지 않음): 시험이 측정 전에 실패한 행, 시험 스펙이 잴 행인데 결과 항목이 없는 행도 시험으로 다시 잰다
+    if ENGINE_DEAD.search(r.get('evidence') or ''):
+        return 'e2e'
+    # T823(2026-12-02 SSP0005 V-fbce9494 '닫힘 NA' 인데 그 실행이 재지 않음): 원장 판정 출처가 시험인데 결과 항목이 없으면(결과 파일 유실) 시험으로 다시 잰다. 정적으로 보면 앞 판정이 남은 채 닫힌다
+    if rid not in res and re.match(r'E2E @(verify|trace)\b', r.get('tobe_ref') or ''):
+        return 'e2e'
+    # T820(2026-12-02 SSP0005 T-85585e48, T-6f1c508f, T-ff291a6c PASS 인데 '이번 실행 미측정'): 시험 결과 항목이 없고 정적 대조로 판정이 난 대조표 행은 정적 묶음으로 본다
+    if r.get('source') == 'TRACE' and rid not in res and r.get('result') in ('PASS', 'FAIL', 'NA') and not (r.get('tobe_ref') or '').startswith('E2E'):
+        return 'static'
     if ref.startswith('E2E @verify') or ref.startswith('E2E @trace') or r.get('source') == 'TRACE' or rid in res:
         return 'e2e'
     if (r.get('rule_id') or '').upper() in SMOKE_RULES:
         return 'e2e'
     return 'static'
+
+
+def _rx_ok(rx):
+    try:
+        re.compile(rx); return True
+    except re.error:
+        return False
 
 
 def pick_tests(rows, res, own):
@@ -87,6 +109,13 @@ def pick_tests(rows, res, own):
             snap = True
         if ' 시나리오 ' in tg and tg.partition(' 시나리오 ')[2]:
             titles.add('문서 시나리오'); scn.add(tg.partition(' 시나리오 ')[2]); continue
+        m_dead = re.search(r"\[검증엔진 미기동\] 검증엔진 테스트 '(.+?)' 이 측정 전에 실패", str(r.get('evidence') or ''))
+        if m_dead:   # T815 실패한 시험 제목이 증거에 있음
+            titles.add(m_dead.group(1))
+            for k, v in own.items():   # 실제로 이 대상을 고르는 시험(대상 정규식)도 같이. 증거의 제목은 규칙으로 귀속한 것이라 다를 수 있음(V-e4f681b2 '2행 동시 저장')
+                if isinstance(k, tuple) and any(re.search(rx, tg) for rx in (v.get('target_res') or []) if _rx_ok(rx)):
+                    titles.add(k[1])
+            continue
         t = (res.get(rid) or {}).get('test') or ''
         # 2026-11-25 T634(SCP0005 V-a32c8abf: 기록된 시험 'W4d 잔여 판정필요 실측' 이 '[측정 코드 없음]' 고정 문구만 남김 → 측정은 다른 시험으로 옮겨짐):
         #   기록된 시험이 측정 경로·코드 없음으로 끝난 행은 기록된 시험과 규칙 소유 시험을 같이 고른다(검사기 보완으로 판정 주인이 바뀐 행)
@@ -151,6 +180,16 @@ def eg_split(eg_rows, rest):
         else:
             stat.append(by_id[i])
     return auth, stat, unk
+
+
+def eg_successor(target, led):
+    """T792(2026-12-02 SSP0005 EG-08978f06 'EG271 Div 선택 40,82,…' 실패 목록이 대상 글자라 선택이 되면 행이 사라짐): 사라진 EG 행과 같은 검사(화면, EG 번호, 검사 이름)의 새 행.
+    '<ID> EGnnn <검사 이름 앞 두 낱말>' 이 같은 행만. 없으면 []"""
+    p = (target or '').split()
+    if len(p) < 3 or not re.match(r'EG\d+$', p[1]):
+        return []
+    head = ' '.join(p[:4]) if len(p) > 4 else ' '.join(p[:2])
+    return [r for r in led if ((r.get('target') or '') + ' ').startswith(head + ' ') and (r.get('row_id') or '').startswith('EG-')]
 
 
 def ledger_sig(mid):
@@ -271,6 +310,10 @@ def main(argv):
             # 2026-11-25 속도 보완: 그 행의 SP 호출만 다시 비교(원장 target = '<ID> <AS-IS SP> …') · 다른 호출 결과는 그대로
             sps = sorted({((r.get('target') or '').split() + ['', ''])[1] for r in groups['diff']} - {''})
             run([PY, os.path.join(HERE, 'diff_verify.py'), mid] + ([f"--procs={','.join(sps)}"] if sps else []), tag='diff_verify'); run([PY, os.path.join(HERE, 'diff_ingest.py'), mid], tag='diff_ingest')
+        # 2026-12-02 T817(SSP0005 EG-2c4e83cb, EG-fd4f5b54 언어 전환 데이터): 정적 검사(i18n_lang_check)의 재료 lang_texts.json 은 '언어 전환 문구 덤프(I2)' 시험이 만든다 → 그 행을 고르면 시험부터 다시 돌린다
+        if any(' 언어 전환 ' in (r.get('target') or '') for r in groups.get('eg', []) + groups.get('static', [])):
+            env = dict(os.environ, VERIFY_RUN_ID=run_id, VERIFY_ID=mid, E2E_RESULTS=os.path.join(vd, 'e2e'), PLAYWRIGHT_JSON_OUTPUT_NAME=os.path.join(vd, 'e2e', 'row_run_lang_results.json'), VERIFY_ONLY='I2')
+            run(['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', '_verify', '--grep', re.escape('언어 전환 문구 덤프(I2)'), '--workers', '1', '--reporter=list,json'], env=env, cwd=E2E, tag='playwright 언어 전환')
         if 'static' in groups:
             # 2026-11-25 T648(SCP0005 V-6e159871 A7 row_run 23:23 그대로): A1·A7 SP 행의 판정 재료(Doc/golden/<ID>/<sp>.cols.csv)를 만드는 golden.py 가 정적 묶음에 없어
             #   검사기를 고쳐도 지난 결과 파일로 다시 판정했다 → 고른 행에 SP A1·A7 이 있으면 먼저 돌린다(run_verify 1062 와 같은 인자)
@@ -313,6 +356,9 @@ def main(argv):
             st = '열림' if (fc.get(i) or {}).get('verified') == 'Y' else '닫힘'
             res_ = '(사실 검토 후보 남음)' if st == '열림' else '(사실 검토 후보 없음)'
         else:
+            succ = eg_successor(by[i].get('target'), list(after_led.values())) if not a and i in by and 'eg' in groups else []
+            if succ:
+                a = next((x for x in succ if x['result'] == 'ERROR'), succ[0])   # 같은 검사의 새 행으로 판정(미검증이 1건이라도 있으면 그것)
             res_ = a['result'] if a else '(원장에 없음)'
             st = '열림' if res_ in ('ERROR', '(원장에 없음)') else '닫힘'
             if i in unmeasured:   # T705
@@ -393,7 +439,8 @@ def selftest():
     chk('smoke 요약 규칙(A5) = smoke 재실행', 'smoke' in kinds)
     chk('출처 분류: EG 결과 = eg, ES- = suite, FACT- = fact, 결과 없는 정적 행 = static',
         kind_of({'row_id': 'EG-1'}, res) == 'eg' and kind_of({'row_id': 'ES-1'}, res) == 'suite' and kind_of({'row_id': 'FACT-1'}, res) == 'fact'
-        and kind_of({'row_id': 'V-9', 'rule_id': 'B5', 'source': 'RULE_SCREEN'}, res) == 'static' and kind_of({'row_id': 'V-1'}, res) == 'e2e')
+        and kind_of({'row_id': 'V-9', 'rule_id': 'B5', 'source': 'RULE_SCREEN'}, res) == 'static' and kind_of({'row_id': 'V-1'}, res) == 'e2e'
+        and kind_of({'row_id': 'T-9', 'source': 'TRACE', 'tobe_ref': 'STATIC mapping_trace'}, res) == 'static' and kind_of({'row_id': 'T-9', 'source': 'TRACE', 'tobe_ref': 'E2E @trace'}, res) == 'e2e')
     # T634 기록된 시험이 '[측정 코드 없음]' 으로 끝난 행 = 기록된 시험 + 규칙 소유 시험
     res2 = {'V-4': {'test': 'W4d 잔여', 'evidence': '[측정 코드 없음] 업로드 대조 미구현'}, 'V-5': {'test': 'W4d 잔여', 'evidence': 'ctrl ERROR: 실행 실패'}}
     own2 = {('verify', 'Excel 양식·업로드(M1)'): {'rules': {'M1'}, 'sources': set(), 'target_res': []}, ('verify', 'K3 그리드'): {'rules': {'K3'}, 'sources': set(), 'target_res': []}, '_tmpl': []}
@@ -403,6 +450,13 @@ def selftest():
     egr = [{'row_id': 'EG-a', 'target': 'SCP0005 EG374 SAVE x'}, {'row_id': 'EG-b', 'target': 'SCP0005 저장 감사 칸 T|1'}, {'row_id': 'EG-c', 'target': ''}]
     au, st, un = eg_split(egr, ['EG-a', 'EG-b', 'EG-c'])
     chk('EG 행 나누기 = 권한 1 · 정적 1 · 모름 1', au == ['EG-a'] and [r['row_id'] for r in st] == ['EG-b'] and un == ['EG-c'])
+    dead = {'row_id': 'V-d', 'rule_id': 'K3', 'source': 'RULE_SCREEN', 'target': 'S 화면', 'evidence': "[검증엔진 미기동] 검증엔진 테스트 '그리드 조작(K3) — Ctrl' 이 측정 전에 실패해"}
+    chk('T815 측정 전 실패 행 = 시험으로, 증거의 시험 제목', kind_of(dead, {}) == 'e2e' and pick_tests([dead], {}, {'_tmpl': []})[0] == {'그리드 조작(K3) — Ctrl'})
+    chk('T815 시험 스펙이 잴 행인데 결과 없음 = 시험으로', kind_of({'row_id': 'V-e', 'rule_id': 'F9', 'source': 'RULE_SCREEN', 'evidence': '[미검증] 검사기(_verify.spec(@verify) 실저장·crud spec)가 이 대상을 실행하지 못함'}, {}) == 'e2e' and kind_of({'row_id': 'V-e', 'rule_id': 'F9', 'source': 'RULE_SCREEN', 'evidence': '[미검증] 검사기(combo_oracle.py(W1))가 이 대상을 실행하지 못함'}, {}) == 'static')
+    chk('T820 정적 대조로 판정 난 대조표 행 = 정적, 미검증이면 시험', kind_of({'row_id': 'T-p', 'source': 'TRACE', 'result': 'PASS', 'tobe_ref': ''}, {}) == 'static' and kind_of({'row_id': 'T-p', 'source': 'TRACE', 'result': 'ERROR', 'tobe_ref': ''}, {}) == 'e2e' and kind_of({'row_id': 'T-p', 'source': 'TRACE', 'result': 'PASS', 'tobe_ref': 'E2E @trace'}, {}) == 'e2e')
+    chk('T823 원장 출처는 시험, 결과 항목 없음 = 시험으로', kind_of({'row_id': 'V-l', 'rule_id': 'G1', 'source': 'RULE_SCREEN', 'result': 'NA', 'tobe_ref': 'E2E @verify @12-02 03:29'}, {}) == 'e2e' and kind_of({'row_id': 'V-l', 'rule_id': 'G1', 'source': 'RULE_SCREEN', 'result': 'NA', 'tobe_ref': 'STATIC x'}, {}) == 'static')
+    sl = [{'row_id': 'EG-x', 'target': 'S EG271 Div 선택 후보 전체', 'result': 'PASS'}, {'row_id': 'EG-y', 'target': 'S EG275 조건 집합 a', 'result': 'PASS'}, {'row_id': 'V-z', 'target': 'S EG271 Div 선택 x', 'result': 'PASS'}]
+    chk('T792 사라진 EG 행 = 같은 검사 새 행', [r['row_id'] for r in eg_successor('S EG271 Div 선택 40,82', sl)] == ['EG-x'] and not eg_successor('S EG999 Div 선택 40', sl) and not eg_successor('S 저장 감사', sl))
     print('selftest', 'OK' if ok else 'FAIL'); return 0 if ok else 1
 
 

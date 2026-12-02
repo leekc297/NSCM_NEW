@@ -165,6 +165,11 @@
         "Doc/asisfacts/screens/SCM0007/lock_rules.csv",
         "tools/Harness/rules/lockfacts_scan_ignore.csv"
       ]
+    },
+    {
+      "at": "2026-11-30T17:05:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v2 실행할 명령이 없는 조각('미실행.')"
     }
   ],
   "self": true,
@@ -183,8 +188,11 @@
       "n": 2,
       "text": "미실행.",
       "why": "'미실행.'은 검증 문구에서 잘린 조각이라 실행할 명령이 없음",
-      "status": "open",
-      "at": "2026-11-29T17:35:53+09:00"
+      "status": "closed",
+      "at": "2026-11-29T17:35:53+09:00",
+      "closedAt": "2026-11-30T17:05:05+09:00",
+      "closedBy": "fragment",
+      "closedWhy": "실행할 명령이 없는 조각('미실행.')"
     }
   ],
   "verifyJudge": {

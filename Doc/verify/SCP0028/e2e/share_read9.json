@@ -1,0 +1,1 @@
+{"share": [["_verify.spec.ts", "정합검증 SCP0028 @verify 버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"], ["_trace.spec.ts", "검증엔진 SCP0028 @trace H2 조건부 배경색 = AS-IS 행 조건(color_rules)"], ["_verify.spec.ts", "정합검증 SCP0028 @verify 실전송 건수(A1)"], ["_verify.spec.ts", "정합검증 SCP0028 @verify 이름·ID 조건 건수(A1)"]]}

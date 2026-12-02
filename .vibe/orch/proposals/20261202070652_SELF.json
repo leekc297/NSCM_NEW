@@ -1,0 +1,51 @@
+{
+  "id": "20261202070652_SELF",
+  "at": "2026-12-02T07:06:52+09:00",
+  "ms": 1796162812200,
+  "source": "self",
+  "status": "applying",
+  "sig": "ene 가 조건 계획부터 쓰고 계획이 잰 n행 후보는 건너뛰고 계획에 없는 조건만 순회",
+  "title": "E2E 가 조건 계획부터 쓰고, 계획이 잰 0행 후보는 건너뛰고, 계획에 없는 조건만 순회",
+  "evidence": "smoke-extra.ts:725 ensureRows 는 Division, 단일 콤보 20개, 기간 2년과 5년, 필수 후보를 차례로 조회. SSP0005 시험 260건 조회 1117회, 대기 23522초(rows 사유). sheetDataDivs 는 Division 만 먼저 씀",
+  "targets": [
+    "tools/E2E/lib/condplan.ts (신규)",
+    "tools/E2E/lib/condplan.selftest.js (신규)",
+    "tools/E2E/lib/smoke-extra.ts"
+  ],
+  "before_after": "전: 계획 없이 후보를 전부 순회. 후: condplan.ts 가 Doc/verify/<ID>/cond_plan.json 을 읽어 minRows 에 맞는 조건을 먼저 적용(기존 setDivision, fillRequired, 기간 칸 설정 함수 사용)하고 다시 조회해 행이 minRows 이상일 때만 채택. 계획이 같은 계정으로 0행을 잰 후보는 순회에서 뺌(계획 시각이 24시간 안일 때). 다른 계정, 미측정 후보, 계획 파일 없음은 종전 순회. 찾은 조건은 기존 메모(condmemo)에도 남김. VERIFY_ID 만 쓰므로 eg_chain, row_run 에서도 동작. 20261202011202_SELF, _SELF_2 와 같은 파일이라 그 뒤에 반영",
+  "verify": "node tools/E2E/lib/condplan.selftest.js, node tools/E2E/lib/condmemo.selftest.js 통과, node tools/E2E/gen-e2e.js 없이 npx tsc 대신 tools/E2E 의 기존 구문 검사 방식으로 smoke-extra.ts 확인, 계획 파일이 없을 때 기존 경로와 호출 순서가 같은지 selftest 로 확인",
+  "rollback": "smoke-extra.ts 사본으로 되돌리고 신규 2파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T08:55:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T08:56:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:52:16), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0855"
+    },
+    {
+      "at": "2026-12-02T08:56:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796169338574,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796169419914
+}

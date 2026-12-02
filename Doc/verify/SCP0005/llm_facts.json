@@ -1,11 +1,11 @@
 {
  "menu_id": "SCP0005",
  "asis_id": "SCP0005",
- "at": "2026-11-27 10:51:37",
- "candidates": 0,
- "verified": 0,
+ "at": "2026-11-30 22:16:06",
+ "candidates": 5,
+ "verified": 5,
  "cached": false,
- "cost": 0.9525182000000001,
+ "cost": 1.8607945,
  "facts": [
   "Doc/asisfacts/screens/SCP0005/grid_effective.csv",
   "Doc/asisfacts/screens/SCP0005/edit_expect.csv",

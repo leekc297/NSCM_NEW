@@ -1,0 +1,42 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0040,Mkt Fcst Waterfall,DIVISION_ID,Div,10,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,30,N
+DMF0040,Mkt Fcst Waterfall,DEPT_ID,Department,20,N,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,0,N
+DMF0040,Mkt Fcst Waterfall,DEPT_NAME_KO,Department,30,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,TEAM_NAME_KO,Team,50,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,END_CUSTOMER,End Customer,60,Y,Y,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,END_CUSTOMER40,End Customer,60,Y,Y,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,BIZ_TYPE,Biz. Type,70,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0040,Mkt Fcst Waterfall,SOLDTO_CUSTOMER,Sold Customer,80,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0040,Mkt Fcst Waterfall,COUNTRY,Country,90,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,CITY,City,100,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,SCM_SITE_ID,Sales Site,110,Y,Y,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,120,N
+DMF0040,Mkt Fcst Waterfall,SCM_SITE_ID40,Sales Site,110,Y,Y,Y,Y,40,S,FPComboBox,120,N
+DMF0040,Mkt Fcst Waterfall,PROJECT_CODE,Project Code,120,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,PROJECT_NAME,Project,130,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,ITEM_ID,Model,140,Y,Y,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,ITEM_ID40,Model,140,Y,Y,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,ITEM_NAME,Model Name,150,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,NICK_NAME,Nick Name,160,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,INCOTERMS,Incoterms,170,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,40,N
+DMF0040,Mkt Fcst Waterfall,ITEM_TYPE,Item Type,180,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0040,Mkt Fcst Waterfall,FCST_TYPE,FCST Type,190,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0040,Mkt Fcst Waterfall,DOM_EXP,Customs Handbook,200,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,70,N
+DMF0040,Mkt Fcst Waterfall,PLANT_SITE_ID,Plant Site,210,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0040,Mkt Fcst Waterfall,MEASURE_GROUP,Group,230,N,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,0,N
+DMF0040,Mkt Fcst Waterfall,OWNER,OWNER,260,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,60,N
+DMF0040,Mkt Fcst Waterfall,MDM_PROJECT_NAME,Project Name,281,Y,N,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,MIN_CAPACITY,Min Capacity,282,Y,N,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,FORECAST_INFO_BIZ_TYPE,Biz. Type,283,Y,N,Y,Y,40,S,FPComboBox,80,N
+DMF0040,Mkt Fcst Waterfall,FORECAST_INFO_PRODUCT_GROUP,Product Group,284,N,N,N,Y, ,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,FORECAST_INFO_CELL_MODEL,Cell Model,285,Y,N,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,FORECAST_INFO_CELL_PACK_COUNT,Cell Pack Count,286,Y,N,Y,Y,40,S,FPNumber,80,N
+DMF0040,Mkt Fcst Waterfall,FORECAST_INFO_SPEC,Spec & Version,287,Y,N,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,CELL_TYPE,Product Group,305,Y,N,Y,Y,40,S, ,80,N
+DMF0040,Mkt Fcst Waterfall,VMI_YN,VMI,340,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,45,N
+DMF0040,Mkt Fcst Waterfall,SCP_USE_YN,SCP Use,341,Y,Y,Y,Y,40,S, ,40,N
+DMF0040,Mkt Fcst Waterfall,PRIORITY,Priority,350,Y,N,Y,Y,40,S, ,40,N
+DMF0040,Mkt Fcst Waterfall,CELL_NICKNAME,Cell Nickname,351,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,40,N
+DMF0040,Mkt Fcst Waterfall,PRODUCT_LEVEL1,Product level1,352,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,PRODUCT_LEVEL2,Product level2,353,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,PRODUCT_LEVEL3,Product level3,354,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,80,N
+DMF0040,Mkt Fcst Waterfall,MEASURE,Measure,500,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,100,Y

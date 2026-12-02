@@ -1,65 +1,108 @@
 {
  "menu_id": "SCP0028",
- "at": "2026-11-25 02:29:52",
- "round": 1,
+ "at": "2026-12-01 22:36:51",
+ "round": 2,
  "ledger": "Doc\\verify\\SCP0028\\verify_ledger.csv",
  "before": {
-  "total": 71,
+  "total": 16,
   "by_actor": {
-   "엔진": 64,
-   "집계": 6,
-   "판단": 1
+   "사람": 8,
+   "엔진": 2,
+   "집계": 6
   },
   "by_class": {
-   "검사기공백": 4,
-   "집계": 6,
-   "차등짝": 60,
-   "판단": 1
+   "AS-IS시간초과": 8,
+   "검사기공백": 2,
+   "집계": 6
   },
-  "actionable": 65,
+  "actionable": 2,
   "ai_review": 0,
-  "human": 0,
+  "human": 8,
   "aggregate": 6,
   "blocked": 0,
   "guide": 0,
   "decide": 0
  },
  "after": {
-  "total": 71,
+  "total": 16,
   "by_actor": {
-   "엔진": 64,
-   "집계": 6,
-   "결정": 1
+   "결정": 14,
+   "집계": 2
   },
   "by_class": {
-   "검사기공백": 4,
-   "집계": 6,
-   "차등짝": 60,
-   "판단": 1
+   "AS-IS시간초과": 8,
+   "검사기공백": 2,
+   "집계": 6
   },
-  "actionable": 66,
-  "ai_review": 2,
+  "actionable": 1,
+  "ai_review": 1,
   "human": 0,
-  "aggregate": 6,
+  "aggregate": 2,
   "blocked": 0,
   "guide": 0,
-  "decide": 1,
+  "decide": 14,
   "recommended": 0
  },
- "actionable": 66,
+ "worklist": {
+  "base": "2026-12-01 20:09:58",
+  "created": "2026-12-01 21:45:40",
+  "round": 0,
+  "closed_seen": 0,
+  "menu_id": "SCP0028",
+  "at": "2026-12-01 22:36:51",
+  "total": 60,
+  "open": 0,
+  "open_ai": 0,
+  "by_kind": {},
+  "closed": 58,
+  "new_after_base": 9
+ },
+ "actionable": 1,
  "human": 0,
  "rerun": null,
- "unverified_sheet": 461,
- "ledger_mtime": 1795540234.426,
- "prev_actionable": 66,
+ "unverified_sheet": 445,
+ "ledger_mtime": 1796132019.662,
+ "prev_actionable": 27,
  "continue": 1,
  "stalled": false,
- "resolved_actionable": [],
- "new_actionable": [],
+ "resolved_actionable": [
+  "EG-01c8faf5",
+  "ES-9df30e6a",
+  "FACT-e9f8884f",
+  "T-0caf6c62",
+  "T-141a62a1",
+  "T-16ce7bee",
+  "T-2c20a3fc",
+  "T-4677b9e5",
+  "T-85737798",
+  "T-a48de69e",
+  "T-a5c1bb0f",
+  "T-cc3cc178",
+  "T-e025353a",
+  "T-fad117f6",
+  "T-fdfe4318",
+  "V-1a428856",
+  "V-356aae9e",
+  "V-4121e73d",
+  "V-483219d8",
+  "V-4ff698de",
+  "V-7a589536",
+  "V-86e7f1e2",
+  "V-899509b0",
+  "V-970e2243",
+  "V-a89007be",
+  "V-a99ddb18",
+  "V-f3e94ee4"
+ ],
+ "new_actionable": [
+  "FACT-da4ad613"
+ ],
  "pending_recheck": {
-  "fixed_at": "2026-11-25 02:29",
-  "ledger_at": "2026-11-25 02:10",
-  "note": "미검증 해소 보완 2026-11-25 02:29 · CheckList 재수행 전(보완 전 건수는 표시하지 않음, 재수행 뒤 표시)"
+  "fixed_at": "2026-12-01 22:36",
+  "ledger_at": "2026-12-01 22:33",
+  "note": "미검증 해소 보완 2026-12-01 22:36 · CheckList 재수행 전(보완 전 건수는 표시하지 않음, 재수행 뒤 표시)"
  },
+ "prev_fix_failed": 0,
+ "deferred_ai": 0,
  "note": "미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치. 처리 대상은 원장 ERROR 행"
 }

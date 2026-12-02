@@ -1,0 +1,53 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,spdMain,SCM0005_DynamicQueryList.spdMain,그리드,SCM0005_DynamicQueryList:35
+AC002,C,spdMain_Sheet1,SCM0005_DynamicQueryList.spdMain_Sheet1,그리드,SCM0005_DynamicQueryList:36
+AC003,C,umltReportName,SCM0005_DynamicQueryList.umltReportName,여러 줄 입력,SCM0005_DynamicQueryList:41
+AC004,C,clbRole,SCM0005_DynamicQueryList.clbRole,다중 선택,SCM0005_DynamicQueryList:42
+AC005,C,txtDescription,SCM0005_DynamicQueryList.txtDescription,여러 줄 입력,SCM0005_DynamicQueryList:43
+AC006,C,fpGroup,SCM0005_DynamicQueryList.fpGroup,그리드,SCM0005_DynamicQueryList:53
+AC007,C,fpGroup_Sheet1,SCM0005_DynamicQueryList.fpGroup_Sheet1,그리드,SCM0005_DynamicQueryList:54
+AC008,C,fpWhere,SCM0005_DynamicQueryList.fpWhere,그리드,SCM0005_DynamicQueryList:56
+AC009,C,fpWhere_Sheet1,SCM0005_DynamicQueryList.fpWhere_Sheet1,그리드,SCM0005_DynamicQueryList:57
+AC010,C,rtxtSQL,SCM0005_DynamicQueryList.rtxtSQL,입력칸,SCM0005_DynamicQueryList:58
+AC011,C,fpResult,SCM0005_DynamicQueryList.fpResult,그리드,SCM0005_DynamicQueryList:59
+AC012,C,fpResult_Sheet1,SCM0005_DynamicQueryList.fpResult_Sheet1,그리드,SCM0005_DynamicQueryList:60
+AC013,C,umltReportNameResult,SCM0005_DynamicQueryList.umltReportNameResult,여러 줄 입력,SCM0005_DynamicQueryList:64
+AC014,C,clbRoleResult,SCM0005_DynamicQueryList.clbRoleResult,다중 선택,SCM0005_DynamicQueryList:65
+AC015,C,txtDescrptionResult,SCM0005_DynamicQueryList.txtDescrptionResult,여러 줄 입력,SCM0005_DynamicQueryList:66
+AE001,E,spdMain_CellDoubleClick,SCM0005_DynamicQueryList.spdMain CellDoubleClick,처리 함수 spdMain_CellDoubleClick,SCM0005_DynamicQueryList.InitializeComponent:148
+AE002,E,tabQuery_SelectedIndexChanged,SCM0005_DynamicQueryList.tabQuery SelectedIndexChanged,처리 함수 tabQuery_SelectedIndexChanged,SCM0005_DynamicQueryList.InitializeComponent:200
+AE003,E,fpGroup_CellDoubleClick,SCM0005_DynamicQueryList.fpGroup CellDoubleClick,처리 함수 fpGroup_CellDoubleClick,SCM0005_DynamicQueryList.InitializeComponent:467
+AE004,E,Form_Load,SCM0005_DynamicQueryList.this Load,처리 함수 Form_Load,SCM0005_DynamicQueryList..ctor:129
+AE005,E,DsdmWhere_Changed,SCM0005_DynamicQueryList.dsdmWhere Changed,처리 함수 DsdmWhere_Changed,SCM0005_DynamicQueryList.CreateSpread:199
+AE006,E,DsdmGroup_Changed,SCM0005_DynamicQueryList.dsdmGroup Changed,처리 함수 DsdmGroup_Changed,SCM0005_DynamicQueryList.CreateSpread:203
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0005_DynamicQueryList.<field:dtYesOrNo>:37
+AS002,S,CommonData.CommonDataList [code=MyDivision],CommonData.CommonDataList [code=MyDivision], ,SCM0005_DynamicQueryList.DefineProperty:159
+AS003,S,DM_H.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST,DM_H.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST,"SP DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST EXEC:DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST, SELECT:TMPDQ, REF:UF_FX_STRING_SPLIT, SELECT:SCM_ADM_DQ_USER_GROUP, SELECT:TB_FX_GROUPINFO, SELECT:SCM_ADM_DQ_LIST",SCM0005_DynamicQueryList.FindData:346
+AS004,S,DM.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST2,DM.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST2,"SP DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST2 EXEC:DMF0027_GET_DM_TMP_DYNAMIC_QUERY_LIST2, REF:FN_GET_NORMAL_STRING2, EXEC:SP_EXECUTESQL",SCM0005_DynamicQueryList.FindData:505
+AS005,S,DM_H.PR_DM_ADM_DQ_EXECUTE_HIST,DM_H.PR_DM_ADM_DQ_EXECUTE_HIST,"SP PR_DM_ADM_DQ_EXECUTE_HIST EXEC:PR_DM_ADM_DQ_EXECUTE_HIST, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_DQ_EXECUTE_H, INSERT:SCM_SYS_LOG_BATCH",SCM0005_DynamicQueryList.FindData:527
+AS006,S,DM_H.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_COLUMNS,DM_H.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_COLUMNS,"SP DMF0027_GET_DM_TMP_DYNAMIC_QUERY_COLUMNS EXEC:DMF0027_GET_DM_TMP_DYNAMIC_QUERY_COLUMNS, SELECT:SCM_ADM_DQ_COLUMN",SCM0005_DynamicQueryList.GroupData:612
+AS007,S,DM_H.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_PARAMETERS,DM_H.DMF0027_GET_DM_TMP_DYNAMIC_QUERY_PARAMETERS,"SP DMF0027_GET_DM_TMP_DYNAMIC_QUERY_PARAMETERS EXEC:DMF0027_GET_DM_TMP_DYNAMIC_QUERY_PARAMETERS, SELECT:SCM_ADM_DQ_PARAMETER",SCM0005_DynamicQueryList.ParameterData:628
+AS008,S,DM_H.PR_DM_ADM_DQ_CREATE,DM_H.PR_DM_ADM_DQ_CREATE,"SP PR_DM_ADM_DQ_CREATE EXEC:PR_DM_ADM_DQ_CREATE, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_DM_ADM_DQ_CREATE_HIST, INSERT:SCM_ADM_DQ_LIST, UPDATE:SCM_ADM_DQ_LIST, DELETE:SCM_ADM_DQ_LIST, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_ADM_DQ_LIST_H",SCM0005_DynamicQueryList.SaveData:785
+AS009,S,DM_H.PR_DM_ADM_DQ_CREATE_USER_GROUP,DM_H.PR_DM_ADM_DQ_CREATE_USER_GROUP,"SP PR_DM_ADM_DQ_CREATE_USER_GROUP EXEC:PR_DM_ADM_DQ_CREATE_USER_GROUP, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_DM_ADM_DQ_CREATE_USER_GROUP_HIST, DELETE:SCM_ADM_DQ_USER_GROUP, INSERT:SCM_ADM_DQ_USER_GROUP, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_ADM_DQ_USER_GROUP_H",SCM0005_DynamicQueryList.SaveData:832
+AS010,S,DM_H.PR_DM_ADM_DQ_CREATE_COLUMN,DM_H.PR_DM_ADM_DQ_CREATE_COLUMN,"SP PR_DM_ADM_DQ_CREATE_COLUMN EXEC:PR_DM_ADM_DQ_CREATE_COLUMN, EXEC:PR_SCM_SYS_LOG_BATCH, DELETE:SCM_ADM_DQ_COLUMN, INSERT:SCM_ADM_DQ_COLUMN, UPDATE:SCM_ADM_DQ_COLUMN, EXEC:PR_DM_ADM_DQ_CREATE_COLUMN_HIST, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_ADM_DQ_COLUMN_H",SCM0005_DynamicQueryList.SaveData:863
+AS011,S,DM_H.PR_DM_ADM_DQ_CREATE_PARAMETER,DM_H.PR_DM_ADM_DQ_CREATE_PARAMETER,"SP PR_DM_ADM_DQ_CREATE_PARAMETER EXEC:PR_DM_ADM_DQ_CREATE_PARAMETER, EXEC:PR_SCM_SYS_LOG_BATCH, DELETE:SCM_ADM_DQ_PARAMETER, INSERT:SCM_ADM_DQ_PARAMETER, UPDATE:SCM_ADM_DQ_PARAMETER, EXEC:PR_DM_ADM_DQ_CREATE_PARAMETER_HIST, INSERT:SCM_SYS_LOG_BATCH, EXEC:PR_SCM_SYS_LOG_BATCH_CALL_TRAN, INSERT:SCM_ADM_DQ_PARAMETER_H",SCM0005_DynamicQueryList.SaveData:900
+AB001,B,FindButton,SCM0005_DynamicQueryList.FindButton,LOCAL:69 GRID_INIT:21 BRANCH:16 EXPR:16 DATA_OP:12 ENDPOINT:10 UI_PROP:7 RETURN:6 FLOW:6 CALL_LOCAL:5 POPUP:3 RESOURCE:3 CALL_EXT:3 UI_MISC:2 GRID_BIND:1 GRID_LOCK:1 GRID_STYLE:1 VALUE_SET:1 LIST_BIND:1 THROW:1,SCM0005_DynamicQueryList.FindButton
+AB002,B,InsertButton,SCM0005_DynamicQueryList.InsertButton,DATA_OP:3 GRID_LOCK:2 CALL_LOCAL:1 EXPR:1 BRANCH:1 LOCAL:1 GRID_SET:1,SCM0005_DynamicQueryList.InsertButton
+AB003,B,DeleteButton,SCM0005_DynamicQueryList.DeleteButton,DATA_OP:1,SCM0005_DynamicQueryList.DeleteButton
+AB004,B,EditButton,SCM0005_DynamicQueryList.EditButton,GRID_LOCK:3 BRANCH:1 LOCAL:1 FLAG:1,SCM0005_DynamicQueryList.EditButton
+AB005,B,SaveButton,SCM0005_DynamicQueryList.SaveButton,LOCAL:80 DATA_OP:46 EXPR:28 BRANCH:26 GRID_INIT:21 ENDPOINT:19 UI_PROP:11 FLOW:10 RETURN:8 CALL_LOCAL:7 RESOURCE:7 CALL_EXT:5 THROW:3 POPUP:3 UI_MISC:2 MESSAGE:1 GRID_BIND:1 GRID_LOCK:1 GRID_STYLE:1 VALUE_SET:1 LIST_BIND:1,SCM0005_DynamicQueryList.SaveButton
+AP001,P,SCM0005_DynamicQueryListPopUp,SCM0005_DynamicQueryListPopUp,else of (siMain.IsLock(siMain.SheetName)),SCM0005_DynamicQueryList.spdMain_CellDoubleClick:996
+AP002,P,DyamicSqlPopup,DyamicSqlPopup,else of (siMain.IsLock(siMain.SheetName)),SCM0005_DynamicQueryList.spdMain_CellDoubleClick:997
+AM001,M,MSG00004,SCM0005_DynamicQueryList.SaveData MSG00004,try ▸ if (siMain != null && siMain.IsLock(siMain.SheetName) == false),SCM0005_DynamicQueryList.SaveData:923
+AL001,L,EditButton.SwitchLock,SCM0005_DynamicQueryList.EditButton siMain.SwitchLock(),if (tabQuery.SelectedIndex == 0),SCM0005_DynamicQueryList.EditButton:308
+AL002,L,EditButton.LockColumn,"SCM0005_DynamicQueryList.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.ROLE), siMain.GetColumnIndex(",if (tabQuery.SelectedIndex == 0),SCM0005_DynamicQueryList.EditButton:310
+AL003,L,EditButton.LockColumn,"SCM0005_DynamicQueryList.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.CREATED_BY), siMain.GetColumn",if (tabQuery.SelectedIndex == 0),SCM0005_DynamicQueryList.EditButton:311
+AL004,L,FindData.LockColumn,"SCM0005_DynamicQueryList.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",if (tabQuery.SelectedIndex == 0),SCM0005_DynamicQueryList.FindData:358
+AL005,L,InsertRow.LockRange,"SCM0005_DynamicQueryList.InsertRow siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.ROLE), ",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),SCM0005_DynamicQueryList.InsertRow:951
+AL006,L,InsertRow.LockRange,"SCM0005_DynamicQueryList.InsertRow siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.CREATED",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),SCM0005_DynamicQueryList.InsertRow:952
+AL007,L,Setting_ViewTab.LockColumn,"SCM0005_DynamicQueryList.Setting_ViewTab siGRoup.LockColumn(0, siGRoup.GetMaxColumnIndex() - 3, true)",,SCM0005_DynamicQueryList.Setting_ViewTab:1040
+AL008,L,Setting_ViewTab.LockRange,"SCM0005_DynamicQueryList.Setting_ViewTab siGRoup.LockRange(0, siGRoup.GetColumnIndex(GroupColumns.AGGREGATE), siGRoup.Get",if (siGRoup.GetMaxRowIndex() >= 0),SCM0005_DynamicQueryList.Setting_ViewTab:1043
+AL009,L,Setting_ViewTab.LockRange,"SCM0005_DynamicQueryList.Setting_ViewTab siGRoup.LockRange(i, siGRoup.GetColumnIndex(GroupColumns.AGGREGATE), i, siGRoup.","if (siGRoup.GetMaxRowIndex() >= 0) ▸ for (i <= siGRoup.GetMaxRowIndex()) ▸ if (type == ""System.String"")",SCM0005_DynamicQueryList.Setting_ViewTab:1052
+AL010,L,Setting_ViewTab.LockColumn,"SCM0005_DynamicQueryList.Setting_ViewTab siWhere.LockColumn(0, siWhere.GetMaxColumnIndex() - 3, true)",,SCM0005_DynamicQueryList.Setting_ViewTab:1071
+AL011,L,Setting_ViewTab.LockRange,"SCM0005_DynamicQueryList.Setting_ViewTab siWhere.LockRange(0, siWhere.GetColumnIndex(WhereColumns.OPORATOR), siWhere.GetM",if (siWhere.GetMaxRowIndex() >= 0),SCM0005_DynamicQueryList.Setting_ViewTab:1074
+AL012,L,Setting_ViewTab.LockRange,"SCM0005_DynamicQueryList.Setting_ViewTab siWhere.LockRange(i, siWhere.GetColumnIndex(WhereColumns.OPORATOR), i, siWhere.G",if (siWhere.GetMaxRowIndex() >= 0) ▸ for (i <= siWhere.GetMaxRowIndex()),SCM0005_DynamicQueryList.Setting_ViewTab:1080

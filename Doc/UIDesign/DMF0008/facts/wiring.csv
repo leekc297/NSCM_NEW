@@ -1,0 +1,15 @@
+﻿sheet,btn,proc,params,write,read,source
+division,SEARCH,SCM0001_GET_DIVISION,,,SCM_MST_DIVISION,Y
+main,SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,"fromYyyymmdd, toYyyymmdd, divisionId, sesUserId, mnuId",,"DM_DNM_EDI_CALLOFF_ITEM, SCM_MST_SITE",Y
+main,STATUS_UPDATE,PKG_DMF0008.P_DMF0008_STATUS_UPDATE,,,SCM_SYS_LOG_BATCH,Y
+project,SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,"divisionId, projectCode, scmSiteId, itemId, currency, kwh, cellPerCar, cellPerModule, liabilityPeriod, validYn, bpmsExist, salesCompany, salesPlant, moduleVariant, incoterms, sesUserId","SCM_MST_SITE_ITEM, SCM_MST_SITE_ITEM_H",,Y
+project,SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,"divisionId, itemId, scmSiteId, sesUserId, mnuId",,"DM_MST_CUSTOMER_MODEL, DM_MST_ITEM_SINGLE_V, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_COUNTRY, SCM_MST_CUSTOMER, SCM_MST_PROJECT, SCM_MST_SITE, SCM_MST_SITE_CUSTOMER, SCM_MST_SITE_ITEM, SCM_MST_SSO_DEPT_INFO",Y
+repair,SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR,"divisionId, endCustomer, soldtoCustomer, companyId, scmSiteId, soldtoCode, shiptoCode, vmiYn, validYn, custValidYn, repYn, country, city, shipPlanAuto, deptId, sesUserId","SCM_MST_SITE, SCM_MST_SITE_CUSTOMER, SCM_MST_SITE_H",,Y
+repair,SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_REPAIR,"divisionId, fromYyyymmdd, toYyyymmdd, senderName, flag, sesUserId, mnuId",,"DM_DNM_EDI_CALLOFF_ITEM, SCM_MST_SITE",Y
+salesSite,SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR,"divisionId, endCustomer, soldtoCustomer, companyId, scmSiteId, soldtoCode, shiptoCode, vmiYn, validYn, custValidYn, repYn, country, city, shipPlanAuto, deptId, sesUserId","SCM_MST_SITE, SCM_MST_SITE_CUSTOMER, SCM_MST_SITE_H",,Y
+salesSite,SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE,"divisionId, soldTo, shipTo, scmSiteId",,"SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_USER_M, SCM_MST_CITY, SCM_MST_COUNTRY, SCM_MST_SITE, SCM_MST_SITE_CUSTOMER, SCM_MST_SSO_DEPT_INFO",Y
+site,SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE,"divisionId, soldTo, shipTo, scmSiteId",,"SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_USER_M, SCM_MST_CITY, SCM_MST_COUNTRY, SCM_MST_SITE, SCM_MST_SITE_CUSTOMER, SCM_MST_SSO_DEPT_INFO",Y
+sspm,SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,"divisionId, projectCode, scmSiteId, itemId, currency, kwh, cellPerCar, cellPerModule, liabilityPeriod, validYn, bpmsExist, salesCompany, salesPlant, moduleVariant, incoterms, sesUserId","SCM_MST_SITE_ITEM, SCM_MST_SITE_ITEM_H",,Y
+sspm,SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,"divisionId, itemId, scmSiteId, sesUserId, mnuId",,"DM_MST_CUSTOMER_MODEL, DM_MST_ITEM_SINGLE_V, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_COUNTRY, SCM_MST_CUSTOMER, SCM_MST_PROJECT, SCM_MST_SITE, SCM_MST_SITE_CUSTOMER, SCM_MST_SITE_ITEM, SCM_MST_SSO_DEPT_INFO",Y
+summary,SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,"fromYyyymmdd, toYyyymmdd, divisionId, sesUserId, mnuId",,"DM_DNM_EDI_CALLOFF_ITEM, SCM_MST_SITE",Y
+updateHistory,SEARCH,PKG_DMF0008.P_DMF0008_GET_UPDATE_HISTORY,"sesUserId, mnuId",,,Y

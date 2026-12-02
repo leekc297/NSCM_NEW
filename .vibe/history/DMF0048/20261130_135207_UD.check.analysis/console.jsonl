@@ -1,0 +1,8 @@
+{"t":1796014327317,"m":{"type":"out","stream":"task","text":"▶ 분석서 내용 검사: 빠진 항목, 근거, 문장 규칙 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py check DMF0048 --part analysis\n","cls":"cmd"}}
+{"t":1796014327794,"m":{"type":"out","stream":"task","text":"== DMF0048 analysis 검사: 고칠 것 0건 (AS-IS 항목 66, TO-BE 항목 48)\n","cls":""}}
+{"t":1796014327816,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-52-07_DMF0048_64____________________________.log\n","cls":"ok"}}
+{"t":1796014328175,"m":{"type":"fb","state":"step","id":16,"no":3,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796014328188,"m":{"type":"out","stream":"task","text":"✅ [3/7] 분석 내용 검사 — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796014328191,"m":{"type":"out","stream":"task","text":"\n── [4/7] 분석서 Excel\n","cls":"cmd"}}
+{"t":1796014328196,"m":{"type":"fb","state":"step","id":16,"no":4,"status":"RUN"}}
+{"t":1796014328235,"m":{"type":"out","stream":"task","text":"▶ 분석서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build DMF0048 --part analysis\n","cls":"cmd"}}

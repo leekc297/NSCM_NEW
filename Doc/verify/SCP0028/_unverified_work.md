@@ -317,3 +317,37 @@
 - 줄바꿈: nscm.ts, _verify.spec.ts CRLF 유지. langacct.ts, gen_param_map.py, facts_sortrules.py, judge.py LF 유지
 - 백업 `*.bak_20261125_scp28u8`(gen_param_map, facts_sortrules, judge, langacct, nscm, _verify.spec)
 - CheckList, 개별 검사기 재실행 안 함(지시 [4]). DB 쓰기 없음
+
+## 2026-12-01 라운드 8 (22:04 ~ 22:36 · 행 단위 해소)
+
+- 입력: CheckList 2026-12-01 20:09:58 측정, 해소 원장 21:45:40(60행 = 검사기 22, 데이터전제 1, AI후보 4, 집계 33). 행별 조치 `_unverified_plan.md`, 결정 `_unverified_decisions.md`
+- 결과: 처리 대상 27행 중 25행 닫힘, 2행 결정(시도 2회). 실행 로그 `_rowrun_20261201.log`(27행, 11.8분), `_rowrun_20261201b.log`(22:32, 4행, 1.5분)
+- 하위 에이전트 안 씀(같은 시험 파일과 판정 파일에 묶음이 겹침). row_run 은 구현을 다 끝낸 뒤 27행을 한 번에 돌림
+
+| 묶음 | 행 | 원인(실측 근거) | 고친 파일 | 재측정 결과 |
+|---|---|---|---|---|
+| P1 저장 왕복 시험 값 | V-4121e73d, V-970e2243, V-899509b0, V-7a589536, ES-9df30e6a | run_20261201_201231_crud.log 'SAVE: Increment은 Lot Size 보다 클 수 없습니다.' 시험 값이 원값 + 1 하나뿐. 재시도 통과 요약에 첫 시도 오류가 없음 | T782 tools/E2E/lib/crud.ts:243~, T786 tools/E2E/report.js:27, tools/Harness/verify/e2e_suite_ingest.py:49~ | 1번째 5행 PASS |
+| P2 숫자 칸 비교, 수정 행 수 0 검증 | V-4ff698de, T-16ce7bee, T-a5c1bb0f, T-fdfe4318, T-141a62a1, T-e025353a, V-356aae9e, T-a48de69e, T-cc3cc178 | 조건이 칸 값을 변수 없이 Convert.ToInt64 로 비교(cs:762, 769). modiCnt==0(cs:606) | T779 tools/E2E/lib/numguard.ts(신규), Doc/e2e/specs/_trace.spec.ts(numRows) | 1번째 9행 PASS |
+| P3 Delete 결과 메시지 | V-86e7f1e2, V-a89007be, T-0caf6c62, T-4677b9e5, V-1a428856 | 실제 응답은 _save_obs.json 에 있음. 표본 원천이 결과 증거 문구뿐. V-1a428856 은 ASIS E4 행만 실측으로 봄 | T780 btnpopup.ts saveObsTexts, _trace.spec.ts. T788 judge.py:2555~ | 1번째 PASS 2, FAIL 2(화면 결함, 가이드 G1). V-1a428856 1번째 미검증, 2번째 해당없음(E4 행에서 판정) |
+| P4 되돌린 수정 행 | V-a99ddb18 | 사실 추출이 행 상태 조건을 COL(CRUD_TYPE)=="M" 으로 적음. 편집 경로는 RAW 표기만 읽음 | T781 btnpopup.ts runtimeEditAtoms | 1번째 FAIL(화면 결함, 가이드 G2) |
+| P5 필수 칸 화면 단위 | V-483219d8 | 20:09 측정이 T775(21:53) 반영 전 | 없음 | 1번째 PASS(4칸 차단) |
+| P6 결함 유형 Active | V-f3e94ee4 | 관계 칸은 화면에 없고 Active N 유지는 V-28f35ca2 가 잼 | T787 judge.py keep_value_scope | 1번째 PASS |
+| P7 Model 팝업 | T-2c20a3fc, T-fad117f6 | 대조표 17행 SP 를 화면이 부르지 않음(호출 0건) | 없음 | 2회 미검증, 결정 R4-D1 |
+| P8 버튼 권한 SP | T-85737798 | AS-IS 짝 없는 공용 권한 SP. 1번째는 판정이 해당없음인데 정적 판정 행을 E2E 행으로 세어 미측정 처리 | T785 mapping_trace.py be_only_sp, T789 row_run.py kind_of | 2번째 해당없음(닫힘) |
+| P9 팝업 정렬 | EG-01c8faf5 | SCP_MST_BOD 부분 질의의 별칭 없는 TO_SITE | T784 sort_ci_check.py key_source, stmts_before | 1번째 PASS(분기 2개 PASS) |
+| P10 Valid 콤보 | FACT-e9f8884f | DataBind 둘째 인수 true 의 ALL 행 누락 | T783 facts_combosrc.py databind_all_row | 1번째 후보 없음 |
+
+### 작업 중 찾은 것과 처리
+
+- run_verify.py 가 문서만 다시 만드는 실행에서 run_mode.json 측정 시각을 문서 시각(21:46:43)으로 바꿈. 22:29 반입에서 T-a9985ef6 이 앞 측정의 호출 기록을 쓰지 못해 미검증이 됨. T790 으로 고치고 SCP0028 run_mode.json 시각을 측정 시각 20:09:58(실행 번호 20261201200958)로 되돌림(백업 run_mode.json.bak_20261201_scp28u9). 22:33 원장 T-a9985ef6 PASS 확인
+- 시험 저장: SCP_MST_SHIPMENT_LOT_SIZE 22:17 시점과 22:34 값 비교 차이 0행(사내 ZIOUI1 flashback 조회). restore_touched 되돌림 2행, 이력 표 시험 행 삭제 4행
+- 추가 확인 후보: Lot Size 입력 글자가 빠져 Increment 가 같이 바뀐 뒤 저장하면 crud 시험의 원복은 Lot Size 만 되돌림(나머지는 restore_touched 가 되돌림)
+
+### 확인
+
+- numguard 22/22, btnpopup 38/38, sort_ci_check 45/45, e2e_suite_ingest ALL PASS, row_run selftest OK, engine_selfcheck PASS 2회
+- 다른 화면 영향: 판정 변화 미측정. 콤보 ALL 행은 DataBind(…, true) 호출이 있는 화면에서 다음 사실 추출 때 바뀜(GSCM 06.UIL 원문 검색 상위 12종 61건)
+- 퇴행 확인(행 제한 없는 시험 재실행)은 하지 않음. 체인의 해소 확인 재측정에서 확인
+- 백업: 고친 파일 옆 *.bak_20261201_scp28u9
+- FE 가이드: FE_GUIDE_20261201_2236.md(G1, G2). fixlist.csv 에 이 3행이 없음. 다음 문서 단계가 행을 만든 뒤 보류(가이드) 표시 대상
+- 재측정 중 새로 나온 사실 검토 1행(FACT-da4ad613, lock_rules.csv LOT_SIZE, FindInput cs:444 EditButton 호출의 잠금 해제 행 없음)은 해소 원장 고정 뒤 행이라 다음 CheckList 대상

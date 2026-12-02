@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1955,
-  "at": "2026-11-27T03:17:02.634Z",
+  "dur": 1498,
+  "at": "2026-11-30T14:01:37.545Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 877,
-  "at": "2026-11-27T03:17:06.470Z",
+  "dur": 546,
+  "at": "2026-11-30T14:01:40.992Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -33,8 +33,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1952,
-  "at": "2026-11-27T03:17:09.510Z",
+  "dur": 1585,
+  "at": "2026-11-30T14:01:43.175Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -46,8 +46,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2006,
-  "at": "2026-11-27T03:17:13.937Z",
+  "dur": 1484,
+  "at": "2026-11-30T14:01:46.748Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -59,8 +59,8 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 101,
-  "at": "2026-11-27T03:17:16.517Z",
+  "dur": 86,
+  "at": "2026-11-30T14:01:48.665Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -72,8 +72,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1912,
-  "at": "2026-11-27T03:17:19.331Z",
+  "dur": 1388,
+  "at": "2026-11-30T14:01:50.928Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -85,8 +85,8 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 95,
-  "at": "2026-11-27T03:17:21.671Z",
+  "dur": 89,
+  "at": "2026-11-30T14:01:52.887Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -98,8 +98,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2052,
-  "at": "2026-11-27T03:17:24.763Z",
+  "dur": 1490,
+  "at": "2026-11-30T14:01:55.432Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  },
@@ -111,8 +111,8 @@
   "postData": "{\"country\":\"\",\"city\":\"ADCAN\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 101,
-  "at": "2026-11-27T03:17:27.113Z",
+  "dur": 91,
+  "at": "2026-11-30T14:01:57.408Z",
   "user": "minyonglee1",
   "test": "@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY"
  }

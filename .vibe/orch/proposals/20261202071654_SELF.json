@@ -1,0 +1,30 @@
+{
+  "id": "20261202071654_SELF",
+  "at": "2026-12-02T07:16:54+09:00",
+  "ms": 1796163414443,
+  "source": "self",
+  "status": "pending",
+  "sig": "session_work_scan.py 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 n 풀지 못한 쓰기 n으로 사라지는 결함",
+  "title": "session_work_scan.py: 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 0, 풀지 못한 쓰기 0으로 사라지는 결함",
+  "evidence": "입력 S16|W|G|VM. 세션 1a09d305 요청 'vmo batch job 의 경우에도 동시작업 10개 까지 할 수 있도록 수정해주세요'(12-01 07:13), 'VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요'(12-01 09:18). 앞 요청은 07:19:29 par10.py 로, 뒤 요청은 09:22:17 작성, 09:37:27 실행 parnow.py 로 orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js 를 고쳤음(뒤 요청은 workbench.js 도, CHANGELOG 절에 파일 이름 있음). session_work_state.json 의 같은 세션 edlog 에는 07:26:32, 09:44:18 CHANGELOG.md 만 있고 unres 에 07:19:29, 09:22:17 이 없음. 스크립트 꼴: for f,L in E.items(): p=os.path.join(R,*f.split('/')) … out[p]=s / for p,s in out.items(): open(p,'w'). 원인 ① session_work_scan.py:432-435 bind 가 키가 글자가 아니면 사전에 넣지 않아 out 이 빈 사전이 되고, :466-469 반복이 0번 돌아 open 을 보지 못함 ② :556-557 os.path.join 이 *f.split('/') 를 값 1개(None)로 받아 풀지 못함(:540, split 처리 없음) ③ :501-505 사전 글의 키도 같음. 측정 12-02: 입력 세션 13개의 11-25 09:00 뒤 open 쓰기 스크립트 732건에 cmd_edits 를 돌려 파일, 저장소 밖 파일, 풀지 못한 쓰기가 전부 빈 것 3건(11-30T22:19:29 par10.py, 12-01T00:22:17 parnow.py, 12-01T14:23:59 cmpatch.py, UTC). 같은 세션의 dup.py(11-30T22:39:59)는 jobs.js, job-runner.js 로 잡힘.",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 키를 풀지 못한 사전 항목을 버려 쓰기가 집계에서 사라짐. 후: ① bind 와 ast.Dict 가 풀지 못한 키를 '모르는 키' 1개로 사전에 남김. items, keys 반복에서 값 None 으로 나와 open(None,'w') 가 풀지 못한 쓰기 1건이 됨. get, 첨자 읽기, sorted(사전)이 모르는 키 때문에 오류를 내지 않게 함 ② 글자 값의 split(글자 인자)과 호출의 * 인자 펼치기를 풀어 os.path.join(R,*f.split('/')) 를 경로로 만듦. 그 밖의 식은 종전대로 풀지 못함 ③ REC_V 를 1 올려 옛 상태를 다시 읽음. 대기 안 20261201130154_SELF(write_text 등 6종 추가)도 같은 파일과 REC_V 를 고치므로 고치기 직전에 다시 읽고 REC_V 는 그때 값에서 1 올림",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS. 시험 추가: os.path.join(R,*f.split('/')) 를 키로 모아 items() 로 쓰는 스크립트 = jobs.js 등 편집, R=sys.argv[1] 이면 편집 0과 풀지 못한 쓰기 1, 키를 아는 종전 시험(명령 편집 ①~⑬) 결과 같음. 실기록 재현: 1a09d305 의 par10.py 호출(11-30T22:19:29 UTC)에서 cmd_edits 가 orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js 를 돌려주고 parnow.py(12-01T00:22:17 UTC)는 풀지 못한 쓰기 1. 위 732건을 다시 돌려 전부 빈 것 0건. python tools/Harness/verify/session_work_scan.py --out <임시 json> 생성. python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌리고 _ENGINE_MASTER.md 추가 줄 삭제. 다음 실행이 REC_V 차이로 상태를 다시 읽음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "실기록 재현 3건이고 원인은 CePy 사전 처리 1곳. 명령 편집 집계(20261130183519_SELF_2) 반영 뒤 나온 첫 결함",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM|dict_key_silent",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

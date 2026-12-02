@@ -10,6 +10,7 @@ let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { 
 let getPaths = null; let opts = {}; let notifier = null; let timer = null; let running = null; let onDone = null;
 const P = () => getPaths();
 const DEF = { consultEnabled: true, consultEveryDays: 1, consultMaxPerRun: 6 };
+const WAIT_REC_MS = 5 * 60000;
 const two = n => String(n).padStart(2, '0');
 const nowLocal = ms => { const d = ms ? new Date(ms) : new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
@@ -106,8 +107,9 @@ function buildPrompt(c, known, topic) {
     '',
     '마지막 출력은 JSON 코드 블록 1개다.',
     (() => { try { return require('./orch-improve').IMPACT_RULE; } catch { return ''; } })(),
+    require('./orch-proptarget').FIELDS_RULE,
     '```json',
-    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "before_after": "", "verify": "", "rollback": "", "plain": "" } ] }',
+    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "plain": "" } ] }',
     '```',
     '',
     `[이미 올라온 개선안 ${known.length}건]`, known.length ? JSON.stringify(known, null, 1) : '없음',
@@ -140,13 +142,14 @@ async function run(manual, topic) {
     // 2026-11-26 사용자 지적('컨설팅을 누르고 주제를 입력했는데 반응이 없음'): 에이전트 자리가 다른 일(개선안 반영, 사건 조치)에 쓰이면 종전에는 '에이전트 사용 중'으로 바로 끝났음
     //   → 자리가 날 때까지 20초마다 다시 시도(최대 orch.consultWaitMin, 기본 60분). 기다리는 동안 meta().runWait 에 사유를 두어 Overall Review 카드가 '대기 중'으로 그림
     const waitEnd = Date.now() + Number(c.consultWaitMin || 60) * 60000; let r;
+    let waitWhy = '', waitMs = 0; // 2026-12-01 개선안 20261130215843_VISION_2: consult.wait 기록은 첫 대기, 사유가 바뀔 때, 같은 사유면 5분마다 1줄(종전 20초마다 1줄)
     for (;;) {
       r = await agent.withLock('consult', async () => { cev('consult.start', {}); if (agent.say) agent.say('start', { id: 'consult', text: 'VMO 컨설팅 검토. 컨설턴트 겸 수석 엔지니어 입장에서 VM 전체 진단·로드맵·개선안' }); { const rp0 = rolePrompt(c, topic); if (rp0.sk.missing.length && agent.say) agent.say('note', { text: `컨설팅 역할 스킬 못 찾음: ${rp0.sk.missing.join(', ')}(찾는 곳 ~/.claude/skills, .claude/skills, ~/.agents/skills, ~/.claude/plugins). 역할 기준만으로 진단하고 보고서에 적음` }); } const r0 = await agent.runClaude(buildPrompt(c, known, topic), { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
         // 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션에 고친 JSON 만 1회 다시 요청함(자리를 쥔 채)
         if (r0 && r0.ok && agent.jsonOrRetry) r0.jr = await agent.jsonOrRetry(r0, { label: 'VMO 컨설팅 검토', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep', 'Skill'] });
         return r0; });
       if (!(r && r.busy) || Date.now() > waitEnd) break;
-      runWait = r.limit ? `AI 주간 한도 멈춤(${r.why || ''})` : '에이전트가 다른 일 중'; cev('consult.wait', { why: runWait }); if (onDone) { try { onDone({ waiting: true }); } catch (e) { errlog.note('orch-consult', 'onWait', e); } }
+      runWait = r.limit ? `AI 주간 한도 멈춤(${r.why || ''})` : '에이전트가 다른 일 중'; if (runWait !== waitWhy || Date.now() - waitMs >= WAIT_REC_MS) { waitWhy = runWait; waitMs = Date.now(); cev('consult.wait', { why: runWait }); } if (onDone) { try { onDone({ waiting: true }); } catch (e) { errlog.note('orch-consult', 'onWait', e); } }
       await new Promise(res => setTimeout(res, 20000));
     }
     runWait = '';

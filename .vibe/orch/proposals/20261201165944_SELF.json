@@ -1,0 +1,29 @@
+{
+  "id": "20261201165944_SELF",
+  "at": "2026-12-01T16:59:44+09:00",
+  "ms": 1796111984301,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_perf_job.js 에 일괄 파일 시험 추가 블록 순서 un m 제외 spool 오류 줄 실패 집계",
+  "title": "t_perf_job.js 에 일괄 파일 시험 추가(블록 순서, U4-M 제외, SPOOL, 오류 줄 실패 집계)",
+  "evidence": "반영으로 write_out, call_block, verify 동작이 바뀌었으나 test/t_perf_job.js 가 targets 밖이라 고치지 않음",
+  "targets": [
+    "tools/VibeManager/test/t_perf_job.js"
+  ],
+  "before_after": "perf_check 를 불러 batch_text, call_block 결과를 확인하는 항목 추가",
+  "verify": "node tools/VibeManager/test/t_perf_job.js",
+  "rollback": "백업 파일",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225442_SELF_2",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

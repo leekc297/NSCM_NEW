@@ -1,0 +1,40 @@
+{
+  "id": "20261201_105105_R12_ALL_2",
+  "at": "2026-12-01T10:51:05+09:00",
+  "ms": 1796089865834,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U28 VMO 상황판이 그린 AI 주간 한도 값이 마지막 정상 조회보다 90분 오래됨",
+  "screen": "",
+  "sig": "R12|S13|U28|aiUsageShown|ui",
+  "count": 1,
+  "repeat": null,
+  "detail": "웹뷰 보고 2026-12-01 10:49 기준 시각 2026-12-01 09:10 8% (출처 api) · ai_usage_state.json lastOk 2026-12-01 10:41 · 화면에 보낼 값 기준 2026-12-01 10:41 · 허용 2분",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U28|aiUsageShown|ui",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-01T11:14:59+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-01T11:24:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-01T11:14:59+09:00"
+  },
+  "progressAt": "2026-12-01T11:14:59+09:00"
+}

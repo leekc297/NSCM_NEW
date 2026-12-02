@@ -1,0 +1,64 @@
+{
+ "id": "SYS0012",
+ "name": "Auth Approval",
+ "menuPath": "Authority > Auth Mgmt > Auth Approval",
+ "route": "authority/auth-mgmt/auth-approval",
+ "asisId": "SCM0009",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 15:33",
+ "fp": "e10147aa58740ad9",
+ "captures": [
+  {
+   "file": "captures/SYS0012.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0012.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/authority/src/pages/auth-approval/auth-approval.constants.ts",
+  "nscm-fe/features/authority/src/pages/auth-approval/auth-approval.types.ts",
+  "nscm-fe/features/authority/src/pages/auth-approval/AuthApproval.tsx",
+  "nscm-fe/features/authority/src/pages/auth-approval/components/AuthApprovalForm.module.scss",
+  "nscm-fe/features/authority/src/pages/auth-approval/components/AuthApprovalForm.tsx",
+  "nscm-fe/features/authority/src/pages/auth-approval/components/AuthApprovalGrid.tsx",
+  "nscm-fe/features/authority/src/pages/auth-approval/components/AuthRejectPopup.module.scss",
+  "nscm-fe/features/authority/src/pages/auth-approval/components/AuthRejectPopup.tsx",
+  "nscm-fe/features/authority/src/pages/auth-approval/index.ts",
+  "nscm-fe/features/authority/src/pages/auth-approval/useAuthApprovalStore.ts"
+ ],
+ "pageDir": "nscm-fe/features/authority/src/pages/auth-approval",
+ "docs": [
+  "Doc/verify/SYS0012/mapping_trace.csv",
+  "Doc/asisfacts/screens/SCM0009/SCM0009_summary.md",
+  "Doc/asislive/SCM0009/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0012/facts/procs/PKG_SYS0012.P_SYS0012_APPROVE.sql",
+  "Doc/UIDesign/SYS0012/facts/procs/PKG_SYS0012.P_SYS0012_REJECT.sql",
+  "Doc/UIDesign/SYS0012/facts/procs/PKG_SYS0012.P_SYS0012_GET_APPROVAL_LIST.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0012.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 9,
+  "E": 4,
+  "S": 5,
+  "B": 1,
+  "P": 1,
+  "M": 5,
+  "L": 2
+ },
+ "tobeCounts": {
+  "W": 3,
+  "B": 3,
+  "G": 1,
+  "M": 7,
+  "E": 11,
+  "P": 1
+ },
+ "wiring": 3,
+ "noSource": []
+}

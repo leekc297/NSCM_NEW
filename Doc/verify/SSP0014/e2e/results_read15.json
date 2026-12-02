@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 화면샷\\ 패널\\+헤더\\ 띠\\ 1920/1366(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 편집\\ 모드\\ 구분\\(D1\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SSP0014\\ @trace\\ G4\\ 조회조건\\ 팝업\\ 버튼\\(BTN\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ TO\\-BE\\ 칸\\ 버튼(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 조회조건\\ 팝업\\ 정적\\ aria(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 조회조건\\ 초기값·Division\\ 변경\\ 뒤\\ Version\\(G6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 버튼\\ 경로\\ 메시지·모달\\ 조건\\(E4·B3·B4·G4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ Team\\ 값\\ 덤프\\(B8\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 셀\\ 편집\\ 표시·값\\ 유지\\(A2·F6\\)(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 조회조건\\ 패널·버튼\\ 바\\ aria\\ ×Div(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SSP0014\\ @verify\\ 조회조건\\ 초기값·Division\\ 변경\\ 뒤\\ Version\\(G6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 화면\\ 틀\\(J4\\ 메뉴\\ 오픈·탭\\ 이름\\ ·\\ G4\\ 돋보기\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 셀\\ 편집\\ 표시·값\\ 유지\\(A2·F6\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SSP0014\\ @trace\\ G4\\ 조회조건\\ 팝업\\ 버튼\\(BTN\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ TO\\-BE\\ 칸\\ 버튼(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 숫자\\ 표시\\ 형식\\(H8\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 0\\ 표시\\ 규칙\\(H8\\)(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 조회조건\\ 패널·버튼\\ 바\\ aria\\ ×Div(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 주\\ Bucket\\ 입력\\ →\\ 일자\\ 배분\\(F9\\)\\ —\\ 사업부\\ 기본\\ 요일\\ 1일\\ 전량\\ ·\\ 주\\ 합계\\ =\\ 입력값\\ ·\\ 원복(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 셀\\ 연쇄\\ 초기화\\(C2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 실적\\ 구간\\ 색\\(H2\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SSP0014\\ @trace\\ BTN\\ 팝업\\ 경로\\(F4·E4·G1\\)\\ =\\ AS\\-IS\\ 버튼\\ →\\ 팝업\\ →\\ OK\\ →\\ 후속\\ 메서드(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 권한별\\ 편집\\ 구간\\(J3\\)\\ —\\ GROUP\\ 조건이\\ 있는\\ AS\\-IS\\ 잠금\\ 규칙을\\ 다른\\ 권한\\ 계정으로\\ 재평가(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 재조회\\ 하위\\ 시트\\ 초기화\\(A4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 컬럼\\ 설정\\ 필수\\ 컬럼\\(K2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 문서\\ 표시\\ 문구\\(H5\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 기간\\ 동적\\ 컬럼\\(A8\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 문서\\ 조건별\\ 버튼·컬럼\\ 노출\\(K4·A5\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,7 +116,7 @@
         {
           "title": "@snap 스냅샷 형상 검사",
           "file": "_snap.spec.ts",
-          "line": 64,
+          "line": 66,
           "column": 6,
           "specs": [
             {
@@ -144,20 +138,14 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5912,
+                      "duration": 5327,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:11:15.793Z",
+                      "startTime": "2026-12-01T11:34:55.455Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-조회조건-패널·버튼-바-aria-×Div-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -165,127 +153,7 @@
               ],
               "id": "6de4c50016f8c51fc199-74c995e979b472a2d796",
               "file": "_snap.spec.ts",
-              "line": 70,
-              "column": 7
-            },
-            {
-              "title": "@snap 조회조건 팝업 정적 aria",
-              "ok": true,
-              "tags": [
-                "snap",
-                "snap"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 28022,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\snap\\received\\팝업_Model_Nickname.aria.yml — UNKNOWN\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T18:11:26.221Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-조회조건-팝업-정적-aria-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "6de4c50016f8c51fc199-95b89906c95d0086fb4b",
-              "file": "_snap.spec.ts",
-              "line": 126,
-              "column": 7
-            },
-            {
-              "title": "@snap 화면샷 패널+헤더 띠 1920/1366",
-              "ok": true,
-              "tags": [
-                "snap",
-                "snap"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 9583,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T18:11:57.738Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "SSP0014\\snap\\golden\\화면샷_1920-expected.png",
-                          "contentType": "image/png",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\snap\\golden\\화면샷_1920.png"
-                        },
-                        {
-                          "name": "SSP0014\\snap\\golden\\화면샷_1920-actual.png",
-                          "contentType": "image/png",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SSP0014\\snap\\golden\\화면샷_1920-actual.png"
-                        },
-                        {
-                          "name": "SSP0014\\snap\\golden\\화면샷_1920-diff.png",
-                          "contentType": "image/png",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SSP0014\\snap\\golden\\화면샷_1920-diff.png"
-                        },
-                        {
-                          "name": "SSP0014\\snap\\golden\\화면샷_1366-expected.png",
-                          "contentType": "image/png",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\snap\\golden\\화면샷_1366.png"
-                        },
-                        {
-                          "name": "SSP0014\\snap\\golden\\화면샷_1366-actual.png",
-                          "contentType": "image/png",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SSP0014\\snap\\golden\\화면샷_1366-actual.png"
-                        },
-                        {
-                          "name": "SSP0014\\snap\\golden\\화면샷_1366-diff.png",
-                          "contentType": "image/png",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\SSP0014\\snap\\golden\\화면샷_1366-diff.png"
-                        },
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_snap--snap-스냅샷-형상-검사-snap-화면샷-패널-헤더-띠-1920-1366-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "6de4c50016f8c51fc199-0bf4274e8a15b8e9e175",
-              "file": "_snap.spec.ts",
-              "line": 149,
+              "line": 72,
               "column": 7
             }
           ]
@@ -302,9 +170,45 @@
         {
           "title": "검증엔진 SSP0014 @trace",
           "file": "_trace.spec.ts",
-          "line": 347,
+          "line": 742,
           "column": 6,
           "specs": [
+            {
+              "title": "BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드",
+              "ok": true,
+              "tags": [
+                "trace"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:05.175Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "61ae7fb993b6ecef23da-9e63d527db533b49cb2d",
+              "file": "_trace.spec.ts",
+              "line": 3599,
+              "column": 7
+            },
             {
               "title": "G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼",
               "ok": true,
@@ -323,20 +227,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6062,
+                      "duration": 9278,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] SSP0014 G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 : 화면 열기 조회 요청 다름, 주소로 다시 엶\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:12:11.871Z",
+                      "startTime": "2026-12-01T11:35:05.469Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_trace-검증엔진-SSP0014-trace--1331c-튼-BTN-AS-IS-버튼-→-TO-BE-칸-버튼-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -344,7 +246,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-887202eac8cfc5477f67",
               "file": "_trace.spec.ts",
-              "line": 2751,
+              "line": 3688,
               "column": 7
             }
           ]
@@ -361,9 +263,117 @@
         {
           "title": "정합검증 SSP0014 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
+            {
+              "title": "기간 동적 컬럼(A8)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 474,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:15.115Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-2c8255ee8d4d046029f3",
+              "file": "_verify.spec.ts",
+              "line": 2480,
+              "column": 7
+            },
+            {
+              "title": "셀 연쇄 초기화(C2)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 385,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:15.634Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-48982ba2a412faa9f572",
+              "file": "_verify.spec.ts",
+              "line": 2684,
+              "column": 7
+            },
+            {
+              "title": "컬럼 설정 필수 컬럼(K2)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 391,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:16.055Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-063d54c95f7cba373441",
+              "file": "_verify.spec.ts",
+              "line": 2751,
+              "column": 7
+            },
             {
               "title": "조회조건 초기값·Division 변경 뒤 Version(G6)",
               "ok": true,
@@ -382,20 +392,14 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6489,
+                      "duration": 6250,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:12:21.641Z",
+                      "startTime": "2026-12-01T11:35:16.478Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_verify-정합검증-SSP0014-verif-8455c-값·Division-변경-뒤-Version-G6--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -403,18 +407,18 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-513e024f5bd785fed65b",
               "file": "_verify.spec.ts",
-              "line": 2583,
+              "line": 2951,
               "column": 7
             },
             {
-              "title": "Team 값 덤프(B8)",
+              "title": "실적 구간 색(H2)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 240000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -424,39 +428,33 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6966,
+                      "duration": 306,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:12:31.340Z",
+                      "startTime": "2026-12-01T11:35:26.353Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_verify-정합검증-SSP0014-verify-Team-값-덤프-B8--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-15f83f0e3e09ad3f2ced",
+              "id": "d557cdbda6ec1bc6afb1-bb960c6000f370b02ed3",
               "file": "_verify.spec.ts",
-              "line": 2593,
+              "line": 3086,
               "column": 7
             },
             {
-              "title": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)",
+              "title": "숫자 표시 형식(H8)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 600000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -466,39 +464,33 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7343,
+                      "duration": 330,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:12:42.298Z",
+                      "startTime": "2026-12-01T11:35:26.696Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_verify-정합검증-SSP0014-verify-버튼-경로-메시지·모달-조건-E4·B3·B4·G4--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-3079fd5809cfef3db30b",
+              "id": "d557cdbda6ec1bc6afb1-bd96880264efff668bde",
               "file": "_verify.spec.ts",
-              "line": 2645,
+              "line": 3121,
               "column": 7
             },
             {
-              "title": "편집 모드 구분(D1)",
+              "title": "문서 표시 문구(H5)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 300000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -508,28 +500,94 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7534,
+                      "duration": 338,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:12:55.364Z",
+                      "startTime": "2026-12-01T11:35:27.054Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_verify-정합검증-SSP0014-verify-편집-모드-구분-D1--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-d3b6d9ac8166b68c217b",
+              "id": "d557cdbda6ec1bc6afb1-c925ceca6388ff2f7bb8",
               "file": "_verify.spec.ts",
-              "line": 2701,
+              "line": 3130,
+              "column": 7
+            },
+            {
+              "title": "0 표시 규칙(H8)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:27.424Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-3f4b1c26e20a518f2834",
+              "file": "_verify.spec.ts",
+              "line": 3406,
+              "column": 7
+            },
+            {
+              "title": "문서 조건별 버튼·컬럼 노출(K4·A5)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 294,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:27.769Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-53f227e1ee75658a6369",
+              "file": "_verify.spec.ts",
+              "line": 3413,
               "column": 7
             },
             {
@@ -550,20 +608,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6753,
+                      "duration": 9139,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[세션 공유] SSP0014 셀 편집 표시·값 유지(A2·F6): 화면 열기 조회 요청 다름, 주소로 다시 엶\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:13:06.297Z",
+                      "startTime": "2026-12-01T11:35:28.091Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read15\\artifacts\\_verify-정합검증-SSP0014-verify-셀-편집-표시·값-유지-A2·F6--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -571,7 +627,151 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-83f4cbf820ee5e9ec533",
               "file": "_verify.spec.ts",
-              "line": 3041,
+              "line": 3420,
+              "column": 7
+            },
+            {
+              "title": "재조회 하위 시트 초기화(A4)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:37.277Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-c910c0a129d948b2e4ab",
+              "file": "_verify.spec.ts",
+              "line": 3458,
+              "column": 7
+            },
+            {
+              "title": "화면 틀(J4 메뉴 오픈·탭 이름 · G4 돋보기)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:37.587Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-b7e51c9b70bc4d49ce79",
+              "file": "_verify.spec.ts",
+              "line": 3552,
+              "column": 7
+            },
+            {
+              "title": "주 Bucket 입력 → 일자 배분(F9) — 사업부 기본 요일 1일 전량 · 주 합계 = 입력값 · 원복",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 278,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:46.117Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-80b4d4a29215cbfab7f7",
+              "file": "_verify.spec.ts",
+              "line": 3791,
+              "column": 7
+            },
+            {
+              "title": "권한별 편집 구간(J3) — GROUP 조건이 있는 AS-IS 잠금 규칙을 다른 권한 계정으로 재평가",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 185,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:35:46.422Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-b0f3ae4ae47cebec10c0",
+              "file": "_verify.spec.ts",
+              "line": 3860,
               "column": 7
             }
           ]
@@ -581,9 +781,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T18:11:13.283Z",
-    "duration": 123531.711,
-    "expected": 9,
+    "startTime": "2026-12-01T11:34:54.169Z",
+    "duration": 55731.269,
+    "expected": 17,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

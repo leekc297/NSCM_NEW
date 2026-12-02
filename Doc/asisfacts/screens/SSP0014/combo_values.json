@@ -1,6 +1,6 @@
 {
  "screen": "SSP0014",
- "generated": "2026-11-25 03:00:47",
+ "generated": "2026-12-01 20:14:30",
  "vars": {
   "dtFromSite": {
    "sp": "UP_FX_GetCommonDataList_SCP",
@@ -13,14 +13,27 @@
    "ref": "SSP0014_ShipmentModelPIC.cs:203 ← SSP0014_ShipmentModelPIC.cs:202",
    "unresolved": "실행 중에만 정해지는 인자: @Param1"
   },
-  "<meta Data.Type.LookupCommon>": {
+  "<meta Data.Type.LookupCommon OPERATION_GROUP>": {
    "sp": "UP_FX_GetCommonDataList",
    "code": "LookupCommon",
    "targets": [
     "GRID:OPERATION_GROUP"
    ],
-   "ref": "SCM_MST_SHEET_COLUMNS SSP0014/Shipment Model PIC/OPERATION_GROUP ← SCM_MST_SHEET_COLUMNS SSP0014/Shipment Model PIC/OPERATION_GROUP",
-   "rows": []
+   "ref": "SCM_MST_SHEET_COLUMNS SSP0014/Shipment Model PIC/OPERATION_GROUP ← SCM_MST_SHEET_COLUMNS SSP0014/Shipment Model PIC/OPERATION_GROUP ATTRIBUTE1~5 · SpreadInfo.cs:1975-1981",
+   "rows": [
+    {
+     "CODE": "P",
+     "NAME": "Pack"
+    },
+    {
+     "CODE": "A",
+     "NAME": "Cell"
+    },
+    {
+     "CODE": "E",
+     "NAME": "Electrode"
+    }
+   ]
   }
  }
 }

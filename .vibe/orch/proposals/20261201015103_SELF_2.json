@@ -1,0 +1,145 @@
+{
+  "id": "20261201015103_SELF_2",
+  "at": "2026-12-01T01:51:03+09:00",
+  "ms": 1796057463962,
+  "source": "self",
+  "status": "applied",
+  "sig": "탐지기 자체 오탐 점검 fn sn 판정 결함 탐지와 진행 기록 남은 일 탐지에 예외 종류별 표본 점검",
+  "title": "탐지기 자체 오탐 점검(F6): S16 판정 결함 탐지와 진행 기록 남은 일 탐지에 예외, 종류별 표본 점검",
+  "evidence": "Doc/verify/_REPORT_session_vs_detector_20261130.md 6절 F6. 근거 T692, T709, 3절 D1 설명 줄 3회, U30. 같은 절 '지금 탐지' = 잠금은 L5, S16 과 D1 은 없음",
+  "targets": [
+    "tools/Harness/verify/checker_defect_scan.py",
+    "tools/Harness/verify/improve_discover.py"
+  ],
+  "before_after": "전: 예외 행과 종류가 실제 문장을 가리는지, 오탐하는지 보는 점검이 잠금 해석(L5)에만 있음. 후: 종류(K1~K6, D1)마다 잡혀야 할 표본과 잡히면 안 되는 표본을 --selftest 에 두고, 예외 행이 0행을 가리면 경고로 냄. 옵션 사고(R281)는 T6 이 보므로 넣지 않음",
+  "verify": "python tools/Harness/verify/checker_defect_scan.py --selftest, improve_discover.py --selftest ALL PASS. 표본 1건을 뒤집으면 FAIL 이 나는지 확인",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T13:43:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T13:51:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1344"
+    },
+    {
+      "at": "2026-12-01T13:51:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 13:55:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201135538_SELF"
+    },
+    {
+      "at": "2026-12-01T14:04:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T14:04:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(13:52:43 이전 실행): 두 파일 --selftest ALL PASS. 반영 뒤: 두 파일 --selftest ALL PASS. 2026-12-01 13:54:59~13:55:17 f6_check.py: 'C ignore_zero []', 'D ignore_zero 7 / 18 errors []', 표본 뒤집기 rc 1 두 건, 두 파일 CR 0, 0x08 0 · 변경 22개 파일 · 대상 목록 밖 변경 13개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T13-51-54_20261201015103SELF2_claude_orch.log",
+      "sec": 219,
+      "costUsd": 1.7237898,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_112040",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796100222362,
+  "autoFp": "20a0c1a7ab",
+  "applyStartMs": 1796100714200,
+  "verifyJudge": {
+    "at": "2026-12-01T13:55:39+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1344",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796101460824,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/checker_defect_scan.py --selftest: 반영 전 ALL PASS(F6 표본 0건) → 반영 뒤 ALL PASS(F6 15줄 PASS). python tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS(F6 표본 0건) → 반영 뒤 ALL PASS(F6 12줄 PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python f6_check.py 로 표본 0 의 기대값을 메모리에서 뒤집고 selftest() 실행. SAMPLES flipped rc 1 'FAIL F6 종류별 표본 K1~K6(실제 예외 행 적용) K1 표본 0 오탐', D1_SAMPLES flipped rc 1 'FAIL F6 D1 표본(실제 예외 행 적용) D1 표본 0 오탐'. 반영 전에는 표본 목록이 없어 뒤집을 대상 없음. selftest 안에서도 표본 20건을 1건씩 뒤집어 어긋남 1건을 확인함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/checker_defect_scan.py",
+      "tools/Harness/verify/improve_discover.py"
+    ],
+    "verify_result": "반영 전(13:52:43 이전 실행): 두 파일 --selftest ALL PASS. 반영 뒤: 두 파일 --selftest ALL PASS. 2026-12-01 13:54:59~13:55:17 f6_check.py: 'C ignore_zero []', 'D ignore_zero 7 / 18 errors []', 표본 뒤집기 rc 1 두 건, 두 파일 CR 0, 0x08 0",
+    "note": "전체 시험(run_all.js, engine_selfcheck.py)은 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트 대상",
+    "followups": [
+      {
+        "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 7건 정리",
+        "evidence": "2026-12-01 13:54:59 improve_discover.scan(3) ignore_zero 7/18: unverified_resolve.py:KeyError 'order', session:e0c530f6 hold 안, ENGINE_MASTER '실제 동시 작업자 수', session:4f30164e 3행(이전 판과의 차이, facts_scan.py 20261129062611_SELF, 새 orch-verify.js), session:cb30e3d5 exit 1. 3일 기간과 ENGINE_MASTER 끝 150줄 밖으로 나간 행인지는 미확인",
+        "targets": [
+          "tools/Harness/rules/improve_discover_ignore.csv"
+        ],
+        "before_after": "전: 가린 건수 0 예외 행 7건 남음. 후: 행마다 기간이 지난 것인지 정규식이 문장과 안 맞는 것인지 확인하고 기간이 지난 행만 뺌",
+        "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS, scan(3) 의 ignore_zero 건수 감소와 D1, D2, D7 묶음 수 증가 0",
+        "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201015103_SELF_2"
+}

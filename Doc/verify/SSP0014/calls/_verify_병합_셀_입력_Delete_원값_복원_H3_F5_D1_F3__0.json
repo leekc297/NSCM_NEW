@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 427,
-  "at": "2026-11-24T18:11:59.115Z",
-  "user": "jssbae",
+  "rows": 8615,
+  "dur": 279,
+  "at": "2026-12-01T11:25:56.720Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 590,
-  "at": "2026-11-24T18:12:02.672Z",
-  "user": "jssbae",
+  "dur": 352,
+  "at": "2026-12-01T11:26:00.094Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"user\":\"eunjin.choi\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 134,
-  "at": "2026-11-24T18:12:03.781Z",
-  "user": "jssbae",
+  "dur": 97,
+  "at": "2026-12-01T11:26:00.998Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"user\":\"eunjin.choiX\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 1,
-  "dur": 171,
-  "at": "2026-11-24T18:12:03.882Z",
-  "user": "jssbae",
+  "dur": 100,
+  "at": "2026-12-01T11:26:01.083Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"user\":\"eunjin.choi\",\"ssoUserYn\":\"N\"}",
   "status": 200,
   "rows": 2,
-  "dur": 119,
-  "at": "2026-11-24T18:12:04.399Z",
-  "user": "jssbae",
+  "dur": 107,
+  "at": "2026-12-01T11:26:01.568Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -71,10 +71,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 416,
-  "at": "2026-11-24T18:12:06.449Z",
-  "user": "jssbae",
+  "rows": 8615,
+  "dur": 355,
+  "at": "2026-12-01T11:26:03.227Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 472,
-  "at": "2026-11-24T18:12:09.055Z",
-  "user": "jssbae",
+  "dur": 341,
+  "at": "2026-12-01T11:26:05.695Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -97,10 +97,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 444,
-  "at": "2026-11-24T18:12:11.610Z",
-  "user": "jssbae",
+  "rows": 8615,
+  "dur": 372,
+  "at": "2026-12-01T11:26:07.853Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 484,
-  "at": "2026-11-24T18:12:14.233Z",
-  "user": "jssbae",
+  "dur": 362,
+  "at": "2026-12-01T11:26:10.325Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -123,10 +123,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 436,
-  "at": "2026-11-24T18:12:16.469Z",
-  "user": "jssbae",
+  "rows": 8615,
+  "dur": 274,
+  "at": "2026-12-01T11:26:12.158Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -137,9 +137,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 480,
-  "at": "2026-11-24T18:12:19.018Z",
-  "user": "jssbae",
+  "dur": 352,
+  "at": "2026-12-01T11:26:14.599Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -149,10 +149,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 409,
-  "at": "2026-11-24T18:12:21.095Z",
-  "user": "jssbae",
+  "rows": 8615,
+  "dur": 324,
+  "at": "2026-12-01T11:26:16.580Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -163,9 +163,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 522,
-  "at": "2026-11-24T18:12:23.705Z",
-  "user": "jssbae",
+  "dur": 365,
+  "at": "2026-12-01T11:26:19.037Z",
+  "user": "minyonglee1",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  }
 ]

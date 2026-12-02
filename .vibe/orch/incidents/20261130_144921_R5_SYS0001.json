@@ -1,0 +1,96 @@
+{
+  "id": "20261130_144921_R5_SYS0001",
+  "at": "2026-11-30T14:49:21+09:00",
+  "ms": 1796017761185,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "진행 없음. UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) 로그 10분 무출력",
+  "screen": "SYS0001",
+  "sig": "R5|UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>)",
+  "count": 1,
+  "repeat": null,
+  "detail": "PID 28280 · 실행 10분째",
+  "evidence": {
+    "log": ".vibe\\logs\\2026-11-30T14-39-16_SYS0001_98_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log",
+    "pid": 28280,
+    "quiet_sec": 604,
+    "log_quiet_sec": 604,
+    "trace_quiet_sec": null,
+    "waits": []
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T14:53:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T14:55:47+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: map_screen.csv 16행이 신규 화면 SYS0001의 AS-IS ID를 SYS0001로 적음. 14:39:16 실행은 이를 AS-IS 화면으로 보고(로그 '== SYS0001: AS-IS SYS0001') 분석 자료가 없어 prereq.py:181~185가 AS-IS 파서 전체 실행을 시작함. ui_design.py:113이 하위 출력을 모아 로그가 멈춤. files.csv에 SYS0001 0행이라 끝나도 실패할 실행이었음 · 허용 범위 밖 파일 변경 20개: Doc/gen/DMF0082/FULLRUN.md, Doc/UIDesign/SYS0001/content/_fp.json, Doc/UIDesign/SYS0001/facts/asis_diff.csv, Doc/UIDesign/SYS0001/facts/asis_items.csv, Doc/UIDesign/SYS0001/facts/auth.csv, Doc/UIDesign/SYS0001/facts/calls.csv, Doc/UIDesign/SYS0001/facts/grid.csv, Doc/UIDesign/SYS0001/facts/measures.csv · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T14-53-21_claude_orch.log",
+      "sec": 142,
+      "turns": 75,
+      "costUsd": 1.7168081000000002,
+      "files": []
+    },
+    {
+      "at": "2026-11-30T15:01:02+09:00",
+      "by": "VMO 사후 검증",
+      "what": "다시 실행 판정: 맞음. 다시 실행한 뒤 단계 OK 기록 있음"
+    },
+    {
+      "at": "2026-11-30T15:36:04+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "map_screen.csv 16행이 신규 화면 SYS0001의 AS-IS ID를 SYS0001로 적음. 14:39:16 실행은 이를 AS-IS 화면으로 보고(로그 '== SYS0001: AS-IS SYS0001') 분석 자료가 없어 prereq.py:181~185가 AS-IS 파서 전체 실행을 시작함. ui_design.py:113이 하위 출력을 모아 로그가 멈춤. files.csv에 SYS0001 0행이라 끝나도 실패할 실행이었음",
+    "level": "L2",
+    "levelWhy": "같은 서명 과거 사건 0건, 실행 1건의 결함. 같은 원인의 실제 실패 사례가 2건 미만이라 L3 조건에 해당하지 않음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "수정 코드로 asis_id_of('SYS0001') 호출(읽기)",
+        "result": "('', 'AS-IS 대응 화면 없음(신규 화면)')"
+      },
+      {
+        "grade": "A",
+        "what": "요청 파일 .vibe/orch/stop_requests/orch_20261130_144921_R5_SYS0001.json 으로 SYS0001 다시 실행",
+        "result": "14:55:02 stop-requeue(1회째, 한도 2회). 파서 PID 35468 종료. 준비 단계 14:55:05 OK 2,653ms"
+      }
+    ],
+    "changed_files": [],
+    "verify": "14:55:05 events.jsonl step.end UD.prep SYS0001 status OK exit 0 ms_run 2653. 다시 실행 로그 'SYS0001: AS-IS - (AS-IS 대응 화면 없음(신규 화면))', AS-IS 항목 0, TO-BE 항목 12, 배선 2. plan.json 14:55 생성. 14:55:14 잠금 파일 남음, PID 3156 없음. 2단계 분석 내용 작성 결과는 미확인. calls.csv 행 내용의 10:38 결과와 동일 여부 미확인(행 수 737,818 동일)",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "AS-IS ID 칸이 '신규'인 화면도 신규 화면으로 처리",
+        "level": "L2",
+        "levelWhy": "재발 전 결함 1건. SYS0022 확인 결과 1건",
+        "evidence": "map_screen.csv 9행 '신규,SYS0022,OLAP,신규,...'. 2026-11-30 asis_id_of('SYS0022') 호출 결과 ('신규', '화면 대응표 map_screen.csv'). ui_design.py:98 은 AS-IS ID 가 TO-BE ID 와 같을 때만 신규로 봄. SYS0022 는 화면 제외 규칙(screen_rule) 없음. 이번 작업 J20261130_115214 대상에는 없음",
+        "targets": [
+          "tools/Docs/ui_design.py"
+        ],
+        "before_after": "전: asis_id_of 가 '신규' 를 AS-IS ID 로 돌려주어 prereq.py --docs 가 파서 전체 실행. 후: AS-IS ID 값이 '신규' 이거나 stage 가 '신규' 이고 pack 이 없으면 ('', 'AS-IS 대응 화면 없음(신규 화면)')",
+        "verify": "asis_id_of('SYS0022') 와 asis_id_of('SYS0001') 은 빈 값, asis_id_of('SYS0002') 는 GSCM_USERINFO. 고치기 직전 파일을 다시 읽음(세션 1a09d305 가 고치는 파일)",
+        "rollback": "ui_design.py asis_id_of 해당 줄만 이전 내용으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "shownAt": "2026-11-30T14:55:48+09:00",
+  "shownMs": 1796018148811,
+  "vmoCheck": {
+    "entry": "I20261130_145502_16",
+    "verdict": "ok",
+    "at": "2026-11-30T15:01:02+09:00"
+  }
+}

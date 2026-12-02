@@ -1,0 +1,135 @@
+{
+  "id": "20261130205030_SELF",
+  "at": "2026-11-30T20:50:30+09:00",
+  "ms": 1796039430110,
+  "source": "self",
+  "status": "applied",
+  "sig": "영역 진단에서 올리지 못한 남은 원인이 다음 진단 입력에 다시 오르지 않음",
+  "title": "영역 진단에서 올리지 못한 남은 원인이 다음 진단 입력에 다시 오르지 않음",
+  "evidence": "tools/VibeManager/orch-sessionwork.js:132 진단 입력 fresh 전부를 meta.seen 에 기록함. :88 newItems 는 seen 에 없거나 rows 가 늘어난 묶음만 고름. :127 개선안은 3건까지. :133 summary 를 앞 600자로 잘라 끝에 적은 '남은 원인: key 목록'이 빠짐. 원인이 4개 이상이면 남은 묶음은 건수가 늘 때까지 진단되지 않음(소스 확인, 실행 재현 안 함)",
+  "targets": [
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js"
+  ],
+  "before_after": "전: 입력 묶음 전부 seen 처리, summary 600자. 후: 결과 JSON 의 remaining(key 배열)에 있는 묶음은 seen 에 넣지 않아 다음 진단에 다시 오르고, TAIL 의 결과 형식에 remaining 을 더함. 같은 묶음이 끝없이 되풀이되지 않도록 남긴 횟수 상한을 둠",
+  "verify": "node --check tools/VibeManager/orch-sessionwork.js, node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager 에 remaining 묶음이 다음 입력에 오르는 시험 추가 뒤 ALL PASS",
+  "rollback": "tools/VibeManager/orch-sessionwork.js 와 test/t_orch_sessionwork.js 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T06:26:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:27:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2935, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:23:53), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0626"
+    },
+    {
+      "at": "2026-12-01T06:27:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 06:28:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201062850_SELF"
+    },
+    {
+      "at": "2026-12-01T06:38:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T06:38:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. 새 시험을 반영 전 백업본(orch-sessionwork.js.bak_20261201_self0626)으로 실행: PASS 14건, FAIL 8건(⑥ 전부), 'SOME FAIL' → 반영 뒤 PASS 22건, FAIL 0건, 'ALL PASS'(node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager). 반영 전 ⑥ 첫 시험 출력: remaining 에 적은 k03 이 seen 에 들어감 → 반영 뒤 seen 3개, left {k03:1}. n · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-01T06-27-11_20261130205030SELF_claude_orch.log",
+      "sec": 94,
+      "costUsd": 0.9331639,
+      "files": [
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/judge.py",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104102_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796073974442,
+  "autoFp": "b67fa771bb",
+  "applyStartMs": 1796074031260,
+  "verifyJudge": {
+    "at": "2026-12-01T06:28:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0626",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1796074704397,
+  "synced": [
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-sessionwork.js 출력 없음(오류 없음). node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager = PASS 22건, ALL PASS. 추가 시험 ⑥ 8건에 '다음 진단 입력 = 남은 묶음 1개(건수 그대로)' 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-sessionwork.js",
+      "tools/VibeManager/test/t_orch_sessionwork.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 새 시험을 반영 전 백업본(orch-sessionwork.js.bak_20261201_self0626)으로 실행: PASS 14건, FAIL 8건(⑥ 전부), 'SOME FAIL' → 반영 뒤 PASS 22건, FAIL 0건, 'ALL PASS'(node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager). 반영 전 ⑥ 첫 시험 출력: remaining 에 적은 k03 이 seen 에 들어감 → 반영 뒤 seen 3개, left {k03:1}. node --check: 반영 전 값 미측정 → 반영 뒤 오류 없음. 문장 규칙(python tools/Docs/doc_style.py tools/VibeManager/orch-sessionwork.js --quiet): 호출 문구의 반영 전 0(직접 재지 못함) → '문장 34 | 위반 0'. 첫 편집에서 위반 1건이 나와 문구를 고침. 시각 2026-12-01 06:28:30",
+    "note": "반영 전 값은 편집 전이 아닌 편집 뒤 VMO 백업본으로 잼(편집 전 묶음 명령이 도구 검사에 막힘). 남긴 횟수 상한 3번(LEFT_MAX). 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "followups": [
+      {
+        "title": "진단 결과 JSON 이 없어도 입력 묶음이 전부 seen 처리되어 다시 진단되지 않음",
+        "evidence": "tools/VibeManager/orch-sessionwork.js diagRun: out 이 null 이면 remaining 이 빈 집합이 되어 fresh 전부가 meta.seen 에 기록됨. lastResult 만 '결과 JSON 없음(exit …)'. 소스 확인, 실행 재현 안 함",
+        "targets": [
+          "tools/VibeManager/orch-sessionwork.js",
+          "tools/VibeManager/test/t_orch_sessionwork.js"
+        ],
+        "before_after": "전: 결과 JSON 이 없어도 fresh 전부 seen. 후: 결과 JSON 이 없으면 fresh 전부를 remaining 과 같은 방식(LEFT_MAX 상한)으로 남김",
+        "verify": "node --check tools/VibeManager/orch-sessionwork.js, t_orch_sessionwork.js 에 lastJsonBlock 이 null 일 때 다음 입력에 다시 오르고 상한 뒤 멈추는 시험 추가 뒤 ALL PASS",
+        "rollback": "두 파일 백업본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130205030_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

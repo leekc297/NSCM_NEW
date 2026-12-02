@@ -1,0 +1,60 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,FCST Upload,UPLOAD_SAVE
+ADMIN,System Administrator,FCST Upload,DELETE
+ADMIN,System Administrator,FCST Upload,EXCEL
+ADMIN,System Administrator,FCST Upload,INSERT
+ADMIN,System Administrator,FCST Upload,FORM_DATA
+ADMIN,System Administrator,FCST Upload,SEARCH
+ADMIN,System Administrator,FCST Upload,UPLOAD
+ADMIN,System Administrator,FCST Upload,SAVE
+ADMIN,System Administrator,dayRange,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,FCST Upload,UPLOAD_SAVE
+DM ADMIN,DM Administrator,FCST Upload,DELETE
+DM ADMIN,DM Administrator,FCST Upload,EXCEL
+DM ADMIN,DM Administrator,FCST Upload,INSERT
+DM ADMIN,DM Administrator,FCST Upload,FORM_DATA
+DM ADMIN,DM Administrator,FCST Upload,SEARCH
+DM ADMIN,DM Administrator,FCST Upload,UPLOAD
+DM ADMIN,DM Administrator,FCST Upload,SAVE
+DM ADMIN,DM Administrator,dayRange,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM Planner,DM Planner,FCST Upload,DELETE
+DM Planner,DM Planner,FCST Upload,EXCEL
+DM Planner,DM Planner,FCST Upload,INSERT
+DM Planner,DM Planner,FCST Upload,SAVE
+DM Planner,DM Planner,FCST Upload,FORM_DATA
+DM Planner,DM Planner,FCST Upload,UPLOAD
+DM Planner,DM Planner,FCST Upload,UPLOAD_SAVE
+DM Planner,DM Planner,FCST Upload,SEARCH
+DM Planner,DM Planner,dayRange,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),FCST Upload,INSERT
+DM Planner (W/S),DM Planner (W/S),FCST Upload,SAVE
+DM Planner (W/S),DM Planner (W/S),FCST Upload,SEARCH
+DM Planner (W/S),DM Planner (W/S),FCST Upload,UPLOAD
+DM Planner (W/S),DM Planner (W/S),FCST Upload,FORM_DATA
+DM Planner (W/S),DM Planner (W/S),FCST Upload,UPLOAD_SAVE
+DM Planner (W/S),DM Planner (W/S),FCST Upload,EXCEL
+DM Planner (W/S),DM Planner (W/S),FCST Upload,DELETE
+DM Planner (W/S),DM Planner (W/S),dayRange,SEARCH
+DM Planner (W/S),DM Planner (W/S),spreadTitle,SEARCH
+DM Viewer,DM Viewer,FCST Upload,EXCEL
+DM Viewer,DM Viewer,FCST Upload,SEARCH
+DM Viewer,DM Viewer,dayRange,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,FCST Upload,FORM_DATA
+SCM PI Admin,SCM PI Admin,FCST Upload,SAVE
+SCM PI Admin,SCM PI Admin,FCST Upload,EXCEL
+SCM PI Admin,SCM PI Admin,FCST Upload,SEARCH
+SCM PI Admin,SCM PI Admin,FCST Upload,UPLOAD
+SCM PI Admin,SCM PI Admin,FCST Upload,UPLOAD_SAVE
+SCM PI Admin,SCM PI Admin,FCST Upload,DELETE
+SCM PI Admin,SCM PI Admin,FCST Upload,INSERT
+SCM PI Admin,SCM PI Admin,dayRange,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,FCST Upload,SEARCH
+SSP ADMIN,SSP ADMIN,FCST Upload,EXCEL
+SSP ADMIN,SSP ADMIN,FCST Upload,FORM_DATA
+SSP ADMIN,SSP ADMIN,dayRange,SEARCH
+SSP ADMIN,SSP ADMIN,spreadTitle,SEARCH

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2239,
-  "at": "2026-11-27T02:03:49.908Z",
-  "user": "brightboy",
+  "dur": 1405,
+  "at": "2026-11-30T13:24:07.179Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1273,
-  "at": "2026-11-27T02:03:53.364Z",
-  "user": "brightboy",
+  "dur": 804,
+  "at": "2026-11-30T13:24:10.106Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 3110,
-  "at": "2026-11-27T02:04:02.314Z",
-  "user": "brightboy",
+  "dur": 1481,
+  "at": "2026-11-30T13:24:15.648Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1127,
-  "at": "2026-11-27T02:04:04.362Z",
-  "user": "brightboy",
+  "dur": 624,
+  "at": "2026-11-30T13:24:17.372Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 112970,
-  "at": "2026-11-27T02:04:11.039Z",
-  "user": "brightboy",
+  "dur": 1407,
+  "at": "2026-11-30T13:24:20.470Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 110007,
-  "at": "2026-11-27T02:04:13.039Z",
-  "user": "brightboy",
+  "dur": 560,
+  "at": "2026-11-30T13:24:22.244Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 3412,
-  "at": "2026-11-27T02:06:10.394Z",
-  "user": "brightboy",
+  "dur": 1634,
+  "at": "2026-11-30T13:24:25.641Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -98,9 +98,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 2186,
-  "at": "2026-11-27T02:06:12.453Z",
-  "user": "brightboy",
+  "dur": 736,
+  "at": "2026-11-30T13:24:27.455Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2463,
-  "at": "2026-11-27T02:06:18.651Z",
-  "user": "brightboy",
+  "dur": 1571,
+  "at": "2026-11-30T13:24:31.056Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  },
  {
@@ -124,9 +124,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 951,
-  "at": "2026-11-27T02:06:20.957Z",
-  "user": "brightboy",
+  "dur": 496,
+  "at": "2026-11-30T13:24:32.716Z",
+  "user": "candoism",
   "test": "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)"
  }
 ]

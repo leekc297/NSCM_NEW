@@ -1071,3 +1071,119 @@
 {"run":"RR20261127130216","phase":"serial","file":"_trace.spec.ts","title":"W4 E4 업무 검증 메시지 = AS-IS(저장 차단)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-27T04:04:43.472Z"}
 {"run":"RR20261127131033","phase":"serial","file":"_trace.spec.ts","title":"W4 E4 업무 검증 메시지 = AS-IS(저장 차단)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-27T04:12:59.601Z"}
 {"run":"RR20261127131919","phase":"serial","file":"_trace.spec.ts","title":"H2 조건부 배경색 = AS-IS 행 조건(color_rules)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-27T04:22:49.372Z"}
+{"run":"20261130220750","phase":"serial","file":"_open.spec.ts","title":"화면 열기 1회","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:08:11.081Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"문서 시나리오 1/4","write":true,"blocked":true,"urls":["/api/user/session/lang-cd"],"at":"2026-11-30T13:21:27.298Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"문서 시나리오 3/4","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:21:31.160Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"그리드 컬럼 프로브 — 표시(A5)·기존행/신규행 편집(D1)·입력 후 재편집·콤보 후보(B1·B2)·숫자(E1)·날짜(E2)·다국어(I2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:21:31.605Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Division 컬럼(A5)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:21:40.268Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"저장 경로(F1 실패·H10 취소·H11 로딩·F2 붙여넣기)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:22:56.738Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"월 Bucket 합계(F1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:23:00.296Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:23:28.760Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W4c 정밀 판정 — 판정필요 해소","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:23:51.603Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:23:57.567Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"PCOL 팝업 내부 그리드 컬럼 — H5·A5·D5·H2","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:24:01.309Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:24:33.646Z"}
+{"run":"20261130220745","phase":"read","file":"_snap.spec.ts","title":"@snap 그리드 헤더 텍스트(모델) ×시트","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:24:52.130Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W4 D3 행 조건부 잠금 = AS-IS lock_rules","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:06.143Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"문서 시나리오 4/4","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:07.239Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"필터 항목·연속 조회 본문(K1·G6)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:20.358Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"D6 Insert 위치·상태 = AS-IS","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:20.629Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:32.109Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"조회조건 겹침(H4)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:32.473Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"동적 칸 정렬·방향키 응답(K1·L1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:34.714Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:44.781Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"필터 유지 재조회(K1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:25:50.202Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"레이아웃·조회 묶음(H4·N1·G1·L2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:02.004Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W4d 잔여 판정필요 실측","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:06.212Z"}
+{"run":"20261130220745","phase":"read","file":"_snap.spec.ts","title":"@snap 조회조건 패널·버튼 바 aria ×Div","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:17.926Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W4 M4 팝업 선택값 반영 = AS-IS","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:22.601Z"}
+{"run":"20261130220745","phase":"read","file":"_snap.spec.ts","title":"@snap 조회조건 팝업 정적 aria","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:29.047Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"조회 전 버튼 전제조건(D4) · 화면 진입 다국어(I2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:34.231Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:38.353Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"조회 전 합계·기간 이상값·정렬 Copy(A10·N1·K1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:50.075Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"선택 조회 복수·단일·전체 왕복(G2·B6)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:26:54.467Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Insert 행 Division(D4)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:00.141Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:02.556Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"편집 모드 구분(D1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:16.057Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:28.046Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W4b H3·F5·F3·M3·J1·H4","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:30.878Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"조회조건 콤보 후보 품질(B1·B2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:40.269Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:41.259Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"고정 컬럼(H12)·동적 헤더(A9)·로딩 표시(H11)·팝업 Enter(G10)·특수 버튼(M2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:48.696Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"A6 조회 결과 행 순서 = AS-IS ORDER BY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:27:50.858Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Team 값 덤프(B8)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:00.552Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"후보 갱신(B7) — 저장→콤보 원천 대조(a)·재진입/재조회 시 콤보 재조회(b)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:05.689Z"}
+{"run":"20261130220745","phase":"read","file":"_snap.spec.ts","title":"@snap 화면샷 패널+헤더 띠 1920/1366","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:09.105Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"기간 조건 글자·역전(E2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:14.081Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"G6 조회조건 초기값 = AS-IS 로드 문장","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:19.324Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"W9 대조표 미구현 행 실측","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:22.738Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Division별 조회 오류·콤보 이름(F4·A2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:23.539Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:28.231Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"기간 동적 컬럼(A8)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:32.358Z"}
+{"run":"20261130220745","phase":"read","file":"_trace.spec.ts","title":"G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:34.806Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"셀 연쇄 초기화(C2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:36.238Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"컬럼 설정 필수 컬럼(K2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:40.079Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"셀 편집 표시·값 유지(A2·F6)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:45.096Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"버튼 경로 메시지·모달 조건(E4·B3·B4·G4)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:50.385Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 조회 요청에 들어가는지","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:28:59.571Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"전용 버튼 확인창(M2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:00.427Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Excel 다운로드 내용(H7)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:02.004Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"실적 구간 색(H2)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:04.699Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"숫자 표시 형식(H8)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:08.865Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"문서 표시 문구(H5)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:12.584Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"실전송 건수(A1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:12.642Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"0 표시 규칙(H8)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:16.508Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"합계 값(A3)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:16.550Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"문서 조건별 버튼·컬럼 노출(K4·A5)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:20.189Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"재조회 하위 시트 초기화(A4)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:23.943Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"조회조건 초기값·Division 변경 뒤 Version(G6)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:26.038Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용/해제 행수","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:27.889Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"이름·ID 조건 건수(A1)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:29.638Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"Sum 체크박스(A3)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:32.926Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"그리드 표시 묶음(N1·H8·A5)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:33.797Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"권한별 편집 구간(J3) — GROUP 조건이 있는 AS-IS 잠금 규칙을 다른 권한 계정으로 재평가","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:36.350Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"화면 틀(J4 메뉴 오픈·탭 이름 · G4 돋보기)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:42.515Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"주 Bucket 입력 → 일자 배분(F9) — 사업부 기본 요일 1일 전량 · 주 합계 = 입력값 · 원복","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:45.629Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"상단·하단 그리드 연동(K6) — 상단 행 클릭/더블클릭으로 하단 조회 시 상단 재조회·재렌더(깜빡임) 없음","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:29:54.467Z"}
+{"run":"20261130220745","phase":"read","file":"_verify.spec.ts","title":"조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:30:03.614Z"}
+{"run":"20261130220745","phase":"serial","file":"_trace.spec.ts","title":"W4 E4 업무 검증 메시지 = AS-IS(저장 차단)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:33:14.767Z"}
+{"run":"20261130220745","phase":"serial","file":"_trace.spec.ts","title":"H2 조건부 배경색 = AS-IS 행 조건(color_rules)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:36:22.379Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정리(F1·F2·F4·F6)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:37:16.258Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"저장 세부(F1·F6) — 컬럼별 왕복·0 값 저장","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:44:32.881Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"신규행 검증(E3 컬럼별 필수·E4 키 중복)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:45:11.209Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"입력 검증 저장(E1 음수·소수·E2 날짜·E5 콤보)","write":true,"blocked":false,"urls":["/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:48:25.828Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"Excel 2단계 차단(M1)","write":true,"blocked":false,"urls":["/api/SCP0005/Distribution%20Route/UPLOAD/excel-upload"],"at":"2026-11-30T13:48:54.411Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"Excel 양식·업로드(M1)","write":true,"blocked":false,"urls":["/api/SCP0005/Distribution%20Route/UPLOAD/excel-upload"],"at":"2026-11-30T13:49:49.708Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"언어 전환 문구 덤프(I2)","write":true,"blocked":false,"urls":["/api/user/session/lang-cd"],"at":"2026-11-30T13:50:15.675Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"문서 시나리오 1/4","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:54:06.655Z"}
+{"run":"20261130220745","phase":"serial","file":"_verify.spec.ts","title":"문서 시나리오 2/4","write":true,"blocked":false,"urls":["/api/user/session/lang-cd","/api/SCP0005/route/SAVE/call-proc"],"at":"2026-11-30T13:58:35.663Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"Div 순회 — 조건 활성·노출 · 버튼 · 헤더 재구성 · 조회 파라미터 · 401 · 기본값","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:59:15.014Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"개인화 후보 Div 순회 — Measure 후보·컬럼 필수 표시 = UI Category(Div 별)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:59:23.127Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"Insert — 그룹 차단 · Sort 유지 · 선택 행 위 · 병합 그룹 위","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:59:49.273Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"편집 — AS-IS 규칙(GROUP·행 값)·룩업 시간창 × 계정","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:59:53.056Z"}
+{"run":"2026-11-30T13:58:57.197Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #7 SCM0002_CitybyCountry CELL:TO_COUNTRY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T13:59:53.065Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"헤더 병합 — AS-IS ColumnHeaderSpan ↔ TO-BE 병합 헤더","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:03.454Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"개인화 — 칸 설정 보유/미보유 계정 정렬(EG032)","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:07.129Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:17.555Z"}
+{"run":"2026-11-30T13:59:21.954Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #6 SCM0002_CitybyCountry CELL:TO_CITY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:20.671Z"}
+{"run":"2026-11-30T13:58:57.197Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup PICK SCP0005 #7 SCM0002_CitybyCountry CELL:TO_COUNTRY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:22.761Z"}
+{"run":"2026-11-30T13:59:05.988Z","phase":"read","file":"eg_auth.spec.ts","title":"무권한 기본 화면(EG380) — 세션 메뉴 없음 상태의 FE 첫 화면","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:30.087Z"}
+{"run":"2026-11-30T13:59:05.946Z","phase":"read","file":"eg_auth.spec.ts","title":"계정 순회 — 메뉴 트리 · 직접 접근 · Div 후보·자동 선택 · 조회 전 버튼 · 행 범위","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:34.457Z"}
+{"run":"2026-11-30T13:58:57.197Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CELL SCP0005 #7 SCM0002_CitybyCountry CELL:TO_COUNTRY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:37.146Z"}
+{"run":"2026-11-30T13:59:42.200Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #3 SCM0002_CitybyCountry CELL:FROM_COUNTRY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:38.308Z"}
+{"run":"2026-11-30T13:59:21.954Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup PICK SCP0005 #6 SCM0002_CitybyCountry CELL:TO_CITY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:00:49.660Z"}
+{"run":"2026-11-30T13:59:21.954Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CELL SCP0005 #6 SCM0002_CitybyCountry CELL:TO_CITY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:01:02.434Z"}
+{"run":"2026-11-30T13:59:42.200Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup PICK SCP0005 #3 SCM0002_CitybyCountry CELL:FROM_COUNTRY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:01:04.670Z"}
+{"run":"2026-11-30T13:59:42.200Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CELL SCP0005 #3 SCM0002_CitybyCountry CELL:FROM_COUNTRY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:01:17.114Z"}
+{"run":"2026-11-30T14:00:38.589Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:01:32.869Z"}
+{"run":"2026-11-30T14:00:38.589Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:01:58.848Z"}
+{"run":"2026-11-30T14:01:08.629Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:00.987Z"}
+{"run":"2026-11-30T14:00:38.589Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CELL SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:11.305Z"}
+{"run":"2026-11-30T14:01:08.629Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CORNERS SCP0005 #1 SCM0002_CitybyCountry BTN:btnFromSrch","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:17.186Z"}
+{"run":"2026-11-30T14:01:29.104Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #2 SCM0002_CitybyCountry BTN:btnToSrch","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:21.353Z"}
+{"run":"2026-11-30T14:02:12.628Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:35.654Z"}
+{"run":"2026-11-30T14:01:29.104Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CORNERS SCP0005 #2 SCM0002_CitybyCountry BTN:btnToSrch","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:37.357Z"}
+{"run":"2026-11-30T14:02:23.540Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup MAIN SCP0005 #0 ExcelUploadForm2 BTN:btnEaxel_Upload","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:45.762Z"}
+{"run":"2026-11-30T14:02:12.628Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup PICK SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:58.013Z"}
+{"run":"2026-11-30T14:02:23.540Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CORNERS SCP0005 #0 ExcelUploadForm2 BTN:btnEaxel_Upload","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:02:59.661Z"}
+{"run":"2026-11-30T14:02:12.628Z","phase":"read","file":"eg_popup.spec.ts","title":"@eg-popup CELL SCP0005 #4 SCP0005_DistributionRoutePopup CELL:ROUTE_ID","write":false,"blocked":false,"urls":[],"at":"2026-11-30T14:03:12.798Z"}

@@ -1,0 +1,116 @@
+{
+  "id": "20261130_135214_R11_DMF0051",
+  "at": "2026-11-30T13:52:14+09:00",
+  "ms": 1796014334809,
+  "rule": "R11",
+  "ruleName": "Claude 없이 끝난 체인에 오류 남음",
+  "title": "AI Agent 없이 끝난 체인. 📐 UI 설계서 1단계에서 중단",
+  "screen": "DMF0051",
+  "sig": "R11|DMF0051|uidesign",
+  "count": 1,
+  "repeat": null,
+  "detail": "스크립트 단계 1개 실행, Claude 단계 실행 0, 건너뜀 2",
+  "evidence": {
+    "md": "Doc\\gen\\DMF0051\\FULLRUN.md"
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T14:18:35+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T14:20:49+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 env: DMF0051 은 UI 캡처가 없어 준비 단계가 종료 코드 4 로 멈춘 화면이며 사용자 결정(2026-11-30)으로 tools/Harness/rules/vmw_screen_rules.csv 에 exclude 로 등록됨(ui_design.py:332-336, 341-343). 이 R11 은 orch-watch.js:307 이 같은 runId 의 단계 실패 사건을 보지 않아 R1 과 함께 생긴 중복 사건이며 수정은 대기 개선안 20261130124850_INC 임. 조사 중 orch-agent.js:302-352 가 사건 조치 결과의 · 허용 범위 밖 파일 변경 4개: Doc/gen/DMF0053/FULLRUN.md, Doc/gen/DMF0068/FULLRUN.md, Doc/화면분석서/DMF0053_CustomerFCSTWaterfall_분석서_v1.0.xlsx, Doc/화면분석서/DMF0068_DemandManager_분석서_v1.0.xlsx · 개선안 등록 20261130142048_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T14-18-41_claude_orch.log",
+      "sec": 121,
+      "turns": 37,
+      "costUsd": 1.5690190000000002,
+      "files": []
+    },
+    {
+      "at": "2026-11-30T14:21:43+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "env",
+    "level": "L2",
+    "levelWhy": "R1, R11 중복 3번째(DMF0022, DMF0043_02, DMF0051). 수정안 20261130124850_INC 가 반영 전이라 고친 뒤 재발 0건이므로 L3 로 올리지 않음",
+    "cause": "DMF0051 은 UI 캡처가 없어 준비 단계가 종료 코드 4 로 멈춘 화면이며 사용자 결정(2026-11-30)으로 tools/Harness/rules/vmw_screen_rules.csv 에 exclude 로 등록됨(ui_design.py:332-336, 341-343). 이 R11 은 orch-watch.js:307 이 같은 runId 의 단계 실패 사건을 보지 않아 R1 과 함께 생긴 중복 사건이며 수정은 대기 개선안 20261130124850_INC 임. 조사 중 orch-agent.js:302-352 가 사건 조치 결과의 followups 를 읽지 않는 결함을 확인함.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 9870~9880 줄에서 R1, R11 대조",
+        "result": "runId DMF0051_1796014333659, 실패 단계 1 이 같음. 사건 줄 간격 0.546초(1796014334337 → 1796014334883)"
+      },
+      {
+        "grade": "A",
+        "what": "준비 단계를 중지 요청 함수만 시험용으로 바꿔 실행",
+        "result": "DMF0051, DMF0081, SYS0015 [제외], 종료 코드 4. 캡처 없음 오류 없음"
+      },
+      {
+        "grade": "A",
+        "what": "followups 처리 경로와 11-30 개선안 제목 대조",
+        "result": "takeFollowups 호출은 orch-improve.js:687 1곳(시험 제외). DMF0022, DMF0043_02 사건의 followups 2건과 같은 제목의 11-30 개선안 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-11-30 14:19:40~14:19:41 node tools/VibeManager/test/t_orch_watch.js ALL PASS(변경 전 기준. R1,R2,R1,R11 을 기대값으로 둠). node tools/VibeManager/test/t_uidesign_job.js ALL PASS(시각 미기록). 개선안 반영과 체인 재실행은 미실행. 실행 중 작업의 DMF0081, SYS0015 중지는 미검증",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "사건 조치 결과의 followups 가 개선안으로 등록되지 않고 사라지는 결함",
+      "level": "L2",
+      "levelWhy": "결함 1건. 고친 뒤 재발 0건. 사건 2건에서 followups 2건이 등록되지 않음",
+      "evidence": "orch-batch.js:251 의 요청 글이 followups 를 쓰라고 하나 takeFollowups 호출은 orch-improve.js:687(개선안 반영) 1곳임. orch-agent.js:302-352 claudeAction 은 out.proposal 만 등록하고 out.followups 를 읽지 않음. 실측: 20261130_123722_R11_DMF0022.json 82-95, 20261130_131831_R11_DMF0043_02.json 99-115 의 followups 2건과 같은 제목의 11-30 개선안 0건",
+      "targets": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_agent.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ],
+      "before_after": "변경 전: 사건 조치 결과의 followups 는 사건 파일 agent 안에만 남음. 변경 후: claudeAction 이 out.proposal 등록 뒤 takeFollowups 로 followups 를 등록함. 제목, 근거, 대상이 있는 것만 최대 5건이며 sig 는 제목, 출처는 incident, incident 는 사건 ID 임. impact 가 core 인 항목은 등록하지 않고 조치 기록에 '승인 필요 추가 항목' 제목을 적음. 등록한 ID 도 조치 기록에 적음. 사건 상태, proposal 연결, handler 는 바꾸지 않음. 반영 경로의 동작은 종전과 같음. 같은 제목의 대기 안은 orch-improve.add 의 기존 중복 판정을 따름",
+      "verify": "t_orch_agent.js 표본: proposal 1건과 fix followup 1건 = 개선안 2건이고 사건의 proposal 은 첫 번째 그대로, core followup = 등록 0건과 조치 기록에 제목 있음, 근거 없음 = 등록 0건, 같은 제목 2번 = 1건, followups 없음 = 종전과 같음. DMF0022, DMF0043_02 사건의 agent 값을 임시 폴더에 넣어 앞 1건 등록, 뒤 1건(core) 기록만 되는지 확인. t_orch_batch.js 의 반영 경로 표본 그대로 통과. node tools/VibeManager/test/t_orch_agent.js, t_orch_batch.js, t_orch_improve.js, run_all.js FAIL 0",
+      "rollback": "orch-agent.js, orch-batch.js 와 시험 2개를 반영 전 백업으로 되돌림. 등록된 followup 개선안은 반려로 닫음",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [],
+        "funcs": [
+          "orch-agent.js:claudeAction",
+          "orch-batch.js:takeFollowups"
+        ],
+        "events": []
+      }
+    },
+    "followups": [
+      {
+        "title": "조치 중 다른 화면 체인이 바꾼 산출물을 에이전트의 범위 밖 변경으로 세는 문제",
+        "level": "L2",
+        "levelWhy": "오늘 사건에서 되풀이되나 고친 적이 없어 고친 뒤 재발 0건",
+        "evidence": "orch-agent.js:328-329 는 Bash 를 1번이라도 쓰면 범위 밖 변경을 이 조치의 변경으로 봄. 20261130_135214_R1_DMF0051 은 결과 resolved, changed_files 0건인데 DMF0053, DMF0068 의 analysis.json 2개 때문에 need-user 로 기록됨. DMF0053, DMF0068 체인이 14:18 상태에서 [2] 분석 내용 작성 실행 중. 파일마다 바꾼 프로세스는 미확인. 앞선 같은 항목: 20261130_123722_R11_DMF0022, 20261130_131831_R11_DMF0043_02",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_orch_agent.js"
+        ],
+        "before_after": "변경 전: 범위 밖 변경과 Bash 사용이 있으면 need-user. 변경 후: 조치 시간에 실행 중인 다른 화면 체인의 산출물 폴더(Doc/UIDesign/<ID>, Doc/gen/<ID>, Doc/화면분석서/<ID>_*) 파일 중 에이전트의 Edit, Write 대상과 Bash 명령 글에 화면ID 나 경로가 없는 것은 따로 적고 세지 않음. 그 밖의 파일은 종전대로 need-user",
+        "verify": "다른 화면 체인 산출물만 = 상태 유지, 에이전트가 그 경로를 씀 = need-user, 코드 파일 섞임 = need-user, 사건 화면 폴더 = 종전 판정. run_all.js FAIL 0",
+        "rollback": "orch-agent.js 와 시험 파일을 반영 전 백업으로 되돌림",
+        "impact": "core",
+        "plain": {
+          "what": "동시에 돌던 다른 화면 문서 때문에 사용자 확인 알림이 뜨는 일이 줄어듦",
+          "risk": "VMO 가 다른 화면 문서를 고쳐도 알림이 뜨지 않음. 에이전트를 감시하는 장치라 사용자 승인 대상임",
+          "undo": "고치기 전 파일로 복원함"
+        }
+      }
+    ]
+  },
+  "proposal": "20261130142048_INC",
+  "shownAt": "2026-11-30T14:20:56+09:00",
+  "shownMs": 1796016056573
+}

@@ -1,0 +1,28 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,drpReqPeriod,SCM0009_Auth_Approval.drpReqPeriod,기간,SCM0009_Auth_Approval:35
+AC002,C,cboApprovalResult,SCM0009_Auth_Approval.cboApprovalResult,콤보,SCM0009_Auth_Approval:36
+AC003,C,btnReject,SCM0009_Auth_Approval.btnReject,버튼,SCM0009_Auth_Approval:37
+AC004,C,btnApproval,SCM0009_Auth_Approval.btnApproval,버튼,SCM0009_Auth_Approval:38
+AC005,C,txtUser,SCM0009_Auth_Approval.txtUser,여러 줄 입력,SCM0009_Auth_Approval:39
+AC006,C,txtDept,SCM0009_Auth_Approval.txtDept,여러 줄 입력,SCM0009_Auth_Approval:40
+AC007,C,clbDivision,SCM0009_Auth_Approval.clbDivision,다중 선택,SCM0009_Auth_Approval:41
+AC008,C,spdMain,SCM0009_Auth_Approval.spdMain,그리드,SCM0009_Auth_Approval:53
+AC009,C,spdMain_Sheet1,SCM0009_Auth_Approval.spdMain_Sheet1,그리드,SCM0009_Auth_Approval:54
+AE001,E,Form_Load,SCM0009_Auth_Approval.this Load,처리 함수 Form_Load,SCM0009_Auth_Approval..ctor:115
+AE002,E,BtnApproval_Click,SCM0009_Auth_Approval.btnApproval Click,처리 함수 BtnApproval_Click,SCM0009_Auth_Approval.InitEvent:129
+AE003,E,BtnReject_Click,SCM0009_Auth_Approval.btnReject Click,처리 함수 BtnReject_Click,SCM0009_Auth_Approval.InitEvent:130
+AE004,E,SpdMain_CellClick,SCM0009_Auth_Approval.spdMain CellClick,처리 함수 SpdMain_CellClick,SCM0009_Auth_Approval.InitEvent:133
+AS001,S,SystemManager.UP_FX_SaveApprovalAuthRequest,SystemManager.UP_FX_SaveApprovalAuthRequest,"SP UP_FX_SaveApprovalAuthRequest EXEC:UP_FX_SAVEAPPROVALAUTHREQUEST, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, UPDATE:SCM_MST_AUTH_REQUEST, DELETE:TB_FX_USERGROUPAUTHEXTENTION, UPDATE:T, SELECT:TB_FX_USERGROUPINFO, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:TB_FX_USER, EXEC:UP_FX_SAVEUSERINFO, EXEC:UP_FX_SAVEUSERGROUPINFO, EXEC:UP_FX_SAVEUSERGROUPAUTHEXTENTION, INSERT:S",SCM0009_Auth_Approval.SaveData:269
+AS002,S,CommonData.CommonDataList [code=PERIOD_{p:value}],CommonData.CommonDataList [code=PERIOD_{p:value}], ,SCM0009_Auth_Approval.SetChangedPeriod:298
+AS003,S,CommonData.CommonDataList [code=LookupCommon],CommonData.CommonDataList [code=LookupCommon], ,SCM0009_Auth_Approval.InitControls:318
+AS004,S,SCP.GET_DATE_RANGE_1MONTH_BEFORE,SCP.GET_DATE_RANGE_1MONTH_BEFORE,[statement] foxquery_sql\SCP.GET_DATE_RANGE_1MONTH_BEFORE.sql SELECT:SCM_SYS_CALENDAR_M,SCM0009_Auth_Approval.GetDayRange:337
+AS005,S,SystemManager.UP_FX_GetApprovalAuthRequest,SystemManager.UP_FX_GetApprovalAuthRequest,"SP UP_FX_GetApprovalAuthRequest EXEC:UP_FX_GETAPPROVALAUTHREQUEST, SELECT:SCM_MST_AUTH_REQUEST, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_DIVISION, SELECT:SCM_MST_PLANT_SN, SELECT:SCM_MST_VENDOR, REF:STRING_SPLIT",SCM0009_Auth_Approval.FindData:437
+AB001,B,FindButton,SCM0009_Auth_Approval.FindButton,GRID_INIT:24 EXPR:10 DATA_OP:8 LOCAL:4 GRID_SET:4 ENDPOINT:3 CALL_LOCAL:2 GRID_LOCK:2 RESOURCE:1 RETURN:1 GRID_BIND:1,SCM0009_Auth_Approval.FindButton
+AP001,P,SCM0002_RejectReasonPopup,SCM0002_RejectReasonPopup,,SCM0009_Auth_Approval.BtnReject_Click:190
+AM001,M,MSG00096,SCM0009_Auth_Approval.BtnApproval_Click MSG00096,if (this.ViewModel != null) ▸ if (!ViewModel.SecurityContext.CanUpdate),SCM0009_Auth_Approval.BtnApproval_Click:213
+AM002,M,MSG00096,SCM0009_Auth_Approval.BtnReject_Click MSG00096,if (this.ViewModel != null) ▸ if (!ViewModel.SecurityContext.CanUpdate),SCM0009_Auth_Approval.BtnReject_Click:180
+AM003,M,MSG00005,SCM0009_Auth_Approval.InterlockTotalMiss MSG00005,if (siMain.GetMaxRowIndex() < 0),SCM0009_Auth_Approval.InterlockTotalMiss:478
+AM004,M,MSG00021,SCM0009_Auth_Approval.InterlockTotalMiss MSG00021,if (NoCheckedBoxes(siMain)),SCM0009_Auth_Approval.InterlockTotalMiss:484
+AM005,M,MSG00020,SCM0009_Auth_Approval.SaveData MSG00020,if (tran.Success),SCM0009_Auth_Approval.SaveData:291
+AL001,L,FindData.LockRange,"SCM0009_Auth_Approval.FindData siMain.LockRange(i, 0, i, siMain.GetMaxColumnIndex(), true)","for (i <= siMain.GetMaxRowIndex()) ▸ if ((result.Equals(""APPROVED"") || result.Equals(""REJECT"")) && result.Length > 0)",SCM0009_Auth_Approval.FindData:461
+AL002,L,FindData.LockColumn,"SCM0009_Auth_Approval.FindData siMain.LockColumn(1, siMain.GetMaxColumnIndex(), true)",,SCM0009_Auth_Approval.FindData:465

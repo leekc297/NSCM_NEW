@@ -1,6 +1,6 @@
 {
 "id": "SCP0005",
-"at": "2026-11-27 12:09:12",
+"at": "2026-11-30 22:58:59",
 "asis": {
 "insertStmts": [
 {
@@ -2039,9 +2039,9 @@
 }
 ],
 "now": {
-"now_": "2026-11-27 12:09",
-"dow": "FRI",
-"hm": "1209"
+"now_": "2026-11-30 22:58",
+"dow": "MON",
+"hm": "2258"
 },
 "titleset": {
 "tobeRows": 0,
@@ -2620,7 +2620,6 @@
 "DMF0074",
 "DMF0082",
 "DMF0083",
-"Dashboard",
 "Demand",
 "Demand_Master",
 "Demand_Plan",

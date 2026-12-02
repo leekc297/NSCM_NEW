@@ -1,7 +1,7 @@
 {
   "id": "SCP0005",
   "mode": "admin",
-  "modeSource": "users.json screens",
+  "modeSource": "--mode",
   "menuId": "SCP0005",
   "divCascade": [],
   "divLabels": [
@@ -455,13 +455,13 @@
       ],
       "menuAccess": "Y",
       "expectedBtns": [
-        "UPLOAD_SAVE",
         "UPLOAD",
+        "UPLOAD_SAVE",
         "SEARCH",
-        "SEARCH_ROUTEID",
         "SEARCH_CITY",
-        "DELETE",
+        "SEARCH_ROUTEID",
         "INSERT",
+        "DELETE",
         "SAVE"
       ],
       "matrix": [],
@@ -505,8 +505,8 @@
       "menuAccess": "Y",
       "expectedBtns": [
         "SEARCH",
-        "SEARCH_ROUTEID",
-        "SEARCH_CITY"
+        "SEARCH_CITY",
+        "SEARCH_ROUTEID"
       ],
       "matrix": [],
       "expectedDivs": [
@@ -518,13 +518,13 @@
   "accountSource": "users.json",
   "expectedBtnsByGroup": {
     "ADMIN": [
-      "UPLOAD_SAVE",
       "UPLOAD",
+      "UPLOAD_SAVE",
       "SEARCH",
-      "SEARCH_ROUTEID",
       "SEARCH_CITY",
-      "DELETE",
+      "SEARCH_ROUTEID",
       "INSERT",
+      "DELETE",
       "SAVE"
     ],
     "CAPA Planner": [
@@ -538,44 +538,44 @@
       "SEARCH_CITY"
     ],
     "DM ADMIN": [
-      "UPLOAD",
       "UPLOAD_SAVE",
+      "UPLOAD",
       "SEARCH",
-      "INSERT",
-      "DELETE",
       "SEARCH_CITY",
-      "SAVE",
-      "SEARCH_ROUTEID"
+      "INSERT",
+      "SEARCH_ROUTEID",
+      "DELETE",
+      "SAVE"
     ],
     "DM Planner": [
       "UPLOAD",
       "UPLOAD_SAVE",
       "SEARCH",
-      "SEARCH_ROUTEID",
       "SEARCH_CITY",
+      "INSERT",
       "SAVE",
       "DELETE",
-      "INSERT"
+      "SEARCH_ROUTEID"
     ],
     "DM Planner (W/S)": [
       "UPLOAD",
       "UPLOAD_SAVE",
       "SEARCH",
+      "SEARCH_CITY",
       "SAVE",
       "DELETE",
       "INSERT",
-      "SEARCH_CITY",
       "SEARCH_ROUTEID"
     ],
     "DM Viewer": [
-      "UPLOAD_SAVE",
       "UPLOAD",
+      "UPLOAD_SAVE",
       "SEARCH",
+      "SAVE",
+      "SEARCH_CITY",
       "INSERT",
       "DELETE",
-      "SEARCH_ROUTEID",
-      "SAVE",
-      "SEARCH_CITY"
+      "SEARCH_ROUTEID"
     ],
     "FP Planner": [
       "UPLOAD_SAVE",
@@ -601,81 +601,81 @@
       "UPLOAD",
       "UPLOAD_SAVE",
       "SEARCH",
-      "SEARCH_CITY",
       "SAVE",
-      "INSERT",
+      "SEARCH_CITY",
+      "SEARCH_ROUTEID",
       "DELETE",
-      "SEARCH_ROUTEID"
+      "INSERT"
     ],
     "SCM Viewer": [
-      "UPLOAD",
       "UPLOAD_SAVE",
+      "UPLOAD",
       "SEARCH",
-      "SAVE",
       "SEARCH_ROUTEID",
-      "SEARCH_CITY",
       "INSERT",
-      "DELETE"
+      "DELETE",
+      "SAVE",
+      "SEARCH_CITY"
     ],
     "SCP Planner": [
-      "UPLOAD_SAVE",
       "UPLOAD",
+      "UPLOAD_SAVE",
       "SEARCH",
-      "SEARCH_ROUTEID",
       "SEARCH_CITY",
+      "SEARCH_ROUTEID",
+      "DELETE",
       "SAVE",
-      "INSERT",
-      "DELETE"
+      "INSERT"
     ],
     "SCP Tester": [
-      "UPLOAD_SAVE",
       "UPLOAD",
+      "UPLOAD_SAVE",
       "SEARCH",
-      "DELETE",
+      "SEARCH_ROUTEID",
       "INSERT",
+      "DELETE",
       "SAVE",
-      "SEARCH_CITY",
-      "SEARCH_ROUTEID"
+      "SEARCH_CITY"
     ],
     "SSP ADMIN": [
-      "UPLOAD",
       "UPLOAD_SAVE",
+      "UPLOAD",
       "SEARCH",
-      "SAVE",
       "SEARCH_CITY",
+      "SAVE",
       "DELETE",
-      "INSERT",
-      "SEARCH_ROUTEID"
+      "SEARCH_ROUTEID",
+      "INSERT"
     ],
     "SSP Planner": [
       "UPLOAD_SAVE",
       "UPLOAD",
       "SEARCH",
-      "SAVE",
       "SEARCH_ROUTEID",
-      "INSERT",
       "SEARCH_CITY",
-      "DELETE"
+      "INSERT",
+      "DELETE",
+      "SAVE"
     ],
     "SSP Viewer": [
-      "UPLOAD",
       "UPLOAD_SAVE",
+      "UPLOAD",
       "SEARCH",
-      "SAVE",
       "INSERT",
+      "SAVE",
       "DELETE",
       "SEARCH_ROUTEID",
       "SEARCH_CITY"
     ]
   },
   "menuBtnCodes": [
-    "UPLOAD_SAVE",
     "UPLOAD",
+    "UPLOAD_SAVE",
     "SEARCH",
-    "SEARCH_ROUTEID",
     "SEARCH_CITY",
-    "DELETE",
+    "SEARCH_ROUTEID",
     "INSERT",
+    "DELETE",
     "SAVE"
   ],
   "menuAuth": "menu.csv",

@@ -10,6 +10,8 @@ const mk = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wr
 mk(path.join(vmd, 'a.js'), ['const fs = require(\'fs\');', 'function f() { return visionHistory(p); }', 'function visionHistory(x) { return x; }', 'module.exports = { f, fs };'].join(NL));
 mk(path.join(vmd, 'b.js'), ['const html = () => { document.body.innerHTML = window.name; const v = acquireVsCodeApi(); return v; };', 'module.exports = { html, t: setTimeout, b: Buffer, d: __dirname };'].join(NL));
 mk(path.join(vmd, 'c.js'), ['{ const orchState = 1; }', 'function g() { return orchState; }', 'module.exports = g;'].join(NL));
+// 개선안 20261202040955_SELF: 함수 글을 템플릿 문자열에 넣어 웹뷰에서 도는 코드의 브라우저 이름은 항목 아님. 변수 이름과 겹치는 전역(event)과 정의 안 된 이름(p)은 항목
+mk(path.join(vmd, 'd.js'), ['function liveBoot(root) { const mo = new MutationObserver(() => requestAnimationFrame(() => getComputedStyle(root))); mo.observe(root, { childList: true }); }', 'const BOOT = `(${liveBoot})(this.parentElement)`;', 'function h() { return [p, event]; }', 'module.exports = { BOOT, h };'].join(NL));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const sc = require(path.join(dir, 'orch-selfcheck'));
 const hasEslint = fs.existsSync(path.join(realRoot, 'nscm-fe', 'node_modules', 'eslint', 'lib', 'api.js'));
@@ -22,6 +24,8 @@ sc.run(['S1'], '시험').then(r => {
     chk('함수 선언과 require 는 항목 아님', !keys.some(k => /visionHistory|require/.test(k)));
     chk('웹뷰 이름(document, window, acquireVsCodeApi)과 node 전역(setTimeout, Buffer, __dirname) = 항목 없음', !keys.some(k => /\|b\.js\|/.test(k)), JSON.stringify(keys));
     chk("블록 밖에서 쓴 블록 안 const(orchState) = 항목", keys.includes('S1|undef|c.js|orchState'));
+    chk('템플릿 문자열에 넣는 함수의 브라우저 이름(MutationObserver, requestAnimationFrame, getComputedStyle) = 항목 없음', !keys.some(k => /\|d\.js\|(MutationObserver|requestAnimationFrame|getComputedStyle)$/.test(k)), JSON.stringify(keys));
+    chk("같은 파일의 정의 안 된 이름 'p' 와 'event' = 항목", keys.includes('S1|undef|d.js|p') && keys.includes('S1|undef|d.js|event'), JSON.stringify(keys));
     chk('info.undef 에 건수와 ms', /^\d+건 · \d+ms$/.test(String(c.info.undef)), String(c.info.undef));
     chk('결과는 임시 .vibe 에만 씀', fs.existsSync(path.join(tmp, '.vibe', 'orch', 'selfcheck', 'result.json')));
   }

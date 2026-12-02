@@ -1,0 +1,38 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,spdMain,SCM0003_Lookup.spdMain,그리드,SCM0003_Lookup:33
+AC002,C,spdMain_Sheet1,SCM0003_Lookup.spdMain_Sheet1,그리드,SCM0003_Lookup:34
+AC003,C,cboLookupGroup,SCM0003_Lookup.cboLookupGroup,콤보,SCM0003_Lookup:37
+AC004,C,cboValid,SCM0003_Lookup.cboValid,콤보,SCM0003_Lookup:38
+AC005,C,txtLookupType,SCM0003_Lookup.txtLookupType,입력칸,SCM0003_Lookup:39
+AC006,C,spdSub,SCM0003_Lookup.spdSub,그리드,SCM0003_Lookup:45
+AC007,C,spdSub_Sheet1,SCM0003_Lookup.spdSub_Sheet1,그리드,SCM0003_Lookup:46
+AE001,E,Form_Load,SCM0003_Lookup.this Load,처리 함수 Form_Load,SCM0003_Lookup..ctor:111
+AE002,E,SpdMain_CellDoubleClick,SCM0003_Lookup.spdMain CellDoubleClick,처리 함수 SpdMain_CellDoubleClick,SCM0003_Lookup..ctor:112
+AS001,S,CommonData.CommonDataList [code=LookupCommon],CommonData.CommonDataList [code=LookupCommon], ,SCM0003_Lookup.<field:dtSystem>:33
+AS002,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0003_Lookup.<field:dtYesOrNo>:34
+AS003,S,CommonData.CommonDataList [code=System],CommonData.CommonDataList [code=System], ,SCM0003_Lookup.InitControls:133
+AS004,S,SCM.SCM0003_GET_LOOKUP_MASTER,SCM.SCM0003_GET_LOOKUP_MASTER,"SP SCM0003_GET_LOOKUP_MASTER EXEC:SCM0003_GET_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER",SCM0003_Lookup.FindData_Main:320
+AS005,S,SCM.SCM0003_GET_LOOKUP_MASTER_DETAIL,SCM.SCM0003_GET_LOOKUP_MASTER_DETAIL,"SP SCM0003_GET_LOOKUP_MASTER_DETAIL EXEC:SCM0003_GET_LOOKUP_MASTER_DETAIL, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0003_Lookup.FindData_Sub:359
+AS006,S,SCM.SCM0003_SAVE_LOOKUP_MASTER,SCM.SCM0003_SAVE_LOOKUP_MASTER,"SP SCM0003_SAVE_LOOKUP_MASTER EXEC:SCM0003_SAVE_LOOKUP_MASTER, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCM_ADM_LOOKUP_MASTER_HIST, INSERT:SCM_ADM_LOOKUP_MASTER, UPDATE:SCM_ADM_LOOKUP_MASTER, UPDATE:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_LOOKUP_MASTER_H",SCM0003_Lookup.SaveData:490
+AS007,S,SCM.SCM0003_DELETE_LOOKUP_MASTER,SCM.SCM0003_DELETE_LOOKUP_MASTER,"SP SCM0003_DELETE_LOOKUP_MASTER EXEC:SCM0003_DELETE_LOOKUP_MASTER, EXEC:PR_SCM_SYS_LOG_BATCH, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, DELETE:SCM_ADM_LOOKUP_MASTER_DETAIL, DELETE:SCM_ADM_LOOKUP_MASTER, INSERT:SCM_SYS_LOG_BATCH",SCM0003_Lookup.SaveData:491
+AS008,S,SCM.SCM0003_SAVE_LOOKUP_MASTER_DETAIL,SCM.SCM0003_SAVE_LOOKUP_MASTER_DETAIL,"SP SCM0003_SAVE_LOOKUP_MASTER_DETAIL EXEC:SCM0003_SAVE_LOOKUP_MASTER_DETAIL, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCM_ADM_LOOKUP_MASTER_DETAIL_HIST, INSERT:SCM_ADM_LOOKUP_MASTER_DETAIL, UPDATE:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_LOOKUP_MASTER_DETAIL_H",SCM0003_Lookup.SaveData:597
+AS009,S,SCM.SCM0003_DELETE_LOOKUP_MASTER_DETAIL,SCM.SCM0003_DELETE_LOOKUP_MASTER_DETAIL,"SP SCM0003_DELETE_LOOKUP_MASTER_DETAIL EXEC:SCM0003_DELETE_LOOKUP_MASTER_DETAIL, EXEC:PR_SCM_SYS_LOG_BATCH, EXEC:PR_SCM_ADM_LOOKUP_MASTER_DETAIL_HIST, DELETE:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_LOOKUP_MASTER_DETAIL_H",SCM0003_Lookup.SaveData:598
+AS010,S,SCM.SCM0003_AFTER_LOOKUP_MASTER_DETAIL,SCM.SCM0003_AFTER_LOOKUP_MASTER_DETAIL,"SP SCM0003_AFTER_LOOKUP_MASTER_DETAIL EXEC:SCM0003_AFTER_LOOKUP_MASTER_DETAIL, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:SCM_SYS_LOG_BATCH",SCM0003_Lookup.DoAfterSave:633
+AB001,B,FindButton,SCM0003_Lookup.FindButton,GRID_INIT:71 CALL_LOCAL:3 LOCAL:3 ENDPOINT:3 DATA_OP:3 CALL_EXT:2 BRANCH:2 EXPR:1 RESOURCE:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1,SCM0003_Lookup.FindButton
+AB002,B,InsertButton,SCM0003_Lookup.InsertButton,DATA_OP:10 GRID_LOCK:3 BRANCH:2 LOCAL:2 GRID_SET:2 CALL_LOCAL:1,SCM0003_Lookup.InsertButton
+AB003,B,DeleteButton,SCM0003_Lookup.DeleteButton,BRANCH:3 DATA_OP:2 RETURN:1,SCM0003_Lookup.DeleteButton
+AB004,B,EditButton,SCM0003_Lookup.EditButton,GRID_LOCK:5 BRANCH:3 FLAG:2,SCM0003_Lookup.EditButton
+AB005,B,SaveButton,SCM0003_Lookup.SaveButton,DATA_OP:87 GRID_INIT:72 EXPR:29 LOCAL:26 BRANCH:19 RETURN:12 ENDPOINT:12 FLOW:11 CALL_LOCAL:9 UI_PROP:9 CALL_EXT:8 RESOURCE:5 MESSAGE:3 VALIDATE:2 GRID_BIND:2 GRID_LOCK:2 FLAG:2 UI_MISC:1 STATE:1,SCM0003_Lookup.SaveButton
+AM001,M,MSG00060,SCM0003_Lookup.CheckValidation MSG00060,try ▸ for (i < dt.Rows.Count) ▸ for (j < dt.Rows.Count) ▸ if (sLookupType == schkLookupType && sSegment1 == schkSegment1 && sSegment2 == schkSegment2 && sSegment3 == schkSegment3 && …),SCM0003_Lookup.CheckValidation:823
+AM002,M,MSG00002,SCM0003_Lookup.EssentialCheck MSG00002,try ▸ for (iRow <= siMain.GetMaxRowIndex()) ▸ for (iCol <= siMain.GetMaxColumnIndex()) ▸ if (string.IsNullOrWhiteSpace(str)),SCM0003_Lookup.EssentialCheck:764
+AM003,M,MSG00004,SCM0003_Lookup.SaveData MSG00004,"if (fps.Name == ""spdMain"")",SCM0003_Lookup.SaveData:507
+AL001,L,EditButton.SwitchLock,SCM0003_Lookup.EditButton siMain.SwitchLock(),"if (fps != null) ▸ if (fps.Name == ""spdMain"")",SCM0003_Lookup.EditButton:280
+AL002,L,EditButton.LockColumn,"SCM0003_Lookup.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.CREATED_BY), siMain.GetColumn","if (fps != null) ▸ if (fps.Name == ""spdMain"")",SCM0003_Lookup.EditButton:282
+AL003,L,EditButton.SwitchLock,SCM0003_Lookup.EditButton siSub.SwitchLock(),"if (fps != null) ▸ if (fps.Name == ""spdSub"")",SCM0003_Lookup.EditButton:288
+AL004,L,EditButton.LockColumn,"SCM0003_Lookup.EditButton siSub.LockColumn(siSub.GetColumnIndex(DefColumns.LOOKUP_TYPE), siSub.GetColumnIn","if (fps != null) ▸ if (fps.Name == ""spdSub"")",SCM0003_Lookup.EditButton:290
+AL005,L,EditButton.LockColumn,"SCM0003_Lookup.EditButton siSub.LockColumn(siSub.GetColumnIndex(DefColumns.CREATED_BY), siSub.GetColumnInd","if (fps != null) ▸ if (fps.Name == ""spdSub"")",SCM0003_Lookup.EditButton:291
+AL006,L,FindData_Main.LockColumn,"SCM0003_Lookup.FindData_Main siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,SCM0003_Lookup.FindData_Main:332
+AL007,L,FindData_Sub.LockColumn,"SCM0003_Lookup.FindData_Sub siSub.LockColumn(0, siSub.GetMaxColumnIndex(), true)",,SCM0003_Lookup.FindData_Sub:397
+AL008,L,InsertRow.LockRange,"SCM0003_Lookup.InsertRow siMain.LockRange(insCell, siMain.GetColumnIndex(DefColumns.CREATED_BY), siMain.G","if (fps.Name == ""spdMain"")",SCM0003_Lookup.InsertRow:667
+AL009,L,InsertRow.LockRange,"SCM0003_Lookup.InsertRow siSub.LockRange(insCell, siSub.GetColumnIndex(DefColumns.LOOKUP_TYPE), siSub.Get","else of (fps.Name == ""spdMain"") ▸ if (fps.Name == ""spdSub"")",SCM0003_Lookup.InsertRow:683
+AL010,L,InsertRow.LockRange,"SCM0003_Lookup.InsertRow siSub.LockRange(insCell, siSub.GetColumnIndex(DefColumns.CREATED_BY), siSub.GetC","else of (fps.Name == ""spdMain"") ▸ if (fps.Name == ""spdSub"")",SCM0003_Lookup.InsertRow:684

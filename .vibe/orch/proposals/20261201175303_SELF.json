@@ -1,0 +1,29 @@
+{
+  "id": "20261201175303_SELF",
+  "at": "2026-12-01T17:53:03+09:00",
+  "ms": 1796115183755,
+  "source": "self",
+  "status": "pending",
+  "sig": "lookup 이관 쿼리 파일에 회신 저장 방법 표기",
+  "title": "LOOKUP 이관 쿼리 파일에 회신 저장 방법 표기",
+  "evidence": "lookup_migrate.py gen 의 [O4] 문구 '맞지 않으면 ROLLBACK 실행 후 결과 회신'에 저장 형식과 회신 폴더 안내 없음",
+  "targets": [
+    "tools/Analysis/lookup_migrate/lookup_migrate.py"
+  ],
+  "before_after": "2/4, 3/4 파일 머리글에 결과 저장 형식(열 이름 포함, 파일 이름에 M1, M3, O1, O2, O3)과 회신 폴더를 1줄씩 적음",
+  "verify": "gen 을 임시 폴더로 실행해 머리글 확인, node tools/VibeManager/test/t_lk_job.js",
+  "rollback": "파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225446_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

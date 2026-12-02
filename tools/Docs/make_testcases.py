@@ -93,7 +93,10 @@ def cols_in(text, known):
 class Screen:
     def __init__(self, ID):
         self.ID = ID; self.domain = re.match(r'[A-Z]+', ID).group(0)
-        P = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', ID); D = os.path.join(ROOT, 'Doc', 'tobefacts', 'db'); G = os.path.join(ROOT, 'Doc', 'gen', ID)
+        sys.path.insert(0, HERE); import ui_design  # 화면ID, 사내 메뉴 ID, AS-IS ID 대응은 ui_design_split.csv 1곳(R309). 산출물 이름은 화면ID 그대로
+        mid = ((ui_design.split_rule(ID) or {}).get('meta_id') or ID).upper()
+        aid = ui_design.asis_id_of(ID)[0] or ID  # 대응이 없으면 화면ID
+        P = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', aid); D = os.path.join(ROOT, 'Doc', 'tobefacts', 'db'); G = os.path.join(ROOT, 'Doc', 'gen', ID)
         V = os.path.join(ROOT, 'Doc', 'verify', ID)
         self.src_used = []
         def rc(path, label):
@@ -110,10 +113,10 @@ class Screen:
         self.controls = rc(os.path.join(P, 'controls.csv'), 'AS-IS 컨트롤')
         self.asis_acl = rc(os.path.join(P, 'dbmeta_dbo_TB_FX_GroupMenuAuth.csv'), 'AS-IS 권한(C/R/U/D)')
         menu = read_csv(os.path.join(D, 'menu.csv'))
-        self.sheet_cols = [r for r in rc(os.path.join(D, 'sheet_columns.csv'), 'TO-BE 컬럼 메타') if up(r.get('program_id')) == ID]
-        self.proc_meta = [r for r in rc(os.path.join(D, 'proc_meta.csv'), 'TO-BE SP 배선') if up(r.get('menu_id')) == ID and r.get('use_yn', 'Y') != 'N']
-        self.btn_auth = [r for r in rc(os.path.join(D, 'btn_auth.csv'), 'TO-BE 버튼 권한') if up(r.get('mnu_id')) == ID and r.get('use_yn', 'Y') != 'N']
-        self.group_menu = [r for r in rc(os.path.join(D, 'user_group_menu.csv'), 'TO-BE 메뉴 권한') if up(r.get('mnu_id')) == ID]
+        self.sheet_cols = [r for r in rc(os.path.join(D, 'sheet_columns.csv'), 'TO-BE 컬럼 메타') if up(r.get('program_id')) == mid]
+        self.proc_meta = [r for r in rc(os.path.join(D, 'proc_meta.csv'), 'TO-BE SP 배선') if up(r.get('menu_id')) == mid and r.get('use_yn', 'Y') != 'N']
+        self.btn_auth = [r for r in rc(os.path.join(D, 'btn_auth.csv'), 'TO-BE 버튼 권한') if up(r.get('mnu_id')) == mid and r.get('use_yn', 'Y') != 'N']
+        self.group_menu = [r for r in rc(os.path.join(D, 'user_group_menu.csv'), 'TO-BE 메뉴 권한') if up(r.get('mnu_id')) == mid]
         self.groups = {r['user_gr_id']: r for r in read_csv(os.path.join(D, 'user_group.csv')) if r.get('user_gr_id') not in ('-', '')}
         self.divisions = [r for r in read_csv(os.path.join(D, 'division.csv')) if r.get('valid_yn', 'Y') == 'Y']
         self.msg_master = {up(r.get('msg_id') or r.get('msg_cd') or ''): r for r in read_csv(os.path.join(D, 'msg_master.csv'))}
@@ -126,7 +129,7 @@ class Screen:
         ar = self.users.get('areas') or {}
         self.roster_area = 'SCP' if ID.startswith('SCP') else 'SSP' if ID.startswith('SSP') else 'DM'
         self.roster = ar.get(self.roster_area) or ar.get('DM') or self.users
-        mrow = next((m for m in menu if up(m.get('mnu_id')) == ID), None)
+        mrow = next((m for m in menu if up(m.get('mnu_id')) == mid), None)
         self.name = (mrow or {}).get('mnu_desc') or ID
         path, cur, seen = [], mrow, set()
         while cur and cur.get('mnu_id') not in seen:

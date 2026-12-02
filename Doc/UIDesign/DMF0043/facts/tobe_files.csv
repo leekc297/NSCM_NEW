@@ -1,0 +1,13 @@
+﻿page_key,menu_id,scope,feature,page_dir,file,role,lines
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/components/ContributeMainComponents.module.scss,component,122
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/components/ContributeMainGrid.repro.test.ts,test,168
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,component,389
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/components/SearchBar.tsx,component,179
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/contribute-main.constants.ts,constants,58
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/ContributeMain.module.scss,style,118
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/ContributeMain.tsx,page,357
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/index.ts,index,2
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/types.ts,types,77
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/useContributeMainStore.ts,store,154
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/utils/validators.ts,util,148
+master/contribute-main,DMF0043,page,master,contribute-main,features/master/src/pages/contribute-main/__asis-mapping__.md,mapping,131

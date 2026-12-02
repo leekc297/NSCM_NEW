@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2066,
-  "at": "2026-11-27T02:39:21.995Z",
+  "dur": 1342,
+  "at": "2026-11-30T13:44:37.520Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 836,
-  "at": "2026-11-27T02:39:25.008Z",
+  "dur": 560,
+  "at": "2026-11-30T13:44:40.157Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -33,8 +33,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2324,
-  "at": "2026-11-27T02:39:33.759Z",
+  "dur": 1332,
+  "at": "2026-11-30T13:44:45.546Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -46,8 +46,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2222,
-  "at": "2026-11-27T02:39:37.922Z",
+  "dur": 1321,
+  "at": "2026-11-30T13:44:48.454Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -60,7 +60,7 @@
   "status": 200,
   "rows": 2,
   "dur": 101,
-  "at": "2026-11-27T02:39:38.491Z",
+  "at": "2026-11-30T13:44:49.266Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -72,8 +72,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2407,
-  "at": "2026-11-27T02:39:46.728Z",
+  "dur": 1391,
+  "at": "2026-11-30T13:44:53.974Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -85,8 +85,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2315,
-  "at": "2026-11-27T02:39:51.228Z",
+  "dur": 1444,
+  "at": "2026-11-30T13:44:56.762Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -98,8 +98,8 @@
   "postData": "{\"country\":\"\",\"city\":\"CAWND\",\"cityName\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 106,
-  "at": "2026-11-27T02:39:51.827Z",
+  "dur": 176,
+  "at": "2026-11-30T13:44:57.527Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -111,8 +111,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 780,
-  "at": "2026-11-27T02:40:09.313Z",
+  "dur": 556,
+  "at": "2026-11-30T13:45:07.019Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -124,8 +124,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 839,
-  "at": "2026-11-27T02:40:11.667Z",
+  "dur": 477,
+  "at": "2026-11-30T13:45:08.567Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  },
@@ -137,8 +137,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 843,
-  "at": "2026-11-27T02:40:14.483Z",
+  "dur": 510,
+  "at": "2026-11-30T13:45:10.093Z",
   "user": "minyonglee1",
   "test": "신규행 검증(E3 컬럼별 필수·E4 키 중복)"
  }

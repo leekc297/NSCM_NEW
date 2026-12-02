@@ -1,0 +1,287 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,authority,SEARCH
+ADMIN,System Administrator,division,RETRIEVE
+ADMIN,System Administrator,division,SEARCH
+ADMIN,System Administrator,main,RETRIEVE
+ADMIN,System Administrator,myAuth,DELETE
+ADMIN,System Administrator,myAuth,RETRIEVE
+ADMIN,System Administrator,myAuth,REQUEST
+ADMIN,System Administrator,myAuth,ADD
+ADMIN,System Administrator,myAuthorityList,SEARCH
+ADMIN,System Administrator,myAuthorityList,SAVE
+ADMIN,System Administrator,userInfo,SAVE
+ADMIN,System Administrator,userInfo,RETRIEVE
+ADMIN,System Administrator,userInfo,SEARCH
+CAPA Planner,CAPA Planner,authority,SEARCH
+CAPA Planner,CAPA Planner,division,SEARCH
+CAPA Planner,CAPA Planner,division,RETRIEVE
+CAPA Planner,CAPA Planner,main,RETRIEVE
+CAPA Planner,CAPA Planner,myAuth,REQUEST
+CAPA Planner,CAPA Planner,myAuth,RETRIEVE
+CAPA Planner,CAPA Planner,myAuth,ADD
+CAPA Planner,CAPA Planner,myAuth,DELETE
+CAPA Planner,CAPA Planner,myAuthorityList,SEARCH
+CAPA Planner,CAPA Planner,myAuthorityList,SAVE
+CAPA Planner,CAPA Planner,userInfo,RETRIEVE
+CAPA Planner,CAPA Planner,userInfo,SAVE
+CAPA Planner,CAPA Planner,userInfo,SEARCH
+DM ADMIN,DM Administrator,authority,SEARCH
+DM ADMIN,DM Administrator,division,RETRIEVE
+DM ADMIN,DM Administrator,division,SEARCH
+DM ADMIN,DM Administrator,main,RETRIEVE
+DM ADMIN,DM Administrator,myAuth,RETRIEVE
+DM ADMIN,DM Administrator,myAuth,DELETE
+DM ADMIN,DM Administrator,myAuth,ADD
+DM ADMIN,DM Administrator,myAuth,REQUEST
+DM ADMIN,DM Administrator,myAuthorityList,SEARCH
+DM ADMIN,DM Administrator,myAuthorityList,SAVE
+DM ADMIN,DM Administrator,userInfo,RETRIEVE
+DM ADMIN,DM Administrator,userInfo,SEARCH
+DM ADMIN,DM Administrator,userInfo,SAVE
+DM Planner,DM Planner,authority,SEARCH
+DM Planner,DM Planner,division,RETRIEVE
+DM Planner,DM Planner,division,SEARCH
+DM Planner,DM Planner,main,RETRIEVE
+DM Planner,DM Planner,myAuth,REQUEST
+DM Planner,DM Planner,myAuth,ADD
+DM Planner,DM Planner,myAuth,RETRIEVE
+DM Planner,DM Planner,myAuth,DELETE
+DM Planner,DM Planner,myAuthorityList,SEARCH
+DM Planner,DM Planner,myAuthorityList,SAVE
+DM Planner,DM Planner,userInfo,SEARCH
+DM Planner,DM Planner,userInfo,RETRIEVE
+DM Planner,DM Planner,userInfo,SAVE
+DM Planner (W/S),DM Planner (W/S),authority,SEARCH
+DM Planner (W/S),DM Planner (W/S),division,RETRIEVE
+DM Planner (W/S),DM Planner (W/S),division,SEARCH
+DM Planner (W/S),DM Planner (W/S),main,RETRIEVE
+DM Planner (W/S),DM Planner (W/S),myAuth,DELETE
+DM Planner (W/S),DM Planner (W/S),myAuth,ADD
+DM Planner (W/S),DM Planner (W/S),myAuth,REQUEST
+DM Planner (W/S),DM Planner (W/S),myAuth,RETRIEVE
+DM Planner (W/S),DM Planner (W/S),myAuthorityList,SEARCH
+DM Planner (W/S),DM Planner (W/S),myAuthorityList,SAVE
+DM Planner (W/S),DM Planner (W/S),userInfo,SAVE
+DM Planner (W/S),DM Planner (W/S),userInfo,RETRIEVE
+DM Planner (W/S),DM Planner (W/S),userInfo,SEARCH
+DM Viewer,DM Viewer,authority,SEARCH
+DM Viewer,DM Viewer,division,RETRIEVE
+DM Viewer,DM Viewer,division,SEARCH
+DM Viewer,DM Viewer,main,RETRIEVE
+DM Viewer,DM Viewer,myAuth,REQUEST
+DM Viewer,DM Viewer,myAuth,ADD
+DM Viewer,DM Viewer,myAuth,DELETE
+DM Viewer,DM Viewer,myAuth,RETRIEVE
+DM Viewer,DM Viewer,myAuthorityList,SEARCH
+DM Viewer,DM Viewer,myAuthorityList,SAVE
+DM Viewer,DM Viewer,userInfo,SEARCH
+DM Viewer,DM Viewer,userInfo,RETRIEVE
+DM Viewer,DM Viewer,userInfo,SAVE
+FP Planner,FP Planner,authority,SEARCH
+FP Planner,FP Planner,division,SEARCH
+FP Planner,FP Planner,division,RETRIEVE
+FP Planner,FP Planner,main,RETRIEVE
+FP Planner,FP Planner,myAuth,DELETE
+FP Planner,FP Planner,myAuth,RETRIEVE
+FP Planner,FP Planner,myAuth,ADD
+FP Planner,FP Planner,myAuth,REQUEST
+FP Planner,FP Planner,myAuthorityList,SEARCH
+FP Planner,FP Planner,myAuthorityList,SAVE
+FP Planner,FP Planner,userInfo,SAVE
+FP Planner,FP Planner,userInfo,SEARCH
+FP Planner,FP Planner,userInfo,RETRIEVE
+FP Viewer,FP Viewer,authority,SEARCH
+FP Viewer,FP Viewer,division,RETRIEVE
+FP Viewer,FP Viewer,division,SEARCH
+FP Viewer,FP Viewer,main,RETRIEVE
+FP Viewer,FP Viewer,myAuth,ADD
+FP Viewer,FP Viewer,myAuth,DELETE
+FP Viewer,FP Viewer,myAuth,RETRIEVE
+FP Viewer,FP Viewer,myAuth,REQUEST
+FP Viewer,FP Viewer,myAuthorityList,SAVE
+FP Viewer,FP Viewer,myAuthorityList,SEARCH
+FP Viewer,FP Viewer,userInfo,SEARCH
+FP Viewer,FP Viewer,userInfo,SAVE
+FP Viewer,FP Viewer,userInfo,RETRIEVE
+GMES Viewer,GMES Viewer,authority,SEARCH
+GMES Viewer,GMES Viewer,division,SEARCH
+GMES Viewer,GMES Viewer,division,RETRIEVE
+GMES Viewer,GMES Viewer,main,RETRIEVE
+GMES Viewer,GMES Viewer,myAuth,RETRIEVE
+GMES Viewer,GMES Viewer,myAuth,REQUEST
+GMES Viewer,GMES Viewer,myAuth,DELETE
+GMES Viewer,GMES Viewer,myAuth,ADD
+GMES Viewer,GMES Viewer,myAuthorityList,SEARCH
+GMES Viewer,GMES Viewer,myAuthorityList,SAVE
+GMES Viewer,GMES Viewer,userInfo,RETRIEVE
+GMES Viewer,GMES Viewer,userInfo,SEARCH
+GMES Viewer,GMES Viewer,userInfo,SAVE
+GUEST,Guest,authority,SEARCH
+GUEST,Guest,division,SEARCH
+GUEST,Guest,division,RETRIEVE
+GUEST,Guest,main,RETRIEVE
+GUEST,Guest,myAuth,ADD
+GUEST,Guest,myAuth,RETRIEVE
+GUEST,Guest,myAuth,REQUEST
+GUEST,Guest,myAuth,DELETE
+GUEST,Guest,myAuthorityList,SAVE
+GUEST,Guest,myAuthorityList,SEARCH
+GUEST,Guest,userInfo,SEARCH
+GUEST,Guest,userInfo,RETRIEVE
+GUEST,Guest,userInfo,SAVE
+JV Planner,JV Planner,authority,SEARCH
+JV Planner,JV Planner,division,SEARCH
+JV Planner,JV Planner,division,RETRIEVE
+JV Planner,JV Planner,main,RETRIEVE
+JV Planner,JV Planner,myAuth,RETRIEVE
+JV Planner,JV Planner,myAuth,DELETE
+JV Planner,JV Planner,myAuth,ADD
+JV Planner,JV Planner,myAuth,REQUEST
+JV Planner,JV Planner,myAuthorityList,SEARCH
+JV Planner,JV Planner,myAuthorityList,SAVE
+JV Planner,JV Planner,userInfo,RETRIEVE
+JV Planner,JV Planner,userInfo,SAVE
+JV Planner,JV Planner,userInfo,SEARCH
+SCM PI Admin,SCM PI Admin,authority,SEARCH
+SCM PI Admin,SCM PI Admin,division,SEARCH
+SCM PI Admin,SCM PI Admin,division,RETRIEVE
+SCM PI Admin,SCM PI Admin,main,RETRIEVE
+SCM PI Admin,SCM PI Admin,myAuth,ADD
+SCM PI Admin,SCM PI Admin,myAuth,DELETE
+SCM PI Admin,SCM PI Admin,myAuth,REQUEST
+SCM PI Admin,SCM PI Admin,myAuth,RETRIEVE
+SCM PI Admin,SCM PI Admin,myAuthorityList,SEARCH
+SCM PI Admin,SCM PI Admin,myAuthorityList,SAVE
+SCM PI Admin,SCM PI Admin,userInfo,SAVE
+SCM PI Admin,SCM PI Admin,userInfo,SEARCH
+SCM PI Admin,SCM PI Admin,userInfo,RETRIEVE
+SCM Viewer,SCM Viewer,authority,SEARCH
+SCM Viewer,SCM Viewer,division,SEARCH
+SCM Viewer,SCM Viewer,division,RETRIEVE
+SCM Viewer,SCM Viewer,main,RETRIEVE
+SCM Viewer,SCM Viewer,myAuth,RETRIEVE
+SCM Viewer,SCM Viewer,myAuth,ADD
+SCM Viewer,SCM Viewer,myAuth,DELETE
+SCM Viewer,SCM Viewer,myAuth,REQUEST
+SCM Viewer,SCM Viewer,myAuthorityList,SEARCH
+SCM Viewer,SCM Viewer,myAuthorityList,SAVE
+SCM Viewer,SCM Viewer,userInfo,SEARCH
+SCM Viewer,SCM Viewer,userInfo,SAVE
+SCM Viewer,SCM Viewer,userInfo,RETRIEVE
+SCP Planner,SCP Planner,authority,SEARCH
+SCP Planner,SCP Planner,division,RETRIEVE
+SCP Planner,SCP Planner,division,SEARCH
+SCP Planner,SCP Planner,main,RETRIEVE
+SCP Planner,SCP Planner,myAuth,RETRIEVE
+SCP Planner,SCP Planner,myAuth,REQUEST
+SCP Planner,SCP Planner,myAuth,ADD
+SCP Planner,SCP Planner,myAuth,DELETE
+SCP Planner,SCP Planner,myAuthorityList,SEARCH
+SCP Planner,SCP Planner,myAuthorityList,SAVE
+SCP Planner,SCP Planner,userInfo,SAVE
+SCP Planner,SCP Planner,userInfo,RETRIEVE
+SCP Planner,SCP Planner,userInfo,SEARCH
+SCP Tester,SCP Tester,authority,SEARCH
+SCP Tester,SCP Tester,division,RETRIEVE
+SCP Tester,SCP Tester,division,SEARCH
+SCP Tester,SCP Tester,main,RETRIEVE
+SCP Tester,SCP Tester,myAuth,DELETE
+SCP Tester,SCP Tester,myAuth,ADD
+SCP Tester,SCP Tester,myAuth,REQUEST
+SCP Tester,SCP Tester,myAuth,RETRIEVE
+SCP Tester,SCP Tester,myAuthorityList,SEARCH
+SCP Tester,SCP Tester,myAuthorityList,SAVE
+SCP Tester,SCP Tester,userInfo,RETRIEVE
+SCP Tester,SCP Tester,userInfo,SEARCH
+SCP Tester,SCP Tester,userInfo,SAVE
+SPMS ADMIN,SPMS ADMIN,authority,SEARCH
+SPMS ADMIN,SPMS ADMIN,division,RETRIEVE
+SPMS ADMIN,SPMS ADMIN,division,SEARCH
+SPMS ADMIN,SPMS ADMIN,main,RETRIEVE
+SPMS ADMIN,SPMS ADMIN,myAuth,RETRIEVE
+SPMS ADMIN,SPMS ADMIN,myAuth,REQUEST
+SPMS ADMIN,SPMS ADMIN,myAuth,DELETE
+SPMS ADMIN,SPMS ADMIN,myAuth,ADD
+SPMS ADMIN,SPMS ADMIN,myAuthorityList,SEARCH
+SPMS ADMIN,SPMS ADMIN,myAuthorityList,SAVE
+SPMS ADMIN,SPMS ADMIN,userInfo,SAVE
+SPMS ADMIN,SPMS ADMIN,userInfo,SEARCH
+SPMS ADMIN,SPMS ADMIN,userInfo,RETRIEVE
+SPMS Planner,SPMS Planner,authority,SEARCH
+SPMS Planner,SPMS Planner,division,SEARCH
+SPMS Planner,SPMS Planner,division,RETRIEVE
+SPMS Planner,SPMS Planner,main,RETRIEVE
+SPMS Planner,SPMS Planner,myAuth,RETRIEVE
+SPMS Planner,SPMS Planner,myAuth,DELETE
+SPMS Planner,SPMS Planner,myAuth,REQUEST
+SPMS Planner,SPMS Planner,myAuth,ADD
+SPMS Planner,SPMS Planner,myAuthorityList,SEARCH
+SPMS Planner,SPMS Planner,myAuthorityList,SAVE
+SPMS Planner,SPMS Planner,userInfo,RETRIEVE
+SPMS Planner,SPMS Planner,userInfo,SEARCH
+SPMS Planner,SPMS Planner,userInfo,SAVE
+SSP ADMIN,SSP ADMIN,authority,SEARCH
+SSP ADMIN,SSP ADMIN,division,SEARCH
+SSP ADMIN,SSP ADMIN,division,RETRIEVE
+SSP ADMIN,SSP ADMIN,main,RETRIEVE
+SSP ADMIN,SSP ADMIN,myAuth,DELETE
+SSP ADMIN,SSP ADMIN,myAuth,REQUEST
+SSP ADMIN,SSP ADMIN,myAuth,RETRIEVE
+SSP ADMIN,SSP ADMIN,myAuth,ADD
+SSP ADMIN,SSP ADMIN,myAuthorityList,SAVE
+SSP ADMIN,SSP ADMIN,myAuthorityList,SEARCH
+SSP ADMIN,SSP ADMIN,userInfo,SEARCH
+SSP ADMIN,SSP ADMIN,userInfo,SAVE
+SSP ADMIN,SSP ADMIN,userInfo,RETRIEVE
+SSP Planner,SSP Planner,authority,SEARCH
+SSP Planner,SSP Planner,division,RETRIEVE
+SSP Planner,SSP Planner,division,SEARCH
+SSP Planner,SSP Planner,main,RETRIEVE
+SSP Planner,SSP Planner,myAuth,ADD
+SSP Planner,SSP Planner,myAuth,REQUEST
+SSP Planner,SSP Planner,myAuth,DELETE
+SSP Planner,SSP Planner,myAuth,RETRIEVE
+SSP Planner,SSP Planner,myAuthorityList,SAVE
+SSP Planner,SSP Planner,myAuthorityList,SEARCH
+SSP Planner,SSP Planner,userInfo,SAVE
+SSP Planner,SSP Planner,userInfo,RETRIEVE
+SSP Planner,SSP Planner,userInfo,SEARCH
+SSP Viewer,SSP Viewer,authority,SEARCH
+SSP Viewer,SSP Viewer,division,SEARCH
+SSP Viewer,SSP Viewer,division,RETRIEVE
+SSP Viewer,SSP Viewer,main,RETRIEVE
+SSP Viewer,SSP Viewer,myAuth,ADD
+SSP Viewer,SSP Viewer,myAuth,REQUEST
+SSP Viewer,SSP Viewer,myAuth,DELETE
+SSP Viewer,SSP Viewer,myAuth,RETRIEVE
+SSP Viewer,SSP Viewer,myAuthorityList,SAVE
+SSP Viewer,SSP Viewer,myAuthorityList,SEARCH
+SSP Viewer,SSP Viewer,userInfo,RETRIEVE
+SSP Viewer,SSP Viewer,userInfo,SEARCH
+SSP Viewer,SSP Viewer,userInfo,SAVE
+System Monitor,System Monitor,authority,SEARCH
+System Monitor,System Monitor,division,RETRIEVE
+System Monitor,System Monitor,division,SEARCH
+System Monitor,System Monitor,main,RETRIEVE
+System Monitor,System Monitor,myAuth,RETRIEVE
+System Monitor,System Monitor,myAuth,REQUEST
+System Monitor,System Monitor,myAuth,DELETE
+System Monitor,System Monitor,myAuth,ADD
+System Monitor,System Monitor,myAuthorityList,SAVE
+System Monitor,System Monitor,myAuthorityList,SEARCH
+System Monitor,System Monitor,userInfo,SAVE
+System Monitor,System Monitor,userInfo,RETRIEVE
+System Monitor,System Monitor,userInfo,SEARCH
+Test,Test,authority,SEARCH
+Test,Test,division,RETRIEVE
+Test,Test,division,SEARCH
+Test,Test,main,RETRIEVE
+Test,Test,myAuth,ADD
+Test,Test,myAuth,RETRIEVE
+Test,Test,myAuth,REQUEST
+Test,Test,myAuth,DELETE
+Test,Test,myAuthorityList,SAVE
+Test,Test,myAuthorityList,SEARCH
+Test,Test,userInfo,SAVE
+Test,Test,userInfo,RETRIEVE
+Test,Test,userInfo,SEARCH

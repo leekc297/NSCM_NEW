@@ -1,0 +1,66 @@
+{
+ "id": "SYS0003",
+ "name": "Menu",
+ "menuPath": "Admin > System > Menu",
+ "route": "admin/system/menu-management",
+ "asisId": "GSCM_MENUITEMINFO",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 14:43",
+ "fp": "ecf3094fa56b316f",
+ "captures": [
+  {
+   "file": "captures/SYS0003.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0003.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/menu-management/components/LevelOneMenuGrid.tsx",
+  "nscm-fe/features/admin/src/pages/menu-management/components/LevelThreeMenuGrid.tsx",
+  "nscm-fe/features/admin/src/pages/menu-management/components/LevelTwoMenuGrid.tsx",
+  "nscm-fe/features/admin/src/pages/menu-management/index.ts",
+  "nscm-fe/features/admin/src/pages/menu-management/menu-management.constants.ts",
+  "nscm-fe/features/admin/src/pages/menu-management/MenuManagement.module.scss",
+  "nscm-fe/features/admin/src/pages/menu-management/MenuManagement.tsx",
+  "nscm-fe/features/admin/src/pages/menu-management/useMenuManagementStore.ts"
+ ],
+ "pageDir": "",
+ "docs": [
+  "Doc/verify/SYS0003/mapping_trace.csv",
+  "Doc/asisfacts/screens/GSCM_MENUITEMINFO/GSCM_MENUITEMINFO_summary.md",
+  "Doc/asislive/GSCM_MENUITEMINFO/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0003/facts/procs/PKG_SYS0003.SYS0003_SAVE_LEVEL_ONE_DATA.sql",
+  "Doc/UIDesign/SYS0003/facts/procs/PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA.sql",
+  "Doc/UIDesign/SYS0003/facts/procs/PKG_SYS0003.SYS0003_SAVE_LEVEL_THREE_DATA.sql",
+  "Doc/UIDesign/SYS0003/facts/procs/PKG_SYS0003.SYS0003_GET_LEVEL_THREE_DATA.sql",
+  "Doc/UIDesign/SYS0003/facts/procs/PKG_SYS0003.SYS0003_SAVE_LEVEL_TWO_DATA.sql",
+  "Doc/UIDesign/SYS0003/facts/procs/PKG_SYS0003.SYS0003_GET_LEVEL_TWO_DATA.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0003.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 7,
+  "E": 5,
+  "S": 4,
+  "B": 5,
+  "P": 1,
+  "M": 2,
+  "L": 8
+ },
+ "tobeCounts": {
+  "W": 6,
+  "B": 12,
+  "G": 3,
+  "M": 1,
+  "E": 6,
+  "P": 1,
+  "R": 6
+ },
+ "wiring": 6,
+ "noSource": []
+}

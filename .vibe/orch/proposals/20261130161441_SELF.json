@@ -1,0 +1,168 @@
+{
+  "id": "20261130161441_SELF",
+  "at": "2026-11-30T16:14:41+09:00",
+  "ms": 1796022881672,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/make_docs.py|메뉴배선컬럼버튼소스폴더를화면id그대로찾음n행n행n행n",
+  "title": "사용자 지시 R309 같은 문제: tools/Docs/make_docs.py:200 메뉴, 배선, 컬럼, 버튼, 소스 폴더를 화면ID 그대로 찾음(200~203행, 210행, 229행). 191행 AS-IS 자료 폴더도 TO-BE ID 로 찾음.",
+  "evidence": "규칙 R309 \"화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠\" (원래 지시 2026-11-30 14:59 \"메뉴에 연결된 UI 확인했습니다. 메뉴에 연결된 SOURCE 로 연결해주세요.\") · tools/Docs/make_docs.py:200 self.menu = read_csv(os.path.join(self.db, 'menu.csv')); self.proc_meta = [r for r in read_csv(os.path.join(self.db, 'proc_meta.csv')) if r.get('menu_id', '').upper() == ID]",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "Src.__init__ 에서 메뉴용 mid(meta_id, 없으면 ID)와 AS-IS 용 aid 를 구함. aid 는 ui_design.asis_id_of 순서(split asis_id, map_screen, 대조표, 같은 ID)를 따름. 200~203행, 210행, 229행 비교는 mid, 191행 agent 와 pack 은 aid 로 바꿈. 산출물 이름의 ID 는 그대로 둠",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:13:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:22:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/149개 파일 통과(PASS 3123, FAIL 1), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1713"
+    },
+    {
+      "at": "2026-12-01T17:22:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:25:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201172544_SELF, 20261201172546_SELF"
+    },
+    {
+      "at": "2026-12-01T17:37:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:37:09+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 지시로 실행하지 않음(VMO 게이트가 묶음 끝에 1회 실행). make)"
+    },
+    {
+      "at": "2026-12-01T17:37:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. v1 run_all.js 는 반영 전후 모두 실행하지 않음(blocked). 대신 23화면 Src 대조, 2026-12-01 17:24:05 반영 전 → 17:24:45 반영 뒤: 오류 0 → 0. SYS0019 배선 0 → 3, 컬럼 0 → 30, 버튼 0 → 6, AS-IS 요소 0 → 16. SYS0020 배선 0 → 15, 컬럼 0 → 20, 버튼 0 → 19, AS-IS 요소 0 → 45. SYS0021 배선 0 → 5, 컬럼 0 → 5, 버튼 0 → 10, AS-IS 요소 0 → 13. SYS0016 AS-IS 요소 0  · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/SSP0020_Delegate_GAP_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/SYS0016_NoticeSetup_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/make_docs.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T17-22-53_20261130161441SELF_claude_orch.log",
+      "sec": 164,
+      "costUsd": 1.3090165999999999,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/Docs/vm_intro.py",
+        "Doc/_doc_style/SSP0020_Delegate_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SYS0016_NoticeSetup_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/verify_query/verify_query.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:45:41+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:37:06+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠 규칙을 tools/Docs/make_docs.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R309|tools/Docs/make_docs.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796112792252,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796113372622,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 지시로 실행하지 않음(VMO 게이트가 묶음 끝에 1회 실행). make_docs.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님. tools/VibeManager/test 에서 make_docs 문자열 검색 0건",
+      "status": "closed",
+      "at": "2026-12-01T17:25:48+09:00",
+      "closedAt": "2026-12-01T17:45:41+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:37:06+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:25:48+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1713",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796114229116,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 지시로 실행하지 않음(VMO 게이트가 묶음 끝에 1회 실행). make_docs.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님. tools/VibeManager/test 에서 make_docs 문자열 검색 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "v1 run_all.js 는 반영 전후 모두 실행하지 않음(blocked). 대신 23화면 Src 대조, 2026-12-01 17:24:05 반영 전 → 17:24:45 반영 뒤: 오류 0 → 0. SYS0019 배선 0 → 3, 컬럼 0 → 30, 버튼 0 → 6, AS-IS 요소 0 → 16. SYS0020 배선 0 → 15, 컬럼 0 → 20, 버튼 0 → 19, AS-IS 요소 0 → 45. SYS0021 배선 0 → 5, 컬럼 0 → 5, 버튼 0 → 10, AS-IS 요소 0 → 13. SYS0016 AS-IS 요소 0 → 22. 18화면 바뀜, 5화면(DMF0043, DMF0082, SCP0104, SSP0020, SYS0001) 같음. python -m py_compile tools/Docs/make_docs.py 출력 compiled. CR 0 → 0. 17:25:09 python -u tools/Docs/make_docs.py SYS0019 SYS0016 SSP0020 (임시 출력 폴더) 종료 OK, 파일 11개 생성(SYS0019_BatchLog_화면설계서_v1.0.xlsx 등). 파일 이름의 화면ID 그대로",
+    "note": "AS-IS 대응이 없어 asis_id_of 가 빈 값을 주면 화면ID 를 씀. SYS0022 는 map_screen.csv asis_id 가 '신규' 라 폴더 이름만 SYS0022 → 신규, 건수 0 그대로. 문서 시험 때 Doc/_doc_style 에 문장 검사 보고(SYS0016 1개, SSP0020 4개)가 쓰임",
+    "followups": [
+      {
+        "title": "make_testcases.build 와 asis_live_doc.add_sheet 가 화면ID 그대로 호출됨",
+        "evidence": "make_docs.py 의 asis_live_doc.add_sheet(wb, ID, ...), make_testcases.build(ID). 2026-12-01 17:25 SYS0019 실행 출력 '흐름형 단위테스트 생략 — 원천 없음(컬럼 메타·정합검증 원장 둘 다 없음)', '부록.AS-IS 실행 화면: 없음(AS-IS 실행 기록 없음)'. 두 파일 안의 ID 사용 위치는 미확인",
+        "targets": [
+          "tools/Docs/make_testcases.py",
+          "tools/Harness/verify/asis_live_doc.py",
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "화면ID 로만 자료를 찾음 → 컬럼 메타는 ui_design_split.csv meta_id, AS-IS 실행 기록은 asis_id_of 값으로 찾음. 산출물 이름은 화면ID 그대로",
+        "verify": "python tools/Docs/make_docs.py SYS0019 를 임시 출력 폴더로 실행해 원천 없음 문구 확인",
+        "rollback": "고친 파일의 .bak",
+        "impact": "fix"
+      },
+      {
+        "title": "화면 대응표 asis_id '신규' 를 AS-IS ID 로 돌려줌",
+        "evidence": "ui_design.py asis_id_of 101행은 asis_id 가 화면ID 와 같을 때만 신규로 봄. 2026-12-01 17:24:45 출력 '[확인 목록] SYS0022 ... AS-IS 신규 연결 확인 필요'",
+        "targets": [
+          "tools/Docs/ui_design.py"
+        ],
+        "before_after": "asis_id '신규' 를 ID 로 반환 → 빈 값과 'AS-IS 대응 화면 없음(신규 화면)' 반환",
+        "verify": "asis_id_of('SYS0022') 반환값 확인, python tools/Docs/ui_design.py selftest",
+        "rollback": "tools/Docs/ui_design.py 의 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130161441_SELF"
+}

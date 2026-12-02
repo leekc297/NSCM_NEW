@@ -7,9 +7,9 @@
   "postData": "{\"fromDate\":\"\",\"offsetMonth\":\"\",\"timeZone\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 98,
-  "at": "2026-11-24T16:37:35.687Z",
-  "user": "sanghyunbyun",
+  "dur": 86,
+  "at": "2026-12-01T11:35:58.171Z",
+  "user": "bindy122678",
   "test": "조회 전 버튼 전제조건(D4) · 화면 진입 다국어(I2)"
  },
  {
@@ -17,12 +17,12 @@
   "sheet": "calendar",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0005/calendar/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}",
+  "postData": "{\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}",
   "status": 200,
-  "rows": 437,
-  "dur": 110,
-  "at": "2026-11-24T16:37:35.839Z",
-  "user": "sanghyunbyun",
+  "rows": 436,
+  "dur": 107,
+  "at": "2026-12-01T11:35:58.304Z",
+  "user": "bindy122678",
   "test": "조회 전 버튼 전제조건(D4) · 화면 진입 다국어(I2)"
  }
 ]

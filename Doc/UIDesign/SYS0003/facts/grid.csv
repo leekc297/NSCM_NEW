@@ -1,0 +1,41 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0003,levelOneMenu,MNU_ID,Level 1,1,Y,Y,Y,Y,,IM,,130,N
+SYS0003,levelOneMenu,MNU_MSG_ID,Menu Message ID,2,N,Y,Y,Y,,S,,0,N
+SYS0003,levelOneMenu,MNU_MSG_NM,Menu Title,3,Y,Y,Y,Y,,M,FPModal,120,N
+SYS0003,levelOneMenu,MNU_DESC,Description,4,Y,Y,Y,Y,,O,,240,N
+SYS0003,levelOneMenu,MNU_URL,URL,5,Y,Y,Y,Y,,M,,120,N
+SYS0003,levelOneMenu,SORT_ORD,Sort Order,6,Y,Y,Y,Y,,M,,80,N
+SYS0003,levelOneMenu,USE_YN,Active,7,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0003,levelOneMenu,CREATED_BY,Created By,8,Y,Y,Y,Y,,S,,120,N
+SYS0003,levelOneMenu,CREATION_DATE,Creation Date,9,Y,Y,Y,Y,,S,,200,N
+SYS0003,levelOneMenu,LAST_UPDATED_BY,Last Updated By,10,Y,Y,Y,Y,,S,,120,N
+SYS0003,levelOneMenu,LAST_UPDATE_DATE,Last Update Date,11,Y,Y,Y,Y,,S,,200,N
+SYS0003,levelThreeMenu,LEVEL_ONE_MNU_ID,Level 1,1,Y,Y,Y,Y,,S,,130,N
+SYS0003,levelThreeMenu,LEVEL_TWO_MNU_ID,Level 2,2,Y,Y,Y,Y,,S,,130,N
+SYS0003,levelThreeMenu,MNU_ID,Level 3,3,Y,Y,Y,Y,,IM,,130,N
+SYS0003,levelThreeMenu,MNU_MSG_ID,Menu Message ID,4,N,Y,Y,Y,,S,,0,N
+SYS0003,levelThreeMenu,MNU_MSG_NM,Menu Title,5,Y,Y,Y,Y,,M,FPModal,150,N
+SYS0003,levelThreeMenu,MNU_DESC,Description,6,Y,Y,Y,Y,,O,,300,N
+SYS0003,levelThreeMenu,MNU_URL,URL,7,N,Y,Y,Y,,M,,200,N
+SYS0003,levelThreeMenu,ROUTE_PATH,Route Path,7,Y,Y,Y,Y,,M,,300,N
+SYS0003,levelThreeMenu,MNU_TP_CD,Menu Type,8,Y,Y,Y,Y,,M,FPComboBox,100,N
+SYS0003,levelThreeMenu,N01_ATR_CTN,System Cd,9,Y,Y,Y,Y,,O,FPComboBox,100,N
+SYS0003,levelThreeMenu,UNIT_TP_CD,Auth Unit,9,Y,Y,Y,Y,,M,FPComboBox,100,N
+SYS0003,levelThreeMenu,SORT_ORD,Sort Order,10,Y,Y,Y,Y,,M,,80,N
+SYS0003,levelThreeMenu,USE_YN,Active,11,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0003,levelThreeMenu,CREATED_BY,Created By,12,Y,Y,Y,Y,,S, ,120,N
+SYS0003,levelThreeMenu,CREATION_DATE,Creation Date,13,Y,Y,Y,Y,,S, ,200,N
+SYS0003,levelThreeMenu,LAST_UPDATED_BY,Last Updated By,14,Y,Y,Y,Y,,S, ,120,N
+SYS0003,levelThreeMenu,LAST_UPDATE_DATE,Last Update Date,15,Y,Y,Y,Y,,S, ,200,N
+SYS0003,levelTwoMenu,LEVEL_ONE_MNU_ID,Level 1,1,Y,Y,Y,Y,,S,,130,N
+SYS0003,levelTwoMenu,MNU_ID,Level 2,2,Y,Y,Y,Y,,IM,,130,N
+SYS0003,levelTwoMenu,MNU_MSG_ID,Menu Message ID,3,N,Y,Y,Y,,S,,0,N
+SYS0003,levelTwoMenu,MNU_MSG_NM,Menu Title,4,Y,Y,Y,Y,,M,FPModal,120,N
+SYS0003,levelTwoMenu,MNU_DESC,Description,5,Y,Y,Y,Y,,O,,240,N
+SYS0003,levelTwoMenu,MNU_URL,URL,6,Y,Y,Y,Y,,M,,120,N
+SYS0003,levelTwoMenu,SORT_ORD,Sort Order,7,Y,Y,Y,Y,,M,,80,N
+SYS0003,levelTwoMenu,USE_YN,Active,8,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0003,levelTwoMenu,CREATED_BY,Created By,9,Y,Y,Y,Y,,S, ,120,N
+SYS0003,levelTwoMenu,CREATION_DATE,Creation Date,10,Y,Y,Y,Y,,S, ,200,N
+SYS0003,levelTwoMenu,LAST_UPDATED_BY,Last Updated By,11,Y,Y,Y,Y,,S, ,120,N
+SYS0003,levelTwoMenu,LAST_UPDATE_DATE,Last Update Date,12,Y,Y,Y,Y,,S, ,200,N

@@ -343,6 +343,7 @@ function client() {
     const ri = el('span', 'ri' + (n.tone ? ' tone-' + n.tone : '')); if (n.icon) ri.appendChild(svg(n.icon)); body.appendChild(ri);
     const rt = el('span', 'rt'); rt.appendChild(el('div', 'rl', n.name)); if (n.desc && n.desc !== 'ID') rt.appendChild(el('div', 'rd', n.desc)); body.appendChild(rt);
     if (dir) { const cv = el('span', 'cv'); cv.appendChild(svg('chevron')); body.appendChild(cv); }
+    if (dir) body.dataset.dir = n.key;
     if (hit) { r.classList.add('hit'); body.onclick = () => { if (dir) { st.stack = st.stack.concat([n.key]); $('q').value = ''; ask(); } else vscode.postMessage({ type: 'run', id: n.id }); }; }
     r.appendChild(body);
     if (n.act) { const a = el('button', 'ab'); a.appendChild(svg(n.act === 'toggle' ? 'power' : 'external')); a.title = n.act === 'toggle' ? S.toggle : S.open; a.setAttribute('aria-label', a.title); a.onclick = () => vscode.postMessage({ type: 'act', act: n.act, id: n.id }); r.appendChild(a); }
@@ -355,7 +356,7 @@ function client() {
       if (n.st === 'open') {
         rows = null;
         const fk = path + '\u0001' + n.key; const sec = el('section', 'sec' + (st.fold[fk] ? ' fold' : ''));
-        const sh = el('button', 'sh'); sh.dataset.s = (n.name + ' ' + n.desc).toLowerCase(); sh.setAttribute('aria-expanded', st.fold[fk] ? 'false' : 'true');
+        const sh = el('button', 'sh'); sh.dataset.fk = 's\u0001' + fk; sh.dataset.s = (n.name + ' ' + n.desc).toLowerCase(); sh.setAttribute('aria-expanded', st.fold[fk] ? 'false' : 'true');
         const fd = el('span', 'fd'); fd.appendChild(svg('chevron')); sh.appendChild(fd);
         if (n.icon) { const i = svg(n.icon); if (n.tone) i.classList.add('tone-' + n.tone); sh.appendChild(i); }
         sh.appendChild(el('span', 'st', n.name)); if (n.desc) sh.appendChild(el('span', 'sd' + (n.tone ? ' tone-' + n.tone : ''), n.desc));
@@ -364,7 +365,7 @@ function client() {
         const sb = el('div', 'sb'); render(n.kids || [], sb, fk);
         sec.appendChild(sh); sec.appendChild(sb); host.appendChild(sec); continue;
       }
-      if (!rows) { rows = el('div', 'rows'); host.appendChild(rows); } rows.appendChild(row(n));
+      if (!rows) { rows = el('div', 'rows'); host.appendChild(rows); } const r = row(n); r.querySelectorAll('button').forEach(b => { b.dataset.fk = (b.classList.contains('ab') ? 'a' : 'r') + '\u0001' + path + '\u0001' + n.key; }); rows.appendChild(r);
     }
   }
   function filter() {
@@ -378,14 +379,31 @@ function client() {
   }
   // 2.0.3(아코디언): 구획 머리줄을 위아래로 쌓고, 누른 구획만 그 자리에서 펼친다(한 번에 하나). 펼친 구획을 다시 누르면 접힌다.
   //   안쪽 접힌 항목(▸)으로 들어가면 펼친 구획 안에 뒤로 버튼과 경로가 나온다
+  // 2026-11-30 R282: 다시 그린 뒤 초점이 있던 머리 단추, 항목에 초점을 다시 둠. 이름이 같은 항목은 순번으로 구분. 다른 창을 쓰는 중이면 메뉴로 돌아올 때 되돌림
+  //   하위 항목으로 들어가면 뒤로 단추, 뒤로 가면 들어갔던 항목에 초점. 그 항목이 접힌 구획 안이면 구획 머리, 없어졌으면 뒤로 단추나 대분류 머리
+  let want = null; let last = null;
+  const sameKey = k => Array.from($('acc').querySelectorAll('button')).filter(b => b.dataset.fk === k);
+  function refocus() {
+    if (!want || !document.hasFocus()) return;
+    const w = want; want = null; const ae = document.activeElement; if (ae && ae !== document.body) return;
+    const hit = w.dir != null ? Array.from($('acc').querySelectorAll('button')).filter(x => x.dataset.dir === w.dir) : sameKey(w.k);
+    const b = hit[w.i] || hit[0] || (w.nav ? sameKey('back')[0] || sameKey('h\u0001' + cur.tab)[0] : null);
+    for (let s = b, t = b; t; s = s.parentElement && s.parentElement.closest('.sec.fold'), t = s && s.querySelector('.sh')) { t.focus({ preventScroll: !w.nav }); if (document.activeElement === t) break; }
+  }
+  window.addEventListener('focus', refocus);
   function draw() {
     const m = cur; const acc = $('acc'); const key = m.tab + '\u0001' + m.stack.join('\u0001'); const same = key === lastKey; const top = acc.scrollTop; lastKey = key;
+    const ae = document.activeElement; if (ae && ae !== acc && acc.contains(ae)) { const k = ae.dataset.fk || ''; want = k ? { k, i: sameKey(k).indexOf(ae) } : null;
+      if (last && last.tab === m.tab && m.stack.length > last.stack.length) want = { k: 'back', i: 0, nav: true };
+      else if (last && last.tab === m.tab && m.stack.length < last.stack.length) want = { dir: last.stack[m.stack.length], i: 0, nav: true };
+    } else if (ae && ae !== document.body) want = null;
+    last = { tab: m.tab, stack: m.stack };
     acc.textContent = '';
     if (m.noRoot) { $('sw').hidden = true; const d = el('div', 'msg', S.noroot); const b = el('button', '', S.settings); b.onclick = () => vscode.postMessage({ type: 'settings' }); d.appendChild(el('br')); d.appendChild(b); acc.appendChild(d); return; }
     $('sw').hidden = false; let onItem = null;
     for (const s of m.sections) {
       const on = s.key === m.tab && !st.closed;
-      const item = el('section', 'ai glass' + (on ? ' on' : '')); const h = el('button', 'ah'); h.setAttribute('aria-expanded', on ? 'true' : 'false');
+      const item = el('section', 'ai glass' + (on ? ' on' : '')); const h = el('button', 'ah'); h.dataset.fk = 'h\u0001' + s.key; h.setAttribute('aria-expanded', on ? 'true' : 'false');
       const ic = el('span', 'aic'); ic.appendChild(svg(s.icon)); h.appendChild(ic);
       h.appendChild(el('span', 'at', s.title)); if (s.count) h.appendChild(el('span', 'ac', s.count));
       const cv = el('span', 'acv'); cv.appendChild(svg('chevron')); h.appendChild(cv);
@@ -395,7 +413,7 @@ function client() {
       if (on) {
         onItem = item; const ap = el('div', 'ap');
         if (m.stack.length) {
-          const hd = el('div', 'glass'); hd.id = 'hd'; const back = el('button', 'ib'); back.id = 'back'; back.appendChild(svg('back')); back.title = S.back; back.setAttribute('aria-label', S.back);
+          const hd = el('div', 'glass'); hd.id = 'hd'; const back = el('button', 'ib'); back.id = 'back'; back.dataset.fk = 'back'; back.appendChild(svg('back')); back.title = S.back; back.setAttribute('aria-label', S.back);
           back.onclick = () => { st.stack = st.stack.slice(0, -1); $('q').value = ''; ask(); };
           const ht = el('div', 'ht'); const cr = el('div', '', m.crumbs.slice(0, -1).join(' › ')); cr.id = 'crumb'; const t = el('h1', '', m.crumbs[m.crumbs.length - 1]); t.id = 'title'; ht.appendChild(cr); ht.appendChild(t);
           hd.appendChild(back); hd.appendChild(ht); ap.appendChild(hd);
@@ -408,6 +426,7 @@ function client() {
     }
     filter();
     if (same || !onItem) acc.scrollTop = top; else { acc.scrollTop = 0; acc.scrollTop = Math.max(0, Math.round(onItem.getBoundingClientRect().top - acc.getBoundingClientRect().top)); } // 새로 펼친 구획의 머리줄을 맨 위로(offsetTop 은 검색창 높이가 섞여 첫 행이 가려졌다)
+    refocus();
   }
   ask();
 }

@@ -1,0 +1,29 @@
+{
+  "id": "20261201142527_SELF",
+  "at": "2026-12-01T14:25:27+09:00",
+  "ms": 1796102727300,
+  "source": "self",
+  "status": "pending",
+  "sig": "form_scen_gen.py 권한 검사 시나리오의 메뉴 id 도 meta_id 로 바꿈",
+  "title": "form_scen_gen.py 권한 검사 시나리오의 메뉴 ID 도 meta_id 로 바꿈",
+  "evidence": "build() 의 auth_role_key(mid or tobe_of(asis), asis) 와 그 note 는 mid 를 그대로 btn_auth.csv mnu_id 와 비교함. 이번 안의 범위(tobe_menus 조회, tobe_of 반환값) 밖이라 고치지 않음",
+  "targets": [
+    "tools/Harness/verify/form_scen_gen.py"
+  ],
+  "before_after": "mid or tobe_of(asis) → meta_of(mid) if mid else tobe_of(asis) (2곳)",
+  "verify": "python tools/Harness/verify/form_scen_gen.py --selftest",
+  "rollback": "해당 2곳 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161442_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

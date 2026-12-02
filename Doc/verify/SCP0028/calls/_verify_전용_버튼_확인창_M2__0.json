@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 241,
-  "at": "2026-11-24T18:02:36.989Z",
-  "user": "heeyoung123",
+  "dur": 257,
+  "at": "2026-12-01T11:42:52.527Z",
+  "user": "kimcd",
   "test": "전용 버튼 확인창(M2)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 307,
-  "at": "2026-11-24T18:02:41.907Z",
-  "user": "heeyoung123",
+  "dur": 247,
+  "at": "2026-12-01T11:42:57.360Z",
+  "user": "kimcd",
   "test": "전용 버튼 확인창(M2)"
  }
 ]

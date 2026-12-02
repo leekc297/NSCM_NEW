@@ -102,37 +102,47 @@
     2035
   ],
   "S8.checklistRun:--no-docs|SCP0028": [
-    4599408
+    4599408,
+    5798438
   ],
   "S8.checklistRun:--docs|SCP0028": [
-    185100
+    185100,
+    205231,
+    39817
   ],
   "S8.engineGate:--mark|SCP0028": [
-    1908
+    1908,
+    926388
   ],
   "S8.checklistRun:--no-docs|SSP0014": [
-    4915500
+    4915500,
+    3920672
   ],
   "S8.checklistRun:--docs|SSP0014": [
-    97754
+    97754,
+    234113,
+    35786
   ],
   "4. 검증 보완 (미검증 처리 대상 → 검사엔진 신설·보완) · 미검증 71건 · 처리 대상 66건|SCP0028": [
     872350
   ],
   "S8.engineGate:--mark|SSP0014": [
-    685892
+    685892,
+    2582
   ],
   "S8.checklistRun:--no-docs|SCP0005": [
     6663741,
     6956803,
     5393881,
-    7173156
+    7173156,
+    3849417
   ],
   "4. 검증 보완 (미검증 처리 대상 → 검사엔진 신설·보완) · 미검증 127건 · 처리 대상 139건|SSP0014": [
     1459674
   ],
   "S8.engineGate:--check|SSP0014": [
-    58725
+    58725,
+    51518
   ],
   "S8.engineGate:--mark|SCP0005": [
     411716,
@@ -145,7 +155,8 @@
     124917,
     248199,
     77834,
-    119566
+    119566,
+    134558
   ],
   "4. 검증 보완 (미검증 처리 대상 → 검사엔진 신설·보완) · 미검증 80건 · 처리 대상 92건|SCP0005": [
     2677375
@@ -176,5 +187,831 @@
   ],
   "S8.rowRegress:--regress|SCP0005": [
     991
+  ],
+  "UD.prep|DMF0003": [
+    23828
+  ],
+  "PF.batch|SSP": [
+    1800
+  ],
+  "PF.batchVerify|SSP": [
+    3776
+  ],
+  "분석 내용 작성|DMF0003": [
+    801472
+  ],
+  "UD.check.analysis|DMF0003": [
+    640
+  ],
+  "UD.build.analysis|DMF0003": [
+    1066
+  ],
+  "UI 설계 내용 작성|DMF0003": [
+    299055
+  ],
+  "UD.check.design|DMF0003": [
+    541
+  ],
+  "UD.build.design|DMF0003": [
+    1262
+  ],
+  "UD.prep|DMF0004": [
+    7119
+  ],
+  "UD.prep|DMF0005": [
+    6641
+  ],
+  "UD.prep|DMF0006": [
+    4704
+  ],
+  "UD.prep|DMF0007": [
+    3477
+  ],
+  "UD.prep|DMF0008": [
+    3612
+  ],
+  "분석 내용 작성|DMF0004": [
+    695658
+  ],
+  "UD.check.analysis|DMF0004": [
+    831
+  ],
+  "UD.build.analysis|DMF0004": [
+    1495
+  ],
+  "분석 내용 작성|DMF0005": [
+    916894
+  ],
+  "UD.check.analysis|DMF0005": [
+    961
+  ],
+  "UD.build.analysis|DMF0005": [
+    1314
+  ],
+  "분석 내용 작성|DMF0006": [
+    1185764
+  ],
+  "UD.check.analysis|DMF0006": [
+    1815
+  ],
+  "UD.build.analysis|DMF0006": [
+    781
+  ],
+  "분석 내용 작성|DMF0007": [
+    1552910
+  ],
+  "UD.check.analysis|DMF0007": [
+    909
+  ],
+  "UD.build.analysis|DMF0007": [
+    2329
+  ],
+  "UI 설계 내용 작성|DMF0004": [
+    1570812
+  ],
+  "UD.check.design|DMF0004": [
+    733
+  ],
+  "분석 내용 작성|DMF0008": [
+    1772515
+  ],
+  "UD.check.analysis|DMF0008": [
+    1285
+  ],
+  "UD.build.design|DMF0004": [
+    5382
+  ],
+  "UD.build.analysis|DMF0008": [
+    3477
+  ],
+  "UD.prep|DMF0014": [
+    5341
+  ],
+  "UI 설계 내용 작성|DMF0006": [
+    1009265
+  ],
+  "UD.check.design|DMF0006": [
+    952
+  ],
+  "UD.build.design|DMF0006": [
+    2488
+  ],
+  "UD.prep|DMF0020": [
+    4984
+  ],
+  "UI 설계 내용 작성|DMF0005": [
+    1469389
+  ],
+  "UD.check.design|DMF0005": [
+    828
+  ],
+  "UD.build.design|DMF0005": [
+    2721
+  ],
+  "UD.prep|DMF0021": [
+    3076
+  ],
+  "UI 설계 내용 작성|DMF0007": [
+    677023
+  ],
+  "UD.check.design|DMF0007": [
+    1720
+  ],
+  "UD.build.design|DMF0007": [
+    1023
+  ],
+  "UI 설계 내용 작성|DMF0008": [
+    483841
+  ],
+  "UD.check.design|DMF0008": [
+    976
+  ],
+  "UD.build.design|DMF0008": [
+    1844
+  ],
+  "UD.prep|DMF0035": [
+    4918
+  ],
+  "UD.prep|DMF0040": [
+    3807
+  ],
+  "분석 내용 작성|DMF0014": [
+    1017537
+  ],
+  "UD.check.analysis|DMF0014": [
+    1474
+  ],
+  "UD.build.analysis|DMF0014": [
+    2330
+  ],
+  "분석 내용 작성|DMF0020": [
+    962387
+  ],
+  "UD.check.analysis|DMF0020": [
+    996
+  ],
+  "UD.build.analysis|DMF0020": [
+    1043
+  ],
+  "분석 내용 작성|DMF0021": [
+    1566858
+  ],
+  "UD.check.analysis|DMF0021": [
+    1714
+  ],
+  "분석 내용 작성|DMF0035": [
+    1318341
+  ],
+  "UD.build.analysis|DMF0021": [
+    1237
+  ],
+  "UD.check.analysis|DMF0035": [
+    3536
+  ],
+  "UD.build.analysis|DMF0035": [
+    1378
+  ],
+  "UI 설계 내용 작성|DMF0014": [
+    1124812
+  ],
+  "UD.check.design|DMF0014": [
+    1262
+  ],
+  "UD.build.design|DMF0014": [
+    2660
+  ],
+  "UD.prep|DMF0042": [
+    4794
+  ],
+  "UI 설계 내용 작성|DMF0020": [
+    1426386
+  ],
+  "UD.check.design|DMF0020": [
+    812
+  ],
+  "UD.build.design|DMF0020": [
+    2759
+  ],
+  "UD.prep|DMF0043": [
+    3569
+  ],
+  "분석 내용 작성|DMF0040": [
+    1958476
+  ],
+  "UD.check.analysis|DMF0040": [
+    820
+  ],
+  "UD.build.analysis|DMF0040": [
+    1961
+  ],
+  "UI 설계 내용 작성|DMF0021": [
+    1017210
+  ],
+  "UD.check.design|DMF0021": [
+    822
+  ],
+  "UD.build.design|DMF0021": [
+    1817
+  ],
+  "UD.prep|DMF0044": [
+    4293
+  ],
+  "UI 설계 내용 작성|DMF0035": [
+    1143961
+  ],
+  "UD.check.design|DMF0035": [
+    747
+  ],
+  "UD.build.design|DMF0035": [
+    1743
+  ],
+  "UD.prep|DMF0048": [
+    3127
+  ],
+  "분석 내용 작성|DMF0042": [
+    1700202
+  ],
+  "UD.check.analysis|DMF0042": [
+    1556
+  ],
+  "UD.build.analysis|DMF0042": [
+    2433
+  ],
+  "분석 내용 작성|DMF0043": [
+    1396625
+  ],
+  "UD.check.analysis|DMF0043": [
+    1665
+  ],
+  "UD.build.analysis|DMF0043": [
+    1129
+  ],
+  "UI 설계 내용 작성|DMF0040": [
+    1522976
+  ],
+  "UD.check.design|DMF0040": [
+    919
+  ],
+  "UD.build.design|DMF0040": [
+    1321
+  ],
+  "UD.prep|DMF0049": [
+    4925
+  ],
+  "분석 내용 작성|DMF0044": [
+    1501812
+  ],
+  "UD.check.analysis|DMF0044": [
+    1018
+  ],
+  "UD.build.analysis|DMF0044": [
+    1979
+  ],
+  "분석 내용 작성|DMF0048": [
+    1768633
+  ],
+  "UD.check.analysis|DMF0048": [
+    870
+  ],
+  "UI 설계 내용 작성|DMF0042": [
+    1046394
+  ],
+  "UD.build.analysis|DMF0048": [
+    2174
+  ],
+  "UD.check.design|DMF0042": [
+    1799
+  ],
+  "UD.build.design|DMF0042": [
+    1410
+  ],
+  "UD.prep|DMF0053": [
+    2983
+  ],
+  "UI 설계 내용 작성|DMF0043": [
+    1256255
+  ],
+  "UD.check.design|DMF0043": [
+    841
+  ],
+  "UD.build.design|DMF0043": [
+    2600
+  ],
+  "UD.prep|DMF0068": [
+    3143
+  ],
+  "UI 설계 내용 작성|DMF0044": [
+    1107520
+  ],
+  "UD.check.design|DMF0044": [
+    2865
+  ],
+  "UD.build.design|DMF0044": [
+    1505
+  ],
+  "UD.prep|DMF0072": [
+    3034
+  ],
+  "UI 설계 내용 작성|DMF0048": [
+    922122
+  ],
+  "UD.check.design|DMF0048": [
+    915
+  ],
+  "UD.build.design|DMF0048": [
+    1457
+  ],
+  "UD.prep|DMF0074": [
+    3065
+  ],
+  "분석 내용 작성|DMF0049": [
+    1687165
+  ],
+  "UD.check.analysis|DMF0049": [
+    757
+  ],
+  "UD.build.analysis|DMF0049": [
+    1208
+  ],
+  "분석 내용 작성|DMF0068": [
+    1227579
+  ],
+  "UD.check.analysis|DMF0068": [
+    1344
+  ],
+  "분석 내용 작성|DMF0053": [
+    1353989
+  ],
+  "UD.build.analysis|DMF0068": [
+    1108
+  ],
+  "UD.check.analysis|DMF0053": [
+    802
+  ],
+  "UD.build.analysis|DMF0053": [
+    1772
+  ],
+  "분석 내용 작성|DMF0072": [
+    1498569
+  ],
+  "UD.check.analysis|DMF0072": [
+    2751
+  ],
+  "UD.build.analysis|DMF0072": [
+    842
+  ],
+  "분석 내용 작성|DMF0074": [
+    1501148
+  ],
+  "UD.check.analysis|DMF0074": [
+    1152
+  ],
+  "UD.build.analysis|DMF0074": [
+    1787
+  ],
+  "UI 설계 내용 작성|DMF0049": [
+    1638606
+  ],
+  "UD.check.design|DMF0049": [
+    719
+  ],
+  "UD.build.design|DMF0049": [
+    2756
+  ],
+  "UI 설계 내용 작성|DMF0068": [
+    1089242
+  ],
+  "UD.check.design|DMF0068": [
+    1274
+  ],
+  "UD.build.design|DMF0068": [
+    2247
+  ],
+  "UD.prep|DMF0082": [
+    9495
+  ],
+  "UI 설계 내용 작성|DMF0053": [
+    1192410
+  ],
+  "UD.check.design|DMF0053": [
+    893
+  ],
+  "UD.build.design|DMF0053": [
+    2477
+  ],
+  "UD.prep|SYS0002": [
+    2590
+  ],
+  "UI 설계 내용 작성|DMF0072": [
+    747695
+  ],
+  "UD.check.design|DMF0072": [
+    936
+  ],
+  "UD.build.design|DMF0072": [
+    1525
+  ],
+  "UD.prep|SYS0003": [
+    3053
+  ],
+  "UI 설계 내용 작성|DMF0074": [
+    669358
+  ],
+  "UD.check.design|DMF0074": [
+    881
+  ],
+  "UD.build.design|DMF0074": [
+    1736
+  ],
+  "UD.prep|SYS0004": [
+    2864
+  ],
+  "분석 내용 작성|DMF0082": [
+    939284
+  ],
+  "UD.check.analysis|DMF0082": [
+    872
+  ],
+  "UD.build.analysis|DMF0082": [
+    20015
+  ],
+  "UD.prep|SYS0001": [
+    2653
+  ],
+  "분석 내용 작성|SYS0002": [
+    972408
+  ],
+  "UD.check.analysis|SYS0002": [
+    1055
+  ],
+  "UD.build.analysis|SYS0002": [
+    994
+  ],
+  "분석 내용 작성|SYS0003": [
+    1094847
+  ],
+  "UD.check.analysis|SYS0003": [
+    678
+  ],
+  "UD.build.analysis|SYS0003": [
+    2190
+  ],
+  "UI 설계 내용 작성|DMF0082": [
+    860684
+  ],
+  "UD.check.design|DMF0082": [
+    879
+  ],
+  "UD.build.design|DMF0082": [
+    1893
+  ],
+  "UD.prep|SYS0007": [
+    2598
+  ],
+  "분석 내용 작성|SYS0004": [
+    1386378
+  ],
+  "UD.check.analysis|SYS0004": [
+    1052
+  ],
+  "UD.build.analysis|SYS0004": [
+    1483
+  ],
+  "UI 설계 내용 작성|SYS0002": [
+    879611
+  ],
+  "UD.check.design|SYS0002": [
+    1934
+  ],
+  "UD.build.design|SYS0002": [
+    1471
+  ],
+  "UD.prep|SYS0008": [
+    2775
+  ],
+  "UI 설계 내용 작성|SYS0003": [
+    869454
+  ],
+  "UD.check.design|SYS0003": [
+    910
+  ],
+  "UD.build.design|SYS0003": [
+    1487
+  ],
+  "UD.prep|SYS0010": [
+    3015
+  ],
+  "분석 내용 작성|SYS0001": [
+    1397443
+  ],
+  "UD.check.analysis|SYS0001": [
+    607
+  ],
+  "UD.build.analysis|SYS0001": [
+    2175
+  ],
+  "UI 설계 내용 작성|SYS0004": [
+    759159
+  ],
+  "UD.check.design|SYS0004": [
+    776
+  ],
+  "UD.build.design|SYS0004": [
+    1584
+  ],
+  "UD.prep|SYS0011": [
+    3116
+  ],
+  "분석 내용 작성|SYS0007": [
+    1055443
+  ],
+  "UD.check.analysis|SYS0007": [
+    755
+  ],
+  "UD.build.analysis|SYS0007": [
+    1193
+  ],
+  "분석 내용 작성|SYS0008": [
+    987827
+  ],
+  "UD.check.analysis|SYS0008": [
+    903
+  ],
+  "UD.build.analysis|SYS0008": [
+    2612
+  ],
+  "UD.check.design|SYS0001": [
+    1461
+  ],
+  "UD.build.design|SYS0001": [
+    1224
+  ],
+  "UD.prep|SYS0012": [
+    3258
+  ],
+  "분석 내용 작성|SYS0010": [
+    1195148
+  ],
+  "UD.check.analysis|SYS0010": [
+    857
+  ],
+  "UD.build.analysis|SYS0010": [
+    2120
+  ],
+  "UI 설계 내용 작성|SYS0007": [
+    883047
+  ],
+  "UD.check.design|SYS0007": [
+    904
+  ],
+  "UD.build.design|SYS0007": [
+    2159
+  ],
+  "UD.prep|SYS0013": [
+    2571
+  ],
+  "분석 내용 작성|SYS0011": [
+    1195202
+  ],
+  "UD.check.analysis|SYS0011": [
+    1183
+  ],
+  "UD.build.analysis|SYS0011": [
+    829
+  ],
+  "UI 설계 내용 작성|SYS0008": [
+    917113
+  ],
+  "UD.check.design|SYS0008": [
+    1184
+  ],
+  "UD.build.design|SYS0008": [
+    2331
+  ],
+  "UD.prep|SYS0014": [
+    2907
+  ],
+  "UI 설계 내용 작성|SYS0010": [
+    821492
+  ],
+  "UD.check.design|SYS0010": [
+    981
+  ],
+  "UD.build.design|SYS0010": [
+    1435
+  ],
+  "UD.prep|SYS0016": [
+    3201
+  ],
+  "분석 내용 작성|SYS0012": [
+    1097257
+  ],
+  "UD.check.analysis|SYS0012": [
+    955
+  ],
+  "UD.build.analysis|SYS0012": [
+    1999
+  ],
+  "UI 설계 내용 작성|SYS0011": [
+    895055
+  ],
+  "UD.check.design|SYS0011": [
+    821
+  ],
+  "UD.build.design|SYS0011": [
+    1494
+  ],
+  "UD.prep|SYS0017": [
+    3129
+  ],
+  "분석 내용 작성|SYS0013": [
+    1241371
+  ],
+  "UD.check.analysis|SYS0013": [
+    864
+  ],
+  "UD.build.analysis|SYS0013": [
+    1186
+  ],
+  "분석 내용 작성|SYS0014": [
+    1419353
+  ],
+  "UD.check.analysis|SYS0014": [
+    1018
+  ],
+  "UD.build.analysis|SYS0014": [
+    2380
+  ],
+  "UI 설계 내용 작성|SYS0012": [
+    1166546
+  ],
+  "UD.check.design|SYS0012": [
+    1102
+  ],
+  "UD.build.design|SYS0012": [
+    1667
+  ],
+  "UD.prep|SYS0019": [
+    11363
+  ],
+  "분석 내용 작성|SYS0016": [
+    1378114
+  ],
+  "UD.check.analysis|SYS0016": [
+    3423
+  ],
+  "UD.build.analysis|SYS0016": [
+    819
+  ],
+  "UI 설계 내용 작성|SYS0013": [
+    1169954
+  ],
+  "UD.check.design|SYS0013": [
+    907
+  ],
+  "UD.build.design|SYS0013": [
+    2622
+  ],
+  "UD.prep|SYS0020": [
+    4188
+  ],
+  "UI 설계 내용 작성|SYS0014": [
+    920360
+  ],
+  "UD.check.design|SYS0014": [
+    808
+  ],
+  "UD.build.design|SYS0014": [
+    1730
+  ],
+  "UD.prep|SYS0021": [
+    3003
+  ],
+  "분석 내용 작성|SYS0017": [
+    1768099
+  ],
+  "UD.check.analysis|SYS0017": [
+    628
+  ],
+  "UD.build.analysis|SYS0017": [
+    2211
+  ],
+  "UI 설계 내용 작성|SYS0016": [
+    846479
+  ],
+  "UD.check.design|SYS0016": [
+    1024
+  ],
+  "UD.build.design|SYS0016": [
+    1136
+  ],
+  "분석 내용 작성|SYS0019": [
+    1059767
+  ],
+  "UD.check.analysis|SYS0019": [
+    659
+  ],
+  "UD.build.analysis|SYS0019": [
+    973
+  ],
+  "분석 내용 작성|SYS0020": [
+    1179041
+  ],
+  "UD.check.analysis|SYS0020": [
+    990
+  ],
+  "UD.build.analysis|SYS0020": [
+    1819
+  ],
+  "분석 내용 작성|SYS0021": [
+    1227353
+  ],
+  "UD.check.analysis|SYS0021": [
+    933
+  ],
+  "UD.build.analysis|SYS0021": [
+    1739
+  ],
+  "UI 설계 내용 작성|SYS0017": [
+    1096527
+  ],
+  "UD.check.design|SYS0017": [
+    2076
+  ],
+  "UD.build.design|SYS0017": [
+    1469
+  ],
+  "UI 설계 내용 작성|SYS0020": [
+    362141
+  ],
+  "UD.check.design|SYS0020": [
+    853
+  ],
+  "UD.build.design|SYS0020": [
+    2700
+  ],
+  "UI 설계 내용 작성|SYS0019": [
+    895682
+  ],
+  "UD.build.design|SYS0019": [
+    1319
+  ],
+  "UI 설계 내용 작성|SYS0021": [
+    285181
+  ],
+  "UD.check.design|SYS0021": [
+    495
+  ],
+  "UD.build.design|SYS0021": [
+    847
+  ],
+  "4. 미검증 보완|SSP0014": [
+    2719268
+  ],
+  "S8.wlRound:--wl-round|SSP0014": [
+    699
+  ],
+  "S8.unverifiedGate:--gate|SSP0014": [
+    1346
+  ],
+  "S8.rowRegress:--regress|SSP0014": [
+    395923
+  ],
+  "4. 미검증 보완|SCP0028": [
+    1978328
+  ],
+  "S8.engineGate:--check|SCP0028": [
+    39478
+  ],
+  "S8.wlRound:--wl-round|SCP0028": [
+    448
+  ],
+  "S8.unverifiedGate:--gate|SCP0028": [
+    182
+  ],
+  "S8.rowRegress:--regress|SCP0028": [
+    958540
+  ],
+  "S8.checklistRun:--no-docs|SSP0005": [
+    17321020
+  ],
+  "S8.checklistRun:--docs|SSP0005": [
+    205360
+  ],
+  "S8.engineGate:--mark|SSP0005": [
+    829,
+    1082
+  ],
+  "4. 미검증 보완|SSP0005": [
+    11227528,
+    660350
+  ],
+  "S8.engineGate:--check|SSP0005": [
+    46959,
+    42943
+  ],
+  "S8.wlRound:--wl-round|SSP0005": [
+    549,
+    509
   ]
 }

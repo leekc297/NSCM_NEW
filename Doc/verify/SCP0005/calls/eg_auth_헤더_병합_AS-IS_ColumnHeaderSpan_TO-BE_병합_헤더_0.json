@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1942,
-  "at": "2026-11-27T03:12:26.080Z",
+  "dur": 1769,
+  "at": "2026-11-30T13:59:59.816Z",
   "user": "minyonglee1",
   "test": "헤더 병합 — AS-IS ColumnHeaderSpan ↔ TO-BE 병합 헤더"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 882,
-  "at": "2026-11-27T03:12:29.323Z",
+  "dur": 600,
+  "at": "2026-11-30T14:00:02.302Z",
   "user": "minyonglee1",
   "test": "헤더 병합 — AS-IS ColumnHeaderSpan ↔ TO-BE 병합 헤더"
  }

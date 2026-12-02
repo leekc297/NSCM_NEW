@@ -1,0 +1,59 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,modelChange,SAVE
+ADMIN,System Administrator,production,MODEL_CHANGE
+ADMIN,System Administrator,production,SEARCH
+ADMIN,System Administrator,production,DELETE
+ADMIN,System Administrator,production,INSERT
+ADMIN,System Administrator,production,SAVE
+ADMIN,System Administrator,purchase,SEARCH
+CAPA Planner,CAPA Planner,production,SEARCH
+CAPA Planner,CAPA Planner,purchase,SEARCH
+DM ADMIN,DM Administrator,modelChange,SAVE
+DM ADMIN,DM Administrator,production,MODEL_CHANGE
+DM ADMIN,DM Administrator,production,SAVE
+DM ADMIN,DM Administrator,production,SEARCH
+DM ADMIN,DM Administrator,production,DELETE
+DM ADMIN,DM Administrator,production,INSERT
+DM ADMIN,DM Administrator,purchase,SEARCH
+DM Planner,DM Planner,modelChange,SAVE
+DM Planner,DM Planner,production,SAVE
+DM Planner,DM Planner,production,INSERT
+DM Planner,DM Planner,production,DELETE
+DM Planner,DM Planner,production,MODEL_CHANGE
+DM Planner,DM Planner,production,SEARCH
+DM Planner,DM Planner,purchase,SEARCH
+DM Planner (W/S),DM Planner (W/S),modelChange,SAVE
+DM Planner (W/S),DM Planner (W/S),production,SAVE
+DM Planner (W/S),DM Planner (W/S),production,SEARCH
+DM Planner (W/S),DM Planner (W/S),production,INSERT
+DM Planner (W/S),DM Planner (W/S),production,DELETE
+DM Planner (W/S),DM Planner (W/S),production,MODEL_CHANGE
+DM Planner (W/S),DM Planner (W/S),purchase,SEARCH
+DM Viewer,DM Viewer,production,SEARCH
+DM Viewer,DM Viewer,purchase,SEARCH
+FP Planner,FP Planner,production,SEARCH
+FP Planner,FP Planner,purchase,SEARCH
+FP Viewer,FP Viewer,production,SEARCH
+FP Viewer,FP Viewer,purchase,SEARCH
+SCM PI Admin,SCM PI Admin,modelChange,SAVE
+SCM PI Admin,SCM PI Admin,production,SEARCH
+SCM PI Admin,SCM PI Admin,production,SAVE
+SCM PI Admin,SCM PI Admin,production,DELETE
+SCM PI Admin,SCM PI Admin,production,MODEL_CHANGE
+SCM PI Admin,SCM PI Admin,production,INSERT
+SCM PI Admin,SCM PI Admin,purchase,SEARCH
+SCM Viewer,SCM Viewer,production,SEARCH
+SCM Viewer,SCM Viewer,purchase,SEARCH
+SCP Planner,SCP Planner,modelChange,SAVE
+SCP Planner,SCP Planner,production,SAVE
+SCP Planner,SCP Planner,production,MODEL_CHANGE
+SCP Planner,SCP Planner,production,SEARCH
+SCP Planner,SCP Planner,production,INSERT
+SCP Planner,SCP Planner,production,DELETE
+SCP Planner,SCP Planner,purchase,SEARCH
+SCP Tester,SCP Tester,production,SEARCH
+SCP Tester,SCP Tester,purchase,SEARCH
+SSP ADMIN,SSP ADMIN,production,SEARCH
+SSP ADMIN,SSP ADMIN,purchase,SEARCH
+SSP Planner,SSP Planner,production,SEARCH
+SSP Planner,SSP Planner,purchase,SEARCH

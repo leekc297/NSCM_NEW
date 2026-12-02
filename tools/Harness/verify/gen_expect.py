@@ -131,7 +131,7 @@ class Screen:
         self.props = rcsv(os.path.join(d, 'props.csv'))
         self.controls = rcsv(os.path.join(d, 'controls.csv'))
         self.cell_clear = rcsv(os.path.join(d, 'cell_clear.csv'))
-        self.cell_rules = rcsv(os.path.join(d, 'cell_rules.csv'))
+        self.cell_rules = rcsv(os.path.join(d, 'cell_rules.csv')); self.dyn = rcsv(os.path.join(d, 'dyn_columns.csv'))
         self.combo_src = rcsv(os.path.join(d, 'combo_src.csv'))
         self.cols = [r for r in G['sheet'].get(mid, []) if r.get('valid_yn', 'Y') == 'Y' and r.get('visible_flag', 'Y') == 'Y']
         self.btns = G['btn'].get(mid, set())
@@ -575,6 +575,10 @@ def p_dyn(S):
     w_hidden = _w_hidden(S)
     if 'W' in fam and w_hidden:
         why.append(f'AS-IS W_ 칸 = 숨김 대입만({w_hidden}) — 주간 칸 미표시 화면(2026-11-05 SCP0111 H2 ERROR)')
+    # 2026-12-02 T808(SSP0005 H2 'W_ 동적 칸 없음'): AS-IS 가 만드는 동적 칸 접두가 정해져 있고(dyn_columns.csv only_prefix) W 가 없으면 주간 칸 미표시 화면
+    _op = {(d.get('only_prefix') or '') for d in S.dyn}
+    if 'W' in fam and _op and '' not in _op and 'W' not in _op:
+        why.append(f"AS-IS 는 {', '.join(sorted(_op))}_ 칸만 만듦(dyn_columns.csv only_prefix) — 주간 칸 없음"); w_hidden = w_hidden or 'only_prefix'
     if 'W' in fam and not w_hidden:
         pre = f'{S.prefix()}' + (f'cond:{bucket}=Weekly;' if bucket else '')
         out.append(row(S, 'P18', 'H2', '당주 구분선(rail) = 이번 주(Weekly)', f'{pre}search;rail:W@mon', f'AS-IS W_ 칸 접두 검사 {fam["W"]}건' + (f' · 조회조건 {bucket}' if bucket else '')))

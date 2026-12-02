@@ -1,4 +1,4 @@
-# SCP0005 기준 원장 (2026-11-27 10:51:43)
+# SCP0005 기준 원장 (2026-11-30 22:16:12)
 
 - 원장 1357행 → 기준 항목 1253개 · 요소 103개 · 상태 확정 857 · 대상 아님 371 · 판단 대기 25
 - 다른 문서 행 711행: 같은 확인으로 합침 104 · 요소 지정 68 · 화면 전체 140 · 대상 아님(검색 0건 확인) 364 · 판단 대기 24
@@ -60,8 +60,8 @@
 | 실측 | (요소 없음) | - | 실측-파싱 대조 btnExcel_Form | AS-IS layoutControlItem10 · TO-BE  · LIVE |
 | 실측 | (요소 없음) | - | 실측-파싱 대조 spdMain/Distribution Route | AS-IS 컬럼 40(보임 39) · 헤더 2단 · 행 8076 · 고정 2 · TO-BE  · LIVE |
 | 실측 | (요소 없음) | - | 저장 인자 SCP0005_SAVE_DISTRIBUTION_ROUTE.debug_mode | AS-IS F · TO-BE  · ASIS_ONLY |
-| 실측 | COL:FROM_CITY_NAME | - | 저장 인자 SCP0005_SAVE_DISTRIBUTION_ROUTE.from_city_name | AS-IS WINDSOR, CANADA · TO-BE  · DIFF |
 | 실측 | COL:PRIORITY | - | 저장 인자 SCP0005_SAVE_DISTRIBUTION_ROUTE.priority | AS-IS 2 · TO-BE 1 · DIFF |
+| 실측 | COL:SHIP_DOC_PREPARATION_DATE | - | 저장 인자 SCP0005_SAVE_DISTRIBUTION_ROUTE.ship_doc_preparation_date | AS-IS  · TO-BE 0 · DIFF |
 | 실측 | (요소 없음) | - | 저장 인자 SCP0005_SAVE_DISTRIBUTION_ROUTE.user_id | AS-IS jaeuk.shin · TO-BE minyonglee1 · USER(비교 제외) |
 
 ## 대상 아님

@@ -1,0 +1,145 @@
+{
+  "id": "20261130233509_VISION_2",
+  "at": "2026-11-30T23:35:09+09:00",
+  "ms": 1796049309606,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 언어 전환 시나리오를 문서 시나리오 언어 시험 n개로 모아 차례 실행에만 넣음",
+  "title": "컨설팅: 언어 전환 시나리오를 '문서 시나리오 언어' 시험 1개로 모아 차례 실행에만 넣음",
+  "evidence": "_verify.spec.ts 는 시나리오를 순번 % 4 로 나눔. KO 언어 시나리오가 1/4, CN 언어 시나리오가 2/4 에 있음. 11-30 읽기 단계에서 1/4 이 lang-cd 쓰기로 끊겨 차례 실행에서 3.8분을 다시 돎. 차례 기록이 write false 라 kinds() 가 다음에도 읽기로 봄. 2/4 는 lang-cd 와 SAVE 쓰기가 둘 다 있어 차례에 남음",
+  "targets": [
+    "Doc/e2e/specs/_verify.spec.ts",
+    "tools/Harness/verify/e2e_shard.py"
+  ],
+  "before_after": "변경 전: 언어 시나리오 1건이 있는 묶음 전체(1/4)를 읽기와 차례에서 두 번 실행. 변경 후: parseSteps 에 lang 단계가 있는 시나리오는 '문서 시나리오 언어' 시험에 모으고 나머지는 종전처럼 4개로 나눔. 언어 시나리오 0건이면 그 시험은 바로 끝남. e2e_shard.py 는 이 제목을 기록과 관계없이 쓰기로 분류. 시나리오 수와 판정 식은 그대로이며 --grep '문서 시나리오' 로 전부 고름",
+  "verify": "반영 때: e2e_shard.py --selftest 에 '문서 시나리오 언어 = 쓰기, 기록 없음과 읽기 기록에서도 쓰기' 추가, 분할 식 시험(원래 시나리오 이름 집합 = 5개 시험의 합, 중복 0), playwright test --list, python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 다음 CheckList 에서 '차례 실행에서 다시' 시험 수와 seq_min 비교",
+  "rollback": "대상 파일 2개를 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T13:44:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T13:51:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1344"
+    },
+    {
+      "at": "2026-12-01T13:51:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T14:04:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T14:04:22+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 반영 뒤: 다음 CheckList 에서 '차례 실행에서 다시' 시험 수와 seq_min 비교 (다음 실행이 있어야 확인) / v1 반영 때: e2e_shard.py --selftest 에 '문서 시나리오 언어 = 쓰기, 기록 없음과 읽기 기록에서도 쓰기' 추가, 분할 식 시험(원래 시나리오 이름 집합 = 5개 시험의 합, 중복 0), playw (engine_selfcheck.py 전체는 묶음 지시로 미실행(VMO 게이트가 실행). 나머지는 실행해 통과)"
+    },
+    {
+      "at": "2026-12-01T14:04:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건, 반영 뒤 확인 1건. 13:52:40~13:55:20 실행(반영 전 → 반영 뒤). (1) python -X utf8 tools/Harness/verify/e2e_shard.py --selftest: ALL PASS → ALL PASS, 추가 3건 PASS. (2) 임시 스크립트 split_check.py(스펙 원문의 분할 식을 잘라 node 로 실행): SCP0005 시나리오 74건, 시험별 19,19,18,18 → 18,18,18,18 + 언어 2, 언어 시나리오 위치 1/4 KO 와 2/4 CN → 언어 시험, 나머지 4개에 남은 언어 시나리오 2 · 변경 25개 파일 · 대상 목록 밖 변경 16개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T13-52-00_20261130233509VISION2_claude_orch.log",
+      "sec": 220,
+      "costUsd": 1.8840333,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796100222630,
+  "autoFp": "20a0c1a7ab",
+  "testsChecked": true,
+  "applyStartMs": 1796100719875,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤: 다음 CheckList 에서 '차례 실행에서 다시' 시험 수와 seq_min 비교",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-01T13:55:44+09:00"
+    },
+    {
+      "n": 1,
+      "text": "반영 때: e2e_shard.py --selftest 에 '문서 시나리오 언어 = 쓰기, 기록 없음과 읽기 기록에서도 쓰기' 추가, 분할 식 시험(원래 시나리오 이름 집합 = 5개 시험의 합, 중복 0), playwright test --list, python tools/Harness/verify/engine_selfcheck.py.",
+      "why": "engine_selfcheck.py 전체는 묶음 지시로 미실행(VMO 게이트가 실행). 나머지는 실행해 통과: e2e_shard.py --selftest ALL PASS(추가 3건 PASS: 기록 없음이면 읽기 아님과 예측 안 함, 읽기 기록에서도 쓰기, 스펙 제목 = WRITE_TITLES). 분할 식 시험 SCP0005 74건 [19,19,18,18] ",
+      "status": "open",
+      "at": "2026-12-01T13:55:44+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T13:55:44+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1344",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796101462940,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 묶음 지시로 미실행(VMO 게이트가 실행). 나머지는 실행해 통과: e2e_shard.py --selftest ALL PASS(추가 3건 PASS: 기록 없음이면 읽기 아님과 예측 안 함, 읽기 기록에서도 쓰기, 스펙 제목 = WRITE_TITLES). 분할 식 시험 SCP0005 74건 [19,19,18,18] → [18,18,18,18,2], 원래 집합 = 5개 합 same true, 중복 0. SSP0020 3건 [1,1,1,0] → [0,0,1,0,2], same true, 중복 0. playwright test --list(--grep '문서 시나리오') 5개: 1/4, 2/4, 3/4, 4/4, 언어"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/_verify.spec.ts",
+      "tools/Harness/verify/e2e_shard.py"
+    ],
+    "verify_result": "13:52:40~13:55:20 실행(반영 전 → 반영 뒤). (1) python -X utf8 tools/Harness/verify/e2e_shard.py --selftest: ALL PASS → ALL PASS, 추가 3건 PASS. (2) 임시 스크립트 split_check.py(스펙 원문의 분할 식을 잘라 node 로 실행): SCP0005 시나리오 74건, 시험별 19,19,18,18 → 18,18,18,18 + 언어 2, 언어 시나리오 위치 1/4 KO 와 2/4 CN → 언어 시험, 나머지 4개에 남은 언어 시나리오 2 → 0, 이름 집합 같음, 중복 0. SSP0020 3건 1,1,1,0 → 0,0,1,0 + 언어 2, 같음, 중복 0. (3) Playwright --list: 반영 전 미측정(환경 변수 설정 차단, 원문 식으로는 4개) → 반영 뒤 5개. (4) judge.test_ownership: 고정 제목 57 → 57 같음, 템플릿 2 → 2 같음. (5) CR/LF: _verify.spec.ts 4686/4686 → 4691/4691, e2e_shard.py CR 0 → 0, 0x08 0. engine_selfcheck.py 전체와 화면 측정은 미실행",
+    "note": "나머지 시나리오는 종전 순번 % 4 유지. 언어 시나리오 0건인 화면은 그 시험이 시나리오 없이 바로 끝남(로그인 준비는 종전처럼 돎). 이 화면 기록이 없을 때도 예측 실행에서 뺌. v2(차례 실행에서 다시 시험 수, seq_min)는 다음 CheckList 에서 확인"
+  },
+  "snap": "prop_20261130233509_VISION_2"
+}

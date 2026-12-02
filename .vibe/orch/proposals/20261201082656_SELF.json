@@ -1,0 +1,29 @@
+{
+  "id": "20261201082656_SELF",
+  "at": "2026-12-01T08:26:56+09:00",
+  "ms": 1796081216556,
+  "source": "self",
+  "status": "pending",
+  "sig": "_engine_master.md 에 build_router.py 옵션 검사 n줄 기록",
+  "title": "_ENGINE_MASTER.md 에 build_router.py 옵션 검사 1줄 기록",
+  "evidence": "개선안 20261201014325_SELF verify 의 '_ENGINE_MASTER.md 1줄' 이 targets 에 없어 blocked",
+  "targets": [
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 기록 없음. 후: '2026-12-01 build_router.py: --check 밖의 - 인자면 사용법만 출력(--help, -h 는 0, 그 밖 2). toolhealth T6 111 → 110' 1줄 추가",
+  "verify": "_ENGINE_MASTER.md 에서 build_router 검색 1건",
+  "rollback": "추가한 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201014325_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

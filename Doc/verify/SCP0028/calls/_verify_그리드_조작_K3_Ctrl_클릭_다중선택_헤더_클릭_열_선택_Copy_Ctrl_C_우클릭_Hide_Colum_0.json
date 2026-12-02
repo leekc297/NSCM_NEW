@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 289,
-  "at": "2026-11-24T17:54:20.507Z",
-  "user": "cnsytchoi",
+  "dur": 240,
+  "at": "2026-12-01T11:39:20.969Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 266,
-  "at": "2026-11-24T17:54:37.357Z",
-  "user": "cnsytchoi",
+  "dur": 232,
+  "at": "2026-12-01T11:39:37.683Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 268,
-  "at": "2026-11-24T17:54:38.852Z",
-  "user": "cnsytchoi",
+  "dur": 245,
+  "at": "2026-12-01T11:39:39.279Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
   "status": 200,
   "rows": 9753,
-  "dur": 838,
-  "at": "2026-11-24T17:54:40.873Z",
-  "user": "cnsytchoi",
+  "dur": 720,
+  "at": "2026-12-01T11:39:41.098Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
   "status": 200,
   "rows": 9753,
-  "dur": 793,
-  "at": "2026-11-24T17:54:57.114Z",
-  "user": "cnsytchoi",
+  "dur": 747,
+  "at": "2026-12-01T11:39:57.434Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"APCAN0981A\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1,
-  "dur": 173,
-  "at": "2026-11-24T17:55:00.753Z",
-  "user": "cnsytchoi",
+  "dur": 156,
+  "at": "2026-12-01T11:40:01.117Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
   "status": 200,
   "rows": 394,
-  "dur": 152,
-  "at": "2026-11-24T17:55:02.120Z",
-  "user": "cnsytchoi",
+  "dur": 148,
+  "at": "2026-12-01T11:40:02.504Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -98,9 +98,22 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
   "status": 200,
   "rows": 394,
-  "dur": 132,
-  "at": "2026-11-24T17:55:17.863Z",
-  "user": "cnsytchoi",
+  "dur": 102,
+  "at": "2026-12-01T11:40:17.805Z",
+  "user": "minyonglee1",
+  "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"EG01_81-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
+  "status": 200,
+  "rows": 1,
+  "dur": 1883,
+  "at": "2026-12-01T11:40:35.991Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -111,9 +124,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
   "status": 200,
   "rows": 967,
-  "dur": 1565,
-  "at": "2026-11-24T17:55:35.829Z",
-  "user": "cnsytchoi",
+  "dur": 1770,
+  "at": "2026-12-01T11:40:49.279Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  },
  {
@@ -124,9 +137,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"HQ05-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
   "status": 200,
   "rows": 967,
-  "dur": 1554,
-  "at": "2026-11-24T17:55:52.785Z",
-  "user": "cnsytchoi",
+  "dur": 1798,
+  "at": "2026-12-01T11:41:06.077Z",
+  "user": "minyonglee1",
   "test": "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"
  }
 ]

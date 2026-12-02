@@ -1,0 +1,152 @@
+{
+  "id": "20261130112707_SELF",
+  "at": "2026-11-30T11:27:07+09:00",
+  "ms": 1796005627014,
+  "source": "self",
+  "status": "applied",
+  "sig": "탐지기 결과와 상태 파일 쓰기 실패 때 다시 시도하고 남은 임시 파일을 지움",
+  "title": "탐지기 결과와 상태 파일 쓰기 실패 때 다시 시도하고 남은 임시 파일을 지움",
+  "evidence": "세션 0af975be 11-30 10:36 '10:35 에 상태 파일 쓰기 오류로 끝났습니다 … session_work_state.json.tmp 1개가 남았습니다'. session_work_scan.py:425 STATE + '.tmp' 고정 이름, os.replace 1회, 다시 시도 없음. 같은 꼴: session_work_scan.py:668, improve_discover.py:403, facts_scan.py:278, formscen_scan.py:191, lockfacts_scan.py:442·464, checker_defect_scan.py:424~426, asislive_scan.py:341, chkspeed_scan.py:398~400. 세션 dd2cfcda 11-30 09:18 CHANGELOG 첫 쓰기 UNKNOWN 오류. gen_candidate_scan.py 는 세션 1a09d305 가 고치는 중이라 대상에서 뺌",
+  "targets": [
+    "tools/Harness/verify/scan_io.py (신규)",
+    "tools/Harness/verify/session_work_scan.py",
+    "tools/Harness/verify/improve_discover.py",
+    "tools/Harness/verify/facts_scan.py",
+    "tools/Harness/verify/formscen_scan.py",
+    "tools/Harness/verify/lockfacts_scan.py",
+    "tools/Harness/verify/checker_defect_scan.py",
+    "tools/Harness/verify/asislive_scan.py",
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 두 실행이 겹치거나 파일이 잠기면 예외로 끝나고 .tmp 가 남음. 후: scan_io.write_json 이 프로세스 번호가 든 임시 이름에 쓰고 OSError 때 짧은 간격으로 5회까지 다시 바꿔치기함. 끝내 실패하면 임시 파일을 지우고 종전처럼 오류를 냄. 저장 내용은 같음",
+  "verify": "1) scan_io selftest: 처음 2회 OSError 를 흉내 내면 저장됨, 5회 실패면 예외와 .tmp 0개. 2) 각 탐지기 --selftest 종전 결과 유지. 3) 같은 입력의 --out 결과가 반영 전과 at 을 빼고 같음",
+  "rollback": "반영 전 사본 복원, scan_io.py 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T16:56:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T17:03:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self1656"
+    },
+    {
+      "at": "2026-11-30T17:03:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 17:06:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130170650_SELF"
+    },
+    {
+      "at": "2026-11-30T17:13:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T17:13:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 17:03:41~17:06:28 실행. v1 반영 전: scan_io.py 없음 → 반영 뒤: selftest ALL PASS 7건. 교체 실패 흉내(formscen_scan 실행, os.replace 실패 주입): 반영 전 2회 실패 = PermissionError, 호출 1, 'o.json.tmp' 남음 → 반영 뒤 예외 없음, 호출 3, o.json 저장. 99회 실패 = 반영 전 호출 1, .tmp 1개 → 반영 뒤 PermissionError, 호출 5, 파일 0개. v2 반영 전 8개 ALL PASS → 반영 뒤 8개 A · 변경 9개 파일 · 대상 목록 밖 변경 1개: tools/Harness/verify/scan_io.py",
+      "log": ".vibe\\logs\\2026-11-30T17-03-28_claude_orch.log",
+      "sec": 197,
+      "costUsd": 1.7490712,
+      "files": [
+        "tools/Harness/verify/asislive_scan.py",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/Harness/verify/formscen_scan.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/lockfacts_scan.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/Harness/verify/scan_io.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796025379020,
+  "autoFp": "e6276dd4bf",
+  "applyStartMs": 1796025807220,
+  "verifyJudge": {
+    "at": "2026-11-30T17:06:50+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self1656",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796026389439,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/scan_io.py --selftest → PASS 7건, ALL PASS. '처음 2회 OSError = 3회째 저장, .tmp 0개', '5회 실패 = 종전 오류, .tmp 0개, 앞 결과 유지'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "탐지기 8개 --selftest 반영 전 → 반영 뒤 PASS 수 같음, FAIL 0, rc 0: session_work 48→48, improve_discover 24→24, facts 18→18, formscen 8→8, lockfacts 26→26, checker_defect 43→43, asislive 22→22, chkspeed 19→19"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 코드와 반영 뒤 코드를 같은 입력으로 이어 실행해 --out 비교: 8개 at 빼고 같음, 바이트 수 같음. session_work 상태 파일 1598012B 같음(15분 안에 바뀐 세션 기록은 빼고 상태 파일 사본 사용). improve_discover 는 1회째 다름, 2회째 같음. 1회째 차이 원인은 미확인. lockfacts --regen-compare 는 실제 재생성 대신 고정 결과로 쓰기 부분만 비교, 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/scan_io.py",
+      "tools/Harness/verify/session_work_scan.py",
+      "tools/Harness/verify/improve_discover.py",
+      "tools/Harness/verify/facts_scan.py",
+      "tools/Harness/verify/formscen_scan.py",
+      "tools/Harness/verify/lockfacts_scan.py",
+      "tools/Harness/verify/checker_defect_scan.py",
+      "tools/Harness/verify/asislive_scan.py",
+      "tools/Harness/verify/chkspeed_scan.py"
+    ],
+    "verify_result": "17:03:41~17:06:28 실행. v1 반영 전: scan_io.py 없음 → 반영 뒤: selftest ALL PASS 7건. 교체 실패 흉내(formscen_scan 실행, os.replace 실패 주입): 반영 전 2회 실패 = PermissionError, 호출 1, 'o.json.tmp' 남음 → 반영 뒤 예외 없음, 호출 3, o.json 저장. 99회 실패 = 반영 전 호출 1, .tmp 1개 → 반영 뒤 PermissionError, 호출 5, 파일 0개. v2 반영 전 8개 ALL PASS → 반영 뒤 8개 ALL PASS. v3 8개와 lockfacts regen 쓰기 'at 빼고 같음', .tmp 0개",
+    "note": "engine_selfcheck.py, run_all.js 는 실행하지 않음(VMO 게이트). 새 도구 scan_io.py 의 도구 등록부(REGISTRY) 등록 여부는 확인하지 않음. 실행 중 강제 종료는 OSError 가 아니라 임시 파일이 남는다. 이름에 프로세스 번호가 있어 다음 실행이 덮어쓰지 않는다(followups 1)",
+    "followups": [
+      {
+        "title": "강제 종료로 남은 프로세스 번호 임시 파일을 다음 쓰기 때 지움",
+        "evidence": "scan_io.py write_json 의 tmp = path.<pid>.tmp. 프로세스가 강제 종료되면 finally 가 돌지 않고, 종전 고정 이름과 달리 다음 실행이 덮어쓰지 않음(코드 확인, 실측 안 함)",
+        "targets": [
+          "tools/Harness/verify/scan_io.py"
+        ],
+        "before_after": "전: 강제 종료마다 <이름>.<pid>.tmp 1개가 남음. 후: 쓰기 시작 때 같은 이름의 <숫자>.tmp 중 1시간 넘은 것을 지움",
+        "verify": "scan_io selftest: 2시간 전 시각의 o.json.99999.tmp 는 지워지고 방금 만든 것은 남음",
+        "rollback": "scan_io.py 를 이번 반영본으로 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130112707_SELF"
+}

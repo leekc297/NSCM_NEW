@@ -1,0 +1,29 @@
+{
+  "id": "20261201165111_SELF",
+  "at": "2026-12-01T16:51:11+09:00",
+  "ms": 1796111471362,
+  "source": "self",
+  "status": "pending",
+  "sig": "apply_all.psn 사전점검 구역의 행 번호 변수 t 와 글자 변수 t 가 같은 변수라 덮어써지고 n줄 현재 n줄 valuen 대입이 실패함",
+  "title": "apply_all.ps1 사전점검 구역의 행 번호 변수 $T 와 글자 변수 $t 가 같은 변수라 덮어써지고, 28줄(현재 44줄) Value2 대입이 실패함",
+  "evidence": "PowerShell 변수는 대소문자를 구분하지 않음. $T = 301(현재 33줄)을 for 문의 $t = [string]$row[$c](현재 44줄)가 덮어씀. 반영 전 원본 실행에서 pwsh 7 'Unable to cast object of type System.String to type System.Int32', 5.1 'Specified cast is not valid'. 대입 오류의 원인은 미확인. 5.1 에서는 $xl.CutCopyMode = 0 도 XlCutCopyMode 변환 오류. pwsh 7 에서는 Range PasteSpecial 오류 1회(3회 실행 중 1회, 원인 미확인)",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/apply_all.ps1"
+  ],
+  "before_after": "글자 변수 이름을 $txt 로 바꾸고 Value2 대입 형을 문자로 맞춤. CutCopyMode 를 [bool] 로 대입",
+  "verify": "임시 사본으로 사전점검 구역까지 실행해 rc 0 과 케이스 건수 확인",
+  "rollback": "백업 파일로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130205952_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

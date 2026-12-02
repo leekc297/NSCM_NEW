@@ -1,0 +1,222 @@
+{
+  "id": "20261130104054_SELF",
+  "at": "2026-11-30T10:40:54+09:00",
+  "ms": 1796002854088,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/workbench.js|status탭의산출물링크n단계divstpn최근이력adatahist",
+  "title": "사용자 지시 R282 같은 문제: tools/VibeManager/workbench.js:624 Status 탭의 산출물 링크(624), 단계 div .stp(599), 최근 이력 a[data-hist](633)에 href, tabindex, keydown ",
+  "evidence": "규칙 R282 \"웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임\" (원래 지시 2026-11-30 09:00 \"계속 개선항목 찾아서 진행\") · tools/VibeManager/workbench.js:624 const chip = (href, label, attr = 'data-f') => `<a class=\"chip\" ${attr}=\"${esc(href)}\">${esc(label)}</a>`;",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "링크는 tabindex=\"0\" role=\"link\", 단계는 tabindex=\"0\" role=\"button\" 을 붙이고 bindStatus 에 Enter, Space 처리를 넣음. 첨부 ✕ 는 button 으로 바꿈. 3023~3025 에서 innerHTML 앞에 초점 요소의 data-task, data-f, data-open, data-hist, data-dir, data-id 를 적어 두고 bind 뒤 같은 요소에 focus 함. .stp, a.chip, a[data-hist] 에 :focus-visible 을 넣음",
+  "verify": "node --check tools/VibeManager/workbench.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/workbench.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T00:19:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T00:25:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self0019"
+    },
+    {
+      "at": "2026-12-01T00:25:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 00:38:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201003853_SELF, 20261201003854_SELF"
+    },
+    {
+      "at": "2026-12-01T00:44:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T00:44:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-01 00:25:56 시작): SYN_OK, run_all 'SOME FAIL 파일 143/144 PASS 2797 FAIL 5 342.5s', t_webview_syntax ALL PASS, 문장 규칙 '문장 650 | 위반 0' → 반영 뒤(00:38:17 종료): SYN_OK, run_all 'SOME FAIL 파일 143/144 PASS 2797 FAIL 5 346.6s'(FAIL 파일 t_jobs_focus.js 동일), t_webview_syntax ALL PASS, 문장 규칙 '문장 650 | 위 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-01T00-25-42_claude_orch.log",
+      "sec": 787,
+      "costUsd": 1.1372661,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임 규칙을 tools/VibeManager/workbench.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R282|tools/VibeManager/workbench.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796051986969,
+  "autoFp": "8e8b7d55d0",
+  "applyStartMs": 1796052342224,
+  "verifyJudge": {
+    "at": "2026-12-01T00:38:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0019",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1796053480676,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check SYN_OK(반영 전 SYN_OK → 반영 뒤 SYN_OK). run_all 반영 전 파일 143/144 PASS 2797 FAIL 5 → 반영 뒤 파일 143/144 PASS 2797 FAIL 5. 전후 모두 실패 파일은 t_jobs_focus.js 1개이고 반영 전부터 어긋난 항목임. t_webview_syntax.js ALL PASS → ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 00:25:56 시작): SYN_OK, run_all 'SOME FAIL 파일 143/144 PASS 2797 FAIL 5 342.5s', t_webview_syntax ALL PASS, 문장 규칙 '문장 650 | 위반 0' → 반영 뒤(00:38:17 종료): SYN_OK, run_all 'SOME FAIL 파일 143/144 PASS 2797 FAIL 5 346.6s'(FAIL 파일 t_jobs_focus.js 동일), t_webview_syntax ALL PASS, 문장 규칙 '문장 650 | 위반 0'. 추가 확인(Chromium, bindStatus, kfKey, kfDraw 추출, 반영 뒤만): Enter, Space 로 task 2, show 2, history:refresh 2 전송, .stp, a.chip, a[data-hist] 초점 유지 True, 상자 밖 초점은 그대로(out), 검색칸 커서 1 유지. 줄바꿈 LF 4130, CRLF 4130, 0x08 0건",
+    "followups": [
+      {
+        "title": "첨부 ✕ 를 누른 뒤 초점이 사라짐",
+        "evidence": "workbench.js renderAttached 가 box.innerHTML='' 로 전체를 다시 그림. 이번 개선안의 초점 되돌림 대상은 status, flow, history 3곳임(코드 확인, 실화면 미확인)",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "before_after": "renderAttached 앞에서 초점이 있던 ✕ 의 순번을 적고, 다시 그린 뒤 같은 순번의 ✕, 없으면 마지막 ✕, 첨부가 없으면 입력칸 #t 에 focus 함",
+        "verify": "node --check tools/VibeManager/workbench.js · node tools/VibeManager/test/t_webview_syntax.js",
+        "rollback": "tools/VibeManager/workbench.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      },
+      {
+        "title": "Status 탭 키보드, 초점 동작의 자동 시험 추가",
+        "evidence": "t_webview_syntax.js 출력에 workbench 의 R282 항목이 없음(orchestra 는 4항목 이상, flow, jobs 는 있음). 이번 동작은 1회용 Chromium 실행으로만 확인함",
+        "targets": [
+          "tools/VibeManager/test/t_webview_syntax.js"
+        ],
+        "before_after": "workbench 의 단계, 링크 tabindex 와 role, Enter, Space 처리, kfDraw 초점 되돌림, :focus-visible 검사 추가",
+        "verify": "node tools/VibeManager/test/t_webview_syntax.js",
+        "rollback": "tools/VibeManager/test/t_webview_syntax.js 이전 판",
+        "impact": "fix"
+      }
+    ],
+    "note": "실제 VS Code 웹뷰는 창을 다시 로드한 뒤 확인 필요(미확인). 초점 비교 기준에 data-file, data-act, data-hsrc, data-wb, id, 첫 class 를 더했고 첨부 ✕ 에 :focus-visible, aria-label 을 넣음. 시험 파일은 수정하지 않음. 시작 전부터 workbench.js 에 다른 작업의 미커밋 변경(39줄 추가, 13줄 삭제)이 있었고 되돌리지 않음. 시험용 임시 파일 4개(.vibe/orch/_*_104054.*)는 지움"
+  },
+  "snap": "prop_20261130104054_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "20261201160652_VISION",
+  "at": "2026-12-01T16:06:52+09:00",
+  "ms": 1796108812251,
+  "source": "vision",
+  "status": "pending",
+  "sig": "incident prediag while apply reserve held",
+  "title": "개선안 반영이 자리를 잡은 동안 난 사용자 작업 사건은 읽기 전용 진단을 바로 시작하고, 자리가 나면 그 진단으로 조치",
+  "evidence": "orch-agent.js:531 reserve 가 busy=true, :418-419 drain 은 busy 면 바로 끝남, :533 release 뒤에만 drain. orch-improve.js:655-659 approveWave 는 묶음 AI 편집과 게이트가 끝날 때까지 release 하지 않음. 12-01 사건 06:58:45 → 조치 07:16:12, 같은 구간 게이트 385초와 381초(events 11921~11991행). 11-30 사건 13:52:14 → 조치 14:15:10, 게이트 355초와 338초, 반영 끝 기록 14:15:10(events 9985~9990행). 11-30 DMF0051 R11 은 13:52:14 → 14:18:35, DMF0052 R11 은 13:54:16 → 14:20:50(앞 사건 조치 순서를 기다린 시간 포함). 반증 확인: 자리가 비었을 때는 20261130_131830_R1_DMF0043_02 22초, 20261125_032605_R1_SCP0005 0초에 시작. 11-30 DMF0051 은 같은 시각 UI 설계서 작업의 AI 실행도 있었으나 조치가 반영 끝과 같은 시각에 시작됨",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_orch_agent_prediag.js"
+  ],
+  "before_after": "변경 전: reserve 로 자리가 잡힌 동안 사건은 대기열에만 있고 release 뒤 첫 조치가 시작됨. 변경 후: 1) held 가 있고(개선안 반영 중) 대기열 맨 앞 사건이 agentRules 대상이며 화면 또는 실행 번호가 있으면 runClaude 를 읽기 전용 도구(Read, Glob, Grep)와 wave 이름(prediag_<사건>)으로 1건만 실행해 원인, 근거, 고칠 파일을 사건의 prediag 에 저장하고 사건에 '반영 중이라 진단 먼저 시작' 기록을 남김 2) 파일 수정, 프로세스 중지, 다시 실행은 종전처럼 자리를 얻은 뒤에만 함 3) claudeAction 지시문에 prediag 를 넣어 같은 조사를 되풀이하지 않음 4) aiLimit, agentMaxPerHour, agentEnabled, 관찰 모드 기준은 그대로 적용하고, prediag 실행은 시간당 횟수에 1건으로 셈 5) 자리가 먼저 나면 조치는 prediag 끝을 기다렸다가 이어감, prediag 실패나 끊김은 기록만 하고 종전 조치로 진행 6) stop 은 waveRuns 에 든 prediag 도 끊음. 반영 게이트의 foreign 판정에는 영향이 없음(파일을 고치지 않음)",
+  "verify": "1) node tools/VibeManager/test/t_orch_agent_prediag.js: 반영 전 파일 없음 → 반영 뒤 PASS. 시험 내용 = 실제 사건 2건(20261201_065845_R1_SSP0005, 20261130_135214_R1_DMF0051) 모양을 넣고 reserve 를 쥔 상태에서 prediag 1건 시작, 쓰기 도구 0개, release 뒤 claudeAction 1회, agentRules 밖(R12) 0건, held 없음 = 종전 순서, prediag 실패 = 종전 조치. 2) node tools/VibeManager/test/t_orch_agent.js: 반영 전 미측정(이번 세션에서 node 실행 권한 막힘) → 반영 뒤 새 실패 0건",
+  "rollback": "orch-agent.js 를 .bak_<yyyymmdd>_self 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 원인(반영 자리 reserve 가 게이트까지 busy 를 쥠) 2건: 20261201_065845_R1_SSP0005 17분 27초, 20261130_135214_R1_DMF0051 22분 56초",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_agent_prediag.js"
+  ],
+  "plain": {
+    "what": "VMO 가 개선안을 반영하는 동안 CheckList 가 실패하면 지금은 반영이 끝날 때까지(측정 17~23분) 원인 확인이 시작되지 않음. 바로 원인 확인을 시작하고 고치는 일은 반영이 끝난 뒤 이어서 함",
+    "risk": "반영 중 AI 1건이 더 돌아 메모리와 사용량이 늘어남. 증가량은 미측정",
+    "undo": "orch-agent.js 사본으로 되돌리면 종전처럼 반영이 끝난 뒤 시작함"
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

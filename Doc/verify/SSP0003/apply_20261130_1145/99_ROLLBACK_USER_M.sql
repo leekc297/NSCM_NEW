@@ -1,0 +1,6 @@
+-- 01_APPLY_USER_M.sql 원복: 적용 때 넣은 1행 삭제
+DELETE FROM SCM_MGR.SCM_ADM_USER_M
+ WHERE USER_ID = 'yeji.yang'
+   AND LAST_UPDATED_BY = 'minyonglee1'
+   AND LOGN_DTM IS NULL;
+COMMIT;

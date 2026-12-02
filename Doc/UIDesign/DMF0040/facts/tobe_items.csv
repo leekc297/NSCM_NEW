@@ -1,0 +1,59 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,mktFcstComparison/SEARCH,mktFcstComparison/SEARCH,PKG_DMF0040.P_DMF0040_GET_MKT_FCST_COMPARISON,
+TW002,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0040.P_DMF0040_GET_SPREAD_TITLE,
+TW003,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW004,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TW005,W,version/SEARCH,version/SEARCH,PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP,
+TB001,B,mktFcstComparison/SEARCH,mktFcstComparison/SEARCH,PKG_DMF0040.P_DMF0040_GET_MKT_FCST_COMPARISON,
+TB002,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0040.P_DMF0040_GET_SPREAD_TITLE,
+TB003,B,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TB004,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB005,B,version/SEARCH,version/SEARCH,PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP,
+TG001,G,Mkt Fcst Waterfall,Mkt Fcst Waterfall,컬럼 41개,
+TM001,M,MSG00283,MSG00283,버전을 선택하세요.,ComparisonVersionModal.tsx:164 handleApply | MktFcstComparison.tsx:159 handleSubmit
+TM002,M,MSG00097,MSG00097,Division 을 선택하세요.,mkt-fcst-comparison.constants.ts:50 (module)
+TM003,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,mkt-fcst-comparison.constants.ts:51 (module)
+TM004,M,MSG01505,MSG01505,조회 기간은 2년 이내로 입력해주세요.,mkt-fcst-comparison.constants.ts:52 (module)
+TM005,M,MSG00255,MSG00255,버전은 최대 2개까지 선택할 수 있습니다.,mkt-fcst-comparison.constants.ts:53 (module)
+TM006,M,MSG00013,MSG00013,필수 입력란을 입력해 주세요.,MktFcstComparison.tsx:152 handleSubmit
+TE001,E,onDbl,ComparisonVersionModal.tsx ComparisonVersionModal g.hostElement?.dblclick,onDbl,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:183
+TE002,E,handleFind,ComparisonVersionModal.tsx ComparisonVersionModal SearchArea.onSearch,handleFind,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:215
+TE003,E,"<arrow> setDivisionId,String",ComparisonVersionModal.tsx ComparisonVersionModal CustomDropdown.onChange,"<arrow> setDivisionId,String",features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:228
+TE004,E,"<arrow> setPeriodFrom,setPeriodTo",ComparisonVersionModal.tsx ComparisonVersionModal PeriodField.onChange,"<arrow> setPeriodFrom,setPeriodTo",features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:237
+TE005,E,<arrow> setChkDay,ComparisonVersionModal.tsx ComparisonVersionModal Checkbox.onChange,<arrow> setChkDay,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:248
+TE006,E,<arrow> setChkWeek,ComparisonVersionModal.tsx ComparisonVersionModal Checkbox.onChange,<arrow> setChkWeek,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:253
+TE007,E,<arrow> setChkManual,ComparisonVersionModal.tsx ComparisonVersionModal Checkbox.onChange,<arrow> setChkManual,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:258
+TE008,E,<arrow> setDescription,ComparisonVersionModal.tsx ComparisonVersionModal InputField.onChange,<arrow> setDescription,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:270
+TE009,E,modalClose,ComparisonVersionModal.tsx ComparisonVersionModal Button.onClick,modalClose,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:307
+TE010,E,handleApply,ComparisonVersionModal.tsx ComparisonVersionModal Button.onClick,handleApply,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx:317
+TE011,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",MktFcstComparisonForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:162
+TE012,E,onSubmit,MktFcstComparisonForm.tsx MktFcstComparisonForm SearchArea.onSearch,onSubmit,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:243
+TE013,E,"<arrow> String,setSearchParams,onDivisionChange",MktFcstComparisonForm.tsx MktFcstComparisonForm CustomDropdown.onChange,"<arrow> String,setSearchParams,onDivisionChange",features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:258
+TE014,E,<arrow> setOpenVersionModal,MktFcstComparisonForm.tsx MktFcstComparisonForm InputField.onClick,<arrow> setOpenVersionModal,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:340
+TE015,E,<arrow> setOpenVersionModal,MktFcstComparisonForm.tsx MktFcstComparisonForm InputField.onKeyDown,<arrow> setOpenVersionModal,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:341
+TE016,E,<arrow> setOpenVersionModal,MktFcstComparisonForm.tsx MktFcstComparisonForm Button.onClick,<arrow> setOpenVersionModal,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:347
+TE017,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm PeriodField.onChange,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:365
+TE018,E,"<arrow> setSearchParams,onBucketChange",MktFcstComparisonForm.tsx MktFcstComparisonForm CustomDropdown.onChange,"<arrow> setSearchParams,onBucketChange",features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:377
+TE019,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm ProjectField.onChange,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:395
+TE020,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm ItemField.onChange,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:406
+TE021,E,"<arrow> setSearchParams,String(options??'').split(',').filter,String(options??'').split,String",MktFcstComparisonForm.tsx MktFcstComparisonForm CustomDropdown.onChange,"<arrow> setSearchParams,String(options??'').split(',').filter,String(options??'').split,String",features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:426
+TE022,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm OwnerField.onChange,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:440
+TE023,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm CustomDropdown.onChange,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:461
+TE024,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm Checkbox.onChange,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:477
+TE025,E,<arrow> setSearchParams,MktFcstComparisonForm.tsx MktFcstComparisonForm ComparisonVersionModal.onApply,<arrow> setSearchParams,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx:497
+TE026,E,applyHeaderHeight,MktFcstComparisonGrid.tsx MktFcstComparisonGrid g.updatedLayout,applyHeaderHeight,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx:371
+TE027,E,onDblClick,MktFcstComparisonGrid.tsx MktFcstComparisonGrid g.hostElement?.dblclick,onDblClick,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx:499
+TE028,E,resetFooterSums,MktFcstComparisonGrid.tsx MktFcstComparisonGrid g.updatedView,resetFooterSums,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx:526
+TE029,E,formatHandler,MktFcstComparisonGrid.tsx MktFcstComparisonGrid g.formatItem,formatHandler,features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx:568
+TE030,E,handleSubmit,MktFcstComparison.tsx MktFcstComparison MktFcstComparisonForm.onSubmit,handleSubmit,features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:219
+TE031,E,handleDivisionChange,MktFcstComparison.tsx MktFcstComparison MktFcstComparisonForm.onDivisionChange,handleDivisionChange,features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:220
+TE032,E,handleBucketChange,MktFcstComparison.tsx MktFcstComparison MktFcstComparisonForm.onBucketChange,handleBucketChange,features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:221
+TE033,E,"<arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData",MktFcstComparison.tsx MktFcstComparison ColumnLayoutModal.onSave,"<arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,clearData",features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:254
+TE034,E,"<arrow> staticMeasures.map,saveTitleSet,selected.map,clearData",MktFcstComparison.tsx MktFcstComparison MeasureSelectModal.onApply,"<arrow> staticMeasures.map,saveTitleSet,selected.map,clearData",features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:287
+TP001,P,ComparisonVersionModal,ComparisonVersionModal,,features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx
+TP002,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:243
+TP003,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx:282
+TR001,R,"PKG_DMF0040.P_DMF0040_GET_MKT_FCST_COMPARISON#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0040.P_DMF0040_GET_MKT_FCST_COMPARISON,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0040.P_DMF0040_GET_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0040.P_DMF0040_GET_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

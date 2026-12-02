@@ -1,0 +1,230 @@
+{
+  "id": "20261130154212_SELF",
+  "at": "2026-11-30T15:42:12+09:00",
+  "ms": 1796020932029,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch improve.js|준비확인nextretargetsessionmode이나창다시로드로빠진승인건",
+  "title": "사용자 지시 R305 같은 문제: tools/VibeManager/orch-improve.js:836 준비 확인(next, retarget, session, mode)이나 창 다시 로드로 빠진 승인 건에 사유와 다음 시도 시각을 적지 않고 건너뜀. 515 hold",
+  "evidence": "규칙 R305 \"사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림\" (원래 지시 2026-11-30 13:40 \"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.\") · tools/VibeManager/orch-improve.js:836 const waitL = list().filter(p => p.approvedWait && /^(pending|apply-failed)$/.test(p.status)).filter(p => { const pf = preflightOf(p); return (!pf || pf.ok) && !staleApplyCode(p).length; });",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "공통 함수로 approvedWait 에 why, nextMs(Date.now()+pumpMs), tries 를 적고 515, 521, 549, 579, 634, 694, 836 에서 부름. 836 은 filter 에서 빠진 안의 pf.why 또는 staleApplyCode 파일을 사유로 적고 사유가 바뀔 때만 save. 반영을 시작하는 637 의 delete 는 유지",
+  "verify": "node --check tools/VibeManager/orch-improve.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-improve.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T05:05:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T05:05:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2870, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:04:02), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0505"
+    },
+    {
+      "at": "2026-12-01T05:06:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 05:19:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261201051945_SELF, 20261201051945_SELF_2, 20261201051946_SELF"
+    },
+    {
+      "at": "2026-12-01T05:25:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2875, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T05:25:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-01 05:06:38 시작): node --check SYNTAX_OK, run_all 'ALL OK 파일 144/144 PASS 2870 FAIL 0 재실행 0 삭제 0 356.8s', t_apply_stale_code.js PASS 10, doc_style 'orch-improve.js | 문장 184 | 위반 0' → 반영 뒤(05:19:18 확인): node --check SYNTAX_OK, run_all 'ALL OK 파일 144/144 PASS 2875 FAIL 0 재실행 0 삭제 0 357.5s' · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-01T05-06-05_claude_orch.log",
+      "sec": 816,
+      "costUsd": 1.2801003000000002,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_apply_stale_code.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림 규칙을 tools/VibeManager/orch-improve.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R305|tools/VibeManager/orch-improve.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796069151935,
+  "autoFp": "d6687f10c7",
+  "applyStartMs": 1796069164673,
+  "verifyJudge": {
+    "at": "2026-12-01T05:19:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2875, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0505",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796070346877,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-improve.js: 반영 전 SYNTAX_OK, 반영 뒤 SYNTAX_OK. node tools/VibeManager/test/run_all.js: 반영 전 ALL OK 파일 144/144 PASS 2870 FAIL 0, 반영 뒤 ALL OK 파일 144/144 PASS 2875 FAIL 0. orch-improve.js 는 웹뷰 파일이 아님. t_webview_syntax.js 는 run_all 안에서 PASS 49"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_apply_stale_code.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 05:06:38 시작): node --check SYNTAX_OK, run_all 'ALL OK 파일 144/144 PASS 2870 FAIL 0 재실행 0 삭제 0 356.8s', t_apply_stale_code.js PASS 10, doc_style 'orch-improve.js | 문장 184 | 위반 0' → 반영 뒤(05:19:18 확인): node --check SYNTAX_OK, run_all 'ALL OK 파일 144/144 PASS 2875 FAIL 0 재실행 0 삭제 0 357.5s', t_apply_stale_code.js PASS 15, t_orch_improve.js PASS 79, t_orch_selfapply.js PASS 86, doc_style 'orch-improve.js | 문장 189 | 위반 0'. 새 시험 5건을 반영 전 코드로 돌려 실패하는지는 미확인. 두 파일 줄바꿈 LF 유지",
+    "note": "line 579, 634, 694, 836 은 앞선 반영으로 583, 638, 698, 840 으로 밀린 자리에 적용. 창 다시 로드 사유 문구는 staleWhy 로 모아 보류와 대기열이 같은 값을 씀. 이미 승인 대기인 안이 바쁨(583) 또는 next(638)로 다시 막힐 때도 사유를 저장. 563(세션 전용 안 승인)은 고치지 않음, 다음 대기열 차례에 준비 확인 사유가 적힘. 사유가 바뀔 때만 저장하므로 같은 사유가 이어지면 파일의 nextMs 는 처음 기록한 시각에 머묾. 설치본 실화면 확인은 미실행. 임시 파일 삭제함",
+    "followups": [
+      {
+        "title": "VMO 승인 대기 카드에 approvedWait 의 why, nextMs, tries 표시",
+        "evidence": "tools/VibeManager/orchestra.js:800 은 approvedWait 가 있으면 '승인됨 · 반영 대기'만 표시. Grep 결과 orchestra.js 에 nextMs 없음. 같은 사유가 이어지면 파일의 nextMs 가 지난 시각으로 남음",
+        "targets": [
+          "tools/VibeManager/orchestra.js"
+        ],
+        "before_after": "상태 글자 '승인됨 · 반영 대기' 옆에 why 와 다음 시도 시각을 표시. nextMs 가 지났으면 대기열 주기(15초)로 다음 차례를 표시",
+        "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js",
+        "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      },
+      {
+        "title": "사유가 풀린 승인 대기 안의 옛 why 갱신",
+        "evidence": "tools/VibeManager/orch-improve.js:852 는 빠진 안의 사유만 적음. 준비 확인을 통과하고 차례를 기다리는 안에는 옛 사유가 남음",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_apply_stale_code.js"
+        ],
+        "before_after": "waitBlock 이 빈 값이고 이번 차례에 고르지 않은 안의 why 를 '반영 차례 대기'로 바꿈. 바뀔 때만 저장",
+        "verify": "node --check tools/VibeManager/orch-improve.js · node tools/VibeManager/test/t_apply_stale_code.js",
+        "rollback": "tools/VibeManager/orch-improve.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      },
+      {
+        "title": "병렬 반영 합격 실패와 승인 보류에서 사람 승인 유지",
+        "evidence": "tools/VibeManager/orch-improve.js:649 에서 approvedWait 를 지운 뒤 waveBack 과 approveWave 예외 처리는 status 를 pending 으로만 돌리고 approvedWait 를 다시 적지 않음. approveWave 가 사람 승인으로 불리는지는 미확인",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_wave.js"
+        ],
+        "before_after": "사람 승인으로 시작한 안이면 waveBack 과 approveWave 예외 처리에서 noteWait 로 승인과 사유를 남김",
+        "verify": "node --check tools/VibeManager/orch-improve.js · node tools/VibeManager/test/t_orch_wave.js",
+        "rollback": "tools/VibeManager/orch-improve.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130154212_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

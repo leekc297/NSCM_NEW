@@ -1,0 +1,240 @@
+{
+  "id": "20261130104059_SELF_2",
+  "at": "2026-11-30T10:40:59+09:00",
+  "ms": 1796002859959,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch busy.js|vmo실행을실행룰an글로가리는데같은글이workbenchjsn로vm",
+  "title": "사용자 지시 R285 같은 문제: tools/VibeManager/orch-busy.js:26 VMO 실행을 '실행 룰 A-13' 글로 가리는데 같은 글이 workbench.js 1159 로 VM, VMW 실행에도 붙음. Workbench, 업무 작업의 C",
+  "evidence": "규칙 R285 \"VMO 와 AI 세션은 파일을 고치기 전에 VMO 반영 중 대상, 세션이 맡은 개선안 대상, 최근 30분 안에 다른 세션이 고친 파일을 확인하고 겹치면 이번 차례에 고치지 않음\" (원래 지시 2026-11-30 09:49 \"그리고 VMO 나 다른 세션에서 작업중인 것 까지 확인하면서 보완 진행할 수 있도록 해주세요.\") · tools/VibeManager/orch-busy.js:26 return i >= 0 && /실행 룰 A-13|vm-orchestra\\.md 의 /.test(t.slice(i, i + 6000));",
+  "targets": [
+    "tools/VibeManager/orch-busy.js",
+    "tools/VibeManager/test/t_orch_busy.js"
+  ],
+  "before_after": "VMO 판별을 vm-orchestra.md 문구나 VMO 전용 표시로 좁히고 VM, VMW 실행은 목록에 넣음. t_orch_busy.js 에 Workbench 실행 기록 표본을 더함",
+  "verify": "node --check tools/VibeManager/orch-busy.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-busy.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:50:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:50:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2670, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:48:58), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1350"
+    },
+    {
+      "at": "2026-11-30T13:50:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T14:15:09+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/Docs/user_manual.py, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 2개 되돌림(orch-busy.js AI 편집 6건만 되돌림(반영 전과 같음) / t_orch_busy.js AI 편집 2건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-11-30T15:04:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T15:10:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 139/140개 파일 통과(PASS 2678, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261130_self1504"
+    },
+    {
+      "at": "2026-11-30T15:10:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T15:30:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 139/140개 파일 통과(PASS 2689, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-busy.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T15:30:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 15:11~15:17: CHECK_OK, 'SOME FAIL  파일 139/140  PASS 2678  FAIL 5 350s', 'OK t_orch_busy.js PASS 11', doc_style 'orch-busy.js | 문장 3 | 위반 0'. 반영 뒤 ~15:24: CHECK_OK, 'SOME FAIL  파일 139/140  PASS 2689  FAIL 5 336.2s', 'OK t_orch_busy.js PASS 22', 'OK t_claim_overlap.js PASS 15', doc_style '문장 3 |  · 변경 98개 파일 · 대상 목록 밖 변경 96개: tools/Harness/gate_baseline.tsv, Doc/UIDesign/SYS0001/content/analysis.json, Doc/UIDesign/SYS0002/content/design.json, Doc/UIDesign/SYS0002/marked/SYS0002.png, Doc/UIDesign/SYS0003/content/design.json, Doc/UIDesign/SYS0003/marked/SYS0003.png",
+      "log": ".vibe\\logs\\2026-11-30T15-10-58_claude_orch.log",
+      "sec": 810,
+      "costUsd": 1.2149196000000002,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/UIDesign/SYS0001/content/analysis.json",
+        "Doc/UIDesign/SYS0002/content/design.json",
+        "Doc/UIDesign/SYS0002/marked/SYS0002.png",
+        "Doc/UIDesign/SYS0003/content/design.json",
+        "Doc/UIDesign/SYS0003/marked/SYS0003.png",
+        "Doc/UIDesign/SYS0004/content/design.json",
+        "Doc/UIDesign/SYS0004/marked/SYS0004.png",
+        "Doc/UIDesign/SYS0008/captures/SYS0008.png",
+        "Doc/UIDesign/SYS0008/content/_fp.json",
+        "Doc/UIDesign/SYS0008/facts/asis_diff.csv",
+        "Doc/UIDesign/SYS0008/facts/asis_items.csv",
+        "Doc/UIDesign/SYS0008/facts/auth.csv",
+        "Doc/UIDesign/SYS0008/facts/calls.csv",
+        "Doc/UIDesign/SYS0008/facts/grid.csv",
+        "Doc/UIDesign/SYS0008/facts/measures.csv",
+        "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_GET_USER_GR_DATA.sql",
+        "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0008/facts/tobe_controls.csv",
+        "Doc/UIDesign/SYS0008/facts/tobe_endpoints.csv",
+        "Doc/UIDesign/SYS0008/facts/tobe_events.csv",
+        "Doc/UIDesign/SYS0008/facts/tobe_files.csv",
+        "Doc/UIDesign/SYS0008/facts/tobe_items.csv",
+        "Doc/UIDesign/SYS0008/facts/tobe_messages.csv",
+        "Doc/UIDesign/SYS0008/facts/tobe_procedures_dts.csv",
+        "Doc/UIDesign/SYS0008/facts/wiring.csv",
+        "Doc/UIDesign/SYS0008/plan.json",
+        "Doc/UIDesign/SYS0010/captures/SYS0010.png",
+        "Doc/UIDesign/SYS0010/content/_fp.json",
+        "Doc/UIDesign/SYS0010/facts/asis_diff.csv",
+        "Doc/UIDesign/SYS0010/facts/asis_items.csv",
+        "Doc/UIDesign/SYS0010/facts/auth.csv",
+        "Doc/UIDesign/SYS0010/facts/calls.csv",
+        "Doc/UIDesign/SYS0010/facts/grid.csv",
+        "Doc/UIDesign/SYS0010/facts/measures.csv",
+        "Doc/UIDesign/SYS0010/facts/procs/PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER.sql",
+        "Doc/UIDesign/SYS0010/facts/procs/PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER_DETAIL.sql",
+        "Doc/UIDesign/SYS0010/facts/procs/PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER.sql",
+        "Doc/UIDesign/SYS0010/facts/procs/PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL.sql",
+        "Doc/UIDesign/SYS0010/facts/procs/PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL_HIST.sql",
+        "Doc/UIDesign/SYS0010/facts/procs/PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_HIST.sql",
+        "Doc/UIDesign/SYS0010/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+        "Doc/UIDesign/SYS0010/facts/tobe_asis_refs.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_controls.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_endpoints.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_events.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_files.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_items.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_messages.csv",
+        "Doc/UIDesign/SYS0010/facts/tobe_procedures_dts.csv",
+        "Doc/UIDesign/SYS0010/facts/wiring.csv",
+        "Doc/UIDesign/SYS0010/plan.json",
+        "Doc/UIDesign/SYS0011/captures/SYS0011.png",
+        "Doc/UIDesign/SYS0011/content/_fp.json",
+        "Doc/UIDesign/SYS0011/facts/asis_diff.csv",
+        "Doc/UIDesign/SYS0011/facts/asis_items.csv",
+        "Doc/UIDesign/SYS0011/facts/auth.csv",
+        "Doc/UIDesign/SYS0011/facts/calls.csv",
+        "Doc/UIDesign/SYS0011/facts/grid.csv",
+        "Doc/UIDesign/SYS0011/facts/measures.csv",
+        "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA.sql",
+        "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA.sql",
+        "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA.sql",
+        "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA.sql",
+        "Doc/UIDesign/SYS0011/facts/tobe_asis_refs.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_controls.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_endpoints.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_events.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_files.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_items.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_messages.csv",
+        "Doc/UIDesign/SYS0011/facts/tobe_procedures_dts.csv",
+        "Doc/UIDesign/SYS0011/facts/wiring.csv",
+        "Doc/UIDesign/SYS0011/plan.json",
+        "Doc/db/probe_20261130_151218.md",
+        "Doc/db/probe_20261130_151614.md",
+        "Doc/db/probe_20261130_152118.md",
+        "Doc/gen/SYS0001/FULLRUN.md",
+        "Doc/gen/SYS0002/FULLRUN.md",
+        "Doc/gen/SYS0003/FULLRUN.md",
+        "Doc/gen/SYS0004/FULLRUN.md",
+        "Doc/gen/SYS0008/FULLRUN.md",
+        "Doc/gen/SYS0010/FULLRUN.md",
+        "Doc/gen/SYS0011/FULLRUN.md",
+        "Doc/verify/SYS0008/prereq_docs.json",
+        "Doc/verify/SYS0010/prereq_docs.json",
+        "Doc/verify/SYS0011/prereq_docs.json",
+        "Doc/화면분석서/SYS0001_Message_분석서_v1.0.xlsx",
+        "Doc/화면설계서/SYS0002_User_UI설계서_v1.0.xlsx",
+        "Doc/화면설계서/SYS0003_Menu_UI설계서_v1.0.xlsx",
+        "Doc/화면설계서/SYS0004_UICategorySetup_UI설계서_v1.0.xlsx",
+        "tools/VibeManager/orch-busy.js",
+        "tools/VibeManager/test/t_orch_busy.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T16:55:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T16:55:03+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VMO 와 AI 세션은 파일을 고치기 전에 VMO 반영 중 대상, 세션이 맡은 개선안 대상, 최근 30분 안에 다른 세션이 고친 파일을 확인하고 겹치면 이번 차례에 고치지 않음 규칙을 tools/VibeManager/orch-busy.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R285|tools/VibeManager/orch-busy.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_busy.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796018694177,
+  "autoFp": "bab941f335",
+  "applyStartMs": 1796019057331,
+  "verifyJudge": {
+    "at": "2026-11-30T15:24:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1796016309851,
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/Docs/user_manual.py, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md)",
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 139/140개 파일 통과(PASS 2689, FAIL 5), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1504",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-busy.js"
+  ],
+  "appliedMs": 1796020238860,
+  "synced": [
+    "orch-busy.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-busy.js = CHECK_OK(반영 전, 뒤). node tools/VibeManager/test/run_all.js tools/VibeManager = 반영 전 139/140, PASS 2678, FAIL 5 → 반영 뒤 139/140, PASS 2689, FAIL 5, 종료 코드는 앞뒤 모두 0 아님. FAIL 파일은 앞뒤 모두 t_jobs_focus.js 1개(반영 전부터 어긋난 항목, 반영 뒤 FAIL 문구는 첫 건만 봄). 웹뷰 파일 아님(t_webview_syntax.js 는 run_all 에 들어 있음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-busy.js",
+      "tools/VibeManager/test/t_orch_busy.js"
+    ],
+    "verify_result": "반영 전 15:11~15:17: CHECK_OK, 'SOME FAIL  파일 139/140  PASS 2678  FAIL 5 350s', 'OK t_orch_busy.js PASS 11', doc_style 'orch-busy.js | 문장 3 | 위반 0'. 반영 뒤 ~15:24: CHECK_OK, 'SOME FAIL  파일 139/140  PASS 2689  FAIL 5 336.2s', 'OK t_orch_busy.js PASS 22', 'OK t_claim_overlap.js PASS 15', doc_style '문장 3 | 위반 0'. 실제 세션 기록 24시간 sessionEdits: 종전(bak_20261130_self1504) 78건, 실행 9개 → 92건, 실행 18개. 늘어난 실행 9개(edc3863c, ab1f13a8, 5052530f, fb0b4fbe, dbd126e9, 5a98b4a9, 5a42aaea, 036cae76, a1e9e1e0)는 첫 요청이 [작업 모드 = DB MODE 로 시작하는 VM, VMW 실행",
+    "note": "sdk-cli 기록을 넣는 거름 변경은 before_after 의 'VM, VMW 실행은 목록에 넣음' 에 필요한 변경. 종전 코드로 새 시험을 돌려 실패를 보는 확인은 임시 폴더 복사가 승인되지 않아 미실행. 실제 기록 비교는 종전 코드와 바뀐 코드로 실행함. %TEMP%\\busyscan 의 scan.js, scan2.js 2개는 삭제가 승인되지 않아 남음",
+    "followups": []
+  },
+  "snap": "prop_20261130104059_SELF_2",
+  "effectiveMs": 1796025303045,
+  "effectiveAt": "2026-11-30T16:55:03+09:00"
+}

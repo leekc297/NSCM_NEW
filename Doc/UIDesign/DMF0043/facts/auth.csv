@@ -1,0 +1,27 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,ContributeMain,VERSION_MGMT
+ADMIN,System Administrator,ContributeMain,SEARCH
+ADMIN,System Administrator,ContributeMain,VERSION_MGT
+ADMIN,System Administrator,ContributeMain,SAVE
+ADMIN,System Administrator,mainTitle,SEARCH
+ADMIN,System Administrator,ratePopup,SEARCH
+ADMIN,System Administrator,version,EDIT
+ADMIN,System Administrator,version,INSERT
+ADMIN,System Administrator,version,DELETE
+ADMIN,System Administrator,version,SAVE
+ADMIN,System Administrator,version,SEARCH
+ADMIN,System Administrator,versionPopup,SEARCH
+ADMIN,System Administrator,yearPopup,SEARCH
+DM ADMIN,DM Administrator,ContributeMain,SAVE
+DM ADMIN,DM Administrator,ContributeMain,SEARCH
+DM ADMIN,DM Administrator,ContributeMain,VERSION_MGMT
+DM ADMIN,DM Administrator,ContributeMain,VERSION_MGT
+DM ADMIN,DM Administrator,mainTitle,SEARCH
+DM ADMIN,DM Administrator,ratePopup,SEARCH
+DM ADMIN,DM Administrator,version,INSERT
+DM ADMIN,DM Administrator,version,DELETE
+DM ADMIN,DM Administrator,version,EDIT
+DM ADMIN,DM Administrator,version,SAVE
+DM ADMIN,DM Administrator,version,SEARCH
+DM ADMIN,DM Administrator,versionPopup,SEARCH
+DM ADMIN,DM Administrator,yearPopup,SEARCH

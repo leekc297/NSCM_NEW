@@ -1,0 +1,3 @@
+﻿page_key,menu_id,file,line,in_function,context,binding,header,width,visible,isReadOnly,dataType,format,other_props,via
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,161,buildDynamicColumns,leaves,k,,spColumnWidth(title?.COLUMN_WIDTH),,,,,period periodLabel leafLabel rbuCode,object
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,193,buildDynamicColumns,columns,leaf.binding,leaf.leafLabel,leaf.width ?? DYN_COL_DEFAULT_WIDTH,true,,,,align allowSorting allowMerging height _inputEditType,object

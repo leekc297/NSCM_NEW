@@ -1,0 +1,866 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0053.png",
+   "title": "81, Monthly 조회 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.142,
+     "y": 0.155,
+     "name": "기본 조회 조건",
+     "desc": [
+      "윗줄 Div, Team, End Customer, Sales Site",
+      "아랫줄 Biz. Type, Input Date, Period, Bucket",
+      "필수 표시: Div, Input Date, Period"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.899,
+     "y": 0.198,
+     "name": "Search, 조건 펼치기",
+     "desc": [
+      "Search(F5) 버튼",
+      "오른쪽 화살표는 펼침 조건을 엶. 캡처는 접힌 상태"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.167,
+     "y": 0.247,
+     "name": "조회 건수",
+     "desc": [
+      "총 88건"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.714,
+     "y": 0.247,
+     "name": "Column Setting, Measure",
+     "desc": [
+      "왼쪽 아이콘 Column Setting, 오른쪽 아이콘 Measure"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.993,
+     "y": 0.247,
+     "name": "공통 버튼",
+     "desc": [
+      "Sort(F3), Filter(F4), Condition(F6), Reset Condition(F10), Excel 아이콘"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.122,
+     "y": 0.276,
+     "name": "컬럼 제목",
+     "desc": [
+      "왼쪽 식별 컬럼, 오른쪽으로 Measure 까지",
+      "제목 앞 빨간 점은 필수 컬럼",
+      "기간 컬럼은 오른쪽으로 스크롤하면 나옴"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.183,
+     "y": 0.525,
+     "name": "입력일별 행",
+     "desc": [
+      "같은 Model 이 Input Date 별 행으로 나뉨",
+      "같은 값 셀을 합침"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.4006,
+     "y": 0.525,
+     "name": "EDI, 고객 컬럼",
+     "desc": [
+      "EDI Sender, Cust. Plant, Cust. Unloading Point. 캡처 자료는 값이 없음"
+     ]
+    },
+    {
+     "no": 9,
+     "x": 0.931,
+     "y": 0.525,
+     "name": "Measure",
+     "desc": [
+      "캡처 자료는 Cust. FCST"
+     ]
+    },
+    {
+     "no": 10,
+     "x": 0.122,
+     "y": 0.956,
+     "name": "Sum 행",
+     "desc": [
+      "맨 아래 회색 행. 기간 컬럼의 합계"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "Column Setting 팝업",
+   "entry": "Column Setting 아이콘",
+   "desc": [
+    "왼쪽 Invisible, 오른쪽 Visible 목록",
+    "Visible 목록에서 순서, Width, Cell Color, Text Color 를 정함",
+    "필수 컬럼은 이름이 빨간색이고 Invisible 로 옮길 수 없음. MEASURE 는 목록에 없고 항상 표시"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "Measure 팝업",
+   "entry": "Measure 아이콘",
+   "desc": [
+    "왼쪽 Invisible, 오른쪽 Visible 목록. 컬럼은 Measure Name",
+    "선택 대상은 EDI, Cust. FCST 2개. 끌어서 순서를 바꿈",
+    "Default 는 메타 기본값과 기본 순서로 되돌림"
+   ]
+  },
+  {
+   "ids": [],
+   "name": "Project 팝업",
+   "entry": "Project 칸의 돋보기 버튼. 40 은 사용 불가",
+   "desc": [
+    "Div, Team, End Customer, Sales Site, Project 값을 넘김. 빈 값은 ALL",
+    "고른 Project 코드를 Project 칸에 넣음"
+   ]
+  },
+  {
+   "ids": [],
+   "name": "Model / Nickname 팝업",
+   "entry": "Model/Nickname 칸의 돋보기 버튼",
+   "desc": [
+    "Project 팝업과 같은 값을 넘김. 입력한 Model 은 넘기지 않음",
+    "고른 Model 을 Model/Nickname 칸에 넣음"
+   ]
+  },
+  {
+   "ids": [],
+   "name": "Owner 팝업",
+   "entry": "Owner 칸의 돋보기 버튼",
+   "desc": [
+    "Project 팝업과 같은 값을 넘김. 입력한 Owner 는 넘기지 않음",
+    "고른 Owner 를 Owner 칸에 넣음"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Div",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "저장한 조건, 없으면 로그인 Division, 그것도 없으면 첫 값",
+   "source": "FilterMyDivision",
+   "behavior": "바꾸면 하위 조건과 조회 결과를 비움"
+  },
+  {
+   "place": "기본",
+   "name": "Team",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterTeambyDivision",
+   "behavior": "Div 로 좁힘. 바꾸면 End Customer, Sales Site 를 비움"
+  },
+  {
+   "place": "기본",
+   "name": "End Customer",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterEndCustomerByDivision",
+   "behavior": "Div, Team 으로 좁힘. 40 은 PROJECT_CODE 값. 바꾸면 Sales Site 를 비움"
+  },
+  {
+   "place": "기본",
+   "name": "Sales Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterSiteByEndCustomer",
+   "behavior": "Div, End Customer 로 좁힘. 40 은 Team 을 더함"
+  },
+  {
+   "place": "기본",
+   "name": "Biz. Type",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterBizType",
+   "behavior": "Div 로 좁힘. 40 은 FORECAST_INFO_BIZ_TYPE 일치, 그 외는 BIZ_TYPE 부분 일치"
+  },
+  {
+   "place": "기본",
+   "name": "Input Date",
+   "type": "기간",
+   "required": true,
+   "default": "이번 달 1일~말일",
+   "source": "화면 계산",
+   "behavior": "CREATE_DATE 와 비교. 3년까지 조회. 저장한 조건에서 되살리지 않음"
+  },
+  {
+   "place": "기본",
+   "name": "Period",
+   "type": "기간",
+   "required": true,
+   "default": "이번 달 1일~5개월 뒤 말일",
+   "source": "화면 계산",
+   "behavior": "YYYYMMDD 와 비교하고 기간 컬럼 범위를 정함. 3년까지 조회. 저장한 조건에서 되살리지 않음"
+  },
+  {
+   "place": "기본",
+   "name": "Bucket",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "MONTHLY",
+   "source": "ReportBucketType",
+   "behavior": "보이는 칸을 바꿈. WEEKLY, MONTHLY → DAILY 와 ONLY_WEEKLY 전환은 값을 비움"
+  },
+  {
+   "place": "펼침",
+   "name": "Project",
+   "type": "입력 + 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "Project 팝업",
+   "behavior": "쉼표로 2개 이상 입력. 코드, 이름 부분 일치. 40 은 입력 불가"
+  },
+  {
+   "place": "펼침",
+   "name": "Model/Nickname",
+   "type": "입력 + 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "Model / Nickname 팝업",
+   "behavior": "쉼표로 2개 이상 입력. ITEM_ID 또는 NICK_NAME 부분 일치"
+  },
+  {
+   "place": "펼침",
+   "name": "Plant Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterFromSiteByDivision",
+   "behavior": "Div 로 좁힘. 40 은 입력 불가"
+  },
+  {
+   "place": "펼침",
+   "name": "Item Type",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "ItemType",
+   "behavior": "품목의 ITEM_TYPE 과 같은 행"
+  },
+  {
+   "place": "펼침",
+   "name": "Owner",
+   "type": "입력 + 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "Owner 팝업",
+   "behavior": "쉼표로 2개 이상 입력. OWNER, 영문 이름, 한글 이름 부분 일치"
+  },
+  {
+   "place": "펼침",
+   "name": "QTY",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "1",
+   "source": "QtyType. 0건이면 화면 고정 값",
+   "behavior": "수량을 고른 값으로 나눔. 다시 조회하지 않음"
+  },
+  {
+   "place": "펼침",
+   "name": "Sum",
+   "type": "체크박스",
+   "required": false,
+   "default": "해제",
+   "source": "-",
+   "behavior": "Bucket 보다 큰 단위 칸을 보임. ONLY_WEEKLY 는 해제하고 사용 불가"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 Customer FCST Waterfall",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "저장한 조회 조건을 탭을 열 때 1번 채움. Input Date, Period 는 뺌",
+    "Div 가 비면 로그인 Division, 목록에 없으면 첫 값을 넣음",
+    "Div 기준 컬럼 메타와 Measure 목록을 받음. 컬럼 제목은 1단으로 맞춤"
+   ],
+   "proc": [],
+   "result": [
+    "조회 조건과 빈 그리드 표시. 자동으로 조회하지 않음"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 열림",
+   "name": "Div 변경",
+   "trigger": "Div 콤보 선택",
+   "when": "다른 값을 고른 때",
+   "checks": [],
+   "steps": [
+    "Team, End Customer, Sales Site, Biz. Type, Plant Site, Project, Model/Nickname, Owner 를 비움",
+    "조회 결과를 비우고 새 Div 의 컬럼 메타와 Measure 목록을 받음"
+   ],
+   "proc": [],
+   "result": [
+    "빈 그리드. Search 를 눌러야 조회함"
+   ],
+   "diff": "40 은 Project, Plant Site 사용 불가",
+   "ids": [
+    "TE003",
+    "TE016"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "Bucket 변경",
+   "trigger": "Bucket 콤보 선택",
+   "when": "다른 값을 고른 때",
+   "checks": [],
+   "steps": [
+    "WEEKLY, MONTHLY → DAILY, ONLY_WEEKLY 로 들어가거나 나옴: 값을 비우고 새 Bucket 으로 제목만 다시 조회함",
+    "조회 전이면 제목을 조회하지 않음",
+    "그 외 전환: 받은 칸에서 보이는 칸만 바꾸고 펼친 상태를 처음으로 되돌림",
+    "ONLY_WEEKLY 이면 Sum 을 해제함"
+   ],
+   "proc": [
+    "PKG_DMF0053.P_DMF0053_GET_SPREAD_TITLE"
+   ],
+   "result": [
+    "바뀐 기간 칸. 값을 비운 전환은 새 제목과 빈 그리드"
+   ],
+   "diff": "",
+   "ids": [
+    "TE005",
+    "TE017"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "QTY, Sum 표시 전환",
+   "trigger": "QTY 콤보, Sum 체크",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "QTY: 받은 값을 두고 기간 칸을 고른 값으로 나눠 소수 2자리 반올림. 0 은 그대로 둠",
+    "Sum: DAILY 는 주, 월 칸, WEEKLY 는 월 칸을 보이거나 숨김"
+   ],
+   "proc": [],
+   "result": [
+    "다시 조회하지 않고 그리드와 합계가 바뀜. 칸은 정수로 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE010",
+    "TE011"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "그 밖의 조회 조건 변경",
+   "trigger": "Div, Bucket, QTY, Sum 외 조건",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Team: End Customer, Sales Site 를 비움",
+    "End Customer: Sales Site 를 비움",
+    "Input Date, Period, Project, Model/Nickname, Item Type, Owner 는 값만 바꿈"
+   ],
+   "proc": [],
+   "result": [
+    "조회 결과는 다음 조회 때 바뀜"
+   ],
+   "diff": "",
+   "ids": [
+    "TE001",
+    "TE004",
+    "TE006",
+    "TE007",
+    "TE008",
+    "TE009"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "버튼 권한 SEARCH",
+   "checks": [
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "Div 가 빔",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "Input Date, Period 값이 날짜가 아님",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "Period, Input Date 시작일이 종료일보다 늦음",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "Period, Input Date 가 3년을 넘음",
+     "action": "종료일을 시작일 + 3년으로 고치고 조회하지 않음"
+    }
+   ],
+   "steps": [
+    "Div, 날짜, Period 순서와 3년, Input Date 순서와 3년을 차례로 확인함",
+    "복수 선택 조건이 비면 ALL 로 보냄. versionNo 는 빈 값",
+    "제목과 데이터를 함께 조회함. 조건이 같으면 다시 조회함",
+    "조회 프로그램은 Measure 설정이 없는 사용자에게 기본 Measure 를 넣음",
+    "고른 Measure 를 세부 Measure 로 넓혀 DM_PLN_CUST_FCST_H 를 읽음. 수량은 행마다 정수로 자름",
+    "조회 조건에 맞지 않는 행을 빼고 CUST_FCST_EDI 행을 CUST_FCST 로 한 벌 더 넣음",
+    "사용자 컬럼으로 묶어 일, 주, 월 칸에 합산함",
+    "컬럼 설정을 바꾼 사용자는 설정 순서, 이어서 CREATE_DATE DESC, SORT_ORDER_NO 로 정렬함"
+   ],
+   "proc": [
+    "PKG_DMF0053.P_DMF0053_GET_CUST_FCST_WATERFALL",
+    "PKG_DMF0053.P_DMF0053_GET_SPREAD_TITLE"
+   ],
+   "result": [
+    "조회 건수와 그리드 표시. 0건이면 Sum 행을 숨김"
+   ],
+   "diff": "40 은 End Customer 를 PROJECT_CODE 와 비교하고 빈 기간 칸을 0 으로 채움",
+   "ids": [
+    "TB001",
+    "TB002",
+    "TE002",
+    "TE015"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "결과 표시와 합계",
+   "trigger": "조회, QTY, Bucket 변경",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "음수는 빨강. 토요일 제목은 파랑, 일요일 제목은 빨강",
+    "Sum 행은 기간 칸마다 보이는 행을 더함. 회색 바탕, 정수 표시",
+    "일 칸이 보이면 제목 3단, 그 외 2단. ONLY_WEEKLY 는 기간, 주, SUM 을 칸마다 반복함"
+   ],
+   "proc": [],
+   "result": [
+    "식별 컬럼은 같은 값 셀을 합침"
+   ],
+   "diff": "",
+   "ids": [
+    "TE014"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "기간 제목 펼침",
+   "trigger": "기간 제목 더블클릭",
+   "when": "고른 Bucket 보다 작은 단위 칸을 받은 때",
+   "checks": [],
+   "steps": [
+    "월 제목: 그 달의 주 칸을 보이거나 숨기고 열린 일 칸을 접음",
+    "주 제목: 그 주의 일 칸을 보이거나 숨김",
+    "합쳐진 제목은 왼쪽 첫 칸의 월, 주를 씀"
+   ],
+   "proc": [],
+   "result": [
+    "펼친 칸은 Bucket 변경이나 조회 때 처음 상태로 돌아감"
+   ],
+   "diff": "DAILY 의 일 칸, WEEKLY 의 주 칸은 접히지 않음",
+   "ids": [
+    "TE013"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Column Setting 열기",
+   "trigger": "Column Setting 아이콘",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "사용자 컬럼 설정과 컬럼 메타를 조회함",
+    "사용자 설정이 없으면 DEFAULT_FLAG 기준, 필수 컬럼은 항상 Visible"
+   ],
+   "proc": [
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "Invisible, Visible 목록 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB004"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Column Setting 저장",
+   "trigger": "Column Setting 팝업의 Save 버튼",
+   "when": "버튼 권한 titleSet SAVE",
+   "checks": [
+    {
+     "ids": [],
+     "cond": "필수 컬럼을 Invisible 로 옮김",
+     "action": "옮기지 않음",
+     "msg": [
+      "MSG01028"
+     ]
+    },
+    {
+     "ids": [],
+     "cond": "Invisible 목록에서 고른 컬럼이 없음",
+     "action": "옮기지 않음",
+     "msg": [
+      "MSG01029"
+     ]
+    },
+    {
+     "ids": [],
+     "cond": "Visible 목록에서 고른 컬럼이 없음",
+     "action": "옮기지 않음",
+     "msg": [
+      "MSG01030"
+     ]
+    },
+    {
+     "ids": [],
+     "cond": "표시 컬럼이 0개",
+     "action": "저장하지 않음",
+     "msg": [
+      "MSG01031"
+     ]
+    },
+    {
+     "ids": [
+      "TR001"
+     ],
+     "cond": "설정 저장 프로그램 오류",
+     "action": "오류를 기록함. 화면 메시지 없음"
+    }
+   ],
+   "steps": [
+    "바뀐 것이 없으면 저장하지 않고 닫음",
+    "고른 표시, 순서, 폭, 색을 그리드에 바로 반영함",
+    "표시 컬럼만 순서, 폭, 색과 함께 구분 C 로 저장함",
+    "조회 결과를 비움"
+   ],
+   "proc": [
+    "SCM0002_SET_TITLESET_POPUP"
+   ],
+   "result": [
+    "바뀐 컬럼과 빈 그리드. 다시 조회해야 값이 나옴"
+   ],
+   "diff": "",
+   "ids": [
+    "TB003",
+    "TE018"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Measure 저장",
+   "trigger": "Measure 팝업의 OK 버튼",
+   "when": "버튼 권한 titleSet SAVE",
+   "checks": [
+    {
+     "ids": [],
+     "cond": "Visible 목록이 비거나 옮길 Measure 를 고르지 않음",
+     "action": "저장, 이동을 하지 않음",
+     "text": "Select at least one measure."
+    }
+   ],
+   "steps": [
+    "바뀐 것이 없으면 저장하지 않고 닫음",
+    "고른 Measure 를 보이는 순서대로 구분 M 으로 저장함",
+    "조회 결과를 비움"
+   ],
+   "proc": [
+    "SCM0002_SET_TITLESET_POPUP"
+   ],
+   "result": [
+    "빈 그리드. 다음 조회부터 고른 Measure 행이 나옴",
+    "창을 다시 열면 저장 전 선택이 보임"
+   ],
+   "diff": "",
+   "ids": [
+    "TE019"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "공통 버튼",
+   "trigger": "Sort(F3), Filter(F4), Condition(F6), Reset Condition(F10)",
+   "when": "",
+   "checks": [
+    {
+     "ids": [],
+     "cond": "조회 조건을 저장함",
+     "action": "저장 알림",
+     "msg": [
+      "MSG00010"
+     ]
+    },
+    {
+     "ids": [],
+     "cond": "조회 조건 저장 실패",
+     "action": "실패 알림",
+     "msg": [
+      "MSG00011"
+     ]
+    },
+    {
+     "ids": [],
+     "cond": "Reset Condition 을 누름",
+     "action": "확인을 누르면 지우고 MSG00011 알림",
+     "msg": [
+      "MSG00009"
+     ]
+    }
+   ],
+   "steps": [
+    "Sort, Filter: 컬럼 정렬, 필터를 켜고 끔",
+    "Condition: 조회 조건을 저장함. 날짜와 빈 값은 저장하지 않음",
+    "Reset Condition: 확인 뒤 저장한 조건을 지움. 화면 조건은 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "Insert, Delete, Save, Excel Upload, Manual 버튼은 보이지 않음"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "Excel 내려받기",
+   "trigger": "Excel 아이콘",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "보이는 컬럼만 내보냄. 숨긴 기간 칸은 빠짐"
+   ],
+   "proc": [],
+   "result": [
+    "파일 이름 CustFcstWaterfall"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TE012": "제목 높이 48 유지. 사용자가 하는 동작이 아님"
+ },
+ "grids": {
+  "CUST Fcst Waterfall": {
+   "title": "Customer FCST 그리드",
+   "summary": [
+    "1행 = 식별 조합, 입력일, Measure 1건. 조회 전용",
+    "기간 컬럼은 일(D_), 주(W_), 월(M_). 제목 프로그램이 정함. 폭 65, ONLY_WEEKLY 는 100",
+    "기간 값은 정수. 값이 없으면 빈 칸, 40 은 0",
+    "왼쪽 고정 컬럼 없음(FIXED_FLAG Y 0건). 같은 값 셀을 합침",
+    "Division 과 사용자 컬럼 설정에 따라 보이는 컬럼이 다름"
+   ],
+   "groups": [
+    {
+     "name": "FCST 키",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "END_CUSTOMER",
+      "SCM_SITE_ID",
+      "PROJECT_CODE",
+      "ITEM_ID",
+      "INCOTERMS",
+      "FCST_TYPE",
+      "DOM_EXP",
+      "PLANT_SITE_ID"
+     ],
+     "rule": "행을 나누는 값"
+    },
+    {
+     "name": "Measure",
+     "edit": "입력 불가",
+     "columns": [
+      "MEASURE"
+     ],
+     "rule": "Measure 이름 표시"
+    },
+    {
+     "name": "EDI, 고객 품번",
+     "edit": "입력 불가",
+     "columns": [
+      "SENDER_NAME",
+      "CUSTOMER_PLANT",
+      "UNLOADING_POINT",
+      "CUST_ITEM_ID",
+      "EDI_IF_SEQ"
+     ],
+     "rule": "DM_PLN_CUST_FCST_H 의 EDI 수신 정보"
+    },
+    {
+     "name": "입력 이력",
+     "edit": "입력 불가",
+     "columns": [
+      "CREATE_DATE",
+      "LAST_UPDATE_DATE",
+      "LAST_UPDATED_BY"
+     ],
+     "rule": "입력일과 마지막 변경 정보"
+    },
+    {
+     "name": "예외 표시",
+     "edit": "입력 불가",
+     "columns": [
+      "EXCEPTION_FLAG",
+      "EXCEPTION_DATE"
+     ],
+     "rule": "DM_DNM_EDI_CALLOFF_ITEM 에서 가져온 예외 여부와 일자"
+    },
+    {
+     "name": "부서, 담당",
+     "edit": "입력 불가",
+     "columns": [
+      "DEPT_NAME_KO",
+      "TEAM_NAME_KO",
+      "OWNER"
+     ],
+     "rule": "Site, Project, 품목 조합의 부서와 담당자"
+    },
+    {
+     "name": "고객, 지역",
+     "edit": "입력 불가",
+     "columns": [
+      "SOLDTO_CUSTOMER",
+      "SOLDTO_CODE",
+      "COUNTRY",
+      "CITY",
+      "VMI_YN"
+     ],
+     "rule": "COUNTRY, CITY 는 FCST 이력, 나머지는 Sales Site 정보"
+    },
+    {
+     "name": "Project",
+     "edit": "입력 불가",
+     "columns": [
+      "BIZ_TYPE",
+      "PROJECT_NAME",
+      "MDM_PROJECT_NAME",
+      "SCP_USE_YN",
+      "PRIORITY"
+     ],
+     "rule": "Project 와 우선순위 정보"
+    },
+    {
+     "name": "Model",
+     "edit": "입력 불가",
+     "columns": [
+      "ITEM_NAME",
+      "NICK_NAME",
+      "ITEM_TYPE",
+      "MIN_CAPACITY",
+      "CELL_TYPE",
+      "CELL_MODEL_NICK_NAME",
+      "SCP_EXTRA_SPEC",
+      "ENERGE",
+      "CELL_QUANTITY"
+     ],
+     "rule": "품목 마스터 값"
+    },
+    {
+     "name": "Forecast 정보",
+     "edit": "입력 불가",
+     "columns": [
+      "FORECAST_INFO_BIZ_TYPE",
+      "FORECAST_INFO_CELL_MODEL",
+      "FORECAST_INFO_CELL_PACK_COUNT",
+      "FORECAST_INFO_ALL",
+      "FORECAST_INFO_SPEC",
+      "FORECAST_INFOR_VERSION"
+     ],
+     "rule": "40 에서만 표시 대상"
+    },
+    {
+     "name": "조합 정보",
+     "edit": "입력 불가",
+     "columns": [
+      "CUST_GROUP",
+      "APPLICATION",
+      "REPORT_GROUP6",
+      "SALES_COMPANY",
+      "DMS_SALES",
+      "DMS_CUSTOMER"
+     ],
+     "rule": "SCM_MST_SITE_ITEM 값"
+    },
+    {
+     "name": "환산 값",
+     "edit": "입력 불가",
+     "columns": [
+      "CELL_PER_CAR",
+      "CELL_PER_MODULE",
+      "MODULE_PER_CAR",
+      "KWH_CELL",
+      "KWH_MODULE",
+      "KWH_PACK"
+     ],
+     "rule": "81 계열에서만 표시 대상"
+    }
+   ],
+   "notes": {
+    "MEASURE": "Customer FCST 는 LAST_UPDATED_BY 에 robot 이 있으면 Cust.FCST_RPA, 없으면 Cust.FCST_EXCEL",
+    "PLANT_SITE_ID": "81 계열에서만 표시 대상",
+    "CUSTOMER_PLANT": "81 계열에서만 표시 대상. 필수 컬럼",
+    "TEAM_NAME_KO": "SCM_MST_SITE_ITEM 의 DEPT_ID 부서 이름",
+    "DEPT_NAME_KO": "TEAM_NAME_KO 의 상위 부서 이름",
+    "OWNER": "담당자 영문 이름",
+    "SOLDTO_CODE": "REP_YN 이 Y 인 거래처의 코드",
+    "MDM_PROJECT_NAME": "품목 마스터 값. 40 전용",
+    "ITEM_TYPE": "품목에 P, H, Q 순서로 있는 값, 없으면 R",
+    "CELL_TYPE": "공통 코드 CELL_TYPE 이름. 제목은 Product Group",
+    "CELL_MODEL_NICK_NAME": "NICK_NAME 과 같은 값",
+    "ENERGE": "82 전용",
+    "CELL_QUANTITY": "82 전용",
+    "PRIORITY": "SCM_MST_SITE_ITEM 의 ATTRIBUTE7. 40 전용",
+    "SCP_USE_YN": "40 이고 VMI_YN 과 MEASURE 조합이 맞으면 Y",
+    "FORECAST_INFO_CELL_MODEL": "SCM_MST_SITE_ITEM 의 ATTRIBUTE5",
+    "FORECAST_INFO_ALL": "FORECAST_INFO_SPEC 과 FORECAST_INFOR_VERSION 을 이은 값",
+    "DMS_SALES": "SCM_MST_SITE_ITEM 의 ATTRIBUTE1",
+    "DMS_CUSTOMER": "SCM_MST_SITE_ITEM 의 ATTRIBUTE2",
+    "MODULE_PER_CAR": "CELL_PER_CAR / CELL_PER_MODULE. 나눌 값이 0 이거나 없으면 0",
+    "KWH_CELL": "SCM_MST_SITE_ITEM 의 ATTRIBUTE8. 숫자가 아니면 0",
+    "KWH_MODULE": "CELL_PER_MODULE × ATTRIBUTE8",
+    "KWH_PACK": "CELL_PER_CAR × ATTRIBUTE8"
+   },
+   "unused": ""
+  }
+ }
+}

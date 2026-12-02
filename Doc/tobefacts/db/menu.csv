@@ -29,7 +29,6 @@ DM0021,Demand_Plan,dm0021,,MNU00201,Sales Plan_bk,530,3,SCREEN,D,N,NSCM,,,,,,,,,
 DM0022,Waterfall,dm0022,,MNU00202,Sales Plan Waterfall_bk,520,3,SCREEN,D,N,NSCM,,,,,,,,,,greenzun,2018-07-17 12:54:01,admin,2026-07-21 19:28:58,report/waterfall/dm0022
 DM0035,Waterfall,dm0035,,MNU00203,MKT FCST Waterfall_bk,510,3,SCREEN,D,N,NSCM,,,,,,,,,,greenzun,2018-07-17 12:40:01,admin,2026-07-21 19:28:58,report/waterfall/dm0035
 DM0036,Demand_Master,dm0036,,MNU00183,Capacity Allocation,562,3,SCREEN,D,N,NSCM,,,,,,,,,,hwwoonins,2018-09-04 12:56:44,admin,2026-11-10 10:47:02,demand/demand-master/dm0036
-DMD0001,Dashboard,,,MNU00005,AS 수요예측 대시보드,1,3,SCREEN,-,Y,NSCM,,,,,,,,,,minyonglee1,2026-11-12 11:10:15,ZIONEX,2026-11-23 10:57:39,report/dashboard
 DMF0003,Demand_Plan,mkt-fcst,,MNU00182,MKT FCST,1,3,SCREEN,D,N,NSCM,,,,,,,,,,admin,2026-08-16 00:33:47,admin,2026-11-26 13:57:36,demand/demand-plan/mkt-fcst
 DMF0003_01,Demand_Plan,mkt-fcst-01,,MNU01036,MKT FCST(ESS),2,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-11-04 20:34:41,admin,2026-11-26 13:57:42,demand/demand-plan/mkt-fcst-01
 DMF0003_1,Demand_Plan,dmf0003_1,,MNU00040,MKT FCST (Auto),532,3,SCREEN,D,N,NSCM,,,,,,,,,,admin,2026-08-16 00:33:47,admin,2026-08-16 00:33:47,demand/demand-plan/dmf0003_1
@@ -44,7 +43,7 @@ DMF0010,Demand_Master,dmf0010,,MNU00185,Biz Plan Price,574,3,SCREEN,D,N,NSCM,,,,
 DMF0013,Demand_Plan,dmf0013,,MNU00186,Customer PSI Upload,50,3,SCREEN,D,N,NSCM,,,,,,,,,,20140001,2018-03-13 13:35:00,admin,2026-07-21 19:28:58,demand/demand-plan/dmf0013
 DMF0014,Demand_Plan,customer-fcst-upload,,MNU00036,Customer FCST Upload,4,3,SCREEN,D,Y,NSCM,,,,,,,,,,20140001,2018-03-13 13:35:00,admin,2026-07-21 17:30:41,demand/demand-plan/customer-fcst-upload
 DMF0020,Demand_Master,sales-future-price,,MNU00187,Sales Price,6,3,SCREEN,D,N,NSCM,,,,,,,,,,admin,2026-05-22 16:47:50,admin,2026-11-26 13:57:36,demand/demand-master/sales-future-price
-DMF0020_01,Demand_Master,sales-future-price-01,,MNU01039,Sales Price(ESS),7,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2026-11-10 10:46:03,admin,2026-11-26 13:57:42,demand/demand-master/sales-future-price-01
+DMF0020_01,Demand_Master,sales-future-price-01,,MNU01039,Sales Price(ESS),9,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2026-11-10 10:46:03,qjastar,2026-11-30 11:37:11,demand/demand-master/sales-future-price-01
 DMF0021,Demand_Plan,sales-plan-01,,MNU00034,Sales Plan,33,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-11-13 21:40:10,admin,2026-11-26 17:28:46,demand/demand-plan/sales-plan-01
 DMF0021_ORG,Demand_Plan,sales-plan,,MNU00034,Sales Plan,32,3,SCREEN,D,N,NSCM,,,,,,,,,,greenzun,2018-07-17 12:50:25,admin,2026-11-26 17:28:39,demand/demand-plan/sales-plan
 DMF0022,Waterfall,sales-plan-waterfall,,MNU00044,Sales Plan Waterfall,22,3,SCREEN,D,Y,NSCM,,,,,,,,,,greenzun,2018-07-17 12:54:01,admin,2026-07-21 19:28:58,report/waterfall/sales-plan-waterfall
@@ -55,8 +54,8 @@ DMF0039,Demand_Master,dmf0039,,MNU00189,ESS Shipment Priority,571,3,SCREEN,D,N,N
 DMF0040,Demand_Waterfall,mkt-fcst-comparison,,MNU00046,MKT FCST Comparison,2,3,SCREEN,D,Y,NSCM,,,,,,,,,,greenzun,2018-12-10 11:58:35,admin,2026-08-26 23:52:29,demand/demand-waterfall/mkt-fcst-comparison
 DMF0041,Demand_Plan,dmf0041,,MNU00190,MDF Simulator,70,3,SCREEN,D,N,NSCM,,,,,,,,,,greenzun,2019-04-04 12:33:01,admin,2026-07-21 19:28:58,demand/demand-plan/dmf0041
 DMF0042,Demand_Plan,business-plan,,MNU00014,Business Plan,5,3,SCREEN,D,Y,NSCM,,,,,,,,,,hwi1993,2019-09-19 12:49:58,minyonglee1,2026-09-17 15:39:13,demand/business-plan
-DMF0043,Demand_Master,contribute-main,,MNU00030,Contribution Rate Reg.,9,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:35:12,admin,2026-11-10 10:47:02,demand/demand-master/contribute-main
-DMF0043_01,Demand_Master,contribute-view,,MNU00031,Contribution Sales,10,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:35:12,admin,2026-11-10 10:47:02,demand/demand-master/contribute-view
+DMF0043,Demand_Master,contribute-main,,MNU00030,Contribution Rate Reg.,7,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:35:12,qjastar,2026-11-30 11:37:11,demand/demand-master/contribute-main
+DMF0043_01,Demand_Master,contribute-view,,MNU00031,Contribution Sales,8,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:35:12,qjastar,2026-11-30 11:37:11,demand/demand-master/contribute-view
 DMF0044,Demand_Plan,sales-reports,,MNU00038,Sales Reports,6,3,SCREEN,D,Y,NSCM,,,,,,,,,,murim,2019-09-04 12:36:43,admin,2026-07-22 00:34:14,demand/demand-plan/sales-reports
 DMF0045,Shipping_Schedule,shipment-request,,MNU00097,Shipment Request(Auto & ESS),1,3,SCREEN,D,N,NSCM,,,,,,,,,,hwi1993,2019-10-02 12:10:42,minyonglee1,2026-11-27 09:16:43,demand/demand-plan/shipment-request
 DMF0048,Demand_Plan,sales-monitoring,,MNU00035,Sales Monitoring,3,3,SCREEN,D,Y,NSCM,,,,,,,,,,hwi1993,2019-12-20 12:52:18,admin,2026-07-21 19:28:58,demand/demand-plan/sales-monitoring
@@ -74,18 +73,15 @@ DMF0072,Demand_Master,nn-master-mapping,,MNU00033,N: N Master Mapping,12,3,SCREE
 DMF0074,Demand_Plan,metal-link-price,,MNU00041,Metal Link Price,8,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2024-09-10 12:17:38,admin,2026-07-21 17:30:41,demand/demand-plan/metal-link-price
 DMF0081,Demand_Plan,dmf0081,,MNU00040,MKT FCST (Auto),532,3,SCREEN,D,N,NSCM,,,,,,,,,,dsiol,2024-12-20 09:42:21,admin,2026-07-21 19:28:58,demand/demand-plan/dmf0081
 DMF0082,Demand_Plan,forecast-price,,MNU00042,Fcst MGMT,9,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2025-01-13 16:19:54,admin,2026-07-21 17:30:41,demand/demand-plan/forecast-price
-DMF0083,Demand_Master,sales-price-model-group,,MNU_DMF0083,Model Group Sales Price,8,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2026-11-04 15:35:25,admin,2026-11-10 17:17:29,demand/demand-master/sales-price-model-group
-Dashboard,Report,dashboard,,/,Dashboard,1,2,MENU,-,Y,,,,,,,,,,,minyonglee1,2026-11-12 11:04:54,minyonglee1,2026-11-12 16:46:02,
-Demand,,demand,,MNU00002,Demand,2,1,MENU,-,Y,NSCM,,,,,,,,,,admin,2018-03-13 13:25:35,admin,2026-07-21 17:30:41,demand
+DMF0083,Demand_Master,sales-price-model-group,,MNU01042,Model Group Sales Price,10,3,SCREEN,D,Y,NSCM,,,,,,,,,,admin,2026-11-04 15:35:25,qjastar,2026-11-30 11:37:11,demand/demand-master/sales-price-model-group
+DMF0084,Demand_Waterfall,,,MNU00005,AS 수요예측 대시보드,6,3,SCREEN,-,Y,NSCM,,,,,,,,,,minyonglee1,2026-11-12 11:10:15,POJ,2026-12-01 11:20:07,report/dashboard
+Dashboard,Report,dashboard,,/,Dashboard,1,2,MENU,-,N,,,,,,,,,,,minyonglee1,2026-11-12 11:04:54,admin,2026-11-30 10:57:41,
+Demand,,demand,,MNU00002,Demand,2,1,MENU,-,Y,NSCM,,,,,,,,,,admin,2018-03-13 13:25:35,minyonglee1,2026-12-01 16:00:06,demand
 Demand_JV_Plant,Demand,demand-jv-plant,,MNU00012,Demand JV Plant,3,2,MENU,-,N,NSCM,,,,,,,,,,lgda106,2021-09-07 16:09:38,admin,2026-07-21 19:28:58,demand/demand-jv-plant
 Demand_Master,Demand,demand-master,,MNU00008,Demand Master,1,2,MENU,-,Y,NSCM,,,,,,,,,,20140001,2018-03-13 13:26:10,admin,2026-07-21 19:28:58,demand/demand-master
 Demand_Plan,Demand,demand-plan,,MNU00011,Demand Plan,2,2,MENU,-,Y,NSCM,,,,,,,,,,20140001,2018-03-13 13:34:25,admin,2026-07-21 19:28:58,demand/demand-plan
 Demand_Waterfall,Demand,demand-waterfall,,MNU00020,Demand Waterfall,4,2,MENU,-,Y,NSCM,,,,,,,,,,admin,2026-07-15 15:39:22,admin,2026-07-21 17:30:41,demand/demand-waterfall
-KHK,OPT,OPT,,MNU00121,,1,2,MENU,-,Y,NSCM,,,,,,,,,,minyonglee1,2026-04-06 09:11:51,admin,2026-07-21 19:28:58,OTP/OPT
-KHK_TEST,KHK,OPT,,MNU00082,,1,3,SCREEN,-,Y,NSCM,,,,,,,,,,minyonglee1,2026-04-06 09:12:39,admin,2026-07-21 19:28:58,OTP/OPT/OPT
 Master,,master,,MNU00001,Master,1,1,MENU,-,N,NSCM,,,,,,,,,,20140001,2018-03-13 13:25:35,minyonglee1,2026-09-22 14:12:19,master
-OPT,,OTP,,MNU00018,OPT Plan,100,1,MENU,-,N,NSCM,,,,,,,,,,minyonglee1,2026-04-06 09:10:58,minyonglee1,2026-09-18 15:11:31,OTP
-OPT_Plan,OPT,opt-plan,,MNU00018,OPT Plan,2,2,MENU,-,Y,NSCM,,,,,,,,,,SYSADMIN,2026-09-17 18:55:32,SYSADMIN,2026-09-17 18:55:32,OTP/opt-plan
 Popup,,-,,MNU00207,Popup,99,1,MENU,-,Y,COMMON,,,,,,,,,,20140001,2018-03-13 13:25:35,admin,2026-07-21 19:28:58,-
 Project_Mgmt,Sample_Demand,project-management,,MNU00693,Project Management,1,2,MENU,D,Y,SPMS,,,,,,,,,,SPMS,2026-08-07 13:28:21,loveidea,2026-08-25 14:26:05,
 Report,,report,,MNU00005,Report,5,1,MENU,-,Y,NSCM,,,,,,,,,,20140001,2018-03-13 13:25:35,minyonglee1,2026-11-12 16:48:04,report
@@ -188,7 +184,7 @@ SSP0200,Shipping_Schedule,shipment-change-request-plan,,MNU00131,Shipment Change
 SSP0201,Shipping_Schedule,shipment-change-request,,MNU00147,Shipment Change Request(Packer),22,3,SCREEN,S,Y,NSCM,,,,,,,,,,CONVERT,2026-09-23 21:42:23,attackgo,2026-11-03 18:40:28,shipping/shipment-change-request
 SSP0202,Shipping_Schedule,shipment-change-request-confirm,,MNU00148,Shipment Change Request Confirm(Packer),23,3,SCREEN,S,Y,NSCM,,,,,,,,,,SYSTEM,2026-09-24 01:55:48,admin,2026-11-16 14:38:58,shipping/shipment-change-request-confirm
 SYS0001,System,message-management,,MNU00060,Message,5,3,SCREEN,-,Y,COMMON,,,,,,,,,,20140001,2018-03-13 13:25:35,admin,2026-07-21 19:28:58,admin/system/message-management
-SYS0002,Admin_Menu,user-management,,MNU00066,User,1,3,SCREEN,-,Y,COMMON,,,,,,,,,,20140001,2018-03-13 13:25:35,admin,2026-07-21 19:28:58,admin/admin-menu/user-management
+SYS0002,Admin_Menu,user-management,,MNU00066,User,1,3,SCREEN,-,Y,COMMON,,,,,,,,,,20140001,2018-03-13 13:25:35,minyonglee1,2026-12-01 16:01:02,admin/admin-menu/user-management
 SYS0003,System,menu-management,,MNU00059,Menu,2,3,SCREEN,-,Y,COMMON,,,,,,,,,,20140001,2018-03-13 13:25:35,ROUTE_PATH_TEST,2026-09-10 14:26:02,admin/system/menu-management
 SYS0004,System,ui-category,,MNU00065,UI Category Setup,6,3,SCREEN,-,Y,COMMON,,,,,,,,,,sysadm,2026-03-06 17:20:02,admin,2026-07-21 19:28:58,admin/system/ui-category
 SYS0005,System,procedure-management,,MNU00205,Procedure Setting,12,3,SCREEN,-,Y,COMMON,,,,,,,,,,story55,2018-03-13 13:25:35,admin,2026-07-21 19:28:58,admin/system/procedure-management

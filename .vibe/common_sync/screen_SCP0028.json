@@ -1,14 +1,14 @@
 {
  "ok": true,
  "mode": "dry-run",
- "stamp": "20261125_023111",
+ "stamp": "20261201_201000",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "7507d22d3508b22a6322be747349f99b1b0d10ab",
- "tip_info": "7507d22d3 2026-11-24 17:28 BeomJu fix: 11/24 수정사항 적용",
- "base": "2e27252dba3f3f64e74dff86c485f39285b7439d",
+ "tip": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
+ "tip_info": "1b0e34c7f 2026-12-01 17:55 eunjoo_hwang fix(MessageModal): Message Popup 검색 입력에 allowHangul 추가",
+ "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
  "ancestor": true,
- "commits": 11,
+ "commits": 111,
  "changed": 0,
  "counts": {
   "동일": 16
@@ -23,7 +23,7 @@
  "pending": 0,
  "areas": {
   "fe": {
-   "base": "2e27252dba3f3f64e74dff86c485f39285b7439d",
+   "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
    "changed": 0,
    "actions": {
     "none": 16
@@ -35,5 +35,5 @@
  },
  "overwrite_local": true,
  "local_only": 0,
- "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261125_023111.md"
+ "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261201_201000.md"
 }

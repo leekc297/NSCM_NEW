@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 4960,
-  "at": "2026-11-27T02:16:40.816Z",
-  "user": "bindy122678",
+  "dur": 1489,
+  "at": "2026-11-30T13:27:44.915Z",
+  "user": "cnsytchoi",
   "test": "A6 조회 결과 행 순서 = AS-IS ORDER BY"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1376,
-  "at": "2026-11-27T02:16:43.896Z",
-  "user": "bindy122678",
+  "dur": 634,
+  "at": "2026-11-30T13:27:49.724Z",
+  "user": "cnsytchoi",
   "test": "A6 조회 결과 행 순서 = AS-IS ORDER BY"
  }
 ]

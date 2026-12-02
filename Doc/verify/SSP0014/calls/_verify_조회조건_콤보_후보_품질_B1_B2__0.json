@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 360,
-  "at": "2026-11-24T18:05:29.858Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 304,
+  "at": "2026-12-01T11:30:22.578Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 423,
-  "at": "2026-11-24T18:05:38.075Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 268,
+  "at": "2026-12-01T11:30:29.881Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 408,
-  "at": "2026-11-24T18:05:40.691Z",
-  "user": "minyonglee1",
+  "dur": 346,
+  "at": "2026-12-01T11:30:32.351Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -45,10 +45,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 374,
-  "at": "2026-11-24T18:05:44.591Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 302,
+  "at": "2026-12-01T11:30:35.399Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 504,
-  "at": "2026-11-24T18:05:47.226Z",
-  "user": "minyonglee1",
+  "dur": 340,
+  "at": "2026-12-01T11:30:37.893Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -71,10 +71,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 621,
-  "at": "2026-11-24T18:05:50.885Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 282,
+  "at": "2026-12-01T11:30:40.362Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 792,
-  "at": "2026-11-24T18:05:53.803Z",
-  "user": "minyonglee1",
+  "dur": 353,
+  "at": "2026-12-01T11:30:42.983Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -97,10 +97,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 942,
-  "at": "2026-11-24T18:05:59.172Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 285,
+  "at": "2026-12-01T11:30:45.358Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 859,
-  "at": "2026-11-24T18:06:01.476Z",
-  "user": "minyonglee1",
+  "dur": 351,
+  "at": "2026-12-01T11:30:47.820Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -123,10 +123,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 665,
-  "at": "2026-11-24T18:06:06.744Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 288,
+  "at": "2026-12-01T11:30:50.208Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -136,10 +136,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 1466,
-  "at": "2026-11-24T18:06:13.215Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 323,
+  "at": "2026-12-01T11:30:53.580Z",
+  "user": "hwayoung.lim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  }
 ]

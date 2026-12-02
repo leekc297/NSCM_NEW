@@ -1,0 +1,65 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,ContributeSalesList/COLUMN_SETUP,ContributeSalesList/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TW002,W,ContributeSalesList/DELETE,ContributeSalesList/DELETE,PKG_DMF0068.P_DMF0068_DEL_ORDERLIST_JSON,
+TW003,W,ContributeSalesList/EDIT,ContributeSalesList/EDIT,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TW004,W,ContributeSalesList/EXCEL,ContributeSalesList/EXCEL,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TW005,W,ContributeSalesList/INSERT,ContributeSalesList/INSERT,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TW006,W,ContributeSalesList/SAVE,ContributeSalesList/SAVE,PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST_JSON,
+TW007,W,ContributeSalesList/SEARCH,ContributeSalesList/SEARCH,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TW008,W,ContributeSalesList/SP_VER,ContributeSalesList/SP_VER,PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP,
+TW009,W,lookupProject/SEARCH,lookupProject/SEARCH,PKG_DMF0068.P_DMF0068_GET_LOOKUPPROJECT,
+TW010,W,versionPopup/SEARCH,versionPopup/SEARCH,PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP,
+TB001,B,ContributeSalesList/COLUMN_SETUP,ContributeSalesList/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TB002,B,ContributeSalesList/DELETE,ContributeSalesList/DELETE,PKG_DMF0068.P_DMF0068_DEL_ORDERLIST_JSON,
+TB003,B,ContributeSalesList/EDIT,ContributeSalesList/EDIT,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TB004,B,ContributeSalesList/EXCEL,ContributeSalesList/EXCEL,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TB005,B,ContributeSalesList/INSERT,ContributeSalesList/INSERT,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TB006,B,ContributeSalesList/SAVE,ContributeSalesList/SAVE,PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST_JSON,
+TB007,B,ContributeSalesList/SEARCH,ContributeSalesList/SEARCH,PKG_DMF0068.P_DMF0068_GET_ORDERLIST,
+TB008,B,ContributeSalesList/SP_VER,ContributeSalesList/SP_VER,PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP,
+TB009,B,lookupProject/SEARCH,lookupProject/SEARCH,PKG_DMF0068.P_DMF0068_GET_LOOKUPPROJECT,
+TB010,B,versionPopup/SEARCH,versionPopup/SEARCH,PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP,
+TG001,G,ContributeSalesList,ContributeSalesList,컬럼 157개,
+TM001,M,MSG00614,MSG00614,{0} 값은 필수 입력입니다.,demand-manager.constants.ts:86 (module)
+TM002,M,MSG00672,MSG00672,{0}개의 데이터가 저장되었습니다.,demand-manager.constants.ts:87 (module)
+TM003,M,MSG01081,MSG01081,유효한 날짜 형식이 아닙니다. {0},demand-manager.constants.ts:88 (module)
+TM004,M,MSG00699,MSG00699,0보다 큰 정수를 입력하십시오.,demand-manager.constants.ts:89 (module)
+TM005,M,MSG00096,MSG00096,권한이 없습니다.,demand-manager.constants.ts:90 (module)
+TM006,M,MSG00700,MSG00700,중첩된 기간이 있습니다.,demand-manager.constants.ts:91 (module)
+TM007,M,MSG01135,MSG01135,시작일자가 종료일자보다 늦을 수 없습니다.,demand-manager.constants.ts:92 (module)
+TM008,M,MSG00113,MSG00113,필수 입력 컬럼이 없습니다.,demand-manager.constants.ts:93 (module)
+TM009,M,MSG00260,MSG00260,중복된 조합이 존재합니다 (Division/Project/Item/일자/Measure).,demand-manager.constants.ts:94 (module)
+TM010,M,MSG00701,MSG00701,버전은 1개만 선택해 주세요.,demand-manager.constants.ts:95 (module)
+TM011,M,MSG00283,MSG00283,버전을 선택하세요.,demand-manager.constants.ts:96 (module)
+TM012,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,demand-manager.constants.ts:97 (module)
+TM013,M,MSG00702,MSG00702,40번 사업부 전용 화면입니다.,demand-manager.constants.ts:98 (module)
+TM014,M,MSG00004,MSG00004,수정한 내용이 없습니다.,DemandManager.tsx:248 handleSave
+TE001,E,onSearch,DemandManagerForm.tsx DemandManagerForm SearchArea.onSearch,onSearch,features/demand/src/pages/demand-manager/components/DemandManagerForm.tsx:37
+TE002,E,<arrow> onChangeVersion,DemandManagerForm.tsx DemandManagerForm InputField.onChange,<arrow> onChangeVersion,features/demand/src/pages/demand-manager/components/DemandManagerForm.tsx:59
+TE003,E,onOpenVersionModal,DemandManagerForm.tsx DemandManagerForm Button.onClick,onOpenVersionModal,features/demand/src/pages/demand-manager/components/DemandManagerForm.tsx:65
+TE004,E,"<arrow> set,date?.format",DemandManagerForm.tsx DemandManagerForm DatePickerCalendar.onChange,"<arrow> set,date?.format",features/demand/src/pages/demand-manager/components/DemandManagerForm.tsx:87
+TE005,E,formatHandler,DemandManagerGrid.tsx DemandManagerGrid g.formatItem,formatHandler,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:227
+TE006,E,beginningEditHandler,DemandManagerGrid.tsx DemandManagerGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:236
+TE007,E,beginningEditHandler,DemandManagerGrid.tsx DemandManagerGrid g.pastingCell,beginningEditHandler,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:240
+TE008,E,cellEditEndedHandler,DemandManagerGrid.tsx DemandManagerGrid g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:264
+TE009,E,cellEditEndedHandler,DemandManagerGrid.tsx DemandManagerGrid g.pastedCell,cellEditEndedHandler,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:266
+TE010,E,applyLayout,DemandManagerGrid.tsx DemandManagerGrid g.updatedLayout,applyLayout,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:302
+TE011,E,onFilterApplied,DemandManagerGrid.tsx DemandManagerGrid f.filterApplied,onFilterApplied,features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx:384
+TE012,E,formatHandler,VersionPopupModal.tsx VersionPopupModal g.formatItem,formatHandler,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:215
+TE013,E,<arrow> refetch,VersionPopupModal.tsx VersionPopupModal SearchArea.onSearch,<arrow> refetch,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:248
+TE014,E,"<arrow> setSdt,setEdt",VersionPopupModal.tsx VersionPopupModal PeriodField.onChange,"<arrow> setSdt,setEdt",features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:268
+TE015,E,"<arrow> setVersionType,String",VersionPopupModal.tsx VersionPopupModal CustomDropdown.onChange,"<arrow> setVersionType,String",features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:281
+TE016,E,<arrow> setDescription,VersionPopupModal.tsx VersionPopupModal InputField.onChange,<arrow> setDescription,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:294
+TE017,E,handleGridDoubleClick,VersionPopupModal.tsx VersionPopupModal div.onDoubleClick,handleGridDoubleClick,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:304
+TE018,E,modalClose,VersionPopupModal.tsx VersionPopupModal Button.onClick,modalClose,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:335
+TE019,E,adoptCurrentSelection,VersionPopupModal.tsx VersionPopupModal Button.onClick,adoptCurrentSelection,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx:342
+TE020,E,handleSearch,DemandManager.tsx DemandManager DemandManagerForm.onSearch,handleSearch,features/demand/src/pages/demand-manager/DemandManager.tsx:347
+TE021,E,<arrow> setOpenVersionModal,DemandManager.tsx DemandManager DemandManagerForm.onOpenVersionModal,<arrow> setOpenVersionModal,features/demand/src/pages/demand-manager/DemandManager.tsx:348
+TE022,E,<arrow> setSearchCondition,DemandManager.tsx DemandManager DemandManagerForm.onChangeVersion,<arrow> setSearchCondition,features/demand/src/pages/demand-manager/DemandManager.tsx:349
+TE023,E,<arrow> setSearchCondition,DemandManager.tsx DemandManager VersionPopupModal.onSelect,<arrow> setSearchCondition,features/demand/src/pages/demand-manager/DemandManager.tsx:378
+TP001,P,VersionPopupModal,VersionPopupModal,,features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx
+TR001,R,"PKG_DMF0068.P_DMF0068_GET_ORDERLIST#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0068.P_DMF0068_GET_ORDERLIST,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_DMF0068.P_DMF0068_GET_LOOKUPPROJECT#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0068.P_DMF0068_GET_LOOKUPPROJECT,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"PKG_DMF0068.P_DMF0068_DEL_ORDERLIST#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0068.P_DMF0068_DEL_ORDERLIST,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR005,R,"PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

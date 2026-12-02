@@ -12,17 +12,25 @@ VMO 자가진단 S16(tools/VibeManager/orch-checkerscan.js)이 부르고, 결과
   K4 결과·증거 어긋남  결과 PASS·NA 인데 증거 머리말이 [미검증]·[측정 실패]·[측정 경로 …] · 결과 FAIL 인데 증거가 측정 전제 미충족·검사기 한계
   K5 칸 값 없음 계산 불가 증거 'COL(X) 없음' — 그 칸이 측정 그리드 행 데이터에 없음(다른 시트·그리드에서 잰 흔적)
   K6 표시 칸 그리드 없음 결과 NA · 증거 '<칸>:? 현재 그리드에 없음' 인데 같은 원장 A5 PASS 증거 '표시=Y' 칸(다른 Division·시트 미측정 · T654)
+  K7 색 코드 글자      증거에 터미널 색 코드(ESC, 0x1b) 글자가 있음 · 결과 구분 없음. 보완(ESC_FIXED_AT) 전 실측 행은 재측정 대기 ESC 로 나눔
+  K8 닫힘 판정 불일치  해소 원장(unverified_worklist.csv) 닫힌 행인데 검증 원장이 ERROR · 뒤 row_run 이 열림 · 닫은 row_run 이 그 행을 재지 않음(T705, T707)
+                       해소 원장 기준이 마지막 전체 측정과 다르면(다음 고정 전) 보지 않음. row_run 밖에서 닫힌 행('원장 판정')과 실측 시각 칸(run)이 없는 행은 재측정 여부를 보지 않음
+  K9 시트 진입 사실 없음 sheet_nav_gen.py build 결과(파일 안 씀)에 상세 시트 진입이 있는데 Doc/verify/<ID>/sheet_nav.json 에 같은 시트 항목이 없음(T662, T663). 행 = 빠진 시트 수
+                       AS-IS actions.csv 나 메인 원문이 없거나 생성이 실패한 화면은 unmeasured(미측정)에 사유와 함께 적음
 묶음(미검증 상위 유형)
-  C  결과 ERROR·판정필요 행을 증거 모양(대문자 이름·숫자·따옴표 값 정규화)으로 묶어 행 수·화면 수 상위 — 검사기 공백·결함 후보(진단이 판단)
-예외 = tools/Harness/rules/checker_scan_ignore.csv(사용자 결정 · 문서 대상) 의 문구가 증거에 있으면 빼고 수만 센다
+  C결과 ERROR·판정필요 행을 증거 모양(대문자 이름·숫자·따옴표 값 정규화)으로 묶어 행 수·화면 수 상위 — 검사기 공백·결함 후보(진단이 판단)
+예외 = tools/Harness/rules/checker_scan_ignore.csv(사용자 결정 · 문서 대상) 의 문구가 증거에 있으면 빼고 수만 센다. 가린 행이 0건인 예외 행은 경고(결과 ignore_zero)로 냄
 
   python tools/Harness/verify/checker_defect_scan.py [--out <json>] [--top 15] [--min-rows 30] [--if-changed]
   python tools/Harness/verify/checker_defect_scan.py --rerun-list   재측정 대기 화면 순서 표(파일 안 씀)
   python tools/Harness/verify/checker_defect_scan.py --selftest
 """
-import csv, collections, glob, hashlib, json, os, re, sys, datetime
+import contextlib, csv, collections, glob, hashlib, io, json, os, re, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 csv.field_size_limit(10 ** 9)
 OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'checker_scan.json')
@@ -39,6 +47,10 @@ RX_K5 = re.compile(r'COL\(([A-Z][A-Z0-9_]+)\) 없음')
 # 2026-11-28 개선안 20261128092005_SELF(T654 유형): '<칸>:? 현재 그리드에 없음' 해당없음 · A5 PASS 증거 '표시=Y'
 RX_K6 = re.compile(r'([A-Za-z_][A-Za-z0-9_]*):? 현재 그리드에 없음')
 RX_A5Y = re.compile(r'표시=Y')
+# 2026-12-01 VMO 20261130224536_SELF: Playwright 오류 문장의 색 코드. 고친 시각 = _snap.spec.ts put · _trace.spec.ts 수정 끝 2026-11-26 18:07:24(세션 0af975be 기록 70174~70187줄)
+ESC = chr(27)
+ESC_ID = 'ESC'  # 재측정 대기 id
+ESC_FIXED_AT = datetime.datetime(2026, 11, 26, 18, 7, 24)
 
 
 def shown_cols(rows):
@@ -108,12 +120,38 @@ def fixed_rules(p=None, bad=None):
     return out
 
 
+def judged_at(d):
+    """화면 폴더의 마지막 판정 시각: judge_at.json 의 at(judge.py 가 씀) → _timing.csv 마지막 judge.py 행(run_at 날짜 + start + sec, start 가 run_at 시각보다 앞서면 다음 날) → None"""
+    T = datetime.datetime
+    try:
+        with open(os.path.join(d, 'judge_at.json'), encoding='utf-8') as fh:
+            return T.strptime(json.load(fh)['at'], '%Y-%m-%d %H:%M:%S')
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    try:
+        with open(os.path.join(d, '_timing.csv'), encoding='utf-8-sig', newline='') as fh:
+            rows = [r for r in csv.DictReader(fh) if (r.get('tool') or '') == 'judge.py']
+    except (OSError, ValueError):
+        rows = []
+    for r in reversed(rows):
+        try:
+            ra = T.strptime(r['run_at'], '%Y-%m-%d %H:%M:%S')
+            t = T.combine(ra.date(), T.strptime(r['start'], '%H:%M:%S').time())
+            if t < ra:
+                t += datetime.timedelta(days=1)
+            return t + datetime.timedelta(seconds=float(r['sec']))
+        except (KeyError, ValueError, TypeError):
+            continue
+    return None
+
+
 def measured_at(ledger):
-    """{'measure': 화면 마지막 실측 시각(e2e_results.json 수정 시각, 없으면 원장 시각), 'judge': 원장 시각}. 원장은 판정만 다시 돌려도 바뀌어 실측 시각이 아님"""
+    """{'measure': 화면 마지막 실측 시각(e2e_results.json 수정 시각, 없으면 원장 시각), 'judge': 마지막 판정 시각(judged_at, 없으면 원장 시각)}. 원장은 판정만 다시 돌려도 바뀌어 실측 시각이 아님
+    2026-12-01 VMO 20261201014606_SELF: 원장 1칸 정리만 해도 수정 시각이 바뀌어(SCP0111 11-28 18:16, 판정은 11-19 13:16) 원장 수정 시각을 판정 시각으로 쓰지 않음"""
     d = os.path.dirname(ledger)
     mt = lambda f: datetime.datetime.fromtimestamp(os.stat(f).st_mtime) if os.path.exists(f) else None
-    j = mt(ledger); m = mt(os.path.join(d, 'e2e_results.json')) or j
-    return {'measure': m, 'judge': j}
+    lt = mt(ledger); m = mt(os.path.join(d, 'e2e_results.json')) or lt
+    return {'measure': m, 'judge': judged_at(d) or lt}
 
 
 def awaiting(r, fx, at, mid=''):
@@ -130,6 +168,12 @@ def awaiting(r, fx, at, mid=''):
         if t is not None and res in rs and t < fat and rx.search(ev):
             return d
     return ''
+
+
+def esc_waiting(ks, at):
+    """K7 행이 보완 전 실측이면 True(재측정 대기 ESC). 실측을 모르면 False. 기준 = 실측 시각(색 코드는 실측 단계에서 지움)"""
+    t = (at or {}).get('measure')
+    return 'K7' in ks and t is not None and t < ESC_FIXED_AT
 
 
 def rerun_order(aw, times):
@@ -213,17 +257,132 @@ def classify(r, ign, shown=None):
     # 2026-11-28 개선안 20261128092005_SELF: 표시되는 칸(A5 PASS 표시=Y)인데 '현재 그리드에 없음' 해당없음 = 다른 Division·시트에서 재지 않은 흔적(T654)
     if shown and res == 'NA' and any(m.group(1).upper() in shown for m in RX_K6.finditer(ev)):
         ks.append('K6')
+    if ESC in ev:
+        ks.append('K7')
     return ks, ''
 
 
 NAMES = {'K1': '한 글자 칸 이름(정규식 잘림 흔적)', 'K2': '같은 문구 반복(판정마다 누적)', 'K3': '재지 못한 행의 해당없음(미검증 원칙 위반 후보)',
          'K4': '결과와 증거 어긋남', 'K5': "칸 값 없음 'COL(X) 없음'(다른 그리드 측정 흔적)",
-         'K6': "표시되는 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정)"}
+         'K6': "표시되는 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정)",
+         'K7': '증거에 터미널 색 코드(ESC) 글자',
+         'K8': '해소 원장 닫힘과 검증 원장 판정 불일치',
+         'K9': '상세 시트 진입 사실(sheet_nav.json) 없음'}
+
+# 2026-12-01 VMO 20261130224536_SELF_2(T705, T707): 해소 원장 닫힘 점검 재료(화면 폴더 파일). 바뀌면 지난 결과를 쓰지 않음
+WL_FILES = ('unverified_worklist.csv', 'unverified_worklist.json', 'row_run.jsonl', 'e2e_results.json', 'run_mode.json')
+RX_CLOSER = re.compile(r'^row_run ([A-Z]*\d{14})')
+RX_SMOKE = re.compile(r'E2E smoke (?:cond|common)\b')  # row_run.py SMOKE_SRC 와 같음(T706 스모크 요약 출처 행은 e2e_results.json 으로 재지 않음)
+
+
+def run_no(x):
+    """실행 ID 의 시각 숫자 14자리('RR20261127131623' · '20261127104230'). 없으면 ''"""
+    m = re.search(r'(\d{14})$', str(x or ''))
+    return m.group(1) if m else ''
+
+
+def closed_mismatch(closed, led, e2e, runs, created=''):
+    """해소 원장 닫힌 행 → [(행, 종류, 사유)]. led = {row_id: 원장 행} · e2e = {row_id: e2e_results 항목} · runs = row_run.jsonl 기록(쓴 순서) · created = 해소 원장 고정 시각(앞 기록은 안 봄)"""
+    last = {}
+    for o in runs:
+        if (o.get('at') or '') >= created:
+            last[o.get('row_id')] = o
+    out = []
+    for w in closed:
+        rid = w.get('row_id'); r = led.get(rid); m = RX_CLOSER.match(w.get('closed_by') or '')
+        cr = run_no(m.group(1)) if m else ''
+        if r is not None and (r.get('result') or '') == 'ERROR':
+            out.append((w, 'ERROR', f"닫힘({w.get('closed_by')})인데 원장 ERROR")); continue
+        o = last.get(rid) or {}
+        if cr and o.get('state') == '열림' and run_no(o.get('run')) > cr:
+            out.append((w, '다시 열림', f"닫힘({w.get('closed_by')}) 뒤 {o.get('run')} 결과 열림({o.get('after')})")); continue
+        x = e2e.get(rid) or {}; er = run_no(x.get('run'))
+        if cr and er and er < cr and not RX_SMOKE.search(' '.join(str((r or {}).get(k) or '') for k in ('evidence', 'tobe_ref', 'note'))):
+            out.append((w, '재측정 없음', f"닫힘({w.get('closed_by')})인데 마지막 실측 {x.get('run')} = 닫은 실행이 재지 않음"))
+    return out
+
+
+def read_closed(d):
+    """화면 폴더 → (해소 원장 닫힌 행, e2e 항목, row_run 기록, 고정 시각). 해소 원장이 마지막 전체 측정 기준이 아니면 닫힌 행 []"""
+    def js(n, dflt):
+        try:
+            with open(os.path.join(d, n), encoding='utf-8') as fh:
+                return json.load(fh)
+        except (OSError, ValueError):
+            return dflt
+    try:
+        with open(os.path.join(d, 'unverified_worklist.csv'), encoding='utf-8-sig', newline='') as fh:
+            closed = [w for w in csv.DictReader(fh) if w.get('state') == 'closed']
+    except (OSError, UnicodeDecodeError):
+        closed = []
+    meta = js('unverified_worklist.json', {}); rm = js('run_mode.json', {})
+    if not closed or (rm.get('mode') == 'full' and meta.get('base') != rm.get('at')):
+        return [], {}, [], ''
+    runs = []
+    try:
+        with open(os.path.join(d, 'row_run.jsonl'), encoding='utf-8') as fh:
+            for ln in fh:
+                try:
+                    runs.append(json.loads(ln))
+                except ValueError:
+                    continue
+    except OSError:
+        pass
+    return closed, {x.get('row_id'): x for x in js('e2e_results.json', [])}, runs, meta.get('created') or ''
+
+
+def nav_dry(mid):
+    """2026-12-01 VMO 20261201015104_SELF(F8): sheet_nav_gen.py 를 dry 로 불러 build 결과만 받음(파일 안 씀) → ({시트: 진입}, '') 또는 (None, 미측정 사유)"""
+    import sheet_nav_gen as SN
+    from asis_live import asis_of
+    got = []; keep = SN.build; buf = io.StringIO()
+
+    def grab(*a):
+        got.append(keep(*a)); return got[-1]
+    SN.build = grab
+    try:
+        with contextlib.redirect_stdout(buf):
+            SN.run(mid, asis_of(mid), dry=True)
+    except Exception as e:  # 한 화면의 생성 실패가 전체 탐지를 멈추지 않게 하고 미측정으로 남김
+        return None, f'생성 실패 {type(e).__name__}: {str(e)[:120]}'
+    finally:
+        SN.build = keep
+    if not got:
+        t = buf.getvalue()
+        return None, 'AS-IS actions.csv 없음' if 'actions.csv 없음' in t else 'AS-IS 메인 원문 없음' if '메인 원문 없음' in t else '생성 결과 없음'
+    return got[0], ''
+
+
+def nav_missing(nav, sheets):
+    """생성된 진입 중 sheet_nav.json sheets 에 같은 시트 항목이 없는 시트 목록"""
+    return [t for t in nav if t not in (sheets or {})]
+
+
+def read_nav_sheets(d):
+    """화면 폴더 sheet_nav.json 의 sheets(파일 없음 = {}). 못 읽으면 ValueError"""
+    p = os.path.join(d, 'sheet_nav.json')
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding='utf-8-sig') as fh:
+        return json.load(fh).get('sheets') or {}
+
+
+def nav_files(files):
+    """K9 재료(지문용): 화면 sheet_nav.json, AS-IS 사실 파일, 생성기"""
+    from asis_live import asis_of
+    for f in files:
+        d = os.path.dirname(f); ad = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', asis_of(os.path.basename(d)))
+        yield os.path.join(d, 'sheet_nav.json')
+        for n in ('actions.csv', 'files.csv', 'events.csv', 'props.csv', 'actions_entries.csv'):
+            yield os.path.join(ad, n)
+    for n in ('sheet_nav_gen.py', 'facts_lockrules.py'):
+        yield os.path.join(HERE, n)
 
 
 def fingerprint(files):
+    files = list(files)
     h = hashlib.sha1()
-    for f in files:
+    for f in files + [os.path.join(os.path.dirname(x), n) for x in files for n in WL_FILES] + list(nav_files(files)):
         try:
             st = os.stat(f); h.update(f'{f}|{st.st_mtime_ns}|{st.st_size}'.encode())
         except OSError:
@@ -239,27 +398,54 @@ def scan(top=15, min_rows=30):
     files = sorted(glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', 'verify_ledger.csv')))
     ign = ignores()
     det = {k: {'id': k, 'name': NAMES[k], 'rows': 0, 'screens': set(), 'samples': []} for k in NAMES}
+    det['K7']['chars'] = 0; det['K8']['kinds'] = {}; det['K9']['unmeasured'] = {}
     clus = {}
-    ignored = collections.Counter(); total = 0
+    ignored = collections.Counter(); hits = collections.Counter(); total = 0
     fbad = []; fx = fixed_rules(bad=fbad); aw = {}; times = {}
     for f in files:
         mid = os.path.basename(os.path.dirname(f))
+        d = det['K9']; nav, why = nav_dry(mid)
+        if not why:
+            try:
+                miss = nav_missing(nav, read_nav_sheets(os.path.dirname(f)))
+            except (OSError, ValueError, AttributeError) as e:
+                why = f'sheet_nav.json 못 읽음: {str(e)[:120]}'
+        if why:
+            d['unmeasured'][mid] = why
+        elif miss:
+            d['rows'] += len(miss); d['screens'].add(mid)
+            if len(d['samples']) < 6:
+                x = nav[miss[0]]; v = x.get('drill') or x.get('tabsearch') or {}
+                d['samples'].append({'menu_id': mid, 'row_id': '', 'rule_id': 'SHEET_NAV', 'result': '', 'target': miss[0][:80], 'evidence': f"생성 진입 {len(nav)}건 중 sheet_nav.json 에 없는 시트 {len(miss)}건: {', '.join(miss)} · {v.get('src') or ''}"[:300]})
         try:
             rows = list(csv.DictReader(open(f, encoding='utf-8-sig')))
         except (OSError, UnicodeDecodeError):
             continue
-        at = measured_at(f) if fx else None
+        at = measured_at(f)
         shown = shown_cols(rows)
+        closed, e2e, runs, created = read_closed(os.path.dirname(f))
+        if closed:
+            by = {r.get('row_id'): r for r in rows}; d = det['K8']; seen = set()
+            for w, kd, why in closed_mismatch(closed, by, e2e, runs, created):
+                d['rows'] += 1; d['screens'].add(mid); d['kinds'][kd] = d['kinds'].get(kd, 0) + 1
+                if len(d['samples']) < 6 and kd not in seen:
+                    seen.add(kd); r = by.get(w.get('row_id')) or {}
+                    d['samples'].append({'menu_id': mid, 'row_id': w.get('row_id'), 'rule_id': w.get('rule_id'), 'result': r.get('result'), 'target': (w.get('target') or '')[:80], 'evidence': (why + ' · ' + (r.get('evidence') or ''))[:300]})
         for r in rows:
             total += 1
             ks, why = classify(r, ign, shown)
             if why:
-                ignored[why[:60]] += 1; continue
+                ignored[why[:60]] += 1; hits[next(i for i, x in enumerate(ign) if x[0] in r['evidence'])] += 1; continue
             wd = awaiting(r, fx, at, mid)
             if wd:
                 b = next(x[3] for x in fx if x[0] == wd)
                 a = aw.setdefault(wd, {'rows': 0, 'screens': set(), 'measured': {}, 'basis': b, 'by_screen': collections.Counter()}); times[mid] = at; a['rows'] += 1; a['by_screen'][mid] += 1; a['screens'].add(mid); a['measured'][mid] = at[b].strftime('%Y-%m-%d %H:%M')
                 continue
+            if esc_waiting(ks, at):  # 색 코드만 대기로 세고 나머지 탐지기·묶음은 그대로 본다(다른 결함을 가리지 않게)
+                a = aw.setdefault(ESC_ID, {'rows': 0, 'screens': set(), 'measured': {}, 'basis': 'measure', 'by_screen': collections.Counter(), 'chars': 0}); times[mid] = at; a['rows'] += 1; a['by_screen'][mid] += 1; a['screens'].add(mid); a['measured'][mid] = at['measure'].strftime('%Y-%m-%d %H:%M'); a['chars'] += r['evidence'].count(ESC)
+                ks = [k for k in ks if k != 'K7']
+            elif 'K7' in ks:
+                det['K7']['chars'] += r['evidence'].count(ESC)
             for k in ks:
                 d = det[k]; d['rows'] += 1; d['screens'].add(mid)
                 if len(d['samples']) < 6 and mid not in {s['menu_id'] for s in d['samples']}:
@@ -278,10 +464,40 @@ def scan(top=15, min_rows=30):
         d['screens'] = sorted(d['screens'])
         dl.append(d)
     return {'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'ledgers': len(files), 'rows': total, 'fingerprint': fingerprint(files),
-            'detectors': dl, 'clusters': cl, 'ignored': dict(ignored), 'ignore_file': 'tools/Harness/rules/checker_scan_ignore.csv',
-            'awaiting_rerun': {k: {'rows': v['rows'], 'screens': sorted(v['screens']), 'basis': v['basis'], 'measured': v['measured']} for k, v in sorted(aw.items())},
+            'detectors': dl, 'clusters': cl, 'ignored': dict(ignored), 'ignore_zero': [{'pattern': x[0], 'reason': x[1]} for i, x in enumerate(ign) if not hits[i]], 'ignore_file': 'tools/Harness/rules/checker_scan_ignore.csv',
+            'awaiting_rerun': {k: {'rows': v['rows'], 'screens': sorted(v['screens']), 'basis': v['basis'], 'measured': v['measured'], **({'chars': v['chars']} if 'chars' in v else {})} for k, v in sorted(aw.items())},
             'rerun_order': rerun_order(aw, times),
             'fixed_file': 'tools/Harness/rules/checker_scan_fixed.csv', 'fixed_bad': fbad}
+
+
+# 2026-12-01 VMO 20261201015103_SELF_2(F6): 종류별 표본 (종류, 잡혀야 하면 True, 행). K6 은 SAMPLE_SHOWN 을 같이 씀
+SAMPLE_KINDS = ('K1', 'K2', 'K3', 'K4', 'K5', 'K6')
+SAMPLE_SHOWN = {'REMARKS'}
+SAMPLES = (
+    ('K1', True, {'target': 'Distribution Route.O (Pick)', 'result': 'NA', 'evidence': ''}),
+    ('K1', False, {'target': 'POST_OPER_LT / Post Oper.LT(Day', 'result': 'PASS', 'evidence': ''}),
+    ('K2', True, {'target': 'x', 'result': 'ERROR', 'evidence': ' | [미검증] 검사기(auth)가 이 대상을 실행하지 못함 — 검증 엔진 확장 대상 | [미검증] 검사기(auth)가 이 대상을 실행하지 못함 — 검증 엔진 확장 대상'}),
+    ('K2', False, {'target': 'x', 'result': 'ERROR', 'evidence': "PLANT_NAME: ERROR — [측정 경로 누락] 탭 'CUTOFF' 전환 실패(Division 순회 포함) | LINE_NAME: ERROR — [측정 경로 누락] 탭 'CUTOFF' 전환 실패(Division 순회 포함)"}),
+    ('K3', True, {'target': 'x', 'result': 'NA', 'evidence': 'MSG00002: 위반 입력 자동 생성 불가(검사기 한계)'}),
+    ('K3', False, {'target': 'x', 'result': 'NA', 'evidence': 'ENERGE_WH: 음수 값 표본 없음 — 측정 재료 없음(데이터 조건 · 검사기 한계 아님)'}),
+    ('K4', True, {'target': 'x', 'result': 'FAIL', 'evidence': '[측정 전제 미충족] 조회 0행'}),
+    ('K4', False, {'target': 'x', 'result': 'FAIL', 'evidence': '[선행 결함 종속 V-eb856b69] 앞 결함 때문에 FAIL | [측정 경로 없음] 탭 전환 실패'}),
+    ('K5', True, {'target': 'x', 'result': 'ERROR', 'evidence': '조건 평가 불가: COL(ERP_STATUS) 없음'}),
+    ('K5', False, {'target': 'x', 'result': 'ERROR', 'evidence': 'r0 COL(ERP_STATUS)=="Y" 편집 가능 행 없음'}),
+    ('K6', True, {'target': 'Hold stock.REMARKS (Remarks)', 'result': 'NA', 'evidence': '기존행 r0 REMARKS: 현재 그리드에 없음(Division·개인화·다른 시트)'}),
+    ('K6', False, {'target': 'Main.SOLDTO_DESCRIPTION (Sold To)', 'result': 'NA', 'evidence': 'SOLDTO_DESCRIPTION 현재 그리드에 없음'}),
+)
+
+
+def sample_errors(samples, ign):
+    """표본과 다른 판정 [문구]. 예외 행이 잡혀야 할 표본을 가리면 그 사유를 적음. 종류마다 잡힘·안 잡힘 표본이 없으면 그것도 냄"""
+    out = []
+    for i, (k, want, r) in enumerate(samples):
+        ks, why = classify(r, ign, SAMPLE_SHOWN)
+        if (k in ks) != want:
+            out.append(f'{k} 표본 {i} ' + (f'예외 행이 가림({why})' if why else '못 잡음' if want else '오탐') + f": {r['evidence'][:60] or r['target']}")
+    have = {(k, w) for k, w, _ in samples}
+    return out + [f"{k} {'잡힘' if w else '안 잡힘'} 표본 없음" for k in SAMPLE_KINDS for w in (True, False) if (k, w) not in have]
 
 
 def selftest():
@@ -291,6 +507,14 @@ def selftest():
         nonlocal ok
         print('PASS' if c else 'FAIL', n); ok = ok and bool(c)
     ign = [('직접 일치하는 요소 없음 — 규칙 전반', '사용자 결정')]
+    # 2026-12-01 VMO 20261201015103_SELF_2(F6): 종류별 표본(실제 예외 행 적용) · 표본 1건을 뒤집으면 어긋남 1건 · 표본을 가리는 예외 행
+    _ri = ignores(); _se = sample_errors(SAMPLES, _ri)
+    chk('F6 종류별 표본 K1~K6(실제 예외 행 적용)' + (' ' + ' / '.join(_se) if _se else ''), _se == [])
+    for _i, (_k, _w, _row) in enumerate(SAMPLES):
+        _fl = [x for x in sample_errors(SAMPLES[:_i] + ((_k, not _w, _row),) + SAMPLES[_i + 1:], _ri) if not x.endswith(' 표본 없음')]
+        chk(f'F6 표본 {_i}({_k}) 뒤집으면 어긋남 1건', len(_fl) == 1 and _fl[0].startswith(f'{_k} 표본 {_i} '))
+    chk('F6 예외 행이 잡혀야 할 표본을 가림 · 표본 빠진 종류 = 어긋남', sample_errors(SAMPLES, [('COL(ERP_STATUS) 없음', '넓은 예외')]) == ['K5 표본 8 예외 행이 가림(넓은 예외): 조건 평가 불가: COL(ERP_STATUS) 없음']
+        and sample_errors([s for s in SAMPLES if s[:2] != ('K6', False)], []) == ['K6 안 잡힘 표본 없음'])
     chk('K1 한 글자 칸', classify({'target': 'Distribution Route.O (Pick)', 'evidence': '', 'result': 'NA'}, ign)[0] == ['K1'])
     chk('K1 COL:I', 'K1' in classify({'target': 'E3|COL:I', 'evidence': '', 'result': 'ERROR'}, ign)[0])
     chk('K1 정상 이름 아님', classify({'target': 'Main.ITEM_ID (Item)', 'evidence': '', 'result': 'PASS'}, ign)[0] == [])
@@ -353,6 +577,105 @@ def selftest():
     chk('K6 표시=Y 칸의 현재 그리드에 없음 NA = K6', 'K6' in classify({'target': 'Hold stock.REMARKS (Remarks)', 'evidence': '기존행 r0 REMARKS: 현재 그리드에 없음(Division·개인화·다른 시트) — 표시 여부는 A5 행에서 판정', 'result': 'NA'}, ign, sh)[0])
     chk('K6 표시=N 칸 = 탐지 없음', 'K6' not in classify({'target': 'Main.SOLDTO_DESCRIPTION (Sold To)', 'evidence': 'SOLDTO_DESCRIPTION 현재 그리드에 없음', 'result': 'NA'}, ign, sh)[0])
     chk('K6 A5 행 없음 = 탐지 없음', 'K6' not in classify({'target': 'Hold stock.REMARKS (Remarks)', 'evidence': 'REMARKS 현재 그리드에 없음', 'result': 'NA'}, ign, shown_cols([]))[0])
+    # 2026-12-01 VMO 20261130224536_SELF K7(DMF0005 V-938591a2 표본) · 보완 전후 나눔
+    evesc = f'골든 없음(승인 전) — Error: {ESC}[2mexpect({ESC}[22m'
+    chk('K7 색 코드 = 결과와 무관하게 탐지 · 글자 없는 "[2m" 은 탐지 없음', all(classify({'target': 'x', 'evidence': evesc, 'result': x}, ign)[0] == ['K7'] for x in ('ERROR', 'FAIL', 'PASS', 'NA')) and classify({'target': 'x', 'evidence': evesc.replace(ESC, ''), 'result': 'ERROR'}, ign)[0] == [])
+    _b = ESC_FIXED_AT - datetime.timedelta(seconds=1)
+    chk('K7 보완 전 실측 = 재측정 대기 · 보완 시각부터 · 실측 시각 모름 · 색 코드 없음 = 대기 아님', esc_waiting(['K7'], {'measure': _b, 'judge': ESC_FIXED_AT + datetime.timedelta(days=1)}) and not esc_waiting(['K7'], {'measure': ESC_FIXED_AT}) and not esc_waiting(['K7'], None) and not esc_waiting(['K7'], {'measure': None}) and not esc_waiting(['K4'], {'measure': _b}))
+    # scan 전체 경로: 보완 전 화면 A(FAIL · K4 도 걸림) · 보완 뒤 화면 B · 다른 보완 대기 행은 종전대로
+    import tempfile as _tf
+    global ROOT, FIXED_FILE
+    _keep = ROOT, FIXED_FILE
+    _td = _tf.mkdtemp()
+    try:
+        for _m, _t in (('A', _b), ('B', ESC_FIXED_AT)):
+            _d = os.path.join(_td, 'Doc', 'verify', _m); os.makedirs(_d)
+            with open(os.path.join(_d, 'verify_ledger.csv'), 'w', encoding='utf-8', newline='') as _fh:
+                _w = csv.writer(_fh); _w.writerow(['row_id', 'rule_id', 'result', 'target', 'evidence'])
+                _w.writerow(['V-1', 'H4', 'FAIL', 'x', f'[측정 실패] {ESC}[2mexpect{ESC}[22m']); _w.writerow(['V-2', 'H4', 'PASS', 'x', '일치'])
+            os.utime(os.path.join(_d, 'verify_ledger.csv'), (_t.timestamp(), _t.timestamp()))
+        ROOT, FIXED_FILE = _td, os.path.join(_td, 'none.csv')
+        _r = scan(); _dk = {x['id']: x for x in _r['detectors']}; _aw = _r['awaiting_rerun']
+    finally:
+        ROOT, FIXED_FILE = _keep
+    chk('K7 scan = A 는 대기 ESC 1행 2글자 · B 는 K7 1행 2글자 · K4 는 두 화면 유지 · 재측정 순서에 A',
+        _aw.get('ESC', {}).get('screens') == ['A'] and _aw['ESC']['rows'] == 1 and _aw['ESC']['chars'] == 2 and _dk['K7']['screens'] == ['B'] and _dk['K7']['rows'] == 1 and _dk['K7']['chars'] == 2
+        and _dk['K4']['screens'] == ['A', 'B'] and [(x['screen'], x['kind']) for x in _r['rerun_order']] == [('A', '다시 잼')])
+    # 2026-12-01 VMO 20261130224536_SELF_2 K8(T705 SCP0005 V-0810a59e · T707 V-6221c680 실기록 표본)
+    _wl = lambda i, by: {'row_id': i, 'rule_id': 'H2', 'state': 'closed', 'closed_by': by}
+    _k8 = lambda w, led, e2e=None, runs=(), created='2026-11-27 10:00:00': [x[1] for x in closed_mismatch([w], led, e2e or {}, runs, created)]
+    _w5 = _wl('V-0810a59e', 'row_run RR20261127131623 판정 FAIL'); _l5 = {'V-0810a59e': {'result': 'FAIL', 'evidence': 'AS-IS SetBGColor'}}
+    chk('K8 T705 닫은 실행이 안 잰 행(1 skipped, FAIL 그대로) = 재측정 없음', _k8(_w5, _l5, {'V-0810a59e': {'run': '20261127104230'}}) == ['재측정 없음'])
+    chk('K8 T705 닫은 실행이나 뒤 실행이 잰 행 · 실측 시각 칸 없는 행 · 스모크 요약 행 · 원장 판정으로 닫힌 행 = 탐지 없음',
+        _k8(_w5, _l5, {'V-0810a59e': {'run': 'RR20261127131623'}}) == [] and _k8(_w5, _l5, {'V-0810a59e': {'run': 'RR20261127131919'}}) == [] and _k8(_w5, _l5, {'V-0810a59e': {'run': None}}) == [] and _k8(_w5, _l5) == []
+        and _k8(_w5, {'V-0810a59e': {'result': 'PASS', 'evidence': 'E2E smoke cond popup'}}, {'V-0810a59e': {'run': '20261127104230'}}) == []
+        and _k8(_wl('V-0810a59e', '원장 판정'), _l5, {'V-0810a59e': {'run': '20261127104230'}}) == [])
+    _w7 = _wl('V-6221c680', 'row_run RR20261127130216 판정 PASS')
+    _r7a = {'at': '2026-11-27 13:06:35', 'run': 'RR20261127130216', 'row_id': 'V-6221c680', 'after': 'PASS', 'state': '닫힘'}
+    _r7b = {'at': '2026-11-27 13:14:30', 'run': 'RR20261127131033', 'row_id': 'V-6221c680', 'after': 'ERROR', 'state': '열림'}
+    chk('K8 T707 닫힘인데 원장 ERROR = ERROR · 원장 PASS 로 바뀌어도 뒤 row_run 이 열림 = 다시 열림',
+        _k8(_w7, {'V-6221c680': {'result': 'ERROR'}}, {}, [_r7a, _r7b]) == ['ERROR'] and _k8(_w7, {'V-6221c680': {'result': 'PASS'}}, {}, [_r7a, _r7b]) == ['다시 열림'])
+    chk('K8 T707 마지막 기록 닫힘 · 고정 전 기록 = 탐지 없음', _k8(_w7, {'V-6221c680': {'result': 'PASS'}}, {}, [_r7a]) == [] and _k8(_w7, {'V-6221c680': {'result': 'PASS'}}, {}, [_r7b], '2026-11-27 14:00:00') == [])
+    # scan 경로: A = 두 유형, B = 전체 측정 기준이 다른 해소 원장(보지 않음)
+    _keep = ROOT, FIXED_FILE; _td = _tf.mkdtemp()
+    try:
+        for _m, _base in (('A', '2026-11-27 10:42:30'), ('B', '2026-11-26 01:00:00')):
+            _d = os.path.join(_td, 'Doc', 'verify', _m); os.makedirs(_d)
+            _wr = lambda n, rows: csv.writer(open(os.path.join(_d, n), 'w', encoding='utf-8', newline='')).writerows(rows)
+            _wr('verify_ledger.csv', [['row_id', 'rule_id', 'result', 'target', 'evidence'], ['V-0810a59e', 'H2', 'FAIL', 'x', 'AS-IS SetBGColor'], ['V-6221c680', 'E4', 'ERROR', 'x', '막힘'], ['V-open', 'E4', 'ERROR', 'x', '막힘']])
+            _wr('unverified_worklist.csv', [['row_id', 'rule_id', 'state', 'closed_by'], ['V-0810a59e', 'H2', 'closed', _w5['closed_by']], ['V-6221c680', 'E4', 'closed', _w7['closed_by']], ['V-open', 'E4', 'open', '']])
+            for _n, _o in (('unverified_worklist.json', {'base': _base, 'created': '2026-11-27 10:50:00'}), ('run_mode.json', {'mode': 'full', 'at': '2026-11-27 10:42:30'}), ('e2e_results.json', [{'row_id': 'V-0810a59e', 'run': '20261127104230'}])):
+                write_json(os.path.join(_d, _n), _o)
+        ROOT, FIXED_FILE = _td, os.path.join(_td, 'none.csv')
+        _fs = sorted(glob.glob(os.path.join(_td, 'Doc', 'verify', '*', 'verify_ledger.csv')))
+        _r8 = next(x for x in scan()['detectors'] if x['id'] == 'K8'); _f0 = fingerprint(_fs)
+        with open(os.path.join(_td, 'Doc', 'verify', 'A', 'unverified_worklist.csv'), 'a', encoding='utf-8') as _fh:
+            _fh.write('V-z,E4,open,\n')
+        _f1 = fingerprint(_fs)
+    finally:
+        ROOT, FIXED_FILE = _keep
+    chk('K8 scan = A 2행(재측정 없음 1, ERROR 1) · 열린 행과 기준 다른 B 제외 · 해소 원장이 바뀌면 다시 스캔',
+        _r8['rows'] == 2 and _r8['screens'] == ['A'] and _r8['kinds'] == {'재측정 없음': 1, 'ERROR': 1} and [s['row_id'] for s in _r8['samples']] == ['V-0810a59e', 'V-6221c680'] and _f0 != _f1)
+    # 2026-12-01 VMO 20261201015104_SELF K9(T662, T663): 있음 · 없음 표본 2건 + scan 경로(미측정 화면, 파일 안 바뀜)
+    _nv = {'Detail': {'drill': {'base': 'Main', 'src': 'X.cs:10 spdMain_CellDoubleClick'}}}
+    chk('K9 있음 = sheet_nav.json 에 같은 시트 항목(사람 항목 포함)이면 탐지 없음', nav_missing(_nv, {'Detail': {'tab': 'x'}}) == [] and nav_missing({}, {}) == [])
+    chk('K9 없음 = 파일 없음 · 다른 시트 항목만 있음이면 탐지', nav_missing(_nv, {}) == ['Detail'] and nav_missing(_nv, {'Main': {}}) == ['Detail'])
+    global nav_dry
+    _keep = ROOT, FIXED_FILE, nav_dry; _td = _tf.mkdtemp()
+    try:
+        for _m in ('HAS', 'NO', 'NOFACT', 'BAD'):
+            _d = os.path.join(_td, 'Doc', 'verify', _m); os.makedirs(_d)
+            with open(os.path.join(_d, 'verify_ledger.csv'), 'w', encoding='utf-8', newline='') as _fh:
+                _fh.write('row_id,rule_id,result,target,evidence\n')
+        _np = os.path.join(_td, 'Doc', 'verify', 'HAS', 'sheet_nav.json')
+        write_json(_np, {'sheets': {'Detail': {'drill': {}}}})
+        with open(os.path.join(_td, 'Doc', 'verify', 'BAD', 'sheet_nav.json'), 'w', encoding='utf-8') as _fh:
+            _fh.write('{')
+        _mt = os.stat(_np).st_mtime_ns
+        ROOT, FIXED_FILE = _td, os.path.join(_td, 'none.csv')
+        nav_dry = lambda m: (None, 'AS-IS actions.csv 없음') if m == 'NOFACT' else (_nv, '')
+        _r9 = next(x for x in scan()['detectors'] if x['id'] == 'K9'); _fs = sorted(glob.glob(os.path.join(_td, 'Doc', 'verify', '*', 'verify_ledger.csv'))); _f0 = fingerprint(_fs)
+        _same = os.stat(_np).st_mtime_ns == _mt and not os.path.exists(os.path.join(_td, 'Doc', 'verify', 'NO', 'sheet_nav.json'))
+        write_json(os.path.join(_td, 'Doc', 'verify', 'NO', 'sheet_nav.json'), {'sheets': _nv})
+        _f1 = fingerprint(_fs)
+    finally:
+        ROOT, FIXED_FILE, nav_dry = _keep
+    chk('K9 scan = 없음 화면 1건 · 있음 화면 제외 · 사실 없음, 파일 못 읽음은 미측정 · 파일 안 씀 · sheet_nav.json 이 생기면 다시 스캔',
+        _r9['rows'] == 1 and _r9['screens'] == ['NO'] and _r9['samples'][0]['target'] == 'Detail' and sorted(_r9['unmeasured']) == ['BAD', 'NOFACT'] and _r9['unmeasured']['NOFACT'] == 'AS-IS actions.csv 없음' and _same and _f0 != _f1)
+    chk('K9 nav_dry = AS-IS actions.csv 없는 화면은 미측정 사유', nav_dry('ZZZ_NO_SCREEN') == (None, 'AS-IS actions.csv 없음'))
+    # 2026-12-01 VMO 20261201015103_SELF_2(F6) 가린 행 0건 예외 행 경고
+    _keep = ROOT, FIXED_FILE; _td = _tf.mkdtemp()
+    try:
+        for _p, _rows in (('Doc/verify/A/verify_ledger.csv', [['row_id', 'rule_id', 'result', 'target', 'evidence'], ['V-1', 'F1', 'NA', 'x', '가림 문구 1'], ['V-2', 'F1', 'NA', 'x', '가림 문구 2']]),
+                          ('tools/Harness/rules/checker_scan_ignore.csv', [['pattern', 'reason'], ['가림 문구', '같은 사유'], ['없는 문구', '같은 사유'], ['가림 문구 1', '앞 행이 먼저 가림']])):
+            _p = os.path.join(_td, _p); os.makedirs(os.path.dirname(_p))
+            with open(_p, 'w', encoding='utf-8', newline='') as _fh:
+                csv.writer(_fh).writerows(_rows)
+        ROOT, FIXED_FILE = _td, os.path.join(_td, 'none.csv')
+        _rz = scan()
+    finally:
+        ROOT, FIXED_FILE = _keep
+    chk('F6 가린 행 0건 예외 행 = 경고(사유가 같아도 행마다 셈 · 앞 행이 먼저 가린 행 포함)', _rz['ignore_zero'] == [{'pattern': '없는 문구', 'reason': '같은 사유'}, {'pattern': '가림 문구 1', 'reason': '앞 행이 먼저 가림'}] and _rz['ignored'] == {'같은 사유': 2})
     chk('예외 = 사용자 결정 문구', classify({'target': 'x', 'evidence': '규칙 F1 ... 직접 일치하는 요소 없음 — 규칙 전반 상속', 'result': 'NA'}, ign) == ([], '사용자 결정'))
     chk('묶음 서명 정규화', sig("ITEM_ID 12행 'abc' 없음") == sig("SITE_CODE 3행 'x' 없음"))
     # 2026-11-27 보완 뒤 재측정 대기
@@ -389,6 +712,23 @@ def selftest():
     # 2026-11-29 VMO 20261129210410_VISION: 재측정 대기 화면 순서
     ro = rerun_order({'T1': {'basis': 'measure', 'by_screen': {'A': 2, 'B': 5}}, 'T2': {'basis': 'judge', 'by_screen': {'A': 4, 'C': 5}}}, {'A': {'measure': D(2026, 11, 14, 23, 43), 'judge': D(2026, 11, 15, 8, 58)}})
     chk('재측정 순서 = 화면별 합계 · 행 수 많은 순 · 측정 시각', [(x['screen'], x['rows'], x['defects']) for x in ro] == [('A', 6, {'T1': 2, 'T2': 4}), ('B', 5, {'T1': 5}), ('C', 5, {'T2': 5})] and ro[0]['measured_at'] == '2026-11-14 23:43' and ro[0]['judged_at'] == '2026-11-15 08:58' and ro[1]['measured_at'] == '' and rerun_order({}, {}) == [])
+    # 2026-12-01 VMO 20261201014606_SELF: 판정 시각 = judge_at.json → _timing.csv 마지막 judge.py 행 → 원장 수정 시각
+    td = tempfile.mkdtemp(); lg = os.path.join(td, 'verify_ledger.csv'); tc = os.path.join(td, '_timing.csv'); ja = os.path.join(td, 'judge_at.json')
+
+    def put(p, s):
+        with open(p, 'w', encoding='utf-8', newline='') as fh:
+            fh.write(s)
+    put(lg, 'row_id\n'); lt = D(2026, 11, 28, 18, 16, 12); os.utime(lg, (lt.timestamp(), lt.timestamp()))
+    H = 'run_at,stage,tool,start,sec,rc\n'
+    chk('judge_at.json · _timing.csv 없음 = 원장 시각 · 실측 시각도 원장 시각', measured_at(lg) == {'measure': lt, 'judge': lt})
+    put(tc, H + '2026-11-26 17:39:50,post,judge.py,23:35:01,3.4,0\n2026-11-26 17:39:50,post,judge.py,00:27:43,3.4,0\n2026-11-26 17:39:50,post,ledger.py,01:00:00,3.4,0\n')
+    chk('_timing.csv 자정 넘김 = 다음 날 · 다른 도구 행 안 씀', measured_at(lg)['judge'] == D(2026, 11, 27, 0, 27, 46, 400000))
+    put(tc, H + '2026-11-19 12:55:30,post,judge.py,13:15:04,28.0,0\n2026-11-19 12:55:30,post,judge.py,13:15:35,28.2,0\n')
+    chk('원장만 나중에 고침 = judge 시각은 _timing.csv 마지막 행 유지', measured_at(lg)['judge'] == D(2026, 11, 19, 13, 16, 3, 200000))
+    put(ja, '{"at": "2026-11-20 09:00:00"}')
+    chk('judge_at.json 우선(원장이 더 늦어도)', measured_at(lg)['judge'] == D(2026, 11, 20, 9, 0))
+    put(ja, '{')
+    chk('못 읽는 judge_at.json = _timing.csv 시각', measured_at(lg)['judge'] == D(2026, 11, 19, 13, 16, 3, 200000))
     chk("재측정 구분 = judge 뿐이면 '판정만 다시' · measure 가 있으면 '다시 잼'", [x['kind'] for x in ro] == ['다시 잼', '다시 잼', '판정만 다시'])
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
@@ -421,7 +761,9 @@ if __name__ == '__main__':
             pass
     r = scan(top, mr)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    t = out + '.tmp'
-    json.dump(r, open(t, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    os.replace(t, out)
+    write_json(out, r, indent=1)
+    k9 = next(d for d in r['detectors'] if d['id'] == 'K9')
+    print(f"[checker_scan] K9 시트 진입 사실 없음 {k9['rows']}시트/{len(k9['screens'])}화면 {', '.join(k9['screens']) or '-'} · 미측정 {len(k9['unmeasured'])}화면 " + (', '.join(f'{m}({w})' for m, w in sorted(k9['unmeasured'].items())) or '-'))
     print(f"[checker_scan] 원장 {r['ledgers']}개 · {r['rows']}행 · 탐지 " + ' · '.join(f"{d['id']} {d['rows']}행/{len(d['screens'])}화면" for d in r['detectors']) + f" · 미검증 묶음 {len(r['clusters'])}개 · 예외 {sum(r['ignored'].values())}행 · 재측정 대기 " + (' · '.join(f"{k} {v['rows']}행/{len(v['screens'])}화면" for k, v in r['awaiting_rerun'].items()) or '0') + (' · 보완 목록 못 읽은 행 ' + ', '.join(f"{b['line']}줄({b['why']})" for b in r['fixed_bad']) if r['fixed_bad'] else '') + f" → {os.path.relpath(out, ROOT)}")
+    for z in r['ignore_zero']:
+        print(f"[checker_scan] 경고 예외 행이 가린 행 0건: {z['pattern']} ({z['reason'][:60]})")

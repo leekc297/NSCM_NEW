@@ -1,0 +1,54 @@
+{
+  "id": "20261201181728_SELF",
+  "at": "2026-12-01T18:17:28+09:00",
+  "ms": 1796116648052,
+  "source": "self",
+  "status": "pending",
+  "sig": "ln|edits|facts_lockrules.py|guard segment authority",
+  "title": "잘린 가드는 actions.csv 조각 구조를 두고 잘린 조각만 원문 조건으로 채움(중괄호 없는 if, else if 앞 갈래 부정이 빠지던 처리 제거)",
+  "evidence": "facts_lockrules.py:480~553, 1104~1113, 1619, 1192. Actions.cs:65~68, 179. DMF0042_3_BizPlan.cs:1409~1410, 1469~1470. DMF0044_Sales_Reports.cs:331~363. DMF0005_SaleSite_PjtModelMapping.cs:801~807. 모의: 잘린 조각 235개 중 원문 조건 1개로 정해짐 232, 후보 2개 3(DMF0003_MktFcst spdMain_ComboSelChange:3573, 3588, 3598) · 진단 사다리 묶음 L3|edits|facts_lockrules.py",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: guard() 가 '…' 를 보면 source_guard 결과로 가드 전체를 바꿈. 변경 후: 함수 1개 full_guard(key, guard, line) 가 actions.csv 조각의 개수, 순서, if 와 else of 구분을 그대로 두고 '…' 로 끝난 조각만 채움. 채우는 값 = 잠금 문장이 든 메서드 안, 그 줄 앞의 if, else if 조건 중 공백을 뗀 앞부분이 같은 것. 서로 다른 조건이 2개 이상이면 그 줄을 감싸는 source_guard 조각 중 앞부분이 같은 것 1개를 쓰고, 그래도 정하지 못하면 그 조각만 RAW(잘린 조건)로 둠. 쓰는 곳: guard(), flow_guards(:1619), same_lock_branches(:1192). actions.csv 에 가드가 없는 줄(member_returns, ctx_bool, bool_var, Insert 본문 판정, list_starts, last_assign_sure)은 source_guard 를 그대로 씀. 잘리지 않은 가드의 조건은 바꾸지 않음. data_exists_fix 는 actions.csv 가드 그대로 씀. AsisFacts 와 actions.csv 는 바꾸지 않음(읽는 파일이 많음). selftest 에 재현 표본을 넣음: DMF0042_3 InsertRow:1410, 1446, 1470(중괄호 없는 if), DMF0044 EditButton:358, 359, 363 과 DMF0005 EditButton:806(앞 갈래 부정), DMF0021 EditButton:1096(else of IsEditMode), T678 표본 2건, 후보 2개 조각과 채울 조건 없음(대조)",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS(2026-12-01 18:11 실행) → 반영 뒤 ALL PASS, full_guard 시험이 늘어남. 2) lock_rules.csv cond: DMF0044 EditButton 346, 350, 358, 359, 363 에 !(COL(MEASURE)==\"LOC\") 반영 전 0행 → 반영 뒤 5행. DMF0042 InsertRow 1410, 1346(DMF0042_1_BizPlan), 1409 에 !(SELF~\"^M_\") 반영 전 0행 → 반영 뒤 3행. DMF0042 InsertRow 1470, 1406, 1469 에 RAW(iThisYear > iValue) 반영 전 0행 → 반영 뒤 3행(20261130 안과 별개인 기간 비교 안이 먼저 반영되면 그 원자). DMF0005 EditButton:806 에 !(COL(DIVISION_ID)==\"40\" && COL(EDIT_FLAG3)==\"Y\") 반영 전 없음 → 반영 뒤 있음. DMF0021 EditButton:1096 은 FALSE 로 시작. 3) lockfacts_scan.py --regen-compare: 실패 0, 행 수 차이 0. 조건이 바뀌는 화면은 DMF0003, DMF0005, DMF0006, DMF0021, DMF0042, DMF0044, DMF0049, SSP0015, SSP0021, SSP0060(모의에서 64문장). 그 밖 화면이 바뀌면 원문을 확인하고 틀리면 되돌림. L2 는 빠졌던 조건이 드러나 늘어나며 늘어나는 건수는 미측정. 4) engine_selfcheck.py PASS(반영 전 미측정)",
+  "rollback": "VMO 개선안 탭 되돌리기 단추 또는 facts_lockrules.py .bak_ 사본 복원 뒤 위 10화면 facts_lockrules.py 재실행",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 함수(source_guard)의 결함 T678 뒤에도 64문장 조건이 달라짐. 2026-12-01 메모리 모의 실측",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "조건이 긴 잠금 규칙에서 빠져 있던 조건이 들어가 잠금 여부 판정이 원문과 같아짐. DMF0044 의 LOC 행처럼 다른 행의 잠금이 걸리던 곳이 바로잡힘",
+    "risk": "10화면의 잠금 확인 결과가 달라지고 평가 불가로 드러나는 조건이 늘어남",
+    "undo": "VMO 개선안 탭의 되돌리기 단추로 종전 해석으로 돌림"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "facts_lockrules.py",
+        "fn": "source_guard"
+      },
+      {
+        "file": "facts_lockrules.py",
+        "fn": "guard"
+      },
+      {
+        "file": "facts_lockrules.py",
+        "fn": "full_guard"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

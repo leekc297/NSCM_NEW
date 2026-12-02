@@ -1,0 +1,36 @@
+{
+  "id": "20261201133434_SELF",
+  "at": "2026-12-01T13:34:34+09:00",
+  "ms": 1796099674265,
+  "source": "self",
+  "status": "pending",
+  "sig": "orch dict.js sn 설명에 엔진 점검 막힘 추가",
+  "title": "orch-dict.js S7 설명에 엔진 점검 막힘 추가",
+  "evidence": "orch-dict.js:44 S7 설명이 '감시기 tick, 에이전트, 미해결 사건'까지만 적음. S7 에 S7|engine 항목이 생김. orch-dict.js 는 이번 안의 대상 밖",
+  "targets": [
+    "tools/VibeManager/orch-dict.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "before_after": "S7 'VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건)' → 'VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건, 엔진 점검 막힘)'",
+  "verify": "node tools/VibeManager/test/t_orch_dict.js tools/VibeManager",
+  "rollback": "orch-dict.js 를 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130215842_VISION_2",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

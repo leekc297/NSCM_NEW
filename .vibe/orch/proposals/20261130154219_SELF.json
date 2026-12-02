@@ -1,0 +1,185 @@
+{
+  "id": "20261130154219_SELF",
+  "at": "2026-11-30T15:42:19+09:00",
+  "ms": 1796020939636,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|최근선택이규칙을거르지않음recentseljsonn항목에dmfn",
+  "title": "사용자 지시 R307 같은 문제: tools/VibeManager/jobs.js:50 최근 선택이 규칙을 거르지 않음. recent_sel.json 11:52 항목에 DMF0022, DMF0043_02, DMF0051, DMF0052, DMF008",
+  "evidence": "규칙 R307 \"화면을 대상 목록에서 빼면 실행 중, 대기 중, 재개 기록, 최근 선택에서도 같은 시점에 그 화면을 빼고 전체 건수(n/N)를 다시 셈\" (원래 지시 2026-11-30 13:48 \"DMF0081 도 사용하지 않는 메뉴 입니다. 제거해주세요. 그리고 VMW 에서 작업중인 목록에서도 제외시켜주세요.\") · tools/VibeManager/jobs.js:50 function recentSel(p) { try { const a = JSON.parse(fs.readFileSync(path.join(p.vibeDir, 'jobs', 'recent_sel.json'), 'utf8')); return Array.isArray(a) ? a.slice(0, 10) : []; } catch { return []; } }",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "recentSel 에서 읽을 때 jr.screenRules() 로 exclude 는 빼고 alias 는 to 로 바꾼 뒤 중복을 없앰. 남은 화면이 0이면 항목을 뺌. 모듈 업무 항목(DM, SSP)은 규칙에 없는 ID 라 그대로 둠. addRecentSel 의 같은 조합 비교도 거른 값으로 함",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T19:08:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T19:10:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:06:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1908"
+    },
+    {
+      "at": "2026-12-01T19:10:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_ (run_all.js 는 묶음 지시(전체 시험 실행하지 않음)로 실행하지 않음. VMO 게이트가 실행함. 실행)"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-01 19:10:33 반영 전 → 19:11:08~19:11:56 반영 뒤. node --check jobs.js: 오류 출력 없음 → SYNTAX_OK. t_jobs_recent.js: 4건 ALL PASS → 10건 ALL PASS(R307 6건 추가). t_webview_syntax.js: ALL PASS → ALL PASS(EXIT0_ws). 실제 recent_sel.json 과 vmw_screen_rules.csv 읽기만: '파일 규칙 대상 7 항목 10 | recentSel 규칙 대상 0 항목 10', 11 · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T19-10-09_20261130154219SELF_claude_orch.log",
+      "sec": 125,
+      "costUsd": 0.9396577,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_jobs_recent.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T19:32:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T19:25:08+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    },
+    {
+      "at": "2026-12-02T06:55:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "화면을 대상 목록에서 빼면 실행 중, 대기 중, 재개 기록, 최근 선택에서도 같은 시점에 그 화면을 빼고 전체 건수(n/N)를 다시 셈 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R307|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796119722314,
+  "autoFp": "b140ba3ee5",
+  "applyStartMs": 1796119809304,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 지시(전체 시험 실행하지 않음)로 실행하지 않음. VMO 게이트가 실행함. 실행한 부분은 통과: node --check jobs.js = SYNTAX_OK, t_webview_syntax.js = ALL PASS, EXIT0_ws, t_jobs_recent.js = ALL PASS, EXIT0_recent",
+      "status": "closed",
+      "at": "2026-12-01T19:12:18+09:00",
+      "closedAt": "2026-12-01T19:32:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T19:25:08+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T19:12:18+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1908",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1796120751239,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시(전체 시험 실행하지 않음)로 실행하지 않음. VMO 게이트가 실행함. 실행한 부분은 통과: node --check jobs.js = SYNTAX_OK, t_webview_syntax.js = ALL PASS, EXIT0_ws, t_jobs_recent.js = ALL PASS, EXIT0_recent"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_jobs_recent.js"
+    ],
+    "verify_result": "2026-12-01 19:10:33 반영 전 → 19:11:08~19:11:56 반영 뒤. node --check jobs.js: 오류 출력 없음 → SYNTAX_OK. t_jobs_recent.js: 4건 ALL PASS → 10건 ALL PASS(R307 6건 추가). t_webview_syntax.js: ALL PASS → ALL PASS(EXIT0_ws). 실제 recent_sel.json 과 vmw_screen_rules.csv 읽기만: '파일 규칙 대상 7 항목 10 | recentSel 규칙 대상 0 항목 10', 11-30 11:52 항목 43화면 → 37화면. 이 확인은 jr.screenRules 를 같은 CSV 를 읽는 대체 함수로 바꿔 실행. 문장 규칙: '문장 70 | 위반 0' → '문장 70 | 위반 0'. 줄바꿈: file 명령 jobs.js CRLF → CRLF. 관련 시험 ALL PASS 10개: t_job_autodel, t_job_list, t_job_resume, t_jobs_focus, t_uidesign_job, t_webview_kit, t_job_runner, t_job_tidy, t_job_unv, t_claim_overlap(반영 전 값 미측정)",
+    "note": "run_all.js 와 대상 시험 5개(t_orch_ccwork, t_orch_stopleak, t_orch_usercheck, t_orch_userrule, t_usercheck_u17_u28) 미실행. 새 시험은 jr.screenRules 를 대체해 실행함. 반영을 되돌린 상태의 새 시험 실패 확인은 하지 않음. 임시 점검 파일 C:/Users/LG/AppData/Local/Temp/recentsel_chk.js 남음(저장소 밖 삭제 승인 필요)"
+  },
+  "snap": "prop_20261130154219_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

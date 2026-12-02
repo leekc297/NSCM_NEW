@@ -1,0 +1,29 @@
+{
+  "id": "20261201145837_SELF",
+  "at": "2026-12-01T14:58:37+09:00",
+  "ms": 1796104717212,
+  "source": "self",
+  "status": "pending",
+  "sig": "toolhealth_scan.py tn 가 scan_io.write_json 호출을 쓰기로 세도록 함",
+  "title": "toolhealth_scan.py T6 가 scan_io.write_json 호출을 쓰기로 세도록 함",
+  "evidence": "t6_check(gen_candidate_scan.py): 반영 전 (324, 314), write_json 으로 바꾼 글은 None. toolhealth 묶음 93 → 92. write_json 을 쓰는 다른 탐지기는 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan), 이 파일들의 T6 판정 변화는 미측정",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "전: write_line 이 write_json 호출을 세지 않음. 후: 이름이 write_json 인 호출(ast.Name, ast.Attribute)을 쓰기로 셈, 자체 시험에 표본 추가",
+  "verify": "toolhealth_scan.py --selftest, 실행 결과에 T6|tools/Harness/verify/gen_candidate_scan.py|argv 가 있음",
+  "rollback": "toolhealth_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

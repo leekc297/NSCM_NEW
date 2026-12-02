@@ -1,0 +1,25 @@
+{
+ "mode": "keyset",
+ "at": "2026-12-02 03:46:09",
+ "account": "minyonglee1",
+ "tables_scanned": [
+  "SSP_MST_SHIP_CALENDAR"
+ ],
+ "changed": {
+  "SSP_MST_SHIP_CALENDAR": 2
+ },
+ "created": {},
+ "audit": [
+  {
+   "target": "SSP_MST_SHIP_CALENDAR|HQ00/40|AAAjjtAAQAAAJ7sABV",
+   "result": "PASS",
+   "why": "SSP_MST_SHIP_CALENDAR 생성 칸 불변 · 수정 칸 정상"
+  },
+  {
+   "target": "SSP_MST_SHIP_CALENDAR|HQ00/81|AAAjjtAAQAAAJ6fABO",
+   "result": "PASS",
+   "why": "SSP_MST_SHIP_CALENDAR 생성 칸 불변 · 수정 칸 정상"
+  }
+ ],
+ "generated": "2026-12-02 03:52:25"
+}

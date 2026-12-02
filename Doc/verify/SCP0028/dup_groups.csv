@@ -1,1 +1,45 @@
 ﻿row_id,rep_row_id,source,rule_id,key,why
+V-978f9625,V-978f9625,SP,A6,A6|SP:SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP|cs:SCP0028_Shipment_Lot_Size.cs:270|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-ee7c600b,V-978f9625,SP,A6,A6|SP:SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP|cs:SCP0028_Shipment_Lot_Size.cs:270|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-db1c456f,T-db1c456f,TRACE,J1,J1|CODE:this.SetDivisionAuthCheck|cs:SCP0028_Shipment_Lot_Size.cs:132|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-c27c0a9b,T-db1c456f,ASIS,J1,J1|CODE:this.SetDivisionAuthCheck|cs:SCP0028_Shipment_Lot_Size.cs:132|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-281e8ef6,T-281e8ef6,TRACE,E4,E4|MSG:MSG00004|cs:SCP0028_Shipment_Lot_Size.cs:691|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-88b49284,T-281e8ef6,ASIS,E4,E4|MSG:MSG00004|cs:SCP0028_Shipment_Lot_Size.cs:691|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-d35a8011,T-281e8ef6,TRACE,E4,E4|MSG:MSG00004|cs:SCP0028_Shipment_Lot_Size.cs:691|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-1572ce8c,T-1572ce8c,TRACE,E4,E4|MSG:MSG00006|cs:SCP0028_Shipment_Lot_Size.cs:700|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-fb2bb601,T-1572ce8c,ASIS,E4,E4|MSG:MSG00006|cs:SCP0028_Shipment_Lot_Size.cs:700|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-239d320f,T-1572ce8c,TRACE,E4,E4|MSG:MSG00006|cs:SCP0028_Shipment_Lot_Size.cs:700|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-60523ab7,V-60523ab7,CONFIRMED,B4,B4|T:조회조건 sales site·end customer·sold to customer·plant site·team 콤보|def:DM-C2|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-e4b3958d,V-60523ab7,DEFECT,B4,B4|T:조회조건 sales site·end customer·sold to customer·plant site·team 콤보|def:DM-C2|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-630c193f,V-630c193f,CONFIRMED,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-178de068,V-630c193f,DEFECT,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-17034a88,V-17034a88,CONFIRMED,K1,K1|T:그리드 필터(f4)|def:DM-P6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-3278f26e,V-17034a88,DEFECT,K1,K1|T:그리드 필터(f4)|def:DM-P6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-99d54e32,V-99d54e32,CONFIRMED,B2,B2|T:그리드 combo(sales site 화면 insert 시 end customer·sold-to customer)|def:DM-P8|신규행,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-793b3550,V-99d54e32,DEFECT,B2,B2|T:그리드 combo(sales site 화면 insert 시 end customer·sold-to customer)|def:DM-P8|신규행,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-729c8d58,V-729c8d58,CONFIRMED,K3,K3|T:그리드 ctrl+클릭 다중 선택(version 팝업 포함)|def:DM-116|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-78baf3af,V-729c8d58,DEFECT,K3,K3|T:그리드 ctrl+클릭 다중 선택(version 팝업 포함)|def:DM-116|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-accc8b75,V-accc8b75,CONFIRMED,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-687fa372,V-accc8b75,DEFECT,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-a7ba5dc9,V-a7ba5dc9,CONFIRMED,G2,G2|T:key-in 조회조건(project·model/nickname·owner 등) 콤마 다중 입력|def:DM-129|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-e08bf28a,V-a7ba5dc9,DEFECT,G2,G2|T:key-in 조회조건(project·model/nickname·owner 등) 콤마 다중 입력|def:DM-129|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-4b3b52e5,V-4b3b52e5,CONFIRMED,K3,K3|T:그리드 헤더 클릭|def:DM-176|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-dc108353,V-4b3b52e5,DEFECT,K3,K3|T:그리드 헤더 클릭|def:DM-176|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-88cde01a,V-88cde01a,CONFIRMED,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-c7c18237,V-88cde01a,DEFECT,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-fddb89e2,V-fddb89e2,CONFIRMED,B4,B4|T:active 관리 마스터 기반 조회조건(end customer·sold to·sales site·model/nickname)|def:DM-211|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-6aff1e68,V-fddb89e2,DEFECT,B4,B4|T:active 관리 마스터 기반 조회조건(end customer·sold to·sales site·model/nickname)|def:DM-211|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-da55fb5d,V-da55fb5d,CONFIRMED,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-d52fde23,V-da55fb5d,DEFECT,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+EG-e15844cc,EG-e15844cc,RULE_SCREEN,A1,AI:EG-e15844cc,LLM 같은 확인 판단(dedup_screen): 둘 다 메인 조회 SP(P_SCP0028_GET_SHIPMENT_LOT_SIZE) 결과의 행수·키 집합을 같은 인자의 AS-IS SP 논리와 비교하고 기대도 같다.
+T-844199b4,EG-e15844cc,TRACE,A1,AI:EG-e15844cc,LLM 같은 확인 판단(dedup_screen): 둘 다 메인 조회 SP(P_SCP0028_GET_SHIPMENT_LOT_SIZE) 결과의 행수·키 집합을 같은 인자의 AS-IS SP 논리와 비교하고 기대도 같다.
+V-cb9cf45f,V-cb9cf45f,SP,A6,AI:V-cb9cf45f,LLM 같은 확인 판단(dedup_screen): 같은 메인 조회 SP(SCP0028_GET_SHIPMENT_LOT_SIZE)의 결과 행 순서가 분기 조건 없이 DIVISION_ID 로 시작하는 AS-IS ORDER BY 키 순과 같은지 확인하는 행이다.
+T-427c462f,V-cb9cf45f,TRACE,A6,AI:V-cb9cf45f,LLM 같은 확인 판단(dedup_screen): 같은 메인 조회 SP(SCP0028_GET_SHIPMENT_LOT_SIZE)의 결과 행 순서가 분기 조건 없이 DIVISION_ID 로 시작하는 AS-IS ORDER BY 키 순과 같은지 확인하는 행이다.
+V-1f64fec6,V-1f64fec6,RULE_SCREEN,E4,AI:V-1f64fec6,LLM 같은 확인 판단(dedup_screen): 두 행 모두 Lot Size가 Increment보다 작은 행을 저장할 때 MSG00099 계열의 'Increment은 Lot Size보다 클 수 없습니다' 문구를 띄우고 저장을 막는지 확인한다.
+V-fe6dcb91,V-1f64fec6,ASIS,E4,AI:V-1f64fec6,LLM 같은 확인 판단(dedup_screen): 두 행 모두 Lot Size가 Increment보다 작은 행을 저장할 때 MSG00099 계열의 'Increment은 Lot Size보다 클 수 없습니다' 문구를 띄우고 저장을 막는지 확인한다.
+V-072aeef0,V-072aeef0,SP,F10,AI:V-072aeef0,"LLM 같은 확인 판단(dedup_screen): 두 행 모두 같은 저장 PROC P_SCP0028_SAVE_SHIPMENT_LOT_SIZE와 그 1단계 하위 호출에서 COMMIT·TRUNCATE·DDL·DBMS_STATS·자율 트랜잭션이 0건인지 보는 같은 정적 검사이고 기대 결과도 같으므로, 트리거가 DELETE와 SAVE로 달라도 한 번 측정해 결과를 나눠 쓸 수 있다."
+V-ddc8b74f,V-072aeef0,SP,F10,AI:V-072aeef0,"LLM 같은 확인 판단(dedup_screen): 두 행 모두 같은 저장 PROC P_SCP0028_SAVE_SHIPMENT_LOT_SIZE와 그 1단계 하위 호출에서 COMMIT·TRUNCATE·DDL·DBMS_STATS·자율 트랜잭션이 0건인지 보는 같은 정적 검사이고 기대 결과도 같으므로, 트리거가 DELETE와 SAVE로 달라도 한 번 측정해 결과를 나눠 쓸 수 있다."
+EG-49d8560d,EG-49d8560d,RULE_SCREEN,F4,AI:EG-49d8560d,"LLM 같은 확인 판단(dedup_screen): 대상(콤보 SQL 실존 PKG_SCP0028), 조건(소스·메타 정적 점검), 기대 결과가 완전히 같다."
+EG-f71f5543,EG-49d8560d,RULE_SCREEN,F4,AI:EG-49d8560d,"LLM 같은 확인 판단(dedup_screen): 대상(콤보 SQL 실존 PKG_SCP0028), 조건(소스·메타 정적 점검), 기대 결과가 완전히 같다."
+V-180ef854,V-180ef854,ASIS,M3,AI:V-180ef854,"LLM 같은 확인 판단(dedup_screen): Both rows check the same SCM0002_ShipmentLotSizePopup the same way, with the same expected result: the list matches AS-IS, even after the screen's search conditions change."
+V-b2d03a00,V-180ef854,ASIS,M3,AI:V-180ef854,"LLM 같은 확인 판단(dedup_screen): Both rows check the same SCM0002_ShipmentLotSizePopup the same way, with the same expected result: the list matches AS-IS, even after the screen's search conditions change."

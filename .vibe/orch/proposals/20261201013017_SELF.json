@@ -1,0 +1,175 @@
+{
+  "id": "20261201013017_SELF",
+  "at": "2026-12-01T01:30:17+09:00",
+  "ms": 1796056217539,
+  "source": "self",
+  "status": "applied",
+  "sig": "이번 주 월요일 날짜 비교 해석을 m_ 월 칸과 lockrange 한 칸 잠금까지 넓힘 dmfn n원자",
+  "title": "이번 주 월요일 날짜 비교 해석을 M_ 월 칸과 LockRange 한 칸 잠금까지 넓힘(DMF0003 6원자)",
+  "evidence": "입력 key 3개: L2|int.Parse(sYYYYMMDD.Substring(N, N)) > int.Parse(siMain.GetColumnTag(iCol).Repla(DMF0003 2건만), L2|int.Parse(sResultYYYYMMDD) > int.Parse(siMain.GetColumnTag(iCol).Replace(\"D_\", \", L2|int.Parse(sResultYYYYMMDD.Substring(N, N)) > int.Parse(siMain.GetColumnTag(iCol). 원문: DMF0003_1_MktFcst.cs:1053~1054·1172~1173, 2079~2080·2221~2223·2246~2252, DMF0003_MktFcst.cs:953~954·1066~1067, 2788~2789·2958~2960·2983~2989. 값 = DateTime.Today.AddDays(Monday - Today.DayOfWeek).ToString(\"yyyyMMdd\"), 좌변은 그대로 또는 앞 6자리, 우변은 잠그는 칸 이름. 프레임워크: LockRange(행, 열, 행, 열, true) 는 그 칸 Locked = true(SpreadInfo.cs:7056~7065), LockColumn 은 열 Locked(6921~6940). DMF0003 M_ 칸 이름 = 'M_' + BASIS_YYYYMM 6자리(dbo.DMF0003_GET_SPREAD_TITLE.sql:212, 327, 저장 결과 M_202610). 현재 코드: facts_lockrules.py week_monday_lock(517행)이 LockColumn(c, c, ) 만 인정, mwk_ 식이 D_ 만 인정. 2026-12-01 메모리 시험(파일 미수정): LockRange 를 더한 조건에서 DMF0003 12줄 참, DMF0020 EditButton:980·1002(LockColumn2) 거짓",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "tools/E2E/lib/condeval.ts",
+    "tools/E2E/lib/condeval.selftest.js",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 6원자가 RAW. 후: (1) week_monday_lock 이 ctl.LockColumn(c, c, 에 더해 ctl.LockRange(r, c, r, c, true|false) 5인자를 인정함. 시작 행과 끝 행은 같은 식별자, 시작 칸과 끝 칸은 둘 다 c. LockColumn2, LockRange2, 범위 LockRange 는 종전대로 RAW. (2) atom() 에 'int.Parse(v.Substring(0, 6)) > int.Parse(ctl.GetColumnTag(c).Replace(\"M_\", \"\"))' 를 더해 week_monday_lock 이 참이면 'MONTH(SELF)<MONTH(WEEKMON)'. 기존 D_ 원자 DATE(SELF)<DATE(WEEKMON) 은 그대로. '>' 와 M_ 만, Substring 은 (0, 6) 만. (3) condeval.ts 에 MONTH(SELF)<MONTH(WEEKMON) 평가: 칸 이름이 ^M_\\d{6}$ 일 때만 이번 주 월요일의 yyyyMM 과 비교하고, 8자리 등 다른 자릿수는 평가 불가(DMF0020 의 M_20261001 형식은 값을 내지 않음). 이번 주 월요일 계산은 기존 WEEKMON 코드를 함수로 묶어 같이 씀(일요일은 다음 날). (4) DMF0020 EditButton:1002 는 LockColumn2 라 RAW 유지. 주석에 근거 줄을 남김. 기존 a746 대조 시험 '다른 컨트롤·LockRange = RAW 유지' 의 LockRange(0, iCol, 9, iCol, true) 는 행이 달라 계속 RAW 여야 함. selftest 추가: M_ 월 비교 참, LockRange(iRow, iCol, iRow, iCol, true) 참, 대조(LockRange 행 다름, LockRange2, LockColumn2, Substring(0, 4), iCol + 1, 대입 2개, '==' 비교) RAW 유지. condeval 시험 추가: 2026-11-29 일요일, 월요일, 토요일, 2026-12-28 해 넘김 주, 월 경계 앞 달과 같은 달, M_20261001·D_20261130 평가 불가",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS 2) node tools/E2E/lib/condeval.selftest.js 전부 PASS 3) python tools/Harness/verify/lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, RAW 원자 종전값 - 6, 바뀐 칸은 DMF0003 <DYNAMIC:LOOP> 에만. lock_rules.csv 에서 DMF0003 EditButton 1173(_1), 1067(MktFcst), InsertRow 2223, 2960 이 MONTH 원자, 2252, 2989 가 DATE 원자인지 확인. DMF0020 EditButton:1002 는 RAW 유지 4) python tools/Harness/verify/engine_selfcheck.py PASS 5) python tools/Harness/verify/lockfacts_scan.py: L2 88 → 82(입력 묶음 3개 중 DMF0003 원자 0, 첫 묶음은 DMF0020 1건만 남음), L1, L3, L4, L5, L6 종전값(다른 대기 안이 먼저 반영됐으면 그때 값 기준으로 차이만 봄). CheckList 는 실행하지 않음. 기록: _checker_defects.md 새 T번호, _ENGINE_MASTER.md 한 줄(시각은 date)",
+  "rollback": "facts_lockrules.py, condeval.ts, condeval.selftest.js 를 되돌리고 DMF0003 만 facts_lockrules.py 재실행",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 함수(week_monday_lock)의 인정 범위가 좁아 남은 6원자. 고친 뒤 재발 0건(T746 은 LockColumn 과 D_ 만 다룸)",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:49:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T10:58:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1049"
+    },
+    {
+      "at": "2026-12-01T10:58:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T11:14:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T11:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) python tools/Harness/verify/engine_selfcheck.py PASS (engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트가 )"
+    },
+    {
+      "at": "2026-12-01T11:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-01 10:58:59 시작, 11:06:20 측정. facts_lockrules --selftest ALL PASS → ALL PASS. condeval.selftest 52/52 → 73/73. 재생성 비교 실패 0, 행 수 차이 0, RAW 원자 816 → 810. L2 88 → 82, L1 20, L3 44, L5 0, L6 0 유지. 줄바꿈 facts_lockrules.py CRLF 3026/3026, condeval.ts 233/233, condeval.selftest.js LF 65, 0x08 0건. eng · 변경 33개 파일 · 대상 목록 밖 변경 21개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T10-58-50_20261201013017SELF_claude_orch.log",
+      "sec": 481,
+      "costUsd": 1.5879956000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Docs/make_docs.py",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/ui_design.py.style.csv",
+        "tools/Docs/test_ui_design.py",
+        "tools/Docs/ui_design.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|int.Parse(sYYYYMMDD.Substring(N, N)) > int.Parse(siMain.GetColumnTag(iCol).Repla",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796089749002,
+  "autoFp": "622a50ebe3",
+  "applyStartMs": 1796090329492,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) python tools/Harness/verify/engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행. 대신 py_compile facts_lockrules.py 오류 없음",
+      "status": "open",
+      "at": "2026-12-01T11:06:57+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T11:06:57+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1049",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796091298806,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(T765 5건 추가, T746 대조 유지)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/E2E/lib/condeval.selftest.js: 반영 전 selftest 52/52 → 반영 뒤 selftest 73/73"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "lockfacts_scan.py --regen-compare: 51화면, 실패 0, 행 수 차이 0, RAW 원자 816 → 810, 바뀐 칸 DMF0003 1(<DYNAMIC:LOOP>). 사진과 대조해 바뀐 파일은 DMF0003 lock_rules.csv 6행, edit_expect.csv 2행(둘 다 <DYNAMIC:LOOP>). MONTH 1173(_1), 1067(MktFcst), 2223, 2960, DATE 2252, 2989. DMF0020 EditButton:1002 RAW 유지"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행. 대신 py_compile facts_lockrules.py 오류 없음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "lockfacts_scan.py: L2 88 → 82, L1 20, L3 44, L5 0, L6 0 유지. L4 는 전후 totals 에 없음(0건). 첫 묶음 3 → 1(DMF0020 EditButton:1002), 나머지 두 묶음 2 → 0. CheckList 실행 안 함. _checker_defects.md T765 행, _ENGINE_MASTER.md 한 줄 기록"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "tools/E2E/lib/condeval.ts",
+      "tools/E2E/lib/condeval.selftest.js",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md",
+      "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+      "Doc/asisfacts/screens/DMF0003/edit_expect.csv"
+    ],
+    "verify_result": "2026-12-01 10:58:59 시작, 11:06:20 측정. facts_lockrules --selftest ALL PASS → ALL PASS. condeval.selftest 52/52 → 73/73. 재생성 비교 실패 0, 행 수 차이 0, RAW 원자 816 → 810. L2 88 → 82, L1 20, L3 44, L5 0, L6 0 유지. 줄바꿈 facts_lockrules.py CRLF 3026/3026, condeval.ts 233/233, condeval.selftest.js LF 65, 0x08 0건. engine_selfcheck 는 blocked",
+    "note": "lock_rules.csv, edit_expect.csv 는 재생성 명령(regen-compare)의 산출물이며 직접 고치지 않음. 검증용 임시 결과 파일 4개(.vibe/orch/selfcheck/lf_*_013017.json)는 삭제함. 설치 폴더, CHANGELOG.md, 같은 묶음의 다른 안 파일은 고치지 않음(_ENGINE_MASTER.md 는 끝 줄만 덧붙임)"
+  },
+  "snap": "prop_20261201013017_SELF"
+}

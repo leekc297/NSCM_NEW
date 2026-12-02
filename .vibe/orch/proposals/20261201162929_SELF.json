@@ -1,0 +1,29 @@
+{
+  "id": "20261201162929_SELF",
+  "at": "2026-12-01T16:29:29+09:00",
+  "ms": 1796110169080,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 업무 규칙 글에 남은 소스 줄 번호",
+  "title": "검증, 업무 규칙 글에 남은 소스 줄 번호",
+  "evidence": "SSP0202 '1262줄의 SCP.GET_DATE_RANGE_1MONTH', SSP0026 'FindData / 848', SCP0028 'Designer:472' 가 시트 문장에 남음. clean 은 L 로 시작하는 줄 번호만 뺌",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "줄 번호 표기(N줄, 파일:N, 함수 / N, 함수/N)를 뺌. 업무 숫자는 남김",
+  "verify": "31화면 두 시트에서 줄 번호 표기 건수 반영 전후 비교, 업무 숫자 손실 0건",
+  "rollback": "tools/Docs/make_docs.py 백업본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130214206_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

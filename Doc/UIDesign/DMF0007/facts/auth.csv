@@ -1,0 +1,42 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,customerFcst,SAVE
+ADMIN,System Administrator,customerFcst,INSERT
+ADMIN,System Administrator,customerFcst,DELETE
+ADMIN,System Administrator,customerFcst,SEARCH
+ADMIN,System Administrator,customerPsi,SEARCH
+CAPA Planner,CAPA Planner,customerFcst,SEARCH
+CAPA Planner,CAPA Planner,customerPsi,SEARCH
+DM ADMIN,DM Administrator,customerFcst,SEARCH
+DM ADMIN,DM Administrator,customerFcst,SAVE
+DM ADMIN,DM Administrator,customerFcst,DELETE
+DM ADMIN,DM Administrator,customerFcst,INSERT
+DM ADMIN,DM Administrator,customerPsi,SEARCH
+DM Planner,DM Planner,customerFcst,SAVE
+DM Planner,DM Planner,customerFcst,SEARCH
+DM Planner,DM Planner,customerFcst,DELETE
+DM Planner,DM Planner,customerFcst,INSERT
+DM Planner,DM Planner,customerPsi,SEARCH
+DM Planner (W/S),DM Planner (W/S),customerFcst,DELETE
+DM Planner (W/S),DM Planner (W/S),customerFcst,INSERT
+DM Planner (W/S),DM Planner (W/S),customerFcst,SAVE
+DM Planner (W/S),DM Planner (W/S),customerFcst,SEARCH
+DM Planner (W/S),DM Planner (W/S),customerPsi,SEARCH
+DM Viewer,DM Viewer,customerFcst,SEARCH
+DM Viewer,DM Viewer,customerPsi,SEARCH
+FP Planner,FP Planner,customerFcst,SEARCH
+FP Planner,FP Planner,customerPsi,SEARCH
+FP Viewer,FP Viewer,customerFcst,SEARCH
+FP Viewer,FP Viewer,customerPsi,SEARCH
+SCM PI Admin,SCM PI Admin,customerFcst,SAVE
+SCM PI Admin,SCM PI Admin,customerFcst,SEARCH
+SCM PI Admin,SCM PI Admin,customerFcst,INSERT
+SCM PI Admin,SCM PI Admin,customerFcst,DELETE
+SCM PI Admin,SCM PI Admin,customerPsi,SEARCH
+SCM Viewer,SCM Viewer,customerFcst,SEARCH
+SCM Viewer,SCM Viewer,customerPsi,SEARCH
+SCP Planner,SCP Planner,customerFcst,SEARCH
+SCP Planner,SCP Planner,customerPsi,SEARCH
+SCP Tester,SCP Tester,customerFcst,SEARCH
+SCP Tester,SCP Tester,customerPsi,SEARCH
+SSP ADMIN,SSP ADMIN,customerFcst,SEARCH
+SSP ADMIN,SSP ADMIN,customerPsi,SEARCH

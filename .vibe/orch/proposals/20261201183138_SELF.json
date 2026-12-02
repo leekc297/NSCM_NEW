@@ -1,0 +1,30 @@
+{
+  "id": "20261201183138_SELF",
+  "at": "2026-12-01T18:31:38+09:00",
+  "ms": 1796117498282,
+  "source": "self",
+  "status": "pending",
+  "sig": "잠금 해석 sspn n isreload 조건과 tn 자가 시험 확인",
+  "title": "잠금 해석: SSP0020 :307 isReLoad 조건과 T685 자가 시험 확인",
+  "evidence": "0af975be.jsonl:73213, tools/Harness/verify/facts_lockrules.py:68, 1724, lockfacts_scan_ignore.csv 에 isReLoad 0건(12-01 grep), 부록 182, 183번",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "tools/Harness/rules/lockfacts_scan_ignore.csv"
+  ],
+  "before_after": "lockfacts_scan 결과에서 SSP0020 :307 이 RAW 로 남는지 확인해 해석 또는 예외 등록. --selftest 에 T685 표본이 없으면 추가",
+  "verify": "python tools/Harness/verify/facts_lockrules.py --selftest PASS, lockfacts_scan 결과에서 SSP0020 :307 건수 전후",
+  "rollback": "두 파일 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015108_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

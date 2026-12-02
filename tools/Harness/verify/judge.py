@@ -49,6 +49,25 @@ def e4_from_f1(bad, good, err_):
     return 'ERROR', '[미검증] F1 실저장 미실행 — 판정 근거 없음(수동 검수 W5)'  # 2026-11-26 T660: 재지 못한 행 = 미검증
 
 
+def _search_sps(sdir, sps):
+    """T773(2026-12-01 SSP0014 V-3809bf77·V-a70af79e 허위 FAIL): 저장 전 검증 SP(SSP0014_GET_USER_ID_CHECK · Save 진입점에서만 호출)의 '^' 나누기를
+    조회조건 나누기로 셌다 → AS-IS 호출 메서드가 전부 저장·삭제 버튼에서만 닿는 SP 를 뺀다. 호출 메서드나 진입점 사실이 없는 SP 는 그대로 둔다(제외 근거 없음)"""
+    meth, ent = {}, {}
+    for x in read_csv(os.path.join(sdir, 'endpoints.csv')):
+        sp = re.sub(r'^.*\.', '', (x.get('candidate') or x.get('key') or '').strip()).upper()
+        if sp and x.get('member'):
+            meth.setdefault(sp, set()).add(x['member'])
+    for x in read_csv(os.path.join(sdir, 'actions_entries.csv')):
+        if x.get('entry_kind') != 'unreached':
+            ent.setdefault(x.get('method') or '', set()).add(x.get('handler') or x.get('entry') or '')
+    out = []
+    for sp in sps:
+        es = set().union(*[ent.get(m, {''}) for m in meth.get(sp.upper(), set())]) if meth.get(sp.upper()) else {''}
+        if not all(re.search(r'(?i)^(btn)?(save|delete)', e) for e in es):
+            out.append(sp)
+    return out
+
+
 def _g9_stem(s):
     """T381: 조건 이름 비교용 — 기호 제거·소문자 뒤 끝의 'ids'·'id'·'s' 를 뗀다(user ↔ p_user_id · fromSiteIds ↔ p_from_site)"""
     k = re.sub(r'[^a-z0-9]', '', (s or '').lower())
@@ -710,6 +729,24 @@ def _asis_empty_handler(asis_id, name):
     return ''
 
 
+def unreachable_catch(lines, msg_line):
+    """2026-12-02 T805(SSP0005 V-6b564042 MSG00050 cs:714): 메시지가 catch (FormatException …) 안에 있고 그 try 본문에 형식 변환이 없으면(메서드 호출 = 빈 값 검사뿐, 형 변환 0) 나올 수 없는 메시지.
+    lines = 원문 줄, msg_line = 1부터. 반환 'try 줄~catch 줄' 또는 ''"""
+    i = msg_line - 1
+    c = next((k for k in range(i, max(-1, i - 8), -1) if re.search(r'\bcatch\s*\(\s*(?:System\.)?(FormatException|OverflowException|InvalidCastException)\b', lines[k])), None)
+    if c is None:
+        return ''
+    t = next((k for k in range(c - 1, max(-1, c - 40), -1) if re.match(r'\s*try\s*\{?\s*$', lines[k].split('//')[0])), None)
+    if t is None:
+        return ''
+    body = re.sub(r'/\*[\s\S]*?\*/', ' ', '\n'.join(l.split('//')[0] for l in lines[t + 1:c]))
+    body = re.sub(r'"(?:[^"\\]|\\.)*"', '""', body)
+    body = re.sub(r'\b[sS]tring\.IsNullOr(?:Empty|WhiteSpace)\s*\(', '(', body)
+    if re.search(r'\b(?!if\b|while\b|else\b)[A-Za-z_]\w*\s*\(', body) or re.search(r'\(\s*(?:int|long|short|decimal|double|float|DateTime|[A-Z]\w*)\s*\)\s*[\w(]', body):
+        return ''
+    return f'{t + 1}~{c + 1}'
+
+
 CASCADE_STOP = {'cascade', 'current', 'grid', 'combo', 'popup', 'insert', 'save', 'search', 'value', 'values', 'row', 'rows', 'list', 'tab'}
 
 
@@ -724,6 +761,32 @@ def cascade_entities(target):
         if ws and len(''.join(ws)) >= 3:
             out.append(' '.join(ws))
     return out
+
+
+def keep_value_scope(target, expected, known_cols, known_conds, trips):
+    """T787(2026-12-01 SCP0028 V-f3e94ee4 C2 'Cust Group-End Customer-Sales Site 관계 · Active 컬럼'): 관계 칸(다른 화면)과 '<칸> <값> 저장 후 <값> 유지' 를 함께 적은 결함 유형.
+    관계 칸이 이 화면 그리드·조회조건에 하나도 없고, 값 유지 칸이 이 화면 그리드에 있으면 그 칸의 컬럼별 저장 왕복 실측(저장 → 재조회 값)으로 판정한다.
+    known_cols = [(binding, 라벨)] 정규화 값 · trips = 컬럼별 저장 왕복 행. 값 유지 칸이 없거나 실측 문구가 없으면 ('', '') = 종전"""
+    nz = lambda s: re.sub(r'[^a-z0-9가-힣]', '', (s or '').lower())
+    m = re.search(r'([A-Za-z][A-Za-z_ ]*?)\s+([A-Za-z0-9]+) 저장 후 \2 유지', expected or '')
+    if not m:
+        return '', ''
+    col, val = nz(m.group(1)), m.group(2)
+    bind = sorted({b for b, l in known_cols if col in (b, l)})
+    if len(bind) != 1:
+        return '', ''
+    ents = [e.strip() for e in re.split(r'[-→/,·]', re.sub(r'\([^)]*\)|관계|컬럼|콤보', ' ', re.sub(r'^\[[^\]]*\]\s*', '', target or '')))]
+    ents = [e for e in ents if re.fullmatch(r'[A-Za-z][A-Za-z _]{2,30}', e) and nz(e) != col]
+    known = [x for b, l in known_cols for x in (b, l) if x] + list(known_conds)
+    if not ents or any(nz(e) == k or nz(e) in k or (len(k) >= 4 and k in nz(e)) for e in ents for k in known):
+        return '', ''
+    for j in trips:
+        for seg in re.split(r' / | — ', j.get('evidence') or ''):
+            t = re.match(r"([A-Z0-9_]+) r\d+ '[^']*'→'([^']*)' 재조회 '([^']*)' (OK|NG)", seg.strip())
+            if t and nz(t.group(1)) == bind[0] and t.group(2).upper() == val.upper():
+                res = 'PASS' if t.group(4) == 'OK' and t.group(3).upper() == val.upper() else 'FAIL'
+                return res, f"관계 칸 {', '.join(ents)} 은 이 화면 그리드 {len({b for b, l in known_cols})}칸·조회조건 {len(list(known_conds))}개에 없음 · 값 유지 칸 {t.group(1)} 은 컬럼별 저장 왕복 실측 [{j.get('row_id')}] {seg.strip()[:120]}"
+    return '', ''
 
 
 def _asis_insert_noop(asis_id):
@@ -1053,6 +1116,29 @@ def main():
     #   NOT_RUN 으로 남고 뒤 단계에서 NA('검사기 있음 — 실행 필요')로 가라앉는다. 이는 화면 판정이 아니라 도구 실패 → ERROR '[검증엔진 미기동]' + 테스트명·오류 머리(미검증 시트).
     #   실측: 21:18 5화면 동시 CheckList 중 SCP0020·SCP0096·SCP0111 의 @trace 1개씩이 21:23~25 로그인 실패(풀 고갈 60초 대기 → 401 -9998) → C1·C4·G6 행이 조용히 NA.
     stat.setdefault('ENGINE_FAIL_ERROR', 0)
+    # 2026-12-02 T815(SSP0005 V-f140bab1): 앞 실행의 시험 실패로 미검증이 된 행은 그 시험이 나중에 통과했으면 미실행으로 되돌려 아래 단계(스모크 요약 등)가 다시 판정한다
+    stat.setdefault('ENGINE_FAIL_CLEARED', 0)
+    _tt = {}
+    try:
+        with open(P('Doc', 'verify', mid, '_test_timing.jsonl'), encoding='utf-8', errors='replace') as f:
+            for ln_ in f:
+                try:
+                    x_ = json.loads(ln_)
+                except ValueError:
+                    continue
+                if x_.get('title'): _tt[x_['title']] = x_.get('status')   # 마지막 실행 상태
+    except OSError:
+        pass
+    _e2e_ids0 = set()
+    try:
+        with open(P('Doc', 'verify', mid, 'e2e_results.json'), encoding='utf-8') as f:
+            _e2e_ids0 = {e.get('row_id') for e in json.load(f)}
+    except (OSError, ValueError):
+        pass
+    for r in rows:
+        m_ = re.match(r"\[검증엔진 미기동\] 검증엔진 테스트 '(.+?)' 이 측정 전에 실패", r.get('evidence') or '')
+        if m_ and r['result'] == 'ERROR' and r['row_id'] not in _e2e_ids0 and _tt.get(m_.group(1)) == 'passed':
+            r['result'] = 'NOT_RUN'; r['evidence'] = ''; r['tobe_ref'] = ''; stat['ENGINE_FAIL_CLEARED'] += 1
     failed_tests = []
     pw_p = P('Doc', 'verify', mid, 'e2e', 'results.json')
     if os.path.exists(pw_p) and os.path.exists(e2e_p) and os.path.getmtime(pw_p) >= os.path.getmtime(e2e_p) - 3600:
@@ -1076,6 +1162,24 @@ def main():
                 _walk(s, '')
         except Exception as ex:
             print(f'[WARN] Playwright 결과(results.json) 읽기 실패 — 검증엔진 미기동 귀속 생략: {ex}')
+    # 2026-12-02 T815(SSP0005 H7 V-f140bab1): 이 결과 파일 뒤에 같은 시험이 다시 돌아 통과했으면(_test_timing.jsonl, 행 단위 재측정) 앞 실행의 실패를 쓰지 않는다
+    tt_p = P('Doc', 'verify', mid, '_test_timing.jsonl')
+    if failed_tests and os.path.exists(tt_p):
+        try:
+            import datetime as _dt2
+            _since = _dt2.datetime.utcfromtimestamp(os.path.getmtime(pw_p)).strftime('%Y-%m-%dT%H:%M:%S')
+            _last = {}
+            with open(tt_p, encoding='utf-8', errors='replace') as f:
+                for ln_ in f:
+                    try:
+                        x_ = json.loads(ln_)
+                    except ValueError:
+                        continue
+                    if (x_.get('at') or '') > _since and x_.get('title'):
+                        _last[(os.path.basename(x_.get('file') or ''), x_['title'])] = x_.get('status')
+            failed_tests = [t for t in failed_tests if _last.get((os.path.basename(t['file']), t['title'])) != 'passed']
+        except Exception as ex:
+            print(f'[WARN] _test_timing.jsonl 읽기 실패 — 앞 실행의 실패 기록 사용: {ex}')
     # ── 검증엔진 무판정(2026-10-30 SCP0111: 25 테스트 전부 passed 인데 C4·F1·G3·K4 판정 0 — Playwright 통과 ≠ 판정 생성): passed 테스트가 맡은 규칙에
     #   e2e 결과가 하나도 없고 원장에 그 규칙의 미실행 행이 있으면 '프로브가 대상을 찾지 못함' = 검사기 결함 → ERROR(미검증 시트 · W4/W5). NA 로 가라앉히지 않는다(T13)
     stat.setdefault('ENGINE_NOJUDGE', 0)
@@ -1956,6 +2060,7 @@ def main():
     except (OSError, ValueError):
         _plg = {}
     _gsp = [x['asis_sp'] for x in read_csv(P('tools', 'Harness', 'rules', 'sp_pair.csv')) if (x.get('menu_id') or '').upper() == str(mid).upper() and x.get('kind') == 'GET' and (x.get('tobe_proc') or x.get('source') == 'none')]  # T535: TO-BE 짝이 빠져도(source=none · 11-25 SSP0014 PKG 명세 주석 소실) AS-IS 화면 조회 SP 원문은 근거로 쓴다(unused·sp_replaced 제외)
+    _gsp = _search_sps(P('Doc', 'asisfacts', 'screens', mid), _gsp)  # T773
     _gtxt = {}
     _bk2 = P('Doc', 'asisfacts', 'screens', mid, 'dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv')
     if _gsp and os.path.exists(_bk2):
@@ -2506,9 +2611,28 @@ def main():
         e4_by_msg = {}
         for x in rows:
             if x['rule_id'] == 'E4' and x['source'] == 'ASIS' and x['result'] in ('PASS', 'FAIL'): e4_by_msg.setdefault(x['target'], []).append(x)
+        # T788(2026-12-01 SCP0028 V-1a428856 MSG00284 'E4 실측 없음'): 팝업 버튼 결과 분기 메시지는 ASIS E4 행이 아니라 대조표 E4 행(대상 = 메시지 ID)과 ASIS G1 행이 잰다 → ASIS E4 실측이 없는 메시지만 그 행을 실측으로 본다
+        _e4_asis = set(e4_by_msg)
+        for x in rows:
+            if x['target'] not in _e4_asis and re.fullmatch(r'MSG\d+', x['target'] or '') and x['result'] in ('PASS', 'FAIL') and ((x['rule_id'] == 'E4' and x['source'] == 'TRACE') or (x['rule_id'] == 'G1' and x['source'] == 'ASIS'))                     and (x.get('tobe_ref') or '').startswith('E2E'): e4_by_msg.setdefault(x['target'], []).append(x)
         # 2026-11-06(SCP0084 12번 MSG00003 사용자 판정 '오류에서 제외'): 같은 메시지 ID 의 한 행에 사용자 판정이 있으면 그 메시지는 판정 완료 —
         #   종전엔 사용자 판정 행을 빼고 남은 사용 위치 행(V-65679e0b)이 새 대표가 되어 같은 FAIL 이 다시 올라왔다
         ms1_done = {r['target']: r['row_id'] for r in rows if r['rule_id'] == 'MS1' and r['source'] == 'MSG' and (r.get('tobe_ref') or '').startswith('수동')}
+        def _ms1_unreach(r_):
+            m0 = re.match(r'(\w+\.cs):(\d+)', r_.get('asis_ref') or '')
+            if not m0:
+                return ''
+            try:
+                _rt = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+            except (OSError, ValueError):
+                _rt = P('GSCM')
+            for f_ in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
+                if os.path.basename((f_.get('file') or '').replace(chr(92), '/')) == m0.group(1):
+                    fp_ = os.path.join(_rt, (f_.get('file') or '').replace(chr(92), os.sep))
+                    if os.path.exists(fp_):
+                        u_ = unreachable_catch(open(fp_, encoding='utf-8-sig', errors='replace').read().splitlines(), int(m0.group(2)))
+                        return f'{m0.group(1)}:{u_}' if u_ else ''
+            return ''
         for r in ms1_rows:
             m_ = r['target']; mapped, atext = mm_(m_); mt = tobe_txt.get(mapped, ''); same_txt = tobe_txt.get(m_, '')
             if m_ in ms1_done:  # 같은 메시지 ID 는 사용 위치마다 행이 있어도 판정은 1건(2026-10-29 SCP0020 MSG00109 ×7 허위 FAIL 집계)
@@ -2545,6 +2669,7 @@ def main():
                 elif e4s: res, why = 'NA', f"TO-BE 코드에 {m_}/{mapped or '-'} 참조 없음 — 이 상황의 메시지 유무·문구는 E4 행에서 판정(E4 실측 {e4s[0]['result']}: {e4s[0]['evidence'][:100]}) · MS1 은 'ID 를 다른 뜻으로 쓰는지' 만 본다"
                 elif mapped and _cat(atext) in ('저장 성공', '저장 실패'): res, why = 'PASS', f"TO-BE 화면 코드에 {m_}/{mapped} 참조 없음 — 저장 결과 메시지는 공용 useProcMutation 기본 처리(성공 MSG00002 토스트 · 실패 서버 메시지→없으면 MSG00003 Alert, useCustomQueryClient.ts:203-211)가 담당 · 같은 뜻(AS-IS '{(atext or '')[:30]}')"
                 elif not mapped: res, why = 'NA', f"TO-BE 메시지 사전에 같은 문구 없고 TO-BE 코드에 {m_} 참조도 없음 — TO-BE 가 이 메시지를 쓰지 않음(해당 상황의 처리 여부는 E4·D1 등 동작 행에서 판정 · 필요하면 MSG01001+ 신규 등록)"
+                elif _ms1_unreach(r): res, why = 'NA', f"TO-BE 코드에 {m_}/{mapped} 참조 없음 — AS-IS {_ms1_unreach(r)} 의 try 본문에 형식 변환이 없어 나올 수 없는 메시지(T805)"
                 # 2026-11-26 T667(checker_defect_scan K3): TO-BE 에 같은 문구 ID 가 있는데 코드 참조도 E4 실측도 없음 = 재지 못함 → 미검증(11-11 결정 · 해당없음 아님)
                 else: res, why = 'ERROR', f"[미검증] TO-BE 코드(FE {os.path.basename(fe_dir) or '-'} 폴더 · PKG)에 {m_}/{mapped} 참조 없음 · E4 실측 없음 — 공통 컴포넌트 메시지이거나 미구현(E4 행에서 판정) — 수동 검수"
             r['result'] = res; r['evidence'] = f"{head} — {why}"[:1500]; r['tobe_ref'] = 'STATIC msgmap(문구 일치) + 코드 사용 ID'; stat['MS1'] += 1
@@ -2703,6 +2828,10 @@ def main():
         return ('FAIL' if bad else 'PASS', ' · '.join(bad + ok))
     # 2026-11-18 미검증 해소(SCP0096 V-66111d89): 신규행 조건 컬럼 행인데 TO-BE Insert 비노출이고 AS-IS 도 Insert 없음(수정 저장형 · 원장 ASIS 행 근거) = 대상 없음
     _asis_noins = [j for j in rows if j.get('source') == 'ASIS' and 'Insert 없음(수정 저장형)' in (j.get('evidence') or '')]
+    # T777(2026-12-01 SSP0014 신규행 조건 12행): 근거를 실측 증거 문구에서만 찾아, 검사기 문구가 바뀌면 근거가 사라졌다 → AS-IS Insert 본문이 빈 원문 사실(actions_entries·actions)을 먼저 쓴다
+    _noop0 = _asis_insert_noop(asis_id)
+    if _noop0:
+        _asis_noins = [{'row_id': 'AS-IS 원문', 'evidence': f'Insert {_noop0}'}]
     if _asis_noins:
         for r in rows:
             if r.get('source') in ('COLUMN', 'RULE_SCREEN') and re.search(r'신규 ?행', (r.get('condition') or '') + ' ' + (r.get('target') or '')) and re.search(r'Insert 버튼 (비노출|없음)', r.get('evidence') or '') and r['result'] in ('판정필요', 'ERROR', 'NOT_RUN', ''):
@@ -3645,6 +3774,8 @@ def main():
                 r['result'] = 'NA'
                 r['evidence'] = f"대상 컬럼 {', '.join(_absent_cols(r))} 이 이 화면 그리드 컬럼 {len(_scr_cols)}개(원장 COLUMN 행 binding·라벨)에 없음 — 이 화면 적용 대상 아님"
                 r['tobe_ref'] = '규칙 판정 상속(대상 컬럼 없음)'
+            elif impl_y and not matched and r['rule_id'] == 'C2' and (_kv := keep_value_scope(r.get('target'), r.get('expected'), _scr_cols, _scr_conds, [j for j in rows if j.get('source') == 'RULE_SCREEN' and '컬럼별 저장 왕복' in (j.get('target') or '') and j.get('result') in ('PASS', 'FAIL')]))[0]:
+                r['result'], r['evidence'], r['tobe_ref'] = _kv[0], _kv[1][:1500], '컬럼별 저장 왕복 실측(T787)'
             elif impl_y and not matched and r['rule_id'] == 'C2' and _absent_ents(r):
                 # 2026-11-19 미검증 해소(SCP0028 C2 10행): 연쇄(→)·'/' 표기 결함 대상의 칸 이름이 이 화면 그리드 컬럼·조회조건에 하나도 없으면 대상 없음
                 r['result'] = 'NA'
@@ -3884,6 +4015,14 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+    # 2026-12-01 VMO 20261201014606_SELF: 판정 시각 기록(checker_defect_scan.py measured_at 이 원장 수정 시각 대신 씀). 쓰기 실패는 경고만, 판정 결과에 영향 없음
+    #   이 함수 안 datetime 은 e2e_results.json 이 있을 때만 들어오는 지역 이름이라 time 을 씀
+    try:
+        import time as _jt
+        with open(P('Doc', 'verify', mid, 'judge_at.json'), 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'at': _jt.strftime('%Y-%m-%d %H:%M:%S')}, f)
+    except Exception as _e:
+        print(f'  [WARN] judge_at.json 쓰기 실패: {type(_e).__name__} {_e}')
     cnt = {}
     for r in rows:
         cnt[r['result']] = cnt.get(r['result'], 0) + 1

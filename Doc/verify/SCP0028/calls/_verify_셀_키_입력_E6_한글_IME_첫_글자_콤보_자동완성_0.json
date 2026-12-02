@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 277,
-  "at": "2026-11-24T18:06:08.027Z",
-  "user": "fran.d.k",
+  "dur": 254,
+  "at": "2026-12-01T11:35:48.227Z",
+  "user": "minyonglee1",
   "test": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성"
  }
 ]

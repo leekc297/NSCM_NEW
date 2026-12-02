@@ -1,0 +1,183 @@
+{
+  "id": "20261201014325_SELF",
+  "at": "2026-12-01T01:43:25+09:00",
+  "ms": 1796057005220,
+  "source": "self",
+  "status": "applied",
+  "sig": "build_router.py check 밖의 옵션이면 쓰지 않고 사용법만 출력",
+  "title": "build_router.py: --check 밖의 옵션이면 쓰지 않고 사용법만 출력",
+  "evidence": "입력 key T6|scripts/rules/build_router.py|argv. build_router.py:19 CHECK_ONLY = '--check' in sys.argv 만 봄. '--help', '--chek' 이면 CHECK_ONLY 가 False 이고 :61 TRIGGER_ROUTER.md, :65 UI_MANDATORY_CHECKLIST.md 를 :37 에서 추출일(:42)이 바뀐 채 다시 씀. 모듈 맨 위 코드라 main 이 없음. 호출자는 inventory_check.py:115 와 verify_hooks.ps1:43 이고 둘 다 '--check'.",
+  "targets": [
+    "scripts/rules/build_router.py"
+  ],
+  "before_after": "전: 모르는 옵션이 추출본 2종을 다시 씀. 후: :19 앞에서 '--check' 밖의 '-' 인자면 사용법만 출력하고 끝냄(--help, -h 는 0, 그 밖 2). 인자 없음 = 생성, --check = 점검(불일치 1)은 그대로. inventory_check.py 는 쓰기가 --write-registry 안에만 있어 고치지 않음.",
+  "verify": "임시 폴더 사본(MASTER, hooks 폴더 포함)에 '--help', '-h', '--bogus' → 추출본 2종 수정 시각 그대로, rc 0, 0, 2. '--check' rc 는 고치기 전과 같음. 인자 없음 → 추출본 2종 생성, 내용이 고치기 전 사본과 같음. py_compile. python scripts/rules/inventory_check.py ROUTER_REFS 결과가 고치기 전과 같음. toolhealth_scan 묶음에서 이 key 없어짐. engine_selfcheck.py PASS. _ENGINE_MASTER.md 1줄.",
+  "rollback": "build_router.py 를 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "파일 1개의 결함 1건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T08:22:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T08:23:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0822"
+    },
+    {
+      "at": "2026-12-01T08:24:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 08:26:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201082656_SELF"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v6 engine_selfcheck.py PASS. (engine_selfcheck.py 전체는 요청문이 실행하지 말라고 함. 묶음 끝에 VMO 게이트가 실행) / v7 _ENGINE_MASTER.md 1줄. (Doc/verify/_ENGINE_MASTER.md 는 이 안의 targets 에 없고 승인 범위(targe)"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 실행 못 함 2건. 2026-12-01 08:24~08:26 실행. 옵션 동작: 반영 전 --help, --bogus 가 추출본 2종을 다시 씀 → 반영 뒤 --help, -h rc 0, --bogus rc 2, 추출본 쓰기 없음. --check rc 0 → 0. 인자 없음 md5 0cf74619..., f2d5279f... 반영 전 코드 결과와 같음. py_compile rc 0. ROUTER_REFS [OK] → [OK], PASS → PASS. toolhealth 묶음 112 → 111, build_router 있음 → 0건. 자기 시험, run · 변경 16개 파일 · 대상 목록 밖 변경 6개: Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv, Doc/asisfacts/screens/DMF0021/lock_rules.csv, Doc/verify/SCP0005/ledger_diff.json",
+      "log": ".vibe\\logs\\2026-12-01T08-24-02_20261201014325SELF_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.3717675000000003,
+      "files": [
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "scripts/rules/build_router.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "tools/VibeManager/test/t_consult_wait.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|scripts/rules/build_router.py|argv",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796080901698,
+  "autoFp": "03c06b2b3e",
+  "applyStartMs": 1796081042109,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 전체는 요청문이 실행하지 말라고 함. 묶음 끝에 VMO 게이트가 실행",
+      "status": "open",
+      "at": "2026-12-01T08:26:57+09:00"
+    },
+    {
+      "n": 7,
+      "text": "_ENGINE_MASTER.md 1줄.",
+      "why": "Doc/verify/_ENGINE_MASTER.md 는 이 안의 targets 에 없고 승인 범위(targets)만 고치라는 지시, 다른 안이 같은 파일을 고치는 중이라 쓰지 않음",
+      "status": "open",
+      "at": "2026-12-01T08:26:57+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T08:26:57+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0822",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796082100782,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "사본에서 실행. 반영 전: --help, --bogus 가 추출본 2종을 다시 씀('wrote ... TRIGGER_ROUTER.md 14775 bytes', 'UI_MANDATORY_CHECKLIST.md 21213 bytes', rc 0). -h 반영 전 값은 미측정. 반영 뒤: --help rc 0, -h rc 0, --bogus 'Exit code 2', 셋 다 사용법만 출력. 세 옵션과 --check 실행 뒤 추출본 2종 수정 시각 08:25:28(초 단위, TRIGGER_ROUTER 는 실행 전에도 08:25:28, UI_MANDATORY 실행 전 시각은 미측정), 길이 14775, 21213 그대로. --check rc 0 → 0(hook count disk=157 MASTER상단=157 MASTER§4헤더=157)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 뒤 인자 없이 실행해 추출본 2종 생성(14775, 21213 bytes). md5 0cf74619..., f2d5279f... 로 반영 전 코드가 같은 날 사본에 쓴 값과 같음(반영 전 값은 --help, --bogus 가 인자 없음과 같은 생성 경로를 탄 결과). 저장소 원본은 길이가 같고 md5 가 다름. 차이가 추출일뿐인지 줄 비교는 하지 않음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -m py_compile scripts/rules/build_router.py 출력 없음, rc 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python scripts/rules/inventory_check.py ROUTER_REFS. 반영 전(08:24:40) → 반영 뒤(08:26:03) 둘 다 '[OK] ROUTER_REFS: 핵심 Hook 열 이름 99 · 파일 없는 것 0 · build_router --check rc 0', '== PASS =='"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "toolhealth_scan.py --out 임시 폴더. 반영 전 묶음 112개(T5 1, T6 111, build_router 있음) → 반영 뒤 111개(T5 1, T6 110, 결과 JSON 의 build_router 0건)"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 요청문이 실행하지 말라고 함. 묶음 끝에 VMO 게이트가 실행"
+      },
+      {
+        "n": 7,
+        "result": "blocked",
+        "note": "Doc/verify/_ENGINE_MASTER.md 는 이 안의 targets 에 없고 승인 범위(targets)만 고치라는 지시, 다른 안이 같은 파일을 고치는 중이라 쓰지 않음"
+      }
+    ],
+    "changed_files": [
+      "scripts/rules/build_router.py"
+    ],
+    "verify_result": "2026-12-01 08:24~08:26 실행. 옵션 동작: 반영 전 --help, --bogus 가 추출본 2종을 다시 씀 → 반영 뒤 --help, -h rc 0, --bogus rc 2, 추출본 쓰기 없음. --check rc 0 → 0. 인자 없음 md5 0cf74619..., f2d5279f... 반영 전 코드 결과와 같음. py_compile rc 0. ROUTER_REFS [OK] → [OK], PASS → PASS. toolhealth 묶음 112 → 111, build_router 있음 → 0건. 자기 시험, run_all.js, engine_selfcheck.py 전체는 실행하지 않음.",
+    "note": "개선안에 없던 1줄 sys.stdout.reconfigure(errors='replace') 를 넣음(cp949 콘솔에서 사용법의 줄표 때문에 종료 코드가 바뀌는 것을 막는 용도, cp949 콘솔 실행은 미확인). --check 와 다른 '-' 인자를 같이 주면 사용법만 출력하고 2 로 끝남(실행 미확인, 코드 기준). 임시 사본은 저장소 안 .vibe/tmp/br_verify_1201.tmp 에 만들고 지움(저장소 밖 쓰기는 세션 제한). py_compile 로 scripts/rules/__pycache__ 가 갱신됨.",
+    "followups": [
+      {
+        "title": "_ENGINE_MASTER.md 에 build_router.py 옵션 검사 1줄 기록",
+        "evidence": "개선안 20261201014325_SELF verify 의 '_ENGINE_MASTER.md 1줄' 이 targets 에 없어 blocked",
+        "targets": [
+          "Doc/verify/_ENGINE_MASTER.md"
+        ],
+        "before_after": "전: 기록 없음. 후: '2026-12-01 build_router.py: --check 밖의 - 인자면 사용법만 출력(--help, -h 는 0, 그 밖 2). toolhealth T6 111 → 110' 1줄 추가",
+        "verify": "_ENGINE_MASTER.md 에서 build_router 검색 1건",
+        "rollback": "추가한 1줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201014325_SELF"
+}

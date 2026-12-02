@@ -1,0 +1,30 @@
+{
+  "id": "20261201083449_SELF",
+  "at": "2026-12-01T08:34:49+09:00",
+  "ms": 1796081689586,
+  "source": "self",
+  "status": "pending",
+  "sig": "sspn 에서 asis_live_scen_matrix.py keyerror control asis_live_scen_cmp.py attributeerror 로 rc n",
+  "title": "SSP0021 에서 asis_live_scen_matrix.py KeyError 'control', asis_live_scen_cmp.py AttributeError 로 rc 1",
+  "evidence": "임시 사본(실자료 Doc/asislive/SSP0021) 실행 반영 전후 같음. scen_matrix.py:34 a[\"control\"] KeyError. scen_cmp 는 'str' object has no attribute 'get', 줄 번호 미확인. 실제 폴더 실행은 안 함",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_matrix.py",
+    "tools/AsisLive/asis_live_scen_cmp.py"
+  ],
+  "before_after": "전: control 이 없거나 문자열인 acts 항목에서 예외로 끝나 scenario_matrix.csv, scenario_compare.csv 를 쓰지 않음. 후: 원인 acts 파일을 확인하고 그 형식을 읽거나 사유를 적고 건너뜀",
+  "verify": "SSP0021 사본에서 rc 0, 산출 파일 생성. SCP0028 산출 파일 전후 같음",
+  "rollback": "두 파일을 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201014324_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

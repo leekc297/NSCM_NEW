@@ -1,0 +1,18 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,batchLog/SEARCH,batchLog/SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_LOG,
+TW002,W,batchLogHist/SEARCH,batchLogHist/SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_LOG_HIST,
+TW003,W,stepInfo/SEARCH,stepInfo/SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_STEP_INFO,
+TB001,B,batchLog/SEARCH,batchLog/SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_LOG,
+TB002,B,batchLogHist/SEARCH,batchLogHist/SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_LOG_HIST,
+TB003,B,stepInfo/SEARCH,stepInfo/SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_STEP_INFO,
+TG001,G,batchLog,batchLog,컬럼 13개,
+TG002,G,batchLogHist,batchLogHist,컬럼 6개,
+TG003,G,stepInfo,stepInfo,컬럼 11개,
+TE001,E,setListFilter,BatchLog.tsx BatchLog BatchLogForm.onSearch,setListFilter,features/admin/src/pages/batch-log/BatchLog.tsx:108
+TE002,E,handleSelectJob,BatchLog.tsx BatchLog BatchLogGrid.onSelectJob,handleSelectJob,features/admin/src/pages/batch-log/BatchLog.tsx:128
+TE003,E,handleFocus,BatchHistGrid.tsx BatchHistGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/batch-log/components/BatchHistGrid.tsx:40
+TE004,E,onSearch,BatchLogForm.tsx BatchLogForm SearchArea.onSearch,onSearch,features/admin/src/pages/batch-log/components/BatchLogForm.tsx:30
+TE005,E,<arrow> setSearchParams,BatchLogForm.tsx BatchLogForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/batch-log/components/BatchLogForm.tsx:57
+TE006,E,handleFocus,BatchLogGrid.tsx BatchLogGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/batch-log/components/BatchLogGrid.tsx:58
+TE007,E,handleFocus,BatchStepGrid.tsx BatchStepGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/batch-log/components/BatchStepGrid.tsx:38
+TE008,E,handleDblClick,BatchLogGrid.tsx dblClick,handleDblClick,features/admin/src/pages/batch-log/components/BatchLogGrid.tsx:59

@@ -1,0 +1,108 @@
+{"t":1796129141250,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SCP0028 --docs\n","cls":"cmd"}}
+{"t":1796129142371,"m":{"type":"out","stream":"task","text":"[작업 1/1] 문서 생성(CheckList · ActionItemList · UI 테스트 · 회귀 점검) — 판정은 지난 단계 결과 그대로\n","cls":""}}
+{"t":1796129142373,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SCP0028 --resume-docs\n","cls":""}}
+{"t":1796129203960,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 21:45:41 · 62.5s · rc=0\n","cls":""}}
+{"t":1796129203960,"m":{"type":"out","stream":"task","text":"[selfcheck] full · 62.3초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0) · selftest JS 42개·PY 93개 실행(DB 필요 4개 미실행)\n","cls":""}}
+{"t":1796129203961,"m":{"type":"out","stream":"task","text":"[selfcheck] PASS → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796129203961,"m":{"type":"out","stream":"task","text":"== UI CheckList SCP0028 (AS-IS SCP0028) ==\n","cls":""}}
+{"t":1796129203961,"m":{"type":"out","stream":"task","text":"[INFO] --resume-docs — 판정·추적 산출물은 그대로, 문서 생성(make_verify_docs)·회귀 게이트(regress)만 다시 실행\n","cls":""}}
+{"t":1796129203961,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129203961,"m":{"type":"out","stream":"task","text":"[단계8/8] 문서 생성·회귀 점검 — 세부 6개 · --resume-docs(앞 단계는 지난 실행 결과 사용)\n","cls":""}}
+{"t":1796129203963,"m":{"type":"out","stream":"task","text":"[세부 1/6] make_verify_docs.py\n","cls":""}}
+{"t":1796129203964,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129203964,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py SCP0028 --plan-only\n","cls":""}}
+{"t":1796129208230,"m":{"type":"out","stream":"task","text":"[부하 기록] 21:46:43 docs 작업자 1 · CPU 16.7% · 여유 메모리 8652MB · claude 21개 2100MB · node 7개 · 브라우저 31개 1512MB · java 2218MB\n","cls":""}}
+{"t":1796129213022,"m":{"type":"out","stream":"task","text":"  [중복 정리] 같은 측정 묶음 56행 → 대표 28행(dedup_same_measure)\n","cls":""}}
+{"t":1796129215339,"m":{"type":"out","stream":"task","text":"[설명 정리 필요] 11건(목록만 · --plan-only · 문서는 설명 문장 작성 뒤 1회 생성)\n","cls":""}}
+{"t":1796129215383,"m":{"type":"out","stream":"task","text":"[시간] make_verify_docs.py · 시작 21:46:43 · 11.4s · rc=0\n","cls":""}}
+{"t":1796129215387,"m":{"type":"out","stream":"task","text":"[세부 2/6] llm_desc.py\n","cls":""}}
+{"t":1796129215388,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129215388,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\llm_desc.py SCP0028\n","cls":""}}
+{"t":1796129215464,"m":{"type":"out","stream":"task","text":"[설명 문장] 정리 문장 없는 행 11 · 작성 대상 11 · 묶음 2개\n","cls":""}}
+{"t":1796129215484,"m":{"type":"out","stream":"task","text":"  · 설명 문장 작성 묶음 1/2 — 6행\n","cls":""}}
+{"t":1796129215485,"m":{"type":"out","stream":"task","text":"  · 설명 문장 작성 묶음 2/2 — 5행\n","cls":""}}
+{"t":1796129242101,"m":{"type":"out","stream":"task","text":"[부하 기록] 21:47:13 docs 작업자 1 · CPU 72.3% · 여유 메모리 8123MB · claude 24개 2752MB · node 11개 · 브라우저 31개 1540MB · java 2220MB\n","cls":""}}
+{"t":1796129268301,"m":{"type":"out","stream":"task","text":"[부하 기록] 21:47:43 docs 작업자 1 · CPU 26.8% · 여유 메모리 8009MB · claude 23개 2701MB · node 7개 · 브라우저 31개 1511MB · java 2221MB\n","cls":""}}
+{"t":1796129298340,"m":{"type":"out","stream":"task","text":"[부하 기록] 21:48:13 docs 작업자 1 · CPU 19.9% · 여유 메모리 7985MB · claude 23개 2711MB · node 8개 · 브라우저 31개 1533MB · java 2223MB\n","cls":""}}
+{"t":1796129323819,"m":{"type":"out","stream":"task","text":"[설명 문장] 작성 11행 · 미작성 0행 · 비용 $2.3113\n","cls":""}}
+{"t":1796129323821,"m":{"type":"out","stream":"task","text":"DESC_WRITTEN 11\n","cls":""}}
+{"t":1796129323831,"m":{"type":"out","stream":"task","text":"[시간] llm_desc.py · 시작 21:46:55 · 108.4s · rc=0\n","cls":""}}
+{"t":1796129323836,"m":{"type":"out","stream":"task","text":"[AI 호출] llm_desc.py · desc 호출 2건(기억 0) · 효과 기록 1행 · Doc/verify/SCP0028/llm_effect.csv\n","cls":""}}
+{"t":1796129323837,"m":{"type":"out","stream":"task","text":"[세부 3/6] make_verify_docs.py\n","cls":""}}
+{"t":1796129323839,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129323839,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py SCP0028\n","cls":""}}
+{"t":1796129328336,"m":{"type":"out","stream":"task","text":"[부하 기록] 21:48:43 docs 작업자 1 · CPU 34.4% · 여유 메모리 8131MB · claude 21개 2289MB · node 7개 · 브라우저 31개 1523MB · java 2223MB\n","cls":""}}
+{"t":1796129333849,"m":{"type":"out","stream":"task","text":"  [중복 정리] 같은 측정 묶음 56행 → 대표 28행(dedup_same_measure)\n","cls":""}}
+{"t":1796129337511,"m":{"type":"out","stream":"task","text":"[문장 규칙] 저장 전 정리 10383셀\n","cls":""}}
+{"t":1796129340253,"m":{"type":"out","stream":"task","text":"[문장 규칙] 위반 710건(수식어 180, 주어 3, 번역투 91, 기호 205, 틀 74, 소개·맺음 1, 추측 99, 추상어 18, 용어 39), 문장 21111개, SCP0028_ShipmentLotSize_CheckList_v19.xlsx, 보고 Doc\\_doc_style\\SCP0028_ShipmentLotSize_CheckList_v19.xlsx.style.csv\n","cls":""}}
+{"t":1796129340254,"m":{"type":"out","stream":"task","text":"  이전 버전 1개 → C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\old: SCP0028_ShipmentLotSize_CheckList_v18.xlsx\n","cls":""}}
+{"t":1796129340336,"m":{"type":"out","stream":"task","text":"[문장 규칙] 위반 10건(수식어 1, 번역투 5, 기호 4), 문장 95개, ☆NSCME_SCP&SSP 테스트_SCP0028(Shipment Lot Size).xlsx, 보고 Doc\\_doc_style\\☆NSCME_SCP&SSP 테스트_SCP0028(Shipment Lot Size).xlsx.style.csv\n","cls":""}}
+{"t":1796129340469,"m":{"type":"out","stream":"task","text":"[문장 규칙] 저장 전 정리 617셀\n","cls":""}}
+{"t":1796129340623,"m":{"type":"out","stream":"task","text":"[문장 규칙] 위반 14건(틀 4, 추측 8, 용어 2), 문장 1069개, SCP0028_ShipmentLotSize_ActionItemList_v19.xlsx, 보고 Doc\\_doc_style\\SCP0028_ShipmentLotSize_ActionItemList_v19.xlsx.style.csv\n","cls":""}}
+{"t":1796129340624,"m":{"type":"out","stream":"task","text":"  이전 버전 1개 → C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\old: SCP0028_ShipmentLotSize_ActionItemList_v18.xlsx\n","cls":""}}
+{"t":1796129340627,"m":{"type":"out","stream":"task","text":"CheckList v19: C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\SCP0028_ShipmentLotSize_CheckList_v19.xlsx\n","cls":""}}
+{"t":1796129340627,"m":{"type":"out","stream":"task","text":"  결과 ERROR 55 · FAIL 24 · NA 781 · PASS 829 · 판정필요 31 · 결함 원장 282건 중 FAIL 1\n","cls":""}}
+{"t":1796129340628,"m":{"type":"out","stream":"task","text":"ActionItemList v19: C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\SCP0028_ShipmentLotSize_ActionItemList_v19.xlsx (설정 DB_ONLY)\n","cls":""}}
+{"t":1796129340628,"m":{"type":"out","stream":"task","text":"UI 테스트 Sheet: Doc\\UI_TEST(SCP&SSP)\\☆NSCME_SCP&SSP 테스트_SCP0028(Shipment Lot Size).xlsx · 기존 파일에 덧붙임(원본 백업 Doc/verify/SCP0028/ui_test_backup) · 추가 1행 · 이미 있는 행 5 · 기준 SCP0028_ShipmentLotSize_CheckList_v19.xlsx\n","cls":""}}
+{"t":1796129340628,"m":{"type":"out","stream":"task","text":"  화면 FE 10 · 사람판정 31 · 공통 컴포넌트 12 · DB 객체(PKG/SP) 2 · 기계용 C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\fixlist.csv\n","cls":""}}
+{"t":1796129340628,"m":{"type":"out","stream":"task","text":"[설명 정리 필요] 0건\n","cls":""}}
+{"t":1796129340692,"m":{"type":"out","stream":"task","text":"[시간] make_verify_docs.py · 시작 21:48:43 · 16.9s · rc=0\n","cls":""}}
+{"t":1796129340699,"m":{"type":"out","stream":"task","text":"[세부 4/6] regress.py\n","cls":""}}
+{"t":1796129340700,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129340700,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\regress.py SCP0028 --harvest\n","cls":""}}
+{"t":1796129342205,"m":{"type":"out","stream":"task","text":"사용자 판정 수집 360건 → Doc\\verify\\_user_verdicts.csv · 판 606개(캐시 적중 604 · 재파싱 2)\n","cls":""}}
+{"t":1796129342249,"m":{"type":"out","stream":"task","text":"SCP0028: 사용자 판정 6건 대조 · 위반 1 · 조치 필요 6건\n","cls":""}}
+{"t":1796129342249,"m":{"type":"out","stream":"task","text":"   ✖ V-db0f51c6 판정오류   — 검사기 원판정 FAIL 유지 — 사용자: '스냅샷 승인 Doc\\verify\\SCP0028\\snap\\golden\\팝업_Model.aria.yml@552e' · 현재 증거: [재실측 스냅샷 팝업] 기준 Doc\\verify\\SCP0028\\snap\\golden\\팝업_Model\n","cls":""}}
+{"t":1796129342252,"m":{"type":"out","stream":"task","text":"→ Doc\\verify\\_regress_report.md · 화면별 Doc/verify/<ID>/_regress_report.md · 위반 1\n","cls":""}}
+{"t":1796129342280,"m":{"type":"out","stream":"task","text":"[시간] regress.py · 시작 21:49:00 · 1.6s · rc=2\n","cls":""}}
+{"t":1796129342282,"m":{"type":"out","stream":"task","text":"[세부 5/6] checker_regress.py\n","cls":""}}
+{"t":1796129342282,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129342282,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\checker_regress.py SCP0028\n","cls":""}}
+{"t":1796129342340,"m":{"type":"out","stream":"task","text":"[checker_regress] SCP0028: 악화 0(승인 스냅샷 0) · 개선 0 · 변경 2 · 자동 승인 6 → Doc/verify/SCP0028/_checker_regress.md\n","cls":""}}
+{"t":1796129342349,"m":{"type":"out","stream":"task","text":"[시간] checker_regress.py · 시작 21:49:02 · 0.1s · rc=0\n","cls":""}}
+{"t":1796129342351,"m":{"type":"out","stream":"task","text":"[세부 6/6] precision.py\n","cls":""}}
+{"t":1796129342351,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129342352,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\precision.py SCP0028\n","cls":""}}
+{"t":1796129342906,"m":{"type":"out","stream":"task","text":"[precision] SCP0028: 판 19개 → Doc/verify/SCP0028/precision.csv · 최신 v19 조치필요 5 · 실결함 0 · 허위 1 · 중복 0 · 미검토 4 · 정밀도 0.000\n","cls":""}}
+{"t":1796129342906,"m":{"type":"out","stream":"task","text":"   v 1 조치  79 실결함   0 허위   0 중복   0 미검토  79 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342906,"m":{"type":"out","stream":"task","text":"   v 2 조치  71 실결함   0 허위   0 중복   0 미검토  71 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342906,"m":{"type":"out","stream":"task","text":"   v 3 조치  28 실결함   0 허위   0 중복   0 미검토  28 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342907,"m":{"type":"out","stream":"task","text":"   v 4 조치  28 실결함   0 허위   0 중복   0 미검토  28 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342907,"m":{"type":"out","stream":"task","text":"   v 5 조치  30 실결함   0 허위   0 중복   0 미검토  30 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342907,"m":{"type":"out","stream":"task","text":"   v 6 조치  33 실결함   0 허위   0 중복   0 미검토  33 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342907,"m":{"type":"out","stream":"task","text":"   v 7 조치  14 실결함   0 허위   0 중복   0 미검토  14 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342907,"m":{"type":"out","stream":"task","text":"   v 8 조치   9 실결함   0 허위   0 중복   0 미검토   9 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342908,"m":{"type":"out","stream":"task","text":"   v 9 조치   6 실결함   0 허위   0 중복   0 미검토   6 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342908,"m":{"type":"out","stream":"task","text":"   v10 조치   9 실결함   0 허위   0 중복   0 미검토   9 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342908,"m":{"type":"out","stream":"task","text":"   v11 조치   7 실결함   0 허위   0 중복   0 미검토   7 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342908,"m":{"type":"out","stream":"task","text":"   v12 조치   8 실결함   0 허위   0 중복   0 미검토   8 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342908,"m":{"type":"out","stream":"task","text":"   v13 조치   7 실결함   0 허위   0 중복   0 미검토   7 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342908,"m":{"type":"out","stream":"task","text":"   v14 조치   4 실결함   0 허위   0 중복   0 미검토   4 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342909,"m":{"type":"out","stream":"task","text":"   v15 조치   4 실결함   0 허위   1 중복   0 미검토   3 정밀도 0.000 검토율 0.250\n","cls":""}}
+{"t":1796129342909,"m":{"type":"out","stream":"task","text":"   v16 조치   4 실결함   0 허위   1 중복   0 미검토   3 정밀도 0.000 검토율 0.250\n","cls":""}}
+{"t":1796129342909,"m":{"type":"out","stream":"task","text":"   v17 조치   7 실결함   0 허위   0 중복   0 미검토   7 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796129342909,"m":{"type":"out","stream":"task","text":"   v18 조치   8 실결함   0 허위   1 중복   0 미검토   7 정밀도 0.000 검토율 0.125\n","cls":""}}
+{"t":1796129342910,"m":{"type":"out","stream":"task","text":"   v19 조치   5 실결함   0 허위   1 중복   0 미검토   4 정밀도 0.000 검토율 0.200\n","cls":""}}
+{"t":1796129342931,"m":{"type":"out","stream":"task","text":"[시간] precision.py · 시작 21:49:02 · 0.6s · rc=0\n","cls":""}}
+{"t":1796129342933,"m":{"type":"out","stream":"task","text":"⚠ 경고(오류 아님) — 검사기 회귀 오라클 위반 — Doc/verify/SCP0028/_regress_report.md 확인(검사기 결함 재발 가능성)\n","cls":""}}
+{"t":1796129342934,"m":{"type":"out","stream":"task","text":"[시간] 단계 docs 끝 · 2.3분\n","cls":""}}
+{"t":1796129342939,"m":{"type":"out","stream":"task","text":"[OK] CheckList 생성 완료 — Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_CheckList_v19.xlsx · Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_ActionItemList_v19.xlsx\n","cls":""}}
+{"t":1796129342939,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796129342939,"m":{"type":"out","stream":"task","text":"다음: ActionItemList xlsx 를 확인한 뒤 보완 범위(🧭 보완 범위 설정)를 정하고 🛠️/🧯 로 보완을 적용한다.\n","cls":""}}
+{"t":1796129342939,"m":{"type":"out","stream":"task","text":"[부하 기록 요약] 표본 5개(30초마다, 미측정 0개) · CPU 중앙값 26.8% 최대 72.3% · 여유 메모리 최소 7985MB 중앙값 8123MB · 3072MB 미만 표본 0개 · claude 최대 24개 2752MB · DB 정지 표본 0개(최대 0세션, 잰 표본 4개) · 기록 Doc\\verify\\SCP0028\\e2e\\load_samples.csv\n","cls":""}}
+{"t":1796129342958,"m":{"type":"out","stream":"task","text":"[시간] 단계별 도구 시간 합 — docs 3.4분 · 전체 3.4분 → Doc\\verify\\SCP0028\\_timing.csv\n","cls":""}}
+{"t":1796129342959,"m":{"type":"out","stream":"task","text":"[시간] 단계별 실제 경과 — docs 2.3분 · 합 2.3분\n","cls":""}}
+{"t":1796129342959,"m":{"type":"out","stream":"task","text":"[시간] 실제 경과 3.4분 · 단계 밖(기록 없음) 1.1분\n","cls":""}}
+{"t":1796129345532,"m":{"type":"out","stream":"task","text":"[기준선] SCP0028 소스 기준선 저장 · 항목 526개 · 마지막 전체 2026-12-01 21:49:05\n","cls":""}}
+{"t":1796129345537,"m":{"type":"out","stream":"task","text":"결과 봉투: Doc\\verify\\SCP0028\\run_verify.result.json — verdict fail · FAIL 30 · 판정필요 33 · 미검증 56\n","cls":""}}
+{"t":1796129345574,"m":{"type":"out","stream":"task","text":"[시간] checklist:문서 생성 · 시작 21:45:41 · 204.2초 · rc=0\n","cls":""}}
+{"t":1796129345575,"m":{"type":"out","stream":"task","text":"[INFO] 끝 상태: 미검증 56행 · 처리 대상 27 · 권장안 적용 8 · 사람 확인 0 · 보완 대기 0 · 집계 33\n","cls":""}}
+{"t":1796129345586,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-12-01T21-45-41_SCP0028_6_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"ok"}}
+{"t":1796129345667,"m":{"type":"fb","state":"step","id":1,"no":2,"status":"OK","code":0,"sec":205,"repairs":0}}
+{"t":1796129345670,"m":{"type":"out","stream":"task","text":"✅ [2/2] 2. 문서 1판 — OK (exit 0) · 205s\n","cls":"ok"}}
+{"t":1796129345671,"m":{"type":"out","stream":"task","text":"\n↻ 반복 1회차 진행: open = 23\n","cls":"warn"}}
+{"t":1796129345673,"m":{"type":"fb","state":"add","id":1,"step":{"no":3,"name":"3. 검사기 보완 준비","kind":"task","optional":true}}}
+{"t":1796129345673,"m":{"type":"out","stream":"task","text":"\n── [3/3] 3. 검사기 보완 준비\n","cls":"cmd"}}
+{"t":1796129345674,"m":{"type":"fb","state":"step","id":1,"no":3,"status":"RUN"}}
+{"t":1796129345681,"m":{"type":"out","stream":"task","text":"▶ 검사기 보완 구간 보호 — --mark: 화면 간 보완 순서 잠금 + 검사기 파일 사본 · --check: 바뀐 검사기 엔진 게이트(engine_selfcheck), 실패면 보완 전으로 되돌림 + 변경 기록(Doc/verify/_engine_changes.jsonl) \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/engine_gate.py SCP0028 --mark\n","cls":"cmd"}}
+{"t":1796129346364,"m":{"type":"out","stream":"task","text":"[WAIT] 검사기 보완 순서 대기: SSP0014 가 2026-12-01 21:18:16 부터 보완 중(공용 검사기 파일을 한 화면씩 고침)\n","cls":""}}

@@ -1,0 +1,85 @@
+{
+  "id": "J20261130_220739",
+  "itemLabel": "🔎 CheckList 전체기능 재점검",
+  "kind": "chain",
+  "status": "done",
+  "mode": "par",
+  "maxPar": 5,
+  "onFail": "continue",
+  "autoAnswer": false,
+  "model": "",
+  "unit": "screen",
+  "inputs": {},
+  "createdAt": "2026-11-30T22:07:39+09:00",
+  "startedAt": "2026-11-30T22:07:39+09:00",
+  "endedAt": "2026-11-30T23:14:03+09:00",
+  "note": "",
+  "screens": [
+    {
+      "id": "SCP0005",
+      "status": "done",
+      "step": "",
+      "actor": "",
+      "sec": 3984,
+      "summary": "체인 완료: 5단계 중 OK 2 · 3984s",
+      "why": "",
+      "md": "Doc\\gen\\SCP0005\\FULLRUN.md",
+      "startedAt": "2026-11-30T22:07:39+09:00",
+      "endedAt": "2026-11-30T23:14:03+09:00",
+      "tries": 1,
+      "prog": "",
+      "unv": null,
+      "flow": {
+        "at": "2026-11-30T22:07:39+09:00",
+        "steps": [
+          {
+            "no": 1,
+            "name": "1. CheckList 측정",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-11-30T22:07:39+09:00",
+            "end": "2026-11-30T23:11:48+09:00",
+            "sec": 3849,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 2,
+            "name": "2. 문서 1판",
+            "actor": "script",
+            "st": "ok",
+            "start": "2026-11-30T23:11:48+09:00",
+            "end": "2026-11-30T23:14:03+09:00",
+            "sec": 135,
+            "prog": "",
+            "code": 0
+          },
+          {
+            "no": 7,
+            "name": "7. 미검증 해소 게이트",
+            "actor": "script",
+            "st": "wait"
+          },
+          {
+            "no": 8,
+            "name": "8. 퇴행 확인",
+            "actor": "script",
+            "st": "wait"
+          },
+          {
+            "no": 9,
+            "name": "9. 문서 갱신",
+            "actor": "script",
+            "st": "wait"
+          }
+        ]
+      },
+      "actorNote": "실행 주체: Script 2단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 6회 호출 · 302행 · 5.66 USD(상한 없음)",
+      "log": ".vibe\\jobs\\J20261130_220739\\SCP0005.log",
+      "outputs": [
+        "Doc/UI_CHECKLIST/SCP0005_DistributionRoute_CheckList_v15.xlsx",
+        "Doc/UI_CHECKLIST/SCP0005_DistributionRoute_ActionItemList_v15.xlsx"
+      ]
+    }
+  ]
+}

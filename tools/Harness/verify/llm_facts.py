@@ -30,7 +30,7 @@ import llm_call  # noqa: E402
 import llm_review  # noqa: E402
 
 csv.field_size_limit(10 ** 8)
-FACT_FILES = ['grid_effective.csv', 'edit_expect.csv', 'lock_rules.csv', 'cell_rules.csv', 'combo_src.csv', 'sort_rules.csv', 'cell_prereq.csv', 'cell_clear.csv', 'color_rules.csv']
+FACT_FILES = ['grid_effective.csv', 'edit_expect.csv', 'lock_rules.csv', 'cell_rules.csv', 'combo_src.csv', 'sort_rules.csv', 'cell_prereq.csv', 'cell_clear.csv', 'color_rules.csv', 'dyn_columns.csv']
 KINDS = ('누락', '오추출')
 COLS = ['fact_id', 'fact_file', 'key', 'kind', 'detail', 'affects', 'evidence_ref', 'evidence_quote', 'verified', 'fix_hint', 'at']
 
@@ -87,6 +87,7 @@ PROMPT_HEAD = """너는 NSCM 전환 프로젝트의 AS-IS 사실 추출 검토�
 ## 문장 규칙
 - detail: 원문은 어떻게 돼 있고 추출본은 어떻게 적혀 있는지 2문장 이내. 컬럼명·컨트롤명·값을 적는다. 수식어·추측 어미 없이.
 - key: 이 사실이 걸린 컬럼명 또는 컨트롤명 하나(예 WORKING_TIME_DEFAULT, chkSum). affects: 영향을 받는 검사 종류를 쉼표로(편집·잠금, 셀 형식, 표시 컬럼, 콤보, 정렬 중).
+- 루프(foreach, for)로 만드는 일자, 주, 월 칸의 셀 형식, 폭, 표시, 콤보 원천은 dyn_columns.csv 의 패턴 행에 적는다. 그 행에 있으면 grid_effective, cell_rules, combo_src 에 없어도 누락이 아니다.
 - fix_hint: 추출기가 놓친 원문 형태 한 문장(예 "foreach 안의 LockColumn 호출을 가드 없이 기록"). 모르면 빈 값.
 """
 
@@ -99,6 +100,26 @@ def build_prompt(mid, ctx, facts, srcs):
     return PROMPT_HEAD.format(mid=mid, asis_id=ctx['asis_id'],
                               sources='\n'.join(f'- {p} (해시 {h})' for p, h in srcs) or '- (files.csv 없음 — GSCM/ 에서 화면 ID 로 Glob)',
                               facts='\n'.join(f'- {p} ({n}행 · 해시 {h})' for p, n, h in facts)) + PROMPT_TAIL
+
+
+def covered_by_dyn(x, dyn, edit):
+    """2026-12-02 T808(SSP0005 FACT 4건): 루프로 만드는 칸(D_, W_, M_)은 dyn_columns.csv 패턴 행에 있다. 후보가 그 Add 문장(파일:줄)을 근거로 든 '누락' 이고 그 파일이 다루는 값이 패턴 행에 있으면 누락이 아니다.
+    grid_effective = 폭, 표시 · cell_rules = 셀 형식 · combo_src = 콤보 원천 · edit_expect = edit_expect.csv 의 같은 묶음 행(Y, N)"""
+    if x.get('kind') != '누락':
+        return False
+    for d in dyn:
+        loc = re.match(r'([\w.]+\.cs):(\d+)', d.get('ref') or '')
+        if not loc or not re.search(re.escape(loc.group(1)) + r':' + loc.group(2) + r'(?!\d)', x.get('evidence_ref') or ''):
+            continue
+        k = re.sub(r'[^A-Za-z].*$', '', x.get('key') or '').upper()
+        if k and d.get('only_prefix') and k not in (d['only_prefix'], 'DYNAMIC'):
+            continue
+        f = x.get('fact_file') or ''
+        if f == 'grid_effective.csv' and d.get('width') and d.get('visible'): return True
+        if f == 'cell_rules.csv' and d.get('cell_type'): return True
+        if f == 'combo_src.csv' and d.get('combo_src'): return True
+        if f == 'edit_expect.csv' and any(e.get('column') == d.get('family_id') and e.get('existing_row') in ('Y', 'N') for e in edit): return True
+    return False
 
 
 def decide(it):
@@ -132,6 +153,12 @@ def run(mid, dry=False, from_file=None):
     if not res['ok']:
         print(f"[WARN] 사실 검토 결과 없음 — {res['why']} · 지난 결과 유지", flush=True); return 0
     out = [decide(it) for it in ((res['data'] or {}).get('items') or []) if isinstance(it, dict)]
+    sd_ = P('Doc', 'asisfacts', 'screens', ctx['asis_id'])
+    dyn_, ed_ = llm_review.read_csv(os.path.join(sd_, 'dyn_columns.csv')), llm_review.read_csv(os.path.join(sd_, 'edit_expect.csv'))
+    drop = [x for x in out if covered_by_dyn(x, dyn_, ed_)]
+    for x in drop:
+        print(f"  [사실 있음] {x['fact_file']} {x['key']} — dyn_columns.csv 패턴 행에 있음(T808)", flush=True)
+    out = [x for x in out if x not in drop]
     d = P('Doc', 'verify', mid); os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'llm_facts.csv'), 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=COLS, extrasaction='ignore', quoting=csv.QUOTE_ALL)
@@ -164,6 +191,11 @@ def selftest():
     chk('확인 — 근거 없음 · 종류 기본값', d2['verified'] == 'N' and d2['kind'] == '오추출')
     p = build_prompt('ZZZ0000', {'asis_id': 'Z'}, [('Doc/asisfacts/screens/Z/lock_rules.csv', 5, 'abc')], [('GSCM/x.cs', 'def')])
     chk('프롬프트 — 원문·추출본 해시 포함', 'GSCM/x.cs (해시 def)' in p and 'lock_rules.csv (5행 · 해시 abc)' in p)
+    dy = [{'ref': 'A.cs:263 · F.cs:1', 'only_prefix': 'D', 'width': '70', 'visible': 'true', 'cell_type': 'COMBO', 'combo_src': '', 'family_id': '<DYNAMIC:LOOP>'}]
+    fx = lambda f, k='D_', kd='누락', r='x/A.cs:263 ; x/A.cs:48': {'fact_file': f, 'key': k, 'kind': kd, 'evidence_ref': r}
+    chk('T808 패턴 행에 있는 폭, 셀 형식 = 누락 아님', covered_by_dyn(fx('grid_effective.csv'), dy, []) and covered_by_dyn(fx('cell_rules.csv'), dy, []))
+    chk('T808 패턴 행에 없는 값, 다른 줄, 오추출, 다른 접두 = 그대로(변이)', not covered_by_dyn(fx('combo_src.csv'), dy, []) and not covered_by_dyn(fx('cell_rules.csv', r='x/A.cs:26'), dy, []) and not covered_by_dyn(fx('cell_rules.csv', kd='오추출'), dy, []) and not covered_by_dyn(fx('cell_rules.csv', 'W_'), dy, []))
+    chk('T808 편집 기대 = edit_expect 묶음 행이 있을 때만', covered_by_dyn(fx('edit_expect.csv'), dy, [{'column': '<DYNAMIC:LOOP>', 'existing_row': 'Y'}]) and not covered_by_dyn(fx('edit_expect.csv'), dy, []))
     print('SELFTEST ' + ('OK' if ok else 'FAIL'))
     return 0 if ok else 1
 

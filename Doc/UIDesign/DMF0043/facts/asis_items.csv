@@ -1,0 +1,36 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,usrYear,DMF0043_Contribute_Main.usrYear,콤보,DMF0043_Contribute_Main:37
+AC002,C,chkYear,DMF0043_Contribute_Main.chkYear,체크박스,DMF0043_Contribute_Main:38
+AC003,C,usrDiscard,DMF0043_Contribute_Main.usrDiscard,체크박스,DMF0043_Contribute_Main:39
+AC004,C,btnCutOff,DMF0043_Contribute_Main.btnCutOff,버튼,DMF0043_Contribute_Main:40
+AC005,C,usrHis,DMF0043_Contribute_Main.usrHis,체크박스,DMF0043_Contribute_Main:41
+AC006,C,spdMain,DMF0043_Contribute_Main.spdMain,그리드,DMF0043_Contribute_Main:49
+AC007,C,spdMain_Sheet1,DMF0043_Contribute_Main.spdMain_Sheet1,그리드,DMF0043_Contribute_Main:50
+AE001,E,chkYear_CheckedChanged,DMF0043_Contribute_Main.chkYear CheckedChanged,처리 함수 chkYear_CheckedChanged,DMF0043_Contribute_Main.InitializeComponent:185
+AE002,E,usrDiscard_Click,DMF0043_Contribute_Main.usrDiscard Click,처리 함수 usrDiscard_Click,DMF0043_Contribute_Main.InitializeComponent:223
+AE003,E,btnCutOff_Click,DMF0043_Contribute_Main.btnCutOff Click,처리 함수 btnCutOff_Click,DMF0043_Contribute_Main.InitializeComponent:260
+AE004,E,usrHis_CheckedChanged,DMF0043_Contribute_Main.usrHis CheckedChanged,처리 함수 usrHis_CheckedChanged,DMF0043_Contribute_Main.InitializeComponent:298
+AE005,E,Form_Load,DMF0043_Contribute_Main.this Load,처리 함수 Form_Load,DMF0043_Contribute_Main..ctor:95
+AE006,E,usrYear_SelectedIndexChanged,DMF0043_Contribute_Main.usrYear SelectedIndexChanged,처리 함수 usrYear_SelectedIndexChanged,DMF0043_Contribute_Main.DefineProperty:125
+AE007,E,spdMain_Changed,DMF0043_Contribute_Main.dsdm Changed,처리 함수 spdMain_Changed,DMF0043_Contribute_Main.DefineProperty:128
+AS001,S,DM.DMF0043_GET_MAIN_SPREAD_TITLE,DM.DMF0043_GET_MAIN_SPREAD_TITLE,"SP DMF0043_GET_MAIN_SPREAD_TITLE EXEC:DMF0043_GET_MAIN_SPREAD_TITLE, INSERT:#TEMP, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, INSERT:#TEMP2, SELECT:#TEMP, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT, SELECT:#TEMP2",DMF0043_Contribute_Main.InitSpread:145
+AS002,S,DM.DMF0043_GET_CONTRIBUTE_MAIN_DATA,DM.DMF0043_GET_CONTRIBUTE_MAIN_DATA,"SP DMF0043_GET_CONTRIBUTE_MAIN_DATA EXEC:DMF0043_GET_CONTRIBUTE_MAIN_DATA, CREATE:#TITLE, INSERT:#TITLE, EXEC:DMF0043_GET_MAIN_SPREAD_TITLE, SELECT:#TITLE, INSERT:#TEMP, SELECT:DM_MST_CONTRIBUTE_RATIO_MST, SELECT:DM_MST_CONTRIBUTE_RATIO_DTL, INSERT:#TEMP2, SELECT:#TEMP, INSERT:#MASTER_LIST, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_SITE, SELECT:DM_MST_ITEM_SINGLE_V, SELECT:SCM_MST_SSO_USER_INFO, SE",DMF0043_Contribute_Main.FindData:289
+AS003,S,DM.DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,DM.DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,"SP DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO EXEC:DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO, CREATE:#RESULTS_MST, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#RESULTS_MST, SELECT:SCM_SYS_CALENDAR_M, SELECT:#RESULTS_MST, DELETE:DM_MST_CONTRIBUTE_RATIO_MST, INSERT:DM_MST_CONTRIBUTE_RATIO_MST, DELETE:DM_MST_CONTRIBUTE_RATIO_DTL, INSERT:DM_MST_CONTRIBUTE_RATIO_DTL, INSERT:SCM_SYS_LOG_BATCH",DMF0043_Contribute_Main.SaveData:435
+AS004,S,CommonData.CommonDataList [code=DMF0005_DM_CONTRIBUTION_TYPE_CD],CommonData.CommonDataList [code=DMF0005_DM_CONTRIBUTION_TYPE_CD], ,DMF0043_Contribute_Main.InsertRow:494
+AS005,S,SCM.SCM0001_GET_LOOKUP_VALUES,SCM.SCM0001_GET_LOOKUP_VALUES,"SP SCM0001_GET_LOOKUP_VALUES EXEC:SCM0001_GET_LOOKUP_VALUES, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0043_Contribute_Main.GetLookupData:541
+AS006,S,DM.DMF0043_GET_MAIN_VARSION_DATA,DM.DMF0043_GET_MAIN_VARSION_DATA,"SP DMF0043_GET_MAIN_VARSION_DATA EXEC:DMF0043_GET_MAIN_VARSION_DATA, SELECT:DM_MST_CONTRIBUTE_VER",DMF0043_Contribute_Main.GetVersionData:716
+AB001,B,FindButton,DMF0043_Contribute_Main.FindButton,LOCAL:35 GRID_INIT:13 EXPR:10 DATA_OP:9 GRID_SET:6 ENDPOINT:5 BRANCH:5 CALL_LOCAL:4 LOG:4 UI_MISC:3 POPUP:2 UI_PROP:2 RESOURCE:2 EVENT_WIRE:2 RETURN:1 GRID_BIND:1 GRID_LOCK:1 MESSAGE:1,DMF0043_Contribute_Main.FindButton
+AB002,B,InsertButton,DMF0043_Contribute_Main.InsertButton,,DMF0043_Contribute_Main.InsertButton
+AB003,B,DeleteButton,DMF0043_Contribute_Main.DeleteButton,,DMF0043_Contribute_Main.DeleteButton
+AB004,B,EditButton,DMF0043_Contribute_Main.EditButton,GRID_LOCK:3 BRANCH:2 EXPR:2 FLAG:1,DMF0043_Contribute_Main.EditButton
+AB005,B,SaveButton,DMF0043_Contribute_Main.SaveButton,LOCAL:91 EXPR:43 DATA_OP:37 BRANCH:19 GRID_INIT:13 RETURN:10 CALL_LOCAL:8 FLOW:8 UI_MISC:7 ENDPOINT:7 MESSAGE:6 GRID_SET:6 POPUP:4 LOG:4 RESOURCE:3 UI_PROP:3 EVENT_WIRE:2 CALL_EXT:1 GRID_BIND:1 GRID_LOCK:1,DMF0043_Contribute_Main.SaveButton
+AB006,B,ExcelButton,DMF0043_Contribute_Main.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0043_Contribute_Main.ExcelButton
+AP001,P,DMF0043_ContributeRatePopup,DMF0043_ContributeRatePopup,,DMF0043_Contribute_Main.btnCutOff_Click:575
+AM001,M,MSG00303,DMF0043_Contribute_Main.SaveData MSG00303,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (ValidChk() == false),DMF0043_Contribute_Main.SaveData:344
+AM002,M,MSG00308,DMF0043_Contribute_Main.SaveData MSG00308,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (ValidChk2() == false),DMF0043_Contribute_Main.SaveData:351
+AM003,M,MSG00004,DMF0043_Contribute_Main.SaveData MSG00004,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (iCount > 0) ▸ try ▸ if ((response.DataSet.Tables.Count > 0) && (response.DataSet.Tables[0].Rows.Count > 0) && (response.DataSet.Tables[0].Rows[0…),DMF0043_Contribute_Main.SaveData:459
+AM004,M,MSG00266,DMF0043_Contribute_Main.chkYear_CheckedChanged MSG00266,if (!siMain.IsLock(siMain.ActiveSheet.SheetName)),DMF0043_Contribute_Main.chkYear_CheckedChanged:703
+AL001,L,EditButton.SwitchLock,DMF0043_Contribute_Main.EditButton siMain.SwitchLock(),if (this.fps != null) ▸ if (usrHis.Checked == false),DMF0043_Contribute_Main.EditButton:196
+AL002,L,EditButton.LockColumn,"DMF0043_Contribute_Main.EditButton siMain.LockColumn(0, siMain.GetColumnIndex(DefColumns.EDIT_FLAG), true)",if (this.fps != null) ▸ if (usrHis.Checked == false),DMF0043_Contribute_Main.EditButton:198
+AL003,L,EditButton.LockRange,"DMF0043_Contribute_Main.EditButton siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.EDIT_FLAG) + 1, iRow, si","if (this.fps != null) ▸ if (usrHis.Checked == false) ▸ for (iRow <= siMain.GetMaxRowIndex()) ▸ if (siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.EDIT_FLAG)).ToString() == CAppSetting.StringN)",DMF0043_Contribute_Main.EditButton:204
+AL004,L,FindData.LockColumn,"DMF0043_Contribute_Main.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",try,DMF0043_Contribute_Main.FindData:311

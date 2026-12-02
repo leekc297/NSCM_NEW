@@ -1,0 +1,148 @@
+{
+  "id": "20261130104104_SELF",
+  "at": "2026-11-30T10:41:04+09:00",
+  "ms": 1796002864349,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/improve_discover.py|번호중복탐지가checkerdefectsmd의t번호만봄userrulesjs",
+  "title": "사용자 지시 R288 같은 문제: tools/Harness/verify/improve_discover.py:270 번호 중복 탐지가 _checker_defects.md 의 T 번호만 봄. user_rules.json 의 R#, user_checks.json 의 U# 중복은 검",
+  "evidence": "규칙 R288 \"여러 세션과 VMO 가 번호를 이어 붙이는 기록 문서는 번호 중복을 탐지기로 검사하고, 겹치면 참조가 적은 쪽을 마지막 번호 + 1 로 바꾸며 그 번호를 적은 주석과 문서를 같이 고침\" (원래 지시 2026-11-30 09:53 \"계속 개선항목 찾아서 진행\") · tools/Harness/verify/improve_discover.py:270 for k, v in dup_tnos(open(DEFECTS, encoding='utf-8', errors='replace').read()):",
+  "targets": [
+    "tools/Harness/verify/improve_discover.py"
+  ],
+  "before_after": "두 JSON 의 items id 를 세어 2건 이상인 번호를 D8 로 올리는 검사와 자기 시험 표본을 더함. vmo_work_discover.md 14 행 D8 설명도 같이 고침",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/improve_discover.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T20:41:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T20:49:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self2042"
+    },
+    {
+      "at": "2026-11-30T20:49:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 20:50:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130205054_SELF"
+    },
+    {
+      "at": "2026-11-30T20:57:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T20:57:25+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 같은 묶음의 다른 안 편집이 섞여 지시로 실행하지 않음(VMO 게이트가 실행)"
+    },
+    {
+      "at": "2026-11-30T20:57:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 → 반영 뒤: improve_discover.py --selftest PASS 26건 'ALL PASS'(20:49) → PASS 30건 'ALL PASS'. 추가 PASS = 'R#, U# 번호 중복 없음(다른 칸의 번호, 번호 없는 항목은 안 셈)', 'R# 번호 중복 1건', 'U# 번호 중복 1건', 'D8 원천 = user_rules.json, user_checks.json'. 반영 전 코드에는 R#, U# 검사가 없음 → 반영 뒤 두 원장 사본에 첫 항목을 한 번 더 넣어 D8|rno 1건, D8|uno 1건 검 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/vmo_work_lockfacts.md.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T20-49-13_20261130104104SELF_claude_orch.log",
+      "sec": 97,
+      "costUsd": 0.9294574,
+      "files": [
+        "Doc/_doc_style/vmo_work_lockfacts.md.style.csv",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/prompts/vmo_work_lockfacts.md",
+        "tools/Harness/verify/improve_discover.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:45:00+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T02:35:04+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "여러 세션과 VMO 가 번호를 이어 붙이는 기록 문서는 번호 중복을 탐지기로 검사하고, 겹치면 참조가 적은 쪽을 마지막 번호 + 1 로 바꾸며 그 번호를 적은 주석과 문서를 같이 고침 규칙을 tools/Harness/verify/improve_discover.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R288|tools/Harness/verify/improve_discover.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796038915930,
+  "autoFp": "7ee6cc96a3",
+  "applyStartMs": 1796039351739,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 같은 묶음의 다른 안 편집이 섞여 지시로 실행하지 않음(VMO 게이트가 실행). t_webview_syntax.js 는 대상이 웹뷰 파일이 아니라 해당 없음. 대신 improve_discover.py --selftest ALL PASS, session_work_scan.py --selftest ALL PASS",
+      "status": "closed",
+      "at": "2026-11-30T20:50:55+09:00",
+      "closedAt": "2026-12-01T02:45:00+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T02:35:04+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-30T20:50:55+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self2042",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796039845144,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 같은 묶음의 다른 안 편집이 섞여 지시로 실행하지 않음(VMO 게이트가 실행). t_webview_syntax.js 는 대상이 웹뷰 파일이 아니라 해당 없음. 대신 improve_discover.py --selftest ALL PASS, session_work_scan.py --selftest ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/improve_discover.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: improve_discover.py --selftest PASS 26건 'ALL PASS'(20:49) → PASS 30건 'ALL PASS'. 추가 PASS = 'R#, U# 번호 중복 없음(다른 칸의 번호, 번호 없는 항목은 안 셈)', 'R# 번호 중복 1건', 'U# 번호 중복 1건', 'D8 원천 = user_rules.json, user_checks.json'. 반영 전 코드에는 R#, U# 검사가 없음 → 반영 뒤 두 원장 사본에 첫 항목을 한 번 더 넣어 D8|rno 1건, D8|uno 1건 검출. 현재 원장 D8 묶음 {}(R 314개, U 37개, 중복 0). session_work_scan.py --selftest 는 반영 전 미측정, 반영 뒤 'ALL PASS'. ast OK, CR 0 → 0, LF 431 → 456, 0x08 0 → 0. 확인 끝 2026-11-30 20:50:36. 편집 전 run_all.js 값은 실행 금지 지시로 미측정",
+    "note": "before_after 의 vmo_work_discover.md 14행 수정은 targets 밖이라 하지 않고 followups 에 적음. 자기 시험의 '실제 스캔'은 파일을 쓰지 않음",
+    "followups": [
+      {
+        "title": "vmo_work_discover.md 14행 D8 설명에 R#, U# 번호 중복을 더함",
+        "evidence": "tools/Harness/prompts/vmo_work_discover.md:14 는 _checker_defects.md 의 T번호만 적음. improve_discover.py d8_tno 는 20261130104104_SELF 반영 뒤 user_rules.json R#, user_checks.json U# 도 올림",
+        "targets": [
+          "tools/Harness/prompts/vmo_work_discover.md"
+        ],
+        "before_after": "전: 'D8 결함 번호 중복(Doc/verify/_checker_defects.md 의 같은 T번호 행). ...' 후: 'D8 번호 중복(Doc/verify/_checker_defects.md 의 같은 T번호 행, tools/VibeManager/user_rules.json 의 같은 R#, user_checks.json 의 같은 U#). 참조가 적은 쪽을 마지막 번호 + 1 로 바꾸고 그 번호를 적은 코드 주석과 문서(_ENGINE_MASTER.md 포함)도 같이 고침'",
+        "verify": "Grep 으로 14행에 user_rules.json, user_checks.json 이 있는지 확인",
+        "rollback": "tools/Harness/prompts/vmo_work_discover.md.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130104104_SELF"
+}

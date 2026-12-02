@@ -1,0 +1,155 @@
+{
+  "id": "20261130112712_SELF",
+  "at": "2026-11-30T11:27:12+09:00",
+  "ms": 1796005632450,
+  "source": "self",
+  "status": "applied",
+  "sig": "batch job 범위 확정에 고른 세션의 요청과 마지막 답변을 추려 붙임",
+  "title": "BATCH JOB 범위 확정에 고른 세션의 요청과 마지막 답변을 추려 붙임",
+  "evidence": "이번 범위 확정 실측: 세션 8개 기록은 11~234MB 이고 Grep 은 긴 줄을 '[Omitted long matching line]' 으로 빼며, 파이썬 실행은 승인 대기로 막힘. orch-batch.js intake allowedTools = Read, Glob, Grep. 그래서 S-Z 마지막 답변 원문과 앞선 턴을 읽지 못함",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "전: 기록 파일 경로만 줌. 후: session_work_scan.py --digest <세션 id> --out <파일> 이 사람 요청과 그 턴의 마지막 답변을 시각과 함께 적음(비밀값 가림, 하위 에이전트 제외, 기존 상태 파일은 쓰지 않음). orch-batch.js 가 범위 확정 전에 .vibe/orch/batches/<id>_sessions/<세션>.md 로 만들고 요청에 그 경로를 적음. 만들기 실패면 종전 방식으로 진행",
+  "verify": "1) --selftest: 요청 2, 답변 2, 하위 에이전트 1, 비밀값 1 사례. 2) --digest dd2cfcda 를 임시 경로에 만들어 11-30 09:18 답변이 있는지 봄. 3) t_orch_batch.js 경로 문구와 실패 때 종전 방식",
+  "rollback": "세 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T17:36:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T17:44:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self1736"
+    },
+    {
+      "at": "2026-11-30T17:45:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 17:49:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130174930_SELF"
+    },
+    {
+      "at": "2026-11-30T18:07:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T18:07:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-11-30 17:45:24 ~ 17:49:05. 반영 전 → 반영 뒤: --selftest ALL PASS → ALL PASS(추림 시험 0 → 8건). --digest dd2cfcda 종료 2 → 요청 31건, 답변 41건, 09:18 답변 있음. t_orch_batch.js ALL PASS → ALL PASS(추림 시험 0 → 3건). t_orch_wave.js ALL PASS → ALL PASS. node --check orch-batch.js, t_orch_batch.js 통과(SYNTAX_OK). 문장 규칙 'or · 변경 9개 파일 · 대상 목록 밖 변경 6개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, Doc/_doc_style/orch-batch.js.style.csv, Doc/verify/SSP0003/CLOUD_CHECK_APPROVAL_SSP0003_20261130.sql, Doc/verify/SSP0003/status.html, Doc/verify/SSP0003/status.json",
+      "log": ".vibe\\logs\\2026-11-30T17-45-02_claude_orch.log",
+      "sec": 262,
+      "costUsd": 1.976725,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/session_work_scan.py",
+        "Doc/_doc_style/orch-batch.js.style.csv",
+        "Doc/verify/SSP0003/CLOUD_CHECK_APPROVAL_SSP0003_20261130.sql",
+        "Doc/verify/SSP0003/status.html",
+        "Doc/verify/SSP0003/status.json",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T21:51:43+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T21:50:56+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796027805967,
+  "autoFp": "e6276dd4bf",
+  "applyStartMs": 1796028302217,
+  "verifyJudge": {
+    "at": "2026-11-30T17:49:31+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self1736",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796029666135,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --selftest: 반영 전 ALL PASS(세션 추림 시험 0건) → 반영 뒤 ALL PASS(세션 추림 시험 8건). 'PASS 세션 추림: 요청 2, 답변 2(…)', 'PASS 세션 추림: 하위 에이전트 글 빠짐', 'PASS 세션 추림: 비밀값 가림', 'PASS 세션 추림: 상태 파일과 기본 결과 파일을 쓰지 않음'. 첫 실행에서 IDENTIFIED BY 꼴 1건이 FAIL 이었고 식을 고친 뒤 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --digest dd2cfcda --out /tmp/vmo_dg/dd2cfcda.md: 반영 전 종료 2(모르는 옵션) → 반영 뒤 '세션 dd2cfcda 사람 요청 31건, 답변 41건'. 574행 '### 마지막 답변 2026-11-30 09:18 (원문 줄 9505)'과 본문 확인. session_work.json, session_work_state.json 수정 시각 17:31:24 로 실행(17:47 뒤) 전 값"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS. 추가 3건 'PASS 추림 도구가 없으면 종전 방식(기록 파일 경로만)', 'PASS 추린 기록 파일을 만들고 요청에 경로와 읽는 방법', 'PASS 만들지 못한 세션(실패, 잘못된 id)은 종전 방식'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-11-30 17:45:24 ~ 17:49:05. 반영 전 → 반영 뒤: --selftest ALL PASS → ALL PASS(추림 시험 0 → 8건). --digest dd2cfcda 종료 2 → 요청 31건, 답변 41건, 09:18 답변 있음. t_orch_batch.js ALL PASS → ALL PASS(추림 시험 0 → 3건). t_orch_wave.js ALL PASS → ALL PASS. node --check orch-batch.js, t_orch_batch.js 통과(SYNTAX_OK). 문장 규칙 'orch-batch.js | 문장 76 | 위반 1 | 수식어 1' → '문장 79 | 위반 1 | 수식어 1'(늘지 않음). 줄 끝 반영 전후 같음(session_work_scan.py CRLF, 나머지 2개 LF). engine_selfcheck.py 는 종료 코드 1: SELFTEST_PY 0(신규 0), PY_COMPILE 0, PY_UNDEF 0, CTRL_CHARS 0, GEN_SMOKE 1(신규 1, MS1 MSG00097 = 안내된 반영 전 실패와 같음)",
+    "note": "t_orch_wave.js 는 before_after 에 해당 내용이 없어 고치지 않음. run_all.js 전체는 실행하지 않음(VMO 게이트). 실제 BATCH JOB 범위 확정 실행은 미확인. 검증에 쓴 %TEMP%/vmo_dg/dd2cfcda.md 는 권한 승인이 필요해 지우지 못함.",
+    "followups": [
+      {
+        "title": "BATCH JOB 세션 추린 기록 폴더를 Git 제외 대상에 넣음",
+        "evidence": "git check-ignore -v .vibe/orch/batches/x_sessions/a.md 결과 없음(종료 1). 추린 기록에 세션 요청과 답변 글이 들어가고 BACKUP 커밋 대상이 됨",
+        "targets": [
+          ".gitignore"
+        ],
+        "before_after": "전: .vibe/orch/batches/<id>_sessions/ 가 커밋 대상. 후: .gitignore 에 .vibe/orch/batches/*_sessions/ 추가",
+        "verify": "git check-ignore -v .vibe/orch/batches/x_sessions/a.md 가 추가한 줄을 출력",
+        "rollback": ".gitignore 추가 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130112712_SELF",
+  "effectiveMs": 1796043056232,
+  "effectiveAt": "2026-11-30T21:50:56+09:00"
+}

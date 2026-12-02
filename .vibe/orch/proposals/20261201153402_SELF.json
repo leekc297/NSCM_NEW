@@ -1,0 +1,30 @@
+{
+  "id": "20261201153402_SELF",
+  "at": "2026-12-01T15:34:02+09:00",
+  "ms": 1796106842592,
+  "source": "self",
+  "status": "pending",
+  "sig": "탐지 종류 표기 개선안의 확인 범위를 vmo_work_areas.csv 로 좁힘 readme 표기는 docstring 첫 줄에서 생성됨",
+  "title": "탐지 종류 표기 개선안의 확인 범위를 vmo_work_areas.csv 로 좁힘(README 표기는 docstring 첫 줄에서 생성됨)",
+  "evidence": "tools/Harness/README.md:150 자동 생성 안내, :483 toolhealth_scan.py 행에 T1~T5 없음. scripts/rules/inventory_check.py:263-278 docline 이 docstring 첫 줄을 150자까지 옮김",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py",
+    "tools/Harness/README.md"
+  ],
+  "before_after": "README 에도 표기가 필요할 때만 함. 전: docstring 첫 줄에 탐지 종류 표기 없음. 후: 첫 줄 앞 150자 안에 T1~T6 을 넣고 inventory_check.py --write-registry 로 README 다시 생성",
+  "verify": "python scripts/rules/inventory_check.py --write-registry 실행 뒤 README 의 toolhealth_scan.py 행에서 T1~T6 확인",
+  "rollback": "두 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130221219_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

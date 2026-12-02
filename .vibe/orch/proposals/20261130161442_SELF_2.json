@@ -1,0 +1,169 @@
+{
+  "id": "20261130161442_SELF_2",
+  "at": "2026-11-30T16:14:42+09:00",
+  "ms": 1796022882665,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/form_scen_gen.py|화면id를사내메뉴id로그대로씀sysnsysnsysn은tm",
+  "title": "사용자 지시 R309 같은 문제: tools/Harness/verify/form_scen_gen.py:1208 화면ID 를 사내 메뉴 ID 로 그대로 씀. SYS0019, SYS0020, SYS0021 은 tm 이 없어 1210행에서 TO-BE 메뉴 미등록이 되고 시나리오",
+  "evidence": "규칙 R309 \"화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠\" (원래 지시 2026-11-30 14:59 \"메뉴에 연결된 UI 확인했습니다. 메뉴에 연결된 SOURCE 로 연결해주세요.\") · tools/Harness/verify/form_scen_gen.py:1208 tm = tobe_menus().get((mid or tobe_of(asis)).upper())   # TO-BE 메뉴 ID(map_screen.csv AS-IS → TO-BE, 없으면 같은 ID)",
+  "targets": [
+    "tools/Harness/verify/form_scen_gen.py"
+  ],
+  "before_after": "tobe_menus() 를 찾기 전에 ui_design_split.csv meta_id 로 바꿈. tobe_of() 반환값에도 적용. 시나리오 파일의 화면ID 는 그대로 둠",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/form_scen_gen.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T14:21:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T14:22:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:17:35), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1421"
+    },
+    {
+      "at": "2026-12-01T14:23:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 14:25:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201142527_SELF"
+    },
+    {
+      "at": "2026-12-01T14:45:11+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_agent.js 실패: exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082)"
+    },
+    {
+      "at": "2026-12-01T14:45:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T14:45:11+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 는 묶음 지시(전체 시험은 VMO 게이트가 1회 실행)로 실행하지 않음. 웹뷰 파일이 아)"
+    },
+    {
+      "at": "2026-12-01T14:45:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 메뉴 연결(사내 DB 219건, build(asis=SCM0016/SCM0007/SCM0019, mid=SYS0019/SYS0020/SYS0021) 의 tobe): 반영 전(2026-12-01 14:23:44) 3건 빈 값 → 반영 뒤(14:24:38) 3건 USE_YN=Y, 라우트 batch-log, sms-setup, scp-if-blocking. tobe_of: SCM0016 은 SYS0019 → SCM0016, SCM0007 은 SYS0020 → SCM0007, SCM0019 는 SYS0021 → SCM0019. SSP002 · 변경 20개 파일 · 대상 목록 밖 변경 15개: Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+      "log": ".vibe\\logs\\2026-12-01T14-23-05_20261130161442SELF2_claude_orch.log",
+      "sec": 137,
+      "costUsd": 0.8648702,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:52:18+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T14:43:17+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠 규칙을 tools/Harness/verify/form_scen_gen.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R309|tools/Harness/verify/form_scen_gen.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796102493907,
+  "autoFp": "4117cba48a",
+  "applyStartMs": 1796102585162,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 지시(전체 시험은 VMO 게이트가 1회 실행)로 실행하지 않음. 웹뷰 파일이 아니어서 t_webview_syntax.js 는 해당 없음. 대신 form_scen_gen.py --selftest 실행: [selftest] PASS",
+      "status": "closed",
+      "at": "2026-12-01T14:25:27+09:00",
+      "closedAt": "2026-12-01T14:52:18+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T14:43:17+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T14:25:27+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1421",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796103911584,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시(전체 시험은 VMO 게이트가 1회 실행)로 실행하지 않음. 웹뷰 파일이 아니어서 t_webview_syntax.js 는 해당 없음. 대신 form_scen_gen.py --selftest 실행: [selftest] PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/form_scen_gen.py"
+    ],
+    "verify_result": "메뉴 연결(사내 DB 219건, build(asis=SCM0016/SCM0007/SCM0019, mid=SYS0019/SYS0020/SYS0021) 의 tobe): 반영 전(2026-12-01 14:23:44) 3건 빈 값 → 반영 뒤(14:24:38) 3건 USE_YN=Y, 라우트 batch-log, sms-setup, scp-if-blocking. tobe_of: SCM0016 은 SYS0019 → SCM0016, SCM0007 은 SYS0020 → SCM0007, SCM0019 는 SYS0021 → SCM0019. SSP0020(활성 8, 보류 7), DMF0043 결과 변화 없음. python tools/Harness/verify/form_scen_gen.py --selftest: 반영 전 첫 실행 PermissionError map_screen.csv(원인 미확인), 재실행 [selftest] PASS → 반영 뒤 [selftest] PASS(14:25:05 종료, 대응 검사 4건 포함). CRLF 1513/LF 1513 → 1525/1525. pyflakes 실행 출력 없음. 백업과 차이 16줄 추가, 4줄 삭제.",
+    "note": "meta_of() 추가, tobe_of() 반환값과 1208행에 적용. 자기 시험에 대응 4건 추가. 3화면은 폼 저장 시나리오가 반영 전후 0건이라 시나리오 건수 변화 없음. 화면ID 로 build 하면 AS-IS 사실 없음(Doc/asisfacts/screens/SYS0019 등)이라 실측 때 AS-IS ID 를 직접 넘김. 임시 파일 C:/Users/LG/AppData/Local/Temp/fsg_probe_r309.py 삭제는 권한 차단으로 하지 못함.",
+    "followups": [
+      {
+        "title": "form_scen_gen.py 권한 검사 시나리오의 메뉴 ID 도 meta_id 로 바꿈",
+        "evidence": "build() 의 auth_role_key(mid or tobe_of(asis), asis) 와 그 note 는 mid 를 그대로 btn_auth.csv mnu_id 와 비교함. 이번 안의 범위(tobe_menus 조회, tobe_of 반환값) 밖이라 고치지 않음",
+        "targets": [
+          "tools/Harness/verify/form_scen_gen.py"
+        ],
+        "before_after": "mid or tobe_of(asis) → meta_of(mid) if mid else tobe_of(asis) (2곳)",
+        "verify": "python tools/Harness/verify/form_scen_gen.py --selftest",
+        "rollback": "해당 2곳 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130161442_SELF_2"
+}

@@ -18,12 +18,25 @@ try {
 { const origR = fs.renameSync; let n = 0; const t1 = f + '.t'; fs.writeFileSync(t1, 'r');
   try { fs.renameSync = (...a) => { if (++n < 2) { const e = new Error('EPERM'); e.code = 'EPERM'; throw e; } return origR(...a); }; r.renameSyncRetry(t1, f); } finally { fs.renameSync = origR; }
   chk('renameSyncRetry: EPERM 1번 뒤 성공', n === 2 && fs.readFileSync(f, 'utf8') === 'r', `시도 ${n}`); }
+{ // 2026-12-01 개선안 20261130235424_SELF: writeFileAtomic = 임시 파일에 쓰고 바꾸기, 바꾸기 실패면 직접 쓰기 1번
+  const origR = fs.renameSync; const left = () => fs.readdirSync(path.dirname(f)).filter(n => /\.t$/.test(n)).length; const err = c => { const e = new Error(c); e.code = c; return e; };
+  fs.writeFileSync(f, 'old');
+  let direct = 0; let threw = '';
+  try { fs.writeFileSync = (p, ...a) => { if (p === f) { direct++; throw err('UNKNOWN'); } return orig(p, ...a); }; try { r.writeFileAtomic(f, 'n1', 'utf8'); } catch (e) { threw = e.code; } } finally { fs.writeFileSync = orig; }
+  chk('writeFileAtomic: 대상 직접 열기가 UNKNOWN 이어도 바꾸기로 저장', !threw && direct === 0 && fs.readFileSync(f, 'utf8') === 'n1' && left() === 0, `직접 쓰기 ${direct}`);
+  let rn = 0; direct = 0; threw = '';
+  try { fs.renameSync = () => { rn++; throw err('EPERM'); }; fs.writeFileSync = (p, ...a) => { if (p === f) direct++; return orig(p, ...a); }; try { r.writeFileAtomic(f, 'n2', 'utf8'); } catch (e) { threw = e.code; } } finally { fs.renameSync = origR; fs.writeFileSync = orig; }
+  chk('writeFileAtomic: 바꾸기가 계속 EPERM = 직접 쓰기 1번', !threw && rn === 6 && direct === 1 && fs.readFileSync(f, 'utf8') === 'n2' && left() === 0, `바꾸기 ${rn} 직접 쓰기 ${direct}`);
+  rn = 0; direct = 0; let eo = null;
+  try { fs.renameSync = () => { rn++; throw err('EPERM'); }; fs.writeFileSync = (p, ...a) => { if (p === f) { direct++; throw err('UNKNOWN'); } return orig(p, ...a); }; try { r.writeFileAtomic(f, 'n3', 'utf8'); } catch (e) { eo = e; } } finally { fs.renameSync = origR; fs.writeFileSync = orig; }
+  chk('writeFileAtomic: 둘 다 실패 = e.retry 붙여 던짐, 임시 파일 0개, 종전 내용 그대로', !!eo && eo.code === 'UNKNOWN' && !!eo.retry && eo.retry.tries === 7 && direct === 1 && fs.readFileSync(f, 'utf8') === 'n2' && left() === 0, JSON.stringify(eo && eo.retry));
+}
 // 2026-11-27 개선안 20261127222932_SELF: 파일 안 어딘가에 재시도 문자열이 있는지만 보던 것을 쓰기 함수(writeJson, writeText, writeAll) 정의 줄 검사로 바꿈, orch-selfcheck.js 추가
 for (const m of ['orch-improve.js', 'orch-history.js', 'orch-watch.js', 'orch-ladder.js', 'orch-usercheck.js', 'orch-userrule.js', 'orch-checkerscan.js', 'orch-consult.js', 'orch-worklist.js', 'orch-agent.js', 'history.js', 'workbench.js', 'orch-vision.js', 'orch-ledger.js', 'orch-selfcheck.js']) {
   const src = fs.readFileSync(path.join(dir, m), 'utf8');
   const defs = src.split(/\r?\n/).filter(l => /^\s*(const|function)\s+(writeJson|writeText|writeAll)\b/.test(l));
   const direct = defs.filter(l => /\bfs\.writeFileSync\(/.test(l));
-  chk(`${m} 가 재시도 쓰기를 씀`, src.includes("require('./fs-retry').writeFileSyncRetry") && direct.length === 0, `쓰기 함수 정의 ${defs.length}줄${direct.length ? ' · fs.writeFileSync 바로 씀 ' + direct.length + '줄' : ''}`);
+  chk(`${m} 가 재시도 쓰기를 씀`, /require\('\.\/fs-retry'\)(?:\.writeFileSyncRetry|\.writeFileAtomic|; \(fr\.writeFileAtomic \|\| fr\.writeFileSyncRetry\)\()/.test(src) && direct.length === 0, `쓰기 함수 정의 ${defs.length}줄${direct.length ? ' · fs.writeFileSync 바로 씀 ' + direct.length + '줄' : ''}`);
 }
 { // 2026-11-27 개선안 20261127212408_SELF: orch-*.js 'const writeJson =' 정의 본문이 대상 파일을 fs.writeFileSync 로 바로 쓰면 FAIL(임시 '.t' 파일 쓰기 뒤 바꾸기는 허용)
   const bad = []; let seen = 0;

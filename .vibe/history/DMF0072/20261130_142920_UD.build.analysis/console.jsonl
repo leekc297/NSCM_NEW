@@ -1,0 +1,9 @@
+{"t":1796016560017,"m":{"type":"out","stream":"task","text":"▶ 분석서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build DMF0072 --part analysis\n","cls":"cmd"}}
+{"t":1796016560610,"m":{"type":"out","stream":"task","text":"== DMF0072 analysis 검사: 고칠 것 0건 (AS-IS 항목 59, TO-BE 항목 43)\n","cls":""}}
+{"t":1796016560735,"m":{"type":"out","stream":"task","text":"[OK] Doc/화면분석서/DMF0072_NNMasterMapping_분석서_v1.0.xlsx (시트 7개, 27KB)\n","cls":""}}
+{"t":1796016560776,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T14-29-20_DMF0072_87_____Excel__________.log\n","cls":"ok"}}
+{"t":1796016560847,"m":{"type":"fb","state":"step","id":22,"no":4,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796016560851,"m":{"type":"out","stream":"task","text":"✅ [4/7] 분석서 Excel — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796016560851,"m":{"type":"out","stream":"task","text":"\n── [5/7] UI 설계 내용 작성\n","cls":"cmd"}}
+{"t":1796016560853,"m":{"type":"fb","state":"step","id":22,"no":5,"status":"RUN"}}
+{"t":1796016560856,"m":{"type":"out","stream":"task","text":"⏳ [5/7] UI 설계 내용 작성: 동시 AI Agent 세션 상한 2개 사용 중. 자리가 나면 진행합니다\n","cls":"warn"}}

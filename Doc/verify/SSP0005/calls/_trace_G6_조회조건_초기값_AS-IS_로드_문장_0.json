@@ -7,9 +7,9 @@
   "postData": "{\"fromDate\":\"\",\"offsetMonth\":\"\",\"timeZone\":\"\"}",
   "status": 200,
   "rows": 2,
-  "dur": 114,
-  "at": "2026-11-24T16:51:59.285Z",
-  "user": "seongwon.j",
+  "dur": 106,
+  "at": "2026-12-01T11:37:20.103Z",
+  "user": "brightboy",
   "test": "G6 조회조건 초기값 = AS-IS 로드 문장"
  },
  {
@@ -17,12 +17,12 @@
   "sheet": "calendar",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0005/calendar/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}",
+  "postData": "{\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}",
   "status": 200,
-  "rows": 437,
-  "dur": 111,
-  "at": "2026-11-24T16:51:59.441Z",
-  "user": "seongwon.j",
+  "rows": 436,
+  "dur": 91,
+  "at": "2026-12-01T11:37:20.227Z",
+  "user": "brightboy",
   "test": "G6 조회조건 초기값 = AS-IS 로드 문장"
  }
 ]

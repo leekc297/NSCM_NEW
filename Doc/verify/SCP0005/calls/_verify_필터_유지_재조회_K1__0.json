@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2196,
-  "at": "2026-11-27T02:02:09.619Z",
-  "user": "bindy122678",
+  "dur": 1378,
+  "at": "2026-11-30T13:25:40.667Z",
+  "user": "brightboy",
   "test": "필터 유지 재조회(K1)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 949,
-  "at": "2026-11-27T02:02:12.359Z",
-  "user": "bindy122678",
+  "dur": 542,
+  "at": "2026-11-30T13:25:43.389Z",
+  "user": "brightboy",
   "test": "필터 유지 재조회(K1)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 778,
-  "at": "2026-11-27T02:02:18.434Z",
-  "user": "bindy122678",
+  "dur": 741,
+  "at": "2026-11-30T13:25:47.267Z",
+  "user": "brightboy",
   "test": "필터 유지 재조회(K1)"
  }
 ]

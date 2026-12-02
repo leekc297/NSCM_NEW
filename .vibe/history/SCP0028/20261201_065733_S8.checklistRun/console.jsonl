@@ -1,0 +1,236 @@
+{"t":1796075853647,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SCP0028 --no-docs\n","cls":"cmd"}}
+{"t":1796075854270,"m":{"type":"out","stream":"task","text":"[작업 1/2] CheckList 전체(run_verify)\n","cls":""}}
+{"t":1796075854271,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SCP0028\n","cls":""}}
+{"t":1796075861779,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 06:57:33 · 7.8s · rc=0\n","cls":""}}
+{"t":1796075861783,"m":{"type":"out","stream":"task","text":"[selfcheck] quick · 7.7초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)\n","cls":""}}
+{"t":1796075861783,"m":{"type":"out","stream":"task","text":"[selfcheck] PASS → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796075861783,"m":{"type":"out","stream":"task","text":"[재개 거부] SCP0028: 재개 신호 없음(VM_RESUME=1, --resume 없음) → 처음부터 실행\n","cls":""}}
+{"t":1796075861787,"m":{"type":"out","stream":"task","text":"[VM_INNER] run_verify run_id=20261201065741\n","cls":""}}
+{"t":1796075863647,"m":{"type":"out","stream":"task","text":"== 화면 소스 Download & Merge SCP0028 · DB MODE · 대상 nscm-fe/features/shipping/src/pages/shipment-lot-size · 2026-12-01 06:57:43 ==\n","cls":""}}
+{"t":1796075863647,"m":{"type":"out","stream":"task","text":"[세부 1/2] 공통 최신 받기 + 파일별 판정(미리보기 · 파일 변경 없음)\n","cls":""}}
+{"t":1796075863991,"m":{"type":"out","stream":"task","text":"⬇️ git fetch https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git (계정 gyucheollee297) …\n","cls":""}}
+{"t":1796075866662,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866662,"m":{"type":"out","stream":"task","text":"기준선 6f99270c0 → 최신 651891b2f 2026-11-30 18:02 eunjoo_hwang feat(SCP0126): 셀 콤보 드롭다운 화살표 — 상주 DataMap 전환 · 신규 커밋 100\n","cls":""}}
+{"t":1796075866662,"m":{"type":"out","stream":"task","text":"[FE] 대상 1건 분류 중 …\n","cls":""}}
+{"t":1796075866662,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"     15  동일\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"      1  공통 변경분 — 공통 원문 적용(로컬 보호 안 함)\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 15 · 결정 대기 0\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866951,"m":{"type":"out","stream":"task","text":"미리보기 → C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261201_065743.md\n","cls":""}}
+{"t":1796075866962,"m":{"type":"out","stream":"task","text":"[세부 2/2] 적용 — 공통 651891b2f · 공통 원문 1 · 병합 0 · 삭제 0\n","cls":""}}
+{"t":1796075867705,"m":{"type":"out","stream":"task","text":"기준선 6f99270c0 → 최신 651891b2f 2026-11-30 18:02 eunjoo_hwang feat(SCP0126): 셀 콤보 드롭다운 화살표 — 상주 DataMap 전환 · 신규 커밋 100\n","cls":""}}
+{"t":1796075867705,"m":{"type":"out","stream":"task","text":"[FE] 대상 1건 분류 중 …\n","cls":""}}
+{"t":1796075867705,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796075870353,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075870353,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796075870354,"m":{"type":"out","stream":"task","text":"     15  동일\n","cls":""}}
+{"t":1796075870354,"m":{"type":"out","stream":"task","text":"      1  공통 변경분 — 공통 원문 적용(로컬 보호 안 함)\n","cls":""}}
+{"t":1796075870354,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 15 · 결정 대기 0\n","cls":""}}
+{"t":1796075870354,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796075870354,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075870354,"m":{"type":"out","stream":"task","text":"✅ 일부 경로 적용 완료(기준선 미갱신 · 대상 features/shipping/src/pages/shipment-lot-size) — 보고 C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261201_065747\\README.md\n","cls":""}}
+{"t":1796075870363,"m":{"type":"out","stream":"task","text":"@@LINK 📄 화면 소스 받기 보고|C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261201_065747\\README.md\n","cls":""}}
+{"t":1796075870363,"m":{"type":"out","stream":"task","text":"[OK] SCP0028 화면 소스 받음 — 공통 원문 1 · 병합 0 · 삭제 0 · 백업 C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261201_065747\n","cls":""}}
+{"t":1796075870374,"m":{"type":"out","stream":"task","text":"== UI CheckList SCP0028 (AS-IS SCP0028) ==\n","cls":""}}
+{"t":1796075870374,"m":{"type":"out","stream":"task","text":"[시간] screen_sync.py · 시작 06:57:43 · 6.8s · rc=0\n","cls":""}}
+{"t":1796075874779,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:57:50 진입 확인 작업자 1 · CPU 59.9% · 여유 메모리 3977MB · claude 20개 2290MB · node 7개 · 브라우저 22개 1142MB · java 2002MB\n","cls":""}}
+{"t":1796075875246,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075875247,"m":{"type":"out","stream":"task","text":"Running 1 test using 1 worker\n","cls":""}}
+{"t":1796075875247,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075885149,"m":{"type":"out","stream":"task","text":"[진입 확인] SCP0028 열림 · http://127.0.0.1:5173/view/SCP0028\n","cls":""}}
+{"t":1796075885369,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_open.spec.ts:15:7 › 진입 확인 SCP0028 @open › 화면 열기 1회 (4.7s)\n","cls":""}}
+{"t":1796075886098,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075886099,"m":{"type":"out","stream":"task","text":"  1 passed (11.2s)\n","cls":""}}
+{"t":1796075886117,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 15.6s · 열림\n","cls":""}}
+{"t":1796075886117,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 시작 06:57:50 · 15.7s · rc=0\n","cls":""}}
+{"t":1796075886946,"m":{"type":"out","stream":"task","text":"[DB 감시] 실행 중(pid 33860)\n","cls":""}}
+{"t":1796075886947,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075886947,"m":{"type":"out","stream":"task","text":"[단계1/8] 사전 작업(DB·Fact Pack·메타·스펙·smoke)\n","cls":""}}
+{"t":1796075889149,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075889149,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\prereq.py SCP0028 --asis SCP0028\n","cls":""}}
+{"t":1796075889207,"m":{"type":"out","stream":"task","text":"== UI CheckList 사전 작업 점검 SCP0028 (AS-IS SCP0028)\n","cls":""}}
+{"t":1796075889207,"m":{"type":"out","stream":"task","text":"  $ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\DbConn\\probe.py\n","cls":""}}
+{"t":1796075889845,"m":{"type":"out","stream":"task","text":"    [OK] asis: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV — DB=LGCE_SCMDEV server=zio now=2026-12-01 06:58:09 · SP 2456 (0.1s)\n","cls":""}}
+{"t":1796075889845,"m":{"type":"out","stream":"task","text":"    [OK] tobe: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 — DB=ZIOUI1 host=localhost schema=SCM_MGR now=2026-12-01 06:58:09 · PKG/PROC 1123 · 사용 메뉴 183 (0.4s)\n","cls":""}}
+{"t":1796075889845,"m":{"type":"out","stream":"task","text":"    리포트: C:\\Projects\\NSCM\\Doc\\db\\probe_20261201_065809.md\n","cls":""}}
+{"t":1796075889846,"m":{"type":"out","stream":"task","text":"[세부 1/10] DB 접속(AS-IS MSSQL · TO-BE Oracle) — OK\n","cls":""}}
+{"t":1796075889846,"m":{"type":"out","stream":"task","text":"[OK] DB 접속(AS-IS MSSQL · TO-BE Oracle) — 전부 접속\n","cls":""}}
+{"t":1796075889846,"m":{"type":"out","stream":"task","text":"[세부 2/10] AS-IS Fact Pack(SCP0028) — OK\n","cls":""}}
+{"t":1796075889846,"m":{"type":"out","stream":"task","text":"[OK] AS-IS Fact Pack(SCP0028) — controls.csv, actions.csv, files.csv, endpoints.csv 있음\n","cls":""}}
+{"t":1796075890126,"m":{"type":"out","stream":"task","text":"[WAIT] 다른 실행(PID 5944)이 tobe_meta 을 사용 중 — 끝나면 이어서 진행(최대 120분)\n","cls":""}}
+{"t":1796075925168,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:58:20 pre 작업자 1 · CPU 26.2% · 여유 메모리 6838MB · claude 20개 2290MB · node 3개 · 브라우저 22개 1142MB · java 2103MB\n","cls":""}}
+{"t":1796075925169,"m":{"type":"out","stream":"task","text":"[세부 3/10] TO-BE DB 메타(Doc/tobefacts/db) — DONE\n","cls":""}}
+{"t":1796075925170,"m":{"type":"out","stream":"task","text":"[DONE] TO-BE DB 메타(Doc/tobefacts/db) — 20시간 지난 메타 → 다시 export · 다른 실행(PID 5944)이 tobe_meta 생산 중이라 0분 대기\n","cls":""}}
+{"t":1796075925170,"m":{"type":"out","stream":"task","text":"  $ powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Projects\\NSCM\\tools\\TobeFacts\\run.ps1\n","cls":""}}
+{"t":1796075935409,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:58:50 pre 작업자 1 · CPU 85.1% · 여유 메모리 6264MB · claude 23개 3040MB · node 3개 · 브라우저 22개 1142MB · java 2218MB\n","cls":""}}
+{"t":1796075953123,"m":{"type":"out","stream":"task","text":"    3/3 화면별 Pack\n","cls":""}}
+{"t":1796075953123,"m":{"type":"out","stream":"task","text":"    Pack: 화면 207 → C:\\Projects\\NSCM\\Doc\\tobefacts\\screens\n","cls":""}}
+{"t":1796075953123,"m":{"type":"out","stream":"task","text":"    완료 5.5s → C:\\Projects\\NSCM\\Doc\\tobefacts\n","cls":""}}
+{"t":1796075953123,"m":{"type":"out","stream":"task","text":"    4/4 프레임워크·공통 카탈로그\n","cls":""}}
+{"t":1796075953123,"m":{"type":"out","stream":"task","text":"    framework: export 525 (component 71, constant 85, function 173, hook 27, store 27, type 108, class 3, enum 13, namespace-object 6, value 12) → C:\\Projects\\NSCM\\Doc\\tobefacts\\framework  · 카탈로그 C:\\Projects\\NSCM\\tools\\Harness\\rules/tobe_catalog.csv\n","cls":""}}
+{"t":1796075953123,"m":{"type":"out","stream":"task","text":"    완료: C:\\Projects\\NSCM\\Doc\\tobefacts  (화면별: C:\\Projects\\NSCM\\Doc\\tobefacts\\screens\\<MENU_ID>\\<MENU_ID>_summary.md)\n","cls":""}}
+{"t":1796075953124,"m":{"type":"out","stream":"task","text":"[세부 4/10] TO-BE 화면 인덱스(Doc/tobefacts/screens) — DONE\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[DONE] TO-BE 화면 인덱스(Doc/tobefacts/screens) — FE 소스가 인덱스보다 최신 → 재추출 · rc=0 · 34s · ojects\\NSCM\\Doc\\tobefacts 4/4 프레임워크·공통 카탈로그 framework: export 525 (component 71, constant 85, function 173, hook 27, store 27, type 108, class 3, enum 13, namespac\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[세부 5/10] FE 대조표(__asis-mapping__.md) — OK\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[OK] FE 대조표(__asis-mapping__.md) — nscm-fe\\features\\shipping\\src\\pages\\shipment-lot-size\\__asis-mapping__.md\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[세부 6/10] 조회조건 기준표(search_cond.csv) — MANUAL\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[MANUAL] 조회조건 기준표(search_cond.csv) — 기준표 xlsx 에 이 화면 행 없음 — 조회조건 순서·라벨(CR-071)은 AS-IS 기준으로만 판정. 기준표 xlsx 보강 후 build_search_cond.py\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[세부 7/10] 골든 케이스(golden_cases.csv) — OK\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[OK] 골든 케이스(golden_cases.csv) — 3건 있음\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[세부 8/10] E2E plan(Doc/gen/<ID>/e2e_plan.json) — OK\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[OK] E2E plan(Doc/gen/<ID>/e2e_plan.json) — 있음\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"  $ node C:\\Projects\\NSCM\\tools\\E2E\\gen-e2e.js SCP0028\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"    SCP0028 테스트 모드 admin (users.json screens) → 계정 2: jooyong026, zhangjiali\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"      SCP0028 → SCP0028  smoke/crud(save)/auth(2계정)/authcrud(기대 있음 2계정)  메타컬럼 Y\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"    스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projects\\NSCM\\Doc\\e2e\\specs  (계정×DIV 매트릭스 2행 · 색인 전체 29화면/35행)\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[세부 9/10] E2E 스펙(Doc/e2e/specs/<ID>.*) — DONE\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"[DONE] E2E 스펙(Doc/e2e/specs/<ID>.*) — rc=0 · 0s · SCP0028 테스트 모드 admin (users.json screens) → 계정 2: jooyong026, zhangjiali SCP0028 → SCP0028 smoke/crud(save)/auth(2계정)/authcrud(기대 있음 2계정) 메타컬럼 Y 스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\P\n","cls":""}}
+{"t":1796075953125,"m":{"type":"out","stream":"task","text":"  $ cmd /c C:\\Projects\\NSCM\\tools\\E2E\\run-e2e.cmd smoke SCP0028\n","cls":""}}
+{"t":1796075956338,"m":{"type":"out","stream":"task","text":"      code: 'UNKNOWN',\n","cls":""}}
+{"t":1796075956338,"m":{"type":"out","stream":"task","text":"      syscall: 'open',\n","cls":""}}
+{"t":1796075956338,"m":{"type":"out","stream":"task","text":"      path: 'C:\\\\Projects\\\\NSCM\\\\Doc\\\\e2e\\\\specs\\\\SCP0028.plan.json'\n","cls":""}}
+{"t":1796075956338,"m":{"type":"out","stream":"task","text":"    }\n","cls":""}}
+{"t":1796075956338,"m":{"type":"out","stream":"task","text":"    \n","cls":""}}
+{"t":1796075956338,"m":{"type":"out","stream":"task","text":"    Node.js v24.22.2\n","cls":""}}
+{"t":1796075956339,"m":{"type":"out","stream":"task","text":"[세부 10/10] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — FAIL\n","cls":""}}
+{"t":1796075956340,"m":{"type":"out","stream":"task","text":"[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node:internal/modules/cjs/\n","cls":""}}
+{"t":1796075956340,"m":{"type":"out","stream":"task","text":"== 사전 작업 {'OK': 5, 'DONE': 3, 'MANUAL': 1, 'FAIL': 1} → C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\prereq.json\n","cls":""}}
+{"t":1796075956350,"m":{"type":"out","stream":"task","text":"[시간] prereq.py · 시작 06:58:09 · 67.2s · rc=6\n","cls":""}}
+{"t":1796075956367,"m":{"type":"out","stream":"task","text":"[FAIL] 사전 작업 미충족 — Doc/verify/SCP0028/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n","cls":""}}
+{"t":1796075956367,"m":{"type":"out","stream":"task","text":"[부하 기록 요약] 표본 3개(30초마다, 미측정 0개) · CPU 중앙값 59.9% 최대 85.1% · 여유 메모리 최소 3977MB 중앙값 6264MB · 3072MB 미만 표본 0개 · claude 최대 23개 3040MB · 기록 Doc\\verify\\SCP0028\\e2e\\load_samples.csv\n","cls":""}}
+{"t":1796075956367,"m":{"type":"out","stream":"task","text":"[시간] 단계 pre 끝 · 1.2분\n","cls":""}}
+{"t":1796075956408,"m":{"type":"out","stream":"task","text":"[WARN] 시간 기록 빈틈: E2E 시험 1건이 돌았는데 e2e 단계 행 없음(단계 밖 0.1분)\n","cls":""}}
+{"t":1796075956412,"m":{"type":"out","stream":"task","text":"[시간] 단계별 도구 시간 합 — pre 1.6분 · 전체 1.6분 → Doc\\verify\\SCP0028\\_timing.csv\n","cls":""}}
+{"t":1796075956413,"m":{"type":"out","stream":"task","text":"[시간] 단계별 실제 경과 — pre 1.2분 · 합 1.2분\n","cls":""}}
+{"t":1796075956413,"m":{"type":"out","stream":"task","text":"[시간] 실제 경과 1.7분 · 단계 밖(기록 없음) 0.5분\n","cls":""}}
+{"t":1796075956424,"m":{"type":"out","stream":"task","text":"[INFO] 시험 데이터 구간 잠금 해제 — _run.dbwin.SCP0028.lock\n","cls":""}}
+{"t":1796075956445,"m":{"type":"out","stream":"task","text":"[시간] checklist:측정(전체) · 시작 06:57:33 · 102.7초 · rc=6\n","cls":""}}
+{"t":1796075956446,"m":{"type":"out","stream":"task","text":"[작업 2/2] 미검증 분류(unverified_resolve)\n","cls":""}}
+{"t":1796075956447,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\unverified_resolve.py SCP0028\n","cls":""}}
+{"t":1796075956586,"m":{"type":"out","stream":"task","text":"== 미검증 해소 1단계(분류·자동 재측정) SCP0028 · 라운드 1 · 2026-12-01 06:59:16 ==\n","cls":""}}
+{"t":1796075956590,"m":{"type":"out","stream":"task","text":"[세부 1/3] 분류: 미검증 105행 · 담당 집계 101 · 자동 4\n","cls":""}}
+{"t":1796075956590,"m":{"type":"out","stream":"task","text":"[세부 2/3] 자동 재측정\n","cls":""}}
+{"t":1796075956590,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\row_run.py SCP0028 V-6259d313,V-e06a0981,V-597f4433,V-8ab368de\n","cls":""}}
+{"t":1796075956867,"m":{"type":"out","stream":"task","text":"== 행 단위 측정 SCP0028 · 4행 · e2e 4 · 2026-12-01 06:59:16 ==\n","cls":""}}
+{"t":1796075958790,"m":{"type":"out","stream":"task","text":"[INFO] 시험 대응표 없는 행 4(2026-11-25 이전 결과) → 규칙 소유 분석으로 고름: V-6259d313, V-e06a0981, V-597f4433, V-8ab368de\n","cls":""}}
+{"t":1796075958790,"m":{"type":"out","stream":"task","text":"[INFO] 시험 4개: W4d 잔여 판정필요 실측 | W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행) | 그리드 컬럼 프로브 | 입력 검증 저장(E1 음수·소수·E2 날짜·E5 콤보)\n","cls":""}}
+{"t":1796075958790,"m":{"type":"out","stream":"task","text":"$ node node_modules\\@playwright\\test\\cli.js test _verify _trace --grep W4d\\ 잔여\\ 판정필요\\ 실측|W5\\ 컬럼\\ 대상\\ 검사\\ —\\ H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4\\(TRACE\\ 행\\)|그리드\\ 컬럼\\ 프로브|입력\\ 검증\\ 저장\\(E1\\ 음수·소수·E2\\ 날짜·E5\\ 콤보\\) --workers 1 --reporter=list,json\n","cls":""}}
+{"t":1796075961559,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075961560,"m":{"type":"out","stream":"task","text":"Running 4 tests using 1 worker\n","cls":""}}
+{"t":1796075961560,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075965063,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_trace.spec.ts:966:7 › 검증엔진 SCP0028 @trace › W5 컬럼 대상 검사 — H5·A5·H2·D1·D5·E1·D4·C3·C2·C6·F4(TRACE 행) (233ms)\n","cls":""}}
+{"t":1796075986910,"m":{"type":"out","stream":"task","text":"[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n","cls":""}}
+{"t":1796075990901,"m":{"type":"out","stream":"task","text":"  ok 2 [chromium] › ..\\..\\Doc\\e2e\\specs\\_trace.spec.ts:2739:7 › 검증엔진 SCP0028 @trace › W4d 잔여 판정필요 실측 (23.5s)\n","cls":""}}
+{"t":1796075999067,"m":{"type":"out","stream":"task","text":"[lap] 기존행 편집(D1) 5s\n","cls":""}}
+{"t":1796075999099,"m":{"type":"out","stream":"task","text":"[lap] 신규행 5s\n","cls":""}}
+{"t":1796076004936,"m":{"type":"out","stream":"task","text":"[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n","cls":""}}
+{"t":1796076006028,"m":{"type":"out","stream":"task","text":"[lap] 입력 프로브 행 12s\n","cls":""}}
+{"t":1796076006028,"m":{"type":"out","stream":"task","text":"[lap] 연쇄 프로브 행 12s\n","cls":""}}
+{"t":1796076006028,"m":{"type":"out","stream":"task","text":"[lap] 콤보 후보+재편집 12s\n","cls":""}}
+{"t":1796076006028,"m":{"type":"out","stream":"task","text":"[lap] E1 12s\n","cls":""}}
+{"t":1796076019847,"m":{"type":"out","stream":"task","text":"[lap] H13 26s\n","cls":""}}
+{"t":1796076019847,"m":{"type":"out","stream":"task","text":"[lap] E2 26s\n","cls":""}}
+{"t":1796076019847,"m":{"type":"out","stream":"task","text":"[lap] C3 26s\n","cls":""}}
+{"t":1796076019847,"m":{"type":"out","stream":"task","text":"[lap] D5 26s\n","cls":""}}
+{"t":1796076019847,"m":{"type":"out","stream":"task","text":"[lap] K5 26s\n","cls":""}}
+{"t":1796076019856,"m":{"type":"out","stream":"task","text":"[lap] H2 26s\n","cls":""}}
+{"t":1796076019856,"m":{"type":"out","stream":"task","text":"[lap] A2 26s\n","cls":""}}
+{"t":1796076019856,"m":{"type":"out","stream":"task","text":"[lap] C2 26s\n","cls":""}}
+{"t":1796076019866,"m":{"type":"out","stream":"task","text":"[lap] C6 26s\n","cls":""}}
+{"t":1796076019866,"m":{"type":"out","stream":"task","text":"[lap] E5 26s\n","cls":""}}
+{"t":1796076019866,"m":{"type":"out","stream":"task","text":"[lap] E7 26s\n","cls":""}}
+{"t":1796076020069,"m":{"type":"out","stream":"task","text":"  ok 3 [chromium] › ..\\..\\Doc\\e2e\\specs\\_verify.spec.ts:458:65 › 정합검증 SCP0028 @verify › 그리드 컬럼 프로브 — 표시(A5)·기존행/신규행 편집(D1)·입력 후 재편집·콤보 후보(B1·B2)·숫자(E1)·날짜(E2)·다국어(I2) (26.3s)\n","cls":""}}
+{"t":1796076022574,"m":{"type":"out","stream":"task","text":"  ok 4 [chromium] › ..\\..\\Doc\\e2e\\specs\\_verify.spec.ts:2415:7 › 정합검증 SCP0028 @verify › 입력 검증 저장(E1 음수·소수·E2 날짜·E5 콤보) (179ms)\n","cls":""}}
+{"t":1796076022858,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076022858,"m":{"type":"out","stream":"task","text":"  4 passed (1.1m)\n","cls":""}}
+{"t":1796076022907,"m":{"type":"out","stream":"task","text":"[시간] playwright · 64.1s · rc=0\n","cls":""}}
+{"t":1796076022907,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\db_orphan_sessions.py SCP0028 --kill\n","cls":""}}
+{"t":1796076023267,"m":{"type":"out","stream":"task","text":"[실측 2026-12-01 07:00:23] SCP0028: 이 PC=LEE-03 · 화면 PKG=PKG_SCP0028 · 10분 이상 실행 중이거나 잠금 대기인 세션 0개 · 종료 대상 0개(기준 1800초)\n","cls":""}}
+{"t":1796076023303,"m":{"type":"out","stream":"task","text":"[시간] db_orphan_sessions · 0.4s · rc=0\n","cls":""}}
+{"t":1796076023303,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\restore_touched.py SCP0028 --keep-trace\n","cls":""}}
+{"t":1796076023359,"m":{"type":"out","stream":"task","text":"[restore_touched] SCP0028: 기록 없음\n","cls":""}}
+{"t":1796076023367,"m":{"type":"out","stream":"task","text":"[시간] restore_touched · 0.1s · rc=0\n","cls":""}}
+{"t":1796076023367,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\cleanup_marker.py SCP0028\n","cls":""}}
+{"t":1796076023428,"m":{"type":"out","stream":"task","text":"SCP0028: editonly — 삭제 정리 대상 없음\n","cls":""}}
+{"t":1796076023435,"m":{"type":"out","stream":"task","text":"[시간] cleanup_marker · 0.1s · rc=0\n","cls":""}}
+{"t":1796076023435,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SCP0028 --asis SCP0028 --to-ledger\n","cls":""}}
+{"t":1796076025781,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 343행(원장 연결 없던 검사 인스턴스) — X-LOC:42 E4:26 D1:25 A1:21 X-ROW:21 D3:20 H2:16 A5:15 H5:14 M4:12 H3:12 G4:11 → C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\verify_ledger.csv\n","cls":""}}
+{"t":1796076025794,"m":{"type":"out","stream":"task","text":"SCP0028: 대조표 397행(FE 42 · 액션 355) → 인스턴스 393 — 행 미검증 278 · FAIL 80 · 검증완료 35 · 해당없음 4 | 인스턴스 NOT_RUN 136 · ERROR 112 · PASS 93 · REVIEW 18 · NA 18 · NOPATH 6 · WARN 6 · FAIL 4 → Doc/verify/SCP0028/mapping_trace.md\n","cls":""}}
+{"t":1796076025809,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 2.4s · rc=0\n","cls":""}}
+{"t":1796076025809,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\eg_ingest.py SCP0028\n","cls":""}}
+{"t":1796076025962,"m":{"type":"out","stream":"task","text":"[eg_ingest] 적용성 보충 844행 → {'Y': 246, 'N': 6, 'UNKNOWN': 40}\n","cls":""}}
+{"t":1796076025987,"m":{"type":"out","stream":"task","text":"[eg_ingest] SCP0028: 팝업 140건·권한 153건·SP 문구 0건 → 원장 행 292 · 결과 {'PASS': 247, 'NA': 36, 'FAIL': 3, '판정필요': 2, 'ERROR': 4} · 규칙 대응 없음 ['AFTER_SORT', 'CLOSE_KEEP', 'COMBO', 'COMBO_ALL', 'COMBO_ARG', 'NOSEL']\n","cls":""}}
+{"t":1796076025996,"m":{"type":"out","stream":"task","text":"[시간] eg_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796076025996,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\e2e_suite_ingest.py SCP0028\n","cls":""}}
+{"t":1796076026152,"m":{"type":"out","stream":"task","text":"[e2e_suite_ingest] SCP0028: E2E 기록 crud 1 · auth 2 · authcrud 2 → 원장 ES- 행 6 · {'PASS': 5, 'NA': 1}\n","cls":""}}
+{"t":1796076026161,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796076026161,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\judge.py SCP0028\n","cls":""}}
+{"t":1796076038654,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀\n","cls":""}}
+{"t":1796076039005,"m":{"type":"out","stream":"task","text":"SCP0028: 판정 반영 E2E 670 · META 2 · STATIC 0 · DEFECT 546 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · L1_SUBJECT 1 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 1 · SIMILAR_VERDICT 1 · ENGINE_FAIL_ERROR 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 8 · B6_NO_STD 1 · F10 3 · SORT 4 · SORT_ACTUAL 1 · A6_OFFPATH 0 · A7 2 · SAVE_AUDIT 6 · ALIGN 18 · POPUP_ARGS 3 · I3_LANG 1 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · POPUP_DATA 0 · W1 18 · SMOKE 5 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 0 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 6 · P32_REVIEW 0 · MS1 10 · PATH_GAP_ERROR 0 · REVIEW_SWEEP 10 · SORT_REVIEW 0 · INSERT_NOOP_NA 11 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 2 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 0 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 3 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 3 · INHERIT 2 · INHERIT_POPUP 12 · APPLICABLE_N 77 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 1 · BACKSTOP 0 · EVIDENCE_GATE 0 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 3 · DEDUP_INHERIT 1 · DEDUP_DIFF 0 · CRITERIA_NA 6 · CRITERIA_INHERIT 1 · GRID_ABSENT_CONTRADICT 1 · EVIDENCE_DUP_TRIM 38\n","cls":""}}
+{"t":1796076039005,"m":{"type":"out","stream":"task","text":"  결과 분포: ERROR 189 · FAIL 19 · NA 719 · PASS 757 · 판정필요 30\n","cls":""}}
+{"t":1796076039070,"m":{"type":"out","stream":"task","text":"[시간] judge.py · 12.9s · rc=0\n","cls":""}}
+{"t":1796076039201,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SCP0028 --asis SCP0028 --to-ledger\n","cls":""}}
+{"t":1796076041574,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 325행(원장 연결 없던 검사 인스턴스) — X-LOC:42 E4:26 A1:21 X-ROW:21 D3:20 D1:19 A5:15 H2:15 H5:14 H3:12 F4:11 DB-SYN:11 → C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\verify_ledger.csv\n","cls":""}}
+{"t":1796076041590,"m":{"type":"out","stream":"task","text":"SCP0028: 대조표 397행(FE 42 · 액션 355) → 인스턴스 393 — 행 미검증 197 · FAIL 101 · 검증완료 95 · 해당없음 4 | 인스턴스 PASS 186 · NA 83 · ERROR 73 · FAIL 33 · REVIEW 18 → Doc/verify/SCP0028/mapping_trace.md\n","cls":""}}
+{"t":1796076041604,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 2.4s · rc=0\n","cls":""}}
+{"t":1796076041604,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\eg_ingest.py SCP0028\n","cls":""}}
+{"t":1796076041879,"m":{"type":"out","stream":"task","text":"[eg_ingest] 적용성 보충 617행 → {'Y': 246, 'N': 6, 'UNKNOWN': 40}\n","cls":""}}
+{"t":1796076041909,"m":{"type":"out","stream":"task","text":"[eg_ingest] SCP0028: 팝업 140건·권한 153건·SP 문구 0건 → 원장 행 292 · 결과 {'PASS': 247, 'NA': 36, 'FAIL': 3, '판정필요': 2, 'ERROR': 4} · 규칙 대응 없음 ['AFTER_SORT', 'CLOSE_KEEP', 'COMBO', 'COMBO_ALL', 'COMBO_ARG', 'NOSEL']\n","cls":""}}
+{"t":1796076041923,"m":{"type":"out","stream":"task","text":"[시간] eg_ingest.py · 0.3s · rc=0\n","cls":""}}
+{"t":1796076041923,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\e2e_suite_ingest.py SCP0028\n","cls":""}}
+{"t":1796076042188,"m":{"type":"out","stream":"task","text":"[e2e_suite_ingest] SCP0028: E2E 기록 crud 1 · auth 2 · authcrud 2 → 원장 ES- 행 6 · {'PASS': 5, 'NA': 1}\n","cls":""}}
+{"t":1796076042198,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite_ingest.py · 0.3s · rc=0\n","cls":""}}
+{"t":1796076042198,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\judge.py SCP0028\n","cls":""}}
+{"t":1796076055404,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀\n","cls":""}}
+{"t":1796076055405,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반영 실패: [Errno 22] Invalid argument: 'C:\\\\Projects\\\\NSCM\\\\Doc\\\\verify\\\\SCP0028\\\\llm_review_base.json'\n","cls":""}}
+{"t":1796076055691,"m":{"type":"out","stream":"task","text":"SCP0028: 판정 반영 E2E 670 · META 2 · STATIC 0 · DEFECT 554 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · L1_SUBJECT 1 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 1 · SIMILAR_VERDICT 1 · ENGINE_FAIL_ERROR 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · B6_NO_STD 1 · F10 3 · SORT 4 · SORT_ACTUAL 1 · A6_OFFPATH 0 · A7 2 · SAVE_AUDIT 6 · ALIGN 18 · POPUP_ARGS 3 · I3_LANG 1 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · POPUP_DATA 0 · W1 18 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 0 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 6 · P32_REVIEW 0 · MS1 10 · PATH_GAP_ERROR 0 · REVIEW_SWEEP 10 · SORT_REVIEW 0 · INSERT_NOOP_NA 11 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 2 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 0 · CR071_COND_NA 0 · DESIGN_NA 1 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 2 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 2 · INHERIT_POPUP 12 · APPLICABLE_N 78 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 1 · BACKSTOP 0 · EVIDENCE_GATE 0 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 3 · DEDUP_INHERIT 1 · DEDUP_DIFF 0 · CRITERIA_NA 1 · CRITERIA_INHERIT 0 · GRID_ABSENT_CONTRADICT 1 · EVIDENCE_DUP_TRIM 58\n","cls":""}}
+{"t":1796076055691,"m":{"type":"out","stream":"task","text":"  결과 분포: ERROR 116 · FAIL 38 · NA 734 · PASS 783 · 판정필요 25\n","cls":""}}
+{"t":1796076055765,"m":{"type":"out","stream":"task","text":"[시간] judge.py · 13.6s · rc=0\n","cls":""}}
+{"t":1796076055786,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SCP0028 --asis SCP0028 --to-ledger\n","cls":""}}
+{"t":1796076059179,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 325행(원장 연결 없던 검사 인스턴스) — X-LOC:42 E4:26 A1:21 X-ROW:21 D3:20 D1:19 A5:15 H2:15 H5:14 H3:12 F4:11 DB-SYN:11 → C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\verify_ledger.csv\n","cls":""}}
+{"t":1796076059193,"m":{"type":"out","stream":"task","text":"SCP0028: 대조표 397행(FE 42 · 액션 355) → 인스턴스 393 — 행 미검증 193 · FAIL 101 · 검증완료 99 · 해당없음 4 | 인스턴스 PASS 217 · NA 88 · ERROR 34 · FAIL 33 · REVIEW 20 · NOPATH 1 → Doc/verify/SCP0028/mapping_trace.md\n","cls":""}}
+{"t":1796076059207,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 3.4s · rc=0\n","cls":""}}
+{"t":1796076059207,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\eg_ingest.py SCP0028\n","cls":""}}
+{"t":1796076059408,"m":{"type":"out","stream":"task","text":"[eg_ingest] 적용성 보충 617행 → {'Y': 246, 'N': 6, 'UNKNOWN': 40}\n","cls":""}}
+{"t":1796076059441,"m":{"type":"out","stream":"task","text":"[eg_ingest] SCP0028: 팝업 140건·권한 153건·SP 문구 0건 → 원장 행 292 · 결과 {'PASS': 247, 'NA': 36, 'FAIL': 3, '판정필요': 2, 'ERROR': 4} · 규칙 대응 없음 ['AFTER_SORT', 'CLOSE_KEEP', 'COMBO', 'COMBO_ALL', 'COMBO_ARG', 'NOSEL']\n","cls":""}}
+{"t":1796076059452,"m":{"type":"out","stream":"task","text":"[시간] eg_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796076059452,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\e2e_suite_ingest.py SCP0028\n","cls":""}}
+{"t":1796076059648,"m":{"type":"out","stream":"task","text":"[e2e_suite_ingest] SCP0028: E2E 기록 crud 1 · auth 2 · authcrud 2 → 원장 ES- 행 6 · {'PASS': 5, 'NA': 1}\n","cls":""}}
+{"t":1796076059658,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796076059658,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\judge.py SCP0028\n","cls":""}}
+{"t":1796076070517,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀\n","cls":""}}
+{"t":1796076070766,"m":{"type":"out","stream":"task","text":"SCP0028: 판정 반영 E2E 670 · META 2 · STATIC 0 · DEFECT 554 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · L1_SUBJECT 1 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 1 · SIMILAR_VERDICT 2 · ENGINE_FAIL_ERROR 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · B6_NO_STD 1 · F10 3 · SORT 4 · SORT_ACTUAL 1 · A6_OFFPATH 0 · A7 2 · SAVE_AUDIT 6 · ALIGN 18 · POPUP_ARGS 3 · I3_LANG 1 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · POPUP_DATA 0 · W1 18 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 0 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 6 · P32_REVIEW 0 · MS1 10 · PATH_GAP_ERROR 0 · REVIEW_SWEEP 12 · SORT_REVIEW 0 · INSERT_NOOP_NA 11 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 2 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 0 · CR071_COND_NA 0 · DESIGN_NA 1 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 1 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 2 · INHERIT_POPUP 12 · APPLICABLE_N 78 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 1 · BACKSTOP 0 · EVIDENCE_GATE 0 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 3 · DEDUP_INHERIT 1 · DEDUP_DIFF 0 · CRITERIA_NA 1 · CRITERIA_INHERIT 0 · GRID_ABSENT_CONTRADICT 1 · EVIDENCE_DUP_TRIM 57\n","cls":""}}
+{"t":1796076070766,"m":{"type":"out","stream":"task","text":"  결과 분포: ERROR 94 · FAIL 38 · NA 734 · PASS 806 · 판정필요 24\n","cls":""}}
+{"t":1796076070829,"m":{"type":"out","stream":"task","text":"[시간] judge.py · 11.2s · rc=0\n","cls":""}}
+{"t":1796076070847,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SCP0028 --asis SCP0028\n","cls":""}}
+{"t":1796076071923,"m":{"type":"out","stream":"task","text":"SCP0028: 대조표 397행(FE 42 · 액션 355) → 인스턴스 393 — 행 미검증 193 · FAIL 101 · 검증완료 99 · 해당없음 4 | 인스턴스 PASS 217 · NA 88 · ERROR 37 · FAIL 33 · REVIEW 18 → Doc/verify/SCP0028/mapping_trace.md\n","cls":""}}
+{"t":1796076071939,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 1.1s · rc=0\n","cls":""}}
+{"t":1796076071939,"m":{"type":"out","stream":"task","text":"[INFO] 시험 데이터 구간 잠금 해제 — _run.dbwin.SCP0028.lock\n","cls":""}}
+{"t":1796076072040,"m":{"type":"out","stream":"task","text":"[행별 결과] 1.9분\n","cls":""}}
+{"t":1796076072040,"m":{"type":"out","stream":"task","text":"  닫힘 V-6259d313: ERROR → FAIL · 기존행 r3 LOT_SIZE: 유효값 '24841' 입력 OK(키보드) · 소수 0자리 초과 입력 '1.5' → 키 입력 '15' · 편집기 대입 '15'(참고) OK · 문자(숫자 아님) 입력 'ab' → 키 입력 '15' · 편집기 대입 '15'(\n","cls":""}}
+{"t":1796076072040,"m":{"type":"out","stream":"task","text":"  닫힘 V-e06a0981: ERROR → NA · LOT_SIZE: AS-IS 숫자 규칙 최소 0(음수 불가 컬럼) — 음수 글자색 대상 아님\n","cls":""}}
+{"t":1796076072040,"m":{"type":"out","stream":"task","text":"  닫힘 V-597f4433: ERROR → FAIL · 기존행 r3 INCREMENT: 유효값 '0' 입력 OK(키보드) · 소수 0자리 초과 입력 '1.5' → 키 입력 '15' · 편집기 대입 '15'(참고) OK · 문자(숫자 아님) 입력 'ab' → 키 입력 '15' · 편집기 대입 '15'(참고)\n","cls":""}}
+{"t":1796076072040,"m":{"type":"out","stream":"task","text":"  닫힘 V-8ab368de: ERROR → NA · INCREMENT: AS-IS 숫자 규칙 최소 0(음수 불가 컬럼) — 음수 글자색 대상 아님\n","cls":""}}
+{"t":1796076072041,"m":{"type":"out","stream":"task","text":"[OK] 닫힘 4/4 · 1.9분\n","cls":""}}
+{"t":1796076072059,"m":{"type":"out","stream":"task","text":"[시간] 해소:row_run · 시작 06:59:16 · 115.5초 · rc=0\n","cls":""}}
+{"t":1796076072180,"m":{"type":"out","stream":"task","text":"[권장안] 사용자 판정 대상: 권장안 적용 1행('판정필요'로 표시) · 검사기 보완으로 되돌림 0 · 사용자판정 유지 0 · 권장안으로 풀 수 없음 0 · Doc/verify/SCP0028/ai_recommend.csv\n","cls":""}}
+{"t":1796076072232,"m":{"type":"out","stream":"task","text":"[해소 원장] 새로 고정: 98행 · Doc/verify/SCP0028/unverified_worklist.csv\n","cls":""}}
+{"t":1796076072238,"m":{"type":"out","stream":"task","text":"[세부 3/3] 기록: 미검증 105 → 93행, 처리 대상 70(AI 판정 검토가 가린 엔진 보완 대상 5 포함), 사람 확인 0, 결정 목록 0(판단 행 중 AI 검토로 결론 안 남 1), 집계 28\n","cls":""}}
+{"t":1796076072247,"m":{"type":"out","stream":"task","text":"@@LINK 📋 미검증 분류|C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\unverified_triage.md\n","cls":""}}
+{"t":1796076072247,"m":{"type":"out","stream":"task","text":"[INFO] 직전 처리 대상 중 풀린 행 61 · 새로 생긴 처리 대상 65(FACT-143939b6, FACT-969932ee, FACT-d5678a1b, T-0caf6c62, T-2c20a3fc) — 다음 보완 대상\n","cls":""}}
+{"t":1796076072247,"m":{"type":"out","stream":"task","text":"[ERROR] 미검증 처리 대상 70행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n","cls":""}}
+{"t":1796076072265,"m":{"type":"out","stream":"task","text":"[시간] checklist:미검증 분류 · 시작 06:59:16 · 115.8초 · rc=0\n","cls":""}}
+{"t":1796076072268,"m":{"type":"out","stream":"task","text":"[INFO] 미검증 93행 · 처리 대상 70 · 사람 확인 0 · 결정 목록 0 · 보완 대기 0 · 집계 28\n","cls":""}}
+{"t":1796076072288,"m":{"type":"out","stream":"task","text":"■ 종료 exit 6, 로그 .vibe\\logs\\2026-12-01T06-57-33_SCP0028_4_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"bad"}}
+{"t":1796076072309,"m":{"type":"out","stream":"task","text":"✖ 실패 원인(로그의 [FAIL]/[ERROR] 줄):\n   [FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n   [FAIL] 사전 작업 미충족 — Doc/verify/SCP0028/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n   [ERROR] 미검증 처리 대상 70행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n","cls":"bad"}}
+{"t":1796076072309,"m":{"type":"chat","role":"meta","text":"✖ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 실패 (exit 6)\n[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SCP0028/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 70행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n로그: .vibe\\logs\\2026-12-01T06-57-33_SCP0028_4_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"}}
+{"t":1796076072388,"m":{"type":"fb","state":"step","id":3,"no":1,"status":"FAIL","code":6,"sec":221,"repairs":0}}
+{"t":1796076072505,"m":{"type":"out","stream":"task","text":"✖ [1/2] 1. CheckList 측정 — FAIL (exit 6) · 221s\n","cls":"bad"}}
+{"t":1796076072506,"m":{"type":"fb","state":"step","id":3,"no":2,"status":"NOT_RUN"}}
+{"t":1796076072513,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…' FAIL · 완료 0단계 · 221s\n원인:\n[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SCP0028/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 70행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)\n   → Doc\\gen\\SCP0028\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796076072513,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)"}}
+{"t":1796076072520,"m":{"type":"fb","state":"end","id":3,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…' FAIL · 완료 0단계 · 221s\n원인:\n[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SCP0028/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 70행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록","sec":221}}

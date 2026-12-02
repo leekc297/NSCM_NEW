@@ -1,0 +1,933 @@
+{
+ "purpose": "매출 보고 버전의 기타 매출을 Department, Team, Model 별 월 금액과 수량으로 조회하고 입력함",
+ "overview": [
+  "위쪽 조회 조건 5개, 아래 MDF Reports 그리드 1개. 왼쪽은 식별 컬럼과 Measure, 오른쪽은 조회 연도 12개월 칸",
+  "버전 선택 또는 입력 → Search → 월 값 수정, 행 추가, 삭제 → Save 순서",
+  "한 건이 Measure 행 묶음임. 조회 행은 DATA_SEQ, 신규 행은 한 번에 추가한 행이 묶음 단위",
+  "버전은 DMF0044 와 같은 팝업에서 만들고 고름. DM_PLN_SALES_ETC_REPORT_C 를 DMF0044 와 같이 씀",
+  "전송된 버전을 저장하면 GDW 전송 자료를 다시 만듦"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "판매, 사업 계획 입력",
+   "desc": "Sales Plan, Business Plan 을 입력함",
+   "related": "DMF0021, DMF0042",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "버전 확정",
+   "desc": "SP, BP Cutoff 로 확정 버전을 만듦",
+   "related": "DM_MST_VERSION",
+   "here": false
+  },
+  {
+   "step": "3",
+   "name": "매출 보고 조회, 수정",
+   "desc": "보고 버전을 만들고 월 값을 고침",
+   "related": "DMF0044",
+   "here": false
+  },
+  {
+   "step": "4",
+   "name": "ETC 매출 입력",
+   "desc": "같은 보고 버전의 기타 매출을 입력함",
+   "related": "DMF0049",
+   "here": true
+  },
+  {
+   "step": "5",
+   "name": "GDW 전송",
+   "desc": "버전 팝업 Transfer 로 ETC 매출을 합쳐 전송 자료를 만듦",
+   "related": "DM_MOBILE_REPORT_DEPT, DM_MOBILE_REPORT_PRODUCT",
+   "here": false
+  }
+ ],
+ "flowSummary": "DMF0044 와 같이 쓰는 보고 버전을 받아 기타 매출을 저장하고, 전송 때 Sales Report 와 합쳐 GDW 전송 자료로 넘김",
+ "sps": {
+  "PKG_DMF0049.P_DMF0049_GET_SALES_ETC_REPORTS_DATA": "버전, 연도의 ETC 매출을 월 칸으로 펼쳐 조회. EDIT_FLAG 를 돌려주고 Measure 설정이 없으면 기본값을 넣음",
+  "PKG_DMF0049.P_DMF0049_SAVE_SALES_ETC_REPORT_C": "ETC 매출 저장, 삭제. Measure 행 보충, 단가 LOC 계산, 중복 확인, 이력 저장, 전송 버전 재전송",
+  "PKG_DMF0049.P_DMF0049_GET_SPREAD_TITLE": "컬럼 정의와 조회 연도 월 칸의 제목, 폭, 소수 자릿수 조회. 화면은 월 칸 행만 씀",
+  "PKG_DMF0049.P_DMF0049_GET_MEASURE": "행 추가에 쓸 Measure 조회. 40 은 3개, 81 계열은 2개, 82 는 1개",
+  "DMF0002_GET_TITLESET_POPUP": "사용자별 컬럼 설정 조회. 컬럼 설정 버튼을 숨겨 화면 동작에서 쓰지 않음",
+  "SCM0002_SET_TITLESET_POPUP": "사용자별 Measure 선택과 순서 저장",
+  "PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP": "보고 버전 또는 확정 버전 목록 조회. Type 이 REPORT 로 시작하면 보고 버전",
+  "PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_VERSION_COPY": "보고 버전 생성, 복사, 삭제. 환율과 ETC 매출도 함께 처리함",
+  "PKG_DMF0044.P_DMF0044_SAVE_BIZ_PLAN_VERSION_COPY": "Business Plan 보고 버전 생성, 복사, 삭제. 화면에서 부르지 않음",
+  "PKG_DMF0000.P_DMF0000_GET_COMMON_SPREAD_TITLE": "공통 그리드 제목 조회. 버전 팝업이 컬럼 메타를 직접 읽어 부르지 않음",
+  "PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE": "버전 전송, 전송 취소. SEND_YN 을 바꾸고 40 은 ETC 매출을 합쳐 전송 자료를 만듦",
+  "PKG_DMF0044.P_DMF0044_SALES_REPORT_PRODUCT_CREATE": "제품별 월 전송 자료 생성. 취소면 삭제만 함",
+  "PKG_DMF0044.P_DMF0044_SALES_REPORT_DEPT_CREATE": "부서별 월 전송 자료 생성. 보고 대상이 아닌 부서는 기타 부서로 바꿈",
+  "PKG_DMF0044.P_DMF0044_SALES_REPORT_EXCHANGE_RATE_CREATE": "전년, 당년, 익년 월 환율 전송 자료 생성",
+  "PKG_SCM_USER_MNU.PR_SCM_EDIT_YN": "사용자, 메뉴의 Division 별 EDIT_YN 조회",
+  "PR_SCM_SYS_LOG_BATCH": "프로그램 시작, 종료, 오류 로그 기록",
+  "PR_DM_SYS_LOG_BATCH": "DM 프로그램 시작, 종료, 오류 로그 기록"
+ },
+ "tables": {
+  "DM_PLN_SALES_ETC_REPORT_C": "버전별 ETC 매출. DMF0044 와 같이 씀",
+  "DM_PLN_SALES_ETC_REPORT_H": "ETC 매출 저장 이력",
+  "DM_MDF_VERSION": "매출 보고 버전. SEND_YN, 확정 버전 번호, 이동계획 월",
+  "DM_MOBILE_REPORT_DEPT": "GDW 전송용 부서별 월 매출",
+  "DM_MOBILE_REPORT_EXCHANGE_RATE": "GDW 전송용 월 환율",
+  "DM_MOBILE_REPORT_PRODUCT": "GDW 전송용 제품별 월 매출",
+  "DM_PLN_BP_FCST_REPORT_C": "Business Plan 보고 자료",
+  "DM_PLN_SALES_PLAN_REPORT_C": "버전별 매출 보고 자료. DATA_TYPE 2 가 ETC 매출",
+  "DM_PLN_SALES_REPORT_EXCHANGE_C": "보고 버전별 월 환율",
+  "SCM_MST_TITLESET_USER": "사용자별 컬럼, Measure 선택과 순서",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 로그",
+  "DM_BP_EXCHANGE_RATE_C": "Business Plan 확정 버전 환율",
+  "DM_MST_EXCHANGE_RATE_C": "Sales Plan 확정 버전 환율",
+  "DM_MST_VERSION": "SP, BP 확정 버전. ETC 저장 때 Cutoff 일자를 읽음",
+  "DM_MST_ITEM_SINGLE_V": "Model 별 NICK_NAME, 규격, Pack 수",
+  "DM_PLN_BP_FCST_C": "Business Plan 확정 버전 자료",
+  "DM_PLN_CFM_MKT_DEMAND_PLAN_C": "확정 수요 계획",
+  "DM_PLN_CFM_SELLING_PRICE": "확정 판가",
+  "DM_PLN_MKT_FCST_RESULT_C": "확정 버전 MKT FCST 실적",
+  "DM_PLN_SALES_ETC_PLAN_C": "확정 버전 기타 매출 계획",
+  "DM_PLN_SALES_PLAN_C": "Sales Plan 확정 버전 계획",
+  "DM_PLN_SALES_PLAN_RESULT": "판매 실적",
+  "DM_PLN_SALES_PLAN_RESULT_C": "확정 버전 판매 실적",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "부서, 팀, 관리자 그룹, ETC 모델 등 공통 코드",
+  "SCM_ADM_USER_GR_MPG_M": "사용자와 권한 그룹 연결",
+  "SCM_ADM_USER_M": "사용자 정보",
+  "SCM_ADM_USER_MNU_EDIT_AUTH_V": "사용자, 메뉴별 Division 편집 권한",
+  "SCM_MST_COMPANY_SN": "법인 마스터",
+  "SCM_MST_COUNTRY": "국가 마스터",
+  "SCM_MST_DIVISION": "Division 마스터",
+  "SCM_MST_ITEM_SN": "Model 마스터",
+  "SCM_MST_PROJECT": "Project 마스터",
+  "SCM_MST_SHEET_COLUMNS": "화면 그리드 컬럼 메타",
+  "SCM_MST_SHEET_MEASURE": "화면 Measure 메타",
+  "SCM_MST_SITE": "Sales Site 마스터",
+  "SCM_MST_SITE_CUSTOMER": "Sales Site 의 Sold-To, Ship-To",
+  "SCM_MST_SITE_ITEM": "Project, Sales Site, Model 조합. Owner, 고객군, ROUTE, Cell 수",
+  "SCM_MST_SSO_DEPT_INFO": "부서, 팀 조직 정보",
+  "SCM_SYS_CALENDAR_M": "일자 달력. 월 칸과 월 첫 평일을 구함"
+ },
+ "saveTargets": [
+  {
+   "item": "조회 행, DATA_SEQ 있음",
+   "rule": "DATA_SEQ, Measure, 같은 월의 기존 행을 지우고 다시 넣음. 식별 컬럼 값도 함께 바뀜"
+  },
+  {
+   "item": "신규 행, DATA_SEQ 없음",
+   "rule": "버전의 최대 DATA_SEQ 다음 번호. Department~End Customer 19개 값이 같으면 같은 번호"
+  },
+  {
+   "item": "삭제 행",
+   "rule": "조회 연도 12개월을 ACTIVE_FLAG D 로 보냄. DATA_SEQ, Measure, 일자가 같은 행을 지움"
+  },
+  {
+   "item": "YYYYMMDD",
+   "rule": "월을 그 달 평일의 BASIS_START_DATE 최솟값으로 바꿔 저장"
+  },
+  {
+   "item": "QTY",
+   "rule": "빈 값은 0. 40 의 RTF_SYS_RP 는 소수 3자리로 반올림"
+  },
+  {
+   "item": "Measure 행 보충",
+   "rule": "보낸 월에 빠진 SalesAmt_LOC, SalesAmt_KRW, RTF_SYS_RP 행을 0 으로 넣음. 저장된 행은 두고 Division 대상만 넣음"
+  },
+  {
+   "item": "LOC 단가, 40",
+   "rule": "SalesAmt_LOC ÷ RTF_SYS_RP. RTF_SYS_RP 가 0 이면 넣지 않음"
+  },
+  {
+   "item": "ITEM_ID",
+   "rule": "공백, 탭, 줄바꿈을 지우고 저장"
+  },
+  {
+   "item": "DEPARTMENT_NAME, DEPT_NAME",
+   "rule": "코드로 공통 코드 이름을 찾음. 40 은 담당 부서가 아니면 기타 부서명. 값이 없으면 /"
+  },
+  {
+   "item": "Owner, 고객군, ROUTE, 규격, 국가 이름",
+   "rule": "Project, Sales Site, Model 과 공통 코드에서 찾아 함께 저장"
+  },
+  {
+   "item": "DOM_EXP, INCOTERMS, PLANT_SITE_ID",
+   "rule": "/ 로 저장. 화면 값은 보내지 않음"
+  },
+  {
+   "item": "CELL_MODEL",
+   "rule": "ATTRIBUTE3 에 저장"
+  },
+  {
+   "item": "이력",
+   "rule": "DATA_SEQ 를 보낸 행만 DM_PLN_SALES_ETC_REPORT_H 에 남김. 신규 행과 삭제 행은 남기지 않음"
+  },
+  {
+   "item": "전송된 버전",
+   "rule": "SEND_YN 이 Y 면 저장 뒤 전송 자료를 다시 만듦. 확인에서 걸리면 저장 전체를 되돌림"
+  },
+  {
+   "item": "Measure 선택",
+   "rule": "SCM_MST_TITLESET_USER 에 구분 M 으로 저장. 없으면 조회 때 DEFAULT_FLAG Y 를 넣음"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "Division",
+   "item": "행 추가 Measure",
+   "rule": "40 은 SalesAmt_LOC, SalesAmt_KRW, RTF_SYS_RP. 81 계열은 SalesAmt_LOC, SalesAmt_KRW. 82 는 SalesAmt_KRW"
+  },
+  {
+   "axis": "Division",
+   "item": "월 값 입력 Measure",
+   "rule": "40 은 전부. 그 외는 공통 코드 DM_SR_ETC_CURRENCY 의 Measure. 82 는 SalesAmt_KRW, 81 계열은 값이 없어 입력 불가"
+  },
+  {
+   "axis": "Division",
+   "item": "저장 월, 40 과 82",
+   "rule": "조회 행을 고치면 12개월을 보냄. 식별 컬럼만 고쳐도 저장됨"
+  },
+  {
+   "axis": "Division",
+   "item": "저장 월, 81 계열",
+   "rule": "고친 월만 보냄. 식별 컬럼만 고치면 저장 대상이 없음"
+  },
+  {
+   "axis": "Division",
+   "item": "Team 후보, 40",
+   "rule": "Department 로 DMF0044_DEPARTMENT_TEAM 을 거름. 기타 또는 빈 값은 DMF0044_DEPARTMENT_TEAM2"
+  },
+  {
+   "axis": "Division",
+   "item": "Department 변경, 40",
+   "rule": "신규 행은 Model, 고객, 제품군 등 5개 값을 비움. 조회 행은 기타가 아닐 때 CUST_REPORT 만 비움"
+  },
+  {
+   "axis": "Division",
+   "item": "Team 변경",
+   "rule": "Department 가 있으면 신규 행 5개 값, 없으면 신규 행 3개 값과 조회 행 CUST_REPORT 를 비움"
+  },
+  {
+   "axis": "권한",
+   "item": "조회 행",
+   "rule": "사용자에게 Division 편집 권한 행이 있는 자료만 조회됨"
+  },
+  {
+   "axis": "권한",
+   "item": "EDIT_FLAG",
+   "rule": "공통 코드 GET_ADMIN_GROUP 의 ALL 그룹 ADMIN, DM ADMIN, DM Planner, SCM PI Admin, SCP Planner 면 Y"
+  },
+  {
+   "axis": "권한",
+   "item": "식별 컬럼",
+   "rule": "EDIT_FLAG N 행은 잠금. 월 칸은 EDIT_FLAG 를 보지 않음"
+  },
+  {
+   "axis": "권한",
+   "item": "Insert, Delete, Save",
+   "rule": "ADMIN, DM ADMIN, DM Planner 에 있음. MDF Reports 의 SAVE 권한이 없으면 그리드 읽기 전용"
+  },
+  {
+   "axis": "권한",
+   "item": "버전 생성, 복사, 삭제, 전송",
+   "rule": "ACTION, TRANSFER 권한이 있을 때만 버튼 표시. ADMIN, DM ADMIN, DM Planner 에 있음"
+  },
+  {
+   "axis": "Measure",
+   "item": "조회 Measure",
+   "rule": "사용자가 고른 Measure 만 조회하고 고른 순서로 정렬"
+  },
+  {
+   "axis": "Measure",
+   "item": "LOC",
+   "rule": "저장할 때 계산해 넣음. Measure 메타에 없어 조회되지 않음"
+  },
+  {
+   "axis": "Measure",
+   "item": "묶음",
+   "rule": "Measure 를 뺀 식별 값은 묶음 전체에 같이 반영. 월 값은 행마다 다름"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "기준 월",
+   "rule": "REPORT_SP_W 는 조회한 날의 당월, REPORT_BP_M 은 201801"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Plan",
+   "rule": "지난 연도는 잠금. 기준 월부터 입력"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Result",
+   "rule": "기준 월 전까지 입력. REPORT_BP_M 은 Plan 과 같음"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "ALL",
+   "rule": "월에 따른 잠금 없음. Measure 조건은 같음"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "월 칸",
+   "rule": "조회 연도 1월 1일부터 12월 31일까지 12칸. 소수 3자리, 폭 117"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "월 칸 회색",
+   "rule": "입력할 수 없는 칸 중 Plan, ALL 은 기준 월 전, Result 는 기준 월부터 회색"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "월 값",
+   "rule": "0 과 빈 값은 빈칸. 음수는 빨간 글자"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "식별 컬럼",
+   "rule": "컬럼 메타의 Division 목록과 VISIBLE_FLAG 를 따름. 헤더 1단"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "셀 병합",
+   "rule": "왼쪽 컬럼 값이 같은 행을 병합. 신규 행은 조회 행과 병합하지 않음"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "컬럼 설정 버튼",
+   "rule": "COLUMN_SETUP 권한이 있어도 표시하지 않음"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "버전 이름표",
+   "rule": "REPORT_BP_M 은 BP Version, 그 외는 SP Version"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Division",
+   "source": "MyDivision",
+   "rule": "로그인 Division 을 먼저 고름. 목록에 없으면 첫 항목"
+  },
+  {
+   "item": "Report Type",
+   "source": "MDF_TYPE",
+   "rule": "REPORT_SP_W, REPORT_BP_M. 기본 REPORT_SP_W"
+  },
+  {
+   "item": "Year",
+   "source": "CALENDAR_YYYY",
+   "rule": "연도 선택기. 달력의 최소, 최대 연도까지. 기본 당해 연도"
+  },
+  {
+   "item": "Plan/Result",
+   "source": "화면 고정 목록",
+   "rule": "ALL, Plan, Result. 기본 ALL"
+  },
+  {
+   "item": "DEPARTMENT_ID",
+   "source": "DMF0044_MDF_DEPARTMENT",
+   "rule": "Division 을 조건으로 넘김"
+  },
+  {
+   "item": "DEPT_ID",
+   "source": "DMF0044_DEPARTMENT_TEAM2, DMF0044_DEPARTMENT_TEAM",
+   "rule": "이름 표시는 두 목록을 합쳐 씀. 펼칠 때 행의 Department 로 좁힘"
+  },
+  {
+   "item": "CUST_REPORT",
+   "source": "DMF0005_REPORT_GROUP2",
+   "rule": "조건 없음"
+  },
+  {
+   "item": "PRODUCT_GROUP",
+   "source": "DMF0005_REPORT_GROUP3",
+   "rule": "컬럼 메타의 콤보"
+  },
+  {
+   "item": "ITEM_ID, BIZ_TYPE, ITEM_USE",
+   "source": "DM_LOOKUP_DIV",
+   "rule": "Division 과 공통 코드 DM_SR_ETC_MODEL, DM_SR_ETC_BIZ_TYPE, DM_ITEM_USE 로 좁힘"
+  },
+  {
+   "item": "그 밖의 그리드 콤보",
+   "source": "컬럼 메타",
+   "rule": "END_CUST_REPORT, CURRENCY, COMPANY_ID, APPLICATION, COUNTRY_CODE 등. Division 을 조건으로 넘김"
+  },
+  {
+   "item": "버전 팝업 Type",
+   "source": "MDF_TYPE_SP_POPUP, MDF_TYPE_BP_POPUP",
+   "rule": "Report Type 이 REPORT_BP_M 이면 BP 목록, 그 외는 SP 목록"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Division 선택",
+   "asis": "권한 Division 1건 선택. 바꾸면 Measure 목록을 다시 읽고 그리드를 초기화함. 다른 조건은 그대로 둠",
+   "tobe": "로그인 Division 을 먼저 고름. 바꾸면 Report Type, Year, Plan/Result, 버전을 기본값으로 되돌리고 그리드를 비움",
+   "status": "방식 변경",
+   "note": "수정값이 있으면 확인 메시지를 먼저 띄움. 조건 되돌림은 AS-IS 에 없음",
+   "ids": [
+    "AC006",
+    "AE004"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsForm.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/useEtcSalesReportsStore.ts",
+    "nscm-fe/features/master/src/components/searchFields/SearchFields.tsx",
+    "nscm-fe/packages/shared/src/stores/useDirtyRegistry.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Report Type 선택",
+   "asis": "공통 코드 MDF_TYPE 목록. 바꾸면 버전을 비우고 그리드를 초기화함. 이름표를 SP, BP Version 으로 바꿈",
+   "tobe": "콤보 MDF_TYPE. 바꾸면 버전과 조회 결과, 수정값을 비움. 이름표 전환은 같음",
+   "status": "방식 변경",
+   "note": "공통 코드 조회를 콤보로 바꿈. 같이 읽던 DM_COMPANY 는 쓰는 곳 없음. REPORT_GROUP3 은 컬럼 메타 콤보로 바꿈",
+   "ids": [
+    "AC003",
+    "AE002",
+    "AE009",
+    "AS006"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsForm.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/useEtcSalesReportsStore.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Year 선택",
+   "asis": "CALENDAR_YYYY 목록에서 고름. 기본 당해 연도",
+   "tobe": "연도 선택기. CALENDAR_YYYY 의 최소, 최대 연도로 범위를 막음. 직접 입력할 수 있음",
+   "status": "방식 변경",
+   "note": "목록 대신 연도 선택기를 씀",
+   "ids": [
+    "AC004",
+    "AS008"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsForm.tsx",
+    "nscm-fe/features/master/src/components/searchFields/SearchFields.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Plan/Result 선택",
+   "asis": "Plan, Result. 기본 Plan. 바꾸면 그리드를 초기화함",
+   "tobe": "ALL, Plan, Result. 기본 ALL. 바꾸면 조회 결과와 수정값을 비움",
+   "status": "방식 변경",
+   "note": "ALL 은 2026-11-17, 기본값 ALL 은 2026-11-22 개선 요청",
+   "ids": [
+    "AC007",
+    "AE005"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsForm.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/etc-sales-reports.constants.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/useEtcSalesReportsStore.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "버전 선택, 생성, 복사, 전송",
+   "asis": "버전 팝업에서 고른 버전을 조회 조건에 넣음. 팝업에서 버전 생성, 복사, 삭제, 전송",
+   "tobe": "DMF0044 와 같은 버전 팝업. 조회 조건에 버전을 직접 입력할 수 있음. 버튼은 ACTION, TRANSFER 권한이 있을 때만 표시",
+   "status": "방식 변경",
+   "note": "직접 입력 추가. 완료 메시지는 잠깐 떴다 사라짐",
+   "ids": [
+    "AC001",
+    "AC002",
+    "AE001",
+    "AP002"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsForm.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsModals.tsx",
+    "nscm-fe/features/demand/src/components/versionModal/VersionModal.tsx",
+    "PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP",
+    "PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_VERSION_COPY",
+    "PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "화면 열기",
+   "asis": "콤보, 연도, Measure, Company 목록을 읽고 빈 그리드를 만듦. DEPARTMENT_ID, DEPT_ID 숨김",
+   "tobe": "저장한 조회 조건을 되살린 뒤 컬럼 메타, Measure 메타를 읽음. 월 칸과 행 추가 Measure 는 조회 때 읽음",
+   "status": "방식 변경",
+   "note": "DEPARTMENT_ID, DEPT_ID 는 처음부터 표시. End Customer 목록은 END_CUSTOMER 컬럼이 숨겨져 읽지 않음",
+   "ids": [
+    "AE008"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/useEtcSalesReportsStore.ts"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "ETC 매출 조회",
+   "asis": "버전 필수. 버전이 없으면 MSG00283. 버전, 연도, Report Type 으로 조회하고 12개월 칸으로 펼침",
+   "tobe": "버전 필수와 MSG00283 은 같음. 사용자 Division 편집 권한이 있는 행만 조회. Measure 는 사용자가 정한 순서",
+   "status": "방식 변경",
+   "note": "관리자 그룹 여부는 사용자 소속 그룹 전체에서 봄. 문자 정렬은 대소문자를 구분하지 않음",
+   "ids": [
+    "AB001",
+    "AS003",
+    "AM002"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/useEtcSalesReportsStore.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.validate.ts",
+    "PKG_DMF0049.P_DMF0049_GET_SALES_ETC_REPORTS_DATA"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "식별 컬럼과 월 칸",
+   "asis": "제목 프로그램이 식별 컬럼과 월 칸을 돌려줌. 표시와 순서는 40, 81 계열, 82 별 값을 씀. 헤더 1단",
+   "tobe": "식별 컬럼은 컬럼 메타, 월 칸은 제목 프로그램. 표시는 VISIBLE_FLAG, 순서는 SORT_ORDER_NO. 헤더 1단",
+   "status": "방식 변경",
+   "note": "81 계열, 82 의 END_CUSTOMER, PROJECT_CODE, SCM_SITE_ID 숨김. 81 계열의 Incoterms 숨김. 월 칸 폭 120 → 117",
+   "ids": [
+    "AC008",
+    "AC009",
+    "AS001"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/useEtcSalesReportsStore.ts",
+    "PKG_DMF0049.P_DMF0049_GET_SPREAD_TITLE",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "묶음 셀 병합",
+   "asis": "조회 뒤 값이 같은 칸 병합. 40 은 Department, Team, CUST_REPORT 칸을 누르면 묶음 단위로 다시 병합",
+   "tobe": "왼쪽 값이 같은 행을 병합하고 눌러도 나누지 않음. 값은 누른 묶음에만 반영",
+   "status": "방식 변경",
+   "note": "CUST_REPORT 후보는 화면을 열 때 한 번 읽음",
+   "ids": [
+    "AE006"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.merge.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.gridCombos.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Measure 선택",
+   "asis": "Measure 설정 팝업에서 저장하면 그리드를 초기화함",
+   "tobe": "Measure 선택 팝업에서 적용하면 조회 결과와 수정값을 비우고 사용자 설정을 저장함",
+   "status": "방식 변경",
+   "note": "공통 Measure 팝업으로 바꿈. 수정값을 버리기 전 확인이 없음",
+   "ids": [
+    "AC005",
+    "AE003",
+    "AP001"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsModals.tsx",
+    "nscm-fe/features/master/src/components/measureSelectModal/MeasureSelectModal.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.api.ts",
+    "SCM0002_SET_TITLESET_POPUP"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Project 찾기",
+   "asis": "PROJECT_CODE 셀 더블클릭. ETC 포함 Project 팝업에서 코드와 이름을 넣음",
+   "tobe": "PROJECT_CODE 더블클릭과 공통 Project 팝업을 연결함. 고른 값을 묶음 전체에 넣음",
+   "status": "미구현",
+   "note": "PROJECT_CODE 가 컬럼 메타에서 숨김이라 열 수 없음. 공통 팝업이 ETC 조건을 N 으로 고정함",
+   "ids": [
+    "AE007",
+    "AP003"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsModals.tsx",
+    "nscm-fe/features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "편집 시작",
+   "asis": "조회 직후 전체 잠금. Edit 을 눌러 편집으로 바꿈. 입력 Measure 를 공통 코드 DM_SR_ETC_CURRENCY 에서 읽음",
+   "tobe": "Edit 버튼 없이 조회 직후 편집. 입력 Measure 는 같은 공통 코드로 읽음",
+   "status": "방식 변경",
+   "note": "TO-BE 규칙은 상시 편집. SAVE 권한이 없으면 그리드 읽기 전용",
+   "ids": [
+    "AB004",
+    "AL001",
+    "AL011",
+    "AS002"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts",
+    "nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "DM Planner 편집 차단",
+   "asis": "DM Planner 가 82 외 Division 에서 Edit 을 누르면 MSG00096",
+   "tobe": "행 추가, 저장 때 MSG00096 확인이 있으나 사용자 ID 를 그룹 이름과 비교함",
+   "status": "미구현",
+   "note": "그룹 이름 대신 사용자 ID 를 넘겨 막히지 않음. DM Planner 에 MDF Reports 의 SAVE, INSERT, DELETE 권한이 있음",
+   "ids": [
+    "AM001"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.validate.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "조회 행 식별 컬럼, 40",
+   "asis": "Edit 뒤 Department, Team, CUST_REPORT, CELL_MODEL, CELL_MODEL_INFO 만 입력. 나머지 잠금",
+   "tobe": "컬럼 메타의 입력 구분을 따름. END_CUST_REPORT~COUNTRY_CODE 도 APPLICATION 을 빼고 입력. Measure 잠금",
+   "status": "방식 변경",
+   "note": "EDIT_FLAG N 행은 잠금. 이름 컬럼 T_DEPARTMENT_NAME, T_DEPT_NAME 은 숨김",
+   "ids": [
+    "AL002",
+    "AL003",
+    "AL004",
+    "AL005",
+    "AL006"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "조회 행 식별 컬럼, 81 계열과 82",
+   "asis": "첫 컬럼부터 Measure 까지 잠금",
+   "tobe": "Department, Team, Model, CURRENCY 입력. 81 계열은 PRODUCT_GROUP 도 입력",
+   "status": "방식 변경",
+   "note": "입력 구분 M, O 컬럼은 조회 행도 입력 가능. EDIT_FLAG N 행은 잠금",
+   "ids": [
+    "AL007"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "조회 행 월 값 잠금",
+   "asis": "Plan 은 당월 전과 지난 연도, Result 는 당월부터 잠금. 40 외는 DM_SR_ETC_CURRENCY 외 Measure 잠금",
+   "tobe": "Plan, Result 조건은 같음. ALL 은 월 잠금 없음. Measure 조건은 연도와 Report Type 에 관계없이 적용",
+   "status": "방식 변경",
+   "note": "AS-IS 는 당월 칸이 없는 연도와 BP 에서 40 외 Measure 를 잠그지 않음. BP 의 Result 는 Plan 조건을 씀",
+   "ids": [
+    "AL008",
+    "AL009",
+    "AL010"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가",
+   "asis": "편집 상태에서 선택한 묶음 위치에 40 은 3행, 81 계열은 2행, 82 는 1행 추가. Measure 를 채우고 잠금",
+   "tobe": "선택한 셀의 병합 범위 위에 조회한 Measure 수만큼 추가. Measure 잠금. 조회 전이면 MSG01091",
+   "status": "방식 변경",
+   "note": "행 수는 같음. 조회 전 확인과 Measure 0건 안내 MSG00429 추가",
+   "ids": [
+    "AB002",
+    "AS007",
+    "AL027"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/etc-sales-reports.constants.ts",
+    "PKG_DMF0049.P_DMF0049_GET_MEASURE",
+    "nscm-fe/packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 식별 컬럼",
+   "asis": "이름 컬럼 잠금. 81 계열은 FCST_TYPE~Measure, 82 는 Model 잠금. CURRENCY 입력",
+   "tobe": "컬럼 메타의 입력 구분을 따름. FCST_TYPE, PLANT_SITE_ID, Model, PRODUCT_GROUP 은 입력. CURRENCY 입력은 같음",
+   "status": "방식 변경",
+   "note": "AS-IS 잠금 컬럼이 열림. 이름 컬럼은 숨김",
+   "ids": [
+    "AL012",
+    "AL013",
+    "AL020",
+    "AL022",
+    "AL026"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 NICK_NAME 잠금",
+   "asis": "NICK_NAME 잠금. 폭 0",
+   "tobe": "입력 구분 S 라 잠금. 숨김",
+   "status": "동일",
+   "ids": [
+    "AL015"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 Project, End Customer, Site",
+   "asis": "81 계열, 82 는 PROJECT_CODE, END_CUSTOMER, SCM_SITE_ID 입력. End Customer 를 바꾸면 Site 후보를 좁힘",
+   "tobe": "세 컬럼이 숨김이고 입력 구분 S 라 입력할 수 없음",
+   "status": "미구현",
+   "note": "AS-IS 는 81 계열과 82 에서 세 컬럼을 표시함. 40 은 AS-IS 도 PROJECT_CODE, SCM_SITE_ID 숨김",
+   "ids": [
+    "AL016",
+    "AL019",
+    "AL021",
+    "AL025"
+   ],
+   "src": [
+    "컬럼 메타",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "컬럼이 없는 신규 행 잠금",
+   "asis": "CUTOFF_YYYYMMDD, BIZ_TYPE_NAME, DMS_CUSTOMER, ETC_DESCR, 81 계열 CELL_MODEL_INFO 잠금 또는 해제",
+   "status": "제외",
+   "note": "컬럼 메타에 CUTOFF_YYYYMMDD, BIZ_TYPE_NAME, DMS_CUSTOMER, ETC_DESCR 없음. CELL_MODEL_INFO 는 40 전용",
+   "ids": [
+    "AL014",
+    "AL017",
+    "AL018",
+    "AL023",
+    "AL024"
+   ],
+   "src": [
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가 뒤 전체 행 다시 잠금",
+   "asis": "EDIT_FLAG Y 행은 Measure 까지 잠금. 그 외 행은 조회 행과 같은 월 잠금",
+   "tobe": "행 추가로 잠금이 바뀌지 않음. 식별 컬럼은 EDIT_FLAG N 일 때 잠금. 월 잠금은 조회 행과 같음",
+   "status": "방식 변경",
+   "note": "EDIT_FLAG 뜻을 편집 가능 여부로 바꿈",
+   "ids": [
+    "AL028",
+    "AL029",
+    "AL030",
+    "AL031"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.editLock.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 삭제",
+   "asis": "선택 행이 속한 묶음 1개. 40 은 2~3행, 그 외는 2행에 삭제 표시. 신규 행은 바로 지움",
+   "tobe": "선택한 행이 속한 묶음 전부에 삭제 표시. 신규 행은 바로 지움. 저장 때 12개월을 삭제함",
+   "status": "방식 변경",
+   "note": "AS-IS 는 82 도 2행을 지우고 다시 누르면 표시를 풂. TO-BE 는 묶음 단위이고 표시를 풀지 않음",
+   "ids": [
+    "AB003"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.merge.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.save.ts",
+    "PKG_DMF0049.P_DMF0049_SAVE_SALES_ETC_REPORT_C"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Department 변경과 Team 후보",
+   "asis": "40 은 Department 로 Team 후보를 바꾸고 Model, 고객, 제품군을 비움. 기타는 공통 Team 목록. 월 빈 값은 0",
+   "tobe": "비우는 컬럼과 월 빈 값 0 은 같음. Team 후보는 펼칠 때 좁힘. 값이 바뀌었을 때만 비움",
+   "status": "방식 변경",
+   "note": "기타 여부를 T_DEPARTMENT_NAME 으로 보나 Department 변경 때 이 값이 바뀌지 않음. 기타의 빈 후보 목록 없음",
+   "ids": [
+    "AE010",
+    "AS005",
+    "AS009"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.gridCombos.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Team 변경과 고객, 제품군 후보",
+   "asis": "Team 을 고르면 END_CUST_REPORT, CUST_REPORT, PRODUCT_GROUP 후보를 만들고 5개 값을 비움. 조회 행은 값을 유지",
+   "tobe": "비우는 컬럼은 같음. END_CUST_REPORT, PRODUCT_GROUP 은 컬럼 메타 콤보, CUST_REPORT 는 DMF0005_REPORT_GROUP2",
+   "status": "방식 변경",
+   "note": "후보를 Team 선택 전에도 보여 줌. PRODUCT_GROUP 목록은 DMF0005_REPORT_GROUP3",
+   "ids": [
+    "AS010",
+    "AS011"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.gridCombos.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "ETC 매출 저장",
+   "asis": "묶음 중 1행이라도 바뀌면 묶음 전체 저장. 40, 82 조회 행은 12개월, 81 계열과 신규 행은 바뀐 월만 보냄",
+   "tobe": "보내는 단위는 같음. 빠진 Measure 행을 0 으로 채움. 중복은 저장 뒤 남을 행과 저장분으로 확인",
+   "status": "방식 변경",
+   "note": "AS-IS 는 신규 RTF_SYS_RP 0 행을 지움. 고치지 않은 Department 는 화면 이름을 저장함",
+   "ids": [
+    "AB005",
+    "AS004"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.save.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.api.ts",
+    "PKG_DMF0049.P_DMF0049_SAVE_SALES_ETC_REPORT_C",
+    "PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장 확인과 결과 메시지",
+   "asis": "버전 없으면 MSG00281, Department 없으면 MSG00002, 성공은 MSG00004 와 건수. 성공하면 다시 조회",
+   "tobe": "버전 없으면 MSG00688, Department 없으면 MSG00429, 성공은 MSG00002. 다시 조회하고 스크롤 위치를 되돌림",
+   "status": "방식 변경",
+   "note": "변경 없음 MSG00004, 저장 대상 없음 MSG00676 추가. 성공은 잠깐 떴다 사라지고 건수는 없음",
+   "ids": [
+    "AM003",
+    "AM004",
+    "AM005"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.validate.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/utils/etc-sales-reports.save.ts",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/etc-sales-reports.constants.ts"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "엑셀 다운로드",
+   "asis": "화면 이름과 시각 파일명. 병합 없이 테두리. 숫자 #,##0.000, 음수 빨강",
+   "tobe": "SalesReports 와 시각 파일명. 병합 없음. 월 칸 숫자 #,##0.000, 음수 빨강. 콤보는 이름으로 나감",
+   "status": "방식 변경",
+   "note": "공통 엑셀 다운로드를 씀",
+   "ids": [
+    "AB006"
+   ],
+   "src": [
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/EtcSalesReports.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/components/EtcSalesReportsGrid.tsx",
+    "nscm-fe/features/demand/src/pages/etc-sales-reports/etc-sales-reports.constants.ts",
+    "nscm-fe/packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "nscm-fe/packages/foundation/src/utils/gridAction.ts"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "item": "81 계열, 82 의 컬럼 표시가 AS-IS 는 ATTRIBUTE4, ATTRIBUTE5, TO-BE 는 VISIBLE_FLAG 임. END_CUSTOMER 등이 숨음",
+   "rule": "Division 별로 표시 값과 순서를 나눌지 결정 필요. 대조표는 AS-IS 도 숨김으로 적어 다름"
+  },
+  {
+   "item": "PROJECT_CODE 가 숨김이라 Project 팝업을 열 수 없음. 공통 팝업은 ETC 조건을 N 으로 고정함",
+   "rule": "표시할 경우 팝업이 화면에서 넘긴 ETC 값 Y 를 쓰게 고쳐야 함. 대조표는 구현으로 적음"
+  },
+  {
+   "item": "DM Planner 확인이 사용자 ID 를 그룹 이름과 비교해 MSG00096 이 뜨지 않음. 사용자 매뉴얼은 82 만 편집으로 적음",
+   "rule": "DM Planner 저장 허용 여부 결정 필요. 버튼 권한은 SAVE 있음"
+  },
+  {
+   "item": "저장이 현재 조회 조건의 버전을 보냄. AS-IS 는 조회한 버전을 보냄. 버전만 바꾸고 저장하면 다른 버전에 저장됨",
+   "rule": "조회한 버전으로 저장하거나 버전 변경 때 그리드를 비우도록 수정 필요. 화면 실행은 미확인"
+  },
+  {
+   "item": "40 Team 후보의 기타 판단이 조회한 부서 이름을 씀. Department 를 바꿔도 그 이름이 남음",
+   "rule": "바뀐 DEPARTMENT_ID 의 이름을 보게 수정 필요. 화면 실행은 미확인"
+  },
+  {
+   "item": "월 칸 입력은 EDIT_FLAG 를 보지 않음. 식별 컬럼은 EDIT_FLAG N 이면 잠금",
+   "rule": "SAVE 권한만 있고 관리자 그룹이 아닌 사용자의 월 값 입력 허용 여부 확인 필요"
+  },
+  {
+   "item": "81 계열은 DM_SR_ETC_CURRENCY 값이 없어 월 값을 입력할 수 없음. 행 추가는 됨",
+   "rule": "AS-IS 는 당월 칸이 없는 연도와 BP 에서 입력됨. 공통 코드 등록 여부 확인 필요"
+  },
+  {
+   "item": "신규 행은 DATA_SEQ 없이 이력 조건에 걸려 DM_PLN_SALES_ETC_REPORT_H 에 남지 않음. AS-IS 도 같음",
+   "rule": "신규 행 이력이 필요한지 확인 필요"
+  },
+  {
+   "item": "구코드 COMPANY_ID 확인이 AS-IS 개발 DB 프로시저에는 있고 TO-BE 는 주석임. 주석 사유는 AS-IS 운영 미배포",
+   "rule": "운영 배포 상태는 미확인"
+  },
+  {
+   "item": "Report Type, Plan/Result 변경과 Measure 적용은 확인 없이 수정값을 버림. Division 변경은 확인함",
+   "rule": "확인 메시지를 같게 할지 결정 필요"
+  },
+  {
+   "item": "엑셀 파일 이름이 SalesReports 임. AS-IS 는 DMF0049_Sales_ETC_Reports",
+   "rule": "파일 이름을 화면에 맞게 바꿀지 확인 필요"
+  },
+  {
+   "item": "82 의 Cell_Name 이 AS-IS 메타는 유효, TO-BE 메타는 VALID_YN N 임. TO-BE 유효 컬럼은 41개",
+   "rule": "82 의 Cell_Name 표시 여부 확인 필요"
+  },
+  {
+   "item": "이벤트 분석서는 저장 파라미터 뒤 5개 순서를 p_measure 부터 적음. 프로시저 선언은 p_cell_model 이 p_measure 앞임",
+   "rule": "프로시저 선언을 기준으로 씀. 분석서 갱신 필요"
+  },
+  {
+   "item": "대조표는 공통 요구 COMMON:UC-01~07 과 REQ:CHAT-20260820-14 를 미구현으로 적음. 조회 전 확인 등은 소스에 있음",
+   "rule": "대조표 상태를 소스 기준으로 다시 적을 필요 있음"
+  },
+  {
+   "item": "REQ:CHAT-20260820-18 은 누른 묶음을 병합에서 나눈다고 적음. 소스는 2026-09-21 부터 나누지 않음",
+   "rule": "대조표를 현재 동작으로 고칠 필요 있음"
+  },
+  {
+   "item": "AS-IS 비교 폴더 GSCM_20260512 가 저장소에 없음",
+   "rule": "두 폴더의 변경 여부는 미확인. 비교 자료 0건"
+  }
+ ]
+}

@@ -1,0 +1,1154 @@
+[
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "그룹 1개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "그룹 8개 중 메뉴 권한 7개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCP Tester",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "그룹 3개 중 메뉴 권한 2개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/40/ADMIN",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/ADMIN",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/40/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/81/SCP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/81/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/81/SCM PI Admin",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SCP0005",
+  "target": "메뉴 트리",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SCP0005",
+  "target": "Division 칸",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "NA",
+  "expected": "Division 칸",
+  "actual": "조회영역에 Division 칸 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SCP0005",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SCP/82/SCM Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 89418,
+   "req": 0
+  }
+ }
+]

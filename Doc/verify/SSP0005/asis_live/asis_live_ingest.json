@@ -1,11 +1,11 @@
 {
  "id": "SSP0005",
- "run_dir": "Doc/asislive/SSP0005/run_20261120_085506",
- "live_at": "2026-11-20 08:55:06.660",
+ "run_dir": "Doc/asislive/SSP0005/run_20261202_000144",
+ "live_at": "2026-12-02 00:01:44.603",
  "user": "jaeuk.shin",
  "find": {
   "signaled": true,
-  "time_status": "DB : 0.139s, UI : 0.157s",
+  "time_status": "DB : 0.312s, UI : 0.126s",
   "total": "Total : ",
   "how": "status"
  },
@@ -26,7 +26,7 @@
   "BOTH": 3,
   "NONE": 1
  },
- "param_hints": 2,
+ "param_hints": 0,
  "limits": [
   "실측 조건 = AS-IS 화면 기본값(조건 시나리오 미적용) — TO-BE E2E 조건과 같다는 보장 없음",
   "호출 기록은 시간 구간 기준(다른 런처 동시 조작 시 섞임)",

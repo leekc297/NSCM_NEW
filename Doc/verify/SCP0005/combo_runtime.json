@@ -1,5 +1,5 @@
 {
- "at": "2026-11-27T02:26:35.667Z",
+ "at": "2026-11-30T13:36:24.210Z",
  "search": {
   "Valid": {
    "label": "Valid",
@@ -500,9 +500,9 @@
   }
  },
  "rr": {
-  "grid": "20261127104230",
-  "combos": "20261127104230",
-  "search": "20261127104230"
+  "grid": "20261130220745",
+  "combos": "20261130220745",
+  "search": "20261130220745"
  },
  "combos": [
   {
@@ -536,28 +536,7 @@
      "v": "RAIL"
     }
    ],
-   "user": "minyonglee1"
-  },
-  {
-   "url": "http://127.0.0.1:5173/api/admin/combo?src=grid",
-   "body": "{\"comboId\":\"YesOrNo\",\"mnuId\":\"SCP0005\",\"validYn\":\"'Y'\"}",
-   "status": 200,
-   "n": 2,
-   "keys": [
-    "CODE",
-    "NAME"
-   ],
-   "rows": [
-    {
-     "c": "Y",
-     "v": "Y"
-    },
-    {
-     "c": "N",
-     "v": "N"
-    }
-   ],
-   "user": "minyonglee1"
+   "user": "candoism"
   },
   {
    "url": "http://127.0.0.1:5173/api/admin/combo",
@@ -590,7 +569,7 @@
      "v": "RAIL"
     }
    ],
-   "user": "minyonglee1"
+   "user": "candoism"
   },
   {
    "url": "http://127.0.0.1:5173/api/admin/combo?src=grid",
@@ -615,7 +594,28 @@
      "v": "MAX"
     }
    ],
-   "user": "minyonglee1"
+   "user": "candoism"
+  },
+  {
+   "url": "http://127.0.0.1:5173/api/admin/combo?src=grid",
+   "body": "{\"comboId\":\"YesOrNo\",\"mnuId\":\"SCP0005\",\"validYn\":\"'Y'\"}",
+   "status": 200,
+   "n": 2,
+   "keys": [
+    "CODE",
+    "NAME"
+   ],
+   "rows": [
+    {
+     "c": "Y",
+     "v": "Y"
+    },
+    {
+     "c": "N",
+     "v": "N"
+    }
+   ],
+   "user": "candoism"
   }
  ]
 }

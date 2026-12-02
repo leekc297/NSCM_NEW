@@ -1,0 +1,29 @@
+{
+  "id": "20261201154715_SELF",
+  "at": "2026-12-01T15:47:15+09:00",
+  "ms": 1796107635437,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_docs.py n.전체흐름 block_flow 의 액션 명세 열 위치 고정",
+  "title": "make_docs.py 2.전체흐름 block_flow 의 액션 명세 열 위치 고정",
+  "evidence": "tools/Docs/make_docs.py:333 이 row[2], row[3] 고정. 번호 열이 앞에 있는 표는 SP 이름을 호출 SP 열이 아닌 처리 열에서 찾음",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "action_specs(S) 의 do, sp 로 바꿈",
+  "verify": "DMF0045 2.전체흐름의 하는 일 칸 확인, SCP0111 차이 없음 확인",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130214206_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

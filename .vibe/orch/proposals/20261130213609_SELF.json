@@ -1,0 +1,121 @@
+{
+  "id": "20261130213609_SELF",
+  "at": "2026-11-30T21:36:09+09:00",
+  "ms": 1796042169313,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 실측 실행 실패와 조건 대조 예외가 설계된 미측정과 같은 종료 코드 n 으로 끝남",
+  "title": "AS-IS 실측 실행 실패와 조건 대조 예외가 설계된 미측정과 같은 종료 코드 3 으로 끝남",
+  "evidence": "asis_live_auto.py:157 return 0 if rc == 0 else 3(실측 실행 실패 포함), :151 25분 초과. asis_live_rows.py:145 조건 대조 예외 save(3). 종료 코드 3 만으로는 대상 아님과 구별 못 함. 기존 10건의 사유별 건수는 미확인",
+  "targets": [
+    "tools/Harness/verify/asis_live_auto.py",
+    "tools/Harness/verify/asis_live_rows.py",
+    "tools/Harness/rules/toolhealth_rc.csv"
+  ],
+  "before_after": "전: 실행 실패와 예외도 3. 후: 실행 실패, 시간 초과, 예외는 다른 종료 코드로 끝내고 표에는 넣지 않음. 호출하는 쪽이 3 을 어떻게 쓰는지 먼저 확인함",
+  "verify": "호출처의 종료 코드 처리를 대조하고 두 도구의 실패 사례로 종료 코드를 확인. toolhealth_scan.py --out 임시 경로에서 실패 건만 묶음으로 남음",
+  "rollback": "두 파일과 표를 사본으로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T09:41:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T09:49:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3032, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0942"
+    },
+    {
+      "at": "2026-12-01T09:49:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T10:14:24+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_agent.js 실패: exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082)"
+    },
+    {
+      "at": "2026-12-01T10:14:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T10:14:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-01 09:49:19~09:51:29. 반영 전 → 반영 뒤: asis_live_auto.py --selftest ALL PASS(8건) → ALL PASS(18건), asis_live_rows.py --selftest 16/16 → 20/20, toolhealth_scan.py 묶음 93(T5 1, T6 92) → 93(T5 1, T6 92). 반영 전 실패 사례의 3 은 소스 return 3 과 save(3) 확인, 실행 측정은 하지 않음. 반영 뒤만 실행: py_compile 두 파일 오류 없음, toolheal · 변경 8개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T09-49-08_20261130213609SELF_claude_orch.log",
+      "sec": 163,
+      "costUsd": 1.5953126000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/Harness/rules/toolhealth_rc.csv",
+        "tools/Harness/verify/scan_io.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130112710_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796085703662,
+  "autoFp": "85a4e2da22",
+  "applyStartMs": 1796086147735,
+  "verifyJudge": {
+    "at": "2026-12-01T09:51:57+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0942",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796087664080,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "호출처 대조: run_verify.py:1817, :1872 run() 반환값 미사용(timing_add 기록만), row_run.py:279~280 run() 반환값 미사용, chkspeed_scan.py:254 는 0,1,2 밖을 같은 묶음으로 셈. 실패 사례는 주입 시험: asis_live_auto.py --selftest ALL PASS(asis_live_run 2=6, 1=6, 25분 초과=7, 시작 실패=6, 3=3, 5=3, 건너뜀·대상 아님·메뉴 지연·IIS 미기동=3), asis_live_rows.py --selftest 20/20(조건 대조 예외=6, 실측 기록 없음·조건 다름·건수 한쪽 없음=3). 실제 런처 구동은 하지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "toolhealth_scan.py --out .vibe/tmp/vmo213609_before.json, _after.json: 반영 전 묶음 93(T5 1 = prereq.py rc6, T6 92), 반영 뒤 같음. 두 도구의 rc 3 예외 auto 2건, rows 7건 유지. 실제 기록에 6, 7 이 아직 없어 임시 저장소에 실제 표를 복사해 scan() 실행: 묶음 asis_live_auto rc6, rc7, asis_live_rows rc6 각 1건, 예외 auto rc3, rows rc3 각 1건"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asis_live_auto.py",
+      "tools/Harness/verify/asis_live_rows.py",
+      "tools/Harness/rules/toolhealth_rc.csv"
+    ],
+    "verify_result": "2026-12-01 09:49:19~09:51:29. 반영 전 → 반영 뒤: asis_live_auto.py --selftest ALL PASS(8건) → ALL PASS(18건), asis_live_rows.py --selftest 16/16 → 20/20, toolhealth_scan.py 묶음 93(T5 1, T6 92) → 93(T5 1, T6 92). 반영 전 실패 사례의 3 은 소스 return 3 과 save(3) 확인, 실행 측정은 하지 않음. 반영 뒤만 실행: py_compile 두 파일 오류 없음, toolhealth_scan.py --selftest ALL PASS",
+    "note": "asis_live_run 3, 5 는 환경 미비·미측정이라 3 유지. 직전 정상 실측이 있으면 새 실측 실패도 0 으로 끝나는 동작 유지. asis_live_rows.py 의 AS-IS 조회 시간 초과(R263)는 설계된 미검증이라 3 유지. 기존 _timing.csv 의 rc 3 은 사유 칸이 없어 분리하지 않음. 전체 run_all.js, engine_selfcheck.py 는 실행하지 않음(VMO 게이트). 임시 파일 C:/Users/LG/AppData/Local/Temp/vmo213609_fixture.py 는 권한 차단으로 남음"
+  },
+  "snap": "prop_20261130213609_SELF"
+}

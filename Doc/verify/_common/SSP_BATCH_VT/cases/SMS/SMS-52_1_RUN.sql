@@ -1,0 +1,26 @@
+-- SMS-52 [오류] PR_SCM_SYS_LOG_BATCH
+-- 내용: 한글 2000자 입력값
+-- 조건(원문 45, 85-102줄): v_in_para_data varchar2(4000)
+-- 데이터 변경: P_IN_PARA_DATA 한글 2000자로 호출
+-- 기대 결과: 행 1건 저장, 예외 없음
+-- SP 결함: 45행 v_in_para_data varchar2(4000)이 BYTE 길이라 한글 2000자(6000 byte)에서 ORA-06502, 예외 처리 89-102행 json_object returning varchar2(4000)도 초과해 ORA-40478 이 호출한 쪽으로 나감. 로그 0건
+-- 방식: 바꾸기 전 행을 백업 테이블에 두고 2_RESTORE 로 되돌림
+SET DEFINE OFF
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 250
+SET PAGESIZE 300
+SET TAB OFF
+SET SQLBLANKLINES ON
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+
+BEGIN
+  ZZ_SSPVT.P_BEGIN('SMS-52', 'PR_SCM_SYS_LOG_BATCH', '오류', q'[한글 2000자 입력값]', 'BK', 145, 4716);
+  ZZ_SSPVT.P_BACKUP('SCM_SYS_LOG_BATCH', q'[PROGRAM_NAME LIKE 'ZZ_SSPVT%']');
+  ZZ_SSPVT.P_RUN(q'[BEGIN PR_SCM_SYS_LOG_BATCH('ZZ_SSPVT_LOG','START',0,'M','D',SYSDATE,RPAD('가',4000,'가')); END;]');
+  ZZ_SSPVT.P_RAISED(NULL);
+  ZZ_SSPVT.P_EQ(q'[저장 행]', q'[SELECT COUNT(*) FROM SCM_SYS_LOG_BATCH WHERE PROGRAM_NAME='ZZ_SSPVT_LOG']', q'[1]');
+  ZZ_SSPVT.P_END;
+EXCEPTION
+  WHEN OTHERS THEN ZZ_SSPVT.P_ABORT(SQLERRM);
+END;
+/

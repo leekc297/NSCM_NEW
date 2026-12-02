@@ -1,12 +1,12 @@
 {
  "mode": "keyset",
- "at": "2026-11-25 01:18:56",
+ "at": "2026-12-01 22:05:32",
  "account": "minyonglee1",
  "tables_scanned": [
   "SSP_MST_MODEL_USER"
  ],
  "changed": {
-  "SSP_MST_MODEL_USER": 1
+  "SSP_MST_MODEL_USER": 3
  },
  "created": {},
  "audit": [
@@ -16,12 +16,12 @@
    "why": "SSP_MST_MODEL_USER 생성 칸 불변 · 수정 칸 정상"
   },
   {
-   "target": "SSP_MST_MODEL_USER|40/CN003256_40-A/MIF489266C11-I03",
-   "result": "PASS",
-   "why": "SSP_MST_MODEL_USER 생성 칸 불변 · 수정 칸 정상"
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
   },
   {
-   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "target": "SSP_MST_MODEL_USER|40/CN003256_40-A/MIF489266C11-I03",
    "result": "PASS",
    "why": "SSP_MST_MODEL_USER 생성 칸 불변 · 수정 칸 정상"
   },
@@ -29,7 +29,42 @@
    "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
    "result": "NA",
    "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-016",
+   "result": "NA",
+   "why": "SSP_MST_MODEL_USER 기록 시각 이전 수정 — 이 시험 변경 아님"
+  },
+  {
+   "target": "SSP_MST_MODEL_USER|40/AZ00-A/MAMM9314U0A1-018",
+   "result": "PASS",
+   "why": "SSP_MST_MODEL_USER 생성 칸 불변 · 수정 칸 정상"
   }
  ],
- "generated": "2026-11-25 02:11:17"
+ "generated": "2026-12-01 22:10:23"
 }

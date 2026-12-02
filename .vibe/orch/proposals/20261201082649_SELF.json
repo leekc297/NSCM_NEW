@@ -1,0 +1,38 @@
+{
+  "id": "20261201082649_SELF",
+  "at": "2026-12-01T08:26:49+09:00",
+  "ms": 1796081209488,
+  "source": "self",
+  "status": "pending",
+  "sig": "탐지기 kn kn 도 다시 진단 기준 낮춤에 넣음",
+  "title": "탐지기 K7, K8 도 다시 진단 기준 낮춤에 넣음",
+  "evidence": "checker_scan.json(12-01 07:22:28) detectors 에 K7, K8 이 있음. orch-checkerscan.js lowerSeen 은 승인 범위대로 행이 없으면 0 을 K1~K6 에만 적용함. K7, K8 은 행이 1행 이상 남았을 때만 낮아지고 0행이 되면 seen 이 그대로 남음",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "before_after": "변경 전: /^S16\\|K[1-6]$/ 만 0 으로 낮춤. 변경 후: 이번 스캔 detectors 에 있는 탐지기 id 전부를 0 으로 낮춤",
+  "verify": "node tools/VibeManager/test/t_checkerscan.js(시험 추가: seen K7 3 · 현재 0행 → 0)",
+  "rollback": "orch-checkerscan.js lowerSeen 의 정규식을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201014606_SELF_2",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1017,6 +1017,121 @@
           "title_en": "Open Agent results — ID"
         },
         {
+          "id": "UD.prep",
+          "title": "UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>)",
+          "title_en": "UI design prep",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ui_design.py",
+          "args": [
+            "prep",
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
+          "id": "UD.lookup",
+          "title": "UI 설계서 자료 찾기: GSCM 파일, 공통 파일, AS-IS 프로시저, 메시지, 콤보(facts/lookup)",
+          "title_en": "UI design lookup",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ui_design_lookup.py",
+          "args": [
+            "${input:ids}"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
+          "id": "UD.check.analysis",
+          "title": "분석서 내용 검사: 빠진 항목, 근거, 문장 규칙",
+          "title_en": "UI analysis check",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ui_design.py",
+          "args": [
+            "check",
+            "${input:ids}",
+            "--part",
+            "analysis"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
+          "id": "UD.build.analysis",
+          "title": "분석서 Excel 생성과 결과 검사",
+          "title_en": "UI analysis Excel build",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ui_design.py",
+          "args": [
+            "build",
+            "${input:ids}",
+            "--part",
+            "analysis"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
+          "id": "UD.check.design",
+          "title": "UI 설계서 내용 검사: 빠진 항목, 근거, 문장 규칙",
+          "title_en": "UI design check",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ui_design.py",
+          "args": [
+            "check",
+            "${input:ids}",
+            "--part",
+            "design"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
+          "id": "UD.build.design",
+          "title": "UI 설계서 Excel 생성과 결과 검사",
+          "title_en": "UI design Excel build",
+          "kind": "python",
+          "script": "${root}/tools/Docs/ui_design.py",
+          "args": [
+            "build",
+            "${input:ids}",
+            "--part",
+            "design"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면ID",
+              "default": "SYS0010"
+            }
+          ]
+        },
+        {
           "id": "UM.prep",
           "title": "사용자 매뉴얼 준비: 사용자 메뉴(사내 DB), 최신 UI 캡처 추출, 화면별 초안(Doc/UserManual/<모듈>)",
           "title_en": "User manual prep",
@@ -1723,6 +1838,93 @@
             }
           ],
           "title_en": "PKG gate — ID (check-pkg.js)"
+        },
+        {
+          "id": "VQ.sqlerror",
+          "title": "검증 쿼리(SQL ERROR, 조회 안 됨) 화면ID",
+          "title_en": "Check queries (SQL error) ID",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/verify_query/verify_query.py",
+          "args": [
+            "make",
+            "--kind",
+            "sqlerror",
+            "--id",
+            "${input:id}"
+          ],
+          "inputs": [
+            {
+              "name": "id",
+              "prompt": "화면ID",
+              "default": "DMF0082"
+            }
+          ]
+        },
+        {
+          "id": "VQ.user",
+          "title": "검증 쿼리(사용자 오류, 사용 이력)",
+          "title_en": "Check queries (user history)",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/verify_query/verify_query.py",
+          "args": [
+            "make",
+            "--kind",
+            "user",
+            "--user",
+            "${input:user}"
+          ],
+          "inputs": [
+            {
+              "name": "user",
+              "prompt": "사용자 ID",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "id": "VQ.reply",
+          "title": "검증 쿼리 회신 해석 화면ID",
+          "title_en": "Read cloud result",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/verify_query/verify_query.py",
+          "args": [
+            "reply",
+            "--id",
+            "${input:id}",
+            "--file",
+            "${input:file}"
+          ],
+          "inputs": [
+            {
+              "name": "id",
+              "prompt": "화면ID",
+              "default": "DMF0082"
+            },
+            {
+              "name": "file",
+              "prompt": "회신 파일 전체 경로",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "id": "VQ.find",
+          "title": "검증 쿼리 기존 작업분 찾기 화면ID",
+          "title_en": "Find past check queries",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/verify_query/verify_query.py",
+          "args": [
+            "find",
+            "--id",
+            "${input:id}"
+          ],
+          "inputs": [
+            {
+              "name": "id",
+              "prompt": "화면ID",
+              "default": "DMF0082"
+            }
+          ]
         },
         {
           "id": "S5.regrun",

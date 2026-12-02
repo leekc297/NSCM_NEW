@@ -50,7 +50,52 @@ def read_text(p):
     return ''
 
 
+def dead_lines(text, all_text):
+    """T774(2026-12-01 SSP0014 FACT-60dc39ed): 어디에서도 부르지 않는 private 메서드의 줄 번호. 호출이 주석 처리된 SetImageCell(cs:365 → 376~383)의 대입을 사실로 적었다.
+    이름이 선언 밖 코드(화면의 모든 .cs · Designer 포함 · 주석 제외)에 한 번이라도 나오면 부르는 것으로 본다"""
+    # 문자열 → 줄 주석 → 블록 주석 순서로 한 번에 읽는다(줄 주석 안의 '/*' 를 블록 주석 시작으로 보면 뒤의 호출 줄까지 지워져 부르는 메서드를 호출 없음으로 잡는다 · 12-01 DMF0004 InsertRow)
+    rx = re.compile(r'@"(?:[^"]|"")*"|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\'|//[^\n]*|/\*.*?\*/', re.S)
+    strip = lambda t: rx.sub(lambda m: m.group(0) if m.group(0)[0] in '@"\'' else '\n' * m.group(0).count('\n'), t)  # noqa: E731
+    body, whole, out = strip(text), strip(all_text), set()
+    for m in re.finditer(r'\bprivate\s+(?:static\s+)?(?:async\s+)?[\w<>\[\],.]+\s+(\w+)\s*\([^)]*\)\s*\{', body):
+        if len(re.findall(r'\b' + re.escape(m.group(1)) + r'\b', whole)) > 1:
+            continue
+        depth, j = 1, m.end()
+        while j < len(body) and depth:
+            depth += {'{': 1, '}': -1}.get(body[j], 0)
+            j += 1
+        out |= set(range(body.count('\n', 0, m.start()) + 1, body.count('\n', 0, j) + 2))
+    return out
+
+
+RX_CELLTYPE = re.compile(r'(?:\.Cells\[\s*[^,\]]+,\s*\w+\.GetColumnIndex\(\s*' + RX_DEFCOL + r'(\w+)\s*\)\s*\]'
+                         r'|\.Columns\[\s*(?:\w+\.GetColumnIndex\(\s*)?' + RX_DEFCOL + r'(\w+)\s*\)?\s*\])'
+                         r'\.CellType\s*=\s*(new\s+(?:[\w.]*\.)?TextCellType\s*\(\s*\)|\w+)\s*;')  # T774: Columns[DefColumns.X].CellType = 변수(칸 단위 · SSP0014 cs:225~233)도 읽는다
+
+
+def selftest():
+    c = []
+    g = lambda s: (lambda m: m and ((m.group(1) or m.group(2)), m.group(3)))(RX_CELLTYPE.search(s))  # noqa: E731
+    c.append(('행 단위 대입', g('si.ActiveSheet.Cells[iRow, si.GetColumnIndex(DefColumns.A_B)].CellType = v;') == ('A_B', 'v')))
+    c.append(('칸 단위 대입(태그)', g('si.ActiveSheet.Columns[DefColumns.A_B].CellType = v;') == ('A_B', 'v')))
+    c.append(('칸 단위 대입(번호)', g('si.ActiveSheet.Columns[si.GetColumnIndex(DefColumns.A_B)].CellType = new TextCellType();') == ('A_B', 'new TextCellType()')))
+    c.append(('범위 대입은 대상 아님', g('si.ActiveSheet.Columns[a, b].CellType = v;') is None))
+    t = 'private void Live()\n{\n x();\n}\nprivate void Dead()\n{\n y();\n}\nvoid M()\n{\n Live();\n //Dead();\n}\n'
+    c.append(('주석 처리된 호출만 있는 메서드', dead_lines(t, t) & {1, 3, 5, 7} == {5, 7}))
+    c.append(('다른 파일(Designer) 연결은 호출', not dead_lines(t, t + 'this.b.Click += new EventHandler(this.Dead);')))
+    t2 = 'private void A()\n{\n}\nvoid M()\n{\n //* x\n A();\n string u = "http://a"; // */\n}\n'
+    c.append(('줄 주석 안 /* 뒤의 호출은 호출', not dead_lines(t2, t2)))
+    t3 = 'private void A()\n{\n}\nvoid M()\n{\n /* A();\n */\n}\n'
+    c.append(('블록 주석 안 호출은 호출 아님', 1 in dead_lines(t3, t3)))
+    for n, ok in c:
+        print(f"  [{'OK' if ok else 'FAIL'}] {n}")
+    print('SELFTEST ' + ('OK' if all(ok for _, ok in c) else 'FAIL'))
+    return 0 if all(ok for _, ok in c) else 1
+
+
 def main():
+    if '--selftest' in sys.argv[1:]:
+        return selftest()
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
@@ -197,9 +242,11 @@ def main():
                     r['cond_cells'] = json.dumps(lst, ensure_ascii=False)
 
     files = [f['file'] for f in read_csv(os.path.join(sdir, 'files.csv')) if f.get('variant') != 'legacy' and f['file'].endswith('.cs') and not f['file'].endswith('.Designer.cs')]
+    all_text = '\n'.join(read_text(os.path.join(SRC, f['file'].replace('\\', os.sep))) for f in read_csv(os.path.join(sdir, 'files.csv')) if f.get('variant') != 'legacy' and f['file'].endswith('.cs') and os.path.exists(os.path.join(SRC, f['file'].replace('\\', os.sep))))
     for rel in files:
         path = os.path.join(SRC, rel.replace('\\', os.sep))
         text = read_text(path)
+        dead = dead_lines(text, all_text)  # T774
         base = os.path.basename(rel)
         guard_of = guard_sheets(text)  # T450: 줄 번호 → 그 줄을 감싼 'SheetName == SpdSheet.X' 블록의 시트 이름(이 파일 상수 값)
         fsheets = sorted(set(sheet_consts(text).values()))  # T540: 이 파일이 정의한 시트 이름(시트 가드 없는 코드 규칙의 대상 시트)
@@ -238,16 +285,17 @@ def main():
             s = line.strip()
             if s.startswith('//'):
                 continue
-            m = re.search(r'\.Cells\[\s*[^,\]]+,\s*\w+\.GetColumnIndex\(\s*' + RX_DEFCOL + r'(\w+)\s*\)\s*\]\.CellType\s*=\s*(new\s+(?:[\w.]*\.)?TextCellType\s*\(\s*\)|\w+)\s*;', s)
-            if m and (m.group(2).startswith('new') or m.group(2) in ct_vars):
-                img = '' if m.group(2).startswith('new') else ct_vars[m.group(2)]
+            m = RX_CELLTYPE.search(s)
+            if m and i not in dead and (m.group(3).startswith('new') or m.group(3) in ct_vars):
+                tcol, tvar = cn(m.group(1) or m.group(2)), m.group(3)
+                img = '' if tvar.startswith('new') else ct_vars[tvar]
                 # T541(2026-11-25 SCP0005 FACT-9372e5d5·FACT-42891395): 새 TextCellType 대입은 셀 형식 객체를 통째로 바꾼다. META 의 최대 길이·대문자는
                 #   그 객체 속성(SpreadInfo.cs:4391 MaxLength · 4396 CharacterCasing)이라 같이 사라진다. 종전엔 META max_length(2·5)를 그대로 남겼다
                 #   → 대입한 변수(또는 new TextCellType())에 코드가 지정한 값만 남기고, 없으면 빈 값 + ref 에 '미설정' 기록
-                pr = {} if m.group(2).startswith('new') else ct_props.get(m.group(2), {})
-                for key in keys_for(guard_of.get(i, ''), cn(m.group(1)), fsheets):
+                pr = {} if tvar.startswith('new') else ct_props.get(tvar, {})
+                for key in keys_for(guard_of.get(i, ''), tcol, fsheets):
                     old_r = rules.get(key, {})
-                    here = f'{base}:{i} CellType={m.group(2)}(TextCellType{" · BackgroundImage " + img if img else ""})'
+                    here = f'{base}:{i} CellType={tvar}(TextCellType{" · BackgroundImage " + img if img else ""})'
                     if here in (old_r.get('ref') or ''):
                         continue
                     lost = []
@@ -259,7 +307,7 @@ def main():
                     if lost:
                         here += ' · ' + ' · '.join(lost)
                     t0 = old_r.get('cell_type') or ''
-                    put_key(key, '', cn(m.group(1)), cell_type=t0 if t0.upper() in ('', 'TEXT', 'FPTEXTBOX', 'FPTEXT', 'FPTEXTUPPER') else 'TEXT',
+                    put_key(key, '', tcol, cell_type=t0 if t0.upper() in ('', 'TEXT', 'FPTEXTBOX', 'FPTEXT', 'FPTEXTUPPER') else 'TEXT',
                             source=((old_r.get('source') + '+') if old_r.get('source') else '') + 'CODE_CellType',
                             ref=((old_r.get('ref') + ' · ') if old_r.get('ref') else '') + here,
                             cell_image='Y' if img else (old_r.get('cell_image') or ''),

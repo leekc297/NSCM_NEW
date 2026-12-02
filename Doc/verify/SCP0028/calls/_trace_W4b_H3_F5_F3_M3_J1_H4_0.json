@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 262,
-  "at": "2026-11-24T17:54:10.098Z",
+  "dur": 478,
+  "at": "2026-12-01T13:40:10.662Z",
   "user": "minyonglee1",
   "test": "W4b H3·F5·F3·M3·J1·H4"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
   "status": 200,
   "rows": 394,
-  "dur": 316,
-  "at": "2026-11-24T17:54:18.887Z",
+  "dur": 121,
+  "at": "2026-12-01T13:40:18.781Z",
   "user": "minyonglee1",
   "test": "W4b H3·F5·F3·M3·J1·H4"
  }

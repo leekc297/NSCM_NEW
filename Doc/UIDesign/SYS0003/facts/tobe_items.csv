@@ -1,0 +1,36 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,levelOneMenu/SAVE,levelOneMenu/SAVE,PKG_SYS0003.SYS0003_SAVE_LEVEL_ONE_DATA,
+TW002,W,levelOneMenu/SEARCH,levelOneMenu/SEARCH,PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA,
+TW003,W,levelThreeMenu/SAVE,levelThreeMenu/SAVE,PKG_SYS0003.SYS0003_SAVE_LEVEL_THREE_DATA,
+TW004,W,levelThreeMenu/SEARCH,levelThreeMenu/SEARCH,PKG_SYS0003.SYS0003_GET_LEVEL_THREE_DATA,
+TW005,W,levelTwoMenu/SAVE,levelTwoMenu/SAVE,PKG_SYS0003.SYS0003_SAVE_LEVEL_TWO_DATA,
+TW006,W,levelTwoMenu/SEARCH,levelTwoMenu/SEARCH,PKG_SYS0003.SYS0003_GET_LEVEL_TWO_DATA,
+TB001,B,levelOneMenu/DELETE,levelOneMenu/DELETE,프로그램 없음,
+TB002,B,levelOneMenu/INSERT,levelOneMenu/INSERT,프로그램 없음,
+TB003,B,levelOneMenu/SAVE,levelOneMenu/SAVE,PKG_SYS0003.SYS0003_SAVE_LEVEL_ONE_DATA,
+TB004,B,levelOneMenu/SEARCH,levelOneMenu/SEARCH,PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA,
+TB005,B,levelThreeMenu/DELETE,levelThreeMenu/DELETE,프로그램 없음,
+TB006,B,levelThreeMenu/INSERT,levelThreeMenu/INSERT,프로그램 없음,
+TB007,B,levelThreeMenu/SAVE,levelThreeMenu/SAVE,PKG_SYS0003.SYS0003_SAVE_LEVEL_THREE_DATA,
+TB008,B,levelThreeMenu/SEARCH,levelThreeMenu/SEARCH,PKG_SYS0003.SYS0003_GET_LEVEL_THREE_DATA,
+TB009,B,levelTwoMenu/DELETE,levelTwoMenu/DELETE,프로그램 없음,
+TB010,B,levelTwoMenu/INSERT,levelTwoMenu/INSERT,프로그램 없음,
+TB011,B,levelTwoMenu/SAVE,levelTwoMenu/SAVE,PKG_SYS0003.SYS0003_SAVE_LEVEL_TWO_DATA,
+TB012,B,levelTwoMenu/SEARCH,levelTwoMenu/SEARCH,PKG_SYS0003.SYS0003_GET_LEVEL_TWO_DATA,
+TG001,G,levelOneMenu,levelOneMenu,컬럼 11개,
+TG002,G,levelThreeMenu,levelThreeMenu,컬럼 17개,
+TG003,G,levelTwoMenu,levelTwoMenu,컬럼 12개,
+TM001,M,MSG00005,MSG00005,변경사항을 먼저 저장하세요.,LevelOneMenuGrid.tsx:56 handleDblClick | LevelThreeMenuGrid.tsx:61 handleDblClick | LevelTwoMenuGrid.tsx:59 handleDblClick
+TE001,E,handleFocus,LevelOneMenuGrid.tsx LevelOneMenuGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/menu-management/components/LevelOneMenuGrid.tsx:87
+TE002,E,handleFocus,LevelThreeMenuGrid.tsx LevelThreeMenuGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/menu-management/components/LevelThreeMenuGrid.tsx:75
+TE003,E,handleFocus,LevelTwoMenuGrid.tsx LevelTwoMenuGrid DataGrid.gotFocus,handleFocus,features/admin/src/pages/menu-management/components/LevelTwoMenuGrid.tsx:84
+TE004,E,handleDblClick,LevelOneMenuGrid.tsx dblClick,handleDblClick,features/admin/src/pages/menu-management/components/LevelOneMenuGrid.tsx:86
+TE005,E,handleDblClick,LevelThreeMenuGrid.tsx dblClick,handleDblClick,features/admin/src/pages/menu-management/components/LevelThreeMenuGrid.tsx:76
+TE006,E,handleDblClick,LevelTwoMenuGrid.tsx dblClick,handleDblClick,features/admin/src/pages/menu-management/components/LevelTwoMenuGrid.tsx:85
+TP001,P,MessageModal,MessageModal,,features/admin/src/pages/menu-management/MenuManagement.tsx:294
+TR001,R,"PKG_SYS0003.SYS0003_SAVE_LEVEL_ONE_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0003.SYS0003_SAVE_LEVEL_ONE_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR003,R,"PKG_SYS0003.SYS0003_SAVE_LEVEL_THREE_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0003.SYS0003_SAVE_LEVEL_THREE_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR004,R,"PKG_SYS0003.SYS0003_GET_LEVEL_THREE_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0003.SYS0003_GET_LEVEL_THREE_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR005,R,"PKG_SYS0003.SYS0003_SAVE_LEVEL_TWO_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0003.SYS0003_SAVE_LEVEL_TWO_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR006,R,"PKG_SYS0003.SYS0003_GET_LEVEL_TWO_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0003.SYS0003_GET_LEVEL_TWO_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

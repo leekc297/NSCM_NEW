@@ -1,0 +1,147 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,MDF Reports/COLUMN_SETUP,MDF Reports/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TW002,W,MDF Reports/DELETE,MDF Reports/DELETE,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TW003,W,MDF Reports/EXCEL,MDF Reports/EXCEL,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TW004,W,MDF Reports/EXCHANGE_RATE,MDF Reports/EXCHANGE_RATE,PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP,
+TW005,W,MDF Reports/MEASURE_SELECT,MDF Reports/MEASURE_SELECT,DMF0002_GET_TITLESET_POPUP,
+TW006,W,MDF Reports/SAVE,MDF Reports/SAVE,PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C,
+TW007,W,MDF Reports/SAVE_CF,MDF Reports/SAVE_CF,PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C_CF,
+TW008,W,MDF Reports/SEARCH,MDF Reports/SEARCH,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TW009,W,MDF Reports/SP_VER,MDF Reports/SP_VER,PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP,
+TW010,W,MDF Reports/TEXTBOX,MDF Reports/TEXTBOX,PKG_DMF0044.P_DMF0044_GET_TEXTBOX,
+TW011,W,exchangeRate/SAVE,exchangeRate/SAVE,PKG_DMF0044.P_DMF0044_SAVE_DM_EXCHANGE_RATE_REPORT,
+TW012,W,exchangeRate/SEARCH,exchangeRate/SEARCH,PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP,
+TW013,W,exchangeRate/SEARCH_DATA,exchangeRate/SEARCH_DATA,PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP_DATA,
+TW014,W,exchangeRate/TITLE,exchangeRate/TITLE,PKG_DMF0044.P_DMF0044_GET_EXCHANGE_POPUP_SPREAD_TITLE,
+TW015,W,measure/SEARCH,measure/SEARCH,PKG_DMF0044.P_DMF0044_GET_MEASURE,
+TW016,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0044.P_DMF0044_GET_SPREAD_TITLE,
+TW017,W,textbox/SAVE,textbox/SAVE,PKG_DMF0044.P_DMF0044_SAVE_TEXTBOX,
+TW018,W,textbox/SEARCH,textbox/SEARCH,PKG_DMF0044.P_DMF0044_GET_TEXTBOX,
+TW019,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW020,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TW021,W,unitedVersion/ACTION,unitedVersion/ACTION,PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_VERSION_COPY,
+TW022,W,unitedVersion/ACTION_BP,unitedVersion/ACTION_BP,PKG_DMF0044.P_DMF0044_SAVE_BIZ_PLAN_VERSION_COPY,
+TW023,W,unitedVersion/SEARCH,unitedVersion/SEARCH,PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP,
+TW024,W,unitedVersion/TITLE,unitedVersion/TITLE,PKG_DMF0000.P_DMF0000_GET_COMMON_SPREAD_TITLE,
+TW025,W,unitedVersion/TRANSFER,unitedVersion/TRANSFER,PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE,
+TB001,B,MDF Reports/COLUMN_SETUP,MDF Reports/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TB002,B,MDF Reports/DELETE,MDF Reports/DELETE,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TB003,B,MDF Reports/EXCEL,MDF Reports/EXCEL,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TB004,B,MDF Reports/EXCHANGE_RATE,MDF Reports/EXCHANGE_RATE,PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP,
+TB005,B,MDF Reports/INSERT,MDF Reports/INSERT,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TB006,B,MDF Reports/MEASURE_SELECT,MDF Reports/MEASURE_SELECT,DMF0002_GET_TITLESET_POPUP,
+TB007,B,MDF Reports/SAVE,MDF Reports/SAVE,PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C,
+TB008,B,MDF Reports/SAVE_CF,MDF Reports/SAVE_CF,PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C_CF,
+TB009,B,MDF Reports/SEARCH,MDF Reports/SEARCH,PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,
+TB010,B,MDF Reports/SP_VER,MDF Reports/SP_VER,PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP,
+TB011,B,MDF Reports/TEXTBOX,MDF Reports/TEXTBOX,PKG_DMF0044.P_DMF0044_GET_TEXTBOX,
+TB012,B,exchangeRate/EXRATE_SAVE,exchangeRate/EXRATE_SAVE,프로그램 없음,
+TB013,B,exchangeRate/SAVE,exchangeRate/SAVE,PKG_DMF0044.P_DMF0044_SAVE_DM_EXCHANGE_RATE_REPORT,
+TB014,B,exchangeRate/SEARCH,exchangeRate/SEARCH,PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP,
+TB015,B,exchangeRate/SEARCH_DATA,exchangeRate/SEARCH_DATA,PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP_DATA,
+TB016,B,exchangeRate/TITLE,exchangeRate/TITLE,PKG_DMF0044.P_DMF0044_GET_EXCHANGE_POPUP_SPREAD_TITLE,
+TB017,B,measure/SEARCH,measure/SEARCH,PKG_DMF0044.P_DMF0044_GET_MEASURE,
+TB018,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0044.P_DMF0044_GET_SPREAD_TITLE,
+TB019,B,textbox/SAVE,textbox/SAVE,PKG_DMF0044.P_DMF0044_SAVE_TEXTBOX,
+TB020,B,textbox/SEARCH,textbox/SEARCH,PKG_DMF0044.P_DMF0044_GET_TEXTBOX,
+TB021,B,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TB022,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB023,B,unitedVersion/ACTION,unitedVersion/ACTION,PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_VERSION_COPY,
+TB024,B,unitedVersion/ACTION_BP,unitedVersion/ACTION_BP,PKG_DMF0044.P_DMF0044_SAVE_BIZ_PLAN_VERSION_COPY,
+TB025,B,unitedVersion/SEARCH,unitedVersion/SEARCH,PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP,
+TB026,B,unitedVersion/TITLE,unitedVersion/TITLE,PKG_DMF0000.P_DMF0000_GET_COMMON_SPREAD_TITLE,
+TB027,B,unitedVersion/TRANSFER,unitedVersion/TRANSFER,PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE,
+TG001,G,MDF Reports,MDF Reports,컬럼 42개,
+TG002,G,MDFVerpopup,MDFVerpopup,컬럼 12개,
+TG003,G,exchangeRate,exchangeRate,컬럼 4개,
+TM001,M,MSG00283,MSG00283,버전을 선택하세요.,sales-reports.constants.ts:48 (module)
+TM002,M,MSG00688,MSG00688,Version을 검색 후 조회하신 후에 입력이 가능합니다.,sales-reports.constants.ts:50 (module)
+TM003,M,MSG00681,MSG00681,Data Type 이 ALL 인 상태에서는 편집할 수 없습니다.,sales-reports.constants.ts:52 (module)
+TM004,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,sales-reports.constants.ts:54 (module)
+TM005,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,sales-reports.constants.ts:56 (module)
+TM006,M,MSG00004,MSG00004,수정한 내용이 없습니다.,sales-reports.constants.ts:58 (module)
+TM007,M,MSG00676,MSG00676,저장할 대상 데이터가 없습니다.,sales-reports.constants.ts:60 (module)
+TM008,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,sales-reports.constants.ts:62 (module)
+TM009,M,MSG00680,MSG00680,변경 중인 데이터가 있어 수행할 수 없습니다. 저장 또는 취소 후 다시 시도해 주세요.,sales-reports.constants.ts:65 (module)
+TM010,M,MSG00096,MSG00096,권한이 없습니다.,sales-reports.constants.ts:67 (module)
+TM011,M,MSG00682,MSG00682,"실적은 포함하지 않고, 계획만 복사하시겠습니까?",sales-reports.constants.ts:69 (module)
+TM012,M,MSG00683,MSG00683,삭제 하시겠습니까?,sales-reports.constants.ts:71 (module)
+TM013,M,MSG00684,MSG00684,취소하시겠습니까?,sales-reports.constants.ts:73 (module)
+TM014,M,MSG00685,MSG00685,SEND_YN 이 N인 값만 전송할 수 있습니다.,sales-reports.constants.ts:75 (module)
+TM015,M,MSG00686,MSG00686,SEND_YN 이 Y인 값만 취소할 수 있습니다.,sales-reports.constants.ts:76 (module)
+TM016,M,MSG00687,MSG00687,SEND_YN 이 N 또는 C 인 값만 삭제할 수 있습니다.,sales-reports.constants.ts:77 (module)
+TE001,E,handler,ExchangeRateModal.tsx InsertHotkey globalThis.window.keydown,handler,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:73
+TE002,E,formatHandler,ExchangeRateModal.tsx bindGrid g.formatItem,formatHandler,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:543
+TE003,E,beginningEditHandler,ExchangeRateModal.tsx bindGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:544
+TE004,E,normalizeHeader,ExchangeRateModal.tsx loop g.updatedLayout,normalizeHeader,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:595
+TE005,E,handleSearch,ExchangeRateModal.tsx ExchangeRateModal SearchArea.onSearch,handleSearch,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:813
+TE006,E,<arrow> handleConditionChange,ExchangeRateModal.tsx ExchangeRateModal DivisionField.onChange,<arrow> handleConditionChange,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:823
+TE007,E,"<arrow> handleConditionChange,String",ExchangeRateModal.tsx ExchangeRateModal CustomDropdown.onChange,"<arrow> handleConditionChange,String",features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:838
+TE008,E,handleInsert,ExchangeRateModal.tsx ExchangeRateModal InsertHotkey.onInsert,handleInsert,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:891
+TE009,E,handleInsert,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,handleInsert,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:897
+TE010,E,handleExcel,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,handleExcel,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:910
+TE011,E,<arrow> handleSave,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,<arrow> handleSave,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:920
+TE012,E,modalClose,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,modalClose,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx:928
+TE013,E,<arrow> setValue,TextboxModal.tsx TextboxModal InputField.onChange,<arrow> setValue,features/demand/src/pages/sales-reports/components/modals/TextboxModal.tsx:176
+TE014,E,<arrow> handleSave,TextboxModal.tsx TextboxModal Button.onClick,<arrow> handleSave,features/demand/src/pages/sales-reports/components/modals/TextboxModal.tsx:194
+TE015,E,modalClose,TextboxModal.tsx TextboxModal Button.onClick,modalClose,features/demand/src/pages/sales-reports/components/modals/TextboxModal.tsx:202
+TE016,E,onSearch,SalesReportsForm.tsx SalesReportsForm SearchArea.onSearch,onSearch,features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:64
+TE017,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,dayjs().format,dayjs",SalesReportsForm.tsx SalesReportsForm DivisionField.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,dayjs().format,dayjs",features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:71
+TE018,E,"<arrow> set,String,onReportTypeChange",SalesReportsForm.tsx SalesReportsForm CustomDropdown.onChange,"<arrow> set,String,onReportTypeChange",features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:96
+TE019,E,<arrow> set,SalesReportsForm.tsx SalesReportsForm YearField.onChange,<arrow> set,features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:118
+TE020,E,"<arrow> set,String",SalesReportsForm.tsx SalesReportsForm CustomDropdown.onChange,"<arrow> set,String",features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:129
+TE021,E,onOpenVersionModal,SalesReportsForm.tsx SalesReportsForm VersionField.onOpenPopup,onOpenVersionModal,features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:144
+TE022,E,<arrow> set,SalesReportsForm.tsx SalesReportsForm VersionField.onValueChange,<arrow> set,features/demand/src/pages/sales-reports/components/SalesReportsForm.tsx:149
+TE023,E,formatHandler,SalesReportsGrid.tsx SalesReportsGridComponent g.formatItem,formatHandler,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:542
+TE024,E,beginningEditHandler,SalesReportsGrid.tsx SalesReportsGridComponent g.beginningEdit,beginningEditHandler,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:572
+TE025,E,beginningEditHandler,SalesReportsGrid.tsx SalesReportsGridComponent g.pastingCell,beginningEditHandler,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:573
+TE026,E,cellEditEndedHandler,SalesReportsGrid.tsx SalesReportsGridComponent g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:625
+TE027,E,cellEditEndedHandler,SalesReportsGrid.tsx SalesReportsGridComponent g.pastedCell,cellEditEndedHandler,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:626
+TE028,E,capturePasteRange,SalesReportsGrid.tsx SalesReportsGridComponent g.pastingCell,capturePasteRange,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:684
+TE029,E,propagatePaste,SalesReportsGrid.tsx SalesReportsGridComponent g.pastedCell,propagatePaste,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:685
+TE030,E,dblclickHandler,SalesReportsGrid.tsx SalesReportsGridComponent g.hostElement.dblclick,dblclickHandler,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:703
+TE031,E,mouseDownCapture,SalesReportsGrid.tsx SalesReportsGridComponent g.hostElement.mousedown,mouseDownCapture,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:718
+TE032,E,keyDownCapture,SalesReportsGrid.tsx SalesReportsGridComponent g.hostElement.keydown,keyDownCapture,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:729
+TE033,E,handleScrollInvalidate,SalesReportsGrid.tsx SalesReportsGridComponent g.scrollPositionChanged,handleScrollInvalidate,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:737
+TE034,E,applyHeaderHeight,SalesReportsGrid.tsx SalesReportsGridComponent g.updatedLayout,applyHeaderHeight,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:794
+TE035,E,onFilterApplied,SalesReportsGrid.tsx SalesReportsGridComponent f.filterApplied,onFilterApplied,features/demand/src/pages/sales-reports/components/SalesReportsGrid.tsx:816
+TE036,E,"<arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,onClose",SalesReportsModals.tsx SalesReportsModals ColumnLayoutModal.onSave,"<arrow> applyColumnLayout,settings.map,settings.filter,saveTitleSet,visible.map,onClose",features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:164
+TE037,E,"<arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet('M',selected.map((name,i)=>({name,sortOrderNo:i+1}))).then,saveTitleSet,selected.map,fetchStaticMeasures",SalesReportsModals.tsx SalesReportsModals MeasureSelectModal.onApply,"<arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet('M',selected.map((name,i)=>({name,sortOrderNo:i+1}))).then,saveTitleSet,selected.map,fetchStaticMeasures",features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:198
+TE038,E,onVersionSelect,SalesReportsModals.tsx SalesReportsModals VersionModal.onSelect,onVersionSelect,features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:223
+TE039,E,handleSearch,SalesReports.tsx SalesReports SalesReportsForm.onSearch,handleSearch,features/demand/src/pages/sales-reports/SalesReports.tsx:697
+TE040,E,handleDivisionChange,SalesReports.tsx SalesReports SalesReportsForm.onDivisionChange,handleDivisionChange,features/demand/src/pages/sales-reports/SalesReports.tsx:698
+TE041,E,handleReportTypeChange,SalesReports.tsx SalesReports SalesReportsForm.onReportTypeChange,handleReportTypeChange,features/demand/src/pages/sales-reports/SalesReports.tsx:699
+TE042,E,<arrow> setOpenModal,SalesReports.tsx SalesReports SalesReportsForm.onOpenVersionModal,<arrow> setOpenModal,features/demand/src/pages/sales-reports/SalesReports.tsx:700
+TE043,E,"<arrow> setItemTargetRow,setOpenModal",SalesReports.tsx SalesReports SalesReportsGrid.onItemCellDblClick,"<arrow> setItemTargetRow,setOpenModal",features/demand/src/pages/sales-reports/SalesReports.tsx:730
+TE044,E,<arrow> setOpenModal,SalesReports.tsx SalesReports SalesReportsModals.onClose,<arrow> setOpenModal,features/demand/src/pages/sales-reports/SalesReports.tsx:746
+TE045,E,applyPopupSelection,SalesReports.tsx SalesReports SalesReportsModals.onItemSelect,applyPopupSelection,features/demand/src/pages/sales-reports/SalesReports.tsx:748
+TE046,E,resetGrid,SalesReports.tsx SalesReports SalesReportsModals.onMeasureApply,resetGrid,features/demand/src/pages/sales-reports/SalesReports.tsx:751
+TE047,E,<arrow> setSearchCondition,SalesReports.tsx SalesReports SalesReportsModals.onVersionSelect,<arrow> setSearchCondition,features/demand/src/pages/sales-reports/SalesReports.tsx:752
+TP001,P,ExchangeRateModal,ExchangeRateModal,,features/demand/src/pages/sales-reports/components/modals/ExchangeRateModal.tsx
+TP002,P,TextboxModal,TextboxModal,,features/demand/src/pages/sales-reports/components/modals/TextboxModal.tsx
+TP003,P,SalesReportsModals,SalesReportsModals,,features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx
+TP004,P,ItemByDivisionModal,ItemByDivisionModal,,features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:107
+TP005,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:146
+TP006,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:193
+TP007,P,VersionModal,VersionModal,,features/demand/src/pages/sales-reports/components/SalesReportsModals.tsx:217
+TR001,R,"PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_SALES_REPORTS_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C_CF#-20044, L_MOB_MSG",PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C_CF,"-20044, L_MOB_MSG",
+TR005,R,"PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C_CF#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_REPORT_C_CF,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR006,R,"PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_SALES_VERSION_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"PKG_DMF0044.P_DMF0044_GET_TEXTBOX#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_TEXTBOX,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR008,R,"PKG_DMF0044.P_DMF0044_SAVE_DM_EXCHANGE_RATE_REPORT#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_SAVE_DM_EXCHANGE_RATE_REPORT,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR009,R,"PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_SCM_MST_EXCHANGE_RATE_POPUP_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR010,R,"PKG_DMF0044.P_DMF0044_GET_EXCHANGE_POPUP_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_EXCHANGE_POPUP_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR011,R,"PKG_DMF0044.P_DMF0044_GET_MEASURE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_MEASURE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR012,R,"PKG_DMF0044.P_DMF0044_GET_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0044.P_DMF0044_GET_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR013,R,"PKG_DMF0044.P_DMF0044_SAVE_TEXTBOX#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SAVE_TEXTBOX,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR014,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR015,R,"PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_VERSION_COPY#-20001, '[' || v_program_name || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SAVE_SALES_PLAN_VERSION_COPY,"-20001, '[' || v_program_name || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR016,R,"PKG_DMF0044.P_DMF0044_SAVE_BIZ_PLAN_VERSION_COPY#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SAVE_BIZ_PLAN_VERSION_COPY,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR017,R,"PKG_DMF0000.P_DMF0000_GET_COMMON_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0000.P_DMF0000_GET_COMMON_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR018,R,"PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_MOBILE_REPORT_CREATE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR019,R,"PKG_DMF0044.P_DMF0044_SALES_REPORT_PRODUCT_CREATE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SALES_REPORT_PRODUCT_CREATE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR020,R,"PKG_DMF0044.P_DMF0044_SALES_REPORT_DEPT_CREATE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SALES_REPORT_DEPT_CREATE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR021,R,"PKG_DMF0044.P_DMF0044_SALES_REPORT_EXCHANGE_RATE_CREATE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0044.P_DMF0044_SALES_REPORT_EXCHANGE_RATE_CREATE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

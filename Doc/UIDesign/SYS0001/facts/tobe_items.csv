@@ -1,0 +1,13 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,msgMgmt/SAVE,msgMgmt/SAVE,PKG_SYS0001.SYS0001_SAVE_MAIN_DATA,
+TW002,W,msgMgmt/SEARCH,msgMgmt/SEARCH,PKG_SYS0001.SYS0001_GET_MAIN_DATA,
+TB001,B,msgMgmt/DELETE,msgMgmt/DELETE,프로그램 없음,
+TB002,B,msgMgmt/INSERT,msgMgmt/INSERT,프로그램 없음,
+TB003,B,msgMgmt/SAVE,msgMgmt/SAVE,PKG_SYS0001.SYS0001_SAVE_MAIN_DATA,
+TB004,B,msgMgmt/SEARCH,msgMgmt/SEARCH,PKG_SYS0001.SYS0001_GET_MAIN_DATA,
+TG001,G,msgMgmt,msgMgmt,컬럼 10개,
+TE001,E,setFilters,MessageManagementForm.tsx MessageManagementForm SearchArea.onSearch,setFilters,features/admin/src/pages/message-management/components/MessageManagementForm.tsx:24
+TE002,E,<arrow> setSearchParams,MessageManagementForm.tsx MessageManagementForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/message-management/components/MessageManagementForm.tsx:43
+TE003,E,<arrow> setSearchParams,MessageManagementForm.tsx MessageManagementForm InputField.onChange,<arrow> setSearchParams,features/admin/src/pages/message-management/components/MessageManagementForm.tsx:59
+TR001,R,"PKG_SYS0001.SYS0001_SAVE_MAIN_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0001.SYS0001_SAVE_MAIN_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_SYS0001.SYS0001_GET_MAIN_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0001.SYS0001_GET_MAIN_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

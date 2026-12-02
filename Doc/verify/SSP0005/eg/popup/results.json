@@ -18,7 +18,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -65,13 +65,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -113,8 +107,8 @@
   "suites": [],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T18:17:28.294Z",
-    "duration": 821.8839999999991,
+    "startTime": "2026-12-01T14:37:15.858Z",
+    "duration": 107.029,
     "expected": 0,
     "skipped": 0,
     "unexpected": 0,

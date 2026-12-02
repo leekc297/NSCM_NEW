@@ -1,0 +1,29 @@
+{
+  "id": "20261202073130_SELF",
+  "at": "2026-12-02T07:31:30+09:00",
+  "ms": 1796164290357,
+  "source": "self",
+  "status": "pending",
+  "sig": "sheet_data_cond.py 기록 인자 앞 n묶음만 실행하고 company 등 division 외 조건을 고르게 뽑지 않음",
+  "title": "sheet_data_cond.py 기록 인자 앞 12묶음만 실행하고 Company 등 Division 외 조건을 고르게 뽑지 않음",
+  "evidence": "SSP0005 Shipment Working Day 기록 인자 78묶음 중 앞 12묶음(--max-sets 기본 12)만 실행, 전부 TO-BE 0행. 남은 66묶음은 미실행. smoke-extra.ts 820행 주석은 AA00 이 0행이고 HQ00 등 8개 Company 에 데이터가 있다고 적음",
+  "targets": [
+    "tools/Harness/verify/sheet_data_cond.py"
+  ],
+  "before_after": "전: 로그 순서 앞 12묶음. 후: 인자 값 종류(Company, Division 등)가 겹치지 않는 묶음부터 max_sets 만큼 실행",
+  "verify": "python tools/Harness/verify/sheet_data_cond.py --selftest 통과, SSP0005 --no-asis --rec-only 뒤 실행 묶음의 companyId 종류 수가 반영 전보다 늘어남",
+  "rollback": "sheet_data_cond.py 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070650_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

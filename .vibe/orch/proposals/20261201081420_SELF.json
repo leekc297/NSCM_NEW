@@ -1,0 +1,42 @@
+{
+  "id": "20261201081420_SELF",
+  "at": "2026-12-01T08:14:20+09:00",
+  "ms": 1796080460137,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch batch.js|n건보다적게묶인사유중nopar단독대상nowaveln폴더대상공용파일삭제와",
+  "title": "사용자 지시 R318 같은 문제: tools/VibeManager/orch-batch.js:151 10건보다 적게 묶인 사유 중 noPar(단독 대상, noWave, L4, 폴더 대상, 공용 파일, 삭제)와 부하(capInfo)만 카드로 보냄. waveMax(",
+  "evidence": "규칙 R318 \"병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함\" (원래 지시 2026-12-01 07:13 \"vmo batch job 의 경우에도 동시작업 10개 까지 할 수 있도록 수정해주세요.\") · tools/VibeManager/orch-batch.js:151 for (const r of rows) if (!r.ended) r.noPar = noPar(x.get(r.id));",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "view 에서 묶음 건수가 par() 보다 작은 행에 사유를 채운다. waveMax 가 있으면 '되돌려져 N건 이하 묶음', 앞 안과 tgt 가 겹치면 '대상 파일 겹침', depsOf 에 남은 안이 있으면 '선후 관계'. group 의 판정 조건은 바꾸지 않고 사유만 낸다. orchestra.js:898 '같이' 칸 title 에 이 사유를 붙이고, t_orch_wave.js 에 waveMax 5 행의 사유 시험을 추가한다",
+  "verify": "node --check tools/VibeManager/orch-batch.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-batch.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함 규칙을 tools/VibeManager/orch-batch.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R318|tools/VibeManager/orch-batch.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

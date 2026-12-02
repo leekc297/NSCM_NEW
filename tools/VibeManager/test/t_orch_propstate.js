@@ -15,4 +15,13 @@ chk('되풀이 참조 C1 → C2 → C1 = 멈춤, open', st('C1') === 'open' && p
 chk('가리키는 안 없음 = null(keepLast 면 그 앞의 안), open', ps.lastOf(all.G, by) === null && ps.lastOf(all.G, by, true) === all.G && st('G') === 'open');
 chk('없는 안 = open, null', ps.stateOf(null, by) === 'open' && ps.lastOf(undefined, by) === null);
 { const left = ['orch-usercheck.js', 'orch-ladder.js', 'orch-worklist.js'].filter(f => /status === 'superseded' && \w+\.supersededBy/.test(fs.readFileSync(path.join(dir, f), 'utf8'))); chk('3파일에 따로 둔 대체 안 따라가기 식 0곳', left.length === 0, left.join(',')); }
+{ // 개선안 20261130104056_SELF: 열린 일 장부(orch-worklist build)의 사람 판단 대기 = stateOf. needsUser 만 있는 안은 stateOf 는 open, 장부는 대기(재추출 실패 사람 확인)
+  add({ id: 'N1', status: 'apply-failed', needsUser: true, history: [F(T1)], repair: { at: T2, decision: 'wait-longrun' } }); add({ id: 'R4', status: 'apply-failed', needsUser: true, history: [F(T2)], repair: { at: T1, decision: 'stop' } });
+  chk('needsUser 만 있는 안 = stateOf open', st('N1') === 'open' && st('R4') === 'open');
+  const os = require('os'); const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-wl-')); const ids = ['H', 'R1', 'R2', 'R3', 'R4', 'N1']; const W = require(path.join(dir, 'orch-worklist'));
+  W.init({ paths: () => ({ root, vibeDir: path.join(root, '.vibe') }), mods: { 'orch-watch': null, 'orch-improve': { list: () => ids.map(i => all[i]), get: by }, 'orch-agent': null, 'orch-ledger': null, 'orch-ladder': null } });
+  const items = W.build({ now: Date.parse('2026-11-27T13:00:00+09:00'), autoEligible: () => ({ ok: true, kind: 'code' }) }).items; const hold = items.filter(i => i.owner === 'repair' && /^사용자 확인/.test(i.wait)).map(i => i.id).sort().join();
+  chk('장부 사람 판단 대기 = userHold(H), 실패 뒤 stop(R1), 재추출 사람 확인(N1). 새 실패가 난 stop(R2, R4)은 대기 아님', items.length === 6 && hold === 'H,N1,R1', hold);
+  try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+}
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

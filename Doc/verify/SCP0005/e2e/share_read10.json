@@ -1,0 +1,1 @@
+{"share": [["_trace.spec.ts", "검증엔진 SCP0005 @trace D6 Insert 위치·상태 = AS-IS"], ["_trace.spec.ts", "검증엔진 SCP0005 @trace W4 D3 행 조건부 잠금 = AS-IS lock_rules"], ["_trace.spec.ts", "검증엔진 SCP0005 @trace D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"], ["_snap.spec.ts", "@snap 스냅샷 형상 검사 @snap 그리드 헤더 텍스트(모델) ×시트"]]}

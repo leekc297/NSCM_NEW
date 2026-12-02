@@ -1,0 +1,31 @@
+{
+  "id": "20261202064323_SELF_2",
+  "at": "2026-12-02T06:43:23+09:00",
+  "ms": 1796161403704,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn editbutton n insertrow n 의 칸 위치 검사 m_ 현재월 measure n 를 잠금 범위가 있을 때 항상 참으로 해석",
+  "title": "DMF0049 EditButton:419, InsertRow:1068 의 칸 위치 검사(M_ 현재월 > MEASURE + 1)를 잠금 범위가 있을 때 항상 참으로 해석",
+  "evidence": "입력 key L2|siMain.GetColumnIndex(\"M_\" + nowYYYYMM) > siMain.GetColumnIndex(DefColumns.MEASU(2원자). DMF0049_Sales_ETC_Reports.cs:417 if (GetColumnIndex(\"M_\" + nowYYYYMM) > 0 && GetColumnIndex(\"M_\" + nowYYYYMM) > GetColumnIndex(MEASURE) + 1), 바로 안 :419 siMain.LockRange(iRow, GetColumnIndex(MEASURE) + 1, iRow, GetColumnIndex(\"M_\" + nowYYYYMM) - 1, true). InsertRow:1066, 1068 도 같음. 시작 칸 S = MEASURE + 1, 끝 칸 E = M_현재월 - 1 이면 잠그는 칸 c 는 S <= c <= E 이므로 M_현재월 > MEASURE + 1 이 성립함. 그 칸에서는 검사가 결과를 바꾸지 않음. 앞 절 > 0 은 T674 로 이미 참",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: RAW(clbPlanResult … == \"Plan\") && RAW(M_현재월 > MEASURE + 1) && RAW(루프 칸 범위 근사). 후: 가운데 원자만 빠짐. 나머지 RAW 2개는 그대로라 평가 결과는 평가 불가 유지. atom() 에서 'X.GetColumnIndex(A) > X.GetColumnIndex(B) + 1' 이고 (1) 지금 잠금 문장(self.line)이 X.LockRange(r, X.GetColumnIndex(B) + 1, r, X.GetColumnIndex(A) - 1, …) 또는 LockRange2 이고 (2) own_if(self.lines, self.line) 이 돌려준 바로 바깥 if 조건의 && 절에 그 원자가 있으며 || 가 없을 때만 TRUE. 공백을 빼고 비교. 시작, 끝 칸이나 컨트롤이 다르면 RAW 유지. else of(DMF0049:423, 1072 쪽)는 잠금 문장의 범위가 달라 접지 않음",
+  "verify": "1) selftest 추가: 419 모양 → TRUE, 대조(끝 칸이 GetMaxColumnIndex, 시작 칸이 MEASURE, 컨트롤 다름, 바깥 if 가 다른 조건, || 포함) → RAW 유지. --selftest ALL PASS 2) lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸은 DMF0049 <DYNAMIC:LOOP> 조건 문구만이고 new_row, existing_row 상태값은 전후 같음 3) engine_selfcheck.py PASS 4) lockfacts_scan.py 에서 이 묶음 2 → 0",
+  "rollback": "facts_lockrules.py 의 추가 분기와 시험을 되돌리고 facts_lockrules.py DMF0049 재실행",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "한 가드 구조의 해석 누락 2원자",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "lockfacts-range-implied-position-guard",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

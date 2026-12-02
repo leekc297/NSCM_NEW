@@ -1,0 +1,252 @@
+{
+  "id": "20261130215843_VISION",
+  "at": "2026-11-30T21:58:43+09:00",
+  "ms": 1796043523119,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 창 종료로 끊긴 사건 조치를 실패로 세지 않고 다시 대기열에 넣으며 닫히는 창에서 새 조치를 시작하지 않음",
+  "title": "컨설팅: 창 종료로 끊긴 사건 조치를 실패로 세지 않고 다시 대기열에 넣으며, 닫히는 창에서 새 조치를 시작하지 않음",
+  "evidence": "events.jsonl 21:50:00 claude.end exit 1, stoppedBy 'VS Code 종료', hasResult false. orch-agent.js:320-321 이 need-user 로 바꾸고 :311 noteAttempt 가 시도를 적어 이 서명이 2회(agentMaxAttempts 2)가 됨. 개선안 반영에는 같은 처리가 이미 있음(orch-improve.js:692-698). :370 은 current 를 정하기 전에 saveQueue 를 불러 실행 중 사건을 남기지 않음. R12 사건 20261130_205745_R12_ALL 은 resolved(21:49:18) 뒤 21:50:04 조치 시작, claude.start 없음, acting 으로 남음(:372 는 manual 이면 상태를 보지 않음)",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "전: 창 종료 = 사람 확인, 시도 1회 소모, 다음 사건까지 시작. 후: runClaude 결과가 stoppedBy 'VS Code 종료' 이고 result 가 없으면 사건을 open 으로 돌리고 방금 적은 시도를 빼고 '창 종료로 끊김, 창이 다시 열리면 이어서' 를 적음. current 를 정한 뒤 saveQueue 를 불러 실행 중 사건이 agent_queue.json 에 남게 함. dispose 뒤 drain 은 새 사건을 꺼내지 않음. resolved, closed 사건은 manual 이어도 조치 시작하지 않음(사건 탭에서 사람이 직접 누른 실행은 예외로 열린 상태로 바꾼 뒤 시작)",
+  "verify": "반영할 때: t_orch_agent_persist.js 에 창 종료 끊김(open, 시도 수 원복), dispose 뒤 drain 중단, resolved 사건 건너뜀, 실행 중 사건 저장 4건 추가. node tools/VibeManager/test/run_all.js tools/VibeManager, node --check. 반영 뒤 확인: 조치 중 창 다시 로드 때 사건 상태(미실행). 실행 중인 세션에는 창 다시 로드 뒤 적용",
+  "rollback": "orch-agent.js 를 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T03:19:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T03:19:36+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 35개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_orch_agent.js"
+    },
+    {
+      "at": "2026-12-01T03:19:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2842, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:18:31), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0319"
+    },
+    {
+      "at": "2026-12-01T03:19:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 03:37:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201033659_SELF, 20261201033700_SELF"
+    },
+    {
+      "at": "2026-12-01T03:42:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2853, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T03:42:58+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v4 실행 중인 세션에는 창 다시 로드 뒤 적용 (창 다시 로드 뒤 확인) / v3 반영 뒤 확인: 조치 중 창 다시 로드 때 사건 상태(미실행). (조치 중 창 다시 로드가 필요함. 미실행)"
+    },
+    {
+      "at": "2026-12-01T03:42:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건. 반영 전 → 반영 뒤. run_all 2026-12-01 03:20:40~03:26:31 'ALL OK 파일 144/144 PASS 2842 FAIL 0 재실행 0 삭제 0 350.8s' → 03:29:15~03:35:08 'ALL OK 파일 144/144 PASS 2853 FAIL 0 재실행 0 삭제 0 353s'. t_orch_agent_persist.js PASS 6 → 17. doc_style --quiet: orch-agent.js '문장 105 위반 0' → '문장 109 위반 0', t_orch_agent_persist · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-01T03-19-48_claude_orch.log",
+      "sec": 1028,
+      "costUsd": 1.9477926000000003,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_orch_agent_persist.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796062775448,
+  "autoFp": "0e2374397e",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "applyStartMs": 1796062787655,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "실행 중인 세션에는 창 다시 로드 뒤 적용",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-01T03:37:00+09:00"
+    },
+    {
+      "n": 3,
+      "text": "반영 뒤 확인: 조치 중 창 다시 로드 때 사건 상태(미실행).",
+      "why": "조치 중 창 다시 로드가 필요함. 미실행",
+      "status": "open",
+      "at": "2026-12-01T03:37:00+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T03:37:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2853, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0319",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1796064178067,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent_persist.js: PASS 6 → 17, ALL PASS. 4건 확인: 창 종료 끊김(open, 시도 수 1 → 0), dispose 뒤 drain 중단(호출 1회, 다음 사건 open, 대기열 2), 기다리는 사이 resolved 된 사건 건너뜀, 실행 중 사건 저장(running:true). 새 시험을 반영 전 orch-agent.js 로 돌리면 FAIL 8, SOME FAIL(need-user, 시도 1회, 다음 사건 acting 재현). 뒤쪽 FAIL 3건은 앞에서 시작된 가짜 claude 가 자리를 잡고 있어 생긴 실패가 섞여 있어 단독 증거로 쓰지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "run_all.js: 파일 144/144, PASS 2842, FAIL 0 → 파일 144/144, PASS 2853, FAIL 0, 재실행 0(건너뜀 2개 t_orch_agent_real.js, t_orch_agent_diag.js 는 반영 전 실행의 skipped 목록 기준). node --check orch-agent.js, t_orch_agent_persist.js 통과"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "조치 중 창 다시 로드가 필요함. 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_agent_persist.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. run_all 2026-12-01 03:20:40~03:26:31 'ALL OK 파일 144/144 PASS 2842 FAIL 0 재실행 0 삭제 0 350.8s' → 03:29:15~03:35:08 'ALL OK 파일 144/144 PASS 2853 FAIL 0 재실행 0 삭제 0 353s'. t_orch_agent_persist.js PASS 6 → 17. doc_style --quiet: orch-agent.js '문장 105 위반 0' → '문장 109 위반 0', t_orch_agent_persist.js '문장 10 위반 0' → '문장 24 위반 0'. node --check 통과 → 통과(CHECK_OK). orch-agent.js CR 0 → 0, 0x08 0건(반영 뒤). 옛 코드 대조 03:35:19 새 시험 FAIL 8(SOME FAIL)",
+    "note": "결과 JSON 본문을 냈어도 result 줄이 없고 stoppedBy 가 'VS Code 종료' 이면 승인 문구대로 끊김으로 처리함. 조치 중 바뀐 파일이 있으면 되돌리기용 snap 을 사건에 남김. 실행 중 항목의 manual, extra 를 보존한 것과 init 되살리기 뒤 drain 을 부르는 것은 이어서 진행에 필요해 넣음. 옛 코드 대조 시험의 가짜 claude node PID 38284 가 남아 있음(종료 명령이 권한에서 막힘). 임시 편집 스크립트 .vibe/tmp_edit_215843.py 는 삭제함",
+    "followups": [
+      {
+        "title": "확장 프로세스가 claude 종료 이벤트 전에 끝나면 시도 1회가 남음",
+        "evidence": "dropAttempt 는 runClaude 결과를 받은 뒤에만 불림. restoreQueue 는 acting 을 open 으로 바꾸지만 agent_attempts.json 은 건드리지 않음(orch-agent.js restoreQueue, 코드 확인. 실제 발생 미확인)",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_orch_agent_persist.js"
+        ],
+        "before_after": "전: running 항목을 되살릴 때 시도 수 그대로. 후: running 항목에 시도 시각을 같이 저장하고 acting 으로 남은 사건을 되살릴 때 그 시도를 뺌",
+        "verify": "running 항목과 시도 기록을 둔 뒤 restoreQueue 를 불러 시도 수 확인",
+        "rollback": "orch-agent.js 를 .bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "dispose 뒤 대화 대기열(pumpAsk) 전송 중단",
+        "evidence": "drain finally, release, ask finally 의 setTimeout(pumpAsk) 는 disposed 를 보지 않음(orch-agent.js 코드 확인. 실제 발생 미확인)",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/test/t_orch_agent_q.js"
+        ],
+        "before_after": "전: 닫히는 창에서 대기 중인 대화를 새로 시작함. 후: disposed 면 pumpAsk 가 꺼내지 않음",
+        "verify": "대화 대기열을 둔 채 dispose 한 뒤 가짜 claude 호출 수가 늘지 않음",
+        "rollback": "orch-agent.js 를 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130215843_VISION",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

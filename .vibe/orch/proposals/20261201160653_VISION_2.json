@@ -1,0 +1,33 @@
+{
+  "id": "20261201160653_VISION_2",
+  "at": "2026-12-01T16:06:53+09:00",
+  "ms": 1796108813777,
+  "source": "vision",
+  "status": "pending",
+  "sig": "final gate new screen chains and after rejudge",
+  "title": "새 화면 체인 3개의 자동 보완 뒤와, 4개 체인의 CheckList 재판정 뒤에 화면 최종 게이트 추가(UI/DB MODE 만)",
+  "evidence": "quick.json S5.finalId 검색 1건(2305행). 생성 화면 자동 보완 단계 1544, 1795, 1998행에는 gate 없음. 재판정 단계의 repair.claudeOf '🧯 자동 보완' 은 1556, 1807, 2010, 2317행이고 그 보완 뒤 게이트 없음(workbench.js:1556 게이트는 st.gate 가 있는 단계만). 새 화면 체인은 화면을 처음 만드는 체인이고 S5.pipeline 4/8 FE 수선 루프는 optional 이라 막힌 항목이 남아도 다음 단계로 진행(new-asis-full 1695행). 게이트 구현은 workbench.js:1553-1580 에 있고 DB MODE 는 건너뜀을 기록",
+  "targets": [
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_chain_runner.js"
+  ],
+  "before_after": "변경 전: 화면 최종 게이트(check.js --final)는 autofix-full 의 자동 보완 단계 뒤 1곳. 변경 후: 1) 생성 화면 자동 보완 단계 3곳에 gate { task S5.finalId, rounds 2 } 2) CheckList 재판정 단계 4곳에 gate { task S5.finalId, rounds 0 } = 재판정 안 보완까지 끝난 화면을 한 번 재고 막히면 경고(WARN)와 막힌 항목 수를 결과에 남김. 재판정 뒤에는 고치지 않음(고치면 CheckList 판정과 화면이 어긋남) 3) 재판정 단계는 okCodes 10 을 쓰므로 workbench.js:1556 의 code 0 조건이 okCodes 로 통과한 단계에도 맞는지 확인하고, 맞지 않으면 통과 코드로 끝난 단계에도 게이트를 실행하게 고침 4) DB MODE 는 종전처럼 건너뜀 기록. CheckList 판정 항목과 순서는 그대로",
+  "verify": "1) Grep quick.json '\"task\": \"S5.finalId\"': 반영 전 1건 → 반영 뒤 기대 8건(자동 보완 4, 재판정 4). 2) node tools/VibeManager/test/t_chain_runner.js: 반영 전 미측정(이번 세션에서 node 실행 권한 막힘) → 반영 뒤 새 실패 0건, 추가 시험 = 재판정 단계 게이트 rounds 0 막힘이면 경고만, okCodes 로 통과한 단계에도 게이트 실행, DB MODE 건너뜀 기록",
+  "rollback": "대상 파일을 .bak_<yyyymmdd>_self 사본으로 되돌림",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "20261129140132_VISION 이 autofix-full 의 자동 보완 단계 1곳에만 게이트를 넣은 범위 누락. 같은 묶음 재발 기록은 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "UI/DB MODE 에서 새 화면을 만들거나 보완할 때, 마지막에 화면 구현 누락 검사를 빠짐없이 한 번 더 함. DB MODE 에서는 바뀌는 것이 없음",
+    "risk": "체인 시간이 검사 시간만큼 늘어남(소요 미측정). 막혀도 멈추지 않고 경고로 표시함",
+    "undo": "quick.json, workbench.js 사본으로 되돌림"
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

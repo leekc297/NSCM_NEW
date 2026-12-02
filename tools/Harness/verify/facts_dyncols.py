@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 DOC = os.path.join(ROOT, 'Doc')
-COLS = ['family_id', 'method', 'line', 'sheet', 'api', 'cell_type', 'merge', 'width', 'visible', 'fixed_point', 'decimals', 'negative_red', 'separator', 'binding_regex', 'loop_source', 'header_source', 'ref']
+COLS = ['family_id', 'method', 'line', 'sheet', 'api', 'cell_type', 'merge', 'width', 'visible', 'fixed_point', 'decimals', 'negative_red', 'separator', 'binding_regex', 'loop_source', 'header_source', 'ref', 'only_prefix', 'combo_src']
 # Data.Type 원천 → TO-BE 그리드 binding 정규식(피벗 컬럼 명명 관례: YYYYMM · M_YYYYMM · W_YYYYMMDD · D_YYYYMMDD · Wnn)
 BINDING_BY_SOURCE = [('CalendarMonth', r'^\d{6}$|^M_?\d{6}$'), ('CalendarWeek', r'^\d{6,8}$|^W_?\d{6,8}$|^W\d{2}$'), ('CalendarDay', r'^\d{8}$|^D_?\d{8}$')]
 BINDING_DEFAULT = r'^[WMDY]?_?\d{6,8}$'
@@ -48,6 +48,36 @@ def tag_prefixes(files):
         ps |= set(re.findall(r'"([A-Z])_[DWMY]_"', src))
         ps |= set(re.findall(r'GetColumnTag\([^()]*\)\.(?:IndexOf|StartsWith)\("([A-Z])_"\)\s*(?:==\s*0|\))', src))
     return sorted(ps - set('DWM'))  # D_·W_·M_ 는 기간 종류 글자 자체(IndexOf("D_")==0) — 바깥 접두 아님(DMF0082·SCP0016·SCP0111·SSP0005 오검출 대조)
+
+
+def src_lines(f):
+    """원문 줄(주석 제거). 없으면 []"""
+    fp = os.path.join(ROOT, 'GSCM', f.replace(chr(92), os.sep)) if f and not os.path.isabs(f) else f
+    try: return [l.split('//')[0] for l in open(fp, encoding='utf-8-sig', errors='replace').read().splitlines()]
+    except OSError: return []
+
+
+def only_prefix(lines, line_no):
+    """2026-12-02 T808(SSP0005 FACT-14da71fc 등 4건, H2 V-ce9bc8df): 루프 첫머리 'if (이름.IndexOf("D_") == -1) continue;'(또는 !StartsWith)가 있으면 그 글자(D, W, M, Y) 칸만 만든다.
+       Add 문장 위쪽 가장 가까운 foreach, for 머리까지에서 무조건 continue 가 1종류일 때만. 없으면 ''"""
+    i = line_no - 1; ps = set()
+    for k in range(i - 1, max(-1, i - 60), -1):
+        t = lines[k] if 0 <= k < len(lines) else ''
+        m = re.match(r'\s*if\s*\(\s*(?:!\s*\w+\.StartsWith\("([DWMY])_"\)|\w+\.IndexOf\("([DWMY])_"\)\s*(?:==\s*-1|<\s*0|!=\s*0))\s*\)\s*continue\s*;', t)
+        if m: ps.add(m.group(1) or m.group(2))
+        if re.match(r'\s*(foreach|for|while)\s*\(', t): break
+    return ps.pop() if len(ps) == 1 else ''
+
+
+def combo_source(lines, args):
+    """AddComboColumn 인자 중 DataTable 필드 → 'dtYesOrNo = Data.Common(Data.Type.YesOrNo)(줄)'. 선언을 못 찾으면 ''"""
+    for a in args:
+        if re.match(r'Data\.Common\w*\(', a): return a
+        if not re.fullmatch(r'dt\w+', a): continue
+        for n, t in enumerate(lines, 1):
+            m = re.search(r'\b' + re.escape(a) + r'\s*=\s*(Data\.Common\w*\([^;]*\))\s*;', t)
+            if m: return f'{a} = {m.group(1)} (줄 {n})'
+    return ''
 
 
 def with_prefix(rx, ps):
@@ -96,7 +126,9 @@ def main():
         neg = 'Y' if ctype == 'NUMBER' and (D.get('number_negative_red', {}).get('value') or '').lower() == 'true' else ('' if ctype != 'NUMBER' else 'N')
         sep = 'Y' if ctype == 'NUMBER' and (argmap.get('pShowSep', 'true') == 'true') else ('' if ctype != 'NUMBER' else 'N')
         rx = with_prefix(next((b for s, b in BINDING_BY_SOURCE if s.lower() == src_type.lower()), BINDING_DEFAULT), tag_prefixes([r.get('file') or '']))
-        out.append({'family_id': fam, 'method': meth, 'line': r.get('line', ''), 'sheet': r.get('sheet_hint') or '', 'api': api, 'cell_type': ctype,
+        sl = src_lines(r.get('file') or ''); op = only_prefix(sl, int(r['line'])) if str(r.get('line') or '').isdigit() else ''
+        if op and rx == BINDING_DEFAULT: rx = '^' + op + r'_?\d{6,8}$'   # T808 접두가 정해진 기본 정규식만 좁힌다
+        out.append({'only_prefix': op, 'combo_src': combo_source(sl, [lit(x) for x in args]) if ctype == 'COMBO' else '', 'family_id': fam, 'method': meth, 'line': r.get('line', ''), 'sheet': r.get('sheet_hint') or '', 'api': api, 'cell_type': ctype,
                     'merge': lit(argmap.get('merge', '')), 'width': argmap.get('fWidth', ''), 'visible': argmap.get('bVisible', ''), 'fixed_point': fixed, 'decimals': dec,
                     'negative_red': neg, 'separator': sep, 'binding_regex': rx, 'loop_source': src_type, 'header_source': lit(r.get('header') or ''),
                     'ref': f"{os.path.basename((r.get('file') or '').replace(chr(92), '/'))}:{r.get('line', '')} · {D.get('number_negative_red', {}).get('ref', '')}"})
@@ -115,5 +147,16 @@ def main():
     return 0
 
 
+def selftest():
+    L = ['foreach (DataRow dr in t.Rows)', '{', ' string n = dr["C"].ToString();', ' if (n.IndexOf("D_") == -1) continue;', ' s.AddComboColumn(l, n, 70, true, dtYn);', '}', 'DataTable dtYn = Data.Common(Data.Type.YesOrNo);']
+    L2 = [x.replace(' if (n.IndexOf("D_") == -1) continue;', ' if (n.IndexOf("D_") == -1) { x = 1; }') for x in L]
+    L3 = ['if (n.IndexOf("W_") == -1) continue;'] + L2
+    cs = [('접두 continue', only_prefix(L, 5) == 'D'), ('continue 아님(변이)', only_prefix(L2, 5) == ''), ('루프 밖 continue(변이)', only_prefix(L3, 6) == ''),
+          ('콤보 원천', combo_source(L, ['true', 'dtYn']).startswith('dtYn = Data.Common(Data.Type.YesOrNo)')), ('콤보 원천 없음', combo_source(L, ['dtX']) == ''), ('콤보 원천 풀린 인자', combo_source([], ['Data.Common(Data.Type.YesOrNo)']) == 'Data.Common(Data.Type.YesOrNo)')]
+    for n, ok in cs: print(('PASS ' if ok else 'FAIL ') + n)
+    return 0 if all(ok for _, ok in cs) else 1
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--selftest']: sys.exit(selftest())
     sys.exit(main())

@@ -1,0 +1,8 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0043_01,ContributeSalesList,YYYYMM,년월,10,Y,Y,N,Y,40,S,,100,N
+DMF0043_01,ContributeSalesList,DEPARTMENT_NAME,부문,20,Y,Y,Y,Y,40,S,,100,N
+DMF0043_01,ContributeSalesList,DEPT_NAME,팀,30,Y,Y,Y,Y,40,S,,100,N
+DMF0043_01,ContributeSalesList,END_CUST_REPORT,고객군,50,Y,Y,Y,Y,40,S,,100,N
+DMF0043_01,ContributeSalesList,SHIPTO_CODE,판매처코드,60,Y,Y,Y,Y,40,S,,100,N
+DMF0043_01,ContributeSalesList,SOLDTO_CUST_REPORT,판매처,70,Y,Y,Y,Y,40,S,,100,N
+DMF0043_01,ContributeSalesList,DM_BIZ_TYPE,Biz,100,Y,Y,Y,Y,40,S,,100,Y

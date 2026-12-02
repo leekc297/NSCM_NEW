@@ -1,0 +1,184 @@
+{
+  "id": "20261130233508_VISION",
+  "at": "2026-11-30T23:35:08+09:00",
+  "ms": 1796049308651,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 ene crud auth authcrud 실행이 실패하거나 결과가 갱신되지 않으면 지난 결과를 이번 판정에 넣지 않음",
+  "title": "컨설팅: E2E crud, auth, authcrud 실행이 실패하거나 결과가 갱신되지 않으면 지난 결과를 이번 판정에 넣지 않음",
+  "evidence": "SCP0005 11-30: e2e_suite.json auth ran false rc 6 rows 2 passed 2, crud rc 1 rows 1. 로그에 results.json UNKNOWN 뒤 report.js 갱신 안 됨(report.js:21), gen-e2e.js 의 plan.json 쓰기 UNKNOWN errno -4094. e2e_suite.py 는 rc 1 을 ran true 로 적고 summary_rows 를 그대로 셈. e2e_suite_ingest.py 의 미측정 행은 have[kind] 0 일 때만 생김. 재시도는 playwright.config.ts:9 에 있으나 gen-e2e.js 쓰기에는 적용되지 않음. report.js atomicWrite 의 rename 재시도 코드는 EPERM, EBUSY, EACCES 만임. 사건 20261130_231403_R11_SCP0005 followups 에 있으나 등록되지 않음. 파일을 잡은 프로세스는 미확인",
+  "targets": [
+    "tools/Harness/verify/e2e_suite.py",
+    "tools/Harness/verify/e2e_suite_ingest.py",
+    "tools/E2E/gen-e2e.js",
+    "tools/E2E/report.js",
+    "Doc/verify/_checker_defects.md"
+  ],
+  "before_after": "변경 전: 실행이 실패해도 요약의 지난 행을 이번 시각으로 반입. 변경 후: 1) e2e_suite.py 가 실행 시작 뒤 그 종류의 요약이 갱신됐는지 확인해 fresh 를 적고, 갱신 안 됨은 ran false 와 사유로 남김 2) 이번에 실행을 시도했고 fresh 가 false 인 종류는 지난 행을 쓰지 않고 [미측정] ERROR 행 1개를 만듦. 최신 결과 재사용 경로는 종전대로 쓰고 실제 측정 시각을 근거에 적음 3) gen-e2e.js, report.js 쓰기에 UNKNOWN 을 포함한 재시도. judge.py 가 읽는 auth access, buttons 기록도 같은 기준이 필요한지 반영 때 확인하고 필요하면 followups 로 적음",
+  "verify": "반영 때: 임시 폴더 표본(지난 요약 + rc 6 = ERROR 1행, rc 1 + 갱신 안 됨 = ERROR 1행, rc 1 + 갱신됨 = 종전 판정, 재사용 = 종전 판정)과 쓰기 UNKNOWN 2회 뒤 성공 표본을 자체 시험으로 추가해 실행, python tools/Harness/verify/engine_selfcheck.py, node tools/VibeManager/test/run_all.js. 반영 뒤: 사용자가 다음 CheckList 를 실행하면 e2e_suite.json fresh 값과 ES- 행 확인",
+  "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T16:24:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T16:25:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:14:59), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1624"
+    },
+    {
+      "at": "2026-12-01T16:25:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 16:30:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261201163041_SELF, 20261201163042_SELF, 20261201163043_SELF, 20261201163043_SELF_2"
+    },
+    {
+      "at": "2026-12-01T16:40:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T16:40:38+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 뒤: 사용자가 다음 CheckList 를 실행하면 e2e_suite.json fresh 값과 ES- 행 확인 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-01T16:40:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 반영 전(2026-12-01 16:28:43, 시험만 먼저 넣고 실행): ingest '[FAIL] 지난 요약 + rc 6(갱신 안 됨): [('PASS', '저장 왕복 확인 ...')]', '[FAIL] 지난 요약 + rc 1 + 갱신 안 됨', e2e_suite '[FAIL] rc 1 + 갱신 안 됨: ran True rows 1', 'report.js ... rc 1 Error: UNKNOWN', 'gen-e2e.js ... rc 1'(잠금 열기). 반영 뒤(16:29:43): ingest '[PASS] 지난 요약 + rc 6 · 변경 13개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T16-25-40_20261130233508VISION_claude_orch.log",
+      "sec": 296,
+      "costUsd": 2.5782423,
+      "files": [
+        "Doc/verify/_checker_defects.md",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/E2E/report.js",
+        "tools/Harness/verify/asis_live_doc.py",
+        "tools/Harness/verify/e2e_suite.py",
+        "tools/Harness/verify/e2e_suite_ingest.py",
+        "tools/Recon/recon.js",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796109861996,
+  "autoFp": "b7ee5fb99a",
+  "testsChecked": true,
+  "applyStartMs": 1796109939740,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤: 사용자가 다음 CheckList 를 실행하면 e2e_suite.json fresh 값과 ES- 행 확인",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-01T16:30:44+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T16:30:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1624",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796110838507,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/e2e_suite_ingest.py --selftest: 6건 중 4건 FAIL → 6건 PASS(ALL PASS). python tools/Harness/verify/e2e_suite.py --selftest: 11건 FAIL → 11건 PASS(ALL PASS). 쓰기 UNKNOWN 2회 뒤 성공 표본 2건(report.js, gen-e2e.js)은 e2e_suite 11건에 포함. 이 항목 가운데 engine_selfcheck.py 전체와 run_all.js 는 blocked: 묶음 지시로 실행하지 않음, 묶음 끝 VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/e2e_suite.py",
+      "tools/Harness/verify/e2e_suite_ingest.py",
+      "tools/E2E/gen-e2e.js",
+      "tools/E2E/report.js",
+      "Doc/verify/_checker_defects.md"
+    ],
+    "verify_result": "반영 전(2026-12-01 16:28:43, 시험만 먼저 넣고 실행): ingest '[FAIL] 지난 요약 + rc 6(갱신 안 됨): [('PASS', '저장 왕복 확인 ...')]', '[FAIL] 지난 요약 + rc 1 + 갱신 안 됨', e2e_suite '[FAIL] rc 1 + 갱신 안 됨: ran True rows 1', 'report.js ... rc 1 Error: UNKNOWN', 'gen-e2e.js ... rc 1'(잠금 열기). 반영 뒤(16:29:43): ingest '[PASS] 지난 요약 + rc 6(갱신 안 됨): [('ERROR', '[미측정] 실행 실패 rc=6')]', '[PASS] 지난 요약 + rc 1 + 갱신 안 됨', '[PASS] rc 1 + 갱신됨 = 종전 판정', '[PASS] 재사용 = 종전 판정 + 실제 측정 시각', ALL PASS. e2e_suite 'report.js ... rc 0', 'gen-e2e.js ... rc 0', ALL PASS. node --check report.js, gen-e2e.js 와 py_compile 2파일 통과, prereq.py --selftest ALL PASS. 실자료 읽기 SCP0005 e2e_suite.json 판정: crud False, auth True(갱신 안 됨), authcrud False. 줄바꿈: gen-e2e.js CRLF 557/557 유지, _checker_defects.md CRLF 962/962 → 963/963",
+    "note": "gen-e2e.js writeFileSync, renameSync 재시도는 T762 로 이미 있어 잠금 열기만 추가. fresh 가 없는 옛 기록은 실행기 코드가 0, 1 밖이면 갱신 안 됨으로 봄. SCP0005 crud 의 옛 기록(rc 1, fresh 없음)은 옛 기록만으로 구분되지 않아 다음 실행부터 적용됨. 저장소 밖 시험 스크립트 C:/Users/LG/AppData/Local/Temp/vmo_fresh/before.py 1개는 권한 차단으로 실행하지 않았고 남아 있음(산출물 아님). judge.py 확인 결과는 followups",
+    "followups": [
+      {
+        "title": "judge.py 와 mapping_trace.py 의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용",
+        "evidence": "judge.py '화면 단위 규칙 ← E2E smoke/auth 요약' 구간은 e2e_paths.summary_path(mid) 행을 e2e_suite.json 확인 없이 읽어 access, buttons, authcrud, cascade 를 J2, J1, C1 판정에 씀. mapping_trace.py:745 ev_e2e 도 같음",
+        "targets": [
+          "tools/Harness/verify/judge.py",
+          "tools/Harness/verify/mapping_trace.py"
+        ],
+        "before_after": "변경 전: auth 실행이 실패해도 지난 auth 행으로 J2, J1, C1 판정. 변경 후: e2e_suite_ingest.not_fresh 인 종류의 행은 쓰지 않고 미측정으로 남김",
+        "verify": "임시 폴더 표본(auth fresh false + 지난 요약 = J2 PASS 아님, fresh true = 종전 판정)",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "e2e_suite.py 재사용 기준 시각에서 실패한 로그 제외",
+        "evidence": "e2e_suite.py last_at = run_logs 파일 시각이라 run-e2e.cmd 를 직접 돌려 실패한 로그도 최신으로 셈(prereq.py smoke 는 T762 로 고침). 이번 안은 재사용 기준을 종전대로 두라는 조건이라 측정 시각 표기와 e2e_suite 로 돌린 실패만 처리함",
+        "targets": [
+          "tools/Harness/verify/e2e_suite.py"
+        ],
+        "before_after": "변경 전: 실패한 로그 시각으로 최신 판정. 변경 후: log_measured_at 값으로 최신 판정",
+        "verify": "e2e_suite.py --selftest 에 직접 실행 실패 로그만 새로운 표본 추가",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "prereq.py smoke 실행 뒤 요약 갱신 확인",
+        "evidence": "prereq.py:360~362 는 실행 뒤 summary_rows 가 있고 rc 0, 1 이면 DONE. SCP0005 crud 처럼 결과 파일 쓰기가 실패하면 rc 1 이고 요약은 지난 행임",
+        "targets": [
+          "tools/Harness/verify/prereq.py"
+        ],
+        "before_after": "변경 전: rc 1 + 지난 요약 = DONE. 변경 후: e2e_suite.not_fresh_why 와 같은 기준으로 갱신 안 됨이면 FAIL",
+        "verify": "prereq.py --selftest 에 rc 1 + 갱신 안 됨 표본 추가",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "Playwright results.json 쓰기 UNKNOWN 재시도 확인",
+        "evidence": "Doc/e2e/logs/SCP0005/run_20261130_221025_crud.log 끝 'Error: UNKNOWN: unknown error, open ...results.json'. playwright.config.ts 는 writeFileSync, appendFileSync, renameSync, copyFileSync 만 감쌈. results.json 을 쓰는 함수는 미확인",
+        "targets": [
+          "tools/E2E/playwright.config.ts"
+        ],
+        "before_after": "변경 전: results.json 쓰기 1회 실패로 측정 결과를 잃음. 변경 후: results.json 을 쓰는 함수를 확인해 같은 재시도를 적용",
+        "verify": "results.json 쓰기 UNKNOWN 2회 뒤 성공 표본",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130233508_VISION"
+}

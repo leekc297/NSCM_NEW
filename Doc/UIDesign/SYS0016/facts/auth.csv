@@ -1,0 +1,7 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,main,INSERT
+ADMIN,System Administrator,main,SAVE
+ADMIN,System Administrator,main,SEARCH
+SCM PI Admin,SCM PI Admin,main,SEARCH
+SCM PI Admin,SCM PI Admin,main,SAVE
+SCM PI Admin,SCM PI Admin,main,INSERT

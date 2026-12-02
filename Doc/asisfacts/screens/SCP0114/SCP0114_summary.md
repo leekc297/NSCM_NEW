@@ -61,13 +61,31 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetCheckedListValue | FindButton:331, cboDivision_SelectedIndexChanged:1507, FindButton:348, cboDivision_SelectedIndexChanged:1839, rgrpSearchLevel_SelectedIndexChanged:1849 | CString.GetCheckedListValue | CODE |
-| SaveData | SaveButton:388, SaveButton:671 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+| GetCheckedListValue | FindButton:348, cboDivision_SelectedIndexChanged:1839, rgrpSearchLevel_SelectedIndexChanged:1849, FindButton:331, cboDivision_SelectedIndexChanged:1507 | CString.GetCheckedListValue | CODE |
+| SaveData | SaveButton:671, SaveButton:388 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
 | GetChanges | SaveData:581 | FPExtensions.GetChanges | ROW_ID |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this | Load | Form_Load | .ctor:147 |
+| this.spdLevel1 | CellDoubleClick | SpdLevel1_CellDoubleClick | .ctor:149 |
+| this.spdLevel2 | CellDoubleClick | SpdLevel2_CellDoubleClick | .ctor:150 |
+| this.spdLevel3 | CellDoubleClick | SpdLevel3_CellDoubleClick | .ctor:151 |
+| this.spdLevel4 | CellDoubleClick | SpdLevel4_CellDoubleClick | .ctor:152 |
+| this.spdLevel5 | CellDoubleClick | SpdLevel5_CellDoubleClick | .ctor:153 |
+| this.spdLevel1 | Change | spdAssign_Change | .ctor:155 |
+| this.spdLevel2 | Change | spdAssign_Change | .ctor:156 |
+| this.spdLevel3 | Change | spdAssign_Change | .ctor:157 |
+| this.spdLevel4 | Change | spdAssign_Change | .ctor:158 |
+| this.spdLevel5 | Change | spdAssign_Change | .ctor:159 |
+| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | .ctor:161 |
+| this.rgrpSearchLevel | SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged | .ctor:162 |
+| this.spdLevel1 | ClipboardPasted | spdLevel1_ClipboardPasted | .ctor:163 |
+| this.spdLevel2 | ClipboardPasted | spdLevel2_ClipboardPasted | .ctor:164 |
+| this.spdLevel3 | ClipboardPasted | spdLevel3_ClipboardPasted | .ctor:165 |
+| this.spdLevel4 | ClipboardPasted | spdLevel4_ClipboardPasted | .ctor:166 |
+| this.spdLevel5 | ClipboardPasted | spdLevel5_ClipboardPasted | .ctor:167 |
 | this | Load | Form_Load | .ctor:138 |
 | this.spdLevel1 | CellClick | spdLevel1_CellClick | .ctor:139 |
 | this.spdLevel2 | CellClick | spdLevel2_CellClick | .ctor:140 |
@@ -88,33 +106,15 @@
 | this.spdLevel5 | ComboSelChange | spdAssign_ComboSelChange | .ctor:157 |
 | this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | .ctor:159 |
 | _defaultDataModel | Changed | _defaultDataModel_Changed | spdAssign_ComboSelChange:1305 |
-| this | Load | Form_Load | .ctor:147 |
-| this.spdLevel1 | CellDoubleClick | SpdLevel1_CellDoubleClick | .ctor:149 |
-| this.spdLevel2 | CellDoubleClick | SpdLevel2_CellDoubleClick | .ctor:150 |
-| this.spdLevel3 | CellDoubleClick | SpdLevel3_CellDoubleClick | .ctor:151 |
-| this.spdLevel4 | CellDoubleClick | SpdLevel4_CellDoubleClick | .ctor:152 |
-| this.spdLevel5 | CellDoubleClick | SpdLevel5_CellDoubleClick | .ctor:153 |
-| this.spdLevel1 | Change | spdAssign_Change | .ctor:155 |
-| this.spdLevel2 | Change | spdAssign_Change | .ctor:156 |
-| this.spdLevel3 | Change | spdAssign_Change | .ctor:157 |
-| this.spdLevel4 | Change | spdAssign_Change | .ctor:158 |
-| this.spdLevel5 | Change | spdAssign_Change | .ctor:159 |
-| this.cboDivision | SelectedIndexChanged | cboDivision_SelectedIndexChanged | .ctor:161 |
-| this.rgrpSearchLevel | SelectedIndexChanged | rgrpSearchLevel_SelectedIndexChanged | .ctor:162 |
-| this.spdLevel1 | ClipboardPasted | spdLevel1_ClipboardPasted | .ctor:163 |
-| this.spdLevel2 | ClipboardPasted | spdLevel2_ClipboardPasted | .ctor:164 |
-| this.spdLevel3 | ClipboardPasted | spdLevel3_ClipboardPasted | .ctor:165 |
-| this.spdLevel4 | ClipboardPasted | spdLevel4_ClipboardPasted | .ctor:166 |
-| this.spdLevel5 | ClipboardPasted | spdLevel5_ClipboardPasted | .ctor:167 |
 
 ## 6. 컨트롤 (50개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| FpSpread | 10 | spdLevel3, spdLevel4, spdLevel1, spdLevel2, spdLevel5, spdLevel3, spdLevel2, spdLevel1, spdLevel5, spdLevel4 |
-| SheetView | 10 | spdLevel3_Sheet1, spdLevel4_Sheet1, spdLevel1_Sheet1, spdLevel2_Sheet1, spdLevel5_Sheet1, spdLevel3_Sheet1, spdLevel2_Sheet1, spdLevel1_Sheet1, spdLevel5_Sheet1, spdLevel4_Sheet1 |
+| FpSpread | 10 | spdLevel3, spdLevel2, spdLevel1, spdLevel5, spdLevel4, spdLevel3, spdLevel4, spdLevel1, spdLevel2, spdLevel5 |
+| SheetView | 10 | spdLevel3_Sheet1, spdLevel2_Sheet1, spdLevel1_Sheet1, spdLevel5_Sheet1, spdLevel4_Sheet1, spdLevel3_Sheet1, spdLevel4_Sheet1, spdLevel1_Sheet1, spdLevel2_Sheet1, spdLevel5_Sheet1 |
 | EmptySpaceItem | 8 | emptySpaceItem3, emptySpaceItem9, emptySpaceItem8, emptySpaceItem1, emptySpaceItem3, emptySpaceItem9, emptySpaceItem8, emptySpaceItem1 |
 | Panel | 6 | panel6, panel5, panel4, panel3, panel2, panel1 |
-| SplitContainer | 4 | splitContainer1, splitContainer3, splitContainer2, splitContainer1 |
+| SplitContainer | 4 | splitContainer1, splitContainer1, splitContainer3, splitContainer2 |
 | UsrConditionPanel | 2 | usrPanel, usrPanel |
 | UsrLayoutControl | 2 | usrLayoutControl2, usrLayoutControl2 |
 | UsrCombo | 2 | cboDivision, cboDivision |

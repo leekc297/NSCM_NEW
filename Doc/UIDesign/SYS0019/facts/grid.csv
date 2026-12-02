@@ -1,0 +1,31 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SCM0016,batchLog,JOB_ID,JOB_ID,1,N,N,N,Y,,S,,40,N
+SCM0016,batchLog,JOB_NAME,JobName,2,Y,Y,Y,Y,,S,,300,N
+SCM0016,batchLog,JOB_DESCRIPTION,Job Description,3,Y,Y,Y,Y,,S,,200,N
+SCM0016,batchLog,STEP_ID,STEP_ID,4,N,N,N,Y,,S,,160,N
+SCM0016,batchLog,STEP_NAME,Step Name,5,Y,Y,Y,Y,,S,,120,Y
+SCM0016,batchLog,SCHEDULE_UID,SCHEDULE_UID,6,N,N,N,Y,,S,,160,N
+SCM0016,batchLog,SCHEDULE_NAME,Schedule Name,7,Y,Y,Y,Y,,S,,170,N
+SCM0016,batchLog,RUN_DATE,Last Run Date,8,Y,Y,Y,Y,,S,,150,N
+SCM0016,batchLog,RUN_STATUS,RUN_STATUS,9,N,N,N,Y,,S,,80,N
+SCM0016,batchLog,RUN_STATUS_NAME,Last Run Status,10,Y,Y,Y,Y,,S,,80,N
+SCM0016,batchLog,RUN_DURATION,Last Run Duration,11,Y,Y,Y,Y,,S,,80,N
+SCM0016,batchLog,RUN_STATUS_MESSAGE,Last Run Status Message,12,Y,Y,Y,Y,,S,,250,N
+SCM0016,batchLog,NEXT_RUN_DATE,Next Run Date,13,Y,Y,Y,Y,,S,,150,N
+SCM0016,batchLogHist,JOB_ID,JOB_ID,1,N,N,N,Y,,S,,40,N
+SCM0016,batchLogHist,RUN_DATE,RUN_DATE,2,Y,Y,Y,Y,,S,,150,N
+SCM0016,batchLogHist,RUN_STATUS,RUN_STATUS,3,N,N,N,Y,,S,,200,N
+SCM0016,batchLogHist,RUN_STATUS_NAME,Run Status,4,Y,Y,Y,Y,,S,,80,N
+SCM0016,batchLogHist,RUN_DURATION,Run Duration,5,Y,Y,Y,Y,,S,,80,N
+SCM0016,batchLogHist,RUN_STATUS_MESSAGE,Run Status Message,6,Y,Y,Y,Y,,S,,250,N
+SCM0016,stepInfo,JOB_ID,JOB_ID,1,N,N,N,Y,,S,,40,N
+SCM0016,stepInfo,JOB_NAME,JOB_NAME,2,N,N,N,Y,,S,,300,N
+SCM0016,stepInfo,STEP_UID,STEP_UID,3,N,N,N,Y,,S,,200,N
+SCM0016,stepInfo,STEP_ID,STEP_ID,4,N,N,N,Y,,S,,160,N
+SCM0016,stepInfo,STEP_NAME,Step Name,5,Y,Y,Y,Y,,S,,120,N
+SCM0016,stepInfo,STEP_TYPE,Step Type,6,N,N,N,Y,,S,,160,N
+SCM0016,stepInfo,EXEC_COMMAND,Command,7,Y,Y,Y,Y,,S,,170,N
+SCM0016,stepInfo,ON_SUCCESS_ACTION,OnSuccessAction,8,Y,Y,Y,Y,,S,,200,N
+SCM0016,stepInfo,RETRY_ATTEMPTS,Retry Attempts,9,Y,Y,Y,Y,,S,,100,N
+SCM0016,stepInfo,RETRY_INTERVAL,Retry Interval(Minutes),10,Y,Y,Y,Y,,S,,100,N
+SCM0016,stepInfo,ON_FAILURE_ACTION,OnFailureAction,11,Y,Y,Y,Y,,S,,200,N

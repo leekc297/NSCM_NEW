@@ -145,15 +145,15 @@ ACT:SSP0005_ShipmentWorkingDay.GetDayOfWeek:827:4,AS-IS 문장 DATA_OP,827,검�
 ACT:SSP0005_ShipmentWorkingDay.GetDayOfWeek:828:5,AS-IS 문장 LOCAL,828,검증완료,B4=NA B3=NA,1,부르는 쪽 사슬,SSP0005-Sbfb208
 ACT:SSP0005_ShipmentWorkingDay.GetDayOfWeek:829:6,AS-IS 문장 RETURN,829,검증완료,B4=NA B3=NA,1,부르는 쪽 사슬,SSP0005-Sbfb208
 ACT:SSP0005_ShipmentWorkingDay.GetDayRange,AS-IS 진입점,937,미검증,X-ROW=ERROR,1,진입점,SSP0005-S95028d
-ACT:SSP0005_ShipmentWorkingDay.GetDayRange:937:1,AS-IS 문장 LOCAL,937,미검증,B4=ERROR B3=NA,1,같은 사슬,SSP0005-S95028d
+ACT:SSP0005_ShipmentWorkingDay.GetDayRange:937:1,AS-IS 문장 LOCAL,937,미검증,B4=ERROR B3=ERROR,1,같은 사슬,SSP0005-S95028d
 ACT:SSP0005_ShipmentWorkingDay.GetDayRange:939:2,AS-IS 문장 RESOURCE,939,미검증,X-REOPEN=NOT_RUN,1,같은 사슬,SSP0005-S95028d
 ACT:SSP0005_ShipmentWorkingDay.GetDayRange:941:3,AS-IS 문장 ENDPOINT,941,미검증,F4=NOT_RUN DB-SYN=PASS,1,관찰점,SSP0005-S95028d
-ACT:SSP0005_ShipmentWorkingDay.GetDayRange:942:4,AS-IS 문장 DATA_OP,942,미검증,B4=ERROR B3=NA,1,관찰점,SSP0005-S95028d
-ACT:SSP0005_ShipmentWorkingDay.GetDayRange:943:5,AS-IS 문장 DATA_OP,943,미검증,B4=ERROR B3=NA,1,관찰점,SSP0005-S95028d
-ACT:SSP0005_ShipmentWorkingDay.GetDayRange:944:6,AS-IS 문장 DATA_OP,944,미검증,B4=ERROR B3=NA,1,관찰점,SSP0005-S95028d
+ACT:SSP0005_ShipmentWorkingDay.GetDayRange:942:4,AS-IS 문장 DATA_OP,942,미검증,B4=ERROR B3=ERROR,1,관찰점,SSP0005-S95028d
+ACT:SSP0005_ShipmentWorkingDay.GetDayRange:943:5,AS-IS 문장 DATA_OP,943,미검증,B4=ERROR B3=ERROR,1,관찰점,SSP0005-S95028d
+ACT:SSP0005_ShipmentWorkingDay.GetDayRange:944:6,AS-IS 문장 DATA_OP,944,미검증,B4=ERROR B3=ERROR,1,관찰점,SSP0005-S95028d
 ACT:SSP0005_ShipmentWorkingDay.GetDayRange:945:7,AS-IS 문장 LOCAL,945,미검증,F4=NOT_RUN DB-SYN=PASS,1,관찰점,SSP0005-S95028d
 ACT:SSP0005_ShipmentWorkingDay.GetDayRange:945:7,AS-IS 문장 ENDPOINT,945,미검증,F4=NOT_RUN DB-SYN=PASS,1,관찰점,SSP0005-S95028d
-ACT:SSP0005_ShipmentWorkingDay.GetDayRange:948:8,AS-IS 문장 RETURN,948,미검증,B4=ERROR B3=NA,1,같은 사슬,SSP0005-S95028d
+ACT:SSP0005_ShipmentWorkingDay.GetDayRange:948:8,AS-IS 문장 RETURN,948,미검증,B4=ERROR B3=ERROR,1,같은 사슬,SSP0005-S95028d
 ACT:SSP0005_ShipmentWorkingDay.GetSpdTitle,AS-IS 진입점,922,검증완료,B4=NA B3=NA,1,진입점,SSP0005-S67bbf1
 ACT:SSP0005_ShipmentWorkingDay.GetSpdTitle:922:1,AS-IS 문장 EXPR,922,검증완료,B4=NA B3=NA,1,같은 사슬,SSP0005-S67bbf1
 ACT:SSP0005_ShipmentWorkingDay.GetSpdTitle:924:2,AS-IS 문장 RESOURCE,924,미검증,X-REOPEN=NOT_RUN,1,같은 사슬,SSP0005-S67bbf1
@@ -354,7 +354,7 @@ ACT:SSP0005_ShipmentWorkingDay.SpdMain_Changed:892:12,AS-IS 문장 FLOW,892,미�
 ACT:SSP0005_ShipmentWorkingDay.SpdMain_Changed:898:13,AS-IS 문장 THROW,898,미검증,X-ROW=ERROR,0,,
 ACT:SSP0005_ShipmentWorkingDay.SpdMain_Changed:901:14,AS-IS 문장 DATA_OP,901,미검증,C2=NA C3=ERROR C6=NA,0,,
 ACT:SSP0005_ShipmentWorkingDay.SpdMain_Changed:902:15,AS-IS 문장 EVENT_WIRE,902,검증완료,G03-WIRE=NA,0,,
-ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange,AS-IS 진입점,321,검증완료,X-ROW=PASS H4=PASS,1,진입점,SSP0005-Sb39c49
-ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange:321:1,AS-IS 문장 LOCAL,321,검증완료,H4=PASS,1,같은 사슬,SSP0005-Sb39c49
-ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange:322:2,AS-IS 문장 GRID_INIT,322,검증완료,H4=PASS X-ROW=PASS,1,관찰점,SSP0005-Sb39c49
-ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange:323:3,AS-IS 문장 LOCAL,323,검증완료,H4=PASS,1,같은 사슬,SSP0005-Sb39c49
+ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange,AS-IS 진입점,321,미검증,X-ROW=ERROR H4=NOT_RUN,1,진입점,SSP0005-Sb39c49
+ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange:321:1,AS-IS 문장 LOCAL,321,미검증,H4=NOT_RUN,1,같은 사슬,SSP0005-Sb39c49
+ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange:322:2,AS-IS 문장 GRID_INIT,322,미검증,H4=NOT_RUN X-ROW=ERROR,1,관찰점,SSP0005-Sb39c49
+ACT:SSP0005_ShipmentWorkingDay.SpdMain_TopChange:323:3,AS-IS 문장 LOCAL,323,미검증,H4=NOT_RUN,1,같은 사슬,SSP0005-Sb39c49

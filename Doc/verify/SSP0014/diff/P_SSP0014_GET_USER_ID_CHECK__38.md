@@ -1,6 +1,6 @@
 # SSP0014 · SSP0014_GET_USER_ID_CHECK ↔ PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK
 
-- 실행 2026-11-25 01:54:01 · AS-IS As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV (readOnly) · TO-BE To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 (매 호출 rollback) · 호출 원천 calls
+- 실행 2026-12-01 20:50:43 · AS-IS As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV (readOnly) · TO-BE To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 (매 호출 rollback) · 호출 원천 calls
 - **판정 PASS** — 공통 2행 전 컬럼 일치 · 키 원천 db_resultsets.csv is_nullable=0 · 키 USER_ID · golden 집합 판정 PASS
 - 호출 #38 sheet=main btn=USER_CHECK user=minyonglee1 FE 응답 행 3 · 원천 Doc\verify\SSP0014\calls\_verify_저장_경로_F1_실패_H10_취소_H11_로딩_F2_붙여넣기__0.json
 - TO-BE 인자(FE 본문): `{"userId": "eunjin.choiX^sethlee^junha.hwang"}`

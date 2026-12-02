@@ -1,0 +1,4 @@
+﻿sheet,btn,proc,params,write,read,source
+batchLog,SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_LOG,"runStatus, sesUserId, mnuId",,,Y
+batchLogHist,SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_LOG_HIST,"jobId, sesUserId, mnuId",,,Y
+stepInfo,SEARCH,PKG_SCM0016.P_SCM0016_GET_BATCH_STEP_INFO,"jobId, sesUserId, mnuId",,,Y

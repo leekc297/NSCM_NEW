@@ -1,0 +1,308 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,Mkt Fcst,SAVE
+ADMIN,System Administrator,Mkt Fcst,COLUMN_SETUP
+ADMIN,System Administrator,Mkt Fcst,SEARCH
+ADMIN,System Administrator,Mkt Fcst,MEASURE_SELECT
+ADMIN,System Administrator,Mkt Fcst,INSERT
+ADMIN,System Administrator,Mkt Fcst,DELETE
+ADMIN,System Administrator,Mkt Fcst,EXCEL
+ADMIN,System Administrator,car,SEARCH
+ADMIN,System Administrator,carProperty,SEARCH
+ADMIN,System Administrator,carTitle,SEARCH
+ADMIN,System Administrator,custDemand,SAVE
+ADMIN,System Administrator,custDemandInit,SEARCH
+ADMIN,System Administrator,custDemandResult,SEARCH
+ADMIN,System Administrator,dayRange,SEARCH
+ADMIN,System Administrator,prHistory,SEARCH
+ADMIN,System Administrator,prPopup,SAVE
+ADMIN,System Administrator,prPopup,SEARCH
+ADMIN,System Administrator,psi,SEARCH
+ADMIN,System Administrator,psiLogic,SEARCH
+ADMIN,System Administrator,psiTitle,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,sspCompare,SEARCH
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+CAPA Planner,CAPA Planner,Mkt Fcst,EXCEL
+CAPA Planner,CAPA Planner,Mkt Fcst,COLUMN_SETUP
+CAPA Planner,CAPA Planner,Mkt Fcst,MEASURE_SELECT
+CAPA Planner,CAPA Planner,Mkt Fcst,SEARCH
+CAPA Planner,CAPA Planner,car,SEARCH
+CAPA Planner,CAPA Planner,carProperty,SEARCH
+CAPA Planner,CAPA Planner,carTitle,SEARCH
+CAPA Planner,CAPA Planner,custDemandInit,SEARCH
+CAPA Planner,CAPA Planner,custDemandResult,SEARCH
+CAPA Planner,CAPA Planner,dayRange,SEARCH
+CAPA Planner,CAPA Planner,prHistory,SEARCH
+CAPA Planner,CAPA Planner,prPopup,SEARCH
+CAPA Planner,CAPA Planner,psi,SEARCH
+CAPA Planner,CAPA Planner,psiLogic,SEARCH
+CAPA Planner,CAPA Planner,psiTitle,SEARCH
+CAPA Planner,CAPA Planner,spreadTitle,SEARCH
+CAPA Planner,CAPA Planner,sspCompare,SEARCH
+CAPA Planner,CAPA Planner,titleSet,SEARCH
+DEMAND_USER,DEMAND_USER,Mkt Fcst,DELETE
+DEMAND_USER,DEMAND_USER,Mkt Fcst,COLUMN_SETUP
+DEMAND_USER,DEMAND_USER,Mkt Fcst,INSERT
+DEMAND_USER,DEMAND_USER,Mkt Fcst,SEARCH
+DEMAND_USER,DEMAND_USER,Mkt Fcst,MEASURE_SELECT
+DEMAND_USER,DEMAND_USER,Mkt Fcst,EXCEL
+DEMAND_USER,DEMAND_USER,Mkt Fcst,SAVE
+DEMAND_USER,DEMAND_USER,car,SEARCH
+DEMAND_USER,DEMAND_USER,carProperty,SEARCH
+DEMAND_USER,DEMAND_USER,carTitle,SEARCH
+DEMAND_USER,DEMAND_USER,custDemand,SAVE
+DEMAND_USER,DEMAND_USER,custDemandInit,SEARCH
+DEMAND_USER,DEMAND_USER,custDemandResult,SEARCH
+DEMAND_USER,DEMAND_USER,dayRange,SEARCH
+DEMAND_USER,DEMAND_USER,prHistory,SEARCH
+DEMAND_USER,DEMAND_USER,prPopup,SEARCH
+DEMAND_USER,DEMAND_USER,prPopup,SAVE
+DEMAND_USER,DEMAND_USER,psi,SEARCH
+DEMAND_USER,DEMAND_USER,psiLogic,SEARCH
+DEMAND_USER,DEMAND_USER,psiTitle,SEARCH
+DEMAND_USER,DEMAND_USER,spreadTitle,SEARCH
+DEMAND_USER,DEMAND_USER,sspCompare,SEARCH
+DEMAND_USER,DEMAND_USER,titleSet,SEARCH
+DEMAND_USER,DEMAND_USER,titleSet,SAVE
+DM ADMIN,DM Administrator,Mkt Fcst,SAVE
+DM ADMIN,DM Administrator,Mkt Fcst,SEARCH
+DM ADMIN,DM Administrator,Mkt Fcst,MEASURE_SELECT
+DM ADMIN,DM Administrator,Mkt Fcst,INSERT
+DM ADMIN,DM Administrator,Mkt Fcst,EXCEL
+DM ADMIN,DM Administrator,Mkt Fcst,DELETE
+DM ADMIN,DM Administrator,Mkt Fcst,COLUMN_SETUP
+DM ADMIN,DM Administrator,car,SEARCH
+DM ADMIN,DM Administrator,carProperty,SEARCH
+DM ADMIN,DM Administrator,carTitle,SEARCH
+DM ADMIN,DM Administrator,custDemand,SAVE
+DM ADMIN,DM Administrator,custDemandInit,SEARCH
+DM ADMIN,DM Administrator,custDemandResult,SEARCH
+DM ADMIN,DM Administrator,dayRange,SEARCH
+DM ADMIN,DM Administrator,prHistory,SEARCH
+DM ADMIN,DM Administrator,prPopup,SAVE
+DM ADMIN,DM Administrator,prPopup,SEARCH
+DM ADMIN,DM Administrator,psi,SEARCH
+DM ADMIN,DM Administrator,psiLogic,SEARCH
+DM ADMIN,DM Administrator,psiTitle,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,sspCompare,SEARCH
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM Planner,DM Planner,Mkt Fcst,DELETE
+DM Planner,DM Planner,Mkt Fcst,EXCEL
+DM Planner,DM Planner,Mkt Fcst,COLUMN_SETUP
+DM Planner,DM Planner,Mkt Fcst,INSERT
+DM Planner,DM Planner,Mkt Fcst,MEASURE_SELECT
+DM Planner,DM Planner,Mkt Fcst,SAVE
+DM Planner,DM Planner,Mkt Fcst,SEARCH
+DM Planner,DM Planner,car,SEARCH
+DM Planner,DM Planner,carProperty,SEARCH
+DM Planner,DM Planner,carTitle,SEARCH
+DM Planner,DM Planner,custDemand,SAVE
+DM Planner,DM Planner,custDemandInit,SEARCH
+DM Planner,DM Planner,custDemandResult,SEARCH
+DM Planner,DM Planner,dayRange,SEARCH
+DM Planner,DM Planner,prHistory,SEARCH
+DM Planner,DM Planner,prPopup,SAVE
+DM Planner,DM Planner,prPopup,SEARCH
+DM Planner,DM Planner,psi,SEARCH
+DM Planner,DM Planner,psiLogic,SEARCH
+DM Planner,DM Planner,psiTitle,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,sspCompare,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,INSERT
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,EXCEL
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,DELETE
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,COLUMN_SETUP
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,SEARCH
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,SAVE
+DM Planner (W/S),DM Planner (W/S),Mkt Fcst,MEASURE_SELECT
+DM Planner (W/S),DM Planner (W/S),car,SEARCH
+DM Planner (W/S),DM Planner (W/S),carProperty,SEARCH
+DM Planner (W/S),DM Planner (W/S),carTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),custDemand,SAVE
+DM Planner (W/S),DM Planner (W/S),custDemandInit,SEARCH
+DM Planner (W/S),DM Planner (W/S),custDemandResult,SEARCH
+DM Planner (W/S),DM Planner (W/S),dayRange,SEARCH
+DM Planner (W/S),DM Planner (W/S),prHistory,SEARCH
+DM Planner (W/S),DM Planner (W/S),prPopup,SAVE
+DM Planner (W/S),DM Planner (W/S),prPopup,SEARCH
+DM Planner (W/S),DM Planner (W/S),psi,SEARCH
+DM Planner (W/S),DM Planner (W/S),psiLogic,SEARCH
+DM Planner (W/S),DM Planner (W/S),psiTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),spreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),sspCompare,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SAVE
+DM Planner (W/S),DM Planner (W/S),titleSet,SEARCH
+DM Viewer,DM Viewer,Mkt Fcst,SEARCH
+DM Viewer,DM Viewer,Mkt Fcst,MEASURE_SELECT
+DM Viewer,DM Viewer,Mkt Fcst,EXCEL
+DM Viewer,DM Viewer,Mkt Fcst,COLUMN_SETUP
+DM Viewer,DM Viewer,car,SEARCH
+DM Viewer,DM Viewer,carProperty,SEARCH
+DM Viewer,DM Viewer,carTitle,SEARCH
+DM Viewer,DM Viewer,custDemandInit,SEARCH
+DM Viewer,DM Viewer,dayRange,SEARCH
+DM Viewer,DM Viewer,prHistory,SEARCH
+DM Viewer,DM Viewer,prPopup,SEARCH
+DM Viewer,DM Viewer,psiLogic,SEARCH
+DM Viewer,DM Viewer,psiTitle,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,sspCompare,SEARCH
+DM Viewer,DM Viewer,titleSet,SEARCH
+FP Planner,FP Planner,Mkt Fcst,MEASURE_SELECT
+FP Planner,FP Planner,Mkt Fcst,COLUMN_SETUP
+FP Planner,FP Planner,Mkt Fcst,EXCEL
+FP Planner,FP Planner,Mkt Fcst,SEARCH
+FP Planner,FP Planner,car,SEARCH
+FP Planner,FP Planner,carProperty,SEARCH
+FP Planner,FP Planner,carTitle,SEARCH
+FP Planner,FP Planner,custDemandInit,SEARCH
+FP Planner,FP Planner,custDemandResult,SEARCH
+FP Planner,FP Planner,dayRange,SEARCH
+FP Planner,FP Planner,prHistory,SEARCH
+FP Planner,FP Planner,prPopup,SEARCH
+FP Planner,FP Planner,psi,SEARCH
+FP Planner,FP Planner,psiLogic,SEARCH
+FP Planner,FP Planner,psiTitle,SEARCH
+FP Planner,FP Planner,spreadTitle,SEARCH
+FP Planner,FP Planner,sspCompare,SEARCH
+FP Planner,FP Planner,titleSet,SEARCH
+FP Viewer,FP Viewer,Mkt Fcst,COLUMN_SETUP
+FP Viewer,FP Viewer,Mkt Fcst,SEARCH
+FP Viewer,FP Viewer,Mkt Fcst,MEASURE_SELECT
+FP Viewer,FP Viewer,Mkt Fcst,EXCEL
+FP Viewer,FP Viewer,car,SEARCH
+FP Viewer,FP Viewer,carProperty,SEARCH
+FP Viewer,FP Viewer,carTitle,SEARCH
+FP Viewer,FP Viewer,custDemandInit,SEARCH
+FP Viewer,FP Viewer,dayRange,SEARCH
+FP Viewer,FP Viewer,prHistory,SEARCH
+FP Viewer,FP Viewer,prPopup,SEARCH
+FP Viewer,FP Viewer,psiLogic,SEARCH
+FP Viewer,FP Viewer,psiTitle,SEARCH
+FP Viewer,FP Viewer,spreadTitle,SEARCH
+FP Viewer,FP Viewer,sspCompare,SEARCH
+FP Viewer,FP Viewer,titleSet,SEARCH
+GUEST,Guest,Mkt Fcst,MEASURE_SELECT
+GUEST,Guest,Mkt Fcst,INSERT
+GUEST,Guest,Mkt Fcst,EXCEL
+GUEST,Guest,Mkt Fcst,DELETE
+GUEST,Guest,Mkt Fcst,SEARCH
+GUEST,Guest,Mkt Fcst,SAVE
+GUEST,Guest,Mkt Fcst,COLUMN_SETUP
+GUEST,Guest,car,SEARCH
+GUEST,Guest,carProperty,SEARCH
+GUEST,Guest,carTitle,SEARCH
+GUEST,Guest,custDemand,SAVE
+GUEST,Guest,custDemandInit,SEARCH
+GUEST,Guest,custDemandResult,SEARCH
+GUEST,Guest,dayRange,SEARCH
+GUEST,Guest,prHistory,SEARCH
+GUEST,Guest,prPopup,SAVE
+GUEST,Guest,prPopup,SEARCH
+GUEST,Guest,psi,SEARCH
+GUEST,Guest,psiLogic,SEARCH
+GUEST,Guest,psiTitle,SEARCH
+GUEST,Guest,spreadTitle,SEARCH
+GUEST,Guest,sspCompare,SEARCH
+GUEST,Guest,titleSet,SAVE
+GUEST,Guest,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,Mkt Fcst,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,Mkt Fcst,EXCEL
+SCM PI Admin,SCM PI Admin,Mkt Fcst,INSERT
+SCM PI Admin,SCM PI Admin,Mkt Fcst,MEASURE_SELECT
+SCM PI Admin,SCM PI Admin,Mkt Fcst,DELETE
+SCM PI Admin,SCM PI Admin,Mkt Fcst,SAVE
+SCM PI Admin,SCM PI Admin,Mkt Fcst,SEARCH
+SCM PI Admin,SCM PI Admin,car,SEARCH
+SCM PI Admin,SCM PI Admin,carProperty,SEARCH
+SCM PI Admin,SCM PI Admin,carTitle,SEARCH
+SCM PI Admin,SCM PI Admin,custDemand,SAVE
+SCM PI Admin,SCM PI Admin,custDemandInit,SEARCH
+SCM PI Admin,SCM PI Admin,custDemandResult,SEARCH
+SCM PI Admin,SCM PI Admin,dayRange,SEARCH
+SCM PI Admin,SCM PI Admin,prHistory,SEARCH
+SCM PI Admin,SCM PI Admin,prPopup,SAVE
+SCM PI Admin,SCM PI Admin,prPopup,SEARCH
+SCM PI Admin,SCM PI Admin,psi,SEARCH
+SCM PI Admin,SCM PI Admin,psiLogic,SEARCH
+SCM PI Admin,SCM PI Admin,psiTitle,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,sspCompare,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM Viewer,SCM Viewer,Mkt Fcst,COLUMN_SETUP
+SCM Viewer,SCM Viewer,Mkt Fcst,SEARCH
+SCM Viewer,SCM Viewer,Mkt Fcst,EXCEL
+SCM Viewer,SCM Viewer,Mkt Fcst,MEASURE_SELECT
+SCM Viewer,SCM Viewer,car,SEARCH
+SCM Viewer,SCM Viewer,carProperty,SEARCH
+SCM Viewer,SCM Viewer,carTitle,SEARCH
+SCM Viewer,SCM Viewer,custDemandInit,SEARCH
+SCM Viewer,SCM Viewer,dayRange,SEARCH
+SCM Viewer,SCM Viewer,prHistory,SEARCH
+SCM Viewer,SCM Viewer,prPopup,SEARCH
+SCM Viewer,SCM Viewer,psiLogic,SEARCH
+SCM Viewer,SCM Viewer,psiTitle,SEARCH
+SCM Viewer,SCM Viewer,spreadTitle,SEARCH
+SCM Viewer,SCM Viewer,sspCompare,SEARCH
+SCM Viewer,SCM Viewer,titleSet,SEARCH
+SCM Viewer,SCM Viewer,titleSet,SAVE
+SCP Planner,SCP Planner,Mkt Fcst,COLUMN_SETUP
+SCP Planner,SCP Planner,Mkt Fcst,MEASURE_SELECT
+SCP Planner,SCP Planner,Mkt Fcst,SEARCH
+SCP Planner,SCP Planner,car,SEARCH
+SCP Planner,SCP Planner,carProperty,SEARCH
+SCP Planner,SCP Planner,carTitle,SEARCH
+SCP Planner,SCP Planner,custDemandInit,SEARCH
+SCP Planner,SCP Planner,custDemandResult,SEARCH
+SCP Planner,SCP Planner,dayRange,SEARCH
+SCP Planner,SCP Planner,prHistory,SEARCH
+SCP Planner,SCP Planner,prPopup,SEARCH
+SCP Planner,SCP Planner,psi,SEARCH
+SCP Planner,SCP Planner,psiLogic,SEARCH
+SCP Planner,SCP Planner,psiTitle,SEARCH
+SCP Planner,SCP Planner,spreadTitle,SEARCH
+SCP Planner,SCP Planner,sspCompare,SEARCH
+SCP Planner,SCP Planner,titleSet,SAVE
+SCP Planner,SCP Planner,titleSet,SEARCH
+SSP ADMIN,SSP ADMIN,Mkt Fcst,EXCEL
+SSP ADMIN,SSP ADMIN,Mkt Fcst,COLUMN_SETUP
+SSP ADMIN,SSP ADMIN,Mkt Fcst,SEARCH
+SSP ADMIN,SSP ADMIN,Mkt Fcst,MEASURE_SELECT
+SSP ADMIN,SSP ADMIN,car,SEARCH
+SSP ADMIN,SSP ADMIN,carProperty,SEARCH
+SSP ADMIN,SSP ADMIN,carTitle,SEARCH
+SSP ADMIN,SSP ADMIN,custDemandInit,SEARCH
+SSP ADMIN,SSP ADMIN,custDemandResult,SEARCH
+SSP ADMIN,SSP ADMIN,dayRange,SEARCH
+SSP ADMIN,SSP ADMIN,prHistory,SEARCH
+SSP ADMIN,SSP ADMIN,prPopup,SEARCH
+SSP ADMIN,SSP ADMIN,psi,SEARCH
+SSP ADMIN,SSP ADMIN,psiLogic,SEARCH
+SSP ADMIN,SSP ADMIN,psiTitle,SEARCH
+SSP ADMIN,SSP ADMIN,spreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,sspCompare,SEARCH
+SSP ADMIN,SSP ADMIN,titleSet,SEARCH
+SSP Planner,SSP Planner,Mkt Fcst,EXCEL
+SSP Planner,SSP Planner,Mkt Fcst,SEARCH
+SSP Planner,SSP Planner,Mkt Fcst,MEASURE_SELECT
+SSP Planner,SSP Planner,Mkt Fcst,COLUMN_SETUP
+SSP Planner,SSP Planner,car,SEARCH
+SSP Planner,SSP Planner,carProperty,SEARCH
+SSP Planner,SSP Planner,carTitle,SEARCH
+SSP Planner,SSP Planner,custDemandInit,SEARCH
+SSP Planner,SSP Planner,custDemandResult,SEARCH
+SSP Planner,SSP Planner,dayRange,SEARCH
+SSP Planner,SSP Planner,prHistory,SEARCH
+SSP Planner,SSP Planner,prPopup,SEARCH
+SSP Planner,SSP Planner,psi,SEARCH
+SSP Planner,SSP Planner,psiLogic,SEARCH
+SSP Planner,SSP Planner,psiTitle,SEARCH
+SSP Planner,SSP Planner,spreadTitle,SEARCH
+SSP Planner,SSP Planner,sspCompare,SEARCH
+SSP Planner,SSP Planner,titleSet,SEARCH

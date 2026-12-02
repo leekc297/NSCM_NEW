@@ -1,0 +1,29 @@
+{
+  "id": "20261201183138_SELF_2",
+  "at": "2026-12-01T18:31:38+09:00",
+  "ms": 1796117498846,
+  "source": "self",
+  "status": "pending",
+  "sig": "조사 한 번 난 사건 n문장의 로그 유무 확인",
+  "title": "조사: 한 번 난 사건 11문장의 로그 유무 확인",
+  "evidence": "_REPORT_session_open_20261201.md 부록 98, 110, 121, 131, 143, 146, 189, 197, 209, 239, 241번",
+  "targets": [
+    "Doc/verify/_REPORT_session_open_oneoff_20261201.md (신규)"
+  ],
+  "before_after": "그때 로그가 남아 있으면 원인을 적고, 없으면 자료 없음으로 닫음. 239번은 SCP0028 시험 행 조회 1회",
+  "verify": "표 행 수 11, 근거 칸 빈 행 0",
+  "rollback": "보고서 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015108_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

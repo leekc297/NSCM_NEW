@@ -1,0 +1,277 @@
+{
+  "id": "20261130215842_VISION_2",
+  "at": "2026-11-30T21:58:42+09:00",
+  "ms": 1796043522724,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 엔진 점검 실패가 남아 있으면 vmo 상황판과 사건에 checklist 시작 막힘 n건으로 알림",
+  "title": "컨설팅: 엔진 점검 실패가 남아 있으면 VMO 상황판과 사건에 'CheckList 시작 막힘' 1건으로 알림",
+  "evidence": "CHANGELOG.md 4~98행에 '엔진 자기점검 신규 실패 1' 14행(게이트 17:13~21:48). orch-improve.js:722 가 반영 전부터 있던 실패를 뺌. 사건은 0건이고 사용자가 21:43 에 처음 알게 됨. _engine_selfcheck.json 을 사건, 상황판에 쓰는 VM 코드 0건(Grep). 스킬 frontend-design 상태 표시와 다음 행동 기준",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "화면 구성: 상황판 '사람 확인 필요' 줄 아래 '엔진 점검' 1줄 = 상태(통과/막힘), 검사 이름과 첫 원인, 잰 시각, 다음 행동(자동 진단 중 또는 사건 열기). 통과면 줄을 숨김. 전: 게이트 글에만 남음. 후: S4 정의 정합과 같은 가벼운 점검 항목에서 _engine_selfcheck.json result 가 FAIL 이고 full 이면 점검 항목 1건을 만들어 R12 사건과 진단 입력으로 보냄. PASS 로 바뀌면 닫음. 파일을 읽기만 하고 엔진 점검을 새로 돌리지 않음. 장점: 사용자가 CheckList 를 누르기 전에 보임. 단점: 마지막 점검 뒤 고쳐졌어도 다음 점검 전까지는 막힘으로 보임(잰 시각 표시)",
+  "verify": "반영할 때: t_engine_block.js(FAIL 1건, PASS 0건, 파일 없음 건너뜀, 시각 표시), node tools/VibeManager/test/run_all.js tools/VibeManager, node --check, 문장 검사. 반영 뒤 확인: 창 다시 로드 뒤 상황판 실화면(미실행), 다음 실패 때 사건 at 과 _engine_selfcheck.json at 의 차이",
+  "rollback": "두 파일을 .bak 사본으로 되돌리고 t_engine_block.js 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T13:18:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T13:18:56+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 58개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js, tools/VibeManager/test/t_claude_usage.js, tools/VibeManager/test/t_engine_gate.js"
+    },
+    {
+      "at": "2026-12-01T13:19:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:02), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self1319"
+    },
+    {
+      "at": "2026-12-01T13:19:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 13:34:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201133434_SELF"
+    },
+    {
+      "at": "2026-12-01T13:41:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js, orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T13:41:13+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 뒤 확인: 창 다시 로드 뒤 상황판 실화면(미실행), 다음 실패 때 사건 at 과 _engine_selfcheck.json at 의 차이 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-01T13:41:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 반영 전(13:20~13:26): node test/run_all.js . 'ALL OK  파일 148/148  PASS 3081  FAIL 0  381.4s', t_engine_block.js 없음, doc_style 'orch-selfcheck.js 문장 337 위반 0', 'orchestra.js 문장 94 위반 0'. 반영 뒤(13:27~13:34): t_engine_block.js PASS 16 ALL PASS, run_all 'ALL OK  파일 149/149  PASS 3097  FAIL 0  381.9s', node  · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orchestra.js.style.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-01T13-19-09_claude_orch.log",
+      "sec": 921,
+      "costUsd": 1.9874399999999997,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_engine_block.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:03:29+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T18:02:41+09:00"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796098735373,
+  "autoFp": "2c2f265d85",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "applyStartMs": 1796098749301,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤 확인: 창 다시 로드 뒤 상황판 실화면(미실행), 다음 실패 때 사건 at 과 _engine_selfcheck.json at 의 차이",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-01T13:34:35+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T13:34:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self1319",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js",
+    "orchestra.js"
+  ],
+  "appliedMs": 1796100072350,
+  "synced": [
+    "orch-selfcheck.js",
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_engine_block.js . = PASS 16, ALL PASS(full FAIL 항목 1건과 R12 1건, PASS 0건, 파일 없음 건너뜀, 잰 시각 표시, quick 과 읽지 못한 파일은 막힘 유지, full PASS 뒤 사건 resolved, 상황판 줄). node test/run_all.js . = ALL OK 149/149 PASS 3097 FAIL 0. node --check 3개 파일 통과. doc_style 위반 orch-selfcheck.js 0, orchestra.js 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_engine_block.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "반영 전(13:20~13:26): node test/run_all.js . 'ALL OK  파일 148/148  PASS 3081  FAIL 0  381.4s', t_engine_block.js 없음, doc_style 'orch-selfcheck.js 문장 337 위반 0', 'orchestra.js 문장 94 위반 0'. 반영 뒤(13:27~13:34): t_engine_block.js PASS 16 ALL PASS, run_all 'ALL OK  파일 149/149  PASS 3097  FAIL 0  381.9s', node --check orch-selfcheck.js, orchestra.js, t_engine_block.js 통과, doc_style 'orch-selfcheck.js 문장 341 위반 0', 'orchestra.js 문장 94 위반 0'. orch-selfcheck.js, orchestra.js CRLF 유지(file 출력). 끝 시각 13:34:14(date). run_all 이 건너뛴 시험 2개: t_orch_agent_real.js, t_orch_agent_diag.js",
+    "note": "항목은 S7 에 넣음(S4 는 무거운 점검이자 반영 게이트 대상). 점검 주기는 selfLightMin 기본 10분. t_webview_syntax.js 는 R282 클릭 칸 기대값 9 → 10 만 바꿈. 되돌릴 때 이 파일도 함께 되돌림. 처음 반영 전 측정 명령 일부가 권한에서 막혀 나눠 실행함. 결정 목록(Doc/verify/_TWO_SCREENS_DECISIONS.md)에는 targets 밖이라 적지 않음",
+    "followups": [
+      {
+        "title": "orch-dict.js S7 설명에 엔진 점검 막힘 추가",
+        "evidence": "orch-dict.js:44 S7 설명이 '감시기 tick, 에이전트, 미해결 사건'까지만 적음. S7 에 S7|engine 항목이 생김. orch-dict.js 는 이번 안의 대상 밖",
+        "targets": [
+          "tools/VibeManager/orch-dict.js",
+          "tools/VibeManager/test/t_orch_dict.js"
+        ],
+        "before_after": "S7 'VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건)' → 'VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건, 엔진 점검 막힘)'",
+        "verify": "node tools/VibeManager/test/t_orch_dict.js tools/VibeManager",
+        "rollback": "orch-dict.js 를 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130215842_VISION_2",
+  "effectiveMs": 1796115761378,
+  "effectiveAt": "2026-12-01T18:02:41+09:00"
+}

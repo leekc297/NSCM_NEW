@@ -136,6 +136,44 @@ if (process.argv[3] === '--purpose') { // 목적 원장 남은 구현 → 개선
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 }
 
+if (process.argv[3] === '--repair') { // 재진단 stop 뒤 새 반영 실패가 난 안(개선안 20261130120614_SELF). 개선안 모듈은 가짜
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-repair-')); const vibeDir = path.join(root, '.vibe'); fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { worklistDueMin: 60 } }));
+  const T1 = '2026-11-27T10:00:00+09:00', T2 = '2026-11-27T11:00:00+09:00'; const now = Date.parse('2026-11-27T13:00:00+09:00'); const F = at => ({ at, by: 'VMO', what: '반영 실패. 검증 실패' });
+  const mk = (id, failAt, repAt, decision, o) => Object.assign({ id, status: 'apply-failed', title: id, history: [F(failAt)], repair: { at: repAt, decision } }, o);
+  const all = [mk('NEWFAIL', T2, T1, 'stop', { needsUser: true }), mk('STOP', T1, T2, 'stop', { needsUser: true }), mk('RETRY', T1, T2, 'retry'), mk('HOLD', T2, T1, 'stop', { userHold: true, needsUser: true })]; const g = id => all.find(p => p.id === id);
+  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => ({ root, vibeDir }), mods: { 'orch-watch': { list: () => [] }, 'orch-improve': { list: () => all, get: g, save: () => true }, 'orch-agent': null, 'orch-ledger': null, 'orch-ladder': null } });
+  const x = { now, autoEligible: () => ({ ok: true, kind: 'code' }) }; const r = WL.tick(x); const w = id => WL.build(x).items.find(i => i.id === id).wait;
+  chk('repair: stop 뒤 새 반영 실패 = repair, needsUser 비움, 종전 판단은 repairPrev', g('NEWFAIL').repair === null && g('NEWFAIL').needsUser === false && (g('NEWFAIL').repairPrev || {}).decision === 'stop', JSON.stringify(g('NEWFAIL')));
+  chk('repair: 비운 안의 기다리는 사유 = 반영 실패 진단 대기열', w('NEWFAIL') === '반영 실패 진단 대기열', w('NEWFAIL'));
+  chk('repair: 다시 시도 안 = 종전대로 repair 비움', g('RETRY').repair === null);
+  chk('repair: 새 실패 없는 stop, userHold = 넘기지 않음, repair 그대로', ['STOP', 'HOLD'].every(i => g(i).repair && g(i).repair.decision === 'stop' && g(i).needsUser === true && /^사용자 확인/.test(w(i))) && r.handed.map(h => h.id).sort().join() === 'NEWFAIL,RETRY', JSON.stringify(r.handed));
+  // 다시 진단해 또 stop 이면 사람 판단 대기로 돌아가고 시한이 지나도 다시 넘기지 않음
+  Object.assign(g('NEWFAIL'), { repair: { at: '2026-11-27T13:05:00+09:00', decision: 'stop' }, needsUser: true }); const r2 = WL.tick(Object.assign({}, x, { now: now + 3 * 3600000 }));
+  chk('repair: 다시 진단 stop = 사람 판단 대기, 다시 넘김 0건', !r2.handed.some(h => h.id === 'NEWFAIL') && !!g('NEWFAIL').repair && /^사용자 확인/.test(w('NEWFAIL')), w('NEWFAIL'));
+  try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+}
+
+if (process.argv[3] === '--approved') { // 이미 승인한 안의 담당과 기다리는 사유(개선안 20261130154213_SELF, R305). 개선안 모듈은 가짜
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-approved-')); const vibeDir = path.join(root, '.vibe'); fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { worklistDueMin: 60 } }));
+  const now = Date.parse('2026-11-30T16:00:00+09:00'); const mk = (id, status, o) => Object.assign({ id, status, title: id, ms: now - 120 * 60000, targets: ['tools/VibeManager/a.js'], history: [] }, o); const aw = why => ({ by: '사용자', ms: now - 120 * 60000, why });
+  const all = [mk('WHY', 'pending', { approvedWait: aw('에이전트가 다른 조치 중') }), mk('NOTE', 'pending', { approvedWait: aw(''), waitNote: '창 다시 로드 대기' }), mk('SESS', 'pending', { approvedWait: aw(''), targets: ['.claude/hooks/h.js (신규)'], waitNote: '승인됨. Claude Code 세션에서 반영' }),
+    mk('SESS2', 'pending', { approvedWait: aw('다른 사유'), targets: ['.claude/settings.json'] }), mk('FAILED', 'apply-failed', { approvedWait: aw('에이전트가 다른 조치 중'), repair: { at: '2026-11-30T15:00:00+09:00', decision: 'stop' } }), mk('NOWHY', 'pending', { approvedWait: aw('') }),
+    mk('PEND', 'pending'), mk('PFAIL', 'apply-failed')]; const g = id => all.find(p => p.id === id);
+  const WL = require(path.join(dir, 'orch-worklist')); WL.init({ paths: () => ({ root, vibeDir }), mods: { 'orch-watch': { list: () => [] }, 'orch-improve': { list: () => all, get: g, save: () => true }, 'orch-agent': null, 'orch-ledger': null, 'orch-ladder': null } });
+  const x = { now, autoEligible: () => ({ ok: false }) }; const it = id => WL.build(x).items.find(i => i.id === id); const is = (id, o, w) => it(id).owner === o && it(id).wait === w;
+  chk('approved: 사유 = 자동 반영, 승인됨과 사유', is('WHY', 'autoapply', '승인됨. 에이전트가 다른 조치 중'), JSON.stringify(it('WHY')));
+  chk('approved: 사유 없으면 waitNote', is('NOTE', 'autoapply', '승인됨. 창 다시 로드 대기'));
+  chk('approved: 세션 전용 대상 = 세션 반영 대기', ['SESS', 'SESS2'].every(i => is(i, 'autoapply', '승인됨. Claude Code 세션 반영 대기')), it('SESS').wait);
+  chk('approved: 반영 실패 뒤 다시 승인한 안도 같은 처리', is('FAILED', 'autoapply', '승인됨. 에이전트가 다른 조치 중'), JSON.stringify(it('FAILED')));
+  chk('approved: 승인 전 안은 종전대로 사용자', is('PEND', 'user', '사용자 승인 대기') && is('PFAIL', 'user', '사용자 판단(승인 대상 또는 반려 사유 있음)'));
+  const r = WL.tick(x); chk('approved: 사유 없는 안만 시한 뒤 자동 반영에 다시 넘김', r.handed.map(h => `${h.id}:${h.owner}`).join() === 'NOWHY:autoapply', JSON.stringify(r.handed));
+  try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+}
+
 // drain 은 자식 프로세스로 돌림(실제 모듈 상태를 이 프로세스와 섞지 않음)
 const ch = cp.spawnSync(process.execPath, [__filename, dir, '--drain'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
 for (const ln of String(ch.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
@@ -149,4 +187,10 @@ chk('need-user 계약 자식 시험 통과', ct.status === 0, String(ct.stderr |
 const pu = cp.spawnSync(process.execPath, [__filename, dir, '--purpose'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
 for (const ln of String(pu.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
 chk('목적 원장 남은 구현 자식 시험 통과', pu.status === 0, String(pu.stderr || '').slice(-400));
+const rp = cp.spawnSync(process.execPath, [__filename, dir, '--repair'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+for (const ln of String(rp.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
+chk('재진단 stop 뒤 새 실패 자식 시험 통과', rp.status === 0, String(rp.stderr || '').slice(-400));
+const av = cp.spawnSync(process.execPath, [__filename, dir, '--approved'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+for (const ln of String(av.stdout || '').split(/\r?\n/)) if (/^(PASS|FAIL) /.test(ln)) console.log(ln);
+chk('승인한 안 대기 자식 시험 통과', av.status === 0, String(av.stderr || '').slice(-400));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -1,9 +1,9 @@
 {
  "menu_id": "SCP0028",
- "at": "2026-11-25 02:31:11",
+ "at": "2026-12-01 20:10:00",
  "state": "latest",
  "path": "features/shipping/src/pages/shipment-lot-size",
- "tip": "7507d22d3508b22a6322be747349f99b1b0d10ab",
+ "tip": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
  "files": 16,
  "deps": {
   "added": [],

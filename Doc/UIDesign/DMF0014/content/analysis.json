@@ -1,0 +1,889 @@
+{
+ "purpose": "고객에게 받은 Customer FCST 수량을 Excel 로 올리고 조회, 수정해 MKT FCST 로 넘김",
+ "overview": [
+  "위쪽 조회 조건 10개, 아래 FCST Upload 그리드 1개. 왼쪽은 식별 컬럼 13개, 오른쪽은 Bucket 별 기간 컬럼",
+  "Excel Form → 수량 입력 → Excel Upload 검증 → OK 저장 → 조회 순서",
+  "조회한 행은 EDIT_FLAG Y 인 행의 기간 수량만 고쳐 Save 함. 행 추가, 삭제는 없음",
+  "업로드와 저장은 DM_PLN_CUSTOMER_PSI 를 쓰고 이어서 DM_PLN_MKT_FCST 로 반영함",
+  "DMF0007 에서 정한 Measure, Upload UOM, 사용 기간으로 업로드와 조회를 거름",
+  "반영한 수량은 DMF0003 의 Customer FCST 수량으로 쓰임"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "Customer FCST 기준 등록",
+   "desc": "Site 별 Measure, 업로드 단위, 사용 기간을 정함",
+   "related": "DMF0007",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "고객 모델 매핑",
+   "desc": "Customer Project, Customer Model 과 품목을 연결함",
+   "related": "DMF0006",
+   "here": false
+  },
+  {
+   "step": "3",
+   "name": "고객 FCST 등록",
+   "desc": "Excel 로 수량을 올리고 기간 수량을 고침",
+   "related": "DMF0014",
+   "here": true
+  },
+  {
+   "step": "4",
+   "name": "MKT FCST 반영",
+   "desc": "단위를 환산하고 일자로 나눠 DM_PLN_MKT_FCST 에 씀",
+   "related": "PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST",
+   "here": false
+  },
+  {
+   "step": "5",
+   "name": "MKT FCST 입력",
+   "desc": "반영한 고객 수량을 보며 MKT FCST 를 입력함",
+   "related": "DMF0003",
+   "here": false
+  }
+ ],
+ "flowSummary": "DMF0007 기준과 DMF0006 고객 모델을 받아 고객 수량을 저장하고 DM_PLN_MKT_FCST 로 DMF0003 에 넘김",
+ "sps": {
+  "PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA": "조회 조건에 맞는 고객 수량을 Bucket 별 기간 컬럼으로 펼쳐 조회하고 EDIT_FLAG 를 만듦",
+  "PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA": "양식용 머리글 1행(기간 목록, 사용 기간)을 조회함. 지금 화면에서 부르지 않음",
+  "PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA": "바뀐 기간 수량을 지우고 다시 넣고 이력을 쓴 뒤 MKT FCST 로 반영함",
+  "PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD": "mode 0 은 올린 파일 검증, mode 1 은 검증을 통과한 행 저장과 MKT FCST 반영",
+  "PR_GET_DAY_RANGE": "기본 조회 기간. 사용자 시간대 오늘~6개월 뒤가 속한 주",
+  "PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE": "기간 컬럼의 이름과 2단 제목을 조회함",
+  "PR_SCM_SYS_LOG_BATCH": "프로그램 시작, 종료, 오류 기록",
+  "PR_DM_SYS_LOG_BATCH": "프로그램 오류 기록. 별도 트랜잭션으로 씀",
+  "PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST": "BATCH_RESULT 가 UI 인 고객 수량을 환산, 분배해 DM_PLN_MKT_FCST 에 씀",
+  "PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST_40": "Division 40 업로드 수량을 DM_PLN_MKT_FCST 에 쓰고 CUST_FCST 를 다시 만듦",
+  "PKG_DMF0014.P_PR_DM_CUST_ITEM_MAPPING": "EDI 일 때만 고객 품목 매핑을 추가함. 업로드는 RPA 로 불러 추가하는 행이 없음",
+  "PR_DM_PLN_MKT_FCST_MAKE_CUST_FCST": "Division 의 이번 주 월요일 이후 Customer Fcst, CUST_FCST_EDI 합으로 CUST_FCST 를 다시 만듦"
+ },
+ "tables": {
+  "DM_PLN_CUSTOMER_PSI": "고객 FCST 일자별 수량",
+  "DM_PLN_CUSTOMER_PSI_H": "고객 FCST 저장 이력",
+  "DM_PLN_MKT_FCST": "MKT FCST 일자별 수량",
+  "DM_MST_CUSTOMER_FCST": "Site, Measure, 일자별 Customer FCST 업로드 기준과 사용 여부",
+  "DM_MST_CUSTOMER_MODEL": "고객 Project, Model 과 품목 매핑, 환산 수량",
+  "DM_MST_BUCKET_CONVERSION": "Site, Incoterms 별 주, 월 수량을 나눌 요일",
+  "DM_CUST_ITEM_MAPPING_M": "고객 품목 매핑 기준",
+  "DM_CUST_ITEM_MAPPING_DTL_N": "고객 품목 매핑 유효 기간",
+  "DM_CUST_ITEM_MAPPING_DTL_H": "고객 품목 매핑 이력",
+  "DM_DNM_EDI_CALLOFF_ITEM": "EDI 로 받은 고객 납품 요청",
+  "SCM_ADM_EXCEL_UPLOAD": "올린 Excel 행과 검증 결과",
+  "SCM_ADM_EXCEL_COLUMNS": "업로드 양식 제목과 검증 프로그램",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "공통 코드",
+  "SCM_ADM_USER_GR_MPG_M": "사용자가 속한 그룹",
+  "SCM_ADM_USER_M": "사용자와 시간대",
+  "SCM_MST_DIVISION": "Division",
+  "SCM_MST_ITEM_SN": "품목과 품목 분류",
+  "SCM_MST_SITE": "Sales Site, Plant Site",
+  "SCM_MST_SITE_ITEM": "Site, Project, 품목 조합과 담당 팀",
+  "SCM_SYS_CALENDAR_M": "일, 주, 월 달력",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 기록"
+ },
+ "saveTargets": [
+  {
+   "item": "그리드 Save 범위",
+   "rule": "바꾼 기간 컬럼만 17개 값을 ^ 로 이어 보냄. ACTIVE_FLAG 는 M 고정, 빈 칸은 0, 소수는 버림"
+  },
+  {
+   "item": "DM_PLN_CUSTOMER_PSI 키",
+   "rule": "Division, Customer Project, Customer Model, Site, DOM_EXP, FCST Type, Measure Group, Measure, 일자, Incoterms, Plant Site"
+  },
+  {
+   "item": "Save 쓰기",
+   "rule": "같은 키를 지우고 다시 넣음. BATCH_RESULT 는 UI. 주, 월 수량은 기간 컬럼 첫 일자 1건으로 씀"
+  },
+  {
+   "item": "BATCH_RESULT",
+   "rule": "UI 로 남은 행의 최소~최대 일자 사이 행을 UI 로 바꿔 함께 반영함"
+  },
+  {
+   "item": "DM_PLN_CUSTOMER_PSI_H",
+   "rule": "Save 한 일자마다 이력 1건 추가. Excel Upload 는 이력을 쓰지 않음"
+  },
+  {
+   "item": "Excel Upload 쓰기",
+   "rule": "파일 최소~최대 일자에서 9개 키가 같은 CUST_FCST 행을 지우고 값이 있는 칸만 넣음"
+  },
+  {
+   "item": "Excel Upload QTY",
+   "rule": "DMF0007 에서 VALID_YN Y 가 아닌 기간 칸은 값이 있어도 0 으로 씀"
+  },
+  {
+   "item": "Excel Upload 저장 조건",
+   "rule": "오류 행이 1건이라도 있으면 저장하지 않음. 저장 뒤 남은 행이 0건이면 오류를 돌려줌"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST 단위",
+   "rule": "Upload UOM 을 품목 분류 단위로 환산함. 환산값이 없으면 1 배"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST 일자",
+   "rule": "DM_MST_BUCKET_CONVERSION 요일로 나누고 나머지는 마지막 일자에 더함. 요일이 없으면 DEFAULT_BUCKET_DAY"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST 기간",
+   "rule": "이번 주 월요일 이후이고 DMF0007 사용 기간에 든 일자만 씀. 40 은 파일 기간 전체를 씀"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST.CUST_FCST",
+   "rule": "반영한 Division 의 이번 주 월요일 이후 CUST_FCST 를 지우고 다시 만듦. 40 업로드는 올린 조합만 다시 만듦"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "Division",
+   "item": "81 계열, 82",
+   "rule": "Project, Plant Site 조건을 입력할 수 있음"
+  },
+  {
+   "axis": "Division",
+   "item": "81 계열, 82 외",
+   "rule": "Project 입력과 팝업 버튼, Plant Site 를 잠금"
+  },
+  {
+   "axis": "Division",
+   "item": "81",
+   "rule": "수량 입력과 Save 때 Plant Site 필수. 업로드도 81 만 Plant Site 를 확인함"
+  },
+  {
+   "axis": "Division",
+   "item": "40 검증",
+   "rule": "Customer Model, Project, Model, Customs Handbook 을 확인하지 않음"
+  },
+  {
+   "axis": "Division",
+   "item": "40 반영",
+   "rule": "업로드의 MKT FCST 반영 프로그램이 다름. Project 는 IM 으로 씀"
+  },
+  {
+   "axis": "Division",
+   "item": "82",
+   "rule": "그리드에서 Customer Model 을 숨김. Excel Form 에는 남김"
+  },
+  {
+   "axis": "권한",
+   "item": "조회",
+   "rule": "그룹 7개에 FCST Upload SEARCH 권한이 있음"
+  },
+  {
+   "axis": "권한",
+   "item": "저장, 업로드",
+   "rule": "ADMIN, DM ADMIN, DM Planner, DM Planner (W/S), SCM PI Admin 5개 그룹"
+  },
+  {
+   "axis": "권한",
+   "item": "SAVE 권한 없음",
+   "rule": "DM Viewer, SSP ADMIN. Save 버튼을 숨기고 그리드를 잠금"
+  },
+  {
+   "axis": "권한",
+   "item": "Excel Form",
+   "rule": "SSP ADMIN 은 Excel Form 만 있고 Excel Upload 는 없음"
+  },
+  {
+   "axis": "권한",
+   "item": "EDIT_FLAG",
+   "rule": "GET_ADMIN_GROUP 그룹이면 Y. 그 외는 품목의 담당 팀이 사용자 팀 목록에 있으면 Y"
+  },
+  {
+   "axis": "권한",
+   "item": "Division 권한",
+   "rule": "사용자에게 권한이 있는 Division 행만 조회. EDIT_YN 은 화면에서 쓰지 않음"
+  },
+  {
+   "axis": "Measure",
+   "item": "조회",
+   "rule": "DMF0007 에 Upload Bucket 이 같고 VALID_YN Y 인 Measure 만 조회"
+  },
+  {
+   "axis": "Measure",
+   "item": "Measure Group",
+   "rule": "CUST_FCST 만 조회하고 올림"
+  },
+  {
+   "axis": "Measure",
+   "item": "업로드",
+   "rule": "Site, Measure 가 DMF0007 에 있고 Bucket, Upload UOM 이 같아야 함"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "기본 기간",
+   "rule": "오늘~6개월 뒤가 속한 주의 첫날~마지막 날"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "조회 기간",
+   "rule": "시작일이 종료일보다 늦거나 2년을 넘으면 조회, Excel Form 을 멈춤"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "조회 시작일",
+   "rule": "시작일이 속한 주의 첫날부터 수량을 모음"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "기본 Bucket",
+   "rule": "WEEKLY. Div, Team 을 바꾸면 WEEKLY 로 되돌림"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "파일 Bucket",
+   "rule": "2, 3번째 일자 간격이 1일이면 DAILY, 7일이면 WEEKLY, 그 외 MONTHLY"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Excel Form 기간",
+   "rule": "최대 187칸"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "고정 컬럼",
+   "rule": "Division, Sales Site, Plant Site, Customer Project, Measure 고정"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "숨긴 컬럼",
+   "rule": "EDIT_FLAG, EDIT_YN"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "색",
+   "rule": "입력할 수 있는 수량 칸은 노란색. DAILY 제목 SAT 파란색, SUN 빨간색"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Div",
+   "source": "FilterMyDivision",
+   "rule": "사용자 권한 Division. EE 계열 제외. 필수"
+  },
+  {
+   "item": "Team",
+   "source": "FilterTeambyDivision",
+   "rule": "Division 으로 좁힘. 복수 선택, 표시 이름 순"
+  },
+  {
+   "item": "End Customer",
+   "source": "FilterEndCustomerByDivision",
+   "rule": "Division, Team 으로 좁힘. 40 은 Project Code. 복수 선택"
+  },
+  {
+   "item": "Sales Site",
+   "source": "FilterSiteByEndCustomer",
+   "rule": "Division, End Customer 로 좁힘. 고객을 고르지 않으면 고객 목록 전체로 좁힘"
+  },
+  {
+   "item": "Plant Site",
+   "source": "FilterFromSiteByDivision",
+   "rule": "Division 으로 좁힘. 복수 선택"
+  },
+  {
+   "item": "Bucket",
+   "source": "BucketType",
+   "rule": "BUCKET_TYPE_CODE. DAILY, WEEKLY, MONTHLY"
+  },
+  {
+   "item": "Customs Handbook",
+   "source": "DOM_EXP",
+   "rule": "DOM/EXP 코드에 ALL 추가. 1개 선택"
+  },
+  {
+   "item": "그리드 코드 컬럼",
+   "source": "컬럼 메타",
+   "rule": "컬럼 메타에 콤보가 있으면 이름으로 표시. Division 은 코드로 표시"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Div 콤보와 하위 조건 초기화",
+   "asis": "권한 Division 목록의 첫 값. 바꾸면 그리드와 저장 목록을 비우고 Team, End Customer, Sales Site, Plant Site 를 다시 만듦",
+   "tobe": "로그인 Division 을 기본으로 둠. 바꾸면 하위 조건을 비우고 Bucket 을 WEEKLY 로 되돌리며 그리드를 비움",
+   "status": "방식 변경",
+   "note": "Project, Model, Customs Handbook, Bucket 도 되돌림. 저장 안 한 변경이 있으면 MSG00704 로 물음",
+   "ids": [
+    "AC006",
+    "AE010"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts",
+    "features/master/src/components/searchFields/bigFilterCombo.ts",
+    "packages/shared/src/stores/useDirtyRegistry.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Div 필수 확인",
+   "asis": "조회할 때 Division 이 비면 MSG00097 을 띄우고 멈춤",
+   "tobe": "조회, Excel Form 때 비면 MSG00667 을 띄우고 멈춤",
+   "status": "방식 변경",
+   "note": "TO-BE 의 MSG00097 은 다른 문구라 같은 뜻의 번호로 바꿈",
+   "ids": [
+    "AM001"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Team, End Customer, Sales Site",
+   "asis": "Team 을 바꾸면 End Customer, Sales Site 를, End Customer 를 바꾸면 Sales Site 를 다시 만듦",
+   "tobe": "목록을 한 번 받아 화면에서 좁힘. Team 을 바꾸면 Plant Site, Project, Model, Customs Handbook, Bucket 도 되돌림",
+   "status": "방식 변경",
+   "note": "AS-IS 는 40 으로 바꿀 때만 Sales Site 를 Team 으로도 좁힘. 목록은 표시 이름 순",
+   "ids": [
+    "AC003",
+    "AC004",
+    "AC007",
+    "AE002",
+    "AE003"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/master/src/components/searchFields/bigFilterCombo.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Plant Site",
+   "asis": "Division 으로 좁힌 복수 선택. Division 과 관계없이 입력할 수 있음",
+   "tobe": "같은 기준의 복수 선택. 81 계열, 82 가 아니면 잠금",
+   "status": "방식 변경",
+   "note": "2026-07-07 요구로 Project 와 같은 잠금을 넣음",
+   "ids": [
+    "AC001"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/master/src/components/searchFields/bigFilterCombo.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Period 기본 기간",
+   "asis": "PR_GET_DAY_RANGE 첫 결과. 오늘~6개월 뒤가 속한 주",
+   "tobe": "같은 결과를 화면을 열 때 1번 적용함. 저장한 조회 조건의 기간이 있으면 그 값을 씀",
+   "status": "방식 변경",
+   "note": "프로그램 응답 전에는 이번 달 1일~6개월째 말일을 표시함",
+   "ids": [
+    "AC012",
+    "AS008"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts",
+    "PR_GET_DAY_RANGE"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Bucket Type",
+   "asis": "기본 WEEKLY. 바꾸면 기간 컬럼을 다시 만들고 그리드를 비움",
+   "tobe": "같은 목록, 기본 WEEKLY. 값만 바뀌고 기간 컬럼은 조회할 때 다시 만듦",
+   "status": "방식 변경",
+   "note": "바꾼 뒤 조회 전까지 이전 Bucket 의 행과 기간 컬럼이 남음",
+   "ids": [
+    "AC002",
+    "AE001"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts",
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Customs Handbook",
+   "asis": "DOM_EXP 목록 복수 선택",
+   "tobe": "DOM_EXP 목록에 ALL 을 더한 1개 선택",
+   "status": "방식 변경",
+   "note": "복수 선택이 빠짐",
+   "ids": [
+    "AC013",
+    "AS003"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "Customer FCST 조회",
+   "asis": "부서는 품목 담당자의 팀으로 거름. 현재 그룹이 GET_ADMIN_GROUP 이면 EDIT_FLAG 를 Y 로 줌",
+   "tobe": "SCM_MST_SITE_ITEM 의 DEPT_ID 로 거름. 사용자가 속한 그룹 전체로 EDIT_FLAG 를 판정함",
+   "status": "방식 변경",
+   "note": "Division 권한 행만 조회함. 복수 조건은 임시 테이블로 읽어 전체 선택 오류를 없앰. 2026-11-22 DAILY 2년 조회 오류를 고침",
+   "ids": [
+    "AB001",
+    "AS005"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts",
+    "PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "식별 컬럼 구성",
+   "asis": "화면 코드로 13개 컬럼과 숨긴 EDIT_FLAG 를 만들고 EDIT_FLAG 까지 고정함",
+   "tobe": "컬럼 메타로 만듦. Division, Sales Site, Plant Site, Customer Project, Measure 만 고정함",
+   "status": "방식 변경",
+   "note": "Division 별 표시가 컬럼 메타를 따름. 82 는 Customer Model 을 숨김",
+   "ids": [
+    "AC014",
+    "AC015"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "기간 컬럼 2단 제목",
+   "asis": "Bucket 별 기간 컬럼. 같은 윗제목을 묶고 SAT 파란색, SUN 빨간색",
+   "tobe": "같은 프로그램으로 컬럼과 2단 제목을 만들고 SAT, SUN 색을 넣음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AS009"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx",
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "Division 이름 표시",
+   "asis": "Division 목록의 이름으로 표시",
+   "tobe": "코드로 표시",
+   "status": "방식 변경",
+   "note": "2026-08-20 요구",
+   "ids": [
+    "AS002"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "코드 이름 표시",
+   "asis": "Measure 와 Incoterms, FCST Type, Upload UOM 을 이름으로 표시. Bucket 목록도 같은 프로그램으로 조회",
+   "tobe": "컬럼 메타에 콤보가 있는 컬럼만 이름으로 표시",
+   "status": "미확인",
+   "note": "컬럼 메타의 콤보 등록값을 확인하지 못함. Bucket 목록은 BucketType 콤보로 조회함",
+   "ids": [
+    "AS004",
+    "AS010"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "편집 잠금",
+   "asis": "조회하면 전체를 잠그고 Edit 로 풂. EDIT_FLAG Y 행은 식별 컬럼만, 그 외 행은 전체를 잠금",
+   "tobe": "Edit 버튼이 없음. 조회하면 EDIT_FLAG Y 행의 기간 칸만 입력할 수 있음",
+   "status": "방식 변경",
+   "note": "TO-BE 공통 기준. SAVE 권한이 없으면 그리드 전체를 잠금",
+   "ids": [
+    "AB004",
+    "AL001",
+    "AL002",
+    "AL003",
+    "AL004"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "수량 입력 때 필수 확인",
+   "asis": "식별 값 10개와 81 의 Plant Site 가 비면 MSG00002 를 띄우고 저장 목록에 넣지 않음",
+   "tobe": "같은 11개를 MSG00429 로 확인하고 Save 때 다시 확인함",
+   "status": "방식 변경",
+   "note": "TO-BE 의 MSG00002 는 저장 성공 문구임",
+   "ids": [
+    "AE011",
+    "AM008"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts",
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "수량 저장",
+   "asis": "편집 중일 때 바꾼 칸을 저장하고 MSG00004 로 건수를 알린 뒤 다시 조회",
+   "tobe": "바꾼 칸을 같은 17개 값으로 저장하고 MSG00002 를 띄운 뒤 다시 조회",
+   "status": "방식 변경",
+   "note": "건수를 표시하지 않음. 조회, 저장 중에는 MSG00137 로 막음",
+   "ids": [
+    "AB005",
+    "AS006",
+    "AM005"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts",
+    "PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA",
+    "PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST",
+    "PR_DM_PLN_MKT_FCST_MAKE_CUST_FCST"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장할 수량 없음",
+   "asis": "바꾼 칸이 없으면 MSG00152",
+   "tobe": "바꾼 칸이 없으면 MSG01169",
+   "status": "방식 변경",
+   "note": "같은 문구가 등록된 번호로 바꿈",
+   "ids": [
+    "AM006"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "기간 앞뒤 확인",
+   "asis": "Period 를 바꿀 때와 조회할 때 시작일이 늦으면 MSG00108",
+   "tobe": "조회, Excel Form 때 MSG01135. Period 를 바꿀 때는 확인하지 않음",
+   "status": "방식 변경",
+   "note": "확인을 조회 시점으로 모음",
+   "ids": [
+    "AE012",
+    "AM002",
+    "AM007"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "기간 2년 제한",
+   "asis": "2년을 넘으면 3년 문구인 MSG00164 를 띄우고 종료일을 시작일+2년으로 바꿈",
+   "tobe": "2년을 넘으면 MSG01505 를 띄우고 멈춤. 종료일은 바꾸지 않음",
+   "status": "방식 변경",
+   "note": "2026-11-22 요청으로 2년 문구를 등록함",
+   "ids": [
+    "AM003"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Project 선택",
+   "asis": "81 계열, 82 가 아니면 잠금. 팝업에서 고른 Project 를 넣음. 팀은 넘기지 않음",
+   "tobe": "같은 Division 에서 잠금. 팝업에 팀도 넘기고 고른 값을 쉼표로 이어 넣음",
+   "status": "방식 변경",
+   "note": "팝업 조회에 화면 Team 이 걸림. AS-IS 잠금은 Division 을 바꿀 때만 적용함",
+   "ids": [
+    "AC008",
+    "AC011",
+    "AE006",
+    "AP003"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Model / Nickname 선택",
+   "asis": "팝업에서 고른 Model 을 넣음. 팀은 넘기지 않음",
+   "tobe": "팝업에 팀과 사용 품목 조건 Y 를 넘기고 고른 값을 쉼표로 이어 넣음",
+   "status": "방식 변경",
+   "note": "품목 팝업 조회에도 화면 Team 이 걸림",
+   "ids": [
+    "AC009",
+    "AC010",
+    "AE005",
+    "AP001"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "Excel Upload",
+   "asis": "Viewer 그룹은 버튼을 숨김. 첫 오류 종류에서 검증을 멈추고 저장 뒤 화면을 다시 조회하지 않음",
+   "tobe": "UPLOAD 권한으로 버튼 표시. 검증을 끝까지 하고 행마다 오류를 이어 적음. OK 로 저장한 뒤 다시 조회",
+   "status": "방식 변경",
+   "note": "Project, Model, Customs Handbook, 빈 수량 행 검증을 더함. 사용 기간이 아닌 칸은 0 으로 씀. Excel Form 버튼이 새로 생김",
+   "ids": [
+    "AC005",
+    "AE004",
+    "AP002"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx",
+    "features/demand/src/pages/customer-fcst-upload/utils/customer-fcst-upload.excelForm.ts",
+    "nscm-be/src/main/java/com/lgcns/nscm/general/file/FileServiceImpl.java",
+    "PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD",
+    "PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST_40",
+    "packages/shared/src/hooks/useTabBtnPermissions.ts",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "Excel Download",
+   "asis": "그리드를 화면ID_일시.xlsx 로 내려받음. 0 과 소수 표시 서식을 지정함",
+   "tobe": "공통 다운로드로 Customer-Fcst-Upload 파일을 내려받음",
+   "status": "방식 변경",
+   "note": "화면별 서식 지정이 빠짐. 파일 이름이 다름",
+   "ids": [
+    "AB006"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가",
+   "asis": "Insert 를 누르면 MSG00380 을 띄우고 추가하지 않음",
+   "tobe": "Insert 버튼을 표시하지 않음",
+   "status": "방식 변경",
+   "note": "추가할 수 없는 결과는 같음. 안내 문구가 빠짐",
+   "ids": [
+    "AB002",
+    "AM004"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 삭제",
+   "asis": "신규 행만 지움. Insert 가 막혀 지울 행이 없음",
+   "tobe": "Delete 버튼을 표시하지 않음",
+   "status": "방식 변경",
+   "note": "2026-08-21 요구. 지울 행이 없는 결과는 같음",
+   "ids": [
+    "AB003"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "화면 열기",
+   "asis": "조회 조건 목록, 기본 기간, Bucket, 기간 컬럼을 준비함",
+   "tobe": "저장한 조회 조건을 복원하고 컬럼 메타와 기본 기간을 받음. 기간 컬럼은 조회할 때 만듦",
+   "status": "방식 변경",
+   "note": "조회 전에는 기간 컬럼이 없음",
+   "ids": [
+    "AE009"
+   ],
+   "src": [
+    "features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+    "features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts"
+   ]
+  },
+  {
+   "category": "기타",
+   "title": "그리드 콤보 연동",
+   "asis": "Division, Sales Site, Measure 를 바꾸면 하위 목록을 다시 만들고 81 이 아니면 Plant Site 를 잠금",
+   "tobe": "",
+   "status": "제외",
+   "note": "식별 컬럼이 늘 잠겨 있고 Insert 가 막혀 실행되지 않음",
+   "ids": [
+    "AE008",
+    "AL005",
+    "AL006"
+   ],
+   "src": []
+  },
+  {
+   "category": "기타",
+   "title": "Upload UOM 자동 입력",
+   "asis": "식별 컬럼을 바꾸면 DMF0007 의 Upload UOM 을 넣음",
+   "tobe": "",
+   "status": "제외",
+   "note": "식별 컬럼이 늘 잠겨 있어 실행되지 않음",
+   "ids": [
+    "AS007"
+   ],
+   "src": []
+  },
+  {
+   "category": "기타",
+   "title": "셀 더블클릭",
+   "asis": "신규 행이 아니면 끝냄. 신규 행에서도 하는 일이 없음",
+   "tobe": "",
+   "status": "제외",
+   "note": "본문이 없음",
+   "ids": [
+    "AE007"
+   ],
+   "src": []
+  },
+  {
+   "category": "기타",
+   "title": "Y, N 목록",
+   "asis": "Y, N 목록을 변수에 담음",
+   "tobe": "",
+   "status": "제외",
+   "note": "부르는 곳 없음",
+   "ids": [
+    "AS001"
+   ],
+   "src": []
+  }
+ ],
+ "issues": [
+  {
+   "item": "Excel Form 기간은 187칸까지. DAILY 기본 기간 189일(20261109~20270516)이면 2칸을 안내 없이 버림",
+   "rule": "초과 안내 또는 기간 제한 여부 결정 필요"
+  },
+  {
+   "item": "DAILY, MONTHLY 기간 컬럼 조회에 정렬이 없음. WEEKLY 만 정렬함",
+   "rule": "정렬 추가 여부 결정 필요"
+  },
+  {
+   "item": "WEEKLY 주차 계산이 AS-IS 는 DATEPART(WEEK), TO-BE 는 IW. 두 쪽 다 달력 연도를 앞에 붙임",
+   "rule": "연말, 연초 주차와 2027년 수량 대조 필요. 미확인"
+  },
+  {
+   "item": "40 업로드의 DAILY 반영에서 종료일에 0 을 더한 숫자를 날짜 형식으로 바꿈",
+   "rule": "실행 결과 미확인. 날짜 변환 수정 여부 확인 필요"
+  },
+  {
+   "item": "40 반영은 고객 모델, 사용 기간 기준이 없는 행이 1건이라도 있으면 전체를 되돌리고 오류를 올리지 않음",
+   "rule": "업로드는 Save verify failed 로 끝남. 81 처럼 빈 기준을 허용할지 결정 필요"
+  },
+  {
+   "item": "40 행도 그리드 Save 는 40 외 반영 프로그램을 부름. 업로드만 40 전용 프로그램을 부름",
+   "rule": "AS-IS 도 같음. 40 행 Save 결과 미확인"
+  },
+  {
+   "item": "Plant Site 가 빈 행은 Oracle 에서 같은 키로 비교되지 않음. 기존 행 삭제, 중복 확인에서 빠짐",
+   "rule": "빈 Plant Site 저장 여부와 컬럼 NULL 허용 여부 미확인"
+  },
+  {
+   "item": "40 외 반영 중 Project, 품목이 NULL 이면 되돌린 뒤 정상 종료함. Save 는 SUCCESS 를 돌려줌",
+   "rule": "오류로 올릴지 결정 필요"
+  },
+  {
+   "item": "MKT FCST 반영은 사용자 구분 없이 BATCH_RESULT UI 행 전체를 처리함",
+   "rule": "AS-IS 도 같음. 동시 저장 때 처리 범위 확인 필요"
+  },
+  {
+   "item": "Save 프로그램이 시작할 때 GT_SCFU_RESULTS 를 TRUNCATE 하고 오류 때 ROLLBACK 을 하지 않음",
+   "rule": "서버 쪽 되돌림 여부 미확인"
+  },
+  {
+   "item": "조회 프로그램이 준 EDIT_YN 을 화면에서 쓰지 않음. EDIT_YN N 인 Division 도 EDIT_FLAG Y 면 입력, 저장됨",
+   "rule": "EDIT_YN 반영 여부 결정 필요"
+  },
+  {
+   "item": "82 는 Customer Model 을 숨기지만 수량 입력, Save 때 필수로 확인함",
+   "rule": "82 자료에 빈 값이 있는지 확인 필요"
+  },
+  {
+   "item": "Customs Handbook 이 복수 선택에서 1개 선택으로 바뀜",
+   "rule": "의도한 변경인지 확인 필요"
+  },
+  {
+   "item": "조회 조건 이름이 AS-IS 는 Customs Handbook, TO-BE 기본 문구는 Customer Handbook(LBL00091)",
+   "rule": "라벨 문구 확인 필요"
+  },
+  {
+   "item": "Error Detail 제목은 DOM/EXP*, 양식과 그리드 제목은 Customs Handbook*",
+   "rule": "Error Detail 제목 수정 필요"
+  },
+  {
+   "item": "SCM_ADM_EXCEL_COLUMNS 제목이 AS-IS 는 DOM/EXP*, TO-BE 양식은 Customs Handbook*",
+   "rule": "TO-BE 등록값 미확인"
+  },
+  {
+   "item": "Excel Form 이 바로 내려받기로 바뀌었으나 팝업 소스와 FORM_DATA 조회 프로그램이 남아 있음",
+   "rule": "FORM_DATA 는 버튼 표시 권한으로만 쓰임. 정리 여부 결정 필요"
+  },
+  {
+   "item": "사용자 매뉴얼은 Excel Form 팝업과 노란 칸, 3년 제한, MSG00265 문구. 화면은 바로 내려받기, 2년 제한, MSG00606",
+   "rule": "매뉴얼 수정 필요"
+  },
+  {
+   "item": "내려받은 양식에 입력할 수 없는 칸 표시가 없음. 그 칸에 값을 넣으면 안내 없이 0 으로 저장됨",
+   "rule": "칸 표시 또는 안내 추가 여부 결정 필요"
+  },
+  {
+   "item": "저장 성공 문구가 Save 는 MSG00002, Excel Upload 는 MSG00606",
+   "rule": "문구 통일 여부 결정 필요"
+  },
+  {
+   "item": "업로드 오류 문구가 영어와 한국어로 고정됨",
+   "rule": "메시지 등록 여부 확인 필요"
+  },
+  {
+   "item": "기본 Division 을 로그인 Division 또는 40 으로 둠. 목록에 있는지 확인하지 않음",
+   "rule": "권한 없는 Division 이 기본값일 때 동작 미확인"
+  },
+  {
+   "item": "조회 조건 화면에 임시 기록 코드가 남아 있음. 개발 서버에서만 기록함",
+   "rule": "삭제 필요"
+  },
+  {
+   "item": "대조표는 Project 를 늘 입력할 수 있다고 적음. 화면은 81 계열, 82 외 잠금",
+   "rule": "대조표의 Project 항목 수정 필요"
+  },
+  {
+   "item": "대조표 메시지는 MSG00097, MSG00108, MSG00152, 저장 성공 MSG00606. 화면은 MSG00667, MSG01135, MSG01169, MSG00002",
+   "rule": "대조표의 메시지 항목 수정 필요"
+  },
+  {
+   "item": "소스 주석은 기본 기간을 이번 달 1일~6개월째 말일로 적음. 화면은 첫 결과(주 기준)를 씀",
+   "rule": "기간 기준 확인 필요"
+  },
+  {
+   "item": "GSCM_20260512 폴더가 PC 에 없어 AS-IS 이전 소스와 비교하지 못함",
+   "rule": "이전 소스 변경 여부 미확인"
+  }
+ ]
+}

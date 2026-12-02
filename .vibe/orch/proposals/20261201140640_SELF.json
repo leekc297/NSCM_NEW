@@ -1,0 +1,38 @@
+{
+  "id": "20261201140640_SELF",
+  "at": "2026-12-01T14:06:40+09:00",
+  "ms": 1796101600275,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/run rule.js|모든ai호출앞문구에실행금지요청처리규칙이없고n자체검증은보고전이라는문구만있음",
+  "title": "사용자 지시 R332 같은 문제: tools/VibeManager/run-rule.js:12 모든 AI 호출 앞 문구에 실행 금지 요청 처리 규칙이 없고, 8) 자체 검증은 보고 전이라는 문구만 있음",
+  "evidence": "규칙 R332 \"쿼리 변환, 쿼리 제공 요청에서 사용자가 실행하지 말라고 하면 DB 실행 없이 쿼리만 바로 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 표시함\" (원래 지시 2026-12-01 13:17 \"실행하지 말고 쿼리만 제공해주세요.\") · tools/VibeManager/run-rule.js:12 + '6) 100만 행 넘는 테이블은 인덱스 범위, 5초 넘는 쿼리는 EXPLAIN PLAN, 힌트에 기대지 않음 7) 같은 방법 재시도 금지, 원인 확인 뒤 1회 '",
+  "targets": [
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/test/t_orch_busy.js"
+  ],
+  "before_after": "NOTE 끝에 15) 추가: 사용자가 실행하지 말라고 하거나 쿼리만 달라고 하면 DB 실행(SELECT, EXPLAIN PLAN, CALL, EXEC, DML 포함) 없이 쿼리만 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 적음. 이때 8) 의 SQL 실행 검증은 하지 않음. 1) ~ 14) 문구는 그대로 둠",
+  "verify": "node --check tools/VibeManager/run-rule.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/run-rule.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "쿼리 변환, 쿼리 제공 요청에서 사용자가 실행하지 말라고 하면 DB 실행 없이 쿼리만 바로 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 표시함 규칙을 tools/VibeManager/run-rule.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R332|tools/VibeManager/run-rule.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_busy.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -70,8 +70,44 @@ def blank_means_all(sp, pname):
     return blank and not al
 
 
+def param_unused(sp, pname, given=None, text=None):
+    """2026-12-02 T802(SSP0005 V-d8993ea0 A7 '입력 인자 미정: p_offset_month'): 빈 인자 값이 결과를 바꾸지 않는다는 원문 근거. 없으면 ''
+    ① 본문에서 이 인자가 처음 나오는 곳이 조건 없는 'SET @인자 = <이 인자를 안 쓰는 식>'(바깥 BEGIN 1겹, 앞 문장이 끝남)  ② 나오는 곳이 전부 'IF ISNULL(@다른,'')='' 문장 1개' 안이고 다른 인자 값이 비어 있지 않음"""
+    f, t = (None, text) if text is not None else _text(sp)
+    if not t:
+        return ''
+    nc = _strip_comments(t)
+    m = re.search(r'\b(?:CREATE|ALTER)\s+(?:PROC|PROCEDURE)\b[\s\S]*?\n\s*AS\b', nc, re.I)
+    if not m:
+        return ''
+    body, base = nc[m.end():], m.end()
+    n = re.escape(pname.lstrip('@'))
+    occ = [x.start() for x in re.finditer(rf'@{n}\b', body, re.I)]
+    ln = lambda p: nc[:base + p].count('\n') + 1
+    where = (os.path.basename(f) if f else sp)
+    if not occ:
+        return f'{where} 본문에서 @{pname.lstrip("@")} 를 쓰지 않음'
+    sm = re.search(rf'\bSET\s+$', body[:occ[0]], re.I)
+    if sm:
+        st = re.match(rf'@{n}\s*=\s*([^;\n]+)', body[occ[0]:], re.I)
+        pre = body[:sm.start()].rstrip()
+        depth = len(re.findall(r'\b(?:BEGIN|CASE)\b', pre, re.I)) - len(re.findall(r'\bEND\b', pre, re.I))
+        if st and not re.search(rf'@{n}\b', st.group(1), re.I) and depth <= 1 and (pre.endswith(';') or re.search(r'\bBEGIN$', pre, re.I) or not pre):
+            return f'{where}:{ln(occ[0])} SET @{pname.lstrip("@")} = {st.group(1).strip()} 로 조건 없이 덮어씀'
+    given = {str(k).lstrip('@').lower(): v for k, v in (given or {}).items()}
+    for g in re.finditer(r"\bIF\s+ISNULL\(\s*@(\w+)\s*,\s*''\s*\)\s*=\s*''\s*(SET\b[^;]*;)", body, re.I):
+        if str(given.get(g.group(1).lower()) or '') != '' and all(g.start(2) <= o < g.end(2) for o in occ):
+            return f"{where}:{ln(occ[0])} @{pname.lstrip('@')} 는 @{g.group(1)} 가 빈 값일 때만 쓰임(@{g.group(1)}='{given[g.group(1).lower()]}')"
+    return ''
+
+
 def selftest():
     bad = []
+    q = "CREATE PROCEDURE X\n @a NVARCHAR(3)\n,@b NVARCHAR(2)\n,@c NVARCHAR(9)\nAS\nBEGIN\n IF ISNULL(@a,'')=''\n  SET @a = FN(@c);\n --IF ISNULL(@b,'')=''\n  SET @b = '12'\n SELECT @a, @b\nEND"
+    if not param_unused('X', 'b', {}, q) or not param_unused('X', 'c', {'a': '1'}, q) or param_unused('X', 'c', {'a': ''}, q) or param_unused('X', 'a', {}, q):
+        bad.append('param_unused 판독')
+    if param_unused('X', 'b', {}, q.replace("--IF ISNULL(@b,'')=''", "IF ISNULL(@b,'')=''")):
+        bad.append('param_unused 조건 있는 대입을 조건 없음으로 읽음')
     d = sp_declared_defaults('SCP0096_GET_SHIPMENT_WORKING_DAY_OSP')
     if not _sp_file('SCP0096_GET_SHIPMENT_WORKING_DAY_OSP'):
         return bad  # 원문 없는 환경은 건너뜀

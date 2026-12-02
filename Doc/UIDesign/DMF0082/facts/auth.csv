@@ -1,0 +1,233 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,FcstNPrice,FORM_DATA
+ADMIN,System Administrator,FcstNPrice,UPLOAD_DATA
+ADMIN,System Administrator,FcstNPrice,SEARCH
+ADMIN,System Administrator,FcstNPrice,DELETE
+ADMIN,System Administrator,FcstNPrice,UPLOAD_SAVE
+ADMIN,System Administrator,FcstNPrice,SAVE
+ADMIN,System Administrator,FcstNPrice,SEARCH_CURRENT
+ADMIN,System Administrator,FcstNPrice,UPLOAD
+ADMIN,System Administrator,buttonAuth,SEARCH
+ADMIN,System Administrator,fcstNPrice,SAVE
+ADMIN,System Administrator,fcstNPrice,SEARCH
+ADMIN,System Administrator,fcstNPrice,DELETE
+ADMIN,System Administrator,futurePriceInfo,TITLE
+ADMIN,System Administrator,futurePriceInfo,DELETE
+ADMIN,System Administrator,futurePriceInfo,SEARCH_DATA
+ADMIN,System Administrator,futurePriceInfo,INSERT
+ADMIN,System Administrator,futurePriceInfo,EDIT
+ADMIN,System Administrator,futurePriceInfo,SAVE
+ADMIN,System Administrator,futurePriceInfo,IF
+ADMIN,System Administrator,futurePriceInfo,SEARCH
+ADMIN,System Administrator,savePriceData,SEARCH
+ADMIN,System Administrator,savePriceTitle,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,version,SEARCH
+CAPA Planner,CAPA Planner,FcstNPrice,SEARCH_CURRENT
+CAPA Planner,CAPA Planner,FcstNPrice,FORM_DATA
+CAPA Planner,CAPA Planner,FcstNPrice,SEARCH
+CAPA Planner,CAPA Planner,FcstNPrice,UPLOAD_DATA
+CAPA Planner,CAPA Planner,buttonAuth,SEARCH
+CAPA Planner,CAPA Planner,fcstNPrice,SEARCH
+CAPA Planner,CAPA Planner,futurePriceInfo,SEARCH_DATA
+CAPA Planner,CAPA Planner,futurePriceInfo,SEARCH
+CAPA Planner,CAPA Planner,futurePriceInfo,TITLE
+CAPA Planner,CAPA Planner,savePriceData,SEARCH
+CAPA Planner,CAPA Planner,savePriceTitle,SEARCH
+CAPA Planner,CAPA Planner,spreadTitle,SEARCH
+CAPA Planner,CAPA Planner,titleSet,SEARCH
+CAPA Planner,CAPA Planner,version,SEARCH
+DM ADMIN,DM Administrator,FcstNPrice,SAVE
+DM ADMIN,DM Administrator,FcstNPrice,UPLOAD
+DM ADMIN,DM Administrator,FcstNPrice,SEARCH_CURRENT
+DM ADMIN,DM Administrator,FcstNPrice,UPLOAD_DATA
+DM ADMIN,DM Administrator,FcstNPrice,UPLOAD_SAVE
+DM ADMIN,DM Administrator,FcstNPrice,SEARCH
+DM ADMIN,DM Administrator,FcstNPrice,DELETE
+DM ADMIN,DM Administrator,FcstNPrice,FORM_DATA
+DM ADMIN,DM Administrator,buttonAuth,SEARCH
+DM ADMIN,DM Administrator,fcstNPrice,DELETE
+DM ADMIN,DM Administrator,fcstNPrice,SAVE
+DM ADMIN,DM Administrator,fcstNPrice,SEARCH
+DM ADMIN,DM Administrator,futurePriceInfo,SEARCH_DATA
+DM ADMIN,DM Administrator,futurePriceInfo,TITLE
+DM ADMIN,DM Administrator,futurePriceInfo,INSERT
+DM ADMIN,DM Administrator,futurePriceInfo,EDIT
+DM ADMIN,DM Administrator,futurePriceInfo,SAVE
+DM ADMIN,DM Administrator,futurePriceInfo,IF
+DM ADMIN,DM Administrator,futurePriceInfo,SEARCH
+DM ADMIN,DM Administrator,futurePriceInfo,DELETE
+DM ADMIN,DM Administrator,savePriceData,SEARCH
+DM ADMIN,DM Administrator,savePriceTitle,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,version,SEARCH
+DM Planner,DM Planner,FcstNPrice,UPLOAD_DATA
+DM Planner,DM Planner,FcstNPrice,UPLOAD_SAVE
+DM Planner,DM Planner,FcstNPrice,UPLOAD
+DM Planner,DM Planner,FcstNPrice,SEARCH_CURRENT
+DM Planner,DM Planner,FcstNPrice,SEARCH
+DM Planner,DM Planner,FcstNPrice,SAVE
+DM Planner,DM Planner,FcstNPrice,FORM_DATA
+DM Planner,DM Planner,FcstNPrice,DELETE
+DM Planner,DM Planner,buttonAuth,SEARCH
+DM Planner,DM Planner,fcstNPrice,SAVE
+DM Planner,DM Planner,fcstNPrice,DELETE
+DM Planner,DM Planner,fcstNPrice,SEARCH
+DM Planner,DM Planner,futurePriceInfo,SEARCH_DATA
+DM Planner,DM Planner,futurePriceInfo,TITLE
+DM Planner,DM Planner,futurePriceInfo,DELETE
+DM Planner,DM Planner,futurePriceInfo,IF
+DM Planner,DM Planner,futurePriceInfo,INSERT
+DM Planner,DM Planner,futurePriceInfo,SEARCH
+DM Planner,DM Planner,futurePriceInfo,SAVE
+DM Planner,DM Planner,savePriceData,SEARCH
+DM Planner,DM Planner,savePriceTitle,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner,DM Planner,version,SEARCH
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,DELETE
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,UPLOAD_SAVE
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,UPLOAD
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,SEARCH_CURRENT
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,SEARCH
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,SAVE
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,FORM_DATA
+DM Planner (W/S),DM Planner (W/S),FcstNPrice,UPLOAD_DATA
+DM Planner (W/S),DM Planner (W/S),buttonAuth,SEARCH
+DM Planner (W/S),DM Planner (W/S),fcstNPrice,DELETE
+DM Planner (W/S),DM Planner (W/S),fcstNPrice,SEARCH
+DM Planner (W/S),DM Planner (W/S),fcstNPrice,SAVE
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,IF
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,SEARCH
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,SEARCH_DATA
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,TITLE
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,INSERT
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,SAVE
+DM Planner (W/S),DM Planner (W/S),futurePriceInfo,DELETE
+DM Planner (W/S),DM Planner (W/S),savePriceData,SEARCH
+DM Planner (W/S),DM Planner (W/S),savePriceTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),spreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SAVE
+DM Planner (W/S),DM Planner (W/S),version,SEARCH
+DM Viewer,DM Viewer,FcstNPrice,SEARCH
+DM Viewer,DM Viewer,FcstNPrice,SEARCH_CURRENT
+DM Viewer,DM Viewer,buttonAuth,SEARCH
+DM Viewer,DM Viewer,fcstNPrice,SEARCH
+DM Viewer,DM Viewer,futurePriceInfo,SEARCH
+DM Viewer,DM Viewer,futurePriceInfo,SEARCH_DATA
+DM Viewer,DM Viewer,futurePriceInfo,TITLE
+DM Viewer,DM Viewer,savePriceData,SEARCH
+DM Viewer,DM Viewer,savePriceTitle,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SEARCH
+DM Viewer,DM Viewer,version,SEARCH
+FP Planner,FP Planner,FcstNPrice,FORM_DATA
+FP Planner,FP Planner,FcstNPrice,SEARCH
+FP Planner,FP Planner,FcstNPrice,SEARCH_CURRENT
+FP Planner,FP Planner,FcstNPrice,UPLOAD_DATA
+FP Planner,FP Planner,buttonAuth,SEARCH
+FP Planner,FP Planner,fcstNPrice,SEARCH
+FP Planner,FP Planner,futurePriceInfo,TITLE
+FP Planner,FP Planner,futurePriceInfo,SEARCH_DATA
+FP Planner,FP Planner,futurePriceInfo,SEARCH
+FP Planner,FP Planner,savePriceData,SEARCH
+FP Planner,FP Planner,savePriceTitle,SEARCH
+FP Planner,FP Planner,spreadTitle,SEARCH
+FP Planner,FP Planner,titleSet,SEARCH
+FP Planner,FP Planner,version,SEARCH
+FP Viewer,FP Viewer,FcstNPrice,SEARCH
+FP Viewer,FP Viewer,FcstNPrice,SEARCH_CURRENT
+FP Viewer,FP Viewer,buttonAuth,SEARCH
+FP Viewer,FP Viewer,fcstNPrice,SEARCH
+FP Viewer,FP Viewer,futurePriceInfo,SEARCH_DATA
+FP Viewer,FP Viewer,futurePriceInfo,SEARCH
+FP Viewer,FP Viewer,futurePriceInfo,TITLE
+FP Viewer,FP Viewer,savePriceData,SEARCH
+FP Viewer,FP Viewer,savePriceTitle,SEARCH
+FP Viewer,FP Viewer,spreadTitle,SEARCH
+FP Viewer,FP Viewer,titleSet,SEARCH
+FP Viewer,FP Viewer,version,SEARCH
+GUEST,Guest,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,FcstNPrice,UPLOAD
+SCM PI Admin,SCM PI Admin,FcstNPrice,SEARCH
+SCM PI Admin,SCM PI Admin,FcstNPrice,FORM_DATA
+SCM PI Admin,SCM PI Admin,FcstNPrice,DELETE
+SCM PI Admin,SCM PI Admin,FcstNPrice,UPLOAD_DATA
+SCM PI Admin,SCM PI Admin,FcstNPrice,UPLOAD_SAVE
+SCM PI Admin,SCM PI Admin,FcstNPrice,SAVE
+SCM PI Admin,SCM PI Admin,FcstNPrice,SEARCH_CURRENT
+SCM PI Admin,SCM PI Admin,buttonAuth,SEARCH
+SCM PI Admin,SCM PI Admin,fcstNPrice,SEARCH
+SCM PI Admin,SCM PI Admin,fcstNPrice,SAVE
+SCM PI Admin,SCM PI Admin,fcstNPrice,DELETE
+SCM PI Admin,SCM PI Admin,futurePriceInfo,SEARCH
+SCM PI Admin,SCM PI Admin,futurePriceInfo,IF
+SCM PI Admin,SCM PI Admin,futurePriceInfo,SEARCH_DATA
+SCM PI Admin,SCM PI Admin,futurePriceInfo,TITLE
+SCM PI Admin,SCM PI Admin,futurePriceInfo,SAVE
+SCM PI Admin,SCM PI Admin,futurePriceInfo,INSERT
+SCM PI Admin,SCM PI Admin,futurePriceInfo,DELETE
+SCM PI Admin,SCM PI Admin,savePriceData,SEARCH
+SCM PI Admin,SCM PI Admin,savePriceTitle,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCM PI Admin,SCM PI Admin,version,SEARCH
+SCM Viewer,SCM Viewer,FcstNPrice,SEARCH_CURRENT
+SCM Viewer,SCM Viewer,FcstNPrice,SEARCH
+SCM Viewer,SCM Viewer,buttonAuth,SEARCH
+SCM Viewer,SCM Viewer,fcstNPrice,SEARCH
+SCM Viewer,SCM Viewer,futurePriceInfo,SEARCH_DATA
+SCM Viewer,SCM Viewer,futurePriceInfo,TITLE
+SCM Viewer,SCM Viewer,futurePriceInfo,SEARCH
+SCM Viewer,SCM Viewer,savePriceData,SEARCH
+SCM Viewer,SCM Viewer,savePriceTitle,SEARCH
+SCM Viewer,SCM Viewer,spreadTitle,SEARCH
+SCM Viewer,SCM Viewer,titleSet,SEARCH
+SCM Viewer,SCM Viewer,titleSet,SAVE
+SCM Viewer,SCM Viewer,version,SEARCH
+SCP Planner,SCP Planner,FcstNPrice,SEARCH_CURRENT
+SCP Planner,SCP Planner,FcstNPrice,SEARCH
+SCP Planner,SCP Planner,FcstNPrice,SAVE
+SCP Planner,SCP Planner,FcstNPrice,DELETE
+SCP Planner,SCP Planner,buttonAuth,SEARCH
+SCP Planner,SCP Planner,savePriceData,SEARCH
+SCP Planner,SCP Planner,savePriceTitle,SEARCH
+SCP Planner,SCP Planner,spreadTitle,SEARCH
+SCP Planner,SCP Planner,titleSet,SEARCH
+SCP Planner,SCP Planner,titleSet,SAVE
+SCP Planner,SCP Planner,version,SEARCH
+SSP ADMIN,SSP ADMIN,FcstNPrice,UPLOAD_DATA
+SSP ADMIN,SSP ADMIN,FcstNPrice,SEARCH
+SSP ADMIN,SSP ADMIN,FcstNPrice,SEARCH_CURRENT
+SSP ADMIN,SSP ADMIN,FcstNPrice,FORM_DATA
+SSP ADMIN,SSP ADMIN,buttonAuth,SEARCH
+SSP ADMIN,SSP ADMIN,fcstNPrice,SEARCH
+SSP ADMIN,SSP ADMIN,futurePriceInfo,SEARCH
+SSP ADMIN,SSP ADMIN,futurePriceInfo,TITLE
+SSP ADMIN,SSP ADMIN,futurePriceInfo,SEARCH_DATA
+SSP ADMIN,SSP ADMIN,savePriceData,SEARCH
+SSP ADMIN,SSP ADMIN,savePriceTitle,SEARCH
+SSP ADMIN,SSP ADMIN,spreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,titleSet,SEARCH
+SSP ADMIN,SSP ADMIN,version,SEARCH
+SSP Planner,SSP Planner,FcstNPrice,SEARCH_CURRENT
+SSP Planner,SSP Planner,FcstNPrice,SEARCH
+SSP Planner,SSP Planner,FcstNPrice,UPLOAD_DATA
+SSP Planner,SSP Planner,FcstNPrice,FORM_DATA
+SSP Planner,SSP Planner,buttonAuth,SEARCH
+SSP Planner,SSP Planner,fcstNPrice,SEARCH
+SSP Planner,SSP Planner,futurePriceInfo,TITLE
+SSP Planner,SSP Planner,futurePriceInfo,SEARCH
+SSP Planner,SSP Planner,futurePriceInfo,SEARCH_DATA
+SSP Planner,SSP Planner,savePriceData,SEARCH
+SSP Planner,SSP Planner,savePriceTitle,SEARCH
+SSP Planner,SSP Planner,spreadTitle,SEARCH
+SSP Planner,SSP Planner,titleSet,SEARCH
+SSP Planner,SSP Planner,version,SEARCH

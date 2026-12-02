@@ -1,0 +1,13 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,customerModelMapping,SAVE
+ADMIN,System Administrator,customerModelMapping,DELETE
+ADMIN,System Administrator,customerModelMapping,INSERT
+ADMIN,System Administrator,customerModelMapping,SEARCH
+DM ADMIN,DM Administrator,customerModelMapping,SAVE
+DM ADMIN,DM Administrator,customerModelMapping,DELETE
+DM ADMIN,DM Administrator,customerModelMapping,INSERT
+DM ADMIN,DM Administrator,customerModelMapping,SEARCH
+DM Planner,DM Planner,customerModelMapping,INSERT
+DM Planner,DM Planner,customerModelMapping,SEARCH
+DM Planner,DM Planner,customerModelMapping,SAVE
+DM Planner,DM Planner,customerModelMapping,DELETE

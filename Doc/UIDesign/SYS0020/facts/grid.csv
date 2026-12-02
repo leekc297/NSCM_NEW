@@ -1,0 +1,21 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SCM0007,allReceiver,SMS_GROUP_NAME,Group Name *,1,Y,Y,N,Y,,M,,160,N
+SCM0007,allReceiver,SMS_PHONE,Cell Phone *,2,Y,Y,N,Y,,M,,140,N
+SCM0007,main,USE_TYPE_CODE,Use Type,1,N,Y,Y,Y,,S,,80,N
+SCM0007,main,MODULE_CODE,Module *,2,Y,Y,N,Y,,IM,FPComboBox,110,N
+SCM0007,main,SUB_MODULE_CODE,Sub Module *,3,N,Y,N,Y,,IM,FPComboBox,110,N
+SCM0007,main,CATEGORY_ID,Category,4,N,Y,Y,Y,,S,,90,N
+SCM0007,main,CATEGORY_DESC,Category *,5,Y,Y,N,Y,,M,,280,N
+SCM0007,main,ACTIVE_FLAG,Active,6,Y,Y,Y,Y,,M,FPComboBox,80,N
+SCM0007,main,CYCLE_CLASS_CODE,Main *,7,Y,Y,N,Y,,M,FPComboBox,100,N
+SCM0007,main,DETAIL_CLASS_CODE,Sub1,8,Y,Y,Y,Y,,M,FPComboBox,100,N
+SCM0007,main,SEND_TIME_TEXT,Sub2,9,Y,Y,Y,Y,,M,FPComboBox,100,N
+SCM0007,message,USE_TYPE_CODE,Use Type,1,N,Y,Y,Y,,S,,80,N
+SCM0007,message,CATEGORY_ID,Category ID,2,N,Y,Y,Y,,S,,90,N
+SCM0007,message,CATEGORY_DESC,Category,3,Y,Y,Y,Y,,S,,240,N
+SCM0007,message,LANGUAGE_CODE,Language *,4,Y,Y,N,Y,,IM,FPComboBox,110,N
+SCM0007,message,MAIL_TITLE,Message Title *,5,N,Y,N,Y,,IM,,260,N
+SCM0007,message,MESSAGE_CONTENT,SMS Content *,6,Y,Y,N,Y,,M,,420,N
+SCM0007,selReceiver,CATEGORY_ID,Category ID,1,N,Y,Y,Y,,S,,90,N
+SCM0007,selReceiver,SMS_GROUP_NAME,Group Name,2,Y,Y,Y,Y,,S,,160,N
+SCM0007,selReceiver,SMS_PHONE,Cell Phone,3,Y,Y,Y,Y,,S,,140,N

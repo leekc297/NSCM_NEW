@@ -1,0 +1,141 @@
+{
+  "id": "20261201073424_SELF",
+  "at": "2026-12-01T07:34:24+09:00",
+  "ms": 1796078064076,
+  "source": "self",
+  "status": "applied",
+  "sig": "ene promises writefile retry",
+  "title": "E2E 결과 파일(results.json) 쓰기 일시 실패 때 다시 시도: Playwright 보고서가 쓰는 fs.promises.writeFile 에 재시도가 없음",
+  "evidence": "입력 key 의 실패(SSP0005 06:58, SCP0028)는 gen-e2e.js 의 plan.json 쓰기 UNKNOWN 이고 T762(gen-e2e.js 7~12줄, 12-01 07:20)로 고쳐짐. 같은 오류의 남은 쓰기 경로를 확인함. tools/E2E/playwright.config.ts:11 은 writeFileSync, appendFileSync, renameSync, copyFileSync 만 감싸고 파일 안 'promises' 0건. tools/E2E/node_modules/playwright/lib/runner/index.js(1.64.1) outputReport 는 import_fs7.default.promises.writeFile(resolvedOutputFile, …) 로 results.json 을 씀(import_fs7 = __toESM(require('fs'))). 대조표(.vibe/logs, 앞 40줄 안 results.json 재시도 줄 0건): 11-19 17:08 SSP0014 / 11-25 00:56 SSP0014 / 11-25 02:30 SCP0028 / 11-25 21:06 SCP0005 / 11-30 22:07 SCP0005. 11-30 22:11 은 crud 시험 1 passed 뒤 results.json 쓰기 실패로 report.js:21 이 '갱신되지 않았습니다' 로 끝남(Doc/e2e/logs/SCP0005/run_20261130_221025_crud.log). 반증: 감싼 함수였다면 [파일 쓰기 재시도] 줄이 있어야 하나 0건. 파일을 잡은 프로세스는 미확인",
+  "targets": [
+    "tools/E2E/playwright.config.ts"
+  ],
+  "before_after": "변경 전: 쓰기 재시도가 node:fs 동기 함수 4개에만 걸림. Playwright JSON 보고서의 results.json 비동기 쓰기가 1회 실패하면 통과한 측정 결과가 남지 않음 → 변경 후: 같은 블록에서 require('node:fs').promises 의 writeFile, copyFile 도 감쌈. 코드 목록(UNKNOWN, EBUSY, EPERM, EACCES, EINVAL)과 횟수(최대 8회, 0.25초씩 늘림)는 같고 대기는 await setTimeout 을 씀. __nscmRetry 표식으로 두 번 감싸지 않음. 끝내 실패하면 원래 오류를 던짐. 첫 재시도 때 [파일 쓰기 재시도] 줄을 남김. 시험 항목, 판정, 동기 함수 동작은 그대로. 실패한 실행의 지난 결과를 쓰지 않는 것과 report.js 재시도는 20261130233508_VISION 범위라 넣지 않음",
+  "verify": "playwright.config.ts 안 'promises' 건수: 반영 전 0(12-01 07:33 측정) → 반영 뒤 기대 1 이상. 표본(반영할 때 실행, 반영 전 미측정): fs.promises.writeFile 이 UNKNOWN 2번 뒤 성공하면 쓰기 성공과 재시도 줄 1건, ENOENT 는 재시도 없이 바로 던짐. 다음 CheckList 확인: results.json 쓰기 UNKNOWN 뒤 [파일 쓰기 재시도] 줄이 남음(반영 전 5건 중 0건)",
+  "rollback": "playwright.config.ts 에서 fs.promises 를 감싼 부분을 지우면 종전 동작",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "T275(2026-11-12) 재시도 반영 뒤 같은 서명(UNKNOWN open results.json) 실패가 11-19~11-30 체인 로그에 5건(올림 조건 재발 2건 이상). 5건의 공통 원인 = 동기 함수 4개만 감싸고 Playwright JSON 보고서의 비동기 쓰기는 감싸지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T07:23:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T07:25:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3523, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:01:51), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0723"
+    },
+    {
+      "at": "2026-12-02T07:25:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T07:40:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T07:40:30+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 다음 CheckList 확인: results.json 쓰기 UNKNOWN 뒤 [파일 쓰기 재시도] 줄이 남음(반영 전 5건 중 0건) (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-02T07:40:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 2026-12-02 07:26:26~07:26:51. v1 promises 포함 줄 0 → 3. v2 반영 전 UNKNOWN 1회차 실패로 파일 없음 → 반영 뒤 'UNKNOWNx2 {\"err\":null,\"calls\":3,\"retryLines\":1,\"ms\":779} content= OK', 'ENOENT {\"err\":\"ENOENT\",\"calls\":1,\"retryLines\":0}'. 출력 'syntax ok'(node v24.22.2 stripTypeScriptTypes, 파일 전체), 'sameObj true doubleWrap f · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-02T07-25-42_20261201073424SELF_claude_orch.log",
+      "sec": 81,
+      "costUsd": 0.6990244,
+      "files": [
+        "tools/E2E/lib/pagereg.ts",
+        "tools/E2E/playwright.config.ts",
+        "tools/Harness/verify/run_verify.py",
+        "tools/E2E/lib/condmemo.selftest.js",
+        "tools/E2E/lib/condmemo.ts"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U10|SSP0005|1796075925442",
+  "recurSig": {
+    "rules": [
+      "R11"
+    ],
+    "funcs": [],
+    "events": [
+      {
+        "type": "proc.end",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796163815401,
+  "autoFp": "9da661bd6d",
+  "applyStartMs": 1796163942318,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "다음 CheckList 확인: results.json 쓰기 UNKNOWN 뒤 [파일 쓰기 재시도] 줄이 남음(반영 전 5건 중 0건)",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-02T07:27:08+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-02T07:27:08+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0723",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796164830919,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c promises tools/E2E/playwright.config.ts: .bak_20261202_self0723 0, HEAD 0 → 반영 뒤 3"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "설정 파일의 재시도 블록을 잘라 node 에서 실행한 표본. 반영 뒤 UNKNOWNx2: err null, calls 3, retryLines 1, 내용 OK / ENOENT: err ENOENT, calls 1, retryLines 0 / UNKNOWNx20: calls 9 뒤 UNKNOWN, 9058ms / 두 번 감싸기 없음(doubleWrap false). 반영 전(.bak) UNKNOWNx2: 파일이 만들어지지 않아 표본이 readFileSync ENOENT 로 끝남. 반영 전 ENOENT 표본은 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/playwright.config.ts"
+    ],
+    "verify_result": "2026-12-02 07:26:26~07:26:51. v1 promises 포함 줄 0 → 3. v2 반영 전 UNKNOWN 1회차 실패로 파일 없음 → 반영 뒤 'UNKNOWNx2 {\"err\":null,\"calls\":3,\"retryLines\":1,\"ms\":779} content= OK', 'ENOENT {\"err\":\"ENOENT\",\"calls\":1,\"retryLines\":0}'. 출력 'syntax ok'(node v24.22.2 stripTypeScriptTypes, 파일 전체), 'sameObj true doubleWrap false syncWrapped true copyFile true'. CR 0 → 0(LF 유지), .bak 대비 18 insertions, 삭제 0. Playwright 1.64.1 runner/index.js 4216줄 import_fs7, 4414줄 import_fs7.default.promises.writeFile 확인. v3 은 실행하지 않음",
+    "note": "tsc 형 검사, Playwright 설정 로드 미실행. playwright.config.ts 는 실제 로드하지 않고 블록만 잘라 시험함. 임시 시험 파일 C:/Users/LG/AppData/Local/Temp/nscm_retry_sample.js 가 남음(rm 권한 차단)"
+  },
+  "snap": "prop_20261201073424_SELF"
+}

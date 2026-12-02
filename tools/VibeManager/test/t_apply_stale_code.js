@@ -68,6 +68,16 @@ const t0 = Date.now() - 3600000; const logRel = 'nscm-be/logs/a.log.bak_20261123
     const pid1 = await im.pumpApprovals();
     chk('(1) 승인 대기열이 창 다시 로드 대기 안을 고르지 않음', pid1 !== d1.id && calls() === c0, JSON.stringify({ pid1 }));
 
+    // 개선안 20261130154212_SELF: 대기 사유, 다음 시도 시각, 기록 횟수. 사유가 같으면 저장하지 않고, 사유가 없거나 바뀌면 적음
+    const propF = path.join(vibeDir, 'orch', 'proposals', `${d1.id}.json`); const w2 = x2.approvedWait; const wp = im.get(d1.id).approvedWait;
+    chk('(4) 보류 = approvedWait 사유(창 다시 로드 대기, 파일) · 다음 시도 시각 = 기록 시각 + pumpMs · 기록 2회 · 승인 시각 유지', /^창 다시 로드 대기\(반영 코드 바뀜: orch-improve\.js /.test(w2.why || '') && Math.abs(w2.nextMs - Date.now() - 3600000) < 60000 && w2.tries === 2 && w2.ms === x1.approvedWait.ms, JSON.stringify(w2));
+    chk('(4) 대기열이 같은 사유로 건너뜀 = 저장 안 함', JSON.stringify(wp) === JSON.stringify(w2), JSON.stringify(wp));
+    const old = im.get(d1.id); old.approvedWait = { by: '사용자', ms: w2.ms }; im.save(old); await im.pumpApprovals(); const w3 = im.get(d1.id).approvedWait;
+    chk('(4) 사유 없는 대기(옛 기록) = 대기열이 사유, 다음 시도 시각을 적음', w3.why === w2.why && w3.nextMs > Date.now() && w3.tries === 1 && w3.ms === w2.ms, JSON.stringify(w3));
+    const raw3 = fs.readFileSync(propF, 'utf8'); await im.pumpApprovals(); chk('(4) 다음 차례 같은 사유 = 파일 내용 그대로', fs.readFileSync(propF, 'utf8') === raw3);
+    const s1 = im.add({ title: '세션 전용 대상 고침', evidence: 'x', targets: ['.claude/hooks/h.js'], before_after: 'b', sig: 'stale-session' }, 'review'); await im.approve(s1.id, '사용자'); await im.pumpApprovals(); const ws = im.get(s1.id).approvedWait;
+    chk('(4) 준비 확인(session)으로 빠진 승인 = 준비 확인 사유', !!ws && ws.why === sc.preflight(im.get(s1.id)).why && ws.nextMs > Date.now(), JSON.stringify(ws));
+
     // (3) 삭제가 아닌 안 = 진행
     const n1 = im.add({ title: 'a.js 문구 고침', evidence: 'x', targets: ['tools/VibeManager/a.js'], before_after: 'b', sig: 'stale-fix' }, 'review');
     const c1 = calls(); await im.approve(n1.id, '사용자'); const y1 = im.get(n1.id);

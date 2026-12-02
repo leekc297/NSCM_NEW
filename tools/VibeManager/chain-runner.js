@@ -18,6 +18,13 @@ function makeGate(limitFn) {
 let gateRoot = '';
 const claudeGate = makeGate(() => { try { const h = JSON.parse(require('fs').readFileSync(path.join(gateRoot, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); return (h.orch && h.orch.jobMaxClaude) || 2; } catch { return 2; } });
 
+// 2026-11-30 사용자: UI 설계서처럼 시험 없이 문서만 만드는 업무는 동시 10개. quick.json 항목의 maxClaude 가 있으면 공용 상한 대신 그 업무만 쓰는 대기열(gateKey = 업무 이름)
+const pools = new Map();
+function gateFor(o) {
+  if (o.noGate) return null; const n = Math.floor(Number(o.maxClaude) || 0); if (n < 1) return claudeGate;
+  const k = String(o.gateKey || ''); let g = pools.get(k); if (!g) { g = makeGate(() => pools.get(k).max); pools.set(k, g); } g.max = n; return g;
+}
+
 class ChainRunner {
   /** api = extension.js wbApi() · opts: id · jobId · autoAnswer · model · permissionMode · name · onLog(text, cls, stream) · onStep({kind, ...}) · onNote(text) */
   constructor(api, opts) {
@@ -26,7 +33,7 @@ class ChainRunner {
     this.step = null;                      // 지금 단계 { no, name, actor, status }
     const workbench = require('./workbench');
     try { gateRoot = api.paths().root; } catch { }
-    this.wb = workbench.createRunner(api, { id: this.id, jobId: opts.jobId, autoAnswer: opts.autoAnswer, model: opts.model, permissionMode: opts.permissionMode, name: opts.name, claudeGate: opts.noGate ? null : claudeGate, sink: m => this._onMsg(m) });
+    this.wb = workbench.createRunner(api, { id: this.id, jobId: opts.jobId, autoAnswer: opts.autoAnswer, model: opts.model, permissionMode: opts.permissionMode, name: opts.name, claudeGate: gateFor(opts), sink: m => this._onMsg(m) });
   }
   _onMsg(m) {
     const o = this.opts;
@@ -35,7 +42,7 @@ class ChainRunner {
       else if (m.type === 'fb') {
         if (m.state === 'start') { this.plan = (m.steps || []).map(s => ({ no: s.no, name: s.name, actor: s.kind === 'claude' ? 'claude' : 'script' })); if (o.onStep) o.onStep({ kind: 'start', title: m.title, steps: this.plan }); }
         else if (m.state === 'add') { const s = m.step || {}; (this.plan = this.plan || []).push({ no: s.no, name: s.name, actor: s.kind === 'claude' ? 'claude' : 'script' }); if (o.onStep) o.onStep({ kind: 'add', no: s.no, name: s.name, actor: s.kind === 'claude' ? 'claude' : 'script' }); }
-        else if (m.state === 'step') { const s = (this.plan || []).find(x => x.no === m.no) || { no: m.no, name: '', actor: '' }; this.step = (m.status === 'RUN' || m.status === 'REPAIR') ? { no: s.no, name: s.name, actor: m.status === 'REPAIR' ? 'claude' : s.actor, status: m.status } : null; if (o.onStep) o.onStep({ kind: 'step', no: m.no, name: s.name, actor: s.actor, status: m.status, code: m.code, sec: m.sec, round: m.round, rounds: m.rounds }); }
+        else if (m.state === 'step') { const s = (this.plan || []).find(x => x.no === m.no) || { no: m.no, name: '', actor: '' }; this.step = (m.status === 'RUN' || m.status === 'REPAIR') ? { no: s.no, name: s.name, actor: m.status === 'REPAIR' ? 'claude' : s.actor, status: m.status } : null; if (o.onStep) o.onStep({ kind: 'step', no: m.no, name: s.name, actor: s.actor, status: m.status, code: m.code, sec: m.sec, round: m.round, rounds: m.rounds, note: m.note }); }
         else if (m.state === 'sub') { if (o.onStep) o.onStep({ kind: 'sub', no: m.no, name: m.name }); }
         else if (m.state === 'end') { if (o.onStep) o.onStep({ kind: 'end', ok: m.ok, warn: m.warn, summary: m.summary, sec: m.sec }); }
       }
@@ -77,4 +84,4 @@ class ChainRunner {
   dispose() { if (this.running) this.stop({ by: '실행기 정리', why: 'runner.dispose' }); this.wb.sink = null; }
 }
 
-module.exports = { ChainRunner, claudeGate, makeGate };
+module.exports = { ChainRunner, claudeGate, makeGate, gateFor };

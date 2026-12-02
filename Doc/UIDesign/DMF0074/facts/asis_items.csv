@@ -1,0 +1,51 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,clbEndCustomer,DMF0074_MetalLinkPrice.clbEndCustomer,다중 선택,DMF0074_MetalLinkPrice:37
+AC002,C,clbTeam,DMF0074_MetalLinkPrice.clbTeam,다중 선택,DMF0074_MetalLinkPrice:38
+AC003,C,btnExcelUpload,DMF0074_MetalLinkPrice.btnExcelUpload,버튼,DMF0074_MetalLinkPrice:39
+AC004,C,clbScmSite,DMF0074_MetalLinkPrice.clbScmSite,다중 선택,DMF0074_MetalLinkPrice:40
+AC005,C,txtProject,DMF0074_MetalLinkPrice.txtProject,여러 줄 입력,DMF0074_MetalLinkPrice:41
+AC006,C,txtItemId,DMF0074_MetalLinkPrice.txtItemId,여러 줄 입력,DMF0074_MetalLinkPrice:42
+AC007,C,btmItem,DMF0074_MetalLinkPrice.btmItem,버튼,DMF0074_MetalLinkPrice:43
+AC008,C,btnProject,DMF0074_MetalLinkPrice.btnProject,버튼,DMF0074_MetalLinkPrice:44
+AC009,C,clbPlantSite,DMF0074_MetalLinkPrice.clbPlantSite,다중 선택,DMF0074_MetalLinkPrice:45
+AC010,C,clbDivisions,DMF0074_MetalLinkPrice.clbDivisions,콤보,DMF0074_MetalLinkPrice:47
+AC011,C,txtVersion,DMF0074_MetalLinkPrice.txtVersion,여러 줄 입력,DMF0074_MetalLinkPrice:48
+AC012,C,btnSPVer,DMF0074_MetalLinkPrice.btnSPVer,버튼,DMF0074_MetalLinkPrice:49
+AC013,C,btnTemplate,DMF0074_MetalLinkPrice.btnTemplate,버튼,DMF0074_MetalLinkPrice:50
+AC014,C,spdMain,DMF0074_MetalLinkPrice.spdMain,그리드,DMF0074_MetalLinkPrice:71
+AC015,C,spdMain_Sheet1,DMF0074_MetalLinkPrice.spdMain_Sheet1,그리드,DMF0074_MetalLinkPrice:72
+AE001,E,clbEndCustomer_SelectedIndexChanged,DMF0074_MetalLinkPrice.clbEndCustomer SelectedIndexChanged,처리 함수 clbEndCustomer_SelectedIndexChanged,DMF0074_MetalLinkPrice.InitializeComponent:198
+AE002,E,clbTeam_SelectedIndexChanged,DMF0074_MetalLinkPrice.clbTeam SelectedIndexChanged,처리 함수 clbTeam_SelectedIndexChanged,DMF0074_MetalLinkPrice.InitializeComponent:238
+AE003,E,btnExcelUpload_Click,DMF0074_MetalLinkPrice.btnExcelUpload Click,처리 함수 btnExcelUpload_Click,DMF0074_MetalLinkPrice.InitializeComponent:278
+AE004,E,btmItem_Click,DMF0074_MetalLinkPrice.btmItem Click,처리 함수 btmItem_Click,DMF0074_MetalLinkPrice.InitializeComponent:421
+AE005,E,btnProject_Click,DMF0074_MetalLinkPrice.btnProject Click,처리 함수 btnProject_Click,DMF0074_MetalLinkPrice.InitializeComponent:457
+AE006,E,btnSPVer_Click,DMF0074_MetalLinkPrice.btnSPVer Click,처리 함수 btnSPVer_Click,DMF0074_MetalLinkPrice.InitializeComponent:639
+AE007,E,btnTemplate_Click,DMF0074_MetalLinkPrice.btnTemplate Click,처리 함수 btnTemplate_Click,DMF0074_MetalLinkPrice.InitializeComponent:680
+AE008,E,Form_Load,DMF0074_MetalLinkPrice.this Load,처리 함수 Form_Load,DMF0074_MetalLinkPrice..ctor:80
+AE009,E,txtProject_KeyDown,DMF0074_MetalLinkPrice.txtProject KeyDown,처리 함수 txtProject_KeyDown,DMF0074_MetalLinkPrice.DefineProperty:247
+AE010,E,txtItemId_KeyDown,DMF0074_MetalLinkPrice.txtItemId KeyDown,처리 함수 txtItemId_KeyDown,DMF0074_MetalLinkPrice.DefineProperty:248
+AE011,E,clbDivisions_SelectedIndexChanged,DMF0074_MetalLinkPrice.clbDivisions SelectedIndexChanged,처리 함수 clbDivisions_SelectedIndexChanged,DMF0074_MetalLinkPrice.DefineProperty:249
+AS001,S,CommonData.CommonDataList [code=UpperDeptId],CommonData.CommonDataList [code=UpperDeptId], ,DMF0074_MetalLinkPrice.InitControls:176
+AS002,S,DM.PR_GET_DAY_RANGE,DM.PR_GET_DAY_RANGE,"SP PR_GET_DAY_RANGE EXEC:PR_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE",DMF0074_MetalLinkPrice.GetDayRange:231
+AS003,S,DM.DMF0074_GET_METAL_LINK_PRICE,DM.DMF0074_GET_METAL_LINK_PRICE,"SP DMF0074_GET_METAL_LINK_PRICE EXEC:DMF0074_GET_METAL_LINK_PRICE, CREATE:#TMP_SEARCHED_METAL_LINK_PRICE, INSERT:#TMP_SEARCHED_METAL_LINK_PRICE, SELECT:DM_BPS_METAL_LINK_PRICE, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, REF:STRING_SPLIT, SELECT:SCM_MST_PROJECT, REF:UF_FX_STRING_SPLITFORIN, SELECT:DM_BPS_METAL_LINK_PRICE_C, INSERT:#TMP_APPLY_PRICE_TYPE, SE",DMF0074_MetalLinkPrice.FindData:443
+AS004,S,DM.DMF0000_GET_COMMON_SPREAD_TITLE,DM.DMF0000_GET_COMMON_SPREAD_TITLE,"SP DMF0000_GET_COMMON_SPREAD_TITLE EXEC:DMF0000_GET_COMMON_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, REF:FN_GET_DIVISION_YN, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT",DMF0074_MetalLinkPrice.GetSpdTitle:745
+AB001,B,FindButton,DMF0074_MetalLinkPrice.FindButton,DATA_OP:16 LOCAL:13 RETURN:8 MESSAGE:7 EXPR:5 FLAG:5 ENDPOINT:5 BRANCH:4 CALL_LOCAL:3 LOG:3 POPUP:2 UI_PROP:2 RESOURCE:2 GRID_INIT:2 GRID_BIND:1 GRID_LOCK:1 THROW:1 UI_MISC:1,DMF0074_MetalLinkPrice.FindButton
+AB002,B,InsertButton,DMF0074_MetalLinkPrice.InsertButton,,DMF0074_MetalLinkPrice.InsertButton
+AB003,B,DeleteButton,DMF0074_MetalLinkPrice.DeleteButton,,DMF0074_MetalLinkPrice.DeleteButton
+AB004,B,EditButton,DMF0074_MetalLinkPrice.EditButton,,DMF0074_MetalLinkPrice.EditButton
+AB005,B,SaveButton,DMF0074_MetalLinkPrice.SaveButton,,DMF0074_MetalLinkPrice.SaveButton
+AB006,B,ExcelButton,DMF0074_MetalLinkPrice.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0074_MetalLinkPrice.ExcelButton
+AP001,P,DM0002_ItembyDivisionPopupEx,DM0002_ItembyDivisionPopupEx,,DMF0074_MetalLinkPrice.btmItem_Click:663
+AP002,P,ExcelUploadForm,ExcelUploadForm,,DMF0074_MetalLinkPrice.btnExcelUpload_Click:728
+AP003,P,SCM0002_ProjectbyDivisionPopupEx,SCM0002_ProjectbyDivisionPopupEx,,DMF0074_MetalLinkPrice.btnProject_Click:639
+AP004,P,DMF0073_VersionBySalesPricePopup,DMF0073_VersionBySalesPricePopup,,DMF0074_MetalLinkPrice.btnSPVer_Click:682
+AP005,P,DMF0074_MetalLinkPricePopup,DMF0074_MetalLinkPricePopup,,DMF0074_MetalLinkPrice.btnTemplate_Click:710
+AM001,M,MSG00137,DMF0074_MetalLinkPrice.FindData MSG00137,try ▸ if (blnWork),DMF0074_MetalLinkPrice.FindData:370
+AM002,M,MSG00283,DMF0074_MetalLinkPrice.FindData MSG00283,"try ▸ if (txtVersion.Text.Trim() == """")",DMF0074_MetalLinkPrice.FindData:377
+AM003,M,MSG00002,DMF0074_MetalLinkPrice.FindData MSG00002,"try ▸ if (drpPeriodMonth.MonthText1 == """" || drpPeriodMonth.MonthText2 == """")",DMF0074_MetalLinkPrice.FindData:387
+AM004,M,MSG00049,DMF0074_MetalLinkPrice.FindData MSG00049,try ▸ catch (),DMF0074_MetalLinkPrice.FindData:397
+AM005,M,MSG00108,DMF0074_MetalLinkPrice.FindData MSG00108,"try ▸ if (Convert.ToDateTime(drpPeriodMonth.MonthText1 + ""-01"") > Convert.ToDateTime(drpPeriodMonth.MonthText2 + ""-01""))",DMF0074_MetalLinkPrice.FindData:403
+AM006,M,MSG00097,DMF0074_MetalLinkPrice.FindData MSG00097,"try ▸ if (p_division_id == """")",DMF0074_MetalLinkPrice.FindData:421
+AM007,M,MSG00265,DMF0074_MetalLinkPrice.btnExcelUpload_Click MSG00265,,DMF0074_MetalLinkPrice.btnExcelUpload_Click:733
+AM008,M,MSG00255,DMF0074_MetalLinkPrice.btnSPVer_Click MSG00255,"if (popVersion.sVersions != """") ▸ if (sVersion.Length > 2)",DMF0074_MetalLinkPrice.btnSPVer_Click:692
+AL001,L,FindData.LockColumn,"DMF0074_MetalLinkPrice.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",try,DMF0074_MetalLinkPrice.FindData:466

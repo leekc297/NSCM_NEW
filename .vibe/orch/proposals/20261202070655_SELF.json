@@ -1,0 +1,50 @@
+{
+  "id": "20261202070655_SELF",
+  "at": "2026-12-02T07:06:55+09:00",
+  "ms": 1796162815378,
+  "source": "self",
+  "status": "applying",
+  "sig": "탐지기 pn 추가 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림",
+  "title": "탐지기 P8 추가: 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림",
+  "evidence": "chkspeed_scan.py P1~P7 은 조회조건 순회를 세지 않음. 23522초는 _test_timing.jsonl waitWhy 를 손으로 합산해서 나옴(이번 분석 07:03)",
+  "targets": [
+    "tools/Harness/verify/chkspeed_scan.py",
+    "tools/Harness/prompts/vmo_work_chkspeed.md"
+  ],
+  "before_after": "전: 없음. 후: 같은 실행의 시험별 waitWhy(rows, noResp) 합 300초 이상, 또는 조회 횟수가 앞 전체 실행 중앙값의 2배 이상이면 P8 로 올림. samples = 화면, 시험 제목, 사유, 초, cond_plan.json 유무. waitWhyDrop 건수가 있으면 '빠짐 n건' 표시. 프롬프트 파일이 없으면 이름을 확인해 고침",
+  "verify": "python tools/Harness/verify/chkspeed_scan.py --selftest 통과(추가 2건), python tools/Harness/verify/chkspeed_scan.py --out .vibe/tmp/p8_test.json 실행 뒤 SSP0005 12-01 20:09 실행이 P8 로 나옴",
+  "rollback": "chkspeed_scan.py 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T08:55:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T08:57:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:52:16), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0855"
+    },
+    {
+      "at": "2026-12-02T08:57:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796169339056,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796169425477
+}

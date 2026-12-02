@@ -1,0 +1,29 @@
+{
+  "id": "20261201172535_SELF",
+  "at": "2026-12-01T17:25:35+09:00",
+  "ms": 1796113535469,
+  "source": "self",
+  "status": "pending",
+  "sig": "user_manual.py 초안 facts 에 ui_design_split.csv asis_id 폴더가 없음",
+  "title": "user_manual.py 초안 facts 에 ui_design_split.csv asis_id 폴더가 없음",
+  "evidence": "ui_design_split.csv SYS0016 행 asis_id SCM0010, Doc/asisfacts/screens/SCM0010 있음. 반영 뒤 SYS0016 facts = Doc/tobefacts/screens/SYS0016/, Doc/gen/SYS0016/ 2개",
+  "targets": [
+    "tools/Docs/user_manual.py"
+  ],
+  "before_after": "asis_id 가 있으면 Doc/asisfacts/screens/<asis_id>/ 를 facts 에 넣음",
+  "verify": "임시 폴더 prep SYSTEM 실행, SYS0016 facts 에 Doc/asisfacts/screens/SCM0010/ 있음",
+  "rollback": "tools/Docs/user_manual.py 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161440_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,80 @@
+{
+ "layout": [{"file": "captures/SYS0004.png", "title": "UI Category Setup 메인 화면", "areas": [
+  {"no": 1, "x": 0.142, "y": 0.145, "name": "조회 조건", "desc": ["Program ID, Sheet Name, Active, Column Name, Column Label Name", "Search Area 를 끄면 숨김"]},
+  {"no": 2, "x": 0.914, "y": 0.198, "name": "Search", "desc": ["Search(F5)"]},
+  {"no": 3, "x": 0.178, "y": 0.247, "name": "조회 건수", "desc": ["보고 있는 탭의 행 수. 필터를 걸면 걸러진 행 수"]},
+  {"no": 4, "x": 0.606, "y": 0.247, "name": "버튼", "desc": ["Insert, Delete, Save", "Sort, Filter, Condition, Reset Condition, Excel"]},
+  {"no": 5, "x": 0.195, "y": 0.284, "name": "탭", "desc": ["Column, Measure"]},
+  {"no": 6, "x": 0.157, "y": 0.326, "name": "Column 그리드", "desc": ["빨간 점은 필수 컬럼", "오른쪽 컬럼은 가로 스크롤로 봄"]},
+  {"no": 7, "x": 0.366, "y": 0.341, "name": "키 컬럼", "desc": ["Program ID, Sheet Name, Column Name", "기존 행은 흰 칸. 새 행만 입력"]},
+  {"no": 8, "x": 0.52, "y": 0.4, "name": "입력 칸", "desc": ["Column Label Name 부터 노란 칸"]}
+ ]}],
+ "popups": [],
+ "conditions": [
+  {"place": "기본", "name": "Program ID", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "PROGRAM_ID 부분 일치. 대소문자 구분 안 함. 빈 값은 전체"},
+  {"place": "기본", "name": "Sheet Name", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "SHEET_NAME 부분 일치. 대소문자 구분 안 함"},
+  {"place": "기본", "name": "Active", "type": "콤보(단일)", "required": false, "default": "Y", "source": "YesOrNo", "behavior": "VALID_YN 이 같은 행을 조회. ALL 과 빈 값은 전체. 저장된 조건에 Active 가 없으면 빈 값"},
+  {"place": "기본", "name": "Column Name", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "COLUMN_NAME 부분 일치. 대소문자 구분 안 함"},
+  {"place": "기본", "name": "Column Label Name", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "COLUMN_LABEL_NAME 부분 일치. 대소문자 구분 안 함"}
+ ],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 UI Category Setup", "when": "메뉴 권한", "checks": [],
+   "steps": ["column, measure 시트의 컬럼 메타를 받음", "Active 콤보 목록을 받음", "처음 열 때 저장된 조회 조건이 있으면 조건에 넣음. 없으면 Active 만 Y"],
+   "proc": [], "result": ["조건과 빈 그리드 표시. Column 탭이 열림. 데이터는 조회하지 않음"], "diff": "", "ids": []},
+  {"category": "조회", "name": "컬럼, Measure 조회", "trigger": "Search(F5) 버튼", "when": "버튼 권한 SEARCH", "checks": [
+    {"msg": ["MSG00704"], "cond": "저장 안 한 행이 있음", "action": "취소하면 조회하지 않음. 확인하면 변경을 버리고 조회함"},
+    {"ids": ["TR002"], "cond": "조회 DB 오류", "action": "오류를 돌려줌"}],
+   "steps": ["조건을 바꾸는 것만으로는 조회하지 않음. Search 를 누르면 조건 5개를 조회 값으로 정함", "메뉴 USE_YN 이 Y 인 화면 ID 와 DMF000 의 행만 조회함", "Program Name 은 SCM_ADM_MNU_M 의 메뉴 이름을 붙임", "PROGRAM_ID, SHEET_NAME, SORT_ORDER_NO 순으로 정렬"],
+   "proc": ["PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP"], "result": ["Column, Measure 탭을 같이 채움", "건수는 보고 있는 탭 기준"], "diff": "조회 프로그램은 조건의 앞뒤 공백을 지우지 않음", "ids": ["TB003", "TE001", "TE002", "TE003"]},
+  {"category": "입력, 편집", "name": "입력 가능 범위", "trigger": "셀 편집", "when": "버튼 권한 SAVE", "checks": [],
+   "steps": ["SAVE 권한이 없으면 두 그리드가 읽기 전용", "기존 행의 키 3개는 잠김. 새 행만 입력함", "이력 컬럼은 입력 불가. Program Name 은 Column 탭에서 입력 불가, Measure 탭은 새 행 필수"],
+   "proc": [], "result": ["고친 행만 저장 대상이 됨"], "diff": "SCM PI Admin 은 조회만 함", "ids": []},
+  {"category": "행 추가, 삭제", "name": "행 추가", "trigger": "Insert(F8) 버튼", "when": "읽기 전용이 아닌 그리드", "checks": [],
+   "steps": ["보고 있는 탭에서 커서가 있는 행 위에 빈 행을 넣음", "기본값은 채우지 않음"],
+   "proc": [], "result": ["새 행 1건 표시. 필터를 걸어도 보임"], "diff": "버튼 권한에 INSERT 가 없어 버튼은 숨기지 않음", "ids": []},
+  {"category": "행 추가, 삭제", "name": "행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE", "checks": [],
+   "steps": ["보고 있는 탭에서 고른 행 중 저장하지 않은 새 행만 지움", "기존 행은 그대로 둠. 사용 중지는 Valid 를 N 으로 바꾸고 저장함"],
+   "proc": [], "result": ["새 행만 사라짐. 서버에는 보내지 않음"], "diff": "DELETE 권한은 column 시트에 있고 Measure 탭에도 적용됨", "ids": ["TB001"]},
+  {"category": "저장", "name": "Column 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE, Column 탭을 보고 있음", "checks": [
+    {"msg": ["MSG00429"], "cond": "입력할 수 있는 필수 칸이 비어 있음", "action": "첫 항목을 알리고 멈춤"},
+    {"ids": ["TR001"], "cond": "Column 저장 DB 오류", "action": "오류 문구를 띄움. 다시 조회하지 않음"},
+    {"ids": ["TM001"], "cond": "서버가 실패를 돌려줬고 오류 문구가 없음", "action": "저장 실패를 알림"},
+    {"ids": ["TM002"], "cond": "저장 성공", "action": "성공을 알림"}],
+   "steps": ["Column 탭의 추가, 수정 행을 한 번에 보냄. 저장 여부는 묻지 않음", "바뀐 행이 0건이어도 멈추지 않고 빈 목록을 보냄", "PROGRAM_ID, SHEET_NAME, COLUMN_NAME 이 같으면 수정, 없으면 추가", "새 행도 같은 키가 있으면 그 행을 덮어씀. 중복 확인 없음", "Valid 가 비면 Y. Column param1~10 은 앞뒤 공백을 지우고 빈 값은 NULL", "프로그램 안에 COMMIT 없음. 실패해도 다시 보내지 않음"],
+   "proc": ["PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN"], "result": ["성공하면 두 탭을 다시 조회함"], "diff": "", "ids": ["TB002"]},
+  {"category": "저장", "name": "Measure 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE, Measure 탭을 보고 있음", "checks": [
+    {"msg": ["MSG00429"], "cond": "입력할 수 있는 필수 칸이 비어 있음. 새 행은 Program Name 포함", "action": "첫 항목을 알리고 멈춤"},
+    {"ids": ["TR003"], "cond": "Measure 저장 DB 오류", "action": "오류 문구를 띄움. 다시 조회하지 않음"},
+    {"ids": ["TM001"], "cond": "서버가 실패를 돌려줬고 오류 문구가 없음", "action": "저장 실패를 알림"},
+    {"ids": ["TM002"], "cond": "저장 성공", "action": "성공을 알림"}],
+   "steps": ["Measure 탭의 추가, 수정 행을 한 번에 보냄", "저장 키와 덮어쓰기는 Column 저장과 같음", "Measure Color 는 ATTRIBUTE3 에 저장. 색상 형식은 확인하지 않음", "ATTRIBUTE7~10 은 조회 결과에 없어 고친 행의 값이 NULL 로 저장됨", "Program Name 은 저장하지 않음"],
+   "proc": ["PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE"], "result": ["성공하면 Column, Measure 탭을 다시 조회함"], "diff": "", "ids": ["TB004"]},
+  {"category": "화면 공통", "name": "공통 버튼", "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼", "when": "", "checks": [
+    {"msg": ["MSG00010"], "cond": "Condition 저장 성공", "action": "알림을 띄움"},
+    {"msg": ["MSG00009"], "cond": "Reset Condition 을 누름", "action": "확인하면 저장된 조건을 지움"}],
+   "steps": ["Sort, Filter, Excel 은 보고 있는 탭의 그리드에 적용함", "Condition 은 조건 5개 중 값이 있는 것을 저장함", "Reset Condition 은 저장된 조건만 지움", "Excel 파일 이름은 UI-Category", "단축키는 커서가 그리드 안에 있을 때 동작함. F5 는 예외"],
+   "proc": [], "result": ["Reset Condition 뒤 화면의 조건과 그리드는 그대로임"], "diff": "SAVE, DELETE 권한이 없으면 그 버튼을 숨김", "ids": []}
+ ],
+ "excluded": {},
+ "grids": {
+  "column": {"title": "Column", "summary": ["행 1건은 화면, 시트의 그리드 컬럼 1개", "PROGRAM_ID, SHEET_NAME, SORT_ORDER_NO 순", "고정 컬럼 없음. Division 별 컬럼 차이 없음"],
+   "groups": [
+    {"name": "키", "edit": "새 행만", "columns": ["PROGRAM_ID", "SHEET_NAME", "COLUMN_NAME"], "rule": "필수. 저장 키"},
+    {"name": "화면 이름", "edit": "입력 불가", "columns": ["PROGRAM_NAME"], "rule": "메뉴 이름. 저장하지 않음"},
+    {"name": "제목, 순서", "edit": "새 행, 기존 행", "columns": ["COLUMN_LABEL_NAME", "SORT_ORDER_NO", "DATA_SORT_METHOD_CODE", "SMALL_CLASS_LABEL_NAME", "LARGE_CLASS_LABEL_NAME"], "rule": "COLUMN_LABEL_NAME, SORT_ORDER_NO 필수"},
+    {"name": "모양, 셀 종류", "edit": "새 행, 기존 행", "columns": ["FIXED_FLAG", "COLUMN_WIDTH", "CELL_CONTROL_OBJECT_TYPE_CODE", "CELL_COMBO_DATA_TYPE", "DATA_SCALE_NUMBER", "DATA_MAX_LENGTH", "HORIZONTAL_ALIGN_CODE", "UPPERCASE_APPLY_FLAG"], "rule": "FIXED_FLAG, COLUMN_WIDTH, HORIZONTAL_ALIGN_CODE, UPPERCASE_APPLY_FLAG 필수"},
+    {"name": "표시, 사용", "edit": "새 행, 기존 행", "columns": ["VISIBLE_FLAG", "DEFAULT_FLAG", "USER_SELECTABLE_FLAG", "VALID_YN", "INPUT_TP_CD"], "rule": "필수. 콤보에서 고름"},
+    {"name": "Division, 추가 값", "edit": "새 행, 기존 행", "columns": ["DIVISION_ID", "ATTRIBUTE1", "ATTRIBUTE2", "ATTRIBUTE3", "ATTRIBUTE4", "ATTRIBUTE5", "ATTRIBUTE6", "ATTRIBUTE7", "ATTRIBUTE8", "ATTRIBUTE9", "ATTRIBUTE10"], "rule": "선택 입력"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "저장할 때 로그인 사용자와 DB 시각을 넣음"}],
+   "notes": {"DATA_SORT_METHOD_CODE": "콤보 DataSortMethod. ASC, DESC", "CELL_CONTROL_OBJECT_TYPE_CODE": "콤보 ColumnControlType 15건", "HORIZONTAL_ALIGN_CODE": "콤보 HorizontalAlignCode. C, R, L", "INPUT_TP_CD": "콤보 InputTypeCode. S, O, M, IM, IO", "FIXED_FLAG": "콤보 YesOrNo", "UPPERCASE_APPLY_FLAG": "콤보 YesOrNo", "ATTRIBUTE6": "AS-IS 의 User Visible Flag 저장 칸"}, "unused": ""},
+  "measure": {"title": "Measure", "summary": ["행 1건은 화면, 시트의 Measure 1개", "정렬은 Column 탭과 같음", "Measure Color 값으로 칸 색을 바꾸지 않음"],
+   "groups": [
+    {"name": "키", "edit": "새 행만", "columns": ["PROGRAM_ID", "SHEET_NAME", "COLUMN_NAME"], "rule": "필수. SCM_MST_SHEET_MEASURE 저장 키"},
+    {"name": "화면 이름", "edit": "새 행만", "columns": ["PROGRAM_NAME"], "rule": "필수로 입력하지만 저장하지 않음. 조회하면 메뉴 이름을 표시함"},
+    {"name": "제목, 순서", "edit": "새 행, 기존 행", "columns": ["COLUMN_LABEL_NAME", "SORT_ORDER_NO", "SMALL_CLASS_LABEL_NAME", "LARGE_CLASS_LABEL_NAME"], "rule": "COLUMN_LABEL_NAME, SORT_ORDER_NO 필수"},
+    {"name": "표시, 사용", "edit": "새 행, 기존 행", "columns": ["USER_SELECTABLE_FLAG", "VALID_YN", "INPUT_TP_CD", "DEFAULT_FLAG"], "rule": "필수. INPUT_TP_CD 는 콤보 InputTypeCode, 나머지는 YesOrNo"},
+    {"name": "Division, 추가 값", "edit": "새 행, 기존 행", "columns": ["DIVISION_ID", "MEASURE_COLOR", "ATTRIBUTE1", "ATTRIBUTE2", "ATTRIBUTE4", "ATTRIBUTE5", "ATTRIBUTE6"], "rule": "선택 입력. ATTRIBUTE7~10 은 컬럼 없음"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "Column 탭과 같은 방식으로 채움"}],
+   "notes": {"MEASURE_COLOR": "ATTRIBUTE3 에 저장"}, "unused": ""}
+ }
+}

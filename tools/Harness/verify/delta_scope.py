@@ -572,6 +572,9 @@ def selftest():
 
 def main():
     a = sys.argv[1:]
+    if [x for x in a if x.startswith('-') and x not in ('--selftest', '--dry')] or (a and a[0] == '--dry'):   # 2026-11-30 모르는 옵션이면 범위 결정을 하지 않음 · 첫 인자 --dry 는 화면 ID 로 쓰지 않음(R281)
+        print('사용: python tools/Harness/verify/delta_scope.py <ID> [--dry] | --selftest')
+        return 0 if {'--help', '-h'} & set(a) else 2
     if '--selftest' in a:
         return selftest()
     if not a:

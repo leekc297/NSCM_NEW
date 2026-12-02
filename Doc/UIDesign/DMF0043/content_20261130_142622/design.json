@@ -1,0 +1,1020 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0043.png",
+   "title": "Contribution Rate Reg. 메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.14,
+     "y": 0.155,
+     "name": "조회 조건",
+     "desc": [
+      "Year 콤보, 필수",
+      "By Year, Discard, History 체크"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.918,
+     "y": 0.157,
+     "name": "Search",
+     "desc": [
+      "Search(F5) 로 기여율 조회"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.178,
+     "y": 0.207,
+     "name": "총 건수",
+     "desc": [
+      "조회한 행 수"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.635,
+     "y": 0.207,
+     "name": "버튼",
+     "desc": [
+      "Contribution Version, Save(F7)",
+      "Sort(F3), Filter(F4), Condition(F6), Reset Condition(F10), 엑셀 아이콘"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.158,
+     "y": 0.248,
+     "name": "기여율 키",
+     "desc": [
+      "부문, 팀, 고객군, 판매처, 제품군, 형태",
+      "같은 값은 세로로 합쳐 보임"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.578,
+     "y": 0.236,
+     "name": "월별 지역 비율",
+     "desc": [
+      "위 제목은 월, 아래 제목은 지역",
+      "노란 칸이 입력 대상"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.757,
+     "y": 0.232,
+     "name": "구분",
+     "desc": [
+      "월마다 1칸. COMMISSION 등 기여 유형"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.455,
+     "y": 0.301,
+     "name": "잠긴 행",
+     "desc": [
+      "형태가 빈 행. 회색으로 보이고 입력할 수 없음"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [],
+   "name": "Contribution Version",
+   "entry": "Contribution Version 버튼",
+   "desc": [
+    "Year 조건과 버전 그리드 1개",
+    "Insert, Delete, Save 는 version 시트 권한이 있을 때 표시. Close 는 항상 표시",
+    "메인 화면에 값을 돌려주지 않음. 저장하면 메인 Year 후보가 갱신됨"
+   ]
+  },
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "Version Popup(DMF0043_01)",
+   "entry": "Version 칸의 돋보기 버튼 또는 칸 더블클릭",
+   "desc": [
+    "조건: Div.(40, 선택 불가), Report Type, 기간, Description",
+    "그리드: Version, Description, Type, Create By, Create Date",
+    "고른 1건의 VERSION_NO 를 Version 칸에 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "Column Setting(DMF0043_01)",
+   "entry": "컬럼 설정 아이콘 버튼",
+   "desc": [
+    "왼쪽 Invisible, 오른쪽 Visible 목록",
+    "오른쪽에서 순서, 폭, 셀 색, 글자 색을 정함",
+    "Default 는 관리자 메타 값으로 되돌림"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Year",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "저장된 조건, 목록에 없으면 첫 버전",
+   "source": "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA",
+   "behavior": "바꾸면 By Year 를 풀고 그리드와 저장 안 한 편집을 비움. 확인 창 없음"
+  },
+  {
+   "place": "기본",
+   "name": "By Year",
+   "type": "체크",
+   "required": false,
+   "default": "해제, 저장된 조건",
+   "source": "고정",
+   "behavior": "연 칸과 월 칸을 바꿔 보임. 다시 조회하지 않음"
+  },
+  {
+   "place": "기본",
+   "name": "Discard",
+   "type": "체크",
+   "required": false,
+   "default": "해제, 저장된 조건",
+   "source": "고정",
+   "behavior": "체크하면 History 를 풀고 바로 조회. 해제해도 바로 조회"
+  },
+  {
+   "place": "기본",
+   "name": "History",
+   "type": "체크",
+   "required": false,
+   "default": "해제, 저장된 조건",
+   "source": "고정",
+   "behavior": "체크하면 Discard 를 풀고 바로 조회. 해제해도 바로 조회"
+  },
+  {
+   "place": "기본",
+   "name": "[DMF0043_01] Year",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "저장된 조건, 목록에 없으면 첫 버전",
+   "source": "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA",
+   "behavior": "바꾸면 Version, 제품군, 고객군, Biz, M$ 를 기본값으로 되돌림"
+  },
+  {
+   "place": "기본",
+   "name": "[DMF0043_01] Version",
+   "type": "읽기 전용 입력칸, 팝업",
+   "required": true,
+   "default": "빈 값",
+   "source": "Version Popup",
+   "behavior": "팝업에서만 값을 넣음"
+  },
+  {
+   "place": "기본",
+   "name": "[DMF0043_01] 제품군",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "ReportGroup3",
+   "behavior": "고른 값을 쉼표로 보냄. 전체는 ALL"
+  },
+  {
+   "place": "기본",
+   "name": "[DMF0043_01] 고객군",
+   "type": "입력칸",
+   "required": false,
+   "default": "빈 값",
+   "source": "직접 입력",
+   "behavior": "대소문자 구분 없이 포함 조건"
+  },
+  {
+   "place": "기본",
+   "name": "[DMF0043_01] Biz",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "DmBizType",
+   "behavior": "고른 값을 쉼표로 보냄"
+  },
+  {
+   "place": "기본",
+   "name": "[DMF0043_01] M$",
+   "type": "체크",
+   "required": false,
+   "default": "해제",
+   "source": "고정",
+   "behavior": "체크하면 금액을 1,000,000 으로 나눔"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 Contribution Rate Reg.",
+   "when": "메뉴 권한",
+   "checks": [
+    {
+     "cond": "Year 후보 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR007"
+     ]
+    }
+   ],
+   "steps": [
+    "ContributeMain, mainTitle, version 시트의 컬럼 메타를 조회함",
+    "저장된 조회 조건을 되살림",
+    "Year 후보를 조회하고 저장된 버전이 없으면 첫 버전을 고름",
+    "기여율은 조회하지 않음"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA"
+   ],
+   "result": [
+    "Year 후보와 기본 컬럼 표시. 월 칸은 Search 뒤에 나옴"
+   ],
+   "diff": "",
+   "ids": [
+    "TB014"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "기여율 조회",
+   "trigger": "Search(F5) 버튼, F5 키",
+   "when": "F5 키는 SEARCH 권한",
+   "checks": [
+    {
+     "cond": "바뀐 행이 있음",
+     "action": "확인하면 조회하고 취소하면 멈춤",
+     "msg": [
+      "MSG00704"
+     ]
+    },
+    {
+     "cond": "Year 에 고른 버전이 없음",
+     "action": "조회하지 않음",
+     "msg": [
+      "MSG00283"
+     ]
+    },
+    {
+     "cond": "기여율 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR002"
+     ]
+    },
+    {
+     "cond": "제목 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR004",
+      "TR009"
+     ]
+    }
+   ],
+   "steps": [
+    "연도, VER_SEQ, Discard, History 값과 Division 40 으로 조회함",
+    "컬럼 메타를 다시 조회함",
+    "제목 프로그램에서 1~12월과 연 지역 칸을 받음",
+    "전체 조회는 Sales Site 품목의 키에 그 버전 비율을 붙임. 비율이 없는 키도 나옴",
+    "연 칸은 선택 연도에서 이번 달과 같은 달의 비율을 씀",
+    "키 6개에 빈 값이 있으면 EDIT_FLAG 를 N 으로 줌. 부문이 빈 행은 뺌",
+    "부문, 팀, 고객군, 판매처, 제품군, 형태 순으로 정렬함"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA",
+    "PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE"
+   ],
+   "result": [
+    "기여율 그리드와 총 건수 표시",
+    "EDIT_FLAG=Y 행은 노랑, 나머지 행은 회색"
+   ],
+   "diff": "제목 프로그램의 기본 컬럼은 Division 40 이 편집 권한 조회에 있을 때만 나옴",
+   "ids": [
+    "TB002",
+    "TB005"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Discard, History 조회",
+   "trigger": "Discard 또는 History 체크",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "한쪽을 체크하면 다른 쪽을 풂",
+    "저장 안 한 편집을 확인하지 않고 바로 조회함",
+    "Discard 는 월 합계가 100 이 아닌 키와 비율이 없는 키를 조회함",
+    "History 는 Sales Site 품목에 없는 키를 조회하고 행을 잠금"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA",
+    "PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE"
+   ],
+   "result": [
+    "조건에 맞는 행만 표시"
+   ],
+   "diff": "Discard, History 는 팀을 DEPT_ID 로, 전체 조회는 OWNER 첫 사용자 부서로 찾음",
+   "ids": []
+  },
+  {
+   "category": "조회",
+   "name": "Year 변경",
+   "trigger": "Year 선택",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "VER_SEQ 와 연도를 바꾸고 By Year 를 풂",
+    "저장 안 한 편집을 버리고 조회 결과를 비움",
+    "다시 조회하지 않음. Discard, History 는 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "빈 그리드"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "조회",
+   "name": "By Year 전환",
+   "trigger": "By Year 체크",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "체크하면 연 칸, 해제하면 월 칸을 그림",
+    "고친 값은 행에 남음. 저장은 보이는 단위만 보냄",
+    "편집 중에도 막지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "보이는 칸이 바뀜"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "입력, 편집",
+   "name": "기여율 입력",
+   "trigger": "월, 연 비율 칸 입력 또는 붙여넣기",
+   "when": "SAVE 권한, EDIT_FLAG=Y 행",
+   "checks": [],
+   "steps": [
+    "키 컬럼은 입력할 수 없음",
+    "비율 칸을 지우거나 빈 값을 붙여넣으면 0 을 넣음",
+    "소수 2자리로 보이고 천 단위 쉼표는 없음"
+   ],
+   "proc": [],
+   "result": [
+    "바뀐 행으로 표시"
+   ],
+   "diff": "ContributeMain 시트 SAVE 권한이 없으면 그리드 전체 잠금",
+   "ids": []
+  },
+  {
+   "category": "입력, 편집",
+   "name": "구분 입력",
+   "trigger": "구분 칸 입력 또는 붙여넣기",
+   "when": "SAVE 권한, EDIT_FLAG=Y 행",
+   "checks": [
+    {
+     "cond": "입력값에 숫자가 있음",
+     "action": "값을 버리고 이전 값을 둠",
+     "text": "구분 컬럼에는 숫자를 입력할 수 없습니다. 문자만 입력해 주세요."
+    }
+   ],
+   "steps": [
+    "직접 입력함. 후보 콤보는 없음",
+    "한 글자라도 숫자가 있으면 칸을 벗어날 때 값을 버림"
+   ],
+   "proc": [],
+   "result": [
+    "같은 달 지역 행의 CONTRIBUTION_TYPE 으로 저장됨"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "저장",
+   "name": "기여율 저장",
+   "trigger": "Save(F7) 버튼, F7 키",
+   "when": "ContributeMain 시트 SAVE 권한",
+   "checks": [
+    {
+     "cond": "바뀐 행이 없음",
+     "action": "저장하지 않음",
+     "text": "수정한 내용이 없습니다."
+    },
+    {
+     "cond": "비율 한 칸이 0~100 밖",
+     "action": "저장하지 않음. 기간과 값을 붙여 알림",
+     "msg": [
+      "MSG01037"
+     ]
+    },
+    {
+     "cond": "한 기간 합계가 100, 0 이 아님",
+     "action": "저장하지 않음. 기간과 합계를 붙여 알림",
+     "msg": [
+      "MSG01306"
+     ]
+    },
+    {
+     "cond": "월 단위에서 값이 있는 달이 12개월이 아님",
+     "action": "저장하지 않음. 값 있는 달 수/12 를 붙여 알림",
+     "msg": [
+      "MSG01306"
+     ]
+    },
+    {
+     "cond": "비율이 있는 기간의 구분이 빔",
+     "action": "저장하지 않음",
+     "msg": [
+      "MSG01310"
+     ]
+    },
+    {
+     "cond": "보낼 칸이 없음",
+     "action": "저장하지 않음",
+     "text": "저장할 셀 값이 없습니다."
+    },
+    {
+     "cond": "저장 성공",
+     "action": "토스트를 띄움",
+     "msg": [
+      "MSG00002"
+     ]
+    },
+    {
+     "cond": "저장 실패",
+     "action": "토스트를 띄움",
+     "msg": [
+      "MSG00618"
+     ]
+    },
+    {
+     "cond": "저장 DB 오류",
+     "action": "되돌리고 오류를 돌려줌",
+     "ids": [
+      "TR001"
+     ]
+    }
+   ],
+   "steps": [
+    "저장 전 확인 창 없이 바뀐 행을 모음",
+    "By Year 체크면 연 칸, 해제면 월 칸을 봄",
+    "바뀐 행의 값이 있는 비율 칸 전부를 ^ 로 이음. 고치지 않은 달도 보냄",
+    "행에 VER_SEQ 가 없으면 조회 조건의 VER_SEQ 를 씀",
+    "구분 값은 같은 기간 구분 칸에서 읽음",
+    "프로그램이 같은 키의 MST, DTL 행을 지우고 보낸 값을 넣음",
+    "연 단위는 SCM_SYS_CALENDAR_M 으로 12개월에 같은 값을 넣음",
+    "COMMIT 한 뒤 성패와 상관없이 다시 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO"
+   ],
+   "result": [
+    "DM_MST_CONTRIBUTE_RATIO_MST, DM_MST_CONTRIBUTE_RATIO_DTL 저장",
+    "보내지 않은 달의 비율은 사라짐"
+   ],
+   "diff": "SAVE 권한이 없으면 Save 버튼이 없음",
+   "ids": [
+    "TB001"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "기여도 버전 조회",
+   "trigger": "Contribution Version 버튼, 팝업 Search",
+   "when": "ContributeMain VERSION_MGMT 권한",
+   "checks": [
+    {
+     "cond": "Year 를 고르지 않음",
+     "action": "조회하지 않음",
+     "msg": [
+      "MSG00019"
+     ]
+    },
+    {
+     "cond": "팝업에 바뀐 행이 있음",
+     "action": "확인하면 조회하고 취소하면 멈춤",
+     "msg": [
+      "MSG00704"
+     ]
+    },
+    {
+     "cond": "버전 목록 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR005"
+     ]
+    },
+    {
+     "cond": "연도 목록 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR008"
+     ]
+    }
+   ],
+   "steps": [
+    "열 때마다 versionPopup 컬럼 메타를 조회함",
+    "Year 후보를 조회하고 첫 항목 ALL 을 고름",
+    "고른 Year 의 버전을 조회함. Year 를 바꾸면 바로 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP",
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP"
+   ],
+   "result": [
+    "버전 그리드와 건수 표시. 연도 내림차순"
+   ],
+   "diff": "",
+   "ids": [
+    "TB003",
+    "TB006",
+    "TB016"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "버전 행 추가, 삭제",
+   "trigger": "팝업 Insert(F8), Delete(F9)",
+   "when": "version 시트 INSERT, DELETE 권한",
+   "checks": [
+    {
+     "cond": "삭제할 행을 고르지 않음",
+     "action": "삭제하지 않음",
+     "msg": [
+      "MSG00014"
+     ]
+    }
+   ],
+   "steps": [
+    "추가하면 빈 행에 VALID_YN Y 를 넣음",
+    "고른 Year 가 4자리면 YYYY 에 넣고 ALL 이면 비움",
+    "VER_SEQ 는 입력하지 않음",
+    "삭제는 저장할 때 반영함"
+   ],
+   "proc": [],
+   "result": [
+    "추가 행, 삭제 행 표시"
+   ],
+   "diff": "권한이 없으면 버튼이 없고 F8, F9 도 동작하지 않음",
+   "ids": [
+    "TB012",
+    "TB010"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "버전 저장",
+   "trigger": "팝업 Save",
+   "when": "version 시트 SAVE 권한",
+   "checks": [
+    {
+     "cond": "바뀐 행이 없음",
+     "action": "저장하지 않음",
+     "text": "수정한 내용이 없습니다."
+    },
+    {
+     "cond": "YYYY 가 4자리가 아님",
+     "action": "저장하지 않음. 삭제 행은 제외",
+     "text": "Year(YYYY) 는 4자리 숫자여야 합니다."
+    },
+    {
+     "cond": "VERSION_NM 이 빔",
+     "action": "저장하지 않음. 삭제 행은 제외",
+     "text": "버전명을 입력해주세요."
+    },
+    {
+     "cond": "VALID_YN 이 Y, N 이 아님",
+     "action": "저장하지 않음. 삭제 행은 제외",
+     "text": "유효여부는 Y 또는 N 이어야 합니다."
+    },
+    {
+     "cond": "버전 저장 성공",
+     "action": "토스트를 띄움",
+     "msg": [
+      "MSG00002"
+     ]
+    },
+    {
+     "cond": "버전 저장 실패",
+     "action": "알림 창을 띄움",
+     "msg": [
+      "MSG00003"
+     ]
+    },
+    {
+     "cond": "버전 저장 DB 오류",
+     "action": "되돌리고 오류를 돌려줌",
+     "ids": [
+      "TR006"
+     ]
+    }
+   ],
+   "steps": [
+    "저장 전 확인 창 없이 추가 I, 수정 U, 삭제 D 로 이어 보냄",
+    "프로그램이 삭제 행을 지우고 나머지는 VER_SEQ 로 찾아 수정하거나 추가함",
+    "최대 VER_SEQ 에 비율 키가 없으면 비율이 있는 최대 VER_SEQ 의 비율을 복사함. 월은 새 연도로 바꿈",
+    "삭제한 버전의 비율 행은 지우지 않음",
+    "COMMIT 한 뒤 버전 목록과 Year 후보를 다시 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER"
+   ],
+   "result": [
+    "DM_MST_CONTRIBUTE_VER 저장",
+    "메인 화면 Year 후보 갱신"
+   ],
+   "diff": "",
+   "ids": [
+    "TB013"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "목록 공통 버튼",
+   "trigger": "Sort, Filter, Condition, Reset Condition, 엑셀 버튼",
+   "when": "권한 확인 없음",
+   "checks": [
+    {
+     "cond": "Condition 저장 성공",
+     "action": "알림 창을 띄움",
+     "msg": [
+      "MSG00010"
+     ]
+    },
+    {
+     "cond": "Reset Condition 실행",
+     "action": "확인하면 저장된 조건을 지움",
+     "msg": [
+      "MSG00009"
+     ]
+    },
+    {
+     "cond": "Reset Condition 성공",
+     "action": "알림 창을 띄움",
+     "msg": [
+      "MSG00011"
+     ]
+    }
+   ],
+   "steps": [
+    "Sort 를 눌러야 제목 정렬이 켜짐",
+    "Condition 은 조회 조건을 사용자별로 저장함",
+    "Reset Condition 은 저장된 조건만 지우고 화면 값은 그대로 둠",
+    "엑셀은 ContributeMain 이름에 시각을 붙여 저장함",
+    "DMF0043_01 엑셀 이름은 ContributeView"
+   ],
+   "proc": [],
+   "result": [
+    "그리드 정렬, 거르기, 조건 저장, 파일 저장"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 열림",
+   "name": "매출 화면 열림(DMF0043_01)",
+   "trigger": "메뉴 Contribution Sales",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "ContributeSalesList 컬럼 메타를 조회함",
+    "사용자 컬럼 설정을 조회해 표시, 순서, 폭, 색을 적용함",
+    "저장된 조회 조건을 되살리고 Year 첫 버전을 고름",
+    "Version 이 저장돼 있고 컬럼 메타를 받아 둔 상태면 바로 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA",
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "조회 조건과 기본 컬럼 표시"
+   ],
+   "diff": "제목과 상단 경로는 DMF0043_01, 프로그램 호출과 버튼 권한은 DMF0043 을 씀",
+   "ids": [
+    "TB009"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "기여 매출 조회(DMF0043_01)",
+   "trigger": "Search(F5) 버튼, F5 키",
+   "when": "F5 키는 SEARCH 권한",
+   "checks": [
+    {
+     "cond": "Version 이 빔",
+     "action": "조회하지 않음",
+     "ids": [
+      "TM002"
+     ]
+    },
+    {
+     "cond": "조회 결과 0행",
+     "action": "알림 창을 띄움. [MSG01023] 번호가 문구 앞에 붙음",
+     "ids": [
+      "TM003"
+     ]
+    },
+    {
+     "cond": "미등록 점검 값 Y, 미등록 건수 1건 이상",
+     "action": "알림 창을 띄움. 점검 체크 칸이 없어 값은 기본 N",
+     "ids": [
+      "TM004"
+     ]
+    }
+   ],
+   "steps": [
+    "Division 40, VER_SEQ, Version, 고객군, 제품군, Biz, M$ 로 조회함",
+    "Version 이 BP 로 시작하면 DM_PLN_BP_FCST_REPORT_C, 아니면 DM_PLN_SALES_PLAN_REPORT_C 를 읽음",
+    "SalesAmt_USD 금액에서 SCM_MST_COMPANY_SN 회사를 뺌",
+    "월, 키가 같은 비율을 곱해 지역, 유형별로 더함",
+    "합계 행 1건을 붙임. 컬럼 설정이 없는 사용자는 기본 컬럼을 저장함",
+    "오류가 나면 빈 결과를 돌려주고 오류 문구는 없음"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST",
+    "PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE"
+   ],
+   "result": [
+    "지역별 Commission, Markup 금액과 Total 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE001",
+    "TE016",
+    "TB007",
+    "TB008"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "매출 조건 변경(DMF0043_01)",
+   "trigger": "Year, 제품군, 고객군, Biz, M$ 변경",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Year 를 바꾸면 나머지 조건을 기본값으로 되돌림",
+    "나머지 조건은 그 값만 바꿈",
+    "다시 조회하지 않고 그리드를 비우지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "조건 값 변경"
+   ],
+   "diff": "",
+   "ids": [
+    "TE002",
+    "TE005",
+    "TE006",
+    "TE007"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "판매 계획 버전 선택(DMF0043_01)",
+   "trigger": "Version 돋보기, Version 칸 더블클릭",
+   "when": "",
+   "checks": [
+    {
+     "cond": "종료일이 빔",
+     "action": "조회하지 않음",
+     "text": "검색 기간 종료일을 선택해주세요."
+    },
+    {
+     "cond": "행을 고르지 않고 OK",
+     "action": "닫지 않음",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "고른 행에 버전 번호가 없음",
+     "action": "닫지 않음",
+     "text": "유효한 Version No 가 없습니다."
+    },
+    {
+     "cond": "판매 계획 버전 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR003"
+     ]
+    }
+   ],
+   "steps": [
+    "열면 오늘 앞뒤 3개월, Division 40 으로 바로 조회함",
+    "Report Type 은 처음 열 때 REPORT_BP_M, 닫았다 열면 REPORT_SP_W",
+    "Report Type 은 같은 값, Description 은 포함 조건으로 거름",
+    "행을 고르고 OK 하거나 행을 더블클릭함. 2행 이상 고르면 첫 행을 씀",
+    "닫으면 조건을 처음 값으로 되돌림"
+   ],
+   "proc": [
+    "PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP"
+   ],
+   "result": [
+    "Version 칸에 VERSION_NO 를 넣음"
+   ],
+   "diff": "DMF0043 메뉴 편집 권한 조회에 Division 40 이 있어야 나옴",
+   "ids": [
+    "TE003",
+    "TE004",
+    "TE009",
+    "TE010",
+    "TE011",
+    "TE012",
+    "TE013",
+    "TE014",
+    "TE015",
+    "TE017",
+    "TE018",
+    "TE019",
+    "TB015"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "매출 컬럼 설정(DMF0043_01)",
+   "trigger": "컬럼 설정 아이콘 버튼",
+   "when": "",
+   "checks": [
+    {
+     "cond": "컬럼 설정 저장 실패",
+     "action": "알림 창을 띄움",
+     "ids": [
+      "TM005"
+     ]
+    }
+   ],
+   "steps": [
+    "팝업에서 표시, 순서, 폭, 색을 정하고 저장함",
+    "조회 결과를 비우고 설정을 그리드에 바로 적용함",
+    "표시 컬럼만 순서대로 SCM_MST_TITLESET_USER 에 저장함"
+   ],
+   "proc": [
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "빈 그리드에 바뀐 컬럼 표시. Search 를 눌러야 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE020"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "매출 그리드 표시(DMF0043_01)",
+   "trigger": "매출 조회 뒤",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "조회 전용",
+    "지역 제목 아래 Commission, Markup 칸을 묶음. 이름에 B_ 가 든 칸은 숨김",
+    "음수는 빨강, 그 밖은 사용자 글자 색을 씀",
+    "행 번호 제목은 No"
+   ],
+   "proc": [],
+   "result": [
+    "정수로 표시. 소수 자리는 보이지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE008"
+   ]
+  }
+ ],
+ "excluded": {
+  "TB004": "프로그램이 없고 화면에서 쓰지 않음. VERSION_MGMT 를 씀",
+  "TB011": "화면에서 쓰지 않음. 팝업은 INSERT, DELETE, SAVE 권한만 봄"
+ },
+ "grids": {
+  "ContributeMain": {
+   "title": "기여율 그리드",
+   "summary": [
+    "행 1건은 부문, 팀, 고객군, 판매처, 제품군, 형태",
+    "기본 컬럼 뒤에 월 또는 연 지역 칸이 붙음. 메타가 아닌 제목 프로그램 결과로 그림",
+    "지역 순서: 대만, 중국-화남, 중국-화북, 미주, 유럽, 일본, 인도, 기타, 구분",
+    "동적 칸 폭 104, 비율은 소수 2자리",
+    "제품군(PRODUCT_GROUP) 은 사내 메타 VALID_YN=N 이라 이 목록에 없음"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "입력 불가",
+     "columns": [
+      "DEPARTMENT_ID",
+      "DEPT_ID",
+      "END_CUST_REPORT",
+      "SOLDTO_CUST_REPORT",
+      "DM_BIZ_TYPE"
+     ],
+     "rule": "Sales Site 품목에서 온 값. 저장 키"
+    }
+   ],
+   "notes": {},
+   "unused": ""
+  },
+  "versionPopup": {
+   "title": "Contribution Version",
+   "summary": [
+    "행 1건은 기여도 버전 1개",
+    "연도 내림차순",
+    "Description 은 사내 메타 VALID_YN=N 이라 보이지 않음. 저장할 때 조회한 값을 그대로 보냄"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "입력 불가",
+     "columns": [
+      "VER_SEQ"
+     ],
+     "rule": "추가 행은 비워 보냄"
+    },
+    {
+     "name": "버전 값",
+     "edit": "필수 입력",
+     "columns": [
+      "YYYY",
+      "VERSION_NM",
+      "VALID_YN"
+     ],
+     "rule": ""
+    }
+   ],
+   "notes": {
+    "YYYY": "숫자 4자리",
+    "VALID_YN": "Y 인 버전만 Year 후보에 나옴"
+   },
+   "unused": ""
+  },
+  "ContributeSalesList": {
+   "title": "기여 매출 그리드(DMF0043_01)",
+   "summary": [
+    "행 1건은 사용자가 표시로 정한 컬럼 조합. Total 합계 행 1건 포함",
+    "조회 전용",
+    "기본 컬럼 뒤에 지역, 유형 칸이 붙음. 칸 폭 104",
+    "같은 값은 세로로 합쳐 보임"
+   ],
+   "groups": [
+    {
+     "name": "기간",
+     "edit": "입력 불가",
+     "columns": [
+      "YYYYMM"
+     ],
+     "rule": ""
+    },
+    {
+     "name": "조직",
+     "edit": "입력 불가",
+     "columns": [
+      "DEPARTMENT_NAME",
+      "DEPT_NAME"
+     ],
+     "rule": "품목 연결의 DEPT_ID 와 상위 부서 이름"
+    },
+    {
+     "name": "거래처, 형태",
+     "edit": "입력 불가",
+     "columns": [
+      "END_CUST_REPORT",
+      "SHIPTO_CODE",
+      "SOLDTO_CUST_REPORT",
+      "DM_BIZ_TYPE"
+     ],
+     "rule": "값이 없으면 / 로 보임"
+    }
+   ],
+   "notes": {
+    "SHIPTO_CODE": "대표 Ship-To",
+    "DM_BIZ_TYPE": "메타 Fixed Y. 여기까지 왼쪽 고정",
+    "YYYYMM": "사용자 설정에서 뺄 수 없음"
+   },
+   "unused": ""
+  },
+  "ContributeRate": {
+   "title": "ContributeRate",
+   "summary": [],
+   "groups": [],
+   "notes": {},
+   "unused": "AS-IS 팝업 시트. TO-BE 팝업은 versionPopup 메타를 씀"
+  },
+  "ratePopup": {
+   "title": "ratePopup",
+   "summary": [],
+   "groups": [],
+   "notes": {},
+   "unused": "메타를 쓰는 master 화면 없음. ratePopup 조회 결과는 versionPopup 컬럼으로 그림"
+  }
+ }
+}

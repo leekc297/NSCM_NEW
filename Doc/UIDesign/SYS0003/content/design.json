@@ -1,0 +1,810 @@
+{
+ "layout": [
+  {
+   "file": "captures/SYS0003.png",
+   "title": "Menu 메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.16,
+     "y": 0.153,
+     "name": "건수",
+     "desc": [
+      "커서를 둔 그리드의 행 수. 필터를 걸면 걸러진 행 수"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.754,
+     "y": 0.153,
+     "name": "버튼",
+     "desc": [
+      "Insert, Delete, Save, Sort, Filter",
+      "커서를 둔 그리드 1개에 적용됨"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.1565,
+     "y": 0.196,
+     "name": "Level 1 그리드",
+     "desc": [
+      "최상위 메뉴",
+      "빨간 점은 필수 컬럼, 노란 칸은 입력 칸"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.252,
+     "y": 0.16,
+     "name": "Level 1 Menu Title",
+     "desc": [
+      "칸의 아이콘은 메시지 팝업 표시",
+      "Level 2, Level 3 도 같음"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.59,
+     "y": 0.196,
+     "name": "Level 2 그리드",
+     "desc": [
+      "고른 Level 1 의 하위 메뉴",
+      "Level 1 은 상위 메뉴라 입력 불가"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.1565,
+     "y": 0.647,
+     "name": "Level 3 그리드",
+     "desc": [
+      "고른 Level 2 의 화면 메뉴",
+      "Level 1, Level 2 는 상위 메뉴라 입력 불가"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.575,
+     "y": 0.634,
+     "name": "Route Path",
+     "desc": [
+      "화면 주소"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.709,
+     "y": 0.612,
+     "name": "메뉴 구분",
+     "desc": [
+      "Menu Type, Auth Unit, System Cd"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "Message Popup",
+   "entry": "Menu Title 더블클릭",
+   "desc": [
+    "Type 은 MNU 만 고를 수 있음. Message 는 행의 Menu Title 을 처음 값으로 넣음",
+    "입력하면 KO, EN, CN 메시지 중 하나에 부분 일치하는 행만 보임. 대소문자 구분 안 함",
+    "행 더블클릭 또는 OK 로 메시지 ID 와 화면 언어의 메시지를 행에 넣음. Close 로 닫음",
+    "Message ID, Korean, English, Chinese, Type. 프로그램 PKG_COM0000.P_COM0007_GET_MESSAGE_POPUP"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "name": "없음",
+   "type": "-",
+   "behavior": "조회 조건 없음"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 Menu",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "그리드 3개의 컬럼 메타를 받음",
+    "Level 1 을 조회함. Level 2, Level 3 은 빈 그리드",
+    "버튼 적용 대상은 Level 1 그리드로 시작함"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA"
+   ],
+   "result": [
+    "Level 1 메뉴와 건수 표시"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "조회",
+   "name": "Level 1 조회",
+   "trigger": "F5",
+   "when": "Search 버튼은 없고 단축키만 있음",
+   "checks": [
+    {
+     "cond": "저장 안 한 행이 있음",
+     "action": "취소하면 조회하지 않음. 확인하면 변경을 버리고 조회함",
+     "msg": [
+      "MSG00704"
+     ]
+    },
+    {
+     "cond": "조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR002"
+     ]
+    }
+   ],
+   "steps": [
+    "MNU_LV_NO = 1 인 메뉴를 조회함",
+    "N01_ATR_CTN 이 배포 시스템 구분과 같거나 COMMON 인 메뉴만 조회함. 값이 없으면 NSCM 으로 봄",
+    "메뉴 이름은 로그인 언어의 MNU 메시지 중 USE_YN = Y 인 값",
+    "SORT_ORD 순으로 정렬",
+    "Level 2, Level 3 을 비움"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_GET_LEVEL_ONE_DATA"
+   ],
+   "result": [
+    "Level 1 만 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB004"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Level 2 조회",
+   "trigger": "Level 1 행 더블클릭",
+   "when": "저장된 행의 입력 불가 칸",
+   "checks": [
+    {
+     "cond": "삭제 표시된 행을 더블클릭함",
+     "action": "알림만 띄우고 조회하지 않음",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "Level 2 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR006"
+     ]
+    }
+   ],
+   "steps": [
+    "새 행과 입력 칸은 조회하지 않음. Menu Title 은 Message Popup 을 엶",
+    "UPPR_MNU_ID 가 고른 MNU_ID 인 Level 2 메뉴를 SORT_ORD 순으로 조회함. 시스템 구분 조건은 Level 1 과 같음",
+    "고른 Level 1 을 기억하고 앞서 고른 Level 2 는 지움",
+    "Level 3 을 비움",
+    "저장 안 한 변경을 묻지 않음"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_GET_LEVEL_TWO_DATA"
+   ],
+   "result": [
+    "Level 2 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB012",
+    "TE004"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Level 3 조회",
+   "trigger": "Level 2 행 더블클릭",
+   "when": "저장된 행의 입력 불가 칸",
+   "checks": [
+    {
+     "cond": "삭제 표시된 행을 더블클릭함",
+     "action": "알림만 띄우고 조회하지 않음",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "고른 Level 2 가 DB 에 없거나 조회 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR004"
+     ]
+    }
+   ],
+   "steps": [
+    "새 행과 입력 칸은 조회하지 않음. Menu Title 은 Message Popup 을 엶",
+    "고른 Level 2 의 상위 Level 1 을 먼저 찾음",
+    "UPPR_MNU_ID 가 고른 MNU_ID 인 Level 3 메뉴를 SORT_ORD 순으로 조회함. 시스템 구분 조건은 Level 1 과 같음",
+    "고른 Level 2 를 기억함"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_GET_LEVEL_THREE_DATA"
+   ],
+   "result": [
+    "Level 3 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB008",
+    "TE006"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "입력 가능 범위",
+   "trigger": "셀 편집, 붙여넣기",
+   "when": "버튼 권한 SAVE",
+   "checks": [],
+   "steps": [
+    "SAVE 권한이 없으면 그리드 3개가 읽기 전용",
+    "Level 1, Level 2, Level 3 자기 메뉴 ID 는 새 행만 입력함",
+    "상위 메뉴와 이력 컬럼은 입력 불가",
+    "그 밖의 표시 컬럼은 새 행, 기존 행에 입력함"
+   ],
+   "proc": [],
+   "result": [
+    "입력할 수 있는 칸만 편집됨"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "입력, 편집",
+   "name": "버튼 적용 그리드 바꾸기",
+   "trigger": "그리드에 커서를 둠",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "커서를 둔 그리드를 버튼 적용 대상으로 정함",
+    "Insert, Delete, Save, Sort, Filter 와 건수가 그 그리드를 따름"
+   ],
+   "proc": [],
+   "result": [
+    "건수가 그 그리드의 행 수로 바뀜"
+   ],
+   "diff": "",
+   "ids": [
+    "TE001",
+    "TE002",
+    "TE003"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "메뉴 이름 고르기",
+   "trigger": "Menu Title 더블클릭",
+   "when": "",
+   "checks": [
+    {
+     "cond": "삭제 표시된 행을 더블클릭함",
+     "action": "알림만 띄우고 팝업을 열지 않음",
+     "ids": [
+      "TM001"
+     ]
+    }
+   ],
+   "steps": [
+    "Message Popup 을 엶",
+    "고른 메시지의 ID 는 MNU_MSG_ID, 이름은 MNU_MSG_NM 에 넣음",
+    "새 행이 아니면 수정 행으로 표시함",
+    "Level 3 은 Menu Title 이 아닌 칸을 더블클릭해도 조회하지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "행의 Menu Title 이 바뀜. Save 로 저장함"
+   ],
+   "diff": "팝업을 열 때 SAVE 권한을 확인하지 않음",
+   "ids": [
+    "TE004",
+    "TE005",
+    "TE006"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Level 1 행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "버튼 권한 INSERT, 커서가 Level 1 에 있음",
+   "checks": [],
+   "steps": [
+    "커서가 있는 행 위에 새 행을 넣음",
+    "SORT_ORD 는 그리드 최댓값 + 1, USE_YN 은 Y"
+   ],
+   "proc": [],
+   "result": [
+    "새 행 1건 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB002"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Level 2 행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "버튼 권한 INSERT, 커서가 Level 2 에 있음",
+   "checks": [],
+   "steps": [
+    "Level 1 을 고르지 않았으면 추가하지 않음. 알림 없음",
+    "커서가 있는 행 위에 넣고 LEVEL_ONE_MNU_ID 는 고른 Level 1 로 채움",
+    "SORT_ORD, USE_YN 은 Level 1 행 추가와 같음"
+   ],
+   "proc": [],
+   "result": [
+    "Level 2 새 행 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB010"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Level 3 행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "버튼 권한 INSERT, 커서가 Level 3 에 있음",
+   "checks": [],
+   "steps": [
+    "Level 2 를 고르지 않았으면 추가하지 않음. 알림 없음",
+    "커서가 있는 행 위에 넣고 LEVEL_ONE_MNU_ID, LEVEL_TWO_MNU_ID 는 고른 메뉴로 채움",
+    "MNU_TP_CD 는 SCREEN, UNIT_TP_CD 는 -",
+    "SORT_ORD, USE_YN 은 Level 1 행 추가와 같음"
+   ],
+   "proc": [],
+   "result": [
+    "Level 3 새 행 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB006"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 삭제",
+   "trigger": "Delete(F9) 버튼",
+   "when": "버튼 권한 DELETE",
+   "checks": [],
+   "steps": [
+    "커서를 둔 그리드에서 고른 행 중 저장하지 않은 새 행만 지움",
+    "기존 행은 그대로 둠. 사용 중지는 Active 를 N 으로 바꾸고 저장함"
+   ],
+   "proc": [],
+   "result": [
+    "새 행만 사라짐. 서버에는 보내지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TB001",
+    "TB005",
+    "TB009"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Level 1 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE, 커서가 Level 1 에 있음",
+   "checks": [
+    {
+     "cond": "Level 1 필수 칸이 비어 있음",
+     "action": "Level 1 저장을 멈추고 비어 있는 첫 컬럼 이름을 알림",
+     "msg": [
+      "MSG00429"
+     ]
+    },
+    {
+     "cond": "바뀐 행이 없음",
+     "action": "서버로 보내지 않음",
+     "msg": [
+      "MSG00004"
+     ]
+    },
+    {
+     "cond": "삭제 행에 하위 메뉴가 있음",
+     "action": "전체 취소. 화면은 삭제 행을 보내지 않음",
+     "text": "하위 메뉴가 존재하여 삭제가 불가합니다."
+    },
+    {
+     "cond": "같은 MNU_ID 가 있음",
+     "action": "전체 취소",
+     "text": "Duplicate key error."
+    },
+    {
+     "cond": "DB 필수 컬럼이 비어 있음",
+     "action": "전체 취소",
+     "text": "Required value is missing."
+    },
+    {
+     "cond": "컬럼 길이를 넘음",
+     "action": "전체 취소",
+     "text": "Maximum data size exceeded."
+    },
+    {
+     "cond": "그 밖의 DB 오류",
+     "action": "변경을 되돌리고 오류를 띄움",
+     "ids": [
+      "TR001"
+     ]
+    }
+   ],
+   "steps": [
+    "Level 1 의 바뀐 행을 한 번에 보냄. 저장 여부는 묻지 않음",
+    "수정 행은 MNU_MSG_ID, MNU_DESC, MNU_URL, SORT_ORD, USE_YN 을 바꿈",
+    "새 행은 MNU_LV_NO = 1, MNU_TP_CD = MENU, UNIT_TP_CD = - 로 추가함",
+    "값의 앞뒤 공백을 지우고 저장함",
+    "추가, 수정한 메뉴를 ADMIN 그룹 권한에 USE_YN = Y 로 넣음",
+    "COMMIT 함"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_SAVE_LEVEL_ONE_DATA"
+   ],
+   "result": [
+    "MSG00002 표시",
+    "조회된 그리드를 다시 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TB003"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Level 2 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE, 커서가 Level 2 에 있음",
+   "checks": [
+    {
+     "cond": "Level 2 필수 칸이 비어 있음",
+     "action": "Level 2 저장을 멈추고 비어 있는 첫 컬럼 이름을 알림",
+     "msg": [
+      "MSG00429"
+     ]
+    },
+    {
+     "cond": "바뀐 행이 없음",
+     "action": "서버로 보내지 않음",
+     "msg": [
+      "MSG00004"
+     ]
+    },
+    {
+     "cond": "삭제 행에 하위 메뉴가 있음",
+     "action": "전체 취소. 화면은 삭제 행을 보내지 않음",
+     "text": "하위 메뉴가 존재하여 삭제가 불가합니다."
+    },
+    {
+     "cond": "같은 MNU_ID 가 있음",
+     "action": "전체 취소",
+     "text": "Duplicate key error."
+    },
+    {
+     "cond": "DB 필수 컬럼이 비어 있음",
+     "action": "전체 취소",
+     "text": "Required value is missing."
+    },
+    {
+     "cond": "컬럼 길이를 넘음",
+     "action": "전체 취소",
+     "text": "Maximum data size exceeded."
+    },
+    {
+     "cond": "그 밖의 DB 오류",
+     "action": "변경을 되돌리고 오류를 띄움",
+     "ids": [
+      "TR005"
+     ]
+    }
+   ],
+   "steps": [
+    "Level 2 의 바뀐 행을 보냄. 수정 컬럼은 Level 1 저장과 같음",
+    "새 행은 UPPR_MNU_ID = LEVEL_ONE_MNU_ID, MNU_LV_NO = 2, MNU_TP_CD = MENU, UNIT_TP_CD = - 로 추가함",
+    "ADMIN 그룹 권한 추가와 COMMIT 은 Level 1 저장과 같음"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_SAVE_LEVEL_TWO_DATA"
+   ],
+   "result": [
+    "MSG00002 표시",
+    "조회된 그리드를 다시 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TB011"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Level 3 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE, 커서가 Level 3 에 있음",
+   "checks": [
+    {
+     "cond": "Level 3 필수 칸이 비어 있음",
+     "action": "Level 3 저장을 멈추고 비어 있는 첫 컬럼 이름을 알림",
+     "msg": [
+      "MSG00429"
+     ]
+    },
+    {
+     "cond": "바뀐 행이 없음",
+     "action": "서버로 보내지 않음",
+     "msg": [
+      "MSG00004"
+     ]
+    },
+    {
+     "cond": "같은 MNU_ID 가 있음",
+     "action": "전체 취소",
+     "text": "Duplicate key error."
+    },
+    {
+     "cond": "DB 필수 컬럼이 비어 있음",
+     "action": "전체 취소",
+     "text": "Required value is missing."
+    },
+    {
+     "cond": "컬럼 길이를 넘음",
+     "action": "전체 취소",
+     "text": "Maximum data size exceeded."
+    },
+    {
+     "cond": "그 밖의 DB 오류",
+     "action": "변경을 되돌리고 오류를 띄움",
+     "ids": [
+      "TR003"
+     ]
+    }
+   ],
+   "steps": [
+    "Level 3 의 바뀐 행을 보냄",
+    "수정 행은 Level 1 저장 컬럼에 ROUTE_PATH, MNU_TP_CD, UNIT_TP_CD, N01_ATR_CTN 을 더 바꿈",
+    "새 행은 UPPR_MNU_ID = LEVEL_TWO_MNU_ID, MNU_LV_NO = 3 으로 추가함",
+    "추가, 수정한 메뉴를 ADMIN 그룹 권한에 넣음. MNU_TP_CD = POPUP 이면 전체 그룹 권한에 넣음",
+    "삭제 행이 있으면 메뉴와 그룹 메뉴 권한을 지움. 화면은 삭제 행을 보내지 않음",
+    "COMMIT 함"
+   ],
+   "proc": [
+    "PKG_SYS0003.SYS0003_SAVE_LEVEL_THREE_DATA"
+   ],
+   "result": [
+    "MSG00002 표시",
+    "조회된 Level 1, Level 2, Level 3 을 다시 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TB007"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "공통 버튼",
+   "trigger": "Sort(F3), Filter(F4) 버튼",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "커서를 둔 그리드에 적용함",
+    "Condition, Reset Condition, Excel, Upload, Manual 버튼은 쓰지 않음",
+    "단축키는 커서가 그리드 안에 있을 때 동작함. F5 는 예외",
+    "Insert, Delete, Save 는 편집 중인 칸의 값을 넣은 뒤 실행함"
+   ],
+   "proc": [],
+   "result": [
+    "정렬, 필터 표시를 켜고 끔"
+   ],
+   "diff": "INSERT, DELETE, SAVE 권한이 없으면 그 버튼을 숨김",
+   "ids": []
+  }
+ ],
+ "excluded": {},
+ "grids": {
+  "levelOneMenu": {
+   "title": "Level 1",
+   "summary": [
+    "행 1건은 최상위 메뉴 1개. SORT_ORD 순으로 표시",
+    "고정 컬럼, Division 별 컬럼 차이 없음"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "새 행만",
+     "columns": [
+      "MNU_ID"
+     ],
+     "rule": "필수. 저장된 값은 바꿀 수 없음"
+    },
+    {
+     "name": "메뉴 이름",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_MSG_NM"
+     ],
+     "rule": "필수. Message Popup 에서 고름"
+    },
+    {
+     "name": "입력 값",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_DESC",
+      "MNU_URL",
+      "SORT_ORD",
+      "USE_YN"
+     ],
+     "rule": "MNU_DESC 는 선택, 나머지는 필수"
+    },
+    {
+     "name": "이력",
+     "edit": "입력 불가",
+     "columns": [
+      "CREATED_BY",
+      "CREATION_DATE",
+      "LAST_UPDATED_BY",
+      "LAST_UPDATE_DATE"
+     ],
+     "rule": "저장할 때 채움"
+    }
+   ],
+   "notes": {
+    "MNU_MSG_NM": "저장 값은 MNU_MSG_ID",
+    "USE_YN": "콤보 YesOrNo. 새 행 Y"
+   },
+   "unused": ""
+  },
+  "levelTwoMenu": {
+   "title": "Level 2",
+   "summary": [
+    "행 1건은 고른 Level 1 아래 메뉴 1개. SORT_ORD 순으로 표시",
+    "컬럼 고정 없음"
+   ],
+   "groups": [
+    {
+     "name": "상위 메뉴",
+     "edit": "입력 불가",
+     "columns": [
+      "LEVEL_ONE_MNU_ID"
+     ],
+     "rule": "새 행은 고른 Level 1 로 채움. UPPR_MNU_ID 로 저장"
+    },
+    {
+     "name": "키",
+     "edit": "새 행만",
+     "columns": [
+      "MNU_ID"
+     ],
+     "rule": "필수"
+    },
+    {
+     "name": "메뉴 이름",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_MSG_NM"
+     ],
+     "rule": "Level 1 그리드와 같음"
+    },
+    {
+     "name": "입력 값",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_DESC",
+      "MNU_URL",
+      "SORT_ORD",
+      "USE_YN"
+     ],
+     "rule": "MNU_DESC 만 선택 입력"
+    },
+    {
+     "name": "이력",
+     "edit": "입력 불가",
+     "columns": [
+      "CREATED_BY",
+      "CREATION_DATE",
+      "LAST_UPDATED_BY",
+      "LAST_UPDATE_DATE"
+     ],
+     "rule": "저장할 때 채움"
+    }
+   ],
+   "notes": {
+    "USE_YN": "콤보 YesOrNo"
+   },
+   "unused": ""
+  },
+  "levelThreeMenu": {
+   "title": "Level 3",
+   "summary": [
+    "행 1건은 화면 또는 팝업 메뉴 1개. SORT_ORD 순으로 표시",
+    "컬럼 고정 없음. MNU_MSG_ID, MNU_URL 은 숨김"
+   ],
+   "groups": [
+    {
+     "name": "상위 메뉴",
+     "edit": "입력 불가",
+     "columns": [
+      "LEVEL_ONE_MNU_ID",
+      "LEVEL_TWO_MNU_ID"
+     ],
+     "rule": "새 행은 고른 메뉴로 채움. LEVEL_TWO_MNU_ID 를 UPPR_MNU_ID 로 저장"
+    },
+    {
+     "name": "키",
+     "edit": "새 행만",
+     "columns": [
+      "MNU_ID"
+     ],
+     "rule": "필수. 화면ID"
+    },
+    {
+     "name": "메뉴 이름",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_MSG_NM"
+     ],
+     "rule": "Level 1 그리드와 같음"
+    },
+    {
+     "name": "화면 연결",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_DESC",
+      "ROUTE_PATH"
+     ],
+     "rule": "ROUTE_PATH 필수, MNU_DESC 선택"
+    },
+    {
+     "name": "메뉴 구분",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "MNU_TP_CD",
+      "UNIT_TP_CD",
+      "N01_ATR_CTN"
+     ],
+     "rule": "콤보에서 고름. N01_ATR_CTN 만 선택 입력"
+    },
+    {
+     "name": "순서, 사용",
+     "edit": "새 행, 기존 행",
+     "columns": [
+      "SORT_ORD",
+      "USE_YN"
+     ],
+     "rule": "필수"
+    },
+    {
+     "name": "이력",
+     "edit": "입력 불가",
+     "columns": [
+      "CREATED_BY",
+      "CREATION_DATE",
+      "LAST_UPDATED_BY",
+      "LAST_UPDATE_DATE"
+     ],
+     "rule": "저장할 때 채움"
+    }
+   ],
+   "notes": {
+    "MNU_TP_CD": "콤보 MenuType. POPUP 은 저장 때 전체 그룹 권한 추가",
+    "UNIT_TP_CD": "콤보 UnitType",
+    "N01_ATR_CTN": "라벨 System Cd. 콤보 LookupCommon, 구분 SYSTEM_CD. 조회 대상을 정함",
+    "USE_YN": "콤보 YesOrNo"
+   },
+   "unused": ""
+  }
+ }
+}

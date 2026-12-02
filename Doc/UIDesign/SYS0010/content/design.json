@@ -1,0 +1,164 @@
+{
+ "layout": [
+  {"file": "captures/SYS0010.png", "title": "메인 화면", "areas": [
+   {"no": 1, "x": 0.144, "y": 0.153, "name": "조회 조건", "desc": ["Lookup Type 입력칸, System 콤보, Active 콤보", "오른쪽에 Search(F5) 버튼"]},
+   {"no": 2, "x": 0.604, "y": 0.204, "name": "버튼", "desc": ["Insert(F8), Delete(F9), Save(F7), Sort(F3), Filter(F4)", "Condition(F6), Reset Condition(F10), Excel", "위아래 그리드가 같이 씀"]},
+   {"no": 3, "x": 0.213, "y": 0.204, "name": "Lookup Type 그리드", "desc": ["제목 옆에 건수를 표시함", "Lookup Type, System, Active, Segment1~5 제목에 필수 표시(빨간 점)", "입력할 수 있는 칸은 노란색임"]},
+   {"no": 4, "x": 0.213, "y": 0.769, "name": "Lookup Values 그리드", "desc": ["위에서 고른 Type 의 값과 건수를 표시함", "캡처는 ADD_DEMAND_PERIOD 3건. Segment1, Segment2 제목이 DIVISION_ID, ADD PERIOD 로 바뀜", "쓰지 않는 Segment3~5, Attribute1~15 는 숨김"]}
+  ]}
+ ],
+ "popups": [],
+ "conditions": [
+  {"place": "기본", "name": "Lookup Type", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "포함 검색. 앞뒤 공백을 빼고 대소문자를 구분하지 않음"},
+  {"place": "기본", "name": "System", "type": "콤보(단일)", "required": false, "default": "ALL", "source": "공통 Lookup 조회 Type SYSTEM", "behavior": "LOOKUP_GROUP 일치 조건. 조회 뒤 추가하는 Lookup Type 행의 System 기본값이 됨"},
+  {"place": "기본", "name": "Active", "type": "콤보(단일)", "required": false, "default": "Y", "source": "콤보 YesOrNo", "behavior": "VALID_YN 일치 조건. Lookup Type 에만 적용하고 Lookup Values 조회에는 쓰지 않음"}
+ ],
+ "functions": [
+  {
+   "category": "화면 열림", "name": "화면 열기", "trigger": "메뉴 Lookup", "when": "",
+   "checks": [],
+   "steps": ["두 그리드의 컬럼 메타를 읽음", "System, Active 콤보 목록을 읽음", "저장된 조회 조건이 있으면 조건을 채움. 저장분에 없는 조건은 빈 값으로 둠", "자동 조회 없음"],
+   "proc": [], "result": ["빈 그리드 2개 표시. 버튼 적용 대상은 Lookup Type 그리드"],
+   "diff": "SAVE 권한이 없으면 두 그리드가 읽기 전용. 권한 없는 Insert, Delete, Save 버튼은 숨김", "ids": []
+  },
+  {
+   "category": "조회", "name": "Lookup Type 조회", "trigger": "Search(F5) 버튼", "when": "버튼 권한 SEARCH",
+   "checks": [
+    {"msg": ["MSG00704"], "cond": "두 그리드 중 하나에 변경된 행이 있음", "action": "확인하면 변경을 되돌리고 조회, 취소하면 조회하지 않음"},
+    {"ids": ["TR004"], "cond": "조회 프로그램 오류", "action": "조회를 멈춤"}
+   ],
+   "steps": ["조건 3개를 조회 조건으로 확정함", "조건이 바로 앞 조회와 같으면 같은 조건으로 다시 조회함", "LOOKUP_TYPE 순 목록을 받음. 수정 키 LOOKUP_TYPE_KEY 를 같이 받음", "Lookup Values 를 비우고 컬럼 제목과 숨김을 처음 상태로 돌림", "컬럼 메타를 다시 읽어 관리자 변경을 반영함"],
+   "proc": ["PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER"], "result": ["Lookup Type 목록과 건수 표시"],
+   "diff": "", "ids": ["TB008", "TE002", "TE003", "TE004", "TE006"]
+  },
+  {
+   "category": "조회", "name": "Lookup Values 조회", "trigger": "Lookup Type 행 더블클릭", "when": "버튼 권한 SEARCH, 더블클릭한 행의 LOOKUP_TYPE 에 값이 있음",
+   "checks": [
+    {"ids": ["TR002"], "cond": "값 조회 프로그램 오류", "action": "값을 표시하지 않음"}
+   ],
+   "steps": ["고른 행의 SEGMENT1~5, ATTRIBUTE1~15 값으로 아래 컬럼 제목을 바꿈", "그 값이 빈 값, '-', '*' 이면 아래 컬럼을 숨김", "SEGMENT 제목에는 필수 표시를 붙임", "고른 LOOKUP_TYPE 으로 DISPLAY_SEQ, SEGMENT1~5 순 값을 조회함", "아래 그리드에 미저장 변경이 있어도 확인 없이 조회함"],
+   "proc": ["PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER_DETAIL"], "result": ["Lookup Values 목록과 건수 표시"],
+   "diff": "", "ids": ["TB004", "TE007"]
+  },
+  {
+   "category": "입력, 편집", "name": "셀 수정", "trigger": "입력할 수 있는 칸 편집, 붙여넣기", "when": "버튼 권한 SAVE",
+   "checks": [],
+   "steps": ["커서가 들어온 그리드를 Insert, Delete, Sort, Filter, Excel 의 대상으로 정함", "값이 바뀐 행에 M 표시를 함. 처음 값으로 되돌리면 M 을 지움", "Lookup Values 는 편집 전 Segment 값을 저장할 때까지 보관함", "새 행은 I 표시를 유지함"],
+   "proc": [], "result": ["바뀐 칸과 행 표시"],
+   "diff": "SAVE 권한이 없으면 편집할 수 없음", "ids": ["TE001", "TE005"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "Lookup Type 행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT, 마지막 커서가 Lookup Type 그리드",
+   "checks": [],
+   "steps": ["고른 행 위에 새 행을 넣음", "Active 는 Y, System 은 바로 앞 조회의 System 조건 값", "나머지는 빈 값이고 I 표시를 함"],
+   "proc": [], "result": ["새 행의 Lookup Type 입력 가능"],
+   "diff": "INSERT 권한이 없으면 버튼을 숨김", "ids": ["TB006"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "Lookup Values 행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT, 마지막 커서가 Lookup Values 그리드",
+   "checks": [
+    {"ids": ["TM002"], "cond": "더블클릭으로 고른 Lookup Type 이 없음", "action": "행을 넣지 않음"}
+   ],
+   "steps": ["고른 행 위에 I 표시한 새 행을 넣음", "Lookup Type 은 고른 Type, Segment1~5 는 '-', Active 는 Y, Display Seq 는 0"],
+   "proc": [], "result": ["새 행 입력 가능. Lookup Type 칸도 고칠 수 있음"],
+   "diff": "", "ids": ["TB002"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE, 마지막 커서가 있던 그리드에 고른 행이 있음",
+   "checks": [],
+   "steps": ["새 행이면 그리드에서 뺌", "기존 행이면 D 표시를 함. D 행에서 다시 누르면 표시를 지움", "고른 행이 없으면 변화 없음", "DB 삭제는 Save 때 함"],
+   "proc": [], "result": ["Lookup Type 의 D 행을 저장하면 그 Type 의 Lookup Values 도 지워짐"],
+   "diff": "DELETE 권한이 없으면 버튼을 숨김", "ids": ["TB001", "TB005"]
+  },
+  {
+   "category": "저장", "name": "저장 대상 정하기", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE",
+   "checks": [
+    {"text": "다른 영역에도 저장하지 않은 변경이 있습니다. 지금 선택한 영역만 저장합니다. 계속할까요?", "cond": "두 그리드에 변경된 행이 있음", "action": "확인하면 마지막 커서가 있던 쪽만 저장, 취소하면 저장하지 않음"},
+    {"msg": ["MSG00004"], "cond": "변경된 행이 없음", "action": "저장 프로그램을 부르지 않음"}
+   ],
+   "steps": ["툴바 대상 그리드에서 편집 중인 칸의 입력을 끝냄", "두 그리드의 I, M, D 행 수를 셈", "Lookup Values 에만 변경이 있으면 Lookup Values 를 저장함", "Lookup Type 에만 변경이 있으면 Lookup Type 을 저장함", "양쪽에 있으면 확인 뒤 마지막 커서가 있던 쪽을 저장함"],
+   "proc": [], "result": ["Lookup Type 저장 또는 Lookup Values 저장으로 이어짐"],
+   "diff": "SAVE 권한이 없으면 버튼을 숨김", "ids": []
+  },
+  {
+   "category": "저장", "name": "Lookup Type 저장", "trigger": "Save(F7) 버튼", "when": "저장 대상이 Lookup Type 그리드",
+   "checks": [
+    {"ids": ["TM003"], "cond": "변경된 행끼리 Lookup Type, Segment1~5 가 같음", "action": "저장을 멈춤"},
+    {"msg": ["MSG00429"], "cond": "입력할 수 있는 필수 칸이 빈 값", "action": "첫 1건의 컬럼 제목을 알리고 저장을 멈춤"},
+    {"ids": ["TR003", "TR006"], "cond": "저장, 이력 프로그램 오류. 기본 키 중복 포함", "action": "저장 전체를 취소하고 ERROR 로그를 남김"},
+    {"msg": ["MSG00002"], "cond": "Lookup Type 저장 성공", "action": "알림을 띄우고 조회했던 그리드를 다시 조회함"}
+   ],
+   "steps": ["변경된 행을 한 번에 저장 프로그램에 보냄", "저장하는 행을 SCM_ADM_LOOKUP_MASTER_H 에 먼저 추가함", "I 행은 SCM_ADM_LOOKUP_MASTER 에 추가함", "D 행은 LOOKUP_TYPE_KEY 로 찾아 지우고 같은 Type 의 Lookup Values 도 지움", "그 외 행은 LOOKUP_TYPE_KEY 로 찾아 수정함", "이름이 바뀐 행은 Lookup Values 의 LOOKUP_TYPE 도 바꿈. 화면에서는 기존 이름을 고칠 수 없음", "마지막에 COMMIT 함"],
+   "proc": ["PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER"], "result": ["Lookup Type 목록을 다시 표시함"],
+   "diff": "", "ids": ["TB007"]
+  },
+  {
+   "category": "저장", "name": "Lookup Values 저장", "trigger": "Save(F7) 버튼", "when": "저장 대상이 Lookup Values 그리드",
+   "checks": [
+    {"ids": ["TM003"], "cond": "변경된 행끼리 LOOKUP_TYPE, SEGMENT1~5 가 같음", "action": "알림만 띄우고 저장하지 않음"},
+    {"msg": ["MSG00429"], "cond": "새 행의 Lookup Type 또는 Active 가 빈 값", "action": "저장하지 않음. Segment 빈 값은 확인하지 않음"},
+    {"ids": ["TR001", "TR005"], "cond": "값 저장, 이력 프로그램 오류. 기본 키 중복 포함", "action": "보낸 행 저장을 취소하고 ERROR 로그를 남김"},
+    {"ids": ["TM001"], "cond": "Lookup Values 저장 성공", "action": "알림을 띄우고 두 그리드를 다시 조회함"}
+   ],
+   "steps": ["빈 Display Seq 를 0 으로 바꾸고 편집 전 Segment 값을 SEGMENT1_KEY~SEGMENT5_KEY 로 붙임", "저장하는 행을 SCM_ADM_LOOKUP_MASTER_DETAIL_H 에 먼저 추가함", "빈 Segment 는 '/' 로 바꿈", "I 행은 SCM_ADM_LOOKUP_MASTER_DETAIL 에 추가함", "D 행은 LOOKUP_TYPE 과 편집 전 Segment 값으로 찾아 지움", "그 외 행은 같은 키로 찾아 수정함", "COMMIT 함. 저장 후처리 프로그램은 부르지 않음"],
+   "proc": ["PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL"], "result": ["고른 Type 의 값 목록을 다시 표시함"],
+   "diff": "", "ids": ["TB003"]
+  },
+  {
+   "category": "화면 공통", "name": "Sort, Filter, Excel", "trigger": "Sort(F3), Filter(F4), Excel 버튼", "when": "",
+   "checks": [],
+   "steps": ["마지막 커서가 있던 그리드에 적용함. 화면을 연 직후는 Lookup Type 그리드", "Sort, Filter 는 고른 컬럼의 정렬, 필터를 켜고 끔", "Excel 파일 이름은 Lookup_날짜_시각", "단축키는 그 그리드 안에 커서가 있을 때 동작함. F5 는 예외"],
+   "proc": [], "result": ["Lookup Type 건수는 필터 결과를 반영하고 Lookup Values 건수는 조회 건수를 표시함"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "화면 공통", "name": "조회 조건 저장과 초기화", "trigger": "Condition(F6), Reset Condition(F10) 버튼", "when": "",
+   "checks": [
+    {"msg": ["MSG00010"], "cond": "Condition 저장 성공", "action": "알림만 띄움"},
+    {"msg": ["MSG00009"], "cond": "Reset Condition 을 누름", "action": "확인하면 저장분을 지움"},
+    {"msg": ["MSG00011"], "cond": "저장분 초기화 성공 또는 Condition 저장 실패", "action": "두 때에 같은 메시지 번호를 씀"}
+   ],
+   "steps": ["Condition 은 조건 3개 중 빈 값이 아닌 값을 사용자, 화면별로 저장함", "Reset Condition 은 저장분만 지움"],
+   "proc": [], "result": ["초기화 뒤 화면의 조건 값과 그리드는 그대로임"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "화면 공통", "name": "화면 닫기 확인과 영역 조절", "trigger": "탭 닫기, Search Area 스위치, 두 그리드 경계", "when": "",
+   "checks": [
+    {"msg": ["MSG00703"], "cond": "변경된 행이 있는 탭을 닫음", "action": "확인하면 변경을 버리고 닫음"}
+   ],
+   "steps": ["Search Area 스위치로 조회 조건을 접고 폄", "그리드 경계를 끌어 높이를 바꿈. 처음 비율 70 대 30, 최소 20 과 15"],
+   "proc": [], "result": [],
+   "diff": "", "ids": []
+  }
+ ],
+ "excluded": {},
+ "grids": {
+  "lookupMaster": {
+   "title": "Lookup Type",
+   "summary": ["행 = Lookup Type 1건. 표시 컬럼 28개, 고정 컬럼 없음", "조회 순서는 LOOKUP_TYPE 순", "수정 키 LOOKUP_TYPE_KEY 는 조회 결과에만 있고 컬럼 메타에 없음"],
+   "groups": [
+    {"name": "키", "edit": "신규 행만 입력(필수)", "columns": ["LOOKUP_TYPE"], "rule": "기본 키. 기존 행의 이름은 고칠 수 없음"},
+    {"name": "기준 정보", "edit": "입력 가능", "columns": ["DESCRIPTION", "LOOKUP_GROUP", "VALID_YN"], "rule": "System, Active 는 콤보이고 필수"},
+    {"name": "Segment 제목", "edit": "입력 가능(필수)", "columns": ["SEGMENT1", "SEGMENT2", "SEGMENT3", "SEGMENT4", "SEGMENT5"], "rule": "Lookup Values 의 Segment 컬럼 제목. 쓰지 않으면 '-' 입력"},
+    {"name": "Attribute 제목", "edit": "입력 가능(선택)", "columns": ["ATTRIBUTE1", "ATTRIBUTE2", "ATTRIBUTE3", "ATTRIBUTE4", "ATTRIBUTE5", "ATTRIBUTE6", "ATTRIBUTE7", "ATTRIBUTE8", "ATTRIBUTE9", "ATTRIBUTE10", "ATTRIBUTE11", "ATTRIBUTE12", "ATTRIBUTE13", "ATTRIBUTE14", "ATTRIBUTE15"], "rule": "Lookup Values 의 Attribute 컬럼 제목. 비우면 숨김. 150자까지 저장"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "저장 프로그램이 사용자와 시각을 넣음"}
+   ],
+   "notes": {"DESCRIPTION": "선택 입력", "LOOKUP_GROUP": "제목 System. 콤보 SYSTEM", "VALID_YN": "제목 Active. 콤보 YesOrNo, 새 행 Y"},
+   "unused": ""
+  },
+  "lookupDetail": {
+   "title": "Lookup Values",
+   "summary": ["행 = 고른 Lookup Type 의 값 1건. 컬럼 메타의 표시 컬럼 28개, 고정 컬럼 없음", "Segment, Attribute 는 고른 Type 의 값에 따라 제목이 바뀌거나 숨겨짐", "조회 순서는 DISPLAY_SEQ, SEGMENT1~5 순. 빈 DISPLAY_SEQ 가 먼저 나옴", "기본 키는 LOOKUP_TYPE, SEGMENT1~5"],
+   "groups": [
+    {"name": "Type", "edit": "신규 행만 입력(필수)", "columns": ["LOOKUP_TYPE"], "rule": "새 행은 고른 Type 이 채워짐"},
+    {"name": "Segment 값", "edit": "입력 가능", "columns": ["SEGMENT1", "SEGMENT2", "SEGMENT3", "SEGMENT4", "SEGMENT5"], "rule": "제목에 필수 표시가 있으나 저장할 때 빈 값을 확인하지 않음. 빈 값은 '/' 저장, 새 행은 '-'"},
+    {"name": "사용 여부, 순서, 설명", "edit": "입력 가능", "columns": ["VALID_YN", "DISPLAY_SEQ", "DESCRIPTION"], "rule": "Active 만 필수"},
+    {"name": "Attribute 값", "edit": "입력 가능(선택)", "columns": ["ATTRIBUTE1", "ATTRIBUTE2", "ATTRIBUTE3", "ATTRIBUTE4", "ATTRIBUTE5", "ATTRIBUTE6", "ATTRIBUTE7", "ATTRIBUTE8", "ATTRIBUTE9", "ATTRIBUTE10", "ATTRIBUTE11", "ATTRIBUTE12", "ATTRIBUTE13", "ATTRIBUTE14", "ATTRIBUTE15"], "rule": "고른 Type 의 Attribute 제목이 있는 컬럼만 보임"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "추가, 수정 때 저장 프로그램이 채움"}
+   ],
+   "notes": {"VALID_YN": "제목 Active. Y, N 콤보", "DISPLAY_SEQ": "숫자. 빈 값은 0 으로 저장"},
+   "unused": ""
+  }
+ }
+}

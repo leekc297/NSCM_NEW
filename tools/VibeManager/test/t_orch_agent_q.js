@@ -62,7 +62,7 @@ const idle = async (ms = 15000) => { const t0 = Date.now(); while (Date.now() - 
   // 7) writeJson 실패는 false 를 돌려주고 오류 기록(vm_errors.jsonl)에 남김
   const errF = path.join(vibeDir, 'orch', 'vm_errors.jsonl'); const errN = () => { try { return fs.readFileSync(errF, 'utf8').split('\n').filter(x => /writeJson/.test(x)).length; } catch { return 0; } };
   const e0 = errN(); const realWrite = fs.writeFileSync;
-  fs.writeFileSync = (f, ...a) => { if (/_R1_TWJ0001\.json$/.test(String(f))) { const e = new Error('EPERM: operation not permitted, open'); e.code = 'EPERM'; throw e; } return realWrite(f, ...a); };
+  fs.writeFileSync = (f, ...a) => { if (/_R1_TWJ0001\.json(?:\.\d+\.t)?$/.test(String(f))) { const e = new Error('EPERM: operation not permitted, open'); e.code = 'EPERM'; throw e; } return realWrite(f, ...a); };
   let wj; try { wj = watch.raise('R1', { screen: 'TWJ0001', title: 'writeJson 실패 시험' }); } finally { fs.writeFileSync = realWrite; }
   chk('writeJson 실패 = 사건 파일 없음 + 오류 기록 1건', !!wj && !watch.get(wj.id) && errN() === e0 + 1, `기록=${errN() - e0}`);
   agent.dispose(); watch.dispose(); st.dispose(); await sleep(150); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

@@ -1,0 +1,96 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,chkSum,DMF0082_FcstNPrice_Mgmt.chkSum,체크박스,DMF0082_FcstNPrice_Mgmt:36
+AC002,C,cboQty,DMF0082_FcstNPrice_Mgmt.cboQty,체크박스,DMF0082_FcstNPrice_Mgmt:37
+AC003,C,btnMeasure,DMF0082_FcstNPrice_Mgmt.btnMeasure,버튼,DMF0082_FcstNPrice_Mgmt:38
+AC004,C,btnColumn,DMF0082_FcstNPrice_Mgmt.btnColumn,버튼,DMF0082_FcstNPrice_Mgmt:39
+AC005,C,cboBucketType,DMF0082_FcstNPrice_Mgmt.cboBucketType,콤보,DMF0082_FcstNPrice_Mgmt:40
+AC006,C,drpPeriod,DMF0082_FcstNPrice_Mgmt.drpPeriod,기간,DMF0082_FcstNPrice_Mgmt:41
+AC007,C,clbSalesSite,DMF0082_FcstNPrice_Mgmt.clbSalesSite,다중 선택,DMF0082_FcstNPrice_Mgmt:42
+AC008,C,clbBizType,DMF0082_FcstNPrice_Mgmt.clbBizType,다중 선택,DMF0082_FcstNPrice_Mgmt:43
+AC009,C,clbCustomer,DMF0082_FcstNPrice_Mgmt.clbCustomer,다중 선택,DMF0082_FcstNPrice_Mgmt:44
+AC010,C,clbTeam,DMF0082_FcstNPrice_Mgmt.clbTeam,다중 선택,DMF0082_FcstNPrice_Mgmt:45
+AC011,C,clbDivision,DMF0082_FcstNPrice_Mgmt.clbDivision,콤보,DMF0082_FcstNPrice_Mgmt:46
+AC012,C,txtVersion,DMF0082_FcstNPrice_Mgmt.txtVersion,여러 줄 입력,DMF0082_FcstNPrice_Mgmt:47
+AC013,C,btnSavePricePeriod,DMF0082_FcstNPrice_Mgmt.btnSavePricePeriod,버튼,DMF0082_FcstNPrice_Mgmt:48
+AC014,C,txtItemId,DMF0082_FcstNPrice_Mgmt.txtItemId,여러 줄 입력,DMF0082_FcstNPrice_Mgmt:49
+AC015,C,btnItemId,DMF0082_FcstNPrice_Mgmt.btnItemId,버튼,DMF0082_FcstNPrice_Mgmt:50
+AC016,C,btnVersion,DMF0082_FcstNPrice_Mgmt.btnVersion,버튼,DMF0082_FcstNPrice_Mgmt:51
+AC017,C,btnExchangeRate,DMF0082_FcstNPrice_Mgmt.btnExchangeRate,버튼,DMF0082_FcstNPrice_Mgmt:52
+AC018,C,spdMain,DMF0082_FcstNPrice_Mgmt.spdMain,그리드,DMF0082_FcstNPrice_Mgmt:77
+AC019,C,spdMain_Sheet1,DMF0082_FcstNPrice_Mgmt.spdMain_Sheet1,그리드,DMF0082_FcstNPrice_Mgmt:78
+AE001,E,chkSum_CheckedChanged,DMF0082_FcstNPrice_Mgmt.chkSum CheckedChanged,처리 함수 chkSum_CheckedChanged,DMF0082_FcstNPrice_Mgmt.InitializeComponent:209
+AE002,E,btnMeasure_Click,DMF0082_FcstNPrice_Mgmt.btnMeasure Click,처리 함수 btnMeasure_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:283
+AE003,E,btnColumn_Click,DMF0082_FcstNPrice_Mgmt.btnColumn Click,처리 함수 btnColumn_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:321
+AE004,E,cboBucketType_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.cboBucketType SelectedIndexChanged,처리 함수 cboBucketType_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.InitializeComponent:358
+AE005,E,cboBucketType_Click,DMF0082_FcstNPrice_Mgmt.cboBucketType Click,처리 함수 cboBucketType_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:359
+AE006,E,clbCustomer_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.clbCustomer SelectedIndexChanged,처리 함수 clbCustomer_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.InitializeComponent:519
+AE007,E,clbTeam_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.clbTeam SelectedIndexChanged,처리 함수 clbTeam_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.InitializeComponent:559
+AE008,E,clbDivision_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.clbDivision Click,처리 함수 clbDivision_SelectedIndexChanged,DMF0082_FcstNPrice_Mgmt.InitializeComponent:594
+AE009,E,btnSavePricePeriod_Click,DMF0082_FcstNPrice_Mgmt.btnSavePricePeriod Click,처리 함수 btnSavePricePeriod_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:666
+AE010,E,btnItemId_Click,DMF0082_FcstNPrice_Mgmt.btnItemId Click,처리 함수 btnItemId_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:736
+AE011,E,btnVersion_Click,DMF0082_FcstNPrice_Mgmt.btnVersion Click,처리 함수 btnVersion_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:773
+AE012,E,txtVersion_KeyDown,DMF0082_FcstNPrice_Mgmt.btnVersion KeyDown,처리 함수 txtVersion_KeyDown,DMF0082_FcstNPrice_Mgmt.InitializeComponent:774
+AE013,E,btnExchangeRate_Click,DMF0082_FcstNPrice_Mgmt.btnExchangeRate Click,처리 함수 btnExchangeRate_Click,DMF0082_FcstNPrice_Mgmt.InitializeComponent:811
+AE014,E,spdMain_ClipboardPasted,DMF0082_FcstNPrice_Mgmt.spdMain ClipboardPasted,처리 함수 spdMain_ClipboardPasted,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1142
+AE015,E,spdMain_LeaveCell,DMF0082_FcstNPrice_Mgmt.spdMain LeaveCell,처리 함수 spdMain_LeaveCell,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1143
+AE016,E,spdMain_CellDoubleClick,DMF0082_FcstNPrice_Mgmt.spdMain CellDoubleClick,처리 함수 spdMain_CellDoubleClick,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1144
+AE017,E,spdMain_ComboSelChange,DMF0082_FcstNPrice_Mgmt.spdMain ComboSelChange,처리 함수 spdMain_ComboSelChange,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1145
+AE018,E,spdMain_EditChange,DMF0082_FcstNPrice_Mgmt.spdMain EditChange,처리 함수 spdMain_EditChange,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1146
+AE019,E,spdMain_TopChange,DMF0082_FcstNPrice_Mgmt.spdMain TopChange,처리 함수 spdMain_TopChange,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1147
+AE020,E,spdMain_KeyUp,DMF0082_FcstNPrice_Mgmt.spdMain KeyUp,처리 함수 spdMain_KeyUp,DMF0082_FcstNPrice_Mgmt.InitializeComponent:1148
+AE021,E,Form_Load,DMF0082_FcstNPrice_Mgmt.this Load,처리 함수 Form_Load,DMF0082_FcstNPrice_Mgmt..ctor:308
+AE022,E,spdMain_Changed,DMF0082_FcstNPrice_Mgmt.dsdm Changed,처리 함수 spdMain_Changed,DMF0082_FcstNPrice_Mgmt.DefineProperty:412
+AS001,S,DM.DMF0082_GET_SPREAD_TITLE,DM.DMF0082_GET_SPREAD_TITLE,"SP DMF0082_GET_SPREAD_TITLE EXEC:DMF0082_GET_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M",DMF0082_FcstNPrice_Mgmt.GetSpdTitle:438
+AS002,S,DM.DMF0082_GET_MAIN_DATA,DM.DMF0082_GET_MAIN_DATA,"SP DMF0082_GET_MAIN_DATA EXEC:DMF0082_GET_MAIN_DATA, SELECT:SCM_MST_TITLESET_USER, INSERT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, SELECT:SCM_MST_SHEET_MEASURE, SELECT:SCM_SYS_CALENDAR_M, CREATE:#T_VERSION, INSERT:#T_VERSION, REF:FN_NEXT_DAY, SELECT:DM_MST_VERSION, REF:STRING_SPLIT, SELECT:SCP_PLN_INTERFACE_YN, CREATE:#TEMPSITEITEMALL, INSERT:#TEMP_DM_MST_ITEM_SINGLE_ORI_V, SELECT:SCM_",DMF0082_FcstNPrice_Mgmt.FindData:1723
+AS003,S,CommonData.CommonDataList [code=DefaultBucketDay],CommonData.CommonDataList [code=DefaultBucketDay], ,DMF0082_FcstNPrice_Mgmt.FindData:1773
+AS004,S,DM.DMF0082_SAVE_MAIN_DATA,DM.DMF0082_SAVE_MAIN_DATA,"SP DMF0082_SAVE_MAIN_DATA EXEC:DMF0082_SAVE_MAIN_DATA, EXEC:PR_DM_SYS_LOG_BATCH, CREATE:#T_MAIN, CREATE:#T_PRICE, CREATE:#T_FCST, CREATE:#TEMP_EXCEPTION_BIZ_TYPE, CREATE:#TEMP_EXCEPTION_ITEM_LIST, INSERT:#T_MAIN, SELECT:#T_MAIN, INSERT:#TEMP_DAYINFO, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:#TEMP_DAYINFO, REF:FN_NEXT_DAY, INSERT:#T_PRICE, SELECT:DM_PLN_CFM_SELLING_PRI",DMF0082_FcstNPrice_Mgmt.SaveData:2145
+AS005,S,DM.UP_FX_GetCommonDataList_DM,DM.UP_FX_GetCommonDataList_DM,"SP UP_FX_GETCOMMONDATALIST_DM EXEC:UP_FX_GETCOMMONDATALIST_DM, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_SITE, REF:STRING_SPLIT, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SHEET_MEASURE, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@UP_FX_GETCOMMONDATALIST_DM, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_SITE_ITE",DMF0082_FcstNPrice_Mgmt.InsertRow:2528
+AS006,S,CommonData.CommonDataList [code=EndCustomerByDivision40],CommonData.CommonDataList [code=EndCustomerByDivision40], ,DMF0082_FcstNPrice_Mgmt.InsertRow:2579
+AS007,S,CommonData.CommonDataList [code=CELL_PROD_SITE_ID],CommonData.CommonDataList [code=CELL_PROD_SITE_ID], ,DMF0082_FcstNPrice_Mgmt.InsertRow:2625
+AS008,S,CommonData.CommonDataList [code=CURRENCY_LIST],CommonData.CommonDataList [code=CURRENCY_LIST], ,DMF0082_FcstNPrice_Mgmt.InsertRow:2629
+AS009,S,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,"SP SCM0001_GET_BIZ_TYPE_BY_DIVISION EXEC:SCM0001_GET_BIZ_TYPE_BY_DIVISION, SELECT:SCM_MST_PROJECT, REF:VALUE, REF:NODES",DMF0082_FcstNPrice_Mgmt.GetBizTypebyDivision:3086
+AS010,S,DM.PR_GET_DAY_RANGE,DM.PR_GET_DAY_RANGE,"SP PR_GET_DAY_RANGE EXEC:PR_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE",DMF0082_FcstNPrice_Mgmt.GetDayRange:3103
+AS011,S,DM.DMF0082_POPUP_GET_FUTUREPRICE_INFO,DM.DMF0082_POPUP_GET_FUTUREPRICE_INFO,"SP DMF0082_POPUP_GET_FUTUREPRICE_INFO EXEC:DMF0082_POPUP_GET_FUTUREPRICE_INFO, SELECT:DM_MST_EXCHANGE_RATE",DMF0082_FcstNPrice_Mgmt.GetFuturePriceInfo:3166
+AS012,S,DM.DMF0003_GET_BUCKET_TYPE_CODE,DM.DMF0003_GET_BUCKET_TYPE_CODE,"SP DMF0003_GET_BUCKET_TYPE_CODE EXEC:DMF0003_GET_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0082_FcstNPrice_Mgmt.GetBucketType:3230
+AS013,S,DM.DMF0003_GET_MKT_FCST_COMPARE_POPUP,DM.DMF0003_GET_MKT_FCST_COMPARE_POPUP,"SP DMF0003_GET_MKT_FCST_COMPARE_POPUP EXEC:DMF0003_GET_MKT_FCST_COMPARE_POPUP, EXEC:PR_SCM_SYS_LOG_BATCH, INSERT:#TEMP_DM_SSP, SELECT:DM_PLN_MKT_FCST, REF:FN_SPLITSTRING, SELECT:#TEMP_DM_SSP, SELECT:DM_PLN_MKT_FCST_CONFIRM, INSERT:SCM_SYS_LOG_BATCH",DMF0082_FcstNPrice_Mgmt.spdMain_CellDoubleClick:3658
+AB001,B,OnShown,DMF0082_FcstNPrice_Mgmt.OnShown,CALL_LOCAL:1 EXPR:1 BRANCH:1 VALUE_SET:1,DMF0082_FcstNPrice_Mgmt.OnShown
+AB002,B,FindButton,DMF0082_FcstNPrice_Mgmt.FindButton,LOCAL:64 EXPR:63 DATA_OP:46 BRANCH:25 GRID_SET:24 FLAG:23 GRID_INIT:16 UI_MISC:13 CALL_LOCAL:12 UI_PROP:9 ENDPOINT:9 RETURN:8 FLOW:6 STATE_RESET:6 MESSAGE:5 RESOURCE:4 CALL_EXT:4 LOG:3 POPUP:2 GRID_STYLE:2 COMBO_DATA:1 GRID_BIND:1 GRID_LOCK:1,DMF0082_FcstNPrice_Mgmt.FindButton
+AB003,B,InsertButton,DMF0082_FcstNPrice_Mgmt.InsertButton,LOCAL:66 BRANCH:50 UI_MISC:25 EXPR:21 GRID_SET:17 FLOW:15 CALL_EXT:9 GRID_COMBO:9 DATA_OP:9 FLAG:7 UI_PROP:7 RETURN:6 CALL_LOCAL:6 GRID_LOCK:5 COMBO_DATA:4 VALUE_SET:3 ENDPOINT:2 STATE:1 GRID_STYLE:1 RESOURCE:1,DMF0082_FcstNPrice_Mgmt.InsertButton
+AB004,B,DeleteButton,DMF0082_FcstNPrice_Mgmt.DeleteButton,LOCAL:86 BRANCH:45 DATA_OP:27 RETURN:26 EXPR:19 CALL_LOCAL:6 MESSAGE:5 CALL_EXT:3 GRID_SET:3 GRID_STYLE:1 FLOW:1 UI_MISC:1,DMF0082_FcstNPrice_Mgmt.DeleteButton
+AB005,B,EditButton,DMF0082_FcstNPrice_Mgmt.EditButton,BRANCH:22 LOCAL:15 FLOW:15 GRID_LOCK:7 EXPR:4 RETURN:3 UI_MISC:3 MESSAGE:2 GRID_SET:2 GRID_STYLE:2 FLAG:1 CALL_LOCAL:1 DATA_OP:1,DMF0082_FcstNPrice_Mgmt.EditButton
+AB006,B,SaveButton,DMF0082_FcstNPrice_Mgmt.SaveButton,LOCAL:159 EXPR:90 DATA_OP:71 BRANCH:44 FLAG:27 GRID_SET:24 GRID_INIT:16 RETURN:15 CALL_LOCAL:14 MESSAGE:14 UI_MISC:14 ENDPOINT:11 UI_PROP:10 STATE_RESET:8 FLOW:8 RESOURCE:5 CALL_EXT:5 POPUP:4 GRID_STYLE:3 LOG:3 COMBO_DATA:1 GRID_BIND:1 GRID_LOCK:1,DMF0082_FcstNPrice_Mgmt.SaveButton
+AB007,B,ExcelButton,DMF0082_FcstNPrice_Mgmt.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0082_FcstNPrice_Mgmt.ExcelButton
+AP001,P,DM0002_TitleSetForm_Popup,DM0002_TitleSetForm_Popup,,DMF0082_FcstNPrice_Mgmt.btnColumn_Click:3426
+AP002,P,DMF0000_ExchangeRatePopup,DMF0000_ExchangeRatePopup,,DMF0082_FcstNPrice_Mgmt.btnExchangeRate_Click:3142
+AP003,P,DM0002_ItembyDivisionPopupEx,DM0002_ItembyDivisionPopupEx,,DMF0082_FcstNPrice_Mgmt.btnItemId_Click:3383
+AP004,P,DMF0082_SaveSalesFuturePrice_Popup,DMF0082_SaveSalesFuturePrice_Popup,,DMF0082_FcstNPrice_Mgmt.btnSavePricePeriod_Click:3469
+AP005,P,SCM0002_VersionByWaterfallPopup,SCM0002_VersionByWaterfallPopup,,DMF0082_FcstNPrice_Mgmt.btnVersion_Click:3404
+AP006,P,DMF0003_SspSyncComparePopUp,DMF0003_SspSyncComparePopUp,"else of (e.ColumnHeader) ▸ if ((sBucketType == BucketType.Daily && sColName.IndexOf(""D_"") == 0) || (sBucketType == BucketType.Weekly && sColName.IndexO…) ▸ if (sDivision == ""40"" && sMeasure == ""MKT_FCST"" && (siMain.ActiveSheet.Cells[e.Row, iCol].BackColor == Color.PaleGreen || si…)",DMF0082_FcstNPrice_Mgmt.spdMain_CellDoubleClick:3697
+AP007,P,SCM0002_ProjectbyDivisionPopupEx,SCM0002_ProjectbyDivisionPopupEx,else of (e.ColumnHeader) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.Project)),DMF0082_FcstNPrice_Mgmt.spdMain_CellDoubleClick:3735
+AM001,M,MSG00464,DMF0082_FcstNPrice_Mgmt.DeleteButton MSG00464,"else of (sAction == ""D"") ▸ else of (sAction == ""I"") ▸ if (sMeasure == ""MKT_FCST"" || sMeasure == ""VMI_In_Req"" || sMeasure == ""SCM_FCST"" || sMeasure == ""LOC"") ▸ if (sMeasure == ""SCM_FCST"" && bEDIT_AUTH_SCM_FCST == false)",DMF0082_FcstNPrice_Mgmt.DeleteButton:804
+AM002,M,MSG00113,DMF0082_FcstNPrice_Mgmt.EditButton MSG00113,"if (this.fps != null) ▸ try ▸ if (clbDivision.ControlValues == ""40"") ▸ if (siMain.GetColumnIndex(DefColumns.Division) < 0 || siMain.GetColumnIndex(DefColumns.Customer) < 0 || siMain.GetColumnInde…)",DMF0082_FcstNPrice_Mgmt.EditButton:1552
+AM003,M,MSG00259,DMF0082_FcstNPrice_Mgmt.EditButton MSG00259,if (this.fps != null) ▸ try ▸ if ((dtWeek == null) || (dtWeek.Rows.Count == 0)),DMF0082_FcstNPrice_Mgmt.EditButton:1561
+AM004,M,MSG00097,DMF0082_FcstNPrice_Mgmt.FindData MSG00097,"try ▸ if (sDivision == """")",DMF0082_FcstNPrice_Mgmt.FindData:1674
+AM005,M,MSG00283,DMF0082_FcstNPrice_Mgmt.FindData MSG00283,"try ▸ if (txtVersion.Text.Trim() == """")",DMF0082_FcstNPrice_Mgmt.FindData:1682
+AM006,M,MSG00108,DMF0082_FcstNPrice_Mgmt.FindData MSG00108,try ▸ if (int.Parse(sPeriod[0]) > int.Parse(sPeriod[1])),DMF0082_FcstNPrice_Mgmt.FindData:1695
+AM007,M,MSG00164,DMF0082_FcstNPrice_Mgmt.FindData MSG00164,try ▸ if (drpPeriod.Value1.AddYears(3) < drpPeriod.Value2),DMF0082_FcstNPrice_Mgmt.FindData:1701
+AM008,M,MSG00002,DMF0082_FcstNPrice_Mgmt.SaveData MSG00002,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (bInputCheck2),DMF0082_FcstNPrice_Mgmt.SaveData:2057
+AM009,M,MSG00043,DMF0082_FcstNPrice_Mgmt.SaveData MSG00043,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (!bInputCheck),DMF0082_FcstNPrice_Mgmt.SaveData:2064
+AM010,M,MSG00449,DMF0082_FcstNPrice_Mgmt.SaveData MSG00449,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (!bInputCheck),DMF0082_FcstNPrice_Mgmt.SaveData:2070
+AM011,M,MSG00012,DMF0082_FcstNPrice_Mgmt.SaveData MSG00012,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (iCount > 0),DMF0082_FcstNPrice_Mgmt.SaveData:2129
+AM012,M,MSG00004,DMF0082_FcstNPrice_Mgmt.SaveData MSG00004,"if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (iCount > 0) ▸ try ▸ if (response.DataSet.Tables.Count > 0) ▸ if (response.DataSet.Tables[0].Columns.Contains(""RESULT_CODE"") && response.DataSet.Tables[0].Rows[0][""RESULT_CODE""].ToString…)",DMF0082_FcstNPrice_Mgmt.SaveData:2172
+AM013,M,MSG00002,DMF0082_FcstNPrice_Mgmt.ValidationCheck MSG00002,if (bPasteContinue),DMF0082_FcstNPrice_Mgmt.ValidationCheck:7631
+AM014,M,MSG00142,DMF0082_FcstNPrice_Mgmt.btnExchangeRate_Click MSG00142,if (!siMain.IsLock(siMain.SheetName)),DMF0082_FcstNPrice_Mgmt.btnExchangeRate_Click:3122
+AM015,M,MSG00408,DMF0082_FcstNPrice_Mgmt.btnSavePricePeriod_Click MSG00408,if (!siMain.IsLock(siMain.SheetName)),DMF0082_FcstNPrice_Mgmt.btnSavePricePeriod_Click:3464
+AM016,M,MSG00227,DMF0082_FcstNPrice_Mgmt.cboBucketType_Click MSG00227,"for (iRow <= siMain.GetMaxRowIndex()) ▸ if (siMain.GetText(iRow, 0) == CAppSetting.FlagI)",DMF0082_FcstNPrice_Mgmt.cboBucketType_Click:3367
+AM017,M,MSG00260,DMF0082_FcstNPrice_Mgmt.spdMain_Changed MSG00260,"try ▸ switch (e.Type) case FarPoint.Win.Spread.Model.SheetDataModelEventType.CellsUpdated: ▸ if (siMain.GetValue(e.Row, siMain.GetColumnIndex(CAppSetting.StringAction)).ToString() == ""I"") ▸ if (e.Column <= siMain.GetColumnIndex(DefColumns.MEASURE)) ▸ if (iDouble >= 2)",DMF0082_FcstNPrice_Mgmt.spdMain_Changed:5953
+AL001,L,Draw.LockColumn,"DMF0082_FcstNPrice_Mgmt.Draw siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",if (ds.Tables[0] != null),DMF0082_FcstNPrice_Mgmt.Draw:1812
+AL002,L,EditButton.SetLockFlag,"DMF0082_FcstNPrice_Mgmt.EditButton siMain.SetLockFlag(sv.SheetName, false)",if (this.fps != null) ▸ try ▸ if (sv.Columns[xCol1].Visible == false),DMF0082_FcstNPrice_Mgmt.EditButton:1573
+AL003,L,EditButton.LockColumn2,"DMF0082_FcstNPrice_Mgmt.EditButton siMain.LockColumn2(xCol1 + 1, sv.Columns.Count - 1, true)",if (this.fps != null) ▸ try ▸ else of (sv.Columns[xCol1].Visible == false),DMF0082_FcstNPrice_Mgmt.EditButton:1579
+AL004,L,EditButton.SetLockFlag,"DMF0082_FcstNPrice_Mgmt.EditButton siMain.SetLockFlag(sv.SheetName, true)",if (this.fps != null) ▸ try ▸ else of (sv.Columns[xCol1].Visible == false),DMF0082_FcstNPrice_Mgmt.EditButton:1581
+AL005,L,InsertRow.LockRange2,"DMF0082_FcstNPrice_Mgmt.InsertRow siMain.LockRange2(iActRow, siMain.GetColumnIndex(sColName), iRowCount, siMain.Ge",if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ foreach (string sColName in arrEditColList),DMF0082_FcstNPrice_Mgmt.InsertRow:2751
+AL006,L,SetLockRange.LockRange2,"DMF0082_FcstNPrice_Mgmt.SetLockRange siMain.LockRange2(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siM",for (iRow <= iEndRow) ▸ if (sAction == CAppSetting.StringI),DMF0082_FcstNPrice_Mgmt.SetLockRange:9253
+AL007,L,SetLockRange.LockRange2,"DMF0082_FcstNPrice_Mgmt.SetLockRange siMain.LockRange2(iRow, idx, iRow, idx, bLockFlag, true)","for (iRow <= iEndRow) ▸ foreach (int idx in list_Edit_Target_Idx) ▸ switch (sMeasure) case ""LOC"":",DMF0082_FcstNPrice_Mgmt.SetLockRange:9261
+AL008,L,spdMain_Changed.LockRange2,"DMF0082_FcstNPrice_Mgmt.spdMain_Changed siMain.LockRange2(e.Row, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, e.Row, s","try ▸ switch (e.Type) case FarPoint.Win.Spread.Model.SheetDataModelEventType.CellsUpdated: ▸ if (siMain.GetValue(e.Row, siMain.GetColumnIndex(CAppSetting.StringAction)).ToString() == ""I"") ▸ if (sColName == ""CURRENCY"" || sColName == ""MEASURE"") ▸ if (sColName == ""MEASURE"")",DMF0082_FcstNPrice_Mgmt.spdMain_Changed:5657
+AL009,L,spdMain_ComboSelChange.LockRange,"DMF0082_FcstNPrice_Mgmt.spdMain_ComboSelChange siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.PlantSi","if (e.Column == siMain.GetColumnIndex(DefColumns.Division)) ▸ if (sDivision != null && sDivision != """" && sDivision.Substring(0, 2) == ""81"")",DMF0082_FcstNPrice_Mgmt.spdMain_ComboSelChange:8250
+AL010,L,spdMain_ComboSelChange.LockRange,"DMF0082_FcstNPrice_Mgmt.spdMain_ComboSelChange siMain.LockRange(siMain.ActiveRowIndex, siMain.GetColumnIndex(DefColumns.PlantSi","if (e.Column == siMain.GetColumnIndex(DefColumns.Division)) ▸ else of (sDivision != null && sDivision != """" && sDivision.Substring(0, 2) == ""81"")",DMF0082_FcstNPrice_Mgmt.spdMain_ComboSelChange:8252

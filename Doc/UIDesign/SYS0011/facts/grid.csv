@@ -1,0 +1,22 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0011,authority,USER_GR_ID,Authority ID,10,N,Y,Y,Y,,S,,120,N
+SYS0011,authority,USER_GR_NM,Authority,20,Y,Y,Y,Y,,S,,150,N
+SYS0011,authority,DESC,Desc,30,Y,Y,Y,Y,,S,,170,N
+SYS0011,division,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S,,100,N
+SYS0011,division,DIVISION_NAME,Div. Name,20,Y,Y,Y,Y,,S,,240,N
+SYS0011,myAuthorityList,USER_GR_ID,Authority ID,10,N,Y,Y,Y,,S,,120,N
+SYS0011,myAuthorityList,USER_GR_NM,Authority,20,Y,Y,Y,Y,,S,,150,N
+SYS0011,myAuthorityList,DIVISION_ID,Div.,30,N,Y,Y,Y,,S,,50,N
+SYS0011,myAuthorityList,DIVISION_NAME,Div. Name,40,Y,Y,Y,Y,,S,,120,N
+SYS0011,myAuthorityList,CREATION_DATE,Request Date,50,Y,Y,Y,Y,,S,,150,N
+SYS0011,myAuthorityList,APPROVAL_RESULT,Approval Result,60,Y,Y,Y,Y,,S,,100,N
+SYS0011,myAuthorityList,LAST_UPDATED_BY,Approval User,70,Y,Y,Y,Y,,S,,100,N
+SYS0011,myAuthorityList,REJECT_REASON,Reject Reason,70,Y,Y,Y,Y,,S,,100,N
+SYS0011,myAuthorityList,LAST_UPDATE_DATE,Approval Date,80,Y,Y,Y,Y,,S,,150,N
+SYS0011,userInfo,USER_ID,User ID,10,Y,Y,Y,Y,,S,,100,N
+SYS0011,userInfo,USER_ENG_NM,English Name,20,N,Y,Y,Y,,S,,200,N
+SYS0011,userInfo,USER_NM,User Name,20,Y,Y,Y,Y,,S,,200,N
+SYS0011,userInfo,DEPT_ID,Dept ID,30,N,Y,Y,Y,,S,,100,N
+SYS0011,userInfo,DEPT_NM,Dept Name,40,Y,Y,Y,Y,,S,,200,N
+SYS0011,userInfo,LANG_CD,Language,50,Y,Y,Y,Y,,M,FPComboBox,200,N
+SYS0011,userInfo,TMZ_CD,Time Zone,60,Y,Y,Y,Y,,M,FPComboBox,200,N

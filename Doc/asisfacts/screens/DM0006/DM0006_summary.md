@@ -114,9 +114,9 @@
 | clbDivision_SelectedIndexChanged | UserInfoContext.Current | NowGroupID |
 | clbEndCustomer_SelectedIndexChanged | UserInfoContext.Current | NowGroupID |
 | clbTeam_SelectedIndexChanged | UserInfoContext.Current | NowGroupID |
+| FindData | UserInfoContext.Current | NowGroupID |
 | FindData | ds.Tables[0].Rows[0] | DQ_NAME, DESCRIPTION, DQ_TEXT |
 | FindData | ds.Tables[0].Rows[i] | GROUP_ID |
-| FindData | UserInfoContext.Current | NowGroupID |
 | InitControls | UserInfoContext.Current | NowGroupID |
 | InsertRow | UserInfoContext.Current | NowGroupID |
 | SaveData | dr | A, RegtUserID |
@@ -133,19 +133,12 @@
 | GetCheckedListValue | InitControls:147, FindData:379, btnModelType_Click:778, btnProject_Click:797, clbDivision_SelectedIndexChanged:836, clbDivision_SelectedIndexChanged:841, clbDivision_SelectedIndexChanged:846, clbTeam_SelectedIndexChanged:1423 | CString.GetCheckedListValue | CODE |
 | GetSpdTitle | InitSpread:215 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
 | CreateSheetHeaderColumn | InitSpread:216 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
-| GetChanges | SaveData:770, SaveData:237 | FPExtensions.GetChanges | ROW_ID |
 | SaveData | SaveButton:136 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
+| GetChanges | SaveData:237, SaveData:770 | FPExtensions.GetChanges | ROW_ID |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
-| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:123 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:332 |
-| this.rtxtSQL | TextChanged | rtxtSQL_TextChanged | InitializeComponent:500 |
-| this.fpWhere | CellDoubleClick | fpWhere_CellDoubleClick | InitializeComponent:543 |
-| this.fpWhere | ComboSelChange | fpWhere_ComboSelChange | InitializeComponent:544 |
-| this | Load | Form_Load | .ctor:99 |
-| dsdm | Changed | Dsdm_Changed | CreateSpread:171 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:122 |
 | this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:123 |
 | this.spdMain | TopChange | spdMain_TopChange | InitializeComponent:124 |
@@ -162,6 +155,8 @@
 | dsdm | Changed | Dsdm_Changed | CreateSpread:209 |
 | dsdm | Changed | Dsdm_Changed | Dsdm_Changed:1472 |
 | dsdm | Changed | Dsdm_Changed | Dsdm_Changed:1499 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:209 |
+| this | Load | Form_Load | .ctor:63 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:108 |
 | this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:109 |
 | this.spdMain | KeyUp | spdMain_KeyUp | InitializeComponent:110 |
@@ -169,30 +164,35 @@
 | this.btnProject | Click | btnProject_Click | InitializeComponent:431 |
 | this.btnModelType | Click | btnModelType_Click | InitializeComponent:468 |
 | this | Load | Form_Load | .ctor:95 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:209 |
-| this | Load | Form_Load | .ctor:63 |
+| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:123 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:332 |
+| this.rtxtSQL | TextChanged | rtxtSQL_TextChanged | InitializeComponent:500 |
+| this.fpWhere | CellDoubleClick | fpWhere_CellDoubleClick | InitializeComponent:543 |
+| this.fpWhere | ComboSelChange | fpWhere_ComboSelChange | InitializeComponent:544 |
+| this | Load | Form_Load | .ctor:99 |
+| dsdm | Changed | Dsdm_Changed | CreateSpread:171 |
 
 ## 6. 컨트롤 (103개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 28 | layoutControlItem1, layoutControlItem2, layoutControlItem3, layoutControlItem5, layoutControlItem1, layoutControlItem4, layoutControlItem3, layoutControlItem9, layoutControlItem21, layoutControlItem6, layoutControlItem10, layoutControlItem5, layoutControlItem22, lblActive, layoutControlItem25 … |
-| EmptySpaceItem | 12 | emptySpaceItem2, emptySpaceItem3, emptySpaceItem4, emptySpaceItem1, emptySpaceItem5, emptySpaceItem1, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1 |
-| UsrMultiLineEditor | 10 | umltCustomerPJT, umltCustomerModel, umltModel, umltProject, umltCustomerPJT, umltCustomerModel, umltModel, umltProject, txtCity, txtCountry |
+| LayoutControlItem | 28 | layoutControlItem1, layoutControlItem4, layoutControlItem3, layoutControlItem9, layoutControlItem21, layoutControlItem6, layoutControlItem10, layoutControlItem5, layoutControlItem22, lblActive, layoutControlItem25, Project, lblCountry, lblCity, layoutControlItem1 … |
+| EmptySpaceItem | 12 | emptySpaceItem1, emptySpaceItem2, emptySpaceItem4, emptySpaceItem5, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem2, emptySpaceItem3, emptySpaceItem4, emptySpaceItem1, emptySpaceItem5 |
+| UsrMultiLineEditor | 10 | umltCustomerPJT, umltCustomerModel, umltModel, umltProject, txtCity, txtCountry, umltCustomerPJT, umltCustomerModel, umltModel, umltProject |
 | UsrLayoutControl | 8 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
 | LayoutControlGroup | 8 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
-| UsrCheckedList | 7 | clbRole, clbSalesSite, clbDivisions, clbTeam, clbEndCustomer, clbSalesSite, clbDivisions |
-| FpSpread | 5 | spdMain, fpWhere, spdMain, spdMain, spdMain |
-| SheetView | 5 | spdMain_Sheet1, fpWhere_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
+| UsrCheckedList | 7 | clbSalesSite, clbDivisions, clbTeam, clbEndCustomer, clbSalesSite, clbDivisions, clbRole |
+| FpSpread | 5 | spdMain, spdMain, spdMain, spdMain, fpWhere |
+| SheetView | 5 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, fpWhere_Sheet1 |
 | UsrConditionPanel | 4 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
 | UsrButton | 4 | btnProject, btnModelType, btnProject, btnModelType |
-| UsrTextBox | 2 | txtReportName, txtDescription |
 | UsrButtonList | 2 | btnButtonList, btnButtonList |
+| UsrTextBox | 2 | txtReportName, txtDescription |
 | SplitContainer | 2 | splitContainer1, splitContainer2 |
 | Label | 2 | lbl_DQ_ID, label1 |
-| RichTextBox | 1 | rtxtSQL |
 | UsrCombo | 1 | cboActive |
 | ImageList | 1 | imageList1 |
 | Panel | 1 | panel1 |
+| RichTextBox | 1 | rtxtSQL |
 
 ## 7. 확인 필요 (7건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
@@ -230,7 +230,7 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: XXXX, XXXX2, Customer Model Mapping, shtMain Customer Model Mapping
+- 코드에서 생성하는 시트: Customer Model Mapping, XXXX, shtMain Customer Model Mapping, XXXX2
 - 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumn@InitSpread:216
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

@@ -1,0 +1,93 @@
+[
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 9753,
+  "dur": 767,
+  "at": "2026-12-01T12:03:37.067Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 9753,
+  "dur": 756,
+  "at": "2026-12-01T12:03:49.064Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ECR6480F1-01-C01\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 3,
+  "dur": 573,
+  "at": "2026-12-01T12:03:51.540Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"CR6480F1-01-C0\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 7,
+  "dur": 483,
+  "at": "2026-12-01T12:03:53.892Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ecr6480f1-01-c01\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 3,
+  "dur": 494,
+  "at": "2026-12-01T12:03:56.428Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ECR6480F1-01-C01,ECR6480F1-01-C00\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 7,
+  "dur": 894,
+  "at": "2026-12-01T12:03:59.371Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"\",\"scpModuleType\":\"SCP0028\"}",
+  "status": 200,
+  "rows": 9753,
+  "dur": 764,
+  "at": "2026-12-01T12:04:01.945Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SCP0028 #2 SCM0002_ItembyDivisionPopup COND:btnItemId"
+ }
+]

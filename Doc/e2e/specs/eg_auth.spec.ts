@@ -82,6 +82,8 @@ async function mutDom(nscm: Nscm, stage: string, arg: { label?: string; binding?
 
 /** edit_expect RULES 의 RAW 중 의미가 확정된 형태만 COL/TRUE 로 — EditFlag 는 행 값 · Action 공란 = 기존행 */
 const rewriteRaw = (c: string) => c.replace(/RAW\(si\w+\.GetValue\(iRow, si\w+\.GetColumnIndex\(DefColumns\.(\w+)\)\)\.ToString\(\) == CAppSetting\.StringY\)/g, (_m, n: string) => `COL(${n.replace(/([a-z])([A-Z0-9])/g, '$1_$2').toUpperCase()})==\\"Y\\"`).replace(/RAW\(String\.IsNullOrEmpty\(si\w+\.GetText\(iRow, si\w+\.GetColumnIndex\(CAppSetting\.StringAction\)\)\) == true\)/g, 'TRUE');
+/** T794: AS-IS 툴바 메서드 본문이 공백인 버튼(원문 파일:행). 이 버튼은 TO-BE 가 숨긴다(CR-070) */
+const noopRef = (f: Facts, code: string): string => f.asis?.noopButtons?.[code] || '';
 const listHas = (lst: string, d: string) => { const v = (lst || '').trim(); return !v || v.split(',').map(s => s.trim()).includes(d); };
 /** 메타 기대 컬럼 — Div 해당·VALID·VISIBLE·DEFAULT. 시트 = 지금 보이는 바인딩과 가장 많이 겹치는 시트 */
 function metaSheet(f: Facts, visible: string[]): string {
@@ -129,7 +131,7 @@ test.describe(`E03 Division·권한 ${ID} @eg-auth`, () => {
       for (const b of bs) seenBtn.add(labelKey(b.name));
     }
     await mutDom(nscm, 'walk-end');
-    if (failSel.length) put('EG271', 'Div 선택', failSel.join(','), 'ERROR', '후보 Div 선택 후 표시값=코드', '선택 실패', '', '측정 경로 실패 — 해당 Div 판정 없음');
+    put('EG271', 'Div 선택', '후보 전체', failSel.length ? 'ERROR' : 'PASS', '후보 Div 선택 후 표시값=코드', failSel.length ? `선택 실패 ${failSel.join(',')}` : `후보 ${order.filter(d => d).length}개 선택 일치`, '', failSel.length ? '측정 경로 실패 — 해당 Div 판정 없음' : '');  // T792 대상 글자 고정(종전 = 실패 목록이라 실행마다 행이 바뀜)
     // EG271·EG275·EG369: AS-IS 분기 문장 ↔ Div 별 실측
     const noLabelSeen = new Set<string>(); const dedup = new Set<string>(); const planEx = new Set(f.asis?.planExcluded || []);
     const stateCheck = (g: typeof groups[number], d: string, snap: typeof perDiv[string]) => {
@@ -176,15 +178,16 @@ test.describe(`E03 Division·권한 ${ID} @eg-auth`, () => {
 
     // EG369(CR-070): Div 별 공통버튼 = PR_GET_MNU_BTN_AUTH_DIV(기본 계정) — 코드 없는데 노출 = FAIL · 있는데 비노출 = 화면 기능 유무 미구분이라 판정필요
     { // 2026-11-20 T430: 툴바 단추(Save(F7)·Insert(F8)·Delete(F9))만 공통버튼으로 센다 — 같은 이름 화면 단추(일괄삭제 'Delete' 등) 제외
-      for (const d of Object.keys(perDiv)) { const codes = f.btnDiv?.__default__?.[d]; if (!codes) { put('EG369', 'CR-070 공통버튼', `Div ${d}`, 'ERROR', '권한 프로시저 결과', 'facts 에 이 Div 없음'); continue; }
+      for (const d of Object.keys(perDiv)) { const codes = d ? f.btnDiv?.__default__?.[d] : d0.multiAll ? [...new Set(Object.values(f.btnDiv?.__default__ || {}).flat())] : undefined; /* T795: 다중 선택 ALL 은 빈 코드 → 전체 Division 권한 합집합(CR-102) */ if (!codes) { put('EG369', 'CR-070 공통버튼', `Div ${d}`, 'ERROR', '권한 프로시저 결과', 'facts 에 이 Div 없음'); continue; }
+        if (!d) put('EG369', 'CR-070 공통버튼', `Div ${d}`, 'PASS', '권한 프로시저 결과', `다중 선택 ALL = Division 권한 합집합 ${codes.length}개 코드`, 'CR-102');  // T795 종전 ERROR 행과 같은 대상
         const codeRe = toolbarRe(perDiv[d].btns.map(b => b.name));
-        for (const [code, re] of Object.entries(codeRe)) { const vis = perDiv[d].btns.some(b => re.test(b.name)); const has = codes.includes(code); put('EG369', `${code} 버튼 CR-070`, `Div ${d} · 조회 전`, !has && vis ? 'FAIL' : has && !vis ? '판정필요' : 'PASS', `Div 권한 ${has ? '있음 → 기능 있으면 노출' : '없음 → 비노출'}`, vis ? '노출' : '비노출', 'PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070'); } } }
+        for (const [code, re] of Object.entries(codeRe)) { const vis = perDiv[d].btns.some(b => re.test(b.name)); const has = codes.includes(code); const nr = noopRef(f, code); put('EG369', `${code} 버튼 CR-070`, `Div ${d} · 조회 전`, (!has || nr) && vis ? 'FAIL' : has && !vis && !nr ? '판정필요' : 'PASS', nr ? `AS-IS ${nr} 본문 공백(기능 없음) → 비노출` : `Div 권한 ${has ? '있음 → 기능 있으면 노출' : '없음 → 비노출'}`, vis ? '노출' : '비노출', `PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070${nr ? ` · ${nr}` : ''}`); } } }
     // EG212: Div 전환 구간 401/403
     const bad401 = st.all.filter(x => x.status === 401 || x.status === 403);
     put('EG212', 'Division 전환', `후보 ${order.length}개 순회`, bad401.length ? 'FAIL' : 'PASS', 'Division 전환 중 세션 오류(401/403) 0 — DM-163', bad401.length ? `${bad401.length}건 (${[...new Set(bad401.map(x => `${x.status} ${x.url}`))].slice(0, 3).join(' | ')})` : `0건(5xx ${st.all.length}건 별도)`);
 
     // EG024·EG257: 복귀 포함 헤더 · 조회 파라미터
-    const base = order[0]; const others = order.slice(1);
+    const real = order.filter(d => d && perDiv[d]); /* T795 초기값 ALL(빈 코드)은 선택 대상 아님 */ const base = real[0] || order[0]; const others = real.slice(1);
     const meta = async (d: string, stage: string) => { const v0 = (await gridState(p))?.visible || []; const sh = metaSheet(f, v0); return { sh, exp: sh ? metaCols(f, sh, d) : [], vis: v0.map(x => x.toUpperCase()), stage }; };
     let other = '';
     { // 메타 차이가 가장 큰 Div 를 전환 대상으로(화면 독립)
@@ -343,8 +346,9 @@ test.describe(`E03 Division·권한 ${ID} @eg-auth`, () => {
         for (const [code, re] of Object.entries(codeRe)) {
           const b4 = before.some(n => re.test(n)); const af = after.some(n => re.test(n)); const has = auth.has(code); const egs = ['EG374', 'EG411'];
           const cus = customLike([...before, ...after], code as 'SAVE' | 'INSERT' | 'DELETE');
-          const res: Verdict = !has ? (b4 || af ? 'FAIL' : 'PASS') : b4 ? 'PASS' : af ? 'FAIL' : '판정필요';
-          for (const eg of egs) put(eg, `${code} 버튼 조회 전`, a.key, res, !has ? `${divAxis ? `PR_GET_MNU_BTN_AUTH_DIV(Div ${ds.code})` : '계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions)'} ${code} 없음 → 비노출(CR-070)` : `${divAxis ? `PR_GET_MNU_BTN_AUTH_DIV(Div ${ds.code})` : '계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions)'} ${code} 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)`, `툴바 단추 조회 전 ${b4 ? '노출' : '비노출'} · 조회 후 ${af ? '노출' : '비노출'}${cus.length ? ` · 같은 이름 화면 단추 ${cus.join(',')} 는 툴바 아님(제외)` : ''}`, 'PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070', res === '판정필요' ? '조회 전후 모두 비노출 — 화면 기능 없음(hotkeyConfig)·Div 단위 권한 구분은 공용 K4/J2 대조표 필요' : '');
+          const nr = noopRef(f, code);  // T794 AS-IS 본문 공백 버튼 = 비노출이 맞음(CR-070)
+          const res: Verdict = !has || nr ? (b4 || af ? 'FAIL' : 'PASS') : b4 ? 'PASS' : af ? 'FAIL' : '판정필요';
+          for (const eg of egs) put(eg, `${code} 버튼 조회 전`, a.key, res, nr ? `AS-IS ${nr} 본문 공백(기능 없음) → 권한과 관계없이 비노출(CR-070)` : !has ? `${divAxis ? `PR_GET_MNU_BTN_AUTH_DIV(Div ${ds.code})` : '계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions)'} ${code} 없음 → 비노출(CR-070)` : `${divAxis ? `PR_GET_MNU_BTN_AUTH_DIV(Div ${ds.code})` : '계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions)'} ${code} 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)`, `툴바 단추 조회 전 ${b4 ? '노출' : '비노출'} · 조회 후 ${af ? '노출' : '비노출'}${cus.length ? ` · 같은 이름 화면 단추 ${cus.join(',')} 는 툴바 아님(제외)` : ''}`, 'PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070', res === '판정필요' ? '조회 전후 모두 비노출 — 화면 기능 없음(hotkeyConfig)·Div 단위 권한 구분은 공용 K4/J2 대조표 필요' : '');
         }
       };
       // EG369: GROUP guard 버튼·조건(계정 그룹)
@@ -414,7 +418,7 @@ test.describe(`E03 Division·권한 ${ID} @eg-auth`, () => {
     const sheetOf = (rows: Record<string, string>[], lbls: string[]) => { const m = new Map<string, number>(); const keys = new Set(lbls.map(labelKey)); for (const c of rows) if (keys.has(labelKey(c.column_label_name))) m.set(c.sheet_name, (m.get(c.sheet_name) || 0) + 1); return [...m.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || ''; };
     let anyMeasure = false, anyCol = false;
     for (const d of divs) {
-      if (d && d !== ds.code && !(await selectDiv(nscm, d))) { put('EG022', 'Div 선택', d, 'ERROR', '선택', '실패', '', '측정 경로 실패'); continue; }
+      if (d && d !== ds.code) { const okSel = await selectDiv(nscm, d); put('EG022', 'Div 선택', d, okSel ? 'PASS' : 'ERROR', '선택', okSel ? '성공(표시값 = 코드)' : '실패', '', okSel ? '' : '측정 경로 실패'); if (!okSel) continue; }
       const ctx = `Div ${d || '(없음)'}`;
       let mea = await readDlg(/^Measure$/i); let retryNote = '';
       if (mea && mea.length) {
@@ -488,6 +492,7 @@ test.describe(`E03 Division·권한 ${ID} @eg-auth`, () => {
     if (dsI.found && !toDiv) { for (const eg of ['EG126', 'EG140', 'EG319']) put(eg, 'Insert', ID, 'NA', 'Insert 권한 Div', `기본 계정 PR_GET_MNU_BTN_AUTH_DIV 에 INSERT 있는 Div 없음(후보 ${dsI.options.join(',')})`, 'CR-070'); return; }
     if (!curHas) { await selectDiv(nscm, toDiv); await nscm.search().catch(() => undefined); await probe.waitRows(p, 40_000).catch(() => undefined); await nscm.clearDialogs().catch(() => undefined); await ensureRows(nscm, 1, `eg-ins-${toDiv}`); await nscm.clearDialogs().catch(() => undefined); }
     const insBtn = await nscm.visibleFirst(p.getByRole('button', { name: /^Insert(\(F\d+\))?$/i }));
+    if (!insBtn && noopRef(f, 'INSERT')) { for (const eg of ['EG126', 'EG140', 'EG319']) put(eg, 'Insert', `Div ${toDiv}`, 'NA', 'Insert 행 위치', `AS-IS ${noopRef(f, 'INSERT')} InsertButton 본문 공백, TO-BE Insert 버튼 비노출. 행 추가 기능 없음`, 'CR-070'); return; }  // T794
     if (!insBtn) { for (const eg of ['EG126', 'EG140', 'EG319']) put(eg, 'Insert', `Div ${toDiv}`, 'ERROR', 'Insert 권한 있는 Div 에서 버튼', '권한 코드는 있으나 버튼 비노출 — 이 조건에서 측정 불가(화면 기능·모드 확인 필요 · 노출 판정은 EG369)', 'CR-070'); return; }
     if (er.rows <= 0) { for (const eg of ['EG126', 'EG140', 'EG319']) put(eg, 'Insert', ID, 'ERROR', '조회 행 ≥1', `0행(${er.via.slice(0, 80)})`); return; }
     // 병합 — 중간 행 선택 후 Insert → 신규행 ≤ 그룹 맨 위

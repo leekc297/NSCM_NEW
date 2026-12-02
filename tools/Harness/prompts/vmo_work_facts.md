@@ -12,17 +12,19 @@
 - totals = 예외 적용 전 원시 건수(commented=0). endpoint_usage_summary.txt 의 같은 상태 값과 맞아야 함(INPUT_* 제외)
   - totals.INPUT_MIXED: 추출 결과 13종 csv(facts_scan.py MIX_CSV) 중 endpoint_usage.csv 보다 새 파일 수. 1 이상이면 재추출이 끊겼거나 도는 중임
   - totals.INPUT_STALE: 추출기 소스(tools/AsisFacts/src/*.cs, asisfacts.json) 중 endpoint_usage.csv 보다 새 파일 수. 1 이상이면 items 는 고치기 전 소스의 추출 결과임
+  - totals.INPUT_ORDER: files.csv, calls.csv, members.csv 에서 파일 경로 순이 깨진 파일 수와 seq 가 줄어드는 행 수의 합(csv 별 값은 work_FACTS.json input_order). 0 이 정상, null 은 미측정. 0 이 아니면 추출기 병렬 쓰기(tools/AsisFacts/src/Program.cs ForOrdered, 결과 쓰기 순서)부터 본다. 추출기는 실행하지 않는다
 - 추출기 = tools/AsisFacts/src(C# · Semantic.cs 의미 분석) · 의미 분석 도우미 tools/Harness/verify/asis_sem.py · 콤보 원천 tools/Harness/verify/facts_combosrc.py · 그 밖 facts_*.py
 - 이력 = tools/AsisFacts/README.md(의미 분석 절) · Doc/verify/_checker_defects.md · Doc/verify/_ENGINE_MASTER.md
 
-## 할 일(한 번에 묶음 1개)
-1. 묶음의 samples 원문 파일 그 줄과 앞뒤 40줄을 읽어 값을 못 정한 원인을 확인한다(변수 대입 위치, 매개변수 전파, 외부 DLL, 런타임 값).
+## 할 일(입력 항목 전부, 범위부터 확정)
+1. 입력 항목 전체의 samples 원문 파일 그 줄과 앞뒤 40줄을 읽어 값을 못 정한 원인을 확인한다(변수 대입 위치, 매개변수 전파, 외부 DLL, 런타임 값). 같은 원인은 1건으로 묶고 summary 첫 줄에 '항목 n개 = 원인 m개'를 적는다. 개선안은 범위를 확정한 뒤 올린다. 아래 2~4 는 원인마다 한다.
 2. 셋 중 하나로 판정한다.
    - (가) 추출기가 원문 구조로 풀 수 있음 → 추출기(facts_*.py · asis_sem.py · tools/AsisFacts/src) 보완 개선안
    - (나) 런타임 값(조회 결과, 사용자 입력, 설정 파일)이라 정할 수 없음 → tools/Harness/rules/facts_scan_ignore.csv 에 행을 넣는 개선안(kind,screen,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)
    - (다) 잠금 조건 해석 문제 → LOCKFACTS 영역으로 넘기고 summary 에만 적음
 3. 원문에서 확인하지 못한 것은 올리지 않고 summary 에 적는다.
 4. INPUT_STALE 또는 INPUT_MIXED 가 1 이상이면 tools/AsisFacts/src 를 고치는 (가) 안은 올리지 않고 원인과 원문 줄을 summary 에 적는다. facts_*.py 보완과 (나) 예외는 그대로 올린다.
+5. 원인 1개에 개선안 1건. 반영도 1건씩 한다. 이번에 올리지 못한 원인은 summary 끝에 '남은 원인: key 목록'으로 적는다.
 
 ## 고칠 때 조건
 - GSCM/ 원문은 고치지 않는다.

@@ -1,0 +1,23 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+2.전체흐름,C6,기호,ype ──▶ DM.DM,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ GetBucketType ──▶ DM.DM0003_GET_BUCKET_TYPE_CODE (SP DM0003_GET_BUCKET_TYPE_CODE)
+└─ CreateSpread ─ AddSheet(""Shipment Working Day OSP"", 3, 1, 35)
+└─ InitSpread ─ GetSpdTitle ──▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN (SP SCP0009_GET_SHEET_CALENDAR_3SPAN)
+├─ SetSheetHeaderColumn(siMain, 3)   : 메타 6컬럼 (SCM_MST_SHEET_COLUMNS)
+├─ InitSpreadDateColumn              : 날짜 컬럼 DB 루프 + 3단 헤더 Span
+└─ SetSpreadColumn                   : D_/W_/M_ 태그별 Visible",문장
+2.전체흐름,C6,기호,tle ──▶ SCP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"Form_Load
+├─ InitControls ─ GetBucketType ──▶ DM.DM0003_GET_BUCKET_TYPE_CODE (SP DM0003_GET_BUCKET_TYPE_CODE)
+└─ CreateSpread ─ AddSheet(""Shipment Working Day OSP"", 3, 1, 35)
+└─ InitSpread ─ GetSpdTitle ──▶ SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN (SP SCP0009_GET_SHEET_CALENDAR_3SPAN)
+├─ SetSheetHeaderColumn(siMain, 3)   : 메타 6컬럼 (SCM_MST_SHEET_COLUMNS)
+├─ InitSpreadDateColumn              : 날짜 컬럼 DB 루프 + 3단 헤더 Span
+└─ SetSpreadColumn                   : D_/W_/M_ 태그별 Visible",문장
+2.전체흐름,C9,기호,개) ├─ ▶ SCP.S,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"SaveButton ─ SaveData_Main
+├─ GetChanges (609) → 파라미터 구성 (558~581, 블록 2개)
+├─ ▶ SCP.SCP0096_SAVE_SHIPMENT_WORKING_DAY_OSP (SP SCP0096_SAVE_SHIPMENT_WORKING_DAY_OSP)
+│      MERGE SCP_MST_SHIPMENT_WORKING_DAY_OSP / MERGE SCP_MST_SHIPMENT_WORKING_DAY_DEFAULT
+│      EXEC PR_SCM_SYS_LOG_BATCH → INSERT SCM_SYS_LOG_BATCH
+└─ FindData_Main 재조회 (위 [조회] 흐름 반복)",문장
+4.MATRIX_Division,A5,수식어,ision 모두 메타 6컬,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"시트 Shipment Working Day OSP 1개입니다. 14개 division 모두 메타 6컬럼(Division, Plant Site ID, Plant Site, Measure, Working Time Default, Last Input Date)이 같습니다.",문장
+4.MATRIX_Division,A6,틀,vision이 아니라 Perio,'A가 아니라 B' 틀 → B 만 쓰기,날짜 컬럼은 division이 아니라 Period와 SCP0009 결과에 따라 바뀝니다.,문장

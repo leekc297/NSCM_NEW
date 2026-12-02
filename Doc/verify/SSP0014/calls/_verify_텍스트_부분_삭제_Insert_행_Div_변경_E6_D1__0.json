@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 403,
-  "at": "2026-11-24T18:07:57.435Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 295,
+  "at": "2026-12-01T11:29:02.756Z",
+  "user": "hwayoung.lim",
   "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 502,
-  "at": "2026-11-24T18:08:01.634Z",
-  "user": "minyonglee1",
+  "dur": 359,
+  "at": "2026-12-01T11:29:06.759Z",
+  "user": "hwayoung.lim",
   "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
  }
 ]

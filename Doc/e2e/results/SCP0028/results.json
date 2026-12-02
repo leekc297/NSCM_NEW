@@ -6,7 +6,7 @@
       "test",
       "SCP0028",
       "--grep",
-      "@authcrud"
+      "@crud"
     ],
     "configFile": "C:\\Projects\\NSCM\\tools\\E2E\\playwright.config.ts",
     "rootDir": "C:/Projects/NSCM/Doc/e2e/specs",
@@ -14,7 +14,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -61,13 +61,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -119,43 +113,39 @@
   },
   "suites": [
     {
-      "title": "SCP0028.authcrud.spec.ts",
-      "file": "SCP0028.authcrud.spec.ts",
+      "title": "SCP0028.crud.spec.ts",
+      "file": "SCP0028.crud.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "SCP0028 권한별 CRUD @authcrud [jooyong026 ADMIN/GUEST/SSP Planner]",
-          "file": "SCP0028.authcrud.spec.ts",
-          "line": 14,
-          "column": 8,
+          "title": "SCP0028 Shipment_Lot_Size CRUD @crud",
+          "file": "SCP0028.crud.spec.ts",
+          "line": 9,
+          "column": 15,
           "specs": [
             {
-              "title": "메뉴 접근 → 기대 버튼(SAVE/INSERT/DELETE/EDIT) ↔ 실제 노출·편집 → 허용이면 마커 행 CRUD · 비허용이면 편집 불가",
+              "title": "Save 노출 · Insert 화면은 마커 행 Insert→Save→재조회→수정→Delete→Save→재조회 · Insert 없는 화면은 셀 수정 Save→재조회→원복 Save→재조회",
               "ok": true,
               "tags": [
-                "authcrud"
+                "crud"
               ],
               "tests": [
                 {
-                  "timeout": 540000,
+                  "timeout": 360000,
                   "annotations": [
                     {
-                      "type": "authcrud",
-                      "description": "tobeGroups=ADMIN|GUEST|SSP Planner menuAccess=Y expected=DELETE|EDIT|SEARCH|INSERT|SAVE dataset=ADMIN matrix=-"
-                    },
-                    {
-                      "type": "cascade",
-                      "description": "jooyong026 div=40 선택=true 후보=[81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG] 권한=[EE_ST,EE_UC,EE_HM,EE_HG,EE_HD,82,81_UC,81_ST,81_HM,81_HG,81_HD,81,40,EE] 권한밖=0 대표포함=true 연동=-"
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SCP0028.crud.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
                     },
                     {
                       "type": "crud",
-                      "description": "mode=edit-save save=Y insert=Y delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · AS-IS Insert 무동작(AS-IS InsertButton,InsertRow 실행 문장 0) — Insert 마커 행 경로 대신 기존 행 수정 저장 경로 · [0s] 수정 입력 완료 · [1s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"divisionId\":\"40\",\"operationGroup\":\"A\",\"fromSite\":\"HQ06-A\",\"toSite\":\"Ather Energy_IN_BLR\",\"itemId\":\"MCCM346010A2\",\"transportMode\":\"AIR\",\"lotSize\":\"2\",\"increment\": 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"RESULT_CNT\":1,\"RESULT_CODE\":\"S\"}],\"DATARESULT\":[]}} | SEARCH:200 알림=성공적으로 저장되었습니다. · [2s] 재조회 · [3s] 행 찾기 0 · 행 [40|Cell|LGESOC Cell HQ06] LOT_SIZE: '1' → '2' 저장 성공 · 재조회 값 '2' 반영 확인 · [4s] 원복 입력 · [6s] 원복 저장 응답 · 원복 '1' 저장 성공 · 재조회 값 '1' 복원 확인"
-                    },
-                    {
-                      "type": "authcrud",
-                      "description": "jooyong026 div=40 mode=edit-save save=true insert=true delete=true editable=true saved=true found=true cleaned=true restored=true"
+                      "description": "mode=edit-save save=Y insert=Y delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · AS-IS Insert 무동작(AS-IS InsertButton,InsertRow 실행 문장 0) — Insert 마커 행 경로 대신 기존 행 수정 저장 경로 · [0s] 수정 입력 완료 · [2s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"divisionId\":\"40\",\"operationGroup\":\"A\",\"fromSite\":\"HQ06-A\",\"toSite\":\"Ather Energy_IN_BLR\",\"itemId\":\"MCCM346010A2\",\"transportMode\":\"AIR\",\"lotSize\":\"2\",\"increment\": 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"RESULT_CNT\":1,\"RESULT_CODE\":\"S\"}],\"DATARESULT\":[]}} | SEARCH:200 알림=성공적으로 저장되었습니다. · [3s] 재조회 · [4s] 행 찾기 0 · 행 [40|Cell|LGESOC Cell HQ06] LOT_SIZE: '1' → '2' 저장 성공 · 재조회 값 '2' 반영 확인 · [5s] 원복 입력 · [7s] 원복 저장 응답 · 원복 '1' 저장 성공 · 재조회 값 '1' 복원 확인"
                     }
                   ],
                   "expectedStatus": "passed",
@@ -166,130 +156,36 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 14925,
+                      "duration": 14636,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:34:25.622Z",
+                      "startTime": "2026-12-01T13:27:17.143Z",
                       "annotations": [
                         {
-                          "type": "authcrud",
-                          "description": "tobeGroups=ADMIN|GUEST|SSP Planner menuAccess=Y expected=DELETE|EDIT|SEARCH|INSERT|SAVE dataset=ADMIN matrix=-"
-                        },
-                        {
-                          "type": "cascade",
-                          "description": "jooyong026 div=40 선택=true 후보=[81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG] 권한=[EE_ST,EE_UC,EE_HM,EE_HG,EE_HD,82,81_UC,81_ST,81_HM,81_HG,81_HD,81,40,EE] 권한밖=0 대표포함=true 연동=-"
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SCP0028.crud.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
                         },
                         {
                           "type": "crud",
-                          "description": "mode=edit-save save=Y insert=Y delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · AS-IS Insert 무동작(AS-IS InsertButton,InsertRow 실행 문장 0) — Insert 마커 행 경로 대신 기존 행 수정 저장 경로 · [0s] 수정 입력 완료 · [1s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"divisionId\":\"40\",\"operationGroup\":\"A\",\"fromSite\":\"HQ06-A\",\"toSite\":\"Ather Energy_IN_BLR\",\"itemId\":\"MCCM346010A2\",\"transportMode\":\"AIR\",\"lotSize\":\"2\",\"increment\": 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"RESULT_CNT\":1,\"RESULT_CODE\":\"S\"}],\"DATARESULT\":[]}} | SEARCH:200 알림=성공적으로 저장되었습니다. · [2s] 재조회 · [3s] 행 찾기 0 · 행 [40|Cell|LGESOC Cell HQ06] LOT_SIZE: '1' → '2' 저장 성공 · 재조회 값 '2' 반영 확인 · [4s] 원복 입력 · [6s] 원복 저장 응답 · 원복 '1' 저장 성공 · 재조회 값 '1' 복원 확인"
-                        },
-                        {
-                          "type": "authcrud",
-                          "description": "jooyong026 div=40 mode=edit-save save=true insert=true delete=true editable=true saved=true found=true cleaned=true restored=true"
+                          "description": "mode=edit-save save=Y insert=Y delete=Y editable=Y inserted=N saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · AS-IS Insert 무동작(AS-IS InsertButton,InsertRow 실행 문장 0) — Insert 마커 행 경로 대신 기존 행 수정 저장 경로 · [0s] 수정 입력 완료 · [2s] 저장 응답 SAVE:200 요청={\"activeFlag\":\"M\",\"divisionId\":\"40\",\"operationGroup\":\"A\",\"fromSite\":\"HQ06-A\",\"toSite\":\"Ather Energy_IN_BLR\",\"itemId\":\"MCCM346010A2\",\"transportMode\":\"AIR\",\"lotSize\":\"2\",\"increment\": 응답={\"code\":\"0\",\"message\":\"success\",\"result\":{\"O_RESULT_CURSOR\":[{\"RESULT_CNT\":1,\"RESULT_CODE\":\"S\"}],\"DATARESULT\":[]}} | SEARCH:200 알림=성공적으로 저장되었습니다. · [3s] 재조회 · [4s] 행 찾기 0 · 행 [40|Cell|LGESOC Cell HQ06] LOT_SIZE: '1' → '2' 저장 성공 · 재조회 값 '2' 반영 확인 · [5s] 원복 입력 · [7s] 원복 저장 응답 · 원복 '1' 저장 성공 · 재조회 값 '1' 복원 확인"
                         }
                       ],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SCP0028\\artifacts\\SCP0028.authcrud-SCP0028-권-75afa-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "4444ed39d939cee3aa8c-1db7f538f96564dc204f",
-              "file": "SCP0028.authcrud.spec.ts",
-              "line": 17,
-              "column": 9
-            }
-          ]
-        },
-        {
-          "title": "SCP0028 권한별 CRUD @authcrud [zhangjiali GUEST/SCM Viewer]",
-          "file": "SCP0028.authcrud.spec.ts",
-          "line": 14,
-          "column": 8,
-          "specs": [
-            {
-              "title": "메뉴 접근 → 기대 버튼(SAVE/INSERT/DELETE/EDIT) ↔ 실제 노출·편집 → 허용이면 마커 행 CRUD · 비허용이면 편집 불가",
-              "ok": true,
-              "tags": [
-                "authcrud"
-              ],
-              "tests": [
-                {
-                  "timeout": 540000,
-                  "annotations": [
-                    {
-                      "type": "authcrud",
-                      "description": "tobeGroups=GUEST|SCM Viewer menuAccess=Y expected=SEARCH dataset=SCM Viewer matrix=-"
-                    },
-                    {
-                      "type": "cascade",
-                      "description": "zhangjiali div=40 선택=true 후보=[40] 권한=[40] 권한밖=0 대표포함=true 연동=-"
-                    },
-                    {
-                      "type": "crud",
-                      "description": "mode=no-save save=N insert=N delete=N editable=N inserted=N saved=N found=N updated=N cleaned=Y restored=Y saveCalls=0 · Save 비노출 · 편집기 안 열림"
-                    },
-                    {
-                      "type": "authcrud",
-                      "description": "zhangjiali div=40 mode=no-save save=false insert=false delete=false editable=false saved=false found=false cleaned=true restored=true"
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 6386,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T17:34:43.163Z",
-                      "annotations": [
-                        {
-                          "type": "authcrud",
-                          "description": "tobeGroups=GUEST|SCM Viewer menuAccess=Y expected=SEARCH dataset=SCM Viewer matrix=-"
-                        },
-                        {
-                          "type": "cascade",
-                          "description": "zhangjiali div=40 선택=true 후보=[40] 권한=[40] 권한밖=0 대표포함=true 연동=-"
-                        },
-                        {
-                          "type": "crud",
-                          "description": "mode=no-save save=N insert=N delete=N editable=N inserted=N saved=N found=N updated=N cleaned=Y restored=Y saveCalls=0 · Save 비노출 · 편집기 안 열림"
-                        },
-                        {
-                          "type": "authcrud",
-                          "description": "zhangjiali div=40 mode=no-save save=false insert=false delete=false editable=false saved=false found=false cleaned=true restored=true"
-                        }
-                      ],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SCP0028\\artifacts\\SCP0028.authcrud-SCP0028-권-ac3ed-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "4444ed39d939cee3aa8c-92d7187ca4a1b00383e6",
-              "file": "SCP0028.authcrud.spec.ts",
-              "line": 17,
-              "column": 9
+              "id": "6532049ff932be12c136-fe245b73971230a90d6b",
+              "file": "SCP0028.crud.spec.ts",
+              "line": 12,
+              "column": 7
             }
           ]
         }
@@ -298,9 +194,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:34:25.161Z",
-    "duration": 27067.234,
-    "expected": 2,
+    "startTime": "2026-12-01T13:27:16.622Z",
+    "duration": 17884.255,
+    "expected": 1,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

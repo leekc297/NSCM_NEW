@@ -1,0 +1,59 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,Notice,SCM0010_Notice_Setup.Notice,그리드,SCM0010_Notice_Setup:34
+AC002,C,Notice_Sheet1,SCM0010_Notice_Setup.Notice_Sheet1,그리드,SCM0010_Notice_Setup:35
+AC003,C,btnPreview,SCM0010_Notice_Setup.btnPreview,버튼,SCM0010_Notice_Setup:38
+AC004,C,btnMessageTest,SCM0010_Notice_Setup.btnMessageTest,버튼,SCM0010_Notice_Setup:39
+AC005,C,cboModule,SCM0010_Notice_Setup.cboModule,콤보,SCM0010_Notice_Setup:40
+AC006,C,cboSubModule,SCM0010_Notice_Setup.cboSubModule,콤보,SCM0010_Notice_Setup:41
+AC007,C,cboActive,SCM0010_Notice_Setup.cboActive,콤보,SCM0010_Notice_Setup:42
+AC008,C,Message,SCM0010_Notice_Setup.Message,그리드,SCM0010_Notice_Setup:53
+AC009,C,Message_Sheet1,SCM0010_Notice_Setup.Message_Sheet1,그리드,SCM0010_Notice_Setup:54
+AE001,E,Form_Load,SCM0010_Notice_Setup.this Load,처리 함수 Form_Load,SCM0010_Notice_Setup..ctor:127
+AE002,E,SprNotice_CellClick,SCM0010_Notice_Setup.Notice CellClick,처리 함수 SprNotice_CellClick,SCM0010_Notice_Setup..ctor:128
+AE003,E,SprNotice_ComboSelChange,SCM0010_Notice_Setup.Notice ComboSelChange,처리 함수 SprNotice_ComboSelChange,SCM0010_Notice_Setup..ctor:129
+AE004,E,SprNotice_CellDoubleClick,SCM0010_Notice_Setup.Notice CellDoubleClick,처리 함수 SprNotice_CellDoubleClick,SCM0010_Notice_Setup..ctor:130
+AE005,E,SprMessage_CellClick,SCM0010_Notice_Setup.Message CellClick,처리 함수 SprMessage_CellClick,SCM0010_Notice_Setup..ctor:132
+AE006,E,SprMessage_CellDoubleClick,SCM0010_Notice_Setup.Message CellDoubleClick,처리 함수 SprMessage_CellDoubleClick,SCM0010_Notice_Setup..ctor:133
+AE007,E,Message_EditChange,SCM0010_Notice_Setup.Message EditChange,처리 함수 Message_EditChange,SCM0010_Notice_Setup..ctor:134
+AE008,E,btnMessageTest_Click,SCM0010_Notice_Setup.btnMessageTest Click,처리 함수 btnMessageTest_Click,SCM0010_Notice_Setup..ctor:136
+AE009,E,btnPreview_Click,SCM0010_Notice_Setup.btnPreview Click,처리 함수 btnPreview_Click,SCM0010_Notice_Setup..ctor:137
+AE010,E,CboModule_SelectedIndexChanged,SCM0010_Notice_Setup.cboModule SelectedIndexChanged,처리 함수 CboModule_SelectedIndexChanged,SCM0010_Notice_Setup.InitControls:166
+AS001,S,CommonData.CommonDataList [code=Module],CommonData.CommonDataList [code=Module], ,SCM0010_Notice_Setup.<field:dtModule>:49
+AS002,S,CommonData.CommonDataList [code=SubModule],CommonData.CommonDataList [code=SubModule], ,SCM0010_Notice_Setup.<field:dtSubModule>:50
+AS003,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0010_Notice_Setup.<field:dtYesOrNo>:51
+AS004,S,CommonData.CommonDataList [code=Cycle],CommonData.CommonDataList [code=Cycle], ,SCM0010_Notice_Setup.<field:dtCycle>:53
+AS005,S,CommonData.CommonDataList [code=CycleSub1],CommonData.CommonDataList [code=CycleSub1], ,SCM0010_Notice_Setup.<field:dtCycleSub1>:54
+AS006,S,CommonData.CommonDataList [code=CycleSub2],CommonData.CommonDataList [code=CycleSub2], ,SCM0010_Notice_Setup.<field:dtCycleSub2>:55
+AS007,S,CommonData.CommonDataList [code=LookupCommon],CommonData.CommonDataList [code=LookupCommon], ,SCM0010_Notice_Setup.<field:dtLang>:56
+AS008,S,SCM.SCM0010_GET_NOTICE_MASTER,SCM.SCM0010_GET_NOTICE_MASTER,"SP SCM0010_GET_NOTICE_MASTER EXEC:SCM0010_GET_NOTICE_MASTER, SELECT:SCM_ADM_NOTICE_MASTER, REF:VALUE, REF:NODES",SCM0010_Notice_Setup.FindData_Main:308
+AS009,S,SCM.SCM0010_SAVE_NOTICE_MASTER,SCM.SCM0010_SAVE_NOTICE_MASTER,"SP SCM0010_SAVE_NOTICE_MASTER EXEC:SCM0010_SAVE_NOTICE_MASTER, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_SCM_ADM_NOTICE_MASTER_HIST, MERGE:SCM_ADM_NOTICE_MASTER, DELETE:SCM_ADM_NOTICE_MASTER, DELETE:SCM_ADM_NOTICE_CONTENT_MASTER, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_NOTICE_MASTER_H",SCM0010_Notice_Setup.SaveData:394
+AS010,S,AppService.GeneralPseudoBatch [batchId=update_notice],AppService.GeneralPseudoBatch [batchId=update_notice], ,SCM0010_Notice_Setup.SaveData:624
+AS011,S,scm\admin\scm_notice_setup#update_notice,scm\admin\scm_notice_setup#update_notice,[update-batch] ,SCM0010_Notice_Setup.SaveData:624
+AS012,S,AppService.GeneralPseudoBatch [batchId=delete_notice],AppService.GeneralPseudoBatch [batchId=delete_notice], ,SCM0010_Notice_Setup.SaveData:635
+AS013,S,scm\admin\scm_notice_setup#delete_notice,scm\admin\scm_notice_setup#delete_notice,[update-batch] ,SCM0010_Notice_Setup.SaveData:635
+AS014,S,SCM.SCM0010_GET_NOTICE_CONTENT_MASTER,SCM.SCM0010_GET_NOTICE_CONTENT_MASTER,"SP SCM0010_GET_NOTICE_CONTENT_MASTER EXEC:SCM0010_GET_NOTICE_CONTENT_MASTER, SELECT:SCM_ADM_NOTICE_CONTENT_MASTER, SELECT:SCM_ADM_NOTICE_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0010_Notice_Setup.ShowMessage:1166
+AB001,B,FindButton,SCM0010_Notice_Setup.FindButton,GRID_INIT:23 CALL_EXT:6 CALL_LOCAL:3 LOCAL:3 ENDPOINT:3 DATA_OP:3 BRANCH:2 RESOURCE:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1,SCM0010_Notice_Setup.FindButton
+AB002,B,InsertButton,SCM0010_Notice_Setup.InsertButton,DATA_OP:6 BRANCH:3 LOCAL:2 GRID_SET:2 CALL_LOCAL:1 MESSAGE:1 RETURN:1 GRID_LOCK:1,SCM0010_Notice_Setup.InsertButton
+AB003,B,DeleteButton,SCM0010_Notice_Setup.DeleteButton,BRANCH:3 DATA_OP:2,SCM0010_Notice_Setup.DeleteButton
+AB004,B,EditButton,SCM0010_Notice_Setup.EditButton,GRID_LOCK:4 BRANCH:3,SCM0010_Notice_Setup.EditButton
+AB005,B,SaveButton,SCM0010_Notice_Setup.SaveButton,LOCAL:76 EXPR:57 BRANCH:39 DATA_OP:30 GRID_INIT:24 FLOW:19 MESSAGE:13 RETURN:12 ENDPOINT:11 CALL_LOCAL:8 CALL_EXT:7 RESOURCE:3 UI_PROP:2 GRID_BIND:2 GRID_LOCK:2 UI_MISC:2 VALIDATE:1,SCM0010_Notice_Setup.SaveButton
+AP001,P,SCM0006_PopContent,SCM0006_PopContent,else of (e.Column != siMessage.GetColumnIndex(DefColumns.NOTICE_TITLE) && e.Column != siMessage.GetColumnIndex(DefColumns.NOTICE_…) ▸ if (this.siMessage.IsLock(siMessage.SheetName) == false && e.Column == siMessage.GetColumnIndex(DefColumns.NOTICE_CONTENT)),SCM0010_Notice_Setup.SprMessage_CellDoubleClick:1005
+AM001,M,MSG00060,SCM0010_Notice_Setup.ChkMsgValidation MSG00060,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (cntDuplicate > 1),SCM0010_Notice_Setup.ChkMsgValidation:1132
+AM002,M,MSG00122,SCM0010_Notice_Setup.ChkNoticeValidation MSG00122,"try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (!string.IsNullOrEmpty(strMain)) ▸ if (strMain == ""MONTH"" || strMain == ""WEEK"") ▸ if (string.IsNullOrEmpty(strDetail) || string.IsNullOrEmpty(strTime))",SCM0010_Notice_Setup.ChkNoticeValidation:1223
+AM003,M,MSG00123,SCM0010_Notice_Setup.ChkNoticeValidation MSG00123,"try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (!string.IsNullOrEmpty(strMain)) ▸ else of (strMain == ""MONTH"" || strMain == ""WEEK"") ▸ if (string.IsNullOrEmpty(strDetail))",SCM0010_Notice_Setup.ChkNoticeValidation:1235
+AM004,M,MSG00124,SCM0010_Notice_Setup.ChkNoticeValidation MSG00124,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ else of (!string.IsNullOrEmpty(strMain)),SCM0010_Notice_Setup.ChkNoticeValidation:1244
+AM005,M,MSG00060,SCM0010_Notice_Setup.ChkNoticeValidation MSG00060,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (cntDuplicate > 1),SCM0010_Notice_Setup.ChkNoticeValidation:1283
+AM006,M,MSG00165,SCM0010_Notice_Setup.Message_EditChange MSG00165,if (this.siMessage.IsLock(siMessage.SheetName) == false) ▸ if (e.Column == siMessage.GetColumnIndex(DefColumns.NOTICE_CONTENT)) ▸ if (Encoding.Default.GetByteCount(sContent) >= 800),SCM0010_Notice_Setup.Message_EditChange:1046
+AM007,M,MSG00121,SCM0010_Notice_Setup.SaveData MSG00121,if (siNotice != null && siNotice.IsLock(siNotice.SheetName) == false) ▸ if (siNotice.SheetName == SpdSheet.siNotice) ▸ if (iCount > 0) ▸ if (isDelete),SCM0010_Notice_Setup.SaveData:392
+AM008,M,MSG00004,SCM0010_Notice_Setup.SaveData MSG00004,"if (siNotice != null && siNotice.IsLock(siNotice.SheetName) == false) ▸ if (siNotice.SheetName == SpdSheet.siNotice) ▸ if (iCount > 0) ▸ if (t.Success) ▸ if (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0010_Notice_Setup.SaveData:425
+AM009,M,MSG00006,SCM0010_Notice_Setup.SaveData MSG00006,"if (siNotice != null && siNotice.IsLock(siNotice.SheetName) == false) ▸ if (siNotice.SheetName == SpdSheet.siNotice) ▸ if (iCount > 0) ▸ if (t.Success) ▸ else of (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0010_Notice_Setup.SaveData:434
+AM010,M,MSG00002,SCM0010_Notice_Setup.SaveData MSG00002,"if (siMessage != null && siMessage.IsLock(siMessage.SheetName) == false) ▸ if (siMessage.SheetName == SpdSheet.siMessage) ▸ try ▸ for (iRow <= siMessage.GetMaxRowIndex()) ▸ for (iCol <= siMessage.GetMaxColumnIndex()) ▸ else of (col.Tag.SafeString() == ""NOTICE_CONTENT"") ▸ if (string.IsNullOrWhiteSpace(str))",SCM0010_Notice_Setup.SaveData:490
+AM011,M,MSG00111,SCM0010_Notice_Setup.SprNotice_CellClick MSG00111,if (siNotice.IsLock(siNotice.SheetName) == false) ▸ if (e.Column == siNotice.GetColumnIndex(DefColumns.SUB_MODULE_CODE)) ▸ if (String.IsNullOrEmpty(strModule)),SCM0010_Notice_Setup.SprNotice_CellClick:818
+AM012,M,MSG00112,SCM0010_Notice_Setup.SprNotice_CellClick MSG00112,"if (siNotice.IsLock(siNotice.SheetName) == false) ▸ if (e.Column == siNotice.GetColumnIndex(""DETAIL_CLASS_CODE"")) ▸ if (String.IsNullOrEmpty(strMain))",SCM0010_Notice_Setup.SprNotice_CellClick:843
+AL001,L,EditButton.SwitchLock,SCM0010_Notice_Setup.EditButton siNotice.SwitchLock(),if (fps != null) ▸ if (fps.Name == SpdSheet.siNotice),SCM0010_Notice_Setup.EditButton:273
+AL002,L,EditButton.LockColumn,"SCM0010_Notice_Setup.EditButton siNotice.LockColumn(siNotice.GetColumnIndex(DefColumns.MODULE_CODE), siNotice.Ge",if (fps != null) ▸ if (fps.Name == SpdSheet.siNotice),SCM0010_Notice_Setup.EditButton:274
+AL003,L,EditButton.SwitchLock,SCM0010_Notice_Setup.EditButton siMessage.SwitchLock(),if (fps != null) ▸ else of (fps.Name == SpdSheet.siNotice) ▸ if (fps.Name == SpdSheet.siMessage),SCM0010_Notice_Setup.EditButton:278
+AL004,L,EditButton.LockColumn,"SCM0010_Notice_Setup.EditButton siMessage.LockColumn(siMessage.GetColumnIndex(DefColumns.NOTICE_ID), siMessage.G",if (fps != null) ▸ else of (fps.Name == SpdSheet.siNotice) ▸ if (fps.Name == SpdSheet.siMessage),SCM0010_Notice_Setup.EditButton:279
+AL005,L,FindData_Main.LockColumn,"SCM0010_Notice_Setup.FindData_Main siNotice.LockColumn(0, siNotice.GetMaxColumnIndex(), true)",,SCM0010_Notice_Setup.FindData_Main:320
+AL006,L,InsertRow.LockRange,"SCM0010_Notice_Setup.InsertRow siMessage.LockRange(insCell, siMessage.GetColumnIndex(DefColumns.NOTICE_MAIN_TIT",else of (fps.Name == SpdSheet.siNotice) ▸ if (fps.Name == SpdSheet.siMessage),SCM0010_Notice_Setup.InsertRow:762
+AL007,L,ShowMessage.LockColumn,"SCM0010_Notice_Setup.ShowMessage siMessage.LockColumn(0, siMessage.GetMaxColumnIndex(), true)",,SCM0010_Notice_Setup.ShowMessage:1176

@@ -3,7 +3,10 @@
   python perf_check.py batch  --module <단위>   배치 프로시저 · JOB 실행 로그, 실행 중 단계, SQL 별 소요, 잠금, ASH 쿼리 파일
   python perf_check.py ui     --module <화면ID>  화면 조회 호출 소요(SCM_COM_SQL_LOG), 버튼 소요(SCM_COM_SYS_LOG), 조회 재실행, 문장별 소요, 실행계획, 통계
   python perf_check.py verify --module <단위> --kind batch|ui   만든 쿼리를 ZIOUI1 에서 실행(조회, 재실행 뒤 ROLLBACK)
+  python perf_check.py reply  --module <단위> --kind batch|ui [회신 파일 또는 폴더 ...]   회신 결과(log, txt, lst, html) → <쿼리 파일 이름>_회신정리.xlsx. 파일을 안 적으면 출력 폴더의 *_RESULT* 파일
+  python perf_check.py --selftest   reply 자체 시험(DB 접속 없음)
   원문 기준 = 실행 때 사내 ZIOUI1 에서 새로 읽은 ALL_SOURCE · ALL_ARGUMENTS · ALL_SCHEDULER_JOBS · SCM_COM_SQL_LOG(파일 머리에 조회 시각과 LAST_DDL_TIME)
+  일괄 실행 파일 = <쿼리 파일 이름>_일괄.sql (SQL*Plus @파일, SQL Developer F5). 결과 파일(SPOOL) 1개, 블록이 오류여도 다음 블록 진행. 실행 중 감시 [U4-M*] 는 뺌
   출력 폴더 = quick.json 해당 업무 outputs 의 폴더(경로는 quick.json 1곳)
   배치 쿼리 원형 = Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_40_실행로그_점검쿼리_20261125.sql(2026-11-25 nscm-12 세션)
   UI 쿼리 원형 = Doc/verify/DMF0045/cloud_perf/DMF0045_CLOUD_QUERY_CHECK_20261125.sql(2026-11-25 DMF0045 세션)"""
@@ -112,11 +115,49 @@ def block(key, title, notes, sql, plsql=False):
     return '\n'.join([LINE, '-- [%s] %s' % (key, title)] + ['-- ' + n for n in notes] + [LINE, end, '']) + '\n'
 
 
+# 2026-12-01 R315(개선안 20261130225442_SELF_2): 같은 블록을 SPOOL 로 감싼 일괄 실행 파일
+BATCH_SET = ['SET DEFINE OFF', 'SET ECHO OFF', 'SET FEEDBACK ON', 'SET TIMING ON', 'SET SERVEROUTPUT ON SIZE UNLIMITED', 'SET LINESIZE 32767', 'SET PAGESIZE 50000', 'SET LONG 100000',
+             'SET LONGCHUNKSIZE 32767', 'SET TAB OFF', 'SET TRIMSPOOL ON', 'SET SQLBLANKLINES ON', 'SET AUTOCOMMIT OFF', 'SET EXITCOMMIT OFF', 'WHENEVER SQLERROR CONTINUE']
+# 2026-12-01 R317(개선안 20261130225445_SELF_2): reply 가 읽는 표지. 파일 = ===== START/END <태그>, 블록 = ===== [키] ~ ===== END [키], 열 구분 = COLSEP
+COLSEP = '|~|'
+BATCH_SET = BATCH_SET[:-1] + ["SET COLSEP ' %s '" % COLSEP] + BATCH_SET[-1:]
+
+
+def tag_of(base):
+    """쿼리 파일 이름 → 결과 파일 이름, 표지에 쓰는 글자(영문, 숫자, _)"""
+    return re.sub(r'_+', '_', re.sub(r'[^A-Za-z0-9_]', '', base))
+
+
+def batch_text(base, parts, stmts):
+    """일괄 실행 파일 내용. 순서는 쿼리 파일과 같고 실행 중 감시 [U4-M*](새 접속 창에서 실행)는 뺌.
+    스키마 고정, COMMIT 막기가 실패하면 뒤 재실행이 다른 객체를 부르거나 COMMIT 하므로 그 두 블록만 오류 때 멈춤"""
+    tag = tag_of(base); log = tag + '_RESULT.log'
+    st = {x['key']: x for x in stmts}
+    out = [LINE, '-- %s 일괄 실행' % base, '-- 실행 : SQL*Plus @파일 또는 SQL Developer F5. DBeaver 는 쿼리 파일 %s.sql 을 씀' % base,
+           '-- SQL*Plus 는 실행 전 NLS_LANG=KOREAN_KOREA.AL32UTF8 설정',
+           '-- 결과 : 실행 폴더의 %s 파일 1개를 회신. 다시 실행하면 같은 파일 뒤에 이어 씀' % log,
+           '-- 블록 오류 = ORA- 줄 또는 [키] 오류 줄. 다음 블록으로 진행함',
+           '-- 스키마 고정, COMMIT 막기 블록이 오류면 ROLLBACK 하고 멈춤', LINE] + BATCH_SET + ['SPOOL %s APPEND' % log, 'PROMPT', 'PROMPT ===== START %s' % tag, "SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS START_DT FROM DUAL;", '']
+    for part in parts:
+        key, title = re.search(r'(?m)^-- \[([^\]]+)\] (.*)$', part).groups()
+        if key.startswith('U4-M'):
+            continue
+        x = st[key]
+        guard = re.match(r'ALTER SESSION (SET|DISABLE)\b', x['sql'])
+        body = part if x['plsql'] else '\n'.join(ln.replace("', '", "',\n '") if len(ln) > 2000 else ln for ln in part.split('\n'))   # SQL*Plus 한 줄 길이 제한
+        out += ['PROMPT', 'PROMPT ===== [%s] %s' % (key, title)] + (['WHENEVER SQLERROR EXIT FAILURE ROLLBACK'] if guard else [])
+        out += [body.rstrip('\n')] + (['WHENEVER SQLERROR CONTINUE'] if guard else []) + ['PROMPT', 'PROMPT ===== END [%s]' % key, '']
+    return '\n'.join(out + ["SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS END_DT FROM DUAL;", 'PROMPT', 'PROMPT ===== END %s' % tag, 'SPOOL OFF', ''])
+
+
 def write_out(dirp, base, head, parts, stmts, meta):
     os.makedirs(dirp, exist_ok=True)
     f = os.path.join(dirp, base + '.sql')
     io.open(f, 'w', encoding='utf-8', newline='\r\n').write(head + ''.join(parts))
-    meta = dict(meta, file=os.path.basename(f), base=base, at=now(), statements=stmts)
+    fb = os.path.join(dirp, base + '_일괄.sql')
+    io.open(fb, 'w', encoding='utf-8', newline='\r\n').write(batch_text(base, parts, stmts))
+    print('[OUT]', os.path.relpath(fb, ROOT).replace(os.sep, '/'))
+    meta = dict(meta, file=os.path.basename(f), batch_file=os.path.basename(fb), base=base, at=now(), statements=stmts)
     io.open(os.path.join(dirp, '_statements.json'), 'w', encoding='utf-8').write(json.dumps(meta, ensure_ascii=False, indent=1))
     print('[OUT]', os.path.relpath(f, ROOT).replace(os.sep, '/'))
     return f
@@ -280,7 +321,7 @@ def gen_batch(unit):
     tag = re.sub(r'[^A-Z0-9_]', '_', names[0].upper())[:60] + ('_외%d' % (len(names) - 1) if len(names) > 1 else '')
     base = 'BATCH_속도점검_%s_%s' % (tag, datetime.datetime.now().strftime('%Y%m%d_%H%M'))
     head = [LINE, '-- BATCHJOB 속도 점검 쿼리 · Oracle(클라우드) · 조회만 수행',
-            '-- 실행 : DBeaver 에서 쿼리 하나씩(커서를 쿼리 안에 두고 Ctrl+Enter). 결과를 회신',
+            '-- 실행 : DBeaver 에서 쿼리 하나씩(커서를 쿼리 안에 두고 Ctrl+Enter). 결과를 회신. 한 번에 실행은 %s_일괄.sql(SQL*Plus, SQL Developer F5)' % base,
             '-- 입력 : %s · 조회 일수 %d' % (', '.join(names), days),
             '-- 원문 기준 : 사내 ZIOUI1 %s 조회' % at]
     for n, o in objs.items():
@@ -416,8 +457,8 @@ def ui_info(c, sid, log_rows):
     return pk, procs[:10], tabs, skipped, mx
 
 
-def call_block(p):
-    """조회 1회 실행 블록 : 소요(프로시저, FETCH), 커서별 행 수"""
+def call_block(p, key):
+    """조회 1회 실행 블록 : 소요(프로시저, FETCH), 커서별 행 수. 프로시저 오류는 '[키] 오류 SQLERRM' 출력 뒤 끝남(다음 블록 진행)"""
     decl, call, after = [], [], []
     vals = (p['sample'] or {}).get('args') or []
     for i, a in enumerate(p['args']):
@@ -444,7 +485,7 @@ def call_block(p):
             else:
                 call.append('%s => %s' % (nm, safe_lit(raw)))
     lines = ['DECLARE'] + decl + ['    V_CUR        INTEGER;', '    V_COLS       INTEGER;', '    V_DESC       DBMS_SQL.DESC_TAB2;', '    V_ROWS       NUMBER;',
-             '    V_T0         NUMBER;', '    V_T1         NUMBER;', '    V_T2         NUMBER;', 'BEGIN', '    V_T0 := DBMS_UTILITY.GET_TIME;',
+             '    V_T0         NUMBER;', '    V_T1         NUMBER;', '    V_T2         NUMBER;', 'BEGIN', '    SAVEPOINT SP_RUN;', '    V_T0 := DBMS_UTILITY.GET_TIME;',
              '    %s(' % p['full'], '        ' + '\n      , '.join(call), '    );', '    V_T1 := DBMS_UTILITY.GET_TIME;']
     for v in after:
         lines += ['    BEGIN', '        V_ROWS := 0;', '        V_CUR := DBMS_SQL.TO_CURSOR_NUMBER(%s);' % v, '        DBMS_SQL.DESCRIBE_COLUMNS2(V_CUR, V_COLS, V_DESC);',
@@ -453,7 +494,8 @@ def call_block(p):
                   '    EXCEPTION', "        WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('%s 열리지 않음 : ' || SQLERRM);" % v, '    END;']
     lines += ['    V_T2 := DBMS_UTILITY.GET_TIME;', "    DBMS_OUTPUT.PUT_LINE('PROC_SEC  = ' || TO_CHAR((V_T1 - V_T0) / 100, 'FM9999990.00'));",
               "    DBMS_OUTPUT.PUT_LINE('FETCH_SEC = ' || TO_CHAR((V_T2 - V_T1) / 100, 'FM9999990.00'));",
-              "    DBMS_OUTPUT.PUT_LINE('TOTAL_SEC = ' || TO_CHAR((V_T2 - V_T0) / 100, 'FM9999990.00'));", 'END;']
+              "    DBMS_OUTPUT.PUT_LINE('TOTAL_SEC = ' || TO_CHAR((V_T2 - V_T0) / 100, 'FM9999990.00'));",
+              'EXCEPTION', '    WHEN OTHERS THEN', "        DBMS_OUTPUT.PUT_LINE('[%s] 오류 ' || SQLERRM);" % key, '        DBMS_OUTPUT.PUT_LINE(DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);', '        ROLLBACK TO SP_RUN;   /* 오류를 잡으면 이 블록이 넣은 행이 남으므로 되돌림 */', 'END;']
     return '\n'.join(lines)
 
 
@@ -497,7 +539,7 @@ def gen_ui(sid):
         S['U4-0'] = 'ALTER SESSION DISABLE COMMIT IN PROCEDURE'
     for i, p in enumerate(procs, 1):
         k = 'U4-%d' % i
-        S[k] = call_block(p); runs.append((k, p))
+        S[k] = call_block(p, k); runs.append((k, p))
     if procs:
         # 2026-11-25 14:03 DMF0045 회신 '3번이 계속 수행 중'(재실행 972초) → 재실행이 끝나지 않을 때 새 창에서 돌리는 실행 중 감시(DMF0045_CLOUD_RUNNING_CHECK 최종본)
         own = "SELECT O.OBJECT_ID FROM ALL_OBJECTS O WHERE O.OWNER = '%s' AND O.OBJECT_NAME IN (%s)" % (OWNER, pkl)
@@ -542,6 +584,7 @@ def gen_ui(sid):
     base = 'UI_속도점검_%s_%s' % (sid, datetime.datetime.now().strftime('%Y%m%d_%H%M'))
     head = [LINE, '-- %s UI 속도 점검 쿼리 · Oracle(클라우드)' % sid,
             '-- 실행 : DBeaver 에서 쿼리 하나씩(Ctrl+Enter). [U4-*] 블록은 출력 창(DBMS_OUTPUT)을 켜고 실행. 마지막 [U9] ROLLBACK',
+            '-- 한 번에 실행은 %s_일괄.sql(SQL*Plus, SQL Developer F5. 결과 파일 저장, 오류 블록 다음 진행, [U4-M*] 제외)' % base,
             '-- 원문 기준 : 사내 ZIOUI1 %s 조회' % at,
             '-- 순서 : [U0-0] 현재 스키마 고정 → [U0-1] 원문 판 대조(SAME_AS_CORP = N 이면 줄 번호는 클라우드 원문 기준으로 다시 봄) → [U0] ~ [U9-1]']
     for n, v in pk.items():
@@ -573,7 +616,7 @@ def gen_ui(sid):
         note = ['ZIOUI1 로그 LOG_SEQ %s, %s ms 호출 값' % (smp['seq'], smp['ms']) if smp else 'ZIOUI1 로그 표본 없음. 조건값 확인 필요']
         if p['writes']:
             note.append('테이블 쓰기 있음(%s, COMMIT 없음). DBeaver 수동 커밋 모드에서 실행하고 [U9] ROLLBACK' % ', '.join(p['writes'][:4]))
-        parts.append(block(k, '조회 1회 재실행 %s' % p['full'], ['확인 : PROC_SEC = 프로시저 시간, FETCH_SEC = 결과 읽기 시간, 커서별 행 수'] + note, S[k], plsql=True))
+        parts.append(block(k, '조회 1회 재실행 %s' % p['full'], ['확인 : PROC_SEC = 프로시저 시간, FETCH_SEC = 결과 읽기 시간, 커서별 행 수. [%s] 오류 줄이 나오면 실행 실패' % k] + note, S[k], plsql=True))
     if 'U4-M1' in S:
         mn = ['[U4-*] 가 끝나지 않을 때만. 재실행 창은 두고 새 접속 창에서 [U0-0] 실행 뒤 실행. 조회만 함']
         parts += [block('U4-M1', '실행 중 감시 : 지금 도는 세션, 문장 줄 번호(V$ 권한 필요)', mn + ['확인 : SRC_LINE 이 회차마다 바뀌는지, STMT_SEC, EVENT, BLOCKING_SESSION',
@@ -620,8 +663,9 @@ def verify(unit, kind):
                         c.callproc('DBMS_OUTPUT.GET_LINE', (lv, sv))
                         if sv.getvalue() != 0: break
                         out.append(lv.getvalue())
-                    P('[%s] %.1f초 · %s' % (st['key'], (datetime.datetime.now() - t0).total_seconds(), ' | '.join(out)[:300]))
-                    if any('열리지 않음' in o for o in out): fail.append('[%s] 커서 열리지 않음 %s' % (st['key'], ' | '.join(out)[:200]))
+                    P('[%s] %.1f초 · %s' % (st['key'], (datetime.datetime.now() - t0).total_seconds(), ' | '.join(o or '' for o in out)[:300]))
+                    if any('열리지 않음' in (o or '') for o in out): fail.append('[%s] 커서 열리지 않음 %s' % (st['key'], ' | '.join(o or '' for o in out)[:200]))
+                    if any((o or '').startswith('[%s] 오류' % st['key']) for o in out): fail.append('[%s] 블록 오류 %s' % (st['key'], ' | '.join(o or '' for o in out)[:200]))
                 elif st['sql'].strip().upper().startswith('ALTER SESSION'):
                     c.execute(st['sql']); P('[%s] %s' % (st['key'], st['sql']))
                 elif st['sql'].strip().upper() == 'ROLLBACK':
@@ -661,10 +705,363 @@ def verify(unit, kind):
     return 0 if not fail else 1
 
 
+# ======================================================================== 회신 정리(R317)
+REPLY_EXT = ('.log', '.txt', '.lst', '.html', '.htm')
+RAW_MAX = 100000   # 결과 시트 1개에 넣는 줄 수
+RE_RUN = re.compile(r'^\s*=====\s+(START|END)\s+([A-Za-z0-9_]+)\s*$')
+RE_KEY_END = re.compile(r'^\s*=====\s+END\s+\[([^\]]+)\]\s*$')
+RE_KEY = re.compile(r'^\s*(?:=+|--)?\s*\[([A-Z]\d[A-Z0-9-]*)\](?!\s*오류)(.*)$')
+RE_OKEND = re.compile(r'rows? selected|행이\s*선택|선택된 (?:레코드|행)[이가]?\s*없|procedure successfully completed|프로시저가 성공적으로|처리가 정상적으로 완료|Session altered|세션이 변경|Rollback complete|롤백이? ?완료', re.I)
+RE_ROWS = re.compile(r'^\s*([\d,]+)\s*(?:rows? selected|개?의?\s*행이\s*선택)', re.I)
+RE_NOROWS = re.compile(r'^\s*(?:no rows selected|선택된 (?:레코드|행)[이가]?\s*없)', re.I)
+RE_ELAPSED = re.compile(r'^\s*(?:Elapsed|경\s*과(?:\s*시간)?)\s*:\s*(\d+):(\d+):(\d+(?:\.\d+)?)', re.I)
+RE_ERRHEAD = re.compile(r'^\s*(?:ERROR(?: at line \d+)?\s*:|\d+행에 오류\s*:|오류\s*:|Error report -|오류 보고 -)\s*$', re.I)
+RE_ORA = re.compile(r'^\s*(?:SQL (?:Error|오류)\s*:\s*)?(?:ORA|PLS)-\d{5}')
+RE_TS = re.compile(r'\b(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\b')
+
+
+def read_reply(f):
+    """회신 파일 → 글. HTML 이면 표 한 행을 한 줄(열 구분 COLSEP)로 바꿈"""
+    b = open(f, 'rb').read()
+    if b[:2] in (b'\xff\xfe', b'\xfe\xff'):
+        s = b.decode('utf-16', 'replace')
+    else:
+        try:
+            s = b.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            s = b.decode('cp949', 'replace')
+    s = s.replace('\r\n', '\n').replace('\r', '\n')
+    if f.lower().endswith(('.html', '.htm')) or s.lstrip()[:1] == '<':
+        import html
+        s = re.sub(r'(?is)<(style|script|head)\b.*?</\1>', ' ', s)
+        s = re.sub(r'(?is)<tr\b.*?</tr>', lambda m: '\n' + re.sub(r'(?i)(?:\s*<t[dh]\b[^>]*>)', ' ', re.sub(r'(?i)</t[dh]>\s*(?=<t[dh]\b)', ' %s ' % COLSEP, re.sub(r'\s+', ' ', m.group(0)))) + '\n', s)
+        s = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'(?i)<(?:br|/p|/div|/h\d|/pre|/table|/body)\b[^>]*>', '\n', s)))
+    return s
+
+
+def parse_reply(text, keys):
+    """회신 글 → 실행 회차 목록. START 표지가 없는 파일은 태그 없는 회차 1개. 모르는 키는 unknown"""
+    runs, cur, blk = [], None, None
+    def new(tag):
+        r = dict(tag=tag, end=False, start_dt='', end_dt='', blocks=[], rest=[], unknown=[])
+        runs.append(r)
+        return r
+    for ln in text.split('\n'):
+        m = RE_RUN.match(ln)
+        if m:
+            if m.group(1) == 'START':
+                cur, blk = new(m.group(2)), None
+            else:
+                if cur is None:
+                    cur = new(m.group(2))
+                ts = RE_TS.findall('\n'.join(cur['rest']))
+                cur['end'] = True; cur['end_dt'] = ts[-1] if len(ts) > 1 else ''
+                cur, blk = None, None
+            continue
+        m = RE_KEY_END.match(ln)
+        if m:
+            if blk and blk['key'] == m.group(1):
+                blk['end'] = True
+            blk = None
+            continue
+        m = RE_KEY.match(ln)
+        if m and not (blk and blk['key'] == m.group(1)):
+            if cur is None:
+                cur = new('')
+            blk = dict(key=m.group(1), title=m.group(2).strip(), lines=[], end=False)
+            cur['blocks'].append(blk)
+            if blk['key'] not in keys:
+                cur['unknown'].append(blk['key'])
+            continue
+        if blk is not None:
+            blk['lines'].append(ln)
+        elif cur is not None:
+            cur['rest'].append(ln)
+            if not cur['start_dt'] and not cur['blocks'] and RE_TS.search(ln):
+                cur['start_dt'] = RE_TS.search(ln).group(1)
+    return runs
+
+
+def judge_block(b, spooled):
+    """블록 판정. spooled = 시작 표지가 있는 회차(블록 끝 표지가 없으면 끊김)"""
+    L = [x.rstrip() for x in b['lines']]
+    ok = any(RE_OKEND.search(x) for x in L)
+    err, prev = [], ''
+    for x in L:
+        if x.lstrip().startswith('SP2-') or x.startswith('[%s] 오류' % b['key']) or re.search(r'^V_\d+ 열리지 않음', x.strip()):
+            err.append(x.strip())
+        elif RE_ORA.match(x) and (not ok or RE_ERRHEAD.match(prev) or re.match(r'\s*SQL (?:Error|오류)', x)):
+            err.append(x.strip())
+        if x.strip():
+            prev = x
+    sec, nrow = None, None
+    for x in L:
+        m = RE_ELAPSED.match(x)
+        if m:
+            sec = round((sec or 0) + int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)), 2)
+        m = RE_ROWS.match(x)
+        if m:
+            nrow = int(m.group(1).replace(',', ''))
+        elif RE_NOROWS.match(x):
+            nrow = 0
+    out = {k: (float(v[-1]) if v else None) for k, v in ((k, re.findall(r'(?m)^\s*%s\s*=\s*(\d*\.?\d+)' % k, '\n'.join(L))) for k in ('PROC_SEC', 'FETCH_SEC', 'TOTAL_SEC'))}
+    if err:
+        st = '오류'
+    elif spooled and not b['end']:
+        st = '끊김'
+    elif ok or out['TOTAL_SEC'] is not None:
+        st = '정상'
+    else:
+        st = '결과 미확인' if any(L) else '내용 없음'
+    return dict(status=st, err=err, sec=sec, rows=nrow, cut=spooled and not b['end'], lines=L, **out)
+
+
+def sent_files(dirp):
+    """보낸 쿼리 파일: {태그: (base, [(키, 제목)])}. 파일 머리 '-- [키] 제목' 줄에서 읽음"""
+    out = {}
+    for n in sorted(os.listdir(dirp)) if os.path.isdir(dirp) else []:
+        if n.endswith('.sql') and not n.endswith('_일괄.sql'):
+            s = io.open(os.path.join(dirp, n), encoding='utf-8-sig', errors='replace').read()
+            ks = re.findall(r'(?m)^-- =+\r?\n-- \[([A-Z]\d[A-Z0-9-]*)\] ([^\r\n]*)', s)
+            if ks:
+                out[tag_of(n[:-4])] = (n[:-4], ks)
+    return out
+
+
+def reply_xlsx(dst, base, keys, runs, files):
+    """회차 → Excel. 돌려주는 값 = 확인 줄 목록, 상태별 건수"""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    bad = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
+    wb = Workbook(); wb.remove(wb.active)
+    def cell(v):
+        return bad.sub('', v)[:32000] if isinstance(v, str) else v
+    def num(v):
+        v = v.strip()
+        return float(v) if re.match(r'^-?\d{0,15}\.\d+$', v) else int(v) if re.match(r'^-?(0|[1-9]\d{0,14})$', v) else v
+    def sheet(name, head, rows, width):
+        ws = wb.create_sheet(name)
+        for r in ([head] if head else []) + rows:
+            ws.append([cell(v) for v in r])
+        for row in ws.iter_rows():
+            for x in row:
+                if isinstance(x.value, str) and x.value[:1] == '=':
+                    x.data_type = 's'
+                x.font = Font(name='맑은 고딕', size=9, bold=bool(head) and x.row == 1); x.alignment = Alignment(wrap_text=bool(head), vertical='top')
+                if head and x.row == 1:
+                    x.fill = PatternFill('solid', fgColor='D9E1F2')
+        for i, w in enumerate(width):
+            ws.column_dimensions['ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]].width = w
+        if head:
+            ws.freeze_panes = 'A2'
+        return ws
+    title = dict(keys); best = {}
+    for n, r in enumerate(runs, 1):
+        for b in r['blocks']:
+            j = judge_block(b, bool(r['tag'] and r['start_mark']))
+            # 같은 키가 여러 회차에 있으면 끝까지 저장된 것 중 늦은 회차
+            o = (not j['cut'], r['start_dt'], n)
+            if b['key'] not in best or o > best[b['key']][0]:
+                best[b['key']] = (o, n, r, b, j)
+    extra = [k for k in best if k not in title]
+    rows, cnt, miss, cut, errs = [], collections.Counter(), [], [], []
+    for k, t in list(keys) + [(k, '보낸 파일에 없는 키') for k in extra]:
+        if k not in best:
+            opt = k.startswith('U4-M')
+            st = '선택 실행' if opt else '회신 없음'
+            cnt[st] += 1
+            if not opt:
+                miss.append(k)
+            rows.append([len(rows) + 1, k, t, st, None, None, None, None, None, '재실행이 끝나지 않을 때만 실행' if opt else '받은 파일에 [%s] 구간 없음' % k, '', '', ''])
+            continue
+        _o, n, r, b, j = best[k]
+        cnt[j['status']] += 1
+        if j['cut']:
+            cut.append(k)
+        if j['status'] == '오류':
+            errs.append(k)
+        note = '\n'.join(j['err'][:5]) + ('\n' if j['err'] and j['cut'] else '') + ('블록 끝 표지 없음' if j['cut'] else '')
+        slow = j['sec'] if j['sec'] is not None else j['TOTAL_SEC']
+        if slow is not None and slow > SLOW_SEC:
+            note += ('\n' if note else '') + '%d초 초과' % SLOW_SEC
+        rows.append([len(rows) + 1, k, t, j['status'], j['sec'], j['rows'], j['PROC_SEC'], j['FETCH_SEC'], j['TOTAL_SEC'], note, r['start_dt'], r['file'], n])
+    unk = [k for k in best if best[k][4]['status'] in ('결과 미확인', '내용 없음')]
+    unfin = [f for f in files if f['unfinished']]
+    warn = []
+    if miss:
+        warn.append('회신에 없는 키 %d개 : %s' % (len(miss), ', '.join(miss)))
+    if cut:
+        warn.append('끝까지 저장되지 않은 블록 %d개 : %s' % (len(cut), ', '.join(cut)))
+    if errs:
+        warn.append('오류 블록 %d개 : %s' % (len(errs), ', '.join(errs)))
+    if unk:
+        warn.append('결과를 확인하지 못한 블록 %d개 : %s' % (len(unk), ', '.join(unk)))
+    if extra:
+        warn.append('보낸 파일에 없는 키 %d개 : %s' % (len(extra), ', '.join(extra)))
+    for f in unfin:
+        warn.append('끝 표지 없는 파일 : %s(%s)' % (f['name'], f['unfinished']))
+    sums = [['보낸 쿼리 파일', base + '.sql'], ['정리 시각', now()], ['보낸 키', len(keys)]] + [[k, v] for k, v in cnt.items()] + [['회신에 없는 키', ', '.join(miss) or '없음'], ['끝 표지 없는 파일', ', '.join(f['name'] for f in unfin) or '없음']] + [['확인', w] for w in warn]
+    ws = sheet('요약', None, sums, [24, 110])
+    sheet('블록별 결과', ['No', '키', '제목', '상태', '소요(초)', '행 수', 'PROC_SEC', 'FETCH_SEC', 'TOTAL_SEC', '오류, 비고', '실행 시작', '파일', '회차'], rows, [5, 9, 46, 12, 10, 10, 11, 11, 11, 70, 19, 40, 6])
+    sheet('회신에 없는 키', ['키', '제목', '상태'], [[k, title.get(k, ''), '회신 없음'] for k in miss] + [[k, title.get(k, ''), '끊김(블록 끝 표지 없음)'] for k in cut] or [['없음', '', '']], [10, 60, 30])
+    sheet('회신 파일', ['파일', '회차', '시작', '끝', '블록 수', '끝 표지'], [x for f in files for x in f['rows']], [60, 6, 20, 20, 10, 40])
+    for k, _t in list(keys) + [(k, '') for k in extra]:
+        if k in best:
+            body = []
+            for x in best[k][4]['lines']:
+                if x.strip() and not (COLSEP in x and not x.replace(COLSEP, '').strip(' -')) and not re.match(r'^\s*-{3,}\s*$', x):
+                    body.append([num(c) for c in x.split(COLSEP)] if COLSEP in x else [x])
+            if len(body) > RAW_MAX:
+                warn.append('[%s] 결과 %d줄 중 %d줄만 시트에 넣음' % (k, len(body), RAW_MAX)); ws.append(['확인', warn[-1]])
+            sheet(k, None, body[:RAW_MAX] or [['결과 줄 없음']], [])
+    try:
+        wb.save(dst)
+    except PermissionError:
+        dst = dst[:-5] + datetime.datetime.now().strftime('_%H%M%S') + '.xlsx'; wb.save(dst)
+    return dst, warn, cnt
+
+
+def reply_run(dirp, meta, paths):
+    """회신 파일을 보낸 쿼리 파일별로 나눠 Excel 1개씩"""
+    fs = []
+    for p in paths or [dirp]:
+        if os.path.isdir(p):
+            fs += [os.path.join(p, n) for n in sorted(os.listdir(p)) if n.lower().endswith(REPLY_EXT) and (paths or '_RESULT' in n) and not n.endswith('_검증.txt')]
+        elif os.path.isfile(p):
+            fs.append(p)
+        else:
+            raise InputError('회신 파일 없음: %s' % p)
+    fs = list(collections.OrderedDict.fromkeys(os.path.abspath(f) for f in fs))
+    if not fs:
+        raise InputError('회신 파일 없음: %s (이름에 _RESULT 가 든 %s)' % (dirp, ', '.join(REPLY_EXT)))
+    sent = sent_files(dirp); mt = tag_of(meta['base'])
+    skeys = [x['key'] for x in meta['statements']]
+    sent[mt] = (meta['base'], [(k, dict(sent[mt][1]).get(k, '') if mt in sent else '') for k in skeys])
+    groups = collections.OrderedDict(); warn_all = 0; rc = 0
+    for f in fs:
+        text = read_reply(f); name = os.path.basename(f)
+        mf = re.match(r'(.+)_RESULT', name); ft = mf.group(1) if mf and mf.group(1) in sent else mt
+        runs = parse_reply(text, [])
+        if not runs:
+            print('[확인] 회신 구간 없음 :', name); warn_all += 1
+            groups.setdefault(ft, ([], []))[1].append(dict(name=name, unfinished='[키] 구간 없음', rows=[[name, 0, '', '', 0, '[키] 구간 없음']]))
+            continue
+        by = collections.OrderedDict()
+        starts = set(re.findall(r'(?m)^\s*=====\s+START\s+([A-Za-z0-9_]+)\s*$', text))
+        for r in runs:
+            r['file'] = name; r['start_mark'] = r['tag'] in starts
+            by.setdefault(r['tag'] or ft, []).append(r)
+        for tg, rs in by.items():
+            if tg not in sent:
+                print('[FAIL] 보낸 쿼리 파일 없음 : %s 의 표지 %s' % (name, tg)); rc = 1; warn_all += 1
+                continue
+            g = groups.setdefault(tg, ([], []))
+            rows = [[name, len(g[0]) + i, r['start_dt'], r['end_dt'], len(r['blocks']), '있음' if r['end'] else '없음'] for i, r in enumerate(rs, 1)]
+            # 다시 실행해 이어 쓴 파일은 끊긴 앞 회차도 표시
+            no = [str(x[1]) for x in rows if x[5] == '없음']
+            g[0].extend(rs)
+            g[1].append(dict(name=name, unfinished='회차 %s 끝 표지 없음' % ', '.join(no) if no else '', rows=rows))
+    for tg, (runs, files) in groups.items():
+        base, keys = sent[tg]
+        dst, warn, cnt = reply_xlsx(os.path.join(dirp, base + '_회신정리.xlsx'), base, keys, runs, files)
+        print('[OUT]', os.path.relpath(dst, ROOT).replace(os.sep, '/') if os.path.splitdrive(dst)[0].lower() == os.path.splitdrive(ROOT)[0].lower() else dst)
+        print('보낸 키 %d개 · %s' % (len(keys), ' · '.join('%s %d' % x for x in cnt.items())))
+        for w in warn:
+            print('[확인]', w)
+        warn_all += len(warn)
+        if not runs:
+            rc = 1
+    print('결과 :', '확인 필요 %d건' % warn_all if warn_all else '빠짐 없음')
+    return rc
+
+
+def reply(unit, kind, paths):
+    unit = unit.strip().upper()
+    if not re.match(r'^[A-Z0-9_]+$', unit):
+        raise InputError('단위 형식 아님: %s' % unit)
+    d = out_dir('perfbatch' if kind == 'batch' else 'perfui', unit)
+    f = os.path.join(d, '_statements.json')
+    if not os.path.exists(f):
+        raise InputError('보낸 쿼리 기록 없음: %s' % os.path.relpath(f, ROOT))
+    return reply_run(d, json.load(io.open(f, encoding='utf-8')), paths)
+
+
+def selftest():
+    """reply 자체 시험. 임시 폴더에 쿼리 파일, 결과 파일을 만들어 확인(DB 접속 없음)"""
+    import tempfile, contextlib, shutil
+    from openpyxl import load_workbook
+    n_fail = 0
+    def chk(name, cond, x=''):
+        nonlocal n_fail
+        print('PASS' if cond else 'FAIL', name, '' if cond else x)
+        n_fail += 0 if cond else 1
+    d = tempfile.mkdtemp(prefix='perf_reply_')
+    try:
+        base = 'UI_속도점검_ZZZ0001_20261201_0900'; tag = tag_of(base)
+        S = [('U0-0', SCHEMA_SQL, False), ('U1', 'SELECT 1 FROM DUAL', False), ('U2', 'SELECT 1 FROM NOTAB', False), ('U4-1', 'BEGIN NULL; END;', True), ('U4-M1', 'SELECT 1 FROM DUAL', False), ('U9', 'ROLLBACK', False)]
+        stmts = [dict(key=k, sql=s, plsql=p) for k, s, p in S]; parts = [block(k, '제목 ' + k, [], s, plsql=p) for k, s, p in S]
+        with contextlib.redirect_stdout(io.StringIO()):
+            write_out(d, base, '-- 머리\n', parts, stmts, dict(kind='ui', unit='ZZZ0001'))
+        meta = json.load(io.open(os.path.join(d, '_statements.json'), encoding='utf-8'))
+        bt = io.open(os.path.join(d, base + '_일괄.sql'), encoding='utf-8').read()
+        chk('일괄 파일: 시작, 끝 표지와 블록 끝 표지', 'PROMPT ===== START ' + tag in bt and 'PROMPT ===== END ' + tag in bt and all('PROMPT ===== END [%s]' % k in bt for k in ('U0-0', 'U1', 'U2', 'U4-1', 'U9')) and '[U4-M1]' not in bt)
+        el = 'Elapsed: 00:00:0%s\n'
+        def b(k, body, end=True):
+            return '\n===== [%s] 제목 %s\n%s\n' % (k, k, body) + ('\n===== END [%s]\n' % k if end else '')
+        head = '\n===== START %s\n\nSTART_DT\n-------------------\n2026-12-01 09:0%d:00\n\n1 row selected.\n\n'
+        tail = '\nEND_DT\n-------------------\n2026-12-01 09:30:00\n\n1 row selected.\n\n===== END ' + tag + '\n'
+        u1 = 'A   |~| B\n--- |~| ----\n 12 |~| =x\nORA-00001 값 안의 글\n\n1 row selected.\n\n' + el % '7.50'
+        u2 = 'SELECT 1 FROM NOTAB\n              *\nERROR at line 1:\nORA-00942: table or view does not exist\n\n' + el % '0.01'
+        u4 = 'V_1 ROWS = 3 , COLS = 2\nPROC_SEC  = 1.20\nFETCH_SEC = 0.30\nTOTAL_SEC = 1.50\n\nPL/SQL procedure successfully completed.\n\n' + el % '1.51'
+        full = head % (tag, 1) + b('U0-0', 'Session altered.\n\n' + el % '0.00') + b('U1', u1) + b('U2', u2) + b('U4-1', u4) + b('U9', 'Rollback complete.') + tail
+        log = os.path.join(d, tag + '_RESULT.log'); xl = os.path.join(d, base + '_회신정리.xlsx')
+        def go(name, text, paths=None, enc='utf-8'):
+            for x in os.listdir(d):
+                if '_RESULT' in x or x.endswith(('.xlsx', '.html')):
+                    os.remove(os.path.join(d, x))
+            io.open(name, 'w', encoding=enc, newline='\r\n').write(text)
+            o = io.StringIO()
+            with contextlib.redirect_stdout(o):
+                rc = reply_run(d, meta, paths)
+            w = load_workbook(xl) if os.path.exists(xl) else None
+            R = {r[1]: r for r in w['블록별 결과'].iter_rows(min_row=2, values_only=True)} if w else {}
+            return rc, o.getvalue(), w, R
+        rc, o, w, R = go(log, full)
+        chk('온전한 회신: 상태', [R[k][3] for k in ('U0-0', 'U1', 'U2', 'U4-1', 'U4-M1', 'U9')] == ['정상', '정상', '오류', '정상', '선택 실행', '정상'], R)
+        chk('소요, 행 수, PROC_SEC', R['U1'][4] == 7.5 and R['U1'][5] == 1 and R['U4-1'][6:9] == (1.2, 0.3, 1.5) and '초과' in R['U1'][9], R)
+        chk('결과 값 안의 ORA 는 오류로 보지 않음, 열 나눔', w['U1']['A2'].value == 12 and w['U1']['B2'].value == '=x' and w['U1']['B2'].data_type == 's', [[c.value for c in r] for r in w['U1'].iter_rows()])
+        chk('빠짐 없음(없는 키 0, 파일 끝 표지 있음)', '회신에 없는 키' not in o and '끝 표지 없는 파일' not in o and rc == 0 and w['회신 파일']['F2'].value == '있음' and w['회신 파일']['D2'].value == '2026-12-01 09:30:00', o)
+        rc, o, w, R = go(log, head % (tag, 1) + b('U0-0', 'Session altered.') + b('U1', 'A\n---\n1\n', end=False))
+        chk('끊긴 파일: 끝 표지 없는 파일, 끊김, 없는 키', R['U1'][3] == '끊김' and '끝 표지 없는 파일' in o and '회신에 없는 키 3개 : U2, U4-1, U9' in o and [r[0] for r in w['회신에 없는 키'].iter_rows(min_row=2, values_only=True)] == ['U2', 'U4-1', 'U9', 'U1'], o)
+        rc, o, w, R = go(log, head % (tag, 1) + b('U0-0', 'Session altered.') + b('U1', 'x', end=False) + full.replace('09:01', '09:05'))
+        chk('이어 쓴 2회차: 늦은 회차 결과, 앞 회차 끝 표지 없음 표시', R['U1'][3] == '정상' and R['U1'][12] == 2 and '회차 1 끝 표지 없음' in o, o)
+        rc, o, w, R = go(log, full.replace('1 row selected', '1 행이 선택되었습니다').replace('ERROR at line 1:', '1행에 오류:').replace('Elapsed:', '경   과:').replace('PL/SQL procedure successfully completed', 'PL/SQL 처리가 정상적으로 완료되었습니다').replace('Session altered', '세션이 변경되었습니다').replace('Rollback complete', '선택된 레코드가 없습니다'), enc='cp949')
+        chk('한글 메시지, cp949', [R[k][3] for k in ('U0-0', 'U1', 'U2', 'U4-1', 'U9')] == ['정상', '정상', '오류', '정상', '정상'] and R['U1'][4] == 7.5 and R['U9'][5] == 0, R)
+        hm = '<html><head><style>x</style></head><body>===== START %s<br>\n===== [U1] 제목<br>\n<table><tr><th>\nA</th><th>B</th></tr>\n<tr><td>\n7\n</td><td>&lt;v&gt;</td></tr></table>\n1 row selected.<br>\n===== END [U1]<br>\n===== END %s<br></body></html>' % (tag, tag)
+        hf = os.path.join(d, 'reply.html')
+        rc, o, w, R = go(hf, hm, paths=[hf])
+        chk('HTML 회신: 열 나눔, 글자 되돌림', R['U1'][3] == '정상' and w['U1']['A2'].value == 7 and w['U1']['B2'].value.strip() == '<v>' and '끝 표지 없는 파일' not in o, o)
+        tf = os.path.join(d, 'x_RESULT.txt')
+        rc, o, w, R = go(tf, '[U1] 느린 호출\n1 row selected.\n[U4-1] 조회\n[U4-1] 오류 ORA-01013\n', paths=[tf])
+        chk('손으로 붙인 회신: [키] 구간, 블록 오류 줄', R['U1'][3] == '정상' and R['U4-1'][3] == '오류' and '끝 표지 없는 파일' in o, o)
+        rc, o, w, R = go(log, full.replace(tag, 'OTHER_TAG'))
+        chk('보낸 쿼리 파일이 없는 표지 = [FAIL], 종료 코드 1', rc == 1 and '보낸 쿼리 파일 없음' in o and w is None, o)
+        rc, o, w, R = go(log, '아무 글')
+        chk('[키] 구간 없는 파일 표시, 종료 코드 1', rc == 1 and '[키] 구간 없음' in o and R['U1'][3] == '회신 없음', o)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    print('ALL PASS' if not n_fail else 'FAIL %d건' % n_fail)
+    return 1 if n_fail else 0
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     a = sys.argv[1:]
     try:
+        if a[:1] == ['--selftest']:
+            sys.exit(selftest())
+        if len(a) >= 5 and a[0] == 'reply' and a[1] == '--module' and a[3] == '--kind' and a[4] in ('batch', 'ui'):
+            sys.exit(reply(a[2], a[4], a[5:]))
         if len(a) >= 3 and a[0] == 'batch' and a[1] == '--module':
             sys.exit(gen_batch(a[2]))
         if len(a) >= 3 and a[0] == 'ui' and a[1] == '--module':

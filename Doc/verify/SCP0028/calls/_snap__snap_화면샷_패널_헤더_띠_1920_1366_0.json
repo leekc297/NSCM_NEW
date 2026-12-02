@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 243,
-  "at": "2026-11-24T17:59:24.095Z",
-  "user": "bindy122678",
+  "dur": 242,
+  "at": "2026-12-01T11:43:20.198Z",
+  "user": "jungyu9.kim",
   "test": "@snap 화면샷 패널+헤더 띠 1920/1366"
  }
 ]

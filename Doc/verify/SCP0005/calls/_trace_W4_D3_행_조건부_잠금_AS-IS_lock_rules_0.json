@@ -1,18 +1,5 @@
 [
  {
-  "menu": "SCP0005",
-  "sheet": "route",
-  "btn": "SEARCH",
-  "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
-  "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
-  "status": 200,
-  "rows": 8081,
-  "dur": 21397,
-  "at": "2026-11-27T02:14:16.221Z",
-  "user": "brightboy",
-  "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
- },
- {
   "menu": "COM0001",
   "sheet": "region",
   "btn": "SEARCH",
@@ -20,9 +7,22 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 35066,
-  "at": "2026-11-27T02:14:44.411Z",
-  "user": "brightboy",
+  "dur": 1521,
+  "at": "2026-11-30T13:24:59.772Z",
+  "user": "cnsytchoi",
+  "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
+ },
+ {
+  "menu": "SCP0005",
+  "sheet": "route",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0005/route/SEARCH/call-proc",
+  "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
+  "status": 200,
+  "rows": 8081,
+  "dur": 702,
+  "at": "2026-11-30T13:25:04.647Z",
+  "user": "cnsytchoi",
   "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
  }
 ]

@@ -1,0 +1,37 @@
+{
+  "id": "20261130215841_VISION",
+  "at": "2026-11-30T21:58:41+09:00",
+  "ms": 1796043521373,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 생성기 시험 gen_smoke 기준 화면을 생성 산출 register.json 이 있는 화면으로 고르고 기대값 없는 화면이면 원인을 적어 실패",
+  "title": "컨설팅: 생성기 시험(GEN_SMOKE) 기준 화면을 생성 산출(register.json)이 있는 화면으로 고르고, 기대값 없는 화면이면 원인을 적어 실패",
+  "evidence": "t_gen_check_smoke.js:18 은 Doc/gen/<ID> 폴더 존재만 봄. 11-30 11:52:22 UI 설계서 체인이 Doc/gen/DMF0004/FULLRUN.md 를 써서(workbench.js:1284-1285) 기준 화면이 DMF0004 로 바뀜. KNOWN_BLOCK(:12)은 DMF0005 만 있어 기대 {} 가 되고 MS1 1건이 신규 실패. SCP0005 21:44, 21:52 실패의 원인. recon.js:73 도 같은 기준이나 이번 대상 밖. 시험 재실행은 미실행(권한 승인 없음).",
+  "targets": [
+    "tools/Harness/test/t_gen_check_smoke.js"
+  ],
+  "before_after": "전: 폴더가 있으면 기준 화면으로 고름. 후: Doc/gen/<ID>/register.json 이 있는 화면만 고르고, 고른 화면이 KNOWN_BLOCK 에 없으면 '기준 화면 <ID> 의 기대값 없음'을 FAIL 로 적음. 판정 기준(새 BLOCK 코드 0)과 DMF0005 기대값 {MS1:1} 은 그대로. 생성기, 게이트 코드는 고치지 않음",
+  "verify": "반영할 때: node tools/Harness/test/t_gen_check_smoke.js 기준 화면 DMF0005, ALL PASS. node tools/Harness/test/t_gen_check_smoke.js --id DMF0004 로 기대값 없음 문구 확인. python tools/Harness/verify/engine_selfcheck.py PASS(GEN_SMOKE 0). 반영 뒤 확인: SCP0005 CheckList 가 엔진 점검을 지나 측정 단계로 들어감(사용자 실행 때 확인)",
+  "rollback": "t_gen_check_smoke.js 를 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T22:04:28+09:00",
+      "by": "S-cb30e3d5",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T22:06:34+09:00",
+      "by": "S-cb30e3d5",
+      "what": "반영 완료(세션 직접 보완) · t_gen_check_smoke.js 수정. 기본 실행 기준 화면 DMF0005 ALL PASS, --id DMF0004 기대값 없음 FAIL 문구 확인, engine_selfcheck 전체 PASS(2026-11-30 22:06:28, GEN_SMOKE 0). SCP0005 CheckList 재실행은 사용자 실행 대기"
+    }
+  ],
+  "kind": "detector",
+  "waitNote": "",
+  "claimedBy": "S-cb30e3d5",
+  "appliedMs": 1796043994613
+}

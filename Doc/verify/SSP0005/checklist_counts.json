@@ -1,11 +1,12 @@
 {
  "menu_id": "SSP0005",
- "unverified_sheet": 646,
+ "unverified_sheet": 596,
  "unverified_by_reason": {
-  "측정못함": 251,
-  "상속생략": 386,
-  "대상불명": 7,
+  "측정못함": 135,
+  "시험검사": 1,
+  "상속생략": 449,
+  "대상불명": 9,
   "승인대기(스냅샷)": 2
  },
- "direct_unmeasured": 55
+ "direct_unmeasured": 73
 }

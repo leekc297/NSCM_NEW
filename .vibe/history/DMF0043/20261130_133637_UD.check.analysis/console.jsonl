@@ -1,0 +1,16 @@
+{"t":1796013397300,"m":{"type":"out","stream":"task","text":"▶ 분석서 내용 검사: 빠진 항목, 근거, 문장 규칙 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py check DMF0043 --part analysis\n","cls":"cmd"}}
+{"t":1796013398761,"m":{"type":"out","stream":"task","text":"== DMF0043 analysis 검사: 고칠 것 0건 (AS-IS 항목 64, TO-BE 항목 69)\n","cls":""}}
+{"t":1796013398838,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-36-37_DMF0043_57____________________________.log\n","cls":"ok"}}
+{"t":1796013398939,"m":{"type":"fb","state":"step","id":13,"no":3,"status":"OK","code":0,"sec":2,"repairs":0}}
+{"t":1796013398942,"m":{"type":"out","stream":"task","text":"✅ [3/7] 분석 내용 검사 — OK (exit 0) · 2s\n","cls":"ok"}}
+{"t":1796013398943,"m":{"type":"out","stream":"task","text":"\n── [4/7] 분석서 Excel\n","cls":"cmd"}}
+{"t":1796013398950,"m":{"type":"fb","state":"step","id":13,"no":4,"status":"RUN"}}
+{"t":1796013398963,"m":{"type":"out","stream":"task","text":"▶ 분석서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build DMF0043 --part analysis\n","cls":"cmd"}}
+{"t":1796013399797,"m":{"type":"out","stream":"task","text":"== DMF0043 analysis 검사: 고칠 것 0건 (AS-IS 항목 64, TO-BE 항목 69)\n","cls":""}}
+{"t":1796013399968,"m":{"type":"out","stream":"task","text":"[OK] Doc/화면분석서/DMF0043_ContributionRateReg_분석서_v1.0.xlsx (시트 7개, 27KB)\n","cls":""}}
+{"t":1796013400003,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-36-38_DMF0043_58_____Excel__________.log\n","cls":"ok"}}
+{"t":1796013400072,"m":{"type":"fb","state":"step","id":13,"no":4,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796013400075,"m":{"type":"out","stream":"task","text":"✅ [4/7] 분석서 Excel — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796013400076,"m":{"type":"out","stream":"task","text":"\n── [5/7] UI 설계 내용 작성\n","cls":"cmd"}}
+{"t":1796013400078,"m":{"type":"fb","state":"step","id":13,"no":5,"status":"RUN"}}
+{"t":1796013400080,"m":{"type":"out","stream":"task","text":"⏳ [5/7] UI 설계 내용 작성: 동시 AI Agent 세션 상한 2개 사용 중. 자리가 나면 진행합니다\n","cls":"warn"}}

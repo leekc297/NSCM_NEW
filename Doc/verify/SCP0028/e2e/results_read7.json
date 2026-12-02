@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 그리드\\ 컬럼\\ 프로브\\ —\\ 표시\\(A5\\)·기존행/신규행\\ 편집\\(D1\\)·입력\\ 후\\ 재편집·콤보\\ 후보\\(B1·B2\\)·숫자\\(E1\\)·날짜\\(E2\\)·다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ Division\\ 컬럼\\(A5\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 조회조건\\ 콤보\\ 후보\\ 품질\\(B1·B2\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 조회조건\\ 콤보\\ 후보\\ 품질\\(B1·B2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 그리드\\ 컬럼\\ 프로브\\ —\\ 표시\\(A5\\)·기존행/신규행\\ 편집\\(D1\\)·입력\\ 후\\ 재편집·콤보\\ 후보\\(B1·B2\\)·숫자\\(E1\\)·날짜\\(E2\\)·다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ Division\\ 컬럼\\(A5\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,7 +116,7 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
@@ -143,68 +137,62 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 49721,
+                      "duration": 42844,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] donghoon.lee: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
+                          "text": "[lap] 기존행 편집(D1) 5s\n"
                         },
                         {
-                          "text": "[langacct] donghoon.lee: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        },
-                        {
-                          "text": "[lap] 기존행 편집(D1) 7s\n"
-                        },
-                        {
-                          "text": "[lap] 신규행 8s\n"
+                          "text": "[lap] 신규행 6s\n"
                         },
                         {
                           "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
                         },
                         {
-                          "text": "[lap] 입력 프로브 행 15s\n"
+                          "text": "[lap] 입력 프로브 행 13s\n"
                         },
                         {
-                          "text": "[lap] 연쇄 프로브 행 15s\n"
+                          "text": "[lap] 연쇄 프로브 행 13s\n"
                         },
                         {
-                          "text": "[lap] 콤보 후보+재편집 15s\n"
+                          "text": "[lap] 콤보 후보+재편집 13s\n"
                         },
                         {
-                          "text": "[lap] E1 15s\n"
+                          "text": "[lap] E1 13s\n"
                         },
                         {
-                          "text": "[lap] H13 31s\n"
+                          "text": "[lap] H13 27s\n"
                         },
                         {
-                          "text": "[lap] E2 31s\n"
+                          "text": "[lap] E2 27s\n"
                         },
                         {
-                          "text": "[lap] C3 43s\n"
+                          "text": "[lap] C3 40s\n"
                         },
                         {
-                          "text": "[lap] D5 43s\n"
+                          "text": "[lap] D5 40s\n"
                         },
                         {
-                          "text": "[lap] K5 43s\n"
+                          "text": "[lap] K5 40s\n"
                         },
                         {
-                          "text": "[lap] H2 43s\n"
+                          "text": "[lap] H2 40s\n"
                         },
                         {
-                          "text": "[lap] A2 44s\n"
+                          "text": "[lap] A2 40s\n"
                         },
                         {
-                          "text": "[lap] C2 44s\n"
+                          "text": "[lap] C2 40s\n"
                         },
                         {
-                          "text": "[lap] C6 44s\n"
+                          "text": "[lap] C6 40s\n"
                         },
                         {
-                          "text": "[lap] E5 44s\n"
+                          "text": "[lap] E5 40s\n"
                         },
                         {
-                          "text": "[lap] E7 49s\n"
+                          "text": "[lap] E7 42s\n"
                         }
                       ],
                       "stderr": [
@@ -216,15 +204,9 @@
                         }
                       ],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:52:00.517Z",
+                      "startTime": "2026-12-01T11:39:50.740Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read7\\artifacts\\_verify-정합검증-SCP0028-verif-e3ba8-1·B2-·숫자-E1-·날짜-E2-·다국어-I2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -232,7 +214,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-cadf052bd9e9082e4329",
               "file": "_verify.spec.ts",
-              "line": 359,
+              "line": 458,
               "column": 65
             },
             {
@@ -253,27 +235,14 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13547,
+                      "duration": 13846,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] donghoon.lee: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] donghoon.lee: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:55:55.739Z",
+                      "startTime": "2026-12-01T11:40:37.414Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read7\\artifacts\\_verify-정합검증-SCP0028-verify-Division-컬럼-A5--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -281,7 +250,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-426bab9916a1a0bee0cb",
               "file": "_verify.spec.ts",
-              "line": 2225,
+              "line": 2516,
               "column": 7
             },
             {
@@ -302,27 +271,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 48315,
+                      "duration": 50950,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] donghoon.lee: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] donghoon.lee: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
+                          "text": "[세션 공유] SCP0028 조회조건 콤보 후보 품질(B1·B2): 화면 지문 다름, 주소로 다시 엶\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:59:13.214Z",
+                      "startTime": "2026-12-01T11:40:54.197Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read7\\artifacts\\_verify-정합검증-SCP0028-verify-조회조건-콤보-후보-품질-B1·B2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -330,7 +290,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-3a07df2e4c25d5b139eb",
               "file": "_verify.spec.ts",
-              "line": 3962,
+              "line": 4359,
               "column": 7
             }
           ]
@@ -340,8 +300,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:51:59.227Z",
-    "duration": 666910.236,
+    "startTime": "2026-12-01T11:39:49.484Z",
+    "duration": 118041.894,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

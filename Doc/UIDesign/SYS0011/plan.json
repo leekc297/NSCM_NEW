@@ -1,0 +1,71 @@
+{
+ "id": "SYS0011",
+ "name": "Auth Request",
+ "menuPath": "Authority > Auth Mgmt > Auth Request",
+ "route": "authority/auth-mgmt/auth-request",
+ "asisId": "SCM0008",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 15:21",
+ "fp": "95b778eb5298260c",
+ "captures": [
+  {
+   "file": "captures/SYS0011.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0011.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/authority/src/pages/auth-request/auth-request.constants.ts",
+  "nscm-fe/features/authority/src/pages/auth-request/auth-request.grid-utils.ts",
+  "nscm-fe/features/authority/src/pages/auth-request/AuthRequest.module.scss",
+  "nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx",
+  "nscm-fe/features/authority/src/pages/auth-request/components/AuthorityGrid.tsx",
+  "nscm-fe/features/authority/src/pages/auth-request/components/DivisionGrid.tsx",
+  "nscm-fe/features/authority/src/pages/auth-request/components/MyAuthorityListGrid.tsx",
+  "nscm-fe/features/authority/src/pages/auth-request/components/UserInfoDetail.tsx",
+  "nscm-fe/features/authority/src/pages/auth-request/index.ts",
+  "nscm-fe/features/authority/src/pages/auth-request/useAuthRequestStore.ts"
+ ],
+ "pageDir": "nscm-fe/features/authority/src/pages/auth-request",
+ "docs": [
+  "Doc/verify/SYS0011/mapping_trace.csv",
+  "Doc/asisfacts/screens/SCM0008/SCM0008_summary.md",
+  "Doc/asislive/SCM0008/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_AUTH_DATA.sql",
+  "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA.sql",
+  "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA.sql",
+  "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA.sql",
+  "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA.sql",
+  "Doc/UIDesign/SYS0011/facts/procs/PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0011.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 16,
+  "E": 7,
+  "S": 9,
+  "B": 5,
+  "M": 4,
+  "L": 6
+ },
+ "tobeCounts": {
+  "W": 13,
+  "B": 13,
+  "G": 4,
+  "M": 5,
+  "E": 5,
+  "R": 6
+ },
+ "wiring": 13,
+ "noSource": [
+  "P_SCM0008_GET_DIVISION_LIST",
+  "P_SCM0008_GET_AUTH_GROUP_INFO",
+  "P_SCM0008_GET_MY_AUTH_LIST",
+  "P_SCM0008_GET_CURRENT_USER"
+ ]
+}

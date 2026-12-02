@@ -1,0 +1,29 @@
+{
+  "id": "20261201161757_SELF",
+  "at": "2026-12-01T16:17:57+09:00",
+  "ms": 1796109477281,
+  "source": "self",
+  "status": "pending",
+  "sig": "asis_live_scen_run.py 가 only 를 읽지 않음",
+  "title": "asis_live_scen_run.py 가 --only 를 읽지 않음",
+  "evidence": "asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only 를 넘기지만 asis_live_scen_run.py 에는 --only 처리 없음(grep)",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_run.py"
+  ],
+  "before_after": "전: 전체 분기를 실행. 후: 세 도구와 같은 기준(정적 판정 분기만 제외)으로 실행",
+  "verify": "런처 없는 계획 출력으로 제외 분기가 정적 판정 목록에 있는지 확인",
+  "rollback": "파일을 반영 전으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015106_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

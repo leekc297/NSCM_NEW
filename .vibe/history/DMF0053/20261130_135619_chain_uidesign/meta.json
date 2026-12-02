@@ -1,0 +1,27 @@
+{
+  "id": "DMF0053",
+  "task": "chain_uidesign",
+  "scope": "none",
+  "note": "📐 UI 설계서",
+  "start": "2026-11-30T13:56:19+09:00",
+  "end": "2026-11-30T14:38:55+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "menu",
+  "label": "📐 UI 설계서",
+  "text": "1. 준비\n2. 분석 내용 작성\n3. 분석 내용 검사\n4. 분석서 Excel\n5. UI 설계 내용 작성\n6. 설계 내용 검사\n7. UI 설계서 Excel",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261130_115214",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T13-56-19_DMF0053_70_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T14-07-32_claude_wbJ20261130_115214_DMF0053.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T14-18-56_DMF0053_84____________________________.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T14-18-57_DMF0053_85_____Excel__________.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T14-35-10_claude_wbJ20261130_115214_DMF0053.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T14-38-51_DMF0053_96_UI____________________________.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T14-38-52_DMF0053_97_UI_____Excel__________.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

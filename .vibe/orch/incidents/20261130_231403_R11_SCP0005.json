@@ -1,0 +1,117 @@
+{
+  "id": "20261130_231403_R11_SCP0005",
+  "at": "2026-11-30T23:14:03+09:00",
+  "ms": 1796048043339,
+  "rule": "R11",
+  "ruleName": "Claude 없이 끝난 체인에 오류 남음",
+  "title": "AI Agent 없이 끝난 체인. SCP0005 FAIL 55 · 미검증 4 남음",
+  "screen": "SCP0005",
+  "sig": "R11|SCP0005|checklist",
+  "count": 1,
+  "repeat": null,
+  "detail": "체인 🔎 CheckList 전체기능 재점검: 스크립트 단계 2개 실행, Claude 단계 실행 0, 건너뜀 1",
+  "evidence": {
+    "md": "Doc\\gen\\SCP0005\\FULLRUN.md",
+    "result": "Doc/verify/SCP0005/run_verify.result.json"
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T23:24:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T23:28:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: orch-watch.js:223 이 claudeRan 0 과 FAIL, 미검증 건수만으로 R11 을 올림. CheckList 체인의 AI 단계는 unverified_worklist.json open > 0 일 때만 도는 조건부 단계(quick.json loops.fix.first)이고 이번 값은 open 0(집계 4, AI후보 5)이라 SKIP 이 설계대로임. 별도로 같은 실행에서 E2E crud, auth 의 지난 결과가 이번 판정에 들어간 결함이 있음(followups). · 허용 범위 밖 파일 변경 1개: tools/VibeManager/WORKLOG.md · 개선안 등록 20261130232852_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T23-24-21_claude_orch.log",
+      "sec": 264,
+      "turns": 48,
+      "costUsd": 2.1292845,
+      "files": []
+    },
+    {
+      "at": "2026-12-01T06:12:57+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 404분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(1번째). need-user 계약(개선안 20261130232852_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-01T06:13:22+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단, 사용자 확인 필요"
+    },
+    {
+      "at": "2026-12-01T07:18:16+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 63분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(VMO)에게 다시 넘김(2번째). need-user 계약(개선안 20261130232852_INC applied), 다음 행동 '개선안 결과 확인 뒤 사건 닫기'"
+    },
+    {
+      "at": "2026-12-01T07:26:53+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단, 사용자 확인 필요"
+    },
+    {
+      "at": "2026-12-01T07:30:41+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-watch.js:223 이 claudeRan 0 과 FAIL, 미검증 건수만으로 R11 을 올림. CheckList 체인의 AI 단계는 unverified_worklist.json open > 0 일 때만 도는 조건부 단계(quick.json loops.fix.first)이고 이번 값은 open 0(집계 4, AI후보 5)이라 SKIP 이 설계대로임. 별도로 같은 실행에서 E2E crud, auth 의 지난 결과가 이번 판정에 들어간 결함이 있음(followups).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl chain.end, unverified_worklist, 실행 로그, E2E 로그와 _summary.csv, quick.json, orch-watch.js 조회",
+        "result": "R11 오판 확인. crud, auth 지난 결과 혼입 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node tools/VibeManager/test/t_orch_watch.js tools/VibeManager = ALL PASS(2026-11-30 23:27:51 확인, 고치기 전 기준). 개선안 반영 뒤 검증은 미실행(tools/VibeManager 는 C 등급이라 수정하지 않음). CheckList 재수행 안 함",
+    "status": "proposal",
+    "next_for_user": "SCP0005 v15 의 E2E crud, auth 행은 지난 실행 값이므로 보고에 쓰지 않음. 추가 항목(followups) 반영 뒤 SCP0005 CheckList 를 다시 실행. 사건 조치의 followups 등록은 개선안 20261130142048_INC(대기)가 반영돼야 동작하므로, 그 전에는 이 추가 항목을 상황판 BATCH JOB 요청 글로 넣어야 함. FAIL 55행은 화면별 보완 메뉴 대상(DB MODE = FE, BE 가이드)",
+    "level": "L2",
+    "levelWhy": "오판 1건. R11 개선안은 11-20 4건(사용자 중지, 지난 결과 건수)과 11-30 1건(R1 과 겹침)이 있으나 원인이 이번(조건부 AI 단계의 설계대로 건너뜀)과 다름. 같은 원인의 사례는 이번 1건만 확인함",
+    "proposal": {
+      "title": "CheckList 체인이 해소 원장 열린 행 0 으로 AI 단계를 건너뛰면 R11 을 올리지 않게 함",
+      "evidence": "사건 20261130_231403_R11_SCP0005. chain.end ok true, okN 2, rows 3~9 SKIP. unverified_worklist.json at 2026-11-30 23:11:43 open 0, open_ai 5, total 9. quick.json CheckList 체인 loops.fix.first = unverified_worklist.json open gt 0. orch-watch.js:223 에 이 조건 없음",
+      "targets": [
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js"
+      ],
+      "before_after": "변경 전: claudeRan 0 이고 FAIL 또는 미검증이 1건 이상이면 R11. 변경 후: ev.ok true 이고 Doc/verify/<ID>/unverified_worklist.json 의 at 이 체인 시작(ev.ms - ev.ms_run) 뒤이며 open 이 0 이면 R11 을 올리지 않음. 파일 없음, at 이 체인 시작보다 앞섬, open > 0, ok false 는 종전대로 R11. R10 과 checklist_prev 갱신은 바꾸지 않음",
+      "verify": "t_orch_watch.js 표본 추가: ① 이번 chain.end 값 + open 0 + at 체인 시작 뒤 = R11 0건 ② open 2 = R11 1건 ③ at 이 체인 시작보다 앞섬 = R11 1건 ④ 파일 없음 = R11 1건 ⑤ ok false + open 0 = R11 1건. R10 기존 표본 그대로 통과. node tools/VibeManager/test/t_orch_watch.js tools/VibeManager, node tools/VibeManager/test/run_all.js FAIL 0",
+      "rollback": "orch-watch.js, t_orch_watch.js 를 반영 전 스냅샷으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "오판 1건. 11-20, 11-30 의 R11 개선안 5건과 원인이 다름"
+    },
+    "followups": [
+      {
+        "title": "E2E crud, auth 실행이 실패하면 지난 실행 결과를 이번 판정으로 넣는 결함과 결과 파일 쓰기 재시도 빠짐",
+        "evidence": "SCP0005 2026-11-30 22:11. run_20261130_221025_crud.log = 1 passed(1.1m) 뒤 UNKNOWN open results.json, report.js 가 갱신 안 됨으로 거절, e2e_suite.json crud rc 1 은 '실행 · FAIL 포함(판정 반입)'. run_20261130_221144_auth.log = gen-e2e.js:272 plan.json 쓰기 UNKNOWN, rc 6, ran false. 그런데 e2e_suite_ingest 는 'crud 1, auth 2' 로 반입하고 ES-88905017 PASS, ES-0967e6d0, ES-fe8e48bc NA 에 11-30 23:11 을 찍음. _summary.csv auth 10952ms, 9260ms = run_20261127_104720_auth.log 11.0s, 9.3s. crud 81939ms 는 이번 로그 1.1m 과 다름. e2e_suite_ingest.py 의 have[kind] 는 건수만 세고 ran, rc 를 보지 않음. gen-e2e.js:272 는 재시도 없는 writeFileSync. 'UNKNOWN: unknown error, open' 또는 'errno: -4094' 가 든 Doc/e2e/logs 로그 25개. T275, T281 의 재시도 범위 밖에서 다시 남. 막은 프로세스는 미확인",
+        "targets": [
+          "tools/Harness/verify/e2e_suite.py",
+          "tools/Harness/verify/e2e_suite_ingest.py",
+          "tools/E2E/gen-e2e.js",
+          "tools/E2E/report.js",
+          "Doc/verify/_checker_defects.md"
+        ],
+        "before_after": "변경 전: 실행이 실패하거나 results.json 이 갱신되지 않아도 _summary.csv 의 지난 행을 이번 결과로 반입하고 rc 1 을 '실행' 으로 적음. 변경 후: ① e2e_suite.py 가 실행 시작 시각 뒤에 그 종류 결과가 갱신됐는지 확인해 fresh 를 적고, 갱신 안 됨은 ran false 와 사유로 남김 ② e2e_suite_ingest.py 는 이번에 실행을 시도했으나 fresh 가 아닌 종류의 지난 행을 쓰지 않고 [미측정] ERROR 행 1개를 만듦. '최신 결과 재사용' 경로는 종전대로 쓰되 실제 측정 시각을 근거에 적음 ③ gen-e2e.js, report.js 쓰기에 UNKNOWN 을 넣은 재시도 적용. judge 가 읽는 auth access, buttons 도 같은 기준인지 확인",
+        "verify": "임시 폴더 표본: 지난 요약 + 이번 rc 6 = ERROR 행(PASS, NA 0건), 이번 rc 1 + 갱신 안 됨 = ERROR, 이번 rc 1 + 갱신됨 = 종전 판정, 재사용 = 종전 판정과 측정 시각. 쓰기 함수에 UNKNOWN 2회 뒤 성공을 넣어 파일이 써지는지 확인. checker_regress.py, engine_selfcheck.py 통과",
+        "rollback": "대상 파일을 반영 전 백업으로 되돌림",
+        "impact": "fix",
+        "level": "L3",
+        "levelWhy": "T275, T281 로 고친 파일 쓰기 실패가 다른 쓰기 경로에서 다시 남. 같은 오류가 든 E2E 로그 25개. 지난 결과 반입의 과거 사례 수는 미확인"
+      }
+    ]
+  },
+  "proposal": "20261130232852_INC",
+  "shownAt": "2026-11-30T23:28:58+09:00",
+  "shownMs": 1796048938111
+}

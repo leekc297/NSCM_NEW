@@ -23,6 +23,7 @@
     - 연관 기능 묶음 = 같은 스펙 파일에서 시험 제목의 첫 규칙 번호(A5, SC1, X-ROW 등)가 같은 시험. 규칙 번호가 없는 시험은 혼자 한 묶음. 한 묶음은 한 실행(한 계정) 안에서만 돈다
     - 부하 조절 = 작업자를 한 번에 하나씩 늘린다. 늘리기 전 CPU 사용률 < verifyLoadCpuMax(80) 이고 여유 메모리 >= verifyLoadMemFreeMinMB(3072MB)일 때만
       (tools/E2E/e2e.config.json, CheckList 입장과 같은 값). 늘린 뒤 e2eReadRampSec(기본 20초) 동안은 더 늘리지 않음. 작업자 0개면 부하와 무관하게 1개 시작
+      다른 화면이 입장 대기 중이면 늘리지 않음(표식 _run.admitwait.<ID>.lock, 표식마다 최대 30분, 2026-12-02 20261201204531_INC)
     - 일 단위 = 묶음 여러 개(예상 소요 합 >= 전체 / (작업자 최대 x 2)) → Playwright 실행 1회. 끝난 작업자 자리는 같은 계정으로 다음 일을 받는다(부하 기준을 넘으면 받지 않음)
 """
 import csv, hashlib, json, os, re, subprocess, sys, threading, time
@@ -164,6 +165,38 @@ def release_accounts(users):
                 pass
 
 
+# 2026-12-02 개선안 20261201204531_INC: 다른 화면이 입장 대기 중이면 작업자를 늘리지 않음(작업자 1개 이상일 때만, 실행 중 작업자는 멈추지 않음)
+ADMIT_FRESH_SEC = 90      # run_verify 입장 대기 표식 at 유효 시간과 같은 값
+ADMIT_HOLD_MAX_SEC = 1800  # 표식 하나가 증원을 멈추는 최대 시간(정한 값)
+
+
+def admit_waiters(mid):
+    """[(화면, since 등 표식 구분)] 다른 화면의 유효한 입장 대기 표식(at 90초 이내, 주인 생존). 표식은 run_verify 가 만들고 여기서는 읽기만 함"""
+    out = []
+    try:
+        names = sorted(os.listdir(LOCK_DIR))
+    except OSError:
+        return out
+    for f in names:
+        m = re.fullmatch(r'_run\.admitwait\.(.+)\.lock', f)
+        if not m or m.group(1).upper() == mid.upper():
+            continue
+        o = _json(os.path.join(LOCK_DIR, f))
+        try:
+            if time.time() - float(o['at']) > ADMIT_FRESH_SEC:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        if _pid_alive(o.get('pid')):
+            out.append((m.group(1).upper(), (o.get('pid'), o.get('since'))))
+    return out
+
+
+def admit_hold(mid, held, now):
+    """증원을 멈추게 하는 화면 ID 목록. held = {(화면, 구분): 처음 멈춘 시각}, 처음 멈춘 뒤 30분이 지난 표식은 뺌"""
+    return [w[0] for w in admit_waiters(mid) if now - held.setdefault(w, now) < ADMIT_HOLD_MAX_SEC]
+
+
 # 연관 기능 묶음(2026-11-20)
 RULE_IN_TITLE = re.compile(r'(?<![A-Za-z0-9])([A-N]\d{1,2}|SC\d|X-[A-Z]+)(?![0-9])')
 
@@ -234,8 +267,13 @@ def _still_write(u, rx):
     return not rx.search(u)
 
 
+# 2026-12-01 VMO 20261130233509_VISION_2: 언어 전환 시나리오만 모은 시험(_verify.spec.ts). 언어 변경 요청(lang-cd)이 나가므로 기록과 관계없이 쓰기(차례 실행)
+#   근거: 차례 기록이 write false 라 다음 실행도 읽기로 봐서 읽기 단계에서 끊기고 차례에서 다시 돌았음(11-30 SCP0005 1/4, 3.8분)
+WRITE_TITLES = frozenset({'문서 시나리오 언어'})
+
+
 def kinds(mid):
-    """{(file, title): 'read'|'write'} — 차례 실행 기록의 마지막 값. 동시 실행 단계 위반(blocked)은 쓰기"""
+    """{(file, title): 'read'|'write'} — 차례 실행 기록의 마지막 값. 동시 실행 단계 위반(blocked)과 WRITE_TITLES 는 쓰기"""
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e_test_kind.jsonl'); out = {}
     rx = read_api_rx()
     try:
@@ -245,7 +283,9 @@ def kinds(mid):
             except ValueError:
                 continue
             k = (x.get('file', ''), x.get('title', ''))
-            if x.get('phase') == 'serial':      # 차례 실행 기록이 기준(마지막 값)
+            if k[1] in WRITE_TITLES:
+                out[k] = 'write'
+            elif x.get('phase') == 'serial':    # 차례 실행 기록이 기준(마지막 값)
                 w = bool(x.get('write'))
                 if w and rx and len(x.get('urls') or []) < 8:   # 2026-11-20: 기록한 쓰기 주소를 지금 읽기 목록(writeguard.ts READ_API)으로 다시 판정 — 읽기 목록을 넓히면 다음 실행부터 바로 반영
                     w = any(_still_write(u, rx) for u in (x.get('urls') or []))
@@ -287,9 +327,9 @@ SHARD_RX = re.compile(r'^(.*\S)\s+\d+/\d+$')
 
 def predict_read(key, kd, others):
     """이 화면 기록이 없는 시험 key=(파일, 제목) 을 동시 실행에 먼저 넣을 근거 문구 · 아니면 '' """
-    if key in kd:
+    if key in kd or key[1] in WRITE_TITLES:
         return ''
-    o = [k[key] for k in others if key in k]
+    o =[k[key] for k in others if key in k]
     if len(o) >= 2 and all(v == 'read' for v in o):
         return f'다른 화면 {len(o)}개 전부 읽기'
     if any(v == 'write' for v in o):
@@ -348,13 +388,19 @@ def share_tests(job, kd, off):
     return out if len(out) >= 2 else []
 
 
+def test_ms(ms):
+    """시험 1개의 소요 ms: total 이 있으면 total 만(login, open, search, wait, body 는 total 안의 구간), 없으면 칸 합, 0 이면 60000"""
+    ms = ms or {}
+    return int(ms.get('total') or 0) or sum(int(v or 0) for v in ms.values()) or 60000
+
+
 def durations(mid):
     """{title: 지난 실행 소요 ms} — _test_timing.jsonl 마지막 값"""
     p = os.path.join(ROOT, 'Doc', 'verify', mid, '_test_timing.jsonl'); out = {}
     try:
         for ln in open(p, encoding='utf-8'):
             try:
-                x = json.loads(ln); out[x.get('title', '')] = sum(int(v or 0) for v in (x.get('ms') or {}).values()) or 60000
+                x = json.loads(ln); out[x.get('title', '')] = test_ms(x.get('ms'))
             except (ValueError, TypeError, AttributeError):
                 continue
     except OSError:
@@ -640,18 +686,28 @@ def write_stats(out_dir, st):
 #   부하 값은 작업자를 못 늘릴 때만 남아 PC 부하인지 서버 응답인지 구분 못 함 → CPU · 여유 메모리 · claude/node/브라우저/java 프로세스 수·메모리를 표본으로 남김.
 #   기록 = <out_dir>/e2e/load_samples.csv + 실행 로그 '[부하 기록]' 줄 · 끝에 '[부하 기록 요약]'. 간격 harness.json e2eLoadSampleSec(기본 30, 0 = 끔). 판정·작업자 기준은 바꾸지 않음
 LOAD_NAME = 'load_samples.csv'
-LOAD_COLS = ['at', 'phase', 'workers', 'cpu', 'mem_free_mb', 'claude_n', 'claude_mb', 'node_n', 'node_mb', 'browser_n', 'browser_mb', 'java_n', 'java_mb']
-STATE = {'phase': '차례', 'workers': 1}   # run() 이 읽기 단계·작업자 수를 적고 표본이 읽음
+LOAD_COLS = ['at', 'phase', 'workers', 'cpu', 'mem_free_mb', 'claude_n', 'claude_mb', 'node_n', 'node_mb', 'browser_n', 'browser_mb', 'java_n', 'java_mb',
+             'db_wait_n', 'db_logsw_n', 'db_ms',   # 2026-12-01 VMO 20261130182303_SELF: DB 정지 표본(redo 로그 전환 대기). 빈 칸 = 미측정
+             'mem_total_mb', 'other_top']   # 2026-12-01 VMO 20261201013552_SELF: 총 메모리, 4종 밖 상위 프로그램 5개 '이름:MB;이름:MB'(WorkingSet 합, 프로그램 이름만). 빈 칸 = 미측정
+DB_COLS = LOAD_COLS[13:16]
+DB_SQL = ("SELECT COUNT(CASE WHEN wait_class <> 'Idle' THEN 1 END), COUNT(CASE WHEN event LIKE 'log file switch%' AND state = 'WAITING' THEN 1 END)"
+          " FROM v$session WHERE type = 'USER' AND status = 'ACTIVE'")   # state = 지금 기다리는 세션만(event 는 끝난 대기도 남음)
+STATE ={'phase': '차례', 'workers': 1}   # run() 이 읽기 단계·작업자 수를 적고 표본이 읽음
 _PS_LOAD = (r"try { $c=[math]::Round(((Get-Counter '\Processor(_Total)\% Processor Time' -SampleInterval 1 -MaxSamples 3 -ErrorAction Stop).CounterSamples | Measure-Object -Property CookedValue -Average).Average,1) }"
             r" catch { $c=(Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average };"
             r" $o=Get-CimInstance Win32_OperatingSystem; $r=@{cpu=$c; mem=[int]($o.FreePhysicalMemory/1024)};"
+            r" if($o){ $r['mem_total_mb']=[int]($o.TotalVisibleMemorySize/1024) }; $x=@();"
             r" foreach($g in @(@('claude','claude'),@('node','node'),@('browser','chrome','msedge','chromium','headless_shell'),@('java','java'))){"
-            r" $p=@(Get-Process -Name $g[1..($g.Count-1)] -ErrorAction SilentlyContinue); $r[$g[0]+'_n']=$p.Count;"
-            r" $r[$g[0]+'_mb']=[int](($p | Measure-Object WorkingSet64 -Sum).Sum/1MB) }; $r | ConvertTo-Json -Compress")
+            r" $x+=$g[1..($g.Count-1)]; $p=@(Get-Process -Name $g[1..($g.Count-1)] -ErrorAction SilentlyContinue); $r[$g[0]+'_n']=$p.Count;"
+            r" $r[$g[0]+'_mb']=[int](($p | Measure-Object WorkingSet64 -Sum).Sum/1MB) };"
+            r" try { $r['other_top']=(@(Get-Process -ErrorAction Stop | Where-Object { $x -notcontains $_.ProcessName } | Group-Object ProcessName"
+            r" | ForEach-Object { [pscustomobject]@{n=($_.Name -replace '[;:,]','_'); m=[int](($_.Group | Measure-Object WorkingSet64 -Sum).Sum/1MB)} }"
+            r" | Sort-Object m -Descending | Select-Object -First 5 | ForEach-Object { '{0}:{1}' -f $_.n,$_.m }) -join ';') } catch { };"
+            r" $r | ConvertTo-Json -Compress")
 
 
 def load_sample():
-    """실측 1회 {'cpu','mem','claude_n','claude_mb','node_n','node_mb','browser_n','browser_mb','java_n','java_mb'} · 실패 None"""
+    """실측 1회 {'cpu','mem','claude_n','claude_mb','node_n','node_mb','browser_n','browser_mb','java_n','java_mb','mem_total_mb','other_top'} · 실패 None · 일부 조회 실패 = 그 키 없음(빈 칸)"""
     try:
         o = subprocess.run(['powershell', '-NoProfile', '-Command', _PS_LOAD], capture_output=True, text=True, timeout=60, errors='replace').stdout.strip()
         return json.loads(o.splitlines()[-1]) if o else None
@@ -685,13 +741,76 @@ def load_summary(rows, mem_min, sec, path=''):
          f" · 여유 메모리 최소 {min(mem)}MB 중앙값 {int(_st.median(mem))}MB · {mem_min}MB 미만 표본 {low}개")
     if cl:
         s += f" · claude 최대 {max(int(r['claude_n']) for r in cl)}개 {max(int(r['claude_mb'] or 0) for r in cl)}MB"
-    return s + (f" · 기록 {os.path.relpath(path, ROOT)}" if path else '')
+    return s + db_summary(rows) + (f" · 기록 {os.path.relpath(path, ROOT)}" if path else '')
+
+
+def db_summary(rows):
+    """DB 정지 표본 요약. 잰 표본이 없으면 미측정"""
+    v = [int(r['db_logsw_n']) for r in rows if r.get('db_logsw_n', '') != '']
+    if not v:
+        return ' · DB 정지 미측정'
+    return f" · DB 정지 표본 {sum(1 for x in v if x > 0)}개(최대 {max(v)}세션, 잰 표본 {len(v)}개)"
+
+
+def db_connect():
+    """TO-BE 접속 1개. tools/DbConn 설정. 응답 제한 5초"""
+    p = os.path.join(ROOT, 'tools', 'DbConn')
+    if p not in sys.path:
+        sys.path.append(p)
+    enc = [(f, f.encoding, f.errors) for f in (sys.stdout, sys.stderr) if hasattr(f, 'reconfigure')]
+    import dbconn, oracledb
+    for f, e, er in enc:   # dbconn 이 출력 인코딩을 바꾸므로 되돌림(실행 로그 인코딩 유지)
+        if f.encoding != e or f.errors != er:
+            f.reconfigure(encoding=e, errors=er)
+    r = dbconn.resolve('tobe')
+    cx = oracledb.connect(user=r['user'], password=r['password'], dsn=f"{r['host']}:{r['port']}/{r['service']}", tcp_connect_timeout=5)
+    cx.call_timeout = 5000
+    return cx
+
+
+class DbSampler:
+    """DB 정지 표본. 접속은 시작 때 1번만(새 로그인도 같은 대기에 걸림) 따로 도는 스레드에서 하고 이어 쓴다. 접속 전, 실패 = {}(빈 칸)"""
+
+    def __init__(self, connect=db_connect):
+        self.cx = None; self.closed = False; self.connect = connect
+        threading.Thread(target=self._open, daemon=True).start()
+
+    def _open(self):
+        try:
+            cx = self.connect()
+        except Exception as e:
+            print(f'[부하 기록] DB 정지 표본 없음(접속 실패 {type(e).__name__}), 빈 칸으로 기록', flush=True); return
+        self.cx = cx
+        if self.closed:
+            self.close()
+
+    def sample(self):
+        cx = self.cx
+        if cx is None:
+            return {}
+        try:
+            t = time.time()
+            with cx.cursor() as cur:
+                cur.execute(DB_SQL); n, sw = cur.fetchone()
+            return {'db_wait_n': int(n), 'db_logsw_n': int(sw), 'db_ms': round((time.time() - t) * 1000)}
+        except Exception:
+            return {}
+
+    def close(self):
+        self.closed = True; cx, self.cx = self.cx, None
+        if cx is not None:
+            try:
+                cx.close()
+            except Exception:
+                pass
 
 
 class LoadSampler:
-    """E2E 단계 동안 sec 초마다 load_sample → csv 한 행 + 로그 한 줄. stop() 에서 요약 줄"""
+    """E2E 단계 동안 sec 초마다 load_sample → csv 한 행 + 로그 한 줄. stop() 에서 요약 줄
+       db = DbSampler 를 만드는 함수(기본: 실측 표본기일 때만 DB 접속, 가짜 표본기는 접속 안 함)"""
 
-    def __init__(self, out_dir, sec=None, sampler=load_sample, append=False, mem_min=None):
+    def __init__(self, out_dir, sec=None, sampler=load_sample, append=False, mem_min=None, db=None):
+        self.mk_db = db or (DbSampler if sampler is load_sample else None); self.db = None
         self.sec = cfg_sample_sec() if sec is None else sec; self.sampler = sampler; self.rows = []
         self.path = os.path.join(out_dir, 'e2e', LOAD_NAME); self.append = append
         self.mem_min = cfg_load()[1] if mem_min is None else mem_min
@@ -703,18 +822,35 @@ class LoadSampler:
         try:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             new = not (self.append and os.path.exists(self.path))
+            if not new:   # 옛 머리글(칸 수 다름) 파일에 이어 쓰면 칸이 어긋남 → 옛 파일을 옮기고 새로 씀
+                with open(self.path, encoding='utf-8-sig', errors='replace', newline='') as f:
+                    head = next(csv.reader(f), [])
+                if head != LOAD_COLS:
+                    old = os.path.join(os.path.dirname(self.path), f"{LOAD_NAME[:-4]}_{time.strftime('%Y%m%d_%H%M%S')}.csv")
+                    os.rename(self.path, old); new = True
+                    print(f'[부하 기록] 머리글이 다른 앞 기록을 {os.path.basename(old)} 로 옮김', flush=True)
             self.f = open(self.path, 'a' if not new else 'w', encoding='utf-8-sig' if new else 'utf-8', newline='')
             self.w = csv.DictWriter(self.f, fieldnames=LOAD_COLS)
             if new:
                 self.w.writeheader()
         except OSError as e:
             print(f'[WARN] {LOAD_NAME} 열기 실패({e}), 로그에만 기록', flush=True); self.f = self.w = None
+        try:
+            self.db = self.mk_db() if self.mk_db else None
+        except Exception:
+            self.db = None
         self.th = threading.Thread(target=self._loop, daemon=True); self.th.start(); return self
+
+    def _db(self):
+        try:
+            return self.db.sample() if self.db else {}
+        except Exception:
+            return {}
 
     def _loop(self):
         while True:
-            t = time.time(); s = self.sampler()
-            r = load_row(s, STATE.get('phase', ''), STATE.get('workers', ''), time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t))); self.rows.append(r)
+            t = time.time(); d = self._db(); s = self.sampler()
+            r = load_row({**(s or {}), **d},STATE.get('phase', ''), STATE.get('workers', ''), time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t))); self.rows.append(r)
             try:
                 if self.w:
                     self.w.writerow(r); self.f.flush()
@@ -730,6 +866,8 @@ class LoadSampler:
         if not self.th:
             return None
         self.ev.set(); self.th.join(timeout=90); self.th = None
+        if self.db:
+            threading.Thread(target=self.db.close, daemon=True).start()   # 닫기가 DB 대기에 걸려도 끝내기를 막지 않음
         try:
             if self.f:
                 self.f.close()
@@ -792,6 +930,12 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
     s_on = share_on(env); s_off = share_off_titles(mid) if s_on else set(); s_all = set()
     queue = list(grp); slots = {}; runs = [0]; peak = 0; last_up = 0.0; lc = {'at': 0.0, 'v': (None, None), 'said': 0.0, 'fresh': False}; busy_s = {}
     hold = {'hold_n': 0, 'hold_cpu_n': 0, 'hold_mem_n': 0}; wsamp = []   # 2026-11-27 부하 조절 통계(e2e_shard_stats.json)
+    aw = {'held': {}, 'at': 0.0, 'v': [], 'said': 0.0}   # 2026-12-02 다른 화면 입장 대기(hold 통계에는 넣지 않음)
+
+    def wait_ids():
+        if time.time() - aw['at'] > 10:   # 생존 확인(tasklist)을 2초마다 부르지 않게 부하 측정과 같은 간격
+            aw['v'] = admit_hold(mid, aw['held'], time.time()); aw['at'] = time.time()
+        return aw['v']
 
     def load_ok():
         lc['fresh'] = False
@@ -846,7 +990,13 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
                     launch(idle[0], accts[idle[0] - 1] if accts else ''); last_up = time.time()
                 elif idle and time.time() - last_up >= ramp:
                     ok, cpu, mem = load_ok()
-                    if ok:
+                    wid = wait_ids() if ok else []                  # 부하 기준을 넘긴 때만 확인(실제로 멈춘 때부터 30분을 셈)
+                    if wid:
+                        if time.time() - aw['said'] > 120:
+                            aw['said'] = time.time()
+                            with lock:
+                                print(f"[부하 조절] {', '.join(wid)} 입장 대기로 늘리지 않음 · 작업자 {len(slots)}개 유지", flush=True)
+                    elif ok:
                         launch(idle[0], accts[idle[0] - 1]); last_up = time.time(); lc['at'] = 0.0
                     elif lc['fresh']:
                         hold_add(hold, cpu, mem, cpu_max, mem_min)
@@ -981,6 +1131,9 @@ def selftest():
                       R('failed', 0, full='D c', title='c'), dict(R('passed', full='D a', title='a'), vrun='R0'), R('passed', full='T t', title='t', tp=['T'], file='_trace.spec.ts')]:
                 f.write(json.dumps(x, ensure_ascii=False) + '\n')
             f.write('깨진 줄\n')
+        # 2026-12-01 개선안 20261201015107_SELF: 지난 소요 = total 만
+        chk('지난 소요: total 만, total 없으면 칸 합, 기록 0 이면 60000', test_ms({'total': 1000, 'login': 300, 'wait': 600, 'miss': 2, 'body': 100}) == 1000
+            and test_ms({'login': 300, 'wait': 600}) == 900 and test_ms({'total': 0, 'wait': 600}) == 600 and test_ms({}) == 60000 and test_ms(None) == 60000 and durations('X1') == {'a': 1000, 'b': 1000, 'c': 1000, 't': 1000})
         dn = done_tests('X1', 'R1')
         chk('기록 판별: a 끝, b 재시도 다 씀 끝, c 재시도 남음, 다른 실행 기록 무시', set(dn) == {('_verify.spec.ts', 'D a'), ('_verify.spec.ts', 'D b'), ('_trace.spec.ts', 'T t')} and len(dn[('_verify.spec.ts', 'D b')]) == 2)
         tests = [('_verify.spec.ts', 'D a', 'a'), ('_verify.spec.ts', 'D b', 'b'), ('_verify.spec.ts', 'D c', 'c'), ('_verify.spec.ts', 'D d', 'd')]
@@ -1024,14 +1177,105 @@ def selftest():
         chk('통계 파일 기록: e2e_shard_stats.json 칸', sj['workers_max'] == 3 and sj['set_max'] == 10 and sj['hold_mem_n'] == 2)
     finally:
         shutil.rmtree(d, ignore_errors=True)
+    # 2026-12-02 개선안 20261201204531_INC: 다른 화면 입장 대기 중 증원 멈춤. run() 을 가짜 시계, 가짜 Playwright, 가짜 부하로 돌림
+    import contextlib, io, types
+    d = tempfile.mkdtemp(); g = globals(); T0 = 1800000000.0
+    names = ('time', 'ROOT', 'LOCK_DIR', '_pid_alive', 'subprocess', 'cfg_par', 'cfg_load', 'list_tests', 'kinds', 'predict_on', 'durations', 'take_accounts',
+             'share_on', '_pump', 'merge_reports', 'rec_report', 'report_ok')
+    keep = {k: g[k] for k in names}; st0 = dict(STATE); rv0 = sys.modules.get('run_verify')
+    try:
+        ld = os.path.join(d, 'lock'); os.makedirs(ld)
+        tq = [('_verify.spec.ts', f'X 시험(A{i})', f'시험(A{i})') for i in range(1, 5)]
+        ck = {'t': T0}; started = []
+
+        def _mark(sid, at, pid=100, since=T0 - 60):
+            with open(os.path.join(ld, f'_run.admitwait.{sid}.lock'), 'w', encoding='utf-8') as f:
+                json.dump({'pid': pid, 'since': since, 'at': at}, f)
+
+        def _sim(marks, job_sec, par=4):
+            """marks(now) 가 표식을 다시 씀. 반환 = (작업자를 시작한 시각(초) 목록, 로그)"""
+            for f in os.listdir(ld):
+                os.remove(os.path.join(ld, f))
+            ck['t'] = T0; started.clear()
+
+            def _sleep(s):
+                ck['t'] += s; marks(ck['t'])
+
+            class _P:   # kill, terminate 없음 = 실행 중 작업자를 멈추면 오류
+                stdout = None; returncode = 0
+
+                def __init__(self, *a, **k):
+                    self.t = ck['t']; started.append(int(ck['t'] - T0))
+
+                def poll(self):
+                    return 0 if ck['t'] - self.t >= job_sec else None
+
+                def wait(self, timeout=None):
+                    return 0
+            g.update(time=types.SimpleNamespace(time=lambda: ck['t'], sleep=_sleep), subprocess=types.SimpleNamespace(Popen=_P, PIPE=None, STDOUT=None), ROOT=d, LOCK_DIR=ld,
+                     _pid_alive=lambda p: p != 999, cfg_par=lambda: par, cfg_load=lambda: (80.0, 3072, 20), list_tests=lambda *a: list(tq),
+                     kinds=lambda m: {(t_[0], t_[2]): 'read' for t_ in tq}, predict_on=lambda: False, durations=lambda m: {}, take_accounts=lambda e, n, tag: ['u1', 'u2', 'u3', 'u4'][:n],
+                     share_on=lambda e: False, _pump=lambda *a: None, merge_reports=lambda *a: None, rec_report=lambda *a: None, report_ok=lambda p: {})
+            sys.modules['run_verify'] = types.SimpleNamespace(load_now=lambda: (30.0, 9000))
+            marks(T0); buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                run('SSP0005', {}, ['_verify.spec.ts'], [], os.path.join(d, 'out'), d)
+            return list(started), buf.getvalue()
+        free_s, o = _sim(lambda t_: None, 5000)
+        chk('입장 대기 없음: 종전처럼 4개까지 늘림', len(free_s) == 4 and free_s[0] == 0 and free_s[-1] <= 120 and '입장 대기로' not in o)
+        s_, o = _sim(lambda t_: _mark('SCP0028', t_), 1500)
+        chk('입장 대기 있음: 작업자 1개면 늘리지 않음(둘째 일은 첫 일이 끝난 뒤 시작), 로그에 화면 ID', s_[:2] == [0, 1500] and '[부하 조절] SCP0028 입장 대기로 늘리지 않음' in o)
+        s_, o = _sim(lambda t_: _mark('SCP0028', t_), 300)
+        chk('작업자 0개: 표식이 있어도 1개 실행(빈자리는 채우지 않음)', s_ == [0, 300, 600, 900])
+        s_, o = _sim(lambda t_: _mark('SCP0028', t_), 9000)
+        chk('30분 초과: 처음 멈춘 뒤 1800초가 지나면 종전 기준으로 늘림', len(s_) == 4 and 1800 <= s_[1] - 20 <= 1815 and s_[-1] < 2000)
+        s_, o = _sim(lambda t_: _mark('SCP0028', t_, pid=999), 5000)
+        chk('죽은 주인 표식 무시', s_ == free_s and '입장 대기로' not in o)
+        s_, o = _sim(lambda t_: _mark('SCP0028', T0 - 71), 5000)   # 늘리기를 처음 확인하는 20초에 91초
+        chk('at 90초 초과 표식 무시', s_ == free_s and '입장 대기로' not in o)
+        s_, o = _sim(lambda t_: _mark('SSP0005', t_), 5000)
+        chk('자기 화면 표식 무시', s_ == free_s and '입장 대기로' not in o)
+        s_, o = _sim(lambda t_: _mark('SCP0028', t_) if t_ < T0 + 200 else None, 5000)
+        chk('표식 갱신이 멈추면 90초 뒤 늘림', len(s_) == 4 and 285 <= s_[1] <= 305)
+        s_, o = _sim(lambda t_: (_mark('SCP0028', t_), _mark('SSP0014', t_) if t_ >= T0 + 1000 else None), 9000)
+        chk('30분은 표식마다 셈: 뒤에 온 표식은 그 표식을 처음 본 때부터 30분', len(s_) == 4 and 2800 <= s_[1] <= 2830)
+        for f in os.listdir(ld):
+            os.remove(os.path.join(ld, f))
+        ck['t'] = T0; _mark('SCP0028', T0 - 90); _mark('SSP0014', T0 - 91); _mark('SCP0005', 'x')
+        with open(os.path.join(ld, '_run.admitwait.SSP0020.lock'), 'w', encoding='utf-8') as f:
+            f.write('{')
+        chk('표식 경계: 90초는 유효, 91초와 깨진 표식은 무시', [w[0] for w in admit_waiters('SSP0005')] == ['SCP0028'])
+    finally:
+        g.update(keep); STATE.clear(); STATE.update(st0); shutil.rmtree(d, ignore_errors=True)
+        if rv0 is None:
+            sys.modules.pop('run_verify', None)
+        else:
+            sys.modules['run_verify'] = rv0
     # 2026-11-29 처음 보는 시험 예측
     A = ('_verify.spec.ts', 'a'); W = ('_verify.spec.ts', 'w'); S1 = ('_verify.spec.ts', '문서 시나리오 1/4')
     chk('예측: 다른 화면 2개 전부 읽기 = 동시 실행', predict_read(A, {}, [{A: 'read'}, {A: 'read'}]))
     chk('예측 안 함: 다른 화면 1개, 쓰기 섞임, 기록 없음', not predict_read(A, {}, [{A: 'read'}]) and not predict_read(A, {}, [{A: 'read'}, {A: 'read'}, {A: 'write'}]) and not predict_read(A, {}, []))
     chk('예측 안 함: 이 화면 기록이 있으면 그 값(쓰기)', not predict_read(W, {W: 'write'}, [{W: 'read'}, {W: 'read'}]))
     chk('예측: 나눈 시험은 나누기 전 기록이 있을 때만', predict_read(S1, {('_verify.spec.ts', '문서 시나리오'): 'write'}, []) and not predict_read(S1, {}, []))
+    # 2026-12-01 VMO 20261130233509_VISION_2: 언어 시나리오 시험 = 쓰기
+    LG = ('_verify.spec.ts', '문서 시나리오 언어'); d = tempfile.mkdtemp(); g = globals(); root0 = g['ROOT']
+    try:
+        g['ROOT'] = d; vd = os.path.join(d, 'Doc', 'verify', 'X2'); os.makedirs(vd)
+        chk('문서 시나리오 언어 = 쓰기: 기록 없음이면 읽기 아님, 예측 안 함', kinds('X2').get(LG) != 'read' and not predict_read(LG, {}, [{LG: 'read'}, {LG: 'read'}]) and not predict_read(LG, {('_verify.spec.ts', '문서 시나리오'): 'read'}, []))
+        with open(os.path.join(vd, 'e2e_test_kind.jsonl'), 'w', encoding='utf-8') as f:
+            for t_ in (LG[1], S1[1]):
+                f.write(json.dumps({'file': LG[0], 'title': t_, 'phase': 'serial', 'write': False, 'urls': []}, ensure_ascii=False) + '\n')
+        kx = kinds('X2')
+        chk('문서 시나리오 언어 = 쓰기: 읽기 기록에서도 쓰기, 1/4 은 기록대로 읽기', kx.get(LG) == 'write' and kx.get(S1) == 'read')
+    finally:
+        g['ROOT'] = root0; shutil.rmtree(d, ignore_errors=True)
+    try:
+        vs = open(os.path.join(ROOT, 'Doc', 'e2e', 'specs', '_verify.spec.ts'), encoding='utf-8').read()
+    except OSError:
+        vs = ''
+    chk('스펙의 언어 시험 제목 = WRITE_TITLES', 'test(`문서 시나리오 ${scnTitle(SK)}`' in vs and re.findall(r"const scnTitle = .*\? '([^']+)' :", vs) == [t_.split(' ')[-1] for t_ in WRITE_TITLES])
     # 2026-11-29 D2 세션 공유 대상
-    sj = [('f.ts', 'D p', 'p'), ('f.ts', 'D q', 'q'), ('f.ts', 'D w', 'w'), ('f.ts', 'D n', 'n'), ('f.ts', 'D x', '언어 전환(I2)'), ('f.ts', 'D o', 'o')]
+    sj =[('f.ts', 'D p', 'p'), ('f.ts', 'D q', 'q'), ('f.ts', 'D w', 'w'), ('f.ts', 'D n', 'n'), ('f.ts', 'D x', '언어 전환(I2)'), ('f.ts', 'D o', 'o')]
     sk = {('f.ts', 'p'): 'read', ('f.ts', 'q'): 'read', ('f.ts', 'w'): 'write', ('f.ts', '언어 전환(I2)'): 'read', ('f.ts', 'o'): 'read'}
     chk('세션 공유: 읽기 기록만, 쓰기·처음 보는 시험·언어 시험·차이 난 시험은 뺌', share_tests(sj, sk, {'o'}) == [('f.ts', 'D p'), ('f.ts', 'D q')])
     chk('세션 공유: 대상 1개면 종전 방식', share_tests(sj[:1], sk, set()) == [])
@@ -1062,6 +1306,62 @@ def selftest():
         LoadSampler(d, sec=1, sampler=lambda: next(it2), append=True, mem_min=3072).start().stop()
         rr2 = list(csv.DictReader(open(os.path.join(d, 'e2e', LOAD_NAME), encoding='utf-8-sig')))
         chk('부하 기록 이어 쓰기(재개): 머리글 1번, 행 더함', len(rr2) == len(rr) + 1 and list(rr2[0]) == LOAD_COLS)
+        # 2026-12-01 VMO 20261130182303_SELF: DB 정지 표본
+        chk('DB 칸: java_mb 다음 3칸 순서', DB_COLS == ['db_wait_n', 'db_logsw_n', 'db_ms'] and LOAD_COLS[:13][-1] == 'java_mb')
+
+        class _Cur:
+            def __init__(self, cx): self.cx = cx
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def execute(self, q):
+                self.cx.n += 1
+                if self.cx.n == 2:
+                    raise RuntimeError('call timeout')
+            def fetchone(self): return (7, 5 if self.cx.n == 1 else 0)
+
+        class _Cx:
+            n = 0; shut = False
+            def cursor(self): return _Cur(self)
+            def close(self): self.shut = True
+        opened = []
+
+        def _ok():
+            opened.append(_Cx()); return opened[-1]
+
+        def _bad():
+            raise OSError('no db')
+
+        def _mk(conn):
+            def f():
+                x = DbSampler(conn); time.sleep(0.2); return x
+            return f
+        rows_of = lambda dd_: list(csv.DictReader(open(os.path.join(dd_, 'e2e', LOAD_NAME), encoding='utf-8-sig')))
+        d1 = os.path.join(d, 'db1'); fk = lambda: dict(seq[0])
+        ls = LoadSampler(d1, sec=1, sampler=fk, mem_min=3072, db=_mk(_ok)).start(); time.sleep(2.6); sm = ls.stop(); time.sleep(0.2); q = rows_of(d1)
+        chk('DB 칸 값: 첫 표본 7/5, 접속 1번만, 끝나면 닫음', q[0]['db_wait_n'] == '7' and q[0]['db_logsw_n'] == '5' and q[0]['db_ms'] != '' and len(opened) == 1 and opened[0].shut)
+        chk('DB 조회 실패 = 빈 칸이고 표본 계속', q[1]['db_wait_n'] == '' and q[1]['cpu'] == '95.8' and len(q) >= 3 and q[2]['db_wait_n'] == '7')
+        chk('부하 요약: DB 정지 표본 1개(최대 5세션)', 'DB 정지 표본 1개(최대 5세션' in sm)
+        d2 = os.path.join(d, 'db2'); ls = LoadSampler(d2, sec=1, sampler=fk, mem_min=3072, db=_mk(_bad)).start(); time.sleep(1.6); sm = ls.stop(); q = rows_of(d2)
+        chk('DB 접속 실패 = 빈 칸이고 표본 계속, 요약 DB 정지 미측정', len(q) >= 2 and all(x['db_ms'] == '' and x['cpu'] == '95.8' for x in q) and 'DB 정지 미측정' in sm)
+        chk('가짜 표본기(기본) = DB 접속 안 함', LoadSampler(d2, sec=1, sampler=fk).mk_db is None and LoadSampler(d2, sec=1).mk_db is DbSampler)
+        d3 = os.path.join(d, 'db3'); os.makedirs(os.path.join(d3, 'e2e')); old_h = ','.join(LOAD_COLS[:13])
+        with open(os.path.join(d3, 'e2e', LOAD_NAME), 'w', encoding='utf-8-sig', newline='') as f:
+            f.write(old_h + '\r\n' + ','.join(['x'] * 13) + '\r\n')
+        LoadSampler(d3, sec=1, sampler=fk, append=True, mem_min=3072).start().stop(); q = rows_of(d3)
+        mv = [x for x in os.listdir(os.path.join(d3, 'e2e')) if re.fullmatch(r'load_samples_\d{8}_\d{6}\.csv', x)]
+        chk('옛 머리글 파일에 이어 쓰기 = 옮기고 새로 씀', len(mv) == 1 and old_h in open(os.path.join(d3, 'e2e', mv[0]), encoding='utf-8-sig').read() and list(q[0]) == LOAD_COLS and len(q) == 1)
+        # 2026-12-01 VMO 20261201013552_SELF: 총 메모리, 4종 밖 상위 프로그램
+        chk('메모리 칸: LOAD_COLS 맨 끝 2칸, 4종 칸 순서 그대로', LOAD_COLS[-2:] == ['mem_total_mb', 'other_top'] and LOAD_COLS[5:13] == ['claude_n', 'claude_mb', 'node_n', 'node_mb', 'browser_n', 'browser_mb', 'java_n', 'java_mb'])
+        d4 = os.path.join(d, 'mem1'); it4 = iter([{**seq[0], 'mem_total_mb': 32327, 'other_top': 'Code:3284;Memory Compression:3349'}] + [dict(seq[0])] * 50)
+        ls = LoadSampler(d4, sec=1, sampler=lambda: next(it4), mem_min=3072).start(); time.sleep(1.6); ls.stop(); q = rows_of(d4)
+        chk('메모리 칸 값 기록, 조회 실패 = 빈 칸이고 표본 계속', q[0]['mem_total_mb'] == '32327' and q[0]['other_top'] == 'Code:3284;Memory Compression:3349' and len(q) >= 2 and q[1]['mem_total_mb'] == q[1]['other_top'] == '' and q[1]['cpu'] == '95.8')
+        d5 = os.path.join(d, 'mem3'); os.makedirs(os.path.join(d5, 'e2e')); old16 = ','.join(LOAD_COLS[:16])
+        with open(os.path.join(d5, 'e2e', LOAD_NAME), 'w', encoding='utf-8-sig', newline='') as f:
+            f.write(old16 + '\r\n' + ','.join(['x'] * 16) + '\r\n')
+        LoadSampler(d5, sec=1, sampler=fk, append=True, mem_min=3072).start().stop(); q = rows_of(d5)
+        mv = [x for x in os.listdir(os.path.join(d5, 'e2e')) if re.fullmatch(r'load_samples_\d{8}_\d{6}\.csv', x)]
+        chk('새 칸 없는 옛 머리글(16칸)에 이어 쓰기 = 옮기고 새로 씀', len(mv) == 1 and list(q[0]) == LOAD_COLS and len(q) == 1)
+        chk('부하 측정 명령: 이름으로 묶은 상위 5개, 명령줄과 창 제목 없음', all(x in _PS_LOAD for x in ('Group-Object ProcessName', '-First 5', 'TotalVisibleMemorySize')) and not re.search(r'CommandLine|MainWindowTitle', _PS_LOAD))
         chk('부하 측정 명령: 프로세스 묶음 4종 · CPU 성능 카운터', all(x in _PS_LOAD for x in ("'claude'", "'node'", "'chrome'", "'java'", 'Processor(_Total)')))
     finally:
         STATE.clear(); STATE.update(st0); shutil.rmtree(d, ignore_errors=True)

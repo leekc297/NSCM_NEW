@@ -1,0 +1,61 @@
+{
+ "layout": [
+  {"file": "captures/SYS0019.png", "title": "Batch Log 메인 화면", "areas": [
+   {"no": 1, "x": 0.15, "y": 0.155, "name": "조회 조건", "desc": ["Run Status 콤보 1개", "캡처 값은 ALL"]},
+   {"no": 2, "x": 0.915, "y": 0.155, "name": "Search", "desc": ["Search(F5) 버튼"]},
+   {"no": 3, "x": 0.826, "y": 0.11, "name": "Search Area", "desc": ["조회 조건 영역을 접고 펴는 스위치", "오른쪽 끝은 전체 화면 버튼"]},
+   {"no": 4, "x": 0.168, "y": 0.205, "name": "건수", "desc": ["Job 목록 건수. 캡처는 136건"]},
+   {"no": 5, "x": 0.743, "y": 0.205, "name": "공통 버튼", "desc": ["Sort(F3), Filter(F4), Condition(F6), Reset Condition(F10), Excel", "Insert, Delete, Save 버튼 없음"]},
+   {"no": 6, "x": 0.167, "y": 0.245, "name": "Job 목록", "desc": ["번호 칸 뒤에 컬럼 9개", "캡처는 12번째 행 선택"]},
+   {"no": 7, "x": 0.453, "y": 0.245, "name": "틀 고정 경계", "desc": ["Step Name 까지 왼쪽에 고정"]},
+   {"no": 8, "x": 0.172, "y": 0.584, "name": "Step Info", "desc": ["번호 칸 뒤에 컬럼 6개", "캡처는 12번째 Job 의 1행"]},
+   {"no": 9, "x": 0.667, "y": 0.584, "name": "Batch Run Log", "desc": ["번호 칸 뒤에 컬럼 4개", "캡처는 12번째 Job 의 실행 2건"]}
+  ]}
+ ],
+ "popups": [],
+ "conditions": [
+  {"place": "기본", "name": "Run Status", "type": "콤보(다중)", "required": false, "default": "ALL", "source": "JOB_RUN_STATUS",
+   "behavior": "Failed, Succeeded, Retry, Canceled, Running 을 여러 개 선택. ALL 은 빈 값, 선택값은 쉼표로 이어 보냄. 바꿔도 자동 조회 없음"}
+ ],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Batch Log", "when": "메뉴 권한", "checks": [],
+   "steps": ["Run Status 콤보 값을 받음", "batchLog, stepInfo, batchLogHist 의 컬럼 메타를 받음", "컬럼 메타가 없거나 받지 못한 시트는 화면에 적어 둔 기본 컬럼을 씀", "Run Status 는 ALL, 조회 조건 영역은 펼친 상태로 둠", "자동 조회 없음"],
+   "proc": [], "result": ["조회 조건과 빈 그리드 3개 표시"], "diff": "", "ids": []},
+  {"category": "조회", "name": "Run Status 선택", "trigger": "Run Status 콤보", "when": "", "checks": [],
+   "steps": ["고른 코드를 쉼표로 이어 조건 값으로 둠", "선택을 다 지우면 ALL 로 되돌림", "전체 선택은 코드 5개를 이은 값 0,1,2,3,4 로 둠. ALL 과 다른 값임"],
+   "proc": [], "result": ["조건 값만 바뀜. 그리드는 그대로임"], "diff": "", "ids": ["TE005"]},
+  {"category": "조회", "name": "Job 목록 조회", "trigger": "Search(F5) 버튼", "when": "버튼 권한 SEARCH",
+   "checks": [{"text": "DB 오류 문구(SQLERRM)", "cond": "Job 목록 조회 중 DB 오류", "action": "1번 다시 실행하고, 또 실패하면 오류 문구를 안내로 띄움"}],
+   "steps": ["Step Info, Batch Run Log 조회 조건을 비움", "Run Status 가 ALL 이면 빈 값, 아니면 고른 코드를 보냄", "현재 스키마의 Job 중 SCHEDULE_TYPE 이 IMMEDIATE 가 아닌 Job 을 받음", "Job 마다 LOG_DATE 가 가장 늦은 실행 기록을 붙임", "코드를 보내면 마지막 실행 상태가 그 코드인 Job 만 받음. 실행 기록 없는 Job 은 빠짐", "빈 값이면 실행 기록 없는 Job 도 받음", "NEXT_RUN_DATE 가 비면 반복 주기로 다음 실행 일시를 계산함", "JOB_NAME 순으로 정렬함"],
+   "proc": ["PKG_SCM0016.P_SCM0016_GET_BATCH_LOG"], "result": ["Job 목록과 건수 표시", "Step Info, Batch Run Log 는 빈 그리드"], "diff": "SEARCH 권한은 ADMIN, SCM PI Admin 에 있음", "ids": ["TB001", "TE001", "TE004"]},
+  {"category": "조회", "name": "Job 상세 조회", "trigger": "Job 목록의 데이터 셀 더블클릭", "when": "JOB_ID 가 있는 행",
+   "checks": [{"text": "DB 오류 문구(SQLERRM)", "cond": "Step Info 또는 Batch Run Log 조회 중 DB 오류", "action": "오류 난 조회만 1번 다시 실행하고, 또 실패하면 오류 문구를 안내로 띄움"}],
+   "steps": ["헤더나 빈 자리를 더블클릭하면 조회하지 않음", "행의 숨김 컬럼 JOB_ID 를 두 조회에 같이 보냄. Run Status 는 보내지 않음", "Step Info 는 Job 정의 1행을 받음. 실행 명령은 JOB_ACTION 전체임", "RESTART_ON_FAILURE 가 TRUE 면 OnFailureAction 은 Restart the job on failure", "TRUE 가 아니면 OnFailureAction 은 Quit the job reporting failure", "Batch Run Log 는 LOG_DATE 최근 순으로 100건까지 받음"],
+   "proc": ["PKG_SCM0016.P_SCM0016_GET_BATCH_STEP_INFO", "PKG_SCM0016.P_SCM0016_GET_BATCH_LOG_HIST"], "result": ["Step Info, Batch Run Log 에 고른 Job 의 내용 표시"], "diff": "", "ids": ["TB002", "TB003", "TE002", "TE008"]},
+  {"category": "화면 공통", "name": "Sort, Filter, Excel", "trigger": "Sort(F3), Filter(F4), Excel 버튼", "when": "", "checks": [],
+   "steps": ["마지막에 고른 그리드를 버튼 대상으로 둠. 처음 대상은 Job 목록", "Sort 와 Filter 는 대상 그리드의 정렬, 필터를 켜고 끔", "Excel 은 대상 그리드를 BatchLog 이름과 시각을 붙인 파일로 받음", "건수는 대상과 관계없이 Job 목록 건수이며 필터를 걸면 걸러진 건수"],
+   "proc": [], "result": ["대상 그리드에만 적용"], "diff": "", "ids": ["TE003", "TE006", "TE007"]},
+  {"category": "화면 공통", "name": "조회 조건 저장, 초기화", "trigger": "Condition(F6), Reset Condition(F10) 버튼", "when": "",
+   "checks": [{"msg": ["MSG00010"], "cond": "Condition 저장 성공", "action": "안내를 띄움"}, {"msg": ["MSG00009"], "cond": "Reset Condition 누름", "action": "취소하면 초기화하지 않음"}, {"msg": ["MSG00011"], "cond": "Reset Condition 성공 또는 Condition 저장 실패", "action": "안내를 띄움. 두 경우가 같은 메시지 ID 를 씀"}],
+   "steps": ["Condition 은 Run Status 값을 사용자, 메뉴별로 서버에 저장함", "Reset Condition 은 서버에 저장한 값을 지움. 화면의 Run Status 는 그대로임", "저장한 값을 화면에 넣는 처리는 화면 소스에 없음. 다시 열면 ALL 임"],
+   "proc": [], "result": ["서버 저장값만 바뀜"], "diff": "", "ids": []}
+ ],
+ "excluded": {},
+ "grids": {
+  "batchLog": {"title": "Job 목록", "summary": ["Job 1개가 1행. 컬럼 13개 중 9개 표시", "읽기 전용. Step Name 까지 틀 고정", "데이터 셀을 더블클릭하면 아래 그리드 2개를 조회함"],
+   "groups": [
+    {"name": "Job 정보", "edit": "입력 불가", "columns": ["JOB_NAME", "JOB_DESCRIPTION", "STEP_NAME", "SCHEDULE_NAME"], "rule": "스케줄러 Job 정의 값"},
+    {"name": "마지막 실행", "edit": "입력 불가", "columns": ["RUN_DATE", "RUN_STATUS_NAME", "RUN_DURATION", "RUN_STATUS_MESSAGE"], "rule": "LOG_DATE 가 가장 늦은 실행 기록. 기록이 없으면 상태와 메시지는 빈 값, 일시와 걸린 시간은 Job 정의 값"},
+    {"name": "다음 실행", "edit": "입력 불가", "columns": ["NEXT_RUN_DATE"], "rule": "Asia/Seoul 시각. 값이 비면 반복 주기로 계산, 계산하지 못하면 빈 값"}],
+   "notes": {"STEP_NAME": "PROGRAM_NAME, 없으면 JOB_NAME", "SCHEDULE_NAME": "일정 이름, 없으면 반복 주기(REPEAT_INTERVAL)", "RUN_DATE": "Asia/Seoul 시각", "RUN_STATUS_NAME": "JOB_RUN_STATUS 이름. 이름이 없으면 코드. 등록되지 않은 상태는 0 Failed 로 봄", "RUN_DURATION": "시:분:초. 100시간 이상이면 시간을 3자리 이상으로 표시", "RUN_STATUS_MESSAGE": "ERRORS, 없으면 ADDITIONAL_INFO"}, "unused": ""},
+  "stepInfo": {"title": "Step Info", "summary": ["고른 Job 의 1행. 컬럼 11개 중 6개 표시", "읽기 전용. 틀 고정 없음"],
+   "groups": [
+    {"name": "실행 내용", "edit": "입력 불가", "columns": ["STEP_NAME", "EXEC_COMMAND"], "rule": "스케줄러 Job 정의 값"},
+    {"name": "성공, 실패 처리", "edit": "입력 불가", "columns": ["ON_SUCCESS_ACTION", "RETRY_ATTEMPTS", "RETRY_INTERVAL", "ON_FAILURE_ACTION"], "rule": "횟수와 간격은 오른쪽 정렬, 처리 문구는 가운데 정렬"}],
+   "notes": {"STEP_NAME": "PROGRAM_NAME, 없으면 JOB_NAME", "EXEC_COMMAND": "JOB_ACTION 전체", "ON_SUCCESS_ACTION": "Quit the job reporting success 고정", "RETRY_ATTEMPTS": "MAX_FAILURES, 없으면 0", "RETRY_INTERVAL": "0 고정", "ON_FAILURE_ACTION": "RESTART_ON_FAILURE 값으로 문구를 정함"}, "unused": ""},
+  "batchLogHist": {"title": "Batch Run Log", "summary": ["실행 1번이 1행. 컬럼 6개 중 4개 표시", "읽기 전용. 틀 고정 없음", "LOG_DATE 최근 순 100건"],
+   "groups": [
+    {"name": "실행 결과", "edit": "입력 불가", "columns": ["RUN_DATE", "RUN_STATUS_NAME", "RUN_DURATION", "RUN_STATUS_MESSAGE"], "rule": "스케줄러 실행 기록 값. 상태 이름, 걸린 시간, 메시지 표시는 Job 목록과 같음"}],
+   "notes": {"RUN_DATE": "시작 일시, 없으면 LOG_DATE. Asia/Seoul 시각"}, "unused": ""}
+ }
+}

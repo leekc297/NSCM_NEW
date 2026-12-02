@@ -184,21 +184,27 @@ def active_rows(tc, cands):
             by.setdefault(k, []).append(c)
         for col in key_cols(tbl, by):
             # 2026-11-08 속도: 표×키 컬럼마다 GROUP BY 전체 스캔(SCP0122 실측 36s · post 단계의 70%) → 12시간 캐시(Doc/verify/_master_sweep_cache.json · 기준표 활성값은 하루 안에 거의 안 바뀜 · 결과 동일)
-            ck = f'{owner}.{tbl}.{col}|{flag}'
+            ck = f'{owner}.{tbl}.{col}|{flag}|v2'   # v2 = T806 빈 값(-1) 구분
             hit = _CACHE.get(ck)
             if hit and (time.time() - float(hit.get('at') or 0)) < CACHE_TTL_SEC:
                 rows = [tuple(x) for x in hit['rows']]
             else:
                 try:
-                    tc.execute(f'SELECT "{col}", MAX(CASE WHEN UPPER("{flag}") IN (\'Y\',\'1\',\'TRUE\') THEN 1 ELSE 0 END) FROM {owner}."{tbl}" GROUP BY "{col}"')
+                    tc.execute(f'SELECT "{col}", MAX(CASE WHEN UPPER("{flag}") IN (\'Y\',\'1\',\'TRUE\') THEN 1 WHEN "{flag}" IS NULL THEN -1 ELSE 0 END) FROM {owner}."{tbl}" GROUP BY "{col}"')
                 except Exception as e:  # 권한 없는 표
                     out.append({'kind': 'ACTIVE_CAND', 'target': f'{owner}.{tbl}', 'result': 'ERROR', 'why': f'[측정 경로 없음] {str(e)[:80]}'})
                     break
                 rows = tc.fetchall()
                 _CACHE[ck] = {'at': time.time(), 'rows': [[None if a is None else str(a), int(b or 0)] for a, b in rows]}; _CACHE['_dirty'] = True
             keys = {norm_key(a) for a, _ in rows}
-            inactive = {norm_key(a) for a, b in rows if not b}
+            # 2026-12-02 T806(SSP0005 EG-8fa997a6 '후보 17건 중 비활성 17건'): FP_MGR.SCM_COMPANY_M ACTIVE_FLAG 17행 전부 빈 값 = 활성 여부를 쓰지 않는 표. 빈 값을 비활성으로 세지 않는다
+            inactive = {norm_key(a) for a, b in rows if b == 0}
             if not inactive:
+                if rows and all(b == -1 for _, b in rows):
+                    for label, lst in cands:
+                        t = f'{owner}.{tbl}.{col}|{label}'
+                        if t not in done and judge_active(label, lst, keys, set()):
+                            done.add(t); out.append({'kind': 'ACTIVE_CAND', 'target': t, 'result': 'NA', 'why': f'{owner}.{tbl} {flag} {len(rows)}행 전부 빈 값 — 활성 여부를 쓰지 않는 표(비활성 판정 대상 아님)'})
                 continue
             for label, lst in cands:
                 j = judge_active(label, lst, keys, inactive)
@@ -318,4 +324,7 @@ def main(mid):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
+    if [x for x in sys.argv[1:] if x.startswith('-') and x != '--selftest']:   # 2026-11-30 모르는 옵션을 화면 ID 로 쓰지 않음(R281)
+        print('사용: python tools/Harness/verify/master_sweep.py <MENU_ID> | --selftest')
+        sys.exit(0 if {'--help', '-h'} & set(sys.argv[1:]) else 2)
     sys.exit(selftest() if sys.argv[1] == '--selftest' else main(sys.argv[1].upper()))

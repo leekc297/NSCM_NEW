@@ -1,0 +1,202 @@
+{
+  "id": "20261130212732_SELF",
+  "at": "2026-11-30T21:27:32+09:00",
+  "ms": 1796041652340,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn agentrequest stop verdict",
+  "title": "요청으로 멈춘 화면(stop_requests)의 사후 검증이 감시기 중지용 전제를 써서 매번 미확인이 되는 결함: 요청 중지는 '중지로 끝났는가' 로 판정",
+  "evidence": "입력 checks S14|agent|unknown(미확인 4/5). interventions.jsonl I20261125_195110_17 SCP0005, I20261130_143516_14 DMF0081, I20261130_155001_18 SYS0015, I20261130_161142_20 SYS0018: 전부 kind stop, premise.key agentRequest, runId 없음. 만드는 곳 job-runner.js:340 이 premise 에 runId, stopMs 를 넣지 않음. 판정 orch-ledger.js:61 은 둘이 없으면 unknown. 이 판정은 '중지된 체인이 계속 실행' 전제(R14)를 위한 것임. 판정 원천은 events.jsonl 에 있음: 4건 모두 같은 화면과 작업의 user.stop(runId 있음)이 장부 시각 0~1초 앞에, 같은 runId 의 chain.end stopped true 가 장부 시각 0~1초 뒤에 있음. 대조표: SCP0005 19:51:09 user.stop → 19:51:11 chain.end / DMF0081 14:35:16 → 14:35:16 / SYS0015 15:50:01 → 15:50:01 / SYS0018 16:11:41 → 16:11:42. 반증 확인: 중지가 안 먹었다면 같은 runId 의 chain.end 가 없거나 stopped 가 아니어야 하는데 4건 모두 stopped true",
+  "targets": [
+    "tools/VibeManager/orch-ledger.js",
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "before_after": "1) job-runner.js:340 요청 중지 premise 에 stopMs(stopScreen 을 부르기 직전 시각)를 넣음. 2) orch-ledger.js CHECKERS.stop 맨 앞에 premise.key === 'agentRequest' 분기: x.events 에서 같은 화면, 같은 job 의 user.stop 중 장부 시각과 10초 안인 것의 runId 를 씀. 없으면 종전대로 unknown. 그 runId 의 step.start 가 user.stop 2초 뒤에 있으면 noeffect('요청 중지 뒤에도 단계 시작'). chain.end 가 stopped true 면 ok. 둘 다 없으면 null(기한까지 대기). false(오판) 는 내지 않아 관찰 모드, 재개 복구가 요청 중지에 걸리지 않음. 3) tick: verdict 'unknown' 이고 premise.key 가 agentRequest 이며 check.recheck 가 없는 최근 interventionDays 일 장부 행을 1번만 다시 판정하고 recheck 시각을 남김. R14 등 다른 stop 판정은 그대로임",
+  "verify": "node tools/VibeManager/test/t_orch_ledger.js 에 위 4건의 실제 이벤트 순서(user.stop, job.request, step.end, chain.end)를 넣는 시험 추가: 4건 ok, 같은 runId 의 step.start 가 user.stop 3초 뒤에 있는 경우 noeffect, user.stop 이 없는 경우 unknown, 이미 unknown 인 행은 1번만 다시 판정. 기존 ⑨ 항목(전제 원천 없음 = 미확인)과 R14 오판 항목 PASS 유지. 반영 전 미측정(node 실행이 권한에 막힘). 반영 뒤 창 다시 로드 다음 tick 의 장부: 위 4개 ID 의 verdict unknown 4 → 0(반영 전 실측 4)",
+  "rollback": "대상 3개 파일을 반영 전 백업(.bak)으로 되돌림. 장부에 이미 바뀐 verdict 는 recheck 시각이 있는 행을 unknown 으로 되돌리면 됨",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인 4건(2026-11-25 1건, 2026-11-30 3건). 4건 모두 why 가 '중지 시각 또는 체인 시작 시각을 알 수 없음(runId -)'",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T19:27:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T19:28:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:25:07), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self1927"
+    },
+    {
+      "at": "2026-12-01T19:28:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T19:36:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3166, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js, orch-ledger.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T19:36:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_ledger.js: 기존 시험 ALL PASS(19:28:22), 새 시험을 더한 반영 전 5건 FAIL(19:29:24) → 반영 뒤 ALL PASS(19:29:49). t_job_runner.js: 반영 뒤 ALL PASS('요청 중지 장부: 전제에 중지 요청 시각(stopMs), user.stop 앞' 포함), 반영 전은 미측정. node --check 2개 파일 통과. 문장 규칙: 'orch-ledger.js 위반 0', 'job-runner.js 위반 0'(반영 전 0, 0 → 반영 뒤 0, 0). 실제 장부  · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-ledger.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/t_webview_syntax.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T19-28-12_20261130212732SELF_claude_orch.log",
+      "sec": 130,
+      "costUsd": 1.4107559000000003,
+      "files": [
+        "Doc/_doc_style/orch-ledger.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_ledger.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "Doc/_doc_style/t_webview_syntax.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:54:57+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S14",
+  "selfKey": "S14|agent|unknown",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-ledger.js",
+        "fn": "CHECKERS.stop"
+      },
+      {
+        "file": "job-runner.js",
+        "fn": "pollRequests"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796120872566,
+  "autoFp": "19985efc77",
+  "applyStartMs": 1796120891900,
+  "verifyJudge": {
+    "at": "2026-12-01T19:30:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3166, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self1927",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js",
+    "orch-ledger.js"
+  ],
+  "appliedMs": 1796121419424,
+  "synced": [
+    "job-runner.js",
+    "orch-ledger.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ledger.js. 반영 전(시험만 추가, 19:29:24) 새 시험 5건 FAIL, SOME FAIL → 반영 뒤(19:29:49) ALL PASS. 실제 4건 ok, 3초 뒤 step.start noeffect, user.stop 없음 unknown, 이미 unknown 인 행 1번만 다시 판정 PASS. 기존 ⑨ 항목과 R14 오판 항목 PASS. 창 다시 로드 뒤 장부의 unknown 4 → 0 은 창 다시 로드가 필요해 미실행. 실제 장부와 events.jsonl 을 읽기만 해 CHECKERS.stop 을 돌린 결과 4건 unknown → ok(19:30)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ledger.js",
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_orch_ledger.js",
+      "tools/VibeManager/test/t_job_runner.js"
+    ],
+    "verify_result": "t_orch_ledger.js: 기존 시험 ALL PASS(19:28:22), 새 시험을 더한 반영 전 5건 FAIL(19:29:24) → 반영 뒤 ALL PASS(19:29:49). t_job_runner.js: 반영 뒤 ALL PASS('요청 중지 장부: 전제에 중지 요청 시각(stopMs), user.stop 앞' 포함), 반영 전은 미측정. node --check 2개 파일 통과. 문장 규칙: 'orch-ledger.js 위반 0', 'job-runner.js 위반 0'(반영 전 0, 0 → 반영 뒤 0, 0). 실제 장부 4건 읽기 전용 판정 unknown 4 → ok 4(2026-12-01 19:30). 전체 시험 run_all.js 는 지시대로 실행하지 않음",
+    "note": "장부 파일은 고치지 않음. 창 다시 로드 뒤 첫 tick 에서 바뀜. SCP0005 행(2026-11-25 19:51)은 2026-12-02 19:51 이 지나면 interventionDays 7일을 넘어 다시 판정하지 않음. 다시 판정 때 이벤트가 8MB tail 밖이거나 회전 파일에 있으면 unknown 유지. 임시 파일 ledger_ev.py, ledger_dry.js 는 사용자 Temp 폴더에 있음",
+    "followups": []
+  },
+  "snap": "prop_20261130212732_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

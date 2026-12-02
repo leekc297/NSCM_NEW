@@ -1,0 +1,221 @@
+{
+  "id": "20261130112714_SELF",
+  "at": "2026-11-30T11:27:14+09:00",
+  "ms": 1796005634014,
+  "source": "self",
+  "status": "applied",
+  "sig": "조사 세션 n개의 앞선 턴 남은 일과 g 묶음 n회 편집 대조표",
+  "title": "조사: 세션 8개의 앞선 턴 남은 일과 G 묶음 207회 편집 대조표",
+  "evidence": "이번 범위 확정에서 읽지 못한 것: S-Z 마지막 답변, 세션마다 최근 7일 밖 턴, session_work.json G 묶음 VM 153, CHECKER 43, DISCOVER 6, LOCKFACTS 6 의 편집별 결함과 탐지기 대조. 확인한 일부: CHECKER 는 T690, T691, T692, T708, T709 를 S16 이 올렸고 T687, T688 은 S-C 세션 기록, T705~T707(row_run 닫힘 판정)은 원장 판정 탐지기 K1~K6 에 해당 종류 없음. row_run.py:295~317 은 T705 보완됨. 앞의 '세션 요청과 마지막 답변 추림' 항목 결과를 쓰므로 그 뒤에 진행",
+  "targets": [
+    "Doc/verify/_REPORT_session_vs_detector_20261130.md (신규)"
+  ],
+  "before_after": "만들 내용: ① 세션별 요청, 결과(끝남, 남음, 다른 곳 반영), 근거 ② T번호와 CHANGELOG 절마다 처음 알린 곳(VMO 개선안 id, 사용자 지시, 세션 발견), 맡은 점검, 잡음 또는 못 잡음 ③ 못 잡은 유형과 보완할 탐지기. DMF0045 34칸(EditButton:545, FrozenCnt 값 출처 DefColumns.ShipFrozen, cs:449~556)의 값 출처 조회 결과와 남은 54칸 목록도 적음. 새로 찾은 보완은 followups 로 냄",
+  "verify": "표의 T번호 수가 session_work.json trows 와 같고 행마다 파일:줄 또는 개선안 id 가 있음. 비밀번호와 계정 값 0건",
+  "rollback": "보고서 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T16:46:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T16:52:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261130_self1646"
+    },
+    {
+      "at": "2026-11-30T16:52:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T16:54:09+09:00",
+      "by": "VMO",
+      "what": "반영 도중 창 종료로 끊김(stoppedBy VS Code 종료, 72초). AI 편집만 되돌림 · 대상 파일 0개 · 다시 대기(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-11-30T16-52-53_claude_orch.log",
+      "sec": 72,
+      "costUsd": null,
+      "files": []
+    },
+    {
+      "at": "2026-11-30T22:24:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T22:31:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261130_self2224"
+    },
+    {
+      "at": "2026-11-30T22:31:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 22:45:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 5건 등록(BATCH JOB 마무리 뒤 일괄): 20261130224534_SELF, 20261130224534_SELF_2, 20261130224535_SELF, 20261130224536_SELF, 20261130224536_SELF_2"
+    },
+    {
+      "at": "2026-11-30T22:51:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T22:51:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: 22:44 실행 직전 ls 에서 대상 파일 없음(T번호 0행). 반영 뒤 22:45:01 gen.py, v.py: 표 T 45 = trows 45, 근거 없는 행 0, 비밀번호와 계정 값 0건. doc_style 22:44 위반 30(인용 29, 직접 쓴 461행 1건은 고침. 고친 뒤 doc_style 재실행 안 함) · 변경 20개 파일 · 대상 목록 밖 변경 20개: Doc/verify/SCP0005/_test_timing.jsonl, Doc/verify/SCP0005/calls/_trace_H2_조건부_배경색_AS-IS_행_조건_color_rules__0.json, Doc/verify/SCP0005/calls/_trace_W4_E4_업무_검증_메시지_AS-IS_저장_차단__0.json, Doc/verify/SCP0005/calls/_verify_CRUD_필수_공란_실제_저장_시도_E3_필수_채워_실제_저장_재조회_값_보존_정리_F1_F2_F4_F6__0.json, Doc/verify/SCP0005/calls/_verify_신규행_검증_E3_컬럼별_필수_E4_키_중복__0.json, Doc/verify/SCP0005/calls/_verify_저장_세부_F1_F6_컬럼별_왕복_0_값_저장_0.json",
+      "log": ".vibe\\logs\\2026-11-30T22-31-50_claude_orch.log",
+      "sec": 816,
+      "costUsd": 6.255637599999999,
+      "files": [
+        "Doc/verify/SCP0005/_test_timing.jsonl",
+        "Doc/verify/SCP0005/calls/_trace_H2_조건부_배경색_AS-IS_행_조건_color_rules__0.json",
+        "Doc/verify/SCP0005/calls/_trace_W4_E4_업무_검증_메시지_AS-IS_저장_차단__0.json",
+        "Doc/verify/SCP0005/calls/_verify_CRUD_필수_공란_실제_저장_시도_E3_필수_채워_실제_저장_재조회_값_보존_정리_F1_F2_F4_F6__0.json",
+        "Doc/verify/SCP0005/calls/_verify_신규행_검증_E3_컬럼별_필수_E4_키_중복__0.json",
+        "Doc/verify/SCP0005/calls/_verify_저장_세부_F1_F6_컬럼별_왕복_0_값_저장_0.json",
+        "Doc/verify/SCP0005/combo_runtime.json",
+        "Doc/verify/SCP0005/dyn_facts.json",
+        "Doc/verify/SCP0005/e2e/shots/index_trace.json",
+        "Doc/verify/SCP0005/e2e/shots/index_verify.json",
+        "Doc/verify/SCP0005/e2e/shots/trace_H2_조건부_배경색_AS_IS_행_조건_color_rules.png",
+        "Doc/verify/SCP0005/e2e/shots/trace_W4_E4_업무_검증_메시지_AS_IS_저장_차단.png",
+        "Doc/verify/SCP0005/e2e/shots/verify_저장_세부_F1_F6_컬럼별_왕복_0_값_저장.png",
+        "Doc/verify/SCP0005/e2e_results.json",
+        "Doc/verify/SCP0005/e2e_test_kind.jsonl",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/e2e/_run.acct.49408.json",
+        "Doc/verify/SCP0005/e2e/load_samples.csv",
+        "Doc/verify/SCP0005/touched_rows.json",
+        "Doc/verify/_REPORT_session_vs_detector_20261130.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796045071415,
+  "autoFp": "7ee6cc96a3",
+  "applyStartMs": 1796045509637,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-11-30T22:45:37+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과"
+  },
+  "selfTag": "20261130_self2224",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796046702990,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "v.py 22:45:01: 표 T 45행(고유 45), 고정판과 지금 session_work.json(22:22:30) 45개와 집합 같음 True, T행 근거 없음 0, 편집 160행 근거 없음 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행: DB 접속 값 3종 0건, harness 계정 값 1종 0건, 알려진 계정 이름 0건, dg_redact 가림 대상 0줄. 첫 실행에서 부록 인용에 계정 2건이 있어 *** 로 가림"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_REPORT_session_vs_detector_20261130.md"
+    ],
+    "verify_result": "반영 전: 22:44 실행 직전 ls 에서 대상 파일 없음(T번호 0행). 반영 뒤 22:45:01 gen.py, v.py: 표 T 45 = trows 45, 근거 없는 행 0, 비밀번호와 계정 값 0건. doc_style 22:44 위반 30(인용 29, 직접 쓴 461행 1건은 고침. 고친 뒤 doc_style 재실행 안 함)",
+    "note": "VM 코드는 고치지 않음. 임시 스크립트는 저장소 밖 임시 폴더 vmo112714. AS-IS 개발 DB 는 읽기만 함. git status 확인은 권한 승인 대기로 실행 못 함",
+    "followups": [
+      {
+        "title": "개선안 반영 편집이 사람 편집(G)으로 세어지는 결함",
+        "evidence": "보고서 3절: 개선안 6건의 편집 15회가 G 에 있음(t_quick_tpl.js 는 20261126164547_SELF, t_backup_push.js 는 20261126165225_INC). session_work_scan.py:197. 편집마다 원인은 미확인",
+        "targets": [
+          "tools/Harness/verify/session_work_scan.py"
+        ],
+        "before_after": "전: targets 밖 새 시험 파일과 다른 세션이 done 한 안의 편집을 사람 편집으로 셈. 후: done 이력에 적힌 파일과 그 안의 새 시험 파일을 vmo_edits 로 셈",
+        "verify": "--selftest 와 15회 재계산",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "DMF0045 EditButton:545, 556 의 시작 칸 하한 해석",
+        "evidence": "cs:448 iStartCol = LAST_UPDATED_BY 다음 칸, cs:545, 556 시작 = iStartCol + FrozenCnt + 1. SP ISNULL(FZ.SHIP_FROZEN,0), 개발 DB VALID_YN=Y 2,723행 음수 0행(2026-11-30 22:40). CHECK 제약 없음",
+        "targets": [
+          "tools/Harness/verify/facts_lockrules.py"
+        ],
+        "before_after": "전: 두 문장이 칸 미해석이라 DMF0045 34칸 UNKNOWN. 후: 고정 칸 16개를 두 문장 범위 밖으로 두고 동적 기간 칸만 근사. 0 이상 근거의 채택 기준도 함께 적음",
+        "verify": "--selftest, lockfacts_scan --regen-compare, DMF0045 UNKNOWN 건수",
+        "rollback": ".bak 복원 뒤 DMF0045 재생성",
+        "impact": "fix"
+      },
+      {
+        "title": "TO-BE 화면 사실 멈춤 탐지",
+        "evidence": "T669, T670(_checker_defects.md:866, 867). *_scan.py 와 improve_discover.py 에 tobefacts 0건",
+        "targets": [
+          "tools/Harness/verify/facts_scan.py"
+        ],
+        "before_after": "전: Pack 이 멈춰도 탐지 없음. 후: Doc/tobefacts 의 _index.csv 와 화면 Pack summary.md 시각, dts_sheets 열을 보고 오래되면 묶음",
+        "verify": "--selftest 에 멈춤 표본 추가",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "원장 증거의 색 코드(ESC) 글자 탐지",
+        "evidence": "22:4x 실측 verify_ledger.csv 13화면 ESC 300개. 0af975be 가 _snap, _trace 에서 고침(원문 70174, 70184줄). checker_defect_scan.py 에 해당 종류 없음",
+        "targets": [
+          "tools/Harness/verify/checker_defect_scan.py"
+        ],
+        "before_after": "전: 없음. 후: 증거에 0x1b 가 있는 행을 새 종류로 세고 보완 전 원장은 재측정 대기로 나눔",
+        "verify": "--selftest, 실데이터 13화면 300개와 대조",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "해소 원장 닫힘과 원장 판정 불일치 탐지",
+        "evidence": "T705~T707(_checker_defects.md:899~901). *_scan.py 에 worklist 0건",
+        "targets": [
+          "tools/Harness/verify/checker_defect_scan.py"
+        ],
+        "before_after": "전: 세션이 찾음. 후: unverified_worklist.csv 닫힌 행이 원장에서 ERROR 이거나 닫힌 뒤 재측정 없음이면 묶음",
+        "verify": "--selftest 에 T705, T707 표본",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "session_work.json 에서 빠진 T번호 건수 표시",
+        "evidence": "session_work_scan.py:462 의 [-12:] 상한과 편집 0회 영역 제외로 T753, T754, T758(8b406c0a), T649~T653(0af975be)이 빠짐",
+        "targets": [
+          "tools/Harness/verify/session_work_scan.py"
+        ],
+        "before_after": "전: 빠진 번호가 안 보임. 후: totals 에 빠진 T번호 건수와 목록을 적음",
+        "verify": "--selftest, 실데이터에서 8개 이상 표시",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130112714_SELF"
+}

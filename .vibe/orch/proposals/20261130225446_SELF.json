@@ -1,0 +1,162 @@
+{
+  "id": "20261130225446_SELF",
+  "at": "2026-11-30T22:54:46+09:00",
+  "ms": 1796046886412,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/lookup_migrate/lookup_migrate.py|genverify만있고회신된mnmnonon결과를읽어유형별비교증빙을만드는단",
+  "title": "사용자 지시 R317 같은 문제: tools/Analysis/lookup_migrate/lookup_migrate.py:303 gen, verify 만 있고 회신된 M1, M3, O1~O3 결과를 읽어 유형별 비교 증빙을 만드는 단계가 없음. 비교는 사용자가 눈으로 함",
+  "evidence": "규칙 R317 \"사용자가 실행한 결과 파일(HTML, 로그)을 받아 정리하는 업무는 결과 파일에서 최종 산출물(Excel 증빙)까지 생성기로 이어서 만들고, 결과 파일에 없는 케이스와 끝까지 저장되지 않은 파일을 산출물 또는 실행 출력에 표시함\" (원래 지시 2026-11-30 22:12 \"내일 작업 시 html 로 excel 작업까지 연계해주세요\") · tools/Analysis/lookup_migrate/lookup_migrate.py:303 '-- [O4] 반영 : 위 결과가 맞으면 아래 COMMIT 실행. 맞지 않으면 ROLLBACK 실행 후 결과 회신'",
+  "targets": [
+    "tools/Analysis/lookup_migrate/lookup_migrate.py"
+  ],
+  "before_after": "reply 명령을 추가함. 회신 파일에서 M1, M3, O1, O2, O3 를 읽어 유형별 MSSQL, Oracle 건수 비교 Excel 을 만들고, 빠진 키, Oracle 건수가 적은 유형, 끝나지 않은 파일을 시트와 출력에 적음. _statements.json 의 scope, base 를 쓰고 DB 에는 쓰지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/lookup_migrate/lookup_migrate.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:44:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:45:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:37:06), 정의 정합 통과 · 백업 태그 20261201_self1744"
+    },
+    {
+      "at": "2026-12-01T17:45:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:53:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201175302_SELF, 20261201175303_SELF"
+    },
+    {
+      "at": "2026-12-01T18:00:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T18:00:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행). 대상이 웹뷰 파일이 아니어서 )"
+    },
+    {
+      "at": "2026-12-01T18:00:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 → 반영 뒤. reply 명령: 없음(명령 목록 gen, verify) → 있음. t_lk_job.js: ALL PASS(17:47) → ALL PASS(17:52:31). python -m py_compile 오류 없음, lookup_migrate.py selftest 'selftest 22/22'(17:52:08). 실제 _statements.json 사본과 만든 회신(xlsx, UTF-16 글)으로 reply 실행: '유형 : Oracle 없음 1 · 일치 61', '[FAIL] Oracle 없음 1건: A40', ' · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-01T17-45-38_20261130225446SELF_claude_orch.log",
+      "sec": 436,
+      "costUsd": 2.2133239999999996,
+      "files": [
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/ssp_it_precheck/lookup_merge_gen.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Analysis/ssp_batch_vt/gen.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 실행한 결과 파일(HTML, 로그)을 받아 정리하는 업무는 결과 파일에서 최종 산출물(Excel 증빙)까지 생성기로 이어서 만들고, 결과 파일에 없는 케이스와 끝까지 저장되지 않은 파일을 산출물 또는 실행 출력에 표시함 규칙을 tools/Analysis/lookup_migrate/lookup_migrate.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R317|tools/Analysis/lookup_migrate/lookup_migrate.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796114656870,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796114738033,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행). 대상이 웹뷰 파일이 아니어서 t_webview_syntax.js 해당 없음. 대신 실행: node tools/VibeManager/test/t_lk_job.js 반영 전 ALL PASS(17:47), 반영 뒤 ALL PASS(17:52:31). lookup_migrate.py s",
+      "status": "closed",
+      "at": "2026-12-01T17:53:04+09:00",
+      "closedAt": "2026-12-01T18:12:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:53:04+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1744",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796115604067,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체는 묶음 지시로 실행하지 않음(VMO 게이트가 실행). 대상이 웹뷰 파일이 아니어서 t_webview_syntax.js 해당 없음. 대신 실행: node tools/VibeManager/test/t_lk_job.js 반영 전 ALL PASS(17:47), 반영 뒤 ALL PASS(17:52:31). lookup_migrate.py selftest 22/22"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/lookup_migrate/lookup_migrate.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. reply 명령: 없음(명령 목록 gen, verify) → 있음. t_lk_job.js: ALL PASS(17:47) → ALL PASS(17:52:31). python -m py_compile 오류 없음, lookup_migrate.py selftest 'selftest 22/22'(17:52:08). 실제 _statements.json 사본과 만든 회신(xlsx, UTF-16 글)으로 reply 실행: '유형 : Oracle 없음 1 · 일치 61', '[FAIL] Oracle 없음 1건: A40', '결과 : FAIL', exit 1, 시트 7개, dbconn loaded False. 회신 폴더 없는 SSP 실행: '[FAIL] 입력 오류 : 회신 파일 없음', 종료 코드 3(17:52:36 이전). CR 0, 0x08 0. run_all.js 미실행",
+    "note": "gen 이 만드는 SQL 파일은 바꾸지 않음. 클라우드 회신 파일 실물로는 미확인. SQL*Plus 기본 줄 너비에서 열 이름이 여러 줄로 접힌 결과는 읽지 못하고 결과 없음으로 표시함. 자기 시험은 파일 안 selftest 명령에 둠",
+    "followups": [
+      {
+        "title": "LOOKUP 이관 회신 비교를 VMW 단계와 시험에 연결",
+        "evidence": "steps.json 에 LK.gen, LK.verify 만 있음(1293행, 1312행). t_lk_job.js 는 단계를 LK.gen,LK.verify 로 고정 확인하고 reply selftest 를 부르지 않음",
+        "targets": [
+          "tools/VibeManager/steps.json",
+          "tools/VibeManager/quick.json",
+          "tools/VibeManager/test/t_lk_job.js"
+        ],
+        "before_after": "LK.reply 단계(lookup_migrate.py reply --module) 추가, 회신이 온 뒤 따로 실행하는 업무로 연결. t_lk_job.js 에 lookup_migrate.py selftest 실행 확인 추가",
+        "verify": "node tools/VibeManager/test/t_lk_job.js",
+        "rollback": "세 파일의 .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "LOOKUP 이관 쿼리 파일에 회신 저장 방법 표기",
+        "evidence": "lookup_migrate.py gen 의 [O4] 문구 '맞지 않으면 ROLLBACK 실행 후 결과 회신'에 저장 형식과 회신 폴더 안내 없음",
+        "targets": [
+          "tools/Analysis/lookup_migrate/lookup_migrate.py"
+        ],
+        "before_after": "2/4, 3/4 파일 머리글에 결과 저장 형식(열 이름 포함, 파일 이름에 M1, M3, O1, O2, O3)과 회신 폴더를 1줄씩 적음",
+        "verify": "gen 을 임시 폴더로 실행해 머리글 확인, node tools/VibeManager/test/t_lk_job.js",
+        "rollback": "파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130225446_SELF"
+}

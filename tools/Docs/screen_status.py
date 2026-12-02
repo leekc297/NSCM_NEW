@@ -249,9 +249,9 @@ def render(d):
 
 
 def main():
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 2 or any(x.startswith('-') for x in sys.argv[1:]):   # 2026-11-30 옵션은 없음 · 옵션을 화면 ID 로 쓰지 않음(R281)
         print('사용: python tools/Docs/screen_status.py <화면ID>')
-        return 2
+        return 0 if {'--help', '-h'} & set(sys.argv[1:]) else 2
     sid = sys.argv[1].upper()
     d = collect(sid)
     vdir = os.path.join(ROOT, 'Doc', 'verify', sid)

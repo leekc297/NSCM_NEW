@@ -1,0 +1,166 @@
+{
+  "id": "20261130171412_SELF",
+  "at": "2026-11-30T17:14:12+09:00",
+  "ms": 1796026452263,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|batchrunshown",
+  "title": "사용자 지적 감지기 추가 U37 batchRunShown: VMO 상황판 지금 실행 중에 진행 중인 BATCH JOB 이 보이지 않아 작업 여부를 알 수 없음",
+  "evidence": "사용자 지적(2026-11-30T16:18:36+09:00) \"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "DETECTORS 에 batchRunShown 없음 → 추가. 판정: 진행 중 BATCH JOB 이 있고 멈춤이 아닌데(phase intake, scope, plan, run) VMO 웹뷰의 최근 3분 보고에 지금 실행 중 BATCH JOB 카드가 없거나 id 가 다르면 fail. 웹뷰가 닫혀 보고가 없으면 판정하지 않음. 카드의 완료 수가 상태 파일의 완료 수와 10분 넘게 다르면 warn. phase run 인데 끝난 항목이 60분 넘게 늘지 않고 반영 중 항목도 대기 사유도 없으면 warn · 읽을 기록: orch-batch.js 상태 파일(state() 의 id, phase, paused, order, lastEndMs), .vibe/orch/batches/<id>.md 진행 n/N, events.jsonl selfcheck.autoapply, 새 화면 보고 orchestra.js uiStat 'batch'(id, phase, done, total) → 사용자 점검 폴더 ui.json. user_checks.json U37 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T05:52:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T05:52:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3479, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:51:11), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self0552"
+    },
+    {
+      "at": "2026-12-02T05:52:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 06:03:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202060314_SELF"
+    },
+    {
+      "at": "2026-12-02T06:09:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3519, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-02T06:09:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. t_orch_usercheck.js: ALL PASS(05:52:46 실행, U37 시험 없음) → ALL PASS, PASS 436, U37 이름의 PASS 38건(05:56:01). batchRunShown: DETECTORS 에 없음 → 있음. U37 status: pending-detector → active. node --check orch-usercheck.js 통과. run_all.js: 152/152 파일 PASS 3479 FAIL 0(VMO 기록 05:51:11) → 'ALL OK  파일 15 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-02T05-52-39_20261130171412SELF_claude_orch.log",
+      "sec": 631,
+      "costUsd": 2.4577107000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U37",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796158347188,
+  "autoFp": "1b1bcdab54",
+  "applyStartMs": 1796158358973,
+  "verifyJudge": {
+    "at": "2026-12-02T06:03:15+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3519, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self0552",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796159395355,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → 종료 코드 0, 'ALL PASS', PASS 436, FAIL 0, U37 이름의 PASS 38건(통과/실패 표본 포함). 2026-12-02 05:56:01~05:56:04"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. t_orch_usercheck.js: ALL PASS(05:52:46 실행, U37 시험 없음) → ALL PASS, PASS 436, U37 이름의 PASS 38건(05:56:01). batchRunShown: DETECTORS 에 없음 → 있음. U37 status: pending-detector → active. node --check orch-usercheck.js 통과. run_all.js: 152/152 파일 PASS 3479 FAIL 0(VMO 기록 05:51:11) → 'ALL OK  파일 152/152  PASS 3519  FAIL 0  재실행 0  삭제 0  395.7s'. doc_style.py: 위반 0(요청에 적힌 값) → 'orch-usercheck.js | 문장 268 | 위반 0 |  | 제외 1'. S4 정의 정합 게이트는 따로 실행하지 않음(VMO 가 실행). 실화면 미확인.",
+    "note": "카드 없음, id 다름(fail)과 완료 수 다름(warn)은 orchestra.js 의 tab batch 송출이 들어온 뒤부터 판정함. 그 전에는 보고 없음으로 판정하지 않음. 60분 진행 없음(warn)은 창 다시 로드 뒤 바로 판정함. 시험의 송출 검사에서 batchRunShown 을 UI_PENDING 으로 예외 처리함(1종 이하로 고정). 이 BATCH JOB 을 처음 본 점검 + 2분(graceMin) 뒤 받은 보고만 판정함. 완료 수 비교는 endedN 을 쓰고 값이 없을 때만 batches/<id>.md 진행 n/N 을 씀. 함께 올라온 다른 시험 파일 16개는 고치지 않음.",
+    "followups": [
+      {
+        "title": "VMO 상황판 BATCH JOB 카드 상태 송출(orchestra.js uiStat batch)과 batchRunShown 을 UI_SOURCES 로 이동",
+        "evidence": "tools/VibeManager/orch-usercheck.js UI_PENDING = { batchRunShown: 'batch' }, noteUi tab 'batch' 저장만 있음. orchestra.js 의 uiStat 호출은 inc(777행), prop(834행)뿐이고 737행 uiStat 은 목록용이라 카드 값을 보내지 못함. 1217행 aiShownReport 가 60초 재송출 형식임. 20261130171412_SELF 의 targets 에 orchestra.js 가 없어 고치지 않음",
+        "targets": [
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "송출 없음 → '지금 실행 중'을 그린 뒤 화면에 있는 카드([data-bjrun])를 읽어 postMessage({type:'orch:uiStat',tab:'batch',id,phase,done,total}) 로 보냄. 값이 바뀌거나 60초가 지나면 다시 보냄. 카드가 없으면 id 빈 값. workbench.js orch:uiStat 줄의 panel.visible 처리를 batch 에도 적용(가려진 창 보고는 noteUi 가 기록하지 않음). UI_PENDING 의 batchRunShown 을 UI_SOURCES 로 옮김",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(batchRunShown → 웹뷰 송출 tab batch 포함). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → ALL PASS. 창 다시 로드 뒤 .vibe/orch/usercheck/ui.json batch.id 가 batch.json id 와 같음",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130171412_SELF"
+}

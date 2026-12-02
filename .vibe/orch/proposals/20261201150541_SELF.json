@@ -1,0 +1,140 @@
+{
+  "id": "20261201150541_SELF",
+  "at": "2026-12-01T15:05:41+09:00",
+  "ms": 1796105141999,
+  "source": "self",
+  "status": "applied",
+  "sig": "toolhealth_scan gen_candidate_scan 결과 쓰기 write_json 적용과 tn write_json 쓰기 판별 rn",
+  "title": "toolhealth_scan T6 가 write_json 호출을 쓰기로 세고, toolhealth_scan.py, gen_candidate_scan.py 결과 쓰기에 scan_io.write_json 적용",
+  "evidence": "level L2(levelWhy: 탐지 누락 1종, 재현 1파일. 14:24, 14:58 실패는 같은 안의 재시도). 2026-12-01 15:04:45 메모리 사본 측정, T6 대상 파이썬 270개: 현재 92, 두 파일만 write_json 으로 교체 91(빠짐 gen_candidate_scan.py), write_line 이 write_json 을 세게만 함 92(차이 0), 둘 다 92(차이 0). gen_candidate_scan.py t6_check: 현재 (324, 314), 교체만 None, 둘 다 (322, 314). toolhealth_scan.py:499~502, gen_candidate_scan.py:313~316 이 json.dump 와 os.replace 를 직접 씀. 20261201145837_SELF 와 20261201142446_SELF 의 T6 부분과 같은 내용 (반영 실패한 20261201015105_SELF 를 고친 안 · 원인 tools/Harness/verify/toolhealth_scan.py:157~172 write_line 이 open 쓰기, WRITE_ATTR, WRITE_MOD 만 쓰기로 세고 write_json 호출을 세지 않음. gen_candidate_scan.py:313~316 을 write_json 으로 바꾸면 이 파일의 쓰기 줄이 없어져 T6|tools/Harness/verify/gen_candidate_scan.py|argv 가 빠짐(2026-12-01 14:24, 14:58 반영 실패, 15:04:45 메모리 사본에서 T6 92 → 91 재현). 안의 검증 '같은 묶음 수'가 안의 변경만으로는 성립하지 않고 targets 의 before_after 에 T6 수정이 빠져 있었음)",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py",
+    "tools/Harness/verify/gen_candidate_scan.py"
+  ],
+  "before_after": "전: write_line 이 write_json 호출을 쓰기로 세지 않음. 두 도구의 main 이 json.dump 와 os.replace 를 직접 써 쓰기 실패 때 다시 시도하지 않고 임시 파일이 남음. 후: (1) write_line 이 이름이 write_json 인 호출(ast.Name, ast.Attribute)을 쓰기로 셈. 다른 T6 조건은 그대로. (2) toolhealth_scan.py selftest 에 chk 1건 추가: write_json(sys.argv[1], {}) 와 scan_io.write_json(sys.argv[1], {}) 표본 = 나옴, 앞에 '-' 인자를 막는 return 2 가 있는 write_json 표본 = 안 나옴. (3) 두 도구 main 의 json.dump 와 os.replace 를 write_json(out, r, indent=1) 로 바꿈. gen_candidate_scan.py 는 sys.path 에 HERE 를 넣고 from scan_io import write_json 을 추가함. 출력 폴더 만들기(os.makedirs)는 남김. gen_candidate_scan.py 의 모르는 옵션 검사는 20261201145838_SELF 에서 하므로 이 안에 넣지 않음. toolhealth_scan.py 는 20261201142113_SELF 도 고치므로 고치기 직전에 다시 읽음",
+  "verify": "1) python -u tools/Harness/verify/toolhealth_scan.py --selftest: 반영 전 PASS 20건 ALL PASS → 반영 뒤 기대 PASS 21건 ALL PASS. 2) python -u tools/Harness/verify/gen_candidate_scan.py --selftest: 반영 전 PASS 19건 ALL PASS → 반영 뒤 기대 PASS 19건 ALL PASS. 3) toolhealth_scan.t6_check(gen_candidate_scan.py 원문): 반영 전 (324, 314) → 반영 뒤 None 이 아님. 4) 같은 270개 파일에 t6_check 를 반영 전후 실행해 파일 목록 비교: 반영 전 92개 → 반영 뒤 빠진 파일 0, 새로 나온 파일 0. 5) t6_check 표본: write_json 이름 호출 None → 값 있음, scan_io.write_json 속성 호출 None → 값 있음, 옵션 검사가 있는 write_json None → None. 6) 두 도구를 --out 임시 파일로 실행해 .tmp 남음 0개와 결과 JSON 읽힘 확인, 반영 전 미측정. 로그에 따라 바뀌는 묶음 수는 기준으로 쓰지 않음",
+  "rollback": "toolhealth_scan.py, gen_candidate_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T19:09:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T19:10:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:06:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1909"
+    },
+    {
+      "at": "2026-12-01T19:10:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. 2026-12-01 19:10:37(반영 전 자체 시험), 19:10:58(반영 전 측정), 19:11:39~19:11:51(반영 뒤). toolhealth_scan --selftest 'ALL PASS' 22건 → 23건, gen_candidate_scan --selftest 'ALL PASS' 19건 → 19건, t6_check(gen) (324, 314) → (324, 316), T6 'files 271 hits 95' → 'files 271 hits 95', 'missing [] new []', 표본 name, attr No · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T19-10-24_20261201150541SELF_claude_orch.log",
+      "sec": 113,
+      "costUsd": 1.2057458999999997,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_jobs_recent.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_112040",
+  "kind": "fix",
+  "repairOf": "20261201015105_SELF",
+  "repairRoot": "20261201015105_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796119723257,
+  "autoFp": "b140ba3ee5",
+  "applyStartMs": 1796119824606,
+  "verifyJudge": {
+    "at": "2026-12-01T19:12:22+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1909",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796120751590,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/toolhealth_scan.py --selftest. 반영 전 PASS 22건 ALL PASS → 반영 뒤 PASS 23건 ALL PASS(TH_RC0). 안의 20 → 21 은 진단 때 값이고 증가 1건은 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/gen_candidate_scan.py --selftest. 반영 전 PASS 19건 ALL PASS → 반영 뒤 PASS 19건 ALL PASS(GEN_RC0)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "t6_check(gen_candidate_scan.py 원문). 반영 전 (324, 314) → 반영 뒤 (324, 316)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "측정 스크립트로 T6 대상 전체 비교. 반영 전 files 271 hits 95 → 반영 뒤 files 271 hits 95, missing [] new []. 안의 270개, 92개는 진단 때 값"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "표본 name None → (3, 3), attr None → (3, 3), guard None → None"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "두 도구를 --out 임시 파일로 실행. 반영 전 gen 35묶음, th 96묶음 JSON 읽힘 → 반영 뒤 gen2 35묶음, th2 96묶음 JSON 읽힘, .tmp 0개. 반영 전 .tmp 수는 따로 세지 않음(반영 뒤 같은 폴더에서 0개)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/toolhealth_scan.py",
+      "tools/Harness/verify/gen_candidate_scan.py"
+    ],
+    "verify_result": "2026-12-01 19:10:37(반영 전 자체 시험), 19:10:58(반영 전 측정), 19:11:39~19:11:51(반영 뒤). toolhealth_scan --selftest 'ALL PASS' 22건 → 23건, gen_candidate_scan --selftest 'ALL PASS' 19건 → 19건, t6_check(gen) (324, 314) → (324, 316), T6 'files 271 hits 95' → 'files 271 hits 95', 'missing [] new []', 표본 name, attr None → (3, 3), guard None → None, 두 도구 --out 실행 'tmp []'. CRLF 0, 0x08 0(두 파일). 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 규칙대로 미실행",
+    "note": "편집 중 heredoc 이 시험 표본 문자열을 깨뜨려 Edit 로 고친 뒤 검증함. 임시 스크립트 C:/Users/LG/AppData/Local/Temp/t6meas_20261201/m.py 는 작업 폴더 밖 삭제 승인이 필요해 남음. 두 파일은 git 추적 대상이 아님(git ls-files 출력 없음). 백업, 설치 폴더, CHANGELOG 는 건드리지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261201150541_SELF"
+}

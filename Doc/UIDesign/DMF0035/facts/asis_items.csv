@@ -1,0 +1,80 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,btnDrawTest,DMF0035_MktFcstWaterfall.btnDrawTest,버튼,DMF0035_MktFcstWaterfall:37
+AC002,C,cboCellQty,DMF0035_MktFcstWaterfall.cboCellQty,체크박스,DMF0035_MktFcstWaterfall:38
+AC003,C,chkColor,DMF0035_MktFcstWaterfall.chkColor,체크박스,DMF0035_MktFcstWaterfall:39
+AC004,C,btnOwner,DMF0035_MktFcstWaterfall.btnOwner,버튼,DMF0035_MktFcstWaterfall:40
+AC005,C,clbItemType,DMF0035_MktFcstWaterfall.clbItemType,다중 선택,DMF0035_MktFcstWaterfall:41
+AC006,C,btnVersion,DMF0035_MktFcstWaterfall.btnVersion,버튼,DMF0035_MktFcstWaterfall:42
+AC007,C,chkSum,DMF0035_MktFcstWaterfall.chkSum,체크박스,DMF0035_MktFcstWaterfall:43
+AC008,C,clbPlantSite,DMF0035_MktFcstWaterfall.clbPlantSite,다중 선택,DMF0035_MktFcstWaterfall:44
+AC009,C,btnMeasure,DMF0035_MktFcstWaterfall.btnMeasure,버튼,DMF0035_MktFcstWaterfall:45
+AC010,C,btnColumn,DMF0035_MktFcstWaterfall.btnColumn,버튼,DMF0035_MktFcstWaterfall:46
+AC011,C,btnProject,DMF0035_MktFcstWaterfall.btnProject,버튼,DMF0035_MktFcstWaterfall:47
+AC012,C,txtProject,DMF0035_MktFcstWaterfall.txtProject,여러 줄 입력,DMF0035_MktFcstWaterfall:48
+AC013,C,btnItemId,DMF0035_MktFcstWaterfall.btnItemId,버튼,DMF0035_MktFcstWaterfall:49
+AC014,C,cboBucketType,DMF0035_MktFcstWaterfall.cboBucketType,콤보,DMF0035_MktFcstWaterfall:50
+AC015,C,drpPeriod,DMF0035_MktFcstWaterfall.drpPeriod,기간,DMF0035_MktFcstWaterfall:51
+AC016,C,clbSalesSite,DMF0035_MktFcstWaterfall.clbSalesSite,다중 선택,DMF0035_MktFcstWaterfall:52
+AC017,C,txtItemId,DMF0035_MktFcstWaterfall.txtItemId,여러 줄 입력,DMF0035_MktFcstWaterfall:53
+AC018,C,clbBizType,DMF0035_MktFcstWaterfall.clbBizType,다중 선택,DMF0035_MktFcstWaterfall:54
+AC019,C,clbCustomer,DMF0035_MktFcstWaterfall.clbCustomer,다중 선택,DMF0035_MktFcstWaterfall:55
+AC020,C,clbTeam,DMF0035_MktFcstWaterfall.clbTeam,다중 선택,DMF0035_MktFcstWaterfall:56
+AC021,C,txtVersion,DMF0035_MktFcstWaterfall.txtVersion,여러 줄 입력,DMF0035_MktFcstWaterfall:57
+AC022,C,cboDivision,DMF0035_MktFcstWaterfall.cboDivision,콤보,DMF0035_MktFcstWaterfall:58
+AC023,C,txtOwner,DMF0035_MktFcstWaterfall.txtOwner,여러 줄 입력,DMF0035_MktFcstWaterfall:59
+AC024,C,cboQTY,DMF0035_MktFcstWaterfall.cboQTY,콤보,DMF0035_MktFcstWaterfall:60
+AC025,C,clbEDISender,DMF0035_MktFcstWaterfall.clbEDISender,다중 선택,DMF0035_MktFcstWaterfall:61
+AC026,C,spdMain,DMF0035_MktFcstWaterfall.spdMain,그리드,DMF0035_MktFcstWaterfall:89
+AC027,C,spdMain_Sheet1,DMF0035_MktFcstWaterfall.spdMain_Sheet1,그리드,DMF0035_MktFcstWaterfall:90
+AE001,E,usrButton1_Click,DMF0035_MktFcstWaterfall.btnDrawTest Click,처리 함수 usrButton1_Click,DMF0035_MktFcstWaterfall.InitializeComponent:232
+AE002,E,chkColor_CheckedChanged,DMF0035_MktFcstWaterfall.chkColor CheckedChanged,처리 함수 chkColor_CheckedChanged,DMF0035_MktFcstWaterfall.InitializeComponent:305
+AE003,E,btnOwner_Click,DMF0035_MktFcstWaterfall.btnOwner Click,처리 함수 btnOwner_Click,DMF0035_MktFcstWaterfall.InitializeComponent:342
+AE004,E,btnVersion_Click,DMF0035_MktFcstWaterfall.btnVersion Click,처리 함수 btnVersion_Click,DMF0035_MktFcstWaterfall.InitializeComponent:419
+AE005,E,chkSum_CheckedChanged,DMF0035_MktFcstWaterfall.chkSum CheckedChanged,처리 함수 chkSum_CheckedChanged,DMF0035_MktFcstWaterfall.InitializeComponent:456
+AE006,E,btnMeasure_Click,DMF0035_MktFcstWaterfall.btnMeasure Click,처리 함수 btnMeasure_Click,DMF0035_MktFcstWaterfall.InitializeComponent:534
+AE007,E,btnColumn_Click,DMF0035_MktFcstWaterfall.btnColumn Click,처리 함수 btnColumn_Click,DMF0035_MktFcstWaterfall.InitializeComponent:572
+AE008,E,btnProject_Click,DMF0035_MktFcstWaterfall.btnProject Click,처리 함수 btnProject_Click,DMF0035_MktFcstWaterfall.InitializeComponent:609
+AE009,E,btnItemId_Click,DMF0035_MktFcstWaterfall.btnItemId Click,처리 함수 btnItemId_Click,DMF0035_MktFcstWaterfall.InitializeComponent:681
+AE010,E,cboBucketType_SelectedIndexChanged,DMF0035_MktFcstWaterfall.cboBucketType SelectedIndexChanged,처리 함수 cboBucketType_SelectedIndexChanged,DMF0035_MktFcstWaterfall.InitializeComponent:719
+AE011,E,txtVersion_KeyDown,DMF0035_MktFcstWaterfall.txtVersion KeyDown,처리 함수 txtVersion_KeyDown,DMF0035_MktFcstWaterfall.InitializeComponent:1002
+AE012,E,cboQTY_SelectedIndexChanged,DMF0035_MktFcstWaterfall.cboQTY SelectedIndexChanged,처리 함수 cboQTY_SelectedIndexChanged,DMF0035_MktFcstWaterfall.InitializeComponent:1110
+AE013,E,spdMain_CellDoubleClick,DMF0035_MktFcstWaterfall.spdMain CellDoubleClick,처리 함수 spdMain_CellDoubleClick,DMF0035_MktFcstWaterfall.InitializeComponent:1507
+AE014,E,spdMain_ComboSelChange,DMF0035_MktFcstWaterfall.spdMain ComboSelChange,처리 함수 spdMain_ComboSelChange,DMF0035_MktFcstWaterfall.InitializeComponent:1508
+AE015,E,spdMain_TopChange,DMF0035_MktFcstWaterfall.spdMain TopChange,처리 함수 spdMain_TopChange,DMF0035_MktFcstWaterfall.InitializeComponent:1509
+AE016,E,spdMain_KeyUp,DMF0035_MktFcstWaterfall.spdMain KeyUp,처리 함수 spdMain_KeyUp,DMF0035_MktFcstWaterfall.InitializeComponent:1510
+AE017,E,Form_Load,DMF0035_MktFcstWaterfall.this Load,처리 함수 Form_Load,DMF0035_MktFcstWaterfall..ctor:200
+AE018,E,cboDivision_SelectedIndexChanged,DMF0035_MktFcstWaterfall.cboDivision SelectedIndexChanged,처리 함수 cboDivision_SelectedIndexChanged,DMF0035_MktFcstWaterfall.InitEvent:615
+AE019,E,clbTeam_SelectedIndexChanged,DMF0035_MktFcstWaterfall.clbTeam SelectedIndexChanged,처리 함수 clbTeam_SelectedIndexChanged,DMF0035_MktFcstWaterfall.InitEvent:616
+AE020,E,clbCustomer_SelectedIndexChanged,DMF0035_MktFcstWaterfall.clbCustomer SelectedIndexChanged,처리 함수 clbCustomer_SelectedIndexChanged,DMF0035_MktFcstWaterfall.InitEvent:617
+AE021,E,cboBucketType_SelectedIndexChanged,DMF0035_MktFcstWaterfall.cboBucketType SelectedIndexChanged,처리 함수 cboBucketType_SelectedIndexChanged,DMF0035_MktFcstWaterfall.InitEvent:618
+AS001,S,DM.DMF0035_GET_MKT_FCST_WATERFALL,DM.DMF0035_GET_MKT_FCST_WATERFALL,"SP DMF0035_GET_MKT_FCST_WATERFALL EXEC:DMF0035_GET_MKT_FCST_WATERFALL, REF:FN_NEXT_DAY, SELECT:SCM_SYS_CALENDAR_M, CREATE:#T_VERSION, CREATE:#RAW_DATA, CREATE:#RAW_DATA_FINAL, CREATE:#SCP_ITEM_INFO, CREATE:#T_LAST_DATA_SETUP, CREATE:#T_LAST_DATA_SETUP_C, INSERT:#T_VERSION, REF:STRING_SPLIT, SELECT:DM_MST_VERSION, SELECT:SCP_PLN_INTERFACE_YN, SELECT:SCM_MST_TITLESET_USER, INSERT:SCM_MST_TITLESET_US",DMF0035_MktFcstWaterfall.FindData:1055
+AS002,S,SCM.SCM0001_GET_DIVISION,SCM.SCM0001_GET_DIVISION,"SP SCM0001_GET_DIVISION EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION",DMF0035_MktFcstWaterfall.GetDivision:1965
+AS003,S,SCM.SCM0001_GET_SITE_BY_DIVISION,SCM.SCM0001_GET_SITE_BY_DIVISION,"SP SCM0001_GET_SITE_BY_DIVISION EXEC:SCM0001_GET_SITE_BY_DIVISION, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES",DMF0035_MktFcstWaterfall.GetScmSitebyDivision:1979
+AS004,S,SCM.SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER,SCM.SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER,"SP SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER EXEC:SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES",DMF0035_MktFcstWaterfall.GetPlantSitebyEndCustomer:1995
+AS005,S,DM.PR_GET_DAY_RANGE,DM.PR_GET_DAY_RANGE,"SP PR_GET_DAY_RANGE EXEC:PR_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE",DMF0035_MktFcstWaterfall.GetDayRange:2011
+AS006,S,DM.DMF0035_GET_SPREAD_TITLE,DM.DMF0035_GET_SPREAD_TITLE,"SP DMF0035_GET_SPREAD_TITLE EXEC:DMF0035_GET_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M",DMF0035_MktFcstWaterfall.GetSpdTitle:2028
+AS007,S,DM.DMF0003_GET_REPORT_BUCKET_TYPE_CODE,DM.DMF0003_GET_REPORT_BUCKET_TYPE_CODE,"SP DMF0003_GET_REPORT_BUCKET_TYPE_CODE EXEC:DMF0003_GET_REPORT_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0035_MktFcstWaterfall.GetBucketType:2044
+AS008,S,DM.DMF0003_GET_QTY_TYPE_CODE,DM.DMF0003_GET_QTY_TYPE_CODE,"SP DMF0003_GET_QTY_TYPE_CODE EXEC:DMF0003_GET_QTY_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0035_MktFcstWaterfall.GetQtyData:2058
+AS009,S,SCM.SCM0001_GET_LOOKUP_VALUES,SCM.SCM0001_GET_LOOKUP_VALUES,"SP SCM0001_GET_LOOKUP_VALUES EXEC:SCM0001_GET_LOOKUP_VALUES, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0035_MktFcstWaterfall.GetItemType:2071
+AS010,S,SCM.SCM0001_GET_TEAM_BY_DIVISION,SCM.SCM0001_GET_TEAM_BY_DIVISION,"SP SCM0001_GET_TEAM_BY_DIVISION EXEC:SCM0001_GET_TEAM_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES",DMF0035_MktFcstWaterfall.GetTeambyDivision:2086
+AS011,S,SCM.SCM0001_GET_CUSTOMER_BY_DIVISION,SCM.SCM0001_GET_CUSTOMER_BY_DIVISION,"SP SCM0001_GET_CUSTOMER_BY_DIVISION EXEC:SCM0001_GET_CUSTOMER_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES",DMF0035_MktFcstWaterfall.GetCustomerbyDivision:2100
+AS012,S,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,"SP SCM0001_GET_BIZ_TYPE_BY_DIVISION EXEC:SCM0001_GET_BIZ_TYPE_BY_DIVISION, SELECT:SCM_MST_PROJECT, REF:VALUE, REF:NODES",DMF0035_MktFcstWaterfall.GetBizTypebyDivision:2115
+AS013,S,DM.UP_FX_GetCommonDataList_DM,DM.UP_FX_GetCommonDataList_DM,"SP UP_FX_GETCOMMONDATALIST_DM EXEC:UP_FX_GETCOMMONDATALIST_DM, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:SCM_MST_SITE, REF:STRING_SPLIT, SELECT:TB_FX_USERGROUPAUTHEXTENTION, SELECT:SCM_MST_SITE_ITEM, SELECT:SCM_MST_SSO_USER_INFO, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SHEET_MEASURE, SELECT:SCM_SYS_CALENDAR_M, DYNAMIC@UP_FX_GETCOMMONDATALIST_DM, SELECT:SCM_ITEM_M_SN, SELECT:SCM_MST_SITE_ITE",DMF0035_MktFcstWaterfall.GetEdiSender:2296
+AB001,B,FindButton,DMF0035_MktFcstWaterfall.FindButton,LOCAL:88 EXPR:71 BRANCH:45 DATA_OP:34 GRID_SET:23 GRID_INIT:20 CALL_EXT:19 FLOW:13 CALL_LOCAL:12 RETURN:9 UI_MISC:9 FLAG:7 ENDPOINT:5 MESSAGE:4 UI_PROP:4 LOG:3 GRID_STYLE:3 POPUP:2 RESOURCE:2 STATE:2 LIST_BIND:2 VALIDATE:1 VALUE_SET:1 GRID_BIND:1 GRID_LOCK:1,DMF0035_MktFcstWaterfall.FindButton
+AB002,B,InsertButton,DMF0035_MktFcstWaterfall.InsertButton,,DMF0035_MktFcstWaterfall.InsertButton
+AB003,B,DeleteButton,DMF0035_MktFcstWaterfall.DeleteButton,,DMF0035_MktFcstWaterfall.DeleteButton
+AB004,B,EditButton,DMF0035_MktFcstWaterfall.EditButton,BRANCH:1 MESSAGE:1 RETURN:1,DMF0035_MktFcstWaterfall.EditButton
+AB005,B,SaveButton,DMF0035_MktFcstWaterfall.SaveButton,,DMF0035_MktFcstWaterfall.SaveButton
+AB006,B,ExcelButton,DMF0035_MktFcstWaterfall.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0035_MktFcstWaterfall.ExcelButton
+AP001,P,DM0002_TitleSetForm_Popup,DM0002_TitleSetForm_Popup,,DMF0035_MktFcstWaterfall.btnColumn_Click:1799
+AP002,P,DM0002_ItembyDivisionPopupEx,DM0002_ItembyDivisionPopupEx,,DMF0035_MktFcstWaterfall.btnItemId_Click:1782
+AP003,P,DM0020_OwnerbyDivisionPopup,DM0020_OwnerbyDivisionPopup,,DMF0035_MktFcstWaterfall.btnOwner_Click:2183
+AP004,P,SCM0002_ProjectbyDivisionPopupEx,SCM0002_ProjectbyDivisionPopupEx,,DMF0035_MktFcstWaterfall.btnProject_Click:1757
+AP005,P,SCM0002_VersionByWaterfallPopup,SCM0002_VersionByWaterfallPopup,,DMF0035_MktFcstWaterfall.btnVersion_Click:2130
+AP006,P,SCM0002_ProjectbyDivisionPopup,SCM0002_ProjectbyDivisionPopup,else of (e.ColumnHeader) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.Project)),DMF0035_MktFcstWaterfall.spdMain_CellDoubleClick:1692
+AP007,P,SCM0002_ItembyDivisionPopup,SCM0002_ItembyDivisionPopup,else of (e.ColumnHeader) ▸ else of (e.Column == siMain.GetColumnIndex(DefColumns.Project)) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.ItemId)),DMF0035_MktFcstWaterfall.spdMain_CellDoubleClick:1709
+AM001,M,MSG00109,DMF0035_MktFcstWaterfall.EditButton MSG00109,if (this.fps != null),DMF0035_MktFcstWaterfall.EditButton:647
+AM002,M,MSG00097,DMF0035_MktFcstWaterfall.FindData MSG00097,"try ▸ if (sDivision == """")",DMF0035_MktFcstWaterfall.FindData:1017
+AM003,M,MSG00108,DMF0035_MktFcstWaterfall.FindData MSG00108,try ▸ if (int.Parse(sPeriod[0]) > int.Parse(sPeriod[1])),DMF0035_MktFcstWaterfall.FindData:1026
+AM004,M,MSG00164,DMF0035_MktFcstWaterfall.FindData MSG00164,try ▸ if (drpPeriod.Value1.AddYears(3) < drpPeriod.Value2),DMF0035_MktFcstWaterfall.FindData:1032
+AL001,L,Draw.LockColumn,"DMF0035_MktFcstWaterfall.Draw siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",if (ds.Tables[0] != null),DMF0035_MktFcstWaterfall.Draw:1155

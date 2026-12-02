@@ -1,0 +1,28 @@
+[
+ {
+  "menu": "SSP0005",
+  "sheet": "Shipment Working Day",
+  "btn": "GET_SCP_PERIOD",
+  "url": "http://127.0.0.1:5173/api/SSP0005/Shipment%20Working%20Day/GET_SCP_PERIOD/call-proc",
+  "postData": "{\"fromDate\":\"\",\"offsetMonth\":\"\",\"timeZone\":\"\"}",
+  "status": 200,
+  "rows": 1,
+  "dur": 77,
+  "at": "2026-12-01T18:57:47.801Z",
+  "user": "minyonglee1",
+  "test": "개인화 후보 Div 순회 — Measure 후보·컬럼 필수 표시 = UI Category(Div 별)"
+ },
+ {
+  "menu": "SSP0005",
+  "sheet": "calendar",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0005/calendar/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20271128\"}",
+  "status": 200,
+  "rows": 434,
+  "dur": 91,
+  "at": "2026-12-01T18:57:47.910Z",
+  "user": "minyonglee1",
+  "test": "개인화 후보 Div 순회 — Measure 후보·컬럼 필수 표시 = UI Category(Div 별)"
+ }
+]

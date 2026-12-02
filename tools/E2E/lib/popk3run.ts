@@ -10,6 +10,7 @@ import type { Locator, Page } from '@playwright/test';
 
 import type { Nscm } from './nscm';
 import type { PopK3 } from './popk3';
+import { findMemo, noteZero, saveMemo, zeroSet } from './condmemo';
 import { closeDialogSafely } from './smoke-extra';
 import { labelVariants } from './labeltrans';
 import { cellPoint, dialogCount, filterByF4, mainPopRoot, mainPopTrigger, mainPopupConds, measure, PopNet, pickRows, popRows, popSearch, settle, sortByF3, waitPopRows, waitPopup } from './popupprobe';
@@ -91,7 +92,9 @@ export async function takePopAlert(p: Page, tag: string): Promise<string> {  // 
 
 /** 팝업 그리드가 0행이면 Search → 필수 안내가 나오면 그 콤보(안내에 이름이 있는 칸 · 없으면 다중 콤보)에서 후보를 차례로 골라 다시 Search(최대 6개) */
 // 2026-11-20 T510: eg_popup.spec.ts runCall(H6 COUNT · M3 DATA)도 같은 필수 칸 채우기를 쓴다(export)
-export async function fillPopRows(p: Page, dlg: Locator, tag: string, net: PopNet): Promise<{ rows: number; fill: string }> {
+// 2026-12-02 R333(20261202011203_SELF): 행이 나온 후보 순번을 조건 메모 파일(condmemo)에 '#pop:팝업 제목|콤보 라벨' 로 남기고 다음 측정이 먼저 고른다. 다시 조회해 행이 나온 때만 채택, 아니면 6개 순회를 그대로 한다.
+//   계정을 모르면(user 없음) 0행 후보는 남기지도 쓰지도 않는다. 서버가 0행을 준 후보(같은 실행, 같은 계정)는 빼지 않고 6개 중 뒤로 미룬다(메인 Division 등 팝업 밖 조건이 다르면 행이 나옴)
+export async function fillPopRows(p: Page, dlg: Locator, tag: string, net: PopNet, user = ''): Promise<{ rows: number; fill: string }> {
   let rows = await waitPopRows(p, tag, 3_000); if (rows > 0) return { rows, fill: '' };
   const trail: string[] = [];
   const s0 = await popSearch(p, dlg, net, 60_000); rows = await waitPopRows(p, tag, 6_000);
@@ -104,20 +107,47 @@ export async function fillPopRows(p: Page, dlg: Locator, tag: string, net: PopNe
   if (!targets.length) { trail.push(`채울 콤보 없음(팝업 조건 ${(m?.conds || []).map(c => `${c.label}:${c.kind}`).join(',')})`); return { rows, fill: trail.join(' · ') }; }
   const c = targets[0]; const box = dlg.locator(`[data-e2e-pc="${c.pc}"] [role="combobox"]`).first();
   const lis = p.locator('.MuiAutocomplete-popper li[role="option"]');
-  for (let i = 1; i <= 6 && rows <= 0; i++) {
+  const title = (m?.title || '').replace(/\s+/g, ' ').trim(); const key = title || c.label ? `#pop:${title}|${c.label}` : '';
+  const nChk = () => p.evaluate(() => { const b = [...document.querySelectorAll('.MuiAutocomplete-popper li[role="option"] input[type="checkbox"]')] as HTMLInputElement[]; return { on: b.filter(x => x.checked).length, n: b.length }; }).catch(() => ({ on: 0, n: 0 }));
+  // 목록 닫기 · Escape 는 팝업까지 닫을 수 있어 팝업 머리를 누른다
+  const closeList = async () => { await dlg.locator('#draggable-dialog-title, h2').first().click({ timeout: 2_000, position: { x: 5, y: 5 } }).catch(() => undefined); await p.waitForTimeout(300); };
+  const openList = async () => {
     await box.click({ timeout: 3_000 }).catch(() => undefined); await lis.first().waitFor({ state: 'visible', timeout: 5_000 }).catch(() => undefined);  // T510 후보 목록이 뜰 때까지(최대 5초)
     const texts = (await lis.allInnerTexts().catch(() => [] as string[])).map(t => t.trim());
-    if (!texts.length) { trail.push(`${c.label} 후보 목록 안 열림`); break; }
-    // 'SELECT ALL' 이 있으면 먼저 전부 해제(일부·전체 체크 → SELECT ALL 클릭, 그래도 전체 체크면 한 번 더) 후 후보 1개만 체크
     const hasAll = /^(select all|all|전체)$/i.test(texts[0] || '');
-    const nChk = () => p.evaluate(() => { const b = [...document.querySelectorAll('.MuiAutocomplete-popper li[role="option"] input[type="checkbox"]')] as HTMLInputElement[]; return { on: b.filter(x => x.checked).length, n: b.length }; }).catch(() => ({ on: 0, n: 0 }));
-    if (hasAll) { let st = await nChk(); if (st.on) { await lis.first().click({ timeout: 3_000 }).catch(() => undefined); await p.waitForTimeout(250); st = await nChk(); if (st.on) { await lis.first().click({ timeout: 3_000 }).catch(() => undefined); await p.waitForTimeout(250); } } }
-    const k = hasAll ? i : i - 1; if (k >= texts.length) break;
-    await lis.nth(k).click({ timeout: 3_000 }).catch(() => undefined); await p.waitForTimeout(300);
-    // 목록 닫기 · Escape 는 팝업까지 닫을 수 있어 팝업 머리를 누른다
-    await dlg.locator('#draggable-dialog-title, h2').first().click({ timeout: 2_000, position: { x: 5, y: 5 } }).catch(() => undefined); await p.waitForTimeout(300);
+    return { texts, hasAll, cum: texts.length > 0 && !hasAll && (await nChk()).n > 0 };  // cum = 전체 해제 칸이 없는 체크 목록(고를수록 쌓임)
+  };
+  type Opt = Awaited<ReturnType<typeof openList>>;
+  // 후보 k 하나를 고르고 Search. fromMemo = 앞 시험이 남긴 후보
+  const pick = async (o: Opt, k: number, fromMemo: boolean) => {
+    // 'SELECT ALL' 이 있으면 먼저 전부 해제(일부·전체 체크 → SELECT ALL 클릭, 그래도 전체 체크면 한 번 더) 후 후보 1개만 체크
+    if (o.hasAll) { let st = await nChk(); if (st.on) { await lis.first().click({ timeout: 3_000 }).catch(() => undefined); await p.waitForTimeout(250); st = await nChk(); if (st.on) { await lis.first().click({ timeout: 3_000 }).catch(() => undefined); await p.waitForTimeout(250); } } }
+    const clicked = await lis.nth(k).click({ timeout: 3_000 }).then(() => true, () => false); await p.waitForTimeout(300);
+    await closeList();
     const s = await popSearch(p, dlg, net, 90_000); rows = await waitPopRows(p, tag, 8_000); const a2 = await takePopAlert(p, tag);
-    trail.push(`${c.label} '${texts[k]}' 선택 → Search ${rows}행${s.timedOut ? '(응답 대기 초과)' : ''}${a2 ? ` · 알림 '${a2.slice(0, 50)}'` : ''}`);
+    trail.push(`${c.label} '${o.texts[k]}' 선택${fromMemo ? '(앞 시험에서 행이 나온 후보)' : ''} → Search ${rows}행${s.timedOut ? '(응답 대기 초과)' : ''}${a2 ? ` · 알림 '${a2.slice(0, 50)}'` : ''}`);
+    if (!key || !clicked) return;
+    if (rows > 0) { if (!fromMemo && !o.cum) saveMemo(key, { via: `팝업 ${c.label} '${o.texts[k]}'`, req: { label: c.label, idx: k } }); return; }
+    // 0행 기록 = 응답이 끝났고 알림이 없고 오류 응답 없이 서버가 0행을 준 때만(행이 있는 응답이 섞이면 그리드가 늦은 것과 가를 수 없음)
+    if (user && rows === 0 && !o.cum && s.clicked && !s.timedOut && !a2 && s.recs.every(r => r.status < 400 && !(r.rows && r.rows.length)) && s.recs.some(r => r.rows && r.rows.length === 0)) noteZero(key, o.texts[k], user);
+  };
+  const req = key ? findMemo([key])?.req : undefined;
+  if (req && req.label === c.label && Number.isInteger(req.idx) && req.idx >= 0) {
+    const o = await openList();
+    if (!o.cum && req.idx < o.texts.length && !(o.hasAll && req.idx === 0)) await pick(o, req.idx, true);
+    else if (o.texts.length) await closeList();
+  }
+  let order: number[] | null = null;
+  for (let i = 0; i < 6 && rows <= 0; i++) {
+    if (order && i >= order.length) break;
+    const o = await openList();
+    if (!o.texts.length) { trail.push(`${c.label} 후보 목록 안 열림`); break; }
+    if (!order) {
+      const ks = [0, 1, 2, 3, 4, 5].map(n => o.hasAll ? n + 1 : n).filter(n => n < o.texts.length); const z = key && user ? zeroSet([key], user) : new Set<string>();
+      order = [...ks.filter(n => !z.has(o.texts[n])), ...ks.filter(n => z.has(o.texts[n]))];
+    }
+    const k = order[i]; if (k === undefined || k >= o.texts.length) { await closeList(); break; }
+    await pick(o, k, false);
   }
   return { rows, fill: trail.join(' · ') };
 }
@@ -125,7 +155,7 @@ export async function fillPopRows(p: Page, dlg: Locator, tag: string, net: PopNe
 /** 열린 팝업 하나를 K3 항목으로 잰다. mainSheet = 메인 조회 시트(F5 가 팝업 조회인지 가르는 기준) */
 async function measureOne(nscm: Nscm, dlg: Locator, tag: string, net: PopNet, openMark: number, want: Set<string>, mainSheet: string, rec: PopK3): Promise<void> {
   const p = nscm.page;
-  const f = await fillPopRows(p, dlg, tag, net); rec.rows = f.rows; rec.fill = f.fill;
+  const f = await fillPopRows(p, dlg, tag, net, nscm.curUser); rec.rows = f.rows; rec.fill = f.fill;
   const m = await measure(p, tag); if (!m) { rec.why = '팝업 측정 실패(표지 잃음)'; return; }
   rec.title = m.title; rec.grid = m.grids.length > 0; rec.hasSearch = m.buttons.some(b => /^(조회|Search)(\(F5\))?$/i.test(b.text));
   if (!rec.grid) return;

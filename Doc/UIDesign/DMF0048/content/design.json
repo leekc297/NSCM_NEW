@@ -1,0 +1,859 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0048.png",
+   "title": "Sales Monitoring 메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.1402,
+     "y": 0.1445,
+     "name": "조회 조건",
+     "desc": [
+      "Div, Team, End Customer, Sales Site",
+      "Period, Bucket, Item Type, Biz. Type",
+      "Div, Period 는 필수 표시"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.9001,
+     "y": 0.1688,
+     "name": "Search, 펼침",
+     "desc": [
+      "Search 와 나머지 조건을 여는 펼침 버튼"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.1727,
+     "y": 0.2458,
+     "name": "조회 건수",
+     "desc": [
+      "그리드 행 수"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.7127,
+     "y": 0.2458,
+     "name": "버튼",
+     "desc": [
+      "Column Setting, Measure 아이콘",
+      "Sort, Filter, Condition, Reset Condition, Excel"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.2894,
+     "y": 0.2764,
+     "name": "속성 컬럼 제목",
+     "desc": [
+      "빨간 점은 필수 컬럼 표시. 입력은 하지 않음",
+      "Div~Measure 고정"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.225,
+     "y": 0.4852,
+     "name": "속성 값",
+     "desc": [
+      "왼쪽 컬럼부터 같은 값을 한 칸으로 합쳐 보임"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.6013,
+     "y": 0.2764,
+     "name": "Measure",
+     "desc": [
+      "같은 조합의 Measure 가 행으로 이어짐",
+      "오른쪽에 고정 열 경계선"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.8739,
+     "y": 0.2764,
+     "name": "기간 제목",
+     "desc": [
+      "Monthly 는 년월, SUM 두 줄로 보임",
+      "당월 제목은 초록 굵게"
+     ]
+    },
+    {
+     "no": 9,
+     "x": 0.8739,
+     "y": 0.443,
+     "name": "기간 값",
+     "desc": [
+      "소수 3자리 오른쪽 맞춤",
+      "값이 없으면 빈칸"
+     ]
+    },
+    {
+     "no": 10,
+     "x": 0.3244,
+     "y": 0.9726,
+     "name": "하단 Sum",
+     "desc": [
+      "회색 줄. 첫 칸에 Sum, 기간 칸에 합계"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "컬럼 설정",
+   "entry": "Column Setting 아이콘",
+   "desc": [
+    "왼쪽 숨김, 오른쪽 표시 목록. 순서, 너비, 칸 색, 글자 색",
+    "고정 컬럼은 숨길 수 없음. MEASURE 는 목록에 나오지 않고 늘 표시로 저장됨",
+    "Default 는 컬럼 메타 기본값으로 되돌림"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "Measure 선택",
+   "entry": "Measure 아이콘",
+   "desc": [
+    "왼쪽 숨김, 오른쪽 표시 Measure 목록. 끌어서 순서를 바꿈",
+    "Default 는 Measure 메타 기본값으로 되돌림"
+   ]
+  },
+  {
+   "ids": [],
+   "name": "Project",
+   "entry": "Project 조건 돋보기. 40 은 열지 않음",
+   "desc": [
+    "Div, Team, End Customer, Sales Site, Project 조건. 열면 바로 조회",
+    "다중 선택 값이 Project 조건에 들어감"
+   ]
+  },
+  {
+   "ids": [],
+   "name": "Model / Nickname",
+   "entry": "Model / Nickname 조건 돋보기",
+   "desc": [
+    "Div, Team, End Customer, Sales Site, Project, Model / Nickname, Item Type 조건",
+    "다중 선택 값이 Model / Nickname 조건에 들어감"
+   ]
+  },
+  {
+   "ids": [],
+   "name": "Owner",
+   "entry": "Owner 조건 돋보기",
+   "desc": [
+    "Div, Team, End Customer, Sales Site, Owner 조건. 열면 바로 조회",
+    "다중 선택 값이 Owner 조건에 들어감"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Div",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "로그인 Division, 없으면 40",
+   "source": "FilterMyDivision",
+   "behavior": "바꾸면 하위 조건을 되돌리고 그리드를 비움"
+  },
+  {
+   "place": "기본",
+   "name": "Team",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "FilterTeambyDivision",
+   "behavior": "Div 로 좁힘. 바꾸면 하위 조건과 Item Type, Project, Model, Owner, Bucket, Sum 을 되돌림"
+  },
+  {
+   "place": "기본",
+   "name": "End Customer",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "FilterEndCustomerByDivision",
+   "behavior": "Div, Team 으로 좁힘. 바꾸면 Sales Site, Plant Site 를 비움. 40 은 Project Code 로 비교함"
+  },
+  {
+   "place": "기본",
+   "name": "Sales Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "FilterSiteByEndCustomer",
+   "behavior": "Div, End Customer 로 좁힘. End Customer 를 안 고르면 그 목록 전체로 좁힘"
+  },
+  {
+   "place": "기본",
+   "name": "Period",
+   "type": "기간(일)",
+   "required": true,
+   "default": "당월 1일부터 6개월 구간",
+   "source": "PR_GET_DAY_RANGE",
+   "behavior": "종료일은 시작일 이후만 고름. 3년을 넘으면 조회하지 않음. Div, Team 을 바꿔도 유지"
+  },
+  {
+   "place": "기본",
+   "name": "Bucket",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "Monthly",
+   "source": "화면 고정 목록",
+   "behavior": "Daily, Weekly, Monthly. 바꾸면 그리드를 비움"
+  },
+  {
+   "place": "기본",
+   "name": "Item Type",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "ItemType",
+   "behavior": "Div, Team 을 바꾸면 비움. 목록은 바뀌지 않음"
+  },
+  {
+   "place": "기본",
+   "name": "Biz. Type",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "FilterBizType",
+   "behavior": "Div 로 좁힘. 40 은 Model, 그 외는 Project 의 Biz. Type 으로 비교함"
+  },
+  {
+   "place": "펼침",
+   "name": "Project",
+   "type": "입력 + 팝업(다중)",
+   "required": false,
+   "default": "빈 값",
+   "source": "Project 팝업",
+   "behavior": "쉼표로 다중 입력. 코드와 이름에 포함된 값으로 조회. 40 은 잠금"
+  },
+  {
+   "place": "펼침",
+   "name": "Model / Nickname",
+   "type": "입력 + 팝업(다중)",
+   "required": false,
+   "default": "빈 값",
+   "source": "Model / Nickname 팝업",
+   "behavior": "쉼표로 다중 입력. Model 과 Nick Name 에 포함된 값으로 조회"
+  },
+  {
+   "place": "펼침",
+   "name": "Plant Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "FilterPlantSiteByEndCustomer, FilterFromSiteByDivision",
+   "behavior": "Div, End Customer 로 좁힘. Div 를 바꾼 뒤는 둘째 목록을 Div 로 좁힘. 40 은 잠금"
+  },
+  {
+   "place": "펼침",
+   "name": "Owner",
+   "type": "입력 + 팝업(다중)",
+   "required": false,
+   "default": "빈 값",
+   "source": "Owner 팝업",
+   "behavior": "쉼표로 다중 입력. 아이디와 이름에 포함된 값으로 조회"
+  },
+  {
+   "place": "펼침",
+   "name": "Sum",
+   "type": "체크",
+   "required": false,
+   "default": "끔",
+   "source": "화면 값",
+   "behavior": "Daily 는 월, 주 합계, Weekly 는 월 합계 칸을 보임. 다시 조회하지 않음"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 Sales Monitoring",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "저장한 조회 조건이 있으면 탭마다 1번 채움. 유효하지 않은 Bucket 과 날짜는 버림",
+    "개인 컬럼 설정, 컬럼 메타, Measure 메타를 Div 기준으로 받음. 컬럼 메타를 받지 못하면 화면 기본 컬럼을 씀",
+    "기본 기간은 프로그램의 둘째 결과(당월 1일부터 6개월 구간)를 1번만 넣음. 오기 전에는 오늘부터 180일 뒤",
+    "버튼 권한으로 Column Setting, Measure 아이콘 표시를 정함"
+   ],
+   "proc": [
+    "PR_GET_DAY_RANGE",
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "조회 조건과 빈 그리드 표시. 자동 조회 없음"
+   ],
+   "diff": "",
+   "ids": [
+    "TB005",
+    "TB008"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "Div 변경",
+   "trigger": "Div 콤보 선택",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Team, End Customer, Sales Site, Plant Site, Biz. Type, Item Type, Project, Model, Owner 를 비움",
+    "Bucket 은 Monthly, Sum 은 끔. Period 는 그대로 둠",
+    "Plant Site 목록을 Division 기준 목록으로 바꿈",
+    "이전 Division 컬럼 설정과 조회 결과를 비우고 Measure 메타를 다시 받음. 컬럼 메타는 Search 때 받음"
+   ],
+   "proc": [],
+   "result": [
+    "빈 그리드 표시"
+   ],
+   "diff": "40 은 Project, Plant Site 조건을 잠금",
+   "ids": [
+    "TE003"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "Bucket 변경",
+   "trigger": "Bucket 콤보 선택",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "조회 결과를 비움. 어느 Bucket 으로 바꿔도 같음"
+   ],
+   "proc": [],
+   "result": [
+    "빈 그리드. Search 로 다시 조회"
+   ],
+   "diff": "",
+   "ids": [
+    "TE005"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "그 밖의 조회 조건 변경",
+   "trigger": "조회 조건 선택, 입력",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Team: 하위 조건과 Item Type, Biz. Type, Project, Model, Owner 를 비우고 Bucket 은 Monthly, Sum 은 끔",
+    "End Customer: Sales Site, Plant Site 를 비움",
+    "Project, Model, Owner: 직접 입력은 쉼표로 나눠 담고 돋보기는 공통 팝업을 엶",
+    "나머지 조건은 값만 바꿈"
+   ],
+   "proc": [],
+   "result": [
+    "Search 를 눌러야 그리드에 반영. Bucket 이 바뀌면 그리드를 비움"
+   ],
+   "diff": "",
+   "ids": [
+    "TE001",
+    "TE004",
+    "TE006",
+    "TE007",
+    "TE008",
+    "TE009"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "F5 동작은 버튼 권한 SEARCH. 조회 조건의 Search 버튼은 화면에서 권한을 확인하지 않음",
+   "checks": [
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "조회 결과를 받는 중",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "Div 가 빔",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "Period 시작일이 종료일보다 늦음",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "Period 가 3년을 넘음",
+     "action": "조회하지 않음. 종료일은 그대로 둠"
+    },
+    {
+     "ids": [
+      "TR001"
+     ],
+     "cond": "속성 칸과 기간 칸을 합쳐 1,000개를 넘음",
+     "action": "조회 프로그램이 칸 수와 기간을 담아 오류를 돌려줌"
+    },
+    {
+     "ids": [
+      "TR002"
+     ],
+     "cond": "조회 프로그램 오류",
+     "action": "되돌리고 SCM_SYS_LOG_BATCH 에 남긴 뒤 오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "빈 다중 조건은 ALL, 값은 쉼표로 이어 보냄. Project, Model, Owner 는 빈 값 그대로 보냄",
+    "오늘 날짜를 실적, 계획 경계로 보냄. 내부 거래 포함은 N, 사용자 부서는 빈 값",
+    "조회 프로그램, 기간 제목, 컬럼 메타, Measure 메타를 함께 받음",
+    "개인 Measure 설정이 없으면 기본 Measure 를 SCM_MST_TITLESET_USER 에 넣음"
+   ],
+   "proc": [
+    "PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING",
+    "PKG_DMF0048.P_DMF0048_GET_SPREAD_TITLE"
+   ],
+   "result": [
+    "결과를 조회 건수와 그리드에 표시. 0건이면 빈 그리드"
+   ],
+   "diff": "조회 범위가 없는 Division 은 행이 나오지 않음",
+   "ids": [
+    "TB004",
+    "TB006",
+    "TE002",
+    "TE018"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회 값 만들기",
+   "trigger": "조회 프로그램 실행",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "오늘 전은 DM_PLN_SALES_PLAN_RESULT, 오늘부터는 DM_PLN_SALES_PLAN, DM_PLN_SALES_ETC_PLAN 을 읽음",
+    "MKT_FCST_RP 는 오늘 전 RTF_SYS_RP, 오늘부터 MKT_FCST 로 만듦",
+    "내부 거래 Sales Site 를 뺀 뒤 조회 조건으로 거름. 다중 값은 하나라도 맞으면 남김",
+    "실적 단가 LOC, KRW 는 금액 ÷ 수량. 계획 단가는 그 주 시작일 판가",
+    "CAR, CELL, Energy Measure 를 수량에서 환산함",
+    "계산에만 쓴 Measure 를 빼고 일, 주, 월 칸으로 펼침. 값 0 은 빼고 빈칸으로 둠",
+    "주, 월 값은 합계. 단가 3종은 평균",
+    "행은 컬럼 설정 순서로 정렬하고 Measure 는 선택한 순서로 둠"
+   ],
+   "proc": [
+    "PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING"
+   ],
+   "result": [
+    "기간 칸 결과와 당월, 당주 정보"
+   ],
+   "diff": "40 판가는 DM_PLN_CFM_SELLING_PRICE, 그 외는 SCM_MST_FUTURE_PRICE. 82 는 Energy Measure 사용",
+   "ids": []
+  },
+  {
+   "category": "팝업",
+   "name": "컬럼 설정",
+   "trigger": "Column Setting 아이콘",
+   "when": "버튼 권한 COLUMN_SETUP",
+   "checks": [
+    {
+     "msg": [
+      "MSG01028"
+     ],
+     "cond": "고정 컬럼을 숨김 쪽으로 옮김",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01029"
+     ],
+     "cond": "왼쪽에서 고른 컬럼 없이 옮김",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01030"
+     ],
+     "cond": "오른쪽에서 고른 컬럼 없이 옮김",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01031"
+     ],
+     "cond": "표시 컬럼이 0개",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM006"
+     ],
+     "cond": "설정 저장 실패",
+     "action": "알림만 띄움. 화면에는 바꾼 설정이 남음"
+    },
+    {
+     "ids": [
+      "TR003"
+     ],
+     "cond": "설정 저장 프로그램 오류",
+     "action": "되돌리고 기록한 뒤 오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "Division 컬럼 메타와 사용자 저장값을 보여줌. 바꾼 것이 없으면 닫기만 함",
+    "저장하면 조회 결과를 비우고 표시, 순서, 너비, 색을 그리드에 바로 적용함",
+    "표시 컬럼만 SCM_MST_TITLESET_USER 에 구분 C 로 저장하고 컬럼 메타를 다시 받음"
+   ],
+   "proc": [
+    "DMF0002_GET_TITLESET_POPUP",
+    "SCM0002_SET_TITLESET_POPUP"
+   ],
+   "result": [
+    "빈 그리드. Search 를 누르면 바뀐 컬럼으로 조회"
+   ],
+   "diff": "설정은 Division 구분 없이 1벌",
+   "ids": [
+    "TB001",
+    "TB007",
+    "TE019"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Measure 선택",
+   "trigger": "Measure 아이콘",
+   "when": "버튼 권한 MEASURE_SELECT",
+   "checks": [
+    {
+     "text": "Select at least one measure.",
+     "cond": "고른 Measure 없이 옮기거나 표시 Measure 가 0개",
+     "action": "옮기거나 저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM006"
+     ],
+     "cond": "선택 저장 실패",
+     "action": "알림만 띄움"
+    }
+   ],
+   "steps": [
+    "Division 의 Measure 메타를 보여줌. 바꾼 것이 없으면 닫기만 함",
+    "저장하면 조회 결과를 비우고 표시 Measure 를 바꿈",
+    "고른 Measure 와 순서를 구분 M 으로 저장하고 Measure 메타를 다시 받음"
+   ],
+   "proc": [
+    "SCM0002_SET_TITLESET_POPUP"
+   ],
+   "result": [
+    "빈 그리드. 다시 조회하면 고른 Measure 만 보임"
+   ],
+   "diff": "",
+   "ids": [
+    "TB003",
+    "TE020"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "name": "엑셀 저장",
+   "trigger": "Excel 아이콘",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "화면에 보이는 속성 컬럼과 기간 칸을 3단 제목 그대로 내려받음",
+    "고정 컬럼과 제목 줄을 틀 고정함. 콤보 칸은 이름으로 나옴",
+    "파일 이름은 SalesMonitoring_년월일_시분초"
+   ],
+   "proc": [],
+   "result": [
+    "엑셀 파일 내려받기"
+   ],
+   "diff": "",
+   "ids": [
+    "TB002"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "Sum 체크",
+   "trigger": "Sum 체크",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "고른 Bucket 보다 위의 합계 칸을 보이거나 숨김",
+    "우클릭으로 숨긴 칸은 다시 보이지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "보이는 기간 칸이 바뀜. 다시 조회하지 않음"
+   ],
+   "diff": "Monthly 는 상위 합계 칸이 없음",
+   "ids": [
+    "TE010",
+    "TE015"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "그리드 표시 유지",
+   "trigger": "스크롤, 필터 적용, 화면 크기 변경",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "보이는 행 기준으로 왼쪽 컬럼부터 같은 값을 합침",
+    "제목 전체 높이를 48 로 맞춤. 월 칸만 보이면 두 줄을 24 씩 나눔",
+    "당월, 당주 제목은 초록 굵게, 당주 칸 왼쪽에 초록 선. 토요일 제목 파랑, 일요일 빨강",
+    "속성 칸에 개인 설정 색을 입힘",
+    "하단 Sum 은 필터로 남은 행의 기간 칸을 Measure 구분 없이 더함",
+    "셀 편집을 시작하지 못하게 막음"
+   ],
+   "proc": [],
+   "result": [
+    "제목, 합친 값, 합계가 이어져 보임"
+   ],
+   "diff": "",
+   "ids": [
+    "TE011",
+    "TE012",
+    "TE013",
+    "TE014",
+    "TE016",
+    "TE017"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "정렬, 필터",
+   "trigger": "Sort(F3), Filter(F4) 버튼",
+   "when": "고른 컬럼 있음",
+   "checks": [],
+   "steps": [
+    "Sort: 고른 컬럼의 제목 클릭 정렬을 켜거나 끔",
+    "Filter: 고른 컬럼의 필터를 켜거나 끔"
+   ],
+   "proc": [],
+   "result": [
+    "정렬, 필터 상태가 바뀜. 다시 조회해도 필터 유지"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 공통",
+   "name": "조회 조건 저장, 초기화",
+   "trigger": "Condition(F6), Reset Condition(F10) 버튼",
+   "when": "",
+   "checks": [
+    {
+     "msg": [
+      "MSG00010"
+     ],
+     "cond": "조회 조건 저장 성공",
+     "action": "다음에 화면을 열 때 복원함"
+    },
+    {
+     "msg": [
+      "MSG00009"
+     ],
+     "cond": "Reset Condition 을 누름",
+     "action": "확인하면 저장한 조건을 지움"
+    },
+    {
+     "msg": [
+      "MSG00011"
+     ],
+     "cond": "초기화 완료 또는 조건 저장 실패",
+     "action": "문구만 띄움"
+    }
+   ],
+   "steps": [
+    "Condition: 날짜와 빈 값을 뺀 현재 조회 조건을 사용자별로 저장함",
+    "Reset Condition: 저장한 조건만 지움. 현재 조건과 그리드는 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "화면을 다시 열 때 적용"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TM005": "행 추가 기능이 없어 띄우는 곳 없음. 메시지 코드만 남아 있음"
+ },
+ "grids": {
+  "Sales Monitoring": {
+   "title": "Sales Monitoring",
+   "summary": [
+    "Measure 1개가 1행. 같은 조합의 Measure 행이 이어짐",
+    "왼쪽은 컬럼 메타와 개인 설정 컬럼, 오른쪽은 기간 칸. Measure 까지 열 고정",
+    "기간 칸 이름: 월 M_ 년월, 주 W_ 년월과 주차, 일 D_ 년월일. 제목 3줄(년월, 주차, 일)",
+    "기간 칸은 소수 3자리 오른쪽 맞춤, 너비 COLUMN_WIDTH(117). 값이 없으면 90",
+    "조회 전용. 컬럼 메타 INPUT_TP_CD 와 관계없이 입력하지 않음",
+    "하단 Sum 1줄은 기간 칸만. 조회 0건이면 없음"
+   ],
+   "groups": [
+    {
+     "name": "Division, Team",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "DEPT_ID"
+     ],
+     "rule": "코드로 받아 콤보 이름으로 보임"
+    },
+    {
+     "name": "고객, Sales Site",
+     "edit": "입력 불가",
+     "columns": [
+      "END_CUSTOMER",
+      "END_CUSTOMER40",
+      "SCM_SITE_ID",
+      "VMI_YN",
+      "COUNTRY_NAME",
+      "CITY_NAME",
+      "INTERNAL_YN"
+     ],
+     "rule": "Sales Site 기준 값"
+    },
+    {
+     "name": "Project, Model 키",
+     "edit": "입력 불가",
+     "columns": [
+      "PROJECT_CODE",
+      "ITEM_ID",
+      "TEXT"
+     ],
+     "rule": "Sales Plan 저장 키"
+    },
+    {
+     "name": "거래 조건",
+     "edit": "입력 불가",
+     "columns": [
+      "INCOTERMS",
+      "FCST_TYPE",
+      "DOM_EXP",
+      "CURRENCY"
+     ],
+     "rule": "판매 계획, 실적 원장 값"
+    },
+    {
+     "name": "법인, 생산지",
+     "edit": "입력 불가",
+     "columns": [
+      "COMPANY_ID",
+      "CELL_PROD_SITE_ID",
+      "PLANT_SITE_ID"
+     ],
+     "rule": "40 과 81 계열의 컬럼이 다름"
+    },
+    {
+     "name": "Measure",
+     "edit": "입력 불가",
+     "columns": [
+      "MEASURE"
+     ],
+     "rule": "고른 Measure 만 조회됨"
+    },
+    {
+     "name": "Project 정보",
+     "edit": "입력 불가",
+     "columns": [
+      "PROJECT_NAME",
+      "BIZ_TYPE_NAME",
+      "BIZ_TYPE_NAME40"
+     ],
+     "rule": "40 Biz.Type 은 Model, 그 외는 Project 마스터 값"
+    },
+    {
+     "name": "Sales Site, Model 조합 정보",
+     "edit": "입력 불가",
+     "columns": [
+      "CUST_GROUP",
+      "OWNER",
+      "APPLICATION",
+      "ROUTE",
+      "DMS_SALES",
+      "DMS_CUSTOMER"
+     ],
+     "rule": "SCM_MST_SITE_ITEM 값"
+    },
+    {
+     "name": "Model 정보",
+     "edit": "입력 불가",
+     "columns": [
+      "ITEM_CLASS_NAME",
+      "ITEM_NAME",
+      "ITEM_TYPE",
+      "NICK_NAME",
+      "MDM_PROJECT_NAME",
+      "MIN_CAPACITY"
+     ],
+     "rule": "Model 마스터 값"
+    },
+    {
+     "name": "Cell 정보",
+     "edit": "입력 불가",
+     "columns": [
+      "CELL_TYPE",
+      "FORECAST_INFO_CELL_PACK_COUNT",
+      "FORECAST_INFO_CELL_MODEL",
+      "CELL_MODEL_NICK_NAME",
+      "FORECAST_INFO_ALL",
+      "FORECAST_INFO_SPEC",
+      "FORECAST_INFOR_VERSION"
+     ],
+     "rule": "40 만 표시"
+    },
+    {
+     "name": "환산 값",
+     "edit": "입력 불가",
+     "columns": [
+      "KWH_CELL",
+      "KWH_MODULE",
+      "KWH_PACK",
+      "CELL_PER_CAR",
+      "CELL_PER_MODULE",
+      "MODULE_PER_CAR"
+     ],
+     "rule": "81 계열만 표시"
+    }
+   ],
+   "notes": {
+    "DEPT_ID": "40 외 ETC 행은 빈 값. 40 ETC 는 기타 매출 입력 부서",
+    "END_CUSTOMER40": "40 만. Project Code 자리 값",
+    "END_CUSTOMER": "40 외",
+    "INTERNAL_YN": "Sales Site 코드 길이 3~5 이면 Y",
+    "PROJECT_CODE": "40 외",
+    "TEXT": "40 외. / 값은 빈칸으로 보임",
+    "CURRENCY": "원장 값만 보임. 마스터 값으로 채우지 않음",
+    "COMPANY_ID": "40. 비어 있으면 SALES_COMPANY",
+    "CELL_PROD_SITE_ID": "40. 룩업 SP_CELL_PROD_SITE 이름. 없으면 Common",
+    "PLANT_SITE_ID": "81 계열",
+    "OWNER": "영문 이름",
+    "ROUTE": "40 만 표시. 실적, 계획을 나눠 읽음",
+    "CELL_TYPE": "룩업 CELL_TYPE 이름",
+    "FORECAST_INFO_CELL_MODEL": "SCM_MST_SITE_ITEM.ATTRIBUTE5",
+    "CELL_MODEL_NICK_NAME": "Cell Model 의 Nick Name",
+    "FORECAST_INFO_ALL": "Spec, Version 이 다 있을 때만 이어 붙임",
+    "KWH_CELL": "숫자가 아니면 0",
+    "KWH_MODULE": "KWH_CELL × CELL_PER_MODULE",
+    "KWH_PACK": "KWH_CELL × CELL_PER_CAR",
+    "MODULE_PER_CAR": "CELL_PER_CAR ÷ CELL_PER_MODULE"
+   },
+   "unused": ""
+  }
+ }
+}

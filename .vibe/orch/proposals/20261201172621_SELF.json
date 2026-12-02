@@ -1,0 +1,29 @@
+{
+  "id": "20261201172621_SELF",
+  "at": "2026-12-01T17:26:21+09:00",
+  "ms": 1796113581656,
+  "source": "self",
+  "status": "pending",
+  "sig": "회신 파일을 n개 적으면 첫 파일만 읽음",
+  "title": "회신 파일을 2개 적으면 첫 파일만 읽음",
+  "evidence": "verify_query.py reply_source 는 이름이 맞는 첫 파일에서 return 함. CHECK.log, REPRO.log 를 함께 적으면 REPRO 가 '회신 없음'으로 적힘(코드 확인, 실행 미확인)",
+  "targets": [
+    "tools/Analysis/verify_query/verify_query.py"
+  ],
+  "before_after": "글에 적힌 회신 파일을 전부 읽어 이어 붙여 해석함. 읽은 파일 이름을 회신 글에 적음",
+  "verify": "python -u tools/Analysis/verify_query/verify_query.py selftest",
+  "rollback": "tools/Analysis/verify_query/verify_query.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225445_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

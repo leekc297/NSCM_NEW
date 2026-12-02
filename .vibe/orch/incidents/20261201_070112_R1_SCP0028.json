@@ -1,0 +1,83 @@
+{
+  "id": "20261201_070112_R1_SCP0028",
+  "at": "2026-12-01T07:01:12+09:00",
+  "ms": 1796076072391,
+  "rule": "R1",
+  "ruleName": "실행 실패",
+  "title": "1. CheckList 측정 실패 (exit 6) — 🔎 CheckList 전체기능 재점검",
+  "screen": "SCP0028",
+  "sig": "S8.checklistRun | [FAIL] smoke 결과(<path> · 없으면 공용) — 실행 실패 — smoke 근거 규칙(GN·KN·SCN·KN·KN·IN)을 측정할 수 없어 검증을 중단한다 · rc=N · Ns · s/cjs/loader:N:N) at Module._load (node:internal/modules/cjs/loader:N:N) at wrapModuleLoad (",
+  "count": 1,
+  "repeat": {
+    "same": 1,
+    "all": 2,
+    "screens": [
+      "SSP0005",
+      "SCP0028"
+    ],
+    "dup": false
+  },
+  "detail": "[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SCP0028/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 70행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록",
+  "evidence": {
+    "runId": "SCP0028_1796075851068",
+    "task": "S8.checklistRun",
+    "actor": "script",
+    "failFrom": "run",
+    "repairs": 0
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-01T07:21:53+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-01T07:24:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: smoke 실행 중 tools/E2E/gen-e2e.js:272(수정 전 줄)의 SCP0028.plan.json 쓰기가 UNKNOWN(errno -4094)에서 1회로 끝나 run-e2e rc 6, 사전 작업 rc 6(Doc/e2e/logs/SCP0028/run_20261201_065905_smoke.log). 수정 전 prereq.py 는 이 실패 로그의 시각을 최신 smoke 로 봐서 다음 실행(J20261201_065734)이 11-25 결과를 씀(Doc/verify/SCP0028/prereq.json 07:02:09). SS",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-01T07-21-59_claude_orch.log",
+      "sec": 155,
+      "turns": 31,
+      "costUsd": 0.9022290999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-01T07:30:51+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    },
+    {
+      "at": "2026-12-01T07:30:51+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "smoke 실행 중 tools/E2E/gen-e2e.js:272(수정 전 줄)의 SCP0028.plan.json 쓰기가 UNKNOWN(errno -4094)에서 1회로 끝나 run-e2e rc 6, 사전 작업 rc 6(Doc/e2e/logs/SCP0028/run_20261201_065905_smoke.log). 수정 전 prereq.py 는 이 실패 로그의 시각을 최신 smoke 로 봐서 다음 실행(J20261201_065734)이 11-25 결과를 씀(Doc/verify/SCP0028/prereq.json 07:02:09). SSP0005 사건 20261201_065845 와 같은 원인이고 T762 에 기록됨. 파일을 잡은 프로세스는 미확인",
+    "level": "L2",
+    "levelWhy": "같은 서명 사건 2건(SSP0005 06:58, SCP0028 07:01)이 수정 반영(07:20) 전에 난 같은 원인 1개. 수정 뒤 재발 0건이나 수정 뒤 CheckList 실행이 없어 재발 여부는 미측정",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "SCP0028 smoke 로그, prereq.json, 이벤트, 앞 사건 조치 대조",
+        "result": "앞 사건과 같은 원인, 수정 2개 파일(gen-e2e.js, prereq.py)이 디스크에 있음"
+      },
+      {
+        "grade": "A",
+        "what": "수정본 시험(prereq.py --selftest, 쓰기 재시도 블록을 가짜 fs 로 실행, gen-e2e.js 구문 검사, 실데이터 smoke 시각)",
+        "result": "PASS. 추가 수정 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-01 07:24 prereq.py --selftest ALL PASS 5건 · 재시도 블록 UNKNOWN 1회 → ok tries=2, 3회 → ok tries=4, ENOENT → 재시도 없이 오류 · node --check 통과 · 실데이터 smoke 시각 SCP0028 11-25 02:33, SSP0005 11-25 00:59(실패 로그 제외됨) · 실제 쓰기 실패가 재시도로 풀리는지는 미확인 · CheckList 재수행 미실행(규칙)",
+    "status": "need-user",
+    "next_for_user": "SCP0028 CheckList 를 다시 실행함. 07:01 재실행은 07:21:04 작업 목록에서 중지됨. 다시 실행하면 수정 전 smoke(11-25)를 쓰지 않고 smoke 부터 다시 잼. 07:20 부하 기록에서 여유 메모리가 1405~3312MB 였고 입장 기준은 3072MB 이므로, 함께 도는 화면이 많으면 대기가 생김",
+    "proposal": null
+  },
+  "shownAt": "2026-12-01T07:24:46+09:00",
+  "shownMs": 1796077486578
+}

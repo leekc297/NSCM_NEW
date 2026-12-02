@@ -21,4 +21,17 @@ function renameSyncRetry(from, to, tries = 6, gapMs = 250) {
     catch (e) { if (i >= tries || !RETRY.has(e && e.code)) throw mark(e, i, t0); sleep(gapMs); }
   }
 }
-module.exports = { writeFileSyncRetry, renameSyncRetry, RETRY };
+/** 2026-12-01 개선안 20261130235424_SELF: 대상 파일을 제자리에서 덮어쓰지 않고 같은 폴더 <file>.<pid>.t 에 쓴 뒤 바꿈.
+ *  바꾸기가 끝까지 실패하면 대상에 1번 직접 씀(대기 추가 없음). 그래도 실패하면 e.retry 를 붙여 던짐. 임시 파일은 성공, 실패와 관계없이 지움 */
+function writeFileAtomic(file, data, opts) {
+  const tmp = `${file}.${process.pid}.t`; const t0 = Date.now();
+  try {
+    writeFileSyncRetry(tmp, data, opts);
+    try { renameSyncRetry(tmp, file); }
+    catch (e) {
+      const tries = ((e && e.retry && e.retry.tries) || 1) + 1;
+      try { fs.writeFileSync(file, data, opts); } catch (e2) { throw mark(e2, tries, t0); }
+    }
+  } finally { try { fs.unlinkSync(tmp); } catch { /* 바꾸기 성공 = 임시 파일 없음 */ } }
+}
+module.exports = { writeFileSyncRetry, renameSyncRetry, writeFileAtomic, RETRY };

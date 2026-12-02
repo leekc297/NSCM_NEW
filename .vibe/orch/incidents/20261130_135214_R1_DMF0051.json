@@ -1,0 +1,79 @@
+{
+  "id": "20261130_135214_R1_DMF0051",
+  "at": "2026-11-30T13:52:14+09:00",
+  "ms": 1796014334284,
+  "rule": "R1",
+  "ruleName": "실행 실패",
+  "title": "준비 실패 (exit 4) — 📐 UI 설계서",
+  "screen": "DMF0051",
+  "sig": "UD.prep | [FAIL] <ID> UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행",
+  "count": 1,
+  "repeat": {
+    "same": 1,
+    "all": 2,
+    "screens": [
+      "DMF0022",
+      "DMF0051"
+    ],
+    "dup": false
+  },
+  "detail": "[FAIL] DMF0051 UI 캡처 없음. Doc/UserManual/*/captures/DMF0051.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행",
+  "evidence": {
+    "runId": "DMF0051_1796014333659",
+    "task": "UD.prep",
+    "actor": "script",
+    "failFrom": "run",
+    "repairs": 0
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T14:15:10+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T14:18:34+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 env: DMF0051 은 사내 메뉴 USE_YN N 인 쓰지 않는 메뉴(Doc/tobefacts/db/menu.csv:65)인데 11:52:14 업무 J20261130_115214 에 제외 규칙 없이 들어감. 업무 captures 입력이 [] 이고 Doc/UserManual/*/captures 에 DMF0051 그림이 없어 tools/Docs/ui_design.py:341-343 이 종료 코드 4 로 멈춤. 사용자 결정(2026-11-30)으로 tools/Harness/rules/vmw_screen_rules.csv 에 exclude 로  · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0053/content/analysis.json, Doc/UIDesign/DMF0068/content/analysis.json · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T14-15-16_claude_orch.log",
+      "sec": 192,
+      "turns": 29,
+      "costUsd": 1.0293039,
+      "files": []
+    },
+    {
+      "at": "2026-11-30T14:21:46+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "env",
+    "cause": "DMF0051 은 사내 메뉴 USE_YN N 인 쓰지 않는 메뉴(Doc/tobefacts/db/menu.csv:65)인데 11:52:14 업무 J20261130_115214 에 제외 규칙 없이 들어감. 업무 captures 입력이 [] 이고 Doc/UserManual/*/captures 에 DMF0051 그림이 없어 tools/Docs/ui_design.py:341-343 이 종료 코드 4 로 멈춤. 사용자 결정(2026-11-30)으로 tools/Harness/rules/vmw_screen_rules.csv 에 exclude 로 등록됨.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "DMF0051, DMF0052 준비 단계를 중지 요청 함수만 시험용으로 바꿔 실행. DMF0053 은 규칙 대조",
+        "result": "DMF0051, DMF0052 [제외] 대상 아님, 캡처 없음 오류 없음. DMF0053 은 규칙 없음"
+      },
+      {
+        "grade": "A",
+        "what": "업무 생성과 작업 불러오기 때 제외 처리 확인",
+        "result": "job-runner.js:43, 79, 119, 292 에 있음. 설치본 job-runner.js, jobs.js 는 저장소와 같음. 실행 중 VM(pid 26548)은 11:51:02 시작, 설치본은 13:54:16 변경이라 새 코드 미적용"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-11-30 14:17:46 ui_design.cmd_prep DMF0051, DMF0052 = [제외] 종료 코드 4(stop_in_job 대체 실행). 14:18:07 node tools/VibeManager/test/t_uidesign_job.js = ALL PASS. 실행 중 작업의 DMF0081, SYS0015 중지는 미검증",
+    "status": "resolved",
+    "next_for_user": "",
+    "level": "L2",
+    "levelWhy": "같은 서명 3건(DMF0022, DMF0051, DMF0052)이 모두 사용자가 제외로 정한 화면. 규칙 등록 뒤 재발 기록은 확인하지 못해 L3 로 올리지 않음",
+    "proposal": null,
+    "followups": []
+  },
+  "shownAt": "2026-11-30T14:18:43+09:00",
+  "shownMs": 1796015923736
+}

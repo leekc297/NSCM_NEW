@@ -1,0 +1,1379 @@
+{
+ "purpose": "Sales Site 별 Project, Model 과 담당 Team, Owner, Sales Company, Sales Plant 를 연결해 관리함",
+ "overview": [
+  "위쪽 조회 조건, 아래 Production 그리드와 Purchase 그리드. Division 40 은 Production 만 씀",
+  "조회 → 노란 칸 입력 또는 Insert 로 행 추가 → Save 순서. Production 행 더블클릭으로 Purchase 를 조회함",
+  "81 계열, 82 는 Project 단위로 추가하면 저장 프로그램이 연결된 Model 마다 행을 넣음. 40 은 Model 을 직접 고름",
+  "Sales Site, 거래처, 법인은 SCM_MST_SITE, Project 와 Model 은 SCM_MST_PROJECT, SCM_MST_ITEM_SN 에서 받음",
+  "저장한 SCM_MST_SITE_ITEM 은 DMF0003 MKT FCST 조회와 저장 확인에 쓰임",
+  "40 은 Model Code Change 팝업으로 Pack 모델 코드를 38개 테이블에서 한 번에 바꿈"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "Sales Site 등록",
+   "desc": "고객, 거래처, 법인을 Sales Site 로 등록함",
+   "related": "DMF0004",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "Sales Site Project Model 등록",
+   "desc": "Sales Site 와 Project, Model, 담당자를 연결함",
+   "related": "DMF0005",
+   "here": true
+  },
+  {
+   "step": "3",
+   "name": "Sales Price 등록",
+   "desc": "연결한 Model 의 판매 단가를 등록함",
+   "related": "DMF0020, DMF0082",
+   "here": false
+  },
+  {
+   "step": "4",
+   "name": "MKT FCST 입력",
+   "desc": "연결한 조합으로 수요를 입력함",
+   "related": "DMF0003",
+   "here": false
+  },
+  {
+   "step": "5",
+   "name": "Sales Plan",
+   "desc": "수요를 판매 계획으로 만듦",
+   "related": "DMF0021",
+   "here": false
+  }
+ ],
+ "flowSummary": "Sales Site, Project, 품목 기준 정보를 받아 조합을 등록하고 단가, MKT FCST, Sales Plan 으로 넘김",
+ "sps": {
+  "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION": "Production 조회. Division 별 Model, 거래처, 담당자와 편집 가능 여부를 돌려줌",
+  "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE": "Purchase 조회. 더블클릭한 Sales Site, Project 의 원재료, 상품 Model",
+  "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION": "상단, 하단 저장. 담당자와 중복을 확인하고 이력, VMI LT, EDI FCST, Site 부서를 처리함",
+  "PKG_DMF0005_01.P_DMF0005_01_SAVE_MODEL_CHANGE_POPUP": "40 Model 코드 변경. 형식과 키 중복을 확인하고 38개 테이블 코드를 바꿈",
+  "PR_SCM_SYS_LOG_BATCH": "SCM 프로그램 시작, 종료, 오류 기록"
+ },
+ "tables": {
+  "DM_DNM_ITEM_CODE_CHANGE_HISTORY": "40 Model 코드 변경 이력",
+  "DM_MST_ITEM_SINGLE_V": "품목 대표 정보 뷰",
+  "DM_PLN_MKT_FCST": "MKT FCST 일자별 수량",
+  "DM_PLN_MKT_FCST_H": "MKT FCST 변경 이력",
+  "SCM_MST_SITE": "Sales Site, Plant Site",
+  "SCM_MST_SITE_ITEM": "Site, Project, 품목 조합",
+  "SCM_MST_SITE_ITEM_H": "Site, Project, 품목 조합 변경 이력",
+  "DM_PLN_BP_FCST": "Business Plan 월 수량",
+  "SCM_ADM_USER_M": "사용자",
+  "SCM_MST_PROJECT": "Project",
+  "SCM_MST_PROJECT_ITEM": "Project 별 품목",
+  "SCM_MST_SSO_DEPT_INFO": "부서",
+  "DM_MST_CUSTOMER_MODEL": "고객 모델 연결",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "공통 코드",
+  "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M": "사용자 그룹별 Division 권한",
+  "SCM_MST_COUNTRY": "국가",
+  "SCM_MST_CUSTOMER": "Sold-To, Ship-To 거래처",
+  "SCM_MST_ITEM_SN": "품목",
+  "SCM_MST_SITE_CUSTOMER": "Site 별 Ship-To 고객",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 기록"
+ },
+ "saveTargets": [
+  {
+   "item": "SCM_MST_SITE_ITEM 키",
+   "rule": "Division, Project, Sales Site, Model. 신규 Project, 40 Model 은 대문자로 저장함"
+  },
+  {
+   "item": "신규 행(40)",
+   "rule": "Model 유효, Pack Model 앞 12자리 중복, 키 중복(MSG00210)을 확인하고 1행 저장. PROJECT_CODE 는 End Customer"
+  },
+  {
+   "item": "신규 행(81 계열, 82)",
+   "rule": "SCM_MST_PROJECT_ITEM 의 유효 Model 마다 1행. 같은 Sales Site, Project 가 있으면 막음"
+  },
+  {
+   "item": "기존 행",
+   "rule": "대소문자와 끝 공백을 무시해 찾아 수정. 행이 없으면 신규로 저장함"
+  },
+  {
+   "item": "비운 칸",
+   "rule": "40 Report, Project 와 81 EDI, 환산 칸은 화면이 보낸 빈 값도 저장. 그 밖은 빈 값이면 기존 값 유지"
+  },
+  {
+   "item": "DEPT_ID",
+   "rule": "Team 이름과 Team ID 가 다르면 이름으로 찾음. 없거나 여러 개로 남으면 막음"
+  },
+  {
+   "item": "OWNER, PRJ_OWNR_ID",
+   "rule": "쉼표로 나눈 사용자가 SCM_ADM_USER_M 에 있어야 함. PRJ_OWNR_ID 확인은 82 만"
+  },
+  {
+   "item": "VALID_YN",
+   "rule": "40 은 이번 주 이후 MKT FCST 또는 이번 달 이후 Business Plan 이 있으면 N 저장을 막음"
+  },
+  {
+   "item": "SCP_VMI_LT",
+   "rule": "같은 Division, Sales Site, Model 의 다른 Project 행도 같은 값으로 맞춤"
+  },
+  {
+   "item": "PARTIAL_PLAN_YN",
+   "rule": "값이 없으면 신규 N, 기존 값 유지. 82 신규 행은 화면이 Y 를 넣음"
+  },
+  {
+   "item": "MDL_GR",
+   "rule": "81 계열, 82 신규는 Model 의 첫 - 앞 문자. - 가 없으면 앞 12자리"
+  },
+  {
+   "item": "SCM_MST_SITE_ITEM_H",
+   "rule": "화면 1행에 이력 1행. 81 계열, 82 신규는 Model 을 비움"
+  },
+  {
+   "item": "DM_PLN_MKT_FCST, DM_PLN_MKT_FCST_H",
+   "rule": "81 계열 EDI Leadtime 이 바뀌면 EDI 수량을 영업일 기준으로 옮기고 이력 저장"
+  },
+  {
+   "item": "SCM_MST_SITE.ETL_DEPT_ID",
+   "rule": "저장한 Site 의 유효 행 부서 중 큰 값. 값이 바뀔 때만 갱신함"
+  },
+  {
+   "item": "DM_DNM_ITEM_CODE_CHANGE_HISTORY",
+   "rule": "Model 코드 변경 때 테이블별 변경 건수 저장"
+  },
+  {
+   "item": "Model 코드 변경 확인",
+   "rule": "12자리, 앞 11자리 동일, MP 로 시작, 전후 다름, 40 품목 존재, 키 중복 없음"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "Division",
+   "item": "40",
+   "rule": "Purchase, Project 조건 없음. Model 을 직접 고름. End Customer 를 PROJECT_CODE 로 저장"
+  },
+  {
+   "axis": "Division",
+   "item": "81, 81_UC, 81_HM, 81_ST, 81_HD, 81_HG",
+   "rule": "81 컬럼 메타를 씀. KWh/Cell 필수, Cell/Car, EDI, VMI LT 입력"
+  },
+  {
+   "axis": "Division",
+   "item": "81 계열 Production 행",
+   "rule": "제품, 반제품만 조회. 해당 품목이 없는 조합은 다른 품목도 보여줌"
+  },
+  {
+   "axis": "Division",
+   "item": "82",
+   "rule": "Owner(Sales), Owner(PM), Partial Plan YN 필수. Model Group 표시"
+  },
+  {
+   "axis": "권한",
+   "item": "EDIT_FLAG",
+   "rule": "GET_ADMIN_GROUP 그룹이거나 행 Team 이 사용자 부서 또는 PM_TEAM_MAPPING 부서면 Y"
+  },
+  {
+   "axis": "권한",
+   "item": "SCP Planner",
+   "rule": "81 계열, 82 편집과 행 추가 불가. 40 은 편집 가능. 예외 그룹 겸직은 제한 없음"
+  },
+  {
+   "axis": "권한",
+   "item": "40 DM Planner",
+   "rule": "소속 부서 기존 행의 8칸 잠금. ADMIN, DM ADMIN, SCM PI Admin 겸직은 제한 없음"
+  },
+  {
+   "axis": "권한",
+   "item": "Save",
+   "rule": "production 시트 SAVE 권한으로 표시. Purchase 저장도 같은 권한을 씀"
+  },
+  {
+   "axis": "권한",
+   "item": "Model Code Change",
+   "rule": "production 시트 MODEL_CHANGE 로 버튼 표시, modelChange 시트 SAVE 로 팝업 저장"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Team ID, Edit Flag",
+   "rule": "Team ID 는 Division 별 시트에서 숨김. Edit Flag 는 편집 판정에만 씀"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Detail",
+   "rule": "체크하면 Purchase 표시. Division 40 은 숨김"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "End Customer(Report) Null, Project Null",
+   "rule": "Division 40 이고 MODEL_CHANGE 권한일 때 표시"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Div",
+   "source": "FilterMyDivision",
+   "rule": "사용자 권한 Division"
+  },
+  {
+   "item": "Team",
+   "source": "FilterTeambyDivision",
+   "rule": "Division 으로 좁힘. 저장 뒤 다시 조회"
+  },
+  {
+   "item": "End Customer",
+   "source": "FilterEndCustomerByDivision",
+   "rule": "Division, Team 으로 좁힘"
+  },
+  {
+   "item": "Sales Site",
+   "source": "FilterSiteByEndCustomer",
+   "rule": "Division 과 End Customer 로 좁힘"
+  },
+  {
+   "item": "Active",
+   "source": "YesOrNo",
+   "rule": "ALL, Y, N"
+  },
+  {
+   "item": "셀 Cust Group(40)",
+   "source": "CustGroup",
+   "rule": "공통 코드 CUST_GROUP"
+  },
+  {
+   "item": "셀 End Customer(40)",
+   "source": "EndCustomerByCustGroup",
+   "rule": "공통 코드 END_CUSTOMER. Cust Group 값이 오면 좁힘"
+  },
+  {
+   "item": "셀 Sales Site(40)",
+   "source": "ScmSitebyEndCustomer40",
+   "rule": "Division 과 End Customer 로 조회"
+  },
+  {
+   "item": "셀 End Customer(81 계열, 82)",
+   "source": "EndCustomerByDivisionDept",
+   "rule": "Division 으로 조회. 81 호출만 확인, 82 미확인"
+  },
+  {
+   "item": "셀 Sales Site(81 계열, 82)",
+   "source": "SiteByEndCustomer",
+   "rule": "Division, End Customer 로 조회. 81 호출만 확인, 82 미확인"
+  },
+  {
+   "item": "셀 Sales Company",
+   "source": "CompanySalesSite",
+   "rule": "행의 Division, Sales Site 로 조회"
+  },
+  {
+   "item": "셀 Sales Plant",
+   "source": "SALES_PLANT_DM",
+   "rule": "행의 Division, Sales Company 로 조회. ACTIVE_FLAG Y 만"
+  },
+  {
+   "item": "셀 Production Process(40)",
+   "source": "ProductionProgress",
+   "rule": "공통 코드 DM_PROD_PROCESS"
+  },
+  {
+   "item": "셀 Sold-to Cust.(Report)(40)",
+   "source": "SOLD_TO_CUST_REPORT",
+   "rule": "공통 코드 SOLD_TO_CUST_REPORT"
+  },
+  {
+   "item": "셀 End Cust.(Report)(40)",
+   "source": "END_CUST_REPORT",
+   "rule": "공통 코드 END_CUST_REPORT"
+  },
+  {
+   "item": "셀 Project(40)",
+   "source": "ProjectModelMapping",
+   "rule": "공통 코드 PROJECT_MODEL_MAPPING"
+  },
+  {
+   "item": "셀 EDI Incoterms(81 계열)",
+   "source": "IncotermsEdit",
+   "rule": "공통 코드 INCOTERMS 중 편집용"
+  },
+  {
+   "item": "Sold-To, Rep Ship-To 채움",
+   "source": "SCM0001_GET_SITE_INFO_BY_DIVISION",
+   "rule": "행의 Division, Sales Site 로 조회. 첫 행 값을 넣음"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Div 콤보와 하위 조건 초기화",
+   "asis": "권한 있는 Division 만 나옴. 바꾸면 Team, End Customer, Sales Site 를 다시 만들고 그리드, Project, Model, Owner 를 비움. 빈 값이면 MSG00097",
+   "tobe": "FilterMyDivision 목록. 바꾸면 하위 조건과 그리드를 비우고 컬럼을 다시 구성함. 저장 안 한 변경이 있으면 MSG00704 로 물음",
+   "status": "방식 변경",
+   "note": "세션 Division 을 자동 선택해 빈 값이 없으므로 MSG00097 없음. Active 와 40 체크박스 초기화 추가",
+   "ids": [
+    "AC014",
+    "AE025",
+    "AM003"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelStore.ts",
+    "packages/shared/src/stores/useDirtyRegistry.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Team 콤보",
+   "asis": "Division 의 Team 다중 선택. 바꾸면 End Customer, Sales Site 목록을 다시 만듦",
+   "tobe": "FilterTeambyDivision 을 Division 으로 좁힘. 바꾸면 End Customer, Sales Site, Project, Model, Owner, Active 를 초기화함",
+   "status": "방식 변경",
+   "note": "Project, Model, Owner, Active 초기화가 추가됨. 저장 뒤 Team 목록을 다시 조회함",
+   "ids": [
+    "AC009",
+    "AE011"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/components/searchFields/bigFilterCombo.ts",
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "End Customer, Sales Site 콤보",
+   "asis": "End Customer 는 Division, Team 으로 좁힘. Sales Site 는 Division 과 End Customer 목록으로 좁힘",
+   "tobe": "FilterEndCustomerByDivision, FilterSiteByEndCustomer 를 한 번 받아 같은 조건으로 화면에서 좁힘",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC008",
+    "AC010",
+    "AE010"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/components/searchFields/bigFilterCombo.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Project 조건과 찾기 팝업",
+   "asis": "Division 40 은 비활성. 버튼 또는 Enter 로 팝업을 열고 고른 값을 넣음",
+   "tobe": "Division 40 은 숨김. 돋보기로 Project 찾기 팝업을 열고 고른 코드를 넣음",
+   "status": "방식 변경",
+   "note": "Enter 로 팝업을 여는 동작은 없음. AS-IS Enter 는 Project 이름을 넣음",
+   "ids": [
+    "AC005",
+    "AC007",
+    "AE008",
+    "AE009",
+    "AP003"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/components/projectByDivisionModal/ProjectByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Model, Owner 조건과 찾기 팝업",
+   "asis": "버튼으로 Model, Owner 팝업을 열고 고른 값을 넣음. 현재 조회 조건을 팝업에 넘김",
+   "tobe": "돋보기로 Model / Nickname, Owner 팝업을 열고 고른 값을 넣음. 조회 조건을 넘김",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC004",
+    "AC006",
+    "AE007",
+    "AP001",
+    "AC015",
+    "AC016",
+    "AE014",
+    "AP002"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx",
+    "features/master/src/components/ownerByDivisionModal/OwnerByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Active 콤보",
+   "asis": "ALL, Y, N 중 고름",
+   "tobe": "YesOrNo 목록에 ALL 을 붙임. 기본값 ALL",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC013",
+    "AS001"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelStore.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "40 End Customer, Project Null 체크",
+   "asis": "Division 40 이고 ADMIN, DM ADMIN, SCM PI ADMIN 그룹일 때만 표시. 체크하면 Y 를 조회에 넘김",
+   "tobe": "Division 40 이고 MODEL_CHANGE 버튼 권한이 있으면 표시. 체크하면 Y 를 조회에 넘김",
+   "status": "방식 변경",
+   "note": "표시 기준이 그룹에서 버튼 권한으로 바뀜. MODEL_CHANGE 는 6개 그룹에 등록됨",
+   "ids": [
+    "AC003",
+    "AC011",
+    "AE012"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelStore.ts",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "Detail 체크와 하단 그리드",
+   "asis": "체크를 풀면 Purchase 그리드를 접음. Division 40 은 체크와 하단을 숨김",
+   "tobe": "체크를 풀면 Purchase 그리드를 숨기고 상단을 작업 대상으로 바꿈. Division 40 은 체크와 하단을 숨김",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC012",
+    "AE013",
+    "AC018",
+    "AC019"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx",
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "화면 열기와 컬럼 구성",
+   "asis": "열 때 조건 목록을 만들고 Division 별 컬럼 제목을 조회해 그리드를 구성함. KWH 는 소수 10자리",
+   "tobe": "열 때 컬럼 메타와 저장한 조회 조건을 불러옴. Division 이 81_ 로 시작하면 81 메타를 씀",
+   "status": "방식 변경",
+   "note": "SP 조회를 컬럼 메타 조회로 바꿈. 조회 조건 저장과 복원이 추가됨",
+   "ids": [
+    "AC001",
+    "AC002",
+    "AE021",
+    "AS013"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelStore.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "열 때 조회만 하고 쓰지 않는 값",
+   "asis": "ItemType 목록과 사용자 부서를 조회해 변수에 담음. 그 값을 쓰는 코드 없음",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "제외",
+   "note": "담은 값을 쓰는 곳 없음. Item Type 칸 목록은 컬럼 메타 콤보로 나옴",
+   "ids": [
+    "AS002",
+    "AS003"
+   ],
+   "src": [
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "상단 Production 조회",
+   "asis": "조회 조건과 현재 그룹, 사용자 부서를 넘겨 조회함. 81 의 JV Planner 는 JV Site 와 소속 부서 Site 만 조회됨",
+   "tobe": "Search(F5) 로 조회. 세션 사용자 ID 를 넘김. 편집 가능 여부 EDIT_FLAG, EDIT_FLAG3 을 행마다 받음",
+   "status": "방식 변경",
+   "note": "현재 그룹 대신 Division 권한 그룹 전체로 판정함. JV Planner 제한은 조회 프로그램에 없음",
+   "ids": [
+    "AB001",
+    "AS005"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelStore.ts",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "하단 Purchase 조회",
+   "asis": "상단 행을 더블클릭하면 같은 Division, Sales Site, Project 의 원재료, 상품을 조회함. Active 는 조회 조건 값",
+   "tobe": "상단의 입력할 수 없는 칸을 더블클릭하면 같은 키로 조회함. Active 는 더블클릭한 행의 값",
+   "status": "방식 변경",
+   "note": "Active 기준이 조회 조건에서 행 값으로 바뀜. 입력 칸 더블클릭은 편집 또는 팝업으로 연결됨",
+   "ids": [
+    "AS006",
+    "AE004"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelStore.ts",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "같은 값 셀 병합",
+   "asis": "조회와 스크롤 때 같은 값 셀을 병합해 보여줌",
+   "tobe": "머리글만 병합하고 데이터 셀은 행마다 표시함",
+   "status": "방식 변경",
+   "note": "공통 그리드 병합 기본값이 머리글 병합임",
+   "ids": [
+    "AE006",
+    "AE020"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "편집 모드",
+   "asis": "조회 뒤 전체 잠금. Edit 버튼으로 편집과 잠금을 바꿈. 저장이 끝나면 다시 잠금",
+   "tobe": "조회 즉시 노란 칸을 편집함. SAVE 권한이 없으면 그리드 전체 읽기 전용",
+   "status": "방식 변경",
+   "note": "Edit 버튼을 쓰지 않는 TO-BE 공통 방식. 저장 뒤 재조회만 함",
+   "ids": [
+    "AB004",
+    "AL001",
+    "AL063",
+    "AL071",
+    "AL072",
+    "AL146",
+    "AL147"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx",
+    "packages/shared/src/components/organisms/data-grid/DataGrid.tsx",
+    "packages/shared/src/hooks/useTabBtnPermissions.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "SCP Planner 편집, 행 추가 제한",
+   "asis": "81, 82 편집과 전체 Division 행 추가를 막고 MSG00096 을 띄움. 현재 그룹으로 판정함",
+   "tobe": "81, 82 행을 편집 불가로 바꿈. 행 추가는 MSG00096 으로 막음",
+   "status": "방식 변경",
+   "note": "보유 그룹으로 판정하고 ADMIN, DM ADMIN, DM Planner, DM Planner (W/S) 겸직은 막지 않음. 편집 쪽은 메시지 없음",
+   "ids": [
+    "AM001",
+    "AM005"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.scpGuard.ts",
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "상단과 하단 동시 편집 제한",
+   "asis": "한쪽이 편집 중이면 MSG00130 으로 다른 쪽 편집을 막고 상단 행 이동도 막음. 하단 조회는 MSG00128 로 막음",
+   "tobe": "상단, 하단을 함께 편집함. 하단에 저장 안 한 변경이 있으면 하단 조회를 MSG01148 로 막음",
+   "status": "방식 변경",
+   "note": "편집 모드가 없어 편집 시작 제한은 없음. 저장 대상은 포커스가 있던 그리드 하나임",
+   "ids": [
+    "AM002",
+    "AE002",
+    "AM013"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 단위 편집 권한",
+   "asis": "EDIT_FLAG 가 Y 인 행만 편집. 부서가 맞거나 관리자 그룹이면 Y. 그 밖의 행은 전체 칸 잠금",
+   "tobe": "EDIT_FLAG 가 N 이면 셀 편집, 붙여넣기, Team 과 Owner 팝업을 막음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL058",
+    "AL059",
+    "AL060",
+    "AL070"
+   ],
+   "src": [
+    "packages/foundation/src/utils/gridUtils.ts",
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "기존 행 잠금(공통 칸)",
+   "asis": "Division, 고객, Sold-To, Ship-To, Sales Site, Project, Model, 갱신 정보를 잠금",
+   "tobe": "같은 칸을 S(조회 전용) 또는 IM(신규 행만 입력)으로 등록해 기존 행에서 입력할 수 없음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL002",
+    "AL004",
+    "AL005",
+    "AL006",
+    "AL007",
+    "AL008",
+    "AL009",
+    "AL010",
+    "AL011",
+    "AL012",
+    "AL015",
+    "AL016",
+    "AL017",
+    "AL018",
+    "AL019",
+    "AL020",
+    "AL021",
+    "AL022",
+    "AL023",
+    "AL024",
+    "AL025"
+   ],
+   "src": [
+    "컬럼 메타",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "기존 행 잠금(40 추가 칸)",
+   "asis": "End Customer, Sales Site, Destination, Cell Model, Sold-To Customer, Product Group, Energy 를 잠금",
+   "tobe": "End Customer, Sales Site 는 IM, 나머지는 S 로 등록해 기존 행에서 입력할 수 없음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL033",
+    "AL034",
+    "AL035",
+    "AL036",
+    "AL037",
+    "AL038",
+    "AL039",
+    "AL040"
+   ],
+   "src": [
+    "컬럼 메타",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "기존 행, 40 신규 행의 Team",
+   "asis": "기존 행 Team 은 잠금. 40 신규 행 Team 은 Owner 를 고르면 채워짐",
+   "tobe": "Team 은 M 이라 기존 행도 팝업으로 바꿈. 복사, 삭제 때 Team ID 를 함께 옮기고 비움",
+   "status": "방식 변경",
+   "note": "Owner 선택으로 Team 을 채우지 않음(2026-10-26). 저장 때 Team 이름으로 Team ID 를 확인함",
+   "ids": [
+    "AL003",
+    "AL026",
+    "AL032",
+    "AL094"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/components/teamModal/TeamModal.tsx",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 DM Planner 기존 행 칸 잠금",
+   "asis": "EDIT_FLAG3 이 Y 인 행은 Cust Group, Sales Company, Sales Plant, Report 칸, Application, Project 를 잠금",
+   "tobe": "EDIT_FLAG3 이 Y 인 기존 행의 8개 칸 편집, 붙여넣기를 막고 편집색을 뺌",
+   "status": "방식 변경",
+   "note": "관리자 그룹을 함께 가진 DM Planner 는 잠그지 않음. 화면 목록 10칸 중 CUST_GROUP_DTL, ROUTE 는 표시 컬럼이 아님",
+   "ids": [
+    "AL041",
+    "AL042",
+    "AL043",
+    "AL044",
+    "AL045",
+    "AL046",
+    "AL049",
+    "AL057"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.constants.ts",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 DM Planner 신규 행 칸 잠금",
+   "asis": "신규 행의 Sold-to Cust.(Report), End Cust.(Report) 를 잠금",
+   "tobe": "신규 행은 잠금 대상에서 빠져 입력할 수 있음",
+   "status": "미구현",
+   "note": "화면 잠금 조건이 신규 행을 제외함. AS-IS 는 신규 행도 별도로 잠금",
+   "ids": [
+    "AL114",
+    "AL115"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.constants.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 잠금(81 계열)",
+   "asis": "Division, 거래처, Project 이름, Model 정보, 갱신 정보를 잠금",
+   "tobe": "같은 칸을 S 로 등록해 신규 행에서도 입력할 수 없음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL073",
+    "AL074",
+    "AL075",
+    "AL076",
+    "AL077",
+    "AL078",
+    "AL079",
+    "AL082",
+    "AL083",
+    "AL084",
+    "AL085",
+    "AL086",
+    "AL087",
+    "AL088",
+    "AL089",
+    "AL090",
+    "AL091",
+    "AL092"
+   ],
+   "src": [
+    "컬럼 메타",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 잠금(40)",
+   "asis": "Division, 거래처, Owner Name, Model 속성, 갱신 정보, Destination, Cell Model 을 잠금",
+   "tobe": "같은 칸을 S 로 등록함. 81 계열과 같은 판정을 씀",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL093",
+    "AL095",
+    "AL096",
+    "AL097",
+    "AL098",
+    "AL099",
+    "AL100",
+    "AL101",
+    "AL102",
+    "AL103",
+    "AL104",
+    "AL105",
+    "AL106",
+    "AL107",
+    "AL108",
+    "AL109",
+    "AL110",
+    "AL111",
+    "AL112"
+   ],
+   "src": [
+    "컬럼 메타",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 잠금(82)",
+   "asis": "Division, 거래처, Project 이름, Model 정보, BPMS Exist, 갱신 정보를 잠금",
+   "tobe": "같은 칸을 S 로 등록함. 잠금 기준은 컬럼 메타 하나임",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL122",
+    "AL123",
+    "AL124",
+    "AL125",
+    "AL126",
+    "AL127",
+    "AL128",
+    "AL131",
+    "AL132",
+    "AL133",
+    "AL134",
+    "AL135",
+    "AL136",
+    "AL137",
+    "AL138",
+    "AL139",
+    "AL140"
+   ],
+   "src": [
+    "컬럼 메타",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "하단 Purchase 잠금",
+   "asis": "Project, Item Type~Model, Module/Car, Customer Model, Nick Name~Owner Name, 갱신 정보를 잠금",
+   "tobe": "같은 칸을 S 로 등록함. Sales Company, Sales Plant, Owner, Active 와 81 환산, EDI 칸만 입력함",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL064",
+    "AL065",
+    "AL066",
+    "AL067",
+    "AL068",
+    "AL069"
+   ],
+   "src": [
+    "컬럼 메타",
+    "packages/foundation/src/utils/gridUtils.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Project Status, Project Owner 컬럼",
+   "asis": "81 계열, 82 에 표시하고 잠금. Project 를 고르면 채움",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "production_81, production_82 컬럼 메타에 없음. 조회 프로그램은 두 값을 내려줌. 제외 결정 기록 미확인",
+   "ids": [
+    "AL013",
+    "AL014",
+    "AL080",
+    "AL081",
+    "AL129",
+    "AL130"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "82 Inventory Days 입력과 확인",
+   "asis": "LGCAU_AU_BNE, LGCEG_DE_MWA, LGCMI_US_LGB 만 입력. MKT, ESS, SCM 이 Y 여야 일수를 저장함",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "production_82 컬럼 메타에 5개 컬럼이 없고 저장 프로그램도 입력값을 받지 않음. 제외 결정 기록 미확인",
+   "ids": [
+    "AL027",
+    "AL028",
+    "AL029",
+    "AL030",
+    "AL031",
+    "AL141",
+    "AL142",
+    "AL143",
+    "AL144",
+    "AL145"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 Report 분류 입력과 조합 확인",
+   "asis": "Application Gr., Cust.(Report), Product Gr., Product Details. 를 공통 코드로 고름. 저장 때 Product 조합을 확인함",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "production_40 컬럼 메타에 없음. 저장 프로그램에 조합 확인 없음. 같은 SP 의 재고 일수 Site 목록은 AS-IS 도 안 씀",
+   "ids": [
+    "AL052",
+    "AL053",
+    "AL054",
+    "AL055",
+    "AL117",
+    "AL118",
+    "AL119",
+    "AL120",
+    "AS004"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 Cell Model Info 입력",
+   "asis": "REPORT_GROUP6 을 공통 코드로 고름. DM Planner 는 잠금",
+   "tobe": "Cell Model Info 를 보여주기만 함",
+   "status": "미구현",
+   "note": "저장 프로그램은 받게 되어 있으나 컬럼 메타가 S 라 입력할 수 없음",
+   "ids": [
+    "AL056",
+    "AL121"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 Cust Group Detail, Channel 입력",
+   "asis": "두 칸을 콤보로 고름. DM Planner 는 기존 행 두 칸과 신규 행 Cust Group Detail 이 잠김",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "제외",
+   "note": "production_40 컬럼 메타에 사용 안 함으로 등록됨. 조회, 저장 프로그램은 두 값을 처리함",
+   "ids": [
+    "AL047",
+    "AL048",
+    "AL116"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 대체/유사모델 입력",
+   "asis": "ALT_SIM_YN 을 DM ADMIN 만 입력함",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "컬럼 메타에 없고 조회, 저장 프로그램도 입력값을 받지 않음. 제외 결정 기록 미확인",
+   "ids": [
+    "AL062",
+    "AL113"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 Cell Prod. Site 입력",
+   "asis": "SCP Planner 는 CELL_S_OP_REPORT 를 입력함",
+   "tobe": "Cell Prod. Site (S&OP Report) 를 보여주기만 함",
+   "status": "미구현",
+   "note": "컬럼 메타가 S 이고 저장 프로그램이 저장하지 않음. 조치 목록 FX-DMF0005-049 대상",
+   "ids": [
+    "AL061"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION",
+    "Doc/verify/DMF0005/fixlist.csv"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Liability, Currency 입력",
+   "asis": "Liability 가 음수면 비움. Currency 는 40 필수. DM Planner 는 두 칸 잠금",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "컬럼 메타에 없음. 신규 저장은 Liability 0, 81 계열과 82 는 프로젝트 통화를 넣음",
+   "ids": [
+    "AE024",
+    "AL050",
+    "AL051"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Cell Type 입력과 제품 확인",
+   "asis": "조회 뒤 제품의 Cell Type 이 해당없음이면 MSG00358. 저장 때 비면 MSG00002, 해당없음이면 MSG00357",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "Cell Type 입력 컬럼이 메타에 없어 확인도 없음. 81 계열, 82 신규 저장은 CELL_TYPE_00 을 넣음",
+   "ids": [
+    "AM004",
+    "AM008"
+   ],
+   "src": [
+    "컬럼 메타",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가와 기본값",
+   "asis": "Insert 로 행을 추가함. Division 을 넣고 81 계열, 82 는 Active Y, BPMS Exist Y, 82 는 Sales Sync Y 도 넣음",
+   "tobe": "Insert(F8) 로 행을 추가하고 Division, Active Y 를 넣음. 82 는 Partial Plan YN Y 를 넣음",
+   "status": "방식 변경",
+   "note": "BPMS Exist, Sales Sync 기본값 없음. 저장 프로그램이 두 값을 N 으로 넣음",
+   "ids": [
+    "AB002"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "packages/foundation/src/utils/gridAction.ts",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 삭제",
+   "asis": "현재 행이 신규 행이면 지움. 저장된 행은 지우지 않음",
+   "tobe": "Delete(F9) 로 고른 신규 행을 지움. 저장된 행은 바뀌지 않음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AB003"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "신규 행 콤보 연동과 거래처 채움",
+   "asis": "Team → End Customer → Sales Site 순서로 목록을 좁힘. Sales Site 를 고르면 Sold-To, Rep Ship-To 4칸을 채움",
+   "tobe": "End Customer 는 Division, Sales Site 는 Division 과 End Customer 로 조회. Sales Site 를 고르면 같은 4칸을 채움",
+   "status": "방식 변경",
+   "note": "Team 으로 End Customer 를 좁히지 않음. Sales Site 를 고르면 Sales Company, Sales Plant 도 채우고 비우면 함께 비움",
+   "ids": [
+    "AE005",
+    "AS012"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts",
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.siteInfo.ts",
+    "컬럼 메타",
+    "Doc/verify/DMF0005/combo_live.csv"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "상단 Sales Company, Sales Plant",
+   "asis": "Company 는 Sales Site 로, Plant 는 Division 과 Company 로 조회. Company 를 고르거나 붙여넣으면 Plant 첫 값을 넣음",
+   "tobe": "같은 조건으로 조회. 후보에 없는 Company 는 받지 않고 Plant 는 첫 값으로 맞춤. 붙여넣기도 같은 확인을 함",
+   "status": "방식 변경",
+   "note": "직접 입력과 붙여넣기 확인이 추가됨. 81 Org.Name (Report), End Customer (Report) 목록은 컬럼 메타에 없음",
+   "ids": [
+    "AE001",
+    "AE003",
+    "AE022",
+    "AS008",
+    "AS009"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "하단 Sales Company, Sales Plant",
+   "asis": "셀을 누르면 목록을 다시 조회함. Company 를 고르거나 붙여넣으면 Plant 첫 값을 넣음",
+   "tobe": "상단과 같은 처리를 하단 그리드에도 적용함",
+   "status": "방식 변경",
+   "note": "Plant 목록이 PlantByDivisionCompany 에서 SALES_PLANT_DM 으로 바뀌어 ACTIVE_FLAG Y 만 나옴",
+   "ids": [
+    "AE016",
+    "AE017",
+    "AE019",
+    "AE026",
+    "AS014"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts",
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx",
+    "Doc/tobefacts/db/combo_sql.csv"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Module/Car 계산과 VMI LT 맞춤",
+   "asis": "Cell/Car 를 Cell/Module 로 나눠 채움. 나머지가 있으면 MSG00177 후 비움. 같은 Site, Model 의 VMI LT 를 맞춤",
+   "tobe": "같은 계산과 맞춤을 함. 소수 입력도 MSG01192 로 막고 필터로 가려진 행의 VMI LT 도 맞춤",
+   "status": "방식 변경",
+   "note": "소수를 버리고 판정하던 방식을 바꿈(2026-10-14). 상단 Liability 음수 확인은 컬럼이 없어 빠짐",
+   "ids": [
+    "AE023",
+    "AM012"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "40 해외 법인, 기여 구분 콤보",
+   "asis": "컬럼이 있을 때만 DMF0005_DM_OS_CORP_CD, DMF0005_DM_CONTRIBUTION_TYPE_CD 목록을 붙임",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "제외",
+   "note": "AS-IS 컬럼 메타 Production 에 두 컬럼이 없어 실행되지 않음",
+   "ids": [
+    "AS010",
+    "AS011"
+   ],
+   "src": [
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "신규 행 Project 팝업",
+   "asis": "신규 행 Project Code 더블클릭으로 팝업을 엶. 고르면 이름, Status, Currency, Project Owner 를 채움",
+   "tobe": "81 계열, 82 신규 행 PJT Code 더블클릭으로 팝업을 엶. 고르면 코드와 이름을 채움",
+   "status": "방식 변경",
+   "note": "Status, Project Owner, Currency 컬럼이 메타에 없음. Currency 는 저장 프로그램이 프로젝트 통화로 채움",
+   "ids": [
+    "AP004"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/components/projectModal/ProjectModal.tsx",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "40 신규 행 Model 팝업",
+   "asis": "신규 행 Model 더블클릭. 여러 개를 고르면 MSG00471 로 막음. 이름, Type, Nick Name, Currency 를 채움",
+   "tobe": "신규 행 Model, Model Name, Model Type 더블클릭. 여러 개를 고르면 첫 행만 넣음",
+   "status": "방식 변경",
+   "note": "한 건 처리 방식이 다름(2026-10-13). Model, Model Name, Model Type 만 채움",
+   "ids": [
+    "AP005",
+    "AM014"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.constants.ts",
+    "features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "상단 Owner 팝업",
+   "asis": "Owner, Owner(Sales), Owner(PM) 더블클릭. 82 Owner(Sales) 는 1명만(MSG00430). 고르면 Team 도 채움",
+   "tobe": "같은 칸 더블클릭. 82 Owner(Sales) 는 1명만(MSG01416). 최대 10명(MSG01469)",
+   "status": "방식 변경",
+   "note": "10명 상한 추가. Team 은 채우지 않음",
+   "ids": [
+    "AP006",
+    "AM015"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx",
+    "features/master/src/components/ownerModal/OwnerModal.tsx",
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.constants.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "하단 Owner 팝업",
+   "asis": "Owner 더블클릭. 82 는 1명만(MSG00430)",
+   "tobe": "Owner 더블클릭. 82 는 1명만(MSG01416). 최대 10명(MSG01469)",
+   "status": "방식 변경",
+   "note": "10명 상한 추가",
+   "ids": [
+    "AE018",
+    "AM016"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx",
+    "features/master/src/components/ownerModal/OwnerModal.tsx",
+    "features/master/src/pages/sales-site-project-model/sales-site-project-model.constants.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "하단 Project, Model 팝업",
+   "asis": "편집 상태에서 Project Code, Model 을 더블클릭하면 팝업으로 값을 바꿈",
+   "tobe": "TO-BE 화면에 없음",
+   "status": "미구현",
+   "note": "두 칸은 S 로 조회 전용. AS-IS 도 직접 입력은 잠금. 제외 결정 기록 미확인",
+   "ids": [
+    "AP007"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Model Code Change",
+   "asis": "Division 40 이고 ADMIN, DM ADMIN, SCM PI ADMIN 이면 버튼 표시. BEFORE, AFTER 저장 뒤 다시 조회함",
+   "tobe": "Division 40 이고 MODEL_CHANGE 권한이면 버튼 표시. 두 칸 필수, 저장하면 38개 테이블 코드를 바꾸고 다시 조회함",
+   "status": "방식 변경",
+   "note": "버튼 권한으로 판정. 키가 겹치면 안내 문구로 막음. 같은 변경 전 코드가 여러 개면 큰 변경 후 코드를 씀",
+   "ids": [
+    "AC017",
+    "AE015"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx",
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_MODEL_CHANGE_POPUP",
+    "버튼 권한"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "상단, 하단 저장",
+   "asis": "편집 중인 그리드의 변경 행을 저장. 81 은 ERP 로 보내고 EDI LT 가 바뀌면 EDI FCST 일자를 옮김",
+   "tobe": "포커스가 있던 그리드의 변경 행을 같은 프로그램으로 저장. 이력, VMI LT 맞춤, EDI FCST 이동을 처리함",
+   "status": "방식 변경",
+   "note": "ERP 전송 호출은 막음(2026-11-04). Project 대문자 저장, Site 부서 갱신 추가. Owner 는 대소문자를 구분함",
+   "ids": [
+    "AB005",
+    "AS007"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelSave.ts",
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장 필수 확인",
+   "asis": "Division, Sales Site, Project, Active, Owner, Sales Company, Sales Plant 등이 비면 MSG00002",
+   "tobe": "메타의 M, IM, 제목 끝 별표 칸이 비면 MSG00429. 40 신규 End Customer 는 MSG00613, 그 밖 Project Code 는 MSG00614",
+   "status": "방식 변경",
+   "note": "Team, 82 Partial Plan YN, Owner(PM) 이 필수로 추가됨. Currency, Cell Type 은 컬럼이 없어 확인하지 않음",
+   "ids": [
+    "AM006"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "packages/shared/src/hooks/useSaveWithValidation.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "키 중복 확인",
+   "asis": "저장 전 같은 신규 키가 2건이면 MSG00060. 저장 프로그램도 등록된 키를 확인함",
+   "tobe": "저장 프로그램이 확인함. 40 은 MSG00210, 81 계열과 82 는 같은 Sales Site, Project Code 안내",
+   "status": "방식 변경",
+   "note": "화면 확인 없음. 앞 행 저장 뒤 다음 행에서 걸려 전체를 되돌림",
+   "ids": [
+    "AM007"
+   ],
+   "src": [
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "Project 연결 Model 확인",
+   "asis": "81 계열, 82 신규에서 Project 에 연결된 Model 이 없으면 MSG00156",
+   "tobe": "저장 프로그램이 MSG00156 문구를 사용자 언어로 돌려주고 알림창에 띄움",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AM009"
+   ],
+   "src": [
+    "PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelSave.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장 결과 메시지",
+   "asis": "저장 건수를 MSG00004 로 알림. 변경이 없으면 MSG00005",
+   "tobe": "성공은 MSG00002, 실패는 프로그램 문구 또는 MSG00003, 변경 없음은 MSG00004",
+   "status": "방식 변경",
+   "note": "메시지 ID 의 문구가 TO-BE 에서 다름. 저장 건수는 알리지 않음",
+   "ids": [
+    "AM010",
+    "AM011"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "features/master/src/pages/sales-site-project-model/useSalesSiteProjectModelSave.ts"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "title": "Excel 다운로드",
+   "asis": "현재 그리드를 xlsx 로 저장. 파일 이름에 화면 이름과 시각을 붙임",
+   "tobe": "현재 작업 대상 그리드를 공통 Excel 버튼으로 저장. 파일 이름 Sales-Site-Project-Model",
+   "status": "방식 변경",
+   "note": "공통 Excel 기능으로 바꿈",
+   "ids": [
+    "AB006"
+   ],
+   "src": [
+    "features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "item": "메뉴 DMF0005 경로는 master/sales-site-project-model-01 인데 그 폴더의 화면 ID 는 DMF0005_01, DB 등록(프로그램, 컬럼, 버튼)은 DMF0005 임",
+   "rule": "배포 소스의 화면 ID 확인 필요. 분석 기준은 sales-site-project-model 폴더. 두 폴더는 화면 ID, 조회 조건 배치, 주석, 스타일이 다름"
+  },
+  {
+   "item": "대조표 __asis-mapping__.md 가 화면 폴더에 없음",
+   "rule": "AS-IS 소스와 TO-BE 소스를 직접 대조함. 대조표 작성 필요"
+  },
+  {
+   "item": "캡처는 2026-11-09 화면이라 2026-11-12 추가한 40 체크박스 2개가 없음",
+   "rule": "최신 화면으로 다시 캡처 필요"
+  },
+  {
+   "item": "MODEL_CHANGE 버튼 권한이 ADMIN, DM ADMIN, SCM PI Admin 외에 DM Planner, DM Planner (W/S), SCP Planner 에도 있음",
+   "rule": "AS-IS 는 3개 그룹만 사용. 40 체크박스도 같은 권한으로 표시됨. 권한 축소 여부 확인 필요"
+  },
+  {
+   "item": "82 신규 행 Sales Sync, 81 계열과 82 신규 행 BPMS Exist 가 AS-IS 는 Y, TO-BE 는 N 으로 저장됨",
+   "rule": "Sales Sync 는 TO-BE 입력 칸도 없음. 저장 기본값 확인 필요"
+  },
+  {
+   "item": "컬럼 메타에 없는 AS-IS 입력 컬럼: 81 Org.Name (Report), End Customer (Report), Project(S&OP Report), 양극재, Module Variant, 82 Cell Name, Description",
+   "rule": "저장 프로그램도 입력값을 받지 않음. 제외 결정 기록 미확인. 업무 담당 확인 필요"
+  },
+  {
+   "item": "AS-IS 81 조회의 JV Planner Site 제한이 TO-BE 조회 프로그램에 없음",
+   "rule": "JV Planner 그룹 사용 여부 확인 필요"
+  },
+  {
+   "item": "관리자 그룹 판정이 다름. Production 조회는 EDIT_YN Y 조건이 있고 Purchase 조회는 없음",
+   "rule": "상단은 편집 불가, 하단은 편집 가능인 사용자가 생김. 조건을 맞출지 확인 필요"
+  },
+  {
+   "item": "81 신규 등록의 ERP 전송 PR_DM_XIF_ERP_SITE_ITEM_S 호출이 2026-11-04 부터 막혀 있음",
+   "rule": "전송 시작 시점 확인 필요. 막힌 동안 등록한 건의 전송 방법 결정 필요"
+  },
+  {
+   "item": "Owner 확인에서 사용자 사용 여부 조건이 빠져 있음. AS-IS 는 사용 중인 사용자만 허용함",
+   "rule": "미사용 사용자 허용 여부 확인 필요"
+  },
+  {
+   "item": "하단 저장은 VMI LT 를 보내지 않아 같은 Sales Site, Model 의 VMI LT 가 0 으로 저장됨. AS-IS 도 같음",
+   "rule": "하단 저장에서 VMI LT 를 유지할지 확인 필요"
+  },
+  {
+   "item": "40 Application 은 제목에 별표가 있고 입력 구분은 O 임",
+   "rule": "저장 때 필수로 확인함. 입력 구분과 제목 표시를 맞출지 확인 필요"
+  },
+  {
+   "item": "컬럼 메타 시트는 9개이고 화면이 부르는 이름은 production, purchase 2개임",
+   "rule": "Division 별 시트(production_40 등)를 고르는 서버 처리와 Production, Purchase 시트 사용 여부 미확인"
+  },
+  {
+   "item": "셀 콤보 좁힘 파일 sales-site-project-model.gridCombos.ts 를 부르는 곳 없음",
+   "rule": "Sales Plant 좁힘은 다른 파일이 처리함. 삭제 여부 확인 필요"
+  },
+  {
+   "item": "End Customer 조회 조건 목록 수가 다름. Doc/verify/DMF0005/combo_oracle.json 기준 Division 40 AS-IS 1098건, TO-BE 1099건",
+   "rule": "데이터 차이인지 조회 조건 차이인지 미확인"
+  }
+ ]
+}

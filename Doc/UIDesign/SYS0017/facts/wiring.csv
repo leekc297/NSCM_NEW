@@ -1,0 +1,15 @@
+﻿sheet,btn,proc,params,write,read,source
+allReceiver,SEARCH,PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST,"user, dept",,"SCM_ADM_USER_M, SCM_MST_SSO_DEPT_INFO, SCM_MST_SSO_USER_INFO",Y
+main,DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,"activeFlag, useType, module, submodule, categoryId, categoryDesc, cycleClassCode, detailClassCode, sendTimeText, sendMinTimeText, active, createdBy, creationDate, lastUpdatedBy","SCM_ADM_RECIPIENT_ASSIGN, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE, SCM_ADM_RECIPIENT_SMS_ASSIGN",,Y
+main,INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,"useType, module, submodule, active",,SCM_ADM_RECIPIENT_LIST,Y
+main,SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,"activeFlag, useType, module, submodule, categoryId, categoryDesc, cycleClassCode, detailClassCode, sendTimeText, sendMinTimeText, active, createdBy, creationDate, lastUpdatedBy","SCM_ADM_RECIPIENT_ASSIGN, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE, SCM_ADM_RECIPIENT_SMS_ASSIGN",,Y
+main,SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,"useType, module, submodule, active",,SCM_ADM_RECIPIENT_LIST,Y
+message,DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,"activeFlag, useType, categoryId, language, title, content, createdBy, creationDate, lastUpdatedBy",SCM_ADM_RECIPIENT_MESSAGE,,Y
+message,INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,"useType, categoryId",,"SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE",Y
+message,SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,"activeFlag, useType, categoryId, language, title, content, createdBy, creationDate, lastUpdatedBy",SCM_ADM_RECIPIENT_MESSAGE,,Y
+message,SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,"useType, categoryId",,"SCM_ADM_LOOKUP_MASTER, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_ADM_RECIPIENT_LIST, SCM_ADM_RECIPIENT_MESSAGE",Y
+selReceiver,DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,"activeFlag, useType, categoryId, userId, createdBy, creationDate, lastUpdatedBy",SCM_ADM_RECIPIENT_ASSIGN,,Y
+selReceiver,SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,"activeFlag, useType, categoryId, userId, createdBy, creationDate, lastUpdatedBy",SCM_ADM_RECIPIENT_ASSIGN,,Y
+selReceiver,SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN,"useType, categoryId",,"SCM_ADM_RECIPIENT_ASSIGN, SCM_ADM_RECIPIENT_LIST, SCM_ADM_USER_M, SCM_MST_SSO_DEPT_INFO, SCM_MST_SSO_USER_INFO",Y
+sqlText,SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U,"useType, module, submodule, categoryId, sqlText, lastUpdatedBy",SCM_ADM_RECIPIENT_LIST,,Y
+sqlText,SEARCH,PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT,"useType, module, submodule, categoryId",,SCM_ADM_RECIPIENT_LIST,Y

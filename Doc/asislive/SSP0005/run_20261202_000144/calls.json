@@ -1,0 +1,634 @@
+{
+ "id": "SSP0005",
+ "window": [
+  "2026-12-02 00:01:44.603",
+  "2026-12-02 00:02:33.282"
+ ],
+ "source": "DbProfile_*.log (GSCM/_asis_local/04.WSL)",
+ "note": "시간 구간으로 자름 — 같은 시간대에 다른 AS-IS 사용자가 있으면 섞일 수 있음",
+ "mixed_risk": false,
+ "other_launchers": [],
+ "calls": [
+  {
+   "at": "2026-12-02 00:01:44.994",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 8,
+   "rows_kind": "DataSet rows",
+   "ms": 3.7,
+   "params": {
+    "Code": "MyDivision",
+    "Param1": "SCM PI Admin",
+    "Param2": "jaeuk.shin",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='MyDivision', @Param1='SCM PI Admin', @Param2='jaeuk.shin', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.012",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 17,
+   "rows_kind": "DataSet rows",
+   "ms": 4.9,
+   "params": {
+    "Code": "Company",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='Company', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.020",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 9,
+   "rows_kind": "DataSet rows",
+   "ms": 3.59,
+   "params": {
+    "Code": "LookupCommon",
+    "Param1": "WEEK_WORK_TIME",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='LookupCommon', @Param1='WEEK_WORK_TIME', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.348",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_GetGSCMSecurityACL",
+   "sp": "UP_FX_GetGSCMSecurityACL",
+   "caller": "GSCM.App.Common.DLL.UserInfo::GetSecurityACL",
+   "exec_type": "ExecuteDataSet",
+   "rows": 1,
+   "rows_kind": "DataSet rows",
+   "ms": 3.14,
+   "params": {
+    "GroupID": "SCM PI Admin",
+    "UserID": "jaeuk.shin",
+    "MenuID": "SSP0005"
+   },
+   "inline": "EXEC UP_FX_GetGSCMSecurityACL @GroupID='SCM PI Admin', @UserID='jaeuk.shin', @MenuID='SSP0005'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.376",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "",
+   "sp": "SELECT *",
+   "caller": "GSCM.Common.DLL.AppServiceSupport::GeneralExecuteQueryDataSet",
+   "exec_type": "ExecuteDataSet",
+   "rows": 874,
+   "rows_kind": "DataSet rows",
+   "ms": 18.48,
+   "params": {
+    "USER_ID": ""
+   },
+   "inline": "SELECT *  \n     FROM   SCM_CODE_LOOKUP_VALUE A WITH(NOLOCK)",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.589",
+   "service": "GSCM.SCP.Master.WSL",
+   "foxquery_id": "SCP.SCM0001_GET_SCP_PERIOD",
+   "sp": "SCM0001_GET_SCP_PERIOD",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 1,
+   "rows_kind": "DataSet rows",
+   "ms": 6.3,
+   "params": {
+    "p_from_date": "",
+    "p_offset_month": "",
+    "p_timezone": "AM073"
+   },
+   "inline": "EXEC SCM0001_GET_SCP_PERIOD @p_from_date='', @p_offset_month='', @p_timezone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.659",
+   "service": "GSCM.SCP.Analysis.WSL",
+   "foxquery_id": "SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "sp": "SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 435,
+   "rows_kind": "DataSet rows",
+   "ms": 20.67,
+   "params": {
+    "p_start_yyyymmdd": "20261201",
+    "p_end_yyyymmdd": "20271128"
+   },
+   "inline": "EXEC SCP0009_GET_SHEET_CALENDAR_3SPAN @p_start_yyyymmdd='20261201', @p_end_yyyymmdd='20271128'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.673",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 2,
+   "rows_kind": "DataSet rows",
+   "ms": 3.79,
+   "params": {
+    "p_program_id": "SSP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Shipment Working Day"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SSP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Shipment Working Day'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.684",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 17,
+   "rows_kind": "DataSet rows",
+   "ms": 3.34,
+   "params": {
+    "Code": "Company",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='Company', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.861",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuConnect",
+   "sp": "UP_FX_SaveMenuConnect",
+   "caller": "GSCM.App.Common.DLL.UserInfo::SaveMenuConnect",
+   "exec_type": "ExecuteNonQuery",
+   "rows": -1,
+   "rows_kind": "Affected rows",
+   "ms": 5.06,
+   "params": {
+    "MenuID": "Shipment Working Day",
+    "CnntCode": "0104001",
+    "UserID": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuConnect @MenuID='Shipment Working Day', @CnntCode='0104001', @UserID='jaeuk.shin'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:45.932",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_GetSearchCondition",
+   "sp": "UP_FX_GetSearchCondition",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 4.02,
+   "params": {
+    "GroupID": "SCM PI Admin",
+    "UserID": "jaeuk.shin",
+    "MenuID": "SSP0005"
+   },
+   "inline": "EXEC UP_FX_GetSearchCondition @GroupID='SCM PI Admin', @UserID='jaeuk.shin', @MenuID='SSP0005'",
+   "phase": "load"
+  },
+  {
+   "at": "2026-12-02 00:01:54.256",
+   "service": "GSCM.SCP.Analysis.WSL",
+   "foxquery_id": "SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "sp": "SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 435,
+   "rows_kind": "DataSet rows",
+   "ms": 16.7,
+   "params": {
+    "p_start_yyyymmdd": "20261201",
+    "p_end_yyyymmdd": "20271128"
+   },
+   "inline": "EXEC SCP0009_GET_SHEET_CALENDAR_3SPAN @p_start_yyyymmdd='20261201', @p_end_yyyymmdd='20271128'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:01:54.269",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 2,
+   "rows_kind": "DataSet rows",
+   "ms": 3.88,
+   "params": {
+    "p_program_id": "SSP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Shipment Working Day"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SSP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Shipment Working Day'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:01:54.278",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 17,
+   "rows_kind": "DataSet rows",
+   "ms": 3.36,
+   "params": {
+    "Code": "Company",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='Company', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:01:54.740",
+   "service": "GSCM.SSP.Plan.WSL",
+   "foxquery_id": "SSP.SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "sp": "SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 374.08,
+   "params": {
+    "p_from_yyyymmdd": "20261201",
+    "p_to_yyyymmdd": "20271128",
+    "p_division_id": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+    "p_company_id": "AE00",
+    "debug_mode": "F"
+   },
+   "inline": "EXEC SSP0005_GET_SHIPMENT_WORKING_DAY @p_from_yyyymmdd='20261201', @p_to_yyyymmdd='20271128', @p_division_id='81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG', @p_company_id='AE00', @debug_mode='F'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:01:54.945",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuExecutionLog",
+   "sp": "UP_FX_SaveMenuExecutionLog",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 82.64,
+   "params": {
+    "p_menu_id": "SSP0005",
+    "p_log_type": "FIND",
+    "p_log_cnt": "",
+    "p_db_time": "0.4",
+    "p_ui_time": "0.109",
+    "p_user_id": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuExecutionLog @p_menu_id='SSP0005', @p_log_type='FIND', @p_log_cnt='', @p_db_time='0.4', @p_ui_time='0.109', @p_user_id='jaeuk.shin'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:05.016",
+   "service": "GSCM.SCP.Analysis.WSL",
+   "foxquery_id": "SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "sp": "SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 435,
+   "rows_kind": "DataSet rows",
+   "ms": 14.96,
+   "params": {
+    "p_start_yyyymmdd": "20261020",
+    "p_end_yyyymmdd": "20271014"
+   },
+   "inline": "EXEC SCP0009_GET_SHEET_CALENDAR_3SPAN @p_start_yyyymmdd='20261020', @p_end_yyyymmdd='20271014'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:05.028",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 2,
+   "rows_kind": "DataSet rows",
+   "ms": 4.1,
+   "params": {
+    "p_program_id": "SSP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Shipment Working Day"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SSP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Shipment Working Day'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:05.056",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 17,
+   "rows_kind": "DataSet rows",
+   "ms": 4.36,
+   "params": {
+    "Code": "Company",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='Company', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:05.389",
+   "service": "GSCM.SSP.Plan.WSL",
+   "foxquery_id": "SSP.SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "sp": "SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 247.39,
+   "params": {
+    "p_from_yyyymmdd": "20261020",
+    "p_to_yyyymmdd": "20271014",
+    "p_division_id": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+    "p_company_id": "AE00",
+    "debug_mode": "F"
+   },
+   "inline": "EXEC SSP0005_GET_SHIPMENT_WORKING_DAY @p_from_yyyymmdd='20261020', @p_to_yyyymmdd='20271014', @p_division_id='81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG', @p_company_id='AE00', @debug_mode='F'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:05.602",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuExecutionLog",
+   "sp": "UP_FX_SaveMenuExecutionLog",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 86.89,
+   "params": {
+    "p_menu_id": "SSP0005",
+    "p_log_type": "FIND",
+    "p_log_cnt": "",
+    "p_db_time": "0.255",
+    "p_ui_time": "0.117",
+    "p_user_id": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuExecutionLog @p_menu_id='SSP0005', @p_log_type='FIND', @p_log_cnt='', @p_db_time='0.255', @p_ui_time='0.117', @p_user_id='jaeuk.shin'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:14.937",
+   "service": "GSCM.SCP.Analysis.WSL",
+   "foxquery_id": "SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "sp": "SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 435,
+   "rows_kind": "DataSet rows",
+   "ms": 17.94,
+   "params": {
+    "p_start_yyyymmdd": "20260820",
+    "p_end_yyyymmdd": "20270814"
+   },
+   "inline": "EXEC SCP0009_GET_SHEET_CALENDAR_3SPAN @p_start_yyyymmdd='20260820', @p_end_yyyymmdd='20270814'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:14.950",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 2,
+   "rows_kind": "DataSet rows",
+   "ms": 4.35,
+   "params": {
+    "p_program_id": "SSP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Shipment Working Day"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SSP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Shipment Working Day'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:14.987",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 17,
+   "rows_kind": "DataSet rows",
+   "ms": 3.95,
+   "params": {
+    "Code": "Company",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='Company', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:15.388",
+   "service": "GSCM.SSP.Plan.WSL",
+   "foxquery_id": "SSP.SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "sp": "SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 321.19,
+   "params": {
+    "p_from_yyyymmdd": "20260820",
+    "p_to_yyyymmdd": "20270814",
+    "p_division_id": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+    "p_company_id": "AE00",
+    "debug_mode": "F"
+   },
+   "inline": "EXEC SSP0005_GET_SHIPMENT_WORKING_DAY @p_from_yyyymmdd='20260820', @p_to_yyyymmdd='20270814', @p_division_id='81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG', @p_company_id='AE00', @debug_mode='F'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:15.584",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuExecutionLog",
+   "sp": "UP_FX_SaveMenuExecutionLog",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 74.71,
+   "params": {
+    "p_menu_id": "SSP0005",
+    "p_log_type": "FIND",
+    "p_log_cnt": "",
+    "p_db_time": "0.33",
+    "p_ui_time": "0.108",
+    "p_user_id": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuExecutionLog @p_menu_id='SSP0005', @p_log_type='FIND', @p_log_cnt='', @p_db_time='0.33', @p_ui_time='0.108', @p_user_id='jaeuk.shin'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:24.788",
+   "service": "GSCM.SCP.Analysis.WSL",
+   "foxquery_id": "SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "sp": "SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 434,
+   "rows_kind": "DataSet rows",
+   "ms": 18.81,
+   "params": {
+    "p_start_yyyymmdd": "20260520",
+    "p_end_yyyymmdd": "20270514"
+   },
+   "inline": "EXEC SCP0009_GET_SHEET_CALENDAR_3SPAN @p_start_yyyymmdd='20260520', @p_end_yyyymmdd='20270514'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:24.803",
+   "service": "GSCM.SCM.Master.WSL",
+   "foxquery_id": "SCM.SCM_SYS_GET_SPREAD_TITLE",
+   "sp": "SCM_SYS_GET_SPREAD_TITLE",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 2,
+   "rows_kind": "DataSet rows",
+   "ms": 4.16,
+   "params": {
+    "p_program_id": "SSP0005",
+    "p_user_id": "jaeuk.shin",
+    "p_sheet_name": "Shipment Working Day"
+   },
+   "inline": "EXEC SCM_SYS_GET_SPREAD_TITLE @p_program_id='SSP0005', @p_user_id='jaeuk.shin', @p_sheet_name='Shipment Working Day'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:24.834",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "SystemManager.UP_FX_GetCommonDataList",
+   "sp": "UP_FX_GetCommonDataList",
+   "caller": "GSCM.App.Common.DLL.CommonData::GetCommonDataList",
+   "exec_type": "ExecuteDataSet",
+   "rows": 17,
+   "rows_kind": "DataSet rows",
+   "ms": 3.94,
+   "params": {
+    "Code": "Company",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "Param4": "",
+    "Param5": "",
+    "TimeZone": "AM073"
+   },
+   "inline": "EXEC UP_FX_GetCommonDataList @Code='Company', @Param1='', @Param2='', @Param3='', @Param4='', @Param5='', @TimeZone='AM073'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:25.222",
+   "service": "GSCM.SSP.Plan.WSL",
+   "foxquery_id": "SSP.SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "sp": "SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 304.93,
+   "params": {
+    "p_from_yyyymmdd": "20260520",
+    "p_to_yyyymmdd": "20270514",
+    "p_division_id": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+    "p_company_id": "AE00",
+    "debug_mode": "F"
+   },
+   "inline": "EXEC SSP0005_GET_SHIPMENT_WORKING_DAY @p_from_yyyymmdd='20260520', @p_to_yyyymmdd='20270514', @p_division_id='81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG', @p_company_id='AE00', @debug_mode='F'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:25.437",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuExecutionLog",
+   "sp": "UP_FX_SaveMenuExecutionLog",
+   "caller": "",
+   "exec_type": "ExecuteDataSet",
+   "rows": 0,
+   "rows_kind": "DataSet rows",
+   "ms": 79.29,
+   "params": {
+    "p_menu_id": "SSP0005",
+    "p_log_type": "FIND",
+    "p_log_cnt": "",
+    "p_db_time": "0.312",
+    "p_ui_time": "0.126",
+    "p_user_id": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuExecutionLog @p_menu_id='SSP0005', @p_log_type='FIND', @p_log_cnt='', @p_db_time='0.312', @p_ui_time='0.126', @p_user_id='jaeuk.shin'",
+   "phase": "find"
+  },
+  {
+   "at": "2026-12-02 00:02:31.320",
+   "service": "GSCM.BizService.WSL",
+   "foxquery_id": "MenuContainer.UP_FX_SaveMenuConnect",
+   "sp": "UP_FX_SaveMenuConnect",
+   "caller": "GSCM.App.Common.DLL.UserInfo::SaveMenuConnect",
+   "exec_type": "ExecuteNonQuery",
+   "rows": -1,
+   "rows_kind": "Affected rows",
+   "ms": 5.72,
+   "params": {
+    "MenuID": "Shipment Working Day",
+    "CnntCode": "0104002",
+    "UserID": "jaeuk.shin"
+   },
+   "inline": "EXEC UP_FX_SaveMenuConnect @MenuID='Shipment Working Day', @CnntCode='0104002', @UserID='jaeuk.shin'",
+   "phase": "find"
+  }
+ ]
+}

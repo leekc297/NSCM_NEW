@@ -1,6 +1,6 @@
 # SCP0005 · SCP0005_GET_DISTRIBUTION_HISTORY_ROUTEID ↔ PKG_SCP0005.P_SCP0005_GET_ROUTE_HIST
 
-- 실행: 2026-11-27 10:52:31
+- 실행: 2026-11-30 22:16:44
 - 파라미터: `{"p_route_id": "7490"}`
 - 종류: GET
 - 빈 인자 p_route_id = 같은 화면 본 조회 SCP0005_GET_DISTRIBUTION_ROUTE 결과 칸 route_id 값(차등 검증 호출 #5 실측 인자로 AS-IS 25행 · TO-BE 25행 다시 조회 · 양쪽 공통 값 25개 중 AS-IS 첫 행 · T547)

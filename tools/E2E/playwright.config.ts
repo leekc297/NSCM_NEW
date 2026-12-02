@@ -24,6 +24,24 @@ import * as path from 'node:path';
     wrapped.__nscmRetry = true;
     realFs[name] = wrapped;
   }
+  // 2026-12-02: Playwright JSON 보고서는 results.json 을 fs.promises.writeFile 로 쓴다(위 동기 함수 재시도가 걸리지 않음 · 11-30 22:11 SCP0005 crud 시험 통과 뒤 쓰기 실패). 코드 목록·횟수는 같고 대기만 await
+  const realFsp = realFs.promises as Record<string, unknown>;
+  for (const name of ['writeFile', 'copyFile']) {
+    const orig = realFsp[name] as ((...a: unknown[]) => Promise<unknown>) & { __nscmRetry?: boolean };
+    if (typeof orig !== 'function' || orig.__nscmRetry) continue;
+    const wrapped = async function (this: unknown, ...a: unknown[]) {
+      for (let i = 0; ; i++) {
+        try { return await orig.apply(this, a); } catch (e) {
+          const code = String((e as { code?: string }).code || '');
+          if (i >= 8 || !RETRY_CODES.has(code)) throw e;
+          if (i === 0) console.log(`[파일 쓰기 재시도] promises.${name} ${String(a[0]).slice(-80)} — ${code}`);
+          await new Promise((r) => setTimeout(r, 250 * (i + 1)));
+        }
+      }
+    } as typeof orig;
+    wrapped.__nscmRetry = true;
+    realFsp[name] = wrapped;
+  }
 }
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'e2e.config.json'), 'utf8').replace(/^\uFEFF/, ''));
 const results = process.env.E2E_RESULTS || cfg.resultsDir;

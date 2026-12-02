@@ -1,0 +1,30 @@
+{
+  "id": "20261201142446_SELF",
+  "at": "2026-12-01T14:24:46+09:00",
+  "ms": 1796102686977,
+  "source": "self",
+  "status": "pending",
+  "sig": "toolhealth_scan.py tn 쓰기 판별이 scan_io.write_json 호출을 쓰기로 셈",
+  "title": "toolhealth_scan.py T6 쓰기 판별이 scan_io.write_json 호출을 쓰기로 셈",
+  "evidence": "toolhealth_scan.py write_line 은 open 쓰기 모드, WRITE_ATTR, WRITE_MOD 만 보고 write_json 이름 호출을 세지 않음. 2026-12-01 14:23 측정에서 write_json 적용 뒤 T6 92 → 91, 빠진 키 T6|tools/Harness/verify/gen_candidate_scan.py|argv. write_json 을 쓰는 다른 탐지기 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan)도 t6_check 가 None 이며, 이 8개 중 옵션 검사가 있어 None 인지 여부는 미확인",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py",
+    "tools/Harness/verify/gen_candidate_scan.py"
+  ],
+  "before_after": "전: write_json 호출을 쓰기로 세지 않아 T6 검출이 사라짐. 후: write_line 이 ast.Name write_json 호출과 scan_io.write_json 속성 호출을 쓰기로 셈, --selftest 에 사례 1건 추가. gen_candidate_scan.py main 은 모르는 옵션이면 도움말을 내고 종료 코드 2",
+  "verify": "toolhealth_scan.py --selftest, gen_candidate_scan.py --selftest, write_json 호출이 있고 옵션 검사가 없는 시험 소스에서 t6_check 결과가 None 이 아님, 반영 전후 T6 건수와 새 키를 기록",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

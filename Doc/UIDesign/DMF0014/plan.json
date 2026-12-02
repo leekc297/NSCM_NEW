@@ -1,0 +1,77 @@
+{
+ "id": "DMF0014",
+ "name": "Customer FCST Upload",
+ "menuPath": "Demand > Demand Plan > Customer FCST Upload",
+ "route": "demand/demand-plan/customer-fcst-upload",
+ "asisId": "DMF0014",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 12:30",
+ "fp": "9f80ccad5bb8bcf5",
+ "captures": [
+  {
+   "file": "captures/DMF0014.png",
+   "from": "Doc/UserManual/DM/captures/DMF0014.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.module.scss",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.tsx",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.module.scss",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.constant.ts",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/customer-fcst-upload.types.ts",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/index.ts",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/useCustomerFcstUploadStore.ts",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/utils/customer-fcst-upload.api.ts",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/utils/customer-fcst-upload.excelForm.ts",
+  "nscm-fe/features/demand/src/pages/customer-fcst-upload/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/demand/src/pages/customer-fcst-upload",
+ "docs": [
+  "Doc/asisfacts/screens/DMF0014/DMF0014_summary.md",
+  "Doc/asislive/DMF0014/latest.json",
+  "Doc/verify/DMF0014/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PR_GET_DAY_RANGE.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PR_DM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_PR_DM_PLN_CUST_FCST_TO_MKT_FCST_40.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PKG_DMF0014.P_PR_DM_CUST_ITEM_MAPPING.sql",
+  "Doc/UIDesign/DMF0014/facts/procs/PR_DM_PLN_MKT_FCST_MAKE_CUST_FCST.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0014.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 15,
+  "E": 12,
+  "S": 10,
+  "B": 6,
+  "P": 3,
+  "M": 8,
+  "L": 6
+ },
+ "tobeCounts": {
+  "W": 10,
+  "B": 10,
+  "G": 1,
+  "M": 12,
+  "E": 22,
+  "P": 4,
+  "R": 7
+ },
+ "wiring": 10,
+ "noSource": []
+}

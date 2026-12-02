@@ -1,0 +1,150 @@
+{
+  "id": "20261201014606_SELF",
+  "at": "2026-12-01T01:46:06+09:00",
+  "ms": 1796057166285,
+  "source": "self",
+  "status": "applied",
+  "sig": "checker_defect_scan.py 재측정 대기 판정이 원장 파일 수정 시각을 판정 시각으로 써서 원장 n칸 정리만 해도 고친 결함 행이 다시 탐지됨",
+  "title": "checker_defect_scan.py 재측정 대기 판정이 원장 파일 수정 시각을 판정 시각으로 써서, 원장 1칸 정리만 해도 고친 결함 행이 다시 탐지됨",
+  "evidence": "입력 S16|W|G|CHECKER(T717, 세션 28b90713, T667·T687 보완). checker_defect_scan.py:114~119 measured_at 의 judge = verify_ledger.csv 수정 시각. SCP0111 원장은 11-28 18:16:12 에 T-34703d0c 증거 칸 1개만 고쳐짐(_ENGINE_MASTER.md:1921, 개선안 20261128180645_SELF_2 이력 '바꾼 줄 1 · 재판정 미실행'). 커밋 f55e5fe33(11-19)과 비교해 1,795행 중 1행만 다름. 마지막 판정은 _timing.csv judge.py 11-19 13:15:35. judge 시각을 11-19 13:16 으로 바꿔 읽기 실행하니 5행이 재측정 대기로 바뀜: V-62b9458a·V-b960f6a2(K2, T667), V-85b94d3a(K3, T667MS1), V-198950ce·EG-ac3a715e(T687). checker_scan.json(11-30 23:15:37)의 K2 2행과 K3 1행이 전부 SCP0111 행임. judge.py:3869~3882 는 같은 조각을 지우므로 다시 판정하면 남지 않는 문구임. level L2.",
+  "targets": [
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/verify/checker_defect_scan.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: judge 시각 = 원장 파일 수정 시각. 변경 후: judge.py 가 원장을 쓴 직후(:3883~3886 뒤) Doc/verify/<ID>/judge_at.json {at} 을 씀(쓰기 실패는 경고만, 판정 결과에 영향 없음). measured_at 은 judge_at.json 의 at → _timing.csv 마지막 judge.py 행(run_at 날짜 + start, start 가 run_at 시각보다 앞서면 다음 날, + sec) → 원장 수정 시각 순으로 judge 를 정함. 원장 수정 시각이 앞 두 값보다 늦어도 쓰지 않음. 지금 원장 58개 중 11-26 뒤 수정된 것은 DMF0042, SCP0005, SCP0111 이고 앞 2개는 _timing.csv judge.py 시각과 이어져 값이 같음. 판정 기준과 원장은 바꾸지 않음.",
+  "verify": "python tools/Harness/verify/checker_defect_scan.py --selftest ALL PASS(시험 추가: judge_at 우선, _timing.csv 자정 넘김 2026-11-26 17:39:50/00:27:43 → 11-27, 둘 다 없으면 원장 시각, 원장만 나중에 고친 경우 judge 시각 유지). 임시 경로 --out 스캔에서 SCP0111 K2 2 → 0, K3 1 → 0, 재측정 대기 +5행, 다른 화면 탐지 행 수와 묶음 수 변화 없음. python tools/Harness/verify/judge.py 컴파일과 기존 judge_*_selftest 통과. 탐지기 실행 결과 JSON 생성. python tools/Harness/verify/session_work_scan.py 에서 CHECKER 가 W 에 없음(covered). python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "judge.py 의 judge_at.json 쓰기와 measured_at 변경을 되돌리고 Doc/verify/*/judge_at.json 을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T06:26:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:27:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2935, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:23:53), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0626"
+    },
+    {
+      "at": "2026-12-01T06:27:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T06:38:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T06:38:24+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 python tools/Harness/verify/engine_selfcheck.py PASS (engine_selfcheck.py 전체는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음. VMO 게이트가)"
+    },
+    {
+      "at": "2026-12-01T06:38:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 실행 못 함 1건. 2026-12-01 06:27~06:30 실행. checker_defect_scan --selftest 43건 ALL PASS → 48건 ALL PASS. 임시 경로 스캔 반영 전 'K2 2행/1화면 · K3 1행/1화면 · K5 22행/4화면 · 미검증 묶음 15개' → 반영 뒤 'K2 0행/0화면 · K3 0행/0화면 · K5 22행/4화면 · 미검증 묶음 15개'. 재측정 대기 5,364 → 5,369행. judge_popup 22/22 → 22/22, judge_e4f1 11/11 → 11/11, judge_lockfile  · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-01T06-27-16_20261201014606SELF_claude_orch.log",
+      "sec": 154,
+      "costUsd": 1.419744,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/judge.py",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|CHECKER",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796073974733,
+  "autoFp": "b67fa771bb",
+  "applyStartMs": 1796074036274,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음. VMO 게이트가 실행",
+      "status": "open",
+      "at": "2026-12-01T06:29:54+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T06:29:54+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0626",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796074704677,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 tools/Harness/verify/checker_defect_scan.py --selftest: 반영 전 43건 ALL PASS → 반영 뒤 48건 ALL PASS. 추가 5건: judge_at.json 우선(원장이 더 늦어도), _timing.csv 자정 넘김 11-27 00:27:46, 둘 다 없으면 원장 시각, 원장만 나중에 고침 = 11-19 13:16:03 유지, 못 읽는 judge_at.json = _timing.csv 시각"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "checker_defect_scan.py --out 임시 경로 before.json, after.json 비교: SCP0111 K2 2 → 0, K3 1 → 0. 재측정 대기 5,364 → 5,369(T667 167 → 169, T667MS1 74 → 75, T687 292 → 294, 바뀐 화면 SCP0111 뿐). K5 22행/4화면 동일, 묶음 15 → 15 내용 same"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -m py_compile judge.py, checker_defect_scan.py 오류 없음. judge_popup_selftest 22/22, judge_e4f1_selftest 11/11, judge_lockfile_selftest ALL PASS(반영 전후 같음). judge_at.json 쓰기 블록을 원문에서 떼어 실행: 쓰기 {\"at\": \"2026-12-01 06:29:12\"}, 폴더 없으면 [WARN] 만 찍고 예외 없음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "checker_defect_scan.py --out 임시 경로 after.json 생성: 원장 58개, 119,506행, K2 0행, K3 0행. .vibe/orch/selfcheck/checker_scan.json 은 다시 만들지 않음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "session_work_scan.py --out 임시 경로: W 0개, CHECKER status covered. 이 파일은 다른 안이 반영 중이라 실행 시점(06:28:48) 코드 기준. G 4개에 G|CHECKER 있음(기대에 없는 항목)"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음. VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/judge.py",
+      "tools/Harness/verify/checker_defect_scan.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-01 06:27~06:30 실행. checker_defect_scan --selftest 43건 ALL PASS → 48건 ALL PASS. 임시 경로 스캔 반영 전 'K2 2행/1화면 · K3 1행/1화면 · K5 22행/4화면 · 미검증 묶음 15개' → 반영 뒤 'K2 0행/0화면 · K3 0행/0화면 · K5 22행/4화면 · 미검증 묶음 15개'. 재측정 대기 5,364 → 5,369행. judge_popup 22/22 → 22/22, judge_e4f1 11/11 → 11/11, judge_lockfile ALL PASS → ALL PASS. session_work_scan 반영 전 미측정 → 반영 뒤 W 0개, CHECKER covered",
+    "note": "judge.py 쓰기는 time 모듈을 씀(main() 의 datetime 은 e2e_results.json 이 있을 때만 들어오는 지역 이름). 쓰기 예외는 전부 경고만 함. measure 시각의 폴백(e2e_results.json 없으면 원장 수정 시각)은 그대로 둠. 개선안 근거와 다른 점: SCP0111 밖 8화면(SCP0028, SCP0096, SSP0005, SSP0014, SSP0015, SSP0021, SSP0023, SSP0060)의 판정 시각도 원장 수정 시각보다 앞으로 바뀜. 탐지 행, 묶음, 재측정 대기 행 변화 없음. judge.py 실화면 전체 실행은 하지 않음(원장이 바뀜). 결함 번호 T760 등록. 문서 줄바꿈 종전 유지(_checker_defects.md CRLF, _ENGINE_MASTER.md LF)",
+    "followups": []
+  },
+  "snap": "prop_20261201014606_SELF"
+}

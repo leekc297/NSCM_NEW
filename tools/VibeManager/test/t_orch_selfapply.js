@@ -3,12 +3,14 @@
 //   게이트에서 새로 어긋나면 대상 파일 복원 · 설치 폴더는 그대로 · 반영 실패 기록
 //   사용: node test/t_orch_selfapply.js <VibeManager 폴더>
 const path = require('path'); const fs = require('fs'); const os = require('os'); const cp = require('child_process');
+// 개선안 20261130112708_SELF_2: 시험 전체를 Windows 짧은 날짜 형식 dd/MM/yyyy 로 돌려 CHANGELOG 절 일자가 yyyy-MM-dd 로 남는지 봄
+{ const x0 = cp.execFileSync; cp.execFileSync = function (f, a, o) { return f === 'reg' && (a || []).includes('sShortDate') ? '    sShortDate    REG_SZ    dd/MM/yyyy\r\n' : x0.call(this, f, a, o); }; }
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'selfapply-')); const vibeDir = path.join(root, '.vibe'); const inst = path.join(root, 'installed');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const R = rel => fs.readFileSync(path.join(root, rel), 'utf8'); const NL = String.fromCharCode(10);
 const A0 = "module.exports = { value: 1 };\n";
-W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: false } })); // ①~⑦ = 진단 고리 없이 종전 재시도 경로 · ⑧ 에서 켬
+W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: false } })); // ①~⑦ = 진단 고리 없이 종전 재시도 경로 · ⑧ 에서 켬
 W('tools/VibeManager/a.js', A0); W('tools/VibeManager/package.json', '{"name":"x"}'); W('tools/VibeManager/quick.json', '{"groups":[]}'); W('tools/VibeManager/steps.json', '{"steps":[]}');
 W('tools/VibeManager/CHANGELOG.md', '## (판 번호 없음, VM 저장소) 종전 절 (2026-11-19 10:00)\n- 내용\n');
 fs.mkdirSync(path.join(root, 'tools', 'VibeManager', 'test'), { recursive: true }); fs.copyFileSync(path.join(dir, 'test', 'run_all.js'), path.join(root, 'tools', 'VibeManager', 'test', 'run_all.js'));
@@ -55,10 +57,12 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
   chk('백업: 저장소 .bak_<날짜>_self<시각> · 설치본 같은 태그', baks(path.join(root, 'tools', 'VibeManager'), /^a\.js\.bak_\d{8}_self\d{4}$/).length >= 1 && baks(inst, /^a\.js\.bak_\d{8}_self\d{4}$/).length === 1, baks(inst, /bak/).join(','));
   const cl = R('tools/VibeManager/CHANGELOG.md'); const head = cl.split(NL)[0];
   chk('CHANGELOG 맨 위 절: 제목 · 개선안 id · 확인 · 미확인 · 되돌리기', /^## \(판 번호 없음, VM 저장소 \+ 설치 폴더\) VMO 자가 보완: a\.js 값 2 로 변경 \(\d{4}-\d\d-\d\d \d\d:\d\d\)$/.test(head) && cl.includes(`개선안 ${a.id} 승인`) && /- 확인\(\d\d:\d\d 실행\): 구문 검사 1개 파일 통과, 시험 1\/1개 파일 통과/.test(cl) && /- 미확인: VS Code 실화면/.test(cl) && /- 되돌리기: .*a\.js\.bak_\d{8}_self\d{4}/.test(cl) && cl.includes('종전 절'), head);
+  { const pat = require(path.join(dir, 'date-fmt')).pattern(); const us = /\n- 사용자\(([^)]*)\): 개선안/.exec(cl); // 개선안 20261130112708_SELF_2
+    chk('CHANGELOG 절: Windows 형식 dd/MM/yyyy 에서도 사용자(일자) = yyyy-MM-dd HH:mm', pat === 'dd/MM/yyyy' && !!us && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(us[1]), JSON.stringify([pat, us && us[1]])); }
   // ③ 되돌리기: 저장소 · 설치 폴더 복원 · 되돌림 절
   const rv = im.revert(a.id, '사용자'); pr = im.get(a.id);
   chk('되돌리기: 저장소 · 설치 폴더 반영 전 내용 · 상태 승인 대기', rv.ok && R('tools/VibeManager/a.js') === A0 && fs.readFileSync(path.join(inst, 'a.js'), 'utf8') === A0 && pr.status === 'pending', JSON.stringify(rv));
-  chk('되돌림 절 추가', /^## \(판 번호 없음, VM 저장소 \+ 설치 폴더\) VMO 자가 보완 되돌림: /.test(R('tools/VibeManager/CHANGELOG.md')));
+  chk('되돌림 절 추가', /^## \(판 번호 없음, VM 저장소 \+ 설치 폴더\) VMO 자가 보완 되돌림: [^\n]* \(\d{4}-\d\d-\d\d \d\d:\d\d\)\n- 사용자\(\d{4}-\d\d-\d\d \d\d:\d\d\): /.test(R('tools/VibeManager/CHANGELOG.md')));
   // ④ 사건에서 나온 종전 개선안은 종전 절차 그대로(게이트 · 복사 없음)
   const b = im.add({ title: '다른 안', evidence: '근거', targets: ['tools/VibeManager/a.js'], sig: 'other' }, 'incident'); setMode('good'); await im.approve(b.id, '사용자'); const pb = im.get(b.id);
   chk('종전 개선안: 게이트 · 설치 폴더 복사 없음', pb.status === 'applied' && !pb.gate && fs.readFileSync(path.join(inst, 'a.js'), 'utf8') === A0 && fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').trim().split(NL).pop() === 'good|plain');
@@ -93,7 +97,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
   fs.utimesSync(newLog, days(9), days(9)); { const x = im.get(c1.id); x.autoWaitMs = 0; im.save(x); } au = await sc.autoApplyNext(false); p1 = im.get(c1.id);
   chk('7일이 지나면 남은 로그도 삭제 · 반영 완료', !fs.existsSync(newLog) && p1.status === 'applied' && p1.history.some(h => /반영 완료, 생성물 삭제/.test(h.what)), JSON.stringify(p1.history.map(h => h.what)));
   // ⑥ 하루 상한: Claude 로 반영을 시도한 건만 센다(삭제는 제외) · 건너뛴 사유는 상태에 남는다 · 0 = 상한 없음
-  const gatedN = im.list().filter(x => x.gated).length; const cfgW = n => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: n } }));
+  const gatedN = im.list().filter(x => x.gated).length; const cfgW = n => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: n } }));
   cfgW(gatedN); const c4 = im.add({ title: 'a.js 값 3 으로', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'a-3' }, 'self');
   n0 = callsN(); au = await sc.autoApplyNext(false); const sk = sc.status().autoSkip;
   chk('상한 = 시도 건수 = 건너뜀 · Claude 호출 없음 · 사유와 대기 건수 · 삭제 건 세지 않음', gatedN >= 2 && au.skipped && new RegExp(`하루 상한 ${gatedN}건 도달`).test(au.skipped) && au.waiting === 1 && !!au.nextAt && callsN() === n0 && sk && sk.skipped === au.skipped && im.get(c4.id).status === 'pending' && im.list().filter(x => x.gated).length === gatedN, JSON.stringify([gatedN, au, sk && sk.skipped]));
@@ -109,7 +113,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     fs.writeFileSync(af, 'module.exports = { value: 2 };' + NL); }
   // ⑧ 반영 실패 자동 해결(2026-11-20): 실패한 안 → 원인 진단(Claude 읽기 전용) → revise = 고친 안을 새로 올려 자동 반영 · retry = 같은 안 다시 · stop = 사람 확인
   { const rp = t => fs.writeFileSync(path.join(vibeDir, 'repair.txt'), t);
-    W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: 0, selfRepairEnabled: true } }));
+    W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: 0, selfRepairEnabled: true } }));
     for (const x of im.list()) if (x.status === 'apply-failed') { x.reason = '시험 정리'; im.save(x); } // 앞 시험의 실패 안은 대상에서 뺀다
     const f1 = im.add({ title: 'a.js 값 음수 3', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'a-neg-x' }, 'self');
     setMode('bad'); let au = await sc.autoApplyNext(false); chk('준비: 반영 실패', au.id === f1.id && im.get(f1.id).status === 'apply-failed');
@@ -128,6 +132,10 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
       chk('다시 시도 뒤 또 실패 = 반영 실패 상태', im.get(f5.id).status === 'apply-failed', im.get(f5.id).status);
       rp('stop'); const r5 = await sc.repairFailedNext(false); const p5 = im.get(f5.id);
       chk('다시 시도 뒤 또 실패한 안 = 다시 진단(이번 판단 stop · 사람 확인 필요)', r5.id === f5.id && r5.decision === 'stop' && p5.needsUser === true && p5.retryN === 1, JSON.stringify([r5, p5.retryN])); }
+    // 개선안 20261130104057_SELF_2: 재진단 뒤 '반영 실패 진단' 줄만 있으면 새 실패 아님, 새 반영 실패 줄이 있으면 다시 진단
+    { const f6 = im.add({ title: 'a.js 값 음수 8', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'a-neg-u' }, 'self'); const D = s => `2026-11-27T${s}+09:00`; const set = extra => { const x = im.get(f6.id); Object.assign(x, { status: 'apply-failed', retryN: 1, repair: { at: D('10:05:00'), decision: 'retry' }, history: [{ at: D('10:00:00'), by: 'VMO', what: '반영 실패. 검증 실패' }, { at: D('10:05:01'), by: 'VMO', what: '반영 실패 진단: 환경 문제로 판단해 다시 시도' }].concat(extra) }); im.save(x); };
+      rp('stop'); set([]); const a = await sc.repairFailedNext(false); chk('재진단 뒤 진단 줄만 있음 = 다시 진단하지 않음', a.none === true && im.get(f6.id).repair.decision === 'retry', JSON.stringify(a));
+      set([{ at: D('11:00:00'), by: 'VMO', what: '반영 실패. 게이트 실패' }]); const b = await sc.repairFailedNext(false); chk('재진단 뒤 새 반영 실패 = 다시 진단', b.id === f6.id && b.decision === 'stop', JSON.stringify(b)); }
     const f3 = im.add({ title: 'a.js 값 음수 5', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'a-neg-z' }, 'self'); setMode('bad'); await sc.autoApplyNext(false);
     rp('stop'); rr = await sc.repairFailedNext(false); const p3 = im.get(f3.id);
     chk('stop: 사람 확인 필요 표시 · 업무 말 설명 · 다시 진단하지 않음', rr.decision === 'stop' && p3.needsUser === true && !!p3.plain && (await sc.repairFailedNext(false)).none === true, JSON.stringify([rr, p3.needsUser]));
@@ -223,7 +231,18 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     const s1 = im.add({ title: 'hook 등록 시험', evidence: 'x', targets: T172, before_after: 'b', sig: 'session-test' }, 'review'); calls0 = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
     const rs1 = await im.approve(s1.id, '사용자'); const y1 = im.get(s1.id); const calls1 = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0;
     chk('승인 경로: hook, settings 대상 = Claude 호출 없음 · userHold · 세션 반영 필요 · 반영 실패 아님', rs1.session === true && calls1 === calls0 && y1.userHold === true && /세션 반영 필요/.test(y1.needsApproval || '') && y1.status === 'pending' && !y1.history.some(h => /^반영 실패/.test(h.what)), JSON.stringify({ rs1, st: y1.status }));
-    y1.reason = '시험 정리'; y1.status = 'rejected'; im.save(y1);
+    // 개선안 20261130154210_SELF: 사람 승인 = approvedWait, 승인 이력, 승인됨 표시를 남김(lastBlock 이 같아도). 자동 승인은 남기지 않음
+    const okN = y => y.history.filter(h => h.what === '승인' && h.by === '사용자').length, soN = y => y.history.filter(h => /^세션 반영 필요/.test(h.what)).length, NOTE = '승인됨. Claude Code 세션에서 반영';
+    chk('세션 전용 안 사람 승인 = approvedWait · 승인 이력 1건 · 승인됨 표시', !!y1.approvedWait && y1.approvedWait.by === '사용자' && okN(y1) === 1 && soN(y1) === 1 && y1.waitNote === NOTE, JSON.stringify({ aw: y1.approvedWait, n: y1.waitNote }));
+    await im.approve(s1.id, '사용자'); const y2 = im.get(s1.id);
+    chk('세션 전용 안 다시 승인 = 이력 1건 유지 · 처음 승인 시각 유지', okN(y2) === 1 && soN(y2) === 1 && !!y1.approvedWait && y2.approvedWait.ms === y1.approvedWait.ms, JSON.stringify(y2.history.slice(-3)));
+    await im.approve(s1.id, 'VMO 자동(게이트 통과 조건)'); const y3 = im.get(s1.id); chk('사람 승인 뒤 자동 승인 = 승인 유지 · 승인됨 표시 유지', !!y3.approvedWait && y3.approvedWait.by === '사용자' && y3.waitNote === NOTE);
+    const s2 = im.add({ title: 'hook 등록 시험 2', evidence: 'x', targets: ['.claude/hooks/zz_sess.js'], before_after: 'b', sig: 'session-test2' }, 'review');
+    await im.approve(s2.id, 'VMO 자동(게이트 통과 조건)'); const a1 = im.get(s2.id); chk('세션 전용 안 자동 승인 = approvedWait 없음 · 세션 반영 필요 표시', !a1.approvedWait && okN(a1) === 0 && a1.waitNote === '세션 반영 필요(사용자 승인)' && a1.userHold === true);
+    const rs2 = await im.approve(s2.id, '사용자'); const a2 = im.get(s2.id); chk('자동으로 막힌 뒤(lastBlock 같음) 사람 승인 = 승인 저장 · 막힘 이력 1건', rs2.session === true && rs2.ok === false && !!a2.approvedWait && okN(a2) === 1 && soN(a2) === 1 && a2.waitNote === NOTE && a2.status === 'pending', JSON.stringify({ rs2, h: a2.history }));
+    const pidS = await im.pumpApprovals(); const callsS = fs.existsSync(path.join(vibeDir, 'calls.txt')) ? fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').length : 0; chk('세션 전용 승인은 승인 대기열이 고르지 않음 · Claude 호출 없음', pidS !== s1.id && pidS !== s2.id && callsS === calls0, JSON.stringify({ pidS }));
+    a2.reason = '시험 정리'; a2.status = 'rejected'; delete a2.approvedWait; im.save(a2);
+    y3.reason = '시험 정리'; y3.status = 'rejected'; delete y3.approvedWait; im.save(y3);
     // S-Z 20차: DB MODE 에서 nscm-be 대상 승인 = Claude 호출 없음 · 반영 전 사본(snap) 없음 · userHold · UI/DB MODE 면 막지 않음
     const hjF = path.join(root, 'tools', 'Harness', 'harness.json'); const hj0 = fs.readFileSync(hjF, 'utf8'); const hj = JSON.parse(hj0); hj.repairScope = 'DB_ONLY'; fs.writeFileSync(hjF, JSON.stringify(hj));
     W('nscm-be/logs/z.log.bak_20261123_self1121', 'Z');

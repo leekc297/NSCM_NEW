@@ -1,0 +1,145 @@
+{
+  "id": "20261130120626_SELF",
+  "at": "2026-11-30T12:06:26+09:00",
+  "ms": 1796007986395,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch userrule.js addrule 첫 원장 읽기와 다시 읽기가 실패하면 빈 원장으로 다시 씀",
+  "title": "orch-userrule.js addRule: 첫 원장 읽기와 다시 읽기가 실패하면 빈 원장으로 다시 씀",
+  "evidence": "tools/VibeManager/orch-userrule.js ledger() 는 readJson 실패 때 { about: '', items: [] } 를 돌려줌. 다시 읽기(L2)도 실패하면 L 이 그 빈 값으로 남고 writeJson 이 원장 전체를 1건으로 덮어씀. 코드 읽기로 확인, 실행 재현은 미검증",
+  "targets": [
+    "tools/VibeManager/orch-userrule.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_webview_kit.js"
+  ],
+  "before_after": "user_rules.json 이 있는데 읽기나 JSON 해석이 실패하면 addRule 이 쓰지 않고 errlog 에 남기고 { error } 를 돌려줌. 부르는 곳(orch-usercheck.js learn)이 id 없음을 처리하는지 같이 확인",
+  "verify": "node --check tools/VibeManager/orch-userrule.js · node tools/VibeManager/test/t_orch_userrule.js",
+  "rollback": "tools/VibeManager/orch-userrule.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T05:27:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T05:27:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2875, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:25:46), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0527"
+    },
+    {
+      "at": "2026-12-01T05:27:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 05:28:49",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201052848_SELF"
+    },
+    {
+      "at": "2026-12-01T05:35:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2896, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-userrule.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T05:35:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-01 05:27:46): CHECK_OK, t_orch_userrule.js 18건 ALL PASS. 소스를 고치기 전 새 시험 6건을 더해 실행: 5건 FAIL(깨진 JSON, 빈 파일, 읽기 전부 실패 = {id:R1,dup:false} / items 가 배열이 아님 = L.items.find is not a function / 다시 읽기만 실패 = {id:R3,dup:false}), SOME FAIL → 반영 뒤(05:28:19): CHECK_OK, 24건 ALL PASS, TEST_EXIT_0, 실패  · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-01T05-27-34_20261130120626SELF_claude_orch.log",
+      "sec": 70,
+      "costUsd": 0.8356949,
+      "files": [
+        "tools/VibeManager/orch-userrule.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_userrule.js",
+        "tools/VibeManager/test/t_orch_worklist.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:04+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104103_SELF_2",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_webview_kit.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796070425526,
+  "autoFp": "54aa5f2c5e",
+  "applyStartMs": 1796070453808,
+  "verifyJudge": {
+    "at": "2026-12-01T05:28:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2896, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0527",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-userrule.js"
+  ],
+  "appliedMs": 1796070929365,
+  "synced": [
+    "orch-userrule.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-userrule.js → CHECK_OK. node tools/VibeManager/test/t_orch_userrule.js → ALL PASS, TEST_EXIT_0 (PASS 24건)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-userrule.js",
+      "tools/VibeManager/test/t_orch_userrule.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 05:27:46): CHECK_OK, t_orch_userrule.js 18건 ALL PASS. 소스를 고치기 전 새 시험 6건을 더해 실행: 5건 FAIL(깨진 JSON, 빈 파일, 읽기 전부 실패 = {id:R1,dup:false} / items 가 배열이 아님 = L.items.find is not a function / 다시 읽기만 실패 = {id:R3,dup:false}), SOME FAIL → 반영 뒤(05:28:19): CHECK_OK, 24건 ALL PASS, TEST_EXIT_0, 실패 표본 5건은 {error} 이고 파일 내용 그대로. 관련 시험(05:28:28): t_orch_ccwork.js ALL PASS, t_fs_retry.js ALL PASS, t_webview_kit.js ALL PASS. doc_style.py orch-userrule.js 위반 0 → 0('orch-userrule.js | 문장 34 | 위반 0 |'). 줄바꿈 LF 유지",
+    "note": "t_fs_retry.js, t_orch_ccwork.js, t_webview_kit.js 는 고칠 것이 없어 실행만 함. 전체 시험 run_all.js 는 실행하지 않음(VMO 게이트). learn 의 id 없음 처리 확인 결과 = 예외는 없으나 rules++ 로 세고 untilMs 가 넘어감, 대상 밖이라 followups 에 적음. user_rules.json 은 고치지 않음",
+    "followups": [
+      {
+        "title": "orch-usercheck.js learn: addRule 이 { error } 를 돌려줘도 새 규칙으로 세고 untilMs 를 넘김",
+        "evidence": "tools/VibeManager/orch-usercheck.js:1135 'if (a.dup) ruleDup++; else rules++;' 는 id 를 보지 않음. 원장을 못 읽어 규칙이 안 들어가도 rules 가 늘고, 1158행 meta.untilMs 와 1155행 rulesOnly 의 lastMs(1171행 backfill.untilMs)가 넘어가 그 프롬프트를 다시 읽지 않음. 코드 읽기로 확인, 실행 재현 미검증",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js",
+          "tools/VibeManager/test/t_orch_userrule.js"
+        ],
+        "before_after": "a.dup 아니면 rules++ → a.id 가 있을 때만 rules++, a.error 면 ruleFail 을 세고 lastResult 에 적음. 실패한 프롬프트의 규칙은 다음 학습 때 다시 넣을 수 있게 남김(소급은 실패 시 untilMs 를 넘기지 않음)",
+        "verify": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/t_orch_userrule.js(깨진 원장에서 learn = rules 0, 실패 건수 1 이상)",
+        "rollback": "tools/VibeManager/orch-usercheck.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130120626_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

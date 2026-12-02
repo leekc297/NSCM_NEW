@@ -174,7 +174,7 @@ def main():
     _mks = os.path.join(vd, 'master_sweep.csv')
     if os.path.exists(_mks):
         with open(_mks, encoding='utf-8-sig', newline='') as f:
-            mks = [x for x in csv.DictReader(f) if x.get('result') != 'NA']
+            mks = [x for x in csv.DictReader(f) if x.get('result') != 'NA' or x.get('kind') == 'ACTIVE_CAND']   # T806 활성 칸이 전부 빈 값인 표 = 해당없음 근거를 남김
     brl = []
     _brl = os.path.join(vd, 'sp_branch_lit.csv')
     if os.path.exists(_brl):

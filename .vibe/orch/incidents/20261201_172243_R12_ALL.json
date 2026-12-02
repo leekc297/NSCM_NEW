@@ -1,0 +1,29 @@
+{
+  "id": "20261201_172243_R12_ALL",
+  "at": "2026-12-01T17:22:43+09:00",
+  "ms": 1796113363461,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_spawn_logcap.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_spawn_logcap.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 12 · FAIL 1 · FAIL start(): 줄 40000개 빠짐, 잘림 없이 1번씩 줄 40001, 번호 39999 / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_spawn_logcap.js",
+    "file": "t_spawn_logcap.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-01T17:37:06+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

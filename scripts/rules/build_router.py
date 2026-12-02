@@ -16,6 +16,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 MASTER = os.path.join(ROOT, 'Doc', '_rules_consolidation', 'RULESET_MASTER.md')
 OUT_DIR = os.path.join(ROOT, 'Doc', '_rules_consolidation')
 HOOK_DIR = os.path.join(ROOT, 'Doc', '_rules_v2', 'hooks')
+BAD_ARGS = [x for x in sys.argv[1:] if x.startswith('-') and x != '--check']
+if BAD_ARGS:
+    sys.stdout.reconfigure(errors='replace')   # cp949 콘솔에 없는 글자
+    print(__doc__)
+    sys.exit(0 if set(BAD_ARGS) <= {'-h', '--help'} else 2)
 CHECK_ONLY = '--check' in sys.argv
 
 def read(p):

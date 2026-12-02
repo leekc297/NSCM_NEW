@@ -1,0 +1,11 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0001,msgMgmt,MSG_ID,Message ID,1,Y,Y,Y,Y,,S,,100,N
+SYS0001,msgMgmt,MSG_NM_KO,Korean,2,Y,Y,Y,Y,,M, ,250,N
+SYS0001,msgMgmt,MSG_NM_EN,English,3,Y,Y,Y,Y,,O, ,250,N
+SYS0001,msgMgmt,MSG_NM_CN,Chinese,4,Y,Y,Y,Y,,O, ,250,N
+SYS0001,msgMgmt,MSG_TP_CD,Type,5,Y,Y,Y,Y,,M,FPComboBox,100,N
+SYS0001,msgMgmt,USE_YN,Active,6,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0001,msgMgmt,CREATED_BY,Created By,7,Y,Y,Y,Y,,S, ,120,N
+SYS0001,msgMgmt,CREATION_DATE,Creation Date,8,Y,Y,Y,Y,,S, ,200,N
+SYS0001,msgMgmt,LAST_UPDATED_BY,Last Updated By,9,Y,Y,Y,Y,,S, ,120,N
+SYS0001,msgMgmt,LAST_UPDATE_DATE,Last Update Date,10,Y,Y,Y,Y,,S, ,200,N

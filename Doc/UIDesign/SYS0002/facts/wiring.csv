@@ -1,0 +1,3 @@
+﻿sheet,btn,proc,params,write,read,source
+userMgmt,SAVE,PKG_SYS0002.SYS0002_SAVE_MAIN_DATA,"data, sesUserId","SCM_ADM_USER_GR_MPG_M, SCM_ADM_USER_GR_UNIT_AUTH_MPG_M, SCM_ADM_USER_M",SCM_MST_SSO_USER_INFO,Y
+userMgmt,SEARCH,PKG_SYS0002.SYS0002_GET_MAIN_DATA,"user, department, group, useYn, sesLangCd",,"SCM_ADM_USER_GR_MPG_M, SCM_ADM_USER_M, SCM_MST_SSO_DEPT_INFO",Y

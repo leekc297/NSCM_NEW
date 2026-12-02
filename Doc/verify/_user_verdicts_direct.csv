@@ -140,7 +140,6 @@ SCP0005,V-36e6b5c0,PASS,스냅샷 승인 Doc\verify\SCP0005\snap\golden\헤더_D
 SSP0014,V-37ad8c90,PASS,스냅샷 승인 Doc\verify\SSP0014\snap\golden\헤더_Shipment_Model_PIC.txt@5e0833a1 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 03:34
 SCP0028,V-fec82507,PASS,스냅샷 승인 Doc\verify\SCP0028\snap\golden\버튼_Div_40.aria.yml@4fb3129b — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 03:37
 SCP0028,V-1b8ca1fb,PASS,스냅샷 승인 Doc\verify\SCP0028\snap\golden\헤더_Shipment_Lot_Size.txt@144ab924 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 03:37
-SSP0005,V-34e1b890,PASS,스냅샷 승인 Doc\verify\SSP0005\snap\golden\헤더_Shipment_Working_Day.txt@a3a91030 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 05:08
 SSP0014,V-fe0f17f8,PASS,스냅샷 승인 Doc\verify\SSP0014\snap\golden\화면샷_1920.png@e2666f7f — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 07:09
 SSP0014,V-e3dd4ef7,PASS,스냅샷 승인 Doc\verify\SSP0014\snap\golden\화면샷_1366.png@d696a072 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 07:09
 SCP0028,V-deb43a3b,PASS,스냅샷 승인 Doc\verify\SCP0028\snap\golden\화면샷_1920.png@6b8394b4 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 07:14
@@ -150,7 +149,6 @@ SCP0005,V-f8f04705,PASS,스냅샷 승인 Doc\verify\SCP0005\snap\golden\화면�
 SSP0005,V-735f7065,PASS,스냅샷 승인 Doc\verify\SSP0005\snap\golden\화면샷_1920.png@3849b613 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 09:02
 SSP0005,V-dc1a965d,PASS,스냅샷 승인 Doc\verify\SSP0005\snap\golden\화면샷_1366.png@835dc8a6 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 09:02
 SCP0028,V-a788a765,PASS,스냅샷 승인 Doc\verify\SCP0028\snap\golden\조회조건_Div_40.aria.yml@c70c7cce — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-20 09:34
-SCP0028,V-db0f51c6,PASS,스냅샷 승인 Doc\verify\SCP0028\snap\golden\팝업_Model.aria.yml@084ff693 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-25 02:03
 SSP0014,V-808a747c,PASS,스냅샷 승인 Doc\verify\SSP0014\snap\golden\팝업_Model_Nickname.aria.yml@71bba2b7 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-25 02:11
 DMF0042,V-cb5e41ff,PASS,스냅샷 승인 Doc\verify\DMF0042\snap\golden\조회조건_Div_40.aria.yml@63a6567d — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-26 23:28
 DMF0042,V-fc0cb051,PASS,스냅샷 승인 Doc\verify\DMF0042\snap\golden\헤더_Biz_Plan.txt@5d58a243 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-26 23:28
@@ -158,3 +156,5 @@ DMF0042,V-4d13b877,PASS,스냅샷 승인 Doc\verify\DMF0042\snap\golden\팝업_M
 DMF0042,V-c4ccd2db,PASS,스냅샷 승인 Doc\verify\DMF0042\snap\golden\팝업_Owner.aria.yml@70d03ea4 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-26 23:28
 DMF0042,V-109d28e2,PASS,스냅샷 승인 Doc\verify\DMF0042\snap\golden\화면샷_1920.png@56d47563 — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-26 23:28
 DMF0042,V-ea1e43ee,PASS,스냅샷 승인 Doc\verify\DMF0042\snap\golden\화면샷_1366.png@c1d8285b — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-11-26 23:28
+SCP0028,V-db0f51c6,PASS,스냅샷 승인 Doc\verify\SCP0028\snap\golden\팝업_Model.aria.yml@552e870f — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-12-01 21:37
+SSP0005,V-34e1b890,PASS,스냅샷 승인 Doc\verify\SSP0005\snap\golden\헤더_Shipment_Working_Day.txt@69cc406a — CheckList 자동 승인: snap_validate OK·NA 수신본,사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove),2026-12-02 00:07

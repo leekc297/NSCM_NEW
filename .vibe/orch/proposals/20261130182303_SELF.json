@@ -1,0 +1,154 @@
+{
+  "id": "20261130182303_SELF",
+  "at": "2026-11-30T18:23:03+09:00",
+  "ms": 1796030583623,
+  "source": "self",
+  "status": "applied",
+  "sig": "부하 기록에 db 정지 표본 redo 로그 전환 대기 을 넣고 같은 시험 느려짐 묶음에 구간별 증가와 db 정지 시간을 붙임",
+  "title": "부하 기록에 DB 정지 표본(redo 로그 전환 대기)을 넣고, 같은 시험 느려짐 묶음에 구간별 증가와 DB 정지 시간을 붙임",
+  "evidence": "입력 P4|SCP0005|26-11-27 10:39|tests. 시험 80개 중 11:04:13~11:06:02, 11:11:43~11:14:36 과 겹친 17개는 중앙값 4.29(증가 947초), 안 겹친 63개는 1.93(증가 1,357초, 읽기 54개 853초와 차례 9개 504초). BE 로그 nscm-be/logs/nscm.20261127.log 11:04:25 → 11:06:02, 11:12:12 → 11:13:33 간격, DB 이력의 'log file switch (checkpoint incomplete)'로 확인(2026-11-30 18:21 조회). 지금 기록은 CPU, 메모리, 프로세스만 있음(tools/Harness/verify/e2e_shard.py:643 LOAD_COLS, 651 _PS_LOAD). 주석 639~640행이 'PC 부하인지 서버 응답인지 구분 못 함'을 만든 이유로 적었으나 DB 값은 없음. chkspeed_scan.py:238~239 P4 samples 는 시험별 초만 적어 로그인 응답, 조회, 본문 중 어디가 늘었는지 없음. 이번 진단은 손으로 BE 로그와 DB 이력을 열어야 했고 DB 이력은 11-22 이후만 남음(dba_hist_snapshot 최소 11-22 00:00)",
+  "targets": [
+    "tools/Harness/verify/e2e_shard.py",
+    "tools/Harness/verify/chkspeed_scan.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 부하 표본 = CPU, 여유 메모리, 프로세스. P4 samples = 시험별 전후 초. 후: (1) LOAD_COLS 끝에 db_wait_n(v$session type='USER', status='ACTIVE', wait_class<>'Idle' 세션 수), db_logsw_n(event like 'log file switch%' 세션 수), db_ms(조회 소요)를 더함. 조회 문은 2026-11-30 18:22 실측 20ms. 접속은 표본기 시작 때 1번만 하고 이어 쓴다(새 로그인은 sys.user$ 갱신 8btyg0wy808ch 이 같은 대기에 걸리므로 표본마다 접속하면 안 됨). call_timeout 5초, 접속 정보 없음이나 실패 = 빈 칸(미측정), 표본 스레드는 계속. 요약 줄에 'DB 정지 표본 n개(최대 세션 수)'를 더함. (2) 이어 쓰기(append)일 때 기존 파일 머리글이 새 LOAD_COLS 와 다르면 옛 파일을 load_samples_<시각>.csv 로 옮기고 새로 씀. (3) chkspeed_scan.py P4 samples 앞에 두 실행의 구간별 합(login, open, search, body 와 parts 의 login.post) 전후와 늘어난 초를 1줄, load_samples.csv 에 실행 구간의 db_logsw_n>0 표본이 있으면 'DB 정지 표본 n개'를 1줄 더함(없으면 칸 없음 = 미측정). 판정, 시험 수, 작업자 기준, 시간 제한은 바꾸지 않음. _ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 1줄(시각은 date 실행값)",
+  "verify": "1) python tools/Harness/verify/e2e_shard.py --selftest ALL PASS(추가 시험: 새 칸 순서, DB 실패 = 빈 칸이고 표본 계속, 옛 머리글 파일 이어 쓰기 때 옮김), python tools/Harness/verify/engine_selfcheck.py PASS 2) python tools/Harness/verify/chkspeed_scan.py --selftest ALL PASS(추가 시험: P4 구간별 합 줄, DB 정지 줄 있음과 없음) 3) chkspeed_scan.py 실행 뒤 SCP0005 P4 묶음 key 와 count 80 이 종전과 같음 4) 다음 SCP0005 CheckList 뒤 load_samples.csv 의 db 칸이 채워지고 같은 P4 묶음이 없어졌는지 확인. 그 전에는 효과 미측정",
+  "rollback": "e2e_shard.py, chkspeed_scan.py 를 반영 전 사본으로 되돌림. 새 칸이 있는 load_samples.csv 는 열 이름으로 읽는 chkspeed_scan.py:224~229 가 그대로 읽음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "원인 1건(11-27 10:39 실행)의 시간을 구분하는 기록이 없음. 같은 대기의 다른 CheckList 실행 재발 2건 이상은 미확인",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:19:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T10:27:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1019"
+    },
+    {
+      "at": "2026-12-01T10:27:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T10:40:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T10:40:38+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v4 4) 다음 SCP0005 CheckList 뒤 load_samples.csv 의 db 칸이 채워지고 같은 P4 묶음이 없어졌는지 확인. (다음 실행이 있어야 확인) / v1 1) python tools/Harness/verify/e2e_shard.py --selftest ALL PASS(추가 시험: 새 칸 순서, DB 실패 = 빈 칸이고 표본 계속, 옛 머리글 파일 이어 쓰기 때 옮김) (실행한 부분: python tools/Harness/verify/e2e_shard.py --selftest )"
+    },
+    {
+      "at": "2026-12-01T10:40:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-01 10:28~10:31. e2e_shard.py --selftest 'ALL PASS' → 'ALL PASS'. chkspeed_scan.py --selftest 'ALL PASS' → 'ALL PASS'. SCP0005 11-27 재현 P4 count 80 → 80, 반영 뒤 samples 첫 줄 '구간별 합(시험 80개): 로그인 272 → 1065초(+793), 화면 열기 500 → 812초(+312), 조회 284 → 922초(+638), 본문 1977 → 2538초(+561), 로그인 응답 18 → 415 · 변경 15개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0045/edit_expect.csv, Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv, Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T10-27-59_20261130182303SELF_claude_orch.log",
+      "sec": 220,
+      "costUsd": 1.4617958000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/AsisLive/asis_live_cell_facts.py",
+        "tools/AsisLive/asis_live_proof_answers.py",
+        "tools/AsisLive/asis_live_proof_targets.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "P4|SCP0005|26-11-27 10:39|tests",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796087957212,
+  "autoFp": "cce89f3d05",
+  "applyStartMs": 1796088478452,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) 다음 SCP0005 CheckList 뒤 load_samples.csv 의 db 칸이 채워지고 같은 P4 묶음이 없어졌는지 확인.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-01T10:31:44+09:00"
+    },
+    {
+      "n": 1,
+      "text": "1) python tools/Harness/verify/e2e_shard.py --selftest ALL PASS(추가 시험: 새 칸 순서, DB 실패 = 빈 칸이고 표본 계속, 옛 머리글 파일 이어 쓰기 때 옮김), python tools/Harness/verify/engine_selfcheck.py PASS",
+      "why": "실행한 부분: python tools/Harness/verify/e2e_shard.py --selftest 반영 전 ALL PASS(10:28) → 반영 뒤 ALL PASS(10:30, 새 칸 순서, DB 실패 = 빈 칸이고 표본 계속, 옛 머리글 파일 옮김 포함). 실행하지 않은 부분: engine_selfcheck.py 전체는 묶음 지시로 실행 금지(V",
+      "status": "open",
+      "at": "2026-12-01T10:31:44+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T10:31:44+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1019",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796089238926,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실행한 부분: python tools/Harness/verify/e2e_shard.py --selftest 반영 전 ALL PASS(10:28) → 반영 뒤 ALL PASS(10:30, 새 칸 순서, DB 실패 = 빈 칸이고 표본 계속, 옛 머리글 파일 옮김 포함). 실행하지 않은 부분: engine_selfcheck.py 전체는 묶음 지시로 실행 금지(VMO 게이트에서 1회 실행)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/chkspeed_scan.py --selftest 반영 전 ALL PASS → 반영 뒤 ALL PASS(P4 구간별 합 줄, DB 정지 줄 있음, 0건, 칸 없음, 구간 기록 없음 시험 포함)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "chkspeed_scan.py --out 실행: SCP0005 P4 묶음은 반영 전에도 목록에 없음(11-30 22:07 전체 실행이 생김). 전체 묶음 7개 key와 count 전후 같음(비교 결과 True 7). 11-27 10:39 이하 실행만 넣은 재현: key P4|SCP0005|26-11-27 10:39|tests, count 80 → 80"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "효과 미측정. _ENGINE_MASTER.md 10:31 줄에 '다음 SCP0005 CheckList 전까지 효과 미측정'으로 적음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/e2e_shard.py",
+      "tools/Harness/verify/chkspeed_scan.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-01 10:28~10:31. e2e_shard.py --selftest 'ALL PASS' → 'ALL PASS'. chkspeed_scan.py --selftest 'ALL PASS' → 'ALL PASS'. SCP0005 11-27 재현 P4 count 80 → 80, 반영 뒤 samples 첫 줄 '구간별 합(시험 80개): 로그인 272 → 1065초(+793), 화면 열기 500 → 812초(+312), 조회 284 → 922초(+638), 본문 1977 → 2538초(+561), 로그인 응답 18 → 415초(+397)'. chkspeed_scan 전체 '묶음 7개 · P1 2 · P2 1 · P3 1 · P5 3', 전후 key와 count 같음. 실제 DB 부하 표본 3개(6초 간격): db 칸 ',,,' / '2,0,29' / '1,0,15', 요약 'DB 정지 표본 0개(최대 0세션, 잰 표본 2개)'. py_compile 2파일 오류 0",
+    "note": "engine_selfcheck.py 전체와 v4(다음 SCP0005 CheckList)는 실행하지 않음. db_logsw_n 조건에 state = 'WAITING' 추가(끝난 대기 제외). 실DB 접속은 조회만 함"
+  },
+  "snap": "prop_20261130182303_SELF"
+}

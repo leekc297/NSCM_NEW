@@ -1,0 +1,29 @@
+{
+  "id": "20261201174743_SELF",
+  "at": "2026-12-01T17:47:43+09:00",
+  "ms": 1796114863682,
+  "source": "self",
+  "status": "pending",
+  "sig": "oracle 검증쿼리 일괄 실행 파일에 끝난 쿼리 건너뛰기 추가 여부 확인",
+  "title": "Oracle 검증쿼리 일괄 실행 파일에 끝난 쿼리 건너뛰기 추가 여부 확인",
+  "evidence": "R315 규칙 문구 '끝난 케이스는 건너뜀'. 현재 일괄 실행 파일은 다시 실행하면 결과 파일을 덮어씀",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+  ],
+  "before_after": "다시 실행하면 쿼리 27개를 처음부터 실행 → 결과 파일이 끝난 쿼리는 건너뜀",
+  "verify": "생성한 일괄 실행 파일을 중간에 멈춘 뒤 다시 실행해 끝난 쿼리가 건너뛰어지는지 확인",
+  "rollback": "추가한 부분 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225443_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

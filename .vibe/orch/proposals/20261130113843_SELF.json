@@ -1,0 +1,136 @@
+{
+  "id": "20261130113843_SELF",
+  "at": "2026-11-30T11:38:43+09:00",
+  "ms": 1796006323542,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/ui_design.py|ui설계서에만개정이력첫시트를넣고같은생성기의분석서buildanalysis는",
+  "title": "사용자 지시 R299 같은 문제: tools/Docs/ui_design.py:1211 UI 설계서에만 개정이력 첫 시트를 넣고 같은 생성기의 분석서(build_analysis)는 첫 시트가 1.개요이며 작성자, 작성일이 들어가지 않음",
+  "evidence": "규칙 R299 \"Excel 설계 문서 생성기는 첫 장에 개정이력을 두고 항목은 기존 문서가 쓰는 개정이력 항목을 따름\" (원래 지시 2026-11-30 11:11 \"UI 설계서 제일 첫장에 개정이력 추가할게요. 개정이력 항목은 다른 에서 사용한 이력 찾아서 SAMPLE EXCEL 문서에 추가해주세요.\") · tools/Docs/ui_design.py:1211     if part == 'design':\n        old = prev_revisions(folder, prefix); rev_sheet(wb, D, old + [[f'{v}.0', D.plan['date'], ...",
+  "targets": [
+    "tools/Docs/ui_design.py"
+  ],
+  "before_after": "1211줄의 part 조건을 없애 분석서에도 prev_revisions, rev_sheet 를 적용함. 작성자, 작성일 없음 검사(1201줄)와 verify_book 의 첫 시트 검사(1176줄)도 두 문서에 적용함. UI 설계서의 확인 필요 시트 금지 검사와 본문 시트 수(분석서 5, 설계서 8)는 그대로 두고 test_ui_design.py 에 분석서 시험을 더함. 세션 1a09d305 가 고치는 파일이므로 고치기 직전에 다시 읽음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/ui_design.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:49:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T10:58:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1049"
+    },
+    {
+      "at": "2026-12-01T10:59:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T11:14:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T11:14:54+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체는 묶음 지시로 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일)"
+    },
+    {
+      "at": "2026-12-01T11:14:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-01 10:59:32~11:00:09. 반영 전 → 반영 뒤: python tools/Docs/ui_design.py selftest PASS 37 ALL PASS → PASS 41 ALL PASS(python -m py_compile 2파일 통과). 시험 자료의 분석서 시트 7개 → 8개, 첫 시트 1.개요 → 개정이력. 출력 줄 'PASS 분석서 첫 시트 개정이력, 항목과 첫 행 개정이력', 'PASS 분석서에 개정이력이 없으면 결과 검사 실패', 'PASS 분석서를 다시 만들면 앞 판 이력을 이어 적음', 'PA · 변경 9개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/ui_design.py.style.csv, tools/Docs/test_ui_design.py",
+      "log": ".vibe\\logs\\2026-12-01T10-59-05_20261130113843SELF_claude_orch.log",
+      "sec": 78,
+      "costUsd": 0.9043312000000001,
+      "files": [
+        "tools/Docs/make_docs.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/ui_design.py.style.csv",
+        "tools/Docs/test_ui_design.py",
+        "tools/Docs/ui_design.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T11:20:00+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T11:13:43+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "Excel 설계 문서 생성기는 첫 장에 개정이력을 두고 항목은 기존 문서가 쓰는 개정이력 항목을 따름 규칙을 tools/Docs/ui_design.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R299|tools/Docs/ui_design.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796089750925,
+  "autoFp": "622a50ebe3",
+  "applyStartMs": 1796090344708,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체는 묶음 지시로 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일이 아니어서 t_webview_syntax.js 해당 없음. 대신 python tools/Docs/ui_design.py selftest 실행: 반영 전 PASS 37, ALL PASS → 반영 뒤 PASS 41, ALL PASS, FAIL 0",
+      "status": "closed",
+      "at": "2026-12-01T11:00:29+09:00",
+      "closedAt": "2026-12-01T11:20:00+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T11:13:43+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T11:00:29+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1049",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796091294264,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체는 묶음 지시로 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일이 아니어서 t_webview_syntax.js 해당 없음. 대신 python tools/Docs/ui_design.py selftest 실행: 반영 전 PASS 37, ALL PASS → 반영 뒤 PASS 41, ALL PASS, FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/ui_design.py",
+      "tools/Docs/test_ui_design.py"
+    ],
+    "verify_result": "2026-12-01 10:59:32~11:00:09. 반영 전 → 반영 뒤: python tools/Docs/ui_design.py selftest PASS 37 ALL PASS → PASS 41 ALL PASS(python -m py_compile 2파일 통과). 시험 자료의 분석서 시트 7개 → 8개, 첫 시트 1.개요 → 개정이력. 출력 줄 'PASS 분석서 첫 시트 개정이력, 항목과 첫 행 개정이력', 'PASS 분석서에 개정이력이 없으면 결과 검사 실패', 'PASS 분석서를 다시 만들면 앞 판 이력을 이어 적음', 'PASS 작성자 입력이 없으면 분석서를 만들지 않음'. 새 시험을 백업 소스(bak_20261201_self1049)로 돌리면 'FAIL 분석서 첫 시트 개정이력, 항목과 첫 행 1.개요', 이어서 KeyError 'Worksheet 개정이력 does not exist'로 끝남(나머지 새 시험 3건은 백업 소스로 미실행). 백업 대비 ui_design.py 추가 4줄, 삭제 5줄. 두 파일 CR 0, 0x08 0",
+    "note": "run_all.js 전체 미실행. 편집 직전 ui_design.py 는 백업과 cmp 차이 없음. test_ui_design.py 는 targets 에 없으나 before_after 에 적힌 대상이라 고침(백업 없음, 되돌릴 때 추가한 시험 4건을 지움). 실제 화면 분석서는 생성하지 않음. 개정이력 없는 기존 v1.0 분석서를 같은 이름으로 다시 만들면 첫 이력이 '최초 작성'으로 적힘. doc_style 은 반영 뒤 ui_design.py 위반 2건, 이번 추가 줄의 문장 아님"
+  },
+  "snap": "prop_20261130113843_SELF"
+}

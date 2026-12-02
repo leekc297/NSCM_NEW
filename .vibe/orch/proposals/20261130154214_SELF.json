@@ -1,0 +1,197 @@
+{
+  "id": "20261130154214_SELF",
+  "at": "2026-11-30T15:42:14+09:00",
+  "ms": 1796020934786,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch usercheck.js|반영안된개선안감지un가자동반영대상만봄승인한core안과승인뒤userhold",
+  "title": "사용자 지시 R305 같은 문제: tools/VibeManager/orch-usercheck.js:148 반영 안 된 개선안 감지(U3)가 자동 반영 대상만 봄. 승인한 core 안과 승인 뒤 userHold 가 된 안, apply-failed 승인 건은 사유 없이 ",
+  "evidence": "규칙 R305 \"사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림\" (원래 지시 2026-11-30 13:40 \"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.\") · tools/VibeManager/orch-usercheck.js:148 const pendAll = x.proposals.filter(p => p.status === 'pending' && x.now - (p.ms || 0) > (x.cfg.selfLightMin || 10) * 6 * 60000).filter(p => !held(p)).filter(p => { const e = elig(p); return e.ok && e.",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "approvedWait 가 있고 status 가 pending 또는 apply-failed 인 안을 따로 셈. 시작 기준 시간(orch 설정, 기본 30분)을 넘고 approvedWait.why 와 waitNote 가 없거나 nextMs 가 지났으면 fail 1건(key S13|U3|approvedWait, 안 id, 경과 분). 사유가 있으면 warn",
+  "verify": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-usercheck.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T09:41:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T09:48:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3032, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0941"
+    },
+    {
+      "at": "2026-12-01T09:48:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 09:51:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201095103_SELF"
+    },
+    {
+      "at": "2026-12-01T10:14:21+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_agent.js 실패: exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082)"
+    },
+    {
+      "at": "2026-12-01T10:14:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-01T10:14:21+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManag (run_all.js 는 묶음 규칙상 실행하지 않음(다른 안의 편집이 섞임, VMO 게이트가 1회 실행). 실)"
+    },
+    {
+      "at": "2026-12-01T10:14:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 09:49:58): node --check SYNTAX_OK, t_orch_usercheck.js 결과 줄 284개 ALL PASS, doc_style 문장 230 위반 0. 반영 뒤(09:50:31~09:50:40): node --check SYNTAX_OK, t_orch_usercheck.js ALL PASS(새 시험 8건 포함), doc_style 문장 235 위반 0. 새 판정의 출력 줄을 끈 채 같은 시험을 돌리면 새 시험 6건 FAIL(항목이 없어야 하는 2건은 통과). 줄바꿈은 orch-us · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T09-48-44_20261130154214SELF_claude_orch.log",
+      "sec": 132,
+      "costUsd": 1.3502652,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/Harness/verify/scan_io.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T10:40:00+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T10:39:39+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림 규칙을 tools/VibeManager/orch-usercheck.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R305|tools/VibeManager/orch-usercheck.js",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796085702688,
+  "autoFp": "85a4e2da22",
+  "applyStartMs": 1796086123595,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 규칙상 실행하지 않음(다른 안의 편집이 섞임, VMO 게이트가 1회 실행). 실행한 부분: node --check orch-usercheck.js, t_orch_usercheck.js 통과(SYNTAX_OK). t_orch_usercheck.js ALL PASS. t_usercheck_u17_u28, t_orch_userrule",
+      "status": "closed",
+      "at": "2026-12-01T09:51:04+09:00",
+      "closedAt": "2026-12-01T10:40:00+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T10:39:39+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T09:51:04+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0941",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796087661768,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 규칙상 실행하지 않음(다른 안의 편집이 섞임, VMO 게이트가 1회 실행). 실행한 부분: node --check orch-usercheck.js, t_orch_usercheck.js 통과(SYNTAX_OK). t_orch_usercheck.js ALL PASS. t_usercheck_u17_u28, t_orch_userrule, t_orch_selfcheck_eligible, t_u33_consult, t_orch_ladder, t_orch_propstate ALL PASS. 웹뷰 파일 아니라 t_webview_syntax.js 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 09:49:58): node --check SYNTAX_OK, t_orch_usercheck.js 결과 줄 284개 ALL PASS, doc_style 문장 230 위반 0. 반영 뒤(09:50:31~09:50:40): node --check SYNTAX_OK, t_orch_usercheck.js ALL PASS(새 시험 8건 포함), doc_style 문장 235 위반 0. 새 판정의 출력 줄을 끈 채 같은 시험을 돌리면 새 시험 6건 FAIL(항목이 없어야 하는 2건은 통과). 줄바꿈은 orch-usercheck.js LF, t_orch_usercheck.js CRLF(편집 전과 같음)",
+    "followups": [
+      {
+        "title": "승인 대기 안의 다음 시도 시각이 새로 적히지 않아 U3 approvedWait 가 사유 있는 안도 fail 로 올림",
+        "evidence": "orch-improve.js:885 noteSkipped 는 approvedWait.why 가 같으면 저장하지 않음. 888 은 에이전트가 바쁘면 noteSkipped 앞에서 끝남. nextMs 는 기록 시각 + 15초(519행 pumpMs)라 같은 사유로 막힌 안(세션 전용, DB MODE)은 30분 뒤 지남으로 판정됨",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_improve.js"
+        ],
+        "before_after": "noteSkipped 와 에이전트 바쁨 때 사유가 같아도 nextMs 가 지났으면 nextMs 만 새로 적음(저장은 10분에 1회 이하). 이력은 늘리지 않음",
+        "verify": "node --check tools/VibeManager/orch-improve.js · node tools/VibeManager/test/t_orch_improve.js",
+        "rollback": "tools/VibeManager/orch-improve.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ],
+    "note": "기준 시간은 orch.approvedStartMin(기본 30분)으로 orch-usercheck.js cfg() 기본값에 둠. warn 은 key S13|U3|approvedQueue 로 따로 냄(같은 key 는 1건으로 묶여 fail 과 함께 나올 수 없음). 종전 자동 반영 대상 판정(stuckProp, propQueue)은 바꾸지 않음"
+  },
+  "snap": "prop_20261130154214_SELF"
+}

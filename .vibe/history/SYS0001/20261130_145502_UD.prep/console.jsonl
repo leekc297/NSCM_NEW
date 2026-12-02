@@ -1,0 +1,10 @@
+{"t":1796018102847,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py prep SYS0001\n","cls":"cmd"}}
+{"t":1796018104051,"m":{"type":"out","stream":"task","text":"== SYS0001: AS-IS - (AS-IS 대응 화면 없음(신규 화면))\n","cls":""}}
+{"t":1796018105335,"m":{"type":"out","stream":"task","text":"== 안에서 부르는 프로시저 0개\n","cls":""}}
+{"t":1796018105377,"m":{"type":"out","stream":"task","text":"== AS-IS 항목 0 {} / TO-BE 항목 12 {'W': 2, 'B': 4, 'G': 1, 'E': 3, 'R': 2} / 배선 2 / 프로시저 본문 2 / 캡처 1(Doc/UserManual/SYSTEM/captures/SYS0001.png) / 분석 문서 1\n","cls":""}}
+{"t":1796018105420,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T14-55-02_SYS0001_108_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log\n","cls":"ok"}}
+{"t":1796018105486,"m":{"type":"fb","state":"step","id":30,"no":1,"status":"OK","code":0,"sec":3,"repairs":0}}
+{"t":1796018105488,"m":{"type":"out","stream":"task","text":"✅ [1/7] 준비 — OK (exit 0) · 3s\n","cls":"ok"}}
+{"t":1796018105490,"m":{"type":"out","stream":"task","text":"\n── [2/7] 분석 내용 작성\n","cls":"cmd"}}
+{"t":1796018105492,"m":{"type":"fb","state":"step","id":30,"no":2,"status":"RUN"}}
+{"t":1796018105495,"m":{"type":"out","stream":"task","text":"⏳ [2/7] 분석 내용 작성: 동시 AI Agent 세션 상한 2개 사용 중. 자리가 나면 진행합니다\n","cls":"warn"}}

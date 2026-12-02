@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 4978,
-  "at": "2026-11-27T02:15:30.618Z",
-  "user": "minyonglee1",
+  "dur": 1516,
+  "at": "2026-11-30T13:28:06.434Z",
+  "user": "cnsytchoi",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -19,10 +19,10 @@
   "url": "http://127.0.0.1:5173/api/COM0001/region/SEARCH/call-proc",
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
-  "rows": null,
-  "dur": null,
-  "at": "2026-11-27T02:15:41.178Z",
-  "user": "minyonglee1",
+  "rows": 89418,
+  "dur": 1393,
+  "at": "2026-11-30T13:28:11.980Z",
+  "user": "cnsytchoi",
   "test": "기간 조건 글자·역전(E2)"
  }
 ]

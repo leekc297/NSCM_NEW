@@ -1,0 +1,57 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0010,lookupDetail,LOOKUP_TYPE,Lookup Type,10,Y,Y,Y,Y,,IM,,160,N
+SYS0010,lookupDetail,SEGMENT1,Segment1,20,Y,Y,Y,Y,,O,,300,N
+SYS0010,lookupDetail,SEGMENT2,Segment2,30,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,SEGMENT3,Segment3,40,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,SEGMENT4,Segment4,50,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,SEGMENT5,Segment5,60,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,VALID_YN,Active,70,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0010,lookupDetail,DISPLAY_SEQ,Display Seq,80,Y,Y,Y,Y,,O,,90,N
+SYS0010,lookupDetail,DESCRIPTION,Description,90,Y,Y,Y,Y,,O,,250,N
+SYS0010,lookupDetail,ATTRIBUTE1,Attribute1,100,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE2,Attribute2,110,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE3,Attribute3,120,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE4,Attribute4,130,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE5,Attribute5,140,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE6,Attribute6,150,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE7,Attribute7,160,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE8,Attribute8,170,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE9,Attribute9,180,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE10,Attribute10,190,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE11,Attribute11,200,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE12,Attribute12,210,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE13,Attribute13,220,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE14,Attribute14,230,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,ATTRIBUTE15,Attribute15,240,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupDetail,CREATED_BY,Created By,250,Y,Y,Y,Y,,S,,80,N
+SYS0010,lookupDetail,CREATION_DATE,Creation Date,260,Y,Y,Y,Y,,S,,150,N
+SYS0010,lookupDetail,LAST_UPDATED_BY,Updated By,270,Y,Y,Y,Y,,S,,80,N
+SYS0010,lookupDetail,LAST_UPDATE_DATE,Update Date,280,Y,Y,Y,Y,,S,,150,N
+SYS0010,lookupMaster,LOOKUP_TYPE,Lookup Type,10,Y,Y,Y,Y,,IM,,160,N
+SYS0010,lookupMaster,DESCRIPTION,Description,20,Y,Y,Y,Y,,O,,400,N
+SYS0010,lookupMaster,LOOKUP_GROUP,System,30,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0010,lookupMaster,VALID_YN,Active,40,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0010,lookupMaster,SEGMENT1,Segment1,50,Y,Y,Y,Y,,M,,80,N
+SYS0010,lookupMaster,SEGMENT2,Segment2,60,Y,Y,Y,Y,,M,,80,N
+SYS0010,lookupMaster,SEGMENT3,Segment3,70,Y,Y,Y,Y,,M,,80,N
+SYS0010,lookupMaster,SEGMENT4,Segment4,80,Y,Y,Y,Y,,M,,80,N
+SYS0010,lookupMaster,SEGMENT5,Segment5,90,Y,Y,Y,Y,,M,,80,N
+SYS0010,lookupMaster,ATTRIBUTE1,Attribute1,100,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE2,Attribute2,110,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE3,Attribute3,120,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE4,Attribute4,130,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE5,Attribute5,140,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE6,Attribute6,150,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE7,Attribute7,160,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE8,Attribute8,170,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE9,Attribute9,180,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE10,Attribute10,190,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE11,Attribute11,200,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE12,Attribute12,210,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE13,Attribute13,220,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE14,Attribute14,230,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,ATTRIBUTE15,Attribute15,240,Y,Y,Y,Y,,O,,80,N
+SYS0010,lookupMaster,CREATED_BY,Created By,250,Y,Y,Y,Y,,S,,80,N
+SYS0010,lookupMaster,CREATION_DATE,Creation Date,260,Y,Y,Y,Y,,S,,150,N
+SYS0010,lookupMaster,LAST_UPDATED_BY,Updated By,270,Y,Y,Y,Y,,S,,80,N
+SYS0010,lookupMaster,LAST_UPDATE_DATE,Update Date,280,Y,Y,Y,Y,,S,,150,N

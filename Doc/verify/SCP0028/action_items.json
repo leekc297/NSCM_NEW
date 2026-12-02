@@ -40,12 +40,6 @@
   ]
  },
  {
-  "row_id": "T-b3755ed5",
-  "rule_id": "A1",
-  "target": "PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP",
-  "same": []
- },
- {
   "row_id": "V-a89007be",
   "rule_id": "G1",
   "target": "MSG00284",

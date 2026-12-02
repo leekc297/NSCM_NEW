@@ -1,0 +1,126 @@
+{
+  "id": "20261130224534_SELF_2",
+  "at": "2026-11-30T22:45:34+09:00",
+  "ms": 1796046334949,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn editbutton n n 의 시작 칸 하한 해석",
+  "title": "DMF0045 EditButton:545, 556 의 시작 칸 하한 해석",
+  "evidence": "cs:448 iStartCol = LAST_UPDATED_BY 다음 칸, cs:545, 556 시작 = iStartCol + FrozenCnt + 1. SP ISNULL(FZ.SHIP_FROZEN,0), 개발 DB VALID_YN=Y 2,723행 음수 0행(2026-11-30 22:40). CHECK 제약 없음",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py"
+  ],
+  "before_after": "전: 두 문장이 칸 미해석이라 DMF0045 34칸 UNKNOWN. 후: 고정 칸 16개를 두 문장 범위 밖으로 두고 동적 기간 칸만 근사. 0 이상 근거의 채택 기준도 함께 적음",
+  "verify": "--selftest, lockfacts_scan --regen-compare, DMF0045 UNKNOWN 건수",
+  "rollback": ".bak 복원 뒤 DMF0045 재생성",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:19:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T10:27:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/147개 파일 통과(PASS 3039, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1019"
+    },
+    {
+      "at": "2026-12-01T10:27:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T10:40:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T10:40:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-01 10:29): DMF0045 UNKNOWN 34, 칸 미해석 2, 자기 시험 ALL PASS. 반영 뒤: DMF0045 UNKNOWN 0, 칸 미해석 0, 자기 시험 ALL PASS, python -m py_compile 통과, 전체 51화면 비교 실패 0, 바뀐 칸 0(DMF0045 는 앞선 --ids 실행에서 이미 재생성됨). DMF0045 existing_row 변화: COND/UNKNOWN→COND/N 18, Y/UNKNOWN→Y/N 12, Y/UNKNOWN→Y/COND 2, COND/UNKNOW · 변경 24개 파일 · 대상 목록 밖 변경 14개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv, Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T10-27-37_20261130224534SELF2_claude_orch.log",
+      "sec": 324,
+      "costUsd": 2.0877189,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/AsisLive/asis_live_cell_facts.py",
+        "tools/AsisLive/asis_live_proof_answers.py",
+        "tools/AsisLive/asis_live_proof_targets.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130112714_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796087954427,
+  "autoFp": "cce89f3d05",
+  "applyStartMs": 1796088456274,
+  "verifyJudge": {
+    "at": "2026-12-01T10:33:06+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1019",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796089240976,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "facts_lockrules.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(시험 5개 추가, FAIL 0). lockfacts_scan.py --regen-compare --ids DMF0045: 반영 전 UNKNOWN 34 → 34, 칸 미해석 2 → 2. 반영 뒤 UNKNOWN 34 → 0, 칸 미해석 2 → 0, 근사 범위 2 → 4, 바뀐 칸 34(모두 DMF0045), 실패 0, 행 수 차이 0. 전체 51화면 --regen-compare: 실패 0, 행 수 차이 0, 바뀐 칸 0, UNKNOWN 46 → 46"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+      "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+      "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv"
+    ],
+    "verify_result": "반영 전(2026-12-01 10:29): DMF0045 UNKNOWN 34, 칸 미해석 2, 자기 시험 ALL PASS. 반영 뒤: DMF0045 UNKNOWN 0, 칸 미해석 0, 자기 시험 ALL PASS, python -m py_compile 통과, 전체 51화면 비교 실패 0, 바뀐 칸 0(DMF0045 는 앞선 --ids 실행에서 이미 재생성됨). DMF0045 existing_row 변화: COND/UNKNOWN→COND/N 18, Y/UNKNOWN→Y/N 12, Y/UNKNOWN→Y/COND 2, COND/UNKNOWN→COND/COND 2",
+    "note": "전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행하지 않음. 비교 결과 JSON 은 저장소 밖 임시 폴더에 씀. 운영 DB 의 SHIP_FROZEN 값은 미확인이라 범위는 근사로 유지함. 추가 확인 후보: DMF0066, SSP0046(lock_rules.csv 없음, 값 출처와 음수 여부 미확인)"
+  },
+  "snap": "prop_20261130224534_SELF_2"
+}

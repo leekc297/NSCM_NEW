@@ -1,0 +1,164 @@
+{
+  "id": "20261130161440_SELF",
+  "at": "2026-11-30T16:14:40+09:00",
+  "ms": 1796022880926,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/user_manual.py|매뉴얼화면id로만사내메뉴를찾고uidesignsplitcsvmetaid를읽",
+  "title": "사용자 지시 R309 같은 문제: tools/Docs/user_manual.py:455 매뉴얼 화면ID 로만 사내 메뉴를 찾고 ui_design_split.csv meta_id 를 읽지 않음. Doc/UserManual/SYSTEM/plan.json",
+  "evidence": "규칙 R309 \"화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠\" (원래 지시 2026-11-30 14:59 \"메뉴에 연결된 UI 확인했습니다. 메뉴에 연결된 SOURCE 로 연결해주세요.\") · tools/Docs/user_manual.py:455 sc = info.get(code) or {'id': code, 'name': cap['names'].get(code, code), 'en': '', 'ko': ''}",
+  "targets": [
+    "tools/Docs/user_manual.py"
+  ],
+  "before_after": "code 의 meta_id 를 ui_design_split.csv 에서 읽어 info.get(meta_id) 로 찾음. 같은 파일 480행 di = info.get(code), 500행 facts 폴더, 509행 계층도 묶음 x['id'] in scr, 532행 notInCapture, 533행 notInMenu 에도 적용. 장표 ID 표시는 그대로 두고 메뉴, 버튼, 소스 찾기만 meta_id 로 함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/user_manual.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:13:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:22:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/149개 파일 통과(PASS 3123, FAIL 1), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1713"
+    },
+    {
+      "at": "2026-12-01T17:23:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:25:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201172533_SELF, 20261201172535_SELF"
+    },
+    {
+      "at": "2026-12-01T17:37:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:37:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시에 따라 실)"
+    },
+    {
+      "at": "2026-12-01T17:37:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. run_all.js 는 반영 전, 반영 뒤 모두 미측정(blocked). 대체 확인: cmd_prep SYSTEM 을 임시 폴더에서 실행(사내 DB 조회, 실제 캡처 PPTX, Doc/UserManual 과 ui_design_split.csv 에 쓰지 않음). 반영 전(2026-12-01 17:24:33 직전) → 반영 뒤(17:25:04 직전): notInCapture ['SCM0016','SCM0007','SCM0019'] → []. notInMenu ['SYS0019','SYS0020','SYS0021'] → []. 계층도 묶 · 변경 9개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/SSP0020_Delegate_GAP_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/SYS0016_NoticeSetup_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/make_docs.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T17-23-03_20261130161440SELF_claude_orch.log",
+      "sec": 143,
+      "costUsd": 1.1744118,
+      "files": [
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/Docs/vm_intro.py",
+        "Doc/_doc_style/SSP0020_Delegate_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SYS0016_NoticeSetup_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/make_docs.py.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:45:42+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:37:06+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠 규칙을 tools/Docs/user_manual.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R309|tools/Docs/user_manual.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796112793362,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796113381581,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시에 따라 실행하지 않음(VMO 게이트가 묶음 끝에 1회 실행). user_manual.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. tools/VibeManager/test 바로 아래 파일 중 user_manual 을 쓰는 시험",
+      "status": "closed",
+      "at": "2026-12-01T17:25:36+09:00",
+      "closedAt": "2026-12-01T17:45:42+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:37:06+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:25:36+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1713",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796114228092,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시에 따라 실행하지 않음(VMO 게이트가 묶음 끝에 1회 실행). user_manual.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. tools/VibeManager/test 바로 아래 파일 중 user_manual 을 쓰는 시험 0건. 대신 구문 검사, 문장 규칙 검사, 임시 폴더 prep 실행으로 확인함(verify_result)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/user_manual.py"
+    ],
+    "verify_result": "run_all.js 는 반영 전, 반영 뒤 모두 미측정(blocked). 대체 확인: cmd_prep SYSTEM 을 임시 폴더에서 실행(사내 DB 조회, 실제 캡처 PPTX, Doc/UserManual 과 ui_design_split.csv 에 쓰지 않음). 반영 전(2026-12-01 17:24:33 직전) → 반영 뒤(17:25:04 직전): notInCapture ['SCM0016','SCM0007','SCM0019'] → []. notInMenu ['SYS0019','SYS0020','SYS0021'] → []. 계층도 묶음 4개(Auth Mgmt 2, Admin 4, System 10, 메뉴 미등록 3) → 3개(Auth Mgmt 2, Admin 4, System 13). 버튼 SYS0019 0 → 3, SYS0020 0 → 15, SYS0021 0 → 5. 메뉴 경로 SYS0019 'SYSTEM> 메뉴 미등록> Batch Log' → 'SYSTEM> System> Batch Log'. facts SYS0019 ['Doc/gen/SYS0019/'] → ['Doc/tobefacts/screens/SCM0016/','Doc/asisfacts/screens/SCM0016/','Doc/gen/SYS0019/']. 장표 순서 19개와 나머지 16개 화면의 계층도 묶음, 이름, 버튼 수는 전후 같음. 구문: ast.parse 'SYNTAX OK'(반영 뒤). 문장 규칙: doc_style.py 'user_manual.py | 문장 108 | 위반 0'(반영 뒤). 줄바꿈 CR 1219, LF 1219 → CR 1230, LF 1230(CRLF 유지)",
+    "note": "verified 는 fail 항목이 없어 true 로 냄. 기준 시험 run_all.js 자체는 실행하지 않음. meta_ids() 를 추가하고 cmd_prep 에서만 씀. Doc/UserManual/SYSTEM/plan.json 은 2026-11-24 13:02 판 그대로이며 SYSTEM prep 을 다시 실행해야 바뀜. SYSTEM build, DM, SCP, SSP prep 은 실행하지 않음. 임시 시험 파일은 %TEMP%\\um_r309 에 있음(저장소 밖).",
+    "followups": [
+      {
+        "title": "user_manual.py 목록 표 없는 캡처 파일에서 사내 메뉴 ID 가 장표 ID 로 들어감",
+        "evidence": "cmd_prep 의 else 분기(목록 표 없음)는 sc['id'](SCM0016)를 code 로 쓰고 sc['id'] in seen 도 사내 메뉴 ID 로 비교함. 코드 읽기로 확인, 실행 재현은 미측정",
+        "targets": [
+          "tools/Docs/user_manual.py"
+        ],
+        "before_after": "else 분기에서 meta_ids() 를 거꾸로 찾아 SCM0016 → SYS0019 로 바꿔 seen 비교와 entries 에 넣음",
+        "verify": "목록 표 없는 캡처 폴더로 임시 폴더 prep SYSTEM 실행, order 에 SCM0016 없고 SYS0019 1건",
+        "rollback": "tools/Docs/user_manual.py 백업 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "user_manual.py 초안 facts 에 ui_design_split.csv asis_id 폴더가 없음",
+        "evidence": "ui_design_split.csv SYS0016 행 asis_id SCM0010, Doc/asisfacts/screens/SCM0010 있음. 반영 뒤 SYS0016 facts = Doc/tobefacts/screens/SYS0016/, Doc/gen/SYS0016/ 2개",
+        "targets": [
+          "tools/Docs/user_manual.py"
+        ],
+        "before_after": "asis_id 가 있으면 Doc/asisfacts/screens/<asis_id>/ 를 facts 에 넣음",
+        "verify": "임시 폴더 prep SYSTEM 실행, SYS0016 facts 에 Doc/asisfacts/screens/SCM0010/ 있음",
+        "rollback": "tools/Docs/user_manual.py 백업 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130161440_SELF"
+}

@@ -1,0 +1,241 @@
+{
+  "id": "20261130232852_INC",
+  "at": "2026-11-30T23:28:52+09:00",
+  "ms": 1796048932107,
+  "source": "incident",
+  "status": "applied",
+  "sig": "checklist 체인이 해소 원장 열린 행 n 으로 ai 단계를 건너뛰면 rn 을 올리지 않게 함",
+  "title": "CheckList 체인이 해소 원장 열린 행 0 으로 AI 단계를 건너뛰면 R11 을 올리지 않게 함",
+  "evidence": "사건 20261130_231403_R11_SCP0005. chain.end ok true, okN 2, rows 3~9 SKIP. unverified_worklist.json at 2026-11-30 23:11:43 open 0, open_ai 5, total 9. quick.json CheckList 체인 loops.fix.first = unverified_worklist.json open gt 0. orch-watch.js:223 에 이 조건 없음",
+  "targets": [
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "변경 전: claudeRan 0 이고 FAIL 또는 미검증이 1건 이상이면 R11. 변경 후: ev.ok true 이고 Doc/verify/<ID>/unverified_worklist.json 의 at 이 체인 시작(ev.ms - ev.ms_run) 뒤이며 open 이 0 이면 R11 을 올리지 않음. 파일 없음, at 이 체인 시작보다 앞섬, open > 0, ok false 는 종전대로 R11. R10 과 checklist_prev 갱신은 바꾸지 않음",
+  "verify": "t_orch_watch.js 표본 추가: ① 이번 chain.end 값 + open 0 + at 체인 시작 뒤 = R11 0건 ② open 2 = R11 1건 ③ at 이 체인 시작보다 앞섬 = R11 1건 ④ 파일 없음 = R11 1건 ⑤ ok false + open 0 = R11 1건. R10 기존 표본 그대로 통과. node tools/VibeManager/test/t_orch_watch.js tools/VibeManager, node tools/VibeManager/test/run_all.js FAIL 0",
+  "rollback": "orch-watch.js, t_orch_watch.js 를 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "오판 1건. 11-20, 11-30 의 R11 개선안 5건과 원인이 다름",
+  "incident": "20261130_231403_R11_SCP0005",
+  "screen": "SCP0005",
+  "history": [
+    {
+      "at": "2026-12-01T05:52:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T05:52:15+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 42개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_incident_handler.js, tools/VibeManager/test/t_job_par.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_orch_agent.js"
+    },
+    {
+      "at": "2026-12-01T06:03:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2913, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0552"
+    },
+    {
+      "at": "2026-12-01T06:03:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T06:12:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-watch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T06:12:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v5 ⑤ ok false + open 0 = R11 1건. R10 기존 표본 그대로 통과. node tools/VibeManager/test/t_orch_watch.js tools/VibeManager, node tool (표본 ⑤ 와 R10 기존 표본은 PASS(⑤ ok false, open 0 = R11 1건, R10 Chec)"
+    },
+    {
+      "at": "2026-12-01T06:12:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-01. 편집 전 06:03:41 t_orch_watch.js 기존 표본 ALL PASS, doc_style orch-watch.js 위반 0. 표본 5건 추가 뒤 231행의 호출 조건만 잠시 빼고 실행(06:04:32): FAIL ① R11, SOME FAIL → 조건 복원 뒤(06:04:37): PASS ①~⑤, PASS R10 CheckList 판정 정체, PASS R11 CheckList Claude 0, 사건 파일 저장 33/33, ALL PASS. 복원 뒤 node --check orch-watch.js, t · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/t_orch_watch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T06-03-20_20261130232852INC_claude_orch.log",
+      "sec": 90,
+      "costUsd": 1.173388,
+      "files": [
+        "tools/Harness/verify/checklist_run.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/_doc_style/t_orch_watch.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796071929092,
+  "autoFp": "301c582fd8",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "applyStartMs": 1796072600367,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "⑤ ok false + open 0 = R11 1건. R10 기존 표본 그대로 통과. node tools/VibeManager/test/t_orch_watch.js tools/VibeManager, node tools/VibeManager/test/run_all.js FAIL 0",
+      "why": "표본 ⑤ 와 R10 기존 표본은 PASS(⑤ ok false, open 0 = R11 1건, R10 CheckList 판정 정체). t_orch_watch.js 단독 ALL PASS. run_all.js FAIL 0 은 전체 시험 실행 금지 지시로 미실행, VMO 게이트가 실행",
+      "status": "open",
+      "at": "2026-12-01T06:04:55+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T06:04:55+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0552",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-watch.js"
+  ],
+  "appliedMs": 1796073159709,
+  "synced": [
+    "orch-watch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_watch.js tools/VibeManager. 호출 조건을 뺀 코드: FAIL ① R11 → 반영 뒤: PASS ① 원장 open 0, at 체인 시작 뒤 = R11 0건, checklist_prev 갱신"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 명령. 조건 뺀 코드 PASS → 반영 뒤 PASS ② 원장 open 2 = R11 1건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 명령. 조건 뺀 코드 PASS → 반영 뒤 PASS ③ 원장 at 이 체인 시작보다 앞섬 = R11 1건"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "같은 명령. 조건 뺀 코드 PASS → 반영 뒤 PASS ④ 원장 없음 = R11 1건"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "표본 ⑤ 와 R10 기존 표본은 PASS(⑤ ok false, open 0 = R11 1건, R10 CheckList 판정 정체). t_orch_watch.js 단독 ALL PASS. run_all.js FAIL 0 은 전체 시험 실행 금지 지시로 미실행, VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-watch.js",
+      "tools/VibeManager/test/t_orch_watch.js"
+    ],
+    "verify_result": "2026-12-01. 편집 전 06:03:41 t_orch_watch.js 기존 표본 ALL PASS, doc_style orch-watch.js 위반 0. 표본 5건 추가 뒤 231행의 호출 조건만 잠시 빼고 실행(06:04:32): FAIL ① R11, SOME FAIL → 조건 복원 뒤(06:04:37): PASS ①~⑤, PASS R10 CheckList 판정 정체, PASS R11 CheckList Claude 0, 사건 파일 저장 33/33, ALL PASS. 복원 뒤 node --check orch-watch.js, t_orch_watch.js 오류 없음(06:04:38). doc_style orch-watch.js 위반 0 → 0. t_orch_watch_skip_notarget.js, t_orch_watch_gone.js ALL PASS(조건 제거 시험 전 실행, 최종 코드와 같은 조건). 전체 시험 run_all.js 미실행.",
+    "note": "t_orch_watch.js 의 doc_style 위반은 2건이고 표시된 2곳은 이번에 추가한 문장이 아님. 편집 전 값은 미측정. orch-watch.js 의 시각 비교는 resultAfterChainStart 와 같은 1초 여유를 둠. 체인 시작 시각(ms, ms_run)을 모르는 기록은 종전대로 R11. 창 다시 로드 뒤 실화면 동작은 미확인."
+  },
+  "snap": "prop_20261130232852_INC",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2087,
-  "at": "2026-11-27T02:03:10.677Z",
-  "user": "bindy122678",
+  "dur": 1495,
+  "at": "2026-11-30T13:25:51.021Z",
+  "user": "candoism",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1179,
-  "at": "2026-11-27T02:03:15.946Z",
-  "user": "bindy122678",
+  "dur": 520,
+  "at": "2026-11-30T13:25:55.842Z",
+  "user": "candoism",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 3181,
-  "at": "2026-11-27T02:03:43.430Z",
-  "user": "bindy122678",
+  "dur": 3307,
+  "at": "2026-11-30T13:26:19.741Z",
+  "user": "candoism",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 3515,
-  "at": "2026-11-27T02:03:44.021Z",
-  "user": "bindy122678",
+  "dur": 1761,
+  "at": "2026-11-30T13:26:20.034Z",
+  "user": "candoism",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  }
 ]

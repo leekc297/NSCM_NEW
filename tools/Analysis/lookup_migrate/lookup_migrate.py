@@ -2,7 +2,11 @@
 """LOOKUP 이관(MSSQL → Oracle) 쿼리 생성과 로컬 검증. VMW 업무 'LOOKUP 이관' 의 단계 LK.gen · LK.verify 가 부름
   python lookup_migrate.py gen    --module <단위>   쿼리 파일 4개 + _statements.json 생성
   python lookup_migrate.py verify --module <단위>   AS-IS 개발 MSSQL 에서 생성 쿼리 실행 → ZIOUI1 에서 백업, MERGE, 확인, 복원 실행 → ROLLBACK
-  단위 = LOOKUP_GROUP(COMMON, DM, SCP, SSP) 1개 또는 묶음(DM_SSP). ALL 이 들어 있으면 그룹 조건 없음
+  python lookup_migrate.py reply  --module <단위> [회신 파일 또는 폴더 ...]   회신된 [M1] [M3] [O1] [O2] [O3] 결과 → 유형별 건수 비교 Excel. DB 접속 없음
+     회신 파일 기본 위치 = 출력 폴더의 '회신' 폴더. 읽는 형식 = html htm csv tsv txt log lst out md xlsx
+     종료 코드 0 = PASS · 1 = FAIL · 3 = 입력 오류 · 4 = ERROR(빠진 결과 또는 끝나지 않은 파일)
+  python lookup_migrate.py selftest                 reply 자기 시험. DB 접속 없음
+  단위 =LOOKUP_GROUP(COMMON, DM, SCP, SSP) 1개 또는 묶음(DM_SSP). ALL 이 들어 있으면 그룹 조건 없음
   입력 = quick.json 'lookupmig' 업무의 inputsFile(_inputs.json). 출력 폴더 = 그 파일이 있는 폴더(경로는 quick.json 1곳)
   변환 규칙(2026-11-25 11:22 ZIOUI1, LGCE_SCMDEV 실측 근거, Doc/통합테스트_SSP SSP LOOKUP 이관과 같음)
     키 SEGMENT1~5 '' → '-' · ATTRIBUTE1~15 '' → ' ' · DESCRIPTION 등 '' → NULL
@@ -453,11 +457,562 @@ def finish(sp, meta, log, fail, a, t):
     return 0 if not fail else 1
 
 
+# ---------------------------------------------------------------- 회신 결과 → 비교 Excel (2026-12-01)
+REPLY_EXT = ('.html', '.htm', '.csv', '.tsv', '.txt', '.log', '.lst', '.out', '.md', '.xlsx')
+COLS = {'M1': ['MASTER_CNT', 'DETAIL_CNT'], 'O1': ['MASTER_CNT', 'DETAIL_CNT'],
+        'M3': ['LOOKUP_TYPE', 'LOOKUP_GROUP', 'VALID_YN', 'DETAIL_CNT'],
+        'O2': ['LOOKUP_TYPE', 'LOOKUP_GROUP', 'VALID_YN', 'DETAIL_CNT', 'LAST_UPDATE_DATE'], 'O3': ['VALID_YN', 'CNT']}
+KEYS = ['M1', 'M3', 'O1', 'O2', 'O3']
+KTITLE = {'M1': 'MSSQL 건수', 'M3': 'MSSQL 유형별 상세 건수', 'O1': 'Oracle 건수', 'O2': 'Oracle 유형별 상세 건수', 'O3': 'Oracle 상세 VALID_YN'}
+ROWNO = {'', '#', 'NO', 'NO.', 'ROWNUM', '순번'}
+RE_LABEL = re.compile(r'^(?:SQL>\s*|\d+\s+)?(?:PROMPT\s+)?[^\w\[]*\[([A-Z]\d)\]')
+RE_ROWCNT = re.compile(r'^\(?\s*(\d[\d,]*)\s*(?:rows?\b|row\(s\)|개(?:의)?\s*행|행)', re.I)
+RE_NAME = re.compile(r'(?<![A-Za-z0-9])(M1|M3|O1|O2|O3)(?![A-Za-z0-9])')
+RE_ERR = re.compile(r'ORA-\d{5}|SP2-\d{4}|\bMsg \d+, Level|메시지 \d+, 수준')
+RE_INLINE = re.compile(r'MASTER_CNT\s*[=:]?\s*(\d[\d,]*)\D+?DETAIL_CNT\s*[=:]?\s*(\d[\d,]*)')
+
+
+def read_bytes(b):
+    if b[:2] in (b'\xff\xfe', b'\xfe\xff'):
+        return b.decode('utf-16', 'replace')
+    for e in ('utf-8-sig', 'cp949'):
+        try:
+            return b.decode(e)
+        except UnicodeDecodeError:
+            pass
+    return b.decode('utf-8', 'replace')
+
+
+def html_text(s):
+    """HTML → 줄 글(표는 탭 구분 줄). 닫히지 않은 표와 문서는 2번째 값에 적음"""
+    import html as H
+    bad = []
+    n1, n2 = len(re.findall(r'<table\b', s, re.I)), len(re.findall(r'</table\s*>', s, re.I))
+    if n1 != n2:
+        bad.append('HTML 표 시작 %d개, 끝 %d개' % (n1, n2))
+    if re.search(r'<html\b', s, re.I) and not re.search(r'</html\s*>', s, re.I):
+        bad.append('HTML 끝(</html>) 없음')
+
+    def clean(x):
+        return re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]*>', ' ', x)).replace('\xa0', ' ')).strip()
+
+    def table(m):
+        out = []
+        for r in re.findall(r'<tr\b[^>]*>(.*?)(?=<tr\b|</tr|</table|\Z)', m.group(1), re.S | re.I):
+            cells = re.findall(r'<t[hd]\b[^>]*>(.*?)(?=</t[hd]|<t[hd]\b|\Z)', r, re.S | re.I)
+            if cells:
+                out.append('\t'.join(clean(c) for c in cells))
+        return '\n\n' + '\n'.join(out) + '\n\n'
+    s = re.sub(r'<(style|script|head)\b.*?</\1\s*>', ' ', s, flags=re.S | re.I)
+    s = re.sub(r'<table\b[^>]*>(.*?)(?:</table\s*>|\Z)', table, s, flags=re.S | re.I)
+    s = re.sub(r'</?(?:br|p|div|h\d|pre|hr)\b[^>]*>', '\n', s, flags=re.I)
+    return '\n'.join(ln if '\t' in ln else clean(ln) for ln in s.split('\n')), bad
+
+
+def load_reply(f):
+    """파일 → (줄 글, 끝나지 않은 사유 목록)"""
+    ext = os.path.splitext(f)[1].lower()
+    if ext == '.xlsx':
+        import openpyxl
+        try:
+            wb = openpyxl.load_workbook(f, data_only=True)
+        except Exception as e:
+            return '', ['Excel 파일을 열지 못함: %s' % str(e)[:80]]
+        out = []
+        for ws in wb.worksheets:
+            out.append('[%s]' % ws.title)
+            for r in ws.iter_rows(values_only=True):
+                v = ['' if c is None else re.sub(r'\s+', ' ', str(c)) for c in r]
+                out.append('\t'.join(v) if any(v) else '')
+            out.append('')
+        return '\n'.join(out), []
+    with open(f, 'rb') as fp:
+        b = fp.read()
+    if not b.strip():
+        return '', ['빈 파일(0행)']
+    s = read_bytes(b).replace('\r\n', '\n').replace('\r', '\n')
+    if ext in ('.html', '.htm') or re.match(r'\s*(?:<!doctype html|<html\b)', s, re.I):
+        return html_text(s)
+    return s, []
+
+
+def cells_of(line, d):
+    if d == '|':
+        x = line.strip()
+        x = x[1:] if x.startswith('|') else x
+        x = x[:-1] if x.endswith('|') else x
+        return [c.strip() for c in x.split('|')]
+    if d == 'ws':
+        return line.split()
+    if d == '\t':
+        return [c.strip().strip('"') for c in line.split('\t')]
+    import csv
+    return [c.strip() for c in next(csv.reader([line], delimiter=d), [])]
+
+
+def delim_of(line):
+    return next((d for d in ('|', '\t', ',', ';') if d in line), 'ws')
+
+
+def header_of(line):
+    """열 이름 줄이면 (종류, 구분자, 열 이름). M1 과 O1 은 열이 같아 'x1' 로 둠"""
+    if len(line) > 400 or 'CNT' not in line.upper():
+        return None
+    d = delim_of(line)
+    c = [x.upper().strip('"') for x in cells_of(line, d)]
+    real = [x for x in c if x not in ROWNO]
+    for k, name in (('O2', 'O2'), ('M3', 'M3'), ('O3', 'O3'), ('M1', 'x1')):
+        if real == COLS[k]:
+            return name, d, c
+    return None
+
+
+def to_int(v):
+    x = str('' if v is None else v).strip().replace(',', '')
+    return int(float(x)) if re.match(r'^\d+(\.0+)?$', x) else None
+
+
+def clean_val(v):
+    x = str('' if v is None else v).strip()
+    return '' if x.upper() in ('NULL', '(NULL)', '[NULL]') else x
+
+
+def read_table(L, i, kind, d, cols, head=None):
+    """열 이름 다음 줄부터 빈 줄까지 읽음. 고정 폭(밑줄 있는 출력)은 밑줄 위치로 자름. SQL*Plus 쪽 나눔(열 이름 되풀이)은 이어 읽음"""
+    n, flags, rows, spans, short = len(L), [], [], None, 0
+    if head is not None and i < n and d in ('ws', '\t') and re.match(r'^[-\s]+$', L[i]) and len(L[i].split()) == len(cols):
+        spans = [m.start() for m in re.finditer(r'-+', L[i].expandtabs(8))]
+        i += 1
+
+    def split(ln):
+        if spans:
+            x = ln.expandtabs(8)
+            return [x[a:b].strip() for a, b in zip(spans, spans[1:] + [None])]
+        return ln.split(None, len(cols) - 1) if d == 'ws' else cells_of(ln, d)
+
+    def record(c):
+        r = dict(zip(cols, [clean_val(x) for x in c] + [''] * (len(cols) - len(c))))
+        for k in cols:
+            if k.endswith('CNT'):
+                r[k] = to_int(r[k])
+        ok = len(c) >= len(cols) and all(r[k] is not None for k in cols if k.endswith('CNT')) and bool(r.get('LOOKUP_TYPE', 'x'))
+        return r, ok
+
+    def again(j):
+        """j = 되풀이된 열 이름 줄. 다음 쪽이면 첫 값 줄 번호, 다시 실행한 결과면 None"""
+        k = j + (2 if spans else 1)
+        if k >= n or not rows:
+            return None
+        first, ok = record(split(L[k].rstrip()))
+        return k if ok and first['LOOKUP_TYPE'] not in {r['LOOKUP_TYPE'] for r in rows} else None
+    while i < n:
+        ln = L[i].rstrip()
+        if not ln.strip():
+            j = i
+            while j < n and not L[j].strip():
+                j += 1
+            h = header_of(L[j]) if spans and j < n else None
+            k = again(j) if h and h[0] == kind and kind in ('M3', 'O2') else None
+            if k is None:
+                break
+            i = k
+            continue
+        if RE_LABEL.match(ln.strip()) or RE_ROWCNT.match(ln.strip()) or RE_ERR.search(ln):
+            break
+        if '-' in ln and re.match(r'^[\s|+:-]+$', ln):
+            i += 1
+            continue
+        h = header_of(ln)
+        if h:
+            k = again(i) if h[0] == kind and kind in ('M3', 'O2') else None
+            if k is None:
+                break
+            i = k
+            continue
+        r, ok = record(split(ln))
+        if not ok and head is None:
+            break
+        if not ok:
+            # 구분자 없는 글은 값 줄이 아닌 문장이 이어 붙을 수 있어 마지막 줄일 때만 모자란 줄로 셈
+            if d == 'ws' and not spans and any(x.strip() for x in L[i + 1:]):
+                break
+            short += 1
+        else:
+            rows.append(r)
+        i += 1
+    if short:
+        flags.append('칸이 모자라거나 건수가 숫자가 아닌 줄 %d' % short)
+    j = i
+    while j < n and not L[j].strip():
+        j += 1
+    m = RE_ROWCNT.match(L[j].strip()) if j < n else None
+    if m and to_int(m.group(1)) != len(rows):
+        flags.append('표시된 행 수 %s, 읽은 행 %d' % (m.group(1), len(rows)))
+    if head is not None and not rows and not (m and to_int(m.group(1)) == 0):
+        flags.append('열 이름만 있고 값 줄 없음')
+    return dict(rows=rows, flags=flags, next=i)
+
+
+def parse_reply(name, text):
+    """줄 글 → (결과 목록 [{key, rows, flags}], 표시만 있고 결과가 없는 것)"""
+    L = text.split('\n')
+    res, label, seen, ctx, i, n = [], None, [], None, 0, len(L)
+    while i < n:
+        ln = L[i].rstrip()
+        m = RE_LABEL.match(ln.strip())
+        if m:
+            label = m.group(1)
+            if label in COLS:
+                seen.append(label)
+                mi = RE_INLINE.search(ln) if label in ('M1', 'O1') else None
+                if mi:
+                    res.append(dict(key=label, rows=[dict(MASTER_CNT=to_int(mi.group(1)), DETAIL_CNT=to_int(mi.group(2)))], flags=[]))
+                else:
+                    j = i + 1
+                    while j < n and not L[j].strip():
+                        j += 1
+                    if j < n and not header_of(L[j]):   # 열 이름 없이 값만 붙인 회신
+                        t = read_table(L, j, label, delim_of(L[j]), COLS[label])
+                        if t['rows']:
+                            res.append(dict(key=label, rows=t['rows'], flags=t['flags']))
+                            i = t['next']
+                            continue
+            i += 1
+            continue
+        if 'NOLOCK' in ln.upper():
+            ctx = 'M1'
+        elif ln.strip().rstrip(';').upper() == 'FROM DUAL':
+            ctx = 'O1'
+        h = header_of(ln)
+        if not h:
+            i += 1
+            continue
+        kind, d, cols = h
+        t = read_table(L, i + 1, 'M1' if kind == 'x1' else kind, d, cols, head=ln)
+        if kind == 'x1':
+            kind = label if label in ('M1', 'O1') else ctx or 'x1'
+        res.append(dict(key=kind, rows=t['rows'], flags=t['flags']))
+        ctx = label = None
+        i = max(t['next'], i + 1)
+    kinds = {r['key'] for r in res}
+    nm = RE_NAME.search(name)
+    ms, orc = bool(re.search('MSSQL', name, re.I)), bool(re.search('ORACLE', name, re.I))
+    for r in res:
+        if r['key'] == 'x1':
+            if nm and nm.group(1) in ('M1', 'O1'):
+                r['key'] = nm.group(1)
+            elif 'M3' in kinds and not kinds & {'O2', 'O3'}:
+                r['key'] = 'M1'
+            elif kinds & {'O2', 'O3'} and 'M3' not in kinds:
+                r['key'] = 'O1'
+            elif ms != orc:
+                r['key'] = 'M1' if ms else 'O1'
+    got = {r['key'] for r in res}
+    return res, [k for k in KEYS if k in seen and k not in got]
+
+
+def collect(paths):
+    out = []
+    for p in paths:
+        if os.path.isdir(p):
+            for dp, _, fs in os.walk(p):
+                out += [os.path.join(dp, f) for f in fs if f.lower().endswith(REPLY_EXT)]
+        elif os.path.isfile(p):
+            if not p.lower().endswith(REPLY_EXT):
+                raise InputError('읽지 않는 파일 형식: %s(읽는 형식 %s)' % (p, ' '.join(REPLY_EXT)))
+            out.append(p)
+        else:
+            raise InputError('회신 파일 없음: %s' % p)
+    skip = re.compile(r'(_검증\.txt|_회신비교(_\d+)?\.xlsx)$')
+    out = {os.path.abspath(f) for f in out if not skip.search(f) and not os.path.basename(f).startswith('~$')}
+    return sorted(out, key=lambda f: (os.path.getmtime(f), f))
+
+
+def analyze(meta, files):
+    """회신 파일 → 비교 결과. 같은 결과가 여러 번이면 늦은 것(파일 수정 시각, 파일 안 순서)을 씀. DB 접속 없음"""
+    hits, frows = collections.defaultdict(list), []
+    for f in files:
+        nm = os.path.basename(f)
+        text, bad = load_reply(f)
+        res, lost = parse_reply(nm, text)
+        other = sorted({b for b in re.findall(r'LOOKUP_이관_[A-Z_]+_\d{8}_\d{4}', text + ' ' + nm) if b != meta['base']})
+        errs = sum(1 for x in text.split('\n') if RE_ERR.search(x))
+        why = list(bad) + ['[%s] 표시만 있고 결과 없음' % k for k in lost]
+        why += ['다른 쿼리 묶음의 회신: %s' % ', '.join(other)] if other else []
+        why += ['오류 문구 %d줄' % errs] if errs else []
+        for r in res:
+            nk = 'M1 또는 O1' if r['key'] == 'x1' else r['key']
+            why += ['[%s] %s' % (nk, x) for x in r['flags']]
+            if bad and r is res[-1]:
+                r['flags'] = r['flags'] + bad
+            if r['key'] == 'x1':
+                why.append('건수 결과가 MSSQL 인지 Oracle 인지 알 수 없음(MASTER_CNT %s)' % (r['rows'][0]['MASTER_CNT'] if r['rows'] else '-'))
+            else:
+                hits[r['key']].append(dict(r, file=nm))
+        if not res and not why:
+            why.append('M1, M3, O1, O2, O3 결과를 찾지 못함')
+        frows.append(dict(file=nm, at=datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%Y-%m-%d %H:%M:%S'), size=os.path.getsize(f),
+                          keys=', '.join('%s %d행' % ('M1/O1' if r['key'] == 'x1' else r['key'], len(r['rows'])) for r in res) or '없음', why=why))
+    use = {k: (hits[k][-1] if hits[k] else None) for k in KEYS}
+    R = {k: (use[k]['rows'] if use[k] else []) for k in KEYS}
+    one = {k: (R[k][-1] if R[k] else None) for k in ('M1', 'O1')}
+    inc = {k: bool(use[k] and use[k]['flags']) for k in KEYS}
+    err = ['[%s] %s 회신 없음' % (k, KTITLE[k]) for k in KEYS if use[k] is None]
+    err += ['%s: %s' % (r['file'], w) for r in frows for w in r['why']]
+    fail, checks = [], []
+
+    def chk(name, a, b, ok, dest):
+        checks.append([name, a, b, '맞음' if ok else '다름'])
+        if not ok:
+            dest.append('%s: %s / %s' % (name, a, b))
+        return ok
+    END = '(회신이 끝까지 저장됐는지)'
+    for k, k1 in (('M3', 'M1'), ('O2', 'O1')):
+        dup = [t for t, c in collections.Counter(r['LOOKUP_TYPE'] for r in R[k]).items() if c > 1]
+        if dup:
+            err.append('[%s] 같은 유형이 두 번 나옴 %d건(예 %s)' % (k, len(dup), dup[0]))
+        if use[k] and one[k1]:
+            sm = sum(r['DETAIL_CNT'] for r in R[k])
+            ok1 = chk('[%s] 유형 수 = [%s] MASTER_CNT%s' % (k, k1, END), len(R[k]), one[k1]['MASTER_CNT'], len(R[k]) == one[k1]['MASTER_CNT'], err)
+            ok2 = chk('[%s] 상세 건수 합 = [%s] DETAIL_CNT%s' % (k, k1, END), sm, one[k1]['DETAIL_CNT'], sm == one[k1]['DETAIL_CNT'], err)
+            inc[k] = inc[k] or not ok1 or not ok2
+        else:
+            inc[k] = True   # 결과가 없거나, 끝까지 저장됐는지 확인할 건수 결과가 없음
+    if use['O3'] and one['O1']:
+        sm = sum(r['CNT'] for r in R['O3'])
+        chk('[O3] 건수 합 = [O1] DETAIL_CNT' + END, sm, one['O1']['DETAIL_CNT'], sm == one['O1']['DETAIL_CNT'], err)
+    if one['M1'] and one['O1']:
+        for c in ('MASTER_CNT', 'DETAIL_CNT'):
+            chk('[O1] %s ≥ [M1] %s' % (c, c), one['O1'][c], one['M1'][c], one['O1'][c] >= one['M1'][c], fail)
+    badyn = [r for r in R['O3'] if r['VALID_YN'] not in ('Y', 'N', '/')]
+    if use['O3']:
+        chk('[O3] VALID_YN 값은 Y, N, / 만', ', '.join(r['VALID_YN'] or '빈 값' for r in R['O3']), 'Y, N, /', not badyn, fail)
+    m, o = {r['LOOKUP_TYPE']: r for r in R['M3']}, {r['LOOKUP_TYPE']: r for r in R['O2']}
+    last = {k: (R[k][-1]['LOOKUP_TYPE'] if R[k] and inc[k] else None) for k in ('M3', 'O2')}
+    up = {k.upper(): k for k in o}
+    rows = []
+    for t in sorted(set(m) | set(o)):
+        a, b, note = m.get(t), o.get(t), []
+        if t in meta['exclude']:
+            note.append('상세 제외 유형')
+        if a and b:
+            vd = [c for c in ('LOOKUP_GROUP', 'VALID_YN') if (a[c].upper() if c == 'VALID_YN' else a[c]) != b[c]]
+            j = 'Oracle 적음' if b['DETAIL_CNT'] < a['DETAIL_CNT'] else '값 다름' if vd else '일치' if b['DETAIL_CNT'] == a['DETAIL_CNT'] else 'Oracle 많음'
+            note += ['%s MSSQL %s, Oracle %s' % (c, a[c] or '빈 값', b[c] or '빈 값') for c in vd]
+            if j != '일치' and t in last.values():
+                note.append('끝나지 않은 결과의 마지막 줄(%s)' % j)
+                j = '미검증'
+        elif a:
+            j = '미검증' if inc['O2'] else 'Oracle 없음'
+            if inc['O2']:
+                note.append('Oracle 회신이 없거나 끝까지 저장됐는지 확인되지 않음')
+            if t.upper() in up:
+                note.append('대소문자만 다른 유형 %s 있음' % up[t.upper()])
+        else:
+            j = '미검증' if inc['M3'] else 'Oracle 에만 있음'
+            if inc['M3']:
+                note.append('MSSQL 회신이 없거나 끝까지 저장됐는지 확인되지 않음')
+        rows.append(dict(type=t, a=a, b=b, j=j, note=', '.join(note)))
+    cnt = collections.Counter(r['j'] for r in rows)
+    ask = next((split_list(x.split('=', 1)[1]) for x in meta['scope'] if x.startswith('LOOKUP_TYPE =') and '조건 없음' not in x), [])
+    mu = {k.upper() for k in m}
+    miss_types = [t for t in ask if t.upper() not in mu] if use['M3'] else []
+    if miss_types:
+        (err if inc['M3'] else fail).append('입력한 LOOKUP_TYPE 중 MSSQL 결과에 없음 %d건: %s' % (len(miss_types), ', '.join(miss_types)))
+    for j in ('Oracle 없음', 'Oracle 적음', '값 다름'):
+        if cnt[j]:
+            fail.append('%s %d건: %s' % (j, cnt[j], ', '.join(r['type'] for r in rows if r['j'] == j)))
+    if cnt['미검증']:
+        err.append('미검증 유형 %d건' % cnt['미검증'])
+    return dict(hits=hits, use=use, R=R, one=one, rows=rows, cnt=cnt, miss_types=miss_types, files=frows, checks=checks, err=err, fail=fail,
+                badyn=badyn, result='ERROR' if err else 'FAIL' if fail else 'PASS')
+
+
+def reply_xlsx(meta, A, dst):
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.utils import get_column_letter
+    fill, thin = PatternFill('solid', fgColor='D9E1F2'), Border(*[Side(style='thin', color='BFBFBF')] * 4)
+    red = {'ERROR', 'FAIL', '다름', 'Oracle 없음', 'Oracle 적음', '값 다름', '미검증', '회신 없음', '확인 필요'}
+    wb = Workbook()
+    wb.remove(wb.active)
+
+    def sheet(name, hd, data, width):
+        ws = wb.create_sheet(name)
+        ws.append(hd)
+        for r in data:
+            ws.append([re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', v)[:32000] if isinstance(v, str) else v for v in r])
+        for k, row in enumerate(ws.iter_rows()):
+            for c in row:
+                if isinstance(c.value, str) and c.value[:1] == '=':
+                    c.data_type = 's'
+                c.font = Font(name='맑은 고딕', size=9, bold=k == 0, color='B00020' if k and c.value in red else '000000')
+                c.alignment = Alignment(wrap_text=True, vertical='center' if k == 0 else 'top')
+                c.border = thin
+                if k == 0:
+                    c.fill = fill
+        for k, w in enumerate(width, 1):
+            ws.column_dimensions[get_column_letter(k)].width = w
+        ws.freeze_panes = 'A2'
+        if data:
+            ws.auto_filter.ref = ws.dimensions
+
+    def v(x, c):
+        return x[c] if x else ''
+    S = [['결과', A['result']], ['단위', meta['unit']], ['쿼리 묶음', meta['base']], ['쿼리 생성', meta['at']]]
+    S += [['대상', x] for x in meta['scope']] + [['작성', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')]]
+    for k in KEYS:
+        u, txt = A['use'][k], '회신 없음'
+        if u:
+            txt = '%s, %d행' % (u['file'], len(u['rows']))
+            if A['one'].get(k):
+                txt += ', MASTER_CNT %s, DETAIL_CNT %s' % (A['one'][k]['MASTER_CNT'], A['one'][k]['DETAIL_CNT'])
+            if len(A['hits'][k]) > 1:
+                txt += ', 회신 %d번 중 마지막' % len(A['hits'][k])
+        S.append(['[%s] %s' % (k, KTITLE[k]), txt])
+    if len(A['hits']['O1']) > 1 and A['hits']['O1'][0]['rows']:
+        x = A['hits']['O1'][0]
+        S.append(['[O1] 첫 회신', '%s, MASTER_CNT %s, DETAIL_CNT %s' % (x['file'], x['rows'][0]['MASTER_CNT'], x['rows'][0]['DETAIL_CNT'])])
+    S += [['유형 ' + k, A['cnt'].get(k, 0)] for k in ('일치', 'Oracle 많음', 'Oracle 적음', 'Oracle 없음', '값 다름', 'Oracle 에만 있음', '미검증')]
+    S += [['ERROR 사유', x] for x in A['err']] + [['FAIL 사유', x] for x in A['fail']]
+    sheet('요약', ['항목', '값'], S, [34, 110])
+
+    def line(n, r):
+        a, b = r['a'], r['b']
+        return [n, r['type'], v(a or b, 'LOOKUP_GROUP'), v(a, 'VALID_YN'), v(b, 'VALID_YN'), v(a, 'DETAIL_CNT'), v(b, 'DETAIL_CNT'),
+                (b['DETAIL_CNT'] - a['DETAIL_CNT']) if a and b else '', v(b, 'LAST_UPDATE_DATE'), r['j'], r['note']]
+    hd = ['No', 'LOOKUP_TYPE', 'LOOKUP_GROUP', 'MSSQL VALID_YN', 'Oracle VALID_YN', 'MSSQL 상세 건수', 'Oracle 상세 건수', '차이(Oracle - MSSQL)', 'Oracle LAST_UPDATE_DATE', '판정', '비고']
+    wd = [6, 36, 14, 10, 10, 12, 12, 14, 22, 16, 50]
+    sheet('유형별 비교', hd, [line(n, r) for n, r in enumerate(A['rows'], 1)], wd)
+    miss = [['Oracle 결과에 없음', r['type'], r['a']['DETAIL_CNT'], r['j'], r['note']] for r in A['rows'] if r['a'] and not r['b']]
+    miss += [['입력한 유형이 MSSQL 결과에 없음', t, '', '확인 필요', ''] for t in A['miss_types']]
+    sheet('빠진 키', ['No', '구분', 'LOOKUP_TYPE', 'MSSQL 상세 건수', '판정', '비고'], [[n] + x for n, x in enumerate(miss, 1)], [6, 30, 36, 14, 14, 50])
+    less = [r for r in A['rows'] if r['a'] and r['b'] and r['b']['DETAIL_CNT'] < r['a']['DETAIL_CNT']]
+    sheet('Oracle 적은 유형', hd, [line(n, r) for n, r in enumerate(less, 1)], wd)
+    sheet('VALID_YN', ['Oracle 상세 VALID_YN', '건수', '판정'], [[r['VALID_YN'] or '빈 값', r['CNT'], '다름' if r in A['badyn'] else '맞음'] for r in A['R']['O3']], [22, 12, 10])
+    sheet('건수 확인', ['확인', '값', '기준', '판정'], A['checks'], [60, 20, 20, 10])
+    sheet('회신 파일', ['파일', '수정 시각', '크기(바이트)', '읽은 결과', '상태', '끝나지 않음, 확인할 것'],
+          [[r['file'], r['at'], r['size'], r['keys'], '확인 필요' if r['why'] else '정상', '\n'.join(r['why'])] for r in A['files']], [60, 20, 12, 40, 12, 70])
+    for n in range(1, 10):
+        f = dst if n == 1 else '%s_%d.xlsx' % (dst[:-5], n)
+        try:
+            wb.save(f)
+            return f
+        except PermissionError:
+            continue
+    raise InputError('Excel 저장 실패(열려 있음): %s' % dst)
+
+
+def reply(unit, paths):
+    unit = unit.strip().upper()
+    d = unit_dir(unit)
+    mf = os.path.join(d, '_statements.json')
+    if not os.path.exists(mf):
+        raise InputError('_statements.json 없음. gen 을 먼저 실행: %s' % mf)
+    with io.open(mf, encoding='utf-8') as fp:
+        meta = json.load(fp)
+    src = paths or [os.path.join(d, '회신')]
+    files = collect(src)
+    if not files:
+        raise InputError('회신 파일 0개: %s' % ', '.join(src))
+    A = analyze(meta, files)
+    f = reply_xlsx(meta, A, os.path.join(d, meta['base'] + '_회신비교.xlsx'))
+    print('[OUT]', os.path.relpath(f, ROOT).replace(os.sep, '/'))
+    print('대상 :', ' · '.join(meta['scope']), '· 쿼리 묶음', meta['base'])
+    for r in A['files']:
+        print('[파일]', r['file'], '·', r['keys'])
+    print('유형 :', ' · '.join('%s %d' % x for x in sorted(A['cnt'].items())) or '0건')
+    for x in A['err']:
+        print('[ERROR]', x)
+    for x in A['fail']:
+        print('[FAIL]', x)
+    print('결과 :', A['result'])
+    return {'PASS': 0, 'FAIL': 1, 'ERROR': 4}[A['result']]
+
+
+def selftest():
+    import tempfile, shutil, openpyxl
+    meta = dict(unit='SSP', base='LOOKUP_이관_SSP_20261125_1344', at='t', scope=['그룹 = SSP', 'LOOKUP_TYPE = 조건 없음', '상세 제외 유형 = IF_STOCK_CHECK'], exclude=['IF_STOCK_CHECK'])
+    T = [('A_TYPE', 'SSP', 'Y', 3), ('B_TYPE', 'SSP', 'Y', 5), ('IF_STOCK_CHECK', 'SSP', 'N', 0)]
+
+    def tot(t): return (len(t), sum(r[3] for r in t))
+    def orows(t): return [tuple(r) + ('2026-11-25 13:44:08',) for r in t]
+    def sep(h, rows, s='\t'): return '\n'.join(s.join(str(c) for c in r) for r in [h] + rows) + '\n'
+    def tab(h, rows): return '<table>' + ''.join('<tr>' + ''.join('<td>%s</td>' % c for c in r) + '</tr>' for r in [h] + rows) + '</table>'
+    def md(h, rows): return sep(h, [['---'] * len(h)] + rows, ' | ') + '\n'
+
+    def fixed(h, rows, page=0):
+        w = [max(len(str(x)) for x in c) + 2 for c in zip(*([h] + rows))]
+        def f(r): return ' '.join(str(x).ljust(k) for x, k in zip(r, w)).rstrip()
+        hd = [f(h), ' '.join('-' * k for k in w)]
+        out = list(hd)
+        for k, r in enumerate(rows):
+            if page and k and k % page == 0:
+                out += [''] + hd
+            out.append(f(r))
+        return '\n'.join(out) + '\n\n%d rows selected.\n\n' % len(rows)
+    def ora(t, mk): return '[O1]\n' + mk(COLS['O1'], [tot(t)]) + '\n[O2]\n' + mk(COLS['O2'], orows(t)) + '\n[O3]\n' + mk(COLS['O3'], [('N', 0), ('Y', tot(t)[1])])
+    def mss(t, mk): return '[M1]\n' + mk(COLS['M1'], [tot(t)]) + '\n[M3]\n' + mk(COLS['M3'], t)
+    def html(t): return '<html><body>' + ora(t, tab).replace('[O', '<p>[O').replace(']\n', ']</p>') + '</body></html>'
+    M, OH = mss(T, sep), html(T)
+    C1 = sep(COLS['M1'], [tot(T)], ',')
+    big = [('T%02d' % k, 'SSP', 'Y', k) for k in range(1, 31)]
+    less = [T[0], ('B_TYPE', 'SSP', 'Y', 4), T[2]]
+    cases = [
+        ('탭 글 + HTML', {'m.txt': M, 'o.html': OH}, 'PASS', {'일치': 3}),
+        ('고정 폭, SQL*Plus 쪽 나눔 30유형', {'m.txt': mss(big, fixed), 'o.log': ora(big, lambda h, r: fixed(h, r, 14))}, 'PASS', {'일치': 30}),
+        ('CSV 5개, 파일 이름으로 구분', {'M1.csv': C1, 'M3.csv': sep(COLS['M3'], T, ','), 'O1.csv': C1, 'O2.csv': sep(COLS['O2'], orows(T), ','), 'O3.csv': 'VALID_YN,CNT\nY,8\n'}, 'PASS', {'일치': 3}),
+        ('막대 표', {'m.md': mss(T, md), 'o.md': ora(T, md)}, 'PASS', {'일치': 3}),
+        ('열 이름 없이 값만', {'m.txt': '[M1]\n3\t8\n\n[M3]\n' + sep(T[0], T[1:]), 'o.html': OH}, 'PASS', {'일치': 3}),
+        ('한 줄 건수', {'m.txt': '[M1] MASTER_CNT 3 · DETAIL_CNT 8\n[M3]\n' + sep(COLS['M3'], T), 'o.html': OH}, 'PASS', {'일치': 3}),
+        ('Oracle 에 유형 없음', {'m.txt': M, 'o.html': html(T[:1] + T[2:])}, 'FAIL', {'일치': 2, 'Oracle 없음': 1}),
+        ('Oracle 적음', {'m.txt': M, 'o.html': html(less)}, 'FAIL', {'일치': 2, 'Oracle 적음': 1}),
+        ('Oracle 많음, Oracle 에만 있음', {'m.txt': M, 'o.html': html([('A_TYPE', 'SSP', 'Y', 9)] + T[1:] + [('Z', 'SSP', 'Y', 1)])}, 'PASS', {'일치': 2, 'Oracle 많음': 1, 'Oracle 에만 있음': 1}),
+        ('마스터 VALID_YN 다름', {'m.txt': M, 'o.html': html([('A_TYPE', 'SSP', 'N', 3)] + T[1:])}, 'FAIL', {'일치': 2, '값 다름': 1}),
+        ('상세 VALID_YN 소문자', {'m.txt': M, 'o.html': OH.replace('<td>Y</td><td>8</td>', '<td>y</td><td>8</td>')}, 'FAIL', {'일치': 3}),
+        ('HTML 중간에 끊김', {'m.txt': M, 'o.html': OH[:OH.index('B_TYPE') + 8]}, 'ERROR', {'일치': 1, '미검증': 2}),
+        ('글 중간에 끊김(건수 합으로 찾음)', {'m.txt': M.split('IF_STOCK')[0], 'o.html': OH}, 'ERROR', {'일치': 2, '미검증': 1}),
+        ('HTML 끝만 없음', {'m.txt': M, 'o.html': OH.replace('</html>', '')}, 'ERROR', {'일치': 3}),
+        ('표시된 행 수와 다름', {'m.txt': mss(T, fixed).replace('3 rows selected', '4 rows selected'), 'o.html': OH}, 'ERROR', {'일치': 3}),
+        ('O3 없음', {'m.txt': M, 'o.html': OH.split('<p>[O3]')[0] + '</body></html>'}, 'ERROR', {'일치': 3}),
+        ('Oracle 회신 없음', {'m.txt': M}, 'ERROR', {'미검증': 3}),
+        ('빈 파일', {'m.txt': M, 'o.html': OH, 'z.log': ''}, 'ERROR', {'일치': 3}),
+        ('MSSQL, Oracle 구분 안 되는 건수', {'m.txt': M, 'o.html': OH, 'q.csv': C1}, 'ERROR', {'일치': 3}),
+        ('O1 두 번 = 마지막', {'m.txt': M, 'o.html': OH.replace('<p>[O1]</p>', '<p>[O1]</p>' + tab(COLS['O1'], [(1, 1)]) + '<p>[O1]</p>')}, 'PASS', {'일치': 3}),
+        ('다른 묶음 회신', {'m.txt': M + '\nLOOKUP_이관_SSP_20261124_0900\n', 'o.html': OH}, 'ERROR', {'일치': 3}),
+        ('오류 문구', {'m.txt': M, 'o.html': OH, 'e.log': 'ORA-00942: table or view does not exist\n'}, 'ERROR', {'일치': 3}),
+    ]
+    want_sheets = ['요약', '유형별 비교', '빠진 키', 'Oracle 적은 유형', 'VALID_YN', '건수 확인', '회신 파일']
+    bad = 0
+    for name, fs, want, cnt in cases:
+        d = tempfile.mkdtemp(prefix='lkreply_')
+        try:
+            for k, b in fs.items():
+                with io.open(os.path.join(d, k), 'w', encoding='utf-8', newline='\n') as fp:
+                    fp.write(b)
+            A = analyze(meta, collect([d]))
+            wb = openpyxl.load_workbook(reply_xlsx(meta, A, os.path.join(d, 't_회신비교.xlsx')))
+            n1 = sum(1 for r in A['rows'] if r['a'] and not r['b'])
+            n2 = sum(1 for r in A['rows'] if r['a'] and r['b'] and r['b']['DETAIL_CNT'] < r['a']['DETAIL_CNT'])
+            ok = (A['result'] == want and dict(A['cnt']) == cnt and wb.sheetnames == want_sheets and wb['유형별 비교'].max_row == len(A['rows']) + 1
+                  and wb['빠진 키'].max_row == n1 + 1 and wb['Oracle 적은 유형'].max_row == n2 + 1 and wb['회신 파일'].max_row == len(fs) + 1)
+            bad += not ok
+            print('PASS' if ok else 'FAIL', name, '' if ok else (A['result'], dict(A['cnt']), A['err'], A['fail']))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    print('selftest %d/%d' % (len(cases) - bad, len(cases)))
+    return 1 if bad else 0
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    if len(sys.argv) < 4 or sys.argv[1] not in ('gen', 'verify') or sys.argv[2] != '--module':
+    if sys.argv[1:] == ['selftest']:
+        sys.exit(selftest())
+    if len(sys.argv) < 4 or sys.argv[1] not in ('gen', 'verify', 'reply') or sys.argv[2] != '--module':
         print(__doc__); sys.exit(2)
     try:
+        if sys.argv[1] == 'reply':
+            sys.exit(reply(sys.argv[3], sys.argv[4:]))
         sys.exit((gen if sys.argv[1] == 'gen' else verify)(sys.argv[3]))
     except InputError as e:
         print('[FAIL] 입력 오류 :', e); sys.exit(3)

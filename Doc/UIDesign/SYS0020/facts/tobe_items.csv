@@ -1,0 +1,101 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,allReceiver/DELETE,allReceiver/DELETE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,
+TW002,W,allReceiver/INSERT,allReceiver/INSERT,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,
+TW003,W,allReceiver/SAVE,allReceiver/SAVE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,
+TW004,W,allReceiver/SEARCH,allReceiver/SEARCH,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,
+TW005,W,main/DELETE,main/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TW006,W,main/INSERT,main/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TW007,W,main/SAVE,main/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TW008,W,main/SEARCH,main/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TW009,W,message/DELETE,message/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TW010,W,message/INSERT,message/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TW011,W,message/SAVE,message/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TW012,W,message/SEARCH,message/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TW013,W,selReceiver/DELETE,selReceiver/DELETE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,
+TW014,W,selReceiver/SAVE,selReceiver/SAVE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,
+TW015,W,selReceiver/SEARCH,selReceiver/SEARCH,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN,
+TB001,B,allReceiver/DELETE,allReceiver/DELETE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,
+TB002,B,allReceiver/INSERT,allReceiver/INSERT,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,
+TB003,B,allReceiver/SAVE,allReceiver/SAVE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,
+TB004,B,allReceiver/SEARCH,allReceiver/SEARCH,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,
+TB005,B,main/DELETE,main/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TB006,B,main/INSERT,main/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TB007,B,main/SAVE,main/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TB008,B,main/SEARCH,main/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TB009,B,message/DELETE,message/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TB010,B,message/INSERT,message/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TB011,B,message/SAVE,message/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TB012,B,message/SEARCH,message/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TB013,B,selReceiver/DELETE,selReceiver/DELETE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,
+TB014,B,selReceiver/SAVE,selReceiver/SAVE,PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,
+TB015,B,selReceiver/SEARCH,selReceiver/SEARCH,PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN,
+TG001,G,allReceiver,allReceiver,컬럼 2개,
+TG002,G,main,main,컬럼 9개,
+TG003,G,message,message,컬럼 6개,
+TG004,G,selReceiver,selReceiver,컬럼 3개,
+TM001,M,MSG00692,MSG00692,모듈을 먼저 선택해 주세요 !,SmsCategoryGrid.tsx:87 beginningEditHandler
+TM002,M,MSG00693,MSG00693,주기를 먼저 선택해 주세요 !,SmsCategoryGrid.tsx:93 beginningEditHandler
+TM003,M,MSG00165,MSG00165,입력할 수 있는 자리수를 초과하였습니다.,SmsContentDialog.tsx:39 handleChange
+TM004,M,MSG00697,MSG00697,Main 정보는 필수입력사항입니다.,sms-setup.util.ts:49 validateCyclePeriod
+TM005,M,MSG00695,MSG00695,"Main 정보가 MONTH/WEEK인 경우, SUB1과 SUB2는 필수입력사항입니다.",sms-setup.util.ts:52 validateCyclePeriod
+TM006,M,MSG00696,MSG00696,"Main 정보가 DAY/RT인 경우, SUB1는 필수입력사항입니다.",sms-setup.util.ts:54 validateCyclePeriod
+TM007,M,MSG00691,MSG00691,조회 조건 {0} 중 하나를 입력하십시오.,SmsSetup.tsx:130 handleSearchReceiver
+TM008,M,MSG00060,MSG00060,중복된 키가 존재합니다.,SmsSetup.tsx:164 handleSaveCategory
+TM009,M,MSG00694,MSG00694,삭제할 데이터가 포함되어 있습니다. 해당 카테고리에 등록된 메세지와 수신자 정보도 함께 삭제됩니다. 계속하시겠습니까?,SmsSetup.tsx:184 handleSaveCategory
+TM010,M,MSG00003,MSG00003,저장에 실패하였습니다.,SmsSetup.tsx:209 handleSaveCategory | SmsSetup.tsx:250 handleSaveMessage | SmsSetup.tsx:276 handleSaveGroup | SmsSetup.tsx:299 handleSaveAssign
+TM011,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,SmsSetup.tsx:221 handleSaveMessage
+TM012,M,MSG01448,MSG01448,동일한 Language Code가 존재합니다.,SmsSetup.tsx:232 handleSaveMessage
+TM013,M,MSG00005,MSG00005,변경사항을 먼저 저장하세요.,SmsSetup.tsx:326 canAddReceiver | SmsSetup.tsx:483 handleInsert
+TM014,M,MSG01450,MSG01450,동일한 CELLPHONENUM : {0}(가) 존재합니다.,SmsSetup.tsx:371 moveReceiversToSel
+TE001,E,handleSelectionChanged,SmsCategoryGrid.tsx SmsCategoryGrid grid.selectionChanged,handleSelectionChanged,features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx:44
+TE002,E,formatItemHandler,SmsCategoryGrid.tsx SmsCategoryGrid grid.formatItem,formatItemHandler,features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx:74
+TE003,E,beginningEditHandler,SmsCategoryGrid.tsx SmsCategoryGrid grid.beginningEdit,beginningEditHandler,features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx:99
+TE004,E,cellEditEndedHandler,SmsCategoryGrid.tsx SmsCategoryGrid grid.cellEditEnded,cellEditEndedHandler,features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx:118
+TE005,E,cellEditEndedHandler,SmsCategoryGrid.tsx SmsCategoryGrid grid.pastedCell,cellEditEndedHandler,features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx:119
+TE006,E,onFocus,SmsCategoryGrid.tsx SmsCategoryGrid DataGrid.gotFocus,onFocus,features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx:138
+TE007,E,<arrow> handleChange,SmsContentDialog.tsx SmsContentDialog textarea.onChange,<arrow> handleChange,features/admin/src/pages/sms-setup/components/SmsContentDialog.tsx:66
+TE008,E,handleOk,SmsContentDialog.tsx SmsContentDialog Button.onClick,handleOk,features/admin/src/pages/sms-setup/components/SmsContentDialog.tsx:81
+TE009,E,closeContentDialog,SmsContentDialog.tsx SmsContentDialog Button.onClick,closeContentDialog,features/admin/src/pages/sms-setup/components/SmsContentDialog.tsx:89
+TE010,E,formatItemHandler,SmsMessageGrid.tsx SmsMessageGrid grid.formatItem,formatItemHandler,features/admin/src/pages/sms-setup/components/SmsMessageGrid.tsx:72
+TE011,E,beginningEditHandler,SmsMessageGrid.tsx SmsMessageGrid grid.beginningEdit,beginningEditHandler,features/admin/src/pages/sms-setup/components/SmsMessageGrid.tsx:84
+TE012,E,onFocus,SmsMessageGrid.tsx SmsMessageGrid DataGrid.gotFocus,onFocus,features/admin/src/pages/sms-setup/components/SmsMessageGrid.tsx:110
+TE013,E,sanitizePhoneHandler,SmsReceiverPanel.tsx SmsReceiverPanel grid.cellEditEnded,sanitizePhoneHandler,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:78
+TE014,E,sanitizePhoneHandler,SmsReceiverPanel.tsx SmsReceiverPanel grid.pastedCell,sanitizePhoneHandler,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:79
+TE015,E,<arrow> setReceiverSearchParams,SmsReceiverPanel.tsx SmsReceiverPanel InputField.onChange,<arrow> setReceiverSearchParams,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:125
+TE016,E,onSearchReceiver,SmsReceiverPanel.tsx SmsReceiverPanel Button.onClick,onSearchReceiver,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:140
+TE017,E,onAllReceiverFocus,SmsReceiverPanel.tsx SmsReceiverPanel DataGrid.gotFocus,onAllReceiverFocus,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:157
+TE018,E,onAddReceiver,SmsReceiverPanel.tsx SmsReceiverPanel Button.onClick,onAddReceiver,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:164
+TE019,E,onRemoveReceiver,SmsReceiverPanel.tsx SmsReceiverPanel Button.onClick,onRemoveReceiver,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:167
+TE020,E,<arrow> ,SmsReceiverPanel.tsx SmsReceiverPanel InputField.onChange,<arrow> ,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:179
+TE021,E,onSelReceiverFocus,SmsReceiverPanel.tsx SmsReceiverPanel DataGrid.gotFocus,onSelReceiverFocus,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:197
+TE022,E,onSearch,SmsSetupForm.tsx SmsSetupForm SearchArea.onSearch,onSearch,features/admin/src/pages/sms-setup/components/SmsSetupForm.tsx:45
+TE023,E,<arrow> setSearchParams,SmsSetupForm.tsx SmsSetupForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/sms-setup/components/SmsSetupForm.tsx:61
+TE024,E,handleSearch,SmsSetup.tsx SmsSetup SmsSetupForm.onSearch,handleSearch,features/admin/src/pages/sms-setup/SmsSetup.tsx:561
+TE025,E,<arrow> setFocused,SmsSetup.tsx SmsSetup SmsCategoryGrid.onFocus,<arrow> setFocused,features/admin/src/pages/sms-setup/SmsSetup.tsx:598
+TE026,E,"<arrow> setActiveTab,setFocused",SmsSetup.tsx SmsSetup button.onClick,"<arrow> setActiveTab,setFocused",features/admin/src/pages/sms-setup/SmsSetup.tsx:607
+TE027,E,<arrow> openContentDialog,SmsSetup.tsx SmsSetup SmsMessageGrid.onOpenContent,<arrow> openContentDialog,features/admin/src/pages/sms-setup/SmsSetup.tsx:635
+TE028,E,<arrow> setFocused,SmsSetup.tsx SmsSetup SmsMessageGrid.onFocus,<arrow> setFocused,features/admin/src/pages/sms-setup/SmsSetup.tsx:638
+TE029,E,handleSearchReceiver,SmsSetup.tsx SmsSetup SmsReceiverPanel.onSearchReceiver,handleSearchReceiver,features/admin/src/pages/sms-setup/SmsSetup.tsx:648
+TE030,E,handleAddReceiver,SmsSetup.tsx SmsSetup SmsReceiverPanel.onAddReceiver,handleAddReceiver,features/admin/src/pages/sms-setup/SmsSetup.tsx:649
+TE031,E,handleAddReceiverRow,SmsSetup.tsx SmsSetup SmsReceiverPanel.onAddReceiverRow,handleAddReceiverRow,features/admin/src/pages/sms-setup/SmsSetup.tsx:650
+TE032,E,handleRemoveReceiver,SmsSetup.tsx SmsSetup SmsReceiverPanel.onRemoveReceiver,handleRemoveReceiver,features/admin/src/pages/sms-setup/SmsSetup.tsx:651
+TE033,E,handleRemoveReceiverRow,SmsSetup.tsx SmsSetup SmsReceiverPanel.onRemoveReceiverRow,handleRemoveReceiverRow,features/admin/src/pages/sms-setup/SmsSetup.tsx:652
+TE034,E,<arrow> setFocused,SmsSetup.tsx SmsSetup SmsReceiverPanel.onAllReceiverFocus,<arrow> setFocused,features/admin/src/pages/sms-setup/SmsSetup.tsx:653
+TE035,E,<arrow> setFocused,SmsSetup.tsx SmsSetup SmsReceiverPanel.onSelReceiverFocus,<arrow> setFocused,features/admin/src/pages/sms-setup/SmsSetup.tsx:654
+TE036,E,handleApplyContent,SmsSetup.tsx SmsSetup SmsContentDialog.onApply,handleApplyContent,features/admin/src/pages/sms-setup/SmsSetup.tsx:658
+TE037,E,handleDoubleClick,SmsMessageGrid.tsx dblClick,handleDoubleClick,features/admin/src/pages/sms-setup/components/SmsMessageGrid.tsx:109
+TE038,E,handleAllReceiverDoubleClick,SmsReceiverPanel.tsx dblClick,handleAllReceiverDoubleClick,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:158
+TE039,E,handleSelReceiverDoubleClick,SmsReceiverPanel.tsx dblClick,handleSelReceiverDoubleClick,features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx:198
+TP001,P,SmsContentDialog,SmsContentDialog,,features/admin/src/pages/sms-setup/SmsSetup.tsx:658
+TR001,R,"PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP#-20002 ,'Required key is empty (row ' || V_MST_LOOP_CNT || ')'",PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,"-20002 ,'Required key is empty (row ' || V_MST_LOOP_CNT || ')'",
+TR002,R,"PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || DBMS_LOB.SUBSTR(V_IN_PARA_DATA, 1000, 1)",
+TR003,R,"PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR004,R,"PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR005,R,"PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR006,R,"PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR008,R,"PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN#-20002 ,'Required key is empty (row ' || V_MST_LOOP_CNT || ')'",PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,"-20002 ,'Required key is empty (row ' || V_MST_LOOP_CNT || ')'",
+TR009,R,"PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || DBMS_LOB.SUBSTR(V_IN_PARA_DATA, 1000, 1)",
+TR010,R,"PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR011,R,"PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR012,R,"PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_MESSAGE_HIST#-20001 , '[' ||V_PROGRAM_NAME||'] SQLCODE=' ||V_SQL_CODE|| ' / SQLERRM=' ||V_SQL",PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_MESSAGE_HIST,"-20001 , '[' ||V_PROGRAM_NAME||'] SQLCODE=' ||V_SQL_CODE|| ' / SQLERRM=' ||V_SQL_ERRMSG|| ' / BACKTRACE=' ||V_BACKTRACE|| ' / PARAMS=' ||V_PROC_INPUT",

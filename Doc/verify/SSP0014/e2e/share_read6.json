@@ -1,0 +1,1 @@
+{"share": [["_verify.spec.ts", "정합검증 SSP0014 @verify 입력 검증 저장(E1 음수·소수·E2 날짜·E5 콤보)"], ["_trace.spec.ts", "검증엔진 SSP0014 @trace C1·C4 상위 조회조건 변경 → 하위 후보 재조회·선택 초기화 / 그리드 상태"]]}

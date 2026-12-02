@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2517,
-  "at": "2026-11-27T02:17:52.320Z",
-  "user": "bindy122678",
+  "dur": 1792,
+  "at": "2026-11-30T13:29:06.628Z",
+  "user": "minyonglee1",
   "test": "실전송 건수(A1)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1375,
-  "at": "2026-11-27T02:17:55.346Z",
-  "user": "bindy122678",
+  "dur": 587,
+  "at": "2026-11-30T13:29:09.237Z",
+  "user": "minyonglee1",
   "test": "실전송 건수(A1)"
  }
 ]

@@ -98,6 +98,16 @@ const mkR = id => new ChainRunner(api, { id, jobId: '', autoAnswer: false, onLog
   tasks['T.fl'] = { id: 'T.fl', title: '옵션 작업', kind: 'node', script: fl, args: ['${input:id}', '--wl-round', '--max', '3'], cwd: root };
   a = await mkR('lp0010').run({ kind: 'chain', label: '옵션 시험', chainId: 'targs', steps: [{ task: 'T.fl', title: '1. 옵션 없음', args: ['X1'] }, { task: 'T.fl', title: '2. 다른 옵션', args: ['X2', '--gate'] }, { task: 'T.fl', title: '3. 인자 없음' }] });
   chk('체인 args 에 옵션 없음 → 작업 정의 옵션(값 포함) 붙임 · 다른 옵션을 적은 단계는 그대로 · args 없는 단계는 작업 정의 그대로', log() === 'A[X1 --wl-round --max 3] A[X2 --gate] A[LP0010 --wl-round --max 3]', log());
+  // 2026-12-02 개선안 20261130173535_SELF(R312): 체인이 도는 동안 실행 표시(chain)가 단계 사이와 AI 자리 대기에도 나가고, 끝나면 꺼짐
+  { clear(); const gf = require(path.join(dir, 'chain-runner')).gateFor({ maxClaude: 1, gateKey: 'r312' }); const rel = await gf.acquire(); // 자리 1개를 먼저 차지
+    const r = new ChainRunner(api, { id: 'lp0312', jobId: '', autoAnswer: false, maxClaude: 1, gateKey: 'r312', onLog: () => { }, onStep: () => { }, onNote: () => { } }); const bs = []; const sk = r.wb.sink; r.wb.sink = m => { if (m && m.type === 'busy') bs.push(m); sk(m); };
+    const run = r.run({ kind: 'chain', label: '표시 시험', chainId: 'tbusy', steps: [{ task: 'T.docs', title: '1. 문서' }, { claude: '보완', title: '2. 보완' }, { task: 'T.docs', title: '3. 끝' }] });
+    const t2 = Date.now(); while (Date.now() - t2 < 15000 && !bs.some(m => m.chain && m.chain.wait)) await new Promise(x => setTimeout(x, 30));
+    const w = bs.filter(m => m.chain && m.chain.wait).pop(); chk('R312: AI 자리 대기 = 프로세스, AI 없이 체인 표시와 대기 사유', !!w && w.procs === 0 && !w.claude && w.chain.label === '표시 시험' && w.chain.done === 1 && w.chain.total === 3 && w.chain.step === '2. 보완' && /^AI Agent 자리 대기/.test(w.chain.wait), JSON.stringify(w));
+    rel(); const e = await run; const last = bs[bs.length - 1];
+    chk('R312: 체인 시작 = 0/3, 단계 사이 = 지금 단계 빈 칸', !!bs[0] && bs[0].chain && bs[0].chain.done === 0 && bs[0].chain.total === 3 && bs.some(m => m.chain && m.procs === 0 && !m.claude && !m.chain.step && m.chain.done === 2), JSON.stringify(bs.map(m => m.chain && [m.chain.done, m.chain.step])));
+    chk('R312: 자리를 얻은 뒤 대기 사유 없음', bs.slice(bs.lastIndexOf(w) + 1).every(m => !m.chain || !m.chain.wait), e.status);
+    chk('R312: 체인 끝 = 실행 표시 꺼짐', e.status === 'OK' && last.chain === null && last.procs === 0 && !last.claude, e.status + ' ' + JSON.stringify(last)); }
   // 재개: 2회차 보완 단계에서 끊김 → 재개하면 2회차 보완부터, 앞 단계는 다시 안 돎
   clear(); const r1 = mkR('lp0004'); const pr = r1.run(mk(2));
   const t0 = Date.now(); while (Date.now() - t0 < 15000 && log() !== 'M F R') await new Promise(r => setTimeout(r, 50));

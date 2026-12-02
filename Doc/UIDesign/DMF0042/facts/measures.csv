@@ -1,0 +1,10 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,small_class_label_name,large_class_label_name,default_flag,user_selectable_flag,division_id,valid_yn,created_by,creation_date,last_updated_by,last_update_date,attribute1,attribute2,attribute3,attribute4,attribute5,attribute6,attribute7,attribute8,attribute9,attribute10,input_tp_cd
+DMF0042,Biz Plan,Business_Plan,Business Plan,10,,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,CAR_QTY,Car Qty,80,,,Y,Y,,Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,KRW,Unit Price(KRW),20,,,Y,Y,,Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,LOC,Unit Price(LOC),40,,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,USD,Unit Price(USD),30,,,Y,Y,,Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,SalesAmt_KRW,Sales Amt.(KRW),50,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,SalesAmt_LOC,Sales Amt.(LOC),70,,,Y,Y,40,Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,SalesAmt_USD,Sales Amt.(USD),60,,,Y,Y,,Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S
+DMF0042,Biz Plan,MKT_FCST,Mkt Fcst,5,,,Y,Y,,Y,admin,2026-08-12 17:10:18,admin,2026-08-12 17:10:18,,,,,,,,,,,S

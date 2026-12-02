@@ -1,83 +1,76 @@
 {
  "rule_id": "DB-SYN",
- "hash": "b0434f9082dd686b",
+ "hash": "e7239df07e7edf6c",
  "groups": [
   {
    "rows": [
     "EG-12429e7e"
    ],
-   "why": "Static check of PKG_SSP0005 for TB_FX_* references and ATTRIBUTE9 combo SQL_IDs; it targets a different package from PKG_COM0000, so it stays alone."
+   "why": "PKG_SSP0005 패키지의 AS-IS 테이블 참조 점검으로 대상 패키지가 달라 단독."
   },
   {
    "rows": [
     "EG-a240ad40"
    ],
-   "why": "Static check of PKG_COM0000 for TB_FX_* references and ATTRIBUTE9; it targets a different package from PKG_SSP0005, so it stays alone."
+   "why": "PKG_COM0000 패키지의 AS-IS 테이블 참조 점검으로 PKG_SSP0005와 대상이 달라 단독."
   },
   {
    "rows": [
     "T-06f72a8f"
    ],
-   "why": "Traces the procedure PKG_COM0000.P_SCM0001_GET_SCP_PERIOD to row 3 of the mapping table; it checks a different property (the object exists) and no other row has this target."
+   "why": "P_SCM0001_GET_SCP_PERIOD 프로시저 개별 추적으로 같은 대상의 행이 없어 단독."
   },
   {
    "rows": [
     "T-3444931c"
    ],
-   "why": "Traces the U02 save-path ProgressForm (SaveData_Main, cs:438) to where it is implemented in the source, which is a different kind of check."
+   "why": "U02 SaveData_Main의 ProgressForm 추적으로 U01과 요소가 달라 단독."
   },
   {
    "rows": [
     "T-478f9e93"
    ],
-   "why": "Traces the U01 lookup-path ProgressForm (FindData_Main, cs:372) to where it is implemented in the source; it is a different element from U02."
+   "why": "U01 FindData_Main의 ProgressForm 추적으로 U02와 요소가 달라 단독."
   },
   {
    "rows": [
     "T-68dc3d78"
    ],
-   "why": "Traces the procedure PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN to row 7 of the mapping table; no other row has this target."
+   "why": "P_SCP0009_GET_SHEET_CALENDAR_3SPAN 프로시저 개별 추적으로 같은 대상의 행이 없어 단독."
   },
   {
    "rows": [
     "T-6f1c508f"
    ],
-   "why": "Traces the save procedure SSP0005_SAVE_SHIPMENT_WORKING_DAY_ROW to row 2 of the mapping table; no other row has this target."
+   "why": "SSP0005_SAVE_SHIPMENT_WORKING_DAY_ROW 저장 프로시저 개별 추적으로 같은 대상의 행이 없어 단독."
   },
   {
    "rows": [
     "T-a7f4d7bd"
    ],
-   "why": "Traces the lookup procedure PKG_SSP0005.P_SSP0005_GET_SHIPMENT_WORKING_DAY to row 6 of the mapping table; no other row has this target."
+   "why": "P_SSP0005_GET_SHIPMENT_WORKING_DAY 조회 프로시저 개별 추적으로, P_SSP0005_GET과 동일 객체라는 확증이 없어 단독."
   },
   {
    "rows": [
     "T-bee0587c"
    ],
-   "why": "Traces the B03 combo (LookupCommon WEEK_WORK_TIME, cs:47) to where it is implemented in the source; no other row has this target."
+   "why": "B03 WEEK_WORK_TIME 공통코드 조회 추적으로 같은 대상의 행이 없어 단독."
   },
   {
    "rows": [
     "T-df72c12c"
    ],
-   "why": "Traces P_SSP0005_GET to row 1 of the mapping table; the name is not the same as the other procedures, so it stays alone rather than being assumed identical."
+   "why": "P_SSP0005_GET은 이름이 축약형이라 어느 프로시저인지 확신할 수 없어 단독."
   },
   {
    "rows": [
-    "V-409b24ba"
+    "V-b59868b5"
    ],
-   "why": "Checks the PKG_DMF* packages, which belong to other screens, for AS-IS user-table references; the target objects differ from this screen's packages."
-  },
-  {
-   "rows": [
-    "V-b59868b5",
-    "V-c1cc68f7"
-   ],
-   "why": "Both check that the DB objects (PKG, tables/views, synonyms, privileges) and metadata (menu, PROC_M, SHEET_COLUMNS) used by SCMP_APP exist and are VALID, and both expect the run to be blocked with the error listed as item 1 under 'action needed' (조치 필요) if anything is missing or broken, so one measu"
+   "why": "화면 전체의 BE 계정 객체·시노님·권한·메타 존재와 VALID 여부를 보는 포괄 점검으로 개별 객체 행과 범위와 기대가 달라 단독."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-20 09:06:48",
- "cost": 0.0805417
+ "at": "2026-12-02 00:11:37",
+ "cost": 0.055312499999999994
 }

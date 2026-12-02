@@ -1,0 +1,234 @@
+{
+ "at": "2026-12-02 06:52:56",
+ "area": {
+  "area": "GENCAND",
+  "name": "생성기 추가와 속도 개선",
+  "path_regex": "^tools/Gen/|^tools/Harness/verify/gen_candidate_scan\\.py$|^tools/Harness/rules/(gen_candidate_ignore|vmo_generators)\\.csv$|^tools/Harness/prompts/vmo_work_gencand\\.md$",
+  "status": "covered",
+  "detector": "생성기 후보와 효과(gen_candidate_scan.py G1~G5)",
+  "scan_cmd": "tools/Harness/verify/gen_candidate_scan.py",
+  "hint": "tools/Harness/prompts/vmo_work_gencand.md",
+  "note": "2026-11-30 사용자 지시 '필요하면 VMO 가 판단해서 생성기를 추가하여 한번 작업 한 이후에는 VM 이 자체적으로 속도개선'",
+  "since": "2026-11-30 11:08"
+ },
+ "scanAt": "2026-12-02 06:45:06",
+ "totals": {
+  "G2": 7,
+  "G1": 14,
+  "G3": 16
+ },
+ "ignored": {
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 455,
+  "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 7,
+  "VMO 작업 횟수 3회 미만": 9
+ },
+ "items": [
+  {
+   "key": "G2|미검증 보완",
+   "what": "업무 AI 단계: 미검증 보완",
+   "kind": "G2",
+   "count": 3,
+   "runs": 4,
+   "sec_avg": 4839,
+   "sec_total": 19356,
+   "screens": [
+    "SCP0005",
+    "SSP0014",
+    "SCP0028",
+    "SSP0005"
+   ],
+   "tools": {
+    "Bash": 321,
+    "Read": 17,
+    "Edit": 52,
+    "Write": 16,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "PowerShell": 1,
+    "Grep": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-11-25T22-40-38_claude_wbJ20261125_210634_SCP0005.log",
+    ".vibe/logs/2026-12-01T21-18-19_claude_wbJ20261201_200901_SSP0014.log",
+    ".vibe/logs/2026-12-01T22-04-32_claude_wbJ20261201_200901_SCP0028.log",
+    ".vibe/logs/2026-12-02T01-01-09_claude_wbJ20261201_200901_SSP0005.log"
+   ],
+   "samples": [
+    "Write proc_errmsg.py",
+    "즉석 python 66회",
+    "Write lookupguard.selftest.js",
+    "Write patch_ssp14.py",
+    "Write p3.py",
+    "Write p5.py",
+    "Write p6.py",
+    "Write p7.py"
+   ],
+   "last": "2026-12-02 04:08"
+  },
+  {
+   "key": "G2|미검증 보완 · 2회차",
+   "what": "업무 AI 단계: 미검증 보완 · 2회차",
+   "kind": "G2",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 660,
+   "sec_total": 660,
+   "screens": [
+    "SSP0005"
+   ],
+   "tools": {
+    "Bash": 11,
+    "Write": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-12-02T04-09-05_claude_wbJ20261201_200901_SSP0005.log"
+   ],
+   "samples": [
+    "Write e29.py",
+    "Write fin2.py",
+    "즉석 python 12회"
+   ],
+   "last": "2026-12-02 04:20"
+  },
+  {
+   "key": "G1|제가+의문+생기+지점+방금+미검증+해소+해서",
+   "what": "요청 작업: 제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 593,
+   "sec_total": 593,
+   "screens": [
+    "SCP0005"
+   ],
+   "tools": {
+    "Bash": 14,
+    "PowerShell": 4
+   },
+   "refs": [
+    ".vibe/logs/2026-11-25T19-43-21_claude_wb1.log",
+    ".vibe/logs/2026-11-25T19-48-44_claude_wb1.log",
+    ".vibe/logs/2026-11-25T19-53-29_claude_wb1.log",
+    ".vibe/logs/2026-11-25T20-15-19_claude_wb1.log"
+   ],
+   "samples": [],
+   "last": "2026-11-25 20:19"
+  },
+  {
+   "key": "G1|사내오라클+에대해서+당월+수정가능하도록+PKG+변경",
+   "what": "요청 작업: 사내오라클에서 81, 81 JV 에대해서 당월도 수정가능하도록 PKG 변경해주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 425,
+   "sec_total": 425,
+   "screens": [
+    "DMF0082"
+   ],
+   "tools": {
+    "Bash": 18,
+    "Grep": 1,
+    "Read": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-11-24T13-33-54_claude_wb1.log"
+   ],
+   "samples": [
+    "즉석 python 4회"
+   ],
+   "last": "2026-11-24 13:40"
+  },
+  {
+   "key": "G1|클라우드+이관+목록+제공",
+   "what": "요청 작업: 클라우드 이관 목록 다시 제공해주세요.",
+   "kind": "G1",
+   "count": 1,
+   "runs": 2,
+   "sec_avg": 208,
+   "sec_total": 417,
+   "screens": [
+    "SYS0016"
+   ],
+   "tools": {
+    "Bash": 9
+   },
+   "refs": [
+    ".vibe/logs/2026-11-24T21-04-46_claude_wb1.log",
+    ".vibe/logs/2026-11-24T21-50-55_claude_wb1.log"
+   ],
+   "samples": [],
+   "last": "2026-11-24 21:53"
+  },
+  {
+   "key": "G1|LOOKUP+GET_ADMIN_GROUP_MEASURE+MEASURE+SCM_FCST+TUE+입력하고+FROM_TIME+비우고",
+   "what": "요청 작업: LOOKUP GET_ADMIN_GROUP_MEASURE 의 MEASURE 'SCM_FCST' 에 TUE 을 입력하고 FROM_TIME 을 비우고, TO-TIME ",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 345,
+   "sec_total": 345,
+   "screens": [
+    "DMF0082"
+   ],
+   "tools": {
+    "Grep": 4,
+    "Bash": 11
+   },
+   "refs": [
+    ".vibe/logs/2026-11-23T17-02-24_claude_wb1.log"
+   ],
+   "samples": [],
+   "last": "2026-11-23 17:08"
+  },
+  {
+   "key": "G1|아래+같이+보냅니다+DB_NAME+CON_NAME+LOGIN_USER",
+   "what": "요청 작업: 결과 아래와 같이 보냅니다. DB_NAME CON_NAME LOGIN_USER ",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 247,
+   "sec_total": 247,
+   "screens": [
+    "SYS0005"
+   ],
+   "tools": {
+    "Bash": 2,
+    "Write": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-11-22T14-54-31_claude_wb3.log"
+   ],
+   "samples": [
+    "Write LIVE_FIX_UI_PKG_NM_20261122.sql"
+   ],
+   "last": "2026-11-22 14:58"
+  },
+  {
+   "key": "G3|VM 자가진단",
+   "what": "VMO AI 작업: VM 자가진단",
+   "kind": "G3",
+   "count": 30,
+   "runs": 42,
+   "sec_avg": 227,
+   "sec_total": 9547,
+   "screens": [],
+   "tools": {
+    "Read": 37,
+    "Grep": 38,
+    "Bash": 17,
+    "Glob": 4
+   },
+   "refs": [
+    ".vibe/logs/2026-11-19T21-48-17_claude_orch.log",
+    ".vibe/logs/2026-11-19T22-05-27_claude_orch.log",
+    ".vibe/logs/2026-11-19T23-21-59_claude_orch.log",
+    ".vibe/logs/2026-11-20T00-16-41_claude_orch.log"
+   ],
+   "samples": [
+    "즉석 python 2회",
+    "즉석 python 6회"
+   ],
+   "last": "2026-12-02 05:15"
+  }
+ ]
+}

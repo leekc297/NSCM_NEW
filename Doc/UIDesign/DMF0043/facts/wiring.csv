@@ -1,0 +1,10 @@
+﻿sheet,btn,proc,params,write,read,source
+ContributeMain,SAVE,PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,"activeFlag, verSeq, departmentId, deptId, endCustReport, soldtoCustReport, productGroup, dmBizType, yyyymm, osCorpCd, contributionType, contributionRatio, createdBy","DM_MST_CONTRIBUTE_RATIO_DTL, DM_MST_CONTRIBUTE_RATIO_MST",SCM_SYS_CALENDAR_M,Y
+ContributeMain,SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA,"yyyy, verSeq, dis, his, sesUserId, userGroup",,"DM_MST_CONTRIBUTE_RATIO_DTL, DM_MST_CONTRIBUTE_RATIO_MST, DM_MST_ITEM_SINGLE_V, SCM_ADM_LOOKUP_MASTER_DETAIL, SCM_MST_SITE, SCM_MST_SITE_ITEM, SCM_MST_SSO_DEPT_INFO, SCM_MST_SSO_USER_INFO",Y
+ContributeMain,VERSION_MGMT,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,"startYyyymmdd, endYyyymmdd, divisionId, versionType, description, sesUserId, mnuId",,DM_MDF_VERSION,Y
+mainTitle,SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE,"divisionId, yyyy, createdBy, sesUserId, mnuId",,SCM_MST_SHEET_COLUMNS,Y
+ratePopup,SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP,yyyy,,DM_MST_CONTRIBUTE_VER,Y
+version,SAVE,PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER,"activeFlag, verSeq, yyyy, versionNm, description, validYn, sesUserId","DM_MST_CONTRIBUTE_RATIO_DTL, DM_MST_CONTRIBUTE_RATIO_MST, DM_MST_CONTRIBUTE_VER",,Y
+version,SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,"sesUserId, mnuId",,DM_MST_CONTRIBUTE_VER,Y
+versionPopup,SEARCH,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,"startYyyymmdd, endYyyymmdd, divisionId, versionType, description, sesUserId, mnuId",,DM_MDF_VERSION,Y
+yearPopup,SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP,"sesUserId, mnuId",,DM_MST_CONTRIBUTE_VER,Y

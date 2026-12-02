@@ -223,22 +223,38 @@ def _pid_alive(pid):
     except Exception: return True
 
 
+def note_lock_wait(tag, sec, owner, got):
+    """2026-11-30 VMO 20261130100355_SELF: 잠금 대기가 1초를 넘으면 Doc/asislive/_lock_wait.csv 에 1행(시각 = 대기 끝). 쓰기 실패는 실측을 막지 않는다"""
+    if sec <= 1: return
+    try:
+        import csv
+        p = os.path.join(ROOT, "Doc", "asislive", "_lock_wait.csv"); new = not os.path.exists(p)
+        with open(p, "a", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            if new: w.writerow(["at", "lock", "args", "wait_sec", "owner", "got"])
+            w.writerow([ts()[:19], tag, " ".join([os.path.basename(sys.argv[0])] + sys.argv[1:]), "%.1f" % sec, owner, "Y" if got else "N"])
+    except Exception: pass
+
+
 def acquire_lock(tag):
     """동시 실행 잠금 — 실측 2개가 겹치면 DbProfile 시간 구간이 섞인다. 반환 False = 10분 대기 초과"""
-    lock = os.path.join(ROOT, "Doc", "asislive", "_run.lock"); os.makedirs(os.path.dirname(lock), exist_ok=True); t_lock = time.time()
+    lock = os.path.join(ROOT, "Doc", "asislive", "_run.lock"); os.makedirs(os.path.dirname(lock), exist_ok=True); t_lock = time.time(); owner = ""
     while True:
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, ("%d %s %s" % (os.getpid(), tag, ts())).encode()); os.close(fd); break
         except FileExistsError:
             try:
+                owner = open(lock).read().strip() or owner
                 if time.time() - os.path.getmtime(lock) > 900: os.remove(lock); continue      # 15분 넘게 갱신 없는 잠금 = 죽은 실행
                 if not _pid_alive(int(open(lock).read().split()[0])): os.remove(lock); continue   # 11-15: 소유 프로세스가 없는 잠금(중단된 실행) = 바로 정리
             except OSError: continue
-            if time.time() - t_lock > 600: return False
+            if time.time() - t_lock > 600:
+                note_lock_wait(tag, time.time() - t_lock, owner, False); return False
             if int(time.time() - t_lock) % 30 == 0: print("[대기] 다른 AS-IS 실측 실행 중 — 끝나면 시작", flush=True)
             time.sleep(1)
     import atexit; atexit.register(lambda: os.path.exists(lock) and os.remove(lock))
     globals()["_LOCK"] = lock
+    note_lock_wait(tag, time.time() - t_lock, owner, True)
     return True
 
 def touch_lock():

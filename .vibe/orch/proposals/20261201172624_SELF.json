@@ -1,0 +1,29 @@
+{
+  "id": "20261201172624_SELF",
+  "at": "2026-12-01T17:26:24+09:00",
+  "ms": 1796113584121,
+  "source": "self",
+  "status": "pending",
+  "sig": "회신 html excel 파일을 읽지 않음",
+  "title": "회신 HTML, Excel 파일을 읽지 않음",
+  "evidence": "reply_source 파일 확장자 목록이 txt, log, csv, lst, out, md 임. 규칙 R317 은 HTML, 로그 회신을 대상으로 함",
+  "targets": [
+    "tools/Analysis/verify_query/verify_query.py"
+  ],
+  "before_after": "html, htm, xlsx 회신에서 VQ 줄을 추출해 같은 해석에 넣음",
+  "verify": "python -u tools/Analysis/verify_query/verify_query.py selftest",
+  "rollback": "tools/Analysis/verify_query/verify_query.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225445_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

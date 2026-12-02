@@ -1,0 +1,1 @@
+{"share": [["_verify.spec.ts", "정합검증 SCP0028 @verify 조회조건 겹침(H4)"], ["_verify.spec.ts", "정합검증 SCP0028 @verify 레이아웃·조회 묶음(H4·N1·G1·L2)"], ["_trace.spec.ts", "검증엔진 SCP0028 @trace W4 D3 행 조건부 잠금 = AS-IS lock_rules"], ["_trace.spec.ts", "검증엔진 SCP0028 @trace D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"]]}

@@ -1,0 +1,29 @@
+{
+ "proposal": {
+  "id": "20261130182556_SELF",
+  "title": "UI 설계서 1단계에서 AI 가 되풀이하던 자료 찾기를 생성기로 옮김(ui_design_lookup.py)",
+  "evidence": "입력 key G2|분석 내용 작성(37회, 평균 717초, 합계 26,516초). 로그 종료 기록 37건: 전체 26,309초, AI 응답 12,086초(값은 로그에서 옮겨 더함). 넓은 검색이 든 호출의 소요: DMF0005(.vibe/logs/2026-11-30T11-54-33_claude_wbJ20261130_115214_DMF0005.log) 11:55:39 find GSCM 2폴더 묶음 64초, 11:57:13 grep -rln nscm-fe/packages 묶음은 11:59:41 까지(120초 제한 초과 1회 확인), 12:00:46 GSCM/06.UIL grep 묶음 56초, 12:01:55 묶음 53초, 합계 293초 = 913초의 32%. DMF0006(.vibe/logs/2026-11-30T12-03-58_claude_wbJ20261130_115214_DMF0006.log) find GSCM GSCM_20260512 묶음 71초, SP 목록과 grep 묶음 66초, gridAction.ts 와 grep 묶음 120초, 합계 257초 = 737초의 35%. 묶음 안 개별 명령의 초는 미측정이라 생성기로 줄어드는 초는 확인되지 않았고 trial 로 등록해 잼. 호출 내용: GSCM 원본 파일 위치(Doc/asisfacts/screens/<ID>/files.csv 의 file 열에 있음), AS-IS 프로시저 본문 파일 이름, Doc/화면분석서/DM_분석_마인드맵.html 발췌, _analysis/_phase3 의 화면ID 줄, 공통 컴포넌트와 훅의 정의 파일, 메시지 문구, 콤보 쿼리. 같은 일을 하는 도구: ui_design.py prep(준비)은 facts CSV 와 프로시저 본문까지만 만들고 위 목록은 만들지 않음. vmo_generators.csv 는 머리글만 있음. tools/Gen 폴더 없음(확인 18:23). tools/Docs, tools/Harness/verify, tools/Analysis 파일 이름에 같은 용도 없음",
+  "targets": [
+   "tools/Gen/ui_design_lookup.py",
+   "tools/Docs/ui_design_analysis.md",
+   "tools/VibeManager/quick.json",
+   "tools/VibeManager/steps.json",
+   "tools/VibeManager/test/t_uidesign_job.js",
+   "tools/Harness/rules/vmo_generators.csv",
+   "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: UI 설계서 업무 1단계에서 AI 가 화면마다 GSCM, nscm-fe/packages, _analysis 를 폴더째 검색함. 변경 후: UD.prep 다음에 UD.lookup 단계를 넣어 tools/Gen/ui_design_lookup.py <화면ID> 를 실행함. 결과 Doc/UIDesign/<ID>/facts/lookup/lookup.md 와 index.json. facts 바로 아래 *.csv 가 아니라 prep 의 fp 계산(glob facts/*.csv)에 들어가지 않음. 내용: 1) asis_items 의 ref 가 가리키는 GSCM 파일의 전체 경로와 줄(files.csv 로 찾고 폴더 검색 안 함) 2) plan.json procFiles, calls.csv 와 짝이 되는 AS-IS 프로시저 본문 경로와 있음, 없음 3) pageFiles 의 import 를 따라간 공통 파일과 export 위치(nscm-fe/packages/shared, foundation, 같은 feature 의 components, import 문을 따라가는 범위만) 4) tobe_items, asis_items 의 MSG 코드 문구(Doc/tobefacts/db/msg_master.csv) 5) 화면이 쓰는 콤보 쿼리 ID 와 본문(Doc/tobefacts/db/combo_sql.csv) 6) 마인드맵과 _analysis/_phase3 에서 화면ID, AS-IS ID, 화면 이름이 나온 줄(파일은 정해진 목록만) 7) ui_design.py check 가 보는 조건 값 목록. 입력이 없으면 이유를 출력하고 종료 코드 1, 못 찾은 항목은 '없음' 이 아니라 '찾지 못함' 으로 적고 건수를 index.json 에 넣음. 소스, DB 는 고치지 않음. 분석 지시문에 '읽을 것 0: facts/lookup/lookup.md. 찾지 못함 항목과 lookup 에 없는 것만 검색하고, 검색은 폴더를 좁히고 timeout 20 을 둠' 추가. 지시문의 읽을 것 1~7 은 그대로 두어 AI 가 원본을 읽는 범위는 줄이지 않음. 대신 쓰는 길: UD.lookup 이 실패하면 체인은 이어지고 종전 방식으로 AI 가 직접 찾음(실패해도 멈추지 않게 chain-runner 가 이미 가진 선택 단계 설정을 쓰고, 그 설정이 없으면 반영하지 않고 되돌려 보고). vmo_generators.csv 1행: key=G2|분석 내용 작성, name=UI 설계서 자료 찾기, generator=tools/Gen/ui_design_lookup.py, steps=UD.lookup, applied_at=반영 때 date 실행값, baseline_sec=717, baseline_n=37, status=trial",
+  "verify": "1) python tools/Gen/ui_design_lookup.py --selftest ALL PASS(입력 없음 종료 코드 1, import 따라가기, 메시지 문구, 찾지 못함 건수, facts/*.csv 에 파일을 만들지 않음을 각각 확인) 2) 결과 대조: DMF0005, DMF0006 로 생성기를 돌려 두 로그에서 AI 가 찾은 GSCM 파일, 공통 컴포넌트 파일, AS-IS 프로시저 파일, 메시지 코드 목록과 항목, 건수를 비교. 빠진 것이 1건이라도 있으면 반영하지 않고 원인을 적음. 지난 결과 폴더는 덮어쓰지 않고 UIDESIGN_DIR 로 다른 폴더에 실행 3) 생성기 소요를 같은 두 화면으로 재서 293초, 257초와 나란히 적음 4) 실제 효과는 다음 UI 설계서 업무 2화면 이상에서 AI 단계 평균 초를 717초와 비교(gen_candidate_scan.py G5 가 봄) 5) ui_design.py check 는 화면 1개 analysis 로 [FAIL] 건수가 종전과 같음 6) gen_candidate_scan.py --selftest, engine_selfcheck.py, node tools/VibeManager/test/run_all.js PASS",
+  "sig": "ui 설계서 n단계에서 ai 가 되풀이하던 자료 찾기를 생성기로 옮김 ui_design_lookup.py",
+  "check": "S16",
+  "selfKey": "G2|분석 내용 작성"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "01:54:37 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/Gen/ui_design_lookup.py. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261130182556_SELF"
+}

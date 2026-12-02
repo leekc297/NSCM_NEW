@@ -1,0 +1,22 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,customerFcst/SAVE,customerFcst/SAVE,PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA,
+TW002,W,customerFcst/SEARCH,customerFcst/SEARCH,PKG_DMF0007.P_DMF0007_GET_CUST_FCST_DATA,
+TB001,B,customerFcst/DELETE,customerFcst/DELETE,프로그램 없음,
+TB002,B,customerFcst/INSERT,customerFcst/INSERT,프로그램 없음,
+TB003,B,customerFcst/SAVE,customerFcst/SAVE,PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA,
+TB004,B,customerFcst/SEARCH,customerFcst/SEARCH,PKG_DMF0007.P_DMF0007_GET_CUST_FCST_DATA,
+TB005,B,customerPsi/SEARCH,customerPsi/SEARCH,PKG_DMF0007.P_DMF0007_GET_CUST_PSI_DATA,
+TG001,G,Customer FCST,Customer FCST,컬럼 13개,
+TG002,G,Customer PSI,Customer PSI,컬럼 15개,
+TG003,G,customerFcst,customerFcst,컬럼 13개,
+TM001,M,MSG00136,MSG00136,동일 구간에 하나의 Y만 가능합니다.,CustomerFcstMasterFcstGrid.tsx:54 alertPeriodDuplicate | CustomerFcstMaster.tsx:146 handleSave
+TM002,M,MSG01427,MSG01427,중복된 항목이 있습니다.,CustomerFcstMasterFcstGrid.tsx:61 alertRowKeyDuplicate | CustomerFcstMaster.tsx:145 handleSave
+TE001,E,handleCellChange,CustomerFcstMasterFcstGrid.tsx CustomerFcstMasterFcstGrid DataGrid.cellEditEnded,handleCellChange,features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterFcstGrid.tsx:145
+TE002,E,handleCellChange,CustomerFcstMasterFcstGrid.tsx CustomerFcstMasterFcstGrid DataGrid.pastedCell,handleCellChange,features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterFcstGrid.tsx:147
+TE003,E,onSubmit,CustomerFcstMasterForm.tsx CustomerFcstMasterForm SearchArea.onSearch,onSubmit,features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterForm.tsx:100
+TE004,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams",CustomerFcstMasterForm.tsx CustomerFcstMasterForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams",features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterForm.tsx:113
+TE005,E,<arrow> setSearchParams,CustomerFcstMasterForm.tsx CustomerFcstMasterForm CustomDropdown.onChange,<arrow> setSearchParams,features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterForm.tsx:139
+TE006,E,handleSearch,CustomerFcstMaster.tsx CustomerFcstMaster CustomerFcstMasterForm.onSubmit,handleSearch,features/master/src/pages/customer-forecast-master/CustomerFcstMaster.tsx:228
+TR001,R,"PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA#MSG00166,PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA,"MSG00166 하나의 SITE에는 두가지 이상의 SUMMARY BUCKET TYPE(DAILY, WEEKLY, MONTHLY)이 설정 될 수 없습니다.\n\r기존에 입력된 SUMMARY BUCKET TYPE에 대해 각 날짜별 N으로 저장하여 주십시오.",
+TR003,R,"PKG_DMF0007.P_DMF0007_GET_CUST_FCST_DATA#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0007.P_DMF0007_GET_CUST_FCST_DATA,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

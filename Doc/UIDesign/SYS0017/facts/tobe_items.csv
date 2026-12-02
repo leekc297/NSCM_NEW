@@ -1,0 +1,93 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,allReceiver/SEARCH,allReceiver/SEARCH,PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST,
+TW002,W,main/DELETE,main/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TW003,W,main/INSERT,main/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TW004,W,main/SAVE,main/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TW005,W,main/SEARCH,main/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TW006,W,message/DELETE,message/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TW007,W,message/INSERT,message/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TW008,W,message/SAVE,message/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TW009,W,message/SEARCH,message/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TW010,W,selReceiver/DELETE,selReceiver/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,
+TW011,W,selReceiver/SAVE,selReceiver/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,
+TW012,W,selReceiver/SEARCH,selReceiver/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN,
+TW013,W,sqlText/SAVE,sqlText/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U,
+TW014,W,sqlText/SEARCH,sqlText/SEARCH,PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT,
+TB001,B,allReceiver/SEARCH,allReceiver/SEARCH,PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST,
+TB002,B,main/DELETE,main/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TB003,B,main/INSERT,main/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TB004,B,main/SAVE,main/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,
+TB005,B,main/SEARCH,main/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,
+TB006,B,message/DELETE,message/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TB007,B,message/INSERT,message/INSERT,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TB008,B,message/SAVE,message/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,
+TB009,B,message/SEARCH,message/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,
+TB010,B,selReceiver/DELETE,selReceiver/DELETE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,
+TB011,B,selReceiver/SAVE,selReceiver/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,
+TB012,B,selReceiver/SEARCH,selReceiver/SEARCH,PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN,
+TB013,B,sqlText/SAVE,sqlText/SAVE,PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U,
+TB014,B,sqlText/SEARCH,sqlText/SEARCH,PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT,
+TG001,G,allReceiver,allReceiver,컬럼 6개,
+TG002,G,main,main,컬럼 11개,
+TG003,G,message,message,컬럼 6개,
+TG004,G,selReceiver,selReceiver,컬럼 9개,
+TM001,M,MSG00165,MSG00165,입력할 수 있는 자리수를 초과하였습니다.,MailContentDialog.tsx:33 handleChange
+TM002,M,MSG00697,MSG00697,Main 정보는 필수입력사항입니다.,mail-setup.util.ts:52 validateCyclePeriod
+TM003,M,MSG00695,MSG00695,"Main 정보가 MONTH/WEEK인 경우, SUB1과 SUB2는 필수입력사항입니다.",mail-setup.util.ts:55 validateCyclePeriod
+TM004,M,MSG00696,MSG00696,"Main 정보가 DAY/RT인 경우, SUB1는 필수입력사항입니다.",mail-setup.util.ts:57 validateCyclePeriod
+TM005,M,MSG00691,MSG00691,조회 조건 {0} 중 하나를 입력하십시오.,MailSetup.tsx:136 handleSearchReceiver
+TM006,M,MSG00694,MSG00694,삭제할 데이터가 포함되어 있습니다. 해당 카테고리에 등록된 메세지와 수신자 정보도 함께 삭제됩니다. 계속하시겠습니까?,MailSetup.tsx:177 handleSaveCategory
+TM007,M,MSG00003,MSG00003,저장에 실패하였습니다.,MailSetup.tsx:202 handleSaveCategory | MailSetup.tsx:232 handleSaveMessage | MailSetup.tsx:252 saveReceiverRows | MailSetup.tsx:436 handleSaveSqlText
+TM008,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,MailSetup.tsx:214 handleSaveMessage
+TM009,M,MSG00060,MSG00060,중복된 키가 존재합니다.,MailSetup.tsx:350 addReceivers
+TE001,E,handleSelectionChanged,MailCategoryGrid.tsx MailCategoryGrid grid.selectionChanged,handleSelectionChanged,features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx:44
+TE002,E,handleFormatItem,MailCategoryGrid.tsx MailCategoryGrid grid.formatItem,handleFormatItem,features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx:95
+TE003,E,onFocus,MailCategoryGrid.tsx MailCategoryGrid DataGrid.gotFocus,onFocus,features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx:139
+TE004,E,<arrow> handleChange,MailContentDialog.tsx MailContentDialog textarea.onChange,<arrow> handleChange,features/admin/src/pages/mail-setup/components/MailContentDialog.tsx:60
+TE005,E,handleOk,MailContentDialog.tsx MailContentDialog Button.onClick,handleOk,features/admin/src/pages/mail-setup/components/MailContentDialog.tsx:74
+TE006,E,closeContentDialog,MailContentDialog.tsx MailContentDialog Button.onClick,closeContentDialog,features/admin/src/pages/mail-setup/components/MailContentDialog.tsx:82
+TE007,E,onFocus,MailMessageGrid.tsx MailMessageGrid DataGrid.gotFocus,onFocus,features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx:68
+TE008,E,<arrow> setReceiverSearchParams,MailReceiverPanel.tsx MailReceiverPanel InputField.onChange,<arrow> setReceiverSearchParams,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:88
+TE009,E,onSearchReceiver,MailReceiverPanel.tsx MailReceiverPanel Button.onClick,onSearchReceiver,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:102
+TE010,E,onAddReceiver,MailReceiverPanel.tsx MailReceiverPanel Button.onClick,onAddReceiver,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:120
+TE011,E,onRemoveReceiver,MailReceiverPanel.tsx MailReceiverPanel Button.onClick,onRemoveReceiver,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:123
+TE012,E,<arrow> ,MailReceiverPanel.tsx MailReceiverPanel InputField.onChange,<arrow> ,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:134
+TE013,E,onSelReceiverFocus,MailReceiverPanel.tsx MailReceiverPanel DataGrid.gotFocus,onSelReceiverFocus,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:147
+TE014,E,onSearch,MailSetupForm.tsx MailSetupForm SearchArea.onSearch,onSearch,features/admin/src/pages/mail-setup/components/MailSetupForm.tsx:45
+TE015,E,<arrow> setSearchParams,MailSetupForm.tsx MailSetupForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/mail-setup/components/MailSetupForm.tsx:61
+TE016,E,<arrow> setSqlText,MailSqlDialog.tsx MailSqlDialog textarea.onChange,<arrow> setSqlText,features/admin/src/pages/mail-setup/components/MailSqlDialog.tsx:69
+TE017,E,<arrow> onSave,MailSqlDialog.tsx MailSqlDialog Button.onClick,<arrow> onSave,features/admin/src/pages/mail-setup/components/MailSqlDialog.tsx:82
+TE018,E,closeSqlDialog,MailSqlDialog.tsx MailSqlDialog Button.onClick,closeSqlDialog,features/admin/src/pages/mail-setup/components/MailSqlDialog.tsx:89
+TE019,E,handleSearch,MailSetup.tsx MailSetup MailSetupForm.onSearch,handleSearch,features/admin/src/pages/mail-setup/MailSetup.tsx:477
+TE020,E,"<arrow> selectCategory,openSqlDialog",MailSetup.tsx MailSetup MailCategoryGrid.onOpenSqlDialog,"<arrow> selectCategory,openSqlDialog",features/admin/src/pages/mail-setup/MailSetup.tsx:513
+TE021,E,<arrow> setFocused,MailSetup.tsx MailSetup MailCategoryGrid.onFocus,<arrow> setFocused,features/admin/src/pages/mail-setup/MailSetup.tsx:517
+TE022,E,"<arrow> setActiveTab,setFocused",MailSetup.tsx MailSetup button.onClick,"<arrow> setActiveTab,setFocused",features/admin/src/pages/mail-setup/MailSetup.tsx:529
+TE023,E,"<arrow> setReceiverFilters,setActiveTab,setFocused",MailSetup.tsx MailSetup button.onClick,"<arrow> setReceiverFilters,setActiveTab,setFocused",features/admin/src/pages/mail-setup/MailSetup.tsx:542
+TE024,E,<arrow> openContentDialog,MailSetup.tsx MailSetup MailMessageGrid.onOpenContent,<arrow> openContentDialog,features/admin/src/pages/mail-setup/MailSetup.tsx:558
+TE025,E,<arrow> setFocused,MailSetup.tsx MailSetup MailMessageGrid.onFocus,<arrow> setFocused,features/admin/src/pages/mail-setup/MailSetup.tsx:561
+TE026,E,handleSearchReceiver,MailSetup.tsx MailSetup MailReceiverPanel.onSearchReceiver,handleSearchReceiver,features/admin/src/pages/mail-setup/MailSetup.tsx:571
+TE027,E,handleAddReceiver,MailSetup.tsx MailSetup MailReceiverPanel.onAddReceiver,handleAddReceiver,features/admin/src/pages/mail-setup/MailSetup.tsx:572
+TE028,E,handleAddReceiverRow,MailSetup.tsx MailSetup MailReceiverPanel.onAddReceiverRow,handleAddReceiverRow,features/admin/src/pages/mail-setup/MailSetup.tsx:573
+TE029,E,handleRemoveReceiver,MailSetup.tsx MailSetup MailReceiverPanel.onRemoveReceiver,handleRemoveReceiver,features/admin/src/pages/mail-setup/MailSetup.tsx:574
+TE030,E,handleRemoveReceiverRow,MailSetup.tsx MailSetup MailReceiverPanel.onRemoveReceiverRow,handleRemoveReceiverRow,features/admin/src/pages/mail-setup/MailSetup.tsx:575
+TE031,E,<arrow> setFocused,MailSetup.tsx MailSetup MailReceiverPanel.onSelReceiverFocus,<arrow> setFocused,features/admin/src/pages/mail-setup/MailSetup.tsx:576
+TE032,E,handleApplyContent,MailSetup.tsx MailSetup MailContentDialog.onApply,handleApplyContent,features/admin/src/pages/mail-setup/MailSetup.tsx:580
+TE033,E,handleSaveSqlText,MailSetup.tsx MailSetup MailSqlDialog.onSave,handleSaveSqlText,features/admin/src/pages/mail-setup/MailSetup.tsx:581
+TE034,E,handleDoubleClick,MailCategoryGrid.tsx dblClick,handleDoubleClick,features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx:138
+TE035,E,handleDoubleClick,MailMessageGrid.tsx dblClick,handleDoubleClick,features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx:67
+TE036,E,handleAllReceiverDoubleClick,MailReceiverPanel.tsx dblClick,handleAllReceiverDoubleClick,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:114
+TE037,E,handleSelReceiverDoubleClick,MailReceiverPanel.tsx dblClick,handleSelReceiverDoubleClick,features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx:148
+TP001,P,MailContentDialog,MailContentDialog,,features/admin/src/pages/mail-setup/MailSetup.tsx:580
+TP002,P,MailSqlDialog,MailSqlDialog,,features/admin/src/pages/mail-setup/MailSetup.tsx:581
+TR001,R,"PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR005,R,"PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR006,R,"PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR008,R,"PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR009,R,"PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR010,R,"PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR011,R,"PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_MESSAGE_HIST#-20001 , '[' ||V_PROGRAM_NAME||'] SQLCODE=' ||V_SQL_CODE|| ' / SQLERRM=' ||V_SQL",PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_MESSAGE_HIST,"-20001 , '[' ||V_PROGRAM_NAME||'] SQLCODE=' ||V_SQL_CODE|| ' / SQLERRM=' ||V_SQL_ERRMSG|| ' / BACKTRACE=' ||V_BACKTRACE|| ' / PARAMS=' ||V_PROC_INPUT",
+TR012,R,"PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_ASSIGN_HIST#-20001 , '[' ||$$PLSQL_UNIT||'] SQLCODE=' ||V_SQL_CODE|| ' / SQLERRM=' ||V_SQL_E",PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_ASSIGN_HIST,"-20001 , '[' ||$$PLSQL_UNIT||'] SQLCODE=' ||V_SQL_CODE|| ' / SQLERRM=' ||V_SQL_ERRMSG|| ' / BACKTRACE=' ||V_BACKTRACE|| ' / PARAMS=' ||V_PROC_INPUT",

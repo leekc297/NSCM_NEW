@@ -1,0 +1,63 @@
+{
+ "id": "SYS0021",
+ "name": "SCP IF Blocking",
+ "menuPath": "Admin > System > SCP IF Blocking (메뉴 ID SCM0019)",
+ "route": "admin/system/scp-if-blocking",
+ "asisId": "SCM0019",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 16:23",
+ "fp": "733bea57577437af",
+ "captures": [
+  {
+   "file": "captures/SYS0021.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0021.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/components/ScpIfBlockingForm.tsx",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/components/ScpIfBlockingGrid.tsx",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/index.ts",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/scp-if-blocking.constants.ts",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/scp-if-blocking.types.ts",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/ScpIfBlocking.tsx",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/useScpIfBlockingStore.ts",
+  "nscm-fe/features/admin/src/pages/scp-if-blocking/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/scp-if-blocking",
+ "docs": [
+  "Doc/asisfacts/screens/SCM0019/SCM0019_summary.md",
+  "Doc/asislive/SCM0019/latest.json",
+  "Doc/verify/SCM0019/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0021/facts/procs/PKG_SCM0019.P_SCM0019_SAVE_SCP_INTERFACE_BLOCKING.sql",
+  "Doc/UIDesign/SYS0021/facts/procs/PKG_SCM0019.P_SCM0019_GET_SCP_INTERFACE_BLOCKING.sql",
+  "Doc/UIDesign/SYS0021/facts/procs/PKG_SCM0019.P_POP_TOKEN.sql",
+  "Doc/UIDesign/SYS0021/facts/procs/PR_SCM_SYS_LOG_BATCH_CALL_TRAN.sql",
+  "Doc/UIDesign/SYS0021/facts/procs/PR_SCM_SYS_LOG_BATCH.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0021.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 4,
+  "E": 1,
+  "S": 5,
+  "B": 5,
+  "M": 2,
+  "L": 3
+ },
+ "tobeCounts": {
+  "W": 2,
+  "B": 5,
+  "G": 1,
+  "M": 5,
+  "E": 4,
+  "R": 1
+ },
+ "wiring": 2,
+ "noSource": []
+}

@@ -140,7 +140,7 @@ export const ShipmentLotSize = ({ tabId, title }: PageProps<MENU_ID>) => {
     void fetchStaticColumns();
   };
 
-  const submitSave = async (saveRows: LotSizeSaveRow[], isDelete: boolean) => {
+  const submitSaveLocked = async (saveRows: LotSizeSaveRow[], isDelete: boolean) => {
     const result = await submitLotSizeSaveRequest(saveRows, sessionUserId ?? '', isDelete);
     if (!result.ok) {
       setToast({ type: 'error', message: result.message ?? t(MSG.SAVE_FAIL, '_Failed to save.') });
@@ -156,6 +156,21 @@ export const ShipmentLotSize = ({ tabId, title }: PageProps<MENU_ID>) => {
     setInputRows(null);
     void refetch();
     return true;
+  };
+  // 진행 중 재진입 차단 — 응답 전에 다시 누르면 같은 행이 두 번 전송됐다(2026-11-26).
+  //   저장과 삭제는 잠금을 따로 둔다. 하나로 묶으면 저장 중에 확정한 일괄 삭제가 안내 없이 버려진다
+  //   (삭제 팝업은 이미 닫힌 뒤라 사용자가 알 수 없다).
+  const savingRef = useRef(false);
+  const deletingRef = useRef(false);
+  const submitSave = async (saveRows: LotSizeSaveRow[], isDelete: boolean) => {
+    const lock = isDelete ? deletingRef : savingRef;
+    if (lock.current) return false;
+    lock.current = true;
+    try {
+      return await submitSaveLocked(saveRows, isDelete);
+    } finally {
+      lock.current = false;
+    }
   };
 
   // 편집행 → SAVE payload 행 (키/편집값 직송).
@@ -317,10 +332,7 @@ export const ShipmentLotSize = ({ tabId, title }: PageProps<MENU_ID>) => {
         toggleOpenSearchArea={setOpenSearchArea}
       />
       {openSearchArea && (
-        <ShipmentLotSizeForm
-          onSearch={handleSearch}
-          onItemSearch={() => setItemModalOpen(true)}
-        />
+        <ShipmentLotSizeForm onSearch={handleSearch} onItemSearch={() => setItemModalOpen(true)} />
       )}
       <SubTitle
         menuId={MENU_ID}
@@ -398,7 +410,9 @@ export const ShipmentLotSize = ({ tabId, title }: PageProps<MENU_ID>) => {
         divisionId={sc.divisionId}
         onClose={() => setBatchMode(null)}
         onConfirm={picked =>
-          batchMode === 'D' ? handleBatchDeleteConfirm(picked) : void handleBatchInputConfirm(picked)
+          batchMode === 'D'
+            ? handleBatchDeleteConfirm(picked)
+            : void handleBatchInputConfirm(picked)
         }
       />
     </>

@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SSP0005\\ @verify\\ 전용\\ 버튼\\ 확인창\\(M2\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SSP0005\\ @trace\\ A10\\ 조회\\ 전\\ 그리드\\ ·\\ K4\\ 버튼\\ 구성\\ ·\\ X\\-REOPEN\\ 닫기·재오픈(?: @\\S+)*$|(?:^| )정합검증\\ SSP0005\\ @verify\\ 실전송\\ 건수\\(A1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0005\\ @verify\\ 이름·ID\\ 조건\\ 건수\\(A1\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SSP0005\\ @verify\\ Excel\\ 다운로드\\ 내용\\(H7\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0005\\ @verify\\ 기간\\ 동적\\ 컬럼\\(A8\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SSP0005\\ @trace\\ A6\\ 조회\\ 결과\\ 행\\ 순서\\ =\\ AS\\-IS\\ ORDER\\ BY(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,18 +116,18 @@
         {
           "title": "검증엔진 SSP0005 @trace",
           "file": "_trace.spec.ts",
-          "line": 347,
+          "line": 742,
           "column": 6,
           "specs": [
             {
-              "title": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈",
-              "ok": true,
+              "title": "A6 조회 결과 행 순서 = AS-IS ORDER BY",
+              "ok": false,
               "tags": [
                 "trace"
               ],
               "tests": [
                 {
-                  "timeout": 480000,
+                  "timeout": 300000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -142,75 +136,93 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 484116,
-                      "errors": [],
+                      "status": "timedOut",
+                      "duration": 301148,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Projects\\NSCM\\tools\\E2E\\lib\\probe.ts",
+                            "column": 28,
+                            "line": 60
+                          },
+                          "message": "Error: page.evaluate: Target page, context or browser has been closed\n\n   at ..\\..\\..\\tools\\E2E\\lib\\probe.ts:60\n\n  58 |   dataKeys: (p: Page) =>\n  59 |     p.evaluate(`(() => { const c = ${CTL}; if (!c || !c.collectionView) return null; const ks = new Set(); for (const d of c.collectionView.items.slice(0, 50)) if (d && typeof d === 'object') for (const k of Object.keys(d)) if (!k.startsWith('_') && !k.startsWith('$')) ks.add(k); return [...ks]; })()`) as Promise<string[] | null>,\n> 60 |   rowCount: (p: Page) => p.evaluate(`(() => { const c = ${CTL}; return c ? c.rows.length : -1; })()`) as Promise<number>,\n     |                            ^\n  61 |   /** 그리드에 행이 찰 때까지 **시간 상한**으로 대기(기본 120s) → 마지막 행 수. 2026-10-29: 횟수 상한(240회×500ms)은 부하 시 evaluate 1회가 수 초라 15분 테스트 타임아웃을 넘겼다(SCP0111 B1·B2 G1 루프) */\n  62 |   //   2026-11-20 CheckList 속도 개선 B1: 서버가 조회 응답을 0행으로 끝냈으면 상한까지 기다리지 않는다(SSP0005 한 실행에 이 대기 3,732초 · 조회 응답 0.8초). 조건은 lib/pagereg.ts emptyAnswered. 모르면 종전대로 상한까지\n  63 |   //   2026-11-20 20261120162234_SELF: 한 번이라도 기다렸으면 마지막 사유(pagereg.waitReason · 0행 확정 뒤 행이 찬 경우 emptyThenRows)·대기 초·행 수·상한을 page 기록 waitWhy 에 쌓는다(fixtures/test.ts 가 _test_timing.jsonl 에 씀). 대기 동작은 그대로\n    at Object.rowCount (C:\\Projects\\NSCM\\tools\\E2E\\lib\\probe.ts:60:28)\n    at searchAndRows (C:\\Projects\\NSCM\\Doc\\e2e\\specs\\_trace.spec.ts:156:16)\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\_trace.spec.ts:1865:12"
+                        }
+                      ],
                       "stdout": [
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261125\",\"toYyyymmdd\":\"20271121\",\"divisionId\":\"40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261125\",\"toYyyymmdd\":\"20271121\",\"divisionId\":\"81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261125\",\"toYyyymmdd\":\"20271121\",\"divisionId\":\"81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                          "text": "[세션 공유] 버림(시험 결과 timedOut), 시험 1개가 이어 씀\n"
                         },
                         {
-                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
-                        },
-                        {
-                          "text": "[ensureRows] 조건 Company 1번째 → 0행 · 본문 {\"fromYyyymmdd\":\"20261125\",\"toYyyymmdd\":\"20271121\",\"divisionId\":\"81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
-                        },
-                        {
-                          "text": "[ensureRows] 조건 Company 2번째 → 0행 · 본문 {\"fromYyyymmdd\":\"20261125\",\"toYyyymmdd\":\"20271121\",\"divisionId\":\"81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AU00\",\"debugMode\":\"F\"}\n"
-                        },
-                        {
-                          "text": "[ensureRows] 조건 Company 3번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
-                        },
-                        {
-                          "text": "[ensureRows] 조건 Company 4번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
-                        },
-                        {
-                          "text": "[ensureRows] 조건 Company 5번째 → 1행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
-                        },
-                        {
-                          "text": "[ensureRows] 조회조건 'Company' 5번째 후보 대안 조회(Div SELECT:0행 · Div 81:0행 · Div 40:0행 · Div 82:0행 · Div 81_UC:0행 · Div 81_HM:0행 · Div 81_ST:0행 · Div 81_HD:0행 · Div 81_HG:0행 · Company 'LGES Arizona ESS Inc.'(후보 14개 중 1번째):0행 · Company 'LG CHEM AUSTRAILIA PTY LT'(후보 14개 중 2번째:0행 · Company 'LGES Arizona, Inc.'(후보 14개 중 3번째):0행 · Company 'LG Ensol Europe GmbH'(후보 14개 중 4번째):0행 · Company 'Ultium Cells LLC'(후보 14개 중 5번째):1행)\n"
+                          "text": "[ensureRows] 기본 조회 0행 · 대안 Div SELECT:0행 · Div 81:0행 · Div 40:0행 · Div 82:0행 · Div 81_UC:0행 · Div 81_HM:0행 · Div 81_ST:0행 전부 0행\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:38:09.510Z",
+                      "startTime": "2026-12-01T11:31:28.861Z",
                       "annotations": [],
                       "attachments": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_trace-검증엔진-SSP0005-trace--64a4c--K4-버튼-구성-·-X-REOPEN-닫기·재오픈-chromium\\video.webm"
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_trace-검증엔진-SSP0005-trace-A6-조회-결과-행-순서-AS-IS-ORDER-BY-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_trace-검증엔진-SSP0005-trace-A6-조회-결과-행-순서-AS-IS-ORDER-BY-chromium\\test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_trace-검증엔진-SSP0005-trace-A6-조회-결과-행-순서-AS-IS-ORDER-BY-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_trace-검증엔진-SSP0005-trace-A6-조회-결과-행-순서-AS-IS-ORDER-BY-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_trace-검증엔진-SSP0005-trace-A6-조회-결과-행-순서-AS-IS-ORDER-BY-chromium\\trace.zip"
                         }
                       ]
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
-              "id": "61ae7fb993b6ecef23da-1b7c8e98d1918dfeeac7",
+              "id": "61ae7fb993b6ecef23da-468da3964fbee14491bc",
               "file": "_trace.spec.ts",
-              "line": 373,
+              "line": 1848,
               "column": 7
             }
           ]
@@ -227,12 +239,12 @@
         {
           "title": "정합검증 SSP0005 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "실전송 건수(A1)",
-              "ok": true,
+              "title": "기간 동적 컬럼(A8)",
+              "ok": false,
               "tags": [
                 "verify"
               ],
@@ -245,40 +257,91 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 134949,
-                      "errors": [],
+                      "status": "timedOut",
+                      "duration": 301678,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Projects\\NSCM\\tools\\E2E\\lib\\probe.ts",
+                            "column": 7,
+                            "line": 56
+                          },
+                          "message": "Error: page.evaluate: Target page, context or browser has been closed\n\n   at ..\\..\\..\\tools\\E2E\\lib\\probe.ts:56\n\n  54 |   /** 전체 컬럼 binding(숨김 포함) */\n  55 |   allBindings: (p: Page) =>\n> 56 |     p.evaluate(`(() => { const c = ${CTL}; if (!c) return null; const o = []; for (let i = 0; i < c.columns.length; i++) { const x = c.columns[i]; if (x.binding) o.push(String(x.binding)); } return o; })()`) as Promise<string[] | null>,\n     |       ^\n  57 |   /** 2026-11-20 T513: 행 데이터 키(그리드 칸에 없는 필드 포함 · 앞 50행 합집합) — 조회조건 코드 칸이 그리드 칸이 아니고 행 데이터에만 있는 화면(SCP0028 FROM_SITE) */\n  58 |   dataKeys: (p: Page) =>\n  59 |     p.evaluate(`(() => { const c = ${CTL}; if (!c || !c.collectionView) return null; const ks = new Set(); for (const d of c.collectionView.items.slice(0, 50)) if (d && typeof d === 'object') for (const k of Object.keys(d)) if (!k.startsWith('_') && !k.startsWith('$')) ks.add(k); return [...ks]; })()`) as Promise<string[] | null>,\n    at Object.allBindings (C:\\Projects\\NSCM\\tools\\E2E\\lib\\probe.ts:56:7)\n    at Object.dynColumns (C:\\Projects\\NSCM\\tools\\E2E\\lib\\probe.ts:227:92)\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\_verify.spec.ts:2487:85"
+                        }
+                      ],
                       "stdout": [
                         {
-                          "text": "[ensureRows] 시도 → 1행 · 본문 {\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}\n"
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(시험 결과 timedOut), 시험 1개가 이어 씀\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:46:18.574Z",
+                      "startTime": "2026-12-01T11:36:35.416Z",
                       "annotations": [],
                       "attachments": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-실전송-건수-A1--chromium\\video.webm"
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-기간-동적-컬럼-A8--chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-기간-동적-컬럼-A8--chromium\\test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-기간-동적-컬럼-A8--chromium\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-기간-동적-컬럼-A8--chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-기간-동적-컬럼-A8--chromium\\trace.zip"
                         }
                       ]
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-15e67fe5b4e5471df2fd",
+              "id": "d557cdbda6ec1bc6afb1-45df985977115c936e37",
               "file": "_verify.spec.ts",
-              "line": 2182,
+              "line": 2480,
               "column": 7
             },
             {
-              "title": "전용 버튼 확인창(M2)",
-              "ok": true,
+              "title": "Excel 다운로드 내용(H7)",
+              "ok": false,
               "tags": [
                 "verify"
               ],
@@ -291,73 +354,90 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 2,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 135421,
-                      "errors": [],
-                      "stdout": [],
+                      "status": "timedOut",
+                      "duration": 421033,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 420000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 420000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 420000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"40,82,81_UC,81_HM,81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"fromYyyymmdd\":\"20261201\",\"toYyyymmdd\":\"20271128\",\"divisionId\":\"81_ST,81_HD,81_HG\",\"companyId\":\"AE00\",\"debugMode\":\"F\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 시도 → 0행 · 본문 {\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(시험 결과 timedOut), 시험 1개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T16:48:40.651Z",
+                      "startTime": "2026-12-01T11:41:42.467Z",
                       "annotations": [],
                       "attachments": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-전용-버튼-확인창-M2--chromium\\video.webm"
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-Excel-다운로드-내용-H7--chromium\\test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-Excel-다운로드-내용-H7--chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-Excel-다운로드-내용-H7--chromium\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-Excel-다운로드-내용-H7--chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-Excel-다운로드-내용-H7--chromium\\trace.zip"
                         }
                       ]
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-99b9e8a275289e0afcf2",
+              "id": "d557cdbda6ec1bc6afb1-fdbea24c7e8f152b7edc",
               "file": "_verify.spec.ts",
-              "line": 2693,
-              "column": 7
-            },
-            {
-              "title": "이름·ID 조건 건수(A1)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 370,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T16:50:59.286Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\e2e\\read11\\artifacts\\_verify-정합검증-SSP0005-verify-이름·ID-조건-건수-A1--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-39e3767c92f1aae54553",
-              "file": "_verify.spec.ts",
-              "line": 2729,
+              "line": 3608,
               "column": 7
             }
           ]
@@ -367,11 +447,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T16:38:07.733Z",
-    "duration": 775989.075,
-    "expected": 4,
+    "startTime": "2026-12-01T11:31:27.766Z",
+    "duration": 1041358.905,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 3,
     "flaky": 0
   }
 }

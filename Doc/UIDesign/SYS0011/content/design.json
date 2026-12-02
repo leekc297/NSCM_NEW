@@ -1,0 +1,193 @@
+{
+ "layout": [{"file": "captures/SYS0011.png", "title": "Auth Request 메인 화면", "areas": [
+  {"no": 1, "x": 0.832, "y": 0.155, "name": "툴바", "desc": ["Request, Sort(F3), Filter(F4), Excel", "조회 조건 영역과 Search 버튼 없음"]},
+  {"no": 2, "x": 0.201, "y": 0.182, "name": "Authority", "desc": ["신청할 권한 그룹. No, Authority, Desc", "행 1건 선택. 캡처는 10건"]},
+  {"no": 3, "x": 0.63, "y": 0.182, "name": "Division", "desc": ["체크 칸, No, Div., Div. Name", "신청할 Division 을 체크함. 캡처는 14건"]},
+  {"no": 4, "x": 0.174, "y": 0.604, "name": "User Info", "desc": ["User ID, User Name, Department 는 글자 표시", "Language, Time Zone 은 필수 표시가 있는 콤보"]},
+  {"no": 5, "x": 0.42, "y": 0.603, "name": "My Authority List", "desc": ["체크 칸, No 와 컬럼 7개", "신청 행과 승인 결과. 캡처는 96건"]},
+  {"no": 6, "x": 0.905, "y": 0.603, "name": "Add, Delete", "desc": ["신청 행 추가, 체크한 행 삭제"]}
+ ]}],
+ "popups": [],
+ "conditions": [{"name": "없음", "type": "-", "behavior": "조회 조건 없음"}],
+ "functions": [
+  {
+   "category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Auth Request", "when": "로그인 사용자 ID 가 있음",
+   "checks": [
+    {"ids": ["TR001"], "cond": "Authority 조회 DB 오류", "action": "오류 문구를 띄움"},
+    {"ids": ["TR002"], "cond": "Division 조회 DB 오류", "action": "오류 문구를 띄움"},
+    {"ids": ["TR004"], "cond": "My Authority List 조회 DB 오류", "action": "오류 문구를 띄움"},
+    {"ids": ["TR006"], "cond": "User Info 조회 DB 오류", "action": "오류 문구를 띄움"}
+   ],
+   "steps": [
+    "탭을 처음 열 때 시트 4개의 컬럼 메타를 받음",
+    "Authority, Division 은 화면 값 없이, My Authority List 와 User Info 는 로그인 사용자 ID 로 조회함",
+    "Authority 는 서버가 넣는 배포 시스템 구분으로 그룹을 거름",
+    "Language, Time Zone 콤보를 채움",
+    "이미 연 탭으로 돌아오면 고른 Language, Time Zone 과 조회 값을 유지함"
+   ],
+   "proc": ["PKG_SYS0011.P_SYS0011_GET_AUTH_DATA", "PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA", "PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA", "PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA"],
+   "result": ["그리드 3개의 제목 옆에 건수 표시. 0건이면 건수를 표시하지 않음", "My Authority List 는 체크된 행 없음"],
+   "diff": "", "ids": ["TB001", "TB003", "TB010", "TB013"]
+  },
+  {
+   "category": "조회", "name": "다시 조회", "trigger": "F5", "when": "탭이 화면에 보임. 그리드에 커서가 없어도 됨",
+   "checks": [],
+   "steps": ["4개 영역의 조회를 다시 실행함", "시트 4개의 컬럼 메타를 다시 받음", "방금 Add 한 행이 남아 있으면 그 행을 다시 체크하고 나머지는 체크를 품"],
+   "proc": ["PKG_SYS0011.P_SYS0011_GET_AUTH_DATA", "PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA", "PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA", "PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA"],
+   "result": ["고른 Language, Time Zone 은 바뀌지 않음"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "입력, 편집", "name": "Language, Time Zone 선택", "trigger": "User Info 의 콤보 변경", "when": "",
+   "checks": [],
+   "steps": ["고른 값을 탭에 보관함. DB 에는 저장하지 않음", "고른 값이 있으면 그 값, 없으면 조회한 LANG_CD, TMZ_CD 를 표시함", "Request 때 표시된 값을 사용함"],
+   "proc": [], "result": ["콤보에 고른 값 표시"],
+   "diff": "", "ids": ["TE004", "TE005"]
+  },
+  {
+   "category": "입력, 편집", "name": "행 체크", "trigger": "체크 칸 클릭, 목록 다시 표시", "when": "Division, My Authority List",
+   "checks": [],
+   "steps": [
+    "그리드 3개는 셀 입력 불가. 행 체크만 가능",
+    "My Authority List 를 다시 그릴 때 방금 Add 한 그룹과 Division 조합의 행만 체크함",
+    "방금 Add 한 행이 없으면 전체 체크를 품",
+    "승인 결과에 따른 체크 제한 없음. APPROVED 행과 Group User 행도 체크됨"
+   ],
+   "proc": [], "result": ["Add 뒤 바로 Request 할 수 있게 새 행이 체크됨"],
+   "diff": "", "ids": ["TE003"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "신청 행 추가", "trigger": "Add 버튼", "when": "버튼 권한으로 숨기지 않음",
+   "checks": [
+    {"msg": ["LBL00730"], "cond": "Authority 에서 고른 행이 없음", "action": "저장하지 않음"},
+    {"msg": ["LBL00731"], "cond": "체크한 Division 이 없음", "action": "저장하지 않음"},
+    {"ids": ["TM001"], "cond": "저장 성공", "action": "알림을 띄움"},
+    {"text": "Duplicate key error.", "cond": "DB 키 중복 오류", "action": "저장을 취소하고 문구를 띄움"},
+    {"text": "Required value is missing.", "cond": "DB 필수 컬럼이 비어 있음", "action": "저장을 취소하고 문구를 띄움"},
+    {"text": "Maximum data size exceeded.", "cond": "DB 컬럼 길이를 넘음", "action": "저장을 취소하고 문구를 띄움"},
+    {"ids": ["TR003"], "cond": "그 밖의 DB 오류", "action": "되돌리고 오류를 띄움"}
+   ],
+   "steps": [
+    "고른 Authority 행 중 첫 행과 체크한 Division 마다 신청 행 1건을 만듦",
+    "CRUD_TYPE I 로 보냄. 저장 여부는 묻지 않음",
+    "USER_ID, GROUP_ID, DIVISION_ID, PLANT_ID 가 같은 행이 없으면 추가함. PLANT_ID 는 '-'",
+    "같은 행이 있으면 바꾸지 않음. 승인 결과, 반려 사유도 그대로 둠",
+    "확정한 뒤 SCM_AUTH_REQ_MAIL_SEND 를 부름",
+    "성공하면 Division 체크를 풀고 4개 영역을 다시 조회함"
+   ],
+   "proc": ["PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA"],
+   "result": ["Approval Result 가 빈 신청 행 표시. 새 행이 체크됨"],
+   "diff": "", "ids": ["TE001", "TB009"]
+  },
+  {
+   "category": "행 추가, 삭제", "name": "신청 행 삭제", "trigger": "Delete 버튼", "when": "버튼 권한으로 숨기지 않음",
+   "checks": [
+    {"ids": ["TM002"], "cond": "My Authority List 가 0건", "action": "삭제하지 않음"},
+    {"ids": ["TM003"], "cond": "체크한 행이 없음", "action": "삭제하지 않음"},
+    {"ids": ["TM004"], "cond": "삭제 성공", "action": "알림을 띄움"},
+    {"ids": ["TR003"], "cond": "DB 오류", "action": "되돌리고 오류를 띄움"}
+   ],
+   "steps": [
+    "체크한 행에 CRUD_TYPE D 를 넣어 보냄. 삭제 여부는 묻지 않음",
+    "사용자, 그룹, Division, Plant 가 같은 SCM_MST_AUTH_REQUEST 행을 삭제함",
+    "Group User 행은 같은 키의 신청 행이 없어 삭제 0건이고 성공으로 처리함",
+    "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M 의 부여된 권한은 지우지 않음",
+    "확정한 뒤 SCM_AUTH_REQ_MAIL_SEND 를 부름",
+    "방금 Add 한 행 기억을 지우고 4개 영역을 다시 조회함"
+   ],
+   "proc": ["PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA"],
+   "result": ["신청 행이 목록에서 빠짐. 부여된 권한이 있으면 Group User 행으로 다시 보임"],
+   "diff": "", "ids": ["TE002"]
+  },
+  {
+   "category": "저장", "name": "승인 요청", "trigger": "Request 버튼", "when": "버튼 권한으로 숨기지 않음",
+   "checks": [
+    {"ids": ["TM002"], "cond": "My Authority List 가 0건", "action": "요청하지 않음"},
+    {"ids": ["TM003"], "cond": "체크한 행이 없음", "action": "요청하지 않음"},
+    {"msg": ["LBL00611"], "cond": "Language 가 비어 있음", "action": "요청하지 않음"},
+    {"msg": ["LBL00733"], "cond": "Time Zone 이 비어 있음", "action": "요청하지 않음"},
+    {"msg": ["LBL00732"], "cond": "체크한 행이 REQUESTING 뿐임", "action": "요청하지 않음"},
+    {"ids": ["TM005"], "cond": "요청 성공", "action": "알림을 띄움"},
+    {"ids": ["TR003"], "cond": "DB 오류", "action": "되돌리고 오류를 띄움. 사용자 정보는 저장하지 않음"}
+   ],
+   "steps": [
+    "체크한 행에서 APPROVAL_RESULT 가 REQUESTING 인 행을 뺌",
+    "남은 행에 CRUD_TYPE M 을 넣어 보냄",
+    "같은 키의 APPROVAL_RESULT 를 REQUESTING, CREATION_DATE 를 DB 시각으로 바꿈",
+    "APPROVAL_USER, REJECT_REASON, LAST_UPDATED_BY, LAST_UPDATE_DATE 를 비움",
+    "확정한 뒤 SCM_AUTH_REQ_MAIL_SEND 를 부름. REQUESTING 행 전체를 메일 본문에 넣음",
+    "성공하면 사용자 정보 저장을 따로 부르고 4개 영역을 다시 조회함"
+   ],
+   "proc": ["PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA"],
+   "result": ["Approval Result 가 REQUESTING, Request Date 가 요청 시각으로 바뀜", "SYS0012 승인 대상에 나옴"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "저장", "name": "사용자 정보 저장", "trigger": "승인 요청 성공", "when": "User Info 조회 결과가 있음",
+   "checks": [
+    {"ids": ["TM001"], "cond": "저장 성공", "action": "알림을 띄움. 요청 알림 자리를 바꿈"},
+    {"ids": ["TR005"], "cond": "DB 오류", "action": "사용자 정보만 되돌리고 오류를 띄움. 요청 행은 저장된 상태로 남음"}
+   ],
+   "steps": [
+    "User Info 조회 행에 화면의 Language, Time Zone 을 넣어 보냄",
+    "SCM_ADM_USER_M 에 사용자가 있으면 LANG_CD, TMZ_CD, 수정자, 수정일 수정 문장을 실행함",
+    "수정 문장의 LANG_CD, TMZ_CD 에 M. 이 없어 테이블 자기 값을 다시 씀. 사내 DB 실행 계획으로 확인함",
+    "사용자가 없으면 이름, 영문 이름, 부서, 언어, 시간대와 USE_YN Y, PERM_KEP_CNC_YN N 으로 추가함",
+    "확정한 뒤 4개 영역을 다시 조회함"
+   ],
+   "proc": ["PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA"],
+   "result": ["새 사용자는 SCM_ADM_USER_M 에 추가됨", "등록 사용자의 언어, 시간대 변경 저장 시험은 미실행"],
+   "diff": "", "ids": ["TB012"]
+  },
+  {
+   "category": "화면 공통", "name": "Sort, Filter, Excel", "trigger": "Sort(F3), Filter(F4), Excel 버튼", "when": "My Authority List 만 대상. F3, F4 키는 그 그리드에 커서가 있을 때",
+   "checks": [],
+   "steps": ["Sort, Filter 는 고른 열의 머리글 정렬, 필터를 켜고 끔", "Excel 은 My Authority List 를 'Auth Request' 이름으로 내려받음"],
+   "proc": [], "result": ["Authority, Division 그리드에는 적용하지 않음"],
+   "diff": "", "ids": []
+  }
+ ],
+ "excluded": {
+  "TB002": "화면이 division RETRIEVE 를 부르지 않음",
+  "TB004": "화면이 main RETRIEVE 를 부르지 않음",
+  "TB005": "Add 는 myAuthorityList SAVE 를 부름. myAuth ADD 를 쓰지 않음",
+  "TB006": "Delete 는 myAuthorityList SAVE 를 부름. myAuth DELETE 를 쓰지 않음",
+  "TB007": "Request 는 myAuthorityList SAVE 를 부름. myAuth REQUEST 를 쓰지 않음",
+  "TB008": "화면이 myAuth RETRIEVE 를 부르지 않음",
+  "TB011": "화면이 userInfo RETRIEVE 를 부르지 않음",
+  "P_SCM0008_GET_DIVISION_LIST": "사내 DB 에 없음. Division 은 PKG_SYS0011 로 조회함",
+  "P_SCM0008_GET_AUTH_GROUP_INFO": "사내 DB 에 없음. Authority 는 PKG_SYS0011 로 조회함",
+  "P_SCM0008_GET_MY_AUTH_LIST": "사내 DB 에 없음. My Authority List 는 PKG_SYS0011 로 조회함",
+  "P_SCM0008_GET_CURRENT_USER": "사내 DB 에 없음. User Info 는 PKG_SYS0011 로 조회함"
+ },
+ "grids": {
+  "authority": {
+   "title": "Authority",
+   "summary": ["권한 그룹 1건이 1행. USER_GR_ID 순", "행 단위 선택. 체크 칸 없음", "No 는 행 머리글 번호"],
+   "groups": [{"name": "그룹 정보", "edit": "입력 불가", "columns": ["USER_GR_NM", "DESC"], "rule": "Add 에 쓰는 USER_GR_ID 는 숨김"}],
+   "notes": {"DESC": "룩업 AUTH_REQ_MAIL_SEND 의 SEGMENT2"}, "unused": ""
+  },
+  "division": {
+   "title": "Division",
+   "summary": ["VALID_YN Y 인 Division 1건이 1행. DIVISION_ID 순", "행 체크로 1건 이상 고름", "No 는 화면에서 붙이는 열"],
+   "groups": [{"name": "Division", "edit": "입력 불가", "columns": ["DIVISION_ID", "DIVISION_NAME"], "rule": "체크한 행의 DIVISION_ID 를 Add 에 씀"}],
+   "notes": {}, "unused": ""
+  },
+  "myAuthorityList": {
+   "title": "My Authority List",
+   "summary": ["로그인 사용자의 신청 행과, 신청 행이 없는 그룹별 Division 권한을 함께 표시", "USER_GR_ID, DIVISION_ID, PLANT_ID 순", "체크 칸과 No 열을 앞에 붙임"],
+   "groups": [
+    {"name": "신청 권한", "edit": "입력 불가", "columns": ["USER_GR_NM", "DIVISION_NAME", "CREATION_DATE"], "rule": "Division 은 ID 와 이름을 이어 표시"},
+    {"name": "승인 결과", "edit": "입력 불가", "columns": ["APPROVAL_RESULT", "REJECT_REASON", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "Add 직후와 요청 전은 빈 값. SYS0012 가 승인, 반려 값을 씀"}
+   ],
+   "notes": {
+    "CREATION_DATE": "Request 때 요청 시각으로 바뀜",
+    "APPROVAL_RESULT": "신청 행이 없는 권한은 APPROVED",
+    "LAST_UPDATED_BY": "신청 행이 없는 권한은 Group User",
+    "REJECT_REASON": "Approval User 와 순서 값 70 이 같음"
+   },
+   "unused": ""
+  },
+  "userInfo": {"title": "User Info", "summary": [], "groups": [], "notes": {}, "unused": "그리드로 그리지 않음. User Info 5개 항목을 화면 소스에 고정하고 컬럼 메타는 받기만 함"}
+ }
+}

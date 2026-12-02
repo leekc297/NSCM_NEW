@@ -286,6 +286,31 @@ def ensure_site_types():
     return stp
 
 
+def be_only_verdict(tail_name, be_locs, wired, asis_mods, asis_uses):
+    """T785 판정(순수): BE 매퍼만 부르고 PROC_M 배선·AS-IS 모듈·AS-IS 호출이 0 이면 사유 문구 · 아니면 ''"""
+    if not be_locs or wired or asis_mods or asis_uses:
+        return ''
+    return f"TO-BE 공용 SP — BE 매퍼 호출 {be_locs[0]} · PROC_M 배선 0 · AS-IS DB 모듈과 호출 목록에 {tail_name} 0건 → 같은 인자로 실행할 AS-IS SP 짝 없음(결과 비교 대상 아님)"
+
+
+def be_only_sp(name):
+    """T785: SP 이름 → be_only_verdict 사유. 재료(PROC_M · AS-IS 모듈 목록 · 호출 목록)를 못 읽으면 ''(종전)"""
+    t = (name or '').split('.')[-1].upper(); bare = re.sub(r'^(?:PR?_)', '', t)
+    try:
+        import sort_check as _sc
+        locs = [x[0] for x in _sc.be_mapper_calls(name)]
+        pmx = rdcsv(os.path.join(DOC, 'tobefacts', 'db', 'proc_meta.csv'))
+        mods = glob.glob(os.path.join(DOC, 'asisfacts', 'db', 'modules', '*.sql'))
+        use = open(os.path.join(DOC, 'asisfacts', 'endpoint_usage.csv'), encoding='utf-8-sig', errors='ignore').read().upper()
+    except Exception:
+        return ''
+    if not pmx or not mods or not use:
+        return ''
+    wired = [r for r in pmx if (r.get('proc') or '').upper().split('.')[-1] == t]
+    am = [f for f in mods if os.path.basename(f)[:-4].split('.')[-1].upper() in (t, bare)]
+    return be_only_verdict(t, locs, wired, am, re.search(r'(?<![A-Z0-9_])(?:' + re.escape(t) + '|' + re.escape(bare) + r')(?![A-Z0-9_])', use))
+
+
 def _asis_calls_sp(name):
     """2026-11-20 T491: AS-IS 화면 소스(files.csv 현행) + 화면이 'new XxxPopup(' 으로 여는 팝업 소스에 이 SP 이름(패키지·'P_' 접두 뺀 꼬리)이 있는가.
     소스를 못 읽으면 True(판단 근거 없음 = 종전 동작)"""
@@ -1245,8 +1270,11 @@ def main():
                 if p and tail(p) == tail(d['name']): d['hits'].append((res, src))
             elif sj == 'DBERR' and d['et'] == 'SP' and tail(d['name']) in name.upper(): d['hits'].append((res, src))
         if d['check'] == 'A1' and d['et'] == 'SP':
+            # 2026-12-02 T803(SSP0005 T-85585e48 'P_SSP0005_GET 골든 비교 케이스 없음'): 대조표의 API 등록 이름은 프로시저가 아니다 → proc_meta 의 그 API 프로시저(한 개일 때만)로 골든 결과를 찾는다
+            _api1 = {tail(r['proc']) for r in rdcsv(os.path.join(DOC, 'tobefacts', 'db', 'proc_meta.csv')) if (r.get('api_id') or '').upper() == d['name'].split('.')[-1].upper() and r.get('proc') and (r.get('menu_id') or '').upper() == MENU}
+            _api1 = _api1 if len(_api1) == 1 else set()
             for g in rdcsv(__import__('e2e_paths').golden_path(MENU)):  # 2026-11-06 화면 폴더 골든 요약 우선
-                if g.get('screen', '').upper() == MENU and tail(g.get('asis_sp', '') or '-') == tail(d['name']):
+                if g.get('screen', '').upper() == MENU and (tail(g.get('asis_sp', '') or '-') == tail(d['name']) or tail(g.get('tobe_proc', '') or '-') in _api1):
                     v = (g.get('verdict') or g.get('result') or '').upper()
                     # 데이터 원천이 다르다(AS-IS dev MSSQL vs TO-BE Oracle) — 행수·값 차이는 FAIL 이 아니라 해석 필요(REVIEW), 컬럼 집합 차이는 구조 결함(FAIL)
                     ar, tr_ = int(g.get('asis_rows') or -1), int(g.get('tobe_rows') or -1)
@@ -1280,6 +1308,11 @@ def main():
             _sib = [x['name'] for x in inst.values() if x is not d and x['check'] == 'A1' and x['et'] == 'SP' and set(x['rows']) & set(d['rows']) and _asis_calls_sp(x['name'])]
             if _sib:
                 d['static'] = ('NA', f"TO-BE 에서만 부르는 SP — AS-IS 화면·팝업 소스에 {d['name'].split('.')[-1]} 호출 없음 · 같은 대조표 행의 AS-IS SP {', '.join(sorted(set(_sib)))[:120]} 요소가 결과 차이를 판정")
+        if d['check'] == 'A1' and d['et'] == 'SP' and not d['hits'] and not d.get('static') and not _asis_calls_sp(d['name']):
+            # T785(2026-12-01 SCP0028 T-85737798 PR_GET_MNU_BTN_AUTH): 화면 서버 호출(PROC_M)에 없고 BE 매퍼만 부르는 TO-BE 공용 SP 이며 AS-IS DB 모듈·호출 목록에도 같은 이름이 없으면
+            #   같은 인자로 실행할 AS-IS SP 가 없다 → 결과 비교 대상 아님. 근거 하나라도 없으면 종전대로 REVIEW
+            _bo = be_only_sp(d['name'])
+            if _bo: d['static'] = ('NA', _bo)
         if d['check'] == 'A1' and d['et'] == 'SP' and not d['hits'] and not d.get('static'):
             d['static'] = ('REVIEW', f"골든 비교 케이스 없음({d['name']} — 팝업·보조 SP 는 golden_cases.csv 에 FE 실전송 파라미터로 케이스 추가 필요)")
         if d['check'] == 'A6' and d['et'] == 'SP':
@@ -1322,6 +1355,10 @@ def main():
                     d['hits'].append(('NA', f"시노님 검사 대상 아님 — 짝 표: {none_[0]['note'][:140]}")); syn_x = []; done_ = True
             if not any(tail(s['name']) == tail(d['name']) for s in syn_x) and not done_:
                 tb_ = sp_pair_tobe(d['name'])
+                if not tb_:
+                    # 2026-12-02 T804(SSP0005 T-6f1c508f SAVE SP '실행 경로 없음'): 짝 표에 없으면 인자 번역표(param_map.csv)가 이 화면 프로시저 하나에만 잇는 짝을 쓴다
+                    _pm4 = {r['tobe_proc'] for r in rdcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'param_map.csv')) if tail(r.get('asis_sp') or '-') == tail(d['name']) and r.get('tobe_proc') and r.get('status') == 'OK'} & {r['proc'] for r in rdcsv(os.path.join(DOC, 'tobefacts', 'db', 'proc_meta.csv')) if (r.get('menu_id') or '').upper() == MENU and r.get('proc')}
+                    tb_ = _pm4.pop() if len(_pm4) == 1 else ''
                 if tb_:
                     syn_p = [s for s in syn if s.get('kind') == 'PROC' and tail(s['name']) == tail(tb_)] or [s for f in glob.glob(os.path.join(DOC, 'verify', '*', 'syn_check.csv')) for s in rdcsv(f) if s.get('kind') == 'PROC' and tail(s['name']) == tail(tb_)][:1]
                     for s in syn_p:

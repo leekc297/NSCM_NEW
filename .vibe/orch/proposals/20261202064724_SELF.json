@@ -1,0 +1,31 @@
+{
+  "id": "20261202064724_SELF",
+  "at": "2026-12-02T06:47:24+09:00",
+  "ms": 1796161644258,
+  "source": "self",
+  "status": "pending",
+  "sig": "dn 가 ene 시험 시간 초과를 시험별 마지막 결과로 세고 시간 초과 뒤 화면 닫힘 줄은 js 오류로 세지 않음",
+  "title": "D2 가 E2E 시험 시간 초과를 시험별 마지막 결과로 세고, 시간 초과 뒤 화면 닫힘 줄은 JS 오류로 세지 않음",
+  "evidence": "입력 key D2|node:Error:page.origWait: Target page, context or b. 로그 .vibe/logs/2026-12-01T20-09-04_SSP0005_2_CheckList…log 3182~3198행: 'Test timeout of 600000ms exceeded.' 뒤 'Error: page.origWait: Target page, context or browser has been closed'(tools/E2E/fixtures/test.ts:56, _verify.spec.ts:4689). fixtures/test.ts:56 은 시간 측정용 감싸기이고 오류를 그대로 다시 던짐.\n같은 로그에 'Test timeout of' 시험 결과 줄이 592행부터 3303행까지 여러 건인데 improve_discover.py RX_NODE_ERR 은 Error: 줄이 붙은 1건만 잡음. 1)번 시험(3162~3164행)은 Error 줄이 없어 잡히지 않음.\n시험 기록 Doc/verify/SSP0005/_test_timing.jsonl: 'Sort(F3)·Filter(F4)…' 는 918행 timedOut 뒤 966, 996행 passed(12-01T16:52Z, 17:15Z). 'A6 조회 결과 행 순서 = AS-IS ORDER BY' 는 884행, 'D6 Insert 위치·상태 = AS-IS' 는 885행이 마지막이고 timedOut 인데 어느 묶음에도 없음. 원인 수정 기록 = T791(_checker_defects.md:984).\ntoolhealth_scan.py T3 는 TimeoutExpired, '시간 제한 N초 초과' 문구만 봄(10행). chkspeed_scan.py:210 은 시간 계산에만 timedOut 을 씀.",
+  "targets": [
+    "tools/Harness/verify/improve_discover.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 시간 초과의 결과로 나온 화면 닫힘 줄 1건이 JS 오류로 올라오고, Error 줄이 없는 시간 초과는 잡히지 않음.\n후: (1) d2_logs 는 바로 앞 6줄 안에 'Test timeout of N ms exceeded.' 가 있고 문구가 'Target page, context or browser has been closed' 인 줄을 JS 오류로 세지 않음. 시간 초과가 앞에 없는 같은 문구는 종전대로 셈. (2) Doc/verify/<ID>/_test_timing.jsonl(최근 days 일 안에 바뀐 것)에서 full 이 같은 시험의 마지막 줄이 timedOut 이고 at 이 최근 days 일 안이면 D2 묶음 'e2e-timeout:<ID>' 에 시험 제목, 시각, err 를 1건씩 넣음. 뒤에 passed, failed, skipped 줄이 있으면 세지 않음. full 이 없는 옛 줄, _tmp 로 시작하는 spec 파일은 건너뜀. 줄 하나가 깨지면 그 줄만 건너뜀. (3) fingerprint() 의 원천에 _test_timing.jsonl 추가. (4) 파일 머리 설명의 D2 줄 갱신. _checker_defects.md 는 마지막 번호 + 1 로 새 행, _ENGINE_MASTER.md 는 '- HH:MM 추가:' 한 줄.",
+  "verify": "1) --selftest 추가: 시간 초과 뒤 화면 닫힘 줄은 안 잡힘, 시간 초과 없는 같은 문구는 잡힘, 마지막이 timedOut 이면 1건, 뒤에 passed 가 있으면 0건, 기간 밖이면 0건, 깨진 줄이 있어도 나머지를 셈. ALL PASS 2) --out <임시 파일> 실행에서 D2 page.origWait 묶음 없음, e2e-timeout:SSP0005 에 A6, D6 Insert 포함, 'Sort(F3)' 없음. 원천 오류 0 3) python tools/Harness/verify/engine_selfcheck.py PASS. CheckList 와 시험 재실행은 하지 않음",
+  "rollback": "improve_discover.py 를 반영 전 백업으로 되돌리고 추가한 _checker_defects.md 행과 _ENGINE_MASTER.md 줄을 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "탐지기가 시간 초과의 결과 줄을 원인으로 셈. 같은 로그에서 확인한 1건 기준이고 재발 조건 확인 안 함",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "discover-d2-e2e-timeout",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

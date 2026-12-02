@@ -1,0 +1,16 @@
+{"t":1796011287159,"m":{"type":"out","stream":"task","text":"▶ 분석서 내용 검사: 빠진 항목, 근거, 문장 규칙 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py check DMF0021 --part analysis\n","cls":"cmd"}}
+{"t":1796011288633,"m":{"type":"out","stream":"task","text":"== DMF0021 analysis 검사: 고칠 것 0건 (AS-IS 항목 227, TO-BE 항목 88)\n","cls":""}}
+{"t":1796011288633,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-01-27_DMF0021_36____________________________.log\n","cls":"ok"}}
+{"t":1796011288856,"m":{"type":"fb","state":"step","id":8,"no":3,"status":"OK","code":0,"sec":2,"repairs":0}}
+{"t":1796011288860,"m":{"type":"out","stream":"task","text":"✅ [3/7] 분석 내용 검사 — OK (exit 0) · 2s\n","cls":"ok"}}
+{"t":1796011288861,"m":{"type":"out","stream":"task","text":"\n── [4/7] 분석서 Excel\n","cls":"cmd"}}
+{"t":1796011288863,"m":{"type":"fb","state":"step","id":8,"no":4,"status":"RUN"}}
+{"t":1796011288873,"m":{"type":"out","stream":"task","text":"▶ 분석서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build DMF0021 --part analysis\n","cls":"cmd"}}
+{"t":1796011289622,"m":{"type":"out","stream":"task","text":"== DMF0021 analysis 검사: 고칠 것 0건 (AS-IS 항목 227, TO-BE 항목 88)\n","cls":""}}
+{"t":1796011289954,"m":{"type":"out","stream":"task","text":"[OK] Doc/화면분석서/DMF0021_SalesPlan_분석서_v1.0.xlsx (시트 7개, 41KB)\n","cls":""}}
+{"t":1796011290016,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-01-28_DMF0021_37_____Excel__________.log\n","cls":"ok"}}
+{"t":1796011290098,"m":{"type":"fb","state":"step","id":8,"no":4,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796011290103,"m":{"type":"out","stream":"task","text":"✅ [4/7] 분석서 Excel — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796011290104,"m":{"type":"out","stream":"task","text":"\n── [5/7] UI 설계 내용 작성\n","cls":"cmd"}}
+{"t":1796011290106,"m":{"type":"fb","state":"step","id":8,"no":5,"status":"RUN"}}
+{"t":1796011290110,"m":{"type":"out","stream":"task","text":"⏳ [5/7] UI 설계 내용 작성: 동시 AI Agent 세션 상한 2개 사용 중. 자리가 나면 진행합니다\n","cls":"warn"}}

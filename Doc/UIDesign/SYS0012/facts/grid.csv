@@ -1,0 +1,16 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0012,main,REQUEST_ID,Request ID,5,N,Y,Y,Y,,S,S,100,N
+SYS0012,main,USER_ID,User ID,20,Y,Y,Y,Y,,S,S,120,N
+SYS0012,main,USER_NAME,User Name,30,Y,Y,Y,Y,,S,S,140,N
+SYS0012,main,COMPANY_ID,Company ID,40,Y,Y,Y,Y,,S,S,100,N
+SYS0012,main,WORKING_NAME,Working Name,50,Y,Y,Y,Y,,S,S,110,N
+SYS0012,main,SSO_LOCATE,SSO Locate,60,Y,Y,Y,Y,,S,S,100,N
+SYS0012,main,DEPARTMENT,Department,70,Y,Y,Y,Y,,S,S,160,N
+SYS0012,main,AUTHORITY,Authority,80,Y,Y,Y,Y,,S,S,180,N
+SYS0012,main,GROUP_ID,Group ID,85,N,Y,Y,Y,,S,S,100,N
+SYS0012,main,DIVISION_ID,Div,90,Y,Y,Y,Y,,S,S,100,N
+SYS0012,main,REQUEST_DATE,Request Date,100,Y,Y,Y,Y,,S,S,130,N
+SYS0012,main,STATUS,Approval Result,110,Y,Y,Y,Y,,S,S,100,N
+SYS0012,main,APPROVED_BY,Approval User,120,Y,Y,Y,Y,,S,S,120,N
+SYS0012,main,APPROVED_DATE,Approval Date,130,Y,Y,Y,Y,,S,S,140,N
+SYS0012,main,REASON,Reject Reason,140,Y,Y,Y,Y,,S,S,240,N

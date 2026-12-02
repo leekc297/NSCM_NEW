@@ -1,0 +1,16 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0014,FCST Upload,DIVISION_ID,Division*,1,Y,Y,N,Y,,S, ,120,Y
+DMF0014,FCST Upload,SCM_SITE_ID,Sales Site*,2,Y,Y,N,Y,,S, ,120,Y
+DMF0014,FCST Upload,PLANT_SITE_ID,Plant Site*,3,Y,Y,N,Y,,S, ,120,Y
+DMF0014,FCST Upload,CUSTOMER_PROJECT_CODE,Customer Project*,4,Y,Y,N,Y,,S, ,120,Y
+DMF0014,FCST Upload,CUSTOMER_MODEL,Customer Model*,5,Y,Y,N,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",S, ,120,N
+DMF0014,FCST Upload,INCOTERMS,Incoterms*,6,Y,Y,N,Y,,S, ,80,N
+DMF0014,FCST Upload,FCST_TYPE,FCST Type*,7,Y,Y,N,Y,,S, ,80,N
+DMF0014,FCST Upload,DOM_EXP,Customs Handbook*,8,Y,Y,N,Y,,S, ,120,N
+DMF0014,FCST Upload,MEASURE_GROUP,Measure Group*,9,Y,Y,N,Y,,S, ,120,N
+DMF0014,FCST Upload,MEASURE,Measure*,10,Y,Y,N,Y,,S, ,80,Y
+DMF0014,FCST Upload,UPLOAD_UOM,Upload UOM*,11,Y,Y,N,Y,,S, ,80,N
+DMF0014,FCST Upload,PROJECT_CODE,Project,12,Y,Y,Y,Y,,S, ,160,N
+DMF0014,FCST Upload,ITEM_ID,Model,13,Y,Y,Y,Y,,S, ,200,N
+DMF0014,FCST Upload,EDIT_FLAG,EDIT_FLAG,14,N,N,N,Y,,S, ,10,N
+DMF0014,FCST Upload,EDIT_YN,EDIT_YN,15,N,N,N,Y,,S, ,10,N

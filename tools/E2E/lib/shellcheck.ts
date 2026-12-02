@@ -32,12 +32,15 @@ export function judgeSearchBtn(pairs: { label: string; input: R; btn: R; slot?: 
 }
 
 /** 조회조건 초기값 — div 진입 시 Division 값 · divCands 후보 · year Year 값(없으면 null) · nowYear 현재 연도 (EG293·EG277) */
-export function judgeInitVals(s: { div: string; divCands: string[]; year: string | null; nowYear: string; hasDiv: boolean }): { result: 'PASS' | 'FAIL' | 'ERROR' | 'NA'; why: string } {
+export function judgeInitVals(s0: { div: string; divCands: string[]; year: string | null; nowYear: string; hasDiv: boolean; divAll?: boolean }): { result: 'PASS' | 'FAIL' | 'ERROR' | 'NA'; why: string } {
+  // 2026-12-02 T801(SSP0005 V-9c955342): 다중 선택 Division 초기값 ALL 은 칸 글자가 폭 없는 글자(U+200B)이고 안내 글자 ALL 로 보인다. 폭 없는 글자를 빼고, 안내 글자 ALL + 전체 선택 항목이 있으면 전체 선택으로 본다
+  const s = { ...s0, div: (s0.div || '').replace(/[\u200b\u200c\ufeff]/g, '') };
+  if (s.hasDiv && !s.div.trim() && s.divAll && s.divCands.length) s.div = s.divCands[0];
   if (!s.hasDiv && s.year == null) return { result: 'NA', why: 'Division·Year 조건 없음' };
   if (s.hasDiv && !s.div.trim()) return { result: 'FAIL', why: `진입 시 Division 빈 칸(후보 ${s.divCands.length}건)` };
   if (s.hasDiv && s.divCands.length && !s.divCands.includes(s.div.trim())) return { result: 'ERROR', why: `[확인 대상] Division 초기값 '${s.div}' 가 후보에 없음 — 후보 ${s.divCands.slice(0, 4).join(', ')}` };
   if (s.year != null && !s.year.trim().startsWith(s.nowYear)) return { result: 'FAIL', why: `Year 초기값 '${s.year}' ≠ 현재 연도 ${s.nowYear}` };
-  return { result: 'PASS', why: `Division '${s.div}'${s.year != null ? ` · Year '${s.year}'` : ''}` };
+  return { result: 'PASS', why: `Division '${s.divAll && s.div === s.divCands[0] && s0.div !== s.div ? `ALL(후보 ${s.divCands.length}건 전체, 선택 칩 없음)` : s.div}'${s.year != null ? ` · Year '${s.year}'` : ''}` };
 }
 
 /** Division 변경 뒤 Version — before 변경 전 값 · after 변경 뒤 값 · changedDiv 실제 변경됨 (EG290·EG082) */
@@ -60,12 +63,13 @@ export function judgePeriodGarbage(s: { hasPeriod: boolean; v0: string; typed: s
 }
 
 /** From > To 조회 — sent 조회 요청 · msg 안내 · asisGuard AS-IS 기간 비교 근거 (EG151 · 문서 MSG01135·MSG00164) */
-export function judgePeriodReverse(s: { hasRange: boolean; set: boolean; from: string; to: string; sent: boolean; msg: string; asisGuard: boolean; ctrlOk?: boolean }): PJ {
+export function judgePeriodReverse(s: { hasRange: boolean; set: boolean; from: string; to: string; sent: boolean; msg: string; asisGuard: boolean; ctrlOk?: boolean; asisNone?: string }): PJ {
   if (!s.hasRange) return { result: 'NA', why: 'From·To 기간 조회조건 없음' };
   // 대조군 — 정상 범위 날짜는 들어가는데 역전 날짜만 안 들어가면 컨트롤이 막는 것이다
   if (!s.set) return s.ctrlOk ? { result: 'PASS', why: `기간 역전 입력을 컨트롤이 거부(From '${s.from}' · To '${s.to}') · 정상 범위 날짜 입력은 됨` } : { result: 'ERROR', why: `[측정 경로 없음] 기간을 뒤집어 넣지 못함 · 대조군도 안 들어감(From '${s.from}' · To '${s.to}')` };
   if (s.msg && !s.sent) return { result: 'PASS', why: `기간 역전 '${s.from}'~'${s.to}' 안내 '${s.msg.slice(0, 60)}' · 조회 요청 없음` };
   if (s.sent && s.asisGuard) return { result: 'FAIL', why: `기간 역전 '${s.from}'~'${s.to}' 조회 요청 나감${s.msg ? ` · 안내 '${s.msg.slice(0, 40)}'` : ' · 안내 없음'} — AS-IS 는 기간 검사` };
+  if (s.sent && s.asisNone) return { result: 'PASS', why: `기간 역전 '${s.from}'~'${s.to}' 조회 요청 나감 = AS-IS 와 같음(${s.asisNone}) · TO-BE 룰 CR-113(기간 역전 조회 허용)` };
   if (s.sent) return { result: 'ERROR', why: `[확인 대상] 기간 역전 '${s.from}'~'${s.to}' 조회 요청 나감 — AS-IS 기간 검사 근거 못 찾음` };
   return { result: 'ERROR', why: `[확인 대상] 기간 역전 요청·안내 모두 없음` };
 }

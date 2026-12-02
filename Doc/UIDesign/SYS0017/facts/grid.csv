@@ -1,0 +1,33 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0017,allReceiver,USERID,User ID,1,Y,Y,Y,Y,,S,,110,N
+SYS0017,allReceiver,USERNAME,Name,2,Y,Y,Y,Y,,S,,110,N
+SYS0017,allReceiver,DEPT_NAME,Department,3,Y,Y,Y,Y,,S,,180,N
+SYS0017,allReceiver,EMAIL,Email,4,N,Y,Y,Y,,S,,180,N
+SYS0017,allReceiver,CELLPHONENUM,TEL,5,N,Y,Y,Y,,S,,130,N
+SYS0017,allReceiver,LANGUAGE,Language,6,N,Y,Y,Y,,S,,90,N
+SYS0017,main,USE_TYPE_CODE,Use Type,1,N,Y,Y,Y,,S,,80,N
+SYS0017,main,MODULE_CODE,Module *,2,Y,Y,N,Y,,IM,FPComboBox,110,N
+SYS0017,main,SUB_MODULE_CODE,Sub Module *,3,N,Y,N,Y,,IM,FPComboBox,110,N
+SYS0017,main,CATEGORY_ID,Category,4,N,Y,Y,Y,,IM,,90,N
+SYS0017,main,CATEGORY_DESC,Category *,5,Y,Y,N,Y,,M,,280,N
+SYS0017,main,ACTIVE_FLAG,Active,6,Y,Y,Y,Y,,O,FPComboBox,80,N
+SYS0017,main,CYCLE_CLASS_CODE,Main *,7,Y,Y,N,Y,,M,FPComboBox,100,N
+SYS0017,main,DETAIL_CLASS_CODE,Sub1,8,Y,Y,Y,Y,,O,FPComboBox,100,N
+SYS0017,main,SEND_TIME_TEXT,Sub2,9,Y,Y,Y,Y,,O,FPComboBox,100,N
+SYS0017,main,SEND_MIN_TIME_TEXT,Sub3,10,Y,Y,Y,Y,,O,FPComboBox,100,N
+SYS0017,main,VIEW,SQL VIEW,11,Y,Y,Y,Y,,S,,100,N
+SYS0017,message,USE_TYPE_CODE,Use Type,1,N,Y,Y,Y,,S,,80,N
+SYS0017,message,CATEGORY_ID,Category ID,2,N,Y,Y,Y,,S,,90,N
+SYS0017,message,CATEGORY_DESC,Category,3,Y,Y,Y,Y,,S,,240,N
+SYS0017,message,LANGUAGE_CODE,Language *,4,Y,Y,N,Y,,IM,FPComboBox,110,N
+SYS0017,message,MAIL_TITLE,Mail Title *,5,Y,Y,N,Y,,M,,260,N
+SYS0017,message,MESSAGE_CONTENT,Mail Content *,6,Y,Y,N,Y,,M,,420,N
+SYS0017,selReceiver,USE_TYPE_CODE,Use Type,1,N,Y,Y,Y,,S,,80,N
+SYS0017,selReceiver,CATEGORY_ID,Category ID,2,N,Y,Y,Y,,S,,90,N
+SYS0017,selReceiver,CATEGORY_DESC,Category,3,Y,Y,Y,Y,,S,,200,N
+SYS0017,selReceiver,USERID,User ID,4,Y,Y,Y,Y,,S,,110,N
+SYS0017,selReceiver,USERNAME,Name,5,Y,Y,Y,Y,,S,,110,N
+SYS0017,selReceiver,DEPT_NAME,Department,6,Y,Y,Y,Y,,S,,180,N
+SYS0017,selReceiver,EMAIL,Email,7,N,Y,Y,Y,,S,,180,N
+SYS0017,selReceiver,CELLPHONENUM,TEL,8,N,Y,Y,Y,,S,,130,N
+SYS0017,selReceiver,LANGUAGE,Language,9,N,Y,Y,Y,,S,,90,N

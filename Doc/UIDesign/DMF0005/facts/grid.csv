@@ -1,0 +1,351 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0005,Production,DIVISION_ID,Division*,10,Y,Y,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,30,N
+DMF0005,Production,CRGE_ORG_NM,Org.Name (Report),15,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,DEPT_ID,Team,20,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,DEPT_ID2,Team,20,Y,Y,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,DEPT_ID_82,Team(Sales),20,Y,N,Y,Y,82,S,FPComboBox,80,N
+DMF0005,Production,CUST_GROUP,Cust Group*,25,Y,Y,N,Y,40,S,FPComboBox,80,N
+DMF0005,Production,END_CUSTOMER,End Customer,30,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,END_CUSTOMER40,End Customer*,30,Y,Y,N,Y,40,S,FPComboBox,80,N
+DMF0005,Production,CUST_ENG_NM,End Customer (Report),31,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,OWNER,Owner Name,32,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,USER_ID,Owner*,34,Y,Y,N,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,USER_ID_82,Owner(Sales)*,34,Y,Y,N,Y,82,S,,80,N
+DMF0005,Production,PRJ_OWNR_ID,Owner(PM)*,35,Y,Y,N,Y,82,S,,80,N
+DMF0005,Production,SOLDTO_CODE,Sold-To,40,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,SOLDTO_DESCRIPTION,Sold-To,50,N,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,0,N
+DMF0005,Production,SHIPTO_CODE,Rep Ship-To,60,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,SHIPTO_DESCRIPTION,Rep Ship-To,70,N,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,0,N
+DMF0005,Production,SOLDTO_CUSTOMER,Sold-To Customer,72,Y,Y,Y,Y,40,S,,80,N
+DMF0005,Production,SCM_SITE_ID,Sales Site*,80,Y,Y,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,120,N
+DMF0005,Production,SCM_SITE_ID40,Sales Site*,80,Y,Y,N,Y,40,S,FPComboBox,120,N
+DMF0005,Production,PROJECT_CODE,Project Code*,90,Y,Y,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,PROJECT_NAME,Project,100,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,PROJECT_S_OP_REPORT,Project(S&OP Report),105,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,120,N
+DMF0005,Production,CELL_S_OP_REPORT,Cell Prod. Site (S&OP Report),106,Y,N,Y,Y,40,S,,120,N
+DMF0005,Production,PROJECT_STATUS,Project Status,110,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,PROJECT_OWNER,Project Owner,120,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,SALES_PLAN_ADJUST_YN,Sales Sync*,130,Y,Y,N,Y,82,S,FPComboBox,40,N
+DMF0005,Production,ITEM_TYPE,Item Type,140,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,CELL_TYPE,Product Group,145,Y,N,Y,Y,40,S,,80,N
+DMF0005,Production,ITEM_CLASS_NAME,Model Type,150,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,ITEM_ID,Model*,160,Y,Y,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,100,N
+DMF0005,Production,ITEM_NAME,Model Name,170,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,ENERGE_WH,Energy(Wh),171,Y,Y,Y,Y,40,S,FPNumber,70,N
+DMF0005,Production,PRODUCTION_PROCESS,Production Process*,172,Y,Y,N,Y,40,S,FPComboBox,80,N
+DMF0005,Production,CELL_TYPE_81,Cell Type*,174,Y,Y,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,CELL_TYPE_82,Cell Type*,175,Y,Y,N,Y,82,S,FPComboBox,80,N
+DMF0005,Production,KWH,KWh/Cell*,177,Y,Y,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,100,N
+DMF0005,Production,CELL_PER_CAR,Cell/Car,180,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,40,N
+DMF0005,Production,CELL_PER_MODULE,Cell/Module,190,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,40,N
+DMF0005,Production,MODULE_PER_CAR,Module/Car,200,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,40,N
+DMF0005,Production,CUSTOMER_MODEL,Customer Model,210,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,SALES_COMPANY,Sales Company,211,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,SALES_PLANT,Sales Plant,212,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,NICK_NAME,Nick Name,213,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Production,BPMS_EXIST,BPMS Exist,214,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0005,Production,CATHODE_MATERIALS,양극재,217,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPText,80,N
+DMF0005,Production,ATTRIBUTE1,Sold-to Cust.(Report),218,Y,Y,Y,Y,40,S,FPComboBox,120,N
+DMF0005,Production,ATTRIBUTE2,End Cust.(Report),219,Y,Y,Y,Y,40,S,FPComboBox,70,N
+DMF0005,Production,CUST_GROUP_DTL,Cust Group Detail,222,Y,Y,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,APPLICATION,Application*,224,Y,Y,N,Y,40,S,FPComboBox,80,N
+DMF0005,Production,ROUTE,Channel,226,Y,Y,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,ALT_SIM_YN,대체/유사모델,228,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,100,N
+DMF0005,Production,LIABILITY_PERIOD,Liablity(Week),240,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,80,N
+DMF0005,Production,CELL_NAME,Cell Name,245,Y,Y,Y,Y,82,S,,80,N
+DMF0005,Production,CURRENCY,Currency*,250,Y,Y,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0005,Production,EDI,EDI Incoterms,255,Y,N,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Production,EDI_LT,EDI Leadtime,257,Y,N,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,60,N
+DMF0005,Production,VMI_LT,VMI_LT,258,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,50,N
+DMF0005,Production,PARTIAL_PLAN_YN,Partial Plan YN,259,Y,Y,Y,Y,82,S,FPComboBox,80,N
+DMF0005,Production,VALID_YN,Active*,260,Y,Y,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,45,N
+DMF0005,Production,MODULE_VARIANT,Module Variant,262,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPText,80,N
+DMF0005,Production,DESCRIPTION,Description,265,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,150,N
+DMF0005,Production,LAST_UPDATE_DATE,Update Date,270,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPDateTime,140,N
+DMF0005,Production,LAST_UPDATED_BY,Update By,280,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,120,N
+DMF0005,Production,ATTRIBUTE4,Destination,310,Y,Y,Y,Y,40,S,,80,N
+DMF0005,Production,REPORT_GROUP1,Application Gr.,330,Y,N,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,REPORT_GROUP2,Cust.(Report),340,Y,N,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,REPORT_GROUP3,Product Gr.(Report),350,Y,N,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,REPORT_GROUP4,Product Details.(Report),360,Y,N,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,REPORT_GROUP6,Cell Model Info,380,Y,N,Y,Y,40,S,FPComboBox,80,N
+DMF0005,Production,ATTRIBUTE5,Cell Model,384,Y,N,Y,Y,40,S,,80,N
+DMF0005,Production,REPORT_GROUP7,비고1,390,Y,N,Y,Y,,S,FPComboBox,80,N
+DMF0005,Production,REPORT_GROUP8,비고2,400,Y,N,Y,Y,,S,FPComboBox,80,N
+DMF0005,Production,PROJECT_INFO,Project,420,Y,Y,Y,Y,40,S,FPComboBox,400,N
+DMF0005,Production,EDIT_FLAG,Edit Flag,800,N,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,0,N
+DMF0005,Production,EDIT_FLAG2,Edit Flag,810,N,N,Y,Y,40,S,,0,N
+DMF0005,Production,EDIT_FLAG3,Edit Flag,820,N,N,Y,Y,40,S,,0,N
+DMF0005,Production,CONSENSUS,CONSENSUS,830,Y,Y,Y,Y,82,S,,0,N
+DMF0005,Production,CONSENSUS_MKT,MKT*,840,Y,Y,N,Y,82,S,FPComboBox,60,N
+DMF0005,Production,CONSENSUS_ESS,ESS Subsidiary*,850,Y,Y,N,Y,82,S,FPComboBox,100,N
+DMF0005,Production,CONSENSUS_SCM,SCM*,860,Y,Y,N,Y,82,S,FPComboBox,60,N
+DMF0005,Production,INVENTORY_DAY,INVENTORY DAY,870,Y,Y,Y,Y,82,S,FPNumber,80,N
+DMF0005,Production,CHANGE_REASON,CHANGE REASON,880,Y,Y,Y,Y,82,S,,150,N
+DMF0005,Production,ACTIVE_FLAG,MDM Active,890,Y,Y,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,45,N
+DMF0005,Purchase,DIVISION_ID,Division,10,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,0,N
+DMF0005,Purchase,SCM_SITE_ID,Sales Site,20,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,0,N
+DMF0005,Purchase,PROJECT_CODE,Project Code,30,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,PROJECT_NAME,Project,40,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,PROJECT_STATUS,Project Status,50,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,SALES_PLAN_ADJUST_YN,Sales Sync,60,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0005,Purchase,ITEM_TYPE,Item Type,70,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Purchase,ITEM_CLASS_NAME,Model Type,80,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,ITEM_ID,Model,90,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,100,N
+DMF0005,Purchase,CELL_TYPE_81,Cell Type*,91,Y,Y,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Purchase,CELL_TYPE_82,Cell Type*,92,Y,Y,N,Y,82,S,FPComboBox,80,N
+DMF0005,Purchase,KWH,KWh/Cell*,93,Y,Y,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,100,N
+DMF0005,Purchase,CELL_PER_CAR,Cell/Car,94,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,40,N
+DMF0005,Purchase,CELL_PER_MODULE,Cell/Module,95,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,40,N
+DMF0005,Purchase,MODULE_PER_CAR,Module/Car,96,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,40,N
+DMF0005,Purchase,CUSTOMER_MODEL,Customer Model,100,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,SALES_COMPANY,Sales Company*,105,Y,Y,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Purchase,SALES_PLANT,Sales Plant*,106,Y,Y,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Purchase,NICK_NAME,Nick Name,110,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,BPMS_EXIST,BPMS Exist,120,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0005,Purchase,OWNER,Owner Name,124,Y,Y,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,USER_ID,Owner*,125,Y,Y,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,LIABILITY_PERIOD,Liablity(Week),130,Y,N,Y,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,80,N
+DMF0005,Purchase,CURRENCY,Currency,140,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,40,N
+DMF0005,Purchase,EDI,EDI Incoterms,150,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,80,N
+DMF0005,Purchase,EDI_LT,EDI Leadtime,160,Y,N,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPNumber,60,N
+DMF0005,Purchase,VALID_YN,Active,300,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPComboBox,45,N
+DMF0005,Purchase,ATTRIBUTE1,양극재,301,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPText,80,N
+DMF0005,Purchase,MODULE_VARIANT,Module variant,302,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPText,80,N
+DMF0005,Purchase,LAST_UPDATE_DATE,Update Date,400,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,FPDateTime,140,N
+DMF0005,Purchase,LAST_UPDATED_BY,Update By,450,Y,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,120,N
+DMF0005,Purchase,EDIT_FLAG,Edit Flag,500,N,N,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",S,,0,N
+DMF0005,production,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S,,30,N
+DMF0005,production,DEPT_ID,Team ID,20,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,DEPT_ID2,Team ID,20,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,DEPT_ID_82,Team(Sales),20,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,CUST_GROUP,Cust Group,25,Y,Y,Y,Y,,S,FPComboBox,110,N
+DMF0005,production,END_CUSTOMER,End Customer,30,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,END_CUSTOMER40,End Customer,30,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,OWNER,Owner Name,32,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,USER_ID,Owner,34,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,USER_ID_82,Owner(Sales),34,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,PRJ_OWNR_ID,Owner(PM),35,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,SOLDTO_CODE,Sold-To,40,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,SOLDTO_DESCRIPTION,Sold-To,50,Y,Y,Y,Y,,S,,0,N
+DMF0005,production,SHIPTO_CODE,Rep Ship-To,60,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,SHIPTO_DESCRIPTION,Rep Ship-To,70,Y,Y,Y,Y,,S,,0,N
+DMF0005,production,SOLDTO_CUSTOMER,Sold-To Customer,72,Y,Y,Y,Y,,S,,120,N
+DMF0005,production,SCM_SITE_ID,Sales Site,80,Y,Y,Y,Y,,S,FPComboBox,120,N
+DMF0005,production,SCM_SITE_ID40,Sales Site,80,Y,Y,Y,Y,,S,FPComboBox,120,N
+DMF0005,production,PROJECT_CODE,Project Code,90,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,PROJECT_NAME,Project,100,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,SALES_PLAN_ADJUST_YN,Sales Sync,130,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,production,ITEM_TYPE,Item Type,140,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,CELL_TYPE,Product Group,145,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,ITEM_CLASS_NAME,Model Type,150,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,ITEM_ID,Model,160,Y,Y,Y,Y,,S,,100,N
+DMF0005,production,ITEM_NAME,Model Name,170,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,ENERGE_WH,Energy(Wh),171,Y,Y,Y,Y,,S,FPNumber,70,N
+DMF0005,production,PRODUCTION_PROCESS,Production Process,172,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,KWH,KWh/Cell,177,Y,Y,Y,Y,,S,FPNumber,100,N
+DMF0005,production,CELL_PER_CAR,Cell/Car,180,Y,Y,Y,Y,,S,FPNumber,40,N
+DMF0005,production,CELL_PER_MODULE,Cell/Module,190,Y,Y,Y,Y,,S,FPNumber,80,N
+DMF0005,production,MODULE_PER_CAR,Module/Car,200,Y,Y,Y,Y,,S,FPNumber,40,N
+DMF0005,production,CUSTOMER_MODEL,Customer Model,210,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,SALES_COMPANY,Sales Company,211,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,SALES_PLANT,Sales Plant,212,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,NICK_NAME,Nick Name,213,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,BPMS_EXIST,BPMS Exist,214,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,production,ATTRIBUTE1,Sold-to Cust.(Report),218,Y,Y,Y,Y,40,O,FPComboBox,120,N
+DMF0005,production,CUST_GROUP_DTL,Cust Group Detail,222,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,APPLICATION,Application,224,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,ROUTE,Channel,226,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,CELL_NAME,Cell Name,245,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,EDI,EDI Incoterms,255,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,EDI_LT,EDI Leadtime,257,Y,Y,Y,Y,,S,FPNumber,60,N
+DMF0005,production,VMI_LT,VMI_LT,258,Y,Y,Y,Y,,S,FPNumber,50,N
+DMF0005,production,PARTIAL_PLAN_YN,Partial Plan YN,259,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,VALID_YN,Active,260,Y,Y,Y,Y,,S,FPComboBox,45,N
+DMF0005,production,LAST_UPDATE_DATE,Update Date,270,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,production,LAST_UPDATED_BY,Update By,280,Y,Y,Y,Y,,S,,120,N
+DMF0005,production,ATTRIBUTE4,Destination,310,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,REPORT_GROUP1,Application Gr.,330,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,REPORT_GROUP2,Cust.(Report),340,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,REPORT_GROUP3,Product Gr.(Report),350,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,REPORT_GROUP4,Product Details.(Report),360,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,REPORT_GROUP6,Cell Model Info,380,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,ATTRIBUTE5,Cell Model,384,Y,Y,Y,Y,,S,,80,N
+DMF0005,production,REPORT_GROUP7,비고1,390,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,REPORT_GROUP8,비고2,400,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,production,PROJECT_INFO,Project,420,Y,Y,Y,Y,,S,FPComboBox,400,N
+DMF0005,production,EDIT_FLAG,Edit Flag,800,N,Y,Y,Y,,S,,0,N
+DMF0005,production,EDIT_FLAG2,Edit Flag,810,N,Y,Y,Y,,S,,0,N
+DMF0005,production,EDIT_FLAG3,Edit Flag,820,N,Y,Y,Y,,S,,0,N
+DMF0005,production,CONSENSUS,CONSENSUS,830,Y,Y,Y,Y,,S,,0,N
+DMF0005,production,CONSENSUS_MKT,MKT,840,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,production,CONSENSUS_ESS,ESS Subsidiary,850,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,production,CONSENSUS_SCM,SCM,860,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,production,INVENTORY_DAY,INVENTORY DAY,870,Y,Y,Y,Y,,S,FPNumber,80,N
+DMF0005,production,CHANGE_REASON,CHANGE REASON,880,Y,Y,Y,Y,,S,,150,N
+DMF0005,production,ACTIVE_FLAG,MDM Active,890,Y,Y,Y,Y,,S,,60,N
+DMF0005,production_40,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S, ,50,N
+DMF0005,production_40,DEPT_ID,Team ID,20,N,Y,Y,Y,,S,,100,Y
+DMF0005,production_40,TEAM_NAME,Team,25,Y,Y,Y,Y,,M,FPModal,200,N
+DMF0005,production_40,CUST_GROUP,Cust Group,30,Y,Y,Y,Y,,M,FPComboBox,110,N
+DMF0005,production_40,END_CUSTOMER,End Customer,40,Y,Y,Y,Y,,IM,FPComboBox,160,N
+DMF0005,production_40,OWNER,Owner,50,Y,Y,Y,Y,,M,FPModal,120,N
+DMF0005,production_40,OWNER_NAME,Owner Name,60,Y,Y,Y,Y,,S, ,100,N
+DMF0005,production_40,SOLDTO_CODE,Sold-To,70,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_40,SOLDTO_DESCRIPTION,Sold-To,80,Y,Y,Y,Y,,S,,0,N
+DMF0005,production_40,SHIPTO_CODE,Rep Ship-To,90,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_40,SHIPTO_DESCRIPTION,Rep Ship-To,100,Y,Y,Y,Y,,S,,0,N
+DMF0005,production_40,SOLDTO_CUSTOMER,Sold-To Customer,105,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_40,SCM_SITE_ID,Sales Site,110,Y,Y,Y,Y,,IM,FPComboBox,180,N
+DMF0005,production_40,CELL_S_OP_REPORT,Cell Prod. Site (S&OP Report),111,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_40,SALES_COMPANY,Sales Company,120,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_40,SALES_PLANT,Sales Plant,130,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_40,ITEM_TYPE,Item Type,140,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,production_40,CELL_TYPE,Product Group,150,Y,Y,Y,Y,,S,,80,N
+DMF0005,production_40,ITEM_ID,Model,160,Y,Y,Y,Y,,IM,FPModal,140,N
+DMF0005,production_40,ITEM_NAME,Model Name,170,Y,Y,Y,Y,,S,,80,N
+DMF0005,production_40,ITEM_CLASS_NAME,Model Type,180,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_40,NICK_NAME,Nick Name,190,Y,Y,Y,Y,,S, ,80,N
+DMF0005,production_40,ENERGE_WH,Energy(Wh),200,Y,Y,Y,Y,,S,FPNumber,70,N
+DMF0005,production_40,ATTRIBUTE9,Production Process,210,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_40,ATTRIBUTE1,Sold-to Cust.(Report),218,Y,Y,Y,Y,,O,FPComboBox,120,N
+DMF0005,production_40,ATTRIBUTE2,End Cust.(Report),219,Y,Y,Y,Y,,O,FPComboBox,70,N
+DMF0005,production_40,APPLICATION,Application*,224,Y,Y,Y,Y,,O,FPComboBox,80,N
+DMF0005,production_40,VALID_YN,Active,230,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0005,production_40,LAST_UPDATE_DATE,Update Date,240,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,production_40,LAST_UPDATED_BY,Update By,250,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_40,ATTRIBUTE4,Destination,270,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_40,ATTRIBUTE5,Cell Model,280,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_40,PROJECT_INFO,Project,290,Y,Y,Y,Y,,O,FPComboBox,400,N
+DMF0005,production_40,MDM_ACTIVE,MDM Active,300,Y,Y,Y,Y,,S,,60,N
+DMF0005,production_40,EDIT_FLAG,Edit Flag,310,N,Y,Y,Y,,S, ,0,N
+DMF0005,production_40,REPORT_GROUP6,Cell Model Info,380,Y,Y,Y,Y,40,S,FPComboBox,80,N
+DMF0005,production_81,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S, ,50,N
+DMF0005,production_81,DEPT_ID,Team ID,20,N,Y,Y,Y,,S,,100,Y
+DMF0005,production_81,TEAM_NAME,Team,25,Y,Y,Y,Y,,M,FPModal,250,N
+DMF0005,production_81,END_CUSTOMER,End Customer,30,Y,Y,Y,Y,,IM,FPComboBox,160,N
+DMF0005,production_81,SOLDTO_CODE,Sold-To,40,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_81,SOLDTO_DESCRIPTION,Sold-To,50,Y,Y,Y,Y,,S,,0,N
+DMF0005,production_81,SHIPTO_CODE,Rep Ship-To,60,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_81,SHIPTO_DESCRIPTION,Rep Ship-To,70,Y,Y,Y,Y,,S,,0,N
+DMF0005,production_81,SCM_SITE_ID,Sales Site,80,Y,Y,Y,Y,,IM,FPComboBox,180,N
+DMF0005,production_81,SALES_COMPANY,Sales Company,90,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_81,SALES_PLANT,Sales Plant,100,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_81,PROJECT_CODE,PJT Code,110,Y,Y,Y,Y,,IM,FPModal,100,N
+DMF0005,production_81,PROJECT_NAME,PJT,120,Y,Y,Y,Y,,S, ,160,N
+DMF0005,production_81,OWNER,Owner,130,Y,Y,Y,Y,,M,FPModal,120,N
+DMF0005,production_81,OWNER_NAME,Owner Name,140,Y,Y,Y,Y,,S, ,100,N
+DMF0005,production_81,ITEM_ID,Model,150,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_81,ITEM_NAME,Model Name,160,Y,Y,Y,Y,,S,,160,N
+DMF0005,production_81,ITEM_CLASS_NAME,Model Type,170,Y,Y,Y,Y,,S, ,160,N
+DMF0005,production_81,NICK_NAME,Nick Name,180,Y,Y,Y,Y,,S, ,80,N
+DMF0005,production_81,ITEM_TYPE,Item Type,190,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,production_81,KWH,KWh/Cell,200,Y,Y,Y,Y,,M,FPNumber,70,N
+DMF0005,production_81,CELL_PER_CAR,Cell/Car,210,Y,Y,Y,Y,,O,FPNumber,70,N
+DMF0005,production_81,CELL_PER_MODULE,Cell/Module,220,Y,Y,Y,Y,,O,FPNumber,80,N
+DMF0005,production_81,MODULE_PER_CAR,Module/Car,230,Y,Y,Y,Y,,S,FPNumber,70,N
+DMF0005,production_81,CUSTOMER_MODEL,Customer Model,240,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_81,BPMS_EXIST,BPMS Exist,270,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,production_81,ATTRIBUTE6,EDI Incoterms,280,Y,Y,Y,Y,,O,FPComboBox,80,N
+DMF0005,production_81,EDI_LT,EDI Leadtime,290,Y,Y,Y,Y,,O,FPNumber,80,N
+DMF0005,production_81,VMI_LT,VMI_LT,300,Y,Y,Y,Y,,O,FPNumber,60,N
+DMF0005,production_81,VALID_YN,Active,310,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0005,production_81,LAST_UPDATE_DATE,Update Date,320,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,production_81,LAST_UPDATED_BY,Update By,330,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_81,EDIT_FLAG,Edit Flag,340,N,Y,Y,Y,,S, ,0,N
+DMF0005,production_81,MDM_ACTIVE,MDM Active,350,Y,Y,Y,Y,,S,,60,N
+DMF0005,production_82,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S, ,50,N
+DMF0005,production_82,DEPT_ID,Team ID,20,N,Y,Y,Y,,S,,100,Y
+DMF0005,production_82,TEAM_NAME,Team,25,Y,Y,Y,Y,,M,FPModal,200,N
+DMF0005,production_82,END_CUSTOMER,End Customer,30,Y,Y,Y,Y,,IM,FPComboBox,160,N
+DMF0005,production_82,OWNER,Owner(Sales),40,Y,Y,Y,Y,,M,FPModal,120,N
+DMF0005,production_82,OWNER_NAME,Owner Name,50,Y,Y,Y,Y,,S,,100,N
+DMF0005,production_82,PRJ_OWNR_ID,Owner(PM),60,Y,Y,Y,Y,,M,FPModal,120,N
+DMF0005,production_82,SOLDTO_CODE,Sold-To,70,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_82,SOLDTO_DESCRIPTION,Sold-To,80,Y,Y,Y,Y,,S,,0,N
+DMF0005,production_82,SHIPTO_CODE,Rep Ship-To,90,Y,Y,Y,Y,,S,,120,N
+DMF0005,production_82,SHIPTO_DESCRIPTION,Rep Ship-To,100,Y,Y,Y,Y,,S,,0,N
+DMF0005,production_82,SCM_SITE_ID,Sales Site,110,Y,Y,Y,Y,,IM,FPComboBox,180,N
+DMF0005,production_82,SALES_COMPANY,Sales Company,120,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_82,SALES_PLANT,Sales Plant,130,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_82,PROJECT_CODE,PJT Code,140,Y,Y,Y,Y,,IM,FPModal,100,N
+DMF0005,production_82,PROJECT_NAME,PJT,150,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_82,MDL_GR,Model Group,155,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_82,ITEM_ID,Model,160,Y,Y,Y,Y,,S,,140,N
+DMF0005,production_82,ITEM_NAME,Model Name,170,Y,Y,Y,Y,,S,,80,N
+DMF0005,production_82,ITEM_CLASS_NAME,Model Type,180,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_82,ITEM_TYPE,Item Type,190,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,production_82,NICK_NAME,Nick Name,190,Y,Y,Y,Y,,S, ,80,N
+DMF0005,production_82,BPMS_EXIST,BPMS Exist,200,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,production_82,VALID_YN,Active,210,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0005,production_82,PARTIAL_PLAN_YN,Partial Plan YN,211,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,production_82,LAST_UPDATE_DATE,Update Date,220,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,production_82,LAST_UPDATED_BY,Update By,230,Y,Y,Y,Y,,S, ,120,N
+DMF0005,production_82,EDIT_FLAG,Edit Flag,240,N,Y,Y,Y,,S, ,0,N
+DMF0005,production_82,MDM_ACTIVE,MDM Active,300,Y,Y,Y,Y,,S,,60,N
+DMF0005,purchase,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S,,0,N
+DMF0005,purchase,SCM_SITE_ID,Sales Site,20,Y,Y,Y,Y,,S,,0,N
+DMF0005,purchase,PROJECT_CODE,Project Code,30,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,PROJECT_NAME,Project,40,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,SALES_PLAN_ADJUST_YN,Sales Sync,60,Y,Y,Y,Y,,S,FPComboBox,40,N
+DMF0005,purchase,ITEM_TYPE,Item Type,70,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,purchase,ITEM_CLASS_NAME,Model Type,80,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,ITEM_ID,Model,90,Y,Y,Y,Y,,S,,100,N
+DMF0005,purchase,KWH,KWh/Cell,93,Y,Y,Y,Y,,S,FPNumber,100,N
+DMF0005,purchase,CELL_PER_CAR,Cell/Car,94,Y,Y,Y,Y,,S,FPNumber,40,N
+DMF0005,purchase,CELL_PER_MODULE,Cell/Module,95,Y,Y,Y,Y,,S,FPNumber,80,N
+DMF0005,purchase,MODULE_PER_CAR,Module/Car,96,Y,Y,Y,Y,,S,FPNumber,40,N
+DMF0005,purchase,CUSTOMER_MODEL,Customer Model,100,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,SALES_COMPANY,Sales Company,105,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,purchase,SALES_PLANT,Sales Plant,106,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,purchase,NICK_NAME,Nick Name,110,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,BPMS_EXIST,BPMS Exist,120,Y,Y,Y,Y,,S,FPComboBox,40,N
+DMF0005,purchase,OWNER,Owner Name,124,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,USER_ID,Owner,125,Y,Y,Y,Y,,S,,80,N
+DMF0005,purchase,EDI,EDI Incoterms,150,Y,Y,Y,Y,,S,FPComboBox,80,N
+DMF0005,purchase,EDI_LT,EDI Leadtime,160,Y,Y,Y,Y,,S,FPNumber,60,N
+DMF0005,purchase,VALID_YN,Active,300,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,purchase,LAST_UPDATE_DATE,Update Date,400,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,purchase,LAST_UPDATED_BY,Update By,450,Y,Y,Y,Y,,S,,120,N
+DMF0005,purchase,EDIT_FLAG,Edit Flag,500,N,Y,Y,Y,,S,,0,N
+DMF0005,purchase_81,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S, ,50,N
+DMF0005,purchase_81,SCM_SITE_ID,Sales Site,20,Y,Y,Y,Y,,S, ,180,N
+DMF0005,purchase_81,SALES_COMPANY,Sales Company,30,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,purchase_81,SALES_PLANT,Sales Plant,40,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,purchase_81,PROJECT_CODE,PJT Code,50,Y,Y,Y,Y,,S, ,100,N
+DMF0005,purchase_81,PROJECT_NAME,PJT,60,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_81,OWNER,Owner,80,Y,Y,Y,Y,,M,FPModal,120,N
+DMF0005,purchase_81,OWNER_NAME,Owner Name,90,Y,Y,Y,Y,,S, ,100,N
+DMF0005,purchase_81,ITEM_ID,Model,100,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_81,ITEM_CLASS_NAME,Model Type,110,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_81,NICK_NAME,Nick Name,120,Y,Y,Y,Y,,S, ,80,N
+DMF0005,purchase_81,ITEM_TYPE,Item Type,130,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,purchase_81,KWH,KWh/Cell,140,Y,Y,Y,Y,,M,FPNumber,80,N
+DMF0005,purchase_81,CELL_PER_CAR,Cell/Car,150,Y,Y,Y,Y,,O,FPNumber,80,N
+DMF0005,purchase_81,CELL_PER_MODULE,Cell/Module,160,Y,Y,Y,Y,,O,FPNumber,80,N
+DMF0005,purchase_81,MODULE_PER_CAR,Module/Car,170,Y,Y,Y,Y,,S,FPNumber,80,N
+DMF0005,purchase_81,CUSTOMER_MODEL,Customer Model,180,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_81,BPMS_EXIST,BPMS Exist,190,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,purchase_81,ATTRIBUTE6,EDI Incoterms,200,Y,Y,Y,Y,,O,FPComboBox,80,N
+DMF0005,purchase_81,EDI_LT,EDI Leadtime,210,Y,Y,Y,Y,,O,FPNumber,80,N
+DMF0005,purchase_81,VALID_YN,Active,220,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0005,purchase_81,LAST_UPDATE_DATE,Update Date,230,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,purchase_81,LAST_UPDATED_BY,Update By,240,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_81,EDIT_FLAG,Edit Flag,250,N,Y,Y,Y,,S, ,0,N
+DMF0005,purchase_82,DIVISION_ID,Div.,10,Y,Y,Y,Y,,S, ,50,N
+DMF0005,purchase_82,SCM_SITE_ID,Sales Site,20,Y,Y,Y,Y,,S, ,180,N
+DMF0005,purchase_82,SALES_COMPANY,Sales Company,30,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,purchase_82,SALES_PLANT,Sales Plant,40,Y,Y,Y,Y,,M,FPComboBox,80,N
+DMF0005,purchase_82,PROJECT_CODE,PJT Code,50,Y,Y,Y,Y,,S, ,100,N
+DMF0005,purchase_82,PROJECT_NAME,PJT,60,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_82,OWNER,Owner,80,Y,Y,Y,Y,,M,FPModal,100,N
+DMF0005,purchase_82,OWNER_NAME,Owner Name,90,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_82,ITEM_ID,Model,100,Y,Y,Y,Y,,S,,140,N
+DMF0005,purchase_82,ITEM_CLASS_NAME,Model Type,110,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_82,NICK_NAME,Nick Name,120,Y,Y,Y,Y,,S, ,80,N
+DMF0005,purchase_82,ITEM_TYPE,Item Type,130,Y,Y,Y,Y,,S,FPComboBox,100,N
+DMF0005,purchase_82,BPMS_EXIST,BPMS Exist,190,Y,Y,Y,Y,,S,FPComboBox,60,N
+DMF0005,purchase_82,VALID_YN,Active,220,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0005,purchase_82,LAST_UPDATE_DATE,Update Date,230,Y,Y,Y,Y,,S,FPDateTime,140,N
+DMF0005,purchase_82,LAST_UPDATED_BY,Update By,240,Y,Y,Y,Y,,S, ,120,N
+DMF0005,purchase_82,EDIT_FLAG,Edit Flag,250,N,Y,Y,Y,,S, ,0,N

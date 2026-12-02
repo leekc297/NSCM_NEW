@@ -718,13 +718,13 @@
 | this.btnBucket | Click | btnBucket_Click | InitializeComponent:2295 |
 | this.btnCatagory | Click | btnCatagory_Click | InitializeComponent:2333 |
 | this.btnColumn | Click | btnColumn_Click | InitializeComponent:2371 |
+| this | Load | Form_Load | .ctor:107 |
+| this.btnExport | Click | btnExport_Click | InitializeComponent:151 |
+| this.btnClose | Click | btnClose_Click | InitializeComponent:246 |
 | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:279 |
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:360 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:361 |
 | this | Load | Form_Load | .ctor:96 |
-| this | Load | Form_Load | .ctor:107 |
-| this.btnExport | Click | btnExport_Click | InitializeComponent:151 |
-| this.btnClose | Click | btnClose_Click | InitializeComponent:246 |
 
 ## 6. 컨트롤 (154개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
@@ -787,8 +787,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: Amend, CN2MaterialPopup, {?sSheetName}
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@DrawHeader:7583, SetSheetHeaderColumn_FP@SetSpreadInit:155, SetSheetHeaderColumn_FP@SetSpreadInit:187
+- 코드에서 생성하는 시트: Amend, {?sSheetName}, CN2MaterialPopup
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@DrawHeader:7583, SetSheetHeaderColumn_FP@SetSpreadInit:187, SetSheetHeaderColumn_FP@SetSpreadInit:155
 - 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSheet
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

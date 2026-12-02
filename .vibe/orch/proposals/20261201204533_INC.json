@@ -1,0 +1,27 @@
+{
+  "id": "20261201204533_INC",
+  "at": "2026-12-01T20:45:33+09:00",
+  "ms": 1796125533444,
+  "source": "incident",
+  "status": "pending",
+  "sig": "대기 지연 rn 사건에 첫 대기 사유 대신 마지막 사유를 표시",
+  "title": "대기 지연(R4) 사건에 첫 대기 사유 대신 마지막 사유를 표시",
+  "evidence": "이번 사건 detail 은 '다른 화면(SSP0005)이 방금 시작해 부하 상승 대기 중(65초 남음)' 인데 R4 발생 시각 20:25:30 앞뒤 사유는 여유 메모리 부족(SCP0028 로그 396행 2019MB, 398행 1012MB). run_verify.py:2336 이 wait.start 를 첫 대기에만 남김. 07:16 사건에서도 첫 사유가 남음. 07:16 사건의 followups 로 적었으나 개선안 파일에서 찾지 못함",
+  "targets": [
+    "tools/Harness/verify/run_verify.py",
+    "tools/VibeManager/orch-watch.js"
+  ],
+  "before_after": "전: 첫 대기 사유만 기록. 후: 사유가 바뀔 때 wait.update(kind, screen, why)를 남기고 R4 사건의 detail 은 마지막 사유, evidence 는 첫 사유와 마지막 사유를 같이 적음. 시작 시각은 바꾸지 않음",
+  "verify": "tools/VibeManager/test 에 wait.start 뒤 wait.update 를 넣어 사유가 마지막 값, 대기 초가 그대로인지 확인하는 시험 추가. orch_event 사용처의 wait.update 처리 확인",
+  "rollback": "두 파일 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261201_202530_R4_SCP0028",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

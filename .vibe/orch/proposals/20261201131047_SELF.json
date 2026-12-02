@@ -1,0 +1,34 @@
+{
+  "id": "20261201131047_SELF",
+  "at": "2026-12-01T13:10:47+09:00",
+  "ms": 1796098247693,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/analysis/ssp_it_precheck/gen_sql_files.py|기존vq중n만읽어scnrowspy시나리오가가리키는vqn",
+  "title": "사용자 지시 R330 같은 문제: tools/Analysis/ssp_it_precheck/gen_sql_files.py:18 기존 VQ 중 27, 31만 읽어, scn_rows.py 시나리오가 가리키는 VQ-01, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30(1",
+  "evidence": "규칙 R330 \"점검 항목이 쿼리 번호(VQ-29, 30, 31 등)로 가리키는 쿼리는 그 항목용 쿼리 파일에 빠짐없이 넣고, 쿼리마다 단독으로 실행할 수 있게 나누어 머리 주석에 항목 번호, 실행 시점, 바꿀 조건값 1줄을 적음\" (원래 지시 2026-12-01 10:34 \"통합테스트 사전점검 의 14. 통합테스트 전 원본 데이터 저장에 대한 쿼리를 다시 제공해주세요. 29, 30, 31 로 되어 잇는데, 별도 쿼리로 제공해주세요.\") · tools/Analysis/ssp_it_precheck/gen_sql_files.py:18 v9 = [[q.cell(r, c).value for c in range(1, 7)] for r in range(2, 34) if q.cell(r, 1).value in ('VQ-27', 'VQ-31')]",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+  ],
+  "before_after": "18줄: SCN 행의 VQ 참조 집합(25줄 use)을 먼저 만들고, 시트의 VQ-01~32 중 참조된 번호를 전부 v9에 넣음. dbeaver.py 154줄은 ASIS에 없는 번호면 '-'로 두고(현재 KeyError), 새 바인드 이름의 기본값과 DESC를 채움. 147줄 앞에서 참조 번호와 생성 블록 번호를 대조해 빠지면 중단. 25줄 use에 r[6](선행 조건)을 담아 47~48줄 머리에 실행 시점을 적음. 항목이 쿼리 2개 이상을 가리키면(No 14 등) VQ별 단독 파일도 씀. 기존 블록의 PRM 줄과 끝 구분자는 유지",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/ssp_it_precheck/gen_sql_files.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "점검 항목이 쿼리 번호(VQ-29, 30, 31 등)로 가리키는 쿼리는 그 항목용 쿼리 파일에 빠짐없이 넣고, 쿼리마다 단독으로 실행할 수 있게 나누어 머리 주석에 항목 번호, 실행 시점, 바꿀 조건값 1줄을 적음 규칙을 tools/Analysis/ssp_it_precheck/gen_sql_files.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R330|tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

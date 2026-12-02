@@ -1,0 +1,63 @@
+{
+ "id": "SYS0004",
+ "name": "UI Category Setup",
+ "menuPath": "Admin > System > UI Category Setup",
+ "route": "admin/system/ui-category",
+ "asisId": "SCM0004",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 14:45",
+ "fp": "f355cbe4ed4d412d",
+ "captures": [
+  {
+   "file": "captures/SYS0004.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0004.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/components/UICategoryColumnGrid.tsx",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/components/UICategoryMeasureGrid.tsx",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.module.scss",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/index.ts",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/ui-category-setup.constants.ts",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/ui-category-setup.types.ts",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/UICategorySetup.tsx",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/useUICategorySetupSave.ts",
+  "nscm-fe/features/admin/src/pages/ui-catrgory-setup/useUICategorySetupStore.ts"
+ ],
+ "pageDir": "",
+ "docs": [
+  "Doc/verify/SYS0004/mapping_trace.csv",
+  "Doc/asisfacts/screens/SCM0004/SCM0004_summary.md",
+  "Doc/asislive/SCM0004/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0004/facts/procs/PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN.sql",
+  "Doc/UIDesign/SYS0004/facts/procs/PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP.sql",
+  "Doc/UIDesign/SYS0004/facts/procs/PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0004.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 7,
+  "E": 1,
+  "S": 9,
+  "B": 4,
+  "M": 2,
+  "L": 9
+ },
+ "tobeCounts": {
+  "W": 3,
+  "B": 4,
+  "G": 2,
+  "M": 2,
+  "E": 3,
+  "R": 3
+ },
+ "wiring": 3,
+ "noSource": []
+}

@@ -1,83 +1,44 @@
 {
  "rule_id": "MS1",
- "hash": "8c220245702670b1",
+ "hash": "4e71cfc6e530fd4e",
  "groups": [
   {
    "rows": [
-    "V-7d4216b5",
-    "V-856556ec"
-   ],
-   "why": "Both check that AS-IS MSG00134 maps to a TO-BE MSG_ID with the same meaning, on the same path (the BRANCH branch of BtnInput_Click), with the same expected result."
-  },
-  {
-   "rows": [
-    "V-8dc55bb2"
-   ],
-   "why": "Checks MSG00134 on the main BtnInput_Click path, not the BRANCH branch; a different trigger branch may point to a different TO-BE location, so it stays separate."
-  },
-  {
-   "rows": [
-    "V-4dc413ec"
-   ],
-   "why": "Checks MSG00093 on the BRANCH branch of BtnInput_Click; the branch differs from the main-path row V-bd1ca9b3, so it stays separate."
-  },
-  {
-   "rows": [
+    "V-4dc413ec",
     "V-bd1ca9b3"
    ],
-   "why": "Checks MSG00093 on the main BtnInput_Click path; the trigger branch differs from the BRANCH row, so it stays separate."
+   "why": "AS-IS 소스에서 MSG00093 호출은 BtnInput_Click 의 Input Value 미선택 가드(cs:688) 한 곳뿐이므로, 두 행은 같은 메시지의 같은 의미 대응을 확인한다."
   },
   {
    "rows": [
-    "V-53876f15"
-   ],
-   "why": "Checks MSG00004 on the main SaveData_Main path; the trigger branch differs from the BRANCH row V-ae415773, so it stays separate."
-  },
-  {
-   "rows": [
+    "V-53876f15",
     "V-ae415773"
    ],
-   "why": "Checks MSG00004 on the BRANCH branch of SaveData_Main; the branch differs from the main-path row, so it stays separate."
+   "why": "AS-IS 소스에서 살아 있는 MSG00004 호출은 저장 성공(cs:555) 한 곳뿐이고 cs:596 은 주석이므로, 두 행은 같은 저장 결과 메시지의 같은 의미 대응을 확인한다."
+  },
+  {
+   "rows": [
+    "V-7d4216b5",
+    "V-856556ec",
+    "V-8dc55bb2"
+   ],
+   "why": "AS-IS 소스에서 MSG00134 호출은 SelectDay 이고 선택 셀이 없을 때(cs:696-699 중첩 조건) 한 곳뿐이므로, 세 행은 같은 메시지의 같은 의미 대응을 확인한다."
   },
   {
    "rows": [
     "V-6b564042"
    ],
-   "why": "MSG00050 appears in only one row, so it stays separate."
+   "why": "MSG00050(숫자 형식 오류, cs:714)을 확인하는 행은 이것 하나뿐이다."
   },
   {
    "rows": [
     "V-81708a92"
    ],
-   "why": "MSG00135 appears in only one row, so it stays separate."
-  },
-  {
-   "rows": [
-    "V-1bffe614"
-   ],
-   "why": "Checks that the message codes shown by a no-change Save are registered in SCM_ADM_MSG_M for KO/EN/CN, which is a different property from MSG ID mapping, so it stays separate."
-  },
-  {
-   "rows": [
-    "V-3e3d6839"
-   ],
-   "why": "Covers several combined actions (empty-condition Search, start date after end date, Save) and different messages, so it does not match any single row's element and expected result exactly."
-  },
-  {
-   "rows": [
-    "V-4ccb1afb"
-   ],
-   "why": "Checks the MSG00684 confirmation when cancelling the shared upload window before saving, which is a different element (the upload popup), so it stays separate."
-  },
-  {
-   "rows": [
-    "V-90dd7256"
-   ],
-   "why": "Checks multilingual display of MSG00701 when OK is pressed with nothing selected in the Version popup, which is a different element and expected result, so it stays separate."
+   "why": "MSG00135(수정모드 아님, cs:676)를 확인하는 행은 이것 하나뿐이다."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-20 09:10:27",
- "cost": 0.0713485
+ "at": "2026-12-02 00:14:14",
+ "cost": 0.25575459999999994
 }

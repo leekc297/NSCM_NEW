@@ -1,0 +1,84 @@
+{
+ "id": "SYS0013",
+ "name": "Dynamic Query List",
+ "menuPath": "Admin > Admin Menu > Dynamic Query List",
+ "route": "admin/admin-menu/dynamic-query",
+ "asisId": "SCM0005",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 15:40",
+ "fp": "ba2a78807c8580e3",
+ "captures": [
+  {
+   "file": "captures/SYS0013.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0013.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryColumnsGrid.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryMetaForm.module.scss",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryMetaForm.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryModal.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryModalColumnsGrid.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryModalParametersGrid.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryParametersGrid.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQueryResultGrid.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQuerySQLViewer.module.scss",
+  "nscm-fe/features/admin/src/pages/dynamic-query/components/DynamicQuerySQLViewer.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/dynamic-query.constants.ts",
+  "nscm-fe/features/admin/src/pages/dynamic-query/dynamic-query.payload.ts",
+  "nscm-fe/features/admin/src/pages/dynamic-query/dynamic-query.types.ts",
+  "nscm-fe/features/admin/src/pages/dynamic-query/dynamic-query.utils.ts",
+  "nscm-fe/features/admin/src/pages/dynamic-query/DynamicQuery.module.scss",
+  "nscm-fe/features/admin/src/pages/dynamic-query/DynamicQuery.tsx",
+  "nscm-fe/features/admin/src/pages/dynamic-query/index.ts",
+  "nscm-fe/features/admin/src/pages/dynamic-query/useDynamicQueryStore.ts",
+  "nscm-fe/features/admin/src/pages/dynamic-query/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/dynamic-query",
+ "docs": [
+  "Doc/화면분석서/SYS0013_DynamicQuery_상세동작_개발용.md",
+  "Doc/verify/SYS0013/mapping_trace.csv",
+  "Doc/asisfacts/screens/SCM0005/SCM0005_summary.md",
+  "Doc/asislive/SCM0005/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_SAVE_COLUMNS.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_GET_COLUMNS.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_SAVE_QUERY_LIST.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_GET_QUERY_LIST.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_SAVE_PARAMETERS.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_GET_PARAMETERS.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PKG_SYS0013.P_SYS0013_EXECUTE_QUERY.sql",
+  "Doc/UIDesign/SYS0013/facts/procs/PR_SCM_SYS_LOG_BATCH.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0013.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 15,
+  "E": 6,
+  "S": 11,
+  "B": 5,
+  "P": 2,
+  "M": 1,
+  "L": 12
+ },
+ "tobeCounts": {
+  "W": 8,
+  "B": 14,
+  "G": 6,
+  "M": 7,
+  "E": 25,
+  "P": 3,
+  "R": 7
+ },
+ "wiring": 8,
+ "noSource": [
+  "SYS0013_GET_HISTORY"
+ ]
+}

@@ -1,0 +1,89 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,Sales Plan/COLUMN_SETUP,Sales Plan/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TW002,W,Sales Plan/DELETE,Sales Plan/DELETE,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TW003,W,Sales Plan/EXCEL,Sales Plan/EXCEL,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TW004,W,Sales Plan/INSERT,Sales Plan/INSERT,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TW005,W,Sales Plan/MEASURE_SELECT,Sales Plan/MEASURE_SELECT,DMF0002_GET_TITLESET_POPUP,
+TW006,W,Sales Plan/SAVE,Sales Plan/SAVE,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,
+TW007,W,Sales Plan/SEARCH,Sales Plan/SEARCH,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TW008,W,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TW009,W,measureInfo/SEARCH,measureInfo/SEARCH,PKG_DMF0021_01.P_DMF0021_01_GET_SALES_PLAN_MEASUREINFO,
+TW010,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0021_01.P_DMF0021_01_GET_SPREAD_TITLE,
+TW011,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW012,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB001,B,Sales Plan/COLUMN_SETUP,Sales Plan/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TB002,B,Sales Plan/DELETE,Sales Plan/DELETE,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TB003,B,Sales Plan/EXCEL,Sales Plan/EXCEL,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TB004,B,Sales Plan/INSERT,Sales Plan/INSERT,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TB005,B,Sales Plan/MEASURE_SELECT,Sales Plan/MEASURE_SELECT,DMF0002_GET_TITLESET_POPUP,
+TB006,B,Sales Plan/SAVE,Sales Plan/SAVE,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,
+TB007,B,Sales Plan/SEARCH,Sales Plan/SEARCH,PKG_DMF0021_01.P_DMF0021_01_GET_DM_PLN_SALES_PLAN_DATAEX,
+TB008,B,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TB009,B,measureInfo/SEARCH,measureInfo/SEARCH,PKG_DMF0021_01.P_DMF0021_01_GET_SALES_PLAN_MEASUREINFO,
+TB010,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0021_01.P_DMF0021_01_GET_SPREAD_TITLE,
+TB011,B,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TB012,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TG001,G,Sales Plan,Sales Plan,컬럼 63개,
+TM001,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,SalesPlanModals.tsx:92 alertSaveFailed | sales-plan.constants.ts:116 (module)
+TM002,M,MSG00137,MSG00137,이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.,sales-plan.constants.ts:86 (module)
+TM003,M,MSG00667,MSG00667,권한을 가진 Division이 없습니다.,sales-plan.constants.ts:90 (module)
+TM004,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,sales-plan.constants.ts:92 (module)
+TM005,M,MSG01505,MSG01505,조회 기간은 2년 이내로 입력해주세요.,sales-plan.constants.ts:95 (module)
+TM006,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,sales-plan.constants.ts:97 (module)
+TM007,M,MSG00113,MSG00113,필수 입력 컬럼이 없습니다.,sales-plan.constants.ts:99 (module)
+TM008,M,MSG00680,MSG00680,변경 중인 데이터가 있어 수행할 수 없습니다. 저장 또는 취소 후 다시 시도해 주세요.,sales-plan.constants.ts:103 (module)
+TM009,M,MSG00085,MSG00085,{0} 이상의 값만 입력 가능합니다.,sales-plan.constants.ts:105 (module)
+TM010,M,MSG00670,MSG00670,추가된 행에 입력된 수량 또는 가격이 없습니다. 각 행 별로 하루 이상의 일자에 수량 또는 가격이 입력되어야 합니다.,sales-plan.constants.ts:108 (module)
+TM011,M,MSG00361,MSG00361,Daily Bucket 에서는 편집할 수 없습니다. Weekly 또는 Monthly 로 조회 후 편집하세요.,sales-plan.constants.ts:110 (module)
+TM012,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,sales-plan.constants.ts:112 (module)
+TM013,M,MSG00004,MSG00004,수정한 내용이 없습니다.,sales-plan.constants.ts:114 (module)
+TE001,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",SalesPlanForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:193
+TE002,E,onSearch,SalesPlanForm.tsx SalesPlanForm SearchArea.onSearch,onSearch,features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:241
+TE003,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String,onDivisionChange",SalesPlanForm.tsx SalesPlanForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String,onDivisionChange",features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:258
+TE004,E,"<arrow> set,toMulti,String",SalesPlanForm.tsx SalesPlanForm CustomDropdown.onChange,"<arrow> set,toMulti,String",features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:358
+TE005,E,<arrow> set,SalesPlanForm.tsx SalesPlanForm PeriodField.onChange,<arrow> set,features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:367
+TE006,E,"<arrow> validation.validateBucketChange,hasPendingChanges,setBucketType",SalesPlanForm.tsx SalesPlanForm CustomDropdown.onChange,"<arrow> validation.validateBucketChange,hasPendingChanges,setBucketType",features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:379
+TE007,E,<arrow> set,SalesPlanForm.tsx SalesPlanForm ProjectField.onChange,<arrow> set,features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:399
+TE008,E,<arrow> set,SalesPlanForm.tsx SalesPlanForm ItemField.onChange,<arrow> set,features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:411
+TE009,E,<arrow> set,SalesPlanForm.tsx SalesPlanForm OwnerField.onChange,<arrow> set,features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:434
+TE010,E,<arrow> set,SalesPlanForm.tsx SalesPlanForm Checkbox.onChange,<arrow> set,features/demand/src/pages/sales-plan/components/SalesPlanForm.tsx:452
+TE011,E,attach,SalesPlanGrid.tsx SalesPlanGrid g.updatedLayout,attach,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:289
+TE012,E,formatHandler,SalesPlanGrid.tsx SalesPlanGrid g.formatItem,formatHandler,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:767
+TE013,E,beginningEditHandler,SalesPlanGrid.tsx SalesPlanGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:842
+TE014,E,beginningEditHandler,SalesPlanGrid.tsx SalesPlanGrid g.pastingCell,beginningEditHandler,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:844
+TE015,E,cellEditEndedHandler,SalesPlanGrid.tsx SalesPlanGrid g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:960
+TE016,E,pastedCellHandler,SalesPlanGrid.tsx SalesPlanGrid g.pastedCell,pastedCellHandler,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:974
+TE017,E,dblclickHandler,SalesPlanGrid.tsx SalesPlanGrid g.hostElement.dblclick,dblclickHandler,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:1020
+TE018,E,handleScrollInvalidate,SalesPlanGrid.tsx SalesPlanGrid g.scrollPositionChanged,handleScrollInvalidate,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:1024
+TE019,E,applyHeaderHeight,SalesPlanGrid.tsx SalesPlanGrid g.updatedLayout,applyHeaderHeight,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:1132
+TE020,E,applyDynVisibility,SalesPlanGrid.tsx SalesPlanGrid g.updatedLayout,applyDynVisibility,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:1182
+TE021,E,onFilterApplied,SalesPlanGrid.tsx SalesPlanGrid f.filterApplied,onFilterApplied,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:1251
+TE022,E,applyFooter,SalesPlanGrid.tsx SalesPlanGrid g.updatedLayout,applyFooter,features/demand/src/pages/sales-plan/components/SalesPlanGrid.tsx:1301
+TE023,E,"<arrow> onSettingChanged,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",SalesPlanModals.tsx SalesPlanModals ColumnLayoutModal.onSave,"<arrow> onSettingChanged,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:233
+TE024,E,"<arrow> onSettingChanged,applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map",SalesPlanModals.tsx SalesPlanModals MeasureSelectModal.onApply,"<arrow> onSettingChanged,applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map",features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:280
+TE025,E,handleSearch,SalesPlan.tsx SalesPlan SalesPlanForm.onSearch,handleSearch,features/demand/src/pages/sales-plan/SalesPlan.tsx:553
+TE026,E,handleDivisionChange,SalesPlan.tsx SalesPlan SalesPlanForm.onDivisionChange,handleDivisionChange,features/demand/src/pages/sales-plan/SalesPlan.tsx:554
+TE027,E,handlePopupCellDblClick,SalesPlan.tsx SalesPlan SalesPlanGrid.onPopupCellDblClick,handlePopupCellDblClick,features/demand/src/pages/sales-plan/SalesPlan.tsx:589
+TE028,E,"<arrow> ({PROJECT:setOpenProject,ITEM:setOpenItem,TEAM:setOpenTeam,COLUMN:setOpenColumnSetting,MEASURE:setOpenMeasureSelect,})[key]",SalesPlan.tsx SalesPlan SalesPlanModals.onClose,"<arrow> ({PROJECT:setOpenProject,ITEM:setOpenItem,TEAM:setOpenTeam,COLUMN:setOpenColumnSetting,MEASURE:setOpenMeasureSelect,})[key]",features/demand/src/pages/sales-plan/SalesPlan.tsx:601
+TE029,E,clearGridOnSettingChange,SalesPlan.tsx SalesPlan SalesPlanModals.onSettingChanged,clearGridOnSettingChange,features/demand/src/pages/sales-plan/SalesPlan.tsx:623
+TP001,P,SalesPlanModals,SalesPlanModals,,features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx
+TP002,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:122
+TP003,P,ItemByDivisionModal,ItemByDivisionModal,,features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:156
+TP004,P,TeamModal,TeamModal,,features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:190
+TP005,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:210
+TP006,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/sales-plan/components/SalesPlanModals.tsx:275
+TR001,R,"PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00467,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00467 구코드 INCOTERMS는 저장할 수 없습니다.,
+TR003,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00457,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00457 PROJECT_CODE: {0} \r\n유효하지 않은 프로젝트 코드입니다!,
+TR004,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00428,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00428 신규 입력 데이터 중 중복된 데이터가 있습니다.,
+TR005,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00458,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00458 MODEL: {0} \r\n유효하지 않은 모델입니다!,
+TR006,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00328,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00328 판가 미입력 상태입니다. 판가 입력 후 진행해 주세요.,
+TR007,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00473,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00473 해당주차 SCP Final Plan이 수행된 이후부터 RTF수정 가능합니다,
+TR008,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00474,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00474 당주 Sales Plan Cutoff가 완료되어 더이상 Sales Plan RTF[R+P]값을 변경하실 수 없습니다.,
+TR009,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00459,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00459 반품수량(RMA)은 음수값만 입력가능합니다!,
+TR010,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00460,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00460 정수값만 입력가능합니다!,
+TR011,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00462,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,MSG00462 동일 주차에 Price 정보가 아직 등록되지 않았습니다.\r\n,
+TR012,R,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL#MSG00461,PKG_DMF0021_01.P_DMF0021_01_SAVE_DM_PLN_SALES_PLAN_ALL,"MSG00461 동일한 일자에 DIVISION_ID, PROJECT_CODE, SCM_SITE_ID, ITEM_ID, TEXT, DOM_EXP, FCST_TYPE, INCOTERMS, MEASURE가 동일한 CURRENCY는 등록할 수 없습니다.\r\n",
+TR013,R,"PKG_DMF0021_01.P_DMF0021_01_GET_SALES_PLAN_MEASUREINFO#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0021_01.P_DMF0021_01_GET_SALES_PLAN_MEASUREINFO,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR014,R,"PKG_DMF0021_01.P_DMF0021_01_GET_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0021_01.P_DMF0021_01_GET_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR015,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

@@ -1,0 +1,119 @@
+PROCEDURE P_DMF0068_GET_LOOKUPPROJECT
+(
+    P_DIVISION_ID       IN  VARCHAR2,
+    P_VERSION_NO        IN  VARCHAR2,
+    P_USER_ID           IN VARCHAR2,
+    P_MENU_ID           IN VARCHAR2,
+
+    O_RC1               OUT SYS_REFCURSOR,
+    O_RESULT_CURSOR     OUT SYS_REFCURSOR
+)
+/*
+ * Program ID   : [DMF0068_DemandManager40]
+ * Description  : 소형 수주관리 룩업프로젝트 조회
+ * Program History
+ *===================================================================================================
+ *   Date       In Charge		Description
+ *===================================================================================================
+ * 2023-10-06   KJJ				PJ20230691R  LGES SCM 역량 강화 위한 개선과제 이행 - 소형 수주관리 룩업프로젝트 조회
+
+ * ex)
+    EXEC DMF0068_GET_LOOKUPPROJECT @p_division_id='40',@P_VERSION_NO='R_S_20230911_V003'
+ */
+IS
+    -- 예외처리 변수
+    V_PROC_INPUT    VARCHAR2(4000 CHAR);
+    V_BACKTRACE     VARCHAR2(4000 CHAR);
+    V_SQL_CODE      VARCHAR2(100 CHAR);
+    V_SQL_ERRMSG    VARCHAR2(1000 CHAR);
+    V_LOG_TYPE      VARCHAR2(100 CHAR);
+    V_LOG_MESSAGE   VARCHAR2(4000 CHAR);
+    V_DESCRIPTION   VARCHAR2(4000 CHAR);
+    N_LOG_COUNT     PLS_INTEGER := 0;
+    D_EVENT_DATE    DATE        := SYSDATE;
+    V_PROGRAM_NAME  VARCHAR2(150 CHAR) := $$PLSQL_UNIT;
+
+BEGIN
+
+    IF UTL_CALL_STACK.SUBPROGRAM(1).COUNT > 1 THEN
+        V_PROGRAM_NAME := $$PLSQL_UNIT || '.' || UTL_CALL_STACK.SUBPROGRAM(1)(2);
+    END IF;
+
+    /*
+    DECLARE @V_ORI_VERSION_NO NVARCHAR(100)
+    SET @V_ORI_VERSION_NO = (SELECT TOP 1 ORI_CUTOFF_VERSION_NO FROM DM_MDF_VERSION WITH(NOLOCK) WHERE DIVISION_ID = @p_division_id AND  VERSION_NO = @p_version_no)
+
+    IF SUBSTRING(@p_version_no, 1 ,3) = 'R_S'
+    BEGIN
+        SELECT SEGMENT2 CODE, SEGMENT3 'NAME' FROM SCM_ADM_LOOKUP_MASTER_DETAIL WITH(NOLOCK)
+        WHERE LOOKUP_TYPE = 'PROJECT_MODEL_MAPPING'
+        AND SEGMENT2 IN (SELECT DISTINCT PROJECT_CODE FROM DM_PLN_SALES_PLAN_C WHERE DIVISION_ID = @p_division_id AND VERSION_NO = @V_ORI_VERSION_NO)
+        ORDER BY SEGMENT3
+    END
+    ELSE
+    BEGIN
+        SELECT SEGMENT2 CODE, SEGMENT3 'NAME' FROM SCM_ADM_LOOKUP_MASTER_DETAIL WITH(NOLOCK)
+        WHERE LOOKUP_TYPE = 'PROJECT_MODEL_MAPPING'
+        AND SEGMENT2 IN (SELECT DISTINCT PROJECT_CODE FROM DM_PLN_BP_FCST_C WHERE DIVISION_ID = @p_division_id AND VERSION_NO = @V_ORI_VERSION_NO)
+        ORDER BY SEGMENT3
+    END
+    */
+
+    /*
+            SELECT
+                D.SEGMENT1 CODE, D.SEGMENT1 'NAME'
+                --D.SEGMENT1, P.PROJECT_CODE
+            FROM SCM_ADM_LOOKUP_MASTER_DETAIL D WITH(NOLOCK)
+            INNER JOIN
+            (
+                SELECT * FROM SCM_MST_SITE_ITEM WITH(NOLOCK)
+                WHERE DIVISION_ID = '40'
+                AND ISNULL(PROJECT_INFO, '') <> ''
+            ) P
+            ON D.SEGMENT1 = P.PROJECT_INFO
+            WHERE D.LOOKUP_TYPE = 'PROJECT_MODEL_MAPPING'
+            ORDER BY P.PROJECT_CODE, D.SEGMENT1
+            */
+
+    OPEN O_RC1 FOR
+        SELECT D.SEGMENT1 AS CODE
+             , D.SEGMENT1 AS NAME
+        FROM SCM_MGR.SCM_ADM_LOOKUP_MASTER_DETAIL D
+        WHERE D.LOOKUP_TYPE = 'PROJECT_MODEL_MAPPING'
+        ORDER BY UPPER(D.SEGMENT1), D.SEGMENT1;  --[GAP392 2026-10-15] AS-IS CI collation order
+
+    -- 결과코드 반환
+    OPEN O_RESULT_CURSOR FOR
+        SELECT '0' AS CODE, 'SUCCESS' AS MSG, CASE WHEN 1 = 2 THEN '-' ELSE NULL END AS EVENT FROM DUAL;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        V_LOG_TYPE    := 'ERROR';
+        V_LOG_MESSAGE := 'EXCEPTION';
+        V_DESCRIPTION := '';
+        D_EVENT_DATE  := SYSDATE;
+        V_SQL_CODE    := TO_CHAR(SQLCODE);
+        V_SQL_ERRMSG  := SQLERRM;
+        V_PROC_INPUT  := JSON_OBJECT(
+            'P_DIVISION_ID' VALUE P_DIVISION_ID,
+            'P_VERSION_NO'  VALUE P_VERSION_NO,
+            'P_USER_ID'     VALUE P_USER_ID,
+            'P_MENU_ID'     VALUE P_MENU_ID
+        );
+        V_BACKTRACE := DBMS_UTILITY.FORMAT_ERROR_BACKTRACE;
+
+        BEGIN
+            SCM_MGR.PR_SCM_SYS_LOG_BATCH(
+                V_PROGRAM_NAME, V_LOG_TYPE, N_LOG_COUNT, V_LOG_MESSAGE,
+                V_DESCRIPTION, D_EVENT_DATE, V_PROC_INPUT,
+                V_SQL_CODE, V_SQL_ERRMSG, V_BACKTRACE
+            );
+        END;
+
+        RAISE_APPLICATION_ERROR(-20001,
+            '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE ||
+            ' / SQLERRM=' || V_SQL_ERRMSG ||
+            ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE ||
+            ' / PARAMS=' || V_PROC_INPUT
+        );
+END P_DMF0068_GET_LOOKUPPROJECT;

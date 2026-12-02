@@ -10,6 +10,7 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ccwork-')); const vibeDir = path.join(root, '.vibe'); const sd = path.join(root, 'sessions'); fs.mkdirSync(sd, { recursive: true });
 fs.mkdirSync(path.join(root, 'tools', 'VibeManager'), { recursive: true });
 fs.writeFileSync(path.join(root, 'tools', 'VibeManager', 'user_rules.json'), JSON.stringify({ items: [], categories: [{ key: 'ui-look', name: '화면 모양', scope: 'VM 웹뷰' }] }));
+for (const n of ['workbench.js', 'orchestra.js']) fs.writeFileSync(path.join(root, 'tools', 'VibeManager', n), '1'); // 개선안 20261130112709_SELF: 셸 글의 이름은 저장소에 있는 파일만 남음
 const p = { root, vibeDir, extDir: dir };
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const t0 = Date.parse('2026-01-02T09:00:00+09:00'); /* 지금보다 앞 시각(파일 수정 시각 조건) */ const at = k => new Date(t0 + k * 60000).toISOString();

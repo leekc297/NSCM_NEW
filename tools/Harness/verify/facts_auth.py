@@ -219,6 +219,13 @@ def asis_facts(sid):
 
 
 # ── DB 최신 조회 ─────────────────────────────────────────────────
+def noop_buttons(sid):
+    """2026-12-02 T794(SSP0005 J2 8행, K4 6행, D4 3행 '권한 있음, 비노출 → 수동 검수'): AS-IS 툴바 메서드(InsertButton, DeleteButton, SaveButton) 재정의 본문이 주석, 빈 줄뿐인 버튼.
+    CR-070 '기능 없는 버튼(override 본문 공백)은 TO-BE 가 숨긴다(= PASS)' 의 기계 판정 재료. 원문에서 읽은 '파일:행' 을 돌려준다"""
+    from judge import _asis_empty_handler
+    return {c: ref for c, m in (('INSERT', 'InsertButton'), ('DELETE', 'DeleteButton'), ('SAVE', 'SaveButton')) for ref in [_asis_empty_handler(sid, m)] if ref}
+
+
 def db_facts(cx, mid):
     c = cx.cursor(); f = {}
 
@@ -318,6 +325,7 @@ def main():
             a = asis_facts(sid)
             d = db_facts(cx, sid); d['titleset']['asisRows'] = asis_titleset_rows(sid); acc = account_facts(cx, sid, sid)
             btn_div = btn_auth_div(cx, sid, acc)
+            if a is not None: a['noopButtons'] = noop_buttons(sid)
             o = {'id': sid, 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'asis': a, 'db': d, 'accounts': acc, 'btnDiv': btn_div}
             with open(os.path.join(OUT, f'{sid}.json'), 'w', encoding='utf-8') as fp: json.dump(o, fp, ensure_ascii=False, indent=0)
             st = (a or {}).get('states') or []

@@ -27,12 +27,24 @@ const norm = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '')
 const SCOPE_FILES = ['webview-kit.js', 'workbench.js', 'orchestra.js', 'jobs.js', 'flow-panel.js', 'menu-view.js', 'prompt-panel.js', 'tabview.js', 'history.js', 'extension.js'];
 const SWEEP_TOOLS = 'Read,Glob,Grep';
 
-/** 규칙 추가(learn 의 fix-request, 손 입력). 같은 규칙(글자만 비교)이 있으면 인용만 더함. 반환 { id, dup } */
+const nextId = items => `R${items.reduce((m, r) => { const x = /^R(\d+)$/.exec(String(r.id || '')); return x ? Math.max(m, Number(x[1])) : m; }, 0) + 1}`;
+/** 쓰기용 원장 읽기(개선안 20261130120626_SELF). 파일이 없으면 null, 있는데 읽기, JSON 해석, 형식이 어긋나면 throw */
+function readLedgerStrict() {
+  let s; try { s = fs.readFileSync(ledgerFile(), 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+  const L = JSON.parse(s.replace(/^﻿/, ''));
+  if (!L || typeof L !== 'object' || Array.isArray(L) || (L.items != null && !Array.isArray(L.items))) throw new Error('user_rules.json 형식 오류');
+  L.items = L.items || []; return L;
+}
+/** 규칙 추가(learn 의 fix-request, 손 입력). 같은 규칙(글자만 비교)이 있으면 인용만 더함. 반환 { id, dup }, 원장을 못 읽으면 쓰지 않고 { error } */
 function addRule(o) {
-  const L = ledger(); L.items = L.items || [];
+  const fail = e => { errlog.note('orch-userrule', 'addRule', e); return { error: `원장 읽기 실패: ${e.message}` }; };
+  let L; try { L = readLedgerStrict() || { about: '', items: [] }; } catch (e) { return fail(e); }
   const ex = L.items.find(r => norm(r.rule) === norm(o.rule));
   if (ex) { ex.also = (ex.also || []).concat([`${o.at || nowLocal().slice(0, 16)} ${String(o.quote || '').replace(/\s+/g, ' ').slice(0, 200)}`]).slice(-10); if (o.fixedIn && !String(ex.fixedIn || '').includes(String(o.fixedIn))) ex.fixedIn = [ex.fixedIn, o.fixedIn].filter(Boolean).join(' / ').slice(-600); /* 2026-11-24 같은 규칙의 Claude Code 수정 이력도 쌓음 */ writeJson(ledgerFile(), L); return { id: ex.id, dup: true }; }
-  const id = `R${L.items.length + 1}`;
+  // 2026-11-30 개선안 20261130104103_SELF_2: 번호 = 마지막 번호 + 1. 쓰기 직전 원장을 다시 읽어 그 사이 다른 창이 넣은 번호와 겹치면 다시 정함
+  let id = nextId(L.items);
+  let L2; try { L2 = readLedgerStrict(); } catch (e) { return fail(e); }
+  if (L2) { L = L2; if (L.items.some(r => r.id === id)) id = nextId(L.items); }
   L.items.push({ id, at: String(o.at || nowLocal()).slice(0, 16).replace('T', ' '), quote: String(o.quote || '').slice(0, 400), rule: String(o.rule || '').slice(0, 300), category: String(o.category || '').slice(0, 30), scope: String(o.scope || 'VM 화면 전체').slice(0, 200), check: String(o.check || '').slice(0, 300), fixedIn: String(o.fixedIn || '').slice(0, 300), status: 'active' });
   writeJson(ledgerFile(), L); return { id, dup: false };
 }

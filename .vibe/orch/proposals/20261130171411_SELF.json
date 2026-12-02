@@ -1,0 +1,165 @@
+{
+  "id": "20261130171411_SELF",
+  "at": "2026-11-30T17:14:11+09:00",
+  "ms": 1796026451817,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn|newdet|jobcardtimeshown",
+  "title": "사용자 지적 감지기 추가 U36 jobCardTimeShown: VMW 작업 시작 뒤 작업 진도와 소요 시간이 보이지 않고, 상태가 바뀌어도 목록이 작업 중 카드로 이동하지 않음",
+  "evidence": "사용자 지적(2026-11-30T16:10:51+09:00) \"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후) 그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.\"",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "DETECTORS 에 jobCardTimeShown 없음 → 추가. 판정: job.json status running 작업의 screens 중 status run 인 화면(actor script, claude 둘 다)이 3분 넘게 startedAt 없음, flow.steps 0건, 실행 중 단계(st run, repair)의 start 없음 중 하나면 fail. 화면 보고가 있으면 실행 중 카드에 진도 값과 경과 글이 비었거나, 화면 상태가 바뀐 보고에서 실행 중 카드가 보이는 범위 밖이면 fail. 보고가 없으면 보고 항목은 판정하지 않음. claude.wait reason gate 로 AI 차례를 기다리는 단계는 대기로 표시됐는지만 봄 · 읽을 기록: .vibe/jobs/<작업>/job.json(screens[].status, actor, startedAt, flow.steps[].st, start), events.jsonl step.start, claude.wait(job, screen, ms_wait, reason), 새 화면 보고 jobs.js uiStat 'card'(jobId, screenId, pctText, elText, runCardVisible) → .vibe/orch 사용자 점검 폴더 ui.json. user_checks.json U36 status pending-detector → active",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(새 감지기 통과/실패 표본 포함)",
+  "rollback": "두 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T05:41:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T05:41:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3459, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:39:10), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self0541"
+    },
+    {
+      "at": "2026-12-02T05:41:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 05:44:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202054431_SELF"
+    },
+    {
+      "at": "2026-12-02T05:51:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3479, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-02T05:51:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. t_orch_usercheck.js: PASS 376, ALL PASS → PASS 396, ALL PASS(FAIL 0). node --check orch-usercheck.js 출력 없음. doc_style.py orch-usercheck.js --quiet: '문장 254 | 위반 0' → '문장 260 | 위반 0'. 결과 확인 시각 2026-12-02T05:44:12+09:00. run_all.js, 실데이터 점검은 미실행 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-02T05-41-16_20261130171411SELF_claude_orch.log",
+      "sec": 191,
+      "costUsd": 2.1366334,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U36",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796157665482,
+  "autoFp": "604a181d51",
+  "applyStartMs": 1796157676217,
+  "verifyJudge": {
+    "at": "2026-12-02T05:44:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3479, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self0541",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796158272505,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 376, ALL PASS → 반영 뒤 PASS 396, FAIL 0, ALL PASS. U36 표본 20건 포함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "t_orch_usercheck.js: PASS 376, ALL PASS → PASS 396, ALL PASS(FAIL 0). node --check orch-usercheck.js 출력 없음. doc_style.py orch-usercheck.js --quiet: '문장 254 | 위반 0' → '문장 260 | 위반 0'. 결과 확인 시각 2026-12-02T05:44:12+09:00. run_all.js, 실데이터 점검은 미실행",
+    "note": "부분 반영. before_after 중 기록 판정과 noteUi card 저장, U36 active 는 반영함. 화면 보고 판정(실행 중 카드의 진도, 경과 글 빈 값, 상태 변경 뒤 카드 범위 밖)은 미반영. 보내는 jobs.js 가 targets 밖이고, 송출 없이 ui.json 을 읽으면 t_orch_usercheck.js 생산자 검사가 FAIL 이라 검사를 완화하지 않음. U36 이 active 여도 스크롤 이동 지적은 감시하지 않음. targets 의 다른 시험 파일은 고칠 것이 없어 손대지 않음",
+    "followups": [
+      {
+        "title": "VMW 실행 중 카드 보고(uiStat card) 송출과 U36 화면 보고 판정 추가",
+        "evidence": "jobs.js 의 uiStat 호출은 scr, job 뿐(443, 499, 520행). orch-usercheck.js noteUi 는 tab card 저장까지 반영됨. t_orch_usercheck.js 는 ui.json 을 읽는 active 감지기에 송출 tab 이 있어야 통과",
+        "targets": [
+          "tools/VibeManager/jobs.js",
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/test/t_orch_usercheck.js"
+        ],
+        "before_after": "jobs.js paintJob 끝(gridKeep 뒤)에서 실행 중 카드의 jobId, screenId, pctText, elText, runCardVisible 을 uiStat('card') 로 보냄. 상태 변경 여부를 보고에 더함. jobCardTimeShown 이 ui.json card 를 읽어 진도, 경과 글이 비었거나 상태 변경 보고에서 카드가 범위 밖이면 fail, 보고 없으면 판정 안 함. UI_SOURCES 에 jobCardTimeShown: 'card' 추가",
+        "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS, node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → 통과",
+        "rollback": "세 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130171411_SELF"
+}

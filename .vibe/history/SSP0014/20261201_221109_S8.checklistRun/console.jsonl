@@ -1,0 +1,89 @@
+{"t":1796130669014,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0014 --docs\n","cls":"cmd"}}
+{"t":1796130670088,"m":{"type":"out","stream":"task","text":"[작업 1/1] 문서 생성(CheckList · ActionItemList · UI 테스트 · 회귀 점검) — 판정은 지난 단계 결과 그대로\n","cls":""}}
+{"t":1796130670089,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SSP0014 --resume-docs\n","cls":""}}
+{"t":1796130675687,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 22:11:09 · 6.4s · rc=0\n","cls":""}}
+{"t":1796130675687,"m":{"type":"out","stream":"task","text":"[selfcheck] quick · 6.3초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)\n","cls":""}}
+{"t":1796130675687,"m":{"type":"out","stream":"task","text":"[selfcheck] PASS → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796130675688,"m":{"type":"out","stream":"task","text":"== UI CheckList SSP0014 (AS-IS SSP0014) ==\n","cls":""}}
+{"t":1796130675688,"m":{"type":"out","stream":"task","text":"[INFO] --resume-docs — 판정·추적 산출물은 그대로, 문서 생성(make_verify_docs)·회귀 게이트(regress)만 다시 실행\n","cls":""}}
+{"t":1796130675688,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130675688,"m":{"type":"out","stream":"task","text":"[단계8/8] 문서 생성·회귀 점검 — 세부 6개 · --resume-docs(앞 단계는 지난 실행 결과 사용)\n","cls":""}}
+{"t":1796130675689,"m":{"type":"out","stream":"task","text":"[세부 1/6] make_verify_docs.py\n","cls":""}}
+{"t":1796130675690,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130675690,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py SSP0014 --plan-only\n","cls":""}}
+{"t":1796130679896,"m":{"type":"out","stream":"task","text":"[부하 기록] 22:11:15 docs 작업자 1 · CPU 25.2% · 여유 메모리 8840MB · claude 20개 1891MB · node 7개 · 브라우저 31개 1403MB · java 2452MB\n","cls":""}}
+{"t":1796130682888,"m":{"type":"out","stream":"task","text":"  [중복 정리] 같은 측정 묶음 254행 → 대표 45행(dedup_same_measure)\n","cls":""}}
+{"t":1796130685262,"m":{"type":"out","stream":"task","text":"[설명 정리 필요] 0건(목록만 · --plan-only · 문서는 설명 문장 작성 뒤 1회 생성)\n","cls":""}}
+{"t":1796130685309,"m":{"type":"out","stream":"task","text":"[시간] make_verify_docs.py · 시작 22:11:15 · 9.7s · rc=0\n","cls":""}}
+{"t":1796130685313,"m":{"type":"out","stream":"task","text":"[세부 2/6] llm_desc.py\n","cls":""}}
+{"t":1796130685313,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130685313,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\llm_desc.py SSP0014\n","cls":""}}
+{"t":1796130685486,"m":{"type":"out","stream":"task","text":"[설명 문장] 정리 문장 없는 행 0 · 작성 대상 0 · 묶음 0개\n","cls":""}}
+{"t":1796130685487,"m":{"type":"out","stream":"task","text":"DESC_WRITTEN 0\n","cls":""}}
+{"t":1796130685487,"m":{"type":"out","stream":"task","text":"[시간] llm_desc.py · 시작 22:11:25 · 0.1s · rc=0\n","cls":""}}
+{"t":1796130685487,"m":{"type":"out","stream":"task","text":"[AI 호출] llm_desc.py · desc 호출 0건(기억 0) · 효과 기록 0행 · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796130685487,"m":{"type":"out","stream":"task","text":"[WARN] AI desc 호출 0건 — llm_desc.py 가 AI 를 켠 채 실행됐지만 호출 없이 끝남(효과 기록 없음) · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796130685487,"m":{"type":"out","stream":"task","text":"[세부 3/6] make_verify_docs.py\n","cls":""}}
+{"t":1796130685488,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130685488,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py SSP0014\n","cls":""}}
+{"t":1796130692155,"m":{"type":"out","stream":"task","text":"  [중복 정리] 같은 측정 묶음 254행 → 대표 45행(dedup_same_measure)\n","cls":""}}
+{"t":1796130695653,"m":{"type":"out","stream":"task","text":"[문장 규칙] 저장 전 정리 10022셀\n","cls":""}}
+{"t":1796130697966,"m":{"type":"out","stream":"task","text":"[문장 규칙] 위반 788건(수식어 253, 주어 5, 번역투 93, 기호 197, 틀 76, 접속 1, 소개·맺음 1, 추측 102, 추상어 22, 용어 38), 문장 20184개, SSP0014_ShipmentModelPic_CheckList_v12.xlsx, 보고 Doc\\_doc_style\\SSP0014_ShipmentModelPic_CheckList_v12.xlsx.style.csv\n","cls":""}}
+{"t":1796130697968,"m":{"type":"out","stream":"task","text":"  이전 버전 1개 → C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\old: SSP0014_ShipmentModelPic_CheckList_v11.xlsx\n","cls":""}}
+{"t":1796130698132,"m":{"type":"out","stream":"task","text":"[문장 규칙] 저장 전 정리 737셀\n","cls":""}}
+{"t":1796130698293,"m":{"type":"out","stream":"task","text":"[문장 규칙] 위반 2건(용어 2), 문장 1209개, SSP0014_ShipmentModelPic_ActionItemList_v12.xlsx, 보고 Doc\\_doc_style\\SSP0014_ShipmentModelPic_ActionItemList_v12.xlsx.style.csv\n","cls":""}}
+{"t":1796130698294,"m":{"type":"out","stream":"task","text":"  이전 버전 1개 → C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\old: SSP0014_ShipmentModelPic_ActionItemList_v11.xlsx\n","cls":""}}
+{"t":1796130698297,"m":{"type":"out","stream":"task","text":"CheckList v12: C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\SSP0014_ShipmentModelPic_CheckList_v12.xlsx\n","cls":""}}
+{"t":1796130698297,"m":{"type":"out","stream":"task","text":"  결과 ERROR 6 · FAIL 45 · NA 817 · PASS 900 · 판정필요 22 · 결함 원장 272건 중 FAIL 1\n","cls":""}}
+{"t":1796130698297,"m":{"type":"out","stream":"task","text":"ActionItemList v12: C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST\\SSP0014_ShipmentModelPic_ActionItemList_v12.xlsx (설정 DB_ONLY)\n","cls":""}}
+{"t":1796130698297,"m":{"type":"out","stream":"task","text":"UI 테스트 Sheet: 추가 0행(조치 필요 4행 이미 기록) — Doc\\UI_TEST(SCP&SSP)\\☆NSCME_SCP&SSP 테스트_SSP0014(Shipment Model PIC).xlsx\n","cls":""}}
+{"t":1796130698297,"m":{"type":"out","stream":"task","text":"  사람판정 22 · 공통 컴포넌트 43 · 화면 FE 2 · 기계용 C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\fixlist.csv\n","cls":""}}
+{"t":1796130698298,"m":{"type":"out","stream":"task","text":"[설명 정리 필요] 0건\n","cls":""}}
+{"t":1796130698360,"m":{"type":"out","stream":"task","text":"[시간] make_verify_docs.py · 시작 22:11:25 · 12.9s · rc=0\n","cls":""}}
+{"t":1796130698369,"m":{"type":"out","stream":"task","text":"[세부 4/6] regress.py\n","cls":""}}
+{"t":1796130698370,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130698370,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\regress.py SSP0014 --harvest\n","cls":""}}
+{"t":1796130699921,"m":{"type":"out","stream":"task","text":"사용자 판정 수집 360건 → Doc\\verify\\_user_verdicts.csv · 판 607개(캐시 적중 605 · 재파싱 2)\n","cls":""}}
+{"t":1796130699967,"m":{"type":"out","stream":"task","text":"SSP0014: 사용자 판정 5건 대조 · 위반 0 · 조치 필요 4건\n","cls":""}}
+{"t":1796130699970,"m":{"type":"out","stream":"task","text":"→ Doc\\verify\\_regress_report.md · 화면별 Doc/verify/<ID>/_regress_report.md · 위반 0\n","cls":""}}
+{"t":1796130699992,"m":{"type":"out","stream":"task","text":"[시간] regress.py · 시작 22:11:38 · 1.6s · rc=0\n","cls":""}}
+{"t":1796130699993,"m":{"type":"out","stream":"task","text":"[세부 5/6] checker_regress.py\n","cls":""}}
+{"t":1796130699993,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130699994,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\checker_regress.py SSP0014\n","cls":""}}
+{"t":1796130700047,"m":{"type":"out","stream":"task","text":"[checker_regress] SSP0014: 악화 0(승인 스냅샷 0) · 개선 0 · 변경 3 · 자동 승인 0 → Doc/verify/SSP0014/_checker_regress.md\n","cls":""}}
+{"t":1796130700054,"m":{"type":"out","stream":"task","text":"[시간] checker_regress.py · 시작 22:11:39 · 0.1s · rc=0\n","cls":""}}
+{"t":1796130700056,"m":{"type":"out","stream":"task","text":"[세부 6/6] precision.py\n","cls":""}}
+{"t":1796130700056,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130700056,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\precision.py SSP0014\n","cls":""}}
+{"t":1796130700514,"m":{"type":"out","stream":"task","text":"[precision] SSP0014: 판 12개 → Doc/verify/SSP0014/precision.csv · 최신 v12 조치필요 4 · 실결함 0 · 허위 0 · 중복 0 · 미검토 4 · 정밀도 미측정(검토 0)\n","cls":""}}
+{"t":1796130700514,"m":{"type":"out","stream":"task","text":"   v 1 조치   9 실결함   0 허위   0 중복   0 미검토   9 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700514,"m":{"type":"out","stream":"task","text":"   v 2 조치   6 실결함   0 허위   0 중복   0 미검토   6 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700515,"m":{"type":"out","stream":"task","text":"   v 3 조치   6 실결함   0 허위   0 중복   0 미검토   6 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700515,"m":{"type":"out","stream":"task","text":"   v 4 조치   6 실결함   0 허위   0 중복   0 미검토   6 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700515,"m":{"type":"out","stream":"task","text":"   v 5 조치   6 실결함   0 허위   0 중복   0 미검토   6 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700515,"m":{"type":"out","stream":"task","text":"   v 6 조치   4 실결함   0 허위   0 중복   0 미검토   4 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700516,"m":{"type":"out","stream":"task","text":"   v 7 조치   4 실결함   0 허위   0 중복   0 미검토   4 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700516,"m":{"type":"out","stream":"task","text":"   v 8 조치   3 실결함   0 허위   0 중복   0 미검토   3 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700516,"m":{"type":"out","stream":"task","text":"   v 9 조치   3 실결함   0 허위   0 중복   0 미검토   3 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700516,"m":{"type":"out","stream":"task","text":"   v10 조치   4 실결함   0 허위   0 중복   0 미검토   4 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700517,"m":{"type":"out","stream":"task","text":"   v11 조치   6 실결함   0 허위   0 중복   0 미검토   6 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700517,"m":{"type":"out","stream":"task","text":"   v12 조치   4 실결함   0 허위   0 중복   0 미검토   4 정밀도     - 검토율 0.000\n","cls":""}}
+{"t":1796130700548,"m":{"type":"out","stream":"task","text":"[시간] precision.py · 시작 22:11:40 · 0.5s · rc=0\n","cls":""}}
+{"t":1796130700550,"m":{"type":"out","stream":"task","text":"[시간] 단계 docs 끝 · 0.4분\n","cls":""}}
+{"t":1796130700562,"m":{"type":"out","stream":"task","text":"[OK] CheckList 생성 완료 — Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_CheckList_v12.xlsx · Doc/UI_CHECKLIST/SSP0014_ShipmentModelPic_ActionItemList_v12.xlsx\n","cls":""}}
+{"t":1796130700563,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130700563,"m":{"type":"out","stream":"task","text":"다음: ActionItemList xlsx 를 확인한 뒤 보완 범위(🧭 보완 범위 설정)를 정하고 🛠️/🧯 로 보완을 적용한다.\n","cls":""}}
+{"t":1796130700563,"m":{"type":"out","stream":"task","text":"[부하 기록 요약] 표본 1개(30초마다, 미측정 0개) · CPU 중앙값 25.2% 최대 25.2% · 여유 메모리 최소 8840MB 중앙값 8840MB · 3072MB 미만 표본 0개 · claude 최대 20개 1891MB · DB 정지 미측정 · 기록 Doc\\verify\\SSP0014\\e2e\\load_samples.csv\n","cls":""}}
+{"t":1796130700575,"m":{"type":"out","stream":"task","text":"[시간] 단계별 도구 시간 합 — docs 0.5분 · 전체 0.5분 → Doc\\verify\\SSP0014\\_timing.csv\n","cls":""}}
+{"t":1796130700575,"m":{"type":"out","stream":"task","text":"[시간] 단계별 실제 경과 — docs 0.4분 · 합 0.4분\n","cls":""}}
+{"t":1796130700575,"m":{"type":"out","stream":"task","text":"[시간] 실제 경과 0.5분 · 단계 밖(기록 없음) 0.1분\n","cls":""}}
+{"t":1796130703922,"m":{"type":"out","stream":"task","text":"[기준선] SSP0014 소스 기준선 저장 · 항목 522개 · 마지막 전체 2026-12-01 22:11:42\n","cls":""}}
+{"t":1796130703927,"m":{"type":"out","stream":"task","text":"결과 봉투: Doc\\verify\\SSP0014\\run_verify.result.json — verdict fail · FAIL 49 · 판정필요 26 · 미검증 6\n","cls":""}}
+{"t":1796130703960,"m":{"type":"out","stream":"task","text":"[시간] checklist:문서 생성 · 시작 22:11:09 · 34.9초 · rc=0\n","cls":""}}
+{"t":1796130703962,"m":{"type":"out","stream":"task","text":"[OK] 끝 상태: 미검증 1행 · 처리 대상 0 · 권장안 적용 5 · 사람 확인 0 · 보완 대기 0 · 집계 1\n","cls":""}}
+{"t":1796130703974,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-12-01T22-11-09_SSP0014_12_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"ok"}}
+{"t":1796130704030,"m":{"type":"fb","state":"step","id":3,"no":13,"status":"OK","code":0,"sec":36,"repairs":0}}
+{"t":1796130704034,"m":{"type":"out","stream":"task","text":"✅ [9/9] 9. 문서 갱신 — OK (exit 0) · 36s\n","cls":"ok"}}
+{"t":1796130704037,"m":{"type":"out","stream":"task","text":"\n체인 완료: 9단계 중 OK 8 · 경고 1 · 7362s\n   실행 주체: Script 8단계 · AI Agent 1회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 9회 호출 · 322행 · 7.56 USD(상한 없음)\n   → Doc\\gen\\SSP0014\\FULLRUN.md\n","cls":"ok"}}
+{"t":1796130704037,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 8단계 · AI Agent 1회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 9회 호출 · 322행 · 7.56 USD(상한 없음)"}}
+{"t":1796130704049,"m":{"type":"fb","state":"end","id":3,"ok":true,"warn":true,"summary":"체인 완료: 9단계 중 OK 8 · 경고 1 · 7362s","sec":7362}}

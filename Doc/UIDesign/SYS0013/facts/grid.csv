@@ -1,0 +1,52 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0013,columns,COLUMN_NAME,Column,10,Y,Y,Y,Y, ,S,S,150,N
+SYS0013,columns,VALUE_TYPE,Type,20,Y,Y,Y,Y, ,S,S,130,N
+SYS0013,columns,AGGREGATE,AGGREGATE,30,Y,Y,Y,Y, ,S,S,80,N
+SYS0013,columns,SEQNO,SEQNO,40,Y,Y,Y,Y, ,M,S,80,N
+SYS0013,columns,VALUE_YN,USE,50,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0013,columns,CREATED_BY,Created By,60,N,Y,Y,Y, ,S,S,80,N
+SYS0013,columns,CREATION_DATE,Created At,70,N,Y,Y,Y, ,S,S,150,N
+SYS0013,columns,DQ_ID,DQ ID,80,N,Y,Y,Y, ,S,S,80,N
+SYS0013,columns,VALID_YN,Valid,90,N,Y,Y,Y,,M,FPText,80,N
+SYS0013,history,HISTORY_SEQ,History Seq,10,Y,Y,Y,Y,,S,S,100,N
+SYS0013,history,DQ_ID,DQ ID,20,N,Y,Y,Y,,S,S,80,N
+SYS0013,history,DQ_TEXT,Query Text,30,Y,Y,Y,Y,,S,S,400,N
+SYS0013,history,CREATED_BY,Executed By,40,Y,Y,Y,Y,,S,S,120,N
+SYS0013,history,CREATION_DATE,Executed At,50,Y,Y,Y,Y,,S,S,160,N
+SYS0013,main,DQ_ID,Query ID,10,N,Y,Y,Y,,IM,S,100,N
+SYS0013,main,DQ_NAME,Report Name,20,Y,Y,Y,Y,,M,FPModal,250,N
+SYS0013,main,DESCRIPTION,Description,30,Y,Y,Y,Y,,S,S,100,N
+SYS0013,main,GROUP_NAME,Role,40,Y,Y,Y,Y,,S,S,100,N
+SYS0013,main,VALID_YN,Valid,50,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0013,main,DQ_TEXT,SQL,60,N,Y,Y,Y, ,M,S,600,N
+SYS0013,main,CREATED_BY,Created By,70,Y,Y,Y,Y,,S,S,120,N
+SYS0013,main,CREATION_DATE,Created Date,80,Y,Y,Y,Y,,S,S,140,N
+SYS0013,main,LAST_UPDATED_BY,Upated By,90,Y,Y,Y,Y,,S,S,120,N
+SYS0013,main,LAST_UPDATE_DATE,Upated Date,100,Y,Y,Y,Y,,S,S,140,N
+SYS0013,parameters,DQ_ID,DQ ID,10,N,Y,Y,Y,,S,S,80,N
+SYS0013,parameters,PARAMETER_TYPE,Type,20,Y,Y,Y,Y, ,S,S,80,N
+SYS0013,parameters,PARAMETER_ID,Column,30,Y,Y,Y,Y, ,S,S,130,N
+SYS0013,parameters,OPERATION_ID,Operator,40,Y,Y,Y,Y, ,S,S,80,N
+SYS0013,parameters,VALUE,VALUE,50,Y,Y,Y,Y, ,O,S,50,N
+SYS0013,parameters,VALID_YN,USE,60,Y,Y,Y,Y, ,M,FPComboBox,50,N
+SYS0013,parameters,SEQNO,Seq,70,N,Y,Y,Y, ,O,S,50,N
+SYS0013,parameters,CREATED_BY,Created By,80,N,Y,Y,Y, ,S,S,80,N
+SYS0013,parameters,REP_YN,RepYn,90,N,Y,Y,Y, ,O,S,50,N
+SYS0013,popupColumns,COLUMN_NAME,Column,10,Y,Y,Y,Y, ,M,S,150,N
+SYS0013,popupColumns,VALUE_TYPE,Type,20,Y,Y,Y,Y, ,M,S,130,N
+SYS0013,popupColumns,AGGREGATE,AGGREGATE,30,N,Y,Y,Y, ,S,S,80,N
+SYS0013,popupColumns,SEQNO,SEQNO,40,Y,Y,Y,Y, ,M,S,80,N
+SYS0013,popupColumns,VALUE_YN,USE,50,N,Y,Y,Y,,M,FPComboBox,80,N
+SYS0013,popupColumns,CREATED_BY,Created By,60,N,Y,Y,Y, ,S,S,80,N
+SYS0013,popupColumns,CREATION_DATE,Created At,70,N,Y,Y,Y, ,S,S,150,N
+SYS0013,popupColumns,DQ_ID,DQ ID,80,N,Y,Y,Y, ,S,S,80,N
+SYS0013,popupColumns,VALID_YN,Valid,90,Y,Y,Y,Y,,M,FPComboBox,80,N
+SYS0013,popupParameters,DQ_ID,DQ ID,10,N,Y,Y,Y,,S,S,80,N
+SYS0013,popupParameters,PARAMETER_TYPE,Type,20,Y,Y,Y,Y, ,M,S,80,N
+SYS0013,popupParameters,PARAMETER_ID,Column,30,Y,Y,Y,Y, ,M,S,130,N
+SYS0013,popupParameters,OPERATION_ID,Operator,40,N,Y,Y,Y, ,S,S,80,N
+SYS0013,popupParameters,VALUE,VALUE,50,N,Y,Y,Y, ,O,S,50,N
+SYS0013,popupParameters,VALID_YN,Valid,60,Y,Y,Y,Y, ,M,FPComboBox,50,N
+SYS0013,popupParameters,SEQNO,Seq,70,Y,Y,Y,Y, ,M,S,50,N
+SYS0013,popupParameters,CREATED_BY,Created By,80,N,Y,Y,Y, ,S,S,80,N
+SYS0013,popupParameters,REP_YN,RepYn,90,N,Y,Y,Y, ,O,S,50,N

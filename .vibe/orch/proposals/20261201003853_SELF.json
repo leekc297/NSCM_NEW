@@ -1,0 +1,194 @@
+{
+  "id": "20261201003853_SELF",
+  "at": "2026-12-01T00:38:53+09:00",
+  "ms": 1796053133537,
+  "source": "self",
+  "status": "applied",
+  "sig": "첨부 를 누른 뒤 초점이 사라짐",
+  "title": "첨부 ✕ 를 누른 뒤 초점이 사라짐",
+  "evidence": "workbench.js renderAttached 가 box.innerHTML='' 로 전체를 다시 그림. 이번 개선안의 초점 되돌림 대상은 status, flow, history 3곳임(코드 확인, 실화면 미확인)",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_status_ask.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "renderAttached 앞에서 초점이 있던 ✕ 의 순번을 적고, 다시 그린 뒤 같은 순번의 ✕, 없으면 마지막 ✕, 첨부가 없으면 입력칸 #t 에 focus 함",
+  "verify": "node --check tools/VibeManager/workbench.js · node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/workbench.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:02:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T03:04:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3369, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self0302"
+    },
+    {
+      "at": "2026-12-02T03:04:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T03:20:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3369, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T03:20:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-02 03:05:05) → 반영 뒤(03:05:33). node --check: CHECK_OK → CHECK_OK. t_webview_syntax.js: 'ALL PASS' → 'ALL PASS'. doc_style.py workbench.js --quiet: '문장 661 | 위반 0' → '문장 661 | 위반 0'. CR/LF 수: 4202/4202 → 4204/4204, 0x08 은 반영 뒤 0. 가짜 DOM 에서 renderAttached 실행(반영 뒤만 측정): [1,1,\"t\",\"other\",\"u · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-02T03-04-53_claude_orch.log",
+      "sec": 520,
+      "costUsd": 0.9263597,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:54:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104054_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_status_ask.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/VibeManager/workbench.js(VMO 반영 20261130131851_SELF)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796148122758,
+  "autoFp": "4535691c3c",
+  "applyStartMs": 1796148292624,
+  "verifyJudge": {
+    "at": "2026-12-02T03:13:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3369, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self0302",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1796149230895,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/workbench.js: CHECK_OK(반영 전 CHECK_OK). node tools/VibeManager/test/t_webview_syntax.js: ALL PASS, 종료 코드 0(반영 전 ALL PASS)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js"
+    ],
+    "verify_result": "반영 전(2026-12-02 03:05:05) → 반영 뒤(03:05:33). node --check: CHECK_OK → CHECK_OK. t_webview_syntax.js: 'ALL PASS' → 'ALL PASS'. doc_style.py workbench.js --quiet: '문장 661 | 위반 0' → '문장 661 | 위반 0'. CR/LF 수: 4202/4202 → 4204/4204, 0x08 은 반영 뒤 0. 가짜 DOM 에서 renderAttached 실행(반영 뒤만 측정): [1,1,\"t\",\"other\",\"unchanged\"], 기대값과 같음(가운데 삭제 = 같은 순번, 끝 삭제 = 마지막 ✕, 첨부 0건 = #t, 초점이 상자 밖 = 유지, 창 초점 없음 = 옮기지 않음). run_all.js tools/VibeManager(반영 뒤만 실행): 'ALL OK  파일 152/152  PASS 3369  FAIL 0  재실행 0  삭제 0  407.1s', 종료 코드 0, 결과에 skipped 로 t_orch_agent_real.js, t_orch_agent_diag.js 2개. 결과 확인 시각 03:13:23",
+    "note": "renderAttached 에 초점 순번 기억과 되돌림을 넣음. before_after 에 없는 조건으로 창에 초점이 없을 때 옮기지 않게 함(kfDraw 와 같은 조건). 실화면 미확인. S4 정의 정합 검사는 따로 실행하지 않음, quick.json, steps.json, package.json 은 고치지 않음. targets 의 시험 파일은 고치지 않음. 가짜 DOM 시험 파일은 저장소 밖 C:/Users/LG/AppData/Local/Temp/vmo_att/sim.js 에 남아 있음. 남은 항목 0건. 소요 = 첫 측정 03:05:05 ~ 결과 확인 03:13:23, 오래 걸린 단계는 run_all.js 407.1초"
+  },
+  "snap": "prop_20261201003853_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

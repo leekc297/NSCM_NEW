@@ -1,0 +1,29 @@
+{
+  "id": "20261202074647_SELF",
+  "at": "2026-12-02T07:46:47+09:00",
+  "ms": 1796165207072,
+  "source": "self",
+  "status": "pending",
+  "sig": "eg_popup.spec.ts 의 fillpoprows 호출에 nscm.curuser 를 넘김",
+  "title": "eg_popup.spec.ts 의 fillPopRows 호출에 nscm.curUser 를 넘김",
+  "evidence": "Doc/e2e/specs/eg_popup.spec.ts:643 이 인자 4개로 호출(tsc TS2554 로 확인). 계정이 없어 이 호출은 0행 후보를 남기지도 쓰지도 않음. 행이 나온 후보 메모는 동작함",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "fillPopRows(..., net) → fillPopRows(..., net, nscm.curUser). 호출 위치에서 nscm 이름은 미확인, 반영 때 확인",
+  "verify": "node tools/E2E/node_modules/typescript/bin/tsc -p tools/E2E/tsconfig.json --noEmit",
+  "rollback": "호출 1줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202011203_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

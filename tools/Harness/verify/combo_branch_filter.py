@@ -62,6 +62,17 @@ def resolve(menu):
     out = []
     with open(fp, encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):
+            if re.match(r'UP_FX_Get\w+DataList', r.get('sp') or '') and r.get('code'):
+                # 2026-12-02 T807(SSP0005 EG-36e64c07 'EE 없음 판정필요'): BigFilter 를 거치지 않고 공용 콤보 SP 를 바로 부르는 조건도 @Code 분기 원문의 필터를 읽는다
+                mp = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules', f"dbo.{r['sp']}.sql")
+                if os.path.exists(mp):
+                    sql = open(mp, encoding='utf-8-sig', errors='ignore').read()
+                    flt = branch_filter(sql, r['code'])
+                    m = re.search(r"@Code\s*=\s*'" + re.escape(r['code']) + r"'", sql, re.I)
+                    if flt:
+                        out.append({'target': r.get('target', ''), 'wrapper': '', 'code': r['code'], 'sp': r['sp'], 'sp_code': r['code'], 'filter': flt,
+                                    'ref': f"Doc/asisfacts/db/modules/dbo.{r['sp']}.sql:{sql.count(chr(10), 0, m.start()) + 1 if m else 0} @Code={r['code']}"})
+                continue
             if not (r.get('sp') or '').startswith('SSP_BIGFILTER'):
                 continue
             spec = fc.SSP_INNER.get(r.get('code') or '')

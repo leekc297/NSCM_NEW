@@ -1,0 +1,13 @@
+{
+ "at": "2026-11-30T14:55:02+09:00",
+ "request": {
+  "screen": "SYS0001",
+  "action": "rerun",
+  "by": "VMO",
+  "rule": "R5",
+  "inc": "20261130_144921_R5_SYS0001",
+  "why": "신규 화면을 AS-IS 화면으로 보고 AS-IS 전체 파싱을 돌리던 실행. ui_design.py 수정 반영본으로 준비부터 다시 실행"
+ },
+ "job": "J20261130_115214",
+ "how": "stop-requeue"
+}

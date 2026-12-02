@@ -1,0 +1,7 @@
+exec(open('_artifacts/_ssp0046_err_20261130/q1.py',encoding='utf-8').read().split("q('who'")[0])
+q('dba',"select grantee,privilege,grantor from dba_tab_privs where owner='SCM_MGR' and table_name='PKG_SSP0046'")
+q('all',"select grantee,privilege,grantor from all_tab_privs where table_schema='SCM_MGR' and table_name='PKG_SSP0046'")
+q('sys privs',"select grantee,privilege from dba_sys_privs where grantee in('SCMP_APP','SCMD_APP') and privilege like '%EXECUTE%'")
+q('users',"select username from dba_users where username in('SCMP_APP','SCMD_APP')")
+q('roles',"select grantee,granted_role from dba_role_privs where grantee in('SCMP_APP','SCM_MGR')")
+q('45',"select grantee,privilege from dba_tab_privs where owner='SCM_MGR' and table_name='PKG_DMF0045'")

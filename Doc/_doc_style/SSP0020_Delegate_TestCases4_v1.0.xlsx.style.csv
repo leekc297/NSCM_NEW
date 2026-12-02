@@ -1,0 +1,203 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+0.개요,B9,기호,드 분기 없음 → Divis,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"컬럼 표시가 Division 계열(40, 81, 82, EE)마다 같고, AS-IS 에 특정 Division 코드 분기 없음 → Division 은 데이터 필터·권한 축으로만 작용(권한·Division CASCADE→CRUD 흐름에서 계열별 확인)",문장
+테스트,AQ3,기호,합하지 않는다 → 양쪽 데이,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"NA 15, PASS 1
+[PASS H3] [정적 판정] AS-IS UserInfoPopup 에 병합 호출이 없다(원문 확인: 검사기 실측 문구) ↔ TO-BE 팝업 그리드 allowMerging=2 는 wijmo AllowMerging.ColumnHeaders(머리글만 병합, @mescius/wijmo.grid index.d.ts:5079~5092)라 데이터 셀은 병합하지 않는다 → 양쪽 데이터 셀 병합 없음, 판정 검증엔진 
+[NA H3] 병합된 행 쌍 없음, 현재 조회 결과로 계층 병합 재현 불가
+[NA H3] Insert 버튼 비노출
+[NA H3] 대상 없음, 대상 없음(근거: MERGE: actions.csv Merge/FPMerge 0건)",문장
+테스트,W12,용어,- '_' 폴백(미등록 라,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- KO/EN 사용자 각각 라벨·버튼·메시지·콤보 항목 언어 일치
+- '_' 폴백(미등록 라벨) 노출 0",문장
+테스트,AQ12,용어,면 '_' 폴백 0 [PA,개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 8, NA 28
+[PASS I1] t() 코드 6개 KO/EN/CN 전부 등록
+[PASS I2] 진입 화면 '_' 폴백 0
+[PASS I2] KO 문구 10건 일치, 사전에 없는 문구 5건
+[PASS I2] EN 문구 11건 일치, 사전에 없는 문구 5건",문장
+테스트,W38,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,W39,수식어,조건·결과 모두 영문,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 조건·결과 모두 영문,문장
+테스트,AQ43,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 규칙 H5 판정 1행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-bdbc3968] SSP0020 팝업 UserInfoPopup OTHER:UserPopup TITLE: 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'User Popup', 근거 문서 SCPSSP-16·GAP-33",문장
+테스트,W63,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"- 제목 등록 문구, '_' 폴백/코드 노출 0",문장
+테스트,AQ63,용어,", '_' 폴백/코드 노출",개발 용어 → 업무 단어(규칙 19): 가감값·차이값 → 바뀐 양 · 스텁 → 시험용 가짜 값 · 폴백 → 대신 쓰는 값,"PASS 1
+[PASS H5] 기대 제목 등록 문구, '_' 폴백/코드 노출 0, 실제 제목 'User Popup', 근거 문서 SCPSSP-16·GAP-33",문장
+테스트,AQ65,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 4, PASS 1
+[PASS H5] 기준 명칭 'Delegatee': 화면 라벨 일치 nscm-fe/features/shipping/src/pages/delegate/components/DelegateForm.tsx:62, 기준표 라벨(CR-071)
+[NA G1] Delegatee 콤보 아님(popup): 멀티선택 검사 대상 아님
+[NA G2] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 
+[NA G8] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_",문장
+테스트,AQ65,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 4, PASS 1
+[PASS H5] 기준 명칭 'Delegatee': 화면 라벨 일치 nscm-fe/features/shipping/src/pages/delegate/components/DelegateForm.tsx:62, 기준표 라벨(CR-071)
+[NA G1] Delegatee 콤보 아님(popup): 멀티선택 검사 대상 아님
+[NA G2] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 
+[NA G8] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_",문장
+테스트,AQ67,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 3, PASS 1
+[PASS H5] 기준 명칭 'All': E2E 가 이 라벨의 조건 칸을 찾음([V-93594b94] [측정 경로 없음] 조회조건 All 칸을 찾지 못함(라벨·구조, 존재 여부는 smoke 조회조건 검사에서 판정, 2026-11-06 T106), 정적 Form 라벨 추출이 이 조건을 놓침(labelText 변수·문자열 조합) → 실측 우선
+[NA G1] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: [측정 경로 없음] 조회조건 All 칸을 찾지 못함(라벨·구조, 존재 여부는
+[NA G2] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUser",문장
+테스트,AQ67,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 3, PASS 1
+[PASS H5] 기준 명칭 'All': E2E 가 이 라벨의 조건 칸을 찾음([V-93594b94] [측정 경로 없음] 조회조건 All 칸을 찾지 못함(라벨·구조, 존재 여부는 smoke 조회조건 검사에서 판정, 2026-11-06 T106), 정적 Form 라벨 추출이 이 조건을 놓침(labelText 변수·문자열 조합) → 실측 우선
+[NA G1] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: [측정 경로 없음] 조회조건 All 칸을 찾지 못함(라벨·구조, 존재 여부는
+[NA G2] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUser",문장
+테스트,AQ72,기호,~ '' —,줄표 삭제 — 문장을 나누거나 쉼표로,"NA 3, PASS 2
+[PASS G4] 기준 순서 4번째 'Period': 화면 4번째 (화면 순서: Search(F5) → Delegatee → Div. → Period), 기준표 순서(CR-071)
+[PASS H5] 기준 명칭 'Period': 화면 라벨 일치 nscm-fe/features/shipping/src/pages/delegate/components/DelegateForm.tsx:131, 기준표 라벨(CR-071)
+[NA G1] Period 콤보 아님(period): 멀티선택 검사 대상 아님
+[NA G2] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: E2E smoke 조회조건 'Period' [FAIL] 기",문장
+테스트,AQ72,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 3, PASS 2
+[PASS G4] 기준 순서 4번째 'Period': 화면 4번째 (화면 순서: Search(F5) → Delegatee → Div. → Period), 기준표 순서(CR-071)
+[PASS H5] 기준 명칭 'Period': 화면 라벨 일치 nscm-fe/features/shipping/src/pages/delegate/components/DelegateForm.tsx:131, 기준표 라벨(CR-071)
+[NA G1] Period 콤보 아님(period): 멀티선택 검사 대상 아님
+[NA G2] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: E2E smoke 조회조건 'Period' [FAIL] 기",문장
+테스트,W83,추측,처리가 결함일 수 있음(사람 판,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 필수 조건 알림이 떠서 검사기가 후보로 자동 채운 횟수 0: 있으면 그 조건의 기본값·ALL 처리가 결함일 수 있음(사람 판정),문장
+테스트,AQ84,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 2, PASS 1
+[PASS G2] [멀티선택 Div] ALL 선택 조회 → 26행 (개별 26행)
+[NA G1] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: [멀티선택 Div] '40 Mobility & IT Battery' 1개 선택
+[NA G4] 기준 순서 2번째 'Div': 화면 3번째, 순서 차이는 [V-eca997c7] 1건으로 집계(같은 원인)",문장
+테스트,AQ86,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA G1] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: ",문장
+테스트,W89,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,W90,수식어,"입력 가능·모두 조회, 전",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 구분 다중 값 입력 가능·모두 조회, 전 화면 동일 동작",문장
+테스트,W150,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,W188,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+테스트,W188,수식어,입력 값을 모두 조회한다(,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).
+- 텍스트 조회조건은 대소문자를 무시하고(R10) 쉼표 다중 입력 값을 모두 조회한다(CR-040).",문장
+테스트,W199,수식어,영문명)을 모두 포함한다,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- 모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,문장
+테스트,W207,추상어,도 콤마로 여러 값을 입력하면,'일부 컬럼' → 컬럼명·건수 적기,- 팝업 조회조건 텍스트도 콤마로 여러 값을 입력하면 모든 값이 조회되고 결과는 그 값들만 포함한다(CR-040 의 팝업 확장).,문장
+테스트,W223,수식어,→ 두 값 모두 조회,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",문장
+테스트,AQ223,수식어,"→ 두 값 모두 조회, 실",삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"PASS 1
+[PASS G9] 기대 콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회, 실제 2행, 'zzzbaby' true, 'zzuzzung' true, AS-IS 콤마 분해=false, 근거 문서 SSP45REQ-14",문장
+테스트,AQ225,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA G4] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 후보 Div 선택 후 표시값=코드, 실제 선택 실패, AS-IS  ·",문장
+테스트,AQ236,수식어,정] 양쪽 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5
+[NA A6] [정적 판정] 양쪽 모두 ORDER BY 가 없다, AS-IS UP_FX_GetSSPUserUseInfoList 본문(OBJECT_DEFINITION 1,718자, 2026-11-16 조회)에 ORDER BY 0건, TO-BE PKG_SSP0020.P_USER_CHECK 에 ORDER BY 없음(ALL_SOURCE 2026-11-16 조회) → 결과 순서가 정해져 있지 않아 순서 대조 대
+[NA A6] [ORDER] [차등 검증 #5] Delegate/USER_CHECK AS-IS UP_FX_GetSSPUserUseInfoList ↔ TO-BE PKG_SSP0020.P_USER_CHECK, 판정 PASS, 공통 1행 전 컬럼 일치, 키(db_resultsets.csv is_nullable=0) UserID+UserName+UseYN+RegtUserID, AS-IS 1행 ↔ TO-BE
+[NA A6] [정적 판정] 양쪽 모두 ORDER BY 가 없다, AS-IS ",문장
+테스트,AQ236,수식어,정] 양쪽 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 5
+[NA A6] [정적 판정] 양쪽 모두 ORDER BY 가 없다, AS-IS UP_FX_GetSSPUserUseInfoList 본문(OBJECT_DEFINITION 1,718자, 2026-11-16 조회)에 ORDER BY 0건, TO-BE PKG_SSP0020.P_USER_CHECK 에 ORDER BY 없음(ALL_SOURCE 2026-11-16 조회) → 결과 순서가 정해져 있지 않아 순서 대조 대
+[NA A6] [ORDER] [차등 검증 #5] Delegate/USER_CHECK AS-IS UP_FX_GetSSPUserUseInfoList ↔ TO-BE PKG_SSP0020.P_USER_CHECK, 판정 PASS, 공통 1행 전 컬럼 일치, 키(db_resultsets.csv is_nullable=0) UserID+UserName+UseYN+RegtUserID, AS-IS 1행 ↔ TO-BE
+[NA A6] [정적 판정] 양쪽 모두 ORDER BY 가 없다, AS-IS ",문장
+테스트,AQ248,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: Delegate, 시트 확정: 메타 정의 대조, 그리드 컬럼 7개 중 10",문장
+테스트,AQ249,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: Delegated List, [측정 전제 미충족] 조회 행 0(호출 4건) ",문장
+테스트,AQ250,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: Delegate, [측정 전제 미충족] 조회 행 0(호출 5건), 화면 결",문장
+테스트,AQ251,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: Delegated List, [측정 전제 미충족] 조회 행 0(호출 6건) ",문장
+테스트,AQ252,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: Delegate, [측정 전제 미충족] 조회 행 0(호출 7건), 화면 결",문장
+테스트,AQ253,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: Delegated List, [측정 전제 미충족] 조회 행 0(호출 8건) ",문장
+테스트,W274,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W292,수식어,회 결과에 반드시 표시되어야,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다",문장
+테스트,W294,틀,있으면 오류가 아니라 TO-BE,'A가 아니라 B' 틀 → B 만 쓰기,- AS-IS 의 CHK 컬럼이 TO-BE 그리드 컬럼에 없어도 행 머리 선택기와 머리글 전체 선택이 있으면 오류가 아니라 TO-BE 룰이다(PASS 로 근거 표시). 선택기가 없으면 종전대로 FAIL. CHK 컬럼을 그대로 표시한 화면(SSP0003 등)도 정상이다.,문장
+테스트,W297,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트,W297,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트,W297,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트,W298,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트,W298,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)",문장
+테스트,W299,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv",문장
+테스트,W299,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv",문장
+테스트,W299,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv",문장
+테스트,W299,추측,설계 변경일 수 있어 판정필요,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv) 적용 후 AS-IS 와 같다, 차이는 설계 변경일 수 있어 판정필요, 2026-11-16 사용자 결정(CR-105): 컬럼 집합 차이는 FAIL 로 판정한다(설계 변경이면 col_alias.csv 또는 TO-BE 룰로 등록)
+- 결과셋 컬럼 집합이 별칭(col_alias.csv",문장
+테스트,AQ304,수식어,정] 양쪽 모두 ORDER,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 1
+[NA A6] 실측[T-ae6c0460]: [정적 판정] 양쪽 모두 ORDER BY 가 없다, AS-IS UP_FX_GetSSPUserUseInfoList 본문(OBJECT_DEFINITION 1,718자, 2026-11-16 조회)에 ORDER BY 0건, TO-BE PKG_SSP0020.P_USER_CHECK 에 ORDER BY 없음(ALL_SOURCE 2026-",문장
+테스트,AQ307,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ308,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ309,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ310,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ311,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ312,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ313,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ314,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ315,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ316,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ317,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ318,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ319,틀,조회 인자가 아니라 입력 영역,'A가 아니라 B' 틀 → B 만 쓰기,"NA 1
+[NA A5] 조회 프로시저에 사용자 입력 인자 없음, TO-BE PKG_SSP0020.P_GET_DELEGATE(sesUserId, language), AS-IS SSP0020_GET_DELEGATE(@p_user_id, @p_language) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님), 원 판정: 기대 선택, 실제 실패, AS-IS, 측정 경로 실패",문장
+테스트,AQ326,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, PASS 3
+[PASS D5] FROM_DATE: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] FROM_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] FROM_DATE: AS-IS DATE ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[NA E2] Division 기본 순회: FROM_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ327,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, PASS 3
+[PASS D5] TO_DATE: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] TO_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] TO_DATE: AS-IS DATE ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[NA E2] Division 기본 순회: TO_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,AQ332,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, PASS 3
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=Object, dataMap=N, editor, format=yyyy-MM-dd
+[NA E2] Division 기본 순회: LAST_UPDATE_DATE 값 있는 편집 행 없음(표시 여부는 A5·편집은 D1 행에서 판정)",문장
+테스트,W344,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,W373,번역투,·값 초기화를 수행한다.,'조회를 수행한다' → '조회한다',- 그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,문장
+테스트,AQ382,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, PASS 5
+[PASS D1] 기존행 r0 FROM_DATE 편집=false (AS-IS 잠금)
+[PASS D5] FROM_DATE: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] FROM_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] [정적 판정] AS-IS GSCM/06.UIL/GSCM.SSP.Plan.UIL/SSP0020_Delegate.cs:307 조회 결과 바인딩 직후 LockColumn(DIVISION_ID~끝, true), Delegated List 시트 전 컬럼 잠금 ↔ TO-BE 컬럼 메타 SSP0020/Delegated List INPUT_TP_CD=S(Doc/tobefacts/db/sheet_colum",문장
+테스트,AQ383,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, PASS 5
+[PASS D1] 기존행 r0 TO_DATE 편집=false (AS-IS 잠금)
+[PASS D5] TO_DATE: AS-IS DATE ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] TO_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] [정적 판정] AS-IS GSCM/06.UIL/GSCM.SSP.Plan.UIL/SSP0020_Delegate.cs:307 조회 결과 바인딩 직후 LockColumn(DIVISION_ID~끝, true), Delegated List 시트 전 컬럼 잠금 ↔ TO-BE 컬럼 메타 SSP0020/Delegated List INPUT_TP_CD=S(Doc/tobefacts/db/sheet_colum",문장
+테스트,AQ388,수식어,행·기존행 모두 편집 불가,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"NA 3, PASS 5
+[PASS D1] 기존행 r0 LAST_UPDATE_DATE 편집=false (AS-IS 잠금)
+[PASS D5] LAST_UPDATE_DATE: AS-IS DATETIME ↔ TO-BE dataType=String, dataMap=N, editor, format=yyyy-MM-dd
+[PASS E2] LAST_UPDATE_DATE 신규행·기존행 모두 편집 불가(입력 경로 없음): 잘못된 날짜 입력 불가
+[PASS D1] [정적 판정] AS-IS GSCM/06.UIL/GSCM.SSP.Plan.UIL/SSP0020_Delegate.cs:307 조회 결과 바인딩 직후 LockColumn(DIVISION_ID~끝, true), Delegated List 시트 전 컬럼 잠금 ↔ TO-BE 컬럼 메타 SSP0020/Delegated List INPUT_TP_CD=S(Doc/tobefacts/db/sheet_colum",문장
+테스트,AQ398,추측,"조건부 잠금일 수 있음, 칸 7",'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',"NA 1
+[NA D1] Save 있으나 첫 기존 행 편집 가능 칸 0(행 조건부 잠금일 수 있음, 칸 7개 확인)",문장
+테스트,W410,수식어,계획 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Business Plan·Unit Price(LOC) 2개만 실적/계획 구간 모두 편집 가능,문장
+테스트,W416,수식어,파셜 구간 모두 편집 가능,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- M-1·M 파셜 구간 모두 편집 가능, 실적 구분선=당주 월요일 기준 M-1 파셜 왼쪽",문장
+테스트,W432,수식어,오류' 로 명확히 보인다. 시,삭제,"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,W432,수식어,세 경우 모두 비정상 테,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- ⑤ 범위(사용자 2026-10-29 추가): DB 객체가 없거나 오류(INVALID·인자 불일치), 메타가 없거나 오류, 시노님이 없거나 오류, 세 경우 모두 비정상 테스트 결과를 결함으로 보이지 않고 'DB 객체/메타 오류' 로 명확히 보인다. 시노님·DB 객체가 없거나 권한이 없어(ORA-00942/00904/01031/04043/06550, SY",문장
+테스트,W501,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,AQ526,기호,LETE 없음 → 비노출(C,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"PASS 12, NA 37
+[PASS F5] Insert 버튼 비노출, 기존행 편집 가능 셀 없음(편집 상태 표시 미검), Delete 버튼 비노출(권한 또는 기능 없음) (AS-IS CRUD Status I/U/D 표시)
+[PASS L1] 조회(Division ALL) 응답 98ms(요청~응답 98ms, 벽시계 903ms), 26행, 기준 10초(화면 규칙 L1: 조회·저장·키 이동 응답 기준 이내)
+[PASS E6] 텍스트 조건 선택 부분만 Delete 로 지워짐 'ABCDEF' → 'ADEF' / 텍스트 조건 선택 부분만 Backspace 로 지워짐 'ABCDEF' → 'ADEF'
+[PASS K4] 규칙 K4 판정 3행 중 FAIL 0, 판정필요 0, 미검증 0: [EG-67765d47] SSP0020 EG411 DELETE 버튼 조회 전 SSP/40/SSP Planner: 기대 계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정, useTabBtnPermissio",문장
+테스트,W551,용어,시 요청(call-proc)·팝업·다,call-proc → 서버 호출(규칙 19),- 클릭 시 요청(call-proc)·팝업·다운로드·메시지 중 하나가 5초 안에 발생: 무반응 0,문장
+테스트,W565,번역투,일 문구는 하나의 ID 만 존,'하나의 ~' → 삭제하거나 '~ 1개',- 동일 문구는 하나의 ID 만 존재·재사용(중복 채번 0),문장
+테스트,W581,수식어,세 항목 모두 미입력 시,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 업로드 성공 후 OK 시 SQL Error 0·DB 반영, 세 항목 모두 미입력 시 Validation Error",문장
+테스트,W584,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+테스트,V599,수식어,정 17개 모두 권한 보유,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"Division 권한이 없는 계정(시험 데이터 준비: 테스트 계정 17개 모두 권한 보유), Sales Plan 진입 → Division 빈 값 상태로 Search",문장
+테스트,W610,수식어,메시지를 모두 표시하며,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),- Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,문장
+자동검증 전용,F6,용어,/SAVE/call-proc) → PK,call-proc → 서버 호출(규칙 19),실측[T-0a32bcc8]: [정적 판정] GAP 4절 2행 SSP0020_SAVE_DELEGATE 의 구현 위치 = nscm-fe/features/shipping/src/pages/delegate/Delegate.tsx:252 apiClient.post(/SSP0020/Delegate/SAVE/call-proc) → PKG_SSP0020.P_SAVE_DE,문장
+자동검증 전용,F7,용어,UNSET/call-proc,call-proc → 서버 호출(규칙 19),실측[T-37f523d6]: [정적 판정] GAP 4절 3·4행 SSP0020_SAVE_UNSET(AS-IS cs:657·715 두 호출 지점)의 구현 위치 = nscm-fe/features/shipping/src/pages/delegate/Delegate.tsx:347 apiClient.post(/SSP0020/Delegate/UNSET/call-proc,문장
+자동검증 전용,F8,용어,UNSET/call-proc,call-proc → 서버 호출(규칙 19),실측[T-7e85b6b0]: [정적 판정] GAP 4절 3·4행 SSP0020_SAVE_UNSET(AS-IS cs:657·715 두 호출 지점)의 구현 위치 = nscm-fe/features/shipping/src/pages/delegate/Delegate.tsx:347 apiClient.post(/SSP0020/Delegate/UNSET/call-proc,문장

@@ -1,0 +1,57 @@
+{
+ "layout": [{"file": "captures/SYS0007.png", "title": "Group 메인 화면", "areas": [
+  {"no": 1, "x": 0.163, "y": 0.153, "name": "조회 건수", "desc": ["그리드 행 수. 캡처는 23건"]},
+  {"no": 2, "x": 0.684, "y": 0.153, "name": "Search", "desc": ["Search(F5). 조회 조건 영역 없음"]},
+  {"no": 3, "x": 0.785, "y": 0.117, "name": "행 편집, 저장 버튼", "desc": ["Insert(F8), Delete(F9), Save(F7)"]},
+  {"no": 4, "x": 0.885, "y": 0.117, "name": "공통 버튼", "desc": ["Sort(F3), Filter(F4), Excel"]},
+  {"no": 5, "x": 0.776, "y": 0.193, "name": "Group 그리드", "desc": ["번호, 상태 칸 뒤에 컬럼 7개", "빨간 점은 필수 컬럼 Group ID, Group Name, Active"]},
+  {"no": 6, "x": 0.1805, "y": 0.193, "name": "Group ID", "desc": ["그룹 키. 저장된 행은 흰 칸"]},
+  {"no": 7, "x": 0.298, "y": 0.193, "name": "입력 칸", "desc": ["노란 칸 Group Name, Active"]},
+  {"no": 8, "x": 0.53, "y": 0.193, "name": "이력 컬럼", "desc": ["Created By, Creation Date, Last Updated By, Last Update Date"]}
+ ]}],
+ "popups": [],
+ "conditions": [{"name": "없음", "type": "-", "behavior": "조회 조건 없음"}],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Group", "when": "메뉴 권한", "checks": [],
+   "steps": ["탭을 처음 열 때 그리드 컬럼 메타를 받음", "검색어 빈 값, Active ALL 로 그룹 조회를 실행함", "이미 연 탭이면 컬럼 메타와 조회 값을 다시 정하지 않음"],
+   "proc": ["PKG_SYS0007.SYS0007_GET_MAIN_DATA"], "result": ["그룹 전체와 건수 표시"], "diff": "", "ids": []},
+  {"category": "조회", "name": "그룹 조회", "trigger": "Search(F5) 버튼", "when": "", "checks": [
+    {"msg": ["MSG00704"], "cond": "저장 안 한 행이 있음", "action": "취소하면 조회하지 않음. 확인하면 조회함"},
+    {"ids": ["TR002"], "cond": "조회 DB 오류", "action": "오류 문구를 띄움"}],
+   "steps": ["검색어 빈 값, Active ALL 을 조회 값으로 보냄", "SCM_ADM_USER_GR_M 전체를 USER_GR_ID 순으로 받음. Active N 그룹도 포함함", "그리드를 비우고 받은 행으로 채움"],
+   "proc": ["PKG_SYS0007.SYS0007_GET_MAIN_DATA"], "result": ["그룹 행과 건수 표시"], "diff": "조회 프로그램의 부분 일치 검색, Active 조건은 화면에서 쓰지 않음", "ids": ["TB004"]},
+  {"category": "입력, 편집", "name": "입력 가능 범위", "trigger": "셀 편집, 붙여넣기", "when": "버튼 권한 SAVE", "checks": [],
+   "steps": ["SAVE 권한이 없으면 그리드 전체 읽기 전용", "저장된 행은 Group Name, Active 만 입력함", "새 행은 Group ID 도 입력함", "Active 는 콤보 YesOrNo 의 Y, N 중에서 고름"],
+   "proc": [], "result": ["입력할 수 있는 칸만 편집됨"], "diff": "SCM PI Admin 은 SEARCH 권한만 있어 읽기 전용", "ids": []},
+  {"category": "행 추가, 삭제", "name": "행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT, 그리드 읽기 전용 아님", "checks": [],
+   "steps": ["고른 행 위에 새 행을 넣음. 고른 행이 없으면 맨 위", "Active 를 Y 로 채움", "Group ID, Group Name 은 빈 값"],
+   "proc": [], "result": ["새 행 1건 표시. 필터를 걸어도 보임"], "diff": "", "ids": ["TB002"]},
+  {"category": "행 추가, 삭제", "name": "행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE, 그리드 읽기 전용 아님", "checks": [],
+   "steps": ["고른 행 중 저장하지 않은 새 행만 그리드에서 지움", "저장된 행은 그대로 둠. 사용 중지는 Active 를 N 으로 바꾸고 저장함"],
+   "proc": [], "result": ["새 행만 사라짐. 서버에는 보내지 않음"], "diff": "", "ids": ["TB001"]},
+  {"category": "저장", "name": "그룹 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE", "checks": [
+    {"msg": ["MSG00429"], "cond": "입력할 수 있는 필수 칸이 비어 있음", "action": "첫 항목을 알리고 저장하지 않음"},
+    {"msg": ["MSG00013"], "cond": "조회 결과를 받지 못한 상태", "action": "알림을 띄우고 저장하지 않음"},
+    {"msg": ["MSG00004"], "cond": "바뀐 행이 없음", "action": "저장하지 않음"},
+    {"text": "Duplicate key error.", "cond": "추가한 Group ID 가 이미 있음", "action": "전체 취소"},
+    {"text": "Required value is missing.", "cond": "DB 필수 컬럼이 비어 있음", "action": "전체 취소"},
+    {"text": "Maximum data size exceeded.", "cond": "컬럼 길이를 넘음", "action": "전체 취소"},
+    {"ids": ["TR001"], "cond": "그 밖의 DB 오류", "action": "변경을 되돌리고 오류를 띄움"}],
+   "steps": ["추가, 수정한 행을 한 번에 보냄. 저장 여부는 묻지 않음",
+    "삭제 행이 있으면 버튼 권한, 메뉴 권한, 조직 단위 권한, 소속 사용자, 그룹 순으로 지움. 화면은 삭제 행을 보내지 않음",
+    "수정 행은 USER_GR_ID 가 같은 그룹의 USER_GR_NM, USE_YN, 수정자, 수정일을 고침. 같은 그룹이 없으면 추가함",
+    "새 행은 등록자, 등록일, 수정자, 수정일을 넣어 추가함",
+    "COMMIT 함"],
+   "proc": ["PKG_SYS0007.SYS0007_SAVE_MAIN_DATA"], "result": ["MSG00002 표시", "그리드를 다시 조회함"], "diff": "", "ids": ["TB003"]},
+  {"category": "화면 공통", "name": "공통 버튼", "trigger": "Sort, Filter, Excel 버튼", "when": "", "checks": [],
+   "steps": ["Sort, Filter 는 Group 그리드에 적용함", "Excel 은 Group 그리드를 Group 이름으로 내려받음", "단축키는 커서가 그리드 안에 있을 때 동작함. F5 는 예외"],
+   "proc": [], "result": ["필터를 걸면 조회 건수가 걸러진 행 수로 바뀜"], "diff": "INSERT, DELETE, SAVE 권한이 없으면 그 버튼을 숨김", "ids": []}
+ ],
+ "excluded": {},
+ "grids": {"groupMgmt": {"title": "Group", "summary": ["행 1건은 권한 그룹 1개", "USER_GR_ID 순으로 표시. 왼쪽 고정 컬럼 없음", "Division 별 컬럼 차이 없음"],
+  "groups": [
+   {"name": "키", "edit": "새 행만", "columns": ["USER_GR_ID"], "rule": "필수. 저장된 값은 고칠 수 없음"},
+   {"name": "입력 값", "edit": "새 행, 저장된 행", "columns": ["USER_GR_NM", "USE_YN"], "rule": "필수"},
+   {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "저장할 때 로그인 사용자와 DB 시각으로 채움"}],
+  "notes": {"USER_GR_ID": "버튼 권한 테이블의 같은 컬럼 길이는 20", "USE_YN": "콤보 YesOrNo. 새 행 기본값 Y"}, "unused": ""}}
+}

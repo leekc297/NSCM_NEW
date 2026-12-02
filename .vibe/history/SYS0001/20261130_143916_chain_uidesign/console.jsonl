@@ -1,0 +1,19 @@
+{"t":1796017156235,"m":{"type":"fb","state":"start","id":26,"runId":"SYS0001_1796017156230","title":"📐 UI 설계서","screen":"SYS0001","steps":[{"no":1,"name":"준비","kind":"task","optional":false},{"no":2,"name":"분석 내용 작성","kind":"claude","optional":false},{"no":3,"name":"분석 내용 검사","kind":"task","optional":false},{"no":4,"name":"분석서 Excel","kind":"task","optional":false},{"no":5,"name":"UI 설계 내용 작성","kind":"claude","optional":false},{"no":6,"name":"설계 내용 검사","kind":"task","optional":false},{"no":7,"name":"UI 설계서 Excel","kind":"task","optional":false}],"md":"Doc/gen/SYS0001/FULLRUN.md"}}
+{"t":1796017156235,"m":{"type":"out","stream":"task","text":"\n🚀 체인 시작: 📐 UI 설계서 · SYS0001 · 7단계\n","cls":"cmd"}}
+{"t":1796017156237,"m":{"type":"out","stream":"task","text":"\n── [1/7] 준비\n","cls":"cmd"}}
+{"t":1796017156239,"m":{"type":"fb","state":"step","id":26,"no":1,"status":"RUN"}}
+{"t":1796017156424,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py prep SYS0001\n","cls":"cmd"}}
+{"t":1796017156865,"m":{"type":"out","stream":"task","text":"== SYS0001: AS-IS SYS0001 (화면 대응표 map_screen.csv)\n","cls":""}}
+{"t":1796018102365,"m":{"type":"out","stream":"task","text":"■ 종료 exit 1, 중지됨(사용자 지시), 로그 .vibe\\logs\\2026-11-30T14-39-16_SYS0001_98_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log\n","cls":"warn"}}
+{"t":1796018102366,"m":{"type":"chat","role":"meta","text":"⏹ UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) 중지됨(사용자 지시) (exit 1)\n로그: .vibe\\logs\\2026-11-30T14-39-16_SYS0001_98_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log"}}
+{"t":1796018102496,"m":{"type":"fb","state":"step","id":26,"no":1,"status":"CANCEL","code":1,"sec":946,"repairs":0}}
+{"t":1796018102498,"m":{"type":"out","stream":"task","text":"✖ [1/7] 준비 — CANCEL (exit 1) · 946s\n","cls":"bad"}}
+{"t":1796018102502,"m":{"type":"fb","state":"step","id":26,"no":2,"status":"NOT_RUN"}}
+{"t":1796018102504,"m":{"type":"fb","state":"step","id":26,"no":3,"status":"NOT_RUN"}}
+{"t":1796018102507,"m":{"type":"fb","state":"step","id":26,"no":4,"status":"NOT_RUN"}}
+{"t":1796018102510,"m":{"type":"fb","state":"step","id":26,"no":5,"status":"NOT_RUN"}}
+{"t":1796018102512,"m":{"type":"fb","state":"step","id":26,"no":6,"status":"NOT_RUN"}}
+{"t":1796018102514,"m":{"type":"fb","state":"step","id":26,"no":7,"status":"NOT_RUN"}}
+{"t":1796018102518,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/7 '준비 — 취소 사유: 사용자 중지' CANCEL · 완료 0단계 · 946s\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 2\n   → Doc\\gen\\SYS0001\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796018102518,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 2"}}
+{"t":1796018102521,"m":{"type":"fb","state":"end","id":26,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/7 '준비 — 취소 사유: 사용자 중지' CANCEL · 완료 0단계 · 946s","sec":946}}

@@ -185,6 +185,17 @@ def _order_check(setno, a, t, ac, tc, common, ai, ti, md, sort_keys=None):
                       'order_basis': basis})  # T545 순서 비교 기준(행 전체 / AS-IS ORDER BY 키)
 
 
+def unnamed_cols(a, t_cols):
+    """2026-12-02 T818(SSP0005 SCM0001_GET_SCP_PERIOD 'To-Be 에만 있는 컬럼 PERIOD'): AS-IS 식 결과(SELECT A + ':' + B)는 칸 이름이 없다(빈 글자).
+    칸 수가 같고 이름 없는 칸의 같은 자리 TO-BE 이름이 AS-IS 다른 칸 이름과 겹치지 않으면 그 이름으로 본다. 아니면 그대로"""
+    cols = list(a[0])
+    if len(cols) != len(t_cols) or all(str(c or '').strip() for c in cols):
+        return a
+    used = {nkey(c) for c in cols if str(c or '').strip()}
+    out = [c if str(c or '').strip() else (t_cols[j] if nkey(t_cols[j]) not in used else c) for j, c in enumerate(cols)]
+    return (out,) + tuple(a[1:])
+
+
 def compare(a_sets, t_sets, *, keys=None, norm=None, alias=None, rs_map=None, sort_keys=None):
     """As-is 결과셋 i ↔ To-Be O_RC{i} (O_RESULT_CURSOR 는 상태용이라 제외). 반환 (판정, 상세 md 라인)
     keys/norm/alias/rs_map (2026-11-06 플랜 2-3 · 차등 검증 전용 · 기본 None = 종전 동작):
@@ -210,6 +221,7 @@ def compare(a_sets, t_sets, *, keys=None, norm=None, alias=None, rs_map=None, so
         if not a or not t: verdict = 'ROWS'; md.append('- 한쪽에만 결과셋이 있음'); continue
         if alias or norm:
             a, t = _apply_norm(a, t, alias, norm)
+        a = unnamed_cols(a, t[1])  # T818
         ac, tc = {nkey(c): c for c in a[0]}, {nkey(c): c for c in t[1]}
         only_a, only_t = [ac[k] for k in ac if k not in tc], [tc[k] for k in tc if k not in ac]
         common = [k for k in ac if k in tc]
@@ -720,6 +732,9 @@ def selftest():
         ok = got == want
         bad += 0 if ok else 1
         print(f"{'OK ' if ok else 'NG '} {n} → {got}(기대 {want})")
+    for nm_, got_, want_ in [('T818 이름 없는 칸 = 같은 자리 이름', unnamed_cols((['', 'X'], [1]), ['P', 'X'])[0], ['P', 'X']), ('T818 이름이 겹치면 그대로(변이)', unnamed_cols((['', 'X'], [1]), ['X', 'P'])[0], ['', 'X']), ('T818 칸 수 다르면 그대로(변이)', unnamed_cols(([''], [1]), ['P', 'Q'])[0], [''])]:
+        if got_ != want_:
+            print('NG', nm_, got_); bad += 1
     print(f'selftest {len(cases) - bad}/{len(cases)}')
     return 1 if bad else 0
 
@@ -766,6 +781,8 @@ def main(argv=None):
                         if _d[0] == '':  # 2026-11-20 T447(SCP0028 A7 V-ee003a13 '@p_to_site NVARCHAR(max)=''' · 파라미터 값 미정 SKIP): 선언 기본값이 빈 글자면 빈 값이 AS-IS 의도 값
                             _blank_ok.add(_k)
                     elif _src.blank_means_all(sp, _k):
+                        _blank_ok.add(_k)
+                    elif _src.param_unused(sp, _k, params):  # T802 원문에서 값이 결과에 쓰이지 않는 인자 = 빈 값으로 실행
                         _blank_ok.add(_k)
         except Exception:  # 원문 판독 실패 = 종전 판단(빈 값이면 SKIP)
             _blank_ok = set()

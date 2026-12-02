@@ -33,8 +33,38 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   const n0 = got.length;
   E('step.end', { wb: 2, screen: 'TST0001', runId: 'r1', chainLabel: '문서 생성', no: 1, name: 'S3.prep', task: 'S3.prep', actor: 'script', status: 'FAIL', exit: 3, ms_run: 5000, why: 'boom', sig: 'S3.prep | boom' });
   chk('체인 안 실패 = 단계 사건 1건', got.length === n0 + 1 && got[got.length - 1].rule === 'R1', rules());
-  E('chain.end', { wb: 2, screen: 'TST0001', chain: 'docs', chainLabel: '문서 생성', runId: 'r1', ok: false, failNo: 1, claudeRan: 0, claudeSkipped: 0, scriptRan: 1 });
-  chk('R11 Claude 없이 끝난 체인', got[got.length - 1].rule === 'R11', rules());
+  E('chain.end', { wb: 2, screen: 'TST0001', chain: 'docs', chainLabel: '문서 생성', runId: 'r1', ok: false, failNo: 1, claudeRan: 0, claudeSkipped: 2, scriptRan: 1, md: 'Doc/gen/TST0001/FULLRUN.md' });
+  // 개선안 20261130124850_INC: 단계 실패 사건이 있는 체인 = R11 없음, R1 evidence 에 체인 결과 추가
+  {
+    const r1 = w.get(got[n0].id); const r11 = from => got.slice(from).filter(x => x.rule === 'R11').length;
+    chk('단계 실패 사건이 있는 체인 끝 = R11 0건, R1 evidence 에 md, claudeSkipped, scriptRan', r11(n0) === 0 && got.length === n0 + 1 && r1.evidence.md === 'Doc/gen/TST0001/FULLRUN.md' && r1.evidence.claudeSkipped === 2 && r1.evidence.scriptRan === 1 && r1.evidence.runId === 'r1' && r1.status === 'open', JSON.stringify(r1.evidence));
+    const end = (wb, screen, chain, runId, failNo) => E('chain.end', { wb, screen, chain, chainLabel: '문서 생성', runId, ok: false, failNo, claudeRan: 0, claudeSkipped: 1, scriptRan: 1, md: 'm.md' });
+    const fail = (wb, screen, runId, no, d) => E('step.end', Object.assign({ wb, screen, runId, chainLabel: '문서 생성', no, name: `S3.${screen}`, task: `S3.${screen}`, actor: 'script', status: 'FAIL', exit: 3, ms_run: 10, why: 'boom', sig: `S3.${screen} | boom` }, d));
+    let b = got.length; end(21, 'TST0021', 'docs', 'q21', 1);
+    chk('단계 FAIL 사건 없이 끝난 체인 = R11 1건', r11(b) === 1 && got.length === b + 1, rules());
+    b = got.length; fail(22, 'TST0022', 'q22', 1); end(22, 'TST0022', 'docs', 'q22', 2);
+    chk('failNo 가 기록된 단계와 다름 = R11 1건', r11(b) === 1 && got.length === b + 2, rules());
+    b = got.length; fail(23, 'TST0023', undefined, 1); end(23, 'TST0023', 'docs', undefined, 1);
+    chk('runId 없음 = R11 1건', r11(b) === 1 && got.length === b + 2, rules());
+    b = got.length; fail(24, 'TST0024', 'q24', 1); end(24, 'TST0024', 'docs', 'q24', null);
+    chk('failNo null = R11 1건', r11(b) === 1 && got.length === b + 2, rules());
+    b = got.length; fail(25, 'TST0025', 'q25', 1, { why: 'TO-BE 화면 미개발이면 CheckList 대상 아님' }); end(25, 'TST0025', 'docs', 'q25', 1);
+    chk('대상 아님 안내로 끝난 단계 = 사건 0건', got.length === b, rules());
+    b = got.length; fail(26, 'TST0026', 'q26', 1, { pid: 999996 }); end(26, 'TST0026', 'docs', 'q26', 1);
+    chk('끊긴 실행 알림 = R1 알림 1건, R11 0건, 알림에 md', got.length === b + 1 && got[b].rule === 'R1' && got[b].notice === true && w.get(got[b].id).evidence.md === 'm.md', rules());
+    b = got.length; fail(27, 'TST0027', 'q27', 1); fail(27, 'TST0027', 'q27', 1); end(27, 'TST0027', 'docs', 'q27', 1);
+    chk('같은 단계 FAIL 을 두 번 받아도 앞 사건에 md', got.length === b + 1 && w.get(got[b].id).evidence.md === 'm.md', rules());
+    // events.jsonl 9424~9430 줄 순서 재현(2026-11-30 12:37 DMF0022)
+    b = got.length; const c = { wb: 'J20261130_115214:DMF0022', screen: 'DMF0022', runId: 'DMF0022_1796009841815', chainLabel: '📐 UI 설계서' };
+    E('chain.start', Object.assign({ chain: 'uidesign', shown: 7 }, c));
+    E('step.start', Object.assign({ no: 1, name: '준비', task: 'UD.prep', actor: 'script' }, c));
+    E('proc.start', Object.assign({ label: 'UI 설계서 준비', procId: 27, childPid: me, log: 'ud.log' }, c));
+    E('proc.end', Object.assign({ label: 'UI 설계서 준비', procId: 27, exit: 4, server: false, stopped: false, why: '[FAIL] DMF0022 UI 캡처 없음', sig: 'UI 설계서 준비 | [FAIL] <ID> UI 캡처 없음' }, c));
+    E('step.end', Object.assign({ no: 1, name: '준비', task: 'UD.prep', stepKey: 'UD.prep', actor: 'script', status: 'FAIL', exit: 4, ms_run: 614, repairs: 0, failFrom: 'run', why: '[FAIL] DMF0022 UI 캡처 없음', sig: 'UD.prep | [FAIL] <ID> UI 캡처 없음' }, c));
+    E('incident', { id: 'x', rule: 'R1', screen: 'DMF0022' }); E('progress.drop', Object.assign({ why: 'normalEnd' }, c));
+    E('chain.end', Object.assign({ chain: 'uidesign', ok: false, failNo: 1, claudeRan: 0, claudeSkipped: 2, scriptRan: 1, md: 'Doc/gen/DMF0022/FULLRUN.md' }, c));
+    chk('DMF0022 사건 줄 순서 재현 = R1 1건, R11 0건', got.length === b + 1 && got[b].rule === 'R1' && w.get(got[b].id).evidence.md === 'Doc/gen/DMF0022/FULLRUN.md', got.slice(b).map(x => x.rule).join(','));
+  }
   // R3: 소요 통계 3회 뒤 2배 초과
   for (let i = 0; i < 3; i++) E('step.end', { screen: 'TST0001', runId: 'r2', no: 1, name: 'S1.live', task: 'S1.live', actor: 'script', status: 'OK', ms_run: 10000 });
   E('step.end', { screen: 'TST0001', runId: 'r2', no: 1, name: 'S1.live', task: 'S1.live', actor: 'script', status: 'OK', ms_run: 31000 });
@@ -137,6 +167,26 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     E('chain.end', { wb: 6, screen: 'TST0001', chain: 'checklist', chainLabel: '🔎 CheckList', runId: 'c6', ok: true, claudeRan: 0, claudeSkipped: 1, scriptRan: 1, ms: Date.now(), ms_run: 60000 });
     chk('체인 시작 뒤 결과로 chain.end = R11 1건', r11(n6) === 1, String(r11(n6)));
   }
+  // 개선안 20261130232852_INC: 이번 체인의 해소 원장 열린 행 0 = R11 없음. 열린 행 있음, 지난 원장, 원장 없음, 체인 실패 = 종전대로 R11
+  //   chain.end 값 = 2026-11-30 23:14:03 SCP0005(ms_run 3984002, okN 2, 건너뜀 1), 원장 = at 체인 끝 140초 전, open 0, open_ai 5, total 9
+  {
+    const two = n => String(n).padStart(2, '0'); const loc = t => { const d = new Date(t); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };
+    const run = 3984002;
+    const one = (screen, wl, d) => {
+      const vdW = path.join(root, 'Doc', 'verify', screen); fs.mkdirSync(vdW, { recursive: true }); const now = Date.now();
+      fs.writeFileSync(path.join(vdW, 'run_verify.result.json'), JSON.stringify({ started: loc(now - run + 60000), ts: loc(now - 150000), summary: { FAIL: 55, '판정필요': 0, '미검증': 4 }, issues: [{ id: 'V-1', class: 'D6' }] }));
+      if (wl) fs.writeFileSync(path.join(vdW, 'unverified_worklist.json'), JSON.stringify({ base: loc(now - run + 60000), round: 0, menu_id: screen, at: loc(now - wl.ago), total: 9, open: wl.open, open_ai: 5, closed: 0 }));
+      const b = got.length;
+      E('chain.end', Object.assign({ wb: `J20261130_220739:${screen}`, screen, chain: 'checklist', chainLabel: '🔎 CheckList 전체기능 재점검', runId: `${screen}_w`, ok: true, failNo: null, okN: 2, repairs: 0, hold: 0, claudeRan: 0, claudeSkipped: 1, scriptRan: 2, stopped: false, ms: now, ms_run: run }, d));
+      return got.slice(b).map(x => x.rule).join(',');
+    };
+    const prevOf = s => fs.existsSync(path.join(p.vibeDir, 'orch', 'checklist_prev', `${s}.json`));
+    let r = one('TST0031', { ago: 140000, open: 0 }); chk('① 원장 open 0, at 체인 시작 뒤 = R11 0건 · checklist_prev 갱신', r === '' && prevOf('TST0031'), r || '0건');
+    r = one('TST0032', { ago: 140000, open: 2 }); chk('② 원장 open 2 = R11 1건', r === 'R11', r);
+    r = one('TST0033', { ago: run + 60000, open: 0 }); chk('③ 원장 at 이 체인 시작보다 앞섬 = R11 1건', r === 'R11', r);
+    r = one('TST0034', null); chk('④ 원장 없음 = R11 1건', r === 'R11', r);
+    r = one('TST0035', { ago: 140000, open: 0 }, { ok: false, failNo: 2 }); chk('⑤ ok false, open 0 = R11 1건', r === 'R11', r);
+  }
   // VS Code 종료(dispose) = 두 화면 user.stop(why vscode.dispose) 뒤 step.end FAIL([FAIL] 줄), chain.end = R1, R2, R11 0건 · 반복 이력 0건 (개선안 20261120005403_INC)
   {
     const sigH = () => { try { return JSON.parse(fs.readFileSync(path.join(p.vibeDir, 'orch', 'sig_history.json'), 'utf8')); } catch { return {}; } };
@@ -175,6 +225,18 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     for (const r of ['cut1', 'cut2']) E('step.end', { wb: 9, screen: 'TST0011', runId: r, chainLabel: '끊김', no: 1, name: 'S8.cut', task: 'S8.cut', actor: 'script', status: 'FAIL', exit: 1, ms_run: 1000, why: 'cut', sig: 'S8.cut | cut', pid: 999996 });
     const add9 = got.slice(n9).map(x => x.rule);
     chk('끝난 VM pid 의 FAIL 2건 = R2 없음 · 이력 0건', !add9.includes('R2') && !sigH()['S8.cut | cut'], `${add9.join(',')} · 이력 ${(sigH()['S8.cut | cut'] || []).length}`);
+  }
+  // 개선안 20261130114223_SELF: claude.end 의 중지 주체와 끊긴 실행. 값 = events.jsonl:3222~3223(2026-11-23 18:46:37, 창 종료)
+  {
+    const C = d => E('claude.end', Object.assign({ exit: 1, ms_run: 14617, anyOutput: true, resultError: false, session: '64c0cd78', stderrTail: '', log: 'wb.log', source: 'prompt', label: '', childPid: 11208, harness: true, runId: '' }, d));
+    let b = got.length;
+    E('claude.end', { childPid: 16372, wb: 40, screen: '', source: 'orch', label: '사용자 지적 학습', exit: 1, ms_run: 53691, anyOutput: false, hasResult: false, lastType: 'assistant', stoppedBy: 'VS Code 종료', stderrTail: '' });
+    C({ wb: 41, screen: 'TST0041', stoppedBy: 'VS Code 종료' });
+    chk('중지 주체 있는 claude.end exit 1 = 사건 0건', got.length === b, got.slice(b).map(x => x.rule).join(',') || '0건');
+    b = got.length; C({ wb: 42, screen: 'TST0042', stoppedBy: '', pid: 999996 });
+    chk('주인 없는 claude.end exit 1 = 알림 1건, 열린 사건 0건', got.length === b + 1 && got[b].notice === true && got[b].reload === 'cut' && got[b].status === 'resolved', got.slice(b).map(x => `${x.rule} ${x.status} ${x.title}`).join(','));
+    b = got.length; C({ wb: 43, screen: 'TST0043', stoppedBy: '' });
+    chk('중지 주체 없는 claude.end exit 1 = R7 1건', got.length === b + 1 && got[b].rule === 'R7' && got[b].status === 'open' && !got[b].notice, got.slice(b).map(x => `${x.rule} ${x.status}`).join(','));
   }
   // 저장·조회·상태 변경
   const all = w.list(); chk('사건 파일 저장', all.length === got.length, `${all.length}/${got.length}`);

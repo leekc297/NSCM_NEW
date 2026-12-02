@@ -1,0 +1,14 @@
+{
+ "set_max": 10,
+ "acct_n": 10,
+ "workers_max": 2,
+ "workers_cap": 10,
+ "workers_avg": 1.23,
+ "hold_n": 58,
+ "hold_cpu_n": 0,
+ "hold_mem_n": 58,
+ "read_min": 19.3,
+ "seq_min": 7.8,
+ "seq_workers": 1,
+ "seq_tests": 6
+}

@@ -1,0 +1,110 @@
+{
+  "id": "20261130220901_SELF",
+  "at": "2026-11-30T22:09:01+09:00",
+  "ms": 1796044141342,
+  "source": "self",
+  "status": "applied",
+  "sig": "readme 의 부록 시트 이름 맞춤",
+  "title": "README 의 부록 시트 이름 맞춤",
+  "evidence": "tools/Harness/README.md:144 에 '부록.AS-IS 실측' 남음. 시트 이름은 '부록.AS-IS 실행 화면' 으로 바뀜",
+  "targets": [
+    "tools/Harness/README.md"
+  ],
+  "before_after": "'부록.AS-IS 실측' → '부록.AS-IS 실행 화면'",
+  "verify": "tools/Harness/README.md 에서 '부록.AS-IS 실측' 검색 0건",
+  "rollback": "README.md 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T18:01:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:02:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-01T18:18:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T18:19:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:10:53), 정의 정합 통과 · 백업 태그 20261201_self1818"
+    },
+    {
+      "at": "2026-12-01T18:19:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T18:38:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T18:38:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. Grep '부록\\.AS-IS 실' tools/Harness/README.md: 반영 전 '부록.AS-IS 실측' 1건(144행) → 반영 뒤 0건. 144행 = \"화면설계서·UI분석서 '부록.AS-IS 실행 화면' 시트를 만든다\". 2026-12-01 18:19 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-01T18-19-11_20261130220901SELF_claude_orch.log",
+      "sec": 29,
+      "costUsd": 0.7766903000000001,
+      "files": [
+        "tools/Harness/README.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104554_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796116723818,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796116750915,
+  "verifyJudge": {
+    "at": "2026-12-01T18:19:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1818",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796117906652,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep '부록\\.AS-IS 실' tools/Harness/README.md. 반영 전 144행 1건('부록.AS-IS 실측'), 반영 뒤 '부록.AS-IS 실측' 0건, 144행은 '부록.AS-IS 실행 화면'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/README.md"
+    ],
+    "verify_result": "Grep '부록\\.AS-IS 실' tools/Harness/README.md: 반영 전 '부록.AS-IS 실측' 1건(144행) → 반영 뒤 0건. 144행 = \"화면설계서·UI분석서 '부록.AS-IS 실행 화면' 시트를 만든다\". 2026-12-01 18:19",
+    "note": "144행 1곳만 Edit 로 고침. 같은 줄의 테스트결과서 시트 이름 'AS-IS 실측'은 대상 밖이라 두었고 변경 여부 미확인(추가 확인 후보: verify/asis_live_doc.py 의 시트 이름)."
+  },
+  "snap": "prop_20261130220901_SELF"
+}

@@ -1,21 +1,21 @@
-# SCP0028 기준 원장 (2026-11-25 02:48:39)
+# SCP0028 기준 원장 (2026-12-01 20:14:42)
 
 - 원장 1073행 → 기준 항목 974개 · 요소 76개 · 상태 확정 565 · 대상 아님 389 · 판단 대기 20
 - 다른 문서 행 711행: 같은 확인으로 합침 99 · 요소 지정 71 · 화면 전체 134 · 대상 아님(검색 0건 확인) 381 · 판단 대기 18
 - TO-BE 룰 결합 219건(인용 불일치로 버림 0) · AS-IS 실측 연결 135건(판단 대기 79) · 사용자의견 고정 0건
-- AI 호출 37(기억 0 · 실패 0 · 바꾼 것 없는 호출 0) · 비용 출처 Doc/verify/SCP0028/llm_usage.csv
+- AI 호출 0(기억 37 · 실패 0 · 바꾼 것 없는 호출 0) · 비용 출처 Doc/verify/SCP0028/llm_usage.csv
 
 ## 판단 대기(사용자 확인)
 
 | 기준 항목 | 요소 | 규칙 | 확인 | 사유 |
 |---|---|---|---|---|
-| C-f97c16a388 | SCREEN | A7 | RTF Measure 금액(AMT) 계산 시 적용 LOC(판가) 기준(RTF · AMT · LOC) | SCP0028에는 RTF Measure와 AMT 금액 계산 기능이 없습니다. · 검색어가 화면에 있음: LOC 6곳 |
+| C-f97c16a388 | SCREEN | A7 | RTF Measure 금액(AMT) 계산 시 적용 LOC(판가) 기준(RTF · AMT · LOC) | SCP0028에는 RTF Measure와 AMT 금액 계산 기능이 없습니다. · 검색어가 화면에 있음: LOC 7곳 |
 | C-5a0ce00a23 | SCREEN | F4 | [DMF0044 결함 유형] 저장 자릿수 · 계산값(RTF×Unit Price) 초과 메시지 | 기준 정리 답 없음(AI 꺼짐 또는 실패) — 화면 전체로 둠 |
 | C-50eda4e96b | SCREEN | M3 | [DMF0042 결함 유형] Replace 버튼 팝업 Period·조회 | SCP0028 에는 Replace 버튼 팝업과 Period 조건이 없다. · 검색어가 화면에 있음: Replace 4곳 |
 | C-b94d433b61 | SCREEN | N1 | [DMF0044 결함 유형] Measure 항목 구성 | SCP0028에는 Div별 UI Category에 따라 Measure를 표시하는 구성이 없다. · 검색어가 화면에 있음: UI Category 1곳 |
 | C-eec85fa671 | SCREEN | F6 | [DMF0021 결함 유형] Text 필수 Validation·ETC 수정 저장 | SCP0028 에는 FCST Type=ETC 행과 Text 필수 검증이 없고, 기존 행 갱신은 C-12d88fd0aa 에서 이미 다룬다. · 검색어가 화면에 있음: ETC 9곳 |
 | C-959e03e733 | SCREEN | D5 | [DMF0021 결함 유형] 신규 행 Sales Site·Project 팝업·Model 후보·Team 컬럼 | SCP0028에는 Sales Site·Project 팝업·Team 컬럼이 없다. · 검색어가 화면에 있음: Project 3곳 |
-| C-a9c6d4b08b | SCREEN | F6 | [DMF0082 결함 유형] Unit Price(LOC) 저장 | SCP0028 에는 Unit Price(LOC) 컬럼과 조회기간별 값 저장이 없다. · 검색어가 화면에 있음: LOC 6곳 |
+| C-a9c6d4b08b | SCREEN | F6 | [DMF0082 결함 유형] Unit Price(LOC) 저장 | SCP0028 에는 Unit Price(LOC) 컬럼과 조회기간별 값 저장이 없다. · 검색어가 화면에 있음: LOC 7곳 |
 | C-a3a9d4a494 | SCREEN | H3 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | SCP0028 화면에는 Dept 컬럼과 Use Y/N 헤더 병합이 없습니다. · 검색어가 화면에 있음: SSO 2곳 |
 | C-3b53561ff1 | SCREEN | F6 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | SCP0028 에는 Dept 컬럼과 Use Y/N 헤더가 없고 사용 여부는 Active*(VALID_YN) 컬럼으로만 관리한다. · 검색어가 화면에 있음: SSO 2곳 |
 | C-749b9b1b82 | SCREEN | D1 | [SYS0003 결함 유형] URL-ROUTE_PATH 컬럼 | 이 화면에는 ROUTE_PATH 컬럼이 없다. · 검색어가 화면에 있음: ROUTE_PATH 1곳 |

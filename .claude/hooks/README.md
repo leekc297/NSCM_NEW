@@ -1,13 +1,13 @@
-# `.claude/hooks/` — Claude Code 강제 실행 Hook (2026-11-26 동기화 — 실측 11 스크립트 + 하네스 hook 3 = `settings.json` 연결 14)
+# `.claude/hooks/` — Claude Code 강제 실행 Hook (2026-11-30 동기화 — 실측 12 스크립트 + 하네스 hook 3 = `settings.json` 연결 15, `settings.local.json` 1)
 
 ## 목적
 
 룰 문서(`Doc/_rules_v2/hooks/*.md`)는 **AI 가 읽고 지키는 가이드("문서 hook")**.
 이 폴더의 스크립트는 **harness 가 자동 실행하는 차단/주입("실행 hook")** — AI 의지와 무관, `exit 2` 시 도구 호출 차단.
 
-> ⚠️ **용어(R-8)**: 문서 hook **157종**(`Doc/_rules_v2/hooks/*.md` 2026-11-25 실측 · 수의 단일 출처 = RULESET_MASTER 상단) vs 실행 hook **11 스크립트 + 하네스 3**은 **별개**. 단일 진입·전체 카탈로그 = `Doc/_rules_consolidation/RULESET_MASTER.md`.
+> ⚠️ **용어(R-8)**: 문서 hook **157종**(`Doc/_rules_v2/hooks/*.md` 2026-11-25 실측 · 수의 단일 출처 = RULESET_MASTER 상단) vs 실행 hook **12 스크립트 + 하네스 3**(`settings.local.json` 1 별도)은 **별개**. 단일 진입·전체 카탈로그 = `Doc/_rules_consolidation/RULESET_MASTER.md`.
 
-## 파일 구성 (실제 wiring = `../settings.json` 기준 — 이 폴더 11 스크립트 · `tools/Harness/hooks` 3 스크립트 · 연결 14, 2026-11-26 실측)
+## 파일 구성 (실제 wiring = `../settings.json` 기준 — 이 폴더 12 스크립트 · `tools/Harness/hooks` 3 스크립트 · 연결 15, `settings.local.json` 1, 2026-11-30 실측)
 
 | 파일 | 이벤트 | 차단/동작 | 위반 exit |
 |---|---|---|:---:|
@@ -22,7 +22,7 @@
 | `check-ui-gates.ps1` | **PostToolUse** | 페이지 ts/tsx G-A~G-G (자체 행상태 / call-proc 무판정 / 감사키 빈값 / util 미배선 / 모달 확정버튼 / 콤보 빈 catch / 콤보 quoting) | 2 / 1 |
 | `check-meta-sql.ps1` | **PostToolUse** | `SHEET_COLUMNS` INSERT/UPDATE 값 단언 (CTRL 화이트리스트 / INPUT_TP_CD / 전면 IM) | 2 / 1 |
 | `check-db-fresh-source.ps1` | **PostToolUse** | `_artifacts/**/*.sql` DDL `SOURCE-FRESH` 24h / `*.py` DB 재조회+`FRESH-GATE` (hook #152) | 2 |
-| `auto-improve-on-stop.js`(settings.local.json) | **Stop** | 개선 세션 턴 종료 때 맡은 세션 없는 VMO 대기 개선안과(2026-11-27 개선안 20261127105120_SELF 추가) 개선안 없는 자가진단 실패(열린 R12 사건)가 있으면 이어서 진행하게 함. 같은 후보 2번이면 멈춤 허용 | block |
+| `auto-improve-on-stop.js`(settings.local.json) | **Stop** | 개선 세션 턴 종료 때 맡은 세션 없는 VMO 대기 개선안과(2026-11-27 개선안 20261127105120_SELF 추가) 개선안 없는 자가진단 실패(열린 R12 사건)가 있으면 이어서 진행하게 함. 같은 후보 2번이면 멈춤 허용. BATCH JOB 목록의 안과 마무리 뒤로 미룬 안은 뺌(2026-11-30 개선안 20261130104101_SELF) | block |
 | `check-vm-doc-style.py` | **PostToolUse (Write/Edit/MultiEdit)** | 2026-11-27 신설(사용자 승인 10:26, 개선안 20261126172039_SELF). `tools/VibeManager/*.js` 편집 직전과 직후의 문장 규칙 위반(`tools/Docs/doc_style.py` scan)을 비교해 새 위반을 추가 컨텍스트로 알림. 막지 않음 | 0 |
 | `tools/Harness/hooks/check-asis-harness.ps1` | **PostToolUse (Write/Edit/MultiEdit)** | 하네스 게이트 — 저장 즉시 `check.js`; BLOCK 은 차단, WARN 은 추가 컨텍스트 (상세 `tools/Harness/README.md`) | 2 |
 | `tools/Harness/hooks/harness-gen-context.ps1` | **UserPromptSubmit** | (차단 없음) 화면ID + 생성 의도면 하네스 절차·GEN_NOTES 첨부 | 0 |

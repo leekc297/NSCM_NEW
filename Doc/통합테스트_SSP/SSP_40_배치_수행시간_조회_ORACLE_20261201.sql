@@ -1,0 +1,73 @@
+-- 40 사업부 SSP 배치 수행 시간 조회 (TO-BE Oracle, 조회 전용)
+-- COMPANY_ID 는 로그에 없어 실행 순서로 표기 : BALANCE 이후 확정(CONFIRM_BATCH_40) 1번째 HQ00, 2번째 AZ00, 3번째 NJ00
+WITH PRM AS (
+    SELECT TO_DATE('2026-12-01 11:00:00', 'YYYY-MM-DD HH24:MI:SS') AS P_FROM   /* 조회 시작 일시 */
+         , TO_DATE('2026-12-01 23:59:59', 'YYYY-MM-DD HH24:MI:SS') AS P_TO     /* 조회 종료 일시 */
+      FROM DUAL
+)
+, LOG0 AS (
+    SELECT L.PROGRAM_NAME
+         , L.LOG_TYPE
+         , L.EVENT_DATE
+         , DECODE(L.PROGRAM_NAME, 'PR_SSP_ANL_SHIP_PLAN_40_BALANCE', 1
+                                , 'PR_SSP_ANL_SHIP_CONFIRM_BATCH_40', 2
+                                , 'PR_SSP_ANL_SHIP_PLAN_40', 3
+                                , 'PR_SSP_ANL_INVENTORY_RAW', 4
+                                , 5) AS STEP_NO
+         , COUNT(CASE WHEN L.LOG_TYPE = 'START' THEN 1 END)
+             OVER (PARTITION BY L.PROGRAM_NAME
+                       ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 2)
+                        ROWS UNBOUNDED PRECEDING) AS EXEC_NO
+      FROM SCM_SYS_LOG_BATCH L
+         , PRM
+     WHERE L.EVENT_DATE BETWEEN PRM.P_FROM AND PRM.P_TO
+       AND L.LOG_TYPE IN ('START', 'END', 'ERROR')
+       AND L.PROGRAM_NAME IN ( 'PR_SSP_ANL_SHIP_PLAN_40_BALANCE'
+                             , 'PR_SSP_ANL_SHIP_CONFIRM_BATCH_40'
+                             , 'PR_SSP_ANL_SHIP_PLAN_40'
+                             , 'PR_SSP_ANL_INVENTORY_RAW'
+                             , 'PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40' )
+)
+, RUN AS (
+    SELECT PROGRAM_NAME
+         , STEP_NO
+         , EXEC_NO
+         , MIN(CASE WHEN LOG_TYPE = 'START' THEN EVENT_DATE END) AS START_DT
+         , MAX(CASE WHEN LOG_TYPE <> 'START' THEN EVENT_DATE END) AS END_DT
+         , MAX(CASE WHEN LOG_TYPE = 'ERROR' THEN 'ERROR' END) AS ERR
+      FROM LOG0
+     WHERE EXEC_NO > 0
+     GROUP BY PROGRAM_NAME
+            , STEP_NO
+            , EXEC_NO
+)
+, SEQ1 AS (
+    SELECT R.*
+         , ROUND((END_DT - START_DT) * 86400) AS SEC
+         , COUNT(CASE WHEN STEP_NO = 1 THEN 1 END) OVER (ORDER BY START_DT, STEP_NO ROWS UNBOUNDED PRECEDING) AS BATCH_NO
+      FROM RUN R
+)
+, SEQ2 AS (
+    SELECT S.*
+         , GREATEST(COUNT(CASE WHEN STEP_NO = 2 THEN 1 END) OVER (PARTITION BY BATCH_NO ORDER BY START_DT, STEP_NO ROWS UNBOUNDED PRECEDING), 1) AS CO_NO
+      FROM SEQ1 S
+)
+, FIN AS (
+    SELECT S.*
+         , ROW_NUMBER() OVER (PARTITION BY BATCH_NO, CO_NO ORDER BY START_DT, STEP_NO) AS RN
+         , ROW_NUMBER() OVER (PARTITION BY BATCH_NO ORDER BY START_DT, STEP_NO) AS RN_ALL
+      FROM SEQ2 S
+)
+SELECT CASE WHEN RN_ALL = 1 THEN '40' END AS "사업부"
+     , CASE WHEN RN = 1 THEN DECODE(CO_NO, 1, 'HQ00', 2, 'AZ00', 3, 'NJ00', '확인 필요') END AS COMPANY_ID
+     , PROGRAM_NAME
+     , TO_CHAR(START_DT, 'YYYY-MM-DD HH24:MI:SS') AS "시작"
+     , TO_CHAR(END_DT, 'YYYY-MM-DD HH24:MI:SS') AS "종료"
+     , CASE WHEN SEC IS NOT NULL THEN TO_CHAR(TRUNC(SEC / 60), 'FM9900') || ':' || TO_CHAR(MOD(SEC, 60), 'FM00') END AS "소요시간"
+     , CASE WHEN ERR IS NOT NULL THEN ERR
+            WHEN END_DT IS NULL THEN '종료 로그 없음'
+            ELSE 'OK' END AS "상태"
+  FROM FIN
+ ORDER BY BATCH_NO
+        , START_DT
+        , STEP_NO;

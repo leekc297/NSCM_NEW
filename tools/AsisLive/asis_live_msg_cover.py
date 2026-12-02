@@ -111,6 +111,9 @@ def save_path(mid, hd, tg):
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 AS-IS DB 에 접속하고 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")] or S27
     try: msg = messages()
     except Exception as e: print("[ERROR] AS-IS DB 접속 실패: %s" % str(e)[:200]); return 3

@@ -8,7 +8,8 @@
  */
 import { expect, type Page, type Locator, type Response } from '@playwright/test';
 import * as fs from 'node:fs';
-import { pageReg } from './pagereg';
+import { isStatusSet, isTitleSet, pageReg } from './pagereg';
+import { pickOnly } from './multisel';
 import * as path from 'node:path';
 import * as net from 'node:net';
 import { spawn } from 'node:child_process';
@@ -47,7 +48,7 @@ export async function waitBeUp(tag: string, maxMs = Number(process.env.E2E_BE_WA
   console.log(`[BE 대기] ${tag}: ${Math.round(maxMs / 1000)}초 안에 BE 가 뜨지 않음`); return -1;
 }
 
-export type ProcCall = { url: string; menu: string; sheet: string; btn: string; status: number; rows: number | null; rowsSure?: boolean; done?: boolean; doneAt?: number; ms: number; req?: string; res?: string; body?: string; dur?: number; pre?: string; sets?: Record<string, Record<string, unknown>[]>; at?: string };
+export type ProcCall = { url: string; menu: string; sheet: string; btn: string; status: number; rows: number | null; rowsSure?: boolean; title?: boolean; done?: boolean; doneAt?: number; ms: number; req?: string; res?: string; body?: string; dur?: number; pre?: string; sets?: Record<string, Record<string, unknown>[]>; at?: string };
 
 /** T451: 컬럼 메타 조회 시트 기록(화면 ID별 · 실행 사이 누적 · 시각) — ledger.py 의 사용 시트 판단 근거 */
 function recordMetaSheets(vid: string, menu: string, names: string[]): void {
@@ -69,7 +70,7 @@ export class Nscm {
   /** 2026-10-21: 화면 콘솔 오류·페이지 예외 — 공용 그리드 생성이 Wijmo 단언으로 죽어도(SCP0100 "Unknown property inner") 라벨 누락으로만 보였던 사고. smoke 가 어노테이션 `console` 로 남기고 FAIL 로 세운다 */
   consoleErrors: string[] = [];
   /** 2026-10-26: 이 화면 요청 중 HTTP 5xx(모든 /api/ — 콤보·call-proc·메타) — BE 로그 DB 오류를 이 테스트에 귀속하는 근거 */
-  serverErrors: { url: string; status: number; body?: string }[] = [];
+  serverErrors: { url: string; status: number; method?: string; body?: string }[] = [];
   /** 2026-10-31 사용자 지정 조회조건(users.json screens[<ID>].conds: 라벨 → 값) — openScreen 때 읽고 첫 search() 직전에 1회 적용(SCP0111 Plan Date 20260907 = 데이터 있는 조건) */
   userConds: Record<string, string> = {};
   private userCondsApplied = false;
@@ -87,7 +88,7 @@ export class Nscm {
     const procEnd = (rq: { url(): string }) => { if (isProc(rq.url())) this.pendingProc = Math.max(0, this.pendingProc - 1); };
     page.on('requestfinished', procEnd); page.on('requestfailed', procEnd);
     page.on('request', (rq) => { if (/\/api\//.test(rq.url())) this.reqs.api++; else this.reqs.fe++; });
-    page.on('response', (res: Response) => { if (res.status() >= 500 && /\/api\//.test(res.url())) { const rec = { url: res.url().slice(0, 200), status: res.status(), body: '' }; this.serverErrors.push(rec); res.text().then(t => { rec.body = String(t || '').slice(0, 600); }).catch(() => undefined); } });  // 본문(ORA 코드)으로 '이 화면의' DB 오류인지 가린다(2026-10-29)
+    page.on('response', (res: Response) => { if (res.status() >= 500 && /\/api\//.test(res.url())) { const rec = { url: res.url().slice(0, 200), status: res.status(), method: res.request().method(), body: '' }; this.serverErrors.push(rec); res.text().then(t => { rec.body = String(t || '').slice(0, 600); }).catch(() => undefined); } });  // 본문(ORA 코드)으로 '이 화면의' DB 오류인지 가린다(2026-10-29)
     // 2026-11-20 T451(SCP0005 D1 80행 판정필요): 화면이 실제로 부른 컬럼 메타 시트(/admin/menu/<ID>/column 본문 sheetNm)를 Doc/verify/<VERIFY_ID>/meta_sheets.json 에 모은다.
     //   TO-BE 메타에 API 매핑 이름 시트(route)가 따로 등록된 화면은 원장이 같은 그리드를 두 시트로 세어 'AS-IS 편집 기대 없음'을 남겼다 — ledger.py 가 이 기록으로 쓰지 않는 시트를 가린다
     page.on('request', rq => { try { const mm = /\/admin\/menu\/([^/?]+)\/column(?:\?|$)/.exec(rq.url()); const vid = (process.env.VERIFY_ID || '').toUpperCase(); if (!mm || !vid || process.env.CL_MUTATE) return; let body: Record<string, unknown> = {}; try { body = JSON.parse(rq.postData() || '{}'); } catch { body = {}; } const raw = body.sheetNm ?? body.sheetName ?? (body.data as Record<string, unknown> | undefined)?.sheetNm; const names = (Array.isArray(raw) ? raw : [raw]).map(v => String(v ?? '').trim()).filter(Boolean); if (!names.length) return; recordMetaSheets(vid, decodeURIComponent(mm[1]).toUpperCase(), names); } catch { /* 기록 실패는 측정에 영향 없음 */ } });
@@ -128,7 +129,9 @@ export class Nscm {
           // 2026-11-20 T372(SSP0014 USER_CHECK): SAVE 류가 아닌 작은 응답(저장 전 검증 결과 등)은 본문을 남긴다 — 저장 시험이 서버가 통과시킨 값 목록으로 시험 값을 다시 고른다
           if (rec.req == null) { try { const js = JSON.stringify(j); if (js.length <= 3000) rec.pre = js; } catch { /* ignore */ } }
           const arr = Array.isArray(j) ? j : (j?.data ?? j?.result ?? j?.rows ?? null);
-          rec.rows = Array.isArray(arr) ? arr.length : (arr && typeof arr === 'object' ? Object.values(arr).reduce((n: number, v: unknown) => n + (Array.isArray(v) ? v.length : 0), 0) : null);
+          // 2026-12-02 T791(SSP0005 본 조회 0행인데 O_RESULT_CURSOR [{MSG,CODE}] 1행을 데이터로 세어 rows=1): 조회 응답의 처리 상태 커서(칸이 MSG, CODE 류뿐인 1행)는 행 수에서 뺀다. 저장 응답은 종전대로
+          rec.rows = Array.isArray(arr) ? arr.length : (arr && typeof arr === 'object' ? Object.values(arr).reduce((n: number, v: unknown) => n + (Array.isArray(v) && !(rec.req == null && isStatusSet(v)) ? v.length : 0), 0) : null);
+          rec.title = rec.req == null && isTitleSet(arr);
           // 2026-11-20 B1: 행 수를 확실히 센 응답만 표시(배열, 또는 값이 전부 배열인 객체). 더 깊은 구조는 0 으로 셀 수 있어 조기 판정에 쓰지 않는다
           rec.rowsSure = Array.isArray(arr) || (!!arr && typeof arr === 'object' && Object.values(arr).length > 0 && Object.values(arr).every(v => Array.isArray(v)));
           // 2026-11-03 부가 결과셋(기준월·컷오프 등 작은 셋)을 남긴다 — 시나리오 dynlock 이 화면 자신의 응답값(AS-IS ds.Tables[1] 과 같은 원천)으로 경계를 정한다
@@ -513,6 +516,7 @@ export class Nscm {
     const combo = inItem && (await inItem.count().catch(() => 0)) ? inItem : await this.visibleFirst(this.page.getByRole('combobox'));
     if (!combo) return false;
     const optRx = new RegExp(`^\\s*${escapeRe(code)}(\\s|$|\\b)`);
+    if (item) { const only = await pickOnly(this.page, item, new RegExp(`^\\s*${escapeRe(code)}(\\s|$)`)); if (only !== null) return only; }  // T792 다중 선택 칸 = 그 후보 하나만
     const clr = item ? item.locator('button[aria-label="Clear"]').first() : null;
     const multi = !!clr && (await clr.count().catch(() => 0)) > 0 && (await item!.locator('.MuiChip-root, [class*="MuiAutocomplete-tag"]').count().catch(() => 0)) > 0;
     if (multi) { await item!.hover().catch(() => undefined); await clr!.click({ timeout: 3_000, force: true }).catch(() => undefined); await this.page.waitForTimeout(300); }

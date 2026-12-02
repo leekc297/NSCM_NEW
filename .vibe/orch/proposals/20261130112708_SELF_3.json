@@ -1,0 +1,203 @@
+{
+  "id": "20261130112708_SELF_3",
+  "at": "2026-11-30T11:27:08+09:00",
+  "ms": 1796005628912,
+  "source": "self",
+  "status": "applied",
+  "sig": "반영 뒤 확인 목록 postchecks 을 닫는 기능",
+  "title": "반영 뒤 확인 목록(postChecks)을 닫는 기능",
+  "evidence": "postChecks 를 쓰는 곳 orch-improve.js:702, 읽는 곳 :746·:781. orch-selfcheck, orch-longrun, orch-verify, orchestra, orch-history, orch-worklist 에 0건. 개선안 파일에 status open 확인 항목 60건(11-22~11-30 검색). 이미 끝난 예: 20261128095642_SELF v4, 20261129055511_SELF v4, 20261129055512_SELF v5 의 묶음 89e96eee, 2bcf4e21, 6753fe69 는 work_FACTS.json(10:45)에 없음. 20261129140131_VISION 의 20261128235138_SELF 는 status applied, closedBy longrun. 20261129165758_SELF '미실행.' 조각. run_all 권한 차단 4건(20261123184517_SELF_5, 20261124005702_SELF_4, 20261124012048_SELF, 20261128125457_SELF)",
+  "targets": [
+    "tools/VibeManager/orch-postcheck.js (신규)",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_postcheck.js (신규)",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "전: open 으로 계속 남음. 후: 파일로 잴 수 있는 종류만 닫음(facts 묶음 키 없음, 다른 안의 상태, 반영 시각 뒤 게이트의 run_all 실패 0, 실행할 명령이 없는 조각). 닫은 시각과 근거를 항목과 이력에 남김. 창 다시 로드, CheckList, 기간 경과 항목은 open 유지. 다른 대상 파일의 판정 값은 바꾸지 않음",
+  "verify": "t_orch_postcheck.js: 위 종류별 사례 닫힘, CheckList 와 창 로드 사례 유지. 실제 .vibe 는 쓰지 않고 사본으로 닫힐 목록을 내어 근거를 대조(반영 전 60건 open)",
+  "rollback": "새 파일 2개 삭제, orch-improve.js 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T16:15:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T16:27:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/141개 파일 통과(PASS 2715, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261130_self1615"
+    },
+    {
+      "at": "2026-11-30T16:27:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T16:37:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-postcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T16:37:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤: open 64 → 사본에서 50(닫힘 14: gate 9, facts 3, proposal 1, fragment 1), t_orch_postcheck.js 없음 → ALL PASS(PASS 49), orch-improve.js 문장 위반 1 → 1('orch-improve.js | 문장 183 | 위반 1 | 수식어 1'), orch-postcheck.js 위반 0, node --check 2개 'SYNTAX_OK', 시험 34개(대상 33 + 신규 1) 'files 34 bad 0'. CR 0, 0x08 0 · 변경 15개 파일 · 대상 목록 밖 변경 14개: tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js, Doc/UIDesign/SYS0016/content/design.json, Doc/UIDesign/SYS0016/marked/SYS0016.png, Doc/UIDesign/SYS0019/content/analysis.json",
+      "log": ".vibe\\logs\\2026-11-30T16-27-36_claude_orch.log",
+      "sec": 249,
+      "costUsd": 2.0003234000000005,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orchestra.js",
+        "Doc/UIDesign/SYS0016/content/design.json",
+        "Doc/UIDesign/SYS0016/marked/SYS0016.png",
+        "Doc/UIDesign/SYS0019/content/analysis.json",
+        "Doc/_doc_style/orch-improve.js.style.csv",
+        "Doc/gen/SYS0016/FULLRUN.md",
+        "Doc/gen/SYS0019/FULLRUN.md",
+        "Doc/화면분석서/SYS0019_BatchLog_분석서_v1.0.xlsx",
+        "Doc/화면설계서/SYS0016_NoticeSetup_UI설계서_v1.0.xlsx",
+        "tools/VibeManager/orch-postcheck.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_orch_postcheck.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T16:55:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T16:55:03+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796022929075,
+  "autoFp": "500f0afd6d",
+  "applyStartMs": 1796023654804,
+  "verifyJudge": {
+    "at": "2026-11-30T16:31:49+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261130_self1615",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-postcheck.js"
+  ],
+  "appliedMs": 1796024269001,
+  "synced": [
+    "orch-improve.js",
+    "orch-postcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_postcheck.js tools/VibeManager → ALL PASS(PASS 49, FAIL 0). 반영 전 = 시험 파일 없음. 종류 4개 닫힘과 CheckList, 창 로드, 기간 경과 유지 사례 포함"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "proposals, history.jsonl, work_FACTS.json 을 임시 폴더에 복사해 sweep 실행: open 64 -> 50 closed 14, again 0. 안 작성 때 60건은 측정 시각 차이(16:28 측정 64건). 근거에 적힌 사례(묶음 89e96eee, 2bcf4e21, 6753fe69, 20261128235138_SELF, 조각, run_all 차단 4건) 전부 닫힘 목록에 있음. 대조 뒤 근거 시각 표시 형식만 바꿈(대조 재실행 안 함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-postcheck.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_postcheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: open 64 → 사본에서 50(닫힘 14: gate 9, facts 3, proposal 1, fragment 1), t_orch_postcheck.js 없음 → ALL PASS(PASS 49), orch-improve.js 문장 위반 1 → 1('orch-improve.js | 문장 183 | 위반 1 | 수식어 1'), orch-postcheck.js 위반 0, node --check 2개 'SYNTAX_OK', 시험 34개(대상 33 + 신규 1) 'files 34 bad 0'. CR 0, 0x08 0. 2026-11-30 16:31:27",
+    "note": "기존 시험 파일은 고칠 것이 없어 바꾸지 않음. run_all 전체는 실행하지 않음(VMO 게이트). 실제 .vibe 에 쓰지 않음. orch-improve.js 는 창 다시 로드 뒤 동작함"
+  },
+  "snap": "prop_20261130112708_SELF_3",
+  "effectiveMs": 1796025303045,
+  "effectiveAt": "2026-11-30T16:55:03+09:00"
+}

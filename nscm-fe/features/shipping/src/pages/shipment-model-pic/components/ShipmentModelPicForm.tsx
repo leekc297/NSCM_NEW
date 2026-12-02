@@ -237,6 +237,7 @@ export const ShipmentModelPicForm = ({
                 <InputField
                   disabled={disabled}
                   fullWidth
+                  allowHangul
                   value={sc.userId}
                   onChange={e => set({ userId: e.target.value })}
                 />

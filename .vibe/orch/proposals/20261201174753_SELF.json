@@ -1,0 +1,29 @@
+{
+  "id": "20261201174753_SELF",
+  "at": "2026-12-01T17:47:53+09:00",
+  "ms": 1796114873168,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_testcases.py 저장 대상 테이블과 조회조건 판정이 as is id 대신 화면id 경로를 씀",
+  "title": "make_testcases.py 저장 대상 테이블과 조회조건 판정이 AS-IS ID 대신 화면ID 경로를 씀",
+  "evidence": "tools/Docs/make_testcases.py:149 endpoints.csv 와 265 is_main(c, ...) 가 Doc/asisfacts/screens/<self.ID> 를 씀. 이번 반영 뒤 96행대 P 는 aid. 반영 뒤 SYS0016, SYS0019, SYS0020, SYS0021 tgt 0",
+  "targets": [
+    "tools/Docs/make_testcases.py"
+  ],
+  "before_after": "os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', self.ID) 2곳 → __init__ 에서 self.pack = P 로 둔 값 사용",
+  "verify": "python -B 로 Screen('SYS0020').tgt_tables 와 search_order() 를 전후 비교, DMF0004 와 SCP0096 은 값 같음",
+  "rollback": "tools/Docs/make_testcases.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161442_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "20261130100355_SELF",
+  "at": "2026-11-30T10:03:55+09:00",
+  "ms": 1796000635202,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 실측 잠금 대기 초를 기록하고 속도 묶음 표본에 붙임",
+  "title": "AS-IS 실측 잠금 대기 초를 기록하고 속도 묶음 표본에 붙임",
+  "evidence": "입력 P1 2개. asis_live_run.py:238 은 '[대기] 다른 AS-IS 실측 실행 중' 문구만 내고 대기 초를 남기지 않음. SCP0028 로그 872~877행 6줄, SSP0014 로그 868~871행 4줄. 소요 869초와 349.5초 중 대기 값 미확인",
+  "targets": [
+    "tools/AsisLive/asis_live_run.py",
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 대기와 실측이 한 소요로 섞임. 후: acquire_lock 이 대기가 1초 넘으면 Doc/asislive/_lock_wait.csv 에 시각, 잠금 종류, 실행 인자, 대기 초, 소유 프로세스 1행을 남기고(쓰기 실패는 실측 계속) chkspeed_scan 의 P1 은 그 실행 시간대에 화면ID 가 인자에 있는 행의 대기 합을 samples 에 덧붙임. P1 기준과 건수, 잠금 순서, 600초 제한은 그대로",
+  "verify": "1) 잠금 파일을 먼저 만든 임시 폴더에서 acquire_lock 이 대기 초 1행을 쓰는 단위 확인 2) chkspeed_scan --selftest 에 대기 합 표시 시험 추가 ALL PASS 3) engine_selfcheck.py PASS 4) 다음 동시 CheckList 로그의 대기 줄 수와 기록 초 대조(그 전 효과 미측정)",
+  "rollback": "두 파일을 .bak_<날짜>_orch 로 되돌리고 Doc/asislive/_lock_wait.csv 는 남겨 둠",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "SCP0028, SSP0014 11-25 2화면이 같은 잠금에서 대기. 재발 기록 미확인",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T10:09:16+09:00",
+      "by": "S-B",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T10:11:18+09:00",
+      "by": "S-B",
+      "what": "반영 완료(세션 직접 보완) · asis_live_run.py note_lock_wait, chkspeed_scan.py lock_wait. 임시 폴더 단위 확인 4건, chkspeed_scan selftest ALL PASS, engine_selfcheck PASS. 실측 실행 효과 미측정. 백업 .bak_20261130_sb"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "P1|SCP0028,SSP0014|lockwait",
+  "kind": "fix",
+  "claimedBy": "S-B",
+  "waitNote": "",
+  "appliedMs": 1796001078548
+}

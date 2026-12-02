@@ -1,0 +1,156 @@
+{
+ "layout": [{"file": "captures/SYS0012.png", "title": "Auth Approval 메인 화면", "areas": [
+  {"no": 1, "x": 0.793, "y": 0.111, "name": "메뉴 경로, Search Area", "desc": ["Authority > Auth Mgmt > Auth Approval", "Search Area 로 조회 조건을 접고 펼침"]},
+  {"no": 2, "x": 0.14, "y": 0.156, "name": "조회 조건", "desc": ["1행 Div, User ID(Name), Department, Approval Result", "2행 Request Date. 필수 표시", "캡처는 Approval Result 가 ALL 인 조회 결과"]},
+  {"no": 3, "x": 0.912, "y": 0.199, "name": "Search(F5)", "desc": ["신청 목록 조회"]},
+  {"no": 4, "x": 0.165, "y": 0.247, "name": "건수", "desc": ["조회한 행 수. 캡처는 5건"]},
+  {"no": 5, "x": 0.812, "y": 0.247, "name": "툴바", "desc": ["Approve, Reject", "Sort(F3), Filter(F4), Excel"]},
+  {"no": 6, "x": 0.14, "y": 0.43, "name": "신청 목록", "desc": ["체크 칸과 컬럼 13개", "캡처 5건은 APPROVED 라 체크 칸이 흐리게 보임"]}
+ ]}],
+ "popups": [
+  {"ids": ["TP001"], "name": "Reject Reason", "entry": "행 체크 뒤 Reject 버튼", "desc": ["Reason 여러 줄 입력칸과 Save, Close 버튼. 폭 600, 입력칸 높이 320", "입력한 사유는 체크한 행 전체의 REJECT_REASON 에 들어감", "팝업 캡처 없음. 소스로 확인함"]}
+ ],
+ "conditions": [
+  {"place": "기본", "name": "Div", "type": "콤보(단일)", "required": false, "default": "ALL", "source": "콤보 MyDivision. 맨 위에 ALL 추가", "behavior": "ALL 이면 Division 조건 없이 조회. 다른 조건과 연동 없음. EE 계열은 목록에 없음"},
+  {"place": "기본", "name": "User ID(Name)", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "사용자 ID 또는 이름에 들어 있는 행. 대소문자 구분 없음. 앞뒤 공백을 빼지 않음"},
+  {"place": "기본", "name": "Department", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "SSO 부서 이름에 들어 있는 행. 유효 부서 이름이 없으면 부서 ID 로 찾음"},
+  {"place": "기본", "name": "Approval Result", "type": "콤보(단일)", "required": false, "default": "REQUEST", "source": "화면 고정 값 ALL, REQUEST, APPROVED, REJECTED", "behavior": "ALL 은 REQUESTING, APPROVED, REJECT 행. 결과가 빈 행과 ERROR END 행은 나오지 않음"},
+  {"place": "기본", "name": "Request Date", "type": "기간", "required": true, "default": "1개월 전 ~ 오늘", "source": "브라우저 날짜", "behavior": "CREATION_DATE 기준, 종료일 당일 포함. 종료일은 시작일 이후만 선택. 지우면 이전 값으로 돌아감"}
+ ],
+ "functions": [
+  {
+   "category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Auth Approval", "when": "",
+   "checks": [],
+   "steps": [
+    "탭을 처음 열 때 저장된 조회 조건과 시트 main 의 컬럼 메타를 받음",
+    "Div 콤보를 채움",
+    "조건 처음 값(REQUEST, 1개월 전 ~ 오늘)으로 바로 조회함",
+    "저장된 조회 조건은 조회를 시작한 뒤 조건 칸에 들어감. 다시 Search 해야 결과에 반영됨",
+    "이미 연 탭으로 돌아오면 조건 값과 컬럼 메타를 유지함"
+   ],
+   "proc": ["PKG_SYS0012.P_SYS0012_GET_APPROVAL_LIST"],
+   "result": ["승인 대기 행 표시. 체크된 행 없음"],
+   "diff": "", "ids": []
+  },
+  {
+   "category": "조회", "name": "신청 목록 조회", "trigger": "Search(F5) 버튼, F5", "when": "버튼 권한 SEARCH",
+   "checks": [],
+   "steps": [
+    "조건 칸의 값을 조회 조건으로 정함. 칸 값을 바꾸는 것만으로는 조회하지 않음",
+    "컬럼 메타를 다시 받고 목록을 조회함",
+    "서버가 배포 시스템 구분을 넣음. NSCM 은 GROUP_ID 가 SPMS 로 시작하는 신청을 뺌. SPMS 는 그 신청만 조회",
+    "SSO 사용자, 유효 부서, 권한 그룹 이름을 붙임. 이름은 SSO, SCM 사용자, 사용자 ID 순으로 찾음",
+    "CREATION_DATE 내림차순, USER_ID 순으로 정렬함",
+    "시작일이 종료일보다 늦어도 막지 않음. 이때 0건임"
+   ],
+   "proc": ["PKG_SYS0012.P_SYS0012_GET_APPROVAL_LIST"],
+   "result": ["목록과 건수를 새로 표시", "APPROVED, REJECT 행에만 Approval Date 표시"],
+   "diff": "Div 목록은 사용자의 Division 권한에 따라 다름. ALL 의 조회 범위는 사용자와 관계없이 같음",
+   "ids": ["TB003", "TE001", "TE003", "TE004", "TE005", "TE006"]
+  },
+  {
+   "category": "입력, 편집", "name": "행 체크", "trigger": "행 체크 칸, 머리글 체크 칸", "when": "STATUS 가 REQUEST 인 행",
+   "checks": [],
+   "steps": [
+    "셀 입력 불가. 체크만 가능",
+    "REQUEST 가 아닌 행은 그릴 때 체크를 풀고 체크 칸을 누르지 못하게 함",
+    "REQUEST 가 아닌 행을 선택하면 선택 변경 취소 값을 넣음. 화면 선택이 막히는지는 미확인",
+    "머리글 체크는 공통 그리드 기능. 스크롤 밖 처리 완료 행과 필터로 숨긴 행의 체크 상태는 미확인"
+   ],
+   "proc": [], "result": ["체크한 행이 Approve, Reject 대상이 됨"],
+   "diff": "", "ids": ["TE007", "TE008"]
+  },
+  {
+   "category": "저장", "name": "승인", "trigger": "Approve 버튼", "when": "버튼 권한 APPROVE. 버튼은 권한과 관계없이 표시하고 서버가 확인함",
+   "checks": [
+    {"ids": ["TM001"], "cond": "체크한 행이 없거나 REQUEST_ID 가 있는 행이 없음", "action": "저장하지 않음"},
+    {"ids": ["TM002"], "cond": "체크한 행에 APPROVED 또는 REJECTED 가 있음", "action": "저장하지 않음"},
+    {"ids": ["TM003"], "cond": "승인 성공", "action": "알림을 띄우고 다시 조회함"},
+    {"ids": ["TM004"], "cond": "승인 실패", "action": "서버 문구 창을 띄우고 다시 조회함. 문구가 없으면 이 메시지"}
+   ],
+   "steps": [
+    "체크한 행의 REQUEST_ID 만 보냄. 승인 여부는 묻지 않음",
+    "신청 행을 APPROVED, 승인자는 로그인 사용자, 반려 사유는 NULL 로 바꿈. 현재 결과는 확인하지 않음",
+    "그룹 소속이 없으면 추가하고 있으면 USE_YN 을 Y 로 바꿈. 그룹 마스터에 없는 그룹은 뺌",
+    "Division 권한이 없으면 UNIT_TP_CD D, UPPR_UNIT_ID '-' 로 추가함. 있는 행은 바꾸지 않음",
+    "EDIT_YN 은 그룹 ID 에 VIEWER 가 있으면 N, 그 외 Y",
+    "GUEST 외 사용 그룹이 있으면 GUEST 소속을 USE_YN N 으로 바꿈",
+    "전체를 한 번에 확정함. DB 오류면 전체를 취소하고 서버가 오류 원문을 저장 실패 문구로 바꿈"
+   ],
+   "proc": ["PKG_SYS0012.P_SYS0012_APPROVE"],
+   "result": ["Approval Result 가 APPROVED 로 바뀜. 조건이 REQUEST 면 목록에서 빠짐", "SYS0011 My Authority List 에 승인 결과가 나옴"],
+   "diff": "ADMIN, DM ADMIN, SCM PI Admin 만 저장됨. DM Viewer 는 APPROVE 권한 없음",
+   "ids": ["TB001"]
+  },
+  {
+   "category": "팝업", "name": "반려 사유 입력", "trigger": "Reject 버튼", "when": "버튼 권한으로 숨기지 않음",
+   "checks": [
+    {"ids": ["TM006"], "cond": "체크한 행이 없음", "action": "팝업을 열지 않음"},
+    {"ids": ["TM002"], "cond": "체크한 행에 APPROVED 또는 REJECTED 가 있음", "action": "팝업을 열지 않음"},
+    {"ids": ["TM005"], "cond": "Save 때 앞뒤 공백을 뺀 사유가 비어 있음", "action": "저장하지 않고 팝업을 유지함"}
+   ],
+   "steps": [
+    "체크한 행을 반려 대상으로 정하고 팝업을 엶",
+    "Reason 을 입력하고 Save 를 누르면 앞뒤 공백을 뺀 값으로 반려 저장을 실행함",
+    "Save 를 누르면 저장 결과를 기다리지 않고 입력칸을 비움",
+    "Close 는 저장하지 않고 팝업을 닫음. 다시 열면 빈 입력칸임"
+   ],
+   "proc": [], "result": ["저장에 성공하면 팝업이 닫힘. 실패하면 사유가 지워진 채 열려 있음"],
+   "diff": "", "ids": ["TE009", "TE010", "TE011"]
+  },
+  {
+   "category": "저장", "name": "반려", "trigger": "Reject Reason 팝업의 Save 버튼", "when": "버튼 권한 REJECT. 저장 때 서버가 확인함",
+   "checks": [
+    {"ids": ["TM005"], "cond": "넘어온 사유가 비어 있음", "action": "저장하지 않음"},
+    {"ids": ["TM006"], "cond": "REQUEST_ID 가 있는 행이 없음", "action": "저장하지 않음"},
+    {"ids": ["TM007"], "cond": "반려 성공", "action": "알림을 띄우고 팝업을 닫음"},
+    {"ids": ["TM004"], "cond": "반려 실패", "action": "서버 문구 창을 띄움. 문구가 없으면 이 메시지. 다시 조회하지 않음"}
+   ],
+   "steps": [
+    "행마다 REQUEST_ID 와 같은 사유를 REJECT_REASON 으로 보냄",
+    "신청 행을 REJECT, 승인자는 로그인 사용자, 반려 사유는 입력값으로 바꿈. 현재 결과는 확인하지 않음",
+    "같은 그룹, 사용자, Division 의 UNIT_TP_CD D 권한 행을 삭제함. Division 이 비었거나 '/' 면 뺌",
+    "그 그룹에 남은 권한 행이 없으면 그룹 소속을 USE_YN N 으로 바꿈",
+    "전체를 한 번에 확정함. DB 오류면 전체를 취소함",
+    "성공하면 탭의 조회를 다시 실행함"
+   ],
+   "proc": ["PKG_SYS0012.P_SYS0012_REJECT"],
+   "result": ["Approval Result 가 REJECTED 로 바뀌고 Reject Reason 표시. 조건이 REQUEST 면 목록에서 빠짐"],
+   "diff": "ADMIN, DM ADMIN, SCM PI Admin 만 저장됨. DM Viewer 는 REJECT 권한 없음",
+   "ids": ["TB002", "TE002"]
+  },
+  {
+   "category": "화면 공통", "name": "정렬, 필터, 엑셀, 조건 접기", "trigger": "Sort(F3), Filter(F4), Excel 버튼, Search Area", "when": "F3, F4 키는 그리드에 커서가 있을 때",
+   "checks": [],
+   "steps": [
+    "Sort, Filter 는 머리글 정렬, 필터를 켜고 끔",
+    "Excel 은 목록을 AuthApproval 이름으로 내려받음",
+    "Search Area 를 끄면 조회 조건을 숨김. F5 조회는 그대로 됨",
+    "Insert, Delete, Save, Condition, Reset Condition, Manual, Upload 는 표시하지 않음"
+   ],
+   "proc": [], "result": ["목록에만 적용됨"],
+   "diff": "", "ids": []
+  }
+ ],
+ "excluded": {},
+ "grids": {
+  "main": {
+   "title": "신청 목록",
+   "summary": ["신청 1건(사용자, 그룹, Division, Plant)이 1행", "CREATION_DATE 내림차순, USER_ID 순", "맨 앞 행 머리글이 체크 칸. 행 번호는 표시하지 않음", "그리드 전체 입력 불가. 고정 컬럼 없음"],
+   "groups": [
+    {"name": "신청자", "edit": "입력 불가", "columns": ["USER_ID", "USER_NAME", "COMPANY_ID", "WORKING_NAME", "SSO_LOCATE", "DEPARTMENT"], "rule": "USER_ID 외에는 SSO 정보. SSO 정보가 없으면 USER_NAME 만 SCM 사용자에서 채움"},
+    {"name": "신청 권한", "edit": "입력 불가", "columns": ["AUTHORITY", "DIVISION_ID", "REQUEST_DATE"], "rule": "SYS0011 에서 신청한 그룹, Division, 일시"},
+    {"name": "승인 결과", "edit": "입력 불가", "columns": ["STATUS", "APPROVED_BY", "APPROVED_DATE", "REASON"], "rule": "Approve, Reject 가 저장한 값"}
+   ],
+   "notes": {
+    "DEPARTMENT": "유효 부서 이름. 없으면 부서 ID",
+    "AUTHORITY": "그룹 이름. 그룹 마스터에 없으면 GROUP_ID",
+    "REQUEST_DATE": "수정 시각이 신청 시각보다 늦으면 수정 시각을 표시함",
+    "STATUS": "REQUESTING 은 REQUEST, REJECT 는 REJECTED 로 바꿔 표시",
+    "APPROVED_BY": "APPROVAL_USER. 비면 LAST_UPDATED_BY",
+    "APPROVED_DATE": "APPROVED, REJECT 행만 LAST_UPDATE_DATE 를 분까지 표시"
+   },
+   "unused": ""
+  }
+ }
+}

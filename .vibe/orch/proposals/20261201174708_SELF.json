@@ -1,0 +1,29 @@
+{
+  "id": "20261201174708_SELF",
+  "at": "2026-12-01T17:47:08+09:00",
+  "ms": 1796114828898,
+  "source": "self",
+  "status": "pending",
+  "sig": "lookup_migrate.py gen 을 _inputs.json 없이 실행하면 if_stock_check 상세가 제외되지 않음",
+  "title": "lookup_migrate.py gen 을 _inputs.json 없이 실행하면 IF_STOCK_CHECK 상세가 제외되지 않음",
+  "evidence": "quick.json 2162~2166행의 exclude 기본값 IF_STOCK_CHECK. lookup_migrate.py load_spec 106~108행은 _inputs.json 이 없으면 exclude 를 빈 목록으로 둠. lookup_merge_gen.py 84~86행 주석: 포함하면 123묶음 중 14묶음이 2행. gen 을 _inputs.json 없이 돌려 보지는 않음",
+  "targets": [
+    "tools/Analysis/lookup_migrate/lookup_migrate.py"
+  ],
+  "before_after": "_inputs.json 에 exclude 항목이 없으면 빈 목록 → quick.json lookupmig exclude 의 default 값을 씀. exclude 를 빈 값으로 저장한 입력은 빈 목록 유지",
+  "verify": "_inputs.json 없는 단위로 gen 을 실행해 2/4 파일 상세 조건에 IF_STOCK_CHECK 제외가 있는지 확인",
+  "rollback": "lookup_migrate.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130205952_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

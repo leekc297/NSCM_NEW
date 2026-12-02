@@ -1,0 +1,21 @@
+{
+  "id": "SYS0020",
+  "task": "UD.build.design",
+  "scope": "none",
+  "note": "ui_design.py build SYS0020 --part design",
+  "start": "2026-11-30T16:46:24+09:00",
+  "end": "2026-11-30T16:46:26+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "chain",
+  "label": "UI 설계서 Excel 생성과 결과 검사",
+  "text": "",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261130_115214",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-46-24_SYS0020_184_UI_____Excel__________.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

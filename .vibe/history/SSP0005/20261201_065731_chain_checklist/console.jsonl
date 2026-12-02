@@ -1,0 +1,123 @@
+{"t":1796075851125,"m":{"type":"fb","state":"start","id":4,"runId":"SSP0005_1796075851121","title":"🔎 CheckList 전체기능 재점검","screen":"SSP0005","steps":[{"no":1,"name":"1. CheckList 측정","kind":"task","optional":false},{"no":2,"name":"2. 문서 1판","kind":"task","optional":false}],"md":"Doc/gen/SSP0005/FULLRUN.md"}}
+{"t":1796075851125,"m":{"type":"out","stream":"task","text":"\n🚀 체인 시작: 🔎 CheckList 전체기능 재점검 · SSP0005 · 2단계 (조건이 맞으면 최대 7단계 추가)\n","cls":"cmd"}}
+{"t":1796075851127,"m":{"type":"out","stream":"task","text":"\n── [1/2] 1. CheckList 측정\n","cls":"cmd"}}
+{"t":1796075851128,"m":{"type":"fb","state":"step","id":4,"no":1,"status":"RUN"}}
+{"t":1796075852776,"m":{"type":"out","stream":"task","text":"🔌 선행 확인: BE 8080 · FE 5173 기동 중(LISTEN)\n","cls":"ok"}}
+{"t":1796075853639,"m":{"type":"chat","role":"meta","text":"🔌 E2E 선행: BE·FE 기동 확인"}}
+{"t":1796075853664,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0005 --no-docs\n","cls":"cmd"}}
+{"t":1796075854271,"m":{"type":"out","stream":"task","text":"[작업 1/2] CheckList 전체(run_verify)\n","cls":""}}
+{"t":1796075854272,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SSP0005\n","cls":""}}
+{"t":1796075861736,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 06:57:33 · 7.8s · rc=0\n","cls":""}}
+{"t":1796075861743,"m":{"type":"out","stream":"task","text":"[selfcheck] quick · 7.6초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)\n","cls":""}}
+{"t":1796075861743,"m":{"type":"out","stream":"task","text":"[selfcheck] PASS → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796075861743,"m":{"type":"out","stream":"task","text":"[재개 거부] SSP0005: 재개 신호 없음(VM_RESUME=1, --resume 없음) → 처음부터 실행\n","cls":""}}
+{"t":1796075862011,"m":{"type":"out","stream":"task","text":"[VM_INNER] run_verify run_id=20261201065742\n","cls":""}}
+{"t":1796075863777,"m":{"type":"out","stream":"task","text":"== 화면 소스 Download & Merge SSP0005 · DB MODE · 대상 nscm-fe/features/shipping/src/pages/shipment-working-day · 2026-12-01 06:57:43 ==\n","cls":""}}
+{"t":1796075863778,"m":{"type":"out","stream":"task","text":"[세부 1/2] 공통 최신 받기 + 파일별 판정(미리보기 · 파일 변경 없음)\n","cls":""}}
+{"t":1796075864151,"m":{"type":"out","stream":"task","text":"⬇️ git fetch https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git (계정 gyucheollee297) …\n","cls":""}}
+{"t":1796075866827,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866827,"m":{"type":"out","stream":"task","text":"기준선 6f99270c0 → 최신 651891b2f 2026-11-30 18:02 eunjoo_hwang feat(SCP0126): 셀 콤보 드롭다운 화살표 — 상주 DataMap 전환 · 신규 커밋 100\n","cls":""}}
+{"t":1796075866827,"m":{"type":"out","stream":"task","text":"[FE] 대상 0건 분류 중 …\n","cls":""}}
+{"t":1796075866827,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"     14  동일\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 0 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 14 · 결정 대기 0\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 0 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075867103,"m":{"type":"out","stream":"task","text":"미리보기 → C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261201_065743.md\n","cls":""}}
+{"t":1796075867115,"m":{"type":"out","stream":"task","text":"[OK] SSP0005 화면 소스 최신 — 공통 651891b2f 2026-11-30 18:02 eunjoo_hwang feat(SCP0126): 셀 콤보  과 같음(파일 14건)\n","cls":""}}
+{"t":1796075867128,"m":{"type":"out","stream":"task","text":"== UI CheckList SSP0005 (AS-IS SSP0005) ==\n","cls":""}}
+{"t":1796075867128,"m":{"type":"out","stream":"task","text":"[시간] screen_sync.py · 시작 06:57:43 · 3.4s · rc=0\n","cls":""}}
+{"t":1796075871805,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:57:47 진입 확인 작업자 1 · CPU 38.1% · 여유 메모리 4357MB · claude 20개 2334MB · node 10개 · 브라우저 22개 1142MB · java 2002MB\n","cls":""}}
+{"t":1796075875247,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075875248,"m":{"type":"out","stream":"task","text":"Running 1 test using 1 worker\n","cls":""}}
+{"t":1796075875248,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075885175,"m":{"type":"out","stream":"task","text":"[진입 확인] SSP0005 열림 · http://127.0.0.1:5173/view/SSP0005\n","cls":""}}
+{"t":1796075885363,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_open.spec.ts:15:7 › 진입 확인 SSP0005 @open › 화면 열기 1회 (4.7s)\n","cls":""}}
+{"t":1796075886147,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075886147,"m":{"type":"out","stream":"task","text":"  1 passed (11.3s)\n","cls":""}}
+{"t":1796075886169,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 18.9s · 열림\n","cls":""}}
+{"t":1796075886169,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 시작 06:57:47 · 19.0s · rc=0\n","cls":""}}
+{"t":1796075887007,"m":{"type":"out","stream":"task","text":"[DB 감시] 실행 중(pid 33860)\n","cls":""}}
+{"t":1796075887008,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075887008,"m":{"type":"out","stream":"task","text":"[단계1/8] 사전 작업(DB·Fact Pack·메타·스펙·smoke)\n","cls":""}}
+{"t":1796075888257,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075888257,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\prereq.py SSP0005 --asis SSP0005\n","cls":""}}
+{"t":1796075888341,"m":{"type":"out","stream":"task","text":"== UI CheckList 사전 작업 점검 SSP0005 (AS-IS SSP0005)\n","cls":""}}
+{"t":1796075888341,"m":{"type":"out","stream":"task","text":"  $ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\DbConn\\probe.py\n","cls":""}}
+{"t":1796075889383,"m":{"type":"out","stream":"task","text":"    [OK] asis: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV — DB=LGCE_SCMDEV server=zio now=2026-12-01 06:58:08 · SP 2456 (0.5s)\n","cls":""}}
+{"t":1796075889383,"m":{"type":"out","stream":"task","text":"    [OK] tobe: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 — DB=ZIOUI1 host=localhost schema=SCM_MGR now=2026-12-01 06:58:09 · PKG/PROC 1123 · 사용 메뉴 183 (0.4s)\n","cls":""}}
+{"t":1796075889383,"m":{"type":"out","stream":"task","text":"    리포트: C:\\Projects\\NSCM\\Doc\\db\\probe_20261201_065809.md\n","cls":""}}
+{"t":1796075889384,"m":{"type":"out","stream":"task","text":"[세부 1/10] DB 접속(AS-IS MSSQL · TO-BE Oracle) — OK\n","cls":""}}
+{"t":1796075889384,"m":{"type":"out","stream":"task","text":"[OK] DB 접속(AS-IS MSSQL · TO-BE Oracle) — 전부 접속\n","cls":""}}
+{"t":1796075889384,"m":{"type":"out","stream":"task","text":"[세부 2/10] AS-IS Fact Pack(SSP0005) — OK\n","cls":""}}
+{"t":1796075889384,"m":{"type":"out","stream":"task","text":"[OK] AS-IS Fact Pack(SSP0005) — controls.csv, actions.csv, files.csv, endpoints.csv 있음\n","cls":""}}
+{"t":1796075889384,"m":{"type":"out","stream":"task","text":"  $ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\DbConn\\export_tobe_meta.py\n","cls":""}}
+{"t":1796075901378,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:58:17 pre 작업자 1 · CPU 28.2% · 여유 메모리 6793MB · claude 20개 2290MB · node 5개 · 브라우저 22개 1142MB · java 2103MB\n","cls":""}}
+{"t":1796075925174,"m":{"type":"out","stream":"task","text":"      division.csv  14행\n","cls":""}}
+{"t":1796075925174,"m":{"type":"out","stream":"task","text":"      unit_auth.csv  25083행\n","cls":""}}
+{"t":1796075925174,"m":{"type":"out","stream":"task","text":"      tables.csv  7438행\n","cls":""}}
+{"t":1796075925174,"m":{"type":"out","stream":"task","text":"      columns.csv  19117행\n","cls":""}}
+{"t":1796075925174,"m":{"type":"out","stream":"task","text":"      procs_catalog.csv  2173행\n","cls":""}}
+{"t":1796075925174,"m":{"type":"out","stream":"task","text":"    완료: C:\\Projects\\NSCM\\Doc\\tobefacts\\db  (성공 17 / 실패 0)\n","cls":""}}
+{"t":1796075925176,"m":{"type":"out","stream":"task","text":"[세부 3/10] TO-BE DB 메타(Doc/tobefacts/db) — DONE\n","cls":""}}
+{"t":1796075925177,"m":{"type":"out","stream":"task","text":"[DONE] TO-BE DB 메타(Doc/tobefacts/db) — 20시간 지난 메타 → 다시 export · rc=0 · 16s · _meta.csv 1564행 proc_params.csv 8825행 sheet_columns.csv 17288행 sheet_measures.csv 1763행 combo_sql.csv 750행 menu.csv 219행 msg_master.csv 5264행 btn_auth.csv 15161행 \n","cls":""}}
+{"t":1796075925177,"m":{"type":"out","stream":"task","text":"[세부 4/10] TO-BE 화면 인덱스(Doc/tobefacts/screens) — OK\n","cls":""}}
+{"t":1796075925177,"m":{"type":"out","stream":"task","text":"[OK] TO-BE 화면 인덱스(Doc/tobefacts/screens) — nscm-fe\\features\\shipping\\src\\pages\\shipment-working-day · 인덱스 최신\n","cls":""}}
+{"t":1796075925177,"m":{"type":"out","stream":"task","text":"[세부 5/10] FE 대조표(__asis-mapping__.md) — OK\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[OK] FE 대조표(__asis-mapping__.md) — nscm-fe\\features\\shipping\\src\\pages\\shipment-working-day\\__asis-mapping__.md\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[세부 6/10] 조회조건 기준표(search_cond.csv) — OK\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[OK] 조회조건 기준표(search_cond.csv) — 화면 행 있음\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[세부 7/10] 골든 케이스(golden_cases.csv) — OK\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[OK] 골든 케이스(golden_cases.csv) — 4건 있음\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[세부 8/10] E2E plan(Doc/gen/<ID>/e2e_plan.json) — OK\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"[OK] E2E plan(Doc/gen/<ID>/e2e_plan.json) — 있음\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"  $ node C:\\Projects\\NSCM\\tools\\E2E\\gen-e2e.js SSP0005\n","cls":""}}
+{"t":1796075925178,"m":{"type":"out","stream":"task","text":"    SSP0005 테스트 모드 admin (users.json screens) → 계정 1: kijung03.kim\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"      SSP0005 → SSP0005  smoke/crud(read-only)/auth(1계정)/authcrud(기대 있음 1계정)  메타컬럼 Y\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"    스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projects\\NSCM\\Doc\\e2e\\specs  (계정×DIV 매트릭스 1행 · 색인 전체 29화면/35행)\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"      ⚠ SSP0005: 명부(users.json admins)에 SSP ADMIN 계정이 없어 ADMIN 검증 생략\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"[세부 9/10] E2E 스펙(Doc/e2e/specs/<ID>.*) — DONE\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"[DONE] E2E 스펙(Doc/e2e/specs/<ID>.*) — rc=0 · 0s · SSP0005 테스트 모드 admin (users.json screens) → 계정 1: kijung03.kim SSP0005 → SSP0005 smoke/crud(read-only)/auth(1계정)/authcrud(기대 있음 1계정) 메타컬럼 Y 스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projec\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"  $ cmd /c C:\\Projects\\NSCM\\tools\\E2E\\run-e2e.cmd smoke SSP0005\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"      code: 'UNKNOWN',\n","cls":""}}
+{"t":1796075925179,"m":{"type":"out","stream":"task","text":"      syscall: 'open',\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"      path: 'C:\\\\Projects\\\\NSCM\\\\Doc\\\\e2e\\\\specs\\\\SSP0005.plan.json'\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"    }\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"    \n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"    Node.js v24.22.2\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"[세부 10/10] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — FAIL\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node:internal/modules/cjs/\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"== 사전 작업 {'OK': 7, 'DONE': 2, 'FAIL': 1} → C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\prereq.json\n","cls":""}}
+{"t":1796075925180,"m":{"type":"out","stream":"task","text":"[시간] prereq.py · 시작 06:58:08 · 28.7s · rc=6\n","cls":""}}
+{"t":1796075925181,"m":{"type":"out","stream":"task","text":"[FAIL] 사전 작업 미충족 — Doc/verify/SSP0005/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n","cls":""}}
+{"t":1796075925181,"m":{"type":"out","stream":"task","text":"[부하 기록 요약] 표본 2개(30초마다, 미측정 0개) · CPU 중앙값 33.1% 최대 38.1% · 여유 메모리 최소 4357MB 중앙값 5575MB · 3072MB 미만 표본 0개 · claude 최대 20개 2334MB · 기록 Doc\\verify\\SSP0005\\e2e\\load_samples.csv\n","cls":""}}
+{"t":1796075925181,"m":{"type":"out","stream":"task","text":"[시간] 단계 pre 끝 · 0.5분\n","cls":""}}
+{"t":1796075925181,"m":{"type":"out","stream":"task","text":"[WARN] 시간 기록 빈틈: E2E 시험 1건이 돌았는데 e2e 단계 행 없음(단계 밖 0.0분)\n","cls":""}}
+{"t":1796075925181,"m":{"type":"out","stream":"task","text":"[시간] 단계별 도구 시간 합 — pre 1.0분 · 전체 1.0분 → Doc\\verify\\SSP0005\\_timing.csv\n","cls":""}}
+{"t":1796075925181,"m":{"type":"out","stream":"task","text":"[시간] 단계별 실제 경과 — pre 0.5분 · 합 0.5분\n","cls":""}}
+{"t":1796075925182,"m":{"type":"out","stream":"task","text":"[시간] 실제 경과 1.1분 · 단계 밖(기록 없음) 0.6분\n","cls":""}}
+{"t":1796075925182,"m":{"type":"out","stream":"task","text":"[INFO] 시험 데이터 구간 잠금 해제 — _run.dbwin.SSP0005.lock\n","cls":""}}
+{"t":1796075925182,"m":{"type":"out","stream":"task","text":"[시간] checklist:측정(전체) · 시작 06:57:33 · 63.2초 · rc=6\n","cls":""}}
+{"t":1796075925182,"m":{"type":"out","stream":"task","text":"[작업 2/2] 미검증 분류(unverified_resolve)\n","cls":""}}
+{"t":1796075925183,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\unverified_resolve.py SSP0005\n","cls":""}}
+{"t":1796075925183,"m":{"type":"out","stream":"task","text":"== 미검증 해소 1단계(분류·자동 재측정) SSP0005 · 라운드 1 · 2026-12-01 06:58:37 ==\n","cls":""}}
+{"t":1796075925183,"m":{"type":"out","stream":"task","text":"[세부 1/3] 분류: 미검증 83행 · 담당 집계 83\n","cls":""}}
+{"t":1796075925184,"m":{"type":"out","stream":"task","text":"[세부 2/3] 자동 재측정\n","cls":""}}
+{"t":1796075925184,"m":{"type":"out","stream":"task","text":"[해소 원장] 새로 고정: 195행 · Doc/verify/SSP0005/unverified_worklist.csv\n","cls":""}}
+{"t":1796075925184,"m":{"type":"out","stream":"task","text":"[세부 3/3] 기록: 미검증 83 → 83행, 처리 대상 112(AI 판정 검토가 가린 엔진 보완 대상 112 포함), 사람 확인 0, 결정 목록 0(판단 행 중 AI 검토로 결론 안 남 0), 집계 83\n","cls":""}}
+{"t":1796075925184,"m":{"type":"out","stream":"task","text":"@@LINK 📋 미검증 분류|C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\unverified_triage.md\n","cls":""}}
+{"t":1796075925184,"m":{"type":"out","stream":"task","text":"[WARN] 처리 대상 112행 · 직전 처리 대상 110행 중 풀린 행 0 — 반복 중단, 남은 행은 원인·결정 목록으로 보고\n","cls":""}}
+{"t":1796075925184,"m":{"type":"out","stream":"task","text":"[ERROR] 미검증 처리 대상 112행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n","cls":""}}
+{"t":1796075925185,"m":{"type":"out","stream":"task","text":"[시간] checklist:미검증 분류 · 시작 06:58:36 · 0.2초 · rc=0\n","cls":""}}
+{"t":1796075925185,"m":{"type":"out","stream":"task","text":"[INFO] 미검증 83행 · 처리 대상 112 · 사람 확인 0 · 결정 목록 0 · 보완 대기 0 · 집계 83\n","cls":""}}
+{"t":1796075925201,"m":{"type":"out","stream":"task","text":"■ 종료 exit 6, 로그 .vibe\\logs\\2026-12-01T06-57-33_SSP0005_5_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"bad"}}
+{"t":1796075925250,"m":{"type":"out","stream":"task","text":"✖ 실패 원인(로그의 [FAIL]/[ERROR] 줄):\n   [FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n   [FAIL] 사전 작업 미충족 — Doc/verify/SSP0005/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n   [ERROR] 미검증 처리 대상 112행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n","cls":"bad"}}
+{"t":1796075925250,"m":{"type":"chat","role":"meta","text":"✖ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 실패 (exit 6)\n[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SSP0005/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 112행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n로그: .vibe\\logs\\2026-12-01T06-57-33_SSP0005_5_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"}}
+{"t":1796075925345,"m":{"type":"fb","state":"step","id":4,"no":1,"status":"FAIL","code":6,"sec":74,"repairs":0}}
+{"t":1796075925429,"m":{"type":"out","stream":"task","text":"✖ [1/2] 1. CheckList 측정 — FAIL (exit 6) · 74s\n","cls":"bad"}}
+{"t":1796075925431,"m":{"type":"fb","state":"step","id":4,"no":2,"status":"NOT_RUN"}}
+{"t":1796075925438,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…' FAIL · 완료 0단계 · 74s\n원인:\n[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SSP0005/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 112행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)\n   → Doc\\gen\\SSP0005\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796075925438,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)"}}
+{"t":1796075925447,"m":{"type":"fb","state":"end","id":4,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…' FAIL · 완료 0단계 · 74s\n원인:\n[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · rc=6 · 11s · s/cjs/loader:1651:32) at Module._load (node:internal/modules/cjs/loader:1443:12) at wrapModuleLoad (node…\n[FAIL] 사전 작업 미충족 — Doc/verify/SSP0005/prereq.json 확인(AS-IS Fact Pack·TO-BE 화면·E2E plan/스펙/smoke 중 생산 실패)\n[ERROR] 미검증 처리 대상 112행 남음. 검사엔진 보완(🧪 미검증 해소) 필요, 사람 확인 0행은 결정 목록","sec":74}}

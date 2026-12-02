@@ -1,0 +1,29 @@
+{
+  "id": "20261202074627_SELF",
+  "at": "2026-12-02T07:46:27+09:00",
+  "ms": 1796165187974,
+  "source": "self",
+  "status": "pending",
+  "sig": "팝업이 열린 채 search 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴",
+  "title": "팝업이 열린 채 search() 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴",
+  "evidence": "SCP0028 results.json, row_run_results.json 의 '[required 팝업] From Site: 후보 없음(목록 0개)'. tools/E2E/lib/nscm.ts:620-626, Doc/e2e/specs/_verify.spec.ts:3050-3052. 3050줄 T816 변경 뒤 SCP0028 재측정 없음",
+  "targets": [
+    "Doc/e2e/specs/_verify.spec.ts"
+  ],
+  "before_after": "전: 조회 전 버튼 시험이 연 팝업이 남은 채 search() 를 부름. 후: search() 앞에서 남은 팝업을 닫았는지 확인하고, 남았으면 문구를 기록하고 닫음. 판정 기준은 바꾸지 않음",
+  "verify": "SCP0028 버튼 시험 다음 실행의 waitWhy 에서 noResp, blockedDialog 건수 확인",
+  "rollback": "_verify.spec.ts 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070654_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

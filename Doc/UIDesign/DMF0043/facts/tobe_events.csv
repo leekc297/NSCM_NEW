@@ -1,0 +1,13 @@
+﻿page_key,menu_id,file,line,in_function,element,event,handler,via
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,255,ContributeMainGrid,grid,formatItem,handler,addHandler
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,284,ContributeMainGrid,grid,beginningEdit,handler,addHandler
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,291,ContributeMainGrid,grid,pastingCell,handler,addHandler
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,338,ContributeMainGrid,grid,cellEditEnding,editEndingHandler,addHandler
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,339,ContributeMainGrid,grid,pastingCell,pastingHandler,addHandler
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,97,SearchBar,SearchArea,onSearch,onSearch,jsx
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,114,SearchBar,CustomDropdown,onChange,"<arrow> yearOptions.find,String,setSearchParams,String(opt?.NAME2??opt?.NAME??'').substring,onYearChange",jsx
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,135,SearchBar,Checkbox,onChange,<arrow> setSearchParams,jsx
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,148,SearchBar,Checkbox,onChange,"<arrow> setSearchParams,globalThis.setTimeout",jsx
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,165,SearchBar,Checkbox,onChange,"<arrow> setSearchParams,globalThis.setTimeout",jsx
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,331,ContributeMain,SearchBar,onSearch,handleSearch,jsx
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,331,ContributeMain,SearchBar,onYearChange,resetGrid,jsx

@@ -1,0 +1,99 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,MDF Reports,SEARCH
+ADMIN,System Administrator,MDF Reports,SAVE_CF
+ADMIN,System Administrator,MDF Reports,SP_VER
+ADMIN,System Administrator,MDF Reports,TEXTBOX
+ADMIN,System Administrator,MDF Reports,COLUMN_SETUP
+ADMIN,System Administrator,MDF Reports,SAVE
+ADMIN,System Administrator,MDF Reports,EXCEL
+ADMIN,System Administrator,MDF Reports,EXCHANGE_RATE
+ADMIN,System Administrator,MDF Reports,INSERT
+ADMIN,System Administrator,MDF Reports,MEASURE_SELECT
+ADMIN,System Administrator,MDF Reports,DELETE
+ADMIN,System Administrator,exchangeRate,SAVE
+ADMIN,System Administrator,exchangeRate,EXRATE_SAVE
+ADMIN,System Administrator,exchangeRate,SEARCH
+ADMIN,System Administrator,exchangeRate,TITLE
+ADMIN,System Administrator,exchangeRate,SEARCH_DATA
+ADMIN,System Administrator,measure,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,textbox,SAVE
+ADMIN,System Administrator,textbox,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,unitedVersion,ACTION
+ADMIN,System Administrator,unitedVersion,ACTION_BP
+ADMIN,System Administrator,unitedVersion,TITLE
+ADMIN,System Administrator,unitedVersion,SEARCH
+ADMIN,System Administrator,unitedVersion,TRANSFER
+DM ADMIN,DM Administrator,MDF Reports,EXCHANGE_RATE
+DM ADMIN,DM Administrator,MDF Reports,EXCEL
+DM ADMIN,DM Administrator,MDF Reports,SAVE
+DM ADMIN,DM Administrator,MDF Reports,SAVE_CF
+DM ADMIN,DM Administrator,MDF Reports,SEARCH
+DM ADMIN,DM Administrator,MDF Reports,SP_VER
+DM ADMIN,DM Administrator,MDF Reports,TEXTBOX
+DM ADMIN,DM Administrator,MDF Reports,MEASURE_SELECT
+DM ADMIN,DM Administrator,MDF Reports,DELETE
+DM ADMIN,DM Administrator,MDF Reports,COLUMN_SETUP
+DM ADMIN,DM Administrator,MDF Reports,INSERT
+DM ADMIN,DM Administrator,exchangeRate,EXRATE_SAVE
+DM ADMIN,DM Administrator,exchangeRate,TITLE
+DM ADMIN,DM Administrator,exchangeRate,SEARCH_DATA
+DM ADMIN,DM Administrator,exchangeRate,SEARCH
+DM ADMIN,DM Administrator,exchangeRate,SAVE
+DM ADMIN,DM Administrator,measure,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,textbox,SEARCH
+DM ADMIN,DM Administrator,textbox,SAVE
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,unitedVersion,TITLE
+DM ADMIN,DM Administrator,unitedVersion,TRANSFER
+DM ADMIN,DM Administrator,unitedVersion,ACTION
+DM ADMIN,DM Administrator,unitedVersion,ACTION_BP
+DM ADMIN,DM Administrator,unitedVersion,SEARCH
+DM Viewer,DM Viewer,MDF Reports,COLUMN_SETUP
+DM Viewer,DM Viewer,MDF Reports,EXCEL
+DM Viewer,DM Viewer,MDF Reports,EXCHANGE_RATE
+DM Viewer,DM Viewer,MDF Reports,MEASURE_SELECT
+DM Viewer,DM Viewer,MDF Reports,SEARCH
+DM Viewer,DM Viewer,MDF Reports,SP_VER
+DM Viewer,DM Viewer,MDF Reports,TEXTBOX
+DM Viewer,DM Viewer,exchangeRate,SEARCH
+DM Viewer,DM Viewer,exchangeRate,SEARCH_DATA
+DM Viewer,DM Viewer,exchangeRate,TITLE
+DM Viewer,DM Viewer,measure,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,textbox,SEARCH
+DM Viewer,DM Viewer,titleSet,SAVE
+DM Viewer,DM Viewer,titleSet,SEARCH
+DM Viewer,DM Viewer,unitedVersion,SEARCH
+DM Viewer,DM Viewer,unitedVersion,TITLE
+SCM PI Admin,SCM PI Admin,MDF Reports,DELETE
+SCM PI Admin,SCM PI Admin,MDF Reports,SAVE
+SCM PI Admin,SCM PI Admin,MDF Reports,INSERT
+SCM PI Admin,SCM PI Admin,MDF Reports,EXCHANGE_RATE
+SCM PI Admin,SCM PI Admin,MDF Reports,TEXTBOX
+SCM PI Admin,SCM PI Admin,MDF Reports,SP_VER
+SCM PI Admin,SCM PI Admin,MDF Reports,EXCEL
+SCM PI Admin,SCM PI Admin,MDF Reports,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,MDF Reports,SAVE_CF
+SCM PI Admin,SCM PI Admin,MDF Reports,SEARCH
+SCM PI Admin,SCM PI Admin,MDF Reports,MEASURE_SELECT
+SCM PI Admin,SCM PI Admin,exchangeRate,SEARCH_DATA
+SCM PI Admin,SCM PI Admin,exchangeRate,SEARCH
+SCM PI Admin,SCM PI Admin,exchangeRate,TITLE
+SCM PI Admin,SCM PI Admin,exchangeRate,SAVE
+SCM PI Admin,SCM PI Admin,exchangeRate,EXRATE_SAVE
+SCM PI Admin,SCM PI Admin,measure,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,textbox,SEARCH
+SCM PI Admin,SCM PI Admin,textbox,SAVE
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCM PI Admin,SCM PI Admin,unitedVersion,ACTION
+SCM PI Admin,SCM PI Admin,unitedVersion,TRANSFER
+SCM PI Admin,SCM PI Admin,unitedVersion,ACTION_BP
+SCM PI Admin,SCM PI Admin,unitedVersion,TITLE
+SCM PI Admin,SCM PI Admin,unitedVersion,SEARCH

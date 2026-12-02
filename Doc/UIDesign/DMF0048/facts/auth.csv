@@ -1,0 +1,39 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,Sales Monitoring,COLUMN_SETUP
+ADMIN,System Administrator,Sales Monitoring,EXCEL
+ADMIN,System Administrator,Sales Monitoring,MEASURE_SELECT
+ADMIN,System Administrator,Sales Monitoring,SEARCH
+ADMIN,System Administrator,dayRange,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,Sales Monitoring,MEASURE_SELECT
+DM ADMIN,DM Administrator,Sales Monitoring,SEARCH
+DM ADMIN,DM Administrator,Sales Monitoring,EXCEL
+DM ADMIN,DM Administrator,Sales Monitoring,COLUMN_SETUP
+DM ADMIN,DM Administrator,dayRange,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM Planner,DM Planner,Sales Monitoring,COLUMN_SETUP
+DM Planner,DM Planner,Sales Monitoring,SEARCH
+DM Planner,DM Planner,Sales Monitoring,MEASURE_SELECT
+DM Planner,DM Planner,Sales Monitoring,EXCEL
+DM Planner,DM Planner,dayRange,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SEARCH
+DM Viewer,DM Viewer,Sales Monitoring,SEARCH
+DM Viewer,DM Viewer,Sales Monitoring,MEASURE_SELECT
+DM Viewer,DM Viewer,Sales Monitoring,COLUMN_SETUP
+DM Viewer,DM Viewer,Sales Monitoring,EXCEL
+DM Viewer,DM Viewer,dayRange,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SEARCH
+DM Viewer,DM Viewer,titleSet,SAVE
+SCM PI Admin,SCM PI Admin,Sales Monitoring,SEARCH
+SCM PI Admin,SCM PI Admin,Sales Monitoring,EXCEL
+SCM PI Admin,SCM PI Admin,Sales Monitoring,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,Sales Monitoring,MEASURE_SELECT
+SCM PI Admin,SCM PI Admin,dayRange,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH

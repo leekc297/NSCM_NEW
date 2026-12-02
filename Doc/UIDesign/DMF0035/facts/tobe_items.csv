@@ -1,0 +1,117 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,bizPlanSpreadTitle/SEARCH,bizPlanSpreadTitle/SEARCH,PKG_DMF0051.P_DMF0051_GET_SPREAD_TITLE,
+TW002,W,bizPlanWaterfall/SEARCH,bizPlanWaterfall/SEARCH,PKG_DMF0051.P_DMF0051_GET_DM_PLN_BIZ_PLAN_WATERFALL,
+TW003,W,mktFcstSpreadTitle/SEARCH,mktFcstSpreadTitle/SEARCH,PKG_DMF0035_01.P_DMF0035_01_GET_SPREAD_TITLE,
+TW004,W,mktFcstWaterfall/SEARCH,mktFcstWaterfall/SEARCH,PKG_DMF0035_01.P_DMF0035_01_GET_MKT_FCST_WATERFALL,
+TW005,W,salesPlanSpreadTitle/SEARCH,salesPlanSpreadTitle/SEARCH,PKG_DMF0022_01.P_DMF0022_01_GET_SPREAD_TITLE,
+TW006,W,salesPlanWaterfall/SEARCH,salesPlanWaterfall/SEARCH,PKG_DMF0022_01.P_DMF0022_01_GET_DM_PLN_SALES_PLAN_WATERFALL,
+TW007,W,version/SAVE,version/SAVE,PKG_DMF0035_01.P_DMF0035_01_SAVE_VERSION_MRF,
+TW008,W,version/SEARCH,version/SEARCH,DMF0073_GET_VERSION_SALESPRICE,
+TW009,W,versionWf/SEARCH,versionWf/SEARCH,PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP,
+TB001,B,bizPlanSpreadTitle/SEARCH,bizPlanSpreadTitle/SEARCH,PKG_DMF0051.P_DMF0051_GET_SPREAD_TITLE,
+TB002,B,bizPlanWaterfall/SEARCH,bizPlanWaterfall/SEARCH,PKG_DMF0051.P_DMF0051_GET_DM_PLN_BIZ_PLAN_WATERFALL,
+TB003,B,mktFcstSpreadTitle/SEARCH,mktFcstSpreadTitle/SEARCH,PKG_DMF0035_01.P_DMF0035_01_GET_SPREAD_TITLE,
+TB004,B,mktFcstWaterfall/SEARCH,mktFcstWaterfall/SEARCH,PKG_DMF0035_01.P_DMF0035_01_GET_MKT_FCST_WATERFALL,
+TB005,B,salesPlanSpreadTitle/SEARCH,salesPlanSpreadTitle/SEARCH,PKG_DMF0022_01.P_DMF0022_01_GET_SPREAD_TITLE,
+TB006,B,salesPlanWaterfall/SEARCH,salesPlanWaterfall/SEARCH,PKG_DMF0022_01.P_DMF0022_01_GET_DM_PLN_SALES_PLAN_WATERFALL,
+TB007,B,version/SAVE,version/SAVE,PKG_DMF0035_01.P_DMF0035_01_SAVE_VERSION_MRF,
+TB008,B,version/SEARCH,version/SEARCH,DMF0073_GET_VERSION_SALESPRICE,
+TB009,B,versionWf/SEARCH,versionWf/SEARCH,PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP,
+TG001,G,Biz Plan Waterfall,Biz Plan Waterfall,컬럼 57개,
+TG002,G,Mkt Fcst Waterfall,Mkt Fcst Waterfall,컬럼 75개,
+TG003,G,Sales Plan Waterfall,Sales Plan Waterfall,컬럼 69개,
+TM001,M,MSG00013,MSG00013,필수 입력란을 입력해 주세요.,WaterfallVersionModal.tsx:245 handleApply | DemandPlanWaterfall.tsx:277 handleSubmit
+TM002,M,MSG00004,MSG00004,수정한 내용이 없습니다.,WaterfallVersionModal.tsx:271 handleSave
+TM003,M,MSG00606,MSG00606,저장되었습니다.,WaterfallVersionModal.tsx:288 handleSave | DemandPlanWaterfall.tsx:408 handleSaveColumnLayout
+TM004,M,MSG01288,MSG01288,실행중 에러가 발생했습니다.,WaterfallVersionModal.tsx:293 handleSave | WaterfallVersionModal.tsx:297 handleSave
+TM005,M,MSG00137,MSG00137,이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.,DemandPlanWaterfall.tsx:258 handleSubmit
+TM006,M,MSG00097,MSG00097,Division 을 선택하세요.,DemandPlanWaterfall.tsx:267 handleSubmit
+TM007,M,MSG00283,MSG00283,버전을 선택하세요.,DemandPlanWaterfall.tsx:288 handleSubmit
+TM008,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,DemandPlanWaterfall.tsx:297 handleSubmit
+TM009,M,MSG00164,MSG00164,조회 기간은 3년 이내로 입력해주세요.,DemandPlanWaterfall.tsx:307 handleSubmit
+TM010,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,DemandPlanWaterfall.tsx:360 handleApplyMeasures | DemandPlanWaterfall.tsx:405 handleSaveColumnLayout
+TE001,E,onSubmit,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm SearchArea.onSearch,onSubmit,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:130
+TE002,E,"<arrow> setSearchParams,gubunResetParams,onDivisionChange,onGubunChange",DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm DivisionField.onChange,"<arrow> setSearchParams,gubunResetParams,onDivisionChange,onGubunChange",features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:140
+TE003,E,"<arrow> setSearchParams,gubunResetParams,onGubunChange",DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm CustomDropdown.onChange,"<arrow> setSearchParams,gubunResetParams,onGubunChange",features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:185
+TE004,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm TeamField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:200
+TE005,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm EndCustomerField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:211
+TE006,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm SalesSiteField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:219
+TE007,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm InputField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:237
+TE008,E,<arrow> setOpenVersionModal,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm InputField.onDoubleClick,<arrow> setOpenVersionModal,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:248
+TE009,E,<arrow> setOpenVersionModal,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm Button.onClick,<arrow> setOpenVersionModal,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:244
+TE010,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm PeriodField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:257
+TE011,E,"<arrow> setSearchParams,onBucketChange",DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm CustomDropdown.onChange,"<arrow> setSearchParams,onBucketChange",features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:269
+TE012,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm CustomDropdown.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:294
+TE013,E,"<arrow> setSearchParams,String(options??'').split(',').filter,String(options??'').split,String",DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm CustomDropdown.onChange,"<arrow> setSearchParams,String(options??'').split(',').filter,String(options??'').split,String",features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:370
+TE014,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm ProjectField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:386
+TE015,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm ItemField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:397
+TE016,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm BizTypeField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:433
+TE017,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm PlantSiteField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:440
+TE018,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm OwnerField.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:448
+TE019,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm Checkbox.onChange,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:470
+TE020,E,<arrow> setSearchParams,DemandPlanWaterfallForm.tsx DemandPlanWaterfallForm WaterfallVersionModal.onApply,<arrow> setSearchParams,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallForm.tsx:502
+TE021,E,applyDynVisibility,DemandPlanWaterfallGrid.tsx DemandPlanWaterfallGrid g.updatedLayout,applyDynVisibility,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx:223
+TE022,E,applyHeaderHeight,DemandPlanWaterfallGrid.tsx DemandPlanWaterfallGrid g.updatedLayout,applyHeaderHeight,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx:290
+TE023,E,onScroll,DemandPlanWaterfallGrid.tsx DemandPlanWaterfallGrid g.scrollPositionChanged,onScroll,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx:321
+TE024,E,onDblClick,DemandPlanWaterfallGrid.tsx DemandPlanWaterfallGrid host.dblclick,onDblClick,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx:360
+TE025,E,handler,DemandPlanWaterfallGrid.tsx DemandPlanWaterfallGrid g.formatItem,handler,features/report/src/pages/demand-plan-waterfall/components/DemandPlanWaterfallGrid.tsx:405
+TE026,E,<arrow> e.stopPropagation,OlapFieldRail.tsx FilterEditorPopover div.onMouseDown,<arrow> e.stopPropagation,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:101
+TE027,E,"<arrow> editorRef.current?.clearEditor,editorRef.current?.updateFilter,onApplied,onClose",OlapFieldRail.tsx FilterEditorPopover button.onClick,"<arrow> editorRef.current?.clearEditor,editorRef.current?.updateFilter,onApplied,onClose",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:107
+TE028,E,onClose,OlapFieldRail.tsx FilterEditorPopover button.onClick,onClose,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:117
+TE029,E,"<arrow> editorRef.current?.updateFilter,onApplied,onClose",OlapFieldRail.tsx FilterEditorPopover button.onClick,"<arrow> editorRef.current?.updateFilter,onApplied,onClose",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:123
+TE030,E,refresh,OlapFieldRail.tsx OlapFieldRail engine.viewDefinitionChanged,refresh,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:165
+TE031,E,refresh,OlapFieldRail.tsx OlapFieldRail engine.updatedView,refresh,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:166
+TE032,E,move,OlapFieldRail.tsx startSplit window.pointermove,move,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:241
+TE033,E,up,OlapFieldRail.tsx startSplit window.pointerup,up,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:242
+TE034,E,close,OlapFieldRail.tsx OlapFieldRail window.mousedown,close,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:286
+TE035,E,<arrow> onToggleOpen,OlapFieldRail.tsx OlapFieldRail button.onClick,<arrow> onToggleOpen,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:309
+TE036,E,<arrow> startDrag,OlapFieldRail.tsx renderChip div.onDragStart,<arrow> startDrag,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:323
+TE037,E,endDrag,OlapFieldRail.tsx renderChip div.onDragEnd,endDrag,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:324
+TE038,E,"onZoneDragOver(zone, index)",OlapFieldRail.tsx renderChip div.onDragOver,"onZoneDragOver(zone, index)",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:325
+TE039,E,"<arrow> e.preventDefault,e.stopPropagation,dropTo",OlapFieldRail.tsx renderChip div.onDrop,"<arrow> e.preventDefault,e.stopPropagation,dropTo",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:326
+TE040,E,<arrow> e.stopPropagation,OlapFieldRail.tsx renderChip span.onMouseDown,<arrow> e.stopPropagation,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:339
+TE041,E,<arrow> setFilterKey,OlapFieldRail.tsx renderChip button.onClick,<arrow> setFilterKey,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:344
+TE042,E,<arrow> setFilterKey,OlapFieldRail.tsx renderChip FilterEditorPopover.onClose,<arrow> setFilterKey,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:353
+TE043,E,afterEdit,OlapFieldRail.tsx renderChip FilterEditorPopover.onApplied,afterEdit,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:354
+TE044,E,<arrow> setAggMenuKey,OlapFieldRail.tsx renderChip button.onClick,<arrow> setAggMenuKey,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:364
+TE045,E,"<arrow> setAggregate,setAggMenuKey,afterEdit",OlapFieldRail.tsx renderChip button.onClick,"<arrow> setAggregate,setAggMenuKey,afterEdit",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:375
+TE046,E,"<arrow> unplaceField,afterEdit",OlapFieldRail.tsx renderChip button.onClick,"<arrow> unplaceField,afterEdit",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:393
+TE047,E,"onZoneDragOver(zone, items.length)",OlapFieldRail.tsx renderZone div.onDragOver,"onZoneDragOver(zone, items.length)",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:416
+TE048,E,"<arrow> e.preventDefault,dropTo",OlapFieldRail.tsx renderZone div.onDrop,"<arrow> e.preventDefault,dropTo",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:417
+TE049,E,<arrow> onRowTotalsChange,OlapFieldRail.tsx OlapFieldRail select.onChange,<arrow> onRowTotalsChange,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:460
+TE050,E,<arrow> setQuery,OlapFieldRail.tsx OlapFieldRail input.onChange,<arrow> setQuery,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:481
+TE051,E,<arrow> startSplit,OlapFieldRail.tsx OlapFieldRail div.onPointerDown,<arrow> startSplit,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:491
+TE052,E,<arrow> startDrag,OlapFieldRail.tsx OlapFieldRail div.onDragStart,<arrow> startDrag,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:516
+TE053,E,endDrag,OlapFieldRail.tsx OlapFieldRail div.onDragEnd,endDrag,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:517
+TE054,E,"<arrow> toggleField,afterEdit",OlapFieldRail.tsx OlapFieldRail button.onClick,"<arrow> toggleField,afterEdit",features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:524
+TE055,E,<arrow> handleDeferChange,OlapFieldRail.tsx OlapFieldRail button.onClick,<arrow> handleDeferChange,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:571
+TE056,E,handleUpdate,OlapFieldRail.tsx OlapFieldRail button.onClick,handleUpdate,features/report/src/pages/demand-plan-waterfall/components/olap-field-rail/OlapFieldRail.tsx:582
+TE057,E,"<arrow> onChartTypeChange,Number",OlapChartPane.tsx OlapChartPane select.onChange,"<arrow> onChartTypeChange,Number",features/report/src/pages/demand-plan-waterfall/components/OlapChartPane.tsx:46
+TE058,E,onDbl,WaterfallVersionModal.tsx WaterfallVersionModal g.hostElement?.dblclick,onDbl,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:317
+TE059,E,handleFind,WaterfallVersionModal.tsx WaterfallVersionModal SearchArea.onSearch,handleFind,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:345
+TE060,E,"<arrow> setDivisionId,String",WaterfallVersionModal.tsx WaterfallVersionModal CustomDropdown.onChange,"<arrow> setDivisionId,String",features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:357
+TE061,E,"<arrow> setPeriodFrom,setPeriodTo",WaterfallVersionModal.tsx WaterfallVersionModal PeriodField.onChange,"<arrow> setPeriodFrom,setPeriodTo",features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:366
+TE062,E,<arrow> setChkDay,WaterfallVersionModal.tsx WaterfallVersionModal Checkbox.onChange,<arrow> setChkDay,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:377
+TE063,E,<arrow> setChkWeek,WaterfallVersionModal.tsx WaterfallVersionModal Checkbox.onChange,<arrow> setChkWeek,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:382
+TE064,E,<arrow> setChkManual,WaterfallVersionModal.tsx WaterfallVersionModal Checkbox.onChange,<arrow> setChkManual,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:387
+TE065,E,<arrow> setDescription,WaterfallVersionModal.tsx WaterfallVersionModal InputField.onChange,<arrow> setDescription,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:399
+TE066,E,modalClose,WaterfallVersionModal.tsx WaterfallVersionModal Button.onClick,modalClose,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:432
+TE067,E,<arrow> handleSave,WaterfallVersionModal.tsx WaterfallVersionModal Button.onClick,<arrow> handleSave,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:443
+TE068,E,handleApply,WaterfallVersionModal.tsx WaterfallVersionModal Button.onClick,handleApply,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx:454
+TE069,E,handleSubmit,DemandPlanWaterfall.tsx DemandPlanWaterfall DemandPlanWaterfallForm.onSubmit,handleSubmit,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:450
+TE070,E,handleDivisionChange,DemandPlanWaterfall.tsx DemandPlanWaterfall DemandPlanWaterfallForm.onDivisionChange,handleDivisionChange,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:451
+TE071,E,handleBucketChange,DemandPlanWaterfall.tsx DemandPlanWaterfall DemandPlanWaterfallForm.onBucketChange,handleBucketChange,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:452
+TE072,E,handleGubunChange,DemandPlanWaterfall.tsx DemandPlanWaterfall DemandPlanWaterfallForm.onGubunChange,handleGubunChange,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:453
+TE073,E,handleSaveColumnLayout,DemandPlanWaterfall.tsx DemandPlanWaterfall ColumnLayoutModal.onSave,handleSaveColumnLayout,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:498
+TE074,E,handleApplyMeasures,DemandPlanWaterfall.tsx DemandPlanWaterfall MeasureSelectModal.onApply,handleApplyMeasures,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:516
+TP001,P,WaterfallVersionModal,WaterfallVersionModal,,features/report/src/pages/demand-plan-waterfall/components/WaterfallVersionModal.tsx
+TP002,P,ColumnLayoutModal,ColumnLayoutModal,,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:482
+TP003,P,MeasureSelectModal,MeasureSelectModal,,features/report/src/pages/demand-plan-waterfall/DemandPlanWaterfall.tsx:511
+TR001,R,"PKG_DMF0051.P_DMF0051_GET_SPREAD_TITLE#-20001 ,'[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0051.P_DMF0051_GET_SPREAD_TITLE,"-20001 ,'[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR002,R,"PKG_DMF0051.P_DMF0051_GET_DM_PLN_BIZ_PLAN_WATERFALL#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0051.P_DMF0051_GET_DM_PLN_BIZ_PLAN_WATERFALL,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || DBMS_LOB.SUBSTR(V_PROC_INPUT, 1000, 1)",
+TR003,R,"PKG_DMF0035_01.P_DMF0035_01_GET_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0035_01.P_DMF0035_01_GET_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"PKG_DMF0035_01.P_DMF0035_01_GET_MKT_FCST_WATERFALL#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0035_01.P_DMF0035_01_GET_MKT_FCST_WATERFALL,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR005,R,"PKG_DMF0022_01.P_DMF0022_01_GET_SPREAD_TITLE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0022_01.P_DMF0022_01_GET_SPREAD_TITLE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR006,R,"PKG_DMF0022_01.P_DMF0022_01_GET_DM_PLN_SALES_PLAN_WATERFALL#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0022_01.P_DMF0022_01_GET_DM_PLN_SALES_PLAN_WATERFALL,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"DMF0073_GET_VERSION_SALESPRICE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",DMF0073_GET_VERSION_SALESPRICE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR008,R,"PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

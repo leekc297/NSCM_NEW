@@ -1,0 +1,150 @@
+{
+  "id": "20261130154213_SELF",
+  "at": "2026-11-30T15:42:13+09:00",
+  "ms": 1796020933385,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch worklist.js|이미승인한안approvedwait도담당user사용자승인대기로적음",
+  "title": "사용자 지시 R305 같은 문제: tools/VibeManager/orch-worklist.js:111 이미 승인한 안(approvedWait)도 담당 user, '사용자 승인 대기' 로 적음",
+  "evidence": "규칙 R305 \"사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림\" (원래 지시 2026-11-30 13:40 \"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.\") · tools/VibeManager/orch-worklist.js:111 if (!(e.ok && e.kind === 'code')) { owner = e.ok && e.kind === 'delete' ? 'autoapply' : 'user'; if (owner === 'user') wait = '사용자 승인 대기'; }",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "p.approvedWait 가 있으면 owner 'autoapply', wait '승인됨. ' + (approvedWait.why 또는 waitNote) 로 적음. 세션 전용 대상은 '승인됨. Claude Code 세션 반영 대기'. apply-failed 가지에도 같은 처리",
+  "verify": "node --check tools/VibeManager/orch-worklist.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-worklist.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T05:27:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T05:27:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2875, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:25:46), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0527"
+    },
+    {
+      "at": "2026-12-01T05:27:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T05:35:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2896, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-worklist.js"
+    },
+    {
+      "at": "2026-12-01T05:35:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orch-worklist.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManage (node --check tools/VibeManager/orch-worklist.js 오류 없음, t_orc)"
+    },
+    {
+      "at": "2026-12-01T05:35:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 05:28:12 시작): node --check 오류 없음, t_orch_worklist.js ALL PASS(approved 시험 없음), t_fs_retry.js ALL PASS, t_orch_hotreload.js 'ALL PASS 34', t_orch_plans.js ALL PASS, t_orch_propstate.js ALL PASS, doc_style 'orch-worklist.js | 문장 58 | 위반 0 |' → 반영 뒤(05:28:49~05:28:58): node --check 오류 없 · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-01T05-27-28_20261130154213SELF_claude_orch.log",
+      "sec": 103,
+      "costUsd": 1.4002067999999999,
+      "files": [
+        "tools/VibeManager/orch-userrule.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/orch-worklist.js",
+        "tools/VibeManager/test/t_orch_userrule.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/test/t_orch_worklist.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T05:45:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T05:35:29+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림 규칙을 tools/VibeManager/orch-worklist.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R305|tools/VibeManager/orch-worklist.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796070425264,
+  "autoFp": "54aa5f2c5e",
+  "applyStartMs": 1796070448467,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orch-worklist.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node --check tools/VibeManager/orch-worklist.js 오류 없음, t_orch_worklist.js 등 관련 시험 5개 ALL PASS. run_all.js 는 같은 묶음의 다른 안 편집이 섞여 실행 금지 지시라 미실행(VMO 게이트가 실행). 웹뷰 파일이 아니라 t_webview_syntax.js 해당 없음",
+      "status": "closed",
+      "at": "2026-12-01T05:29:15+09:00",
+      "closedAt": "2026-12-01T05:45:05+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T05:35:29+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T05:29:15+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2896, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0527",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-worklist.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796070929914,
+  "synced": [
+    "orch-worklist.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check tools/VibeManager/orch-worklist.js 오류 없음, t_orch_worklist.js 등 관련 시험 5개 ALL PASS. run_all.js 는 같은 묶음의 다른 안 편집이 섞여 실행 금지 지시라 미실행(VMO 게이트가 실행). 웹뷰 파일이 아니라 t_webview_syntax.js 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-worklist.js",
+      "tools/VibeManager/test/t_orch_worklist.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 05:28:12 시작): node --check 오류 없음, t_orch_worklist.js ALL PASS(approved 시험 없음), t_fs_retry.js ALL PASS, t_orch_hotreload.js 'ALL PASS 34', t_orch_plans.js ALL PASS, t_orch_propstate.js ALL PASS, doc_style 'orch-worklist.js | 문장 58 | 위반 0 |' → 반영 뒤(05:28:49~05:28:58): node --check 오류 없음, t_orch_worklist.js ALL PASS(approved 6건과 '승인한 안 대기 자식 시험 통과' 추가), t_fs_retry.js ALL PASS, t_orch_hotreload.js 'ALL PASS 34', t_orch_plans.js ALL PASS, t_orch_propstate.js ALL PASS, doc_style 'orch-worklist.js | 문장 59 | 위반 0 |'. 인용: 'PASS approved: 사유 = 자동 반영, 승인됨과 사유 ... owner autoapply, wait 승인됨. 에이전트가 다른 조치 중', 'PASS approved: 반영 실패 뒤 다시 승인한 안도 같은 처리'. file 명령에서 CRLF 표시 없음(LF, 전후 같음). 새 시험을 편집 전 코드로 돌리는 확인은 미실행. run_all.js 미실행",
+    "note": "승인 사유와 waitNote 가 모두 빈 안은 wait 를 비워 60분 뒤 다시 넘김. 이미 '승인됨. '으로 시작하는 waitNote 는 앞말을 한 번만 적음. 사유는 200자까지 적음",
+    "followups": []
+  },
+  "snap": "prop_20261130154213_SELF"
+}

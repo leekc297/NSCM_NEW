@@ -1,0 +1,931 @@
+{
+ "layout": [
+  {
+   "file": "captures/SYS0020.png",
+   "title": "메인 화면(Message Setup 탭)",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.141,
+     "y": 0.155,
+     "name": "조회 조건",
+     "desc": [
+      "Module(기본 ALL), Active(기본 Y)",
+      "오른쪽 Search(F5) 버튼"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.601,
+     "y": 0.205,
+     "name": "툴바",
+     "desc": [
+      "왼쪽 총 건수",
+      "Insert, Delete, Save, Sort, Filter, Condition, Reset Condition, Excel 버튼"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.538,
+     "y": 0.244,
+     "name": "Category 그리드",
+     "desc": [
+      "Module, Category, Active, Main, Sub1, Sub2",
+      "노란 칸은 입력, 흰 칸은 입력 불가",
+      "Main 이 일 1회, Real Time 인 행은 Sub2 가 흰색"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.282,
+     "y": 0.499,
+     "name": "탭",
+     "desc": [
+      "Message Setup, Receiver Setup",
+      "괄호 숫자는 고른 Category 의 건수"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.538,
+     "y": 0.539,
+     "name": "Message 그리드",
+     "desc": [
+      "Category, Language, SMS Content",
+      "SMS Content 는 노란 칸"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "SMS Content 창",
+   "entry": "Message 그리드 SMS Content 셀 더블클릭",
+   "desc": [
+    "여러 줄 입력칸 1개, 확인, 취소 버튼",
+    "확인하면 Message 그리드 SMS Content 에 들어감",
+    "창 제목 LBL01049 의 등록값은 CellPhoneNum. 기본 문구는 SMS Content *"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Module",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "MailModule(SMS_MAIL_SEND_SYSTEM)",
+   "behavior": "ALL 이면 조건 없음. 바꾸면 숨은 Sub Module 조건을 ALL 로 되돌림"
+  },
+  {
+   "place": "기본",
+   "name": "Active",
+   "type": "콤보",
+   "required": false,
+   "default": "Y",
+   "source": "YesOrNo",
+   "behavior": "ALL 이면 조건 없음"
+  },
+  {
+   "place": "기본",
+   "name": "Group Name",
+   "type": "입력칸",
+   "required": false,
+   "default": "빈 값",
+   "source": "직접 입력",
+   "behavior": "Receiver Setup 탭 왼쪽 위. 전화번호와 둘 중 1개 필수. 탭 안 Search 로 조회"
+  },
+  {
+   "place": "기본",
+   "name": "CellPhoneNum",
+   "type": "입력칸",
+   "required": false,
+   "default": "빈 값",
+   "source": "직접 입력",
+   "behavior": "Receiver Setup 탭 왼쪽 위. 라벨 LBL01048 의 등록값은 SMS Content *"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 SMS Setup",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "그리드 4개의 컬럼 메타를 읽음",
+    "처음 열 때 저장한 조회 조건을 읽어 채움. 없으면 Module=ALL, Active=Y",
+    "SMS Group 목록을 조건 없이 조회함",
+    "Category 는 Search 를 눌러야 조회함"
+   ],
+   "proc": [
+    "PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST"
+   ],
+   "result": [
+    "Message Setup 탭이 열림",
+    "Receiver Setup 탭 왼쪽에 SMS Group 전체가 나옴"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "조회",
+   "name": "Category 조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "조회 권한",
+   "checks": [
+    {
+     "ids": [
+      "TR005"
+     ],
+     "cond": "조회 프로그램 오류",
+     "action": "오류 기록을 남기고 조회를 멈춤"
+    }
+   ],
+   "steps": [
+    "변경한 행이 있으면 조회할지 묻고, 취소하면 멈춤",
+    "고른 Category 를 해제하고 SMS Group 조건을 빈 값으로 되돌림",
+    "ALL 은 빈 값으로 바꿔 구분 SMS, Module, Sub Module, Active 를 보냄",
+    "그리드 4개의 컬럼 메타를 다시 읽음"
+   ],
+   "proc": [
+    "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER"
+   ],
+   "result": [
+    "Module, Sub Module, Category 이름 순으로 표시",
+    "건수 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB008",
+    "TE022",
+    "TE023",
+    "TE024"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Message, 수신자 조회",
+   "trigger": "Category 행 선택",
+   "when": "CATEGORY_ID 가 있는 행",
+   "checks": [
+    {
+     "ids": [
+      "TR007",
+      "TR010"
+     ],
+     "cond": "Message, 수신자 조회 프로그램 오류",
+     "action": "오류 기록을 남기고 오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "고른 행의 CATEGORY_ID 가 전과 같으면 멈춤",
+    "CATEGORY_ID 로 Message 와 수신자를 조회함",
+    "SMS Group 은 탭에 입력해 둔 조건으로 다시 조회함",
+    "추가한 행처럼 CATEGORY_ID 가 빈 값이면 Message, 수신자를 조회하지 않음"
+   ],
+   "proc": [
+    "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE",
+    "PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN",
+    "PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST"
+   ],
+   "result": [
+    "탭 이름 괄호에 Message, 수신자 건수 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB012",
+    "TB015",
+    "TE001"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "SMS Group 조회",
+   "trigger": "Receiver Setup 탭 Search 버튼",
+   "when": "Group Name, 전화번호 중 1개 입력",
+   "checks": [
+    {
+     "ids": [
+      "TM007"
+     ],
+     "cond": "두 칸이 빈 값",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TR003"
+     ],
+     "cond": "조회 프로그램 오류",
+     "action": "오류 기록을 남기고 오류를 올림"
+    }
+   ],
+   "steps": [
+    "Group Name, 전화번호를 보냄",
+    "대소문자를 가리지 않고 들어 있는 값을 찾음"
+   ],
+   "proc": [
+    "PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST"
+   ],
+   "result": [
+    "왼쪽 SMS Group 목록 교체"
+   ],
+   "diff": "",
+   "ids": [
+    "TB004",
+    "TE015",
+    "TE016",
+    "TE029"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "Category 입력",
+   "trigger": "Category 그리드 셀 편집",
+   "when": "컬럼 메타가 허용한 칸. Module 은 추가한 행만",
+   "checks": [
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "Sub Module 편집 때 Module 이 빈 값",
+     "action": "편집을 막음. Sub Module 을 숨겨 화면에서는 뜨지 않음"
+    },
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "Sub1 편집 때 Main 이 빈 값",
+     "action": "편집을 막음"
+    }
+   ],
+   "steps": [
+    "Module 은 추가한 행이 아니면 편집을 막고 흰색으로 표시",
+    "Sub2 는 Main 이 MONTH, WEEK 일 때만 입력. 아니면 흰색으로 표시",
+    "Main 을 바꾸거나 붙여넣으면 Sub1, Sub2 를 비움",
+    "Sub1 을 바꾸거나 붙여넣으면 Sub2 를 비움"
+   ],
+   "proc": [],
+   "result": [
+    "바꾼 행에 수정 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE002",
+    "TE003",
+    "TE004",
+    "TE005"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "Message 입력",
+   "trigger": "Message 그리드 셀 편집",
+   "when": "Language 는 추가한 행만",
+   "checks": [],
+   "steps": [
+    "추가한 행이 아니면 Language 편집을 막고 흰색으로 표시",
+    "SMS Content 를 그리드에서 입력할 때는 길이를 확인하지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "바꾼 행에 수정 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE010",
+    "TE011"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "SMS Group 입력",
+   "trigger": "SMS Group 그리드 셀 편집",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Group Name, Cell Phone 을 입력함",
+    "Cell Phone 입력을 마치거나 붙여넣으면 숫자가 아닌 글자를 지움"
+   ],
+   "proc": [],
+   "result": [
+    "바꾼 행에 수정 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE013",
+    "TE014"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "수신자 추가",
+   "trigger": "가운데 추가 버튼, SMS Group 행 더블클릭",
+   "when": "Category 를 고른 상태",
+   "checks": [
+    {
+     "ids": [
+      "TM013"
+     ],
+     "cond": "고른 Category 가 저장 전",
+     "action": "옮기지 않음"
+    },
+    {
+     "ids": [
+      "TM014"
+     ],
+     "cond": "Group Name, 전화번호가 같은 수신자가 있음",
+     "action": "옮기지 않음. 문구에 전화번호 표시"
+    }
+   ],
+   "steps": [
+    "Category 를 고르지 않았으면 알림 없이 멈춤",
+    "추가 버튼은 선택한 행, 더블클릭은 그 행 1건을 대상으로 함",
+    "추가한 행과 삭제 표시한 행은 대상에서 뺌",
+    "고른 Category 의 CATEGORY_ID 로 수신자 행을 추가함",
+    "옮긴 행을 SMS Group 목록에서 뺌. SMS Group 자료는 지우지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "수신자 그리드에 추가 행 표시. Save 로 저장"
+   ],
+   "diff": "SCM PI Admin 에게도 추가 버튼이 보임",
+   "ids": [
+    "TE018",
+    "TE030",
+    "TE031",
+    "TE038"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "수신자 제거",
+   "trigger": "가운데 제거 버튼, 수신자 행 더블클릭, 수신자 그리드에서 Delete(F9)",
+   "when": "수신자 행 선택",
+   "checks": [],
+   "steps": [
+    "추가한 행은 목록에서 지움",
+    "저장된 행은 삭제 표시",
+    "SMS Group 목록에는 되돌리지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "삭제 표시한 행은 Save 로 반영"
+   ],
+   "diff": "SCM PI Admin 에게도 제거 버튼이 보임",
+   "ids": [
+    "TE019",
+    "TE032",
+    "TE033",
+    "TE039"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Category 행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "Category 그리드를 고른 상태, 버튼 권한 INSERT",
+   "checks": [],
+   "steps": [
+    "선택 행 위에 행을 추가하고 Active=Y 를 채움"
+   ],
+   "proc": [],
+   "result": [
+    "추가 행 표시. CATEGORY_ID 는 저장 때 채번"
+   ],
+   "diff": "",
+   "ids": [
+    "TB006"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Message 행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "Message 그리드를 고른 상태, 버튼 권한 INSERT",
+   "checks": [
+    {
+     "ids": [
+      "TM013"
+     ],
+     "cond": "고른 Category 가 저장 전",
+     "action": "행을 추가하지 않음"
+    }
+   ],
+   "steps": [
+    "선택 행 위에 행을 추가하고 구분 SMS, CATEGORY_ID, Category 이름을 채움",
+    "Language 는 빈 값",
+    "Category 를 고르지 않아도 추가됨. CATEGORY_ID 는 빈 값"
+   ],
+   "proc": [],
+   "result": [
+    "Category 칸은 추가 행까지 세로로 합침"
+   ],
+   "diff": "",
+   "ids": [
+    "TB010"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "SMS Group 행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "SMS Group 그리드를 고른 상태, 버튼 권한 INSERT",
+   "checks": [],
+   "steps": [
+    "선택 행 위에 빈 행을 추가함",
+    "수신자 그리드를 고른 상태에서는 추가하지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "추가 행 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB002"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 삭제",
+   "trigger": "Delete(F9) 버튼",
+   "when": "고른 그리드의 행 선택, 버튼 권한 DELETE",
+   "checks": [],
+   "steps": [
+    "Category: 추가한 행만 지움. 저장된 행은 바뀌지 않음",
+    "Message, SMS Group: 추가한 행은 지우고 저장된 행은 삭제 표시. 다시 누르면 표시를 풂",
+    "수신자: 수신자 제거와 같음"
+   ],
+   "proc": [],
+   "result": [
+    "삭제 표시한 행은 Save 로 반영"
+   ],
+   "diff": "",
+   "ids": [
+    "TB001",
+    "TB005",
+    "TB009",
+    "TB013"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Category 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "Category 변경 1건 이상, 버튼 권한 SAVE",
+   "checks": [
+    {
+     "ids": [
+      "TM008"
+     ],
+     "cond": "삭제 표시를 뺀 그리드 전체에 같은 Category 가 있음",
+     "action": "Category 저장을 멈춤"
+    },
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "Main 이 빈 값",
+     "action": "Category 저장을 멈춤"
+    },
+    {
+     "ids": [
+      "TM005"
+     ],
+     "cond": "Main 이 MONTH, WEEK 이고 Sub1 또는 Sub2 가 빈 값",
+     "action": "Category 저장을 멈춤"
+    },
+    {
+     "ids": [
+      "TM006"
+     ],
+     "cond": "그 밖의 Main 에서 Sub1 이 빈 값",
+     "action": "Category 저장을 멈춤"
+    },
+    {
+     "ids": [
+      "TM009"
+     ],
+     "cond": "삭제 표시한 Category 가 있음",
+     "action": "저장할지 물음. Category 는 삭제 표시가 되지 않아 뜨지 않음"
+    },
+    {
+     "ids": [
+      "TM010"
+     ],
+     "cond": "저장 호출이 오류로 끝남",
+     "action": "알림을 띄움. 그리드 4개 저장에서 응답 403, 500 은 걸리지 않음"
+    },
+    {
+     "ids": [
+      "TR004",
+      "TR011"
+     ],
+     "cond": "Category 저장, 이력 프로그램 오류",
+     "action": "Category 변경을 되돌리고 오류 기록을 남김"
+    }
+   ],
+   "steps": [
+    "변경한 행이 없으면 멈춤",
+    "중복, 주기 값 순으로 확인함",
+    "변경 행을 ^ 로 이어 보냄. 등록자, 수정자는 빈 값",
+    "CATEGORY_ID 가 빈 값이면 번호를 채번함",
+    "저장하려는 값을 이력에 1건 추가함",
+    "구분, CATEGORY_ID, Module, Sub Module 이 같으면 수정, 없으면 등록함",
+    "숨긴 Sub Module 은 추가 행에서 빈 값. 저장 성공 여부는 미확인"
+   ],
+   "proc": [
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER"
+   ],
+   "result": [
+    "저장 알림 뒤 Category 재조회"
+   ],
+   "diff": "",
+   "ids": [
+    "TB007"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Message 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "Message 변경 1건 이상, 버튼 권한 SAVE",
+   "checks": [
+    {
+     "ids": [
+      "TM011"
+     ],
+     "cond": "Language 가 빈 값",
+     "action": "Message 저장을 멈춤. 문구의 {0} 에 컬럼 이름을 넣지 않음"
+    },
+    {
+     "ids": [
+      "TM012"
+     ],
+     "cond": "삭제 표시를 뺀 그리드 전체에 같은 Language 가 있음",
+     "action": "Message 저장을 멈춤"
+    },
+    {
+     "ids": [
+      "TM010"
+     ],
+     "cond": "저장 호출이 오류로 끝남",
+     "action": "Message 저장 실패 알림을 띄움"
+    },
+    {
+     "ids": [
+      "TR006",
+      "TR012"
+     ],
+     "cond": "Message 저장, 이력 프로그램 오류",
+     "action": "Message 변경을 되돌리고 오류 기록을 남김"
+    }
+   ],
+   "steps": [
+    "변경 행을 ^ 로 이어 보냄. CATEGORY_ID 가 빈 행은 고른 Category 값을 보냄",
+    "추가 행의 MAIL_TITLE 은 빈 값",
+    "저장하려는 값을 이력에 1건 추가함",
+    "구분, CATEGORY_ID, LANGUAGE_CODE 가 같으면 수정, 없으면 등록함",
+    "삭제 표시한 행은 삭제함"
+   ],
+   "proc": [
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE"
+   ],
+   "result": [
+    "저장 알림 뒤 Message 재조회"
+   ],
+   "diff": "",
+   "ids": [
+    "TB011"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "SMS Group 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "SMS Group 변경 1건 이상, 버튼 권한 SAVE",
+   "checks": [
+    {
+     "ids": [
+      "TR001"
+     ],
+     "cond": "Group Name 또는 전화번호가 빈 값",
+     "action": "저장 전체를 ROLLBACK 함"
+    },
+    {
+     "ids": [
+      "TM010"
+     ],
+     "cond": "저장 호출이 오류로 끝남",
+     "action": "SMS Group 저장 실패 알림을 띄움"
+    },
+    {
+     "ids": [
+      "TR002"
+     ],
+     "cond": "저장 프로그램 오류",
+     "action": "SMS Group 변경을 되돌리고 오류 기록을 남김"
+    }
+   ],
+   "steps": [
+    "화면에서는 빈 값, 중복을 확인하지 않음",
+    "Group Name, 전화번호가 같으면 수정자, 수정일만 바꿈. 대소문자는 가리지 않음",
+    "없으면 등록함. 기존 행 값을 고치면 새 행이 등록되고 전 행이 남음",
+    "삭제 표시한 행은 삭제함",
+    "등록자, 수정자가 빈 값이면 로그인 사용자를 넣음"
+   ],
+   "proc": [
+    "PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP"
+   ],
+   "result": [
+    "저장 알림 뒤 SMS Group 재조회"
+   ],
+   "diff": "",
+   "ids": [
+    "TB003"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "수신자 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "수신자 변경 1건 이상, 버튼 권한 SAVE",
+   "checks": [
+    {
+     "ids": [
+      "TR008"
+     ],
+     "cond": "CATEGORY_ID, Group Name, 전화번호 중 빈 값이 있음",
+     "action": "저장 전체를 ROLLBACK 함"
+    },
+    {
+     "ids": [
+      "TM010"
+     ],
+     "cond": "저장 호출이 오류로 끝남",
+     "action": "수신자 저장 실패 알림을 띄움"
+    },
+    {
+     "ids": [
+      "TR009"
+     ],
+     "cond": "저장 프로그램 오류",
+     "action": "수신자 변경을 되돌리고 오류 기록을 남김"
+    }
+   ],
+   "steps": [
+    "추가 행은 CATEGORY_ID, Group Name, 전화번호로 등록함",
+    "같은 값이 있으면 수정자, 수정일만 바꿈",
+    "삭제 표시한 행은 삭제함",
+    "등록자, 수정자가 빈 값이면 로그인 사용자를 넣음"
+   ],
+   "proc": [
+    "PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN"
+   ],
+   "result": [
+    "저장 알림 뒤 수신자 재조회"
+   ],
+   "diff": "",
+   "ids": [
+    "TB014"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "SMS Content 입력",
+   "trigger": "Message 그리드 SMS Content 셀 더블클릭",
+   "when": "Message 행",
+   "checks": [
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "입력 내용이 UTF-8 90 byte 이상",
+     "action": "입력을 받지 않음"
+    }
+   ],
+   "steps": [
+    "셀 값을 창에 채움",
+    "90자까지 입력. 90 byte 미만만 받음",
+    "확인: Language 가 같은 첫 행의 SMS Content 에 넣고 수정 표시",
+    "취소: 값을 버리고 닫음",
+    "Language 가 빈 행이 2건이면 앞 행에 들어감"
+   ],
+   "proc": [],
+   "result": [
+    "SMS Content 칸에 반영. Save 로 저장"
+   ],
+   "diff": "",
+   "ids": [
+    "TE007",
+    "TE008",
+    "TE009",
+    "TE027",
+    "TE036",
+    "TE037"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "작업 그리드 전환",
+   "trigger": "그리드 클릭, Message Setup 탭, Receiver Setup 탭",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "최근에 고른 그리드가 Insert, Delete, Sort, Filter, Excel 의 대상이 됨",
+    "Message Setup 탭은 Message, Receiver Setup 탭은 SMS Group 을 대상으로 함",
+    "Save 는 고른 그리드와 관계없이 변경한 그리드를 저장함"
+   ],
+   "proc": [],
+   "result": [
+    "툴바 건수를 고른 그리드 건수로 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE006",
+    "TE012",
+    "TE017",
+    "TE021",
+    "TE025",
+    "TE026",
+    "TE028",
+    "TE034",
+    "TE035"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "공통 버튼",
+   "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼",
+   "when": "",
+   "checks": [
+    {
+     "msg": [
+      "MSG00010"
+     ],
+     "cond": "조건 저장 성공",
+     "action": "알림 표시"
+    },
+    {
+     "msg": [
+      "MSG00009"
+     ],
+     "cond": "Reset Condition 클릭",
+     "action": "초기화할지 물음. 취소하면 멈춤"
+    },
+    {
+     "msg": [
+      "MSG00011"
+     ],
+     "cond": "Reset Condition 성공, Condition 저장 실패",
+     "action": "두 때 같은 문구를 띄움"
+    }
+   ],
+   "steps": [
+    "Sort, Filter, Excel 은 고른 그리드에 적용함",
+    "Condition 은 Module, Sub Module, Active 값을 저장함",
+    "Reset Condition 은 저장한 조건만 지움. 화면 값은 바뀌지 않음",
+    "Excel Upload, Manual 버튼은 쓰지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "저장한 조건은 화면을 다시 열 때 채움"
+   ],
+   "diff": "SCM PI Admin 은 Insert, Delete, Save 버튼 숨김",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TE020": "왼쪽 조회 줄과 높이를 맞추려고 숨겨 둔 입력칸. 동작 없음"
+ },
+ "grids": {
+  "main": {
+   "title": "Category 그리드",
+   "summary": [
+    "행 1건 = Category 1건",
+    "Module, Sub Module, Category 이름 순",
+    "노란 칸은 입력, 흰 칸은 입력 불가",
+    "저장된 행은 삭제하지 않고 Active=N 으로 끔"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "신규 행만 입력",
+     "columns": [
+      "MODULE_CODE"
+     ],
+     "rule": "MailModule 콤보"
+    },
+    {
+     "name": "Category",
+     "edit": "입력",
+     "columns": [
+      "CATEGORY_DESC",
+      "ACTIVE_FLAG"
+     ],
+     "rule": "Category 는 그리드 안에서 중복 불가"
+    },
+    {
+     "name": "발송 주기",
+     "edit": "입력",
+     "columns": [
+      "CYCLE_CLASS_CODE",
+      "DETAIL_CLASS_CODE",
+      "SEND_TIME_TEXT"
+     ],
+     "rule": "Main 을 바꾸면 하위 값을 비움. Sub1, Sub2 콤보는 Main 으로 좁히지 않음"
+    }
+   ],
+   "notes": {
+    "ACTIVE_FLAG": "추가 행은 Y",
+    "SEND_TIME_TEXT": "Main 이 MONTH, WEEK 일 때만 입력, 필수"
+   },
+   "unused": ""
+  },
+  "message": {
+   "title": "Message 그리드",
+   "summary": [
+    "행 1건 = 고른 Category 의 언어 1건",
+    "Message Setup 탭에 표시",
+    "Category 칸은 추가 행까지 세로로 합침"
+   ],
+   "groups": [
+    {
+     "name": "Category",
+     "edit": "조회",
+     "columns": [
+      "CATEGORY_DESC"
+     ],
+     "rule": "고른 Category 이름"
+    },
+    {
+     "name": "키",
+     "edit": "신규 행만 입력",
+     "columns": [
+      "LANGUAGE_CODE"
+     ],
+     "rule": "MailLanguage 콤보. 그리드 안에서 중복 불가"
+    },
+    {
+     "name": "문구",
+     "edit": "입력",
+     "columns": [
+      "MESSAGE_CONTENT"
+     ],
+     "rule": "더블클릭하면 SMS Content 창. 길이 확인은 창에서만 함"
+    }
+   ],
+   "notes": {},
+   "unused": ""
+  },
+  "allReceiver": {
+   "title": "SMS Group 그리드",
+   "summary": [
+    "행 1건 = 그룹 이름과 전화번호 1건",
+    "Receiver Setup 탭 왼쪽에 표시",
+    "더블클릭하면 수신자로 옮김"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "입력",
+     "columns": [
+      "SMS_GROUP_NAME",
+      "SMS_PHONE"
+     ],
+     "rule": "2개 컬럼이 저장 키. 기존 행도 입력할 수 있음"
+    }
+   ],
+   "notes": {
+    "SMS_PHONE": "숫자만 남김"
+   },
+   "unused": ""
+  },
+  "selReceiver": {
+   "title": "수신자 그리드",
+   "summary": [
+    "행 1건 = 고른 Category 의 수신자 1건",
+    "Receiver Setup 탭 오른쪽에 표시",
+    "더블클릭하면 제거"
+   ],
+   "groups": [
+    {
+     "name": "수신자",
+     "edit": "조회",
+     "columns": [
+      "SMS_GROUP_NAME",
+      "SMS_PHONE"
+     ],
+     "rule": "SMS Group 에서 옮겨 등록"
+    }
+   ],
+   "notes": {},
+   "unused": ""
+  }
+ }
+}

@@ -1,16 +1,13 @@
 {
  "id": "SSP0014",
- "run_dir": "Doc/asislive/SSP0014/run_20261125_015418",
- "live_at": "2026-11-25 01:54:18.177",
+ "run_dir": "Doc/asislive/SSP0014/run_20261201_205744",
+ "live_at": "2026-12-01 20:57:44.924",
  "user": "jaeuk.shin",
  "find": {
   "signaled": true,
-  "time_status": "DB : 149.781s, UI : 1.237s",
-  "total": "Total : 7,667",
-  "how": "status",
-  "inflight_check": "ok",
-  "inflight_max": 1,
-  "inflight_sec": 144
+  "time_status": "DB : 0.762s, UI : 1.174s",
+  "total": "Total : 7,710",
+  "how": "status"
  },
  "mixed_risk": false,
  "live_calls": 18,
@@ -26,7 +23,7 @@
   "GRID:LIVE": 1
  },
  "diff_gap": {
-  "LIVE_ONLY": 1,
+  "BOTH": 1,
   "NONE": 1,
   "DIFF_ONLY": 1
  },

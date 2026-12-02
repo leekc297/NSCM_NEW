@@ -1,0 +1,60 @@
+{
+  "id": "20261201181728_SELF_2",
+  "at": "2026-12-01T18:17:28+09:00",
+  "ms": 1796116648552,
+  "source": "self",
+  "status": "pending",
+  "sig": "ln|edits|facts_lockrules.py|period compare resolver",
+  "title": "기간 비교 조건 해석을 양변 출처 함수 1개와 잠그는 칸 판정 함수 1개로 모음(T738, T746, T765 줄기)",
+  "evidence": "facts_lockrules.py:213~222, 610~627, 640~653, 689~709, 805~817. condeval.ts:22~25, 73~99. SpreadInfo.cs:6921~6929, 6977~6987, 7056~7079. DMF0020_SalesFuturePrice.cs:964~1002, DMF0020_GET_SPREAD_TITLE.csv M_ 8자리 28행, W_ 8자리 140행. DMF0042_3_BizPlan.cs:677~682, DMF0042_1_BizPlan.cs:651~656, DMF0042_BizPlan.cs:675~680. SSP0060_ShipmentPlan.cs:2770~2789 · 진단 사다리 묶음 L3|edits|facts_lockrules.py",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "tools/E2E/lib/condeval.ts",
+    "tools/E2E/lib/condeval.selftest.js",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: 비교 모양마다 정규식과 전용 함수. 변경 후: (1) locks_one_col(변수) 1개. lock_sig 로 뽑은 잠금 칸 인자가 모두 그 변수일 때만 참. LockColumn2(3인자), LockRange2(5인자)도 lock_sig 로 판정함. week_monday_lock 의 같은 행 변수 조건과 var_tag_is_locked_col 의 GetColumnTag 갈래 조건은 그대로 지킴. var_tag_is_locked_col 의 Columns[j].Tag 갈래는 지금 푸는 문장의 결과를 바꾸지 않음. (2) period_side(식) 1개가 양변을 (출처, 접두, 자릿수, 자른 범위)로 돌려줌. 출처 = 잠그는 칸 이름(Replace, Substring 포함), 이번 주 월요일, 오늘(DateTime.Now.Year), 조회 요청 날짜, 같은 행 칸 값(CONFIRM_DAY). 대입 2개 이상, ref, out, GetColumnTag(iCol + 1), GetColumnTag(e.Column), 목록 원소, 조회 결과 값은 종전대로 RAW. 단, 지역 변수 초기값 string.Empty 뒤 같은 블록의 대입 1개는 1개로 셈(SSP0060 sConfirmDay). (3) 기존 원자 문자열 DATE(SELF)>=DATE(SRCH(..)), DATE(SELF)<DATE(WEEKMON), MONTH(SELF)<MONTH(WEEKMON) 은 그대로 냄. 새 모양은 NUM(SELF:접두:자릿수)<NUM(출처:자릿수) 1종. 숫자 비교(int.Parse)와 같게 평가함. 자릿수는 제목 SP 저장 결과(Doc/asisfacts/db/grid)에서 그 접두가 1종일 때만 적고 아니면 RAW. (4) condeval.ts 는 화면 칸 이름의 접두와 자릿수가 원자와 다르거나 값이 숫자가 아니면 평가 불가. DMF0020 EditButton:1002 는 6자리 값과 8자리 칸 이름 비교라 원문 그대로 거짓. 대기 20261201155211_SELF 는 이 안에 들어감(먼저 반영됐으면 그 결과를 유지). 잘린 가드 안을 먼저 반영함",
+  "verify": "1) facts_lockrules.py --selftest: 반영 전 ALL PASS(2026-12-01 18:11) → 반영 뒤 ALL PASS. T738, T746, T765, T693, T731, T754 표본은 종전 결과. LockColumn2 시작·끝이 같은 변수 = 해석으로 바꾸는 것은 T765 대조 시험의 LockColumn2, LockRange2 2항목이며 근거 SpreadInfo.cs:6977~6987, 7072~7079 를 주석에 적음. LockRange2 는 행 변수가 다르면 RAW. 2) node tools/E2E/lib/condeval.selftest.js: 반영 전 미측정(권한 차단, CHANGELOG 2026-12-01 11:14 기록 73/73) → 반영 뒤 전부 PASS, NUM 시험이 늘어남(자릿수 다름, 접두 다름, 해 넘김, 일요일, 값이 숫자 아님 = 평가 불가). 3) lockfacts_scan L2 원자: 반영 전(14:29:04) DMF0020 EditButton:980, 1002 각 1, DMF0042 iThisYear > iValue 3, SSP0060 EditButton:2785, 2789 각 1 → 반영 뒤 7건 0. 잘린 가드 안 반영 뒤면 DMF0042 InsertRow 3건도 0. DMF0003 EditButton:1094, 996, InsertRow:2149, 2886(iCol + 1)과 DMF0042 start_, end_ 36건, DMF0021 1005, 1075 는 RAW 로 남아야 함. 4) --regen-compare: 실패 0, 행 수 차이 0, 바뀐 화면은 DMF0020, DMF0042, SSP0060 만. 5) engine_selfcheck.py PASS(반영 전 미측정). TO-BE DMF0020 M_ 칸 이름 자릿수를 최신 DB 원문에서 확인한 뒤 반영하고, 확인하지 못하면 1002 는 RAW 로 둠",
+  "rollback": "VMO 개선안 탭 되돌리기 단추 또는 facts_lockrules.py, condeval.ts, condeval.selftest.js .bak_ 사본 복원 뒤 DMF0020, DMF0042, SSP0060 facts_lockrules.py 재실행",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 비교의 다른 모양을 3번 고침(T738, T746, T765). 대기 1건(20261201155211_SELF)과 남은 원자 7건",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "날짜나 연도로 기간 칸을 잠그는 조건을 한 기준으로 풀어 모양이 다를 때마다 고치던 일이 줄어듦",
+    "risk": "칸 이름 자릿수를 잘못 읽으면 잠금 여부가 반대로 나옴. 자릿수가 다르면 평가하지 않게 하고 51화면 재생성 비교로 막음",
+    "undo": "VMO 개선안 탭의 되돌리기 단추로 종전 해석으로 돌림"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "facts_lockrules.py",
+        "fn": "week_monday_lock"
+      },
+      {
+        "file": "facts_lockrules.py",
+        "fn": "date_search_param"
+      },
+      {
+        "file": "facts_lockrules.py",
+        "fn": "var_tag_is_locked_col"
+      },
+      {
+        "file": "facts_lockrules.py",
+        "fn": "period_side"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

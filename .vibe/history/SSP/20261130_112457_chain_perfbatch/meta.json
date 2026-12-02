@@ -1,0 +1,22 @@
+{
+  "id": "SSP",
+  "task": "chain_perfbatch",
+  "scope": "none",
+  "note": "⏱ BATCHJOB 속도 점검 쿼리",
+  "start": "2026-11-30T11:24:57+09:00",
+  "end": "2026-11-30T11:25:03+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "menu",
+  "label": "⏱ BATCHJOB 속도 점검 쿼리",
+  "text": "1. 점검 쿼리 생성\n2. ZIOUI1 에서 쿼리 실행 확인",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261130_112457",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T11-24-57_SSP_2_BATCHJOB_____________Doc_PERF____BATCH______.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T11-24-59_SSP_3_BATCHJOB__________ZIOUI1______.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

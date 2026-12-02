@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1703,
-  "at": "2026-11-27T02:07:58.751Z",
-  "user": "brightboy",
+  "dur": 2205,
+  "at": "2026-11-30T13:27:01.027Z",
+  "user": "bindy122678",
   "test": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 821,
-  "at": "2026-11-27T02:08:01.349Z",
-  "user": "brightboy",
+  "dur": 628,
+  "at": "2026-11-30T13:27:03.918Z",
+  "user": "bindy122678",
   "test": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성"
  }
 ]

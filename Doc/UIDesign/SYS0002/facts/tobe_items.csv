@@ -1,0 +1,21 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,userMgmt/SAVE,userMgmt/SAVE,PKG_SYS0002.SYS0002_SAVE_MAIN_DATA,
+TW002,W,userMgmt/SEARCH,userMgmt/SEARCH,PKG_SYS0002.SYS0002_GET_MAIN_DATA,
+TB001,B,userMgmt/DELETE,userMgmt/DELETE,프로그램 없음,
+TB002,B,userMgmt/INSERT,userMgmt/INSERT,프로그램 없음,
+TB003,B,userMgmt/SAVE,userMgmt/SAVE,PKG_SYS0002.SYS0002_SAVE_MAIN_DATA,
+TB004,B,userMgmt/SEARCH,userMgmt/SEARCH,PKG_SYS0002.SYS0002_GET_MAIN_DATA,
+TG001,G,userMgmt,userMgmt,컬럼 15개,
+TM001,M,MSG00007,MSG00007,변경이 불가한 데이터입니다.,UserManagementGrid.tsx:91 handleDblClick
+TE001,E,onClose,AssignGroupModal.tsx AssignGroupModal Button.onClick,onClose,features/admin/src/pages/user-management/components/AssignGroupModal.tsx:97
+TE002,E,setFilters,UserManagementForm.tsx UserManagementForm SearchArea.onSearch,setFilters,features/admin/src/pages/user-management/components/UserManagementForm.tsx:24
+TE003,E,<arrow> setSearchParams,UserManagementForm.tsx UserManagementForm InputField.onChange,<arrow> setSearchParams,features/admin/src/pages/user-management/components/UserManagementForm.tsx:36
+TE004,E,<arrow> setSearchParams,UserManagementForm.tsx UserManagementForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/user-management/components/UserManagementForm.tsx:71
+TE005,E,handleFormatItem,UserManagementGrid.tsx UserManagementGrid DataGrid.formatItem,handleFormatItem,features/admin/src/pages/user-management/components/UserManagementGrid.tsx:147
+TE006,E,<arrow> setOpenAssignGroupModal,UserManagementGrid.tsx UserManagementGrid AssignGroupModal.onClose,<arrow> setOpenAssignGroupModal,features/admin/src/pages/user-management/components/UserManagementGrid.tsx:165
+TE007,E,handleDblClick,UserManagementGrid.tsx dblClick,handleDblClick,features/admin/src/pages/user-management/components/UserManagementGrid.tsx:145
+TP001,P,AssignGroupModal,AssignGroupModal,,features/admin/src/pages/user-management/components/AssignGroupModal.tsx
+TP002,P,SsoUserModal,SsoUserModal,,features/admin/src/pages/user-management/components/UserManagementGrid.tsx:149
+TP003,P,SsoDeptModal,SsoDeptModal,,features/admin/src/pages/user-management/components/UserManagementGrid.tsx:156
+TR001,R,"PKG_SYS0002.SYS0002_SAVE_MAIN_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0002.SYS0002_SAVE_MAIN_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_SYS0002.SYS0002_GET_MAIN_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0002.SYS0002_GET_MAIN_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

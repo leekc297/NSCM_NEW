@@ -241,6 +241,15 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
         if (!(await typeCell(nscm, dataRow, colName, ov2)).ok) { T(`재시도 입력 실패 ${colName}`); break; }
         nv = { next: ov2, restore: nv.restore }; s1 = await nscm.save(); T('저장 응답 ' + (s1.calls.length ? s1.calls.map(c => c.btn + ':' + c.status).join(' | ') : 'call-proc 없음') + (s1.message ? ' 알림=' + s1.message.slice(0, 80) : ''));
       }
+      // T782(2026-12-01 SCP0028 F1·F2·F4·F6 '표본 값이 저장 전 검증에 막힘 — Increment은 Lot Size 보다 클 수 없습니다' · ES-9df30e6a): 숫자 칸 시험 값(원값 + 1)이 다른 칸과의 크기 검증에 막히고
+      //   저장 요청이 없으면 저장 경로를 잰 것이 아니다 → 같은 행에서 원값 - 1, 원값 - 2(1 이상) 로 바꿔 다시 저장(saveprobe cellRoundTrip 의 '+1 차단 → -1' 과 같은 방법)
+      if (nv && /^-?\d+$/.test(nv.restore)) for (const d of [1, 2]) {
+        const n0: number = Number(nv.restore); if (s1.calls.length || classifyNoCall(s1.message || '') !== 'VALIDATION' || n0 - d < 1) break;
+        const alt: string = String(n0 - d); T(`업무 검증 차단 '${nv.next}'(${(s1.message || '').replace(/\s+/g, ' ').slice(0, 60)}) → '${alt}' 재시도`); await nscm.clearDialogs().catch(() => undefined);
+        const ta = await typeCell(nscm, dataRow, colName, alt); if (!ta.ok) { T(`재시도 입력 실패 ${colName}(${ta.how})`); break; }
+        { const kz = (await probe.rowItem(nscm.page, dataRow).catch(() => null)) as Record<string, unknown> | null; const i0 = (S.item0 || {}) as Record<string, unknown>; const side = kz ? Object.keys(kz).filter(k => !/^(CRUD_TYPE|_SEL|ROW_STATUS|STATUS|_ROW_INDEX)$/i.test(k) && k !== colName && k in i0 && String(i0[k] ?? '') !== String(kz[k] ?? '')) : ['행 읽기 실패']; if (side.length) { T(`재시도 중단 — 다른 칸도 바뀜(${side.slice(0, 4).join(',')}) · 원복 대상이 아니라 저장하지 않음`); break; } }
+        nv = { next: alt, restore: nv.restore }; s1 = await nscm.save(); T('저장 응답 ' + (s1.calls.length ? s1.calls.map(c => c.btn + ':' + c.status + (c.req ? ' 요청=' + c.req.replace(/\s+/g, ' ').slice(0, 180) : '') + (c.res ? ' 응답=' + c.res.slice(0, 120) : '')).join(' | ') : 'call-proc 없음') + (s1.message ? ' 알림=' + s1.message.slice(0, 80) : ''));
+      }
       if (nv && s1.preCheckOnly && classifyNoCall(s1.message || '') === 'VALIDATION') { notePrecheck(s1.calls, nv.next, s1.message || '', S.item0); out.notes.push(`[업무 검증 차단] 저장 전 검증 호출(${s1.calls.map(c => c.btn).join(',')})에서 멈춤 — 저장 요청 없음 · 알림 '${(s1.message || '').slice(0, 80)}'`); }
       { const sc = saveOf(s1.calls); out.saved = !ERR.test(s1.message || '') && sc.every(c => c.status < 400) && sc.length > 0;
       if (!out.saved) out.saveErrors.push(`SAVE: ${s1.message || (sc.length ? sc.map(c => `${c.btn} HTTP ${c.status}`).join(',') : 'SAVE call-proc 없음')}`); }
@@ -258,7 +267,7 @@ export async function crudCycle(nscm: Nscm, info: TestInfo, plan: CrudPlan, mark
       const v1 = (await probe.displayText(nscm.page, r1, colName)) ?? ''; out.found = same(v1, nv.next); out.updated = out.found;
       out.notes.push(`행 [${key}] ${colName}: '${orig}' → '${nv.next}' 저장 ${out.saved ? '성공' : '실패'} · 재조회 값 '${v1}' ${out.found ? '반영 확인' : '미반영'}`);
       // 3) 원복 저장 → 재조회 → 복원 확인
-      if (!out.saved) { out.restored = same(v1, orig); out.notes.push(`저장 요청 없음/실패 — 원복 저장 생략 · 재조회 값 '${v1}' ${out.restored ? '원값 그대로' : '⚠ 원값과 다름'}`); countSave(); annotate(info, out); return out; }
+      if (!out.saved) { out.restored = same(v1, orig) || !saveOf(nscm.calls.slice(callsBefore)).length; /* T782: 저장 요청이 0건이면 DB 는 그대로(화면에 남은 편집 값만 다름) */ out.notes.push(`저장 요청 없음/실패 — 원복 저장 생략 · 재조회 값 '${v1}' ${out.restored ? '원값 그대로' : '⚠ 원값과 다름'}`); countSave(); annotate(info, out); return out; }
       // 2026-11-07 T157(SCP0127 F6 'RESTORE: _수정한 내용이 없습니다.'): 수정은 키보드(setCell)로 넣고 원복만 편집기 주입(setByEditor)으로 넣어 화면이 변경으로 인식하지 못했다(저장 수집 0건) →
       //   원복도 사용자와 같은 키보드 입력(typeCell · 콤보만 편집기)을 먼저, 편집기 주입은 대체 경로. T156: 날짜 칸 InputDate 'Date expected' 도 같은 대체로 흡수
       // 2026-11-25 T555: 원값이 '/'·'-'·'' 이고 콤보 후보에 없으면 칸 비우기로 원복(restoreCell)

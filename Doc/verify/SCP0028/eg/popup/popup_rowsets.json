@@ -1,5 +1,8 @@
 [
  {
+  "run": 7584,
+  "at": "2026-12-01T12:04:33.850Z",
+  "display": null,
   "call": 0,
   "cls": "SCM0002_ShipmentLotSizePopup",
   "trig": "BTN:btnDelete",
@@ -422,6 +425,9 @@
   ]
  },
  {
+  "run": 54556,
+  "at": "2026-12-01T12:04:42.106Z",
+  "display": null,
   "call": 1,
   "cls": "SCM0002_ShipmentLotSizePopup",
   "trig": "BTN:btnInput",
@@ -1417,6 +1423,1621 @@
   ]
  },
  {
+  "run": 46136,
+  "at": "2026-12-01T12:03:38.449Z",
+  "label": "Model/Nickname",
+  "display": {
+   "headers": [
+    "No",
+    "Div.",
+    "Material Code",
+    "Description",
+    "Nickname",
+    "Class Name"
+   ],
+   "rows": [
+    [
+     "1",
+     "81",
+     "AAEF1001I-A1-000",
+     "ACEF1001I-A1-000 P",
+     "ELFP-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "2",
+     "81",
+     "AAEF1001I-A1-100",
+     "ACEF1001I-A1-100 P",
+     "ELFP-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "3",
+     "81",
+     "AAEF1001I-A1-200",
+     "ACEF1001I-A1-200 P",
+     "ELFP-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "4",
+     "81",
+     "AAEF1001I-A1-300",
+     "ACEF1001I-A1-300 P",
+     "ELFP-300",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "5",
+     "81",
+     "AAEF1047I-A1",
+     "ACEF1047I-A1 P",
+     "E47A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "6",
+     "81",
+     "AAEF1090I-A1-000",
+     "ACEF1090I-A1-000 P",
+     "E90B-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "7",
+     "81",
+     "AAEF1090I-A1-100",
+     "ACEF1090I-A1-100 P",
+     "E90B-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "8",
+     "81",
+     "AAEF1090I-A1-200",
+     "ACEF1090I-A1-200 P",
+     "E90B-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "9",
+     "81",
+     "AAEF1090I-A1-300",
+     "ACEF1090I-A1-300 P",
+     "E90B-300",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "10",
+     "81",
+     "AAEF1090I-A1-400",
+     "ACEF1090I-A1-400 P",
+     "E90B-400",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "11",
+     "81",
+     "AAEF1090I-A1-500",
+     "ACEF1090I-A1-500 P",
+     "E90B-500",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "12",
+     "81",
+     "AAEF1090I-A1-600",
+     "ACEF1090I-A1-600 P",
+     "E90B-600",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "13",
+     "81",
+     "AAEF1090I-A1-700",
+     "ACEF1090I-A1-700 P",
+     "E90B-700",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "14",
+     "81",
+     "AAEF1090I-A1-800",
+     "ACEF1090I-A1-800 P",
+     "E90B-800",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "15",
+     "81",
+     "AAEF1090I-A1-900",
+     "ACEF1090I-A1-900 P",
+     "E90B-900",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "16",
+     "81",
+     "AAEF1090I-A1-A00",
+     "ACEF1090I-A1-A00 P",
+     "E90B-A00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "17",
+     "81",
+     "AAEF1090I-A1C000",
+     "ACEF1090I-A1C000 P",
+     "E90B-C000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "18",
+     "81",
+     "AAEF1090I-A1C001",
+     "ACEF1090I-A1C001 P",
+     "E90B-C001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "19",
+     "81",
+     "AAEF1090I-A1C002",
+     "ACEF1090I-A1C002 P",
+     "E90B-C002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "20",
+     "81",
+     "AAEF1090I-A1C003",
+     "ACEF1090I-A1C003 P",
+     "E90B-C003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "21",
+     "81",
+     "AAEF1090I-A1C004",
+     "ACEF1090I-A1C004 P",
+     "E90B-C004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "22",
+     "81",
+     "AAEF1090I-A1C005",
+     "ACEF1090I-A1C005 P",
+     "E90B-C005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "23",
+     "81",
+     "AAEF1090I-A1R000",
+     "ACEF1090I-A1R000 P",
+     "E90B-R000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "24",
+     "81",
+     "AAEF1090I-A1T000",
+     "ACEF1090I-A1T000 P",
+     "E90B-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "25",
+     "81",
+     "AAEF1090I-A1T001",
+     "ACEF1090I-A1T001 P",
+     "E90B-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "26",
+     "81",
+     "AAEF1090I-A1T002",
+     "ACEF1090I-A1T002 P",
+     "E90B-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "27",
+     "81",
+     "AAEF1090I-A1T003",
+     "ACEF1090I-A1T003 P",
+     "E90B-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "28",
+     "81",
+     "AAEF1090I-A1T004",
+     "ACEF1090I-A1T004 P",
+     "E90B-T004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "29",
+     "81",
+     "AAEF1090I-A1T005",
+     "ACEF1090I-A1T005 P",
+     "E90B-T005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "30",
+     "81",
+     "AAEF1090I-A1T006",
+     "ACEF1090I-A1T006 P",
+     "E90B-T006",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "31",
+     "81",
+     "AAEF1090I-A1T007",
+     "ACEF1090I-A1T007 P",
+     "E90B-T007",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "32",
+     "81",
+     "AAEF1090I-A1T008",
+     "ACEF1090I-A1T008 P",
+     "E90B-T008",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "33",
+     "81",
+     "AAEF1090I-A1T009",
+     "ACEF1090I-A1T009 P",
+     "E90B-T009",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "34",
+     "81",
+     "AAEF1090I-A1T010",
+     "ACEF1090I-A1T010 P",
+     "E90B-T010",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "35",
+     "81",
+     "AAEF1090I-A1T011",
+     "ACEF1090I-A1T011 P",
+     "E90B-T011",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "36",
+     "81",
+     "AAEF1090I-A1T012",
+     "ACEF1090I-A1T012 P",
+     "E90B-T012",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "37",
+     "81",
+     "AAEF1090I-A1T013",
+     "ACEF1090I-A1T013 P",
+     "E90B-T013",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "38",
+     "81",
+     "AAEF1090I-A1T014",
+     "ACEF1090I-A1T014 P",
+     "E90B-T014",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "39",
+     "81",
+     "AAEF1090I-A1T015",
+     "ACEF1090I-A1T015 P",
+     "E90B-T015",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "40",
+     "81",
+     "AAEF1090I-A1T016",
+     "ACEF1090I-A1T016 P",
+     "E90B-T016",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "41",
+     "81",
+     "AAEF1090I-A1T017",
+     "ACEF1090I-A1T017 P",
+     "E90B-T017",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "42",
+     "81",
+     "AAEF1090I-A1T018",
+     "ACEF1090I-A1T018 P",
+     "E90B-T018",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "43",
+     "81",
+     "AAEF1090I-A1T019",
+     "ACEF1090I-A1T019 P",
+     "E90B-T019",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "44",
+     "81",
+     "AAEF1090I-A1T020",
+     "ACEF1090I-A1T020 P",
+     "E90B-T020",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "45",
+     "81",
+     "AAEF1090I-A1T021",
+     "ACEF1090I-A1T021 P",
+     "E90B-T021",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "46",
+     "81",
+     "AAEF1090I-A1T022",
+     "ACEF1090I-A1T022 P",
+     "E90B-T022",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "47",
+     "81",
+     "AAEF1090I-A1T023",
+     "ACEF1090I-A1T023 P",
+     "E90B-T023",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "48",
+     "81",
+     "AAEF1090I-A1T024",
+     "ACEF1090I-A1T024 P",
+     "E90B-T024",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "49",
+     "81",
+     "AAEF1090I-A1T025",
+     "ACEF1090I-A1T025 P",
+     "E90B-T025",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "50",
+     "81",
+     "AAEF1090I-A1T026",
+     "ACEF1090I-A1T026 P",
+     "E90B-T026",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "51",
+     "81",
+     "AAEF1090I-A1T027",
+     "ACEF1090I-A1T027 P",
+     "E90B-T027",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "52",
+     "81",
+     "AAEF1090I-A1T028",
+     "ACEF1090I-A1T028 P",
+     "E90B-T028",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "53",
+     "81",
+     "AAEF1090I-A1T029",
+     "ACEF1090I-A1T029 P",
+     "E90B-T029",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "54",
+     "81",
+     "AAEF1090I-A1T030",
+     "ACEF1090I-A1T030 P",
+     "E90B-T030",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "55",
+     "81",
+     "AAEF1090I-A1T031",
+     "ACEF1090I-A1T031 P",
+     "E90B-T031",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "56",
+     "81",
+     "AAEF1090I-A1T032",
+     "ACEF1090I-A1T032 P",
+     "E90B-T032",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "57",
+     "81",
+     "AAEF1090I-A1T033",
+     "ACEF1090I-A1T033 P",
+     "E90B-T033",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "58",
+     "81",
+     "AAEF1090I-A1T034",
+     "ACEF1090I-A1T034 P",
+     "E90B-T034",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "59",
+     "81",
+     "AAEF1105S-A1T000",
+     "ACEF1105S-A1T000 R",
+     "RE105A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "60",
+     "81",
+     "AAEF1106I-A1",
+     "ACEF1106I-A1 P",
+     "E106A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "61",
+     "81",
+     "AAEF1109I-A1-000",
+     "ACEF1109I-A1-000 P",
+     "E109B-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "62",
+     "81",
+     "AAEF1109I-A1T000",
+     "ACEF1109I-A1T000 P",
+     "E109B-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "63",
+     "81",
+     "AAEF1109I-B1-000",
+     "ACEF1109I-B1-000 P",
+     "E109A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "64",
+     "81",
+     "AAEF1114I-A1-000",
+     "ACEF1114I-A1-000 P",
+     "E114A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "65",
+     "81",
+     "AAEF1114I-A1T000",
+     "ACEF1114I-A1T000 P",
+     "E114A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "66",
+     "81",
+     "AAEF1114I-A1T001",
+     "ACEF1114I-A1T001 P",
+     "E114A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "67",
+     "81",
+     "AAEF1114I-A1T002",
+     "ACEF1114I-A1T002 P",
+     "E114A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "68",
+     "81",
+     "AAEF1120I-A1",
+     "ACEF1120I-A1 P",
+     "E120A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "69",
+     "81",
+     "AAEF1120I-A1-000",
+     "ACEF1120I-A1-000 P",
+     "E120A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "70",
+     "81",
+     "AAEF1120I-A2",
+     "ACEF1120I-A2 P",
+     "E120A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "71",
+     "81",
+     "AAEF1120I-A2-000",
+     "ACEF1120I-A2-000 P",
+     "E120A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "72",
+     "81",
+     "AAEF1121I-A1",
+     "ACEF1121I-A1 P",
+     "E121A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "73",
+     "81",
+     "AAEF1121I-A1-000",
+     "ACEF1121I-A1-000 P",
+     "E121A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "74",
+     "81",
+     "AAEF1121I-A1-100",
+     "ACEF1121I-A1-100 P",
+     "E121A-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "75",
+     "81",
+     "AAEF1121I-A1-200",
+     "ACEF1121I-A1-200 P",
+     "E121A-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "76",
+     "81",
+     "AAEF1121I-A1-300",
+     "ACEF1121I-A1-300 P",
+     "E121A-300",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "77",
+     "81",
+     "AAEF1121I-A1T000",
+     "ACEF1121I-A1T000 P",
+     "E121A-D01-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "78",
+     "81",
+     "AAEF1121I-A1T001",
+     "ACEF1121I-A1T001 P",
+     "E121A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "79",
+     "81",
+     "AAEF1121I-A1T002",
+     "ACEF1121I-A1T002 P",
+     "E121A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "80",
+     "81",
+     "AAEF1121I-A1T003",
+     "ACEF1121I-A1T003 P",
+     "E121A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "81",
+     "81",
+     "AAEF1122I-A1",
+     "ACEF1122I-A1 P",
+     "",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "82",
+     "81",
+     "AAEF1122I-A1-100",
+     "ACEF1122I-A1-100 P",
+     "E122A-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "83",
+     "81",
+     "AAEF1122I-A1-200",
+     "ACEF1122I-A1-200 P",
+     "E122A-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "84",
+     "81",
+     "AAEF1122I-A1T000",
+     "ACEF1122I-A1T000 P",
+     "E122A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "85",
+     "81",
+     "AAEF1122I-A1T001",
+     "ACEF1122I-A1T001 P",
+     "E122A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "86",
+     "81",
+     "AAEF1122I-A1T002",
+     "ACEF1122I-A1T002 P",
+     "E122A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "87",
+     "81",
+     "AAEF1122I-A1T003",
+     "ACEF1122I-A1T003 P",
+     "E122A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "88",
+     "81",
+     "AAEF1122I-A1T004",
+     "ACEF1122I-A1T004 P",
+     "E122A-T004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "89",
+     "81",
+     "AAEF1122I-A1T005",
+     "ACEF1122I-A1T005 P",
+     "E122A-T005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "90",
+     "81",
+     "AAEF1122I-A1T006",
+     "ACEF1122I-A1T006 P",
+     "E122A-T006",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "91",
+     "81",
+     "AAEF1122I-A1T007",
+     "ACEF1122I-A1T007 P",
+     "E122A-T007",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "92",
+     "81",
+     "AAEF1122I-A1T008",
+     "ACEF1122I-A1T008 P",
+     "E122A-T008",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "93",
+     "81",
+     "AAEF1122I-A1T009",
+     "ACEF1122I-A1T009 P",
+     "E122A-T009",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "94",
+     "81",
+     "AAEF1144I-B1-000",
+     "ACEF1144I-B1-000 P",
+     "E144B-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "95",
+     "81",
+     "AAEF1144I-B1T000",
+     "ACEF1144I-B1T000 P",
+     "E144B-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "96",
+     "81",
+     "AAEF1144S-A1-000",
+     "ACEF1144S-A1-000 R",
+     "RE144A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "97",
+     "81",
+     "AAEF1144S-A1T000",
+     "ACEF1144S-A1T000 R",
+     "RE144A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "98",
+     "81",
+     "AAEF1144S-A1T001",
+     "ACEF1144S-A1T001 R",
+     "RE144A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "99",
+     "81",
+     "AAEF1156I-A1-000",
+     "ACEF1156I-A1-000 P",
+     "E156A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "100",
+     "81",
+     "AAEF1157I-A1-000",
+     "ACEF1157I-A1-000 P",
+     "E157A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "101",
+     "81",
+     "AAEF1157I-A1T000",
+     "ACEF1157I-A1T000 P",
+     "E157A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "102",
+     "81",
+     "AAEF1157I-A1T001",
+     "ACEF1157I-A1T001 P",
+     "E157A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "103",
+     "81",
+     "AAEF1157I-A1T002",
+     "ACEF1157I-A1T002 P",
+     "E157A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "104",
+     "81",
+     "AAEF1166U-A1-000",
+     "ACEF1166U-A1-000 P",
+     "E166B-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "105",
+     "81",
+     "AAEF1166U-A1-100",
+     "ACEF1166U-A1-100 P",
+     "E166B-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "106",
+     "81",
+     "AAEF1166U-A1-200",
+     "ACEF1166U-A1-200 P",
+     "E166B-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "107",
+     "81",
+     "AAEF1166U-A1-300",
+     "ACEF1166U-A1-300 P",
+     "E166B-300",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "108",
+     "81",
+     "AAEF1166U-A1-400",
+     "ACEF1166U-A1-400 P",
+     "E166B-400",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "109",
+     "81",
+     "AAEF1166U-A1-500",
+     "ACEF1166U-A1-500 P",
+     "E166B-500",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "110",
+     "81",
+     "AAEF1166U-A1-600",
+     "ACEF1166U-A1-600 P",
+     "E166B-600",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "111",
+     "81",
+     "AAEF1166U-A1-700",
+     "ACEF1166U-A1-700 P",
+     "E166B-700",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "112",
+     "81",
+     "AAEF1166U-A1-800",
+     "ACEF1166U-A1-800 R",
+     "E166B-800",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "113",
+     "81",
+     "AAEF1166U-A1-900",
+     "ACEF1166U-A1-900 R",
+     "E166B-900",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "114",
+     "81",
+     "AAEF1166U-A1-C00",
+     "ACEF1166U-A1-C00 R",
+     "E166B-C00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "115",
+     "81",
+     "AAEF1166U-A1-D00",
+     "ACEF1166U-A1-D00 R",
+     "E166B-D00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "116",
+     "81",
+     "AAEF1166U-A1-D10",
+     "ACEF1166U-A1-D10 R",
+     "E166B-D10",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "117",
+     "81",
+     "AAEF1166U-A1-E00",
+     "ACEF1166U-A1-E00 R",
+     "E166B-E00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "118",
+     "81",
+     "AAEF1166U-A1-E10",
+     "ACEF1166U-A1-E10 R",
+     "E166B-E10",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "119",
+     "81",
+     "AAEF1166U-A1-F00",
+     "ACEF1166U-A1-F00 R",
+     "E166B-F00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "120",
+     "81",
+     "AAEF1166U-A1-G00",
+     "ACEF1166U-A1-G00 R",
+     "E166B-G00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "121",
+     "81",
+     "AAEF1166U-A1-H00",
+     "ACEF1166U-A1-H00 R",
+     "E166B-H00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "122",
+     "81",
+     "AAEF1166U-A1-I00",
+     "ACEF1166U-A1-I00 R",
+     "E166B-I00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "123",
+     "81",
+     "AAEF1166U-A1-J00",
+     "ACEF1166U-A1-J00 R",
+     "E166B-J00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "124",
+     "81",
+     "AAEF1166U-A1-K00",
+     "ACEF1166U-A1-K00 R",
+     "E166B-K00",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "125",
+     "81",
+     "AAEF1194I-A1",
+     "ACEF1194I-A1 P",
+     "E194A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "126",
+     "81",
+     "AAEF1194I-A1-000",
+     "ACEF1194I-A1-000 P",
+     "E194A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "127",
+     "81",
+     "AAEF1194I-A1T000",
+     "ACEF1194I-A1T000 P",
+     "E194A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "128",
+     "81",
+     "AAEF1194I-A1T001",
+     "ACEF1194I-A1T001 P",
+     "E194A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "129",
+     "81",
+     "AAEF1194I-A1T002",
+     "ACEF1194I-A1T002 P",
+     "E194A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "130",
+     "81",
+     "AAEF1194I-A1T003",
+     "ACEF1194I-A1T003 P",
+     "E194A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "131",
+     "81",
+     "AAEF1194I-A1T004",
+     "ACEF1194I-A1T004 P",
+     "E194A-T004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "132",
+     "81",
+     "AAEF1194I-A1T005",
+     "ACEF1194I-A1T005 P",
+     "E194A-T005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "133",
+     "81",
+     "AAEF1213I-A1-000",
+     "ACEF1213I-A1-000 P",
+     "E213A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "134",
+     "81",
+     "AAEF1213I-A1T000",
+     "ACEF1213I-A1T000 P",
+     "E213A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "135",
+     "81",
+     "AAEF1213I-A1T001",
+     "ACEF1213I-A1T001 P",
+     "E213A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "136",
+     "81",
+     "AAEF1213I-A1T002",
+     "ACEF1213I-A1T002 P",
+     "E213A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "137",
+     "81",
+     "AAEF1213I-A1T003",
+     "ACEF1213I-A1T003 P",
+     "E213A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "138",
+     "81",
+     "AAEF1213I-A1T004",
+     "ACEF1213I-A1T004 P",
+     "E213A-T004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "139",
+     "81",
+     "AAEF1213I-A1T005",
+     "ACEF1213I-A1T005 P",
+     "E213A-T005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "140",
+     "81",
+     "AAEF1213I-A1T006",
+     "ACEF1213I-A1T006 P",
+     "E213A-T006",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "141",
+     "81",
+     "AAEF1213I-A1T007",
+     "ACEF1213I-A1T007 P",
+     "E213A-T007",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "142",
+     "81",
+     "AAEF1213I-A1T008",
+     "ACEF1213I-A1T008 P",
+     "E213A-T008",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "143",
+     "81",
+     "AAEF1213I-A1T009",
+     "ACEF1213I-A1T009 P",
+     "E213A-T009",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "144",
+     "81",
+     "AAEF1213I-A1T010",
+     "ACEF1213I-A1T010 P",
+     "E213A-T010",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "145",
+     "81",
+     "AAEF1213I-A1T011",
+     "ACEF1213I-A1T011 P",
+     "E213A-T011",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "146",
+     "81",
+     "AAEF1213I-A1T012",
+     "ACEF1213I-A1T012 P",
+     "E213A-T012",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "147",
+     "81",
+     "AAEF1213I-A1T013",
+     "ACEF1213I-A1T013 P",
+     "E213A-T013",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "148",
+     "81",
+     "AAEF1213I-A1T014",
+     "ACEF1213I-A1T014 P",
+     "E213A-T014",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "149",
+     "81",
+     "AAEF1213S-A1-000",
+     "ACEF1213S-A1-000 R",
+     "RE213A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "150",
+     "81",
+     "AAEF1213S-A1T000",
+     "ACEF1213S-A1T000 R",
+     "RE213A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "151",
+     "81",
+     "AAEF1213S-A1T001",
+     "ACEF1213S-A1T001 R",
+     "RE213A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "152",
+     "81",
+     "AAEF1213S-A1T002",
+     "ACEF1213S-A1T002 R",
+     "RE213A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "153",
+     "81",
+     "AAEF1213S-A1T003",
+     "ACEF1213S-A1T003 R",
+     "RE213A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "154",
+     "81",
+     "AAEF1213S-A1T004",
+     "ACEF1213S-A1T004 R",
+     "RE213A-T004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "155",
+     "81",
+     "AAEF1213S-A1T005",
+     "ACEF1213S-A1T005 R",
+     "RE213A-T005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "156",
+     "81",
+     "AAEF1213S-A1T006",
+     "ACEF1213S-A1T006 R",
+     "RE213A-T006",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "157",
+     "81",
+     "AAEF1213S-A1T007",
+     "ACEF1213S-A1T007 R",
+     "RE213A-T007",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "158",
+     "81",
+     "AAEF1213S-A1T008",
+     "ACEF1213S-A1T008 R",
+     "RE213A-T008",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "159",
+     "81",
+     "AAEF1213S-A1T009",
+     "ACEF1213S-A1T009 R",
+     "RE213A-T009",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "160",
+     "81",
+     "AAEF1213S-A1T012",
+     "ACEF1213S-A1T012 R",
+     "RE213A-T012",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "161",
+     "81",
+     "AAEF1213S-A1T013",
+     "ACEF1213S-A1T013 R",
+     "RE213A-T013",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "162",
+     "81",
+     "AAEF1213S-A1T014",
+     "ACEF1213S-A1T014 R",
+     "RE213A-T014",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "163",
+     "81",
+     "AAEF1231T-A1-000",
+     "ACEF1231T-A1-000 R",
+     "RE231A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "164",
+     "81",
+     "AAEF1231T-A1-100",
+     "ACEF1231T-A1-100 R",
+     "RE231A-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "165",
+     "81",
+     "AAEF1231T-A1-200",
+     "ACEF1231T-A1-200 R",
+     "RE231A-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "166",
+     "81",
+     "AAEF1231T-A1T000",
+     "ACEF1231T-A1T000 R",
+     "RE231A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "167",
+     "81",
+     "AAEF1231T-A1T001",
+     "ACEF1231T-A1T001 R",
+     "RE231A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "168",
+     "81",
+     "AAEF1231T-A1T002",
+     "ACEF1231T-A1T002 R",
+     "RE231A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "169",
+     "81",
+     "AAEF1231T-A1T003",
+     "ACEF1231T-A1T003 R",
+     "RE231A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "170",
+     "81",
+     "AAEF1231U-A1-000",
+     "ACEF1231U-A1-000 P",
+     "E231A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "171",
+     "81",
+     "AAEF1231U-A1-100",
+     "ACEF1231U-A1-100 P",
+     "E231A-100",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "172",
+     "81",
+     "AAEF1231U-A1-200",
+     "ACEF1231U-A1-200 P",
+     "E231A-200",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "173",
+     "81",
+     "AAEF1231U-A1-300",
+     "ACEF1231U-A1-300 P",
+     "E231A-300",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "174",
+     "81",
+     "AAEF1231U-A1T000",
+     "ACEF1231U-A1T000 P",
+     "E231A-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "175",
+     "81",
+     "AAEF1231U-A1T001",
+     "ACEF1231U-A1T001 P",
+     "E231A-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "176",
+     "81",
+     "AAEF1231U-A1T002",
+     "ACEF1231U-A1T002 P",
+     "E231A-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "177",
+     "81",
+     "AAEF1231U-A1T003",
+     "ACEF1231U-A1T003 P",
+     "E231A-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "178",
+     "81",
+     "AAEF1324T-A1",
+     "ACEF1324T-A1 R",
+     "E324A",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "179",
+     "81",
+     "AAEF1324T-A1-000",
+     "ACEF1324T-A1-000 R",
+     "E324A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "180",
+     "81",
+     "AAEH1056I-A1-000",
+     "ACEH1056I-A1-000 P",
+     "U56A-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "181",
+     "81",
+     "AAEH1056I-A1-001",
+     "ACEH1056I-A1-001 P",
+     "U56A-001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "182",
+     "81",
+     "AAEH1057I-A1",
+     "ACEH1057I-A1 P",
+     "E57C",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "183",
+     "81",
+     "AAEH1057I-B1",
+     "ACEH1057I-B1 P",
+     "E57D",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "184",
+     "81",
+     "AAEH1057I-B1-000",
+     "ACEH1057I-B1-000 P",
+     "E57D-000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "185",
+     "81",
+     "AAEH1057I-B1-B01",
+     "ACEH1057I-B1-B01 P",
+     "E57D-B01",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "186",
+     "81",
+     "AAEH1057I-B1-B02",
+     "ACEH1057I-B1-B02 P",
+     "E57D-B02",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "187",
+     "81",
+     "AAEH1057I-B1-B03",
+     "ACEH1057I-B1-B03 P",
+     "E57D-B03",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "188",
+     "81",
+     "AAEH1057I-B1T000",
+     "ACEH1057I-B1T000 P",
+     "E57DT000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "189",
+     "81",
+     "AAEH1057I-B1T001",
+     "ACEH1057I-B1T001 P",
+     "E57DT001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "190",
+     "81",
+     "AAEH1057I-B1T002",
+     "ACEH1057I-B1T002 P",
+     "E57D-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "191",
+     "81",
+     "AAEH1057I-B1T003",
+     "ACEH1057I-B1T003 P",
+     "E57D-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "192",
+     "81",
+     "AAEH1062I-A1",
+     "ACEH1062I-A1 P",
+     "E62B",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "193",
+     "81",
+     "AAEH1062I-A1-010",
+     "ACEH1062I-A1-010 P",
+     "E62B-010",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "194",
+     "81",
+     "AAEH1062I-A1T000",
+     "ACEH1062I-A1T000 P",
+     "E62B-T000",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "195",
+     "81",
+     "AAEH1062I-A1T001",
+     "ACEH1062I-A1T001 P",
+     "E62B-T001",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "196",
+     "81",
+     "AAEH1062I-A1T002",
+     "ACEH1062I-A1T002 P",
+     "E62B-T002",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "197",
+     "81",
+     "AAEH1062I-A1T003",
+     "ACEH1062I-A1T003 P",
+     "E62B-T003",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "198",
+     "81",
+     "AAEH1062I-A1T004",
+     "ACEH1062I-A1T004 P",
+     "E62B-T004",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "199",
+     "81",
+     "AAEH1062I-A1T005",
+     "ACEH1062I-A1T005 P",
+     "E62B-T005",
+     "[ACACA]Cell Assembly"
+    ],
+    [
+     "200",
+     "81",
+     "AAEH1062I-A1T006",
+     "ACEH1062I-A1T006 P",
+     "E62B-T006",
+     "[ACACA]Cell Assembly"
+    ]
+   ]
+  },
   "call": 2,
   "cls": "SCM0002_ItembyDivisionPopup",
   "trig": "COND:btnItemId",

@@ -300,6 +300,24 @@ W('tools/VibeManager/user_checks.json', { items: [1, 2, 3].map(k => ({ id: `U${3
     r = go([bk('L4|struct|edits|facts_lockrules.py', run)], four); chk('상위 3개 밖 ④-2 L4|struct 로 열려 있던 파일도 wait(L4 유지)', r.b['L4|struct|edits|facts_lockrules.py'].status === 'wait' && r.b['L4|struct|edits|facts_lockrules.py'].level === 'L4' && !r.b[KF]);
     W('.vibe/orch/history/stats.json', { repeatFiles: [{ file: 'facts_lockrules.py', count: 7, defect: 7, request: 0, style: 0 }] }); const three = { 'workbench.js': 31, 'orch-usercheck.js': 17, 'README.md': 15 };
     r = go([bk(KF)], three); chk('상위 3개 밖 ⑤ S9 항목(12개까지) 밖, 이력 집계 결함 7건 = wait', r.b[KF].status === 'wait' && /7건/.test(r.b[KF].title));
+    // 개선안 20261130112708_SELF: repeatFiles(결함 5건부터)에 없는 파일 = stats.json byFile 의 kindDays.defect 최근 7일 건수로 판정
+    const back = n => { const d = new Date(); return loc(new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, 12).getTime()).slice(0, 10); };
+    const stW = (defect, rep, ms) => W('.vibe/orch/history/stats.json', Object.assign({ repeatFiles: rep || [], byFile: { 'facts_lockrules.py': { days: defect, kindDays: { defect } } } }, ms ? { ms } : {}));
+    stW({ [back(0)]: 1, [back(1)]: 1, [back(6)]: 2 }); r = go([bk(KF)], three); chk('결함 4건 ① repeatFiles 없음, 최근 7일 결함 4건, 원장 open = wait, 진단 목록에 없음', r.b[KF].status === 'wait' && r.b[KF].statusLabel === '반복 수정 표 밖' && /결함 수정 4건/.test(r.b[KF].title) && !r.u.fresh.some(x => x.key === KF), JSON.stringify(r.b[KF]));
+    r = go([r.b[KF]], three); chk('결함 4건 ①-2 다음 회차도 wait 유지', r.b[KF].status === 'wait');
+    stW({ [back(0)]: 1, [back(1)]: 2 }); r = go([bk(KF)], three); chk('결함 4건 ② 최근 7일 결함 3건 = resolved', r.b[KF].status === 'resolved' && !!r.b[KF].resolvedAt);
+    stW({ [back(0)]: 3, [back(7)]: 5, '': 4 }); r = go([bk(KF)], three); chk('결함 4건 ③ 7일 밖과 일자 없는 절은 세지 않음 = resolved', r.b[KF].status === 'resolved');
+    stW({ [back(20)]: 4 }, [], now - 20 * 86400000); r = go([bk(KF)], three); chk('결함 4건 ④ 집계가 오래됐어도 7일은 지금 기준 = resolved', r.b[KF].status === 'resolved');
+    stW({ [back(0)]: 4 }); r = go([], three); chk('결함 4건 ⑤ 원장에 없던 파일 = 묶음 없음', !r.b[KF]);
+    r = go([bk(KF, { status: 'resolved', resolvedAt: AT })], three); chk('결함 4건 ⑤-2 resolved 묶음 = 다시 열지 않음', r.b[KF].status === 'resolved' && r.b[KF].resolvedAt === AT);
+    // 개선안 20261130114222_SELF: 이력 집계(stats.json)에 byFile, kindDays 가 있으면 후보와 결함 수를 집계에서만 얻음. 표본 = 11-30 11:37:10 집계, S9 문구 11:36:46(옛 12건). 일자는 11-30 기준 상대값
+    const oldS9 = { 'orch-watch.js': 12, 'facts_lockrules.py': 14, 'orch-selfcheck.js': 11, 'orch-history.js': 11 }; const rep = [['facts_lockrules.py', 14], ['orch-selfcheck.js', 11], ['orch-history.js', 11]].map(([file, n]) => ({ file, count: n, defect: n, request: 0, style: 0 }));
+    const watchBf = { 'orch-watch.js': { days: {}, kindDays: { defect: { [back(4)]: 3, [back(8)]: 1, [back(10)]: 8, [back(11)]: 2 } } } };
+    const KO = 'L3|edits|orch-watch.js'; W('.vibe/orch/history/stats.json', { at: AT, repeatFiles: rep, byFile: watchBf }); r = go([bk(KO)], oldS9);
+    chk('집계 한 곳 ① S9 문구 orch-watch.js 12건, 집계 최근 7일 결함 3건 = 후보 없음, 원장 resolved', r.b[KO].status === 'resolved' && !r.u.fresh.some(x => x.key === KO), JSON.stringify(r.b[KO]));
+    chk('집계 한 곳 ② 대조: facts_lockrules.py 14건, orch-selfcheck.js 11건, orch-history.js 11건 = 후보 유지', rep.every(x => r.u.fresh.some(y => y.key === `L3|edits|${x.file}` && y.evidence[0].defect === x.defect)), JSON.stringify(r.u.fresh.filter(x => /edits/.test(x.key)).map(x => x.title)));
+    W('.vibe/orch/history/stats.json', { byFile: Object.assign({ 'orch-history.js': { days: {}, kindDays: { defect: { [back(0)]: 6, [back(3)]: 5, [back(7)]: 9 }, request: { [back(1)]: 2 } } } }, watchBf) }); r = go([bk(KO)], oldS9);
+    chk('집계 한 곳 ③ repeatFiles 없는 집계 = byFile 최근 7일 합(orch-history.js 11건, 요청 2건), orch-watch.js 후보 없음', r.b[KO].status === 'resolved' && r.u.fresh.filter(x => /^L3\|edits/.test(x.key)).map(x => x.title).join() === 'orch-history.js 7일 결함 수정 11건 · 요청 2건, 문구 0건(표시만)', JSON.stringify(r.u.fresh.filter(x => /edits/.test(x.key)).map(x => x.title)));
     fs.rmSync(stF, { force: true }); props.splice(props.findIndex(x => x.id === 'TOPS'), 1); fs.rmSync(path.join(root, '.vibe/orch/incidents/T_R14_top.json'), { force: true }); fs.writeFileSync(ladF, ladKeep); fs.writeFileSync(resF, resKeep); }
   // 개선안 20261130090553_SELF: 앞선 진단이 있는 L3 반복 수정 묶음 = 진단 다음 날부터의 결함 절이 기준 수 이상일 때만 다시 진단. 표본 = stats.json workbench.js kindDays.defect(11-30 08:34:50), 마지막 진단 2026-11-26 16:40:34
   { const ladF = path.join(od, 'ladder.json'); const ladKeep = fs.readFileSync(ladF, 'utf8'); const resF = path.join(root, '.vibe/orch/selfcheck/result.json'); const resKeep = fs.readFileSync(resF, 'utf8'); const KW = 'L3|edits|workbench.js';

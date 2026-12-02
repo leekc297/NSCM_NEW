@@ -1,0 +1,53 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,Division/SEARCH,Division/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TW002,W,DivisionPopup/SEARCH,DivisionPopup/SEARCH,PKG_SYS0014.P_SYS0014_GET_DIVISION_DATA,
+TW003,W,GroupInfo/SAVE,GroupInfo/SAVE,PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M,
+TW004,W,GroupInfo/SEARCH,GroupInfo/SEARCH,PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M,
+TW005,W,UserInfo/SEARCH,UserInfo/SEARCH,PKG_SYS0014.P_SYS0014_GET_USER_BY_GROUP_M,
+TW006,W,customer/SEARCH,customer/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TW007,W,division/SEARCH,division/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TW008,W,main/SAVE,main/SAVE,PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M,
+TW009,W,main/SEARCH,main/SEARCH,PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M,
+TW010,W,plant/SEARCH,plant/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TW011,W,userInfo/SEARCH,userInfo/SEARCH,PKG_SYS0014.P_SYS0014_GET_USER_BY_GROUP_M,
+TB001,B,Division/DELETE,Division/DELETE,프로그램 없음,
+TB002,B,Division/INSERT,Division/INSERT,프로그램 없음,
+TB003,B,Division/SEARCH,Division/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TB004,B,DivisionPopup/SEARCH,DivisionPopup/SEARCH,PKG_SYS0014.P_SYS0014_GET_DIVISION_DATA,
+TB005,B,GroupInfo/DELETE,GroupInfo/DELETE,프로그램 없음,
+TB006,B,GroupInfo/INSERT,GroupInfo/INSERT,프로그램 없음,
+TB007,B,GroupInfo/SAVE,GroupInfo/SAVE,PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M,
+TB008,B,GroupInfo/SEARCH,GroupInfo/SEARCH,PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M,
+TB009,B,UserInfo/DELETE,UserInfo/DELETE,프로그램 없음,
+TB010,B,UserInfo/INSERT,UserInfo/INSERT,프로그램 없음,
+TB011,B,UserInfo/SEARCH,UserInfo/SEARCH,PKG_SYS0014.P_SYS0014_GET_USER_BY_GROUP_M,
+TB012,B,customer/SEARCH,customer/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TB013,B,division/SEARCH,division/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TB014,B,main/SAVE,main/SAVE,PKG_SYS0014.P_SYS0014_SAVE_GROUP_USER_M,
+TB015,B,main/SEARCH,main/SEARCH,PKG_SYS0014.P_SYS0014_GET_GROUP_LIST_M,
+TB016,B,plant/SEARCH,plant/SEARCH,PKG_SYS0014.P_SYS0014_GET_AUTH_LIST_M,
+TB017,B,userInfo/SEARCH,userInfo/SEARCH,PKG_SYS0014.P_SYS0014_GET_USER_BY_GROUP_M,
+TG001,G,Division,Division,컬럼 2개,
+TG002,G,GroupInfo,GroupInfo,컬럼 2개,
+TG003,G,UserInfo,UserInfo,컬럼 8개,
+TM001,M,MSG00625,MSG00625,먼저 Group 을 선택해 주십시오.,GroupUser.tsx:151 onInsert
+TM002,M,MSG00626,MSG00626,먼저 Group 과 User 를 선택해 주십시오.,GroupUser.tsx:163 onInsert
+TM003,M,MSG00627,MSG00627,변경 사항이 없습니다.,GroupUser.tsx:199 onSave
+TM004,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,GroupUser.tsx:229 onSuccess
+TE001,E,handleSelectionChanged,GroupUserInfoGrid.tsx GroupUserInfoGrid DataGrid.selectionChanged,handleSelectionChanged,features/admin/src/pages/group-user/components/GroupUserInfoGrid.tsx:101
+TE002,E,<arrow> setFocusSeet,GroupUserInfoGrid.tsx GroupUserInfoGrid DataGrid.gotFocus,<arrow> setFocusSeet,features/admin/src/pages/group-user/components/GroupUserInfoGrid.tsx:103
+TE003,E,handler,GroupUserMainGrid.tsx GroupUserMainGrid grid.loadedRows,handler,features/admin/src/pages/group-user/components/GroupUserMainGrid.tsx:43
+TE004,E,fillLast,GroupUserMainGrid.tsx GroupUserMainGrid grid.updatedLayout,fillLast,features/admin/src/pages/group-user/components/GroupUserMainGrid.tsx:57
+TE005,E,handleSelectionChanged,GroupUserMainGrid.tsx GroupUserMainGrid DataGrid.selectionChanged,handleSelectionChanged,features/admin/src/pages/group-user/components/GroupUserMainGrid.tsx:70
+TE006,E,<arrow> setFocusSeet,GroupUserMainGrid.tsx GroupUserMainGrid DataGrid.gotFocus,<arrow> setFocusSeet,features/admin/src/pages/group-user/components/GroupUserMainGrid.tsx:71
+TE007,E,<arrow> setFocusSeet,GroupUserUnitGrid.tsx GroupUserUnitGrid DataGrid.gotFocus,<arrow> setFocusSeet,features/admin/src/pages/group-user/components/GroupUserUnitGrid.tsx:33
+TE008,E,onSearch,DivisionModal.tsx DivisionModal SearchArea.onSearch,onSearch,features/admin/src/pages/group-user/components/modals/DivisionModal.tsx:128
+TE009,E,<arrow> setSearchText,DivisionModal.tsx DivisionModal InputField.onChange,<arrow> setSearchText,features/admin/src/pages/group-user/components/modals/DivisionModal.tsx:139
+TE010,E,handleConfirm,DivisionModal.tsx DivisionModal Button.onClick,handleConfirm,features/admin/src/pages/group-user/components/modals/DivisionModal.tsx:179
+TE011,E,onClose,DivisionModal.tsx DivisionModal Button.onClick,onClose,features/admin/src/pages/group-user/components/modals/DivisionModal.tsx:186
+TE012,E,closeDivisionModal,GroupUser.tsx GroupUser DivisionModal.onClose,closeDivisionModal,features/admin/src/pages/group-user/GroupUser.tsx:427
+TE013,E,selectDivisionModal,GroupUser.tsx GroupUser DivisionModal.onSelect,selectDivisionModal,features/admin/src/pages/group-user/GroupUser.tsx:428
+TE014,E,handleDblClick,GroupUserInfoGrid.tsx dblClick,handleDblClick,features/admin/src/pages/group-user/components/GroupUserInfoGrid.tsx:102
+TP001,P,DivisionModal,DivisionModal,,features/admin/src/pages/group-user/components/modals/DivisionModal.tsx
+TP002,P,SsoUserModal,SsoUserModal,,features/admin/src/pages/group-user/components/GroupUserInfoGrid.tsx:105
+TR001,R,"PKG_SYS0014.P_SYS0014_GET_DIVISION_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0014.P_SYS0014_GET_DIVISION_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

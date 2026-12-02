@@ -1,0 +1,29 @@
+{
+  "id": "20261202084526_SELF",
+  "at": "2026-12-02T08:45:26+09:00",
+  "ms": 1796168726089,
+  "source": "self",
+  "status": "pending",
+  "sig": "chkspeed_scan 이 순환된 events_ 시각 .jsonl 의 입장 대기도 읽게 함",
+  "title": "chkspeed_scan 이 순환된 events_<시각>.jsonl 의 입장 대기도 읽게 함",
+  "evidence": "tools/VibeManager/orch-events.js:10, 31, 33 은 events.jsonl 이 16MB 를 넘으면 events_<yyyymmdd_hhmmss>.jsonl 로 이름을 바꿈. load_waits 는 events.jsonl 만 읽음. 2026-12-02 08:43 크기 4,597,009바이트",
+  "targets": [
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 이름이 바뀐 뒤에는 그 앞 대기를 빼지 못해 같은 P5 key 가 다시 나옴. 후: 수정 시각이 RECENT_DAYS 안인 events_*.jsonl 을 시각 순으로 함께 읽음",
+  "verify": "--selftest 에 순환 파일 표본 추가, ALL PASS",
+  "rollback": "chkspeed_scan.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202065119_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

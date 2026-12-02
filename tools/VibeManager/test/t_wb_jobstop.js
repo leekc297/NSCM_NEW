@@ -42,12 +42,15 @@ const lastBusy = w => w.got.filter(m => m.type === 'busy').pop() || null;
   let seen = false; const t0 = Date.now(); while (Date.now() - t0 < 10000) { const b = lastBusy(A); if (b && b.job) { seen = true; break; } await sleep(50); }
   chk('VMW 작업 실행 중: 같은 화면 창 busy job=true(중지 단추 표시)', seen, JSON.stringify(lastBusy(A)));
   chk('실행 중 표시 문구에 VMW 작업 번호', !!lastBusy(A) && (lastBusy(A).labels || []).some(x => x.includes(j.id)), JSON.stringify(lastBusy(A)));
-  chk('다른 화면 창: job 표시 없음', !C.got.some(m => m.type === 'busy' && m.job));
+  { let c = null; const tc = Date.now(); while (Date.now() - tc < 5000) { c = (A.got.find(m => m.type === 'busy' && m.chain && m.chain.step) || {}).chain; if (c) break; await sleep(30); } // R312: VMW 작업 단계 수와 지금 단계
+    chk('R312: VMW 실행 표시 = 업무 이름, 완료 수/전체, 지금 단계', !!c && c.label === chain.label && c.done === 0 && c.total === 1 && c.step === '1. 설계서', JSON.stringify(c)); }
+  chk('다른 화면 창: job 표시 없음',!C.got.some(m => m.type === 'busy' && m.job));
   chk('창 자신의 실행이 없어도 job 으로 켜짐', !!lastBusy(A) && lastBusy(A).procs === 0 && !lastBusy(A).claude);
   chk('실행 중 화면 = runningScreen 이 작업 번호', jr.runningScreen('TST0001') === j.id && jr.runningScreen('TST0009') === '');
   const done = await waitEnd(j.id);
   chk('작업 끝', !!done && done.screens.every(s => s.status !== 'run'), done && done.screens.map(s => `${s.id}:${s.status}`).join(' '));
   chk('작업 끝 뒤: busy job=false(중지 단추 숨김)', !!lastBusy(A) && lastBusy(A).job === false, JSON.stringify(lastBusy(A)));
+  chk('R312: 작업 끝 뒤 체인 표시 없음', !!lastBusy(A) && lastBusy(A).chain === null, JSON.stringify(lastBusy(A)));
   // 중지: 실행 중에 창에서 중지 → 그 화면 VMW 작업이 멈춤
   const j2 = jr.create({ itemLabel: chain.label, screens: ['TST0001'], onFail: 'continue', autoAnswer: false }); jr.start(j2.id);
   const t1 = Date.now(); while (Date.now() - t1 < 10000 && !jr.runningScreen('TST0001')) await sleep(30);

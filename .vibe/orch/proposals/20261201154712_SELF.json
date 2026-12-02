@@ -1,0 +1,29 @@
+{
+  "id": "20261201154712_SELF",
+  "at": "2026-12-01T15:47:12+09:00",
+  "ms": 1796107632033,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_docs.py 조회조건 표의 컨트롤 명세 열 위치가 머리글과 어긋남",
+  "title": "make_docs.py 조회조건 표의 컨트롤 명세 열 위치가 머리글과 어긋남",
+  "evidence": "build_design 조회조건은 r[0], r[1], r[2], r[3], r[4], r[5], r[6] 고정. DMF0045 컨트롤 명세는 #, 컨트롤명, 타입 순서라 항목 칸에 UsrCombo, 유형 칸에 cboDivision, 동작 칸에 '확인 필요 시 연동'이 들어감(2026-12-01 출력). SSP0202 도 같음. 버튼, 그리드 행도 걸러지지 않음",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "조회조건 행을 컨트롤 명세 머리글(컨트롤명, 타입, 라벨, 초기값, 필수, 연결 이벤트, To-Be 컴포넌트)로 열을 찾아 만듦. Src.label_of 의 r[0], r[2] 도 같음",
+  "verify": "python -m py_compile tools/Docs/make_docs.py, DMF0045 와 SSP0202 조회조건 항목 칸이 라벨인지 확인, SCP0111 차이 없음 확인",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130214206_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

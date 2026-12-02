@@ -1,0 +1,76 @@
+{
+ "id": "DMF0043_01",
+ "name": "Contribution Sales",
+ "menuPath": "Demand > Demand Master > Contribution Sales",
+ "route": "demand/demand-master/contribute-view",
+ "asisId": "DMF0043",
+ "asisWhy": "AS-IS 화면 DMF0043_Contribute_View",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 13:34",
+ "fp": "d6f5f80a8591be33",
+ "captures": [
+  {
+   "file": "captures/DMF0043_01.png",
+   "from": "LGES-Next 화면 정의서 20260930 v1.0.pptx 11쪽"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/master/src/pages/contribute-view/components/ContributeViewForm.module.scss",
+  "nscm-fe/features/master/src/pages/contribute-view/components/ContributeViewForm.tsx",
+  "nscm-fe/features/master/src/pages/contribute-view/components/ContributeViewGrid.module.scss",
+  "nscm-fe/features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx",
+  "nscm-fe/features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.module.scss",
+  "nscm-fe/features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx",
+  "nscm-fe/features/master/src/pages/contribute-view/components/modals/contributeVersionModalStore.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/contribute-view.constants.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/ContributeView.module.scss",
+  "nscm-fe/features/master/src/pages/contribute-view/ContributeView.tsx",
+  "nscm-fe/features/master/src/pages/contribute-view/hooks/useContributeViewExpression.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/hooks/useContributeViewValidation.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/index.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/types.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/useContributeViewStore.ts",
+  "nscm-fe/features/master/src/pages/contribute-view/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/master/src/pages/contribute-view",
+ "docs": [
+  "Doc/asislive/DMF0043_01/latest.json",
+  "Doc/asisfacts/screens/DMF0043/DMF0043_summary.md",
+  "Doc/asislive/DMF0043/latest.json",
+  "Doc/verify/DMF0043/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST.sql",
+  "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE.sql",
+  "Doc/UIDesign/DMF0043_01/facts/procs/DMF0002_GET_TITLESET_POPUP.sql",
+  "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA.sql",
+  "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP.sql",
+  "Doc/UIDesign/DMF0043_01/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0043_01/facts/procs/PKG_SCM_USER_MNU.PR_SCM_EDIT_YN.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0043_01.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 11,
+  "E": 3,
+  "S": 6,
+  "B": 6,
+  "P": 3,
+  "M": 2,
+  "L": 1
+ },
+ "tobeCounts": {
+  "W": 5,
+  "B": 5,
+  "G": 1,
+  "M": 5,
+  "E": 20,
+  "P": 2,
+  "R": 2
+ },
+ "wiring": 5,
+ "noSource": []
+}

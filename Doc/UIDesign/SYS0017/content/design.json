@@ -1,0 +1,139 @@
+{
+ "layout": [{"file": "captures/SYS0017.png", "title": "Mail Setup 메인 화면", "areas": [
+  {"no": 1, "x": 0.142, "y": 0.155, "name": "조회 조건", "desc": ["Module, Active 콤보", "캡처 값은 Module ALL, Active Y"]},
+  {"no": 2, "x": 0.915, "y": 0.155, "name": "Search", "desc": ["Search(F5) 버튼"]},
+  {"no": 3, "x": 0.168, "y": 0.205, "name": "건수", "desc": ["커서가 있는 그리드의 행 수. 캡처는 44건"]},
+  {"no": 4, "x": 0.606, "y": 0.205, "name": "행 편집, 저장 버튼", "desc": ["Insert(F8), Delete(F9), Save(F7)"]},
+  {"no": 5, "x": 0.762, "y": 0.184, "name": "공통 버튼", "desc": ["Sort(F3), Filter(F4), Condition(F6), Reset Condition(F10), Excel"]},
+  {"no": 6, "x": 0.24, "y": 0.245, "name": "Category 입력 칸", "desc": ["노란 칸 Category, Active, Main, Sub1, Sub2, Sub3", "빨간 점은 필수 컬럼 Module, Category, Main", "Module 은 저장된 행에서 흰 칸"]},
+  {"no": 7, "x": 0.579, "y": 0.245, "name": "SQL VIEW", "desc": ["행마다 VIEW 버튼. 회색 칸"]},
+  {"no": 8, "x": 0.634, "y": 0.245, "name": "Category 그리드", "desc": ["번호, 상태 칸 뒤에 컬럼 8개", "캡처는 6번째 행 선택"]},
+  {"no": 9, "x": 0.266, "y": 0.5, "name": "탭", "desc": ["Message Setup, Mail Setup", "괄호 안 숫자는 선택한 Category 의 건수. 캡처는 1, 1"]},
+  {"no": 10, "x": 0.345, "y": 0.54, "name": "Message 입력 칸", "desc": ["노란 칸 Mail Title, Mail Content", "빨간 점은 필수 컬럼 Language, Mail Title, Mail Content"]},
+  {"no": 11, "x": 0.662, "y": 0.54, "name": "Message 그리드", "desc": ["번호, 상태 칸 뒤에 컬럼 4개", "Category 는 위 그리드에서 고른 값. 흰 칸"]}
+ ]}],
+ "popups": [
+  {"ids": ["TP002"], "name": "SQL VIEW", "entry": "Category 행의 VIEW 버튼, 칸 더블클릭", "desc": ["제목은 SQL VIEW 와 Category 이름", "SQL 입력칸 1개, 확인과 취소 버튼", "확인하면 SQL_LONG_TEXT 에 저장함"]},
+  {"ids": ["TP001"], "name": "Mail Content", "entry": "Message 행의 Mail Content 더블클릭", "desc": ["본문 입력칸 1개, 확인과 취소 버튼", "확인하면 Mail Content 셀에 들어감. 저장은 Save(F7)"]}
+ ],
+ "conditions": [
+  {"place": "기본", "name": "Module", "type": "콤보(다중)", "required": false, "default": "ALL. 저장한 조회 조건이 있으면 그 값", "source": "MailModule", "behavior": "여러 개 선택. ALL 은 빈 값, 선택값은 쉼표로 이어 보냄. 바꾸면 Sub Module 값을 ALL 로 되돌림"},
+  {"place": "기본", "name": "Active", "type": "콤보", "required": false, "default": "Y. 저장한 조회 조건이 있으면 그 값", "source": "YesOrNo", "behavior": "ALL, Y, N. ALL 은 빈 값으로 보냄"},
+  {"place": "기본", "name": "Department (Mail Setup 탭)", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "부서 코드, 부서 이름 부분 일치. 대소문자 구분 없음"},
+  {"place": "기본", "name": "User ID(Name) (Mail Setup 탭)", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "사용자 ID, 이름, 영문 이름 부분 일치. 대소문자 구분 없음"}
+ ],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Mail Setup", "when": "메뉴 권한", "checks": [],
+   "steps": ["그리드 4개의 컬럼 메타를 받음", "처음 열 때 저장한 조회 조건을 Module, Active 에 넣음", "Message Setup 탭을 엶. 버튼 대상은 Category 그리드", "자동 조회 없음"],
+   "proc": [], "result": ["빈 그리드와 조회 조건 표시"], "diff": "", "ids": []},
+  {"category": "조회", "name": "Category 조회", "trigger": "Search(F5) 버튼", "when": "버튼 권한 SEARCH", "checks": [
+    {"msg": ["MSG00704"], "cond": "저장 안 한 행이 있음", "action": "취소하면 조회하지 않음. 확인하면 변경을 버리고 조회함"},
+    {"ids": ["TR003"], "cond": "Category 조회 DB 오류", "action": "오류를 호출한 쪽으로 돌려줌"}],
+   "steps": ["선택한 Category 를 비움", "구분값 MAIL, Module, Sub Module(빈 값), Active 를 보냄", "조건마다 값이 있으면 그 값에 속한 Category 만 받음",
+    "구분값, Module, Sub Module, Category 이름, Main, Sub1, Sub2, Sub3, Active 순으로 정렬함", "컬럼 메타를 다시 받음",
+    "Mail Setup 탭에 검색값이 있으면 사용자 조회도 함께 실행함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER"], "result": ["Category 행과 건수 표시"], "diff": "", "ids": ["TB005", "TE014", "TE015", "TE019"]},
+  {"category": "조회", "name": "Message, 수신자 조회", "trigger": "Category 행 선택", "when": "CATEGORY_ID 가 있는 행", "checks": [
+    {"ids": ["TR005", "TR007"], "cond": "Message, 수신자 조회 DB 오류", "action": "오류를 호출한 쪽으로 돌려줌"}],
+   "steps": ["고른 행의 CATEGORY_ID 가 앞과 같으면 조회하지 않음", "CATEGORY_ID 로 언어별 제목과 본문을 받음. 사용 중인 LANGUAGE 코드만",
+    "CATEGORY_ID 로 수신자를 받음. 부서 이름은 수신자 언어 기준, 없으면 한글", "수신자는 부서, 사용자 ID 순으로 정렬함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE", "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN"], "result": ["Message, 수신자 행 표시", "탭 이름 옆 건수 표시"], "diff": "", "ids": ["TB009", "TB012", "TE001"]},
+  {"category": "조회", "name": "탭 전환", "trigger": "Message Setup, Mail Setup 탭", "when": "", "checks": [],
+   "steps": ["누른 탭을 열고 버튼 대상을 그 탭의 그리드로 바꿈", "Mail Setup 탭을 새로 열면 현재 Department, User ID(Name) 값으로 사용자를 조회함", "두 값이 비어 있으면 전체 사용자를 조회함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST"], "result": ["탭 내용 표시"], "diff": "", "ids": ["TE022", "TE023"]},
+  {"category": "조회", "name": "사용자 조회", "trigger": "Mail Setup 탭의 Search 버튼", "when": "Mail Setup 탭", "checks": [
+    {"ids": ["TM005"], "cond": "Department, User ID(Name) 가 빈 값 또는 공백", "action": "조회하지 않음. {0} 에 라벨을 넣지 않음"},
+    {"ids": ["TR001"], "cond": "사용자 조회 DB 오류", "action": "오류를 호출한 쪽으로 돌려줌"}],
+   "steps": ["입력한 두 값을 보냄", "SSO 사용자 중 두 조건에 맞는 사용자를 받음", "Email 은 사용자 ID 에 @lgensol.com 을 붙임", "부서 코드, 사용자 ID 순으로 정렬함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST"], "result": ["왼쪽 사용자 목록 표시. 입력 불가"], "diff": "", "ids": ["TB001", "TE008", "TE009", "TE026"]},
+  {"category": "입력, 편집", "name": "입력 가능 범위", "trigger": "셀 편집, 붙여넣기", "when": "버튼 권한 SAVE", "checks": [],
+   "steps": ["SAVE 권한이 없으면 그리드 읽기 전용", "Category 는 Category, Active, Main, Sub1, Sub2, Sub3 을 입력함. Module 은 추가한 행만", "Message 는 Mail Title, Mail Content 를 입력함. Language 는 추가한 행만",
+    "사용자, 수신자 그리드는 입력 불가", "Sub1, Sub2, Sub3 은 같은 목록 69건에서 고름. Main 을 바꿔도 값이 남음"],
+   "proc": [], "result": ["바뀐 행에 상태 표시"], "diff": "SCM PI Admin 은 SEARCH 권한만 있어 읽기 전용", "ids": []},
+  {"category": "행 추가, 삭제", "name": "Category 행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT, 버튼 대상이 Category 그리드", "checks": [],
+   "steps": ["고른 행 위에 새 행을 넣음", "Active 를 Y 로 채움", "CATEGORY_ID 가 없어 VIEW 버튼을 보이지 않음", "SUB_MODULE_CODE 는 숨김 컬럼이라 빈 값"],
+   "proc": [], "result": ["새 행 1건 표시"], "diff": "메타에 연결된 조회 프로그램은 부르지 않음", "ids": ["TB003"]},
+  {"category": "행 추가, 삭제", "name": "Message 행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT, 버튼 대상이 Message 그리드", "checks": [],
+   "steps": ["고른 행 위에 새 행을 넣음", "구분값 MAIL, 선택한 Category 의 번호와 이름을 채움", "Language 는 빈 값", "Category 이름을 기존 행과 병합해 보여줌"],
+   "proc": [], "result": ["새 행 표시"], "diff": "버튼 대상이 수신자 그리드면 추가하지 않음", "ids": ["TB007"]},
+  {"category": "행 추가, 삭제", "name": "Category 행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE, 버튼 대상이 Category 그리드", "checks": [],
+   "steps": ["고른 행 중 저장하지 않은 새 행만 지움", "저장된 행은 그대로 둠. 사용 중지는 Active 를 N 으로 바꾸고 저장함"],
+   "proc": [], "result": ["새 행만 사라짐"], "diff": "", "ids": ["TB002"]},
+  {"category": "행 추가, 삭제", "name": "Message, 수신자 행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE, 버튼 대상이 Message 또는 수신자 그리드", "checks": [],
+   "steps": ["고른 행 중 새 행은 지움", "저장된 행은 삭제 표시함", "삭제 표시된 행을 다시 지우면 표시를 풂"],
+   "proc": [], "result": ["Save(F7) 때 삭제됨"], "diff": "", "ids": ["TB006", "TB010"]},
+  {"category": "입력, 편집", "name": "수신자 추가", "trigger": "오른쪽 화살표 버튼, 사용자 행 더블클릭", "when": "Category 를 고른 상태", "checks": [
+    {"ids": ["TM009"], "cond": "고른 사용자 중 1명이라도 수신자에 있음. 삭제 표시 행은 비교하지 않음", "action": "고른 사용자를 추가하지 않음"}],
+   "steps": ["버튼은 왼쪽에서 고른 행, 더블클릭은 그 행 1건을 대상으로 함", "구분값 MAIL, 선택한 Category, 사용자 정보를 채워 수신자 끝에 넣음", "왼쪽 목록은 그대로 둠"],
+   "proc": [], "result": ["수신자 새 행 표시. Save(F7) 때 저장"], "diff": "", "ids": ["TE010", "TE027", "TE028", "TE036"]},
+  {"category": "입력, 편집", "name": "수신자 제거", "trigger": "왼쪽 화살표 버튼, 수신자 행 더블클릭", "when": "수신자 행을 고른 상태", "checks": [],
+   "steps": ["버튼은 오른쪽에서 고른 행, 더블클릭은 그 행 1건을 대상으로 함", "저장 전 새 행은 목록에서 지움", "저장된 행은 삭제 표시함"],
+   "proc": [], "result": ["Save(F7) 때 삭제됨"], "diff": "", "ids": ["TE011", "TE029", "TE030", "TE037"]},
+  {"category": "저장", "name": "Category 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE, Category 변경 행 1건 이상", "checks": [
+    {"ids": ["TM002"], "cond": "변경 행의 Main 이 빈 값", "action": "저장하지 않음"},
+    {"ids": ["TM003"], "cond": "Main 이 MONTH, WEEK 인데 Sub1 또는 Sub2 가 빈 값", "action": "저장하지 않음"},
+    {"ids": ["TM004"], "cond": "Main 이 DAY, RT 인데 Sub1 이 빈 값", "action": "저장하지 않음"},
+    {"ids": ["TM006"], "cond": "삭제 표시 행이 있음. Delete(F9) 로는 생기지 않음", "action": "취소하면 저장하지 않음"},
+    {"ids": ["TM007"], "cond": "저장 호출이 오류로 끝남. 응답 403, 500 은 걸리지 않음", "action": "알림을 띄움"},
+    {"ids": ["TR002", "TR010"], "cond": "저장, 이력 추가 DB 오류", "action": "변경을 되돌리고 오류를 돌려줌"}],
+   "steps": ["추가, 수정 행을 컬럼마다 ^ 로 이어 한 번에 보냄. 등록자, 수정자는 빈 값", "CATEGORY_ID 가 비면 새 번호를 만듦", "SCM_ADM_RECIPIENT_LIST_H 에 저장하려는 값을 추가함",
+    "구분값, CATEGORY_ID, Module, Sub Module 이 같으면 수정하고 없으면 추가함", "삭제 행이면 Category, Message, 수신자를 지움",
+    "Module, Category 의 빈 값과 CATEGORY_ID 중복은 확인하지 않음"],
+   "proc": ["PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER"], "result": ["MSG00002 를 잠깐 표시", "Category 를 다시 조회함"], "diff": "추가 행은 SUB_MODULE_CODE 가 빈 값. DB 는 빈 값을 받지 않음. 저장 결과는 미확인", "ids": ["TB004"]},
+  {"category": "저장", "name": "Message 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE, Message Setup 탭, Message 변경 행 1건 이상", "checks": [
+    {"ids": ["TM008"], "cond": "삭제 표시가 아닌 변경 행의 Language 가 빈 값", "action": "저장하지 않음. {0} 에 라벨을 넣지 않음"},
+    {"ids": ["TR004", "TR011"], "cond": "Message 저장, 이력 추가 DB 오류", "action": "변경을 되돌리고 오류를 돌려줌"}],
+   "steps": ["변경 행을 컬럼마다 ^ 로 이어 보냄. CATEGORY_ID 가 비면 선택한 Category 를 넣음", "SCM_ADM_RECIPIENT_MESSAGE_H 에 행마다 추가함",
+    "구분값, CATEGORY_ID, Language 가 같으면 제목과 본문을 수정하고 없으면 추가함", "삭제 행은 같은 키로 지움", "Language 중복, 제목과 본문의 빈 값, 그리드 입력 길이는 확인하지 않음", "Category 저장을 함께 실행함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE"], "result": ["저장 알림 표시", "Message 를 다시 조회함"], "diff": "실패 알림은 Category 저장과 같음", "ids": ["TB008"]},
+  {"category": "저장", "name": "수신자 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE, Mail Setup 탭, 수신자 변경 행 1건 이상", "checks": [
+    {"ids": ["TR006", "TR012"], "cond": "수신자 저장, 이력 추가 DB 오류", "action": "변경을 되돌리고 오류를 돌려줌"}],
+   "steps": ["추가, 삭제 행을 ^ 로 이어 보냄", "SCM_ADM_RECIPIENT_ASSIGN_H 에 행마다 추가함", "추가 행은 구분값, CATEGORY_ID, 사용자 ID 로 넣음. 있으면 수정자, 수정일만 바꿈", "삭제 행은 같은 키로 지움", "열린 탭이 Mail Setup 이면 Category 저장도 실행함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN"], "result": ["수신자를 다시 조회함"], "diff": "실패 알림은 Category 저장과 같음", "ids": ["TB011"]},
+  {"category": "팝업", "name": "SQL 조회", "trigger": "VIEW 버튼, SQL VIEW 칸 더블클릭", "when": "CATEGORY_ID 가 있는 행", "checks": [
+    {"ids": ["TR009"], "cond": "SQL 조회 DB 오류", "action": "오류를 호출한 쪽으로 돌려줌"}],
+   "steps": ["그 행을 선택한 Category 로 정하고 창을 엶", "구분값 MAIL, Module, Sub Module, CATEGORY_ID 로 SQL_LONG_TEXT 를 받음", "VIEW 버튼 밖 칸을 한 번 누르면 행 선택만 함"],
+   "proc": ["PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT"], "result": ["창에 SQL 표시"], "diff": "", "ids": ["TB014", "TE002", "TE020", "TE034"]},
+  {"category": "팝업", "name": "SQL 저장", "trigger": "SQL VIEW 창의 확인, 취소 버튼", "when": "SQL VIEW 창이 열린 상태", "checks": [
+    {"ids": ["TR008"], "cond": "SQL 저장 DB 오류", "action": "변경을 되돌리고 오류를 돌려줌"}],
+   "steps": ["확인하면 고친 SQL 을 키 4개와 함께 보냄. 확인 질문 없음", "SQL_LONG_TEXT, 수정자, 수정일을 바꿈. 이력은 남기지 않음", "창을 닫고 다음에 열 때 SQL 을 다시 받게 함", "취소하면 저장하지 않고 닫음"],
+   "proc": ["PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U"], "result": ["창을 닫고 저장 알림 표시"], "diff": "SCM PI Admin 에게도 확인 버튼이 보임. 저장 차단은 미확인", "ids": ["TB013", "TE016", "TE017", "TE018", "TE033"]},
+  {"category": "팝업", "name": "본문 입력", "trigger": "Mail Content 더블클릭", "when": "Message 행이 있음", "checks": [
+    {"ids": ["TM001"], "cond": "입력한 본문이 UTF-8 4,000 byte 이상", "action": "앞 내용을 유지함"}],
+   "steps": ["그 행의 본문을 창에 넣음", "확인하면 Language 가 같은 첫 행의 Mail Content 에 넣고 수정 표시함", "추가한 행은 추가 표시를 유지함", "취소하면 바꾸지 않고 닫음"],
+   "proc": [], "result": ["Mail Content 셀 값 변경. Save(F7) 때 저장"], "diff": "", "ids": ["TE004", "TE005", "TE006", "TE024", "TE032", "TE035"]},
+  {"category": "화면 공통", "name": "버튼 대상 그리드", "trigger": "그리드에 커서를 둠", "when": "", "checks": [],
+   "steps": ["커서를 둔 Category, Message, 수신자 그리드가 Insert, Delete, Sort, Filter, Excel 의 대상이 됨", "사용자 그리드는 대상이 되지 않음"],
+   "proc": [], "result": ["건수가 그 그리드의 행 수로 바뀜"], "diff": "Save(F7) 는 열린 탭과 Category 를 대상으로 함", "ids": ["TE003", "TE007", "TE013", "TE021", "TE025", "TE031"]},
+  {"category": "화면 공통", "name": "공통 버튼", "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼", "when": "", "checks": [
+    {"msg": ["MSG00010"], "cond": "Condition 저장 성공", "action": "알림을 띄움"},
+    {"msg": ["MSG00009"], "cond": "Reset Condition 실행", "action": "확인하면 저장한 조회 조건을 지움"},
+    {"msg": ["MSG00011"], "cond": "Reset Condition 성공, Condition 저장 실패", "action": "두 때 같은 문구를 띄움"}],
+   "steps": ["Sort, Filter, Excel 은 버튼 대상 그리드에 적용함", "Condition 은 Module, Sub Module, Active 값을 저장함", "Reset Condition 뒤에도 화면의 조회 조건은 그대로 둠", "단축키는 커서가 대상 그리드 안에 있을 때 동작함. F5 는 예외"],
+   "proc": [], "result": ["필터를 걸면 건수가 걸러진 행 수로 바뀜"], "diff": "INSERT, DELETE, SAVE 권한이 없으면 그 버튼을 숨김", "ids": []}
+ ],
+ "excluded": {"TE012": "오른쪽 수신자 그리드의 높이를 맞추는 보이지 않는 입력칸. 동작 없음"},
+ "grids": {
+  "main": {"title": "Category", "summary": ["행 1건은 메일 Category 1개", "구분값, Module, Sub Module, Category 이름 순으로 표시", "왼쪽 고정 컬럼 없음. Division 별 컬럼 차이 없음"],
+   "groups": [
+    {"name": "모듈", "edit": "추가한 행만", "columns": ["MODULE_CODE"], "rule": "콤보 MailModule. 필수 표시"},
+    {"name": "Category 정보", "edit": "입력 가능", "columns": ["CATEGORY_DESC", "ACTIVE_FLAG"], "rule": "추가한 행의 Active 는 Y"},
+    {"name": "발송 주기", "edit": "입력 가능", "columns": ["CYCLE_CLASS_CODE", "DETAIL_CLASS_CODE", "SEND_TIME_TEXT", "SEND_MIN_TIME_TEXT"], "rule": "Main 은 MailSendCycle, Sub1~Sub3 은 MailSendCycleDetail 콤보"},
+    {"name": "SQL", "edit": "입력 불가", "columns": ["VIEW"], "rule": "VIEW 버튼. CATEGORY_ID 가 있는 행에만 표시"}],
+   "notes": {"CATEGORY_DESC": "필수 표시. 저장 때 빈 값을 막지 않음", "CYCLE_CLASS_CODE": "필수", "DETAIL_CLASS_CODE": "MONTH 일자, WEEK 요일, DAY 시각, RT R01", "SEND_TIME_TEXT": "MONTH, WEEK 는 시각으로 필수. DAY 는 분", "SEND_MIN_TIME_TEXT": "MONTH, WEEK 의 분"}, "unused": ""},
+  "message": {"title": "Message Setup", "summary": ["선택한 Category 의 언어별 제목과 본문", "행 1건은 Language 1개", "Category 이름은 추가한 행까지 세로 병합"],
+   "groups": [
+    {"name": "Category", "edit": "입력 불가", "columns": ["CATEGORY_DESC"], "rule": "위 그리드에서 고른 Category 이름"},
+    {"name": "언어", "edit": "추가한 행만", "columns": ["LANGUAGE_CODE"], "rule": "콤보 MailLanguage. 필수"},
+    {"name": "메일 내용", "edit": "입력 가능", "columns": ["MAIL_TITLE", "MESSAGE_CONTENT"], "rule": "필수 표시. 저장 때 빈 값을 막지 않음"}],
+   "notes": {"MESSAGE_CONTENT": "더블클릭하면 Mail Content 창. 컬럼 길이 4,000 byte"}, "unused": ""},
+  "allReceiver": {"title": "사용자 목록(Mail Setup 탭 왼쪽)", "summary": ["SSO 사용자 조회 결과. 읽기 전용", "부서 코드, 사용자 ID 순으로 표시", "행을 더블클릭하면 수신자에 추가함"],
+   "groups": [{"name": "사용자", "edit": "입력 불가", "columns": ["USERID", "USERNAME", "DEPT_NAME"], "rule": "부서 이름은 사용자 언어 기준, 없으면 한글"}],
+   "notes": {}, "unused": ""},
+  "selReceiver": {"title": "수신자 목록(Mail Setup 탭 오른쪽)", "summary": ["선택한 Category 의 수신자", "행 1건은 사용자 1명", "행을 더블클릭하면 제거함"],
+   "groups": [
+    {"name": "Category", "edit": "입력 불가", "columns": ["CATEGORY_DESC"], "rule": "선택한 Category 이름"},
+    {"name": "수신자", "edit": "입력 불가", "columns": ["USERID", "USERNAME", "DEPT_NAME"], "rule": "사용자 목록에서 추가한 값. 키는 USERID"}],
+   "notes": {}, "unused": ""}
+ }
+}

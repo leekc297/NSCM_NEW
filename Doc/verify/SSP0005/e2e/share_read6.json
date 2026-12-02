@@ -1,0 +1,1 @@
+{"share": [["_verify.spec.ts", "정합검증 SSP0005 @verify 그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우클릭)·Hide Column·F5 조회"], ["_trace.spec.ts", "검증엔진 SSP0005 @trace W4 D3 행 조건부 잠금 = AS-IS lock_rules"], ["_trace.spec.ts", "검증엔진 SSP0005 @trace D3 조건부 잠금 = AS-IS(조건 만족 계정·Division)"]]}

@@ -1,0 +1,29 @@
+{
+  "id": "20261201183136_SELF",
+  "at": "2026-12-01T18:31:36+09:00",
+  "ms": 1796117496622,
+  "source": "self",
+  "status": "pending",
+  "sig": "측정 segment advisor 가 돌지 않는 때의 sqllog_calls 소요 비교",
+  "title": "측정: Segment Advisor 가 돌지 않는 때의 sqllog_calls 소요 비교",
+  "evidence": "_REPORT_session_vs_detector_20261130.md 15행. 20261201015108_SELF 에서 미측정",
+  "targets": [
+    "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md (신규)"
+  ],
+  "before_after": "유지 보수 창(KST 평일 15:00~19:00) 밖에서 같은 구간을 2회 재고 창 안 값과 나란히 적음. 조회만 실행",
+  "verify": "창 안, 창 밖 소요가 측정 시각과 함께 2회씩 적혀 있음",
+  "rollback": "보고서 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015108_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

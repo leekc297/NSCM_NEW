@@ -68,6 +68,9 @@ def one(mid):
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전 화면 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
     if not ids: ids = sorted({os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(P("Doc", "asislive", "*", "run_*_save*", "save.json"))})
     for mid in ids:

@@ -1,0 +1,29 @@
+{
+  "id": "20261201183139_SELF",
+  "at": "2026-12-01T18:31:39+09:00",
+  "ms": 1796117499437,
+  "source": "self",
+  "status": "pending",
+  "sig": "조사 합집합 풀이 매개변수 번호 건수와 not_in_foxquery n줄 원인",
+  "title": "조사: 합집합 풀이 매개변수 번호 건수와 NOT_IN_FOXQUERY 3줄 원인",
+  "evidence": "_REPORT_session_vs_detector_20261130.md 16행, 29행. 20261129055511_SELF, 20261129055512_SELF(applied)에 같은 낱말이 있으나 같은 문제인지 미확인",
+  "targets": [
+    "Doc/verify/_REPORT_asisfacts_union_param_20261201.md (신규)"
+  ],
+  "before_after": "Doc/asisfacts 최신 판에서 건수를 재고 두 개선안 반영 뒤에도 남는지 적음. 재추출은 하지 않음. INPUT_MIXED 13(20261130210934_SELF)과 겹치는 부분은 뺌",
+  "verify": "매개변수 번호 건수와 NOT_IN_FOXQUERY 줄 수가 측정 시각과 함께 적혀 있음",
+  "rollback": "보고서 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015108_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -37,6 +37,62 @@ function emit(jobId, kind, data) { for (const fn of listeners) { try { fn(jobId,
 const noResume = (k, v) => (k === 'resumable' || k === 'resume' ? undefined : v); // 재개 원장: 재개 표시(s.resume, job.resumable)는 원장에서 읽는 값이라 job.json 에 저장하지 않음
 function save(job) { try { fs.mkdirSync(jobDir(job.id), { recursive: true }); fs.writeFileSync(path.join(jobDir(job.id), 'job.json'), JSON.stringify(job, noResume, 2), 'utf8'); } catch (ex) { errlog.note('job-runner', 'save', ex); } emit(job.id, 'job', job); }
 const normId = s => String(s || '').trim().toUpperCase();
+/** 2026-11-30 사용자: VMW 화면 목록에서 쓰지 않는 메뉴를 빼고 잘못된 ID 를 바꿈. tools/Harness/rules/vmw_screen_rules.csv(id, rule exclude|alias, to, reason) → Map(id → { rule, to, reason }) */
+function screenRules() { const m = new Map(); try { const L = fs.readFileSync(path.join(P().root, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).slice(1); for (const x of L) { const c = x.split(','); if (c[0] && /^(exclude|alias)$/.test(c[1] || '')) m.set(normId(c[0]), { rule: c[1], to: normId(c[2]), reason: (c.slice(3, -2).join(',') || '').replace(/^"|"$/g, '') }); } } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
+/** 끝나지 않았거나 실패한 화면 중 쓰지 않는 메뉴 = 건너뜀. 반환 = 바꾼 수 */
+//   2026-12-01 R307(개선안 20261130154218_SELF_2): 뺀 화면 = s.out(전체 건수에서 뺌) · h 를 주면(실행 중 loop) 실행 중 화면도 중지 요청 · 실행할 화면이 alias 면 새 ID 를 대기로 추가
+function outText(r) { return r.rule === 'alias' ? `대상 아님. ${r.to} 로 바뀜: ${r.reason}` : `대상 아님: ${r.reason}`; }
+function markOut(s, r) { s.out = true; s.status = 'skip'; s.step = ''; s.why = ''; s.summary = outText(r); }
+function applyScreenRules(job, h) {
+  if (!job || job.unit === 'module') return 0; const m = screenRules(); let n = 0; const add = [];
+  for (const s of job.screens) {
+    const r = m.get(s.id); if (!r || s.out) continue;
+    const run = s.status === 'run' && h && h.runners.has(s.id); if (!run && !/^(wait|busy|admit|fail|cancel)$/.test(s.status)) continue;
+    if (r.rule === 'alias' && r.to && !/^(fail|cancel)$/.test(s.status)) add.push(r.to);
+    if (run) { s.out = true; if (!h.outReq) h.outReq = new Map(); h.outReq.set(s.id, r); stopScreen(s.id, '화면 규칙', outText(r), job.id); } else markOut(s, r);
+    n++;
+  }
+  if (add.length) { const item = findItem(job.itemLabel); if (item && item.subIds === true) for (const id of add) if (!m.has(id) && !job.screens.some(x => x.id === id)) { job.screens.push(newScreen(id)); writeInputs(item, job, [id]); } }
+  return n;
+}
+function newScreen(id) { return { id, status: 'wait', step: '', actor: '', sec: 0, summary: '', why: '', md: '', startedAt: '', endedAt: '', tries: 0 }; }
+/** 업무 입력값을 단위(화면, 모듈)마다 item.inputsFile 에 씀 */
+function writeInputs(item, job, ids) {
+  const inputs = job.inputs || {}; if (!item.inputsFile || !Object.keys(inputs).length) return;
+  for (const u of ids) { const f = path.join(P().root, String(item.inputsFile).replace(/\$\{id\}/g, u)); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(Object.assign({ jobId: job.id, module: u, at: nowLocal() }, inputs), null, 1), 'utf8'); }
+}
+/** 입력 칸 perScreen: 화면 파일이 있는지. files = 경로 무늬(폴더 '*' = 이름이 _ 로 시작하지 않는 폴더 1단계, '#' = 숫자 1자리), idFrom = 다른 화면 ID 로 저장된 파일을 찾는 CSV(id 열 → column 열). ui_design.py find_captures 와 같은 규칙 */
+function hasPerScreen(ps, id) {
+  let cid = id;
+  if (ps.idFrom) try {
+    const L = fs.readFileSync(path.join(P().root, ps.idFrom.file), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).map(x => (x.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '')));
+    const k = L[0].indexOf('id'), v = L[0].indexOf(ps.idFrom.column); const r = L.slice(1).find(x => normId(x[k]) === id); if (v >= 0 && r && normId(r[v])) cid = normId(r[v]);
+  } catch { /* 규칙 파일 없음 = 화면 ID 그대로 */ }
+  return (ps.files || []).some(pat => {
+    const seg = String(pat).replace(/\$\{id\}/g, cid).split('/'); const base = seg.pop(); let dirs = [P().root];
+    for (const s of seg) dirs = s !== '*' ? dirs.map(d => path.join(d, s)) : dirs.flatMap(d => { try { return fs.readdirSync(d).filter(n => !n.startsWith('_')).map(n => path.join(d, n)); } catch { return []; } });
+    const re = new RegExp('^' + base.replace(/[.+?^${}()|[\]\\*]/g, '\\$&').replace(/#/g, '\\d') + '$', 'i');
+    return dirs.some(d => { try { return fs.readdirSync(d).some(n => re.test(n)); } catch { return false; } });
+  });
+}
+/** TO-BE 메뉴(menu.csv)의 mnu_id 목록. 파일이나 mnu_id 열이 없으면 빈 Set */
+function menuIds() {
+  const out = new Set(); const f = path.join(P().tobeOutDir || path.join(P().root, 'Doc', 'tobefacts'), 'db', 'menu.csv');
+  let L = []; try { L = fs.readFileSync(f, 'utf8').replace(/^﻿/, '').split(/\r?\n/); } catch { return out; }
+  const cells = x => (x.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').trim());
+  const k = cells(L[0] || '').map(c => c.toLowerCase()).indexOf('mnu_id'); if (k < 0) return out;
+  for (const x of L.slice(1)) { const v = normId(cells(x)[k]); if (v) out.add(v); }
+  return out;
+}
+function rulesMtime() { try { return fs.statSync(path.join(P().root, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv')).mtimeMs; } catch { return 0; /* 목록 없음 */ } }
+/** 실행 중 규칙 파일이 바뀌었을 때만 적용. 뺀 화면이 있으면 저장하고 job.scope(새 total) 사건을 남김 */
+function checkRules(h) {
+  const mt = rulesMtime(); if (mt === h.rulesMt) return 0; h.rulesMt = mt; const job = h.job;
+  const was = new Set(job.screens.filter(s => s.out).map(s => s.id)); const had = new Set(job.screens.map(s => s.id));
+  const n = applyScreenRules(job, h); if (!n) return 0; save(job);
+  evt('job.scope', { job: job.id, label: job.itemLabel, total: summaryOf(job).total, removed: job.screens.filter(s => s.out && !was.has(s.id)).map(s => s.id), added: job.screens.filter(s => !had.has(s.id)).map(s => s.id) });
+  return n;
+}
 /** 붙여 넣은 글에서 화면 ID 뽑기(중복 제거 · 순서 유지) */
 function parseIds(text) { const out = []; for (const m of String(text || '').toUpperCase().matchAll(/\b[A-Z]{2,4}\d{4}[A-Z]?\b/g)) if (!out.includes(m[0])) out.push(m[0]); return out; }
 
@@ -47,7 +103,7 @@ function batchItems() {
   const wbm = require('./workbench'); let db = false; try { db = !!wbm.workMode(P()).db; } catch { }
   return loadQuickItems().filter(it => it.batch === true && ChainRunner.supports(it)).map(it => {
     const gen = isGenItem(it);
-    return { label: it.label, label_en: it.label_en || '', kind: it.kind, hint: it.hint || '', gen, disabled: gen && db, why: gen && db ? 'DB MODE: 화면을 만들거나 고치는 업무는 UI/DB MODE 에서만 실행' : '', newScreen: !!it.newScreen, selfAdmit: isSelfAdmit(it),
+    return { label: it.label, label_en: it.label_en || '', kind: it.kind, hint: it.hint || '', gen, disabled: gen && db, why: gen && db ? 'DB MODE: 화면을 만들거나 고치는 업무는 UI/DB MODE 에서만 실행' : '', newScreen: !!it.newScreen, selfAdmit: isSelfAdmit(it), maxPar: Math.floor(Number(it.maxPar) || 0), maxClaude: Math.floor(Number(it.maxClaude) || 0),
       unit: it.unit === 'module' ? 'module' : 'screen', modules: Array.isArray(it.modules) ? it.modules : [], moduleLabels: it.moduleLabels || {}, jobInputs: Array.isArray(it.jobInputs) ? it.jobInputs : [], // 2026-11-23 사용자 매뉴얼: 모듈 단위 업무 + 입력 칸
       hasAsk: stepsOf(it).some(st => !!st.askUser), askText: (stepsOf(it).find(st => !!st.askUser) || {}).askUser || '', steps: stepsOf(it).length, stepNames: stepsOf(it).map(st => String(st.title || (st.task ? st.task : (st.claudeOf || 'AI Agent'))).slice(0, 80)), stepConds: stepsOf(it).map(st => !!(st.optional || st.ifJsonGt || st.ifPrevRan || st.ifLoopRan || st.askUser || st.loop || st.late)), claudeSteps: stepsOf(it).filter(st => !st.task).length };
   });
@@ -66,13 +122,19 @@ function wbModel() {
 }
 
 /** 작업 만들기. opts: itemLabel · screens[] · onFail('continue'|'stop') · autoAnswer(bool) · mode('seq') · maxPar */
+/** 업무 itemLabel 로 실행 중인 작업의 끝나지 않은 화면(모듈 묶음은 나눔) → Map(단위 → 작업 번호). except = 뺄 작업 번호 */
+function activeUnits(itemLabel, except) { const m = new Map(); for (const h of jobs.values()) { const j = h.job; if (!h.loop || j.itemLabel !== itemLabel || j.id === except) continue; for (const u of openUnits(j)) m.set(u, j.id); } return m; }
+function openUnits(job) { return job.screens.filter(s => !DONE.has(s.status)).flatMap(s => (job.unit === 'module' ? s.id.split('_') : [s.id])); }
 function create(opts) {
   const item = findItem(opts.itemLabel); if (!item) throw new Error(`업무 항목 없음: ${opts.itemLabel}`);
   if (!ChainRunner.supports(item)) throw new Error(`창 없이 실행할 수 없는 종류: ${item.kind}`);
   { let db = false; try { db = !!require('./workbench').workMode(P()).db; } catch { } if (db && isGenItem(item)) throw new Error('DB MODE: 화면을 만들거나 고치는 업무는 UI/DB MODE 에서만 실행'); }
   const ids = []; const modUnit = item.unit === 'module'; const mods = (item.modules || []).map(normId);
-  for (const s of opts.screens || []) { const id = normId(s); if ((modUnit ? mods.includes(id) : /^[A-Z]{2,4}\d{4}[A-Z]?$/.test(id)) && !ids.includes(id)) ids.push(id); }
+  for (const s of opts.screens || []) { const id = normId(s); if ((modUnit ? mods.includes(id) : (/^[A-Z]{2,4}\d{4}[A-Z]?$/.test(id) || (item.subIds === true && /^[A-Z]{2,4}\d{4}_\d{2}$/.test(id)))) && !ids.includes(id)) ids.push(id); }
+  if (!modUnit) { const m = screenRules(); for (let i = ids.length - 1; i >= 0; i--) { const r = m.get(ids[i]); if (!r) continue; if (r.rule === 'alias' && r.to && item.subIds === true && !ids.includes(r.to)) ids[i] = r.to; else ids.splice(i, 1); } }
   if (!ids.length) throw new Error(modUnit ? '모듈이 없습니다' : '화면이 없습니다');
+  // 2026-12-01 사용자: 실행 여부가 보이지 않아 다시 누르면 같은 화면이 두 번 실행됨 → 같은 업무로 실행 중(대기 포함)인 화면은 뺌. 남는 화면이 없으면 만들지 않음
+  const dup = []; if (opts.dedupe) { const act = activeUnits(item.label); for (let i = ids.length - 1; i >= 0; i--) if (act.has(ids[i])) dup.unshift(ids.splice(i, 1)[0]); if (!ids.length) throw Object.assign(new Error(`이미 실행 중: ${dup.join(', ')}`), { dup, job: act.get(dup[0]) }); }
   // 2026-11-23 사용자: 모듈 2개 이상 = 문서 1개(순서 DM, SCP, SSP, SYSTEM = item.modules 순서) → 단위 1개 'DM_SYSTEM'
   // 2026-11-26 개선안 20261126120156_SELF: 사용자 매뉴얼(usermanual), 운영자 매뉴얼(opsmanual) = 모듈마다 문서 1개(item.modules 순서로 단위를 나눔). lookupmig, perfbatch 묶음은 그대로
   const splitMods = modUnit && /^(usermanual|opsmanual)$/.test(String(item.chainId || ''));
@@ -87,12 +149,12 @@ function create(opts) {
     inputs[f.name] = v; }
   let id = `J${stamp()}`; let n = 1; while (fs.existsSync(jobDir(id)) || jobs.has(id)) id = `J${stamp()}_${++n}`;
   const job = { id, itemLabel: item.label, kind: item.kind, status: 'idle', mode: opts.mode === 'par' ? 'par' : 'seq', maxPar: Math.max(1, Number(opts.maxPar) || 1), onFail: opts.onFail === 'stop' ? 'stop' : 'continue', autoAnswer: opts.autoAnswer === true, model: String(opts.model || '').trim() || wbModel(), // 2026-11-26 R130: 작업을 만들 때 Workbench 모델 저장
-    unit: modUnit ? 'module' : 'screen', inputs, createdAt: nowLocal(), startedAt: '', endedAt: '', note: '', screens: ids.map(sid => ({ id: sid, status: 'wait', step: '', actor: '', sec: 0, summary: '', why: '', md: '', startedAt: '', endedAt: '', tries: 0 })) };
-  if (item.inputsFile && Object.keys(inputs).length) for (const u of ids) {
-    const f = path.join(P().root, String(item.inputsFile).replace(/\$\{id\}/g, u)); fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, JSON.stringify(Object.assign({ jobId: id, module: u, at: nowLocal() }, inputs), null, 1), 'utf8');
-  }
+    unit: modUnit ? 'module' : 'screen', inputs, createdAt: nowLocal(), startedAt: '', endedAt: '', note: '', screens: ids.map(newScreen) };
+  { const pf = (item.jobInputs || []).filter(f => f.perScreen); if (pf.length) job.missingInputs = modUnit ? [] : ids.filter(u => pf.some(f => !(Array.isArray(inputs[f.name]) ? inputs[f.name].length : inputs[f.name]) && !hasPerScreen(f.perScreen, u))); } // 개선안 20261130124711_INC: 화면별 파일이 없는 화면(알림용, 실행은 막지 않음)
+  if (item.subIds === true && !modUnit) { const mn = menuIds(); job.unknownScreens = mn.size ? ids.filter(u => !mn.has(u)) : []; } // 개선안 20261130132125_INC: 사내 메뉴에 없는 화면(알림용, 실행은 막지 않음). 메뉴 자료가 없으면 검사하지 않음
+  writeInputs(item, job, ids);
   jobs.set(id, { job, runners: new Map(), loop: null, logs: new Map() }); save(job);
+  if (dup.length) Object.defineProperty(job, 'dup', { value: dup }); // 저장하지 않는 값(시작 알림용)
   return job;
 }
 // 2026-11-20 작업 재개: 창 다시 로드로 끊긴 화면의 체인 진행 기록(workbench.resumable) → s.resume = { from, of, at, label }. 화면 카드와 작업 재개 단추가 쓴다
@@ -111,6 +173,7 @@ function adopt(job) {
   // 2026-11-20 S13 U9 실측: 창 다시 로드(dispose)는 작업 상태만 '중단됨'으로 바꾸고 화면 7개(J20261120_003352·054831·060728)를 '실행 중'으로 남겼다 → 불러올 때 화면 상태도 맞춘다
   let fixed = false; if (/^(interrupted|stopped|done)$/.test(job.status)) for (const s of job.screens) if (s.status === 'run' || s.status === 'admit' || s.status === 'busy') { const st = job.status === 'stopped'; s.status = st ? 'cancel' : 'wait'; s.step = ''; s.prog = ''; s.actor = ''; s.summary = st ? '중지됨' : '중단됨. 다시 실행 대상'; fixed = true; }
   jobs.set(job.id, { job, runners: new Map(), loop: null, logs: new Map() });
+  if (applyScreenRules(job)) fixed = true;
   if (job.status === 'interrupted' || fixed) save(job);
   return job;
 }
@@ -135,7 +198,7 @@ function list(limit) {
   });
   return out;
 }
-function summaryOf(job) { const c = {}; for (const s of job.screens) c[s.status] = (c[s.status] || 0) + 1; return { id: job.id, itemLabel: job.itemLabel, status: job.status, createdAt: job.createdAt, startedAt: job.startedAt, endedAt: job.endedAt, total: job.screens.length, counts: c, note: job.note || '' }; }
+function summaryOf(job) { const c = {}; const inS = job.screens.filter(s => !s.out); for (const s of inS) c[s.status] = (c[s.status] || 0) + 1; return { id: job.id, itemLabel: job.itemLabel, status: job.status, createdAt: job.createdAt, startedAt: job.startedAt, endedAt: job.endedAt, total: inS.length, out: job.screens.length - inS.length, counts: c, note: job.note || '' }; }
 
 function busyElsewhere(job, screen) { // 같은 화면이 Workbench 나 다른 작업에서 체인 실행 중인가(같은 화면은 한 번에 1개)
   try { return state.snapshot().chains.some(c => c.screen === screen && c.job !== job.id); } catch { return false; }
@@ -153,6 +216,8 @@ function parseProg(pg, text) {
     else if ((m = /^Running (\d+) tests? using/.exec(line))) { pg.testN = Number(m[1]); pg.testDone = 0; pg.test = `0/${m[1]}`; hit = true; }
     else if (pg.testN && (m = /^  (?:ok|x|✘|-) +(\d+) /.exec(line))) { pg.testDone = Math.max(pg.testDone || 0, Number(m[1])); pg.test = `${pg.testDone}/${pg.testN}`; pg.wait = ''; hit = true; }
     else if ((m = /AI 판정 검토 묶음 (\d+)\/(\d+)/.exec(line))) { pg.ai = `${m[1]}/${m[2]}`; hit = true; }
+    else if ((m = /동시 AI Agent 세션 상한 (\d+)개 사용 중/.exec(line))) { pg.wait = `AI Agent 세션 자리(상한 ${m[1]}개 사용 중)`; hit = true; } // 2026-11-30 카드에 AI 자리 대기를 보임
+    else if (/AI Agent 세션 자리 확보/.test(line)) { pg.wait = ''; hit = true; }
     else if ((m = /^\[WAIT\] (.+)/.exec(line))) { pg.wait = m[1].slice(0, 80); hit = true; }
     else if ((m = /^\[수정분 범위\] (\S+) · (.+)/.exec(line))) { pg.delta = (m[1] === 'partial' ? '수정분: ' : m[1] === 'none' ? '수정분 재측정 없음: ' : '수정분 → 전체: ') + m[2].slice(0, 120); hit = true; }  // 2026-11-20 수정분 재점검 범위(checklist_run --delta)
   }
@@ -163,12 +228,12 @@ function progText(pg) { if (!pg) return ''; return [pg.delta, pg.stage && `단�
 async function runOne(h, s) {
   const job = h.job; const item = findItem(job.itemLabel);
   if (!item) { s.status = 'skip'; s.summary = 'quick.json 에 업무 항목이 없음'; s.endedAt = nowLocal(); save(job); return; }
-  const t0 = Date.now(); s.status = 'run'; s.startedAt = nowLocal(t0); s.endedAt = ''; s.summary = ''; s.why = ''; s.step = ''; s.actor = ''; s.prog = ''; s.unv = null; s.tries = (s.tries || 0) + 1; s.flow = { at: nowLocal(t0), steps: [] }; save(job); const pg = {}; let pgSaved = 0; /* 2026-11-23 사용자: VMW 카드를 누르면 단계별 진행(상세 프로세스)을 봄. s.flow.steps = [{ no, name, actor, st(wait|run|repair|ok|warn|hold|fail|skip|notrun), start, end, sec, round, rounds, subs, prog }] */ const closeSub = f => { const L = f.subs || []; const x = L[L.length - 1]; if (x && !x.end) { x.end = nowLocal(); x.sec = x.ms ? Math.round((Date.now() - x.ms) / 1000) : null; } }; const flowStep = no => { const L = s.flow.steps; let f = L.find(x => x.no === no); if (!f) { f = { no, name: '', actor: '', st: 'wait' }; L.push(f); L.sort((a, b) => a.no - b.no); } return f; };
+  const t0 = Date.now(); s.status = 'run'; s.startedAt = nowLocal(t0); s.endedAt = ''; s.summary = ''; s.why = ''; s.step = ''; s.actor = ''; s.prog = ''; s.unv = null; s.verdict = null; s.tries = (s.tries || 0) + 1; s.flow = { at: nowLocal(t0), steps: [] }; save(job); const pg = {}; let pgSaved = 0; /* 2026-11-23 사용자: VMW 카드를 누르면 단계별 진행(상세 프로세스)을 봄. s.flow.steps = [{ no, name, actor, st(wait|run|repair|ok|warn|hold|fail|skip|notrun), start, end, sec, round, rounds, subs, prog }] */ const closeSub = f => { const L = f.subs || []; const x = L[L.length - 1]; if (x && !x.end) { x.end = nowLocal(); x.sec = x.ms ? Math.round((Date.now() - x.ms) / 1000) : null; } }; const flowStep = no => { const L = s.flow.steps; let f = L.find(x => x.no === no); if (!f) { f = { no, name: '', actor: '', st: 'wait' }; L.push(f); L.sort((a, b) => a.no - b.no); } return f; };
   evt('job.item.start', { job: job.id, screen: s.id, label: job.itemLabel, try: s.tries });
   const logF = path.join(jobDir(job.id), `${s.id}.log`); let ws = null; try { ws = fs.createWriteStream(logF, { flags: 'a' }); ws.write(`\n===== ${nowLocal(t0)} ${job.itemLabel} · ${s.id} (시도 ${s.tries}) =====\n`); } catch { ws = null; }
-  const runner = new ChainRunner(api, { id: s.id, jobId: job.id, autoAnswer: job.autoAnswer, model: job.model || wbModel(), name: `${job.id}:${s.id}`, // 2026-11-26 R130: 모델 미저장 옛 작업은 지금 Workbench 모델
+  const runner = new ChainRunner(api, { id: s.id, jobId: job.id, autoAnswer: job.autoAnswer, maxClaude: item.maxClaude, gateKey: item.label, model: job.model || wbModel(), name: `${job.id}:${s.id}`, // 2026-11-26 R130: 모델 미저장 옛 작업은 지금 Workbench 모델
     onLog: (text) => { if (ws) try { ws.write(text); } catch { } pushLog(h, s.id, text); emit(job.id, 'log', { screen: s.id, text }); { const u = unvOf(text); if (u) { s.unv = u; save(job); } } if (parseProg(pg, text)) { s.prog = progText(pg); { const cur = s.flow.steps.find(x => x.st === 'run' || x.st === 'repair'); if (cur) cur.prog = s.prog; } if (Date.now() - pgSaved > 2000) { pgSaved = Date.now(); s.sec = Math.round((Date.now() - t0) / 1000); save(job); } } },
-    onStep: st => { try { if (st.kind === 'start') { s.flow.steps = (st.steps || []).map(x => ({ no: x.no, name: x.name, actor: x.actor, st: 'wait' })); save(job); } else if (st.kind === 'add') { const f = flowStep(st.no); f.name = st.name || f.name; f.actor = st.actor || f.actor; save(job); } else if (st.kind === 'sub') { const f = flowStep(st.no); closeSub(f); f.subs = (f.subs || []).concat([{ name: String(st.name || '').slice(0, 160), at: nowLocal(), ms: Date.now() }]); if (f.subs.length > 40) { const cut = f.subs.splice(0, f.subs.length - 40); f.subDropped = { n: ((f.subDropped || {}).n || 0) + cut.length, sec: ((f.subDropped || {}).sec || 0) + cut.reduce((a, x) => a + (x.sec || 0), 0) }; } save(job); } /* 2026-11-26 R234(개선안 20261126083525_SELF): 하위 단계마다 끝 시각과 소요(sec). 40개를 넘으면 앞 기록 수와 소요 합을 subDropped 에 남김 */ else if (st.kind === 'step') { const f = flowStep(st.no); if (st.name) f.name = st.name; if (st.actor && !f.actor) f.actor = st.actor; const S = String(st.status || ''); if (S === 'RUN') { f.st = 'run'; f.start = nowLocal(); f.end = ''; f.sec = null; f.prog = ''; } else if (S === 'REPAIR') { f.st = 'repair'; f.round = st.round || ((f.round || 0) + 1); f.rounds = st.rounds || f.rounds; if (!f.start) f.start = nowLocal(); f.prog = ''; } else { f.st = ({ OK: 'ok', WARN: 'warn', HOLD: 'hold', FAIL: 'fail', SKIP: 'skip', NOT_RUN: 'notrun', CANCEL: 'fail' })[S] || S.toLowerCase(); f.end = nowLocal(); closeSub(f); if (st.sec != null) f.sec = st.sec; if (st.code != null) f.code = st.code; f.prog = ''; if (S !== 'RUN') save(job); } } } catch (e) { errlog.note('job-runner', 'flow', e); } if (st.kind === 'step' && (st.status === 'RUN' || st.status === 'REPAIR')) { for (const k of Object.keys(pg)) delete pg[k]; s.prog = ''; s.step = `[${st.no}] ${st.name}${st.status === 'REPAIR' ? ' (보완)' : ''}`; s.actor = st.status === 'REPAIR' ? 'claude' : st.actor; s.sec = Math.round((Date.now() - t0) / 1000); save(job); } },
+    onStep: st => { try { if (st.kind === 'start') { s.flow.steps = (st.steps || []).map(x => ({ no: x.no, name: x.name, actor: x.actor, st: 'wait' })); save(job); } else if (st.kind === 'add') { const f = flowStep(st.no); f.name = st.name || f.name; f.actor = st.actor || f.actor; save(job); } else if (st.kind === 'sub') { const f = flowStep(st.no); closeSub(f); f.subs = (f.subs || []).concat([{ name: String(st.name || '').slice(0, 160), at: nowLocal(), ms: Date.now() }]); if (f.subs.length > 40) { const cut = f.subs.splice(0, f.subs.length - 40); f.subDropped = { n: ((f.subDropped || {}).n || 0) + cut.length, sec: ((f.subDropped || {}).sec || 0) + cut.reduce((a, x) => a + (x.sec || 0), 0) }; } save(job); } /* 2026-11-26 R234(개선안 20261126083525_SELF): 하위 단계마다 끝 시각과 소요(sec). 40개를 넘으면 앞 기록 수와 소요 합을 subDropped 에 남김 */ else if (st.kind === 'step') { const f = flowStep(st.no); if (st.name) f.name = st.name; if (st.actor && !f.actor) f.actor = st.actor; const S = String(st.status || ''); if (S === 'RUN') { f.st = 'run'; f.start = nowLocal(); f.end = ''; f.sec = null; f.prog = ''; delete f.note; } else if (S === 'REPAIR') { f.st = 'repair'; f.round = st.round || ((f.round || 0) + 1); f.rounds = st.rounds || f.rounds; if (!f.start) f.start = nowLocal(); f.prog = ''; } else { f.st = ({ OK: 'ok', WARN: 'warn', HOLD: 'hold', FAIL: 'fail', SKIP: 'skip', NOT_RUN: 'notrun', CANCEL: 'fail' })[S] || S.toLowerCase(); f.end = nowLocal(); closeSub(f); if (st.sec != null) f.sec = st.sec; if (st.code != null) f.code = st.code; if (S === 'SKIP' && st.note) f.note = String(st.note).slice(0, 300); f.prog = ''; if (S !== 'RUN') save(job); } } } catch (e) { errlog.note('job-runner', 'flow', e); } if (st.kind === 'step' && (st.status === 'RUN' || st.status === 'REPAIR')) { for (const k of Object.keys(pg)) delete pg[k]; s.prog = ''; s.step = `[${st.no}] ${st.name}${st.status === 'REPAIR' ? ' (보완)' : ''}`; s.actor = st.status === 'REPAIR' ? 'claude' : st.actor; s.sec = Math.round((Date.now() - t0) / 1000); save(job); } },
     onNote: text => { pushLog(h, s.id, `ℹ ${text}\n`); if (ws) try { ws.write(`ℹ ${text}\n`); } catch { } } });
   h.runners.set(s.id, runner); wbRunChanged(s.id);
   // 2026-11-20 18:3x 결함 정정: 종전에는 화면 표시 s.resume 이 있을 때만 재개 기록을 썼다. 부하 입장 대기(admit) 동안 VMW 화면 갱신(get → decorate)이
@@ -186,13 +251,14 @@ async function runOne(h, s) {
   const map = { OK: 'done', WARN: 'warn', HOLD: 'hold', FAIL: 'fail', CANCEL: 'cancel', BLOCKED: 'skip', UNSUPPORTED: 'skip' };
   s.status = map[r.status] || 'fail'; if (job.status === 'interrupted' && (r.status === 'CANCEL' || r.status === 'FAIL')) s.status = 'wait'; /* 2026-11-20 작업 재개: 창 다시 로드로 끊긴 화면은 취소가 아니라 다시 실행 대상 */ s.sec = r.sec != null ? r.sec : Math.round((Date.now() - t0) / 1000); s.endedAt = nowLocal(); s.step = ''; s.actor = ''; s.prog = '';
   s.summary = String(r.summary || '').split('\n')[0].slice(0, 300); s.actorNote = r.actorNote || ''; s.md = r.md || ''; s.why = r.fail && r.fail.why ? String(r.fail.why).split('\n')[0].slice(0, 300) : '';
-  s.log = path.relative(P().root, logF);
+  s.log = path.relative(P().root, logF); s.verdict = (runner.wb && runner.wb.lastRun && runner.wb.lastRun.verdict) || null; // 개선안 20261130233510_VISION_2: CheckList 업무의 이번 판정 줄과 다음 행동
   s.outputs = outputsOf(item, s.id, t0); if (item.outputs && (s.status === 'done' || s.status === 'warn') && !s.outputs.length) { s.status = 'warn'; s.why = '완료했으나 이번 실행에서 만든 산출물 파일 없음(' + item.outputs.join(', ') + ')'; }
   if (job.status === 'interrupted' && s.status === 'wait') { s.summary = '중단됨(창 다시 로드). 작업 재개 대상'; s.why = ''; }
   // 2026-11-20 VMO 자가 보완 뒤 다시 실행(requeueScreen): 중지로 끝난 화면을 대기로 돌린다. 루프가 같은 작업 안에서 다시 시작한다
   if (h.stopReq && h.stopReq.has(s.id)) { const q = h.stopReq.get(s.id); h.stopReq.delete(s.id); s.status = 'cancel'; s.summary = `중지(${q.by || '요청'}): ${q.why || ''}`.trim(); s.why = ''; }
+  if (h.outReq && h.outReq.has(s.id)) { const or = h.outReq.get(s.id); h.outReq.delete(s.id); if (h.requeue) h.requeue.delete(s.id); markOut(s, or); } // R307: 실행 중에 대상에서 뺀 화면 = 건너뜀(다시 실행 요청도 버림)
   if (h.requeue && h.requeue.has(s.id)) { const why = h.requeue.get(s.id); h.requeue.delete(s.id); s.status = 'wait'; s.healed = (s.healed || 0) + 1; s.summary = `VMO 자가 보완 뒤 다시 실행: ${why}`; s.why = ''; s.endedAt = ''; evt('job.item.requeue', { job: job.id, screen: s.id, why, healed: s.healed }); }
-  evt('job.item.end', { job: job.id, screen: s.id, label: job.itemLabel, status: s.status, ms_run: Date.now() - t0, why: s.why });
+  evt('job.item.end', { job: job.id, screen: s.id, label: job.itemLabel, status: s.status, out: !!s.out, ms_run: Date.now() - t0, why: s.why });
   save(job);
 }
 
@@ -208,6 +274,8 @@ function loadCfg() {
 }
 // CheckList 는 run_verify.py 가 스스로 부하 입장(admit_by_load)을 한다 → 이 업무는 시작 개수만 조절하고 부하 판정을 겹쳐 하지 않는다
 function isSelfAdmit(item) { return !!item && stepsOf(item).some(st => /^S8\.(checklistRun|checklistRecheck|checklistDelta|verify)\b/.test(st.task || '') || (st.repair && /^S8\.verify\b/.test(st.repair.rerunTask || ''))); }
+/** 동시 화면 상한: quick.json 항목의 maxPar(단순 문서 업무) → 없으면 harness.json orch.jobMaxPar */
+function parCap(item, cfg) { const n = Math.floor(Number(item && item.maxPar) || 0); return n > 0 ? n : cfg.jobMaxPar; }
 /** 두 번째 화면부터의 입장 판단. 들어가도 되면 '' · 아니면 사유 */
 function admitWhy(cfg, selfAdmit, lastStart) {
   if (selfAdmit) return '';
@@ -222,8 +290,9 @@ async function loop(h) {
   const active = new Map(); let lastStart = 0; h.finalStatus = '';
   const item = findItem(job.itemLabel); const selfAdmit = isSelfAdmit(item);
   for (;;) {
-    const cfg = loadCfg(); const maxPar = job.mode === 'par' ? Math.max(1, Math.min(job.maxPar || 1, cfg.jobMaxPar)) : 1;
+    const cfg = loadCfg(); const maxPar = job.mode === 'par' ? Math.max(1, Math.min(job.maxPar || 1, parCap(item, cfg))) : 1;
     let idleWait = cfg.jobPollMs;
+    if (job.status === 'running' || job.status === 'pausing') checkRules(h); // R307: 실행 중 규칙 파일이 바뀌면 대기, 실행 중 화면에 바로 적용
     if (job.status === 'running') {
       const pending = () => job.screens.filter(s => (s.status === 'wait' || s.status === 'busy' || s.status === 'admit') && !active.has(s.id));
       let dirty = false;
@@ -259,31 +328,36 @@ async function loop(h) {
 }
 
 /** 2026-11-23 사용자: 완료 뒤 산출물 위치를 알 수 있게. item.outputs 패턴(${id}, 파일 이름의 *) 중 이번 실행(t0 뒤)에 만든 파일 → 저장소 기준 경로 목록 */
-function outputsOf(item, id, t0) {
-  const out = [];
+function outputsOf(item, id, t0, root0) {
+  const out = []; const root = root0 || P().root;
   for (const pat of (item && item.outputs) || []) {
-    const rel = String(pat).replace(/\$\{id\}/g, id); const dir = path.join(P().root, path.dirname(rel)); const base = path.basename(rel);
+    const rel = String(pat).replace(/\$\{id\}/g, id); const dir = path.join(root, path.dirname(rel)); const base = path.basename(rel);
     const re = new RegExp('^' + base.split('*').map(x => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$', 'i');
     let names = []; try { names = fs.readdirSync(dir); } catch { names = []; }
-    for (const n of names) { if (!re.test(n)) continue; const f = path.join(dir, n); let st; try { st = fs.statSync(f); } catch { continue; } if (st.isFile() && st.mtimeMs >= t0 - 2000) out.push(path.relative(P().root, f).split(path.sep).join('/')); }
+    for (const n of names) { if (!re.test(n)) continue; const f = path.join(dir, n); let st; try { st = fs.statSync(f); } catch { continue; } if (st.isFile() && st.mtimeMs >= t0 - 2000) out.push(path.relative(root, f).split(path.sep).join('/')); }
   }
   return out;
+}
+/** 개선안 20261130233510_VISION_2: SUMMARY.md 첫 부분의 CheckList 판정 줄(끝난 화면만). CheckList 업무가 아니면 빈 배열 */
+function verdictLines(job) {
+  const { mdLink } = require('./workbench'); const L = job.screens.filter(s => s.verdict && !s.out && DONE.has(s.status));
+  return L.length ? ['## 판정', ...L.map(s => `- ${s.id}: ${s.verdict.text}. 다음: ${s.verdict.file ? mdLink(P().root, jobDir(job.id), s.verdict.file, s.verdict.next) : s.verdict.next}`), ''] : [];
 }
 function writeSummary(job) {
   try {
     const c = summaryOf(job).counts; const tot = job.screens.reduce((a, s) => a + (s.sec || 0), 0);
     const head = `# ${job.itemLabel} — 작업 ${job.id}`;
-    const meta = [`- 상태: ${JOB_KO[job.status] || job.status}${job.note ? ` (${job.note})` : ''}`, `- 시작 ${job.startedAt || '-'} · 끝 ${job.endedAt || '-'} · 화면 ${job.screens.length}개 · 화면 소요 합계 ${tot}초`,
+    const meta = [`- 상태: ${JOB_KO[job.status] || job.status}${job.note ? ` (${job.note})` : ''}`, `- 시작 ${job.startedAt || '-'} · 끝 ${job.endedAt || '-'} · 화면 ${summaryOf(job).total}개${summaryOf(job).out ? `(대상 제외 ${summaryOf(job).out}개)` : ''} · 화면 소요 합계 ${tot}초`,
       `- 결과: ${Object.entries(c).map(([k, v]) => `${STATUS_KO[k] || k} ${v}`).join(' · ')}`, `- 실패 처리: ${job.onFail === 'stop' ? '첫 실패에서 중단' : '실패 화면 표시 후 계속'} · 승인 단계 답: ${job.autoAnswer ? '실행' : '실행 안 함'}`];
     const esc = s => String(s || '').replace(/\|/g, '/').replace(/\r?\n/g, ' ');
     const rows = job.screens.map((s, i) => `| ${i + 1} | ${s.id} | ${STATUS_KO[s.status] || s.status} | ${s.sec || 0} | ${esc(s.why || s.summary)} | ${esc(s.actorNote)} | ${s.md ? esc(s.md.replace(/\\/g, '/')) : ''} |`);
     const outs = job.screens.flatMap(s => (s.outputs || []).map(o => `- ${s.id}: [${o.split('/').pop()}](${o})`));
     if (outs.length) meta.push('', '## 산출물', ...outs);
-    fs.writeFileSync(path.join(jobDir(job.id), 'SUMMARY.md'), [head, '', ...meta, '', '| # | 화면 | 결과 | 소요(초) | 요약·실패 원인 | 실행 주체 | 실행 기록 |', '|---|---|---|---|---|---|---|', ...rows, ''].join('\n'), 'utf8');
+    fs.writeFileSync(path.join(jobDir(job.id), 'SUMMARY.md'), [head, '', ...verdictLines(job), ...meta, '', '| # | 화면 | 결과 | 소요(초) | 요약·실패 원인 | 실행 주체 | 실행 기록 |', '|---|---|---|---|---|---|---|', ...rows, ''].join('\n'), 'utf8');
   } catch (ex) { errlog.note('job-runner', 'loop', ex); }
 }
 
-function begin(h) { const job = h.job; if (h.loop) return false; job.status = 'running'; job.note = ''; delete job.interruptedAt; if (!job.startedAt) job.startedAt = nowLocal(); job.endedAt = ''; save(job); state.init(P()); evt('job.start', { job: job.id, label: job.itemLabel, total: job.screens.length, pending: job.screens.filter(s => !DONE.has(s.status)).length }); h.loop = loop(h); emit(job.id, 'start', summaryOf(job)); return true; } // 2026-11-20 'start' = VMW 창이 목록을 갱신하고 그 작업을 보이게(Workbench 재개 단추로 다시 시작한 작업이 VMW 에 안 보이던 결함)
+function begin(h) { const job = h.job; if (h.loop) return false; h.rulesMt = rulesMtime(); applyScreenRules(job); job.status = 'running'; job.note = ''; delete job.interruptedAt; if (!job.startedAt) job.startedAt = nowLocal(); job.endedAt = ''; save(job); state.init(P()); evt('job.start', { job: job.id, label: job.itemLabel, total: summaryOf(job).total, pending: job.screens.filter(s => !DONE.has(s.status)).length }); h.loop = loop(h); emit(job.id, 'start', summaryOf(job)); return true; } // 2026-11-20 'start' = VMW 창이 목록을 갱신하고 그 작업을 보이게(Workbench 재개 단추로 다시 시작한 작업이 VMW 에 안 보이던 결함)
 /** 시작 · 이어서 실행(끝나지 않은 화면만) */
 function start(id) { const j = get(id); const h = jobs.get(id); if (!j || !h) return false; if (!j.screens.some(s => !DONE.has(s.status))) return false; return begin(h); }
 /** 2026-11-20 사용자 지시 'VMO 가 화면이 열리지 않은 것을 캐치해서 원인을 찾고 해결한 뒤 정상 기동되게': VMO 가 원인을 고친 뒤 그 화면 실행을 다시 시작한다.
@@ -291,9 +365,10 @@ function start(id) { const j = get(id); const h = jobs.get(id); if (!j || !h) re
  *  실행 중이 아니고 실패로 끝났으면 대기로 돌려 작업을 다시 시작. 같은 화면은 작업마다 maxHeal(2)번까지. 반환 { job, how } 또는 { none: 사유 } */
 function requeueScreen(screen, why, maxHeal) {
   { let pend = []; try { pend = require('./workbench').planPending(P().root); } catch (e) { errlog.note('job-runner', 'planPending', e); } if (pend.length) return { none: `계획 구현 항목 ${pend.length}건 남음(${pend.slice(0, 6).join(', ')}). 구현을 끝낸 뒤 재수행` }; } // 2026-11-26 R230(개선안 20261125211759_SELF_2): 재수행 횟수(healed)를 올리지 않음
+  if (screenRules().has(screen)) return { none: `대상에서 뺀 화면(${outText(screenRules().get(screen))}). 다시 실행하지 않음` }; // R307
   if (maxHeal == null) { try { maxHeal = require('./orch-ledger').rerunMax(); } catch { maxHeal = 2; } } // 2026-11-20 재수행 한도(orch.rerunMax · 기본 2): 3번째 오류면 그 작업 화면은 재수행 안 함
   for (const h of jobs.values()) {
-    const s = h.job.screens.find(x => x.id === screen); if (!s) continue;
+    const s = h.job.screens.find(x => x.id === screen); if (!s || s.out) continue;
     if ((s.healed || 0) >= maxHeal) { if (!s.healStop) { s.healStop = true; s.summary = `재수행 한도 ${maxHeal}회 도달. 이 작업은 재수행하지 않음(${String(why || '').slice(0, 120)})`; save(h.job); evt('job.item.rerunLimit', { job: h.job.id, screen, healed: s.healed, max: maxHeal, why: String(why || '').slice(0, 200) }); } return { none: `재수행 한도 ${maxHeal}회 도달(같은 작업에서 이미 ${s.healed}번 다시 실행함). 이 작업은 재수행하지 않음`, job: h.job.id }; }
     const r = h.runners.get(screen);
     if (r) { if (!h.requeue) h.requeue = new Map(); h.requeue.set(screen, why); try { r.stop({ by: 'VMO', why: `다시 실행: ${String(why || '').slice(0, 160)}` }); /* 개선안 20261122000646_SELF: user.stop 은 workbench.endRun 이 1줄 */ } catch (e) { errlog.note('job-runner', 'requeueScreen', e); } return { job: h.job.id, how: 'stop-requeue' }; }
@@ -306,9 +381,9 @@ function requeueScreen(screen, why, maxHeal) {
 /** 2026-11-25: 이 화면을 실행 중인 VMW 작업이 있나(Workbench 중지 단추 표시) */
 function runningScreen(screen) { const k = String(screen || '').toUpperCase(); for (const h of jobs.values()) if (h.runners && h.runners.has(k)) return h.job.id; return ''; }
 function wbRunChanged(screen) { try { require('./workbench')._jobRunChanged(screen); } catch (e) { errlog.note('job-runner', 'wbRunChanged', e); } }
-function stopScreen(screen, by, why) {
+function stopScreen(screen, by, why, jobId) { // jobId 를 주면 그 작업만
   for (const h of jobs.values()) {
-    const r = h.runners.get(screen); if (!r) continue;
+    if (jobId && h.job.id !== jobId) continue; const r = h.runners.get(screen); if (!r) continue;
     if (!h.stopReq) h.stopReq = new Map(); h.stopReq.set(screen, { by, why });
     try { r.stop({ by: by || '요청', why: why || '' }); /* 개선안 20261122000646_SELF: user.stop 은 workbench.endRun 이 1줄 */ } catch (e) { errlog.note('job-runner', 'stopScreen', e); }
     return { job: h.job.id };
@@ -323,11 +398,11 @@ function pollRequests() {
   let n = 0;
   for (const nm of names) {
     const f = path.join(dir, nm); let q = null; try { q = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { errlog.note('job-runner', 'pollRequests.read', e); }
-    const scr = q && String(q.screen || '').toUpperCase(); let res;
+    const scr = q && String(q.screen || '').toUpperCase(); let res; const stopMs = Date.now(); // 개선안 20261130212732_SELF: 요청 중지를 부르기 직전 시각
     if (!scr) res = { none: '요청 형식 오류(screen 없음)' };
     else if (q.action === 'rerun') res = LG().rerunAllowed && LG().rerunAllowed() ? requeueScreen(scr, `${q.by || '요청'}: ${q.why || '다시 실행 요청'}`) : { none: `${LG().RERUN_NOTE || '재수행 설정 = 수행 없음'}. 다시 실행은 사용자` }; // 2026-11-20 재수행 설정
     else res = stopScreen(scr, q.by || '요청', q.why || '');
-    if (scr && res && !res.none) LG().note({ kind: q.action === 'rerun' ? 'requeue' : 'stop', rule: String(q.rule || 'agent'), inc: q.inc || '', screen: scr, job: res.job || '', by: q.by || '요청', premise: { key: q.action === 'rerun' ? 'screenOpensAfterFix' : 'agentRequest', why: String(q.why || '').slice(0, 200) } });
+    if (scr && res && !res.none) LG().note({ kind: q.action === 'rerun' ? 'requeue' : 'stop', rule: String(q.rule || 'agent'), inc: q.inc || '', screen: scr, job: res.job || '', by: q.by || '요청', premise: Object.assign({ key: q.action === 'rerun' ? 'screenOpensAfterFix' : 'agentRequest', why: String(q.why || '').slice(0, 200) }, q.action === 'rerun' ? {} : { stopMs }) });
     try { fs.writeFileSync(path.join(dir, nm.replace(/\.json$/, '.done.json')), JSON.stringify(Object.assign({ at: nowLocal(), request: q }, res), null, 1), 'utf8'); fs.unlinkSync(f); } catch (e) { errlog.note('job-runner', 'pollRequests.write', e); }
     evt('job.request', { screen: scr, action: (q && q.action) || 'stop', by: q && q.by, result: res.none ? `안 함: ${res.none}` : (res.how || 'stop'), job: res.job || '' }); n++;
   }
@@ -410,4 +485,4 @@ async function remove(id) {
 }
 // 2026-11-20 사용자 지시 'VMW 카드에도 미검증 건수 표기': Workbench 체인 회차 판단 줄 '↻ 반복 n회차 진행|없음(반복 끝): … · 미검증 N건 · 처리 대상 M건'(이번 측정 분류 결과일 때만 건수가 붙음)
 function unvOf(text) { const m = /↻ 반복 (\d+)회차 (진행|없음)[^\n]*?미검증 (\d+)건 · 처리 대상 (\d+)건/.exec(String(text || '')); if (!m) return null; return { round: Number(m[1]), go: m[2] === '진행', total: Number(m[3]), actionable: Number(m[4]), at: nowLocal() }; }
-module.exports = { runningScreen, unvOf,  healCount, noteHeal, restoreInterrupted, sweepInterrupted, keepHours, remove, decorate, resumeMap, tidyRecent, stopScreen, pollRequests, requeueScreen, parseProg, progText, init, dispose, on, create, get, list, start, retryFailed, pause, stop, pauseAll, resumeOrch, attachWatch, loadCfg, isSelfAdmit, admitWhy, logOf, running, batchItems, findItem, parseIds, summaryOf, STATUS_KO, JOB_KO, DONE };
+module.exports = { activeUnits, openUnits, screenRules, applyScreenRules, runningScreen, unvOf, outputsOf, verdictLines, healCount, noteHeal, restoreInterrupted, sweepInterrupted, keepHours, remove, decorate, resumeMap, tidyRecent, stopScreen, pollRequests, requeueScreen, parseProg, progText, init, dispose, on, create, get, list, start, retryFailed, pause, stop, pauseAll, resumeOrch, attachWatch, loadCfg, isSelfAdmit, admitWhy, logOf, running, batchItems, findItem, parseIds, summaryOf, STATUS_KO, JOB_KO, DONE };

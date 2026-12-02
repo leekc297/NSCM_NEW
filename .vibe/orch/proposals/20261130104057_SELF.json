@@ -1,0 +1,179 @@
+{
+  "id": "20261130104057_SELF",
+  "at": "2026-11-30T10:40:57+09:00",
+  "ms": 1796002857223,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch usercheck.js|un이사람판단대기를needsapproval문구로판정함userhold인데문",
+  "title": "사용자 지시 R283 같은 문제: tools/VibeManager/orch-usercheck.js:144 U3 이 사람 판단 대기를 needsApproval 문구로 판정함. userHold 인데 문구가 다른 안(orch-selfcheck.js 1075 의 준비 확인 ",
+  "evidence": "규칙 R283 \"VMO 집계와 재진단 판정은 집계 시각 기준 기간(최근 7일)과 앞선 진단 뒤의 새 기록만 세고, 여러 감지기가 보는 같은 상태는 판정 함수 1곳을 같이 씀\" (원래 지시 2026-11-30 09:01 \"계속 개선항목 찾아서 진행해줘\") · tools/VibeManager/orch-usercheck.js:144 const held = p => /^사람 판단 필요/.test(String(p.needsApproval || ''));",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "held 를 propState.stateOf(p, id => x.proposals.find(q => q && q.id === id)) === 'hold' 로 바꿈. autoApplyAll 일 때 orch-selfcheck 1064 holdOk 로 반영 대상이 되는 안은 대기에서 빼지 않도록 같이 맞춤",
+  "verify": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-usercheck.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T12:54:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:00:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2628, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1254"
+    },
+    {
+      "at": "2026-11-30T13:00:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T13:08:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2643, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-11-30T13:08:56+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManag (node --check orch-usercheck.js 통과, 대상 시험 t_orch_usercheck.js)"
+    },
+    {
+      "at": "2026-11-30T13:08:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 13:01:34: node --check 통과, t_orch_usercheck.js PASS 244, FAIL 0, doc_style 'orch-usercheck.js | 문장 220 | 위반 0'. 반영 뒤 13:02:11: node --check 통과, t_orch_usercheck.js PASS 252, FAIL 0, 'ALL PASS'. doc_style 'orch-usercheck.js | 문장 220 | 위반 0 |  | 제외 1'. t_usercheck_u17_u28.js 'ALL PASS', t_orch_pr · 변경 13개 파일 · 대상 목록 밖 변경 8개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/Harness/gate_baseline.tsv, Doc/UIDesign/DMF0021/content/analysis.json, Doc/UIDesign/DMF0035/content/analysis.json, Doc/gen/DMF0021/FULLRUN.md, Doc/gen/DMF0035/FULLRUN.md",
+      "log": ".vibe\\logs\\2026-11-30T13-00-44_20261130104057SELF_claude_orch.log",
+      "sec": 113,
+      "costUsd": 1.2045622,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/UIDesign/DMF0021/content/analysis.json",
+        "Doc/UIDesign/DMF0035/content/analysis.json",
+        "Doc/gen/DMF0021/FULLRUN.md",
+        "Doc/gen/DMF0035/FULLRUN.md",
+        "Doc/화면분석서/DMF0021_SalesPlan_분석서_v1.0.xlsx",
+        "Doc/화면분석서/DMF0035_DemandPlanWaterfall_분석서_v1.0.xlsx",
+        "tools/Env/test_keep_locales_dir.py"
+      ]
+    },
+    {
+      "at": "2026-11-30T17:05:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-11-30T13:08:53+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "plain": {
+    "what": "VMO 집계와 재진단 판정은 집계 시각 기준 기간(최근 7일)과 앞선 진단 뒤의 새 기록만 세고, 여러 감지기가 보는 같은 상태는 판정 함수 1곳을 같이 씀 규칙을 tools/VibeManager/orch-usercheck.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R283|tools/VibeManager/orch-usercheck.js",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796010873241,
+  "autoFp": "f8f80781d9",
+  "applyStartMs": 1796011242986,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node --check orch-usercheck.js 통과, 대상 시험 t_orch_usercheck.js 'ALL PASS'(PASS 252, FAIL 0). 전체 시험 run_all.js 는 같은 묶음 지시로 실행하지 않음(모두 끝난 뒤 VMO 게이트가 실행). 웹뷰 파일 아님",
+      "status": "closed",
+      "at": "2026-11-30T13:02:41+09:00",
+      "closedAt": "2026-11-30T17:05:04+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-11-30T13:08:53+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-30T13:02:41+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2643, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1254",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796011736319,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check orch-usercheck.js 통과, 대상 시험 t_orch_usercheck.js 'ALL PASS'(PASS 252, FAIL 0). 전체 시험 run_all.js 는 같은 묶음 지시로 실행하지 않음(모두 끝난 뒤 VMO 게이트가 실행). 웹뷰 파일 아님"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 13:01:34: node --check 통과, t_orch_usercheck.js PASS 244, FAIL 0, doc_style 'orch-usercheck.js | 문장 220 | 위반 0'. 반영 뒤 13:02:11: node --check 통과, t_orch_usercheck.js PASS 252, FAIL 0, 'ALL PASS'. doc_style 'orch-usercheck.js | 문장 220 | 위반 0 |  | 제외 1'. t_usercheck_u17_u28.js 'ALL PASS', t_orch_propstate.js 'ALL PASS'(13:02:15). 되돌림 확인 13:02:23: 메모리에서 held 를 종전 문구 판정으로 바꿔 돌리면 새 표본 중 4건 FAIL(문구가 다른 userHold, 재진단 stop, 문구만 있는 안, autoApplyAll + userHold), 파일은 바꾸지 않음",
+    "note": "준비 확인이 막는 안(sessionOnly, modeBlocked)을 대기로 두는 조건과 autoTried 조건은 before_after 문구에 없어 덧붙임. 종전 hold 표본(userHold 없음)은 실제 claim_proposal hold 와 같게 userHold, autoWaitMs 를 넣어 바꿈. 나머지 대상 시험 파일 16개는 수정하지 않음. 실제 개선안 원장으로 U3 를 돌린 실측은 하지 않음"
+  },
+  "snap": "prop_20261130104057_SELF"
+}

@@ -1,0 +1,9 @@
+﻿page_key,menu_id,file,line,in_function,kind,callee,menu,sheet,action,url,resolved,args,commented
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,48,SearchBar,hook,useTabProcQuery,DMF0043,version,,DMF0043/version//call-proc,Y,noFilters,0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,54,ContributeMain,hook,useTabProcQuery,DMF0043,ContributeMain,,DMF0043/ContributeMain//call-proc,Y,filters[SHEETS.MAIN],0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,66,ContributeMain,hook,useTabProcQuery,DMF0043,mainTitle,,DMF0043/mainTitle//call-proc,Y,filters[SHEETS.MAIN_TITLE],0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,91,mutationFn,http,apiClient.post,DMF0043,ContributeMain,SAVE,/DMF0043/ContributeMain/SAVE/call-proc,Y,payload,0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/useContributeMainStore.ts,102,fetchStaticColumns,http,apiClient.post,,,,/admin/menu/DMF0043/column,Y,"{ sheetNm: SHEETS.MAIN, }",0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/useContributeMainStore.ts,105,fetchStaticColumns,http,apiClient.post,,,,/admin/menu/DMF0043/column,Y,"{ sheetNm: SHEETS.MAIN_TITLE, }",0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/useContributeMainStore.ts,108,fetchStaticColumns,http,apiClient.post,,,,/admin/menu/DMF0043/column,Y,"{ sheetNm: SHEETS.VERSION, }",0
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/useContributeMainStore.ts,122,fetchStaticColumns,http,apiClient.get,,,,/admin/menu/DMF0043/search-conditions,Y,,0

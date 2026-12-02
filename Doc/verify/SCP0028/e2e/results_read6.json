@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,7 +116,7 @@
         {
           "title": "검증엔진 SCP0028 @trace",
           "file": "_trace.spec.ts",
-          "line": 347,
+          "line": 742,
           "column": 6,
           "specs": [
             {
@@ -143,27 +137,14 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 68895,
+                      "duration": 67544,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] crjung: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] crjung: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:51:35.781Z",
+                      "startTime": "2026-12-01T11:37:29.346Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read6\\artifacts\\_trace-검증엔진-SCP0028-trace--a6fc2-경-→-하위-후보-재조회·선택-초기화-그리드-상태-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -171,7 +152,7 @@
               ],
               "id": "61ae7fb993b6ecef23da-def5f559270779917b8a",
               "file": "_trace.spec.ts",
-              "line": 483,
+              "line": 879,
               "column": 7
             }
           ]
@@ -188,7 +169,7 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
@@ -209,27 +190,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 63657,
+                      "duration": 64831,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] crjung: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] crjung: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
+                          "text": "[세션 공유] SCP0028 선택 조회 복수·단일·전체 왕복(G2·B6): 화면 지문 다름, 주소로 다시 엶\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:55:49.087Z",
+                      "startTime": "2026-12-01T11:38:41.933Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read6\\artifacts\\_verify-정합검증-SCP0028-verify-선택-조회-복수·단일·전체-왕복-G2·B6--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -237,7 +209,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-01328591bd14f4315723",
               "file": "_verify.spec.ts",
-              "line": 3182,
+              "line": 3566,
               "column": 7
             }
           ]
@@ -247,8 +219,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:51:34.773Z",
-    "duration": 501796.316,
+    "startTime": "2026-12-01T11:37:27.814Z",
+    "duration": 139530.573,
     "expected": 2,
     "skipped": 0,
     "unexpected": 0,

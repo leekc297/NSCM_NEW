@@ -2,34 +2,40 @@
  "crud": {
   "mode": "admin",
   "mode_src": "users.json screens",
-  "at": "2026-11-25 02:33:23",
-  "ran": false,
-  "rc": 6,
+  "at": "2026-12-01 22:27:06",
+  "measured_at": "2026-12-01 22:27:06",
+  "ran": true,
+  "rc": 0,
+  "fresh": true,
   "rows": 1,
   "passed": 1,
-  "sec": 9.4,
-  "reason": "실행 실패 rc=6"
+  "sec": 28.6,
+  "reason": "실행 · 전부 PASS"
  },
  "auth": {
   "mode": "admin",
   "mode_src": "users.json screens",
-  "at": "2026-11-25 02:33:33",
+  "at": "2026-12-01 20:13:20",
+  "measured_at": "2026-12-01 20:13:20",
   "ran": true,
   "rc": 1,
+  "fresh": true,
   "rows": 2,
   "passed": 1,
-  "sec": 43.3,
+  "sec": 36.3,
   "reason": "실행 · FAIL 포함(판정 반입)"
  },
  "authcrud": {
   "mode": "admin",
   "mode_src": "users.json screens",
-  "at": "2026-11-25 02:34:16",
+  "at": "2026-12-01 20:13:56",
+  "measured_at": "2026-12-01 20:13:56",
   "ran": true,
   "rc": 0,
+  "fresh": true,
   "rows": 2,
   "passed": 2,
-  "sec": 36.0,
+  "sec": 36.7,
   "reason": "실행 · 전부 PASS"
  }
 }

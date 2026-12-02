@@ -16,13 +16,22 @@ totals = 예외 적용 전 원시 건수(endpoint_usage_summary.txt 와 같은 �
 totals 의 INPUT_* 는 입력 파일 시각 비교이고 endpoint_usage_summary.txt 와 무관하다. 묶음으로 올리지 않는다(2026-11-29 개선안 20261129062611_SELF)
   INPUT_MIXED  추출 결과 13종 csv(MIX_CSV) 중 endpoint_usage.csv 보다 새 파일 수(Program.cs 는 endpoint_usage.csv 를 뒤에 쓴다)
   INPUT_STALE  추출기 소스(tools/AsisFacts/src/*.cs · asisfacts.json) 중 endpoint_usage.csv 보다 새 파일 수
+  INPUT_ORDER  files.csv·calls.csv·members.csv 의 행 순서(2026-11-30 개선안 20261130112713_SELF · T759). 파일 경로 순(Ordinal, Program.cs ForOrdered)이 깨진 파일 수 + seq 가 줄어드는 행 수
+               파일별 값은 결과 input_order. 파일이나 열이 없어 못 잰 csv 가 있으면 null(미측정)
+TO-BE 화면 사실 멈춤(2026-12-01 개선안 20261130224535_SELF · T669, T670). Doc/tobefacts/screens/_index.csv 와 그 화면의 <ID>_summary.md 를 봄
+    TOBE_PACK  _index.csv 없음(또는 0행) · dts_sheets 열 없음(추출 뒤 Pack 미완료) · 화면 summary.md 없음 · summary.md 가 _index.csv 보다 10분 넘게 오래됨
+               묶음은 건수와 상관없이 맨 앞. _index.csv 에 없는 화면 폴더는 보지 않음. _index.csv 가 30분 안에 바뀌었으면 추출 중으로 보고 재지 않음(totals null)
+               FE 소스가 바뀌었는데 추출을 안 돈 것은 보지 않음(prereq.py P5 가 화면마다 봄)
 
   python tools/Harness/verify/facts_scan.py [--out <json>] [--top 20] [--if-changed]
   python tools/Harness/verify/facts_scan.py --selftest
 """
-import collections, csv, datetime, glob, hashlib, json, os, re, shutil, sys, tempfile
+import collections, csv, datetime, glob, hashlib, json, os, re, shutil, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 FACTS = os.path.join(ROOT, 'Doc', 'asisfacts')
 OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_FACTS.json')
@@ -30,8 +39,12 @@ IGN = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'facts_scan_ignore.csv')
 SRC = os.path.join(ROOT, 'tools', 'AsisFacts')
 MIX_CSV = ('calls.csv', 'controls.csv', 'events.csv', 'files.csv', 'foxquery_endpoints.csv', 'foxquery_params.csv', 'foxquery_sql_refs.csv',
            'grid_code.csv', 'literals.csv', 'members.csv', 'meta_reads.csv', 'props.csv', 'trivia_fragments.csv')
+ORDER_CSV = ('files.csv', 'calls.csv', 'members.csv')
 EP_KINDS = ('UNRESOLVED', 'WRAPS_FOX_REQUEST', 'BIZ_NOT_FOUND')
-CODE = {'UNRESOLVED': 'U', 'WRAPS_FOX_REQUEST': 'W', 'BIZ_NOT_FOUND': 'B', 'COMBO_UNRESOLVED': 'C'}
+CODE = {'UNRESOLVED': 'U', 'WRAPS_FOX_REQUEST': 'W', 'BIZ_NOT_FOUND': 'B', 'COMBO_UNRESOLVED': 'C', 'TOBE_PACK': 'T'}
+TOBE = os.path.join(ROOT, 'Doc', 'tobefacts', 'screens')
+TOBE_LAG = 600    # 정상 Pack 에서 summary.md 와 _index.csv 시각 차 = 5초(2026-12-01 06:58:56 ~ 06:59:01)
+TOBE_BUSY = 1800  # prereq.py P5 의 run.ps1 실행 제한 시간
 csv.field_size_limit(10 ** 9)
 
 
@@ -89,8 +102,77 @@ def input_state(base=FACTS, src=SRC):
     return {'INPUT_MIXED': newer([os.path.join(base, n) for n in MIX_CSV]), 'INPUT_STALE': newer(src_files(src))}
 
 
-def fingerprint(base=FACTS, ign_path=IGN, src=SRC):
+def order_of(path):
+    """한 csv 의 {files: 경로 순이 깨진 파일 수, seq: seq 가 줄어드는 행 수}. 못 재면 None. calls.csv 170MB 라 DictReader 를 쓰지 않음"""
+    if not os.path.exists(path):
+        return None
+    broken = set(); down = 0; prev = None; ps = None
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        rows = csv.reader(f); cols = next(rows, [])
+        if 'file' not in cols:
+            return None
+        fi = cols.index('file'); si = cols.index('seq') if 'seq' in cols else -1
+        for r in rows:
+            if len(r) <= max(fi, si):
+                continue
+            k = r[fi]
+            if k != prev:
+                if prev is not None and k < prev:
+                    broken.add(k)
+                prev = k
+            if si >= 0 and r[si].isdigit():
+                s = int(r[si])
+                if ps is not None and s < ps:
+                    down += 1
+                ps = s
+    return {'files': len(broken), 'seq': down}
+
+
+def input_order(base=FACTS):
+    """(INPUT_ORDER 합계 또는 None, csv 별 값)"""
+    by = {n: order_of(os.path.join(base, n)) for n in ORDER_CSV}
+    if any(v is None for v in by.values()):
+        return None, by
+    return sum(v['files'] + v['seq'] for v in by.values()), by
+
+
+def tobe_dir(base, tobe):
+    """TO-BE 화면 사실 폴더. 정본이 아닌 base(임시 출력 폴더)에서는 지정했을 때만 봄"""
+    return tobe or (TOBE if base == FACTS else '')
+
+
+def tobe_state(tobe):
+    """[(묶음 문구, 화면ID, 파일, 설명)] · 추출 중이거나 보지 않으면 None"""
+    if not tobe:
+        return None
+    ip = os.path.join(tobe, '_index.csv')
+    rows = rd(ip)
+    if not rows:
+        return [('TO-BE 화면 사실 _index.csv 없음 또는 0행', '', ip, 'tools/TobeFacts/run.ps1 결과 없음')]
+    t0 = os.stat(ip).st_mtime
+    if 0 <= time.time() - t0 < TOBE_BUSY:
+        return None
+    ts = lambda x: datetime.datetime.fromtimestamp(x).strftime('%Y-%m-%d %H:%M:%S')
+    out = []
+    if 'dts_sheets' not in rows[0]:
+        out.append(('TO-BE 화면 사실 _index.csv 에 dts_sheets 열 없음(추출 뒤 Pack 미완료)', '', ip, f'_index.csv {ts(t0)}'))
+    seen = set()
+    for r in rows:
+        sid = r.get('menu_id') or re.sub(r'[^A-Za-z0-9_-]+', '_', r.get('page_key') or '')  # pack.js 폴더 이름 규칙
+        if not sid or sid in seen:
+            continue
+        seen.add(sid)
+        sp = os.path.join(tobe, sid, f'{sid}_summary.md')
+        if not os.path.exists(sp):
+            out.append(('TO-BE 화면 Pack summary.md 없음', sid, sp, f'_index.csv {ts(t0)}'))
+        elif t0 - os.stat(sp).st_mtime > TOBE_LAG:
+            out.append(('TO-BE 화면 Pack summary.md 가 _index.csv 보다 오래됨', sid, sp, f'summary.md {ts(os.stat(sp).st_mtime)} · _index.csv {ts(t0)}'))
+    return out
+
+
+def fingerprint(base=FACTS, ign_path=IGN, src=SRC, tobe=None):
     h = hashlib.sha1()
+    h.update(repr(tobe_state(tobe_dir(base, tobe))).encode())
     for p in src_files(src):
         if os.path.exists(p):
             st = os.stat(p); h.update(f'{os.path.relpath(p, src)}:{st.st_size}:{int(st.st_mtime)}'.encode())
@@ -128,8 +210,8 @@ def combo_group(u):
     return (head + (' · ' + tail if tail else ''))[:160]
 
 
-def scan(top=20, base=FACTS, ign_path=IGN, src=SRC):
-    ign = ignores(ign_path)
+def scan(top=20, base=FACTS, ign_path=IGN, src=SRC, tobe=None):
+    ign = ignores(ign_path); tobe = tobe_dir(base, tobe)
     cl = {}; ign_cnt = collections.Counter(); tot = collections.Counter(); combo_scr = set()
 
     def add(kind, name, sid, ref, src, sample):
@@ -142,7 +224,8 @@ def scan(top=20, base=FACTS, ign_path=IGN, src=SRC):
         if rf not in c['refs'] and len(c['refs']) < 12:
             c['refs'].append(rf)
             if len(c['samples']) < 6:
-                c['samples'].append({'screen': sid or '', 'ref': ref, 'file': ('GSCM/' + src.replace('\\', '/')) if src else '', 'text': sample[:240]})
+                pre = '' if kind == 'TOBE_PACK' else 'GSCM/'
+                c['samples'].append({'screen': sid or '', 'ref': ref, 'file': (pre + src.replace('\\', '/')) if src else '', 'text': sample[:240]})
 
     for r in rd(os.path.join(base, 'endpoint_usage.csv')):
         st = r.get('status')
@@ -168,12 +251,21 @@ def scan(top=20, base=FACTS, ign_path=IGN, src=SRC):
                 fidx = file_index(base, sid)
             ref = r.get('ref', ''); fn = ref.split(':')[0]
             add('COMBO_UNRESOLVED', combo_group(u), sid, ref, fidx.get(fn, ''), f"{r.get('target_kind', '')} {r.get('target', '')} {r.get('method', '')} {u}")
-    cls = sorted(cl.values(), key=lambda c: (-c['count'], c['key']))
+    tb = tobe_state(tobe)
+    for name, sid, p, text in tb or []:
+        tot['TOBE_PACK'] += 1
+        w = ignored(ign, 'TOBE_PACK', sid, f'{name} {text}')
+        if w:
+            ign_cnt[w[:60]] += 1; continue
+        add('TOBE_PACK', name, sid, os.path.basename(p), os.path.relpath(p, ROOT) if p.startswith(ROOT) else p, text)
+    cls = sorted(cl.values(), key=lambda c: (c['kind'] != 'TOBE_PACK', -c['count'], c['key']))
     for c in cls:
         c['screens'] = sorted(c['screens'])
     totals = {k: tot.get(k, 0) for k in EP_KINDS + ('COMBO_UNRESOLVED',)}
+    totals['TOBE_PACK'] = None if tb is None else tot.get('TOBE_PACK', 0)
     totals.update(input_state(base, src))
-    return {'at': now(), 'fingerprint': fingerprint(base, ign_path, src),'totals': totals, 'combo_screens': len(combo_scr), 'clusters': cls[:top],
+    totals['INPUT_ORDER'], order_by = input_order(base)
+    return {'at': now(), 'fingerprint': fingerprint(base, ign_path, src, tobe),'totals': totals, 'input_order': order_by,'combo_screens': len(combo_scr), 'clusters': cls[:top],
             'cluster_count': len(cls), 'ignored': dict(ign_cnt), 'tool': 'tools/Harness/verify/facts_scan.py'}
 
 
@@ -249,6 +341,62 @@ def selftest():
         chk('calls.csv 만 새것이면 INPUT_MIXED 1 · 지문 바뀜', scan(20, tmp, ip, sd)['totals']['INPUT_MIXED'] == 1 and fingerprint(tmp, ip, sd) != f2)
         f3 = fingerprint(tmp, ip, sd); os.utime(cs, (3000, 3000))
         chk('소스가 새것이면 INPUT_STALE 0 → 1 · 지문 바뀜', scan(20, tmp, ip, sd)['totals']['INPUT_STALE'] == 1 and fingerprint(tmp, ip, sd) != f3)
+        chk('file 열이 없으면 INPUT_ORDER 미측정(None)', scan(20, tmp, ip, sd)['totals']['INPUT_ORDER'] is None)
+        cal = [{'seq': str(i + 1), 'file': f} for i, f in enumerate([r'01.F\A.cs', r'01.F\A.cs', r'06.UIL\B.cs', r'06.UIL\B.cs', r'06.UIL\a.cs'])]
+        fl = [{'file': r'01.F\A.cs'}, {'file': r'06.UIL\B.cs'}, {'file': r'06.UIL\a.cs'}]
+
+        def order(files, calls, members):
+            _wcsv(os.path.join(tmp, 'files.csv'), ['file'], files)
+            _wcsv(os.path.join(tmp, 'calls.csv'), ['seq', 'file'], calls)
+            _wcsv(os.path.join(tmp, 'members.csv'), ['file', 'member'], members)
+            r = scan(20, tmp, ip, sd); return r['totals']['INPUT_ORDER'], r['input_order']
+
+        def sw(rows, i, j):
+            o = list(rows); o[i], o[j] = o[j], o[i]; return o
+        chk('정렬된 3개 csv INPUT_ORDER 0(대문자 먼저 Ordinal)', order(fl, cal, cal)[0] == 0)
+        n, by = order(fl, sw(cal, 0, 1), cal)
+        chk('같은 파일 안 두 줄 바뀜 = calls seq 1', n == 1 and by['calls.csv'] == {'files': 0, 'seq': 1})
+        n, by = order(fl, sw(cal, 1, 2), cal)
+        chk('파일이 다른 두 줄 바뀜 = calls files 1 · seq 1', n == 2 and by['calls.csv'] == {'files': 1, 'seq': 1})
+        chk('files.csv 두 줄 바뀜 1 · members.csv 두 줄 바뀜 1', order(sw(fl, 0, 1), cal, cal)[0] == 1 and order(fl, cal, sw(cal, 1, 2))[0] == 1)
+        # TO-BE 화면 사실 멈춤(T669, T670)
+        td = os.path.join(tmp, '_tobe'); ti = os.path.join(td, '_index.csv')
+        ic = ['page_key', 'menu_id']; rows = [{'page_key': 'a/x', 'menu_id': 'SCR1'}, {'page_key': 'a/y', 'menu_id': 'SCR2'}, {'page_key': 'admin/_misc', 'menu_id': ''}]
+        sm = {i: os.path.join(td, i, f'{i}_summary.md') for i in ('SCR1', 'SCR2', 'admin__misc', 'OLD9')}
+
+        def tobe(cols, idx_at, sm_at):
+            _wcsv(ti, cols, rows); os.utime(ti, (idx_at, idx_at))
+            for i, p in sm.items():
+                if os.path.exists(p):
+                    os.remove(p)
+                if i in sm_at:
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
+                    with open(p, 'w', encoding='utf-8') as f:
+                        f.write('x')
+                    os.utime(p, (sm_at[i], sm_at[i]))
+            r = scan(20, tmp, ip, sd, td)
+            return r['totals']['TOBE_PACK'], [c for c in r['clusters'] if c['kind'] == 'TOBE_PACK'], r['clusters'], r['fingerprint']
+        T0 = 1700000000; good = {'SCR1': T0 - 5, 'SCR2': T0 - 1, 'admin__misc': T0, 'OLD9': T0 - 40 * 86400}
+        n, tc, al, fp_ok = tobe(ic + ['dts_sheets'], T0, good)
+        chk('TO-BE 정상 Pack = 0건(인덱스에 없는 OLD9 폴더는 안 봄)', n == 0 and not tc)
+        n, tc, al, fp = tobe(ic, T0, good)
+        chk('dts_sheets 열 없음 1건 · 묶음 맨 앞 · 지문 바뀜', n == 1 and len(tc) == 1 and al[0]['kind'] == 'TOBE_PACK' and 'dts_sheets' in tc[0]['what'] and fp != fp_ok)
+        n, tc, al, fp = tobe(ic, T0, {i: T0 - 13 * 86400 for i in good})
+        chk('T669 재현(dts_sheets 없음 + 전 화면 13일 전 summary) = 4건 2묶음', n == 4 and len(tc) == 2 and any(c['screens'] == ['SCR1', 'SCR2', 'admin__misc'] for c in tc))
+        n, tc, al, fp = tobe(ic + ['dts_sheets'], T0, {**good, 'SCR2': T0 - 601})
+        chk('summary 10분 넘게 오래됨 1건 = SCR2', n == 1 and tc[0]['screens'] == ['SCR2'] and not tc[0]['samples'][0]['file'].startswith('GSCM/'))
+        chk('10분(600초)까지는 정상', tobe(ic + ['dts_sheets'], T0, {**good, 'SCR2': T0 - 600})[0] == 0)
+        n, tc, al, fp = tobe(ic + ['dts_sheets'], T0, {'SCR1': T0, 'SCR2': T0})
+        chk('summary 없음 1건 = admin__misc(menu_id 빈칸)', n == 1 and tc[0]['screens'] == ['admin__misc'])
+        _wcsv(ip, ['kind', 'screen', 'pattern', 'reason', 'decided_at', 'by'], [{'kind': 'TOBE_PACK', 'screen': 'admin__misc', 'reason': '시험 예외2'}])
+        r = scan(20, tmp, ip, sd, td)
+        chk('예외는 묶음에서 빠지고 totals 는 유지', r['totals']['TOBE_PACK'] == 1 and not [c for c in r['clusters'] if c['kind'] == 'TOBE_PACK'] and r['ignored'].get('시험 예외2') == 1)
+        _wcsv(ip, ['kind', 'screen', 'pattern', 'reason', 'decided_at', 'by'], [])
+        n, tc, al, fp = tobe(ic, time.time(), good)
+        chk('30분 안에 바뀐 _index.csv = 추출 중, 미측정(None)', n is None and not tc)
+        os.remove(ti)
+        chk('_index.csv 없음 1건', scan(20, tmp, ip, sd, td)['totals']['TOBE_PACK'] == 1)
+        chk('TO-BE 폴더를 안 준 임시 base = 안 봄(None)', scan(20, tmp, ip, sd)['totals']['TOBE_PACK'] is None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
@@ -275,10 +423,11 @@ def main():
             pass
     r = scan(top)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
-    mix, stale = r['totals']['INPUT_MIXED'], r['totals']['INPUT_STALE']
-    print('[facts_scan] ' + ' · '.join(f'{k} {v}' for k, v in r['totals'].items() if not k.startswith('INPUT_')) + f" · 콤보 {r['combo_screens']}화면 · 묶음 {r['cluster_count']}개 · 예외 {sum(r['ignored'].values())} → {os.path.relpath(os.path.abspath(out), ROOT)}"
-          + f' · INPUT_MIXED {mix} · INPUT_STALE {stale}' + (' · run.ps1 전체 실행 대기 또는 재추출 중' if mix or stale else ''))
+    write_json(out, r, indent=1)
+    mix, stale, order = r['totals']['INPUT_MIXED'], r['totals']['INPUT_STALE'], r['totals']['INPUT_ORDER']
+    order = '미측정' if order is None else order
+    print('[facts_scan] ' + ' · '.join(f"{k} {'미측정' if v is None else v}" for k, v in r['totals'].items() if not k.startswith('INPUT_')) + f" · 콤보 {r['combo_screens']}화면 · 묶음 {r['cluster_count']}개 · 예외 {sum(r['ignored'].values())} → {os.path.relpath(os.path.abspath(out), ROOT)}"
+          + f' · INPUT_MIXED {mix} · INPUT_STALE {stale} · INPUT_ORDER {order}' + (' · run.ps1 전체 실행 대기 또는 재추출 중' if mix or stale else ''))
     return 0
 
 

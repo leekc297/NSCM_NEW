@@ -1,0 +1,374 @@
+{
+  "id": "20261130114449_SELF",
+  "at": "2026-11-30T11:44:49+09:00",
+  "ms": 1796006689513,
+  "source": "self",
+  "status": "applied",
+  "sig": "개선안 새 파일 삭제 대상 구조 칸 orch proptarget",
+  "title": "개선안에 새 파일과 삭제 대상을 칸으로 저장하고 대상 경로 정리와 새 파일, 삭제 판정을 orch-proptarget.js 한 곳에서 함",
+  "evidence": "orch-improve.js:97 add() 가 deletes 를 저장하지 않음. proposals 폴더의 deletes, newFiles 칸 0건. 읽는 쪽은 orch-selfcheck.js:811, :819, orch-improve.js:535, orch-batch.js:219 에 같은 판정이 따로 있음. 준비 확인 실패 6건은 '새 파일 표시 없음', 5건은 다시 올린 뒤 반영됨(20261127131231_SELF → 20261127132743_SELF, 20261128092004_SELF → 20261128093534_SELF, 20261128200410_VISION → 20261128202935_SELF, 20261128200411_VISION → 20261128203645_SELF, 20261129210406_VISION → 20261129213255_SELF). 삭제 판정 실패 1건은 CHANGELOG 11-27 11:06 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js",
+  "targets": [
+    "tools/VibeManager/orch-proptarget.js (신규)",
+    "tools/VibeManager/test/t_orch_proptarget.js (신규)",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_vision_first.js"
+  ],
+  "before_after": "전: 새 파일과 삭제를 제목, 본문 문구에서 추정함. 대상 정리 식이 파일마다 다름. 후: (1) orch-proptarget.js(신규)에 norm(경로 정리: 역슬래시, 앞 ./, 끝 괄호 제거. 괄호 속 '신규'는 새 파일 표시로 읽음), newFiles(pr), deletes(pr), isDelete(pr) 를 둠. isDelete 는 deletes 칸이 1건 이상이면 참, 칸이 없는 옛 안만 종전 글자 판정(orch-selfcheck.js:819 조건 그대로)을 씀. (2) add() 가 newFiles, deletes 배열을 문자열로 저장. deletes 는 targets 에 있는 것만 받고, newFiles 는 저장소에 없고 상위 폴더가 있는 것만 받음. (3) 결과 JSON 양식 8곳에 \"newFiles\": [], \"deletes\": [] 와 뜻 1줄을 더함. (4) preflight 의 missing 은 newFiles 에 있거나 종전 판정(newMark, newFileTarget)이 참이면 통과. autoEligible 의 생성물 삭제 판정은 deletes 칸이 있으면 모든 대상이 deletes 에 들어 있을 때만 delete. DEL_OK 경로 제한과 7일 기준(autoDelete)은 바꾸지 않음. (5) 같은 판정을 따로 적은 orch-selfcheck.js, orch-improve.js, orch-batch.js 를 orch-proptarget 호출로 바꿈. orch-busy.js 는 다른 대기 안(20261130104059_SELF_2) 대상이라 고치지 않음. 하지 않음: 글자 판정 삭제(옛 안이 남아 있음), 승인 예외 목록 변경.",
+  "verify": "node tools/VibeManager/test/t_orch_proptarget.js 를 반영 뒤 실행. 반영 전 파일 없음 → 반영 뒤 ALL PASS. 시험 사례 = 실제 안 표본 재현: ① 20261128200410_VISION 대상에 newFiles 로 t_json_retry.js 를 주면 preflight 통과 ② newFiles 없이 오타 경로면 종전대로 retarget ③ 20261126223020_SELF_2 제목(묶음 표기)과 로그 4개 + 스냅샷 대상이면 deleteNoCopy 5개(11-27 11:06 실측 값) ④ deletes 에 없는 코드 대상이 섞이면 삭제 안 아님 ⑤ deletes 를 준 안을 add() 로 올리면 저장 파일에 deletes 가 남음(반영 전 0건 → 반영 뒤 1건, 시험 폴더에서). ⑥ '.claude/settings.json(hook 등록, 승인)' 은 autoEligible 과 sessionOnly 가 같은 경로로 봄. node --check 대상 10개. 기존 시험 t_preflight_newfile.js, t_orch_selfapply.js, t_apply_stale_code.js, t_orch_selfcheck_eligible.js PASS 수 반영 전 미측정(실행 승인 막힘) → 반영 뒤 반영 전과 같음",
+  "rollback": "대상 파일의 .bak_<일자>_self<시각> 으로 되돌리고 orch-proptarget.js, t_orch_proptarget.js 삭제. 저장된 newFiles, deletes 칸은 읽지 않는 코드에 영향 없음",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 묶음 결함 절 11건 중 3건(11-26 22:47, 11-27 11:06, 11-29 21:35)과 준비 확인 실패 6건이 같은 원인. 같은 원인의 사례 2건 이상 기준 충족. 삭제 자동 반영 판정 입력이 바뀌어 core 로 표시",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T04:00:38+09:00",
+      "by": "VMO",
+      "what": "창 다시 로드 대기(반영 코드 바뀜: orch-improve.js 2026-12-01T03:46:48+09:00). 삭제 안이라 창 로드 뒤 다음 차례에 반영. 반영 전 사본 안 만듦, 승인 유지"
+    },
+    {
+      "at": "2026-12-01T05:04:31+09:00",
+      "by": "VMO",
+      "what": "열린 일 장부: 마지막 기록 뒤 64분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(자동 반영)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-01T06:12:41+09:00",
+      "by": "VMO",
+      "what": "열린 일 장부: 마지막 기록 뒤 68분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(자동 반영)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-01T07:16:50+09:00",
+      "by": "VMO",
+      "what": "열린 일 장부: 마지막 기록 뒤 63분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(자동 반영)에게 다시 넘김(3번째)"
+    },
+    {
+      "at": "2026-12-01T07:34:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T07:47:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 145/145개 파일 통과(PASS 2958, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0734"
+    },
+    {
+      "at": "2026-12-01T07:47:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 08:05:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201080554_SELF"
+    },
+    {
+      "at": "2026-12-01T08:12:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 9개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js · 창 다시 로드 뒤 적용 orch-batch.js, orch-checkerscan.js, orch-consult.js, orch-improve.js, orch-selfcheck.js, orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T08:12:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건. node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'ALL OK 파일 145/145 PASS 2958 FAIL 0 364.8s'(RESULT at 2026-11-30T22:48:19Z) → 반영 뒤 'ALL OK 파일 146/146 PASS 2981 FAIL 0 361.5s'(2026-12-01 07:59:24~08:05:26). 늘어난 PASS 23 = t_orch_proptarget.js. doc_style.py 8개 파일 위반 반영 전 0 → 반영 뒤 0, orch · 변경 10개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/orch-proptarget.js, tools/VibeManager/test/t_orch_proptarget.js",
+      "log": ".vibe\\logs\\2026-12-01T07-47-25_claude_orch.log",
+      "sec": 1103,
+      "costUsd": 3.0163116999999997,
+      "files": [
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-proptarget.js",
+        "tools/VibeManager/test/t_orch_proptarget.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T09:00:45+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T08:59:55+09:00"
+    }
+  ],
+  "plain": {
+    "what": "개선안이 새로 만들 파일과 지울 파일을 따로 적게 하고, 반영 전 점검이 그 칸을 보게 함. 지금은 글에서 추정해 새 파일이 막히거나 지울 로그를 다시 복사함",
+    "risk": "Claude 가 새 칸을 잘못 적으면 생성물 대상이 삭제 안으로 읽힘. 지울 수 있는 경로 제한과 7일 기준은 그대로라 코드 파일은 지우지 않음. 칸을 비우면 종전 글자 판정으로 동작함",
+    "undo": "개선안 탭의 되돌리기 버튼 또는 .bak 파일로 복원"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "preflight"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "newFileTarget"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "isDeleteProposal"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "deleteNoCopy"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "add"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "isDeleteProposal"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_vision_first.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 4,
+  "autoMs": 1796078083495,
+  "autoFp": "2fecdadba4",
+  "applyStartMs": 1796078844901,
+  "verifyJudge": {
+    "at": "2026-12-01T08:05:54+09:00",
+    "verified": true,
+    "text": "실행 통과 6건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0734",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orch-checkerscan.js",
+    "orch-consult.js",
+    "orch-improve.js",
+    "orch-selfcheck.js",
+    "orch-sessionwork.js",
+    "orch-vision.js",
+    "orch-proptarget.js"
+  ],
+  "appliedMs": 1796080325363,
+  "synced": [
+    "orch-batch.js",
+    "orch-checkerscan.js",
+    "orch-consult.js",
+    "orch-improve.js",
+    "orch-ladder.js",
+    "orch-selfcheck.js",
+    "orch-sessionwork.js",
+    "orch-vision.js",
+    "orch-proptarget.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_proptarget.js: 반영 전 MODULE_NOT_FOUND exit 1 → 반영 뒤 ALL PASS(PASS 23). 20261128200410_VISION 대상 + newFiles t_json_retry.js = 통과. 글 근거 없는 새 파일은 newFiles 없음 retarget, 있음 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "PASS ② newFiles 없이 오타 경로(orch-agnet.js) = retarget, 다른 파일만 newFiles 에 있어도 retarget"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "PASS ③ 20261126223020_SELF_2 제목과 대상 5개 = deleteNoCopy 5"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "PASS ④ deletes 에 없는 코드 대상이 섞이면 autoEligible kind code"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "시험 폴더에서 add() 저장 파일 deletes 1건, newFiles 1건. 반영 전은 실행해서 재지 않음. 종전 add() 소스에 저장 코드 없음(orch-improve.js:97)"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "'.claude/settings.json(hook 등록, 승인)' = sessionOnly 와 autoEligible 둘 다 .claude/settings.json. node --check 10개 파일 exit 0. 기존 시험 PASS 수 반영 전 → 반영 뒤: t_preflight_newfile 14 → 14, t_orch_selfapply 86 → 86, t_apply_stale_code 15 → 15, t_orch_selfcheck_eligible 8 → 8"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-proptarget.js",
+      "tools/VibeManager/test/t_orch_proptarget.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-checkerscan.js",
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/orch-sessionwork.js",
+      "tools/VibeManager/orch-vision.js"
+    ],
+    "verify_result": "node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'ALL OK 파일 145/145 PASS 2958 FAIL 0 364.8s'(RESULT at 2026-11-30T22:48:19Z) → 반영 뒤 'ALL OK 파일 146/146 PASS 2981 FAIL 0 361.5s'(2026-12-01 07:59:24~08:05:26). 늘어난 PASS 23 = t_orch_proptarget.js. doc_style.py 8개 파일 위반 반영 전 0 → 반영 뒤 0, orch-proptarget.js 0. 줄바꿈: orch-selfcheck.js 1197줄, orch-checkerscan.js 138줄, orch-sessionwork.js 189줄 CRLF 유지, orch-improve.js, orch-batch.js, orch-consult.js, orch-ladder.js, orch-vision.js LF 유지",
+    "note": "빈 deletes 는 칸 없음으로 보고 종전 제목 판정을 씀. autoDelete 도 끝 괄호를 뗀 경로를 씀. noPar 는 제목의 삭제 낱말만으로 삭제 안으로 보지 않음. orch-busy.js 는 안대로 고치지 않음. 실행 중 VMO 적용은 창 다시 로드 뒤이며 미확인",
+    "followups": [
+      {
+        "title": "반영 전 사본(backupTargets)도 orch-proptarget.js norm 경로를 씀",
+        "evidence": "orch-improve.js backupTargets 가 대상 원문에서 역슬래시와 앞 ./ 만 정리하고 끝 괄호를 떼지 않음. 'x.js (함수 수정)' 처럼 적은 있는 파일은 statSync 가 실패해 사본 없이 absent 로 들어감(소스에서 확인, 실제 사례 수 미측정)",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_proptarget.js"
+        ],
+        "before_after": "전: 괄호 표기 대상은 사본 0개, absent 에 괄호 붙은 이름 → 후: norm 경로로 사본을 만들고 absent 에 정리한 이름을 적음. 새 파일은 반영 실패 때 restoreTargets 가 지우게 되므로 시험으로 확인",
+        "verify": "시험 폴더에서 'a.js (함수 수정)' 대상 안의 snap/prop_<id>/files 사본 수 반영 전 미측정 → 반영 뒤 1. t_orch_selfapply.js PASS 수 반영 전과 같음",
+        "rollback": "orch-improve.js 를 반영 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130114449_SELF",
+  "effectiveMs": 1796083195884,
+  "effectiveAt": "2026-12-01T08:59:55+09:00"
+}

@@ -1,0 +1,167 @@
+{
+  "id": "20261130225445_SELF_2",
+  "at": "2026-11-30T22:54:45+09:00",
+  "ms": 1796046885498,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/perf_check/perf_check.py|batchuiverify만있고클라우드회신결과를읽어최종excel문서로정리하",
+  "title": "사용자 지시 R317 같은 문제: tools/Analysis/perf_check/perf_check.py:115 batch, ui, verify 만 있고 클라우드 회신 결과를 읽어 최종 Excel, 문서로 정리하는 명령이 없음(_statements.json 키 목록은 있음)",
+  "evidence": "규칙 R317 \"사용자가 실행한 결과 파일(HTML, 로그)을 받아 정리하는 업무는 결과 파일에서 최종 산출물(Excel 증빙)까지 생성기로 이어서 만들고, 결과 파일에 없는 케이스와 끝까지 저장되지 않은 파일을 산출물 또는 실행 출력에 표시함\" (원래 지시 2026-11-30 22:12 \"내일 작업 시 html 로 excel 작업까지 연계해주세요\") · tools/Analysis/perf_check/perf_check.py:115 def write_out(dirp, base, head, parts, stmts, meta):",
+  "targets": [
+    "tools/Analysis/perf_check/perf_check.py"
+  ],
+  "before_after": "reply 명령을 추가함. _statements.json 의 key 목록과 회신 파일의 [키] 구간을 대조해 블록별 결과, 소요를 Excel 로 만들고 회신에 없는 키와 끝 표지 없는 파일을 시트와 출력에 적음. SPOOL 일괄 실행(R315)에 키, 끝 표지를 먼저 넣은 뒤 연결함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/perf_check/perf_check.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:13:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:23:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/149개 파일 통과(PASS 3123, FAIL 1), 정의 정합 통과 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1713"
+    },
+    {
+      "at": "2026-12-01T17:23:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:28:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201172841_SELF, 20261201172844_SELF"
+    },
+    {
+      "at": "2026-12-01T17:37:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:37:12+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 조건으로 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행). 웹)"
+    },
+    {
+      "at": "2026-12-01T17:37:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 17:24:16): reply --module SSP --kind batch x.log = 사용법만 출력(명령 없음), t_perf_job.js 'ALL PASS'. 반영 뒤(17:28): --selftest 'ALL PASS'(12건), t_perf_job.js 'ALL PASS', reply --module SSP --kind batch = '[FAIL] 입력 오류 : 회신 파일 없음', 종료 코드 3(회신 파일이 없는 폴더). 시험용 일괄 파일 7블록을 sqlplus 23.26 으로 ZIOUI1 에 · 변경 11개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/SSP0020_Delegate_GAP_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SSP0020_Delegate_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/SYS0016_NoticeSetup_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/make_docs.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T17-23-30_20261130225445SELF2_claude_orch.log",
+      "sec": 303,
+      "costUsd": 2.2235796,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/Docs/vm_intro.py",
+        "Doc/_doc_style/SSP0020_Delegate_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SSP0020_Delegate_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SYS0016_NoticeSetup_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/verify_query/verify_query.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:12:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 실행한 결과 파일(HTML, 로그)을 받아 정리하는 업무는 결과 파일에서 최종 산출물(Excel 증빙)까지 생성기로 이어서 만들고, 결과 파일에 없는 케이스와 끝까지 저장되지 않은 파일을 산출물 또는 실행 출력에 표시함 규칙을 tools/Analysis/perf_check/perf_check.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R317|tools/Analysis/perf_check/perf_check.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796112796880,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796113409282,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 조건으로 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일이 아니어서 t_webview_syntax.js 는 해당 없음. 대신 실행: node tools/VibeManager/test/t_perf_job.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. python tools/Analysi",
+      "status": "closed",
+      "at": "2026-12-01T17:28:46+09:00",
+      "closedAt": "2026-12-01T18:12:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:28:46+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1713",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796114232832,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 조건으로 실행하지 않음(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일이 아니어서 t_webview_syntax.js 는 해당 없음. 대신 실행: node tools/VibeManager/test/t_perf_job.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. python tools/Analysis/perf_check/perf_check.py --selftest 는 PASS 12건, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py"
+    ],
+    "verify_result": "반영 전(2026-12-01 17:24:16): reply --module SSP --kind batch x.log = 사용법만 출력(명령 없음), t_perf_job.js 'ALL PASS'. 반영 뒤(17:28): --selftest 'ALL PASS'(12건), t_perf_job.js 'ALL PASS', reply --module SSP --kind batch = '[FAIL] 입력 오류 : 회신 파일 없음', 종료 코드 3(회신 파일이 없는 폴더). 시험용 일괄 파일 7블록을 sqlplus 23.26 으로 ZIOUI1 에서 실행(조회, ROLLBACK)해 reply 로 정리: NLS_LANG 한글, 영문 각각 '보낸 키 7개 · 정상 6 · 오류 1', '[확인] 오류 블록 1개 : L2'. CRLF 1073 / LF 1073, 0x08 0건. 구문 검사 = 수정 뒤 --selftest 실행(파일 불러오기 성공)",
+    "note": "run_all.js 전체 미실행. 실제 클라우드 회신 파일, SQL Developer F5 출력은 미검증. 이전에 만든 일괄 파일은 끝 표지가 없으므로 회신을 받기 전에 다시 생성해야 함. 저장소 밖 임시 파일 C:/Users/LG/AppData/Local/Temp/perf_reply_real/real.py 1개는 삭제 승인이 필요해 남음",
+    "followups": [
+      {
+        "title": "VMW 속도 점검 업무에 회신 정리 단계 연결",
+        "evidence": "tools/VibeManager/steps.json 1331~1390 줄에 perf_check.py 의 batch, ui, verify 만 있고 reply 실행 단계 없음. quick.json perfbatch, perfui",
+        "targets": [
+          "tools/VibeManager/steps.json",
+          "tools/VibeManager/quick.json"
+        ],
+        "before_after": "reply 를 VMW 에서 실행하는 단계와 회신 파일 입력을 추가함",
+        "verify": "node tools/VibeManager/test/t_perf_job.js",
+        "rollback": "두 파일의 .bak",
+        "impact": "fix"
+      },
+      {
+        "title": "perf_check.py reply 자체 시험을 t_perf_job.js 에 추가",
+        "evidence": "tools/VibeManager/test/t_perf_job.js 에 reply 시험 없음. 자체 시험은 perf_check.py --selftest",
+        "targets": [
+          "tools/VibeManager/test/t_perf_job.js"
+        ],
+        "before_after": "--selftest 를 실행해 종료 코드 0 과 ALL PASS 를 확인하는 항목 추가",
+        "verify": "node tools/VibeManager/test/t_perf_job.js",
+        "rollback": "t_perf_job.js 의 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130225445_SELF_2"
+}

@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 231,
-  "at": "2026-11-24T17:58:24.890Z",
-  "user": "brightboy",
+  "dur": 249,
+  "at": "2026-12-01T11:34:33.318Z",
+  "user": "minyonglee1",
   "test": "동적 칸 정렬·방향키 응답(K1·L1)"
  }
 ]

@@ -1,0 +1,1000 @@
+[
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "TITLE",
+  "egs": [
+   "EG330",
+   "EG339",
+   "EG362"
+  ],
+  "result": "PASS",
+  "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
+  "actual": "제목 'Material by Division'",
+  "basis": "문서 SCPSSP-16·GAP-33",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "IDENTITY",
+  "egs": [
+   "EG135"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 팝업 'Model by DivisionPopup'(SCM0002_ItembyDivisionPopup) 과 같은 팝업",
+  "actual": "TO-BE 제목 'Material by Division' · 제목 공통 토큰 [division] · 클래스 공통 토큰 [division] · 호출 ",
+  "basis": "SSP0014_ShipmentModelPIC.cs:849 · 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "BTN_ORDER",
+  "egs": [
+   "EG342"
+  ],
+  "result": "FAIL",
+  "expected": "버튼 순서 OK → CLOSE",
+  "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Open, Search]",
+  "basis": "문서 DM-C6 · CR-005",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "NO_COL",
+  "egs": [
+   "EG342"
+  ],
+  "result": "PASS",
+  "expected": "왼쪽 No. 컬럼 1개",
+  "actual": "코너 [] · 첫 컬럼 'No' · No. 1개 · 행머리 폭 0px",
+  "basis": "문서 DM-C8·DM-179",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "NO_WIDTH",
+  "egs": [
+   "EG342"
+  ],
+  "result": "PASS",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 23437행)",
+  "actual": "행머리 폭 0px · No 컬럼 폭 56px",
+  "basis": "문서 DM-179",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "COUNT",
+  "egs": [
+   "EG342",
+   "EG384"
+  ],
+  "result": "PASS",
+  "expected": "조회 건수 표시",
+  "actual": "'총23,437'",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "MERGE",
+  "egs": [
+   "EG316"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 병합 호출 facts",
+  "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
+  "basis": "",
+  "at": "2026-12-01T11:44:01.429Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "DIV_FIXED",
+  "egs": [
+   "EG284"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS Division 비활성(SCM0002_ItembyDivisionPopup.cs:164) → 팝업 Div 메인값 고정·수정 불가",
+  "actual": "disabled=true · 값 [Mobility & IT Battery] · 메인 Div '40'",
+  "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs:SCM0002_ItembyDivisionPopup.cs:164",
+  "at": "2026-12-01T11:44:01.430Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "COND_LIST",
+  "egs": [
+   "EG278",
+   "EG330"
+  ],
+  "result": "판정필요",
+  "expected": "AS-IS 조건 라벨 [Model, Division, Site, Project]",
+  "actual": "TO-BE [Div:combo:비활성, Operation Group:text:비활성, Material:text] · 누락 [Model, Site, Project] · 라벨 차이 []",
+  "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs",
+  "at": "2026-12-01T11:44:01.430Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "PERIOD",
+  "egs": [
+   "EG287",
+   "EG431"
+  ],
+  "result": "NA",
+  "expected": "팝업 Period = 메인 Period",
+  "actual": "팝업에 기간 칸 없음 — 조건 [Div, Operation Group, Material]",
+  "basis": "",
+  "at": "2026-12-01T11:44:01.430Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "DATA",
+  "egs": [
+   "EG441",
+   "EG440",
+   "EG370"
+  ],
+  "result": "PASS",
+  "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
+  "actual": "자동 조회 2건 · 행 23437 · 오류 없음 · 알림 ''",
+  "basis": "",
+  "at": "2026-12-01T11:44:01.626Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "ORDER",
+  "egs": [
+   "EG051",
+   "EG442"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS ORDER BY D.DIVISION_ID, S.SCM_SITE_ID, S.SITE_DESCRIPTION, I.ITEM_ID, T.ITEM_NAME",
+  "actual": "대조 키 [DIVISION_ID] · 미대조 [SCM_SITE_ID] · 행 3000 · 위반 없음",
+  "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql:64",
+  "at": "2026-12-01T11:44:01.628Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "DYN_COLS",
+  "egs": [
+   "EG280",
+   "EG044"
+  ],
+  "result": "NA",
+  "expected": "팝업 기간 동적 컬럼",
+  "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
+  "basis": "",
+  "at": "2026-12-01T11:44:01.628Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "GRID_SORT",
+  "egs": [
+   "EG384",
+   "EG403"
+  ],
+  "result": "PASS",
+  "expected": "F3(정렬 스위치) + 머리글 클릭 → ITEM_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
+  "actual": "스위치 true · 1회 ITEM_ID ASC · 2회 ITEM_ID DESC · 첫 행 'AMDAU0348A'→'MUP647363A12'",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:44:03.969Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "GRID_FILTER",
+  "egs": [
+   "EG384",
+   "EG437"
+  ],
+  "result": "PASS",
+  "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
+  "actual": "아이콘 0→2 · 행 23437→4690→23437 · 건수 문구 '총4,690' ",
+  "basis": "문서 DM-C8·DM-P64",
+  "at": "2026-12-01T11:44:11.283Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "GRID_FILTER_COUNT",
+  "egs": [
+   "EG384"
+  ],
+  "result": "PASS",
+  "expected": "필터 후 건수 표시",
+  "actual": "'총4,690'",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:44:11.283Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "GRID_KEYS",
+  "egs": [
+   "EG403"
+  ],
+  "result": "PASS",
+  "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
+  "actual": "선택 행 1",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:44:11.662Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "GRID_LOCK",
+  "egs": [
+   "EG119"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 잠금 호출 있음(SCM0002_ItembyDivisionPopup.cs:264 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
+  "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
+  "basis": "SCM0002_ItembyDivisionPopup.cs:264",
+  "at": "2026-12-01T11:44:11.665Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "FILTER_ARG",
+  "egs": [
+   "EG281",
+   "EG288",
+   "EG432"
+  ],
+  "result": "PASS",
+  "expected": "'Material'='MUP647363A12' 조회 요청 본문에 값 포함(고정 '%' 금지)",
+  "actual": "요청 1건 · 본문 {\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"MUP647363A12\",\"scpModuleType\":\"SSP0014\"}",
+  "basis": "문서 GAPPI-23·DM-220",
+  "at": "2026-12-01T11:44:16.997Z",
+  "mut": "",
+  "mctx": {
+   "calls": 4,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "FILTER_ROWS",
+  "egs": [
+   "EG248",
+   "EG432",
+   "EG338"
+  ],
+  "result": "PASS",
+  "expected": "'Material'='MUP647363A12' → 값 포함 행만(기준 23437행 중)",
+  "actual": "1행 · 전행 포함 true · 컬럼 'Material Code'",
+  "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
+  "at": "2026-12-01T11:44:16.997Z",
+  "mut": "",
+  "mctx": {
+   "calls": 4,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "FILTER_LIKE",
+  "egs": [
+   "EG261",
+   "EG432",
+   "EG338"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS LIKE 부분 일치 — 'UP647363A1' → 포함 행(≥ 1)",
+  "actual": "2행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
+  "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
+  "at": "2026-12-01T11:44:19.491Z",
+  "mut": "",
+  "mctx": {
+   "calls": 5,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "FILTER_CASE",
+  "egs": [
+   "EG297",
+   "EG432"
+  ],
+  "result": "PASS",
+  "expected": "대소문자 무시 — 'mup647363a12' 행수 = 'MUP647363A12' 행수",
+  "actual": "1 vs 1 · AS-IS UPPER=false",
+  "basis": "문서 GAP-506·SSP45REQ-13",
+  "at": "2026-12-01T11:44:21.810Z",
+  "mut": "",
+  "mctx": {
+   "calls": 6,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "FILTER_COMMA",
+  "egs": [
+   "EG299",
+   "EG432",
+   "EG071"
+  ],
+  "result": "PASS",
+  "expected": "콤마 'MUP647363A12,MUP647363A11' → 두 값 모두 조회",
+  "actual": "2행 · 'MUP647363A12' true · 'MUP647363A11' true · AS-IS 콤마 분해=true",
+  "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
+  "at": "2026-12-01T11:44:24.434Z",
+  "mut": "",
+  "mctx": {
+   "calls": 7,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "FILTER_ALL",
+  "egs": [
+   "EG261"
+  ],
+  "result": "PASS",
+  "expected": "조건 비우고 재조회 → 기준 23437행",
+  "actual": "23437행",
+  "basis": "문서 DM-P29",
+  "at": "2026-12-01T11:44:27.398Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "COMBO",
+  "egs": [
+   "EG261",
+   "EG069"
+  ],
+  "result": "NA",
+  "expected": "팝업 콤보 조건",
+  "actual": "활성 콤보 없음 — 조건 [Div:combo:비활성, Operation Group:text:비활성, Material:text]",
+  "basis": "",
+  "at": "2026-12-01T11:44:27.399Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "LAYOUT_VIEW",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "팝업·닫기·버튼 모두 뷰포트 안",
+  "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:44:27.399Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "LAYOUT_SCROLL",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
+  "actual": "paperV=false paperH=false · 내용 초과 165px · 본문 스크롤 []",
+  "basis": "문서 DM-175",
+  "at": "2026-12-01T11:44:27.399Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "TOPLINE",
+  "egs": [
+   "EG336"
+  ],
+  "result": "PASS",
+  "expected": "머리 아래~첫 내용 사이 가로줄 없음",
+  "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1300,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
+  "basis": "문서 GAPPI-30·GAPPI-34",
+  "at": "2026-12-01T11:44:27.399Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "SECTION_TITLE",
+  "egs": [
+   "EG336"
+  ],
+  "result": "NA",
+  "expected": "섹션 타이틀 = 테두리 밖",
+  "actual": "타이틀 []",
+  "basis": "문서 DM-202",
+  "at": "2026-12-01T11:44:27.399Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "DRAG",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
+  "actual": "드래그 후 rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:44:28.220Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "DRAG_BACK",
+  "egs": [
+   "EG322"
+  ],
+  "result": "PASS",
+  "expected": "반대 방향 드래그 → 뷰포트 안",
+  "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810}",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:44:28.913Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "RESIZE_W",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "가로만 조절 → 세로 불변(810)",
+  "actual": "조절 후 {\"x\":173,\"y\":135,\"w\":1575,\"h\":810}",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:44:29.860Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "RESIZE_MAX",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
+  "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:44:30.720Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "RESIZE_MIN",
+  "egs": [
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "축소 → 조건·버튼 겹침 없음",
+  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
+  "basis": "문서 DM-166",
+  "at": "2026-12-01T11:44:31.612Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "NOSEL",
+  "egs": [
+   "EG439"
+  ],
+  "result": "NA",
+  "expected": "선택 없이 OK → 안내",
+  "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
+  "basis": "",
+  "at": "2026-12-01T11:44:43.163Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "CLOSE_KEEP",
+  "egs": [
+   "EG443"
+  ],
+  "result": "PASS",
+  "expected": "Close → 칸 값 유지",
+  "actual": "Close 닫힘 · 칸 '' → ''",
+  "basis": "문서 EG443",
+  "at": "2026-12-01T11:44:44.129Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "SELECT_MODE",
+  "egs": [
+   "EG341",
+   "EG446",
+   "EG166"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS _bMultiSelect=true → 다중",
+  "actual": "Ctrl+클릭 2행 → 선택 2행 · selectionMode=6",
+  "basis": "SSP0014_ShipmentModelPIC.cs:849 · 문서 GAPPI-27",
+  "at": "2026-12-01T11:44:47.132Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "PICK_OK",
+  "egs": [
+   "EG093"
+  ],
+  "result": "PASS",
+  "expected": "OK → 대상 칸에 선택 값",
+  "actual": "대상 '' → 'AMDAU0348A' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [ITEM_ID]",
+  "basis": "SSP0014_ShipmentModelPIC.cs:849",
+  "at": "2026-12-01T11:44:48.935Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "PERIOD_BACK",
+  "egs": [
+   "EG447"
+  ],
+  "result": "NA",
+  "expected": "팝업 기간 → 메인 Period 반영",
+  "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
+  "basis": "",
+  "at": "2026-12-01T11:44:48.937Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "PICK_FORMAT",
+  "egs": [
+   "EG273",
+   "EG295",
+   "EG251"
+  ],
+  "result": "PASS",
+  "expected": "칸 표시 = 선택 행의 키 값만(설명 미부착)",
+  "actual": "칸 'AMDAU0348A' · 행 값 일치 true · 괄호 false",
+  "basis": "문서 DM-95·GAP-332",
+  "at": "2026-12-01T11:44:48.937Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "PICK_SEARCH",
+  "egs": [
+   "EG251",
+   "EG004"
+  ],
+  "result": "PASS",
+  "expected": "선택값으로 메인 조회 — 본문 키에 표시용 괄호 없음 · 행 > 0",
+  "actual": "요청 값 포함 true · 괄호 false · 행 0 · 대조군 'Model/Nickname'='MAMM9314U0A1-016'(기본 조회 ITEM_ID 값) 조회 → 요청 값 포함 true · 2행 — 칸 연동·조회 정상(선택 품목은 이 조건 데이터 없음) · 본문 {\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"AMDAU0348A\",\"userId\":\"\",\"language\":\"KO\"}",
+  "basis": "문서 GAP-439",
+  "at": "2026-12-01T11:45:51.604Z",
+  "mut": "",
+  "mctx": {
+   "calls": 6,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "AFTER_SORT",
+  "egs": [
+   "EG033"
+  ],
+  "result": "NA",
+  "expected": "AS-IS 팝업 후 재조회·재정렬",
+  "actual": "AS-IS 후처리 facts 없음",
+  "basis": "",
+  "at": "2026-12-01T11:45:51.604Z",
+  "mut": "",
+  "mctx": {
+   "calls": 6,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "PICK_DBL",
+  "egs": [
+   "EG093"
+  ],
+  "result": "PASS",
+  "expected": "더블클릭 결과 = OK 결과('AMDAU0348A')",
+  "actual": "더블클릭 'AMDAU0348A'",
+  "basis": "문서 GAP-19",
+  "at": "2026-12-01T11:45:55.629Z",
+  "mut": "",
+  "mctx": {
+   "calls": 7,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "CORNERS",
+  "egs": [
+   "EG286",
+   "EG340"
+  ],
+  "result": "PASS",
+  "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
+  "actual": "TO-BE 칸 'Model/Nickname' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
+  "basis": "문서 SCPSSP-4",
+  "at": "2026-12-01T11:46:11.637Z",
+  "mut": "",
+  "mctx": {
+   "calls": 6,
+   "rows": 23438,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "TEXT_INPUT",
+  "egs": [
+   "EG137"
+  ],
+  "result": "PASS",
+  "expected": "텍스트 입력 + 아이콘 팝업 공통 입력 칸",
+  "actual": "입력 가능 true · 칸 'Model/Nickname'",
+  "basis": "문서 GAPPI-1·GAPPI-16",
+  "at": "2026-12-01T11:46:22.564Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 8,
+  "cls": "SCM0002_ItembyDivisionPopup",
+  "trig": "COND:Model",
+  "check": "TEXT_PASS",
+  "egs": [
+   "EG288"
+  ],
+  "result": "PASS",
+  "expected": "메인 입력 'ISUZU EV-LD' → 팝업 조건·요청 전달 · 그 기준 조회",
+  "actual": "입력값 = 같은 실행 MAIN 팝업 관측(popup_rowsets.json) · 팝업 조건 표시 [Material] · 요청 포함 true · 행 4 · 전행 포함 true · 본문 {\"sheetNm\":\"materialByDivisionPopup\"} {\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"ISUZU EV-LD\",\"scpModuleType\":\"SSP0014\"} · AS-IS 인자 [_bMultiSelect=LITERAL,_DivisionID=CONTROL,_ScmSiteId=CONTROL,_ProjectCode=LITERAL,_ItemID=CONTROL]",
+  "basis": "SSP0014_ShipmentModelPIC.cs:849",
+  "at": "2026-12-01T11:46:22.564Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ }
+]

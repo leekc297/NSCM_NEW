@@ -1,0 +1,30 @@
+{
+  "id": "20261201182200_SELF",
+  "at": "2026-12-01T18:22:00+09:00",
+  "ms": 1796116920217,
+  "source": "self",
+  "status": "pending",
+  "sig": "doc/asisfacts 판 맞춤 run.psn 전체 실행을 vmo 재추출 대기열로 n회",
+  "title": "Doc/asisfacts 판 맞춤: run.ps1 전체 실행을 VMO 재추출 대기열로 1회",
+  "evidence": "facts_scan.py INPUT_MIXED 13(2026-12-01 18:19). 13종 csv 2026-11-30 14:39:34, 14:40:11 / endpoint_usage.csv 10:38:56. 전체 실행 33.5분 > 반영 세션 30분(harness.json:46). orch-longrun.js:43,57 은 대상에 tools/AsisFacts 가 있는 안만 대기열에 받음. .vibe/orch/longrun/state.json 없음(대기 0건)",
+  "targets": [
+    "tools/AsisFacts/run.ps1",
+    "Doc/asisfacts"
+  ],
+  "before_after": "전: 13종 csv 가 endpoint_usage.csv 보다 새것. 후: 코드 수정 없이 결과 JSON 의 longrun 요청으로 VMO 가 임시 폴더에서 run.ps1 전체 실행 뒤 Doc/asisfacts 로 교체",
+  "verify": "facts_scan.py INPUT_MIXED 0",
+  "rollback": "orch-longrun 교체 기록(작업 폴더 prev)으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130210934_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

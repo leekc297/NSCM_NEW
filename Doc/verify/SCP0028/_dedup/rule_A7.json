@@ -1,268 +1,304 @@
 {
  "rule_id": "A7",
- "hash": "d6243d9e2873af98",
+ "hash": "7b178f6b68685941",
  "groups": [
   {
    "rows": [
-    "AD-a8d58ff3"
+    "AD-0d4ddf6c"
    ],
-   "why": "호출 #1 main 기본 조회(사업부 81, 나머지 조건 공란)로 인자가 같은 다른 행이 없어 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-1eb9cb71"
-   ],
-   "why": "호출 #3 popup 조회(actionFlag D, 조건 공란)로 인자가 같은 다른 행이 없다."
-  },
-  {
-   "rows": [
-    "AD-5079c1a8"
-   ],
-   "why": "호출 #4 popup 조회(fromSite HQ05-W, actionFlag I)로 인자가 같은 다른 행이 없다."
-  },
-  {
-   "rows": [
-    "AD-e88e6cb7"
-   ],
-   "why": "호출 #5 main 조회(사업부 40)로 사업부 조건이 다른 행과 다르다."
-  },
-  {
-   "rows": [
-    "AD-a57667af"
-   ],
-   "why": "호출 #6 main 조회(valid Y)로 valid 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-b7f35300"
-   ],
-   "why": "호출 #7 main 조회(valid N)로 valid 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-15417ce8"
-   ],
-   "why": "호출 #8 main 조회(사업부 82)로 사업부 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-969177a5"
-   ],
-   "why": "호출 #9 main 조회(operationGroup P)로 조건이 고유하다."
+   "why": "팝업 #38: fromSite 다중 인자가 잘려 있어 다른 호출과 같은 조건인지 확인할 수 없으므로 단독."
   },
   {
    "rows": [
     "AD-11ab971b"
    ],
-   "why": "호출 #10 main 조회(operationGroup A)로 조건이 고유하다."
+   "why": "메인 #10: operationGroup=P 조건은 이 행뿐이라 단독."
   },
   {
    "rows": [
-    "AD-5ad26b5f"
+    "AD-15417ce8"
    ],
-   "why": "호출 #11 main 조회(fromSite MI03-P)로 조건이 고유하다."
+   "why": "메인 #8: valid=N 조건은 이 행뿐이라 단독."
   },
   {
    "rows": [
-    "AD-2ceb212b"
+    "AD-1920d1f8"
    ],
-   "why": "호출 #12 main 조회(fromSite 다중값)로 조건이 고유하고, 인자가 잘려 있어 다른 행과 같다고 확인할 수 없다."
+   "why": "메인 #53: itemId=AAEF1001I-A1-000 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-1eb9cb71"
+   ],
+   "why": "팝업 #3: fromSite·itemId 없이 actionFlag=D 인 조건은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "AD-26c48730"
    ],
-   "why": "호출 #13 main 조회(transMode AIR)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-a78da743"
-   ],
-   "why": "호출 #14 main 조회(transMode 5종 다중값)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-c6b8b7b9"
-   ],
-   "why": "호출 #15 main 조회(toSite HKI_KR_WJU)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-86c8e05f"
-   ],
-   "why": "호출 #16 main 조회(toSite 다중값)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-4ccd4e88"
-   ],
-   "why": "호출 #17 main 조회(사업부 81_UC)로 사업부 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-67a2549b"
-   ],
-   "why": "호출 #18 main 조회(사업부 81_HM)로 사업부 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-a7590165"
-   ],
-   "why": "호출 #19 main 조회(사업부 81_ST)로 사업부 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-bf9240c6"
-   ],
-   "why": "호출 #20 main 조회(사업부 81_HD)로 사업부 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-973a1a5f"
-   ],
-   "why": "호출 #21 main 조회(사업부 81_HG)로 사업부 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-df394103"
-   ],
-   "why": "호출 #23 main 조회(itemId APCAN0981A)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-bfa0da1e"
-   ],
-   "why": "호출 #24 main 조회(transMode AIR,FRY)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-4fe005ee"
-   ],
-   "why": "호출 #25 main 조회(itemId 대문자 ACPP1015U-B1-001)로, 소문자 조회와는 대소문자 처리를 확인하는 다른 조건이다."
-  },
-  {
-   "rows": [
-    "AD-ac6f799d"
-   ],
-   "why": "호출 #26 main 조회(itemId 소문자)로 대소문자 처리를 확인하는 고유한 조건이다."
-  },
-  {
-   "rows": [
-    "AD-73dcb10b"
-   ],
-   "why": "호출 #27 main 조회(itemId 부분값 CPP1015U-B1-00)로 부분일치를 확인하는 고유한 조건이다."
-  },
-  {
-   "rows": [
-    "AD-f4bf26b0"
-   ],
-   "why": "호출 #28 main 조회(itemId 다중값)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-9177a9cf"
-   ],
-   "why": "호출 #29 main 조회(itemId E2E)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-1c7fd9d9"
-   ],
-   "why": "호출 #47 main 조회(itemId AAEF1001I-A1-000)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-eca4c0ee"
-   ],
-   "why": "호출 #30 popup 조회(itemId APVCC517H-A4, actionFlag D)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-9e43972e"
-   ],
-   "why": "호출 #31 popup 조회(itemId 부분값, actionFlag D)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-88332dd0"
-   ],
-   "why": "호출 #32 popup 조회(itemId 소문자, actionFlag D)로 대소문자 처리를 확인하는 고유한 조건이다."
-  },
-  {
-   "rows": [
-    "AD-7f5c41f3"
-   ],
-   "why": "호출 #33 popup 조회(itemId 다중값, actionFlag D)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-f377f227"
-   ],
-   "why": "호출 #34 popup 조회(fromSite HQ05-W, actionFlag D)로, 같은 fromSite의 I 조회(#4)와 actionFlag가 다르다."
-  },
-  {
-   "rows": [
-    "AD-44898b71"
-   ],
-   "why": "호출 #35 popup 조회(fromSite 다중값)로 인자가 잘려 있어 #36·#37과 같은지 확인할 수 없으므로 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-51dde9b2"
-   ],
-   "why": "호출 #36 popup 조회로 인자가 잘려 있어 #35·#37과 같은지 확인할 수 없으므로 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-7031951d"
-   ],
-   "why": "호출 #37 popup 조회로 인자가 잘려 있어 #35·#36과 같은지 확인할 수 없으므로 단독으로 둔다."
-  },
-  {
-   "rows": [
-    "AD-0d4ddf6c"
-   ],
-   "why": "호출 #38 popup 조회(operationGroup P, fromSite 다중값)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-42fb59be"
-   ],
-   "why": "호출 #39 popup 조회(itemId APVCC519H-A1, actionFlag I)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-d8901eb3"
-   ],
-   "why": "호출 #40 popup 조회(itemId 부분값, actionFlag I)로 조건이 고유하다."
-  },
-  {
-   "rows": [
-    "AD-ce275074"
-   ],
-   "why": "호출 #41 popup 조회(itemId 소문자, actionFlag I)로 대소문자 처리를 확인하는 고유한 조건이다."
+   "why": "메인 #13: fromSite 다중 선택 조건으로, 공통 행 수가 #1 과 같아도 조건이 달라 단독."
   },
   {
    "rows": [
     "AD-28da6f65"
    ],
-   "why": "호출 #42 popup 조회(itemId 다중값, actionFlag I)로 조건이 고유하다."
+   "why": "팝업 #42: HQ05-W 와 부분 품번 PVCC519H-A 조건은 이 행뿐이라 단독."
   },
   {
    "rows": [
-    "V-ee003a13"
+    "AD-29ba399b"
    ],
-   "why": "SCP0028_GET_SHIPMENT_LOT_SIZE 전체에 거는 일반 규칙이라 조건이 특정 호출과 같다고 확정할 수 없어 단독으로 둔다."
+   "why": "메인 #31: itemId=E2E 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-2ceb212b"
+   ],
+   "why": "메인 #12: fromSite=MI03-P 단일 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-42fb59be"
+   ],
+   "why": "팝업 #39: 인자가 잘려 있고 공통 행 수(352)도 다른 호출과 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-44898b71"
+   ],
+   "why": "팝업 #35: 품번 2건(APVCC517H-A4,APBMW12V0-A1-D01)과 actionFlag=D 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-4ccd4e88"
+   ],
+   "why": "메인 #17: toSite 다중 선택 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-5079c1a8"
+   ],
+   "why": "팝업 #4: fromSite=EG01_81-W 와 actionFlag=I 조건으로, #36 과는 actionFlag 가 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-51dde9b2"
+   ],
+   "why": "팝업 #36: fromSite=EG01_81-W 와 actionFlag=D 조건으로, #4 와는 actionFlag 가 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-59b6e690"
+   ],
+   "why": "팝업 #44: HQ05-W 와 품번 2건 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-5ad26b5f"
+   ],
+   "why": "메인 #11: operationGroup=A 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-67a2549b"
+   ],
+   "why": "메인 #18: divisionId=81_UC 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-7031951d"
+   ],
+   "why": "팝업 #37: 인자가 잘려 있고 fromSite 조건이 있어 #3 과 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-73dcb10b"
+   ],
+   "why": "메인 #27: 대문자 전체 품번 조건으로, 소문자 입력 #28 과 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-76c33fa0"
+   ],
+   "why": "팝업 #45: 사이트 순서가 HQ05-W,EG01_81-W 라 #5 와 입력값이 다르고, 순서에 따른 처리 차이를 따로 확인해야 하므로 단독."
+  },
+  {
+   "rows": [
+    "AD-7f5c41f3"
+   ],
+   "why": "팝업 #33: 부분 품번 PVCC517H-A 와 actionFlag=D 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-7fce1600"
+   ],
+   "why": "메인 #22: divisionId=81_HG 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-86c8e05f"
+   ],
+   "why": "메인 #16: toSite=HKI_KR_WJU 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-88332dd0"
+   ],
+   "why": "팝업 #32: 대문자 전체 품번 APVCC517H-A4 조건으로, 소문자 입력 #34 와 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-892df8df"
+   ],
+   "why": "팝업 #5: 사이트 순서가 EG01_81-W,HQ05-W 라 #45 와 입력값이 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-9177a9cf"
+   ],
+   "why": "메인 #29: 부분 품번 CPP1015U-B1-00 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-94c828c1"
+   ],
+   "why": "팝업 #46: 인자가 잘려 있고 공통 행·불일치 셀 값이 비어 있어 단독."
+  },
+  {
+   "rows": [
+    "AD-969177a5"
+   ],
+   "why": "메인 #9: divisionId=82 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-973a1a5f"
+   ],
+   "why": "메인 #21: divisionId=81_HD 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-a57667af"
+   ],
+   "why": "메인 #6: divisionId=40 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-a7590165"
+   ],
+   "why": "메인 #19: divisionId=81_HM 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-a78da743"
+   ],
+   "why": "메인 #14: transMode=AIR 단일 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-a8d58ff3"
+   ],
+   "why": "메인 #1: divisionId=81 외 조건 없는 조회는 이 행뿐이고, V-ee003a13 과는 공란 컬럼 검사 여부와 기대 결과가 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-a8ff4f94"
+   ],
+   "why": "팝업 #47: 인자가 잘려 있어 #38 등과 같은 조건인지 확인할 수 없으므로 단독."
+  },
+  {
+   "rows": [
+    "AD-ab35c7bf"
+   ],
+   "why": "팝업 #48: operationGroup=P 이지만 인자가 잘려 있고 공통 행 값이 비어 있어 #40 과 같다고 볼 수 없으므로 단독."
+  },
+  {
+   "rows": [
+    "AD-ac6f799d"
+   ],
+   "why": "메인 #26: transMode=AIR,FRY 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-b7f35300"
+   ],
+   "why": "메인 #7: valid=Y 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-bf9240c6"
+   ],
+   "why": "메인 #20: divisionId=81_ST 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-bfa0da1e"
+   ],
+   "why": "메인 #24: itemId=APCAN0981A 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-c6b8b7b9"
+   ],
+   "why": "메인 #15: transMode 5종 선택 조건으로, 공통 행 수가 #1 과 같아도 조건이 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-ce275074"
+   ],
+   "why": "팝업 #41: HQ05-W 와 대문자 품번 조건으로, 소문자 입력 #43 과 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-cf949fe7"
+   ],
+   "why": "팝업 #43: HQ05-W 와 소문자 품번 조건으로, 대소문자 처리를 확인하는 행이라 #41 과 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-d8901eb3"
+   ],
+   "why": "팝업 #40: operationGroup=P 이지만 인자가 잘려 있어 #48 과 같은 조건인지 확인할 수 없으므로 단독."
+  },
+  {
+   "rows": [
+    "AD-dcb47713"
+   ],
+   "why": "메인 #30: 품번 2건 조건은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "AD-f377f227"
+   ],
+   "why": "팝업 #34: 소문자 품번 조건으로, 대소문자 처리를 확인하는 행이라 #32 와 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-f4bf26b0"
+   ],
+   "why": "메인 #28: 소문자 품번 조건으로, 대소문자 처리를 확인하는 행이라 #27 과 달라 단독."
+  },
+  {
+   "rows": [
+    "AD-f800fff2"
+   ],
+   "why": "팝업 #25: fromSite=HQ05-W 단일 조건으로, 공통 행 수가 #5·#45 와 같아도 조건이 달라 단독."
   },
   {
    "rows": [
     "V-8da88867"
    ],
-   "why": "다른 프로시저(SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT)가 대상이고, 이 프로시저와 짝지어진 호출 행이 없어 단독으로 둔다."
+   "why": "대상 프로시저가 SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT 인 행은 이 행뿐이라 단독."
+  },
+  {
+   "rows": [
+    "V-ee003a13"
+   ],
+   "why": "메인 프로시저의 공란 컬럼 0 을 함께 보는 SP 행으로, 특정 호출의 값만 비교하는 ASIS_DIFF 행들과 기대 결과가 달라 단독."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-25 02:06:37",
- "cost": 0.2552428
+ "at": "2026-12-01 21:40:01",
+ "cost": 0.2966486
 }

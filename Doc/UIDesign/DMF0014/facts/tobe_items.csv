@@ -1,0 +1,67 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,FCST Upload/DELETE,FCST Upload/DELETE,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TW002,W,FCST Upload/EXCEL,FCST Upload/EXCEL,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TW003,W,FCST Upload/FORM_DATA,FCST Upload/FORM_DATA,PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA,
+TW004,W,FCST Upload/INSERT,FCST Upload/INSERT,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TW005,W,FCST Upload/SAVE,FCST Upload/SAVE,PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA,
+TW006,W,FCST Upload/SEARCH,FCST Upload/SEARCH,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TW007,W,FCST Upload/UPLOAD,FCST Upload/UPLOAD,PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD,
+TW008,W,FCST Upload/UPLOAD_SAVE,FCST Upload/UPLOAD_SAVE,PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD,
+TW009,W,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TW010,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE,
+TB001,B,FCST Upload/DELETE,FCST Upload/DELETE,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TB002,B,FCST Upload/EXCEL,FCST Upload/EXCEL,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TB003,B,FCST Upload/FORM_DATA,FCST Upload/FORM_DATA,PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA,
+TB004,B,FCST Upload/INSERT,FCST Upload/INSERT,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TB005,B,FCST Upload/SAVE,FCST Upload/SAVE,PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA,
+TB006,B,FCST Upload/SEARCH,FCST Upload/SEARCH,PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,
+TB007,B,FCST Upload/UPLOAD,FCST Upload/UPLOAD,PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD,
+TB008,B,FCST Upload/UPLOAD_SAVE,FCST Upload/UPLOAD_SAVE,PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD,
+TB009,B,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TB010,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE,
+TG001,G,FCST Upload,FCST Upload,컬럼 15개,
+TM001,M,MSG00667,MSG00667,권한을 가진 Division이 없습니다.,customer-fcst-upload.constant.ts:37 (module)
+TM002,M,MSG01135,MSG01135,시작일자가 종료일자보다 늦을 수 없습니다.,customer-fcst-upload.constant.ts:39 (module)
+TM003,M,MSG01505,MSG01505,조회 기간은 2년 이내로 입력해주세요.,customer-fcst-upload.constant.ts:43 (module)
+TM004,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,customer-fcst-upload.constant.ts:45 (module)
+TM005,M,MSG01169,MSG01169,Customer FCST 수량이 입력된 일자가 없습니다. \n\r Row 기준으로 하루 이상의 일자에 수량이 입력되어야 합니다.,customer-fcst-upload.constant.ts:47 (module)
+TM006,M,MSG00001,MSG00001,저장 하시겠습니까?,customer-fcst-upload.constant.ts:49 (module)
+TM007,M,MSG00380,MSG00380,직접 Insert 는 사용할 수 없습니다. Excel Upload 를 이용하세요.,customer-fcst-upload.constant.ts:51 (module)
+TM008,M,MSG00265,MSG00265,Excel 업로드가 완료되었습니다. 재조회합니다.,customer-fcst-upload.constant.ts:53 (module)
+TM009,M,MSG00719,MSG00719,조회된 데이터가 없습니다.,customer-fcst-upload.constant.ts:57 (module)
+TM010,M,MSG00137,MSG00137,이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.,customer-fcst-upload.constant.ts:60 (module)
+TM011,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,customer-fcst-upload.constant.ts:64 (module)
+TM012,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,customer-fcst-upload.constant.ts:66 (module)
+TE001,E,paint,CustomerFcstTemplateModal.tsx CustomerFcstTemplateModal g.formatItem,paint,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.tsx:118
+TE002,E,handleFind,CustomerFcstTemplateModal.tsx CustomerFcstTemplateModal SearchArea.onSearch,handleFind,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.tsx:243
+TE003,E,handleExcel,CustomerFcstTemplateModal.tsx CustomerFcstTemplateModal Button.onClick,handleExcel,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.tsx:286
+TE004,E,modalClose,CustomerFcstTemplateModal.tsx CustomerFcstTemplateModal Button.onClick,modalClose,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.tsx:295
+TE005,E,"<arrow> onPick,String",CustomerFcstUploadForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String",features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:135
+TE006,E,onSubmit,CustomerFcstUploadForm.tsx CustomerFcstUploadForm SearchArea.onSearch,onSubmit,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:151
+TE007,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,String,logSearchReset,setSearchParams",CustomerFcstUploadForm.tsx CustomerFcstUploadForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,String,logSearchReset,setSearchParams",features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:165
+TE008,E,<arrow> setSearchParams,CustomerFcstUploadForm.tsx CustomerFcstUploadForm InputField.onChange,<arrow> setSearchParams,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:306
+TE009,E,<arrow> setOpenPrjByDivisionModal,CustomerFcstUploadForm.tsx CustomerFcstUploadForm Button.onClick,<arrow> setOpenPrjByDivisionModal,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:300
+TE010,E,<arrow> setSearchParams,CustomerFcstUploadForm.tsx CustomerFcstUploadForm PeriodField.onChange,<arrow> setSearchParams,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:318
+TE011,E,<arrow> setSearchParams,CustomerFcstUploadForm.tsx CustomerFcstUploadForm CustomDropdown.onChange,<arrow> setSearchParams,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:328
+TE012,E,<arrow> setOpenModelByDivisionModal,CustomerFcstUploadForm.tsx CustomerFcstUploadForm Button.onClick,<arrow> setOpenModelByDivisionModal,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadForm.tsx:359
+TE013,E,formatHandler,CustomerFcstUploadGrid.tsx CustomerFcstUploadGrid g.formatItem,formatHandler,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx:188
+TE014,E,beginningEditHandler,CustomerFcstUploadGrid.tsx CustomerFcstUploadGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx:204
+TE015,E,cellEditEndedHandler,CustomerFcstUploadGrid.tsx CustomerFcstUploadGrid g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx:213
+TE016,E,onLayout,CustomerFcstUploadGrid.tsx tick g.updatedLayout,onLayout,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx:269
+TE017,E,onFilterApplied,CustomerFcstUploadGrid.tsx CustomerFcstUploadGrid f.filterApplied,onFilterApplied,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstUploadGrid.tsx:296
+TE018,E,handleSearch,CustomerFcstUpload.tsx CustomerFcstUpload CustomerFcstUploadForm.onSubmit,handleSearch,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:521
+TE019,E,resetGrid,CustomerFcstUpload.tsx CustomerFcstUpload CustomerFcstUploadForm.onDivisionChange,resetGrid,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:522
+TE020,E,handleCellEdited,CustomerFcstUpload.tsx CustomerFcstUpload CustomerFcstUploadGrid.onCellEdited,handleCellEdited,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:543
+TE021,E,"<arrow> useSessionStore.getState,apiClient.post,Number",CustomerFcstUpload.tsx CustomerFcstUpload FcstUploadModal.onSave,"<arrow> useSessionStore.getState,apiClient.post,Number",features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:595
+TE022,E,<arrow> queryClient.invalidateQueries,CustomerFcstUpload.tsx CustomerFcstUpload FcstUploadModal.onUploaded,<arrow> queryClient.invalidateQueries,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:619
+TP001,P,CustomerFcstTemplateModal,CustomerFcstTemplateModal,,features/demand/src/pages/customer-fcst-upload/components/CustomerFcstTemplateModal.tsx
+TP002,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:546
+TP003,P,ItemByDivisionModal,ItemByDivisionModal,,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:561
+TP004,P,FcstUploadModal,FcstUploadModal,,features/demand/src/pages/customer-fcst-upload/CustomerFcstUpload.tsx:589
+TR001,R,"PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR002,R,"PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA#-20001, '[' || V_PROGRAM_NAME || '] ' || V_SQL_ERRMSG || CHR(10) || V_BACKTRACE",PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA,"-20001, '[' || V_PROGRAM_NAME || '] ' || V_SQL_ERRMSG || CHR(10) || V_BACKTRACE",
+TR003,R,"PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR004,R,"PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR005,R,"PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE#-20001 ,'[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE,"-20001 ,'[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR006,R,"PKG_DMF0014.P_PR_DM_CUST_ITEM_MAPPING#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0014.P_PR_DM_CUST_ITEM_MAPPING,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",
+TR007,R,"PR_DM_PLN_MKT_FCST_MAKE_CUST_FCST#-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PR_DM_PLN_MKT_FCST_MAKE_CUST_FCST,"-20001 ,'[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",

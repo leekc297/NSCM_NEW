@@ -1,0 +1,75 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,btnOwner,DMF0040_MktFcst_Comparison.btnOwner,버튼,DMF0040_MktFcst_Comparison:37
+AC002,C,clbItemType,DMF0040_MktFcst_Comparison.clbItemType,다중 선택,DMF0040_MktFcst_Comparison:38
+AC003,C,btnVersion,DMF0040_MktFcst_Comparison.btnVersion,버튼,DMF0040_MktFcst_Comparison:39
+AC004,C,chkSum,DMF0040_MktFcst_Comparison.chkSum,체크박스,DMF0040_MktFcst_Comparison:40
+AC005,C,clbPlantSite,DMF0040_MktFcst_Comparison.clbPlantSite,다중 선택,DMF0040_MktFcst_Comparison:41
+AC006,C,btnColumn,DMF0040_MktFcst_Comparison.btnColumn,버튼,DMF0040_MktFcst_Comparison:42
+AC007,C,btnProject,DMF0040_MktFcst_Comparison.btnProject,버튼,DMF0040_MktFcst_Comparison:43
+AC008,C,txtProject,DMF0040_MktFcst_Comparison.txtProject,여러 줄 입력,DMF0040_MktFcst_Comparison:44
+AC009,C,btnItemId,DMF0040_MktFcst_Comparison.btnItemId,버튼,DMF0040_MktFcst_Comparison:45
+AC010,C,cboBucketType,DMF0040_MktFcst_Comparison.cboBucketType,콤보,DMF0040_MktFcst_Comparison:46
+AC011,C,drpPeriod,DMF0040_MktFcst_Comparison.drpPeriod,기간,DMF0040_MktFcst_Comparison:47
+AC012,C,clbSalesSite,DMF0040_MktFcst_Comparison.clbSalesSite,다중 선택,DMF0040_MktFcst_Comparison:48
+AC013,C,txtItemId,DMF0040_MktFcst_Comparison.txtItemId,여러 줄 입력,DMF0040_MktFcst_Comparison:49
+AC014,C,clbBizType,DMF0040_MktFcst_Comparison.clbBizType,다중 선택,DMF0040_MktFcst_Comparison:50
+AC015,C,clbCustomer,DMF0040_MktFcst_Comparison.clbCustomer,다중 선택,DMF0040_MktFcst_Comparison:51
+AC016,C,clbTeam,DMF0040_MktFcst_Comparison.clbTeam,다중 선택,DMF0040_MktFcst_Comparison:52
+AC017,C,txtVersion,DMF0040_MktFcst_Comparison.txtVersion,여러 줄 입력,DMF0040_MktFcst_Comparison:53
+AC018,C,cboDivision,DMF0040_MktFcst_Comparison.cboDivision,콤보,DMF0040_MktFcst_Comparison:54
+AC019,C,txtOwner,DMF0040_MktFcst_Comparison.txtOwner,여러 줄 입력,DMF0040_MktFcst_Comparison:55
+AC020,C,cboQTY,DMF0040_MktFcst_Comparison.cboQTY,콤보,DMF0040_MktFcst_Comparison:56
+AC021,C,cboCellQty,DMF0040_MktFcst_Comparison.cboCellQty,체크박스,DMF0040_MktFcst_Comparison:57
+AC022,C,cboDiff,DMF0040_MktFcst_Comparison.cboDiff,체크박스,DMF0040_MktFcst_Comparison:58
+AC023,C,spdMain,DMF0040_MktFcst_Comparison.spdMain,그리드,DMF0040_MktFcst_Comparison:84
+AC024,C,spdMain_Sheet1,DMF0040_MktFcst_Comparison.spdMain_Sheet1,그리드,DMF0040_MktFcst_Comparison:85
+AE001,E,btnOwner_Click,DMF0040_MktFcst_Comparison.btnOwner Click,처리 함수 btnOwner_Click,DMF0040_MktFcst_Comparison.InitializeComponent:220
+AE002,E,btnVersion_Click,DMF0040_MktFcst_Comparison.btnVersion Click,처리 함수 btnVersion_Click,DMF0040_MktFcst_Comparison.InitializeComponent:297
+AE003,E,chkSum_CheckedChanged,DMF0040_MktFcst_Comparison.chkSum CheckedChanged,처리 함수 chkSum_CheckedChanged,DMF0040_MktFcst_Comparison.InitializeComponent:334
+AE004,E,btnColumn_Click,DMF0040_MktFcst_Comparison.btnColumn Click,처리 함수 btnColumn_Click,DMF0040_MktFcst_Comparison.InitializeComponent:412
+AE005,E,btnProject_Click,DMF0040_MktFcst_Comparison.btnProject Click,처리 함수 btnProject_Click,DMF0040_MktFcst_Comparison.InitializeComponent:449
+AE006,E,btnItemId_Click,DMF0040_MktFcst_Comparison.btnItemId Click,처리 함수 btnItemId_Click,DMF0040_MktFcst_Comparison.InitializeComponent:521
+AE007,E,cboBucketType_SelectedIndexChanged,DMF0040_MktFcst_Comparison.cboBucketType SelectedIndexChanged,처리 함수 cboBucketType_SelectedIndexChanged,DMF0040_MktFcst_Comparison.InitializeComponent:559
+AE008,E,txtVersion_KeyDown,DMF0040_MktFcst_Comparison.txtVersion KeyDown,처리 함수 txtVersion_KeyDown,DMF0040_MktFcst_Comparison.InitializeComponent:832
+AE009,E,cboQTY_SelectedIndexChanged,DMF0040_MktFcst_Comparison.cboQTY SelectedIndexChanged,처리 함수 cboQTY_SelectedIndexChanged,DMF0040_MktFcst_Comparison.InitializeComponent:940
+AE010,E,spdMain_CellDoubleClick,DMF0040_MktFcst_Comparison.spdMain CellDoubleClick,처리 함수 spdMain_CellDoubleClick,DMF0040_MktFcst_Comparison.InitializeComponent:1350
+AE011,E,spdMain_ComboSelChange,DMF0040_MktFcst_Comparison.spdMain ComboSelChange,처리 함수 spdMain_ComboSelChange,DMF0040_MktFcst_Comparison.InitializeComponent:1351
+AE012,E,spdMain_TopChange,DMF0040_MktFcst_Comparison.spdMain TopChange,처리 함수 spdMain_TopChange,DMF0040_MktFcst_Comparison.InitializeComponent:1352
+AE013,E,spdMain_KeyUp,DMF0040_MktFcst_Comparison.spdMain KeyUp,처리 함수 spdMain_KeyUp,DMF0040_MktFcst_Comparison.InitializeComponent:1353
+AE014,E,Form_Load,DMF0040_MktFcst_Comparison.this Load,처리 함수 Form_Load,DMF0040_MktFcst_Comparison..ctor:183
+AE015,E,cboDivision_SelectedIndexChanged,DMF0040_MktFcst_Comparison.cboDivision SelectedIndexChanged,처리 함수 cboDivision_SelectedIndexChanged,DMF0040_MktFcst_Comparison.InitEvent:563
+AE016,E,clbTeam_SelectedIndexChanged,DMF0040_MktFcst_Comparison.clbTeam SelectedIndexChanged,처리 함수 clbTeam_SelectedIndexChanged,DMF0040_MktFcst_Comparison.InitEvent:564
+AE017,E,clbCustomer_SelectedIndexChanged,DMF0040_MktFcst_Comparison.clbCustomer SelectedIndexChanged,처리 함수 clbCustomer_SelectedIndexChanged,DMF0040_MktFcst_Comparison.InitEvent:565
+AE018,E,cboBucketType_SelectedIndexChanged,DMF0040_MktFcst_Comparison.cboBucketType SelectedIndexChanged,처리 함수 cboBucketType_SelectedIndexChanged,DMF0040_MktFcst_Comparison.InitEvent:566
+AS001,S,DM.DMF0040_GET_MKT_FCST_COMPARISON,DM.DMF0040_GET_MKT_FCST_COMPARISON,"SP DMF0040_GET_MKT_FCST_COMPARISON EXEC:DMF0040_GET_MKT_FCST_COMPARISON, SELECT:SCM_SYS_CALENDAR_M, SELECT:SCM_MST_TITLESET_USER, INSERT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, SELECT:SCM_MST_SHEET_MEASURE, SELECT:TB_FX_USER, REF:FN_MULTY_TIME, INSERT:#TEMP_DM_MST_ITEM_SINGLE_ORI_V, SELECT:SCM_MST_ITEM_SN, INSERT:#TEMP_DM_MST_ITEM_SINGLE_A_V, SELECT:#TEMP_DM_MST_ITEM_SINGLE_ORI_V, INS",DMF0040_MktFcst_Comparison.FindData:707
+AS002,S,SCM.SCM0001_GET_DIVISION,SCM.SCM0001_GET_DIVISION,"SP SCM0001_GET_DIVISION EXEC:SCM0001_GET_DIVISION, SELECT:SCM_MST_DIVISION",DMF0040_MktFcst_Comparison.GetDivision:1471
+AS003,S,SCM.SCM0001_GET_SITE_BY_DIVISION,SCM.SCM0001_GET_SITE_BY_DIVISION,"SP SCM0001_GET_SITE_BY_DIVISION EXEC:SCM0001_GET_SITE_BY_DIVISION, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES",DMF0040_MktFcst_Comparison.GetScmSitebyDivision:1485
+AS004,S,SCM.SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER,SCM.SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER,"SP SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER EXEC:SCM0001_GET_PLANT_SITE_BY_END_CUSTOMER, SELECT:SCM_MST_SITE, REF:VALUE, REF:NODES",DMF0040_MktFcst_Comparison.GetPlantSitebyEndCustomer:1501
+AS005,S,DM.PR_GET_DAY_RANGE,DM.PR_GET_DAY_RANGE,"SP PR_GET_DAY_RANGE EXEC:PR_GET_DAY_RANGE, SELECT:TB_FX_USER, SELECT:SCM_SYS_CALENDAR_M, REF:FN_MULTY_TIME, REF:FN_WEEKOFDAY_DATE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL, SELECT:CTE_DATE",DMF0040_MktFcst_Comparison.GetDayRange:1517
+AS006,S,DM.DMF0040_GET_SPREAD_TITLE,DM.DMF0040_GET_SPREAD_TITLE,"SP DMF0040_GET_SPREAD_TITLE EXEC:DMF0040_GET_SPREAD_TITLE, SELECT:SCM_MST_TITLESET_USER, SELECT:SCM_MST_SHEET_COLUMNS, REF:STRING_SPLIT, SELECT:SCM_SYS_CALENDAR_M",DMF0040_MktFcst_Comparison.GetSpdTitle:1534
+AS007,S,DM.DMF0003_GET_REPORT_BUCKET_TYPE_CODE,DM.DMF0003_GET_REPORT_BUCKET_TYPE_CODE,"SP DMF0003_GET_REPORT_BUCKET_TYPE_CODE EXEC:DMF0003_GET_REPORT_BUCKET_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0040_MktFcst_Comparison.GetBucketType:1550
+AS008,S,DM.DMF0003_GET_QTY_TYPE_CODE,DM.DMF0003_GET_QTY_TYPE_CODE,"SP DMF0003_GET_QTY_TYPE_CODE EXEC:DMF0003_GET_QTY_TYPE_CODE, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0040_MktFcst_Comparison.GetQtyData:1564
+AS009,S,SCM.SCM0001_GET_LOOKUP_VALUES,SCM.SCM0001_GET_LOOKUP_VALUES,"SP SCM0001_GET_LOOKUP_VALUES EXEC:SCM0001_GET_LOOKUP_VALUES, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",DMF0040_MktFcst_Comparison.GetItemType:1577
+AS010,S,SCM.SCM0001_GET_TEAM_BY_DIVISION,SCM.SCM0001_GET_TEAM_BY_DIVISION,"SP SCM0001_GET_TEAM_BY_DIVISION EXEC:SCM0001_GET_TEAM_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES",DMF0040_MktFcst_Comparison.GetTeambyDivision:1592
+AS011,S,SCM.SCM0001_GET_CUSTOMER_BY_DIVISION,SCM.SCM0001_GET_CUSTOMER_BY_DIVISION,"SP SCM0001_GET_CUSTOMER_BY_DIVISION EXEC:SCM0001_GET_CUSTOMER_BY_DIVISION, SELECT:SCM_MST_SITE, SELECT:SCM_MST_SSO_DEPT_INFO, REF:VALUE, REF:NODES",DMF0040_MktFcst_Comparison.GetCustomerbyDivision:1606
+AS012,S,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,SCM.SCM0001_GET_BIZ_TYPE_BY_DIVISION,"SP SCM0001_GET_BIZ_TYPE_BY_DIVISION EXEC:SCM0001_GET_BIZ_TYPE_BY_DIVISION, SELECT:SCM_MST_PROJECT, REF:VALUE, REF:NODES",DMF0040_MktFcst_Comparison.GetBizTypebyDivision:1621
+AS013,S,DM.SCM0002_GET_VERSIONBYWATERFALLPOPUP,DM.SCM0002_GET_VERSIONBYWATERFALLPOPUP,"SP SCM0002_GET_VERSIONBYWATERFALLPOPUP EXEC:SCM0002_GET_VERSIONBYWATERFALLPOPUP, SELECT:DM_MST_VERSION, SELECT:SCM_SYS_CALENDAR_M, REF:STRING_SPLIT, REF:UF_FX_STRING_SPLIT, SELECT:SCP_PLN_INTERFACE_YN",DMF0040_MktFcst_Comparison.GetDefaultVersion:1838
+AB001,B,FindButton,DMF0040_MktFcst_Comparison.FindButton,LOCAL:66 EXPR:42 DATA_OP:23 BRANCH:21 GRID_INIT:20 GRID_SET:15 CALL_LOCAL:10 RETURN:7 UI_MISC:6 ENDPOINT:5 MESSAGE:4 UI_PROP:4 FLAG:4 LOG:3 CALL_EXT:3 GRID_STYLE:3 POPUP:2 RESOURCE:2 STATE:2 FLOW:2 VALIDATE:1 GRID_BIND:1 GRID_LOCK:1 VALUE_SET:1,DMF0040_MktFcst_Comparison.FindButton
+AB002,B,InsertButton,DMF0040_MktFcst_Comparison.InsertButton,,DMF0040_MktFcst_Comparison.InsertButton
+AB003,B,DeleteButton,DMF0040_MktFcst_Comparison.DeleteButton,,DMF0040_MktFcst_Comparison.DeleteButton
+AB004,B,EditButton,DMF0040_MktFcst_Comparison.EditButton,BRANCH:1 MESSAGE:1 RETURN:1,DMF0040_MktFcst_Comparison.EditButton
+AB005,B,SaveButton,DMF0040_MktFcst_Comparison.SaveButton,,DMF0040_MktFcst_Comparison.SaveButton
+AB006,B,ExcelButton,DMF0040_MktFcst_Comparison.ExcelButton,UI_PROP:9 LOCAL:1 EXPR:1 CALL_EXT:1 THROW:1 UI_MISC:1,DMF0040_MktFcst_Comparison.ExcelButton
+AP001,P,DM0002_TitleSetForm_Popup,DM0002_TitleSetForm_Popup,,DMF0040_MktFcst_Comparison.btnColumn_Click:1335
+AP002,P,DM0002_ItembyDivisionPopupEx,DM0002_ItembyDivisionPopupEx,,DMF0040_MktFcst_Comparison.btnItemId_Click:1318
+AP003,P,DM0020_OwnerbyDivisionPopup,DM0020_OwnerbyDivisionPopup,,DMF0040_MktFcst_Comparison.btnOwner_Click:1717
+AP004,P,DMF000_ProjectbyDivisionPopupEx,DMF000_ProjectbyDivisionPopupEx,,DMF0040_MktFcst_Comparison.btnProject_Click:1293
+AP005,P,DMF0000_VersionByWaterfallPopup,DMF0000_VersionByWaterfallPopup,,DMF0040_MktFcst_Comparison.btnVersion_Click:1636
+AP006,P,SCM0002_ProjectbyDivisionPopup,SCM0002_ProjectbyDivisionPopup,else of (e.ColumnHeader) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.Project)),DMF0040_MktFcst_Comparison.spdMain_CellDoubleClick:1228
+AP007,P,SCM0002_ItembyDivisionPopup,SCM0002_ItembyDivisionPopup,else of (e.ColumnHeader) ▸ else of (e.Column == siMain.GetColumnIndex(DefColumns.Project)) ▸ if (e.Column == siMain.GetColumnIndex(DefColumns.ItemId)),DMF0040_MktFcst_Comparison.spdMain_CellDoubleClick:1245
+AM001,M,MSG00109,DMF0040_MktFcst_Comparison.EditButton MSG00109,if (this.fps != null),DMF0040_MktFcst_Comparison.EditButton:593
+AM002,M,MSG00097,DMF0040_MktFcst_Comparison.FindData MSG00097,"try ▸ if (sDivision == """")",DMF0040_MktFcst_Comparison.FindData:673
+AM003,M,MSG00108,DMF0040_MktFcst_Comparison.FindData MSG00108,try ▸ if (int.Parse(sPeriod[0]) > int.Parse(sPeriod[1])),DMF0040_MktFcst_Comparison.FindData:682
+AM004,M,MSG00164,DMF0040_MktFcst_Comparison.FindData MSG00164,try ▸ if (drpPeriod.Value1.AddYears(2) < drpPeriod.Value2),DMF0040_MktFcst_Comparison.FindData:688
+AM005,M,MSG00255,DMF0040_MktFcst_Comparison.btnVersion_Click MSG00255,"if (popVersion.sVersions != """") ▸ if (sVersion.Length > 2)",DMF0040_MktFcst_Comparison.btnVersion_Click:1646
+AL001,L,FindData.LockColumn,"DMF0040_MktFcst_Comparison.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",try ▸ if (ds.Tables[0] != null),DMF0040_MktFcst_Comparison.FindData:781

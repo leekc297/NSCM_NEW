@@ -1,0 +1,52 @@
+PROCEDURE SYS0008_GET_BTN_AUTH_DATA (
+		P_USER_GR_ID	IN		VARCHAR2,
+    	P_MNU_ID		IN		VARCHAR2,
+    	P_LANG_CD		IN		VARCHAR2,
+		O_CURSOR		OUT		SYS_REFCURSOR,
+		O_RESULT_CURSOR	OUT		SYS_REFCURSOR
+	) IS
+	BEGIN
+
+		OPEN O_CURSOR FOR
+			SELECT	P_USER_GR_ID 					AS USER_GR_ID
+				  , MB.MNU_ID
+				  , M.MSG_NM						AS MNU_MSG_NM
+				  , MB.SHT_NM
+				  , MB.MNU_BTN_CD
+				  , NVL(GMB.USE_YN, 'N') AS BTN_AUTH_YN --, NVL2(GMB.USER_GR_ID, 'Y', 'N')	AS BTN_AUTH_YN --park.choyi 2026.04.13 권한 DELETE 대신 USE_YN으로 관리
+				  , GMB.CREATED_BY
+				  , GMB.CREATION_DATE
+				  , GMB.LAST_UPDATED_BY
+				  , GMB.LAST_UPDATE_DATE
+			FROM	SCM_ADM_MNU_BTN_MPG_M MB
+				INNER JOIN SCM_ADM_MNU_M MN
+					ON	MB.MNU_ID = MN.MNU_ID 
+				LEFT JOIN SCM_ADM_MSG_M M
+					ON	MN.MNU_MSG_ID = M.MSG_ID 
+         AND	M.USE_YN = 'Y'           --park.choyi 2026.04.03 Join 문으로 이동
+         AND	M.LANG_CD = P_LANG_CD    --park.choyi 2026.04.03 Join 문으로 이동
+				LEFT JOIN SCM_ADM_USER_GR_MNU_BTN_MPG_M GMB
+					ON	MB.MNU_ID = GMB.MNU_ID
+					AND MB.SHT_NM = GMB.SHT_NM
+					AND MB.MNU_BTN_CD = GMB.MNU_BTN_CD 
+					AND	GMB.USER_GR_ID = P_USER_GR_ID
+			WHERE	1=1
+			AND		MN.USE_YN = 'Y'
+			--AND		M.USE_YN = 'Y'                    --park.choyi 2026.04.03 Join 문으로 이동
+			--AND		M.LANG_CD = P_LANG_CD             --park.choyi 2026.04.03 Join 문으로 이동
+			AND 	MB.MNU_ID = P_MNU_ID
+			ORDER BY MB.MNU_ID, M.MSG_NM, MB.SHT_NM, MB.MNU_BTN_CD
+			;
+		
+		OPEN O_RESULT_CURSOR FOR
+			SELECT '0' AS CODE, 'SUCCESS' AS MSG, '0' AS EVENT FROM DUAL;
+	          
+		EXCEPTION
+		    WHEN OTHERS THEN
+		        RAISE_APPLICATION_ERROR(-20001,
+		        '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) ||
+		        ' / SQLERRM=' || SQLERRM ||
+		        ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE ||
+		        ' / PARAMS=' || '-' );
+	
+	END SYS0008_GET_BTN_AUTH_DATA;

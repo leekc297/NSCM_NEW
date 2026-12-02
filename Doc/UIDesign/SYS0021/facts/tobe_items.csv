@@ -1,0 +1,19 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,main/SAVE,main/SAVE,PKG_SCM0019.P_SCM0019_SAVE_SCP_INTERFACE_BLOCKING,
+TW002,W,main/SEARCH,main/SEARCH,PKG_SCM0019.P_SCM0019_GET_SCP_INTERFACE_BLOCKING,
+TB001,B,main/DELETE,main/DELETE,프로그램 없음,
+TB002,B,main/EDIT,main/EDIT,프로그램 없음,
+TB003,B,main/INSERT,main/INSERT,프로그램 없음,
+TB004,B,main/SAVE,main/SAVE,PKG_SCM0019.P_SCM0019_SAVE_SCP_INTERFACE_BLOCKING,
+TB005,B,main/SEARCH,main/SEARCH,PKG_SCM0019.P_SCM0019_GET_SCP_INTERFACE_BLOCKING,
+TG001,G,Main,Main,컬럼 5개,
+TM001,M,MSG00672,MSG00672,{0}개의 데이터가 저장되었습니다.,scp-if-blocking.constants.ts:41 (module)
+TM002,M,MSG00006,MSG00006,문구 미등록,scp-if-blocking.constants.ts:42 (module)
+TM003,M,MSG00097,MSG00097,Division 을 선택하세요.,scp-if-blocking.constants.ts:43 (module)
+TM004,M,MSG00013,MSG00013,필수 입력란을 입력해 주세요.,scp-if-blocking.constants.ts:44 (module)
+TM005,M,MSG00004,MSG00004,수정한 내용이 없습니다.,ScpIfBlocking.tsx:101 mutationFn
+TE001,E,onSearch,ScpIfBlockingForm.tsx ScpIfBlockingForm SearchArea.onSearch,onSearch,features/admin/src/pages/scp-if-blocking/components/ScpIfBlockingForm.tsx:36
+TE002,E,"<arrow> String(picked??'').split(',').filter,String(picked??'').split,String,tokens.includes,divisionOptions.map,setSearch",ScpIfBlockingForm.tsx ScpIfBlockingForm CustomDropdown.onChange,"<arrow> String(picked??'').split(',').filter,String(picked??'').split,String,tokens.includes,divisionOptions.map,setSearch",features/admin/src/pages/scp-if-blocking/components/ScpIfBlockingForm.tsx:56
+TE003,E,<arrow> setSearch,ScpIfBlockingForm.tsx ScpIfBlockingForm PeriodField.onChange,<arrow> setSearch,features/admin/src/pages/scp-if-blocking/components/ScpIfBlockingForm.tsx:83
+TE004,E,handleSearch,ScpIfBlocking.tsx ScpIfBlocking ScpIfBlockingForm.onSearch,handleSearch,features/admin/src/pages/scp-if-blocking/ScpIfBlocking.tsx:197
+TR001,R,"PR_SCM_SYS_LOG_BATCH_CALL_TRAN#-20001, '오류가 발생했습니다.'",PR_SCM_SYS_LOG_BATCH_CALL_TRAN,"-20001, '오류가 발생했습니다.'",

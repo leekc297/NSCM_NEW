@@ -1,0 +1,31 @@
+{
+  "id": "20261202064323_SELF",
+  "at": "2026-12-02T06:43:23+09:00",
+  "ms": 1796161403196,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn editbutton n n 의 usrhis.checked false 를 조회 파라미터 값 his 비교로 해석",
+  "title": "DMF0043 EditButton:198, 204 의 usrHis.Checked == false 를 조회 파라미터 값(his) 비교로 해석",
+  "evidence": "입력 key L2|usrHis.Checked == false(2원자). DMF0043_Contribute_Main.cs:193 if (usrHis.Checked == false) 안에서 196 SwitchLock, 198 LockColumn, 204 LockRange 실행. 같은 파일 :294 request.Parameters[\"p_his\"] = (usrHis.Checked == true) ? \"Y\" : \"N\" (p_his 대입 1곳). TO-BE 조회도 his 를 보냄: nscm-fe/features/master/src/pages/contribute-main/types.ts:65 his: 'Y' | 'N', useContributeMainStore.ts:82. 평가기 SRCH 는 조회 요청 본문 키로 찾음(condeval.ts evalAtom SRCH). 조회조건 값을 조회 파라미터로 잇는 선례 T738 date_search_param. 지금 Doc/asisfacts/screens/DMF0043/edit_expect.csv 11행, edit_expect_sheets.csv 9행의 기존 행 조건에 RAW(usrHis.Checked == false) 가 있어 평가 불가",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: RAW(usrHis.Checked == false). 후: SRCH(his)==\"N\". facts_lockrules.py atom() 에서 'X.Checked == true|false'(식 == true/false 공통 처리보다 앞) 이고 같은 파일 주석 뗀 줄에 .Parameters[\"p_<k>\"] = (X.Checked == true) ? \"<값1>\" : \"<값2>\" 대입이 1종일 때만 SRCH(k)==<해당 값>. 대입이 0종이거나 2종 이상이거나 삼항 모양이 다르면 종전 RAW. 조건을 거짓으로 접거나 부정형을 덧붙이지 않음. 근거: 원문은 usrHis 가 켜져 있으면 SwitchLock 도 실행하지 않아 전체 잠금 상태인데 평가기 기본은 편집 가능임. 값 상수를 N 하나만 두면 his='Y' 조회는 condeval 의 상수 집합 검사(srchLits)로 평가 불가로 남음. DMF0003, DMF0021, DMF0035 의 chkColor.Checked 는 조건에 맞는 대입이 있는지 재생성 비교로 확인. 근거 주석(DMF0043_Contribute_Main.cs:193, 294)과 T번호를 남김",
+  "verify": "1) selftest 추가: 대입 1종 → SRCH(his)==\"N\", == true → SRCH(his)==\"Y\", 대조(대입 없음, 2종, 주석 줄, 다른 컨트롤) → RAW 유지. python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS 2) python tools/Harness/verify/lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸은 DMF0043 20칸(edit_expect 11, edit_expect_sheets 9)의 기존 행 조건만. 다른 화면이 바뀌면 원문 대입을 확인하고 틀리면 조건을 좁힘 3) python tools/Harness/verify/engine_selfcheck.py PASS 4) python tools/Harness/verify/lockfacts_scan.py 에서 usrHis.Checked 묶음 2 → 0",
+  "rollback": "facts_lockrules.py 의 추가 분기와 시험을 되돌리고 facts_lockrules.py DMF0043 재실행",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "한 원자의 해석 누락. 같은 파일 재발로 올리는 조건은 확인하지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "lockfacts-checkbox-search-param",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

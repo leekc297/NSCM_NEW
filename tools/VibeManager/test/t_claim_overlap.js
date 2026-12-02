@@ -1,4 +1,4 @@
-// 맡음 표시 대상 파일 겹침 경고 시험(2026-11-26 개선안 20261126180320_VISION)
+// 맡음 표시 대상 파일 겹침 시험(2026-11-26 개선안 20261126180320_VISION · 2026-11-30 개선안 20261130104100_SELF 규칙 R285: 겹치면 SKIP)
 //   사용: node test/t_claim_overlap.js <VibeManager 폴더>
 const path = require('path'); const fs = require('fs'); const os = require('os'); const cp = require('child_process');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
@@ -9,15 +9,46 @@ mk('20261126000001_SELF', ['tools/VibeManager/orch-selfcheck.js', 'tools/VibeMan
 mk('20261126000002_SELF', ['tools\\VibeManager\\orch-selfcheck.js', 'tools/VibeManager/orch-improve.js']);
 mk('20261126000003_SELF', ['tools/VibeManager/jobs.js']);
 mk('20261126000004_SELF', ['tools/VibeManager/jobs.js'], { claimedBy: 'S-OLD', autoWaitMs: Date.now() - 1000 });
-const run = (...a) => cp.spawnSync(process.execPath, [path.join(dir, 'claim_proposal.js'), '--root', root, ...a], { encoding: 'utf8' }).stdout.trim();
+mk('20261126000005_SELF', ['tools/VibeManager/orch-agent.js'], { status: 'applying' });
+mk('20261126000006_SELF', ['tools/VibeManager/orch-agent.js']);
+mk('20261126000007_SELF', ['tools/VibeManager/orch-busy.js']);
+mk('20261126000008_SELF', ['tools/VibeManager/test/t_a.js', 'tools/VibeManager/orch-improve.js']);
+// 사람 세션 aaaaaaaa 의 편집 기록은 임시 홈 폴더에 둠
+const home = fs.mkdtempSync(path.join(os.tmpdir(), 'clovh-')); const sd = path.join(home, '.claude', 'projects', root.replace(/[^A-Za-z0-9]/g, '-')); fs.mkdirSync(sd, { recursive: true });
+const SID = 'aaaaaaaa-1111';
+const edit = (f, at) => fs.writeFileSync(path.join(sd, `${SID}.jsonl`), JSON.stringify({ type: 'assistant', entrypoint: 'claude-desktop', sessionId: SID, timestamp: new Date(at).toISOString(), message: { content: [{ type: 'tool_use', name: 'Edit', input: { file_path: path.join(root, f) } }] } }) + '\n');
+edit('tools/VibeManager/orch-busy.js', Date.now() - 60000);
+const runAs = (sid, ...a) => { const env = Object.assign({}, process.env, { USERPROFILE: home, HOME: home }); delete env.CLAUDE_CODE_SESSION_ID; if (sid) env.CLAUDE_CODE_SESSION_ID = sid; return cp.spawnSync(process.execPath, [path.join(dir, 'claim_proposal.js'), '--root', root, ...a], { encoding: 'utf8', env }).stdout.trim(); };
+const run = (...a) => runAs('', ...a);
 const rd = id => JSON.parse(fs.readFileSync(path.join(pd, `${id}.json`), 'utf8'));
 const o1 = run('claim', 'S-Y', '20261126000002_SELF');
-chk('다른 세션이 맡은 안과 파일이 겹치면 WARN 1줄(역슬래시 경로도 같은 파일)', /WARN 20261126000002_SELF 대상 파일 겹침 tools\/VibeManager\/orch-selfcheck\.js \(S-X 20261126000001_SELF\)/.test(o1) && /OK claim 20261126000002_SELF/.test(o1), o1);
-chk('경고가 이력에 남음', rd('20261126000002_SELF').history.some(h => /^경고: 대상 파일 겹침/.test(h.what)));
+chk('다른 세션이 맡은 안과 파일이 겹치면 SKIP 과 사유(역슬래시 경로도 같은 파일)', /SKIP 20261126000002_SELF 다른 작업이 같은 파일을 고치는 중: tools\/VibeManager\/orch-selfcheck\.js \(S-X 20261126000001_SELF\)/.test(o1) && !/OK claim/.test(o1), o1);
+chk('SKIP 한 안에 맡음 표시 없음', !rd('20261126000002_SELF').claimedBy && !rd('20261126000002_SELF').autoWaitMs);
+const o1b = run('claim', 'S-X', '20261126000002_SELF');
+chk('자기가 맡은 안과의 겹침은 맡음', o1b === 'OK claim 20261126000002_SELF', o1b); run('release', '20261126000002_SELF');
 const o2 = run('claim', 'S-Y', '20261126000003_SELF');
-chk('맡음 시간이 지난 안과의 겹침은 경고 안 함', !/WARN/.test(o2) && /OK claim/.test(o2), o2);
+chk('맡음 시간이 지난 안과의 겹침은 맡음', o2 === 'OK claim 20261126000003_SELF', o2);
 const o3 = run('claim', 'S-X', '20261126000003_SELF');
 chk('이미 다른 세션이 맡은 안은 종전대로 SKIP', /SKIP 20261126000003_SELF 이미 S-Y 가 맡음/.test(o3), o3);
-const o4 = run('list', 'S-Y');
-chk('list 에 대상 파일 표시', /20261126000002_SELF[^\n]*tools\/VibeManager\/orch-selfcheck\.js, tools\/VibeManager\/orch-improve\.js/.test(o4), o4.replace(/\n/g, ' | '));
+const o5 = run('claim', 'S-Y', '20261126000006_SELF');
+chk('VMO 반영 중(applying) 안과 겹치면 SKIP', /SKIP 20261126000006_SELF [^\n]*orch-agent\.js \(VMO 반영 20261126000005_SELF\)/.test(o5) && !rd('20261126000006_SELF').claimedBy, o5);
+const o6 = run('claim', 'S-Y', '20261126000007_SELF');
+chk('다른 세션이 최근 30분 안에 고친 파일과 겹치면 SKIP', /SKIP 20261126000007_SELF [^\n]*orch-busy\.js \(세션 aaaaaaaa 최근 편집\)/.test(o6) && !rd('20261126000007_SELF').claimedBy, o6);
+const o6b = runAs('bbbbbbbb-2222', 'claim', 'S-Y', '20261126000007_SELF');
+chk('세션 id 가 다르면 SKIP', /SKIP 20261126000007_SELF/.test(o6b), o6b);
+const o7 = runAs(SID, 'claim', 'S-Y', '20261126000007_SELF');
+chk('자기 세션 편집(CLAUDE_CODE_SESSION_ID)은 뺌', o7 === 'OK claim 20261126000007_SELF', o7); run('release', '20261126000007_SELF');
+const o8 = run('--session', SID, 'claim', 'S-Y', '20261126000007_SELF');
+chk('자기 세션 편집(--session)은 뺌', o8 === 'OK claim 20261126000007_SELF', o8); run('release', '20261126000007_SELF');
+edit('tools/VibeManager/orch-busy.js', Date.now() - 31 * 60000);
+const o9 = run('claim', 'S-Y', '20261126000007_SELF');
+chk('31분 전 세션 편집은 맡음', o9 === 'OK claim 20261126000007_SELF', o9);
+const o10 = run('claim', 'S-Z', '20261126000008_SELF');
+chk('시험 파일만 겹치면 WARN 1줄 뒤 맡음', /WARN 20261126000008_SELF 대상 파일 겹침 tools\/VibeManager\/test\/t_a\.js \(S-X 20261126000001_SELF\)/.test(o10) && /OK claim 20261126000008_SELF/.test(o10), o10);
+chk('경고가 이력에 남음', rd('20261126000008_SELF').history.some(h => /^경고: 대상 파일 겹침/.test(h.what)));
+const o4 = run('list', 'S-Z');
+chk('list 에 대상 파일 표시', /20261126000008_SELF[^\n]*tools\/VibeManager\/test\/t_a\.js, tools\/VibeManager\/orch-improve\.js/.test(o4), o4.replace(/\n/g, ' | '));
+fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { busyCheck: false } }));
+const o11 = run('claim', 'S-Y', '20261126000006_SELF');
+chk('orch.busyCheck false 면 SKIP 하지 않음', o11 === 'OK claim 20261126000006_SELF', o11);
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

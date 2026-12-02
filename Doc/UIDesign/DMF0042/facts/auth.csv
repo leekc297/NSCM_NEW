@@ -1,0 +1,133 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,Biz Plan,MEASURE_SELECT
+ADMIN,System Administrator,Biz Plan,SET_PRICE
+ADMIN,System Administrator,Biz Plan,CUTOFF
+ADMIN,System Administrator,Biz Plan,REPLACE
+ADMIN,System Administrator,Biz Plan,EXCHANGE_RATE
+ADMIN,System Administrator,Biz Plan,COLUMN_SETUP
+ADMIN,System Administrator,Biz Plan,EXCEL
+ADMIN,System Administrator,Biz Plan,SAVE
+ADMIN,System Administrator,Biz Plan,DELETE
+ADMIN,System Administrator,Biz Plan,INSERT
+ADMIN,System Administrator,Biz Plan,SEARCH
+ADMIN,System Administrator,cutoffVersion,SEARCH
+ADMIN,System Administrator,dayRange,SEARCH
+ADMIN,System Administrator,exchangeRate,SEARCH
+ADMIN,System Administrator,exchangeRate,SAVE
+ADMIN,System Administrator,futurePrice,SEARCH
+ADMIN,System Administrator,futurePriceData,SEARCH
+ADMIN,System Administrator,mdfVersion,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,Biz Plan,SEARCH
+DM ADMIN,DM Administrator,Biz Plan,REPLACE
+DM ADMIN,DM Administrator,Biz Plan,DELETE
+DM ADMIN,DM Administrator,Biz Plan,SAVE
+DM ADMIN,DM Administrator,Biz Plan,EXCEL
+DM ADMIN,DM Administrator,Biz Plan,COLUMN_SETUP
+DM ADMIN,DM Administrator,Biz Plan,MEASURE_SELECT
+DM ADMIN,DM Administrator,Biz Plan,SET_PRICE
+DM ADMIN,DM Administrator,Biz Plan,EXCHANGE_RATE
+DM ADMIN,DM Administrator,Biz Plan,INSERT
+DM ADMIN,DM Administrator,Biz Plan,CUTOFF
+DM ADMIN,DM Administrator,cutoffVersion,SEARCH
+DM ADMIN,DM Administrator,dayRange,SEARCH
+DM ADMIN,DM Administrator,exchangeRate,SEARCH
+DM ADMIN,DM Administrator,exchangeRate,SAVE
+DM ADMIN,DM Administrator,futurePrice,SEARCH
+DM ADMIN,DM Administrator,futurePriceData,SEARCH
+DM ADMIN,DM Administrator,mdfVersion,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM Planner,DM Planner,Biz Plan,DELETE
+DM Planner,DM Planner,Biz Plan,CUTOFF
+DM Planner,DM Planner,Biz Plan,EXCHANGE_RATE
+DM Planner,DM Planner,Biz Plan,INSERT
+DM Planner,DM Planner,Biz Plan,MEASURE_SELECT
+DM Planner,DM Planner,Biz Plan,REPLACE
+DM Planner,DM Planner,Biz Plan,SAVE
+DM Planner,DM Planner,Biz Plan,SEARCH
+DM Planner,DM Planner,Biz Plan,SET_PRICE
+DM Planner,DM Planner,Biz Plan,EXCEL
+DM Planner,DM Planner,Biz Plan,COLUMN_SETUP
+DM Planner,DM Planner,cutoffVersion,SEARCH
+DM Planner,DM Planner,dayRange,SEARCH
+DM Planner,DM Planner,exchangeRate,SAVE
+DM Planner,DM Planner,exchangeRate,SEARCH
+DM Planner,DM Planner,futurePrice,SEARCH
+DM Planner,DM Planner,futurePriceData,SEARCH
+DM Planner,DM Planner,mdfVersion,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner (W/S),DM Planner (W/S),Biz Plan,CUTOFF
+DM Planner (W/S),DM Planner (W/S),Biz Plan,SET_PRICE
+DM Planner (W/S),DM Planner (W/S),Biz Plan,SEARCH
+DM Planner (W/S),DM Planner (W/S),Biz Plan,SAVE
+DM Planner (W/S),DM Planner (W/S),Biz Plan,REPLACE
+DM Planner (W/S),DM Planner (W/S),Biz Plan,MEASURE_SELECT
+DM Planner (W/S),DM Planner (W/S),Biz Plan,INSERT
+DM Planner (W/S),DM Planner (W/S),Biz Plan,EXCHANGE_RATE
+DM Planner (W/S),DM Planner (W/S),Biz Plan,EXCEL
+DM Planner (W/S),DM Planner (W/S),Biz Plan,DELETE
+DM Planner (W/S),DM Planner (W/S),Biz Plan,COLUMN_SETUP
+DM Planner (W/S),DM Planner (W/S),cutoffVersion,SEARCH
+DM Planner (W/S),DM Planner (W/S),dayRange,SEARCH
+DM Planner (W/S),DM Planner (W/S),exchangeRate,SAVE
+DM Planner (W/S),DM Planner (W/S),exchangeRate,SEARCH
+DM Planner (W/S),DM Planner (W/S),futurePrice,SEARCH
+DM Planner (W/S),DM Planner (W/S),futurePriceData,SEARCH
+DM Planner (W/S),DM Planner (W/S),mdfVersion,SEARCH
+DM Planner (W/S),DM Planner (W/S),spreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SAVE
+DM Viewer,DM Viewer,Biz Plan,SEARCH
+DM Viewer,DM Viewer,Biz Plan,EXCHANGE_RATE
+DM Viewer,DM Viewer,Biz Plan,MEASURE_SELECT
+DM Viewer,DM Viewer,Biz Plan,COLUMN_SETUP
+DM Viewer,DM Viewer,Biz Plan,EXCEL
+DM Viewer,DM Viewer,cutoffVersion,SEARCH
+DM Viewer,DM Viewer,dayRange,SEARCH
+DM Viewer,DM Viewer,exchangeRate,SEARCH
+DM Viewer,DM Viewer,futurePrice,SEARCH
+DM Viewer,DM Viewer,futurePriceData,SEARCH
+DM Viewer,DM Viewer,mdfVersion,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SAVE
+DM Viewer,DM Viewer,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,Biz Plan,EXCHANGE_RATE
+SCM PI Admin,SCM PI Admin,Biz Plan,MEASURE_SELECT
+SCM PI Admin,SCM PI Admin,Biz Plan,SEARCH
+SCM PI Admin,SCM PI Admin,Biz Plan,CUTOFF
+SCM PI Admin,SCM PI Admin,Biz Plan,REPLACE
+SCM PI Admin,SCM PI Admin,Biz Plan,INSERT
+SCM PI Admin,SCM PI Admin,Biz Plan,SAVE
+SCM PI Admin,SCM PI Admin,Biz Plan,EXCEL
+SCM PI Admin,SCM PI Admin,Biz Plan,SET_PRICE
+SCM PI Admin,SCM PI Admin,Biz Plan,DELETE
+SCM PI Admin,SCM PI Admin,Biz Plan,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,cutoffVersion,SEARCH
+SCM PI Admin,SCM PI Admin,dayRange,SEARCH
+SCM PI Admin,SCM PI Admin,exchangeRate,SAVE
+SCM PI Admin,SCM PI Admin,exchangeRate,SEARCH
+SCM PI Admin,SCM PI Admin,futurePrice,SEARCH
+SCM PI Admin,SCM PI Admin,futurePriceData,SEARCH
+SCM PI Admin,SCM PI Admin,mdfVersion,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCP Planner,SCP Planner,Biz Plan,EXCHANGE_RATE
+SCP Planner,SCP Planner,Biz Plan,SEARCH
+SCP Planner,SCP Planner,Biz Plan,MEASURE_SELECT
+SCP Planner,SCP Planner,Biz Plan,EXCEL
+SCP Planner,SCP Planner,Biz Plan,COLUMN_SETUP
+SCP Planner,SCP Planner,cutoffVersion,SEARCH
+SCP Planner,SCP Planner,dayRange,SEARCH
+SCP Planner,SCP Planner,exchangeRate,SEARCH
+SCP Planner,SCP Planner,futurePrice,SEARCH
+SCP Planner,SCP Planner,futurePriceData,SEARCH
+SCP Planner,SCP Planner,mdfVersion,SEARCH
+SCP Planner,SCP Planner,spreadTitle,SEARCH
+SCP Planner,SCP Planner,titleSet,SEARCH

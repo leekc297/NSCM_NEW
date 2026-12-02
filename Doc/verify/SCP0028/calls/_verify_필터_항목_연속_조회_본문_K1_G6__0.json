@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 244,
-  "at": "2026-11-24T17:53:31.987Z",
-  "user": "brightboy",
+  "dur": 247,
+  "at": "2026-12-01T11:32:47.219Z",
+  "user": "minyonglee1",
   "test": "필터 항목·연속 조회 본문(K1·G6)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 229,
-  "at": "2026-11-24T17:53:33.380Z",
-  "user": "brightboy",
+  "dur": 236,
+  "at": "2026-12-01T11:32:48.644Z",
+  "user": "minyonglee1",
   "test": "필터 항목·연속 조회 본문(K1·G6)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"E2E\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1,
-  "dur": 185,
-  "at": "2026-11-24T17:53:34.816Z",
-  "user": "brightboy",
+  "dur": 366,
+  "at": "2026-12-01T11:32:50.320Z",
+  "user": "minyonglee1",
   "test": "필터 항목·연속 조회 본문(K1·G6)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 434,
-  "at": "2026-11-24T17:55:06.927Z",
-  "user": "brightboy",
+  "dur": 243,
+  "at": "2026-12-01T11:34:21.908Z",
+  "user": "minyonglee1",
   "test": "필터 항목·연속 조회 본문(K1·G6)"
  }
 ]

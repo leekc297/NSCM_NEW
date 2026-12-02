@@ -1,0 +1,36 @@
+{
+  "id": "20261201065648_REVIEW",
+  "at": "2026-12-01T06:56:48+09:00",
+  "ms": 1796075808103,
+  "source": "review",
+  "status": "pending",
+  "sig": "step.end 자리 대기 분리",
+  "title": "AI 단계 소요에 AI 자리 대기 시간이 섞여 실제 작업 시간과 지연 판정이 틀리는 결함",
+  "evidence": "events.jsonl 9230, 9277, 9280줄 DMF0006 분석 내용 작성: step.end ms_run 1,185,764 = claude.wait 442,981 + claude.end 741,434 + 1,349. 9336, 9361, 9364줄 UI 설계 내용 작성: ms_run 1,009,265 = 대기 830,685 + AI 178,360 + 220. 집계 medianSec 은 분석 내용 작성 1,241.4초, UI 설계 내용 작성 920.4초인데 대기 포함 값임. 집계 claude.waitedSec 47,534.1초는 합계 1개뿐이라 단계, 업무를 알 수 없음. workbench.js:1419 s0 는 자리 대기(996줄) 앞에서 재고 1591줄이 Date.now() - s0 를 기록. orch-watch.js:185~193 은 같은 ms_run 을 R3 기준 표본(step_stats.json)과 비교값에 씀. 같은 집계에서 소요 표본이 없는 S8.checklistDelta 는 n 2, 중지 2 인데 medianSec 0 으로 나옴",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_job_par.js"
+  ],
+  "before_after": "변경 전: step.end 에 대기 시간 없음, 집계 중앙값과 R3 가 대기 포함 값 → 변경 후: askClaudeWhenIdle 과 _askClaudeWhenIdle 의 대기를 단계마다 더해 step.end 에 ms_wait 로 남김(ms_run 은 그대로). 집계 steps 행에 waitSec, 대기 뺀 netMedianSec 추가. ms_wait 없는 옛 기록은 같은 wb 이고 label 에서 [n/m] 을 뗀 이름이 단계 이름과 같고 단계 시작~끝 안의 claude.wait 합을 씀. claude.waits 를 reason, 단계 이름별 n, 합, 중앙값, 최대로 추가(waitedSec 유지). 소요 표본이 없으면 medianSec, p90Sec 를 null 로 냄. R3 비교와 새 표본은 ms_run - ms_wait 사용",
+  "verify": "1) Grep '\"type\":\"step\\.end\".*\"ms_wait\"' .vibe/orch/events.jsonl: 반영 전 0줄 → 창 로드 뒤 AI 단계가 1개 끝나면 1줄 이상. 2) t_orch_improve.js 에 표본 추가(ms_run 1185764, 대기 442981 → netMedianSec 742.8, waitSec 443 / 전부 중지인 단계 medianSec null). 반영 전 미측정 → 반영 뒤 추가 사례 PASS. 3) t_orch_watch.js 에 표본 추가(표본 중앙값 100초, ms_run 1000초, ms_wait 900초 = R3 없음 / ms_wait 0 = R3 1건). 반영 전 미측정 → 반영 뒤 PASS. 4) t_job_par.js 의 자리 대기 시험에서 step.end ms_wait > 500. 반영 전 미측정 → 반영 뒤 PASS",
+  "rollback": "대상 6개 파일을 반영 전 백업으로 복원. 이미 남은 ms_wait 필드는 종전 코드가 읽지 않음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "단계 소요 기록 한 곳(workbench.js step.end)과 그 값을 읽는 집계, R3 판정의 결함",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

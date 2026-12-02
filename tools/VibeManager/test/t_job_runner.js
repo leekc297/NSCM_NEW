@@ -101,7 +101,24 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
     chk('요청 파일 처리 1건', jr2.pollRequests() === 1 && !fs.existsSync(path.join(vibeDir, 'orch', 'stop_requests', 'a1.json')));
     const r10 = await waitEnd(j10.id); const done = JSON.parse(R('.vibe/orch/stop_requests/a1.done.json')); const ev10 = R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l));
     chk('요청 화면만 중지(cancel · 사유) · 다른 화면 완료 · user.stop · 결과 파일', r10.screens[0].status === 'cancel' && /에이전트 대화/.test(r10.screens[0].summary) && r10.screens[1].status === 'done' && done.job === j10.id && ev10.some(x => x.type === 'user.stop' && x.wb === `${j10.id}:TST0041`), JSON.stringify([st(r10), r10.screens[0].summary, done]));
+    { const us = ev10.find(x => x.type === 'user.stop' && x.wb === `${j10.id}:TST0041`); let lr = null; try { lr = R('.vibe/orch/interventions.jsonl').trim().split('\n').map(l => JSON.parse(l)).find(x => x.kind === 'stop' && x.screen === 'TST0041'); } catch { lr = null; }
+      chk('요청 중지 장부: 전제에 중지 요청 시각(stopMs), user.stop 앞', !!lr && lr.premise.key === 'agentRequest' && lr.premise.stopMs > 0 && lr.premise.stopMs <= us.ms && us.ms <= lr.ms, JSON.stringify(lr && lr.premise)); }
     W('.vibe/orch/stop_requests/a2.json', JSON.stringify({ screen: 'TST0099' })); jr2.pollRequests(); chk('실행 중 아닌 화면 = 안 함 사유', /실행 중인 VMW 작업 없음/.test(JSON.parse(R('.vibe/orch/stop_requests/a2.done.json')).none)); }
+  // 2026-12-01 R307(개선안 20261130154218_SELF_2): 실행 중 화면 규칙이 바뀌면 실행 중 화면 중지 + 건너뜀, 대기 화면 건너뜀, alias 새 ID 추가, 전체 건수 다시 셈
+  { const qf = path.join(vibeDir, 'quick.json'); const q0 = fs.readFileSync(qf, 'utf8'); const q = JSON.parse(q0); q.groups[0].items[0].subIds = true; fs.writeFileSync(qf, JSON.stringify(q));
+    const h0 = JSON.parse(R('tools/Harness/harness.json')); W('tools/Harness/harness.json', JSON.stringify(Object.assign({}, h0, { orch: { jobPollMs: 200 } })));
+    const rowsOf = a => ['id,rule,to,reason,decided_at,by', ...a, ''].join('\n');
+    W('fail.txt', ''); W('slow.txt', 'TST0051'); fs.writeFileSync(path.join(root, 'order.txt'), '');
+    const jr7 = jr2.create({ itemLabel: chain.label, screens: ['TST0051', 'TST0052', 'TST0053', 'TST0054'], onFail: 'continue', autoAnswer: false }); jr2.start(jr7.id);
+    { const t1 = Date.now(); while (Date.now() - t1 < 10000 && jr2.get(jr7.id).screens[0].status !== 'run') await sleep(30); } await sleep(150);
+    W('tools/Harness/rules/vmw_screen_rules.csv', rowsOf(['TST0051,exclude,,안 쓰는 메뉴,2026-12-01,사용자', 'TST0052,exclude,,안 쓰는 메뉴,2026-12-01,사용자', 'TST0053,alias,TST0055,바뀐 ID,2026-12-01,사용자']));
+    { const t1 = Date.now(); while (Date.now() - t1 < 30000 && jr2.running().some(x => x.id === jr7.id)) await sleep(50); } await sleep(200);
+    const z = jr2.get(jr7.id); const sz = jr2.summaryOf(z); const evz = R('.vibe/orch/events.jsonl').trim().split('\n').map(l => JSON.parse(l)).filter(e => e.job === jr7.id);
+    chk('R307 실행 중 규칙 변경: 실행 중, 대기 화면 = 건너뜀, alias 새 ID 실행', st(z) === 'TST0051:skip TST0052:skip TST0053:skip TST0054:done TST0055:done' && R('order.txt').trim().split('\n').join() === 'TST0051,TST0054,TST0055', st(z) + ' / ' + R('order.txt').trim().split('\n').join());
+    const sc = evz.filter(e => e.type === 'job.scope'); chk('R307 job.scope 1건(total 2, 뺀 화면 3, 추가 1) · summaryOf total 2, 제외 3', sc.length === 1 && sc[0].total === 2 && sc[0].removed.length === 3 && sc[0].added.join() === 'TST0055' && sz.total === 2 && sz.out === 3 && sz.counts.done === 2 && !sz.counts.skip, JSON.stringify([sc, sz]));
+    chk('R307 실행 중 화면 끝 사건 out · 다시 실행 요청 = 안 함', evz.some(e => e.type === 'job.item.end' && e.screen === 'TST0051' && e.out === true && e.status === 'skip') && /대상에서 뺀 화면/.test(jr2.requeueScreen('TST0051', '시험').none || ''));
+    fs.rmSync(path.join(root, 'tools/Harness/rules/vmw_screen_rules.csv')); W('slow.txt', ''); chk('R307 규칙이 사라져도 뺀 화면은 대기로 안 돌림', !!jr2.requeueScreen('TST0051', '시험').none && jr2.get(jr7.id).screens[0].status === 'skip');
+    fs.writeFileSync(qf, q0); W('tools/Harness/harness.json', JSON.stringify(h0)); }
   // 2026-11-27 개선안 20261127114237_VISION: CheckList 1판 목표(checklistTargetMin) 대비 경과 표시 — 계산(webview-kit kitClTarget), VMW 카드(jobs.js clLine), Workbench 판(workbench.js paintCl)
   { const kit = require(path.join(dir, 'webview-kit.js')); const T0 = Date.parse('2026-11-27T10:00:00+09:00');
     const ov = kit.kitClTarget({ tgtMin: 30, startMs: T0, nowMs: T0 + 45 * 60000, steps: [{ name: 'CheckList 측정', sec: 1800 }, { name: '미검증 해소', sec: 600 }, { name: '문서 Excel', startMs: T0 + 40 * 60000 }] });

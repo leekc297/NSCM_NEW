@@ -1,0 +1,43 @@
+{
+  "id": "SSP0003",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0003] · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0003/__asis-actions__.md · Doc/asisfacts/screens/SSP0003/ · VALIDATION 취합(검증 작업 대조 원천)",
+  "start": "2026-11-30T17:41:14+09:00",
+  "end": "2026-11-30T17:48:00+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "fe",
+      "dir": "C:\\Projects\\NSCM\\nscm-fe\\features\\shipping\\src\\pages\\shipment-change-request-confirm-ssp0003",
+      "files": 15
+    },
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0003",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0003",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "오전에 APPROVAL 누락에 대하여 조치 하였는데, 지금도 클라우드 QA 에서 보이지 않습니다. \n클라우드 점검 쿼리 제공해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T17-41-14_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-11-30T17:48:00+09:00",
+  "changed": []
+}

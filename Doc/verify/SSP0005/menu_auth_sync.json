@@ -1,7 +1,7 @@
 {
  "menu_id": "SSP0005",
  "asis_id": "SSP0005",
- "at": "2026-11-20 09:02:19",
+ "at": "2026-12-02 04:14:18",
  "result": "FAIL",
  "fails": [
   "SSP ADMIN U→EDIT: AS-IS 허용 ↔ TO-BE 불가"

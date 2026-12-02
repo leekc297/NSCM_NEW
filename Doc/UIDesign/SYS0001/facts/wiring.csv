@@ -1,0 +1,3 @@
+﻿sheet,btn,proc,params,write,read,source
+msgMgmt,SAVE,PKG_SYS0001.SYS0001_SAVE_MAIN_DATA,"data, sesUserId",SCM_ADM_MSG_M,,Y
+msgMgmt,SEARCH,PKG_SYS0001.SYS0001_GET_MAIN_DATA,"messageType, message, useYn",,SCM_ADM_MSG_M,Y

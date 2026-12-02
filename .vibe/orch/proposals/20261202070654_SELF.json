@@ -1,0 +1,138 @@
+{
+  "id": "20261202070654_SELF",
+  "at": "2026-12-02T07:06:54+09:00",
+  "ms": 1796162814167,
+  "source": "self",
+  "status": "applied",
+  "sig": "scpn 버튼 시험의 noresp n초 대기 원인 확인과 알림창이 떠 조회가 나가지 않은 때의 조기 종료",
+  "title": "SCP0028 버튼 시험의 noResp 120초 대기 원인 확인과 알림창이 떠 조회가 나가지 않은 때의 조기 종료",
+  "evidence": "SCP0028 버튼 경로 메시지·모달 조건 2회 모두 noResp 120.4초(12-01 11:45 UTC, 13:52 UTC), SSP0005 같은 시험 25.2초, 25.3초. search 는 _verify.spec.ts:3035 근처. 원인 미확인",
+  "targets": [
+    "tools/E2E/lib/pagereg.ts",
+    "tools/E2E/lib/probe.ts",
+    "tools/E2E/lib/pagereg.selftest.js"
+  ],
+  "before_after": "전: 조회 요청이 한 건도 없으면 상한까지 대기. 후: 먼저 그 시험의 화면 상태(알림창 문구, 요청 수)를 waitWhy 에 남기고, 요청 0건이고 화면에 알림창이나 대화상자가 떠 있고 10초가 지났으면 why 'blockedDialog' 로 끝냄. 알림창이 없으면 종전대로 상한. 판정 기준은 바꾸지 않음",
+  "verify": "node tools/E2E/lib/pagereg.selftest.js 추가 표본 3건 통과",
+  "rollback": "세 파일 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T07:42:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T07:43:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:39:47), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0742"
+    },
+    {
+      "at": "2026-12-02T07:43:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 07:46:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202074627_SELF, 20261202074628_SELF"
+    },
+    {
+      "at": "2026-12-02T07:59:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T07:59:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node tools/E2E/lib/pagereg.selftest.js 반영 전 07:44:09 49건 PASS, ALL PASS → 반영 뒤 07:45:46 57건 PASS. 출력 'PASS 요청 0건 + 대화상자 10초 넘음 = 막힘', 'PASS 대화상자 없음 = 종전대로 상한까지(시간 다시 셈)', 'PASS 조회 요청이 나감(응답 없이 끊김 포함) = 막힘 아님', 'ALL PASS'. tsc --noEmit -p tools/E2E: 고친 파일 오류 0건, eg_popup.spec.ts 643줄 TS2554 1건(대상 밖) · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-02T07-43-39_20261202070654SELF_claude_orch.log",
+      "sec": 164,
+      "costUsd": 1.5380647,
+      "files": [
+        "tools/E2E/lib/pagereg.selftest.js",
+        "tools/E2E/lib/pagereg.ts",
+        "tools/E2E/lib/popk3run.ts",
+        "tools/E2E/lib/probe.ts",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/verify/diff_verify.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/E2E/lib/pagereg.ts(VMO 반영 20261202070653_SELF), tools/E2E/lib/probe.ts(VMO 반영 20261202070653_SELF), tools/E2E/lib/pagereg.selftest.js(VMO 반영 20261202070653_SELF)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796164940205,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796165019097,
+  "verifyJudge": {
+    "at": "2026-12-02T07:46:29+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796165989479,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/E2E/lib/pagereg.selftest.js: 반영 전 49건 PASS(추가 표본 없음) → 반영 뒤 57건 PASS, ALL PASS. 추가 표본 8건(요구 3건)"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/pagereg.ts",
+      "tools/E2E/lib/probe.ts",
+      "tools/E2E/lib/pagereg.selftest.js"
+    ],
+    "verify_result": "node tools/E2E/lib/pagereg.selftest.js 반영 전 07:44:09 49건 PASS, ALL PASS → 반영 뒤 07:45:46 57건 PASS. 출력 'PASS 요청 0건 + 대화상자 10초 넘음 = 막힘', 'PASS 대화상자 없음 = 종전대로 상한까지(시간 다시 셈)', 'PASS 조회 요청이 나감(응답 없이 끊김 포함) = 막힘 아님', 'ALL PASS'. tsc --noEmit -p tools/E2E: 고친 파일 오류 0건, eg_popup.spec.ts 643줄 TS2554 1건(대상 밖)",
+    "note": "SCP0028 실화면 대기 초와 blockedDialog 기록은 미측정. 팝업이 대기 120초 내내 떠 있었는지 미확인. eg_popup.spec.ts 오류의 발생 시점 미확인. run_all.js, engine_selfcheck.py 미실행(지시)",
+    "followups": [
+      {
+        "title": "팝업이 열린 채 search() 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴",
+        "evidence": "SCP0028 results.json, row_run_results.json 의 '[required 팝업] From Site: 후보 없음(목록 0개)'. tools/E2E/lib/nscm.ts:620-626, Doc/e2e/specs/_verify.spec.ts:3050-3052. 3050줄 T816 변경 뒤 SCP0028 재측정 없음",
+        "targets": [
+          "Doc/e2e/specs/_verify.spec.ts"
+        ],
+        "before_after": "전: 조회 전 버튼 시험이 연 팝업이 남은 채 search() 를 부름. 후: search() 앞에서 남은 팝업을 닫았는지 확인하고, 남았으면 문구를 기록하고 닫음. 판정 기준은 바꾸지 않음",
+        "verify": "SCP0028 버튼 시험 다음 실행의 waitWhy 에서 noResp, blockedDialog 건수 확인",
+        "rollback": "_verify.spec.ts 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "eg_popup.spec.ts 643줄 인자 수 오류",
+        "evidence": "tsc --noEmit -p tools/E2E 07:45 출력 'Doc/e2e/specs/eg_popup.spec.ts(643,132): error TS2554: Expected 5 arguments, but got 4.'",
+        "targets": [
+          "Doc/e2e/specs/eg_popup.spec.ts"
+        ],
+        "before_after": "전: 인자 4개로 호출. 후: 호출하는 함수의 현재 선언에 맞춤",
+        "verify": "tsc --noEmit -p tools/E2E 오류 0건",
+        "rollback": "eg_popup.spec.ts 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202070654_SELF"
+}

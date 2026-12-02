@@ -1,0 +1,196 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,exchange,TITLE
+ADMIN,System Administrator,exchange,ROW
+ADMIN,System Administrator,exchange,SEARCH
+ADMIN,System Administrator,exchange,SAVE
+ADMIN,System Administrator,exchange,SEARCH_DATA
+ADMIN,System Administrator,exchangeRate,SEARCH
+ADMIN,System Administrator,exchangeRate,SAVE
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,main,DELETE
+ADMIN,System Administrator,main,SAVE
+ADMIN,System Administrator,main,INSERT
+ADMIN,System Administrator,main,SPREAD_TITLE_DATE
+ADMIN,System Administrator,mainTitle,SEARCH
+ADMIN,System Administrator,owner,SEARCH
+ADMIN,System Administrator,priceBatch,SAVE
+ADMIN,System Administrator,priceBatch,SEARCH
+ADMIN,System Administrator,priceBatchInput,SEARCH
+ADMIN,System Administrator,priceBatchInput,SAVE
+ADMIN,System Administrator,salesPriceRange,SAVE
+ADMIN,System Administrator,salesPriceRange,SEARCH
+ADMIN,System Administrator,salesPriceTemplate,SEARCH
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,version,SEARCH
+ADMIN,System Administrator,week,SEARCH
+CAPA Planner,CAPA Planner,exchange,SEARCH
+CAPA Planner,CAPA Planner,exchange,TITLE
+CAPA Planner,CAPA Planner,exchange,SEARCH_DATA
+CAPA Planner,CAPA Planner,exchangeRate,SEARCH
+CAPA Planner,CAPA Planner,main,SEARCH
+CAPA Planner,CAPA Planner,main,SPREAD_TITLE_DATE
+CAPA Planner,CAPA Planner,mainTitle,SEARCH
+CAPA Planner,CAPA Planner,owner,SEARCH
+CAPA Planner,CAPA Planner,priceBatch,SEARCH
+CAPA Planner,CAPA Planner,priceBatchInput,SEARCH
+CAPA Planner,CAPA Planner,salesPriceRange,SEARCH
+CAPA Planner,CAPA Planner,salesPriceTemplate,SEARCH
+CAPA Planner,CAPA Planner,titleSet,SEARCH
+CAPA Planner,CAPA Planner,version,SEARCH
+CAPA Planner,CAPA Planner,week,SEARCH
+DM ADMIN,DM Administrator,exchange,ROW
+DM ADMIN,DM Administrator,exchange,TITLE
+DM ADMIN,DM Administrator,exchange,SEARCH
+DM ADMIN,DM Administrator,exchange,SEARCH_DATA
+DM ADMIN,DM Administrator,exchange,SAVE
+DM ADMIN,DM Administrator,exchangeRate,SAVE
+DM ADMIN,DM Administrator,exchangeRate,SEARCH
+DM ADMIN,DM Administrator,main,SEARCH
+DM ADMIN,DM Administrator,main,DELETE
+DM ADMIN,DM Administrator,main,INSERT
+DM ADMIN,DM Administrator,main,SAVE
+DM ADMIN,DM Administrator,main,SPREAD_TITLE_DATE
+DM ADMIN,DM Administrator,mainTitle,SEARCH
+DM ADMIN,DM Administrator,owner,SEARCH
+DM ADMIN,DM Administrator,priceBatch,SAVE
+DM ADMIN,DM Administrator,priceBatch,SEARCH
+DM ADMIN,DM Administrator,priceBatchInput,SEARCH
+DM ADMIN,DM Administrator,priceBatchInput,SAVE
+DM ADMIN,DM Administrator,salesPriceRange,SEARCH
+DM ADMIN,DM Administrator,salesPriceRange,SAVE
+DM ADMIN,DM Administrator,salesPriceTemplate,SEARCH
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,version,SEARCH
+DM ADMIN,DM Administrator,week,SEARCH
+DM Planner,DM Planner,exchange,SEARCH_DATA
+DM Planner,DM Planner,exchange,TITLE
+DM Planner,DM Planner,exchange,SEARCH
+DM Planner,DM Planner,exchange,SAVE
+DM Planner,DM Planner,exchange,ROW
+DM Planner,DM Planner,exchangeRate,SEARCH
+DM Planner,DM Planner,exchangeRate,SAVE
+DM Planner,DM Planner,main,SPREAD_TITLE_DATE
+DM Planner,DM Planner,main,DELETE
+DM Planner,DM Planner,main,SEARCH
+DM Planner,DM Planner,main,SAVE
+DM Planner,DM Planner,main,INSERT
+DM Planner,DM Planner,mainTitle,SEARCH
+DM Planner,DM Planner,owner,SEARCH
+DM Planner,DM Planner,priceBatch,SAVE
+DM Planner,DM Planner,priceBatch,SEARCH
+DM Planner,DM Planner,priceBatchInput,SAVE
+DM Planner,DM Planner,priceBatchInput,SEARCH
+DM Planner,DM Planner,salesPriceRange,SEARCH
+DM Planner,DM Planner,salesPriceRange,SAVE
+DM Planner,DM Planner,salesPriceTemplate,SEARCH
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner,DM Planner,version,SEARCH
+DM Planner,DM Planner,week,SEARCH
+DM Planner (W/S),DM Planner (W/S),exchange,TITLE
+DM Planner (W/S),DM Planner (W/S),exchange,ROW
+DM Planner (W/S),DM Planner (W/S),exchange,SEARCH_DATA
+DM Planner (W/S),DM Planner (W/S),exchange,SAVE
+DM Planner (W/S),DM Planner (W/S),exchange,SEARCH
+DM Planner (W/S),DM Planner (W/S),exchangeRate,SAVE
+DM Planner (W/S),DM Planner (W/S),exchangeRate,SEARCH
+DM Planner (W/S),DM Planner (W/S),main,SEARCH
+DM Planner (W/S),DM Planner (W/S),main,SPREAD_TITLE_DATE
+DM Planner (W/S),DM Planner (W/S),main,DELETE
+DM Planner (W/S),DM Planner (W/S),main,INSERT
+DM Planner (W/S),DM Planner (W/S),main,SAVE
+DM Planner (W/S),DM Planner (W/S),mainTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),owner,SEARCH
+DM Planner (W/S),DM Planner (W/S),priceBatch,SEARCH
+DM Planner (W/S),DM Planner (W/S),priceBatch,SAVE
+DM Planner (W/S),DM Planner (W/S),priceBatchInput,SAVE
+DM Planner (W/S),DM Planner (W/S),priceBatchInput,SEARCH
+DM Planner (W/S),DM Planner (W/S),salesPriceRange,SAVE
+DM Planner (W/S),DM Planner (W/S),salesPriceRange,SEARCH
+DM Planner (W/S),DM Planner (W/S),salesPriceTemplate,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),version,SEARCH
+DM Planner (W/S),DM Planner (W/S),week,SEARCH
+DM Viewer,DM Viewer,exchange,TITLE
+DM Viewer,DM Viewer,exchange,SEARCH
+DM Viewer,DM Viewer,exchange,SEARCH_DATA
+DM Viewer,DM Viewer,exchangeRate,SEARCH
+DM Viewer,DM Viewer,main,SEARCH
+DM Viewer,DM Viewer,main,SPREAD_TITLE_DATE
+DM Viewer,DM Viewer,mainTitle,SEARCH
+DM Viewer,DM Viewer,owner,SEARCH
+DM Viewer,DM Viewer,priceBatch,SEARCH
+DM Viewer,DM Viewer,priceBatchInput,SEARCH
+DM Viewer,DM Viewer,salesPriceRange,SEARCH
+DM Viewer,DM Viewer,salesPriceTemplate,SEARCH
+DM Viewer,DM Viewer,titleSet,SEARCH
+DM Viewer,DM Viewer,version,SEARCH
+DM Viewer,DM Viewer,week,SEARCH
+FP Planner,FP Planner,exchange,TITLE
+FP Planner,FP Planner,exchange,SEARCH
+FP Planner,FP Planner,exchange,SEARCH_DATA
+FP Planner,FP Planner,exchangeRate,SEARCH
+FP Planner,FP Planner,main,SPREAD_TITLE_DATE
+FP Planner,FP Planner,main,SEARCH
+FP Planner,FP Planner,mainTitle,SEARCH
+FP Planner,FP Planner,owner,SEARCH
+FP Planner,FP Planner,priceBatch,SEARCH
+FP Planner,FP Planner,priceBatchInput,SEARCH
+FP Planner,FP Planner,salesPriceRange,SEARCH
+FP Planner,FP Planner,salesPriceTemplate,SEARCH
+FP Planner,FP Planner,titleSet,SEARCH
+FP Planner,FP Planner,version,SEARCH
+FP Planner,FP Planner,week,SEARCH
+FP Viewer,FP Viewer,exchange,TITLE
+FP Viewer,FP Viewer,exchange,SEARCH_DATA
+FP Viewer,FP Viewer,exchange,SEARCH
+FP Viewer,FP Viewer,exchangeRate,SEARCH
+FP Viewer,FP Viewer,main,SEARCH
+FP Viewer,FP Viewer,main,SPREAD_TITLE_DATE
+FP Viewer,FP Viewer,mainTitle,SEARCH
+FP Viewer,FP Viewer,owner,SEARCH
+FP Viewer,FP Viewer,priceBatch,SEARCH
+FP Viewer,FP Viewer,priceBatchInput,SEARCH
+FP Viewer,FP Viewer,salesPriceRange,SEARCH
+FP Viewer,FP Viewer,salesPriceTemplate,SEARCH
+FP Viewer,FP Viewer,titleSet,SEARCH
+FP Viewer,FP Viewer,version,SEARCH
+FP Viewer,FP Viewer,week,SEARCH
+SCM PI Admin,SCM PI Admin,exchange,SEARCH_DATA
+SCM PI Admin,SCM PI Admin,exchange,TITLE
+SCM PI Admin,SCM PI Admin,exchange,SAVE
+SCM PI Admin,SCM PI Admin,exchange,ROW
+SCM PI Admin,SCM PI Admin,exchange,SEARCH
+SCM PI Admin,SCM PI Admin,exchangeRate,SEARCH
+SCM PI Admin,SCM PI Admin,exchangeRate,SAVE
+SCM PI Admin,SCM PI Admin,main,SAVE
+SCM PI Admin,SCM PI Admin,main,SEARCH
+SCM PI Admin,SCM PI Admin,main,SPREAD_TITLE_DATE
+SCM PI Admin,SCM PI Admin,main,INSERT
+SCM PI Admin,SCM PI Admin,main,DELETE
+SCM PI Admin,SCM PI Admin,mainTitle,SEARCH
+SCM PI Admin,SCM PI Admin,owner,SEARCH
+SCM PI Admin,SCM PI Admin,priceBatch,SEARCH
+SCM PI Admin,SCM PI Admin,priceBatch,SAVE
+SCM PI Admin,SCM PI Admin,priceBatchInput,SAVE
+SCM PI Admin,SCM PI Admin,priceBatchInput,SEARCH
+SCM PI Admin,SCM PI Admin,salesPriceRange,SAVE
+SCM PI Admin,SCM PI Admin,salesPriceRange,SEARCH
+SCM PI Admin,SCM PI Admin,salesPriceTemplate,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,version,SEARCH
+SCM PI Admin,SCM PI Admin,week,SEARCH
+SSP ADMIN,SSP ADMIN,exchange,TITLE
+SSP ADMIN,SSP ADMIN,exchange,SEARCH
+SSP ADMIN,SSP ADMIN,exchange,SEARCH_DATA
+SSP ADMIN,SSP ADMIN,exchangeRate,SEARCH
+SSP ADMIN,SSP ADMIN,main,SEARCH
+SSP ADMIN,SSP ADMIN,main,SPREAD_TITLE_DATE
+SSP ADMIN,SSP ADMIN,mainTitle,SEARCH
+SSP ADMIN,SSP ADMIN,owner,SEARCH
+SSP ADMIN,SSP ADMIN,priceBatch,SEARCH
+SSP ADMIN,SSP ADMIN,priceBatchInput,SEARCH
+SSP ADMIN,SSP ADMIN,salesPriceRange,SEARCH
+SSP ADMIN,SSP ADMIN,salesPriceTemplate,SEARCH
+SSP ADMIN,SSP ADMIN,titleSet,SEARCH
+SSP ADMIN,SSP ADMIN,version,SEARCH
+SSP ADMIN,SSP ADMIN,week,SEARCH

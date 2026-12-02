@@ -1,0 +1,29 @@
+{
+  "id": "20261201082703_SELF",
+  "at": "2026-12-01T08:27:03+09:00",
+  "ms": 1796081223136,
+  "source": "self",
+  "status": "pending",
+  "sig": "작업 영역 facts 진단 지시에 tobe_pack 설명 추가",
+  "title": "작업 영역 FACTS 진단 지시에 TOBE_PACK 설명 추가",
+  "evidence": "tools/Harness/prompts/vmo_work_facts.md:5-15 입력 설명에 TOBE_PACK 없음. 12행은 totals 를 endpoint_usage_summary.txt 와 비교한다고 적어 TOBE_PACK(건수 또는 null)은 비교 대상이 아님을 적어야 함",
+  "targets": [
+    "tools/Harness/prompts/vmo_work_facts.md"
+  ],
+  "before_after": "전: TOBE_PACK 묶음을 받은 진단이 원인 후보와 조치(tools/TobeFacts/run.ps1 교차검증·Pack)를 모름. 후: 입력 종류, 확인 파일, 추출기 실행 금지, totals 비교 제외를 적음",
+  "verify": "grep TOBE_PACK tools/Harness/prompts/vmo_work_facts.md 1건 이상",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130224535_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

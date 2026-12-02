@@ -24,6 +24,7 @@ const SNAP_EXT = /\.(py|js|ts|json|csv|md|cmd|ps1|sql|txt)$/i;
 let getPaths = null, serverSvc = null, loadQuick = null, started = false;
 let cfg = Object.assign({}, DEF);
 const queue = []; let busy = false; let current = null;            // current = { id, child, t0 }
+let disposed = false;                                               // 개선안 20261130215843_VISION: 창이 닫히는 중 = drain 이 새 사건을 꺼내지 않음
 const runTimes = [];                                                // 최근 Claude 호출 시각
 const listeners = new Set();                                        // fn({type:'agent', kind, ...})
 const feed = [];                                                    // 에이전트 탭 보관(최근 400)
@@ -33,7 +34,7 @@ const two = n => String(n).padStart(2, '0');
 const stampFile = () => { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}-${two(d.getMinutes())}-${two(d.getSeconds())}`; };
 const nowLocal = () => (orchEv ? orchEv.nowLocal() : new Date().toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-27 쓰기 일시 실패 재시도(fs-retry.js · vm_errors 10:46:31 agent_queue.json UNKNOWN) */ return true; } catch (e) { errlog.note('orch-agent', 'writeJson', e); return false; } };
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-27 쓰기 일시 실패 재시도(fs-retry.js · vm_errors 10:46:31 agent_queue.json UNKNOWN) */ return true; } catch (e) { errlog.note('orch-agent', 'writeJson', e); return false; } };
 function replaceFile(tmp, f) { for (let i = 0; i < 3; i++) { try { fs.renameSync(tmp, f); return; } catch (e) { if (i === 2 || !/EPERM|EBUSY|EACCES/.test(e.code || '')) { fs.copyFileSync(tmp, f); try { fs.unlinkSync(tmp); } catch { } return; } const t = Date.now() + 40 * (i + 1); while (Date.now() < t) { /* 짧게 기다림 */ } } } } // orch-selfcheck.js replaceFile 과 같은 처리: rename 이 EPERM, EBUSY, EACCES 면 재시도 뒤 복사(2026-11-19 21:27 실측)
 const P = () => getPaths();
 const orchDir = () => path.join(P().vibeDir, 'orch');
@@ -100,6 +101,40 @@ function diffAfter(snap) {
   const res = { at: nowLocal(), changed, created, deleted, outside };
   writeJson(path.join(snap.dir, 'after.json'), res);
   return res;
+}
+// ── 범위 밖 변경의 주인 판정(개선안 20261130153320_INC) ──
+const KEEP_MINE = /^(nscm-fe|nscm-be|\.claude|tools\/VibeManager)\//i;              // 화면 ID 가 경로에 있어도 빼지 않는 곳
+const SCREEN_ID = /^[A-Z]{2,5}\d{3,4}[A-Z]?(_\d{1,2})?$/;
+const slash = s => String(s || '').replace(/\\/g, '/');
+/** 경로에 그 화면 ID 가 있는가. DMF0043 은 DMF0043_02 경로와 맞지 않고 DMF0014_이름.xlsx 와 맞음 */
+function hasScreen(p, id) { return new RegExp(`(^|[^A-Z0-9])${id}(?![A-Z0-9])(?!_\\d{1,2}(?![A-Z0-9]))`).test(slash(p).toUpperCase()); }
+/** 조치 구간(t0~t1)에 돌던 다른 화면의 체인 [{ screen, chain, from, to }]. 끝 기록이 없으면 기록한 프로세스가 살아 있을 때만 셈. evs = 시험용 사건 목록 */
+function otherChains(screen, t0, t1, evs) {
+  const own = String(screen || '').toUpperCase(); const open = new Map(), all = [];
+  try {
+    if (!evs) { if (!orchEv) return []; orchEv.init(P().vibeDir); evs = orchEv.tail(20 * 1024 * 1024); }
+    for (const e of evs) {
+      if (!e || !/^(chain\.start|step\.start|chain\.end)$/.test(e.type) || (e.type !== 'chain.end' && !(e.ms <= t1))) continue;
+      const id = String(e.screen || '').toUpperCase(); if (!SCREEN_ID.test(id) || id === own) continue;
+      const key = `${id}|${e.runId || e.wb || ''}`; const cur = open.get(key);
+      if (e.type === 'chain.end') { if (cur) { cur.to = e.ms; open.delete(key); } continue; }
+      if (cur) cur.pid = e.pid; else { const c = { screen: id, chain: String(e.chain || e.chainLabel || '실행'), from: e.ms, to: 0, pid: e.pid }; open.set(key, c); all.push(c); }
+    }
+  } catch (ex) { errlog.note('orch-agent', 'otherChains', ex); return []; }
+  return all.filter(c => (c.to ? c.to >= t0 : state.pidAlive(Number(c.pid))));
+}
+/** 범위 밖 변경을 파일 단위로 나눔. 수정 도구 경로와 명령 글에 없고, 경로에 다른 화면 체인의 ID 가 있는 파일만 others. 나머지는 mine(사용자 확인) */
+function judgeOutside(o) {
+  const root = slash(o.root).toLowerCase().replace(/\/+$/, '') + '/'; const writes = (o.writes || []).map(w => slash(w).toLowerCase()).map(w => (w.startsWith(root) ? w.slice(root.length) : w));
+  const cmds = (o.cmds || []).join('\n').toLowerCase(); const own = String(o.screen || '').toUpperCase(); const mine = [], by = new Map();
+  for (const f of o.outside || []) {
+    const g = slash(f), low = g.toLowerCase(), base = low.split('/').pop();
+    const touched = !base || writes.some(w => w === low || w.endsWith('/' + low) || low.endsWith('/' + w.replace(/^\.\//, '')) || w.replace(/^\.\//, '') === low) || cmds.includes(base);
+    const c = touched || KEEP_MINE.test(g) || (own && hasScreen(g, own)) ? null : (o.chains || []).find(x => hasScreen(g, x.screen));
+    if (!c) { mine.push(g); continue; }
+    const k = `${c.screen} ${c.chain}`; if (!by.has(k)) by.set(k, { screen: c.screen, chain: c.chain, files: [] }); by.get(k).files.push(g);
+  }
+  return { mine, others: [...by.values()] };
 }
 /** 사건 조치에서 바뀐 tools/Harness·tools/E2E·tools/Docs 파일을 조치 전 사본으로 되돌린다 */
 function revert(incId) {
@@ -243,7 +278,7 @@ function runClaude(prompt, opts) {
     const p = P(); opts = opts || {};
     const model = wbModel() || p.claudeModel || '';
     const logDir = path.join(p.vibeDir, 'logs'); fs.mkdirSync(logDir, { recursive: true });
-    const logF = path.join(logDir, `${stampFile()}_claude_orch.log`); let ws = null; try { ws = fs.createWriteStream(logF); } catch { ws = null; }
+    const logF = path.join(logDir, `${stampFile()}${opts.wave ? `_${String(opts.wave).replace(/[^A-Za-z0-9]/g, '')}` : ''}_claude_orch.log`); /* 2026-11-30 같이 도는 반영은 같은 초에 시작하므로 안 번호를 붙임 */ let ws = null; try { ws = fs.createWriteStream(logF); } catch { ws = null; }
     const args = ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--permission-mode', opts.permissionMode || cfg.agentPermissionMode || 'acceptEdits', '--allowedTools', opts.allowedTools || ALLOWED_TOOLS];
     if (model) args.push('--model', model);
     if (opts.resume) args.push('--resume', opts.resume);
@@ -256,9 +291,10 @@ function runClaude(prompt, opts) {
     catch (e) { say('note', { text: `claude 실행 실패: ${e.message}` }); return resolve({ ok: false, why: e.message, text: '', log: '' }); }
     if (ws) try { ws.write(`$ ${p.claude} ${args.join(' ')}\n--- prompt ---\n${String(prompt).slice(0, 4000)}\n--- output ---\n`); } catch { }
     // 개선안 20261120094530_REVIEW_3(사용자 승인 2026-11-20): 끝 기록에 결과 줄 수신(hasResult), 마지막 stream 줄 종류(lastType), 중지 주체(stoppedBy)를 남긴다
-    const t0 = Date.now(); let buf = '', text = '', result = null, session = '', errTail = [], killed = false, lastType = ''; const tools = [];
+    const t0 = Date.now(); let buf = '', text = '', result = null, session = '', errTail = [], killed = false, lastType = ''; const tools = [], writes = [], cmds = []; // writes = 수정 도구의 파일 경로, cmds = 명령 글(개선안 20261130153320_INC)
     const run = { stoppedBy: '' };                                    // stop() 이 '중지 요청' 또는 'VS Code 종료' 를 넣는다
-    if (current) { current.child = child; current.run = run;
+    if (opts.wave) waveRuns.set(opts.wave, { child, run }); // 병렬 반영(2026-11-30): 자리 1개 안에서 여러 실행. 중지는 전부 끊음
+    if (current && !opts.wave) { current.child = child; current.run = run;
       // 진행 중인 응답에 추가 지시를 넣는다(Workbench 의 '지금 보내기'와 같은 방식 · 결과가 나온 뒤에는 넣을 수 없다)
       current.inject = t => { if (result) return false; try { child.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text: String(t) }] } }) + '\n'); say('user', { text: `(추가 지시) ${t}` }); return true; } catch { return false; } }; }
     evt('claude.start', { wb: 0, screen: opts.screen || '', source: 'orch', label: String(opts.label || '').slice(0, 140), childPid: child.pid || null, harness: true, model });
@@ -270,7 +306,7 @@ function runClaude(prompt, opts) {
       else if (j.type === 'assistant' && j.message && Array.isArray(j.message.content)) {
         for (const c of j.message.content) {
           if (c.type === 'text' && c.text) { text += c.text + '\n'; say('text', { text: c.text }); }
-          else if (c.type === 'tool_use') { const inp = c.input || {}; tools.push(String(c.name || '')); say('tool', { name: c.name, text: String(inp.file_path || inp.command || inp.pattern || inp.path || '').slice(0, 200) }); }
+          else if (c.type === 'tool_use') { const inp = c.input || {}; tools.push(String(c.name || '')); if (/^(Edit|Write|NotebookEdit)$/.test(c.name)) writes.push(String(inp.file_path || inp.notebook_path || '')); else if (/^(Bash|PowerShell)$/.test(c.name)) cmds.push(String(inp.command || '')); say('tool', { name: c.name, text: String(inp.file_path || inp.command || inp.pattern || inp.path || '').slice(0, 200) }); }
         }
       }
       else if (j.type === 'result') { result = j; if (j.session_id) session = j.session_id; try { child.stdin.end(); } catch { } }
@@ -281,19 +317,24 @@ function runClaude(prompt, opts) {
     child.on('error', e => errTail.push(`spawn 실패: ${e.message}`));
     // 2026-11-23 사용자: 실행 룰 A-13(누락 0 안에서 가장 빠르게)을 모든 VMO AI 호출 앞에 붙임
     let ruleNote = ''; try { ruleNote = require('./run-rule').NOTE + '\n\n'; } catch (ex) { errlog.note('orch-agent', 'runRule', ex); }
+    // 2026-11-30 사용자: VMO, 다른 세션이 작업 중인 것까지 확인하면서 보완. 지금 고치는 파일 목록을 모든 VMO 요청 앞에 붙임(orch-busy.js, 끄기 orch.busyCheck false)
+    try { ruleNote += require('./orch-batch').note(); } catch (ex) { errlog.note('orch-agent', 'batchNote', ex); } // 보완 묶음 절차(2026-11-30)
+    try { ruleNote += require('./orch-busy').note({ root: p.root, vibeDir: p.vibeDir }); } catch (ex) { errlog.note('orch-agent', 'busyNote', ex); }
     try { child.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text: ruleNote + prompt }] } }) + '\n'); } catch { }
     child.on('close', code => {
-      clearTimeout(timer); if (buf.trim()) handle(buf); if (ws) try { ws.end(`\n--- exit ${code} ---\n`); } catch { }
+      if (opts.wave) waveRuns.delete(opts.wave); clearTimeout(timer); if (buf.trim()) handle(buf); if (ws) try { ws.end(`\n--- exit ${code} ---\n`); } catch { }
       const rel = path.relative(p.root, logF);
       evt('claude.end', { childPid: child.pid || null, wb: 0, screen: opts.screen || '', source: 'orch', label: String(opts.label || '').slice(0, 140), exit: code, ms_run: Date.now() - t0, anyOutput: !!text, hasResult: !!result, lastType: lastType.slice(0, 80), stoppedBy: run.stoppedBy, resultError: !!(result && result.is_error), session, stderrTail: errTail.join(' | ').slice(0, 800), log: rel, costUsd: result && result.total_cost_usd != null ? Number(result.total_cost_usd) : null, turns: result ? result.num_turns || 0 : 0, timedOut: killed });
-      resolve({ tools, ok: code === 0 && !!result && !result.is_error && !killed, code, timedOut: killed, stoppedBy: run.stoppedBy, lastType, text: text || (result && result.result) || '', result, session, log: rel, stderr: errTail.join(' | '), ms: Date.now() - t0, costUsd: result && result.total_cost_usd != null ? Number(result.total_cost_usd) : null, turns: result ? result.num_turns || 0 : 0 });
+      resolve({ tools, writes, cmds, ok: code === 0 && !!result && !result.is_error && !killed, code, timedOut: killed, stoppedBy: run.stoppedBy, lastType, text: text || (result && result.result) || '', result, session, log: rel, stderr: errTail.join(' | '), ms: Date.now() - t0, costUsd: result && result.total_cost_usd != null ? Number(result.total_cost_usd) : null, turns: result ? result.num_turns || 0 : 0 });
     });
   });
 }
 
 const attFile = () => path.join(orchDir(), 'agent_attempts.json');
 function attempts(sig) { return (readJson(attFile(), {})[sig] || []).filter(x => Date.now() - x < 14 * 86400000).length; }
-function noteAttempt(sig) { const h = readJson(attFile(), {}); h[sig] = (h[sig] || []).filter(x => Date.now() - x < 14 * 86400000).concat([Date.now()]); writeJson(attFile(), h); }
+function noteAttempt(sig) { const h = readJson(attFile(), {}); h[sig] = (h[sig] || []).filter(x => Date.now() - x < 14 * 86400000).concat([Date.now()]); writeJson(attFile(), h); return h[sig][h[sig].length - 1]; }
+/** 개선안 20261130215843_VISION: 방금 적은 시도 1회를 뺌(창 종료로 끊긴 조치) */
+function dropAttempt(sig, ms) { const h = readJson(attFile(), {}); const a = h[sig] || []; const i = a.lastIndexOf(ms); if (i < 0) return; a.splice(i, 1); if (a.length) h[sig] = a; else delete h[sig]; writeJson(attFile(), h); }
 
 async function claudeAction(inc, extra, manual) {
   if (!manual) {
@@ -303,14 +344,22 @@ async function claudeAction(inc, extra, manual) {
     const hour = runTimes.filter(t => Date.now() - t < 3600000).length;
     if (hour >= cfg.agentMaxPerHour) { act(inc.id, { status: 'open' }, `시간당 에이전트 호출 상한 ${cfg.agentMaxPerHour}회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)`); return; }
   }
-  runTimes.push(Date.now()); noteAttempt(inc.sig);
+  runTimes.push(Date.now()); const attMs = noteAttempt(inc.sig);
   act(inc.id, { status: 'acting' }, 'Claude 조치 시작(원인 확인)');
   say('start', { id: inc.id, text: `${inc.rule} ${inc.ruleName} · ${inc.screen || '공통'} — ${inc.title}` });
-  const snap = snapshot(inc.id);
+  const actT0 = Date.now(); const snap = snapshot(inc.id);
   const r = await runClaude(buildPrompt(inc, extra), { screen: inc.screen, label: `${inc.rule} ${inc.title}` });
   const df = diffAfter(snap); const out = lastJsonBlock(r.text); try { writeJson(path.join(snap.dir, 'after.json'), Object.assign({}, df, { log: r.log || '' })); } catch { } // 2026-11-20 되돌리기에서 AI 편집만 거꾸로 적용(orch-undo.js)
   const files = [...df.changed, ...df.created.map(x => `${x}(신규)`), ...df.deleted.map(x => `${x}(삭제)`)];
   const meta = { log: r.log, sec: Math.round(r.ms / 1000), turns: r.turns, costUsd: r.costUsd, files };
+  // 개선안 20261130215843_VISION: 창 종료로 끊긴 조치(결과 줄 없음)는 실패로 세지 않음. 사건은 열림, 시도 1회 원복, 호출한 drain 이 대기열 맨 앞에 다시 넣음(반환 'interrupted')
+  //   실례 2026-11-30 21:50:00 claude.end exit 1, stoppedBy 'VS Code 종료', hasResult false 가 사람 확인 + 시도 1회로 기록됨. 반영 쪽 같은 처리 = orch-improve.js
+  if (!r.ok && r.stoppedBy === 'VS Code 종료' && !r.result) {
+    dropAttempt(inc.sig, attMs);
+    act(inc.id, { status: 'open', snap: files.length ? inc.id : undefined }, '창 종료로 끊김, 창이 다시 열리면 이어서', meta);
+    say('end', { id: inc.id, ok: false, text: '조치 끊김(창 종료)' });
+    return 'interrupted';
+  }
   // 개선안 20261119193539_REVIEW_2: exit≠0 이어도 결과 JSON 이 있으면 그 결과로 처리하고 종료 상태는 기록만 한다(결과를 낸 뒤 종료 단계에서 끊긴 경우)
   const exitNote = (!r.ok && out) ? `exit ${r.code}${r.timedOut ? '(시간 초과)' : ''}${r.result ? '' : ' · result 줄 없음'}` : '';
   if (!out) {
@@ -321,8 +370,13 @@ async function claudeAction(inc, extra, manual) {
   let status = /^(resolved|need-user|proposal)$/.test(out.status) ? out.status : 'need-user';
   const notes = [];
   // 조치 중에 다른 작업(다른 창의 CheckList · 다른 세션)이 파일을 바꿀 수 있다 → 에이전트가 쓰기 도구(Edit·Write·Bash)를 쓴 경우에만 범위 밖 변경으로 보고 사용자 확인을 요구한다
-  const wrote = (r.tools || []).some(nm => /^(Edit|Write|NotebookEdit|Bash)$/.test(nm));
-  if (df.outside && df.outside.length) { if (wrote) { status = 'need-user'; notes.push(`허용 범위 밖 파일 변경 ${df.outside.length}개: ${df.outside.slice(0, 8).join(', ')}`); } else notes.push(`조치 중 다른 작업이 바꾼 파일 ${df.outside.length}개(에이전트는 쓰기 도구를 쓰지 않음)`); }
+  // 개선안 20261130153320_INC: 파일 단위 판정. 동시에 돌던 다른 화면 체인이 쓴 파일은 빼고 화면, 체인, 파일을 기록에 남김(judgeOutside)
+  const wrote = (r.tools || []).some(nm => /^(Edit|Write|NotebookEdit|Bash|PowerShell)$/.test(nm));
+  if (df.outside && df.outside.length) { if (wrote) {
+    const jo = judgeOutside({ outside: df.outside, writes: r.writes, cmds: r.cmds, screen: inc.screen, root: P().root, chains: otherChains(inc.screen, actT0, Date.now()) });
+    for (const o of jo.others) notes.push(`다른 작업(${o.screen} ${o.chain})이 바꾼 파일 ${o.files.length}개: ${o.files.slice(0, 8).join(', ')}`);
+    if (jo.mine.length) { status = 'need-user'; notes.push(`허용 범위 밖 파일 변경 ${jo.mine.length}개: ${jo.mine.slice(0, 8).join(', ')}`); }
+  } else notes.push(`조치 중 다른 작업이 바꾼 파일 ${df.outside.length}개(에이전트는 쓰기 도구를 쓰지 않음)`); }
   if (df.outside === null) notes.push('범위 밖 변경 감지 미실행(git status 실패)');
   let propId = ''; let autoProp = { ok: false, why: '' };
   if (out.proposal && out.proposal.title) {
@@ -335,6 +389,8 @@ async function claudeAction(inc, extra, manual) {
     const wn = autoProp.ok ? '자동 반영 순서 대기' : `승인 대기${autoProp.why ? ': ' + autoProp.why : ''}`;
     notes.push(a.id ? `개선안 등록 ${a.id}(${wn})` : `같은 개선안이 이미 있음 ${a.dup}(${a.status}${autoProp.ok ? ', 자동 반영 순서 대기' : ''})`);
   }
+  // 개선안 20261130142048_INC: 사건 조치 결과의 followups 도 개선안으로 등록(종전 = 사건 파일 안에만 남음). 사건 상태, proposal 연결, 담당은 바꾸지 않음
+  try { const fc = { id: inc.id }; require('./orch-batch').takeFollowups(out, fc, require('./orch-improve'), { incident: inc.id }); for (const h of fc.history || []) notes.push(h.what); } catch (ex) { errlog.note('orch-agent', 'followups', ex); }
   if (exitNote) notes.push(`결과 JSON 뒤 비정상 종료(${exitNote})`);
   // need-user 계약(개선안 20261126103110_SELF): 사용자 행동 기록 없이 need-user 면 열린 일 장부가 담당 VMO 로 이어 감
   if (status === 'need-user' && !propId && !String(out.next_for_user || '').trim()) notes.push('사용자 행동 기록 없음, 열린 일 장부 담당 VMO');
@@ -360,13 +416,16 @@ let notifier = null;
 function notify(inc, what) { try { if (notifier) notifier(inc, what); } catch (ex) { errlog.note('orch-agent', 'notify', ex); } }
 
 async function drain() {
-  if (busy) return; busy = true;
+  if (busy || disposed) return; busy = true;
   try {
-    while (queue.length) {
-      const job = queue.shift(); saveQueue(); loadCfg();
-      const inc = watch.get(job.id); if (!inc) continue;
-      if (!job.manual && inc.status !== 'open') continue;
-      current = { id: inc.id, child: null, t0: Date.now(), ctx: { screens: [inc.screen].filter(Boolean), texts: [inc.title || '', inc.sig || '', inc.rule || ''].filter(Boolean) } }; // 2026-11-23 ctx = 작업 중 입력 관련 판정 자료
+    while (queue.length && !disposed) {
+      const job = queue.shift(); loadCfg(); let cut = false;
+      const inc = watch.get(job.id); if (!inc) { saveQueue(); continue; }
+      if (!job.manual && inc.status !== 'open') { saveQueue(); continue; }
+      // 개선안 20261130215843_VISION: 기다리는 사이 풀린 사건은 manual 이어도 시작하지 않음(R12 20261130_205745 resolved 21:49:18 뒤 21:50:04 조치 시작). 풀린 사건을 사람이 누른 실행은 enqueue 가 열림으로 바꿔 둠
+      if (/^(resolved|closed)$/.test(inc.status)) { saveQueue(); say('note', { text: `${inc.id} 은 기다리는 사이 ${inc.status}. 조치하지 않음` }); continue; }
+      current = { id: inc.id, child: null, t0: Date.now(), manual: !!job.manual, extra: job.extra || '', ctx: { screens: [inc.screen].filter(Boolean), texts: [inc.title || '', inc.sig || '', inc.rule || ''].filter(Boolean) } }; // 2026-11-23 ctx = 작업 중 입력 관련 판정 자료
+      saveQueue(); // 개선안 20261130215843_VISION: current 를 정한 뒤 저장해야 실행 중 사건이 파일에 남음
       try {
         if (!job.manual && cfg.enabled === false) continue; // VMO 꺼짐 = 자동 조치 없음(사건 탭의 에이전트 버튼으로 직접 실행은 가능)
         if (!job.manual && await codeAction(inc)) continue;
@@ -380,17 +439,20 @@ async function drain() {
           else if (hd) watch.update(inc.id, hd, null);
           continue;
         }
-        await claudeAction(inc, job.extra, job.manual);
+        cut = (await claudeAction(inc, job.extra, job.manual)) === 'interrupted';
       } catch (e) { act(inc.id, { status: 'need-user' }, `조치 중 오류: ${e.message}`); say('note', { text: `조치 오류 ${inc.id}: ${e.message}` }); }
-      finally { current = null; }
+      finally { current = null; if (cut) queue.unshift(job); saveQueue(); } // 끝난 사건은 파일에서 빠지고 끊긴 사건은 맨 앞에 남음
     }
   } finally { busy = false; setTimeout(pumpAsk, 80); }
 }
 /** 사건을 조치 대기열에 넣는다. manual = 사용자가 사건 탭에서 직접 실행(횟수·시간당 상한을 보지 않는다) */
 // 2026-11-20: 대기열을 파일에 남긴다(.vibe/orch/agent_queue.json). 종전 메모리만 → 창 다시 로드 때 자가 복구가 넘긴 사건(R14 20261120_160650)이 사라져 진단되지 않음. init 이 되살림
-function saveQueue() { try { writeJson(path.join(orchDir(), 'agent_queue.json'), queue.map(q => ({ id: q.id, manual: q.manual, extra: q.extra })).concat(current && current.id ? [{ id: current.id, manual: false, extra: '', running: true }] : [])); } catch (ex) { errlog.note('orch-agent', 'saveQueue', ex); } }
-function restoreQueue() { const a = readJson(path.join(orchDir(), 'agent_queue.json'), []); let n = 0; for (const q of Array.isArray(a) ? a : []) { const inc = watch.get(q.id); if (!inc || /^(resolved|closed|ignored)$/.test(inc.status)) continue; if (inc.status === 'acting') watch.update(q.id, { status: 'open' }, { by: 'VMO', what: '창 다시 로드 뒤 에이전트 대기열 되살림(조치 중이던 사건 다시 진단)' }); if (enqueue(q.id, !!q.manual, q.extra || '')) n++; } return n; }
-function enqueue(id, manual, extra) { if (queue.some(q => q.id === id) || (current && current.id === id)) return false; queue.push({ id, manual: !!manual, extra: extra || '' }); saveQueue(); setTimeout(drain, 50); return true; }
+function saveQueue() { try { writeJson(path.join(orchDir(), 'agent_queue.json'), queue.map(q => ({ id: q.id, manual: q.manual, extra: q.extra })).concat(current && current.id ? [{ id: current.id, manual: !!current.manual, extra: current.extra || '', running: true }] : [])); } catch (ex) { errlog.note('orch-agent', 'saveQueue', ex); } }
+// 개선안 20261201150350_SELF: 지금 조치 중인 사건(current)은 건너뜀. 종전 = 실행 중 사건도 열림으로 바뀌어 조치 중 올린 개선안이 담당(handler)을 붙임. 이전 창이 남긴 running 은 current 가 아니므로 되살림
+function restoreQueue() { const a = readJson(path.join(orchDir(), 'agent_queue.json'), []); let n = 0; for (const q of Array.isArray(a) ? a : []) { if (current && current.id === q.id) continue; const inc = watch.get(q.id); if (!inc || /^(resolved|closed|ignored)$/.test(inc.status)) continue; if (inc.status === 'acting') watch.update(q.id, { status: 'open' }, { by: 'VMO', what: '창 다시 로드 뒤 에이전트 대기열 되살림(조치 중이던 사건 다시 진단)' }); if (enqueue(q.id, !!q.manual, q.extra || '')) n++; } return n; }
+function enqueue(id, manual, extra) { if (queue.some(q => q.id === id) || (current && current.id === id)) return false; if (manual) reopenForManual(id); queue.push({ id, manual: !!manual, extra: extra || '' }); saveQueue(); setTimeout(drain, 50); return true; }
+/** 개선안 20261130215843_VISION: 풀린 사건을 사람이 사건 탭에서 실행하면 열림으로 바꾼 뒤 시작(restoreQueue 는 풀린 사건을 넣지 않음) */
+function reopenForManual(id) { const inc = watch.get(id); if (inc && /^(resolved|closed)$/.test(inc.status)) act(id, { status: 'open' }, `사건 탭에서 직접 실행. ${inc.status} → open`); }
 /** 2026-11-26 에이전트 탭 대화의 질문과 답을 파일로 남긴다(.vibe/orch/answers/<시각>.md · index.jsonl). 반환 = 저장소 기준 경로 또는 '' */
 function saveAnswer(q, r) {
   try {
@@ -469,7 +531,10 @@ let held = null;
 function reserve(id, opts) { if (busy) return null; if (!(opts && opts.manual)) { const L = aiLimit(); if (L.stop) { limitNote(L, 'VMO 자동 반영'); return null; } } busy = true; current = { id, child: null, t0: Date.now(), reserved: true }; held = { id, cur: current }; return held; }
 /** 자리 놓기. 잡은 표만 놓는다 */
 function release(tok) { if (!tok || held !== tok) return false; held = null; if (current === tok.cur) current = null; busy = false; setTimeout(drain, 50); setTimeout(pumpAsk, 120); return true; }
-function stop(by) { if (current && current.child) { if (current.run && !current.run.stoppedBy) current.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(current.child.pid), '/T', '/F']); } catch { } say('note', { text: '중지 요청' }); return true; } return false; }
+const waveRuns = new Map(); // 병렬 반영 중인 실행(안 번호 → { child, run })
+function stop(by) {
+  if (waveRuns.size) { for (const w of waveRuns.values()) { if (w.run && !w.run.stoppedBy) w.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(w.child.pid), '/T', '/F']); } catch { } } say('note', { text: `중지 요청(병렬 ${waveRuns.size}건)` }); return true; }
+  if (current && current.child) { if (current.run && !current.run.stoppedBy) current.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(current.child.pid), '/T', '/F']); } catch { } say('note', { text: '중지 요청' }); return true; } return false; }
 
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function feedList() { return feed.slice(); }
@@ -477,7 +542,7 @@ function status() { loadCfg(); return { on: cfg.enabled !== false, mode: cfg.age
 
 /** opts: paths()(root·vibeDir·claude·claudeModel) · serverSvc · loadQuick()(quick.json 항목 배열) · notify(inc, what) */
 function init(opts) {
-  if (started) return; started = true;
+  if (started) return; started = true; disposed = false;
   getPaths = opts.paths; serverSvc = opts.serverSvc || null; loadQuick = opts.loadQuick || null; notifier = opts.notify || null;
   loadCfg(); pruneSnaps(); try { require('./orch-ledger').init({ paths: getPaths, serverSvc }); } catch (ex) { errlog.note('orch-agent', 'ledgerInit', ex); }
   watch.on((inc, isNew) => {
@@ -488,8 +553,8 @@ function init(opts) {
     if (isNew && !inc.notice && inc.rule !== 'R15' && LG().observing(inc.rule)) { try { watch.update(inc.id, {}, { by: 'VMO', what: `${inc.rule} 관찰 모드: 에이전트 조치하지 않음(오판 확정 뒤 개선안 반영 완료 때까지 · Health S14)` }); } catch (ex) { errlog.note('orch-agent', 'observe', ex); } return; }
     if (isNew && !((inc.rule === 'R13' || inc.rule === 'R14') && !inc.notice)) enqueue(inc.id, false);
   });
-  setTimeout(() => { try { const n = restoreQueue(); if (n) say('note', { text: `창 다시 로드 뒤 에이전트 진단 대기열 ${n}건 되살림` }); } catch (ex) { errlog.note('orch-agent', 'restoreQueue', ex); } }, opts.restoreDelayMs != null ? opts.restoreDelayMs : 5000); // 2026-11-20
+  setTimeout(() => { try { const n = restoreQueue(); if (n) say('note', { text: `창 다시 로드 뒤 에이전트 진단 대기열 ${n}건 되살림` }); } catch (ex) { errlog.note('orch-agent', 'restoreQueue', ex); } drain(); }, opts.restoreDelayMs != null ? opts.restoreDelayMs : 5000); // 2026-11-20
 }
-function dispose() { started = false; stop('VS Code 종료'); }
+function dispose() { started = false; disposed = true; stop('VS Code 종료'); }
 
-module.exports = { saveAnswer, aiLimit, SKILL_NOTE, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, buildPrompt, snapshot, diffAfter, codeAction, DEF, runClaude, withLock, reserve, release, say, gitDirty, loadCfg, ALLOWED_TOOLS, paths: () => P() };
+module.exports = { saveAnswer, aiLimit, SKILL_NOTE, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, buildPrompt, snapshot, diffAfter, otherChains, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, say, gitDirty, loadCfg, ALLOWED_TOOLS, paths: () => P() };

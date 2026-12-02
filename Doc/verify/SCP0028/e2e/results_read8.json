@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 병합\\ 셀\\ 입력·Delete·원값\\ 복원\\(H3·F5·D1·F3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 셀\\ 편집\\ 표시·값\\ 유지\\(A2·F6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 텍스트\\ 부분\\ 삭제·Insert\\ 행\\ Div\\ 변경\\(E6·D1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 셀\\ 키\\ 입력\\(E6\\)\\ —\\ 한글\\ IME\\ 첫\\ 글자·콤보\\ 자동완성(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 병합\\ 셀\\ 입력·Delete·원값\\ 복원\\(H3·F5·D1·F3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 정렬·필터\\ 상태\\ Insert\\(D6\\)·붙여넣기\\ 후보\\ 외\\(F3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 조회\\ 전\\ 합계·기간\\ 이상값·정렬\\ Copy\\(A10·N1·K1\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,7 +116,7 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
@@ -133,7 +127,7 @@
               ],
               "tests": [
                 {
-                  "timeout": 448715,
+                  "timeout": 447860,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,30 +137,21 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 41019,
+                      "duration": 39889,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        },
-                        {
                           "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(grantPermissions), 시험 1개가 이어 씀\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:52:24.742Z",
+                      "startTime": "2026-12-01T11:40:44.740Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0028-verif-e668a-력·Delete·원값-복원-H3·F5·D1·F3--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -174,11 +159,11 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-dc25d2993e5358852810",
               "file": "_verify.spec.ts",
-              "line": 2474,
+              "line": 2842,
               "column": 7
             },
             {
-              "title": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)",
+              "title": "조회 전 합계·기간 이상값·정렬 Copy(A10·N1·K1)",
               "ok": true,
               "tags": [
                 "verify"
@@ -195,49 +180,33 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 14467,
+                      "duration": 10331,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        },
-                        {
-                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:56:10.630Z",
+                      "startTime": "2026-12-01T11:41:28.128Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0028-verify-텍스트-부분-삭제·Insert-행-Div-변경-E6·D1--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-b870addd09aef4a424c6",
+              "id": "d557cdbda6ec1bc6afb1-bab272b9e28907025ed6",
               "file": "_verify.spec.ts",
-              "line": 2516,
+              "line": 2898,
               "column": 7
             },
             {
-              "title": "셀 편집 표시·값 유지(A2·F6)",
+              "title": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 300000,
+                  "timeout": 420000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -247,90 +216,29 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 17099,
+                      "duration": 24373,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        },
-                        {
                           "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(grantPermissions), 시험 1개가 이어 씀\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:59:29.100Z",
+                      "startTime": "2026-12-01T11:41:42.174Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0028-verify-셀-편집-표시·값-유지-A2·F6--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-d2b5963597660eed3d01",
+              "id": "d557cdbda6ec1bc6afb1-10e5da0a25462fe153a1",
               "file": "_verify.spec.ts",
-              "line": 3041,
-              "column": 7
-            },
-            {
-              "title": "셀 키 입력(E6) — 한글 IME 첫 글자·콤보 자동완성",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 240000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 26228,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] fran.d.k: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        },
-                        {
-                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T18:02:51.656Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read8\\artifacts\\_verify-정합검증-SCP0028-verify-셀-키-입력-E6-—-한글-IME-첫-글자·콤보-자동완성-chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-67df523cf44dea0f9d00",
-              "file": "_verify.spec.ts",
-              "line": 3755,
+              "line": 3496,
               "column": 7
             }
           ]
@@ -340,9 +248,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:52:23.543Z",
-    "duration": 859703.305,
-    "expected": 4,
+    "startTime": "2026-12-01T11:40:43.413Z",
+    "duration": 87492.26000000001,
+    "expected": 3,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

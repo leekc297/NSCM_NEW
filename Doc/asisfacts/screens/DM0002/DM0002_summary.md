@@ -106,14 +106,19 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetSpdTitle | InitSpread:272, InitSpread:296, InitSpread:342 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
-| CreateSheetHeaderColumn | InitSpread:273, InitSpread:297, InitSpread:343 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
-| GetCheckedListValue | InitControls:197, InitControls:202, FindData:365, FindData:366, GetSpdTitle:814, InitControls:275, InitControls:292 | CString.GetCheckedListValue | CODE |
+| GetCheckedListValue | InitControls:275, InitControls:292, InitControls:197, InitControls:202, FindData:365, FindData:366, GetSpdTitle:814 | CString.GetCheckedListValue | CODE |
+| GetSpdTitle | InitSpread:342, InitSpread:272, InitSpread:296 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| CreateSheetHeaderColumn | InitSpread:343, InitSpread:273, InitSpread:297 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
 | SaveData | SaveButton:335, btnButtonList_UsrButtonList_Click_Detected:796 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:506 |
+| this | Load | Form_Load | .ctor:160 |
 | this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:118 |
 | this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:158 |
 | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:213 |
@@ -137,30 +142,25 @@
 | this.btnLeft | Click | btnLeft_Click | InitializeComponent:254 |
 | this | Load | TitleSetForm_Load | InitializeComponent:267 |
 | this | SizeChanged | TitleSetForm_SizeChanged | InitializeComponent:268 |
-| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
-| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:506 |
-| this | Load | Form_Load | .ctor:160 |
 
 ## 6. 컨트롤 (84개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 19 | layoutControlItem1, lblDivision, layoutControlItem2, lblItemType, layoutControlItem4, lblDivision, Team, lblEndCustomer, lblSalesSite, layoutControlItem1, layoutControlItem1, layoutControlItem3, layoutControlItem1, lblDivision, Team … |
-| UsrCheckedList | 10 | clbDivision, clbItemType, clbDivision, clbTeam, clbSalesSite, clbEndCustomer, clbDivision, clbScmSite, clbTeam, clbEndCustomer |
-| EmptySpaceItem | 8 | emptySpaceItem1, emptySpaceItem3, emptySpaceItem1, emptySpaceItem3, emptySpaceItem4, emptySpaceItem2, emptySpaceItem2, emptySpaceItem1 |
-| UsrLayoutControl | 7 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl1, usrLayoutControl2 |
-| LayoutControlGroup | 7 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup1, layoutControlGroup2 |
-| UsrButtonList | 6 | btnButtonList, btnButtonList, btnButtonList, usrButtonList2, usrButtonList1, btnButtonList |
-| FpSpread | 6 | spdMain, spdMain, spdMain, spdBase, spdUser, spdMain |
-| SheetView | 6 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdBase_Sheet1, spdUser_Sheet1, spdMain_Sheet1 |
+| LayoutControlItem | 19 | layoutControlItem1, lblDivision, Team, lblDivision2, lblScmSite, lblProject, layoutControlItem2, layoutControlItem1, lblDivision, layoutControlItem2, lblItemType, layoutControlItem4, lblDivision, Team, lblEndCustomer … |
+| UsrCheckedList | 10 | clbDivision, clbScmSite, clbTeam, clbEndCustomer, clbDivision, clbItemType, clbDivision, clbTeam, clbSalesSite, clbEndCustomer |
+| EmptySpaceItem | 8 | emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem3, emptySpaceItem1, emptySpaceItem3, emptySpaceItem4, emptySpaceItem2 |
+| UsrLayoutControl | 7 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1 |
+| LayoutControlGroup | 7 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1 |
+| UsrButtonList | 6 | btnButtonList, btnButtonList, btnButtonList, btnButtonList, usrButtonList2, usrButtonList1 |
+| FpSpread | 6 | spdMain, spdMain, spdMain, spdMain, spdBase, spdUser |
+| SheetView | 6 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdBase_Sheet1, spdUser_Sheet1 |
 | UsrConditionPanel | 4 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
-| TextBox | 3 | txtItemID, txtProject, txtItemID |
+| TextBox | 3 | txtItemID, txtItemID, txtProject |
 | Panel | 3 | pnlBottom, pnlCenter, pnlCenterButton |
 | Button | 2 | btnRight, btnLeft |
+| UsrMultiLineEditor | 1 | txtProject |
 | UsrTextBox | 1 | txtSearch |
 | SplitContainer | 1 | splMain |
-| UsrMultiLineEditor | 1 | txtProject |
 
 ## 7. 확인 필요 (0건)
 | 줄 | 메서드 | 값 | 상태 | 비고 |
@@ -186,7 +186,7 @@
 ## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
 - 코드에서 생성하는 시트: ItemPopup, MasterChg Popup, OwnerInfo, Base, User
-- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumn@InitSpread:273, CreateSheetHeaderColumn@InitSpread:297, CreateSheetHeaderColumn@InitSpread:343
+- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumn@InitSpread:343, CreateSheetHeaderColumn@InitSpread:273, CreateSheetHeaderColumn@InitSpread:297
 - 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSheet
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

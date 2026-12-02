@@ -3,10 +3,10 @@
  "scope": "Div 40",
  "codes": [
   "DELETE",
-  "EDIT",
-  "SEARCH",
+  "SAVE",
   "INSERT",
-  "SAVE"
+  "SEARCH",
+  "EDIT"
  ],
  "asis_buttons": [
   {

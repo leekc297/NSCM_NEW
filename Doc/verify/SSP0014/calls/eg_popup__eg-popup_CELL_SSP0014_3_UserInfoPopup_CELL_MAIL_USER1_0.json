@@ -1,0 +1,41 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 297,
+  "at": "2026-12-01T11:48:29.469Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0014 #3 UserInfoPopup CELL:MAIL_USER1"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
+  "status": 200,
+  "rows": 7711,
+  "dur": 475,
+  "at": "2026-12-01T11:48:33.971Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0014 #3 UserInfoPopup CELL:MAIL_USER1"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "USER_CHECK",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/USER_CHECK/call-proc",
+  "postData": "{\"userId\":\"eunjin.choi^sethlee^ZZ_E2E_BAD_KEY\"}",
+  "status": 200,
+  "rows": 3,
+  "dur": 119,
+  "at": "2026-12-01T11:48:36.677Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0014 #3 UserInfoPopup CELL:MAIL_USER1"
+ }
+]

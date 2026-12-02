@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 120,
+  "at": "2026-12-01T12:05:28.458Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SCP0028 #0 SCM0002_ShipmentLotSizePopup BTN:btnDelete"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 111,
+  "at": "2026-12-01T12:05:29.935Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SCP0028 #0 SCM0002_ShipmentLotSizePopup BTN:btnDelete"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 135,
+  "at": "2026-12-01T12:05:31.301Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SCP0028 #0 SCM0002_ShipmentLotSizePopup BTN:btnDelete"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 128,
+  "at": "2026-12-01T12:05:32.673Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SCP0028 #0 SCM0002_ShipmentLotSizePopup BTN:btnDelete"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 125,
+  "at": "2026-12-01T12:05:34.038Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CORNERS SCP0028 #0 SCM0002_ShipmentLotSizePopup BTN:btnDelete"
+ }
+]

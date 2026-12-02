@@ -17,7 +17,7 @@ const P = () => getPaths();
 const vDir = () => path.join(P().vibeDir, 'orch', 'vision');
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const readText = (f, max) => { try { const t = fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); return max ? t.slice(0, max) : t; } catch { return ''; } };
-const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-vision', 'writeJson', e); return false; } }; // 2026-11-27 개선안 20261127212408_SELF: 쓰기 일시 실패 재시도(fs-retry.js)
+const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 1), 'utf8'); return true; } catch (e) { errlog.note('orch-vision', 'writeJson', e); return false; } }; // 2026-11-27 개선안 20261127212408_SELF: 쓰기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const two = n => String(n).padStart(2, '0');
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
@@ -186,8 +186,9 @@ function buildPrompt(c) {
     '마지막 출력은 JSON 코드 블록 1개다.',
     require('./orch-improve').IMPACT_RULE,
     require('./orch-improve').VERIFY_RULE,
+    require('./orch-proptarget').FIELDS_RULE,
     '```json',
-    '{ "summary": "3문장 이내", "purposes": [ { "purpose": "", "source": "근거 문서", "verdict": "맞음|어긋남|미확인", "evidence": "수치와 출처" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L1|L2|L3|L4", "levelWhy": "", "evidence": "수치와 출처 파일", "targets": ["바꿀 파일 경로"], "before_after": "변경 전 → 변경 후", "verify": "검증 명령과 반영 전 값 → 반영 뒤 기대값", "rollback": "되돌리는 방법", "sig": "같은 안을 가릴 짧은 서명", "plain": { "what": "", "risk": "", "undo": "" } } ] }',
+    '{ "summary": "3문장 이내", "purposes": [ { "purpose": "", "source": "근거 문서", "verdict": "맞음|어긋남|미확인", "evidence": "수치와 출처" } ], "proposals": [ { "title": "", "impact": "core|fix", "level": "L1|L2|L3|L4", "levelWhy": "", "evidence": "수치와 출처 파일", "targets": ["바꿀 파일 경로"], "newFiles": [], "deletes": [], "before_after": "변경 전 → 변경 후", "verify": "검증 명령과 반영 전 값 → 반영 뒤 기대값", "rollback": "되돌리는 방법", "sig": "같은 안을 가릴 짧은 서명", "plain": { "what": "", "risk": "", "undo": "" } } ] }',
     '```',
     '',
     '[목적]', ...purposeDocs().map(d => `--- ${d.src}\n${d.text}`),

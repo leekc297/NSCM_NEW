@@ -1,0 +1,43 @@
+{
+  "id": "20261201231052_INC",
+  "at": "2026-12-01T23:10:52+09:00",
+  "ms": 1796134252099,
+  "source": "incident",
+  "status": "pending",
+  "sig": "사건 조치의 범위 밖 변경 판정에서 실행 중 체인과 ene 가 쓰는 실행 기록 파일을 에이전트 변경으로 세지 않음",
+  "title": "사건 조치의 범위 밖 변경 판정에서 실행 중 체인과 E2E 가 쓰는 실행 기록 파일을 에이전트 변경으로 세지 않음",
+  "evidence": "orch-agent.js:126-137 judgeOutside, 111 otherChains 가 자기 화면 제외, 378 need-user 로 바꿈, 398 autoGo 는 status proposal 만. 사건 20261201_202530: 범위 밖 15개가 Doc/e2e/_run.acct.<pid>.json. 사건 20261201_215920: Doc/gen/SCP0028/FULLRUN.md, Doc/e2e/_run.acct.10216.json. 두 조치 로그의 도구 호출에서 이 파일 이름 0건. 쓰는 곳 = workbench.js:1289,1310 과 tools/E2E/lib/langacct.ts:73-77. 두 사건 모두 개선안이 있는데 need-user 로 알림이 감",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_orch_agent.js"
+  ],
+  "before_after": "전: 경로에 다른 화면 ID 가 있을 때만 다른 작업으로 봄. 후: 다음 파일은 조치 구간에 돌던 체인이 1개 이상 있고(자기 화면 체인 포함) writes 와 cmds 에 파일 이름이 없고 cmds 에 run_verify, checklist_run, row_run, e2e_suite, eg_chain, playwright test 의 실행 명령(python, node, npx 로 부름)이 없을 때만 실행 기록으로 빼고 notes 에 적음: Doc/e2e/_run.acct.<숫자>.json, 자기 화면 체인의 Doc/gen/<화면ID>/FULLRUN.md. 이 밖의 파일과 KEEP_MINE 경로, 체인이 없는 구간은 종전대로 사용자 확인",
+  "verify": "t_orch_agent.js 에 두 사건의 실제 파일 목록(15개, 5개)과 체인 구간 재현 = 남는 파일 0개. 체인 없음, 명령 글에 파일 이름 있음, cmds 에 row_run.py 실행 있음, 자기 화면 analysis.json(108줄 시험) = 사용자 확인 그대로. 11-30 표본 8건(130줄) 결과 확인: SYS0001 표본은 FULLRUN.md 만큼 남는 수가 줄므로 기대값을 같은 근거로 고침. node tools/VibeManager/test/t_orch_agent.js, test/run_all.js",
+  "rollback": "orch-agent.js, t_orch_agent.js 백업본 복원",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "20261130153320_INC 반영 뒤 같은 판정이 2건 다시 남(20261201_202530_R4_SCP0028, 20261201_215920_R4_SCP0028). 같은 규칙 오판 2건 이상",
+  "incident": "20261201_215920_R4_SCP0028",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-agent.js",
+        "fn": "judgeOutside"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident.update",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

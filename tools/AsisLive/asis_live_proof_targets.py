@@ -53,7 +53,16 @@ def kind(reason):
     return "그 밖", "미분류", ""
 
 
+def prev_rows(path, ids):
+    """기존 출력 파일에서 지정 화면이 아닌 행"""
+    if not os.path.exists(path): return []
+    with open(path, encoding="utf-8-sig", newline="") as fi: return [r for r in csv.DictReader(fi) if r.get("menu_id") and r["menu_id"] not in ids]
+
+
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전 화면 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
     src = P("Doc", "verify", "_proof_backlog_detail_by_screen.csv")
     if not os.path.exists(src): print("[ERROR] %s 없음. proof_backlog.py 먼저" % src); return 3
@@ -72,14 +81,17 @@ def main():
         mid = r["menu_id"]
         st = "런처 제외 화면" if mid in excl else ("런처 기본 실행 " + (live.get(mid) or "없음"))
         agg[(mid, r["bucket"][:3], k, who, op, st)] += n; per[mid][k] += n
-    out = P("Doc", "asislive", "_proof_live_targets.csv")
-    with open(out, "w", encoding="utf-8-sig", newline="") as fo:
-        w = csv.writer(fo); w.writerow(["menu_id", "bucket", "kind", "owner", "launcher_op", "launcher_state", "count"])
-        for key, n in sorted(agg.items()): w.writerow(list(key) + [n])
+    out = P("Doc", "asislive", "_proof_live_targets.csv"); outs = P("Doc", "asislive", "_proof_live_targets_summary.csv")
     kinds = [k for k, _, _, _ in KINDS] + ["그 밖"]
-    with open(P("Doc", "asislive", "_proof_live_targets_summary.csv"), "w", encoding="utf-8-sig", newline="") as fo:
-        w = csv.writer(fo); w.writerow(["menu_id"] + kinds + ["합계"])
-        for mid in sorted(per): w.writerow([mid] + [per[mid][k] for k in kinds] + [sum(per[mid].values())])
+    cols = ["menu_id", "bucket", "kind", "owner", "launcher_op", "launcher_state", "count"]; cols2 = ["menu_id"] + kinds + ["합계"]
+    det = [list(key) + [n] for key, n in sorted(agg.items())]
+    summ = [[mid] + [per[mid][k] for k in kinds] + [sum(per[mid].values())] for mid in sorted(per)]
+    if ids:                                                   # 2026-12-01 화면 지정 실행 = 그 화면 행만 바꾸고 나머지 화면 행은 유지(asis_live_msg_cover.py 와 같은 방식)
+        det = sorted([[r.get(c) or "" for c in cols] for r in prev_rows(out, ids)] + det, key=lambda r: r[0])
+        summ = sorted([[r.get(c) or 0 for c in cols2] for r in prev_rows(outs, ids)] + summ, key=lambda r: r[0])
+    for fn, head, body in ((out, cols, det), (outs, cols2, summ)):
+        with open(fn, "w", encoding="utf-8-sig", newline="") as fo:
+            w = csv.writer(fo); w.writerow(head); w.writerows(body)
     if sum(agg.values()) != total: print("[ERROR] 합계 불일치 %d ≠ %d" % (sum(agg.values()), total)); return 1
     tk = collections.Counter(); tw = collections.Counter()
     for (mid, b, k, who, op, st), n in agg.items(): tk[k] += n; tw[who] += n

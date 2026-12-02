@@ -1,0 +1,8 @@
+{"t":1796011992844,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 내용 검사: 빠진 항목, 근거, 문장 규칙 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py check DMF0020 --part design\n","cls":"cmd"}}
+{"t":1796011993337,"m":{"type":"out","stream":"task","text":"== DMF0020 design 검사: 고칠 것 0건 (AS-IS 항목 150, TO-BE 항목 136)\n","cls":""}}
+{"t":1796011993376,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-13-12_DMF0020_43_UI____________________________.log\n","cls":"ok"}}
+{"t":1796011993636,"m":{"type":"fb","state":"step","id":7,"no":6,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796011993650,"m":{"type":"out","stream":"task","text":"✅ [6/7] 설계 내용 검사 — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796011993654,"m":{"type":"out","stream":"task","text":"\n── [7/7] UI 설계서 Excel\n","cls":"cmd"}}
+{"t":1796011993659,"m":{"type":"fb","state":"step","id":7,"no":7,"status":"RUN"}}
+{"t":1796011993706,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build DMF0020 --part design\n","cls":"cmd"}}

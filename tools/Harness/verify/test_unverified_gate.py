@@ -73,5 +73,20 @@ chk('회차 점검: 닫힌 행 0 → 반복 끝', j['continue'] == 0)
 rc, o = g(); chk('게이트: 열린 행 있음 → rc 1 + 행별 시도 횟수', rc == 1 and 'V-w3' in o and '시도 0회' in o)
 wled([dict(L[0], result='PASS'), dict(L[1]), dict(L[2], result='FAIL')])
 rc, o = g(); chk('게이트: 원장에서 판정 난 행 = 닫힘 → 열린 행 0 → 통과', rc == 0, o.strip()[:120])
+# T824(2026-12-02 SSP0005 T-9c47fb04): DB MODE 가이드 행
+for f in ('unverified_worklist.csv', 'unverified_worklist.json'):
+    try: os.remove(os.path.join(vd, f))
+    except OSError: pass
+G = [{'row_id': 'T-9c47fb04', 'source': 'TRACE', 'rule_id': 'X-LOC', 'target': 'filterCalls', 'result': 'ERROR'}, {'row_id': 'V-w9', 'source': 'RULE', 'rule_id': 'B4', 'target': 't9', 'result': 'ERROR'}]
+wled(G); sv_scope = U.repair_scope; U.repair_scope = lambda: 'DB_ONLY'
+gt = [dict(G[0], **{'class': '대조표사유', 'actor': '가이드', 'remedy': ''}), dict(G[1], **{'class': '검사기공백', 'actor': '엔진', 'remedy': ''})]
+m = U.worklist_sync(mid, gt, G, {'mode': 'full', 'at': 'T9'})
+rc, o = g(); chk('T824 가이드 행, FE 가이드 없음 → 열린 행으로 셈', m['open'] == 2 and rc == 1 and 'T-9c47fb04' in o)
+open(os.path.join(vd, 'FE_GUIDE_20261202_0354.md'), 'w', encoding='utf-8').write('대조표 2행(T-9c47fb04)')
+rc, o = g(); chk('T824 FE 가이드 있어도 다른 열린 행이 있으면 rc 1, 가이드 행은 목록에 없음', rc == 1 and 'V-w9' in o and 'T-9c47fb04' not in o)
+wled([G[0], dict(G[1], result='PASS')])
+rc, o = g(); chk('T824 DB MODE, FE 가이드 있음 → 통과, 미검증 그대로라고 보고', rc == 0 and 'T-9c47fb04' in o and '미검증 그대로' in o, o.strip()[:120])
+rows_, _ = U.wl_read(mid); chk('T824 가이드 행 판정은 ERROR, 상태는 열림 그대로', rows_[0]['state'] == 'open' and rows_[0]['result'] == 'ERROR')
+U.repair_scope = lambda: 'DB_FE'; rc, o = g(); chk('T824 UI/DB MODE → 열린 행으로 셈', rc == 1 and 'T-9c47fb04' in o); U.repair_scope = sv_scope
 shutil.rmtree(vd)
 print('ALL PASS' if ok else 'SOME FAIL')

@@ -1,0 +1,11 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,small_class_label_name,large_class_label_name,default_flag,user_selectable_flag,division_id,valid_yn,created_by,creation_date,last_updated_by,last_update_date,attribute1,attribute2,attribute3,attribute4,attribute5,attribute6,attribute7,attribute8,attribute9,attribute10,input_tp_cd
+DMF0044,MDF Reports,SalesAmt_LOC,Sales Amt.(LOC),30,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2019-09-04 13:04:39,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,SalesAmt_KRW,Sales Amt.(KRW),10,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2019-09-04 13:04:39,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,RTF_SYS_RP_ENG,RTF[R+P] Energy (MWH),100,,,Y,Y,82,Y,choiya2,2020-12-11 17:39:16,jssbae,2024-09-03 14:05:03,,,,,,,,,,,S
+DMF0044,MDF Reports,RTF_SYS_RP_CELL,RTF[R+P]Cell,90,,,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-05-12 13:24:08,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,RTF_SYS_RP_CAR,RTF[R+P]Car,80,,,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-05-12 13:24:08,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,RTF_SYS_RP,RTF[R+P],75,,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-05-12 13:24:08,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,SalesAmt_USD,Sales Amt.(USD),70,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-02-06 13:40:47,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,LOC,Unit Price(LOC),65,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-01-14 11:14:56,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,Business_Plan,Business_Plan,42,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-01-20 12:57:20,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S
+DMF0044,MDF Reports,MKT_FCST,MKT_FCST[R+P],41,,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2020-06-17 15:19:11,chano0612,2023-07-05 14:43:30,,,,,,,,,,,S

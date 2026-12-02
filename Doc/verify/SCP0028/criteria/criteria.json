@@ -1,6 +1,6 @@
 {
  "menu_id": "SCP0028",
- "at": "2026-11-25 02:48:39",
+ "at": "2026-12-01 20:14:42",
  "ledger": "Doc/verify/SCP0028/verify_ledger.csv",
  "ledger_rows": 1073,
  "elements": 76,
@@ -24,10 +24,10 @@
  "live_links": 135,
  "live_wait": 79,
  "ai": {
-  "calls": 37,
-  "cached": 0,
+  "calls": 0,
+  "cached": 37,
   "failed": 0,
-  "cost": 13.34594,
+  "cost": 0.0,
   "nochange": 0
  },
  "batches": 37

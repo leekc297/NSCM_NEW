@@ -1,10 +1,10 @@
 {
  "schema": "vibe-result/1",
- "ts": "2026-11-25T02:15:44+09:00",
+ "ts": "2026-12-01T22:54:48+09:00",
  "producer": "run_verify",
  "id": "SCP0028",
  "skip_e2e": false,
- "started": "2026-11-25 00:56:02",
+ "started": "2026-12-01 20:09:04",
  "state": "completed",
  "verdict": "fail",
  "issues": [
@@ -15,7 +15,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-25 02:10"
+     "ref": "E2E @trace @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -27,7 +27,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify 입력 검증 @11-25 02:10"
+     "ref": "E2E @verify 입력 검증 @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -39,7 +39,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify 입력 검증 @11-25 02:10"
+     "ref": "E2E @verify 입력 검증 @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -51,7 +51,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:10"
+     "ref": "E2E @verify @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -63,7 +63,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @verify @11-25 02:10"
+     "ref": "E2E @verify @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -75,7 +75,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-25 02:10"
+     "ref": "E2E @trace @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -87,7 +87,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-25 02:10"
+     "ref": "E2E @trace @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -207,19 +207,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @snap 팝업 @11-25 02:10"
-    }
-   ],
-   "grade": "hard"
-  },
-  {
-   "id": "T-b3755ed5",
-   "class": "A1",
-   "msg": "PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP",
-   "evidence": [
-    {
-     "kind": "exec",
-     "ref": "AI 검토(근거 확인)"
+     "ref": "E2E @snap 팝업 @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -315,7 +303,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-25 02:10"
+     "ref": "E2E @trace @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -543,7 +531,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @trace @11-25 02:10"
+     "ref": "E2E @trace @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -615,7 +603,7 @@
    "evidence": [
     {
      "kind": "exec",
-     "ref": "E2E @eg-popup @11-25 02:10"
+     "ref": "E2E @eg-popup @12-01 22:53"
     }
    ],
    "grade": "hard"
@@ -625,34 +613,33 @@
   "검사기 회귀 오라클 위반 — Doc/verify/SCP0028/_regress_report.md 확인(검사기 결함 재발 가능성)"
  ],
  "summary": {
-  "rows": 1858,
-  "PASS": 920,
-  "FAIL": 51,
-  "판정필요": 21,
-  "미검증": 71,
-  "해당없음": 795,
+  "rows": 1887,
+  "PASS": 1020,
+  "FAIL": 50,
+  "판정필요": 22,
+  "미검증": 16,
+  "해당없음": 779,
   "AI판단만_강등": 0,
   "grade": {
-   "기계": 1295,
-   "없음(미검증)": 71,
-   "없음(판정 대기)": 21,
+   "기계": 1390,
    "사람": 2,
-   "기계(상속·집계)": 453,
-   "출처 미기록": 12,
-   "AI 작성·인용 확인": 4
+   "없음(판정 대기)": 22,
+   "기계(상속·집계)": 445,
+   "없음(미검증)": 16,
+   "출처 미기록": 12
   },
-  "fail_listed": 51,
+  "fail_listed": 50,
   "coverage": {
    "rules": 89,
-   "measured": 663,
-   "not_run_error": 73,
-   "na": 258,
+   "measured": 727,
+   "not_run_error": 61,
+   "na": 245,
    "suspect_na100": []
   }
  },
  "docs": {
-  "CheckList": "Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_CheckList_v18.xlsx",
-  "ActionItemList": "Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_ActionItemList_v18.xlsx"
+  "CheckList": "Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_CheckList_v20.xlsx",
+  "ActionItemList": "Doc/UI_CHECKLIST/SCP0028_ShipmentLotSize_ActionItemList_v20.xlsx"
  },
  "evidence": [
   {
@@ -664,5 +651,5 @@
    "ref": "Doc/verify/SCP0028/e2e_results.json"
   }
  ],
- "note": "문서 단계 재개(--resume-docs 2026-11-25 02:12:40) — E2E·판정은 원 실행 2026-11-25 00:56:02 결과⚠ 경고(오류 아님): 검사기 회귀 오라클 위반 — Doc/verify/SCP0028/_regress_report.md 확인(검사기 결함 재발 가능성)"
+ "note": "문서 단계 재개(--resume-docs 2026-12-01 22:54:10) — E2E·판정은 원 실행 2026-12-01 20:09:04 결과⚠ 경고(오류 아님): 검사기 회귀 오라클 위반 — Doc/verify/SCP0028/_regress_report.md 확인(검사기 결함 재발 가능성)"
 }

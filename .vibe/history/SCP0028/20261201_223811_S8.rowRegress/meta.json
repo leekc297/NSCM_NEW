@@ -1,0 +1,21 @@
+{
+  "id": "SCP0028",
+  "task": "S8.rowRegress",
+  "scope": "none",
+  "note": "row_run.py SCP0028 --regress auto",
+  "start": "2026-12-01T22:38:11+09:00",
+  "end": "2026-12-01T22:54:08+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "chain",
+  "label": "퇴행 확인 — 이번 해소에서 row_run 이 돈 시험만 행 제한 없이 1회, 판정이 나 있던 행이 미검증으로 바뀌었는지",
+  "text": "",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261201_200901",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-01T22-38-11_SCP0028_16_________________row_run_________________1__________________________.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -1,0 +1,930 @@
+[
+ {
+  "eg": "EG382",
+  "screen": "SSP0014",
+  "target": "메뉴 트리",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SSP0014",
+  "target": "Division 후보",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "후보 = 메뉴 권한 그룹의 부문 권한(USE_YN Y) 40",
+  "actual": "후보 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M×MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "자동 선택",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "단일 권한 → 40",
+  "actual": "40",
+  "asis": "DM-65",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG368",
+  "screen": "SSP0014",
+  "target": "조회 행 범위",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "행 Division ⊆ 권한 40",
+  "actual": "7710행 Division 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG007",
+  "screen": "SSP0014",
+  "target": "권한 범위 조회",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "조회 결과 = 권한 Div 범위(40)",
+  "actual": "7710행 · Division 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "건수 = 원장 대조는 facts_auth_db 후처리",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SSP0014",
+  "target": "메뉴 트리",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SSP0014",
+  "target": "Division 후보",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "후보 = 메뉴 권한 그룹의 부문 권한(USE_YN Y) 40",
+  "actual": "후보 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M×MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "자동 선택",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "단일 권한 → 40",
+  "actual": "40",
+  "asis": "DM-65",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG368",
+  "screen": "SSP0014",
+  "target": "조회 행 범위",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "행 Division ⊆ 권한 40",
+  "actual": "7710행 Division 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG007",
+  "screen": "SSP0014",
+  "target": "권한 범위 조회",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "조회 결과 = 권한 Div 범위(40)",
+  "actual": "7710행 · Division 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "건수 = 원장 대조는 facts_auth_db 후처리",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/40/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SSP0014",
+  "target": "메뉴 트리",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SSP0014",
+  "target": "Division 후보",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "후보 = 메뉴 권한 그룹의 부문 권한(USE_YN Y) 81_HM",
+  "actual": "후보 81_HM",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M×MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "자동 선택",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "단일 권한 → 81_HM",
+  "actual": "81_HM",
+  "asis": "DM-65",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "이전 세션 잔존",
+  "ctx": "SSP/40/SSP Viewer→SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "이전 계정 Div 잔존 0",
+  "actual": "이전 40 · 이번 81_HM",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG368",
+  "screen": "SSP0014",
+  "target": "조회 행 범위",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "행 Division ⊆ 권한 81_HM",
+  "actual": "20행 Division 81_HM",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG007",
+  "screen": "SSP0014",
+  "target": "권한 범위 조회",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "조회 결과 = 권한 Div 범위(81_HM)",
+  "actual": "20행 · Division 81_HM",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "건수 = 원장 대조는 facts_auth_db 후처리",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SSP0014",
+  "target": "메뉴 트리",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SSP0014",
+  "target": "Division 후보",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "후보 = 메뉴 권한 그룹의 부문 권한(USE_YN Y) 40,81,82 · AS-IS 필터 ATTRIBUTE3 <> 'EE'(Doc/asisfacts/db/modules/dbo.UP_FX_GetCommonDataList.sql:342 @Code=MyDivision) 로 EE 제외",
+  "actual": "후보 40,81,82",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M×MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "자동 선택",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "후보 안의 값(40,81,82)",
+  "actual": "40",
+  "asis": "DM-65",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "이전 세션 잔존",
+  "ctx": "SSP/81/SSP Planner→SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "이전 계정 Div 잔존 0",
+  "actual": "이전 81_HM · 이번 40",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG368",
+  "screen": "SSP0014",
+  "target": "조회 행 범위",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "행 Division ⊆ 권한 40,81,82,EE",
+  "actual": "7710행 Division 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG007",
+  "screen": "SSP0014",
+  "target": "권한 범위 조회",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "조회 결과 = 권한 Div 범위(40,81,82,EE)",
+  "actual": "7710행 · Division 40",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "건수 = 원장 대조는 facts_auth_db 후처리",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/81/SSP Viewer",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG382",
+  "screen": "SSP0014",
+  "target": "메뉴 트리",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "그룹 2개 중 메뉴 권한 1개 → 노출",
+  "actual": "트리에 있음",
+  "asis": "SCM_ADM_USER_GR_MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG366",
+  "screen": "SSP0014",
+  "target": "Division 후보",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "후보 = 메뉴 권한 그룹의 부문 권한(USE_YN Y) 82",
+  "actual": "후보 82",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M×MNU_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "자동 선택",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "단일 권한 → 82",
+  "actual": "82",
+  "asis": "DM-65",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG365",
+  "screen": "SSP0014",
+  "target": "이전 세션 잔존",
+  "ctx": "SSP/81/SSP Viewer→SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "이전 계정 Div 잔존 0",
+  "actual": "이전 40 · 이번 82",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG368",
+  "screen": "SSP0014",
+  "target": "조회 행 범위",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "행 Division ⊆ 권한 82",
+  "actual": "1792행 Division 82",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG007",
+  "screen": "SSP0014",
+  "target": "권한 범위 조회",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "조회 결과 = 권한 Div 범위(82)",
+  "actual": "1792행 · Division 82",
+  "asis": "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M",
+  "note": "건수 = 원장 대조는 facts_auth_db 후처리",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "SAVE 버튼 조회 전",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) SAVE 있음 → 진입 직후 자동 Div 권한으로 노출(GAPPI-15·CR-070)",
+  "actual": "툴바 단추 조회 전 노출 · 조회 후 노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "INSERT 버튼 조회 전",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) INSERT 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG374",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG411",
+  "screen": "SSP0014",
+  "target": "DELETE 버튼 조회 전",
+  "ctx": "SSP/82/SSP Planner",
+  "result": "PASS",
+  "expected": "계정 그룹 버튼 권한 합집합(Division ALL·복수·미지정 — useTabBtnPermissions) DELETE 없음 → 비노출(CR-070)",
+  "actual": "툴바 단추 조회 전 비노출 · 조회 후 비노출",
+  "asis": "PKG_NSCM_UI_COM_AUTH.PR_GET_MNU_BTN_AUTH_DIV · CR-070",
+  "note": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ }
+]

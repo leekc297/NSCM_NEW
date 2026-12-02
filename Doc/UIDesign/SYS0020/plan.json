@@ -1,0 +1,79 @@
+{
+ "id": "SYS0020",
+ "name": "SMS Setup",
+ "menuPath": "Admin > System > SMS Setup (메뉴 ID SCM0007)",
+ "route": "admin/system/sms-setup",
+ "asisId": "SCM0007",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 16:20",
+ "fp": "6739d1acea40dfd8",
+ "captures": [
+  {
+   "file": "captures/SYS0020.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0020.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsCategoryGrid.module.scss",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsCategoryGrid.tsx",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsContentDialog.tsx",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsDialog.module.scss",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsMessageGrid.tsx",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsReceiverPanel.tsx",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsSetupForm.module.scss",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsSetupForm.tsx",
+  "nscm-fe/features/admin/src/pages/sms-setup/components/SmsTabGrid.module.scss",
+  "nscm-fe/features/admin/src/pages/sms-setup/index.ts",
+  "nscm-fe/features/admin/src/pages/sms-setup/sms-setup.constants.ts",
+  "nscm-fe/features/admin/src/pages/sms-setup/sms-setup.types.ts",
+  "nscm-fe/features/admin/src/pages/sms-setup/sms-setup.util.ts",
+  "nscm-fe/features/admin/src/pages/sms-setup/SmsSetup.module.scss",
+  "nscm-fe/features/admin/src/pages/sms-setup/SmsSetup.tsx",
+  "nscm-fe/features/admin/src/pages/sms-setup/useSmsSetupStore.ts"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/sms-setup",
+ "docs": [
+  "Doc/asisfacts/screens/SCM0007/SCM0007_summary.md",
+  "Doc/asislive/SCM0007/latest.json",
+  "Doc/verify/SCM0007/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_GROUP.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_GROUP_LIST.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SCM0007.P_SCM0007_SAVE_RECIPIENT_SMS_ASSIGN.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SCM0007.P_SCM0007_GET_RECIPIENT_SMS_ASSIGN.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST.sql",
+  "Doc/UIDesign/SYS0020/facts/procs/PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_MESSAGE_HIST.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0020.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 15,
+  "E": 17,
+  "S": 15,
+  "B": 5,
+  "P": 1,
+  "M": 15,
+  "L": 13
+ },
+ "tobeCounts": {
+  "W": 15,
+  "B": 15,
+  "G": 4,
+  "M": 14,
+  "E": 39,
+  "P": 1,
+  "R": 12
+ },
+ "wiring": 15,
+ "noSource": []
+}

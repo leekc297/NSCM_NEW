@@ -421,9 +421,9 @@
 | checkValidN0 | dtChkSite.Rows[0] | packer_item_id_suffix, company_id, division_id, site_id |
 | checkValidN6 | row | VALID_YN, ORG_TO_YYYYMMDD, DIVISION_ID, SCM_SITE_ID, PROJECT_CODE, ITEM_ID |
 | clbDivision_SelectedIndexChanged | UserInfoContext.Current | NowGroupID |
+| FindData | UserInfoContext.Current | NowGroupID |
 | FindData | dtFromCaller.Rows[0] | biz_type, operation_group, DIVISION_ID, BOD_ID, FROM_SITE, TO_SITE, ITEM_ID, ORIGIN_FROM_DIVISION_ID |
 | FindData | dr | division_id, from_site, to_site, transport_mode, bod_id |
-| FindData | UserInfoContext.Current | NowGroupID |
 | InitControls | UserInfoContext.Current | NowGroupID |
 | InitSheet | _dtTitleSet.Rows[0] | LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME |
 | InitSheet | spdUser.Sheets[0].Columns | COLUMN_LABEL_NAME, USER_SORT_METHOD_CODE, SUB_TOTAL_FLAG |
@@ -445,7 +445,7 @@
 | setRowForNotEE | drPlant | CODE, OSP_YN, OPERATION_ID |
 | setRowForNotEE | dr1 | CODE, NAME |
 | setRowForNotEE | drLine | CODE |
-| SetTitleSet | svSource.Columns | SUB_TOTAL_FLAG, COLUMN_NAME, USER_SELECTABLE_FLAG, SORT_ORDER_NO, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME, COLUMN_LABEL_NAME, SORT_METHOD_CODE, USER_SORT_METHOD_CODE |
+| SetTitleSet | svSource.Columns | SUB_TOTAL_FLAG, USER_SELECTABLE_FLAG, SORT_ORDER_NO, COLUMN_NAME, LARGE_CLASS_LABEL_NAME, SMALL_CLASS_LABEL_NAME, COLUMN_LABEL_NAME, SORT_METHOD_CODE, USER_SORT_METHOD_CODE |
 | SetTitleSet | svTarget.Columns | COLUMN_NAME, COLUMN_LABEL_NAME, SMALL_CLASS_LABEL_NAME, LARGE_CLASS_LABEL_NAME, SORT_METHOD_CODE, SORT_ORDER_NO, USER_SORT_METHOD_CODE, USER_SELECTABLE_FLAG |
 | SpdMain_CellClick | c | code |
 | SpdMain_CellClick | drRow | CODE, NAME, NAME2 |
@@ -462,11 +462,11 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetCheckedListValue | getDivision:36, FindData:233, FindData:232, FindData:224, InitControls:212, InitControls:217, FindData:331, FindData:242 | CString.GetCheckedListValue | CODE |
+| GetSpdTitle | InitSpread:270, InitSpread:259, InitSpread:157, InitSpread:258, InitSpread:283, InitSpread:145 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| CreateSheetHeaderColumn | InitSpread:271, InitSpread:260, InitSpread:158, InitSpread:259, InitSpread:284, InitSpread:146 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
+| GetCheckedListValue | InitControls:212, InitControls:229, InitControls:175, InitControls:180, FindData:327, getDivision:36, FindData:233, FindData:232 | CString.GetCheckedListValue | CODE |
+| SaveData | SaveButton:298, btnButtonList_UsrButtonList_Click_Detected:648, btnButtonList_UsrButtonList_Click_Detected:325, btnButtonList_UsrButtonList_Click_Detected:647, SaveButton:262, btnButtonList_UsrButtonList_Click_Detected:622, SaveButton:289, btnButtonList_UsrButtonList_Click_Detected:671 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
 | SetSheetHeaderColumn | InitSpread:190, InitSpread:254, InitSpread:220 | SpreadInfo.SetSheetHeaderColumn | ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, PROGRAM_ID, SHEET_NAME, UPPERCASE_APPLY_FLAG, VALID_YN, VISIBLE_FLAG |
-| SaveData | btnButtonList_UsrButtonList_Click_Detected:325, SaveButton:298, btnButtonList_UsrButtonList_Click_Detected:647, SaveButton:262, btnButtonList_UsrButtonList_Click_Detected:622, SaveButton:289, btnButtonList_UsrButtonList_Click_Detected:671, btnButtonList_UsrButtonList_Click_Detected:402 | PersonalSettingPopup.SaveData | DefaultGroupID, Default_GroupID, Language, TimeZone, USER_ID |
-| GetSpdTitle | InitSpread:157, InitSpread:258, InitSpread:259, InitSpread:283, InitSpread:145, InitSpread:270 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
-| CreateSheetHeaderColumn | InitSpread:158, InitSpread:259, InitSpread:260, InitSpread:284, InitSpread:146, InitSpread:271 | SpreadInfo.CreateSheetHeaderColumn | CELL_COMBO_DATA_TYPE, CELL_CONTROL_OBJECT_TYPE_CODE, COLUMN_LABEL_NAME, COLUMN_NAME, COLUMN_WIDTH, DATA_MAX_LENGTH, DATA_SCALE_NUMBER, FIXED_FLAG, HORIZONTAL_ALIGN_CODE, LARGE_CLASS_LABEL_NAME, PROGRAM_ID, SHEET_NAME, SMALL_CLASS_LABEL_NAME, UPPERCASE_APPLY_FLAG, VALID_YN |
 | OnOpen_Click | btnOpen_Click:219 | ExcelUploadForm.OnOpen_Click | error_count, success_count |
 | OnSave_Click | btnOK_Click:223 | ExcelUploadForm2.OnSave_Click | ERR_MESSAGE |
 | GetChanges | SaveData_Row:493 | FPExtensions.GetChanges | ROW_ID |
@@ -475,6 +475,35 @@
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:118 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:158 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:213 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:339 |
+| this | Load | Form_Load | .ctor:154 |
+| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:506 |
+| this | Load | Form_Load | .ctor:144 |
+| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:506 |
+| this | Load | Form_Load | .ctor:144 |
+| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:171 |
+| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:225 |
+| this | Load | Form_Load | .ctor:136 |
+| dsdm | Changed | spdMain_Changed | InitEvent:209 |
+| this.usrButtonList1 | UsrButtonList_Click_Detected | usrButtonList1_UsrButtonList_Click_Detected | InitializeComponent:159 |
+| this.spdBase | CellDoubleClick | spdBase_CellDoubleClick | InitializeComponent:190 |
+| this.spdUser | RowDragMove | spdUser_RowDragMove | InitializeComponent:208 |
+| this.spdUser | RowDragMoveCompleted | spdUser_RowDragMoveCompleted | InitializeComponent:209 |
+| this.spdUser | CellDoubleClick | spdUser_CellDoubleClick | InitializeComponent:210 |
+| this.spdUser | ButtonClicked | spdUser_ButtonClicked | InitializeComponent:211 |
+| this.btnRight | Click | btnRight_Click | InitializeComponent:244 |
+| this.btnLeft | Click | btnLeft_Click | InitializeComponent:254 |
+| this | Load | TitleSetForm_Load | InitializeComponent:267 |
+| this | SizeChanged | TitleSetForm_SizeChanged | InitializeComponent:268 |
 | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:198 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:313 |
 | this | Load | Form_Load | .ctor:177 |
@@ -617,61 +646,32 @@
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:442 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:443 |
 | this | Load | Form_Load | .ctor:89 |
-| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:118 |
-| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:158 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:213 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:339 |
-| this | Load | Form_Load | .ctor:154 |
-| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
-| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:506 |
-| this | Load | Form_Load | .ctor:144 |
-| this.txtItemID | KeyDown | txtItemID_KeyDown | InitializeComponent:130 |
-| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:170 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:264 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:506 |
-| this | Load | Form_Load | .ctor:144 |
-| this.clbDivision | SelectedIndexChanged | clbDivision_SelectedIndexChanged | InitializeComponent:171 |
-| this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:225 |
-| this | Load | Form_Load | .ctor:136 |
-| dsdm | Changed | spdMain_Changed | InitEvent:209 |
 | this.btnButtonList | UsrButtonList_Click_Detected | btnButtonList_UsrButtonList_Click_Detected | InitializeComponent:241 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:313 |
-| this.usrButtonList1 | UsrButtonList_Click_Detected | usrButtonList1_UsrButtonList_Click_Detected | InitializeComponent:159 |
-| this.spdBase | CellDoubleClick | spdBase_CellDoubleClick | InitializeComponent:190 |
-| this.spdUser | RowDragMove | spdUser_RowDragMove | InitializeComponent:208 |
-| this.spdUser | RowDragMoveCompleted | spdUser_RowDragMoveCompleted | InitializeComponent:209 |
-| this.spdUser | CellDoubleClick | spdUser_CellDoubleClick | InitializeComponent:210 |
-| this.spdUser | ButtonClicked | spdUser_ButtonClicked | InitializeComponent:211 |
-| this.btnRight | Click | btnRight_Click | InitializeComponent:244 |
-| this.btnLeft | Click | btnLeft_Click | InitializeComponent:254 |
-| this | Load | TitleSetForm_Load | InitializeComponent:267 |
-| this | SizeChanged | TitleSetForm_SizeChanged | InitializeComponent:268 |
 | this | Load | Form_Load | .ctor:212 |
 
 ## 6. 컨트롤 (708개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 155 | layoutControlItem1, lblItemID, Division, layoutControlItem3, layoutControlItem1, layoutControlItem2, lblCountry, lblCity, layoutControlItem1, lblSoldTo, lblDivision, lblShipTo, layoutControlItem1, layoutControlItem2, lblDepartment … |
-| LayoutControlGroup | 91 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, Root, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 … |
+| LayoutControlItem | 155 | layoutControlItem1, lblDivision, layoutControlItem2, lblItemType, layoutControlItem1, lblDivision, Team, lblDivision2, lblScmSite, lblProject, layoutControlItem2, layoutControlItem1, lblDivision, Team, lblDivision2 … |
+| LayoutControlGroup | 91 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, Root, layoutControlGroup1, layoutControlGroup2 … |
 | UsrLayoutControl | 82 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1 … |
-| EmptySpaceItem | 67 | emptySpaceItem1, emptySpaceItem3, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem1 … |
-| UsrCheckedList | 48 | clbDivision, clbDivision, clbDivision, clbDivision, clbScmSite, clbDivision, clbCompany, clbDivision, clbScmSite, clbTeam, clbEndCustomer, clbDivision, clbScmSite, clbDivision, clbScmSite … |
-| FpSpread | 45 | spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain … |
-| SheetView | 45 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 … |
-| UsrButtonList | 44 | btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList … |
+| EmptySpaceItem | 67 | emptySpaceItem1, emptySpaceItem3, emptySpaceItem2, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem3, emptySpaceItem4, emptySpaceItem5, emptySpaceItem2, emptySpaceItem1, emptySpaceItem3, emptySpaceItem1, emptySpaceItem1 … |
+| UsrCheckedList | 48 | clbDivision, clbItemType, clbDivision, clbScmSite, clbTeam, clbEndCustomer, clbDivision, clbScmSite, clbTeam, clbEndCustomer, clbDivision, clbTeam, clbEndCustomer, clbSalesSite, clbDivision … |
+| FpSpread | 45 | spdMain, spdMain, spdMain, spdMain, spdBase, spdUser, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdMain … |
+| SheetView | 45 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdBase_Sheet1, spdUser_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 … |
+| UsrButtonList | 44 | btnButtonList, btnButtonList, btnButtonList, btnButtonList, usrButtonList2, usrButtonList1, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList, btnButtonList … |
 | UsrConditionPanel | 40 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 … |
-| UsrMultiLineEditor | 25 | txtItem, txtCity, txtCountry, txtShipTo, txtSoldTo, txtDepartment, txtItemID, txtItemID, txtProject, txtItemID, txtProject, txtItemID, txtItemID, txtLocation, txtScmSite … |
-| TextBox | 24 | txtModelId, txtItemID, txtJigName, txtProject, txtFileName, txtModelId, txtItemId, txtProject, txtReason, txtItemId, txtRequestNo, txtTitle, txtRequestor, txtRequestDeptName, txtApproval … |
-| Panel | 8 | pnlFindControl, panel1, pnlBottom, pnlCenter, pnlCenterButton, pnlBottom, pnlCenter, pnlCenterButton |
-| Button | 7 | btnCancel, btnOK, btnOpen, btnRight, btnLeft, btnRight, btnLeft |
+| UsrMultiLineEditor | 25 | txtProject, txtProject, txtItem, txtCity, txtCountry, txtShipTo, txtSoldTo, txtDepartment, txtItemID, txtItemID, txtProject, txtItemID, txtProject, txtItemID, txtItemID … |
+| TextBox | 24 | txtItemID, txtItemID, txtItemID, txtProject, txtModelId, txtItemID, txtJigName, txtProject, txtFileName, txtModelId, txtItemId, txtProject, txtReason, txtItemId, txtRequestNo … |
+| Panel | 8 | pnlBottom, pnlCenter, pnlCenterButton, pnlFindControl, panel1, pnlBottom, pnlCenter, pnlCenterButton |
+| Button | 7 | btnRight, btnLeft, btnCancel, btnOK, btnOpen, btnRight, btnLeft |
 | CheckBox | 6 | chkMonth, chkWeek, chkDay, chkMonth, chkWeek, chkDay |
 | UsrCombo | 5 | cboDivision, cboDivision, cboDivision, cboDivision, cboOperationGroup |
 | ImageList | 3 | imageList1, imageList1, imageList1 |
 | UsrTextBox | 3 | txtSoldto, txtVendorName, txtVendorCode |
-| UsrLabel | 2 | lblExcelFile, usrLabel2 |
 | SplitContainer | 2 | splMain, splMain |
+| UsrLabel | 2 | lblExcelFile, usrLabel2 |
 | ToolTip | 1 | toolTip |
 | UsrCheckBox | 1 | chkETC |
 | Splitter | 1 | splitter1 |
@@ -739,8 +739,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **HYBRID: META(프레임워크) + HARDCODED (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: Project, Capacity Allocation, CountryPopup, Customer, Department, Factory, BOD Item Master, BOD Master, ItemPopup, JIG, Location, AdjstPopup, Upload Result, Result Detail, Production Plan, Project Route, ProjectPopup, Shipment Lot Size, BOD, Shipment Plan, Request Info, Soldto, Sloc, Team, Base, User, Vendor, VersionPopup
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn@InitSpread:190, CreateSheetHeaderColumn@InitSpread:158, CreateSheetHeaderColumn@InitSpread:259, CreateSheetHeaderColumn@InitSpread:260, SetSheetHeaderColumn@InitSpread:254, CreateSheetHeaderColumn@InitSpread:284, SetSheetHeaderColumn@InitSpread:220, CreateSheetHeaderColumn@InitSpread:146, CreateSheetHeaderColumn@InitSpread:271
+- 코드에서 생성하는 시트: ItemPopup, AdjstPopup, Base, User, Project, Capacity Allocation, CountryPopup, Customer, Department, Factory, BOD Item Master, BOD Master, JIG, Location, Upload Result, Result Detail, Production Plan, Project Route, ProjectPopup, Shipment Lot Size, BOD, Shipment Plan, Request Info, Soldto, Sloc, Team, Vendor, VersionPopup
+- 메타 컬럼 생성 호출(프레임워크): CreateSheetHeaderColumn@InitSpread:271, CreateSheetHeaderColumn@InitSpread:260, SetSheetHeaderColumn@InitSpread:190, CreateSheetHeaderColumn@InitSpread:158, CreateSheetHeaderColumn@InitSpread:259, SetSheetHeaderColumn@InitSpread:254, CreateSheetHeaderColumn@InitSpread:284, SetSheetHeaderColumn@InitSpread:220, CreateSheetHeaderColumn@InitSpread:146
 - 화면이 직접 정의한 Grid 메서드(프레임워크와 이름만 같음, 내부 코드가 위 표에 전개됨): InitSheet
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |

@@ -1,0 +1,112 @@
+{
+  "id": "20261201015107_SELF",
+  "at": "2026-12-01T01:51:07+09:00",
+  "ms": 1796057467131,
+  "source": "self",
+  "status": "applied",
+  "sig": "ene_shard.py durations 가 total 과 구간 시간을 함께 더해 지난 소요가 실제보다 크게 나옴",
+  "title": "e2e_shard.py durations() 가 total 과 구간 시간을 함께 더해 지난 소요가 실제보다 크게 나옴",
+  "evidence": "tools/Harness/verify/e2e_shard.py:357 sum(ms 값 전부). CHKSPEED 진단(2026-12-01 01:35, work_CHKSPEED_diag.json): 합 197.1분, total 만 더하면 76.3분, 실측 41.2분. 배정 순서 영향과 단축 시간은 미측정",
+  "targets": [
+    "tools/Harness/verify/e2e_shard.py"
+  ],
+  "before_after": "전: total, login, open, search, wait, body 를 모두 더함. 후: ms.total 이 있으면 total 만, 없으면 종전 합. 일 크기 기준이 같은 값을 쓰는 곳을 함께 확인. 20261130182303_SELF, 20261201013552_SELF, 20261130233509_VISION_2 가 같은 파일을 고치므로 그 뒤에 함",
+  "verify": "e2e_shard.py --selftest 와 SCP0005 _test_timing.jsonl 로 전후 합계, 배정 결과(시험 수 같음) 대조. CheckList 는 실행하지 않음",
+  "rollback": "e2e_shard.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T14:21:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T14:22:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:17:35), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1421"
+    },
+    {
+      "at": "2026-12-01T14:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T14:45:05+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_agent.js 실패: exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082)"
+    },
+    {
+      "at": "2026-12-01T14:45:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T14:45:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-01 14:23:26 반영 전: 측정 스크립트 '시험 137 지난 소요 합(분) 295.5', --selftest 'ALL PASS' rc0 → 14:23:53 반영 뒤: '시험 137 지난 소요 합(분) 104.7', --selftest 'ALL PASS' rc0, ast.parse 'syntax ok', 0x08 0개, CRLF 0 → 0 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-01T14-22-54_20261201015107SELF_claude_orch.log",
+      "sec": 88,
+      "costUsd": 0.8522198,
+      "files": [
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_112040",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796102493283,
+  "autoFp": "4117cba48a",
+  "applyStartMs": 1796102573774,
+  "verifyJudge": {
+    "at": "2026-12-01T14:24:25+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1421",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796103905980,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "e2e_shard.py --selftest: 반영 전 ALL PASS rc0 → 반영 뒤 ALL PASS rc0(새 시험 '지난 소요: total 만, total 없으면 칸 합, 기록 0 이면 60000' PASS). SCP0005 _test_timing.jsonl 1832행(total 없음 또는 0 은 0행, total 보다 다른 칸 합이 큰 행 1518): 전체 137개 295.5분 → 104.7분, 읽기 114개 166.4분 → 58.6분. 배정 시험 수 전체 137 → 137, 읽기 114 → 114, 중복 0 → 0. 일 수 작업자 1, 4, 10: 전체 2, 8, 16 → 2, 8, 16, 읽기 2, 7, 17 → 2, 7, 17. 일별 시험 수와 순서는 바뀜"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "CheckList 실행하지 않음. 실행한 것은 --selftest, 기록 파일 읽기 측정, ast 구문 검사, dup_audit.py --help 1회(원장 없음 오류로 끝남)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/e2e_shard.py"
+    ],
+    "verify_result": "2026-12-01 14:23:26 반영 전: 측정 스크립트 '시험 137 지난 소요 합(분) 295.5', --selftest 'ALL PASS' rc0 → 14:23:53 반영 뒤: '시험 137 지난 소요 합(분) 104.7', --selftest 'ALL PASS' rc0, ast.parse 'syntax ok', 0x08 0개, CRLF 0 → 0",
+    "note": "실제 단축 시간 미측정. 개선안 수치(197.1분, 76.3분)와 다름: 이번 값은 14:23 기준 제목별 마지막 기록의 합이고 차이 원인 미확인. 종전 합에는 miss 칸도 들어갔음. engine_selfcheck.py 전체는 지시대로 실행 안 함. 임시 측정 파일 C:/Users/LG/AppData/Local/Temp/probe_dur.py 는 삭제가 승인 대기로 막혀 남음(저장소 밖)."
+  },
+  "snap": "prop_20261201015107_SELF"
+}

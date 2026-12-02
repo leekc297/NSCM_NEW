@@ -1,0 +1,59 @@
+{
+ "layout": [{"file": "captures/SYS0001.png", "title": "Message 메인 화면", "areas": [
+  {"no": 1, "x": 0.142, "y": 0.155, "name": "조회 조건", "desc": ["Type, Message, Active", "Search Area 를 끄면 숨김"]},
+  {"no": 2, "x": 0.914, "y": 0.155, "name": "Search", "desc": ["Search(F5)"]},
+  {"no": 3, "x": 0.172, "y": 0.205, "name": "조회 건수", "desc": ["그리드 행 수. 필터를 걸면 걸러진 행 수"]},
+  {"no": 4, "x": 0.606, "y": 0.205, "name": "버튼", "desc": ["Insert, Delete, Save", "Sort, Filter, Condition, Reset Condition, Excel"]},
+  {"no": 5, "x": 0.1565, "y": 0.245, "name": "Message 그리드", "desc": ["1행이 Message ID 1개", "빨간 점은 필수 컬럼 Korean, Type, Active"]},
+  {"no": 6, "x": 0.235, "y": 0.245, "name": "언어별 문구", "desc": ["노란 칸 Korean, English, Chinese"]},
+  {"no": 7, "x": 0.603, "y": 0.245, "name": "Type, Active", "desc": ["노란 칸. 콤보에서 고름"]},
+  {"no": 8, "x": 0.708, "y": 0.245, "name": "이력 컬럼", "desc": ["Created By, Creation Date, Last Updated By, Last Update Date. 입력 불가"]}
+ ]}],
+ "popups": [],
+ "conditions": [
+  {"place": "기본", "name": "Type", "type": "콤보(다중)", "required": false, "default": "ALL", "source": "MessageType", "behavior": "고른 Type 을 조회. 선택을 지우면 ALL. 1개만 골라 조회하면 새 행의 Type 기본값이 됨"},
+  {"place": "기본", "name": "Message", "type": "입력칸", "required": false, "default": "빈 값", "source": "직접 입력", "behavior": "Message ID, Korean, English, Chinese 중 하나에 부분 일치. 대소문자 구분 안 함"},
+  {"place": "기본", "name": "Active", "type": "콤보(단일)", "required": false, "default": "Y", "source": "YesOrNo", "behavior": "USE_YN 이 같은 메시지를 조회. ALL 은 Y, N 둘 다 조회. 저장된 조건에 값이 없으면 빈 값으로 조회"}
+ ],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Message", "when": "메뉴 권한", "checks": [],
+   "steps": ["그리드 컬럼 메타를 받음", "Type, Active 조건의 콤보 목록을 받음", "처음 열 때 저장된 조회 조건이 있으면 조건에 넣음"],
+   "proc": [], "result": ["조건과 빈 그리드 표시. 데이터는 조회하지 않음"], "diff": "Type 이름은 로그인 언어의 메시지. 메시지가 없으면 공통 코드 설명", "ids": []},
+  {"category": "조회", "name": "메시지 조회", "trigger": "Search(F5) 버튼", "when": "", "checks": [
+    {"msg": ["MSG00704"], "cond": "저장 안 한 행이 있음", "action": "취소하면 조회하지 않음. 확인하면 변경을 버리고 조회함"},
+    {"ids": ["TR002"], "cond": "조회 DB 오류", "action": "오류 문구를 띄움"}],
+   "steps": ["조건을 바꾸는 것만으로는 조회하지 않음. Search 를 누르면 조건 3개를 조회 값으로 정함", "Type 을 1개만 골랐으면 새 행의 Type 기본값으로 둠. ALL 이나 2개 이상이면 빈 값", "Type 과 Active 로 거른 뒤 KO, EN, CN 행을 Message ID 1행으로 모음", "모은 행에서 Message 조건을 비교하고 MSG_ID 순으로 정렬함"],
+   "proc": ["PKG_SYS0001.SYS0001_GET_MAIN_DATA"], "result": ["메시지 행과 건수 표시"], "diff": "로그인 언어와 관계없이 3개 언어 문구를 함께 조회함", "ids": ["TB004", "TE001", "TE002", "TE003"]},
+  {"category": "입력, 편집", "name": "입력 가능 범위", "trigger": "셀 편집", "when": "버튼 권한 SAVE", "checks": [],
+   "steps": ["SAVE 권한이 없으면 그리드 전체 읽기 전용", "기존 행과 새 행에서 Korean, English, Chinese, Type, Active 를 입력함", "Message ID 와 이력 컬럼은 입력 불가"],
+   "proc": [], "result": ["고친 행은 저장 대상이 됨"], "diff": "SCM PI Admin 은 SEARCH 만 있어 읽기 전용", "ids": []},
+  {"category": "행 추가, 삭제", "name": "행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT", "checks": [],
+   "steps": ["커서가 있는 행 위에 새 행을 넣음", "Type 은 조회할 때 정한 기본값, Active 는 Y 로 채움", "Message ID 는 비워 두고 저장할 때 만듦"],
+   "proc": [], "result": ["새 행 1건 표시. 필터를 걸어도 보임"], "diff": "", "ids": ["TB002"]},
+  {"category": "행 추가, 삭제", "name": "행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE", "checks": [],
+   "steps": ["고른 행 중 저장하지 않은 새 행만 그리드에서 지움", "기존 행은 그대로 둠. 사용 중지는 Active 를 N 으로 바꾸고 저장함"],
+   "proc": [], "result": ["새 행만 사라짐. 서버에는 보내지 않음"], "diff": "", "ids": ["TB001"]},
+  {"category": "저장", "name": "메시지 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 SAVE", "checks": [
+    {"msg": ["MSG00429"], "cond": "Korean, Type, Active 중 빈 칸이 있음", "action": "첫 항목을 알리고 멈춤. 공백만 있는 값도 빈 칸으로 봄"},
+    {"msg": ["MSG00004"], "cond": "바뀐 행이 없음", "action": "저장하지 않음"},
+    {"text": "Duplicate key error.", "cond": "DB 키 중복. SCM_ADM_MSG_M 에 유일 키가 없어 현재 나오지 않음", "action": "전체 취소"},
+    {"text": "Required value is missing.", "cond": "DB 필수 컬럼이 비어 있음", "action": "전체 취소"},
+    {"text": "Maximum data size exceeded.", "cond": "컬럼 길이를 넘음. 200바이트 초과 문구는 빈 값으로 읽혀 걸리지 않음", "action": "전체 취소"},
+    {"ids": ["TR001"], "cond": "그 밖의 DB 오류", "action": "변경을 되돌리고 오류를 띄움"}],
+   "steps": ["추가, 수정한 행을 한 번에 보냄. 저장 여부는 묻지 않음", "삭제 행이 있으면 그 Message ID 의 언어 행을 지움. 화면은 삭제 행을 보내지 않음", "새 행에 임시 번호 MSG_TEMP_SEQ + 28자리 순번을 붙임", "1행을 KO, EN, CN 3행으로 나눔. English, Chinese 가 비어도 행을 만듦", "고친 행은 MSG_ID, LANG_CD 로 찾아 수정하고 없는 언어는 추가함", "임시 번호를 Type + 5자리 순번으로 바꿈. 이미 있는 번호인지 확인하지 않음", "COMMIT 함"],
+   "proc": ["PKG_SYS0001.SYS0001_SAVE_MAIN_DATA"], "result": ["MSG00002 표시", "그리드를 다시 조회함. 새 행에 Message ID 가 보임"], "diff": "", "ids": ["TB003"]},
+  {"category": "화면 공통", "name": "공통 버튼", "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼", "when": "", "checks": [
+    {"msg": ["MSG00010"], "cond": "Condition 저장 성공", "action": "알림을 띄움"},
+    {"msg": ["MSG00009"], "cond": "Reset Condition 을 누름", "action": "확인하면 저장된 조건을 지우고 초기화 알림을 띄움"}],
+   "steps": ["Sort, Filter 는 Message 그리드에 적용함", "Condition 은 조건 3개 중 값이 있는 것을 저장함", "Reset Condition 은 저장된 조건만 지움", "Excel 은 Message 그리드를 Message 이름으로 내려받음", "단축키는 커서가 그리드 안에 있을 때 동작함. F5 는 예외"],
+   "proc": [], "result": ["Reset Condition 뒤 화면의 조건과 그리드는 그대로임"], "diff": "INSERT, DELETE, SAVE 권한이 없으면 그 버튼을 숨김", "ids": []}
+ ],
+ "excluded": {},
+ "grids": {"msgMgmt": {"title": "Message", "summary": ["행 1건은 Message ID 1개. DB 에는 언어별 3행으로 저장함", "MSG_ID 순으로 표시. 고정 컬럼 없음", "Division 별 컬럼 차이 없음"],
+  "groups": [
+   {"name": "키", "edit": "입력 불가", "columns": ["MSG_ID"], "rule": "저장할 때 Type + 5자리 순번으로 만듦"},
+   {"name": "언어별 문구", "edit": "새 행, 기존 행", "columns": ["MSG_NM_KO", "MSG_NM_EN", "MSG_NM_CN"], "rule": "SCM_ADM_MSG_M 의 LANG_CD KO, EN, CN 행 MSG_NM. 저장 프로그램이 읽는 길이 200바이트"},
+   {"name": "구분 값", "edit": "새 행, 기존 행", "columns": ["MSG_TP_CD", "USE_YN"], "rule": "필수. 콤보에서 고름. 언어 행 3개에 같은 값을 저장함"},
+   {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "저장할 때 채움. 언어 행 중 컬럼마다 가장 큰 값을 표시함"}],
+  "notes": {"MSG_NM_KO": "필수", "MSG_NM_EN": "선택 입력", "MSG_NM_CN": "선택 입력", "MSG_TP_CD": "콤보 MessageType. 기존 행의 값을 바꿔도 MSG_ID 는 그대로임", "USE_YN": "콤보 YesOrNo. N 이면 앱이 문구를 읽지 않음"}, "unused": ""}}
+}

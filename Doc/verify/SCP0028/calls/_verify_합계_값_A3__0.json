@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 373,
-  "at": "2026-11-24T18:09:39.164Z",
-  "user": "candoism",
+  "dur": 255,
+  "at": "2026-12-01T11:43:42.641Z",
+  "user": "jungyu9.kim",
   "test": "합계 값(A3)"
  }
 ]

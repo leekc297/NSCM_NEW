@@ -1,0 +1,64 @@
+{
+ "id": "SYS0008",
+ "name": "Group Menu",
+ "menuPath": "Admin > System > Group Menu",
+ "route": "admin/system/group-menu",
+ "asisId": "GSCM_GROUPMENUAUTH",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 15:12",
+ "fp": "1844800251ec9bee",
+ "captures": [
+  {
+   "file": "captures/SYS0008.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0008.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/group-menu/components/ButtonGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-menu/components/GroupGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-menu/components/MenuGrid.tsx",
+  "nscm-fe/features/admin/src/pages/group-menu/group-menu.constants.ts",
+  "nscm-fe/features/admin/src/pages/group-menu/GroupMenuManagement.module.scss",
+  "nscm-fe/features/admin/src/pages/group-menu/GroupMenuManagement.tsx",
+  "nscm-fe/features/admin/src/pages/group-menu/index.ts",
+  "nscm-fe/features/admin/src/pages/group-menu/useGroupMenuStore.ts"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/group-menu",
+ "docs": [
+  "Doc/verify/SYS0008/mapping_trace.csv",
+  "Doc/asisfacts/screens/GSCM_GROUPMENUAUTH/GSCM_GROUPMENUAUTH_summary.md",
+  "Doc/asislive/GSCM_GROUPMENUAUTH/latest.json"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA.sql",
+  "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA.sql",
+  "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_GET_USER_GR_DATA.sql",
+  "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA.sql",
+  "Doc/UIDesign/SYS0008/facts/procs/PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0008.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 4,
+  "E": 3,
+  "S": 5,
+  "B": 5,
+  "P": 1,
+  "M": 2,
+  "L": 6
+ },
+ "tobeCounts": {
+  "W": 5,
+  "B": 5,
+  "G": 3,
+  "M": 2,
+  "E": 5,
+  "R": 5
+ },
+ "wiring": 5,
+ "noSource": []
+}

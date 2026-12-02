@@ -1,0 +1,7 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,batchLog,SEARCH
+ADMIN,System Administrator,batchLogHist,SEARCH
+ADMIN,System Administrator,stepInfo,SEARCH
+SCM PI Admin,SCM PI Admin,batchLog,SEARCH
+SCM PI Admin,SCM PI Admin,batchLogHist,SEARCH
+SCM PI Admin,SCM PI Admin,stepInfo,SEARCH

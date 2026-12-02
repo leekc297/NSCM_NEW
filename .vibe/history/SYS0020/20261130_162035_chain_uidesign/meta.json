@@ -1,0 +1,27 @@
+{
+  "id": "SYS0020",
+  "task": "chain_uidesign",
+  "scope": "none",
+  "note": "📐 UI 설계서",
+  "start": "2026-11-30T16:20:35+09:00",
+  "end": "2026-11-30T16:46:27+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "menu",
+  "label": "📐 UI 설계서",
+  "text": "1. 준비\n2. 분석 내용 작성\n3. 분석 내용 검사\n4. 분석서 Excel\n5. UI 설계 내용 작성\n6. 설계 내용 검사\n7. UI 설계서 Excel",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "J20261130_115214",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-20-35_SYS0020_167_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-29-12_claude_wbJ20261130_115214_SYS0020.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-40-18_SYS0020_177____________________________.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-40-19_SYS0020_178_____Excel__________.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-44-05_claude_wbJ20261130_115214_SYS0020.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-46-23_SYS0020_183_UI____________________________.log",
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-30T16-46-24_SYS0020_184_UI_____Excel__________.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

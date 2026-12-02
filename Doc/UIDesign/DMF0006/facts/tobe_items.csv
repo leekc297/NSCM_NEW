@@ -1,0 +1,29 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,customerModelMapping/SAVE,customerModelMapping/SAVE,PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA,
+TW002,W,customerModelMapping/SEARCH,customerModelMapping/SEARCH,PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA,
+TB001,B,customerModelMapping/DELETE,customerModelMapping/DELETE,프로그램 없음,
+TB002,B,customerModelMapping/INSERT,customerModelMapping/INSERT,프로그램 없음,
+TB003,B,customerModelMapping/SAVE,customerModelMapping/SAVE,PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA,
+TB004,B,customerModelMapping/SEARCH,customerModelMapping/SEARCH,PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA,
+TG001,G,customerModelMapping,customerModelMapping,컬럼 19개,
+TM001,M,MSG01092,MSG01092,동일한 {0}이(가) 존재합니다.,customer-model-mapping.duplicateCheck.ts:135 (module)
+TM002,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,CustomerModelMapping.tsx:144 handleSave
+TE001,E,setFilters,CustomerModelMappingForm.tsx CustomerModelMappingForm SearchArea.onSearch,setFilters,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:106
+TE002,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams",CustomerModelMappingForm.tsx CustomerModelMappingForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams",features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:119
+TE003,E,<arrow> setSearchParams,CustomerModelMappingForm.tsx CustomerModelMappingForm CustomDropdown.onChange,<arrow> setSearchParams,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:158
+TE004,E,<arrow> setSearchParams,CustomerModelMappingForm.tsx CustomerModelMappingForm InputField.onChange,<arrow> setSearchParams,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:230
+TE005,E,<arrow> setOpenPrjByDivisionModal,CustomerModelMappingForm.tsx CustomerModelMappingForm InputField.onDoubleClick,<arrow> setOpenPrjByDivisionModal,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:242
+TE006,E,<arrow> setOpenPrjByDivisionModal,CustomerModelMappingForm.tsx CustomerModelMappingForm Button.onClick,<arrow> setOpenPrjByDivisionModal,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:238
+TE007,E,<arrow> setOpenModelByDivisionModal,CustomerModelMappingForm.tsx CustomerModelMappingForm InputField.onDoubleClick,<arrow> setOpenModelByDivisionModal,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:268
+TE008,E,<arrow> setOpenModelByDivisionModal,CustomerModelMappingForm.tsx CustomerModelMappingForm Button.onClick,<arrow> setOpenModelByDivisionModal,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:264
+TE009,E,applyTeamDataMap,CustomerModelMappingGrid.tsx CustomerModelMappingGrid g.updatedLayout,applyTeamDataMap,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx:127
+TE010,E,beginningEditHandler,CustomerModelMappingGrid.tsx CustomerModelMappingGrid g.beginningEdit,beginningEditHandler,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx:159
+TE011,E,formatHandler,CustomerModelMappingGrid.tsx CustomerModelMappingGrid g.formatItem,formatHandler,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx:175
+TE012,E,cascadeClearHandler,CustomerModelMappingGrid.tsx CustomerModelMappingGrid g.cellEditEnded,cascadeClearHandler,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx:205
+TE013,E,cascadeClearHandler,CustomerModelMappingGrid.tsx CustomerModelMappingGrid g.pastedCell,cascadeClearHandler,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx:206
+TE014,E,handleGridDblclick,CustomerModelMappingGrid.tsx dblClick,handleGridDblclick,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx:351
+TP001,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:324
+TP002,P,ItemByDivisionModal,ItemByDivisionModal,,features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx:331
+TR001,R,"PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_DMF0006.P_PR_DM_MST_CUSTOMER_MODEL_MAPPING_HIST#-20001, '[' || v_program_name || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0006.P_PR_DM_MST_CUSTOMER_MODEL_MAPPING_HIST,"-20001, '[' || v_program_name || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",

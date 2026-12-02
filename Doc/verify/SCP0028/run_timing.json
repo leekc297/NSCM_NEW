@@ -772,5 +772,319 @@
     "min": 0.0
    }
   ]
+ },
+ {
+  "run_at": "2026-12-01 06:57:33",
+  "wall_min": 1.7,
+  "stage_sum_min": 1.6,
+  "unattributed_min": 0.1,
+  "e2e_tests": 1,
+  "e2e_retries": 0,
+  "stage_min": {
+   "pre": 1.6
+  },
+  "top": [
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "06:58:09",
+    "min": 1.1
+   },
+   {
+    "stage": "pre",
+    "tool": "진입 확인",
+    "start": "06:57:50",
+    "min": 0.3
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "06:57:33",
+    "min": 0.1
+   },
+   {
+    "stage": "pre",
+    "tool": "screen_sync.py",
+    "start": "06:57:43",
+    "min": 0.1
+   }
+  ],
+  "gaps": [
+   "E2E 시험 1건이 돌았는데 e2e 단계 행 없음(단계 밖 0.1분)"
+  ]
+ },
+ {
+  "run_at": "2026-12-01 07:01:14",
+  "stopped": true,
+  "wall_min": 5.5,
+  "stage_sum_min": 5.4,
+  "unattributed_min": 0.1,
+  "stage_min": {
+   "pre": 3.1,
+   "facts": 1.1,
+   "static": 1.1
+  },
+  "top": [
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "07:02:19",
+    "min": 2.1
+   },
+   {
+    "stage": "facts",
+    "tool": "llm_facts.py",
+    "start": "07:04:32",
+    "min": 1.0
+   },
+   {
+    "stage": "static",
+    "tool": "golden.py",
+    "start": "07:05:47",
+    "min": 0.9
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "07:01:14",
+    "min": 0.7
+   },
+   {
+    "stage": "pre",
+    "tool": "opinion_intake.py",
+    "start": "07:02:09",
+    "min": 0.2
+   },
+   {
+    "stage": "pre",
+    "tool": "진입 확인",
+    "start": "07:01:59",
+    "min": 0.1
+   },
+   {
+    "stage": "static",
+    "tool": "sort_check.py",
+    "start": "07:05:39",
+    "min": 0.1
+   },
+   {
+    "stage": "static",
+    "tool": "syn_check.py",
+    "start": "07:05:35",
+    "min": 0.1
+   },
+   {
+    "stage": "facts",
+    "tool": "criteria_build.py",
+    "start": "07:05:31",
+    "min": 0.1
+   },
+   {
+    "stage": "pre",
+    "tool": "screen_sync.py",
+    "start": "07:01:56",
+    "min": 0.0
+   }
+  ]
+ },
+ {
+  "run_at": "2026-12-01 20:09:04",
+  "wall_min": 96.5,
+  "stage_sum_min": 79.0,
+  "unattributed_min": 17.5,
+  "e2e_tests": 111,
+  "e2e_retries": 0,
+  "stage_min": {
+   "pre": 5.4,
+   "facts": 0.1,
+   "static": 0.4,
+   "e2e": 30.9,
+   "eg": 5.2,
+   "diff": 28.9,
+   "post": 7.9
+  },
+  "top": [
+   {
+    "stage": "e2e",
+    "tool": "e2e_shard (E2E 나눠 실행)",
+    "start": "20:32:27",
+    "min": 30.9
+   },
+   {
+    "stage": "diff",
+    "tool": "diff_verify.py",
+    "start": "21:08:46",
+    "min": 24.4
+   },
+   {
+    "stage": "eg",
+    "tool": "eg_chain.py",
+    "start": "21:03:26",
+    "min": 5.2
+   },
+   {
+    "stage": "post",
+    "tool": "llm_review.py",
+    "start": "21:41:26",
+    "min": 3.7
+   },
+   {
+    "stage": "diff",
+    "tool": "asis_live_screen.py",
+    "start": "21:34:05",
+    "min": 3.5
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "20:10:16",
+    "min": 2.0
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "20:12:31",
+    "min": 2.0
+   },
+   {
+    "stage": "post",
+    "tool": "dedup_screen.py",
+    "start": "21:39:24",
+    "min": 2.0
+   },
+   {
+    "stage": "diff",
+    "tool": "asis_live_auto.py",
+    "start": "21:33:09",
+    "min": 0.9
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "20:09:04",
+    "min": 0.9
+   }
+  ],
+  "e2e_workers": {
+   "set_max": 10,
+   "acct_n": 10,
+   "workers_max": 3,
+   "workers_avg": 1.62,
+   "hold_n": 34,
+   "hold_cpu_n": 6,
+   "hold_mem_n": 32,
+   "read_min": 19.3,
+   "seq_min": 11.5
+  }
+ },
+ {
+  "run_at": "2026-12-01 21:45:41",
+  "wall_min": 3.4,
+  "stage_sum_min": 3.4,
+  "unattributed_min": 0.0,
+  "e2e_tests": 0,
+  "e2e_retries": 0,
+  "stage_min": {
+   "docs": 3.4
+  },
+  "top": [
+   {
+    "stage": "docs",
+    "tool": "llm_desc.py",
+    "start": "21:46:55",
+    "min": 1.8
+   },
+   {
+    "stage": "docs",
+    "tool": "engine_selfcheck.py",
+    "start": "21:45:41",
+    "min": 1.0
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "21:48:43",
+    "min": 0.3
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "21:46:43",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "regress.py",
+    "start": "21:49:00",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "precision.py",
+    "start": "21:49:02",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "checker_regress.py",
+    "start": "21:49:02",
+    "min": 0.0
+   }
+  ]
+ },
+ {
+  "run_at": "2026-12-01 22:54:10",
+  "wall_min": 0.6,
+  "stage_sum_min": 0.6,
+  "unattributed_min": 0.0,
+  "e2e_tests": 0,
+  "e2e_retries": 0,
+  "stage_min": {
+   "docs": 0.6
+  },
+  "top": [
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "22:54:28",
+    "min": 0.3
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "22:54:16",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "engine_selfcheck.py",
+    "start": "22:54:10",
+    "min": 0.1
+   },
+   {
+    "stage": "docs",
+    "tool": "regress.py",
+    "start": "22:54:43",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "precision.py",
+    "start": "22:54:44",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "llm_desc.py",
+    "start": "22:54:27",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "checker_regress.py",
+    "start": "22:54:44",
+    "min": 0.0
+   }
+  ]
  }
 ]

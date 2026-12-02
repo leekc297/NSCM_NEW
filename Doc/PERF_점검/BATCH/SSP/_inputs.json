@@ -1,1 +1,7 @@
-{"targets":"PR_SSP_ANL_SHIP_PLAN_40,PR_SSP_ANL_SHIP_PLAN_40_BALANCE,PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40","days":"3"}
+{
+ "jobId": "J20261130_112457",
+ "module": "SSP",
+ "at": "2026-11-30T11:24:57+09:00",
+ "targets": "PR_SSP_PLN_SHIP_PLAN_CUTOFF",
+ "days": "14"
+}

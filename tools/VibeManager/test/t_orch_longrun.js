@@ -125,5 +125,14 @@ const reset = () => { try { fs.rmSync(path.join(vibeDir, 'orch', 'longrun'), { r
   W('Doc/asisfacts/foxquery_endpoints.csv', 'human'); W('Doc/asisfacts/endpoint_usage.csv', HEAD + row(1, 'MATCH', 'Z')); r = await lr.tick({});
   chk('⑦ 원본이 도중에 바뀌면 교체 안 함, 그 결과로 확인', r.swapped === false && R('Doc/asisfacts/foxquery_endpoints.csv') === 'human' && r.checked.map(x => `${x.id} ${x.result}`).join() === '20261129000003_SELF pass', JSON.stringify(r));
   harness({ longRunEnabled: false }); prop('20261128235138_SELF', CASE1); r = await lr.tick({}); chk('⑧ 끄면 아무것도 하지 않음', r.checked.length === 0 && im.get('20261128235138_SELF').status === 'apply-failed');
+  // ⑨ 개선안 20261202062339_SELF: Doc/asisfacts 대상 안, totals 항목
+  harness(); reset(); const D = 'Doc/asisfacts'; const TC = { total: 'INPUT_MIXED', op: 'eq', expect: 0 }; const X9 = '20261201182200_SELF';
+  prop(X9, { targets: [D], verify: 'facts_scan.py INPUT_MIXED 0, INPUT_STALE 0 → 1' }); const rq = lr.request(im.get(X9), { why: 'x', checks: [TC, { total: 'UNRESOLVED', op: 'eq', expect: 0 }] });
+  chk('⑨ Doc/asisfacts 대상 안의 요청을 받음(바로 아래 csv, screens 포함, total 은 INPUT_* 만, 글에서 INPUT_MIXED 0 뽑음)', /확인 항목 1개/.test(rq) && lr.load().queue.length === 1 && [`${D}/`, `${D}/calls.csv`, `${D}/screens/S1/a.csv`].every(t => lr.isFacts([t])) && /Doc\/asisfacts 가 있다/.test(lr.promptLines([D]).join('\n')) && lr.deriveChecks(im.get(X9)).map(c => c.total).join() === 'INPUT_MIXED', rq);
+  reset(); chk('⑨ tools/Docs, Doc/asisfacts/db, agent 대상 요청은 거절 유지', ['tools/Docs/a.py', `${D}/db`, `${D}/db/meta.csv`, `${D}/agent/keep.md`].every(t => lr.request({ id: 'x', targets: [t] }, { why: 'x', checks: [TC] }) === '') && !lr.load().queue.length);
+  const failed = { status: 'apply-failed', targets: [D], verify: 'facts_scan.py INPUT_MIXED 0', longrun: { checks: [TC] } }; prop(X9, failed); groups = lr.groupMap({ clusters: [{ key: 'U|05a0ded7|a', count: 2 }], totals: { INPUT_MIXED: 13 } }); let s9 = await lr.settle(X9, '시험');
+  chk('⑨ total INPUT_MIXED 13 = 남은 수치 기록, 종결 안 함', s9.result === 'fail' && groups['U|05a0ded7'] === 2 && im.get(X9).status === 'apply-failed' && /남은 수치 INPUT_MIXED 13건\(기대 0\)/.test(last(X9)), last(X9));
+  prop(X9, failed); groups = lr.groupMap({ clusters: [], totals: { INPUT_MIXED: null } }); s9 = await lr.settle(X9, '시험');
+  chk('⑨ total 키가 없으면(값 null) 미측정, 종결 안 함', s9.result === 'unknown' && !('T|INPUT_MIXED' in groups) && im.get(X9).status === 'apply-failed' && /INPUT_MIXED 미측정/.test(last(X9)), last(X9));
   sc.dispose(); console.log(ok ? 'ALL PASS' : 'SOME FAIL'); try { fs.rmSync(root, { recursive: true, force: true }); } catch { } process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e && e.stack); process.exit(1); });

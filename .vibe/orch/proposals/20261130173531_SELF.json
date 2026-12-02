@@ -1,0 +1,212 @@
+{
+  "id": "20261130173531_SELF",
+  "at": "2026-11-30T17:35:31+09:00",
+  "ms": 1796027731278,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/history.js|이력목록의진행중행은경과가없음durofn줄는끝시각이없으면빈값이고n초갱신",
+  "title": "사용자 지시 R311 같은 문제: tools/VibeManager/history.js:248 이력 목록의 진행 중 행은 경과가 없음. durOf(241줄)는 끝 시각이 없으면 빈 값이고 1초 갱신과 실행 중 행 이동이 없음. 따로 여는 이력 창의 행(19",
+  "evidence": "규칙 R311 \"실행 중 작업을 보이는 카드, 목록은 AI 단계와 대기 중에도 진도(끝난 단계/전체 단계)와 경과 시간을 시작 시각부터 1초마다 갱신해 보이고, 상태가 바뀌면 실행 중 항목이 보이게 목록을 스크롤함\" (원래 지시 2026-11-30 16:10 \"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후) 그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.\") · tools/VibeManager/history.js:248 it.end ? ['bad', `exit ${it.exit}`] : ['run', '진행중'];",
+  "targets": [
+    "tools/VibeManager/history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "진행 중이고 실행이 살아 있는 행에 <span class=\"el\" data-t0=\"시작 ms\"> 를 두고 workbench.js 웹뷰와 history.js html() 의 스크립트에서 1초마다 갱신. 창 다시 로드로 끊겨 끝 기록이 없는 행은 세지 않게 실행 중 체인(liveChains, orch-state) 유무로 구분. 새 진행 중 행이 생긴 때만 .hist-l 에서 그 행이 보이게 옮기고 그 밖에는 scrollTop 복원",
+  "verify": "node --check tools/VibeManager/history.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/history.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T03:46:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T03:53:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3369, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self0346"
+    },
+    {
+      "at": "2026-12-02T03:53:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 03:58:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202035814_SELF"
+    },
+    {
+      "at": "2026-12-02T04:05:05+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S1 history.js 정의 안 된 이름 'MutationObserver': 206줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 12개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-02T03-53-40_20261130173531SELF_claude_orch.log",
+      "sec": 269,
+      "costUsd": 2.0524473,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/verify/SSP0005/_test_timing.jsonl",
+        "Doc/verify/SSP0005/_unverified_decisions.md",
+        "Doc/verify/SSP0005/calls/_verify_셀_키_입력_E6_한글_IME_첫_글자_콤보_자동완성_0.json",
+        "Doc/verify/SSP0005/calls/eg_auth_Div_순회_조건_활성_노출_버튼_헤더_재구성_조회_파라미터_401_기본값_0.json",
+        "Doc/verify/SSP0005/calls/eg_auth_계정_순회_메뉴_트리_직접_접근_Div_후보_자동_선택_조회_전_버튼_행_범위_0.json",
+        "Doc/verify/SSP0005/combo_runtime.json",
+        "Doc/verify/SSP0005/e2e_results.json",
+        "Doc/verify/SSP0005/e2e_test_kind.jsonl",
+        "Doc/verify/SSP0005/eg/auth/e2e.json",
+        "Doc/verify/SSP0005/eg/auth/eg_combos.json",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/verify/_parallel/E03/facts/SSP0005.json",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/_doc_style/FE_GUIDE_20261202_0354.md.style.csv",
+        "Doc/e2e/_run.acct.11068.json",
+        "Doc/e2e/_run.acct.43596.json",
+        "Doc/e2e/_run.dbwin.SSP0005.lock",
+        "Doc/e2e/_run.verify.SSP0005.lock",
+        "Doc/verify/SSP0005/FE_GUIDE_20261202_0354.md",
+        "Doc/verify/SSP0005/e2e/row_run_results.json",
+        "Doc/verify/SSP0005/row_keys.json",
+        "Doc/verify/SSP0005/row_run_runs.jsonl",
+        "tools/E2E/lib/multisel.selftest.js",
+        "tools/E2E/lib/multisel.ts",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T05:00:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T05:01:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3383, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:59:30), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self0500"
+    },
+    {
+      "at": "2026-12-02T05:01:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T05:12:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3408, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T05:12:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: node --check history.js 오류 0 → 오류 0(CHECK_OK). t_hist_console.js ALL PASS 25건 → ALL PASS 41건(R311 16건 추가. 첫 실행은 추가 시험의 행 자르기 오류로 FAIL 3건, 시험을 고친 뒤 통과). t_hist_own.js ALL PASS → ALL PASS. t_webview_syntax.js 반영 전 미실행 → ALL PASS. t_job_mirror, t_webview_kit, t_webview_theme_sel, t_fs_retr · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/history.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-02T05-01-07_20261130173531SELF_claude_orch.log",
+      "sec": 286,
+      "costUsd": 2.4997176999999993,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_webview_syntax.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:55:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 작업을 보이는 카드, 목록은 AI 단계와 대기 중에도 진도(끝난 단계/전체 단계)와 경과 시간을 시작 시각부터 1초마다 갱신해 보이고, 상태가 바뀌면 실행 중 항목이 보이게 목록을 스크롤함 규칙을 tools/VibeManager/history.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R311|tools/VibeManager/history.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796155247511,
+  "autoFp": "ef12c3c42a",
+  "applyStartMs": 1796155267242,
+  "verifyJudge": {
+    "at": "2026-12-02T05:05:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3408, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self0500",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "history.js"
+  ],
+  "appliedMs": 1796155958436,
+  "synced": [
+    "history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check history.js 통과(CHECK_OK). t_webview_syntax.js ALL PASS. run_all.js 전체 시험은 묶음 지시(마지막 안 뒤 VMO 게이트 1회)에 따라 실행하지 않음(blocked 부분). 대신 t_hist_console, t_hist_own, t_job_mirror, t_webview_kit, t_webview_theme_sel, t_fs_retry, t_orch_history, t_orch_usercheck 개별 실행 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/history.js",
+      "tools/VibeManager/test/t_hist_console.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: node --check history.js 오류 0 → 오류 0(CHECK_OK). t_hist_console.js ALL PASS 25건 → ALL PASS 41건(R311 16건 추가. 첫 실행은 추가 시험의 행 자르기 오류로 FAIL 3건, 시험을 고친 뒤 통과). t_hist_own.js ALL PASS → ALL PASS. t_webview_syntax.js 반영 전 미실행 → ALL PASS. t_job_mirror, t_webview_kit, t_webview_theme_sel, t_fs_retry, t_orch_history, t_orch_usercheck 반영 전 미실행 → ALL PASS. doc_style.py 'history.js | 문장 51 | 위반 0' → 'history.js | 문장 51 | 위반 0'. 줄바꿈 CR 수 = LF 수(history.js 339, t_hist_console.js 116), 제어 문자 0. 설치된 Edge 에서 innerHtml 조각 실행: first {top:2412, el:'1초', vis:true}, 2.2초 뒤 el '4초', 다시 그린 뒤 top 77(직전 77), 오류 0. run_all.js 미실행. 시각 2026-12-02 05:05:35",
+    "note": "workbench.js 는 targets 에 없어 고치지 않음. Workbench 쪽 코드는 history.js innerHtml 조각의 빈 그림 onerror 로 실행함. VS Code 실화면 미확인(창 다시 로드 필요). 화면 ID 없이 다른 VS Code 창이 돌리는 실행은 chain_progress 기록이 없어 경과를 세지 않음. Playwright 번들 Chromium 은 실행 파일이 없어 Edge 로 확인함",
+    "followups": []
+  },
+  "snap": "prop_20261130173531_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

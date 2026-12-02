@@ -1,0 +1,138 @@
+{
+  "id": "20261201013944_SELF",
+  "at": "2026-12-01T01:39:44+09:00",
+  "ms": 1796056784908,
+  "source": "self",
+  "status": "applied",
+  "sig": "gen_candidate_scan.py 이어진 요청의 앞뒤 로그와 nmb 앞부분의 도구 호출이 빠져 생성기 대상 비율을 셀 수 없는 결함",
+  "title": "gen_candidate_scan.py: 이어진 요청의 앞뒤 로그와 4MB 앞부분의 도구 호출이 빠져 생성기 대상 비율을 셀 수 없는 결함",
+  "evidence": "1) 이어진 실행(G1): sec 는 세션 전체 합인데 refs 와 도구 횟수는 가장 긴 실행 1개만 봄. gen_candidate_scan.py:129(가장 긴 실행 e), 142(tools, made 는 log 만), 159(refs 는 log 만). events.jsonl claude.end 대조: 세션 10af8938 336+1526=1862초인데 refs 는 13-31-01 뿐(요청 글은 13-22-56 실행), 세션 2980d3c6 254+720+188+152=1314초인데 14-44-31 뿐, 세션 f9e4ae25 484+294=778초, 세션 83b3c64c 790+271=1061초. 입력 key G1|첨부+오류…, G1|TABLE+CONTEXT…, G1|저장+로직…, G1|조회조건+SUM… 4건에서 앞뒤 실행을 볼 수 없음. 그 탓에 30% 조건을 세지 못함. 2) TAIL 4MB(26행, 80행): DM 로그 22,921,398바이트 도구 호출 236건 중 25건, SYSTEM 13,710,381바이트 137건 중 58건, DM_SYSTEM 22,329,382바이트 115건 중 32건만 셈. 합 115 = 입력 G2|화면별 내용 작성 tools 합(22+86+1+1+3+2). 실측 2026-12-01 01:38",
+  "targets": [
+    "tools/Harness/verify/gen_candidate_scan.py"
+  ],
+  "before_after": "전: G1 refs = 가장 긴 실행 1개, tools, samples = 그 실행의 끝 4MB. 후: G1 refs = 세션의 실행 로그 전부를 시각 순(현재 4개 제한 유지, 넘으면 첫 실행과 긴 실행 순), tools, samples = 그 로그들의 합. read_log 는 파일 전체를 줄 단위로 읽어 도구 이름과 Write 경로, 즉석 python 을 세고 메모리에 한 번에 올리지 않음. key, sec_avg, runs, count 는 종전과 같음(요청 글은 첫 실행 로그에서 읽는 현재 방식 유지). 로그가 없으면 종전처럼 빈 값. 파일 첫 64KB 에서 요청 글을 읽는 것도 그대로",
+  "verify": "1) --selftest 에 사례 추가: 세션 1개에 실행 2회(도구 1건, 2건)면 refs 2개, tools 합 3건. 5MB 로그의 앞부분 도구 호출도 셈. 기존 15건 포함 ALL PASS(현재 ALL PASS, 01:39 실행). 2) 실데이터 대조: 고친 뒤 key, runs, sec_avg, sec_total 이 고치기 전 결과와 같음. DM, SYSTEM, DM_SYSTEM 로그 도구 호출이 236, 137, 115건. 위 4세션의 refs 건수 2, 4, 2, 2. 3) 실행 소요를 고치기 전후 재서 기록. 4) python tools/Harness/verify/engine_selfcheck.py PASS. 5) Doc/verify/_ENGINE_MASTER.md 에 한 줄(date 실행값)",
+  "rollback": "반영 때 만든 .bak 으로 gen_candidate_scan.py 를 되돌림(git 추적 전 파일이라 git checkout 으로는 되돌릴 수 없음)",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "탐지기 1개의 집계 결함 2가지. 고친 뒤 재발 이력 0건",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T06:14:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:15:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:12:01), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0614"
+    },
+    {
+      "at": "2026-12-01T06:15:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T06:24:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2935, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T06:24:49+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) python tools/Harness/verify/engine_selfcheck.py PASS. (engine_selfcheck.py 전체는 같은 묶음 동시 반영 때문에 실행하지 않음(지시). VMO 게이트)"
+    },
+    {
+      "at": "2026-12-01T06:24:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-01 06:15~06:17 실행. --selftest 15건 → 19건 ALL PASS. 실데이터 'key, runs, sec_avg, sec_total, count 차이 [] 35 35 순서 같음 True ignored 같음 True'. 도구 호출 115 → 488건. refs 4세션 1,1,1,1 → 2,4,2,2. 소요 0.45, 0.45, 0.44초 → 0.46, 0.35, 0.36초. 구문 compile True, CR 0 · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_ENGINE_MASTER.md",
+      "log": ".vibe\\logs\\2026-12-01T06-15-09_20261201013944SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 0.9700586000000001,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "GENCAND_SCAN_TURNS_TAIL",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796073241951,
+  "autoFp": "58209d1a14",
+  "applyStartMs": 1796073309658,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 전체는 같은 묶음 동시 반영 때문에 실행하지 않음(지시). VMO 게이트에서 1회 실행. 이 파일의 --selftest 와 구문 컴파일만 확인",
+      "status": "open",
+      "at": "2026-12-01T06:17:31+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T06:17:31+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2935, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0614",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796073889867,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/gen_candidate_scan.py --selftest. 반영 전 15건 ALL PASS → 반영 뒤 19건 ALL PASS. 추가 4건: 실행 2회(도구 1건, 2건) refs 2개 tools 합 3건, 5MB 로그 앞부분 도구 호출, 실행 6회 refs 4개, 로그 없음 빈 값"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "events.jsonl 사본 1개와 같은 기준 시각으로 전후 비교. 35묶음 key, runs, sec_avg, sec_total, count 차이 0, 순서와 ignored 같음. 화면별 내용 작성 도구 호출 115 → 488. 로그별 DM 236, SYSTEM 137, DM_SYSTEM 115(파일 전체 정규식과 줄 단위 같음). refs 세션 10af8938 1 → 2, 2980d3c6 1 → 4, f9e4ae25 1 → 2, 83b3c64c 1 → 2"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "scan() 3회 소요. 반영 전 0.45, 0.45, 0.44초 → 반영 뒤 0.46, 0.35, 0.36초"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 같은 묶음 동시 반영 때문에 실행하지 않음(지시). VMO 게이트에서 1회 실행. 이 파일의 --selftest 와 구문 컴파일만 확인"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "Doc/verify/_ENGINE_MASTER.md 끝에 12-01 06:17 한 줄 추가(실행 시각은 datetime.now). 기존 내용 앞부분 그대로, 줄 수 1993 → 1994, CR 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/gen_candidate_scan.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-01 06:15~06:17 실행. --selftest 15건 → 19건 ALL PASS. 실데이터 'key, runs, sec_avg, sec_total, count 차이 [] 35 35 순서 같음 True ignored 같음 True'. 도구 호출 115 → 488건. refs 4세션 1,1,1,1 → 2,4,2,2. 소요 0.45, 0.45, 0.44초 → 0.46, 0.35, 0.36초. 구문 compile True, CR 0",
+    "note": "engine_selfcheck 전체는 미실행. 실데이터 대조는 scan() 호출로 했고 .vibe/orch/selfcheck/work_GENCAND.json 은 다시 쓰지 않음(다음 정기 실행 때 갱신). 임시 폴더 gencand_0943 남음"
+  },
+  "snap": "prop_20261201013944_SELF"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "20261202042754_INC_2",
+  "at": "2026-12-02T04:27:54+09:00",
+  "ms": 1796153274687,
+  "source": "incident",
+  "status": "pending",
+  "sig": "해소 원장 화면선행 사람 행의 닫는 경로 확인",
+  "title": "해소 원장 '화면선행', '사람' 행의 닫는 경로 확인",
+  "evidence": "두 유형도 처리 대상에서 빠지나(unverified_resolve.py counts) 게이트는 열린 행으로 셈. 조사한 원장 4개에 열린 행 0건, 실패 사례 없음",
+  "targets": [
+    "tools/Harness/verify/unverified_resolve.py"
+  ],
+  "before_after": "닫는 조건(선행 FAIL 연결, 사람 확인 결정 등록)이 있으면 게이트를 막지 않음",
+  "verify": "test_unverified_gate.py 추가 사례",
+  "rollback": "함수 원복",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 코드 구조, 사례 0건",
+  "incident": "20261202_042049_R1_SSP0005",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

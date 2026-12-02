@@ -1,0 +1,29 @@
+{
+  "id": "20261201164725_SELF",
+  "at": "2026-12-01T16:47:25+09:00",
+  "ms": 1796111245691,
+  "source": "self",
+  "status": "pending",
+  "sig": "운영자 매뉴얼 plan 에 scopediff 기록",
+  "title": "운영자 매뉴얼 plan 에 scopeDiff 기록",
+  "evidence": "tools/Docs/ops_manual.py:162, 182 가 um.menu_tree(active=True) 를 부르고 규칙과 다른 화면 4건이 출력만 되며 plan 에 남지 않음(2026-12-01 사내 DB 조회)",
+  "targets": [
+    "tools/Docs/ops_manual.py"
+  ],
+  "before_after": "cmd_prep 의 um.wj(os.path.join(d, PLAN), plan) 앞에 plan['scopeDiff'] = list(um.SCOPE_DIFF) 추가",
+  "verify": "python -m py_compile tools/Docs/ops_manual.py",
+  "rollback": "tools/Docs/ops_manual.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130154220_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,178 @@
+{
+  "id": "20261130154212_SELF_2",
+  "at": "2026-11-30T15:42:12+09:00",
+  "ms": 1796020932720,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|승인된안의카드에대기사유와다음시도시각이없음waitnote는펼친상세에서sta",
+  "title": "사용자 지시 R305 같은 문제: tools/VibeManager/orchestra.js:800 승인된 안의 카드에 대기 사유와 다음 시도 시각이 없음. waitNote 는 펼친 상세에서 status 가 pending 일 때만 보이고 apply-failed ",
+  "evidence": "규칙 R305 \"사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림\" (원래 지시 2026-11-30 13:40 \"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.\") · tools/VibeManager/orchestra.js:800 const stTxt=x.approvedWait&&/^(pending|apply-failed)$/.test(x.status)?(KO?'승인됨 · 반영 대기':'approved · waiting'):au?autoSt(x):",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "카드 meta 줄에 approvedWait.why 와 다음 시도 시각(nextMs, 시:분)을 span 으로 보임. 상세의 대기 줄 조건 x.status==='pending' 에 x.approvedWait 를 더함. 값이 없으면 '대기 사유 기록 없음' 표시",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T19:37:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T19:37:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3166, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:36:57), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self1937"
+    },
+    {
+      "at": "2026-12-01T19:37:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 19:39:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201193936_SELF"
+    },
+    {
+      "at": "2026-12-01T19:46:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3198, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T19:46:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. node --check orchestra.js: 통과 → 통과. t_webview_syntax.js: ALL PASS → ALL PASS. doc_style.py orchestra.js --quiet: '문장 94 | 위반 0' → '문장 94 | 위반 0'. t_orch_ladder_card.js: 반영 전 미실행 → 반영 뒤 ALL PASS(추가 사례 한국어, 영어 각 13건. 예: 'PASS ko pending: meta 줄 사유와 다음 시도 시:분, 시각 title … 다음 시도 20:38'). 반영  · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-01T19-37-53_20261130154212SELF2_claude_orch.log",
+      "sec": 99,
+      "costUsd": 1.2892660999999999,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/test/t_orch_ladder_card.js",
+        "tools/VibeManager/test/t_uidesign_job.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:55:04+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R305|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796121449195,
+  "autoFp": "fe21740931",
+  "applyStartMs": 1796121473171,
+  "verifyJudge": {
+    "at": "2026-12-01T19:39:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3198, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self1937",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796121978434,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js 출력 없음(통과), node tools/VibeManager/test/t_webview_syntax.js ALL PASS. 이 중 node tools/VibeManager/test/run_all.js 는 blocked: 묶음 지시로 실행 금지, 묶음 끝에서 VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_ladder_card.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. node --check orchestra.js: 통과 → 통과. t_webview_syntax.js: ALL PASS → ALL PASS. doc_style.py orchestra.js --quiet: '문장 94 | 위반 0' → '문장 94 | 위반 0'. t_orch_ladder_card.js: 반영 전 미실행 → 반영 뒤 ALL PASS(추가 사례 한국어, 영어 각 13건. 예: 'PASS ko pending: meta 줄 사유와 다음 시도 시:분, 시각 title … 다음 시도 20:38'). 반영 뒤에만 실행: t_orch_history.js, t_webview_kit.js, t_webview_theme_sel.js, t_orch_inc_time.js, t_orch_plans.js 모두 ALL PASS. 실행 시각 2026-12-01 19:38:12 ~ 19:39:06. run_all.js 미실행.",
+    "note": "VS Code 실화면 미확인(창 다시 로드 필요). 나머지 targets 시험 파일은 고치지 않음. 고치기 전 실패 확인(수정을 되돌린 시험)은 미실행.",
+    "followups": [
+      {
+        "title": "같은 사유로 막힌 승인 안의 다음 시도 시각이 갱신되지 않음",
+        "evidence": "tools/VibeManager/orch-improve.js:885 noteSkipped 는 approvedWait.why 가 같으면 바로 끝나 nextMs 를 다시 적지 않음. orch-improve.js:522 의 nextMs = 기록 시각 + pumpMs(15000). 첫 기록 15초 뒤부터 카드에 '지남'이 남고, orch-usercheck.js:186 apOver 도 같은 값을 읽음",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_improve.js"
+        ],
+        "before_after": "사유가 같아도 nextMs 가 지났으면 nextMs 만 다시 적음. 저장 횟수를 줄이려 60초 간격으로 저장하고 nextMs 도 같은 간격으로 적음. 이력 추가 없음",
+        "verify": "node --check tools/VibeManager/orch-improve.js · node tools/VibeManager/test/t_orch_improve.js tools/VibeManager",
+        "rollback": "tools/VibeManager/orch-improve.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130154212_SELF_2",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

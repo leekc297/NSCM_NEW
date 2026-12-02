@@ -1,0 +1,73 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,MDF Reports,COLUMN_SETUP
+ADMIN,System Administrator,MDF Reports,DELETE
+ADMIN,System Administrator,MDF Reports,EXCEL
+ADMIN,System Administrator,MDF Reports,INSERT
+ADMIN,System Administrator,MDF Reports,MEASURE_SELECT
+ADMIN,System Administrator,MDF Reports,SAVE
+ADMIN,System Administrator,MDF Reports,SEARCH
+ADMIN,System Administrator,MDF Reports,SP_VER
+ADMIN,System Administrator,measure,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,unitedVersion,ACTION
+ADMIN,System Administrator,unitedVersion,ACTION_BP
+ADMIN,System Administrator,unitedVersion,SEARCH
+ADMIN,System Administrator,unitedVersion,TITLE
+ADMIN,System Administrator,unitedVersion,TRANSFER
+DM ADMIN,DM Administrator,MDF Reports,EXCEL
+DM ADMIN,DM Administrator,MDF Reports,INSERT
+DM ADMIN,DM Administrator,MDF Reports,MEASURE_SELECT
+DM ADMIN,DM Administrator,MDF Reports,SAVE
+DM ADMIN,DM Administrator,MDF Reports,SEARCH
+DM ADMIN,DM Administrator,MDF Reports,SP_VER
+DM ADMIN,DM Administrator,MDF Reports,COLUMN_SETUP
+DM ADMIN,DM Administrator,MDF Reports,DELETE
+DM ADMIN,DM Administrator,measure,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,unitedVersion,TITLE
+DM ADMIN,DM Administrator,unitedVersion,SEARCH
+DM ADMIN,DM Administrator,unitedVersion,ACTION_BP
+DM ADMIN,DM Administrator,unitedVersion,TRANSFER
+DM ADMIN,DM Administrator,unitedVersion,ACTION
+DM Planner,DM Planner,MDF Reports,COLUMN_SETUP
+DM Planner,DM Planner,MDF Reports,DELETE
+DM Planner,DM Planner,MDF Reports,EXCEL
+DM Planner,DM Planner,MDF Reports,INSERT
+DM Planner,DM Planner,MDF Reports,MEASURE_SELECT
+DM Planner,DM Planner,MDF Reports,SAVE
+DM Planner,DM Planner,MDF Reports,SEARCH
+DM Planner,DM Planner,MDF Reports,SP_VER
+DM Planner,DM Planner,measure,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner,DM Planner,unitedVersion,ACTION
+DM Planner,DM Planner,unitedVersion,ACTION_BP
+DM Planner,DM Planner,unitedVersion,SEARCH
+DM Planner,DM Planner,unitedVersion,TITLE
+DM Planner,DM Planner,unitedVersion,TRANSFER
+DM Viewer,DM Viewer,MDF Reports,EXCEL
+DM Viewer,DM Viewer,MDF Reports,COLUMN_SETUP
+DM Viewer,DM Viewer,MDF Reports,MEASURE_SELECT
+DM Viewer,DM Viewer,MDF Reports,SP_VER
+DM Viewer,DM Viewer,MDF Reports,SEARCH
+DM Viewer,DM Viewer,measure,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SAVE
+DM Viewer,DM Viewer,titleSet,SEARCH
+DM Viewer,DM Viewer,unitedVersion,SEARCH
+DM Viewer,DM Viewer,unitedVersion,TITLE
+SCM PI Admin,SCM PI Admin,MDF Reports,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,MDF Reports,EXCEL
+SCM PI Admin,SCM PI Admin,MDF Reports,SEARCH
+SCM PI Admin,SCM PI Admin,MDF Reports,SP_VER
+SCM PI Admin,SCM PI Admin,MDF Reports,MEASURE_SELECT
+SCM PI Admin,SCM PI Admin,measure,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,unitedVersion,SEARCH
+SCM PI Admin,SCM PI Admin,unitedVersion,TITLE

@@ -75,8 +75,16 @@ const screensOf = s => [...new Set(String(s || '').match(SCREEN_RE) || [])].slic
 // 2026-11-30 S-Z 31차: 세 낱말을 쉼표로 이어 적은 이름 나열('미실행, 미측정, 미확인')도 지움
 // 2026-11-29 개선안 20261129070312_SELF(R279): 설명 속 건수 변화('미확인 4건으로', '미확인 6건 → 3건', '미확인 788 → 774'), '미확인으로 ', '미확인 문구', '미확인 줄' 은 낱말 판정 앞에서 지움(improve_discover.py RX_DESC 에 남김 예외를 더한 식). '미확인 3건 남음', '미확인으로 남김' 은 그대로 셈
 const RX_DESC = /(?:미확인|미실행|미측정)(?:\s*,\s*(?:미확인|미실행|미측정)){2,}|미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:김|음|아|았|습))|→)|미확인으로\s+(?!남(?:김|음|아|았|습))|미확인\s*(?:문구|줄)/g;
+// 2026-11-30 개선안 20261130112707_SELF_2: 남은 일이 아닌 자리만 지움. 같은 조각에 다른 미확인 낱말이 있으면 그대로 셈
+//   RX_SELFTEST = engine_selfcheck.py 결과 수치 '(selftest JS 40, PY 84 실행, DB 필요 3개 미실행)' / RX_CASES = 통과한 시험 사례 이름 '사례 5건(…, 변경 감지 미실행 = 대상만 복사, …) ALL PASS' / RX_RULE = 더한 규칙의 판정 값 '규칙(… = 미확인 실측 대기, …)을 더함'
+const RX_SELFTEST = /(selftest JS \d+, PY \d+ 실행), DB 필요 \d+개 미실행(?=\))/g;
+const RX_CASES = /사례 \d+건\((?:[^()]|\([^()]*\))*\)(?=\s*(?:ALL )?PASS)/g;
+const RX_RULE = /규칙\((?:[^()]|\([^()]*\))*\)(?=을 (?:더함|추가))/g;
+const RX_AFTER_EMPTY = /^반영 뒤 확인 \d+건\s*:\s*(?:미실행|미측정|미확인)[\s.]*$/; // 확인할 내용이 없는 묶음
 function isUnverifiedSentence(seg) {
-  const s = String(seg || '').replace(RX_DESC, ' ');
+  if (RX_AFTER_EMPTY.test(String(seg || '').trim())) return false;
+  const s = String(seg || '').replace(RX_DESC, ' ').replace(RX_SELFTEST, '$1')
+    .replace(RX_CASES, x => x.replace(/(?:미확인|미실행|미측정)\s*=/g, ' =')).replace(RX_RULE, x => x.replace(/=\s*(?:미확인|미실행|미측정)/g, '= '));
   for (const m of s.matchAll(/미확인|미실행|미측정/g)) {
     if (/^\s*(?:원장|이면|[·,])/.test(s.slice(m.index + m[0].length)) || /·\s*$/.test(s.slice(0, m.index))) continue;
     return true;
@@ -133,6 +141,33 @@ function applyProposalKind(changes, readProposal) {
   return changes;
 }
 
+// 개선안 20261130115502_SELF: VMO 자동 변경 절의 종류, 고친 파일, 남은 일 = 기록 파일(.vibe/orch/history/cl_records.jsonl, orch-improve.js changelogSelf 가 한 줄씩 붙임) 값. 글 해석보다 먼저 봄. 기록 없는 절(옛 절, 사람이 쓴 절)은 종전 해석 그대로
+const recordsFile = () => path.join(histDir(), 'cl_records.jsonl');
+/** 개선안으로 정하는 절 종류: S11 근거 = style, selfKey S13|R<번호>| = propagate, sig sn|newdet = request, id 종류 INC, SELF = defect, 그 밖 = request */
+function fixKindOfProposal(pr) {
+  const p = pr || {}; const key = String(p.selfKey || '');
+  if (/S11\|/.test(`${key}\n${p.evidence || ''}`)) return 'style';
+  if (/^S13\|R\d+\|/.test(key)) return 'propagate';
+  if (/^sn\|newdet(\||$)/.test(String(p.sig || ''))) return 'request';
+  return /^\d{14}_(?:INC|SELF)(?:_|$)/.test(String(p.id || '')) ? 'defect' : 'request';
+}
+function readRecords() { const out = []; for (const ln of readText(recordsFile()).split(/\r?\n/)) { if (!ln.trim()) continue; try { const r = JSON.parse(ln); if (r && r.head) out.push(r); } catch (e) { errlog.note('orch-history', 'readRecords', e); } } return out; }
+const normFiles = L => [...new Set(L.map(x => String(x || '').trim().replace(/\\/g, '/').replace(/^\.\//, '')).filter(x => /\.[A-Za-z0-9]+$/.test(x)))];
+/** 제목 글이 같은 기록의 값으로 fix, files, unverified('- 확인' 줄 몫은 남김), ask 를 바꿈. 승인 줄 id 가 있으면 id 도 같아야 함. 같은 제목이 여럿이면 뒤에 쓴 기록 */
+function applyRecords(changes, records) {
+  const by = new Map(); for (const r of records || []) { if (!r || !r.head) continue; const k = String(r.head).trim(); if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
+  if (!by.size) return changes;
+  for (const c of changes || []) {
+    const src = c && c._src; if (!src) continue;
+    const r = (by.get(src.head) || []).filter(x => !c.approveId || !x.id || x.id === c.approveId).pop(); if (!r) continue;
+    if (FIX_KINDS.includes(r.kind)) c.fix = r.kind;
+    if (Array.isArray(r.files)) { c.files = normFiles(r.files).slice(0, 40); c.mentioned = (c.mentioned || []).filter(f => !c.files.includes(f)); }
+    if (Array.isArray(r.open)) c.unverified = [...src.confirmOpen, ...r.open.map(x => String(x || '').trim()).filter(t => t && !RX_AFTER_EMPTY.test(t) && !(src.gateOk && onlyRunAll(t))).map(t => t.slice(0, 240))];
+    c.ask = [];
+  }
+  return changes;
+}
+
 // ── H1: CHANGELOG.md ──
 function parseChangelog(text) {
   const out = []; const lines = String(text || '').split(/\r?\n/); let cur = null;
@@ -154,12 +189,13 @@ function finishSection(c) {
   for (const b of bullets) if (RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) ruleAsk.push(x.slice(1, -1)); }
   const asks = []; for (const b of bullets) if (/^사용자/.test(b) && !RULE_LOG.test(b)) { const q = b.match(/"([^"]{2,})"/g) || b.match(/“([^”]{2,})”/g); if (q) for (const x of q) asks.push(x.slice(1, -1)); else asks.push(b.replace(/^사용자[^:]*:\s*/, '').slice(0, 300)); }
   const confirmed = bullets.filter(b => /^확인/.test(b)).map(b => b.slice(0, 400));
-  const unverified = []; const gateOk = confirmed.some(b => RX_GATE_OK.test(b)); const addU = seg => { const t = seg.trim(); if (t && !(gateOk && onlyRunAll(t))) unverified.push(t.slice(0, 240)); };
+  const unverified = []; const confirmOpen = []; let inConfirm = false; const gateOk = confirmed.some(b => RX_GATE_OK.test(b)); const addU = seg => { const t = seg.trim(); if (t && !RX_AFTER_EMPTY.test(t) && !(gateOk && onlyRunAll(t))) { unverified.push(t.slice(0, 240)); if (inConfirm) confirmOpen.push(t.slice(0, 240)); } };
   // 2026-11-30 S-Y: VMO 자동 절(orch-improve.js changelogSelf)의 승인 줄 = 개선안 evidence, '- 변경' 줄 = before_after 를 옮긴 글(반영 전 상태와 계획)이라 남은 일로 세지 않음. 남은 일은 '- 미확인' 줄에 있음. 사람이 쓴 절은 종전대로 셈
   const AUTO_LOG = /^사용자\([^)]*\):\s*개선안 \S+ 승인\(VM 자가진단 .*?\)\. 근거 = /;
   const autoSec = /^VMO 자가 보완/.test(title) && bullets.some(b => AUTO_LOG.test(b));
   for (const b of bullets) {
     if (!/미확인|미실행|미측정/.test(b)) continue;
+    inConfirm = /^확인/.test(b);
     if (autoSec && (AUTO_LOG.test(b) || /^변경\s*:/.test(b))) continue;
     if (/^미확인\s*:/.test(b)) { // 2026-11-19 SELF_2: 마침표 뒤 공백으로도 나눔(한 줄에 문장 5개 = 5건)
       // 2026-11-29 개선안 20261129062848_SELF: '반영 뒤 확인 N건:' 부터 줄 끝까지는 orch-improve 가 ' / ' 로 이어 쓴 묶음이라 나누지 않고 1건
@@ -196,7 +232,9 @@ function finishSection(c) {
   const proposal = (/(\d{14}_(?:REVIEW|INC|SELF)(?:_\d+)?)/.exec(body) || [])[1] || '';
   const needsReload = /창 다시 로드|재시작 필요|Reload/i.test(head + body);
   const approveId = (/^\s*- 사용자[^:\n]*:\s*개선안 (\d{14}_[A-Z]+(?:_\d+)?) 승인/m.exec(body) || [])[1] || ''; const hasCause = /^\s*- 원인\s*[:：(]/m.test(body);
-  return { id: `CL:${dm[1] || 'nodate'}:${hash(head)}`, kind: 'change', fix: fixKind, date: dm[1] || '', time: (dm[2] || '').replace(/x/g, '0'), timeRaw: dm[2] || '', area: areaOf(title, scope + ' ' + body.slice(0, 1500)), title, ver, scope, ask: asks.map(redact), ruleAsk: ruleAsk.map(redact), files, mentioned, screens: screensOf(head + ' ' + body), confirmed, unverified, baks, proposal, approveId, hasCause, needsReload, sources: [{ src: 'CHANGELOG.md', line: c.line }] };
+  const ent = { id: `CL:${dm[1] || 'nodate'}:${hash(head)}`, kind: 'change', fix: fixKind, date: dm[1] || '', time: (dm[2] || '').replace(/x/g, '0'), timeRaw: dm[2] || '', area: areaOf(title, scope + ' ' + body.slice(0, 1500)), title, ver, scope, ask: asks.map(redact), ruleAsk: ruleAsk.map(redact), files, mentioned, screens: screensOf(head + ' ' + body), confirmed, unverified, baks, proposal, approveId, hasCause, needsReload, sources: [{ src: 'CHANGELOG.md', line: c.line }] };
+  Object.defineProperty(ent, '_src', { value: { head, confirmOpen, gateOk } }); // applyRecords 재료. 열거 대상이 아니라 worklog.jsonl 에 쓰이지 않음
+  return ent;
 }
 
 // ── H2: Claude Code 세션 기록(늘어난 부분만) ──
@@ -368,21 +406,33 @@ function link(entries, baks) {
     if (!e.sessions.length) e.sessionNote = e.date && e.date < (sessions.reduce((m, s) => (s.date < m ? s.date : m), '9999')) ? '세션 기록 없음(보관 기간 이전)' : '';
   }
 }
+/** 반복 수정 집계의 파일 역할. measure = 측정 산출물(Doc/verify/, Doc/e2e/results/), test = test/ 아래, readme = README.md, ledger = 탐지기 예외 원장(*_ignore.csv. tools/Harness/rules/ 아래 또는 경로 없는 이름), 나머지 source */
+function fileRole(f) {
+  const s = String(f || '').replace(/\\/g, '/');
+  if (/^(?:\.\/)?Doc\/(?:verify|e2e\/results)\//i.test(s)) return 'measure';
+  if (/(^|\/)test\//.test(s)) return 'test';
+  if (path.basename(s) === 'README.md') return 'readme';
+  if (/_ignore\.csv$/.test(s) && (!s.includes('/') || /(^|\/)tools\/Harness\/rules\//.test(s))) return 'ledger';
+  return 'source';
+}
 function buildStats(entries, baks, mems, st) {
   const cnt = (arr, key) => { const o = {}; for (const e of arr) { const k = typeof key === 'function' ? key(e) : e[key]; if (k) o[k] = (o[k] || 0) + 1; } return o; };
   const changes = entries.filter(e => e.kind === 'change'); const sessions = entries.filter(e => e.kind === 'session');
   const byDate = {}; for (const e of entries) { if (!e.date) continue; const d = byDate[e.date] = byDate[e.date] || {}; d[e.kind] = (d[e.kind] || 0) + 1; }
   // 개선안 20261122000646_SELF_2: 절마다 종류(defect, request, style)를 따로 셈. 한 절에 같은 파일 이름이 경로만 달리 여러 번 나와도 1건
   const newFile = () => ({ changes: 0, edits: 0, withSrc: 0, days: {}, kinds: { defect: 0, request: 0, style: 0, propagate: 0 }, kindDays: { defect: {}, request: {}, style: {}, propagate: {} } });
-  // 2026-11-26 개선안 20261126183313_SELF: 시험 파일(test/ 아래)은 같은 절에 원본(test/ 밖 파일)이 있으면 세지 않고 withSrc 만 올림(표시용). 시험 파일만 고친 절은 종전대로 셈
-  //   (orch-usercheck.js 와 test/t_orch_usercheck.js 를 함께 고친 절 하나가 두 파일에 결함 1건씩 들어가 L3|edits|t_orch_usercheck.js 묶음이 올라옴)
-  const isTestPath = f => /(^|\/)test\//.test(String(f || '').replace(/\\/g, '/'));
-  // 2026-11-26 개선안 20261126190703_SELF: 측정 산출물 경로(Doc/verify/, Doc/e2e/results/)는 고친 파일이 아니라 CheckList, E2E 실행 결과라 반복 수정 집계에서 뺌(경로 없는 이름은 종전)
-  const isMeasureOut = f => /^(?:\.\/)?Doc\/(?:verify|e2e\/results)\//i.test(String(f || '').replace(/\\/g, '/'));
-  // 2026-11-30 개선안 20261130063642_SELF: 기록 문서 README.md 는 같은 절에 다른 원본(README.md, test/ 가 아닌 파일)이 있으면 세지 않고 withSrc 만 올림. README.md 만 고친 절은 종전대로 셈
-  const isReadme = f => path.basename(String(f || '').replace(/\\/g, '/')) === 'README.md';
-  const byFile = {}; for (const c0 of changes) { const c = Object.assign({}, c0, { files: (c0.files || []).filter(f => !isMeasureOut(f)) }); const k = FIX_KINDS.includes(c.fix) ? c.fix : 'request'; const hasSrc = c.files.some(f => !isTestPath(f)); const hasNonReadme = c.files.some(f => !isTestPath(f) && !isReadme(f)); const testOnly = {}; for (const f of c.files) { const n = path.basename(f); testOnly[n] = (testOnly[n] === undefined ? true : testOnly[n]) && isTestPath(f); }
-    for (const n of new Set(c.files.map(f => path.basename(f)))) { const v = byFile[n] = byFile[n] || newFile(); if ((hasSrc && testOnly[n]) || (hasNonReadme && isReadme(n))) { v.withSrc++; continue; } v.changes++; v.days[c.date] = (v.days[c.date] || 0) + 1; v.kinds[k]++; v.kindDays[k][c.date] = (v.kindDays[k][c.date] || 0) + 1; } }
+  // 파일 역할별 집계(fileRole, 개선안 20261130150444_SELF). measure = 집계에서 뺌, 나머지는 withSrc 만 올리고 세지 않는 조건이 역할마다 다름
+  //   test(개선안 20261126183313_SELF): 같은 절에 test 가 아닌 파일이 있으면 세지 않음. 시험 파일만 고친 절은 셈
+  //   readme(개선안 20261130063642_SELF): 같은 절에 test, readme 가 아닌 파일이 있으면 세지 않음. README.md 만 고친 절은 셈
+  //   ledger: 예외 행 등록이라 함께 고친 원본이 없어도 세지 않음
+  const byFile = {}; for (const c0 of changes) {
+    const c = Object.assign({}, c0, { files: (c0.files || []).filter(f => fileRole(f) !== 'measure') }); const k = FIX_KINDS.includes(c.fix) ? c.fix : 'request';
+    const rolesOf = {}; for (const f of c.files) { const n = path.basename(f); (rolesOf[n] = rolesOf[n] || new Set()).add(fileRole(f)); } // 같은 이름이 다른 경로로 여러 번 나오면 역할이 하나일 때만 그 역할
+    const only = (n, role) => rolesOf[n].size === 1 && rolesOf[n].has(role);
+    const hasSrc = c.files.some(f => fileRole(f) !== 'test'); const hasNonReadme = c.files.some(f => !['test', 'readme'].includes(fileRole(f)));
+    for (const n of Object.keys(rolesOf)) { const v = byFile[n] = byFile[n] || newFile();
+      if (only(n, 'ledger') || (hasSrc && only(n, 'test')) || (hasNonReadme && fileRole(n) === 'readme')) { v.withSrc++; continue; }
+      v.changes++; v.days[c.date] = (v.days[c.date] || 0) + 1; v.kinds[k]++; v.kindDays[k][c.date] = (v.kindDays[k][c.date] || 0) + 1; } }
   for (const s of sessions) for (const [f, n] of Object.entries(s.fileEdits || {})) { (byFile[f] = byFile[f] || newFile()); byFile[f].edits += n; }
   // S9 재료: 같은 파일이 7일 안 결함 수정 절에 5회 이상 나온 지점 · 같은 지시가 2회 이상 나온 지점
   //   개선안 20261130090551_SELF: count, defect = 집계 시각 기준 최근 7일(기준 일자와 그 앞 6일) 결함 절 수, from = 구간 시작일 · request, style, propagate, all = 같은 구간의 건수(표시만)
@@ -441,7 +491,7 @@ async function collect() {
   try {
     fs.mkdirSync(histDir(), { recursive: true });
     say('progress', prog = { step: '변경 기록', n: 0, total: 0 });
-    const cl = applyProposalKind(parseChangelog(readText(path.join(vmDir(), 'CHANGELOG.md'))), id => readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null));
+    const cl = applyRecords(applyProposalKind(parseChangelog(readText(path.join(vmDir(), 'CHANGELOG.md'))), id => readJson(path.join(P().vibeDir, 'orch', 'proposals', `${id}.json`), null)), readRecords());
     const mems = collectMemories(); const memBySession = {}; for (const m of mems) if (m.session) (memBySession[m.session] = memBySession[m.session] || []).push(m.name || m.file);
     const sessions = (await collectSessions(st)).map(r => sessionEntry(r, memBySession)).filter(Boolean);
     say('progress', prog = { step: 'VM 실행 이력', n: 0, total: 0 });
@@ -541,4 +591,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 /** o = { paths: () => p, sessionDirs?: [폴더], writeMd?: false } */
 function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
 
-module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, isUnverifiedSentence, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };
+module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, applyRecords, readRecords, isUnverifiedSentence, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };

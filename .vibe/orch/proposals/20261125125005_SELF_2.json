@@ -54,6 +54,11 @@
       "files": [
         "Doc/통합테스트_SSP/SSP_LOOKUP_이관_4_복원_ORACLE_20261125.sql"
       ]
+    },
+    {
+      "at": "2026-11-30T17:05:07+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-11-25T16:25:02+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "plain": {
@@ -72,8 +77,11 @@
       "n": 1,
       "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
       "why": "node tools/VibeManager/test/run_all.js 실행 시 'This PowerShell command contains multiple operations. The following part requires approval: node tools/VibeManager/test/run_all.js' 로 권한 차단. Bash 실행도 같은 승인",
-      "status": "open",
-      "at": "2026-11-25T16:17:12+09:00"
+      "status": "closed",
+      "at": "2026-11-25T16:17:12+09:00",
+      "closedAt": "2026-11-30T17:05:07+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-11-25T16:25:02+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "verifyJudge": {

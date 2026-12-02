@@ -1,0 +1,30 @@
+{
+  "id": "20261202043219_VISION_2",
+  "at": "2026-12-02T04:32:19+09:00",
+  "ms": 1796153539678,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 공통 소스 받기 git fetch 동시 실행 실패를 한 번에 하나씩 받게 하고 잠금 충돌이면 다시 받음",
+  "title": "컨설팅: 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 하나씩 받게 하고, 잠금 충돌이면 다시 받음",
+  "evidence": "SSP0005.log:21~29 와 SSP0014.log:26~29: 20:09~20:10 3화면이 같은 refs/remotes/common/main 을 받다 'cannot lock ref ... is at 1b0e34c7f but expected 651891b2f'. tools/CommonSync/common_sync.py:452~453 은 실패 1회로 finish(2). 두 화면은 '현재 로컬 소스로 CheckList 진행' 상태로 측정함. 받은 내용이 로컬과 같았는지는 미확인",
+  "targets": [
+    "tools/CommonSync/common_sync.py",
+    "tools/CommonSync/test_fetch_lock.py"
+  ],
+  "before_after": "전: 동시 fetch 중 하나만 성공하고 나머지는 실패. 후: fetch 를 저장소 공용 잠금 파일(.vibe/common_sync/_fetch.lock, 만들기 원자적, 주인 프로세스 없으면 해제) 안에서 실행함. 출력에 'cannot lock ref' 가 있으면 원인 확인으로 refs/remotes 값이 원격 최신 커밋과 같은지 보고 같으면 성공, 다르면 1회만 다시 받음. 그 밖의 실패는 종전대로 실패",
+  "verify": "반영할 때: python tools/CommonSync/test_fetch_lock.py(임시 git 저장소 2개로 동시 fetch, 잠금 충돌 문구 재현, 주인 없는 잠금 해제, 다른 실패는 rc 2 유지), python tools/Harness/verify/engine_selfcheck.py. 반영 뒤 확인: 3화면 동시 시작 다음 실행의 screen_sync.json state",
+  "rollback": "fetch 호출 줄을 종전 2줄로 되돌리고 시험 파일 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/CommonSync/test_fetch_lock.py"
+  ],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

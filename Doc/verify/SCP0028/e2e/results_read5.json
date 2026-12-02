@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 그리드\\ 조작\\(K3\\)\\ —\\ Ctrl\\+클릭\\ 다중선택·헤더\\ 클릭\\ 열\\ 선택·Copy\\(Ctrl\\+C·우클릭\\)·Hide\\ Column·F5\\ 조회(?: @\\S+)*$)",
+      "(?:(?:^| )검증엔진\\ SCP0028\\ @trace\\ W4c\\ 정밀\\ 판정\\ —\\ 판정필요\\ 해소(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 그리드\\ 조작\\(K3\\)\\ —\\ Ctrl\\+클릭\\ 다중선택·헤더\\ 클릭\\ 열\\ 선택·Copy\\(Ctrl\\+C·우클릭\\)·Hide\\ Column·F5\\ 조회(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -113,6 +107,59 @@
   },
   "suites": [
     {
+      "title": "_trace.spec.ts",
+      "file": "_trace.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "검증엔진 SCP0028 @trace",
+          "file": "_trace.spec.ts",
+          "line": 742,
+          "column": 6,
+          "specs": [
+            {
+              "title": "W4c 정밀 판정 — 판정필요 해소",
+              "ok": true,
+              "tags": [
+                "trace"
+              ],
+              "tests": [
+                {
+                  "timeout": 1800000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 125041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:37:04.796Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "61ae7fb993b6ecef23da-a5f992607d7656768110",
+              "file": "_trace.spec.ts",
+              "line": 2211,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "_verify.spec.ts",
       "file": "_verify.spec.ts",
       "column": 0,
@@ -122,7 +169,7 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
@@ -143,14 +190,11 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 100556,
+                      "duration": 114997,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] cnsytchoi: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] cnsytchoi: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
+                          "text": "[세션 공유] SCP0028 그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Cop: 화면 지문 다름, 주소로 다시 엶\n"
                         },
                         {
                           "text": "[F4 진단-목록] k3pop0 checked=1/11 · 첫 체크 칸 item checked=false ind=true\n"
@@ -169,19 +213,16 @@
                         },
                         {
                           "text": "[F4 진단] k3pop2 값 목록 43 · 적용 직전 체크 0 · 전체 칸 false · 적용 뒤 행 23 · filter=function items=23 src=966\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(grantPermissions), 시험 2개가 이어 씀\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:51:11.767Z",
+                      "startTime": "2026-12-01T11:39:13.738Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read5\\artifacts\\_verify-정합검증-SCP0028-verif-539af-rl-C·우클릭-·Hide-Column·F5-조회-chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
@@ -189,7 +230,7 @@
               ],
               "id": "d557cdbda6ec1bc6afb1-b6773262adc68b2b0c0c",
               "file": "_verify.spec.ts",
-              "line": 3550,
+              "line": 3934,
               "column": 7
             }
           ]
@@ -199,9 +240,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:51:10.633Z",
-    "duration": 287261.485,
-    "expected": 1,
+    "startTime": "2026-12-01T11:37:03.627Z",
+    "duration": 246613.149,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

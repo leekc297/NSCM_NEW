@@ -38,6 +38,33 @@ RX_FW_INSERT = re.compile(r'\.Insert2?\s*$')
 # 시작 칸 이동 판정(skip_cover)이 잠금 문장을 찾는 앞줄 수. 2026-11-29 T732(VMO 20261129094559_SELF): 30 → 80
 #   (DMF0003_MktFcst EditButton:1201 LockRange(iRow, iStartCol, iRow, iResultCol2, true) → :1252 iStartCol = iResultCol2, 51줄 거리. 사이 1218~1231 주석)
 SKIP_COVER_LINES = 80
+# 2026-12-01 VMO 20261130224534_SELF_2: 시작 칸 '칸 + 변수'의 변수를 0 이상으로 채택하는 조회 칸. 아래 기준을 모두 채운 칸만 등록함
+#   ① 값 출처가 조회 SP 의 칸이고 SP 원문(Doc/asisfacts/db/modules)에 NULL 을 0 으로 바꾸는 식(rx)이 있음. 생성 때마다 다시 확인하고 없으면 채택하지 않음
+#   ② AS-IS 개발 DB 조회에서 출처 칸이 정수형이고 음수 0행. 조회 시각과 행 수를 basis 에 적음
+#   ③ 화면 코드에 그 칸에 값을 쓰는 문장(SetValue, SetText, .Value =, .Text =)이 없음. 변수 대입은 nonneg_var 가 확인
+#   DB 제약이 없으면 하한으로만 쓰고 범위는 근사(LOOP~). 음수가 확인되면 행을 지움. 운영 DB 값은 미확인
+#   '칸 + 변수 + 1' 이므로 변수가 -1 이어도 시작은 같은 칸이고 -2 이하부터 고정 칸에 닿음
+NONNEG_COLS = {('DMF0045', 'SHIP_FROZEN'): {
+    'sp': 'dbo.DMF0045_GET_SHIPMENT_REQUEST', 'rx': r'ISNULL\(\s*FZ\.SHIP_FROZEN\s*,\s*0\s*\)\s*AS\s+SHIP_FROZEN',
+    'basis': '2026-11-30 22:40 AS-IS 개발 DB SCM_MST_SITE VALID_YN=Y 2,723행(int) 음수 0행, CHECK 제약 없음'}}
+
+
+def nonneg_cols(sid, root=None):
+    """NONNEG_COLS 중 화면 sid 의 칸(기준 ①을 지금 SP 원문으로 확인한 것)"""
+    out = set()
+    for (s, c), b in NONNEG_COLS.items():
+        if s != sid:
+            continue
+        try:
+            with open(os.path.join(root or ROOT, 'Doc', 'asisfacts', 'db', 'modules', b['sp'] + '.sql'), encoding='utf-8', errors='replace') as f:
+                lines = [x.split('--')[0] for x in f]
+        except OSError:
+            continue
+        if any(re.search(b['rx'], x, re.I) for x in lines):
+            out.add(c)
+    return out
+
+
 # 2026-11-26 T685 조회 결과 존재 가드(ds.Tables[n].Rows.Count > 0 · ds.Tables[n] != null) · 2026-11-28 T721 마지막 행 값 가드
 # (ds.Tables[n].Rows[ds.Tables[n].Rows.Count - 1]["COL"].ToString() != "" · 3번째 묶음이 잡히면 같은 가드 안 바인딩 경로만 TRUE)
 RX_DATA_EXISTS = re.compile(r'RAW\(\s*(\w+)\.Tables\[(\d+)\](?:\.Rows\.Count\s*>\s*0|\s*!=\s*null|(\.Rows\[\s*\1\.Tables\[\2\]\.Rows\.Count\s*-\s*1\s*\]\[\s*"\w+"\s*\]\.ToString\(\)\s*!=\s*(?:""|[Ss]tring\.Empty)))\s*\)')
@@ -67,6 +94,78 @@ def fw_consts():
 EXP_COLS = ['column', 'asis_visible', 'new_row', 'existing_row', 'new_row_cond', 'existing_cond', 'ambiguous', 'ref', 'control', 'sheet']
 LOCK_COLS = ['method', 'line', 'api', 'scope', 'locked', 'lock_expr', 'columns', 'expand', 'cond', 'guard', 'control', 'raw', 'file', 'variant']
 # 2026-11-27 T688: file = 잠금 문장 파일(확장자 없음) · variant = 'Y' 면 메뉴 기준 클래스가 아닌 다른 현행 본체 클래스의 문장(edit_expect 계산에는 안 씀 · 원장 ASIS 행 조건 평가용)
+
+
+RX_DYN_NAME = re.compile(r'"[A-Za-z_]*[A-Za-z]_"\s*\+')  # T758: 칸 이름 = 접두 문자열 + 값(기간 동적 칸)
+
+
+def list_index(expr):
+    """T758: 목록 원소 식 'list[x]' → 목록 이름, 아니면 ''(list_EDIT_Week[x] · list_EDIT_Month[0])"""
+    m = re.fullmatch(r'([A-Za-z_]\w*)\[\s*\w+\s*\]', (expr or '').strip())
+    return m.group(1) if m else ''
+
+
+def own_if(lines, i):
+    """T764: 줄 i(1부터)의 문장을 바로 감싼 if·else if 의 조건(한 줄 조건만). 바로 바깥이 if 가 아니거나 못 읽으면 ''. 반환 (조건, if 줄)"""
+    def head(k):
+        while k >= 1 and not lines[k - 1].strip():
+            k -= 1
+        m = re.fullmatch(r'\s*(?:\}\s*)?(?:else\s+)?if\s*\((.*)\)\s*\{?\s*', lines[k - 1]) if k >= 1 else None
+        return (m.group(1).strip(), k) if m and Resolver._balanced(m.group(1)) else ('', 0)
+    p = i - 1
+    while p >= 1 and not lines[p - 1].strip():
+        p -= 1
+    if p < 1:
+        return '', 0
+    t = lines[p - 1].strip()
+    if not t.endswith(('{', ';', '}')):  # 중괄호 없는 머리(if · else · for)가 바로 위 줄
+        return head(p)
+    d = 0
+    for k in range(p, max(0, p - 120), -1):
+        d += lines[k - 1].count('}') - lines[k - 1].count('{')
+        if d < 0:
+            return head(k if lines[k - 1].strip() != '{' else k - 1)
+    return '', 0
+
+
+def list_dyn_start(lines, lists, order, base):
+    """T764(DMF0021 EditButton:1005 · DMF0021_SalesPlan.cs:774~918 list_EDIT_Week, list_EDIT_Month): 목록의 모든 Add 줄을 바로 감싼 if 가
+    'GetColumnTag(<Add 변수>).IndexOf("<접두>_") == 0' 을 && 조건으로 갖고 그 접두로 시작하는 정적 칸이 order 에 없으면 목록에는 기간 동적 칸만 있음 → len(order).
+    한 곳이라도 어긋나면 base(종전 시작)"""
+    names = '|'.join(map(re.escape, lists))
+    n = 0
+    for i, s in enumerate(lines, 1):
+        if re.search(r'(?<![\w.])(?:' + names + r')\.(?:AddRange|Insert|InsertRange)\(', s):
+            return base
+        ms = re.search(r'(?<![\w.])(?:' + names + r')\s*=(?!=)\s*([^;]+);', s)
+        if ms and not re.match(r'new\s+List<int>\(\s*\)$', ms.group(1).strip()) and re.sub(r'\.ToList\(\)$', '', ms.group(1).strip()) not in lists:
+            return base
+        if not re.search(r'(?<![\w.])(?:' + names + r')\.Add\(', s):
+            continue
+        m = re.fullmatch(r'\s*(?:' + names + r')\.Add\(\s*([A-Za-z_]\w*)\s*\);\s*', s)
+        if not m:
+            return base
+        v = re.escape(m.group(1))
+        cond, k = own_if(lines, i)
+        px = [x.group(1) for c in Resolver._split(cond, '&&') for x in [re.fullmatch(r'[\w.]+\.GetColumnTag\(\s*' + v + r'\s*\)\.IndexOf\(\s*"(\w+_)"\s*\)\s*==\s*0', c.strip())] if x] if cond and len(Resolver._split(cond, '||')) == 1 else []
+        if not px or any(c.upper().startswith(px[0].upper()) for c in order):
+            return base
+        if any(re.search(r'(?<![\w.])' + v + r'\s*(?:[-+]?=(?!=)|\+\+|--)|(?:\+\+|--|\b(?:ref|out)\s+)' + v + r'\b', l) for l in lines[k:i - 1]):
+            return base  # 검사 뒤 변수를 옮김
+        n += 1
+    return len(order) if n else base
+
+
+def end_after_start(guard, start, end):
+    """T758: 가드에 '시작식 < 끝변수' 또는 '시작식 == 끝변수' 가 있는가(끝 칸이 시작 칸보다 앞서지 않는 근거 · DMF0021 InsertRow:3275)"""
+    e = re.match(r'\s*([A-Za-z_]\w*)\s*(?:-\s*1\s*)?$', end or '')
+    if not e:
+        return False
+    z = lambda t: re.sub(r'\s+', '', t)
+    g = z(guard or '')
+    # 부정(else of) 조각은 근거가 아님
+    g = '▸'.join(p for p in g.split('▸') if not p.startswith('elseof'))
+    return any(z(start) + op + e.group(1) + t in g for op in ('<', '==') for t in (')', '&&', '||'))
 
 
 SPEC_MARK = 'lock_rules file 일치(T688)'
@@ -463,6 +562,51 @@ class Resolver:
                 out.append((i, m.group(1).strip()))
         return out
 
+    def nonneg_var(self, key, name, cols):
+        """VMO 20261130224534_SELF_2(DMF0045 EditButton:449~533 FrozenCnt): 변수 name 이 0 이상인가.
+        메서드 안 대입이 전부 ① 0 이상 정수 ② Convert.ToInt*(x.GetValue(행, x.GetColumnIndex(Def.C)).ToString()) 이고 C 가 cols 에 있음
+        ③ for (int j = s; …; j++) 본문 안의 j - s(본문에서 j, s 를 다시 대입하지 않음) 일 때만"""
+        al = self.assigns(key, name)
+        ml = dict(self.method_lines(key))
+        code = {i: t.split('//')[0] for i, t in ml.items()}
+        n_ = re.escape(name)
+        if not al or any(re.search(r'(?<![\w.])' + n_ + r'\s*(?:[+\-*/%]=|--|\+\+)|(?:--|\+\+)\s*' + n_ + r'\b', t) for t in code.values()):
+            return False
+        for ln, ex in al:
+            if ex is None:
+                return False
+            if re.fullmatch(r'\d+', ex):
+                continue
+            m = re.fullmatch(r'Convert\.ToInt(?:16|32|64)\(\s*(\w+)\.GetValue\(\s*\w+\s*,\s*\1\.GetColumnIndex\(\s*(Def\w*\.(\w+))\s*\)\s*\)(?:\.ToString\(\))?\s*\)', ex)
+            if m:
+                w_ = re.compile(r'\bSet(?:Value|Text)\b|\.(?:Value|Text)\s*=(?!=)')
+                if self.defcol(m.group(2)).upper() not in cols or any(re.search(r'\b' + m.group(3) + r'\b', t) and w_.search(t) for t in (z.split('//')[0] for z in self.lines)):
+                    return False
+                continue
+            m = re.fullmatch(r'([A-Za-z_]\w*)\s*-\s*([A-Za-z_]\w*)', ex)
+            if not m:
+                return False
+            j, s = re.escape(m.group(1)), re.escape(m.group(2))
+            hd = next((i for i in range(ln - 1, min(code) - 1, -1) if re.search(r'\bfor\s*\(', code[i])), 0)
+            if not hd or not re.search(r'\bfor\s*\(\s*int\s+' + j + r'\s*=\s*' + s + r'\s*;[^;]*;\s*' + j + r'\+\+\s*\)', code[hd]):
+                return False
+            d, seen = 0, False  # 대입 줄이 for 본문 중괄호 안인가
+            for i in range(hd, ln):
+                d += code[i].count('{') - code[i].count('}'); seen = seen or d > 0
+                if seen and d <= 0:
+                    return False
+            if not seen:
+                return False
+            # 본문 전체에서 j, s 를 다시 바꾸면 채택하지 않음
+            for i in range(hd + 1, max(code) + 1):
+                if re.search(r'(?<![\w.])(?:' + j + '|' + s + r')\s*(?:[+\-*/%]?=(?![=>])|--|\+\+)|(?:--|\+\+|\b(?:ref|out)\s+)(?:' + j + '|' + s + r')\b', code[i]):
+                    return False
+                if i >= ln:
+                    d += code[i].count('{') - code[i].count('}')
+                    if d <= 0:
+                        break
+        return True
+
     def var_tag_is_locked_col(self, key, name):
         """T693: 지금 잠금 문장(self.line) 앞 마지막 name 대입이 'x.Columns[j].Tag(.ToString())' 이고 j 가 잠금 문장의 칸 인자(Lock*(행, j, …) 2번째)와 같은가"""
         if not self.line:
@@ -495,9 +639,12 @@ class Resolver:
 
     def week_monday_lock(self, key, v, ctl, c):
         """T746: 변수 v 가 당일 주 월요일(yyyyMMdd)이고 잠금 문장이 ctl.LockColumn(c, c, …) 인가(DMF0003_MktFcst.cs:953~954 · 969).
-        v·월요일 변수 대입이 메서드에 1개씩이고 순서가 월요일 → v → 잠금일 때만"""
+        v·월요일 변수 대입이 메서드에 1개씩이고 순서가 월요일 → v → 잠금일 때만.
+        VMO 20261201013017_SELF: ctl.LockRange(r, c, r, c, true|false) 한 칸 잠금도 인정(SpreadInfo.cs:7056~7065 = 그 칸 Locked · DMF0003_MktFcst.cs:2960·2989). LockColumn2·LockRange2·범위 LockRange 는 종전대로 아님"""
         st = self.lines[self.line - 1].split('//')[0] if 0 < self.line <= len(self.lines) else ''
-        if not re.search(r'(?<![\w.])' + re.escape(ctl) + r'\.LockColumn\(\s*' + re.escape(c) + r'\s*,\s*' + re.escape(c) + r'\s*,', st):
+        c_ = re.escape(c)
+        if not re.search(r'(?<![\w.])' + re.escape(ctl) + r'\.(?:LockColumn\(\s*' + c_ + r'\s*,\s*' + c_ + r'\s*,'
+                         r'|LockRange\(\s*(\w+)\s*,\s*' + c_ + r'\s*,\s*\1\s*,\s*' + c_ + r'\s*,\s*(?:true|false)\s*\))', st):
             return False
         vs = self.assigns(key, v)
         mv = re.fullmatch(r'(\w+)\.ToString\(\s*"yyyyMMdd"\s*\)', vs[0][1] or '') if len(vs) == 1 and vs[0][0] < self.line else None
@@ -664,6 +811,10 @@ class Resolver:
         mwk_ = re.fullmatch(r'int\.Parse\(\s*(\w+)\s*\)\s*>\s*int\.Parse\(\s*(\w+)\.GetColumnTag\(\s*(\w+)\s*\)\.Replace\(\s*"D_"\s*,\s*""\s*\)\s*\)', a)
         if mwk_ and self.week_monday_lock(key, *mwk_.groups()):
             return 'DATE(SELF)<DATE(WEEKMON)'
+        # VMO 20261201013017_SELF(DMF0003_1_MktFcst.cs:1172·2221 · DMF0003_MktFcst.cs:1066·2958): 이번 주 월요일의 yyyyMM > M_ 칸 이름의 6자리(dbo.DMF0003_GET_SPREAD_TITLE.sql:212, 327) = MONTH 원자
+        mmo_ = re.fullmatch(r'int\.Parse\(\s*(\w+)\.Substring\(\s*0\s*,\s*6\s*\)\s*\)\s*>\s*int\.Parse\(\s*(\w+)\.GetColumnTag\(\s*(\w+)\s*\)\.Replace\(\s*"M_"\s*,\s*""\s*\)\s*\)', a)
+        if mmo_ and self.week_monday_lock(key, *mmo_.groups()):
+            return 'MONTH(SELF)<MONTH(WEEKMON)'
         # T724(VMO LOCKFACTS DMF0021_SalesPlan.cs:971·1043·1067): 칸 값 ToUpper() 비교 = 대소문자 무시 일치 · condeval 정규식 플래그 없음(condeval.ts:72~76)이라 글자 묶음으로 씀
         #   비교 값에 소문자가 있으면 ToUpper 결과와 같을 수 없음('==' FALSE · '!=' TRUE). 좌변이 칸 값(COL)이 아니면 종전 처리
         mup_ = re.fullmatch(r'(.+?)\.ToUpper\(\)\s*(==|!=)\s*"([A-Za-z0-9_ ]*)"', a)
@@ -1242,6 +1393,93 @@ def file_of(acts, cls):
     return out
 
 
+def span_cols(order, si, ei, fams):
+    """칸 위치 범위 si~ei(정수 또는 'LAST' 계열) → 칸 목록. 정적 칸 뒤 = 동적 칸"""
+    if isinstance(ei, int) and si >= len(order):
+        return [f'<DYNAMIC:{f_}>' for f_ in fams] or ['<DYNAMIC:LOOP>']  # 정적 칸 뒤 = 동적 칸
+    if isinstance(ei, int):
+        return order[si:ei + 1]
+    # 빈 목록 = 시작이 정적 칸 끝 뒤(DMF0003 Measure+1 = 기간 동적 칸만) · 동적 칸 사실(dyn_columns.csv) 없음 — 정적 칸에는 해당 없음
+    return (order[si:] + [f'<DYNAMIC:{f_}>' for f_ in fams]) or ['<DYNAMIC:LOOP>']
+
+
+def div_orders(rows, ms, order, sid, sheet):
+    """T763(VMO 20261130181533_SELF · DMF0049_Sales_ETC_Reports.cs InsertRow:988 FCST_TYPE~MEASURE, EditButton:409·419): 제목 SP 가 사업부마다 다른 정렬로 칸을 낸다
+    (dbo.DMF0049_GET_SPREAD_TITLE: 40 = SORT_ORDER_NO, 81 계열 = ATTRIBUTE2, 82 = ATTRIBUTE3). 저장 결과 rows(Doc/asisfacts/db/grid/<제목 SP>.csv)로 사업부 묶음별 정적 칸 순서를 만든다.
+    ms = 메인 시트 메타 행(SHEET_COLUMNS), order = SORT_ORDER_NO 순서(대문자). 반환 [(사업부들, 칸 순서, 사업부 조건)], 아래 조건 중 하나라도 아니면 [] (종전 해석)
+      (a) 정적 칸의 상대 순서가 order 와 다른 사업부가 있음
+      (b) VALID_YN=Y 이고 DIVISION_ID 가 있는 칸이 그 DIVISION_ID 의 사업부마다 저장 결과에 있음(정적 칸이 하나도 없는 EE 계열 결과는 뺌).
+          사용자가 칸을 고르는 DMF0021, 일부 칸만 나오는 DMF0042 는 (b) 불충족
+    정렬값이 같은 칸(82 의 SCM_SITE_ID, VERSION_NO = 500)은 저장 결과 행 순서"""
+    known = set(order)
+    by = {}
+    for r in rows:
+        if (r.get('SHEET_NAME') or '') == sheet and (r.get('_program_id') or '') in (sid, ''):
+            by.setdefault(r.get('_program_id') or '', {}).setdefault(r.get('_division') or '', []).append((r.get('COLUMN_NAME') or '').upper())
+    by = by.get(sid) or by.get('') or {}
+    seqs = {d: [c for c in dict.fromkeys(v) if c in known] for d, v in by.items()}
+    for m in ms:
+        if (m.get('VALID_YN') or '') != 'Y':
+            continue
+        for d in (x.strip() for x in (m.get('DIVISION_ID') or '').split(',')):
+            if not d or (d in seqs and not seqs[d]):
+                continue
+            if m['COLUMN_NAME'].upper() not in seqs.get(d, []):
+                return []
+    groups = {}
+    for d, s in seqs.items():
+        if d and s:
+            groups.setdefault(tuple(s), []).append(d)
+    if all(list(s) == [c for c in order if c in set(s)] for s in groups):
+        return []
+    out = []
+    for s, ds in groups.items():
+        p = ds[0][:2]
+        if len(ds) == 1:
+            cond = f'DIV=="{ds[0]}"'
+        elif all(d[:2] == p for d in ds) and not any(d[:2] == p for d in by if d not in ds):
+            cond = f'DIV[0:2]=="{p}"'
+        else:
+            cond = '(' + ' || '.join(f'DIV=="{d}"' for d in ds) + ')'
+        out.append((tuple(ds), list(s), cond))
+    return out
+
+
+def div_ok(cond, div):
+    """T763: 잠금 조건의 && 조각 중 사업부 원자(부정 포함)가 사업부 div 에서 성립하는가. 사업부 원자가 아닌 조각은 보지 않음"""
+    for t in Resolver._split(cond or '', '&&'):
+        m = re.fullmatch(r'(!\()?DIV(?:\[(\d+):(\d+)\])?\s*(==|!=)\s*"([^"]*)"(\))?', t.strip())
+        if not m or bool(m.group(1)) != bool(m.group(6)):
+            continue
+        v = div[int(m.group(2)):int(m.group(3))] if m.group(2) else div
+        if ((v == m.group(5)) == (m.group(4) == '==')) == bool(m.group(1)):
+            return False
+    return True
+
+
+def div_union(base, parts):
+    """T763: 사업부 묶음별 칸 범위의 합집합. base = 종전 칸 목록, parts = [(칸 순서, 사업부 조건, 칸 목록 또는 None(그 사업부에 끝 칸이 없음))]
+    반환 (칸 목록, {칸: 사업부 조건}). 칸이 있는 묶음 전부에서 범위에 들면 조건 없음, 일부에서만 들면 그 묶음 조건. 어느 묶음에도 없는 칸은 종전 값을 둠"""
+    res = [p for p in parts if p[2]]
+    if not res:
+        return base, {}
+    seen = {c for s, _, _ in res for c in s}
+    st = [c for c in base if not c.startswith('<') and c not in seen]
+    dy = []
+    for _, _, cols in res:
+        for c in cols:
+            t = dy if c.startswith('<') else st
+            if c not in t:
+                t.append(c)
+    only = {}
+    for c in st + dy:
+        inn = [d for _, d, cols in res if c in cols]
+        hav = [d for s, d, _ in parts if c in s or c.startswith('<')]
+        if inn and len(inn) < len(hav):
+            only[c] = inn[0] if len(inn) == 1 else '(' + ' || '.join(inn) + ')'
+    return st + dy, only
+
+
 def main():
     if '--selftest' in sys.argv:
         return selftest()
@@ -1287,6 +1525,19 @@ def main():
     main_file = next((x['file'] for x in acts if x['class'] == main_cls and x['file'] in main_files), '')
     src = _src_path(main_file) if main_file else ''
     src_lines = strip_comments(open(src, encoding='utf-8-sig', errors='replace').read()).split('\n') if src and os.path.exists(src) else []
+    # T763: 사업부마다 칸 순서가 다른 화면(DMF0049 cs:254 제목 SP). 화면이 부르는 제목 SP 중 저장 결과에 메인 시트 행이 있는 것이 1개일 때만 씀
+    _base_order = list(order)
+    _titles = []
+    for sp_ in sorted(set(re.findall(r'"(?:\w+\.)?(\w*SPREAD_TITLE\w*)"', '\n'.join(src_lines)))):
+        rs_ = [r for r in read_csv(os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'grid', sp_ + '.csv')) if (r.get('SHEET_NAME') or '') == main_sheet and (r.get('_program_id') or '') in (sid, '')]
+        if rs_:
+            _titles.append(rs_)
+    _dorders = div_orders(_titles[0], ms, order, sid, main_sheet) if ms and len(_titles) == 1 else []
+    _div_only = {}  # 잠금 문장 → {칸: 사업부 조건}
+    _div_base = {}  # 잠금 문장 → 종전 칸 목록(ambiguous 표시는 종전 범위 경계로)
+    absent = []     # 이 사업부 순서에 없는 끝 칸(사업부 전개 때만 봄)
+    if _dorders:
+        print('  사업부별 칸 순서(T763): ' + ' / '.join(f"{d_} {len(s_)}칸" for _, s_, d_ in _dorders))
     spans = {}
     for x in acts:
         k = (x['class'], x['method']); ln = int(x['line'] or 0)
@@ -1419,7 +1670,8 @@ def main():
     #   실행 문장이 0(SCP0028 InsertButton → InsertRow() · InsertRow 본문 비어 있음 cs:571)이면 AS-IS 는 신규 행을 만들지 않는다 → 해석 실패가 아니라 신규행 시나리오 없음(NONE).
     #   기준 = tools/E2E/lib/newrow.ts asisInsertNoop 과 같은 규칙(CALL_LOCAL·RETURN·BRANCH·LOCAL 외 문장 0)
     _ins_body = [x for x in acts if x['method'] in insert_chain and x['class'] == main_cls and x.get('kind') not in ('CALL_LOCAL', 'RETURN', 'BRANCH', 'LOCAL')]
-    insert_noop = has_insert_button and not _ins_body
+    # T758(DMF0014 InsertRow:788~792): 안내 문구(MESSAGE)만 띄우고 끝나는 Insert 도 신규 행을 만들지 않는다(tools/E2E/lib/newrow.ts asisInsertNoop 과 같은 규칙)
+    insert_noop = has_insert_button and not [x for x in _ins_body if x.get('kind') != 'MESSAGE']
 
     _dyn_rows = read_csv(os.path.join(sdir, 'dyn_columns.csv')) if os.path.exists(os.path.join(sdir, 'dyn_columns.csv')) else []
 
@@ -1471,7 +1723,7 @@ def main():
 
     skip_cover = R.skip_cover  # T686 판정(Resolver · 시험 대상)
 
-    def var_lb(key, v, seen):
+    def var_lb(key, v, seen, drop0=False):
         """변수 v 의 칸 위치 하한 = 메서드 안 모든 대입식·for 머리 시작식의 최솟값(순환 참조는 건너뜀 — 루프 변수는 커지기만 한다).
         풀지 못하는 대입이 하나라도 있으면 None. 대입이 여럿이면 근사(True). DMF0003 iStartCol = Measure+1 · = iResultCol2(= iStartCol · = iCol)"""
         seen = seen | {v}
@@ -1483,6 +1735,8 @@ def main():
                 exprs.append(mh.group(1).strip())
         if not exprs:
             exprs = str_defs(key, v)
+        if drop0:  # 부른 줄(R.line)보다 앞선 대입만 · 0 은 뺌
+            exprs = [ex for i_, ex in defs_ if i_ < R.line and ex.strip() != '0']
         leaves = []
         for ex in exprs:
             ex = ex.strip()
@@ -1527,6 +1781,10 @@ def main():
                 mt_ = re.fullmatch(r'(\w+)(?:\.ToList\(\))?', ex.strip())
                 if mt_ and mt_.group(1) != l_:
                     todo_.append(mt_.group(1))
+        return list_starts(key, lists_, depth)
+
+    def list_starts(key, lists_, depth):
+        """목록(lists_)에 넣는(.Add(iCol)) 모든 곳의 for 시작 위치 최솟값부터 끝까지('PLOOP', 근사). 하나라도 못 풀면 None (T681 · T758 에서 목록 원소 식과 같이 씀)"""
         starts = []
         keep = R.line
         for i, s_ in enumerate(src_lines, 1):
@@ -1543,13 +1801,20 @@ def main():
                 return None
             R.line = i
             st_ = loop_pos(key, hdr_, depth + 1)
+            if re.fullmatch(r'[A-Za-z_]\w*', hdr_) and re.search(r'(?<![\w.])' + re.escape(hdr_) + r'\s*>\s*0\b', '▸'.join(p for p in R.source_guard((None, None), i).split('▸') if not p.strip().startswith('else of'))):
+                # T758(DMF0021 EditButton:908~917): 시작 변수 > 0 가드 안 → 0 대입은 이 줄에 오지 않음. 줄이는 대입(-= · --)이 있으면 못 풂
+                dec_ = any(re.search(r'(?<![\w.])' + re.escape(hdr_) + r'\s*(?:-=|--)', l_.split('//')[0]) for _, l_ in R.method_lines(key))
+                st_ = None if dec_ else var_lb(key, hdr_, set(), drop0=True)
             R.line = keep
             if not st_ or st_[0] != 'P':
                 return None
             starts.append(st_[1])
         if not starts:
             return None
-        return ('PLOOP', (min(starts), True), True)
+        st0_ = min(starts)
+        if list_dyn_start(src_lines, lists_, _base_order, -1) >= 0:  # T764: 접두 검사는 사업부 구분 없는 전체 칸 순서로
+            st0_ = len(order)
+        return ('PLOOP', (st0_, True), True)
 
     def last_assign_sure(key, v, before):
         """T755(SCP0104_CAPA_Line.cs:801~803 colIdxCHK = -1 뒤 = GetColumnIndex(DefColumns.CHK)): 잠금 문장 앞 마지막 대입이 분기·반복 밖이면 앞선 대입은 남지 않는다.
@@ -1558,6 +1823,19 @@ def main():
         if len(al) != 2 or len(before) != 2 or al[0][1] != '-1' or al[1][0] != before[1][0] or al[1][0] >= R.line:
             return False
         return not any(re.match(r'(?:if|else|for|foreach|while|switch|try|catch)\b', z.strip()) for z in R.source_guard((None, None), al[1][0]).split('▸') if z.strip())
+
+    approx_lines = set()  # T758: 종전 UNRESOLVED 를 근사로 푼 잠금 문장 줄
+    _nonneg_cols = nonneg_cols(sid)  # 시작 칸 하한에 쓰는 0 이상 조회 칸(NONNEG_COLS 기준)
+
+    def off_order(c):
+        """T763: 메인 시트 칸인데 지금 순서(사업부별)에는 없음 = 그 사업부 그리드에 없는 칸"""
+        return any(z in _base_order for z in (c, c.upper())) and not any(z in order for z in (c, c.upper()))
+
+    def pos_of(c):
+        """칸 이름 → 지금 순서의 위치. 없으면 정적 칸 뒤(종전과 같음)"""
+        if off_order(c):
+            absent.append(c)
+        return ('P', order.index(c), False) if c in order else ('P', len(order), False)
 
     def loop_pos(key, expr, depth=0):
         """칸 위치 식 → ('P', 메타 순서 위치, 근사) · ('PLAST', None, 근사) · ('PLOOP', (시작 위치, 끝까지 도는가), 근사) · None(못 풂)"""
@@ -1581,13 +1859,17 @@ def main():
                 return ('PLOOP', (b[1][0] + n, b[1][1] and n >= 0), b[2])
             return ('PLAST', None, True)  # 끝 ± n — 끝 근처(근사)
         mg = re.fullmatch(r'\w+\.GetColumnIndex\((.*)\)', e)
+        if mg and RX_DYN_NAME.match(mg.group(1).strip()):
+            # T758(DMF0049 EditButton:435 GetColumnIndex("M_" + nowYYYYMM) · DMF0020 EditButton:1151 "W_" + sLastWeek): 기간 동적 칸 1개. 몇 번째인지는 조회 값이라 근사
+            approx_lines.add(R.line)
+            return ('P', len(order), True)
         if mg and re.fullmatch(r'[A-Za-z_]\w*', mg.group(1).strip()) and not mg.group(1).strip().startswith('Def'):
             sv_ = str_defs(key, mg.group(1).strip())
             if sv_ and all(re.match(r'"[A-Za-z_]*[A-Za-z]_"\s*\+', s_) for s_ in sv_):
                 return ('P', len(order), False)  # 접두 문자열로 만든 칸 이름(DMF0082 this_YYYYMM = "M_" + …) = 기간 동적 칸
             if sv_ and len(set(sv_)) == 1 and re.fullmatch(r'"[A-Za-z0-9_]+"', sv_[0]):
                 c0_ = sv_[0].strip('"').upper()
-                return ('P', order.index(c0_), False) if c0_ in order else ('P', len(order), False)
+                return pos_of(c0_)
             if not sv_ and not R.var_defs(key, mg.group(1).strip()):
                 # T680: 칸 이름이 속성(SCP0104 _fixed_column_name = isPageSOP ? ELTR_LN_TP_CD : DUMMY_YN) — 호출 경로로 고른 반환식.
                 #   칸 번호를 구한 시트 컨트롤이 잠그는 컨트롤과 다르면(SetLockColumnsAllSOP:4048 _siSop 잠금에 _siAssign 칸 번호) 위치를 옮길 근거가 없어 풀지 않음
@@ -1599,7 +1881,7 @@ def main():
                 if not md2_:
                     return None
                 c_ = R.defcol(pk_).upper()
-                return ('P', order.index(c_), False) if c_ in order else ('P', len(order), False)
+                return pos_of(c_)
         if mg:
             md_ = re.fullmatch(r'Def\w*\.(\w+)', mg.group(1).strip())  # 원문 식은 대소문자 섞인 상수 이름(DefColumns.Measure)이 남아 있다 — 상수 값으로
             ca = ('COL', R.defcol(md_.group(0)).upper()) if md_ and re.fullmatch(r'[A-Za-z0-9_]+', R.defcol(md_.group(0))) else R.col_arg(key, mg.group(1))  # T676: 구조체 이름까지
@@ -1607,9 +1889,12 @@ def main():
                 return None
             c_ = ca[1] if ca[1] in order else ca[1].upper()
             # 기준 칸이 이 칸 순서(시트)에 없음 = 다른 시트 컨트롤의 칸(SSP0021 siMain MEASURE ↔ 메인 시트 Shipment Plan Detail) — 이 시트 정적 칸에는 해당 없음
-            return ('P', order.index(c_), False) if c_ in order else ('P', len(order), False)
+            return pos_of(c_)
         if re.fullmatch(r'\d+', e):
             return ('P', int(e), False)
+        if list_index(e) and depth < 4:
+            approx_lines.add(R.line)
+            return list_starts(key, {list_index(e)}, depth)  # T758
         if re.fullmatch(r'[A-Za-z_]\w*', e) and depth < 4:
             best = None
             for i, ln in R.method_lines(key):
@@ -1741,6 +2026,9 @@ def main():
         ends = []
         for x in cols_arg:
             x0_ = x
+            if len(ends) == 1 and len(ends[0]) == 3 and ends[0][0] == 'P' and R.line and end_after_start(R.source_guard(key, R.line), cols_arg[0], x):
+                approx_lines.add(R.line)
+                ends.append(('PLAST', None, True)); continue  # T758: 끝 칸은 시작 칸 뒤(가드 근거) · 어디까지인지는 조회 값이라 근사. 0 초기값 대입으로 바꿔 읽지 않음
             # 루프 변수 + 'GetColumnTag(x).IndexOf("M_") == 0' 가드 → 태그 접두에 맞는 동적 패밀리(2026-10-31 SCP0096 SetLockSumColumn:408 LockColumn(iCol))
             if re.fullmatch(r'\w+', x) and not re.fullmatch(r'\d+', x):
                 fam_ = dyn_family_by_tag(key, x)
@@ -1759,6 +2047,13 @@ def main():
             if re.search(r'ColumnCount\s*-\s*1|GetMaxColumnIndex\(\)', x):
                 ends.append(('LAST', '')); continue
             mg = re.search(r'GetColumnIndex\((.*)\)\s*$', x)
+            # VMO 20261130224534_SELF_2(DMF0045 EditButton:545, 556 'iStartCol + FrozenCnt + 1'): 시작 칸만 하한으로 풂(끝 칸에는 쓰지 않음). 범위는 근사
+            ml_ = re.fullmatch(r'([A-Za-z_]\w*)\s*\+\s*([A-Za-z_]\w*)((?:\s*\+\s*\d+)?)', x0_) if not ends and len(cols_arg) == 2 else None
+            if ml_ and _nonneg_cols and R.nonneg_var(key, ml_.group(2), _nonneg_cols):
+                lb_ = loop_pos(key, ml_.group(1))
+                if lb_ and lb_[0] == 'P' and not lb_[2]:
+                    approx_lines.add(R.line)
+                    ends.append(('P', lb_[1] + int(ml_.group(3).strip(' +') or 0), True)); continue
             ca_ = R.col_arg(key, mg.group(1) if mg else x)
             if re.fullmatch(r'[A-Za-z_]\w*', x0_) and ca_[0] == 'COL':  # T665: 변수 = 'GetColumnIndex(C) + 1' 대입이면 +1 까지(종전 해석은 C 로 읽음 · DMF0003 iStartCol)
                 lp0_ = loop_pos(key, x0_)
@@ -1773,6 +2068,7 @@ def main():
             ends.append(ca_)
         if not ends:
             return [], 'UNRESOLVED'
+        absent.extend(e_[1] for e_ in ends if e_[0] == 'COL' and off_order(e_[1]))  # T763
         if len(ends) == 1:
             ends = ends * 2
         if any(len(e_) == 3 for e_ in (ends[0], ends[-1])):  # T665 루프·위치 해석
@@ -1783,17 +2079,12 @@ def main():
                 k_ = e_[0]
                 return e_[1] if k_ == 'P' else ('LAST' if e_[1][1] else 'LAST~') if k_ == 'PLOOP' else 'LAST' if k_ in ('PLAST', 'LAST') else (order.index(e_[1]) if k_ == 'COL' and e_[1] in order else 0 if k_ == 'FIRST' else 'LAST~')
             si_, ei_ = _st(ends[0]), _en(ends[-1])
+            if re.search(r'GetColumnIndex\(\s*"[A-Za-z_]*[A-Za-z]_"\s*\+', cols_arg[-1]):
+                ei_ = 'LAST~'  # T758: 끝 = 기간 동적 칸 중 하나 → 정적 칸 끝까지와 동적 칸(근사)
             if si_ is None or si_ < 0:
                 return [], 'UNRESOLVED'
             approx_ = any(len(e_) == 3 and e_[2] for e_ in (ends[0], ends[-1])) or ei_ == 'LAST~'
-            if isinstance(ei_, int) and si_ >= len(order):
-                cs_ = [f'<DYNAMIC:{f_}>' for f_ in _dyn_fams] or ['<DYNAMIC:LOOP>']  # 정적 칸 뒤 = 동적 칸
-            elif isinstance(ei_, int):
-                cs_ = order[si_:ei_ + 1]
-            else:
-                cs_ = order[si_:] + [f'<DYNAMIC:{f_}>' for f_ in _dyn_fams]
-                if not cs_:  # 시작이 정적 칸 끝 뒤(DMF0003 Measure+1 = 기간 동적 칸만) · 동적 칸 사실(dyn_columns.csv) 없음 — 정적 칸에는 해당 없음
-                    cs_ = ['<DYNAMIC:LOOP>']
+            cs_ = span_cols(order, si_, ei_, _dyn_fams)
             if not cs_:
                 return [], 'UNRESOLVED'
             return cs_, 'LOOP~' if approx_ else 'LOOP'
@@ -1905,6 +2196,30 @@ def main():
         cond = R.guard(key, x['guard'], self_col, line=int(x['line'] or 0))
         cond = lookup_fix(key, cond, int(x['line'] or 0))
         cond = data_exists_fix(x, ctl, cond)
+        # T763: 사업부마다 칸 순서가 다른 화면 = 사업부 순서마다 다시 전개해 합집합(DMF0049 InsertRow:988 = 81 순서에서만 FCST_TYPE 이 MEASURE 앞)
+        if _dorders and how in ('RANGE', 'LOOP', 'LOOP~'):
+            parts, hows, keep_ = [], [how], order
+            for divs_, seq_, dc_ in _dorders:
+                if not any(div_ok(cond, d_) for d_ in divs_):
+                    continue
+                order = seq_; del absent[:]
+                c2_, h2_ = expand(key, val, api_hint=tgt.split('.')[-1])
+                order = keep_
+                good_ = h2_ in ('RANGE', 'ONE', 'LOOP', 'LOOP~') and not absent
+                parts.append((seq_, dc_, c2_ if good_ else None))
+                if good_:
+                    hows.append(h2_)
+            base_ = cols
+            cols, only_ = div_union(base_, parts)
+            if set(cols) == set(base_):
+                cols = base_
+            if 'LOOP~' in hows:
+                how = 'LOOP~'
+            lk_ = (m, x['line'], tgt + val)
+            if cols != base_:
+                _div_base[lk_] = base_
+            if only_:
+                _div_only[lk_] = only_
         if how == 'LOOP~':  # T665 칸 범위 근사 — 이 규칙은 평가 불가(미검증)로 남긴다
             cond = (cond + ' && ' if cond and cond != 'TRUE' else '') + 'RAW(루프 칸 범위 근사)'
         locks.append({'method': m, 'line': x['line'], 'api': tgt.split('.')[-1], 'scope': scope, 'locked': locked, 'lock_expr': lock_expr, 'columns': ';'.join(cols), 'expand': how,
@@ -2040,8 +2355,12 @@ def main():
         j = lambda a, b: a if not b else b if not a else f'{a} && ({b})'
         return [{'g': j(g, le), 'lock': 'Y', 'ref': ref}, {'g': j(g, f'!({le})'), 'lock': 'N', 'ref': ref}]
 
-    def build_exp(locks, ins=None):
-        """잠금 문장 집합 → 컬럼별 기대(통합 또는 스프레드 컨트롤별). ins = (신규행 기대, 사유) — 시트별 기대에서 Insert 대상 컨트롤이 아닌 시트(T658)"""
+    def build_exp(locks, ins=None, div=True, ctl_dyn=False):
+        """잠금 문장 집합 → 컬럼별 기대(통합 또는 스프레드 컨트롤별). ins = (신규행 기대, 사유) — 시트별 기대에서 Insert 대상 컨트롤이 아닌 시트(T658)
+        div = 메인 시트 사업부 조건(T763)을 붙일지(다른 시트는 False)"""
+        def rules_c(l, c):
+            d_ = _div_only.get((l['method'], l['line'], l['raw']), {}).get(c) if div else None
+            return [{**r, 'g': d_ if not r['g'] else f"{d_} && ({r['g']})" if ' || ' in r['g'] else f"{d_} && {r['g']}"} for r in rules_of(l)] if d_ else rules_of(l)
         edit_locks = [l for l in locks if l['method'] in edit_chain and l['api'] not in ('SwitchLock', 'SetLockFlag')]
         new_locks = [l for l in locks if l['scope'] == 'NEW_ROW']
         edit_unlocks_all = any(l['method'] in edit_chain and l['api'] == 'SwitchLock' for l in locks)
@@ -2071,9 +2390,16 @@ def main():
             return exp.setdefault(c, {'column': c, 'new_row': d_new, 'existing_row': d_exist, 'new_row_cond': why_new, 'existing_cond': why_exist, 'new_rules': [], 'existing_rules': [], 'ref': ''})
         for c in order:
             ent(c)
+        # 2026-12-02 T809(SSP0005 FACT-c716dc87, V-4c0fb1d3): 동적 칸에 걸리는 잠금 문장이 없고 편집 모드 경로에 SwitchLock 이 있으면 동적 칸도 풀린다.
+        #   조건: 기본 기대가 Y · 동적 칸 묶음 1개 · 이 화면 잠금 문장에 동적 칸 이름이 하나도 없음 · 편집 경로 문장이 전부 정적 칸 범위(RANGE, LIST)이고 끝 칸까지(GetMaxColumnIndex, ColumnCount) 가는 문장 없음
+        if ctl_dyn and d_exist == 'Y' and edit_unlocks_all and len(_dyn_fams) == 1 and not any('<DYNAMIC' in (l.get('columns') or '') for l in locks) \
+                and all(l['expand'] == 'RANGE' and not re.search(r'GetMaxColumnIndex|ColumnCount|Columns\.Count', l.get('raw') or '') for l in edit_locks):
+            e_ = ent(f'<DYNAMIC:{_dyn_fams[0]}>')
+            sw_ = next((l for l in locks if l['method'] in edit_chain and l['api'] == 'SwitchLock'), None)
+            e_['ref'] = f"기존행 {fbase(sw_)}:{sw_['line']} SwitchLock(동적 칸 잠금 문장 없음)"; e_['existing_cond'] = ''
         for l in edit_locks:
             for c in [c for c in l['columns'].split(';') if c] + dyn_tail(l, edit_locks):  # T738 마지막 칸까지 잠금 = 동적 칸 포함
-                e = ent(c); e['existing_rules'] += rules_of(l); e['ref'] = (e['ref'] + ' | ' if e['ref'] else '') + f"기존행 {fbase(l)}:{l['line']} {l['api']}"
+                e = ent(c); e['existing_rules'] += rules_c(l, c); e['ref'] = (e['ref'] + ' | ' if e['ref'] else '') + f"기존행 {fbase(l)}:{l['line']} {l['api']}"
         # 2026-11-16(SSP0020 D1 허위 FAIL 8행 · cs:294·307): 조회 결과를 바인딩한 바로 그 블록에서 컬럼 범위를 잠그고(전 컬럼 잠금이 아니라 search_locks_all 에 안 걸림)
         #   EditButton 경로가 SwitchLock 으로 풀지 않으면 그 컬럼은 조회된 모든 행에서 잠긴 채다 → 기존행 잠금 규칙으로 넣는다.
         #   '같은 블록' = 같은 메서드·같은 guard 의 GRID_BIND 문장이 있다(행 수 > 0 같은 guard 는 바인딩의 전제라 행 조건이 아니다). 전 컬럼 잠금(ALL)은 종전 규칙(d_exist)이 맡는다
@@ -2082,15 +2408,20 @@ def main():
             for l in locks:
                 if l['scope'] == 'ALL_ROWS' and l['locked'] == 'Y' and l['method'] not in edit_chain and l['expand'] not in ('UNRESOLVED', '', 'ALL') and (l['method'], l.get('guard', '')) in bind_guards:
                     for c in [c for c in l['columns'].split(';') if c and c.upper() != 'CHK']:   # 행 선택용 CHK 는 잠겨 있어도 CellClick 처리기가 값을 뒤집는다(선택 가능) — 편집 기대에서 뺀다
-                        e = ent(c); e['existing_rules'] += [{'g': '', 'lock': 'Y', 'ref': f"{l['method']}:{l['line']} 조회 결과 바인딩 블록의 잠금 · EditButton 해제 없음"}]
+                        e = ent(c); e['existing_rules'] += [{'g': (_div_only.get((l['method'], l['line'], l['raw']), {}).get(c) or '') if div else '', 'lock': 'Y', 'ref': f"{l['method']}:{l['line']} 조회 결과 바인딩 블록의 잠금 · EditButton 해제 없음"}]
                         e['ref'] = (e['ref'] + ' | ' if e['ref'] else '') + f"기존행 {fbase(l)}:{l['line']} {l['api']}(조회 후 잠금)"
         for l in new_locks:
             for c in [c for c in l['columns'].split(';') if c]:
-                e = ent(c); e['new_rules'] += rules_of(l); e['ref'] = (e['ref'] + ' | ' if e['ref'] else '') + f"신규행 {fbase(l)}:{l['line']} {l['api']}"
+                e = ent(c); e['new_rules'] += rules_c(l, c); e['ref'] = (e['ref'] + ' | ' if e['ref'] else '') + f"신규행 {fbase(l)}:{l['line']} {l['api']}"
         # 접기: 규칙이 전부 무조건이면 마지막 규칙의 상태 · 조건 규칙이 하나라도 있으면 COND(JSON) · RAW 만 있으면 COND 이되 평가 불가 표식
         for c, e in exp.items():
             for k, rk, ck in (('existing_row', 'existing_rules', 'existing_cond'), ('new_row', 'new_rules', 'new_rules_cond')):
                 rs = e[rk] = crud_fold(e[rk], k == 'new_row')  # T755
+                # T758(DMF0021 TEAM_INCHARGE · DMF0020 DEPT_NAME_KO): AS-IS 메타 칸 순서에 없는 칸은 근사 범위(LOOP~) 잠금에 들어가는지 정할 수 없음(T758 로 새로 근사한 문장만. 그 전부터 근사인 문장은 종전 값)
+                if c not in order and not c.startswith('<') and e[k] != 'NONE' and any(l['expand'] == 'LOOP~' and int(l['line'] or 0) in approx_lines for l in (edit_locks if k == 'existing_row' else new_locks)):
+                    e[k] = 'UNKNOWN'
+                    e['existing_cond' if k == 'existing_row' else 'new_row_cond'] = 'AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)'
+                    continue
                 # 2026-11-26 T682: 기본 상태만 모르는 UNKNOWN(해석 못 한 잠금 문장은 없음)이고 이 칸의 마지막 규칙이 조건 없는 문장이면
                 #   기본 상태와 관계없이 그 문장이 최종 상태다(DMF0082 InsertRow:2751 편집 칸 9개 해제 · 화면 자체 Insert 가 신규 행을 풀지 않아 기본은 미확인)
                 if e[k] == 'UNKNOWN' and rs and not rs[-1]['g'] and not (unres_new if k == 'new_row' else unres_edit):
@@ -2118,7 +2449,7 @@ def main():
         c_ = spec_sheet(l['cond'], None, sheet_value_atom(_sidx, S))
         return None if c_ == 'FALSE' else dict(l, cond=c_)
     _ml = [z for z in (on_sheet(l, main_sheet) for l in locks) if z]
-    exp = build_exp(_ml)
+    exp = build_exp(_ml, ctl_dyn=len({l.get('control') for l in locks if l.get('control')}) == 1)  # T809 잠금 컨트롤 1개인 화면만
     controls = sorted({l.get('control', '') for l in locks if l.get('control')})
     # 헬퍼 매개변수 이름 컨트롤(SetLockSumColumn(SpreadInfo spreadInfo) 류)은 필드 컨트롤의 별칭 — 가장 많이 쓰인 필드 컨트롤로 합친다(2026-10-31 SCP0096 'spreadInfo' 가 별도 컨트롤로 갈라져 UNKNOWN)
     _GENERIC_CTL = re.compile(r'^(spreadInfo|spread|si|sp|fps|fpSpread|spd|grid|sheet)$', re.I)
@@ -2136,13 +2467,17 @@ def main():
     bounds = set()
     for l in locks:
         cs = [c for c in l['columns'].split(';') if c]
+        if cs:
+            cs = _div_base.get((l['method'], l['line'], l['raw']), cs)  # T763: ambiguous 표시는 종전 범위 경계 그대로
         if l['expand'] == 'RANGE' and cs:
             bounds.update({sort_no.get(cs[0]), sort_no.get(cs[-1])})
     with open(out2, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['column', 'asis_visible', 'new_row', 'existing_row', 'new_row_cond', 'existing_cond', 'ambiguous', 'ref', 'control', 'sheet'])
         w.writeheader()
         for ctl, ex in [('', exp)] + sorted(exp_ctl.items()):
-            for c in order + [k for k in ex if k not in order]:
+            # T763: 사업부별 전개로 새로 생긴 동적 칸 행은 쓰지 않음(행 수 유지 · DMF0044 EditButton:337, 359). 동적 칸 잠금은 lock_rules.csv columns 에 남음
+            dyn_old = {c for l in locks if not ctl or l.get('control') == ctl for c in _div_base.get((l['method'], l['line'], l['raw']), l['columns'].split(';'))} if _div_base else None
+            for c in order + [k for k in ex if k not in order and not (dyn_old is not None and k.startswith('<') and k not in dyn_old)]:
                 r = {k: v for k, v in ex[c].items() if k in ('column', 'new_row', 'existing_row', 'new_row_cond', 'existing_cond', 'ref')}
                 r['asis_visible'] = visible.get(c, '')
                 r['control'] = ctl
@@ -2214,7 +2549,7 @@ def main():
             ins = None
             if has_insert_button and not insert_noop and not (_ins_ctl & ctls):
                 ins = ('NONE', f"AS-IS InsertButton 경로 Insert 대상({','.join(sorted(_ins_ctl)) or '없음'})이 이 시트 컨트롤({','.join(sorted(ctls))})이 아님(신규행 시나리오 없음)")
-            ex_s = build_exp(locks_s, ins)
+            ex_s = build_exp(locks_s, ins, div=False)
             bnd = set()
             for l in locks_s:
                 cs = [c for c in l['columns'].split(';') if c]
@@ -2467,6 +2802,27 @@ def selftest():
         return R731b.atom(('C', 'M'), 'sValue.IndexOf("D_") >= 0')
     chk('T731 GetColumnTag(i) 변수 + LockRange(행, i, 행, i) = SELF~', a731(4) == 'SELF~"D_"')
     chk('T731 대조: 시작·끝 칸이 다르면 RAW 유지', a731(5).startswith('RAW(') and a731(6).startswith('RAW('))
+    # T758: 기간 동적 칸 이름 · 목록 원소 · 끝 칸 근거
+    chk('T758 접두 문자열 + 값 = 동적 칸 이름 · 상수 이름과 변수는 아님', bool(RX_DYN_NAME.match('"M_" + nowYYYYMM')) and bool(RX_DYN_NAME.match('"W_" + sLastWeek')) and not RX_DYN_NAME.match('"MEASURE"') and not RX_DYN_NAME.match('sCol + "M_"'))
+    chk('T758 목록 원소 식 = 목록 이름 · 함수 호출과 변수는 아님', [list_index(x) for x in ('list_EDIT_Week[x]', 'list_EDIT_Month[0]', 'a.b[x]', 'f(x)', 'j')] == ['list_EDIT_Week', 'list_EDIT_Month', '', '', ''])
+    _g56 = 'if (a) ▸ if (i_EditStartCol > 0 && siMain.GetColumnIndex(DefColumns.MEASURE) + 1 < i_EditStartCol)'
+    chk('T758 끝 칸 근거 = 가드의 시작 < 끝 · 시작 == 끝', end_after_start(_g56, 'siMain.GetColumnIndex(DefColumns.MEASURE) + 1', 'i_EditStartCol - 1') and end_after_start(_g56.replace('1 <', '1 =='), 'siMain.GetColumnIndex(DefColumns.MEASURE) + 1', 'i_EditStartCol'))
+    chk('T758 대조: else 쪽 · 다른 변수 · 다른 시작 칸 = 근거 아님', not end_after_start(_g56.replace('if (i_', 'else of (i_'), 'siMain.GetColumnIndex(DefColumns.MEASURE) + 1', 'i_EditStartCol') and not end_after_start(_g56, 'siMain.GetColumnIndex(DefColumns.MEASURE) + 1', 'iOther') and not end_after_start(_g56, 'siMain.GetColumnIndex(DefColumns.X) + 1', 'i_EditStartCol'))
+    # T764(VMO 20261130181534_SELF · DMF0021_SalesPlan.cs:774~918): 기간 칸만 담은 목록의 시작 = 정적 칸 뒤
+    s764 = ['for (int iCol = iStartCol; iCol <= siMain.GetMaxColumnIndex(); iCol++)', '{',
+            '  if (siMain.GetColumnTag(iCol).IndexOf("M_") == 0 && siMain.GetColumnIndex(m) > 0 && siMain.GetColumnIndex(m) <= iCol)', '  {', '    lm.Add(iCol);', '  }',
+            '  else if (int.Parse(sPeriod[0].Substring(0, 6)) > 1)', '  {', '    if (siMain.GetColumnTag(iCol).IndexOf("M_") == 0)', '      lm.Add(iCol);', '  }', '}']
+    o764 = ['MEASURE', 'DMS_SALES', 'DMS_CUSTOMER']
+    f764 = lambda lines, o=o764, l={'lm'}: list_dyn_start(lines, l, o, 1)
+    chk('T764 Add 앞 if 가 IndexOf("M_") == 0 인 목록(중괄호 · else if 안 중첩) = 정적 칸 뒤', f764(s764) == 3)
+    chk('T764 대조: 조건 없는 Add 가 섞임 · else 바로 안 Add · 목록 대입 · AddRange = 종전', [f764(s764[:-1] + x + ['}']) for x in (['  lm.Add(iCol);'], ['  if (siMain.GetColumnTag(iCol).IndexOf("M_") == 0)', '  {', '    if (a)', '      x();', '    else', '      lm.Add(iCol);', '  }'], ['  lm = other;'], ['  lm.AddRange(other);'])] == [1] * 4)
+    chk('T764 대조: 접두로 시작하는 정적 칸(M_TOTAL)이 있음 = 종전', f764(s764, o764 + ['M_TOTAL']) == 1)
+    chk('T764 대조: || 조건 · 부정 · 다른 변수 · >= 0 · 변수 이동 = 종전', [f764(['if (' + c + ')', '{'] + x + ['  lm.Add(iCol);', '}']) for c, x in (
+        ('si.GetColumnTag(iCol).IndexOf("M_") == 0 || a', []), ('!(a && si.GetColumnTag(iCol).IndexOf("M_") == 0 && b)', []), ('si.GetColumnTag(j).IndexOf("M_") == 0', []),
+        ('si.GetColumnTag(iCol).IndexOf("M_") >= 0', []), ('si.GetColumnTag(iCol).IndexOf("M_") == 0', ['  iCol++;']))] == [1] * 5 and f764(['if (si.GetColumnTag(iCol).IndexOf("M_") == 0)', '{', '  lm.Add(iCol);', '}']) == 3)
+    s764b = ['if (siMain.GetColumnTag(iCol).IndexOf("M_") == 0)', '{', '  sMonthCol = siMain.GetColumnTag(iCol);', '  if (int.Parse(a) <= int.Parse(sMonthCol.Replace("M_", "")))', '  {', '    lm.Add(iCol);', '  }', '}',
+             'list_Edit_Target_Idx = lm.ToList();']
+    chk('T764 대조: DMF0082 SetLockRange 표본(foreach 목록 · 접두 검사가 바로 바깥 if 가 아님 :9081~9087) = 종전', f764(s764b, l={'list_Edit_Target_Idx', 'lm'}) == 1)
     # T755(개선안 20261126153056_SELF): 행 상태 접기 · 시트 번호 구분
     _r55 = [{'g': 'COL(CRUD_TYPE)!="I"', 'lock': 'Y', 'ref': 'a'}, {'g': '!(COL(CRUD_TYPE)!="I")', 'lock': 'N', 'ref': 'a'}, {'g': 'COL(X)=="1" && COL(CRUD_TYPE)=="I"', 'lock': 'Y', 'ref': 'b'}]
     chk('T755 기존 행 = 행 상태 I 아님(SCP0104 :3985 잠금만)', crud_fold(_r55, False) == [{'g': '', 'lock': 'Y', 'ref': 'a'}])
@@ -2531,16 +2887,27 @@ def selftest():
     # T746(VMO 20261129230813_SELF): 이번 주 월요일 ↔ 잠그는 칸 날짜(DMF0003_MktFcst.cs:953~969) · if·else 양쪽 같은 잠금(SSP0060 EditButton:2782~2790)
     MON = 'DateTime.Today.AddDays(Convert.ToInt32(DayOfWeek.Monday) - Convert.ToInt32(DateTime.Today.DayOfWeek))'
 
-    def a746(mon=MON, x='x();', fmt='yyyyMMdd', tag='iCol', lock='siMain.LockColumn(iCol, iCol, true);'):
+    def a746(mon=MON, x='x();', fmt='yyyyMMdd', tag='iCol', lock='siMain.LockColumn(iCol, iCol, true);', cond=None):
         s_ = ['void EditButton()', '{', f'  DateTime dt = {mon};', f'  string s = dt.ToString("{fmt}");', f'  {x}', f'  {lock}', '}']
         R_6 = Resolver(s_, {('C', 'EditButton'): (1, len(s_))}, [])
         R_6.line = 6
-        return R_6.atom(('C', 'EditButton'), f'int.Parse(s) > int.Parse(siMain.GetColumnTag({tag}).Replace("D_", ""))')
+        return R_6.atom(('C', 'EditButton'), cond or f'int.Parse(s) > int.Parse(siMain.GetColumnTag({tag}).Replace("D_", ""))')
     chk('T746 이번 주 월요일 > 잠그는 칸 날짜 = DATE 원자', a746() == 'DATE(SELF)<DATE(WEEKMON)')
     chk('T746 대조: 대입 2개(날짜 변수 · 월요일 변수 · ref · out 전달) = RAW 유지', all(a746(x=x_).startswith('RAW(') for x_ in ('s = "20260101";', 'dt = DateTime.Today;', 'Set(ref s);', 'Set(out dt);')))
     chk('T746 대조: 다른 요일 식 · 다른 날짜 형식 = RAW 유지', a746(mon='DateTime.Today').startswith('RAW(') and a746(mon=MON.replace('Monday', 'Sunday')).startswith('RAW(') and a746(fmt='yyyyMM').startswith('RAW('))
     chk('T746 대조: GetColumnTag(iCol + 1) = RAW 유지', a746(tag='iCol + 1').startswith('RAW('))
     chk('T746 대조: LockColumn 칸 다름 · 다른 컨트롤 · LockRange = RAW 유지', all(a746(lock=k_).startswith('RAW(') for k_ in ('siMain.LockColumn(iCol, k, true);', 'siMain.LockColumn(k, iCol, true);', 'siSub.LockColumn(iCol, iCol, true);', 'siMain.LockRange(0, iCol, 9, iCol, true);')))
+    # VMO 20261201013017_SELF: M_ 월 칸(DMF0003_MktFcst.cs:1066·2958) · 한 칸 LockRange(2960·2989)
+    LR1 = 'siMain.LockRange(iRow, iCol, iRow, iCol, true);'
+    MC = 'int.Parse(s.Substring(0, 6)) > int.Parse(siMain.GetColumnTag(iCol).Replace("M_", ""))'
+    chk('T765 이번 주 월요일 yyyyMM > M_ 칸 = MONTH 원자(LockColumn · 한 칸 LockRange)', a746(cond=MC) == a746(cond=MC, lock=LR1) == 'MONTH(SELF)<MONTH(WEEKMON)')
+    chk('T765 한 칸 LockRange(true · false) = DATE 원자', a746(lock=LR1) == a746(lock=LR1.replace('true', 'false')) == 'DATE(SELF)<DATE(WEEKMON)')
+    chk('T765 대조: LockRange 행 다름 · 끝 칸 다름 · 시작 칸 다름 · LockRange2 · LockColumn2 · 인자 6개 · 다른 컨트롤 = RAW 유지', all(a746(cond=c_, lock=k_).startswith('RAW(') for c_ in (None, MC) for k_ in (
+        'siMain.LockRange(iRow, iCol, iRow2, iCol, true);', 'siMain.LockRange(iRow, iCol, iRow, k, true);', 'siMain.LockRange(iRow, k, iRow, iCol, true);', 'siMain.LockRange2(iRow, iCol, iRow, iCol, true);',
+        'siMain.LockColumn2(iCol, iCol, true);', 'siMain.LockRange(iRow, iCol, iRow, iCol, true, x);', 'siSub.LockRange(iRow, iCol, iRow, iCol, true);')))
+    chk('T765 대조: Substring(0, 4) · iCol + 1 · == · >= · 접두 D_ · W_ = RAW 유지', all(a746(cond=c_).startswith('RAW(') for c_ in (
+        MC.replace('(0, 6)', '(0, 4)'), MC.replace('GetColumnTag(iCol)', 'GetColumnTag(iCol + 1)'), MC.replace(' > ', ' == '), MC.replace(' > ', ' >= '), MC.replace('"M_"', '"D_"'), MC.replace('"M_"', '"W_"'))))
+    chk('T765 대조: 대입 2개 · ref 전달 = RAW 유지(월 칸 · 한 칸 LockRange)', all(a746(x=x_, cond=c_, lock=LR1).startswith('RAW(') for c_ in (None, MC) for x_ in ('s = "20260101";', 'dt = DateTime.Today;', 'Set(ref s);')))
 
     def b746(d2=None, mid=None, src=None, cut=False):
         s_ = ['void M()', '{', '  if (A == 1)', '  {', '    if (F(x))', '    {', '      si.LockRange(i, j, i, j, false);', '    }', '    else', '    {', '      si.LockRange(i, j, i, j, false);', '    }', '  }', '}']
@@ -2618,6 +2985,47 @@ def selftest():
     chk('T745 대조: 그 클래스에 없는 줄 = 종전(뒤에 나온 파일) · 모르는 줄 = 없음', k745('A_1', '969') == 'A_T' and k745('X', '1067') == 'A' and k745('A', '1') is None)
     p745 = [{**f745('A', '10'), 'file': 'P/A.Lock.cs'}, {**f745('A', '10', 'EXPR'), 'file': 'P/A.cs'}]
     chk('T745 같은 클래스 두 파일 = 잠금 문장이 있는 파일', file_of(p745, 'A') == {('EditButton', '10'): 'A.Lock'})
+    # T763(VMO 20261130181533_SELF · DMF0049 제목 SP): 사업부 순서 2종 표본(40 = SORT 순서, 81 = ATTRIBUTE2 순서)
+    s81 = 'FCST_TYPE PLANT_SITE_ID ITEM_ID NICK_NAME SCM_SITE_ID PRODUCT_GROUP CELL_PER_CAR MODULE_PER_CAR MODEL_TYPE INCOTERMS CURRENCY VERSION_NO MEASURE'.split()
+    o763 = 'DIVISION_ID CUST_REPORT PRODUCT_GROUP ITEM_ID NICK_NAME CURRENCY SCM_SITE_ID VERSION_NO MEASURE FCST_TYPE PLANT_SITE_ID CELL_PER_CAR MODULE_PER_CAR MODEL_TYPE INCOTERMS'.split()
+    d40 = [c for c in o763 if c == 'CUST_REPORT' or o763.index(c) <= o763.index('MEASURE')]
+    d81 = ['DIVISION_ID'] + s81
+    m763 = [{'COLUMN_NAME': c, 'VALID_YN': 'Y', 'DIVISION_ID': ','.join(([] if c not in d40 else ['40']) + ([] if c not in d81 else ['81', '81_UC']))} for c in o763]
+    r763 = [{'_program_id': 'S', '_division': d, 'SHEET_NAME': 'M', 'COLUMN_NAME': c} for d, v in (('40', d40), ('81', d81), ('81_UC', d81), ('EE', [])) for c in v + ['M_202610']]
+    g763 = div_orders(r763, m763, o763, 'S', 'M')
+    chk('T763 사업부 묶음 2개와 조건(정적 칸 없는 EE 결과는 뺌)', [(d, c) for d, _, c in g763] == [(('40',), 'DIV=="40"'), (('81', '81_UC'), 'DIV[0:2]=="81"')] and [s for _, s, _ in g763] == [d40, d81])
+    sp763 = lambda cond, f: div_union(f(o763), [(s, c, f(s)) for ds, s, c in g763 if any(div_ok(cond, d) for d in ds)])
+    after = lambda o: span_cols(o, o.index('MEASURE') + 1, 'LAST', [])
+    rng = lambda o: span_cols(o, o.index('FCST_TYPE'), o.index('MEASURE'), []) if 'FCST_TYPE' in o else None
+    chk('T763 MEASURE+1 = 동적 칸만(종전은 MEASURE 뒤 정적 6칸)', sp763('', after) == (['<DYNAMIC:LOOP>'], {}) and len(after(o763)) == 6)
+    chk('T763 FCST_TYPE~MEASURE = 13칸, 조건 없음(종전 0칸)', sp763('DIV[0:2]=="81"', rng) == (s81, {}) and rng(o763) == [])
+    part = sp763('', lambda o: o[:o.index('NICK_NAME') + 1])
+    chk('T763 일부 사업부에서만 범위에 드는 칸 = 그 사업부 조건 · 전부면 조건 없음', part[1].get('PRODUCT_GROUP') == 'DIV=="40"' and not {'DIVISION_ID', 'ITEM_ID', 'NICK_NAME', 'CUST_REPORT', 'FCST_TYPE'} & set(part[1]) and 'FCST_TYPE' in part[0])
+    chk('T763 사업부 원자 = 맞는 사업부만', [div_ok(c, '81_UC') for c in ('DIV[0:2]=="81"', '!(DIV=="40")', 'DIV!="40" && RAW(a(b) == 1)', 'DIV=="40"', '!(DIV[0:2]=="81") && DIV=="82"')] == [True, True, True, False, False])
+    chk('T763 조건 (b) 불충족(칸 1개 빠짐 · 사업부 결과 없음) = 종전', div_orders([r for r in r763 if (r['_division'], r['COLUMN_NAME']) != ('81', 'INCOTERMS')], m763, o763, 'S', 'M') == []
+        and div_orders([r for r in r763 if r['_division'] != '81_UC'], m763, o763, 'S', 'M') == [])
+    chk('T763 조건 (a) 불충족(순서 같음) · 다른 시트 = 종전', div_orders([r for r in r763 if r['_division'] == '40'], [m for m in m763 if m['DIVISION_ID'] == '40'], o763, 'S', 'M') == [] and div_orders(r763, m763, o763, 'S', 'X') == [])
+    chk('T763 끝 칸이 없는 사업부뿐이면 종전 값', div_union(['A'], [(['B'], 'DIV=="1"', None)]) == (['A'], {}))
+    # VMO 20261130224534_SELF_2: DMF0045 EditButton:449~533 FrozenCnt 0 이상 판정(표본 = 원문 줄)
+    GV = 'F = Convert.ToInt16(siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.ShipFrozen)).ToString());'
+
+    def nn(gv=GV, loop='for (int j = s; j < siMain.ActiveSheet.ColumnCount; j++)', sub='F = j - s;', x='x();', pre='', cols=('SHIP_FROZEN',), brace=True):
+        s_ = ['public static string ShipFrozen = "SHIP_FROZEN";', 'void E()', '{', '  int F = 0;', '  ' + gv, '  ' + loop] + (['  {', '    ' + sub, '    ' + x, '  }'] if brace else ['    ' + sub]) + ['  ' + (pre or 'y();'), '  siMain.LockRange(iRow, s + F + 1, iRow, siMain.GetMaxColumnIndex(), true);', '}']
+        return Resolver(s_, {('C', 'E'): (2, len(s_))}, []).nonneg_var(('C', 'E'), 'F', set(cols))
+    chk('0 이상 변수 = 0 · 등록 조회 칸 · j - s(j 는 s 부터 커짐)', nn())
+    chk('0 이상 변수 대조: 등록하지 않은 칸 · 다른 식 · 칸에 값을 쓰는 문장', not nn(cols=()) and not nn(gv='F = Foo();') and not nn(pre='siMain.SetValue(iRow, siMain.GetColumnIndex(DefColumns.ShipFrozen), -1);'))
+    chk('0 이상 변수 대조: -= · -- · ref 전달 · 음수 대입', not any(nn(pre=p_) for p_ in ('F -= 1;', 'F--;', '--F;', 'G(ref F);', 'F = -1;')))
+    chk('0 이상 변수 대조: for 시작 다름 · j-- · 중괄호 없음 · 본문에서 j, s 변경 · for 밖 대입', not any((
+        nn(loop='for (int j = 0; j < n; j++)'), nn(loop='for (int j = s; j > 0; j--)'), nn(brace=False), nn(x='s = s + 5;'), nn(x='j -= 3;'), nn(sub='x();', pre='F = j - s;'))))
+    _t5 = _tf.mkdtemp(); os.makedirs(os.path.join(_t5, 'Doc', 'asisfacts', 'db', 'modules'))
+
+    def nc(body, sid_='DMF0045'):
+        with open(os.path.join(_t5, 'Doc', 'asisfacts', 'db', 'modules', 'dbo.DMF0045_GET_SHIPMENT_REQUEST.sql'), 'w', encoding='utf-8') as f_:
+            f_.write(body)
+        return nonneg_cols(sid_, _t5)
+    chk('0 이상 칸 = SP 원문에 ISNULL(FZ.SHIP_FROZEN,0) 이 있을 때만(주석 · 다른 화면 · 파일 없음 = 채택 안 함)', nc("SET @m = ',ISNULL(FZ.SHIP_FROZEN,0) AS SHIP_FROZEN '") == {'SHIP_FROZEN'}
+        and not nc('-- ,ISNULL(FZ.SHIP_FROZEN,0) AS SHIP_FROZEN') and not nc(',FZ.SHIP_FROZEN AS SHIP_FROZEN') and not nc('ISNULL(FZ.SHIP_FROZEN,0) AS SHIP_FROZEN', 'DMF0049')
+        and not nonneg_cols('DMF0045', os.path.join(_t5, 'none')))
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 

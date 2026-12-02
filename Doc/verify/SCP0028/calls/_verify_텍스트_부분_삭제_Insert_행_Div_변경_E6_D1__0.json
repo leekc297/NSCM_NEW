@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 267,
-  "at": "2026-11-24T17:59:20.518Z",
-  "user": "fran.d.k",
+  "dur": 327,
+  "at": "2026-12-01T11:35:17.055Z",
+  "user": "minyonglee1",
   "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
  }
 ]

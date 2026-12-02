@@ -40,6 +40,9 @@ def cond_rows():
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 '조건 다름' 화면으로 일괄 실측을 실행했음
+    bad = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--rounds", "--fresh")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     av = sys.argv[1:]; ids = [a.upper() for a in av if not a.startswith("-") and not a.isdigit()]
     rounds = int(av[av.index("--rounds") + 1]) if "--rounds" in av else 3
     fresh = "--fresh" in av

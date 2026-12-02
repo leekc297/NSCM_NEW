@@ -1,0 +1,30 @@
+{
+  "id": "20261202081936_SELF",
+  "at": "2026-12-02T08:19:36+09:00",
+  "ms": 1796167176979,
+  "source": "self",
+  "status": "pending",
+  "sig": "findrowacrossdivisions 호출부 n곳에 key 화면 id row 찾는 칸 를 넘김",
+  "title": "findRowAcrossDivisions 호출부 3곳에 key(화면 ID + '#row:' + 찾는 칸)를 넘김",
+  "evidence": "20261202011202_SELF_2 before_after 의 '호출부 4곳에 key 를 넘김' 이 targets(smoke-extra.ts) 밖. 호출부 = Doc/e2e/specs/_verify.spec.ts:1229, 2121, Doc/e2e/specs/eg_popup.spec.ts:202. 네 번째인 _verify.spec.ts:2550 의 sweepCondCombos 는 key 를 스스로 만들어 고칠 것 없음",
+  "targets": [
+    "Doc/e2e/specs/_verify.spec.ts",
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "findRowAcrossDivisions(nscm, pick) → findRowAcrossDivisions(nscm, pick, `${ID}#row:${col}`), 2121 은 `${ID}#row:${c0.b}`. 지금은 key 가 없어 칸이 달라도 화면과 시트가 같으면 같은 기록을 씀",
+  "verify": "두 파일 구문 검사, 호출 3곳에 '#row:' 가 있는지 검색",
+  "rollback": "두 파일의 .bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202011202_SELF_2",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

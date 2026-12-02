@@ -1,0 +1,148 @@
+{
+  "id": "20261130205953_SELF",
+  "at": "2026-11-30T20:59:53+09:00",
+  "ms": 1796039993028,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/ssp_batch_vt/gen.py|목록과목록별쿼리시트는나뉘었으나저장전sp원문줄조건이같은목록행이n건인지세지않",
+  "title": "사용자 지시 R314 같은 문제: tools/Analysis/ssp_batch_vt/gen.py:263 목록과 목록별쿼리 시트는 나뉘었으나 저장 전 SP, 원문 줄, 조건이 같은 목록 행이 0건인지 세지 않음. APART 와 skip 행은 묶음에서 빠지며 CUTOF",
+  "evidence": "규칙 R314 \"쿼리를 담는 목록 Excel 생성기는 쿼리 없는 목록 시트와 쿼리를 담은 목록별쿼리 시트를 나누고, 같은 지점의 중복 행은 1행으로 묶어 중복 0건을 확인한 뒤 제공함\" (원래 지시 2026-11-30 20:29 \"목록은 쿼리 없이 목록으로만 sheet 분리해주세요. 현재의 목록은 목록별쿼리 로 변경해주세요. 목록에 중복이 발생한 것이 없는지 확인해주세요. 중복이 있으면 중복제거해주세요.\") · tools/Analysis/ssp_batch_vt/gen.py:263 print('목록', len(LR), '행, 목록별쿼리', len(allc), '건, 대조용', len(ctl))",
+  "targets": [
+    "tools/Analysis/ssp_batch_vt/gen.py"
+  ],
+  "before_after": "wb.save 전에 LR 대표 행을 (sp, 공백 뺀 line, cond) 로 세어 2행 이상인 묶음을 출력하고, dedup.APART 에 없는 묶음이 있으면 저장하지 않고 멈춤. dedup.APART 를 집합에서 {VT 번호: 다른 지점인 사유} 로 바꿔 중복 정리 시트에 적음. 지킬 것: DROP, MERGE 결과와 x['id'] in APART 판정을 유지함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/ssp_batch_vt/gen.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T17:44:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T17:45:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:37:06), 정의 정합 통과 · 백업 태그 20261201_self1744"
+    },
+    {
+      "at": "2026-12-01T17:45:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 17:47:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201174728_SELF"
+    },
+    {
+      "at": "2026-12-01T17:59:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:59:59+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 반영 중 실행 금지라 실행하지 않음. VMO 게이트가 실행. gen.p)"
+    },
+    {
+      "at": "2026-12-01T17:59:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 17:46:04, 케이스 정의를 읽어 측정): 케이스 432, 목록 378행, 대조용 27, 같은 지점 묶음 2(CUTOFF-20/21, ERP-13/14), gen.py 에 묶음 검사 없음. → 반영 뒤(17:47:01): 목록 378행, 대조용 27, '목록 중복 1 묶음, APART 1 묶음', '저장하지 않음. 목록 중복 1묶음(ERP-13, ERP-14)' 로 멈춤, 'main 멈춤, 삭제와 쓰기 호출 0'(rmtree, remove, w, xlsx 를 기록용으로 바꿔 확인). APART 에 E · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-01T17-45-31_20261130205953SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 1.0987724,
+      "files": [
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Analysis/ssp_it_precheck/lookup_merge_gen.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Analysis/ssp_batch_vt/gen.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:12:44+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "쿼리를 담는 목록 Excel 생성기는 쿼리 없는 목록 시트와 쿼리를 담은 목록별쿼리 시트를 나누고, 같은 지점의 중복 행은 1행으로 묶어 중복 0건을 확인한 뒤 제공함 규칙을 tools/Analysis/ssp_batch_vt/gen.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R314|tools/Analysis/ssp_batch_vt/gen.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796114656121,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796114730365,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 반영 중 실행 금지라 실행하지 않음. VMO 게이트가 실행. gen.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님. 대신 gen.py ast.parse 오류 없음, 임시 스크립트로 중복 검사 동작 확인",
+      "status": "closed",
+      "at": "2026-12-01T17:47:29+09:00",
+      "closedAt": "2026-12-01T18:12:44+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:59:58+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T17:47:29+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1744",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796115599881,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 반영 중 실행 금지라 실행하지 않음. VMO 게이트가 실행. gen.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님. 대신 gen.py ast.parse 오류 없음, 임시 스크립트로 중복 검사 동작 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_batch_vt/gen.py"
+    ],
+    "verify_result": "반영 전(2026-12-01 17:46:04, 케이스 정의를 읽어 측정): 케이스 432, 목록 378행, 대조용 27, 같은 지점 묶음 2(CUTOFF-20/21, ERP-13/14), gen.py 에 묶음 검사 없음. → 반영 뒤(17:47:01): 목록 378행, 대조용 27, '목록 중복 1 묶음, APART 1 묶음', '저장하지 않음. 목록 중복 1묶음(ERP-13, ERP-14)' 로 멈춤, 'main 멈춤, 삭제와 쓰기 호출 0'(rmtree, remove, w, xlsx 를 기록용으로 바꿔 확인). APART 에 ERP-13, ERP-14 를 더한 사유 dict 는 통과, ERP-13 만 더하면 멈춤, 빈 APART 는 2묶음에서 멈춤. CR 0, 0x08 0. run_all.js 는 반영 전후 미실행. Excel 저장까지의 전체 생성은 미실행(중복 1묶음에서 멈추고 SP 원문 조회에 DB 접속 필요).",
+    "note": "부분 반영. dedup.APART 를 {VT 번호: 사유}로 바꾸는 부분은 남음. dedup.py 가 targets 에 없고 백업도 없음. gen.py 는 집합과 dict 둘 다 처리함. followups 반영 전까지 vt.py gen 은 ERP-13, ERP-14 에서 멈춤.",
+    "followups": [
+      {
+        "title": "dedup.APART 를 {VT 번호: 사유}로 바꾸고 ERP-13, ERP-14 를 MERGE 또는 APART 로 정함",
+        "evidence": "tools/Analysis/ssp_batch_vt/dedup.py:14 APART 는 사유 없는 집합. 2026-12-01 17:47:01 gen.dup_check 출력 'PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH 101-120 / ON PR_NO, PO_NO, PO_ITEM_ID / ERP-13, ERP-14 / APART 에 없음'. cases/ERP.py:101 ERP-13 은 문서 2건이면 ORA-00001(종류 2), 103 ERP-14 는 앞 문서 행을 덮어씀(종류 1). dedup.py:40 묶음 키에 kind 가 있어 나뉨",
+        "targets": [
+          "tools/Analysis/ssp_batch_vt/dedup.py"
+        ],
+        "before_after": "APART 집합 → {'CUTOFF-20': 사유, 'CUTOFF-21': 사유, 'SEND-05': 사유, 'SEND-07': 사유}. 사유는 cases 의 title, force 를 근거로 적음. ERP-13, ERP-14 는 같은 MERGE 조건에서 결과와 종류가 다르므로 권장안은 APART 에 두 번호와 사유를 추가. 지킬 것: DROP, MERGE, x['id'] in APART 판정",
+        "verify": "gen.dup_check(dedup.rows(vt.cases())[0], dedup.APART) 출력이 '목록 중복 0 묶음, APART 2 묶음'이고 멈추지 않음. 목록 378행, 대조용 27건 유지. gen.apart_rows 결과에 '사유 미기재' 0건",
+        "rollback": "tools/Analysis/ssp_batch_vt/dedup.py.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130205953_SELF"
+}

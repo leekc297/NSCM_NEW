@@ -1,0 +1,117 @@
+{
+  "id": "20261201204534_INC",
+  "at": "2026-12-01T20:45:34+09:00",
+  "ms": 1796125534302,
+  "source": "incident",
+  "status": "applied",
+  "sig": "입장 대기 초를 sleep 횟수 합 대신 경과 시간으로 기록",
+  "title": "입장 대기 초를 sleep 횟수 합 대신 경과 시간으로 기록",
+  "evidence": "SCP0028 wait.start 20:15:10 → wait.end 20:32:21 은 1031초인데 sec_wait 900 이고 로그도 '15분 0초 대기'. run_verify.py:2342 가 waited 에 30만 더해 부하 측정(Get-Counter 1초 3회 등) 시간이 빠짐. 최대 대기 240분도 같은 값으로 셈",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: waited += 30. 후: 첫 대기 시각부터의 경과 초를 waited 로 씀. 최대 대기 값은 그대로",
+  "verify": "run_verify.py --selftest 에 load_now 가 지연되는 경우 sec_wait 가 경과 시간과 같은지 시험 추가",
+  "rollback": "run_verify.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261201_202530_R4_SCP0028",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T08:29:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T08:30:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:26:21), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0829"
+    },
+    {
+      "at": "2026-12-02T08:30:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 08:31:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202083153_SELF"
+    },
+    {
+      "at": "2026-12-02T08:41:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T08:41:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. run_verify.py --selftest 반영 전 → 반영 뒤: 측정 지연 시험 0건, selftest OK → 시험 추가 뒤 수정 전 코드에서 2건 FAIL, selftest FAIL → 수정 뒤 2건 PASS, selftest OK(FAIL 0건). 구문: ast.parse 'syntax ok 193521 0 2588 0'(CRLF 0건, 0x08 0건, 반영 전 CRLF 0건). 시각: 반영 전 시험 뒤 2026-12-02 08:31:09, 반영 뒤 시험 뒤 08:31:34 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-02T08-30-39_20261201204534INC_claude_orch.log",
+      "sec": 70,
+      "costUsd": 0.6950310000000001,
+      "files": [
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/run_verify.py"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/Harness/verify/run_verify.py(VMO 반영 20261202065118_SELF)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796167774064,
+  "autoFp": "b84070459d",
+  "testsChecked": true,
+  "applyStartMs": 1796167838422,
+  "verifyJudge": {
+    "at": "2026-12-02T08:31:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0829",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796168480523,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/run_verify.py --selftest. 시험만 넣은 수정 전 코드: FAIL 입장 7 2건, selftest FAIL(종료 코드 1). 수정 뒤: PASS 입장 7: 측정 지연 4초, 입장 = sec_wait 는 경과 102초 / PASS 입장 7: 측정 지연 4초, 포기(최대 1분) = sec_wait 는 경과 68초 / selftest OK"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "run_verify.py --selftest 반영 전 → 반영 뒤: 측정 지연 시험 0건, selftest OK → 시험 추가 뒤 수정 전 코드에서 2건 FAIL, selftest FAIL → 수정 뒤 2건 PASS, selftest OK(FAIL 0건). 구문: ast.parse 'syntax ok 193521 0 2588 0'(CRLF 0건, 0x08 0건, 반영 전 CRLF 0건). 시각: 반영 전 시험 뒤 2026-12-02 08:31:09, 반영 뒤 시험 뒤 08:31:34",
+    "note": "시험 전체(run_all.js, engine_selfcheck.py 전체)는 지시대로 실행하지 않음. 실제 화면 입장 대기에서의 sec_wait 는 미측정(CheckList 실행 필요). 추가 시험은 가짜 시계와 임시 폴더를 쓰고 이벤트를 기록하지 않음",
+    "followups": [
+      {
+        "title": "잠금, 슬롯, 시험 데이터 구간 대기 초도 경과 시간으로 기록",
+        "evidence": "run_verify.py 의 dbwin(반영 전 872행), lock(반영 전 1656행), slot(반영 전 1683행) 대기가 time.sleep(30); waited += 30 으로 세어 sec_wait 를 적음. 실제 차이 초는 미측정",
+        "targets": [
+          "tools/Harness/verify/run_verify.py"
+        ],
+        "before_after": "전: waited += 30. 후: 첫 대기 시각부터의 경과 초. 최대 대기 값은 그대로",
+        "verify": "run_verify.py --selftest 에 루프 처리 시간이 지연되는 시험을 넣어 sec_wait 가 wait.start 부터 wait.end 까지의 초와 같은지 확인",
+        "rollback": "run_verify.py 백업본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201204534_INC"
+}

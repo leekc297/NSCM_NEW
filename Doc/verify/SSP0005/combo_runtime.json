@@ -1,5 +1,5 @@
 {
- "at": "2026-11-24T17:50:27.927Z",
+ "at": "2026-12-01T19:17:39.824Z",
  "search": {
   "Div": {
    "label": "Div",
@@ -16,14 +16,62 @@
    ],
    "multi": true,
    "sel": []
+  },
+  "Day of the week": {
+   "label": "Day of the week",
+   "opts": [
+    "EveryDay",
+    "SelectDay",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "multi": false,
+   "sel": [],
+   "modal": "Bulk Update"
+  },
+  "Input Value": {
+   "label": "Input Value",
+   "opts": [
+    "Y",
+    "N"
+   ],
+   "multi": false,
+   "sel": [],
+   "modal": "Bulk Update"
   }
  },
  "grid": {},
  "rr": {
-  "search": "20261125005659",
-  "combos": "20261125005659"
+  "search": "RR20261202034040",
+  "combos": "20261201200958"
  },
  "combos": [
+  {
+   "url": "http://127.0.0.1:5173/api/admin/combo",
+   "body": "{\"comboId\":\"YesOrNo\",\"mnuId\":\"SSP0005\"}",
+   "status": 200,
+   "n": 2,
+   "keys": [
+    "CODE",
+    "NAME"
+   ],
+   "rows": [
+    {
+     "c": "Y",
+     "v": "Y"
+    },
+    {
+     "c": "N",
+     "v": "N"
+    }
+   ],
+   "user": "bindy122678"
+  },
   {
    "url": "http://127.0.0.1:5173/api/admin/combo",
    "body": "{\"comboId\":\"Company_SSP0005\",\"mnuId\":\"SSP0005\"}",
@@ -103,28 +151,7 @@
      "v": "LGES Wroclaw Sp. z o.o."
     }
    ],
-   "user": "sanghyunbyun"
-  },
-  {
-   "url": "http://127.0.0.1:5173/api/admin/combo",
-   "body": "{\"comboId\":\"YesOrNo\",\"mnuId\":\"SSP0005\"}",
-   "status": 200,
-   "n": 2,
-   "keys": [
-    "CODE",
-    "NAME"
-   ],
-   "rows": [
-    {
-     "c": "Y",
-     "v": "Y"
-    },
-    {
-     "c": "N",
-     "v": "N"
-    }
-   ],
-   "user": "sanghyunbyun"
+   "user": "bindy122678"
   },
   {
    "url": "http://127.0.0.1:5173/api/admin/combo",
@@ -173,7 +200,7 @@
      "v": "Sun"
     }
    ],
-   "user": "sanghyunbyun"
+   "user": "bindy122678"
   },
   {
    "url": "http://127.0.0.1:5173/api/admin/combo",
@@ -218,7 +245,7 @@
      "v": "81_HG Automotive Battery(HG)"
     }
    ],
-   "user": "sanghyunbyun"
+   "user": "bindy122678"
   },
   {
    "url": "http://127.0.0.1:5173/api/admin/combo?src=grid",
@@ -299,7 +326,7 @@
      "v": "LGES Wroclaw Sp. z o.o."
     }
    ],
-   "user": "sanghyunbyun"
+   "user": "bindy122678"
   }
  ]
 }

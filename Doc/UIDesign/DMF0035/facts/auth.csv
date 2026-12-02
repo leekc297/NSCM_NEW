@@ -1,0 +1,116 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,bizPlanSpreadTitle,SEARCH
+ADMIN,System Administrator,bizPlanWaterfall,SEARCH
+ADMIN,System Administrator,mktFcstSpreadTitle,SEARCH
+ADMIN,System Administrator,mktFcstWaterfall,SEARCH
+ADMIN,System Administrator,salesPlanSpreadTitle,SEARCH
+ADMIN,System Administrator,salesPlanWaterfall,SEARCH
+ADMIN,System Administrator,version,SEARCH
+ADMIN,System Administrator,version,SAVE
+ADMIN,System Administrator,versionWf,SEARCH
+CAPA Planner,CAPA Planner,bizPlanSpreadTitle,SEARCH
+CAPA Planner,CAPA Planner,bizPlanWaterfall,SEARCH
+CAPA Planner,CAPA Planner,mktFcstSpreadTitle,SEARCH
+CAPA Planner,CAPA Planner,mktFcstWaterfall,SEARCH
+CAPA Planner,CAPA Planner,salesPlanSpreadTitle,SEARCH
+CAPA Planner,CAPA Planner,salesPlanWaterfall,SEARCH
+CAPA Planner,CAPA Planner,version,SEARCH
+CAPA Planner,CAPA Planner,versionWf,SEARCH
+DM ADMIN,DM Administrator,bizPlanSpreadTitle,SEARCH
+DM ADMIN,DM Administrator,bizPlanWaterfall,SEARCH
+DM ADMIN,DM Administrator,mktFcstSpreadTitle,SEARCH
+DM ADMIN,DM Administrator,mktFcstWaterfall,SEARCH
+DM ADMIN,DM Administrator,salesPlanSpreadTitle,SEARCH
+DM ADMIN,DM Administrator,salesPlanWaterfall,SEARCH
+DM ADMIN,DM Administrator,version,SAVE
+DM ADMIN,DM Administrator,version,SEARCH
+DM ADMIN,DM Administrator,versionWf,SEARCH
+DM Planner,DM Planner,bizPlanSpreadTitle,SEARCH
+DM Planner,DM Planner,bizPlanWaterfall,SEARCH
+DM Planner,DM Planner,mktFcstSpreadTitle,SEARCH
+DM Planner,DM Planner,mktFcstWaterfall,SEARCH
+DM Planner,DM Planner,salesPlanSpreadTitle,SEARCH
+DM Planner,DM Planner,salesPlanWaterfall,SEARCH
+DM Planner,DM Planner,version,SAVE
+DM Planner,DM Planner,version,SEARCH
+DM Planner,DM Planner,versionWf,SEARCH
+DM Planner (W/S),DM Planner (W/S),bizPlanSpreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),bizPlanWaterfall,SEARCH
+DM Planner (W/S),DM Planner (W/S),mktFcstSpreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),mktFcstWaterfall,SEARCH
+DM Planner (W/S),DM Planner (W/S),salesPlanSpreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),salesPlanWaterfall,SEARCH
+DM Planner (W/S),DM Planner (W/S),version,SEARCH
+DM Planner (W/S),DM Planner (W/S),versionWf,SEARCH
+DM Viewer,DM Viewer,bizPlanSpreadTitle,SEARCH
+DM Viewer,DM Viewer,bizPlanWaterfall,SEARCH
+DM Viewer,DM Viewer,mktFcstSpreadTitle,SEARCH
+DM Viewer,DM Viewer,mktFcstWaterfall,SEARCH
+DM Viewer,DM Viewer,salesPlanSpreadTitle,SEARCH
+DM Viewer,DM Viewer,salesPlanWaterfall,SEARCH
+DM Viewer,DM Viewer,version,SEARCH
+DM Viewer,DM Viewer,versionWf,SEARCH
+FP Planner,FP Planner,bizPlanSpreadTitle,SEARCH
+FP Planner,FP Planner,bizPlanWaterfall,SEARCH
+FP Planner,FP Planner,mktFcstSpreadTitle,SEARCH
+FP Planner,FP Planner,mktFcstWaterfall,SEARCH
+FP Planner,FP Planner,salesPlanSpreadTitle,SEARCH
+FP Planner,FP Planner,salesPlanWaterfall,SEARCH
+FP Planner,FP Planner,version,SEARCH
+FP Planner,FP Planner,versionWf,SEARCH
+FP Viewer,FP Viewer,bizPlanSpreadTitle,SEARCH
+FP Viewer,FP Viewer,bizPlanWaterfall,SEARCH
+FP Viewer,FP Viewer,mktFcstSpreadTitle,SEARCH
+FP Viewer,FP Viewer,mktFcstWaterfall,SEARCH
+FP Viewer,FP Viewer,salesPlanSpreadTitle,SEARCH
+FP Viewer,FP Viewer,salesPlanWaterfall,SEARCH
+FP Viewer,FP Viewer,version,SEARCH
+FP Viewer,FP Viewer,versionWf,SEARCH
+SCM PI Admin,SCM PI Admin,bizPlanSpreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,bizPlanWaterfall,SEARCH
+SCM PI Admin,SCM PI Admin,mktFcstSpreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,mktFcstWaterfall,SEARCH
+SCM PI Admin,SCM PI Admin,salesPlanSpreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,salesPlanWaterfall,SEARCH
+SCM PI Admin,SCM PI Admin,version,SEARCH
+SCM PI Admin,SCM PI Admin,versionWf,SEARCH
+SCM Viewer,SCM Viewer,bizPlanSpreadTitle,SEARCH
+SCM Viewer,SCM Viewer,bizPlanWaterfall,SEARCH
+SCM Viewer,SCM Viewer,mktFcstSpreadTitle,SEARCH
+SCM Viewer,SCM Viewer,mktFcstWaterfall,SEARCH
+SCM Viewer,SCM Viewer,salesPlanSpreadTitle,SEARCH
+SCM Viewer,SCM Viewer,salesPlanWaterfall,SEARCH
+SCM Viewer,SCM Viewer,version,SEARCH
+SCM Viewer,SCM Viewer,versionWf,SEARCH
+SCP Planner,SCP Planner,bizPlanSpreadTitle,SEARCH
+SCP Planner,SCP Planner,bizPlanWaterfall,SEARCH
+SCP Planner,SCP Planner,mktFcstSpreadTitle,SEARCH
+SCP Planner,SCP Planner,mktFcstWaterfall,SEARCH
+SCP Planner,SCP Planner,salesPlanSpreadTitle,SEARCH
+SCP Planner,SCP Planner,salesPlanWaterfall,SEARCH
+SCP Planner,SCP Planner,version,SEARCH
+SCP Planner,SCP Planner,versionWf,SEARCH
+SCP Tester,SCP Tester,bizPlanSpreadTitle,SEARCH
+SCP Tester,SCP Tester,bizPlanWaterfall,SEARCH
+SCP Tester,SCP Tester,mktFcstSpreadTitle,SEARCH
+SCP Tester,SCP Tester,mktFcstWaterfall,SEARCH
+SCP Tester,SCP Tester,salesPlanSpreadTitle,SEARCH
+SCP Tester,SCP Tester,salesPlanWaterfall,SEARCH
+SCP Tester,SCP Tester,version,SEARCH
+SCP Tester,SCP Tester,versionWf,SEARCH
+SSP ADMIN,SSP ADMIN,bizPlanSpreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,bizPlanWaterfall,SEARCH
+SSP ADMIN,SSP ADMIN,mktFcstSpreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,mktFcstWaterfall,SEARCH
+SSP ADMIN,SSP ADMIN,salesPlanSpreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,salesPlanWaterfall,SEARCH
+SSP ADMIN,SSP ADMIN,version,SEARCH
+SSP ADMIN,SSP ADMIN,versionWf,SEARCH
+SSP Planner,SSP Planner,bizPlanSpreadTitle,SEARCH
+SSP Planner,SSP Planner,bizPlanWaterfall,SEARCH
+SSP Planner,SSP Planner,mktFcstSpreadTitle,SEARCH
+SSP Planner,SSP Planner,mktFcstWaterfall,SEARCH
+SSP Planner,SSP Planner,salesPlanSpreadTitle,SEARCH
+SSP Planner,SSP Planner,salesPlanWaterfall,SEARCH
+SSP Planner,SSP Planner,version,SEARCH
+SSP Planner,SSP Planner,versionWf,SEARCH

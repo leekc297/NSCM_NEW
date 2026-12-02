@@ -124,6 +124,23 @@ def stmt_before(body, order_by):
     return flat[flat.rfind(';', 0, i) + 1:i]
 
 
+def stmts_before(body, order_by):
+    """T784: 같은 ORDER BY 가 붙은 문장 전부(분기마다 같은 정렬을 쓰는 프로시저 — stmt_before 는 첫 문장만)"""
+    head = ' '.join(re.sub(r'(?is)^\s*ORDER\s+BY\s+', '', strip_sql(order_by)).split())[:60]
+    if not head:
+        return []
+    flat = ' '.join(strip_sql(body).split()); up = flat.upper(); out = []; i = up.find('ORDER BY ' + head.upper())
+    while i >= 0:
+        out.append(flat[flat.rfind(';', 0, i) + 1:i]); i = up.find('ORDER BY ' + head.upper(), i + 9)
+    return out
+
+
+def worst(vs):
+    """T784: 문장별 (판정, 사유) → 가장 나쁜 판정 1개(판정필요 > ERROR > PASS > NA)"""
+    od = {'FAIL': 0, '판정필요': 1, 'ERROR': 2, 'PASS': 3, 'NA': 4}
+    return min(vs, key=lambda v: od.get(v[0], 1))
+
+
 def key_source(stmt, part, _depth=0):
     """2026-11-20 T433(SCP0028 EG-78281d4c A6 'NULL 먼저 없음' 판정필요): 정렬 키 → (원본 표, 원본 칸, 바깥 조인 여부).
     키에 별칭이 있으면(A.COL) 그 별칭, 없으면 문장 안 'X.COL AS KEY' · 'X.KEY,' 선택 목록에서 별칭을 찾는다.
@@ -144,6 +161,10 @@ def key_source(stmt, part, _depth=0):
         elif m3:
             al, col = m3.group(1).upper(), k
         else:
+            # T784(2026-12-01 SCP0028 EG-01c8faf5 TO_SITE): 별칭 없는 칸 — FROM 이 표 1개뿐인 단순 문장(조인·쉼표·부분 질의 없음)의 선택 목록에 그 칸이 이름 그대로 있으면 그 표의 칸
+            m4 = re.fullmatch(r'\s*SELECT\s+(?:/\*.*?\*/\s*)?(?:DISTINCT\s+)?([A-Za-z_][\w$#]*(?:\s*,\s*[A-Za-z_][\w$#]*)*)\s+FROM\s+([A-Za-z_][\w$#]*(?:\.[A-Za-z_][\w$#]*)?)(?:\s+(?!JOIN\b|LEFT\b|RIGHT\b|FULL\b|INNER\b|CROSS\b|NATURAL\b|WHERE\b|ORDER\b|GROUP\b)[A-Za-z_]\w*)?(?:\s+WHERE\b[^()]*)?\s*', stmt, re.I | re.S)
+            if m4 and k in {x.strip().upper() for x in m4.group(1).split(',')} and not re.search(r'\b(JOIN|UNION|SELECT)\b', stmt[m4.start(2):], re.I) and m4.group(2).upper() not in _KW:
+                return m4.group(2).upper().split('.')[-1], k, False
             return None
     tm = None
     for t in re.finditer(r'(?:\bFROM|\bJOIN|,)\s+([A-Za-z_][\w$#]*(?:\.[A-Za-z_][\w$#]*)?)\s+' + re.escape(al) + r'\b(?!\s*\.)', stmt, re.I):
@@ -383,6 +404,14 @@ def selftest():
            ('T549 겹침 있음 = 대상', unbound_lookup({'route'}, {'route': {'fromcity', 'city'}}, {'country', 'city'}), ''),
            ('T549 PROC_M 시트에 그리드 메타 없음 = 모름', unbound_lookup({'history'}, {'route': {'x'}}, {'a'}), ''),
            ('T549 결과 칸 모름 = 모름', unbound_lookup({'route'}, {'route': {'x'}}, set()), '')]
+    uq = 'SELECT C.TO_S FROM ITEM A , ( SELECT IA.TO_S , IA.D FROM ( SELECT DISTINCT D , TO_S FROM MYSCH.BOD WHERE VALID_YN = \'\' ) IA ) C WHERE A.D = C.D'
+    two = 'PROCEDURE P IS BEGIN OPEN C FOR SELECT A.COLX FROM TAB1 A ORDER BY COLX; OPEN C FOR SELECT A.COLX FROM TAB2 A ORDER BY COLX; END;'
+    ks2 += [('T784 별칭 없는 단일 표 부분 질의', key_source(uq, 'TO_S'), ('BOD', 'TO_S', False)),
+            ('T784 조인 있는 안쪽 = 모름', key_source(uq.replace('FROM MYSCH.BOD WHERE', 'FROM MYSCH.BOD B JOIN Q ON 1 = 1 WHERE'), 'TO_S'), None),
+            ('T784 표 2개 = 모름', key_source(uq.replace('MYSCH.BOD', 'MYSCH.BOD , Q'), 'TO_S'), None),
+            ('T784 선택 목록에 없는 칸 = 모름', key_source('SELECT D FROM BOD', 'TO_S'), None),
+            ('T784 같은 정렬 문장 2개', [key_source(s_, 'COLX') for s_ in stmts_before(two, 'ORDER BY COLX')], [('TAB1', 'COLX', False), ('TAB2', 'COLX', False)]),
+            ('T784 나쁜 판정 우선', worst([('PASS', 'a'), ('판정필요', 'b'), ('NA', 'c')])[0], '판정필요')]
     cases += [(n, (('PASS' if got == want else 'NG'), repr(got)), 'PASS') for n, got, want in ks2]
     m_src = lambda k, p, need: (True, 'UPPER 증명', 'src') if need == 'ci' else (False, '', '')
     m_dat = lambda k, p, need: (True, '실측 0행', 'data')
@@ -552,8 +581,12 @@ def main(mid):
             if lk:  # T549 CR-075 ③
                 res.append({'proc': proc, 'result': 'NA', 'why': lk + f" · 결과 칸 원천 Doc/golden/{mid}/{r.get('sp') or ''}.cols.csv", 'order_by': ob[:400]})
                 continue
-            stmt_now['s'] = stmt_before(proc_body(proc), ob)
-            v, why = judge(split_keys(ob), is_text, nullable, moot)
+            vs = []
+            for st_ in stmts_before(proc_body(proc), ob) or ['']:  # T784: 같은 정렬 문장이 여럿이면(분기) 문장마다 원본 표를 다시 이어 판정하고 가장 나쁜 판정을 씀
+                stmt_now['s'] = st_
+                vs.append(judge(split_keys(ob), is_text, nullable, moot))
+            v, why = worst(vs)
+            why += f' · 같은 정렬 문장 {len(vs)}개 판정 ' + '/'.join(x[0] for x in vs) if len(vs) > 1 else ''
             res.append({'proc': proc, 'result': v, 'why': why, 'order_by': ob[:400]})
     with open(os.path.join(ROOT, 'Doc', 'verify', mid, 'sort_ci.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=COLS)

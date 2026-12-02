@@ -1,0 +1,33 @@
+﻿scenario_id,unit,why,type,axes,entry,src
+SSP0005-S04b664,동적,실행 값 필요 축 SHEET+STATE,연쇄,SHEET+STATE,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:676
+SSP0005-S619784,정적 우선,분기 조건 COND · guard 원문·메타 값 대조 SSP0005_ShipmentWorkingDay.cs:688,연쇄,COND,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:688
+SSP0005-Sae2550,동적,실행 값 필요 축 DATA,연쇄,DATA,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:699
+SSP0005-Sbfb208,정적 우선,분기 조건 NONE · guard 원문·메타 값 대조 SSP0005_ShipmentWorkingDay.cs:714,연쇄,NONE,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:714
+SSP0005-S74dcc7,동적,실행 값 필요 축 DATA+SHEET,연쇄,SHEET+DATA,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:752
+SSP0005-Sb8a5f3,동적,실행 값 필요 축 DATA+SHEET,연쇄,SHEET+DATA,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:766
+SSP0005-S6de7dc,동적,실행 값 필요 축 DATA+SHEET,연쇄,SHEET+DATA,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:780
+SSP0005-Scdfefb,동적,실행 값 필요 축 DATA+SHEET,연쇄,SHEET+DATA,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:802
+SSP0005-Sdd5213,동적,실행 값 필요 축 DATA+SHEET,연쇄,SHEET+DATA,event:BtnInput_Click | event:btnInput.Click,SSP0005_ShipmentWorkingDay.cs:810
+SSP0005-Seb6c4c,정적,도달 경로 없음 · 원문 SSP0005_ShipmentWorkingDay.cs:153,기타,OTHER,,SSP0005_ShipmentWorkingDay.cs:153
+SSP0005-S207f89,정적,저장 분기 · SP 원문 대조 SSP0005_ShipmentWorkingDay.cs:179,저장,NONE,event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:179
+SSP0005-S62d59a,동적,실행 값 필요 축 OTHER,기타,OTHER,button:EditButton,SSP0005_ShipmentWorkingDay.cs:353
+SSP0005-Sed3e1e,동적,서버 호출 관찰 필요 SSP.SSP0005_GET_SHIPMENT_WORKING_DAY,조회,NONE,button:FindButton | button:SaveButton,SSP0005_ShipmentWorkingDay.cs:372
+SSP0005-S95028d,동적,서버 호출 관찰 필요 SCP.SCM0001_GET_SCP_PERIOD,조회,NONE,event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:941
+SSP0005-S67bbf1,동적,서버 호출 관찰 필요 SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN,조회,NONE,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:925
+SSP0005-Sfc19ed,정적,조건 없는 초기 분기 · 기본 실측 덤프 + 원문 SSP0005_ShipmentWorkingDay.cs:164,초기,NONE,event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:164
+SSP0005-Se946c7,동적,실행 값 필요 축 DATA+SHEET,초기,SHEET+DATA,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:194
+SSP0005-S7a38e2,동적,실행 값 필요 축 DATA,초기,DATA,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:263
+SSP0005-S7fead5,동적,실행 값 필요 축 DATA,초기,DATA,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:267
+SSP0005-S346303,동적,실행 값 필요 축 DATA,초기,DATA,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:274
+SSP0005-Sf8f9ff,동적,실행 값 필요 축 DATA,초기,DATA,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:290
+SSP0005-S00ad82,정적,조건 없는 초기 분기 · 기본 실측 덤프 + 원문 SSP0005_ShipmentWorkingDay.cs:301,초기,NONE,button:FindButton | button:SaveButton | event:Form_Load | event:this.Load,SSP0005_ShipmentWorkingDay.cs:301
+SSP0005-S133434,정적,저장 분기 · SP 원문 대조 SSP0005_ShipmentWorkingDay.cs:438,저장,NONE,button:SaveButton,SSP0005_ShipmentWorkingDay.cs:438
+SSP0005-Sb49901,정적,저장 분기 · SP 원문 대조 SSP0005_ShipmentWorkingDay.cs:451,저장,SHEET+DATA+STATE,button:SaveButton,SSP0005_ShipmentWorkingDay.cs:451
+SSP0005-S58da91,정적,저장 분기 · SP 원문 대조 SSP0005_ShipmentWorkingDay.cs:535,저장,SHEET+DATA+STATE,button:SaveButton,SSP0005_ShipmentWorkingDay.cs:535
+SSP0005-Sa9efb3,정적,저장 분기 · SP 원문 대조 SSP0005_ShipmentWorkingDay.cs:555,저장,SHEET+DATA+STATE,button:SaveButton,SSP0005_ShipmentWorkingDay.cs:555
+SSP0005-S950695,정적,도달 경로 없음 · 원문 SSP0005_ShipmentWorkingDay.cs:910,기타,NONE,,SSP0005_ShipmentWorkingDay.cs:910
+SSP0005-Sc2c5b0,정적,도달 경로 없음 · 원문 SSP0005_ShipmentWorkingDay.cs:916,기타,DATA,,SSP0005_ShipmentWorkingDay.cs:916
+SSP0005-S926796,동적,실행 값 필요 축 OTHER,연쇄,OTHER,event:SpdMain_CellDoubleClick | event:spdMain.CellDoubleClick,SSP0005_ShipmentWorkingDay.cs:840
+SSP0005-S18dba0,동적,실행 값 필요 축 SHEET,연쇄,SHEET,event:SpdMain_CellDoubleClick | event:spdMain.CellDoubleClick,SSP0005_ShipmentWorkingDay.cs:843
+SSP0005-S76dcb7,동적,실행 값 필요 축 OTHER,연쇄,OTHER,event:SpdMain_CellDoubleClick | event:spdMain.CellDoubleClick,SSP0005_ShipmentWorkingDay.cs:854
+SSP0005-Sb39c49,정적 우선,분기 조건 NONE · guard 원문·메타 값 대조 SSP0005_ShipmentWorkingDay.cs:322,연쇄,NONE,event:spdMain.TopChange,SSP0005_ShipmentWorkingDay.cs:322

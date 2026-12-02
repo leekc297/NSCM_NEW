@@ -1,0 +1,17 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,Metal Link Price,EXCEL
+ADMIN,System Administrator,Metal Link Price,SEARCH
+ADMIN,System Administrator,Metal Link Price,UPLOAD
+ADMIN,System Administrator,Metal Link Price,SAVE
+ADMIN,System Administrator,template,SEARCH
+ADMIN,System Administrator,version,SEARCH
+DM ADMIN,DM Administrator,Metal Link Price,UPLOAD
+DM ADMIN,DM Administrator,Metal Link Price,EXCEL
+DM ADMIN,DM Administrator,Metal Link Price,SAVE
+DM ADMIN,DM Administrator,Metal Link Price,SEARCH
+DM ADMIN,DM Administrator,template,SEARCH
+DM ADMIN,DM Administrator,version,SEARCH
+DM Viewer,DM Viewer,Metal Link Price,SEARCH
+DM Viewer,DM Viewer,Metal Link Price,EXCEL
+DM Viewer,DM Viewer,template,SEARCH
+DM Viewer,DM Viewer,version,SEARCH

@@ -1,0 +1,6 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,column,SAVE
+ADMIN,System Administrator,column,DELETE
+ADMIN,System Administrator,column,SEARCH
+ADMIN,System Administrator,measure,SAVE
+SCM PI Admin,SCM PI Admin,column,SEARCH

@@ -1,0 +1,29 @@
+{
+  "id": "20261201162816_SELF",
+  "at": "2026-12-01T16:28:16+09:00",
+  "ms": 1796110096826,
+  "source": "self",
+  "status": "pending",
+  "sig": "ui_design_split.csv sysn 행 note 문구가 capture_id 변경 뒤 어긋남",
+  "title": "ui_design_split.csv SYS0016 행 note 문구가 capture_id 변경 뒤 어긋남",
+  "evidence": "note '캡처는 매뉴얼에 SYS0018 로 저장됨'. 임시 폴더 시험에서 capture_id 는 SYS0016 으로 바뀌고 note 는 그대로임",
+  "targets": [
+    "tools/Harness/rules/ui_design_split.csv"
+  ],
+  "before_after": "SYSTEM prep 을 실행한 뒤 note 의 '캡처는 매뉴얼에 SYS0018 로 저장됨' 을 '캡처 목록 표에는 SYS0018 로 적힘' 으로 바꿈",
+  "verify": "ui_design_split.csv SYS0016 행 note 확인, 줄 수 6, CR 6, BOM 유지",
+  "rollback": "그 줄을 원래 문구로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161444_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

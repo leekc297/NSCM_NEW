@@ -1,0 +1,29 @@
+{
+  "id": "20261202074621_SELF",
+  "at": "2026-12-02T07:46:21+09:00",
+  "ms": 1796165181831,
+  "source": "self",
+  "status": "pending",
+  "sig": "key 하나를 다른 minrows 로 부르면 큰 minrows 실패가 작은 minrows 의 메모를 none 으로 바꿈",
+  "title": "key 하나를 다른 minRows 로 부르면 큰 minRows 실패가 작은 minRows 의 메모를 none 으로 바꿈",
+  "evidence": "가짜 화면 시험 11(key K3, minRows 1 → 3 → 1): 반영 전 rows=1, 반영 뒤 rows=0 '재시도 생략'. Doc/e2e/specs 에서 minRows 를 넘기는 한 줄 호출 7건은 key 에 #min2, #min3, #min5 를 붙이고 _verify.spec.ts 에만 있음. 나머지 호출 형태는 전수 확인 안 함",
+  "targets": [
+    "tools/E2E/lib/smoke-extra.ts"
+  ],
+  "before_after": "none 메모에 minRows 를 남기고 더 작은 minRows 호출은 재시도 생략을 하지 않음. 종전 메모를 버릴 때 minRows 미달 원인이면 작은 minRows 용으로 유지",
+  "verify": "가짜 화면 시험 11 이 rows=1",
+  "rollback": "tools/E2E/lib/smoke-extra.ts.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202011202_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

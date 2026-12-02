@@ -1,0 +1,29 @@
+{
+  "id": "20261201110038_SELF",
+  "at": "2026-12-01T11:00:38+09:00",
+  "ms": 1796090438704,
+  "source": "self",
+  "status": "pending",
+  "sig": "scpn testcasesn 문서의 .csv n곳",
+  "title": "SCP0096 TestCases4 문서의 «.csv» 38곳",
+  "evidence": "make_docs.py SCP0096 반영 뒤 출력: 0.개요 «.csv» 39, 41행(2곳), 테스트 «.csv» 31~637행(36곳)",
+  "targets": [
+    "tools/Docs/make_testcases.py"
+  ],
+  "before_after": "시험 문장의 파일 이름(.csv) → 업무 말(컬럼 메타 등). 바꿀 문장은 소스 미확인",
+  "verify": "make_docs.py SCP0096 을 임시 폴더에 생성해 TestCases4 «.csv» 0건 확인",
+  "rollback": "make_testcases.py 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130220900_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

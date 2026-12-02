@@ -1,8 +1,9 @@
 // 런타임 프로브 — 실행 중인 Wijmo 그리드에서 셀 단위 사실(편집 가능·후보·값)을 읽는다(2026-10-23, 화면 정합검증).
 //   정적 AST 로 TO-BE 핸들러 본문(beginningEdit·dataMap·cellEditEnded)을 추출하는 대신, 실제 동작을 직접 묻는다.
 //   원형 = Doc/e2e/specs/SCP0007.insertflow.spec.ts(시범). 저장은 하지 않는다 — 값 입력 프로브는 화면을 닫으면 버려진다.
+import { emptySig, knownEmpty, noteEmpty, type CallLite } from './condmemo';
 import type { Page } from '@playwright/test';
-import { emptyAnswered, waitReason, noteWait } from './pagereg';
+import { emptyAnswered, pageReg, waitReason, noteWait, newDlgWatch, blockedDialog, apiSince } from './pagereg';
 
 // 보이는 첫 Wijmo 그리드 컨트롤(lib/nscm.ts gridColumnsMeta 와 같은 탐색: $WJ-CTRL 또는 columns 보유 속성)
 // 2026-11-01: 한 화면에 그리드가 여럿(상단 메인 + 하단 시트)이면 첫 그리드만 보여 하위 시트 컬럼을 못 쟀다(DMF0004 Sales Customer) — pickGrid 로 지정하면 그 컬럼을 가진 그리드를 쓴다. 지정 없으면 종전과 같음
@@ -59,11 +60,18 @@ export const probe = {
     p.evaluate(`(() => { const c = ${CTL}; if (!c || !c.collectionView) return null; const ks = new Set(); for (const d of c.collectionView.items.slice(0, 50)) if (d && typeof d === 'object') for (const k of Object.keys(d)) if (!k.startsWith('_') && !k.startsWith('$')) ks.add(k); return [...ks]; })()`) as Promise<string[] | null>,
   rowCount: (p: Page) => p.evaluate(`(() => { const c = ${CTL}; return c ? c.rows.length : -1; })()`) as Promise<number>,
   /** 그리드에 행이 찰 때까지 **시간 상한**으로 대기(기본 120s) → 마지막 행 수. 2026-10-29: 횟수 상한(240회×500ms)은 부하 시 evaluate 1회가 수 초라 15분 테스트 타임아웃을 넘겼다(SCP0111 B1·B2 G1 루프) */
-  //   2026-11-20 CheckList 속도 개선 B1: 서버가 조회 응답을 0행으로 끝냈으면 상한까지 기다리지 않는다(SSP0005 한 실행에 이 대기 3,732초 · 조회 응답 0.8초). 조건은 lib/pagereg.ts emptyAnswered. 모르면 종전대로 상한까지
+  //   2026-11-20 CheckList 속도 개선 B1: 서버가 조회 응답을 0행으로 끝냈으면 상한까지 기다리지 않는다(SSP0005 한 실행에 이 대기 3,732초 · 조회 응답 0.8초). 조건은 lib/pagereg.ts emptyAnswered. 모르면 종전대로 상한까지. 2026-12-02 20261202070653_SELF: 0행 여부는 마지막 조회로 봄(앞 조회의 행은 제외)
   //   2026-11-20 20261120162234_SELF: 한 번이라도 기다렸으면 마지막 사유(pagereg.waitReason · 0행 확정 뒤 행이 찬 경우 emptyThenRows)·대기 초·행 수·상한을 page 기록 waitWhy 에 쌓는다(fixtures/test.ts 가 _test_timing.jsonl 에 씀). 대기 동작은 그대로
-  waitRows: async (p: Page, ms = 120_000, pollMs = 500): Promise<number> => { const t0 = Date.now(); let n = await probe.rowCount(p); if (n > 0) return n; let why = ''; let ett = false;
-    const fin = (rows: number) => { const sec = Math.round((Date.now() - t0) / 100) / 10; noteWait(p, { why: ett && rows > 0 ? 'emptyThenRows' : (why || waitReason(p, t0)), sec, rows, capSec: Math.round(ms / 1000), capHit: rows <= 0 && Date.now() - t0 >= ms }); return rows; };
-    while (n <= 0 && Date.now() - t0 < ms) { if (emptyAnswered(p, t0)) { await p.waitForTimeout(1500); n = await probe.rowCount(p); if (n <= 0 && emptyAnswered(p, t0)) { why = 'empty'; return fin(n); } if (n > 0) ett = true; } else why = waitReason(p, t0); await p.waitForTimeout(pollMs); n = await probe.rowCount(p); } if (n > 0) why = why || 'rows'; return fin(n); },
+  //   2026-12-02 20261202070654_SELF: 조회 요청 0건이고 대화상자가 10초 떠 있으면 why 'blockedDialog' 로 끝냄(조건 pagereg.blockedDialog). 대화상자가 없으면 종전대로 상한까지. 돌려주는 행 수는 같음
+  /** 보이는 대화상자 문구(앞 120자, 글자가 없으면 '(글자 없음)'). 대화상자가 없거나 읽지 못하면 '' */
+  openDialogText: (p: Page) => p.evaluate(`(() => { const v = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], .MuiDialog-root')].filter(e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }); if (!v.length) return ''; return String(v[v.length - 1].innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 120) || '(글자 없음)'; })()`).catch(() => '') as Promise<string>,
+  waitRows: async (p: Page, ms = 120_000, pollMs = 500): Promise<number> => { const t0 = Date.now(); let n = await probe.rowCount(p); if (n > 0) return n; let why = ''; let ett = false; const dw = newDlgWatch(p);
+    const fin = (rows: number) => { const sec = Math.round((Date.now() - t0) / 100) / 10; const w = ett && rows > 0 ? 'emptyThenRows' : (why || waitReason(p, t0)); noteWait(p, { why: w, sec, rows, capSec: Math.round(ms / 1000), capHit: rows <= 0 && Date.now() - t0 >= ms, ...(w === 'noResp' || w === 'blockedDialog' ? { dlg: dw.dlg, reqs: apiSince(p, dw) } : {}) }); return rows; };
+    // 2026-12-01 사용자 지시: 같은 실행의 앞 시험이 60초 이상 기다려 0행이던 조회(요청 본문과 응답 행 수가 같음)는 응답 뒤 1초에 끝낸다. 제목 조회에 행이 있어 emptyAnswered 가 false 인 화면(SSP0005 calendar 436행 + 본 조회 0행)용
+    const sigNow = () => { const r = pageReg.get(p); const now = Date.now(); if (!r || now - t0 < 2500 || r.pendingProc > 0 || now - r.lastProcReqAt < 2500) return ''; const c = r.allCalls as CallLite[]; return c.some(x => x.doneAt && now - x.doneAt < 1000) ? '' : emptySig(c, t0); };
+    let chkAt = 0; const known = () => { if (Date.now() - chkAt < 2_000) return false; const s = sigNow(); if (!s) return false; chkAt = Date.now(); return knownEmpty(s); };
+    while (n <= 0 && Date.now() - t0 < ms) { if (known()) { await p.waitForTimeout(1500); n = await probe.rowCount(p); if (n <= 0) { why = 'knownEmpty'; return fin(n); } ett = true; }
+      if (emptyAnswered(p, t0)) { await p.waitForTimeout(1500); n = await probe.rowCount(p); if (n <= 0 && emptyAnswered(p, t0)) { why = 'empty'; return fin(n); } if (n > 0) ett = true; } else { why = waitReason(p, t0); if (why === 'noResp') { if (blockedDialog(p, t0, dw, await probe.openDialogText(p))) { n = await probe.rowCount(p); if (n <= 0) { why = 'blockedDialog'; return fin(n); } } } else dw.since = 0; } await p.waitForTimeout(pollMs); n = await probe.rowCount(p); } if (n > 0) why = why || 'rows'; else if (ms >= 60_000) { const r = pageReg.get(p); if (r && (r.allCalls as CallLite[]).every(x => !x.doneAt || Date.now() - x.doneAt > 30_000)) noteEmpty(emptySig(r.allCalls as CallLite[], t0)); } return fin(n); },
   /** CRUD_TYPE='I' 신규행 수 */
   newRowCount: (p: Page) =>
     p.evaluate(`(() => { const c = ${CTL}; if (!c) return -1; let n = 0; for (let r = 0; r < c.rows.length; r++) { const d = c.rows[r].dataItem; if (d && d.CRUD_TYPE === 'I') n++; } return n; })()`) as Promise<number>,

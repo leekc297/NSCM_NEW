@@ -32,4 +32,4 @@ CONDITION,drpPeriod,Y,Period* [필수],LIVE,layout=usrLayoutControl2 visible=Tru
 CONDITION,clbDivision,Y,Div,LIVE,layout=usrLayoutControl2 visible=True
 CONDITION,cboInputValue,Y,Input Value,LIVE,layout=usrLayoutControl2 visible=True
 CONDITION,cboCompany,Y,Company,LIVE,layout=usrLayoutControl2 visible=True
-GRID,spdMain/Shipment Working Day,정적 컬럼 사실 3행(시트 미지정 포함),컬럼 363(보임 362) · 헤더 3단 · 행 0 · 고정 3,LIVE,실측 = 메타·코드가 실제로 만든 최종 컬럼(조건 분기 적용 결과)
+GRID,spdMain/Shipment Working Day,정적 컬럼 사실 3행(시트 미지정 포함),컬럼 366(보임 365) · 헤더 3단 · 행 0 · 고정 3,LIVE,실측 = 메타·코드가 실제로 만든 최종 컬럼(조건 분기 적용 결과)

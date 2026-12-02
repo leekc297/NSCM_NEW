@@ -1,0 +1,1540 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0003.png",
+   "title": "MKT FCST 메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.14,
+     "y": 0.155,
+     "name": "조회 조건",
+     "desc": [
+      "Div, Team, End Customer, Sales Site",
+      "Biz. Type, Sender Code, Period, Bucket",
+      "Div, Period 는 필수 표시"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.945,
+     "y": 0.155,
+     "name": "Search, 펼침",
+     "desc": [
+      "Search(F5) 로 조회",
+      "화살표 버튼으로 나머지 조건을 펼침"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.167,
+     "y": 0.247,
+     "name": "조회 건수",
+     "desc": [
+      "그리드 행 수"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.573,
+     "y": 0.247,
+     "name": "버튼",
+     "desc": [
+      "아이콘 2개: Column Setting, Measure",
+      "Insert, Delete, Save",
+      "Sort, Filter, Condition, Reset Condition, Excel"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.196,
+     "y": 0.35,
+     "name": "식별 컬럼",
+     "desc": [
+      "Div 부터 Customs Handbook 까지 키와 이름",
+      "왼쪽 컬럼까지 값이 같으면 세로로 병합",
+      "빨간 점은 신규 행 필수"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.525,
+     "y": 0.35,
+     "name": "AS From Site, Measure",
+     "desc": [
+      "AS From Site: 비축 출고 Site",
+      "Measure: 키 1건에 2행 이상"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.648,
+     "y": 0.272,
+     "name": "기간 제목",
+     "desc": [
+      "월, 주, 합계 3단",
+      "현재 월과 주는 초록 글자",
+      "월 경계로 나뉜 주는 + 표시"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.627,
+     "y": 0.36,
+     "name": "기간 수량",
+     "desc": [
+      "노란 칸 입력 가능, 회색 칸 과거",
+      "현재 주 왼쪽에 초록 선",
+      "음수는 빨간 글자"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP005"
+   ],
+   "name": "Project 선택",
+   "entry": "신규 행 Project Code 더블클릭, 조회 조건 Project 의 검색 아이콘",
+   "desc": [
+    "행의 Div, Team, End Customer, Sales Site, Project 로 좁혀 엶",
+    "Project Code, Project, Biz Type 을 채움. Status, Owner 값도 행에 넣음",
+    "코드가 바뀌면 Model 과 Model 정보를 비움",
+    "조회 조건에서는 다중 선택"
+   ]
+  },
+  {
+   "ids": [
+    "TP006"
+   ],
+   "name": "Model 선택",
+   "entry": "신규 행 Model 더블클릭, 조회 조건 Model/Nickname 의 검색 아이콘",
+   "desc": [
+    "행의 Div, Team, 고객, Sales Site, Project, Model 로 좁혀 엶",
+    "ITEM_ID, Model Name, Nick Name, Item Type 을 채움",
+    "다중 선택해도 첫 1건만 씀",
+    "AS_In_Req, BNPIn 외에는 사용 중지 모델 제외"
+   ]
+  },
+  {
+   "ids": [
+    "TP007"
+   ],
+   "name": "Column Setting",
+   "entry": "Column Setting 아이콘",
+   "desc": [
+    "왼쪽 Invisible, 오른쪽 Visible 목록",
+    "표시 여부, 순서, 폭, 셀 색, 글자 색 저장",
+    "Default 는 컬럼 메타 값으로 되돌림"
+   ]
+  },
+  {
+   "ids": [
+    "TP008"
+   ],
+   "name": "Measure 선택",
+   "entry": "Measure 아이콘",
+   "desc": [
+    "Division 별 Measure 메타 목록",
+    "왼쪽 미표시, 오른쪽 표시. 순서 지정",
+    "1개 이상 골라야 함"
+   ]
+  },
+  {
+   "ids": [
+    "TP003"
+   ],
+   "name": "SSP Sync Compare",
+   "entry": "Division 40, MKT_FCST_RP 행의 동기화 색 일 칸 더블클릭",
+   "desc": [
+    "End Customer, Sales Site, Model, Incoterms, Fcst Type, Customs Handbook",
+    "Measure, Confirm ID, So No, Qty, Shipment Result Qty",
+    "조회 전용"
+   ]
+  },
+  {
+   "ids": [
+    "TP004"
+   ],
+   "name": "SSP Sync Result",
+   "entry": "저장 성공 응답에 동기화 목록이 있을 때",
+   "desc": [
+    "End Customer, Sales Site, Model, 일자, Sync Qty, DP Qty",
+    "저장 프로그램은 오류 때만 목록을 돌려주어 열리지 않음"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "PR Request",
+   "entry": "우클릭 Request PR, View PR, Add History(메뉴 꺼짐)",
+   "desc": [
+    "위: Request No, Division, 요청자, 요청일, PR Header, 구매 담당, 구매 그룹",
+    "아래: Model 별 Plant Site, 일자, Qty, SLOC, Item Detail",
+    "View PR 은 조회 전용. Qty 는 Add History 만 입력"
+   ]
+  },
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "PR History",
+   "entry": "우클릭 View History(메뉴 꺼짐)",
+   "desc": [
+    "위: Project Code, 일자, Model, Item Name, PR Header",
+    "아래: Request No, 요청일, 요청자, Qty, Item Detail",
+    "행을 고르면 그 행의 PR Header 를 보여줌"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Div",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "세션 Division, 없으면 첫 행",
+   "source": "FilterMyDivision",
+   "behavior": "바꾸면 하위 조건과 그리드를 비우고 Bucket 을 Weekly 로 되돌림. 저장 안 한 변경이 있으면 먼저 물음"
+  },
+  {
+   "place": "기본",
+   "name": "Team",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "FilterTeambyDivision",
+   "behavior": "Div 로 좁힘. 바꾸면 End Customer 이후 조건과 Bucket 을 초기화함"
+  },
+  {
+   "place": "기본",
+   "name": "End Customer",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "FilterEndCustomerByDivision",
+   "behavior": "Div, Team 으로 좁힘. 바꾸면 Sales Site, Plant Site 를 비움. 40 은 Project Code 가 값"
+  },
+  {
+   "place": "기본",
+   "name": "Sales Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "SiteByEndCustomer_DM, SiteByEndCustomer40_DM",
+   "behavior": "81 계열, 82 는 Div 와 End Customer, 그 밖은 Team 까지 넣어 다시 조회함"
+  },
+  {
+   "place": "기본",
+   "name": "Biz. Type",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "FilterBizType",
+   "behavior": "Div 로 좁힘"
+  },
+  {
+   "place": "기본",
+   "name": "Sender Code",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "FilterEdiSender",
+   "behavior": "Div 81 일 때만 사용. 그 밖은 비활성"
+  },
+  {
+   "place": "기본",
+   "name": "Period",
+   "type": "기간",
+   "required": true,
+   "default": "당월 1일 ~ 6개월 뒤 말일",
+   "source": "PR_GET_DAY_RANGE",
+   "behavior": "시작일 ≤ 종료일, 시작일 + 2년까지. 종료일은 시작일부터 고름"
+  },
+  {
+   "place": "기본",
+   "name": "Bucket",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "Weekly",
+   "source": "BucketType",
+   "behavior": "Daily, Weekly, Monthly. 신규 행이 있으면 바꿀 수 없음. 바꾸면 기간 칸 표시와 입력 칸이 바뀜"
+  },
+  {
+   "place": "펼침",
+   "name": "Plant Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "FilterPlantSiteByEndCustomer",
+   "behavior": "81 계열만 사용"
+  },
+  {
+   "place": "펼침",
+   "name": "Project",
+   "type": "입력칸 + 팝업(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "Project 선택 팝업",
+   "behavior": "쉼표로 나눠 입력. Div 40 은 비활성"
+  },
+  {
+   "place": "펼침",
+   "name": "Model/Nickname",
+   "type": "입력칸 + 팝업(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "Model 선택 팝업",
+   "behavior": "쉼표로 나눠 입력. 앞 조건을 팝업에 넘김"
+  },
+  {
+   "place": "펼침",
+   "name": "Item Type",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "ItemType",
+   "behavior": "표시할 품목 유형을 고름"
+  },
+  {
+   "place": "펼침",
+   "name": "Owner",
+   "type": "입력칸 + 팝업(다중)",
+   "required": false,
+   "default": "빈 값(ALL)",
+   "source": "Owner 선택 팝업",
+   "behavior": "앞 조건을 팝업에 넘김"
+  },
+  {
+   "place": "펼침",
+   "name": "Sum",
+   "type": "체크박스",
+   "required": false,
+   "default": "해제",
+   "source": "",
+   "behavior": "상위 Bucket 합계 칸을 보이거나 숨김. 조회하지 않고 바로 반영됨"
+  },
+  {
+   "place": "펼침",
+   "name": "Qty ≥ 0",
+   "type": "체크박스",
+   "required": false,
+   "default": "해제",
+   "source": "",
+   "behavior": "P_QTY_YN 에 Y, N 을 보냄. 조회 프로그램은 이 값을 쓰지 않음"
+  },
+  {
+   "place": "펼침",
+   "name": "Cell Qty",
+   "type": "체크박스",
+   "required": false,
+   "default": "해제",
+   "source": "",
+   "behavior": "Div 40 만 사용. 체크하면 수량에 Cell Pack Count 를 곱해 조회함"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 MKT FCST",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "이전 조회 값을 지움. 데이터는 조회하지 않음",
+    "저장된 조회 조건을 불러옴",
+    "Div 가 비면 세션 Division, 없으면 목록 첫 행을 고름",
+    "조회 기간 초기값을 받아 Period 에 넣음",
+    "컬럼 메타, Measure 메타, 사용자별 컬럼 설정을 받아 컬럼을 만듦",
+    "편집 가능 Division, 사용자 편집 권한, 소속 그룹을 받음",
+    "Insert, Delete, Save 버튼 표시를 정함"
+   ],
+   "proc": [
+    "PR_GET_DAY_RANGE",
+    "DMF0002_GET_TITLESET_POPUP"
+   ],
+   "result": [
+    "조회 조건과 빈 그리드 표시"
+   ],
+   "diff": "82 는 MKT FCST 미등록 제외를 Y 로 둠. 편집 가능 목록이 비면 82 만 편집",
+   "ids": [
+    "TE026"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "조회 조건 변경",
+   "trigger": "조회 조건 값 선택, 입력",
+   "when": "Div 는 저장 안 한 변경이 없거나 확인을 누른 때",
+   "checks": [
+    {
+     "msg": [
+      "MSG00704"
+     ],
+     "cond": "Div 를 바꿀 때 저장 안 한 변경이 있음",
+     "action": "취소하면 이전 Div 유지. 확인하면 변경을 버림"
+    }
+   ],
+   "steps": [
+    "Div: 하위 조건을 비우고 Bucket 을 Weekly 로 바꿈",
+    "Div 가 바뀌면 조회 결과와 신규 행을 비우고 컬럼, Measure 메타를 다시 받음",
+    "Team: 하위 조건을 비우고 Bucket 을 Weekly 로 바꿈",
+    "End Customer: Sales Site, Plant Site 를 비움",
+    "그 밖의 조건: 값만 바꿈",
+    "Sum: 그리드의 상위 합계 칸 표시를 바꿈"
+   ],
+   "proc": [],
+   "result": [
+    "조건 값 변경. 데이터는 Search 를 눌러야 바뀜"
+   ],
+   "diff": "Sender Code 81, Plant Site 81 계열, Project 40 제외, Cell Qty 40",
+   "ids": [
+    "TE001",
+    "TE003",
+    "TE004",
+    "TE006",
+    "TE007",
+    "TE008",
+    "TE009",
+    "TE010"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "Bucket 변경",
+   "trigger": "Bucket 콤보 선택",
+   "when": "",
+   "checks": [
+    {
+     "ids": [
+      "TM013"
+     ],
+     "cond": "신규 행이 1건 이상",
+     "action": "이전 Bucket 으로 되돌림"
+    }
+   ],
+   "steps": [
+    "고른 Bucket 칸을 보여주고 하위 칸을 숨김",
+    "상위 합계 칸은 Sum 체크를 따름",
+    "입력 가능한 칸과 과거 칸 색을 다시 정함",
+    "기본 배분 요일을 다시 받음"
+   ],
+   "proc": [],
+   "result": [
+    "기간 칸 표시와 입력 칸 변경. 재조회하지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE005",
+    "TE027"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "버튼 권한 SEARCH",
+   "checks": [
+    {
+     "msg": [
+      "MSG00704"
+     ],
+     "cond": "저장 안 한 변경이 있음",
+     "action": "취소하면 조회하지 않음. 확인하면 변경을 버리고 조회함"
+    },
+    {
+     "ids": [
+      "TM021"
+     ],
+     "cond": "Period 가 8자리 날짜가 아님",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM011"
+     ],
+     "cond": "시작일이 종료일보다 늦음",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM012"
+     ],
+     "cond": "종료일이 시작일 + 2년보다 늦음",
+     "action": "종료일을 시작일 + 2년으로 바꾸고 조회하지 않음"
+    },
+    {
+     "ids": [
+      "TR001"
+     ],
+     "cond": "조회 프로그램 오류",
+     "action": "오류 내용을 기록하고 오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "기간 제목과 데이터를 함께 조회함. 빈 다중 조건은 ALL 로 보냄",
+    "기간 제목은 Div 를 바꾼 뒤 첫 조회만 LOAD, 다음은 COLUMN 을 보냄",
+    "LOAD 이고 DM Planner 계열이면 81 계열, 82 에 AS From Site 개인 컬럼을 추가함",
+    "사용자가 고른 Measure 에 하위 Measure 를 붙임",
+    "행마다 편집 권한과 편집 Measure 로 EDIT_FLAG 를 정함",
+    "일, 주, 월 칸으로 펼쳐 돌려줌. 8주 기준과 현재 주를 함께 돌려줌",
+    "기간 제목으로 3단 컬럼을 만듦. 제목이 없으면 데이터 컬럼 이름으로 만듦"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA",
+    "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE"
+   ],
+   "result": [
+    "그리드에 조회 결과와 건수 표시",
+    "조회 직후 입력 가능한 칸이 노란색"
+   ],
+   "diff": "82 는 미등록 행 제외. Division 권한 그룹이 DM Planner (W/S) 1개이면 AS Measure 포함",
+   "ids": [
+    "TE002",
+    "TE039"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "그리드 표시",
+   "trigger": "조회 완료, 스크롤, 필터, 값 변경",
+   "when": "조회 결과 있음",
+   "checks": [],
+   "steps": [
+    "왼쪽 컬럼까지 값이 같은 식별 칸을 세로로 병합. 신규 행은 병합하지 않음",
+    "입력 가능한 칸은 노란색, 과거 칸은 회색",
+    "현재 월, 주, 일 제목은 초록. 현재 주 왼쪽에 초록 선",
+    "토요일 제목은 파랑, 일요일 제목은 빨강",
+    "SSP 동기화 일 칸은 전체 #98fb98, 부분 #ffefd5",
+    "NOTATION 에 따라 정수, 소수 3자리로 표시",
+    "음수는 빨간 글자. 개인 글자 색보다 먼저 적용",
+    "맨 아래 Sum 행에 기간 칸 합계를 보여줌. 필터로 숨긴 행은 뺌"
+   ],
+   "proc": [],
+   "result": [
+    "색, 병합, 합계 표시"
+   ],
+   "diff": "SSP 동기화 색은 Division 40, 82",
+   "ids": [
+    "TE011",
+    "TE025",
+    "TE028",
+    "TE029"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "기간 칸 펼치기",
+   "trigger": "월 또는 주 제목 더블클릭",
+   "when": "기간 제목",
+   "checks": [],
+   "steps": [
+    "월 제목: 그 월의 주 칸을 보이거나 숨기고 보이는 일 칸은 접음",
+    "주 제목: 그 주의 일 칸을 보이거나 숨김"
+   ],
+   "proc": [],
+   "result": [
+    "하위 기간 칸 표시 변경"
+   ],
+   "diff": "",
+   "ids": [
+    "TE014"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "기간 수량 입력",
+   "trigger": "기간 칸 입력",
+   "when": "편집 가능 Division, Bucket 과 같은 칸, 이번 주 이후, EDIT_FLAG Y 또는 신규 행",
+   "checks": [
+    {
+     "ids": [
+      "TM022"
+     ],
+     "cond": "Monthly 에서 월 수량이 지난 일자 합계 이하",
+     "action": "일자에 나누지 않음. 입력한 월 값은 남음"
+    }
+   ],
+   "steps": [
+    "조건에 맞지 않는 칸은 입력을 막음",
+    "소수점 입력을 막고 소수는 버림",
+    "Daily: 주 합계와 월 합계를 다시 계산함",
+    "Weekly: 행의 배분 요일에 나누고 나머지는 마지막 날에 더함. 월 합계를 다시 계산함",
+    "Monthly: 이번 주 월요일 이전 수량을 빼고 남은 수량을 배분 요일에 나눔",
+    "배분 요일이 없으면 기본 배분 요일에 넣음",
+    "신규 행의 배분 요일은 금요일",
+    "바뀐 일 칸을 저장 대상에 넣음"
+   ],
+   "proc": [],
+   "result": [
+    "합계와 일 수량이 함께 바뀜"
+   ],
+   "diff": "40 MKT_FCST_RP 는 동기화 수량 합보다 작은 주 수량을 합계로 올림. 동기화 일자는 나누지 않음",
+   "ids": [
+    "TE012",
+    "TE013",
+    "TE020",
+    "TE021",
+    "TE022"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "신규 행 식별 칸 입력",
+   "trigger": "신규 행 식별 칸 입력",
+   "when": "신규 행, 컬럼 메타가 신규 행 입력",
+   "checks": [],
+   "steps": [
+    "조회된 행과 조회 전용 칸은 입력을 막음",
+    "Measure, AS From Site, Plant Site 는 행 값으로 후보를 조회함",
+    "그 밖의 콤보 후보는 컬럼 메타로 정함",
+    "End Customer 변경: Sales Site, Project Code, Model 을 비움",
+    "Sales Site 변경: Project Code, Model, FCST Type, AS From Site, Incoterms 를 비움",
+    "Project Code 변경: Model 과 Project 정보를 비움",
+    "Measure 변경: AS_In_Req, BNPIn 이 아니면 Model 정보를 비움",
+    "AS From Site 는 고객향 Sales Site 이고 FCST Type 이 W/S 4종일 때만 입력. 벗어나면 비움",
+    "입력한 기간 수량은 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "하위 칸 초기화, 후보 변경"
+   ],
+   "diff": "82 는 Sales Site 변경 때 VMI 여부와 기준 DIO 를 자동 입력. Plant Site 는 81 계열만 입력",
+   "ids": [
+    "TE012",
+    "TE013"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "붙여넣기",
+   "trigger": "Ctrl+V",
+   "when": "입력 가능한 칸",
+   "checks": [],
+   "steps": [
+    "잠긴 기간 칸은 붙이지 않음",
+    "수량은 소수를 버림",
+    "Measure, AS From Site, Plant Site 는 조회해 둔 후보에 없는 값을 비움",
+    "붙이기가 끝나면 기간 수량을 다시 계산함",
+    "식별 칸은 하위 값을 비우되 함께 붙인 칸은 남김"
+   ],
+   "proc": [],
+   "result": [
+    "붙인 값과 다시 계산한 값 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TE023",
+    "TE024"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Insert",
+   "trigger": "Insert(F8) 버튼",
+   "when": "버튼 권한 INSERT, 편집 가능 Division",
+   "checks": [
+    {
+     "ids": [
+      "TM023"
+     ],
+     "cond": "SCP Planner 이고 Division 81 계열",
+     "action": "행을 추가하지 않음"
+    },
+    {
+     "ids": [
+      "TM025"
+     ],
+     "cond": "SCP Planner, 81 계열, 편집 허용 시간이 아님",
+     "action": "행을 추가하지 않음"
+    },
+    {
+     "ids": [
+      "TM018"
+     ],
+     "cond": "조회하지 않음",
+     "action": "행을 추가하지 않음"
+    },
+    {
+     "ids": [
+      "TM006"
+     ],
+     "cond": "DM 그룹, 81 계열 또는 82, AS From Site 컬럼이 화면에 없음",
+     "action": "행을 추가하지 않음"
+    }
+   ],
+   "steps": [
+    "선택한 칸의 병합 묶음 맨 위에 신규 행 1건을 넣음",
+    "Div 는 조회 조건 값, Measure 는 MKT_FCST_RP 로 채움",
+    "나머지 식별 칸은 빈 값",
+    "신규 행을 선택하고 보이게 스크롤함"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ],
+   "result": [
+    "신규 행 1건 추가"
+   ],
+   "diff": "ADMIN, DM ADMIN, DM Planner, DM Planner (W/S) 를 함께 가진 SCP Planner 는 막지 않음",
+   "ids": []
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "Delete",
+   "trigger": "Delete(F9) 버튼",
+   "when": "버튼 권한 DELETE, 편집 가능 Division",
+   "checks": [
+    {
+     "text": "Only new rows can be deleted.",
+     "cond": "선택한 첫 행이 없거나 신규 행이 아님",
+     "action": "지우지 않음"
+    }
+   ],
+   "steps": [
+    "선택한 신규 행을 그리드에서 지움",
+    "저장 프로그램은 부르지 않음. 버튼 권한만 저장 프로그램에 묶여 있음"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST"
+   ],
+   "result": [
+    "신규 행 삭제"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "저장",
+   "name": "저장 전 확인",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE(Mkt Fcst 시트), 편집 가능 Division",
+   "checks": [
+    {
+     "ids": [
+      "TM023"
+     ],
+     "cond": "SCP Planner 이고 Division 82 또는 40",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM025"
+     ],
+     "cond": "SCP Planner, 81 계열, 허용 시간 밖",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM018"
+     ],
+     "cond": "조회하지 않고 저장",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM006"
+     ],
+     "cond": "DM 그룹의 81 계열, 82 에 AS From Site 컬럼 없음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM030"
+     ],
+     "cond": "신규 행도 수정한 행도 없음",
+     "action": "알림만 띄움"
+    },
+    {
+     "ids": [
+      "TM005"
+     ],
+     "cond": "키 컬럼에 빈 값이 있음",
+     "action": "컬럼 이름을 넣어 알림. 81 계열은 Plant Site 포함"
+    },
+    {
+     "ids": [
+      "TM008"
+     ],
+     "cond": "신규 행끼리 키가 같음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM016"
+     ],
+     "cond": "신규 행에 일 수량이 없거나 0 만 있음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM019"
+     ],
+     "cond": "AS 구분 Y, Sales Site 조건 ALL",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM024"
+     ],
+     "cond": "81 계열, 82 신규 행, 고객향 Site, FCST Type W/S 4종, AS From Site 빈 값",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM014"
+     ],
+     "cond": "보낼 일 수량이 없음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM007"
+     ],
+     "cond": "앞 확인을 통과함",
+     "action": "취소하면 저장하지 않음"
+    }
+   ],
+   "steps": [
+    "편집 권한과 시간을 확인함",
+    "신규 행과 수정한 행을 확인함",
+    "신규 행은 값이 있는 일 칸, 수정한 행은 바뀐 일 칸을 1건씩 만듦",
+    "빈 칸은 0, 소수는 버림",
+    "81 계열, 82 는 Project 키, 그 밖은 End Customer 키를 보냄",
+    "권한 그룹과 Bucket 은 1개 값으로 보냄"
+   ],
+   "proc": [],
+   "result": [
+    "저장 대상 확정"
+   ],
+   "diff": "중복 키는 81 계열에 Plant Site, AS From Site 값이 있으면 그 값까지 비교",
+   "ids": []
+  },
+  {
+   "category": "저장",
+   "name": "저장 처리",
+   "trigger": "저장 확인 창의 확인",
+   "when": "저장할 일 수량 1건 이상",
+   "checks": [
+    {
+     "text": "SCP Planner 권한사용자의 수정 가능한 시간이 아닙니다.",
+     "cond": "SCP Planner 이고 등록된 시간이 아님",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "권한 사용자는 해당 시간에 수정이 불가합니다.",
+     "cond": "다른 권한 그룹의 수정 시간에 걸림",
+     "action": "그룹과 시간을 붙여 알림"
+    },
+    {
+     "text": "Check date values (only future dates can be entered after this week) !",
+     "cond": "이번 주 월요일 이전 일자 또는 숫자 아닌 일자",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "Check Mandatory Columns ( Fcst type or Incoterms or Customs Handbook ) !",
+     "cond": "키 값이 비어 있음",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "구간 내의 데이터만 수정할 수 있습니다.",
+     "cond": "40 의 중장기 계획 기간 밖 일자",
+     "action": "기간을 붙여 알림"
+    },
+    {
+     "text": "FCST INPUT BLOCK Model. contact 영업관리팀",
+     "cond": "입력 금지 Model 에 0 아닌 수량",
+     "action": "Model 을 붙여 알림"
+    },
+    {
+     "text": "does not exist !",
+     "cond": "81 계열 Cell/Car, Cell/Module 환산 기준 없음",
+     "action": "Model 과 기준 이름을 붙여 알림"
+    },
+    {
+     "text": "BOM does not exist !",
+     "cond": "BOM 확인 대상 Model 에 BOM 없음",
+     "action": "Model 을 붙여 알림"
+    },
+    {
+     "text": "SITE SHIP-TO does not exist !",
+     "cond": "Sales Site 의 Ship-To 고객 없음",
+     "action": "Site 를 붙여 알림"
+    },
+    {
+     "text": "은 기 Confirm ID 가 생성된 건입니다.",
+     "cond": "82 BNPIn 에 Confirm ID 가 있음",
+     "action": "Sales Site, Model, 일자를 붙여 알림"
+    },
+    {
+     "text": "동일한 일자에 AS From Site 만 다른 DP 를 입력할 수 없습니다.",
+     "cond": "같은 키, 같은 일자가 2건 이상",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "AS In Request 메저는 지정된 Incoterms 만 사용가능합니다.",
+     "cond": "비축향 Site 에 지정되지 않은 Incoterms",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "구코드 INCOTERMS는 저장할 수 없습니다.",
+     "cond": "ERP 구코드 Incoterms",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "Invalid Project Code !",
+     "cond": "40 외 Division 에 없는 Project",
+     "action": "코드를 붙여 알림"
+    },
+    {
+     "text": "Invalid Site Item ID !",
+     "cond": "Site, Project, Model 조합이 없거나 사용 중지",
+     "action": "Model 을 붙여 알림"
+    },
+    {
+     "text": "Sales Company/Plant does not exist !",
+     "cond": "82 의 Sales Company 또는 Sales Plant 빈 값",
+     "action": "Model 을 붙여 알림"
+    },
+    {
+     "text": "Unit Price Not Found !",
+     "cond": "지정 Measure 의 52주 Sales Price 없음",
+     "action": "키와 주차를 붙여 알림"
+    },
+    {
+     "text": "반품수량(RMA)은 음수값만 입력가능합니다 !",
+     "cond": "RMA 에 0 보다 큰 수량",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "정수값만 입력가능합니다 !",
+     "cond": "RMA 외 음수 수량",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "SSP 동기화 수량보다 작은 수량으로 수정된 건이 있습니다.",
+     "cond": "40 의 SSP 동기화 수량보다 작음",
+     "action": "저장 프로그램이 멈춤"
+    },
+    {
+     "text": "은 기 Request 가 생성된 건입니다.",
+     "cond": "82 BNPIn 에 PR 이 있음",
+     "action": "Sales Site, Model, 일자를 붙여 알림"
+    },
+    {
+     "ids": [
+      "TR002"
+     ],
+     "cond": "RTF Balance 생성 실패",
+     "action": "저장을 되돌림"
+    },
+    {
+     "ids": [
+      "TR003",
+      "TR007",
+      "TR008"
+     ],
+     "cond": "저장, Sales Plan 반영 프로그램 오류",
+     "action": "저장을 되돌리고 오류를 기록함"
+    },
+    {
+     "ids": [
+      "TM028"
+     ],
+     "cond": "응답 오류에 내용이 없음",
+     "action": "저장하지 못했음을 알림"
+    },
+    {
+     "ids": [
+      "TM029"
+     ],
+     "cond": "저장 성공",
+     "action": "알림을 띄움"
+    }
+   ],
+   "steps": [
+    "저장 중 표시를 띄움",
+    "권한별 편집 시간을 확인함",
+    "이번 주 월요일 이전 일자는 막음",
+    "기준 정보, 단가, 수량 부호, SSP, BOM, Ship-To, PR 을 확인함",
+    "Bucket 이 MONTHLY, WEEKLY 이면 같은 월, 주 수량을 0 으로 바꿈. 화면은 D, W, M 을 보내 실행되지 않음",
+    "81 계열 VMI Site 는 VMI_In_Req 를 함께 만듦",
+    "같은 키와 일자를 지우고 다시 넣음",
+    "82 VMI Site 의 VMI_In_Req 를 다시 계산함",
+    "변경 이력을 넣음",
+    "RTF Balance 를 다시 만듦. 주간 확정은 실행하지 않음",
+    "82 는 Sales Plan 을 맞추고 40 은 금액을 다시 계산함",
+    "화면은 변경 표시를 지우고 다시 조회한 뒤 스크롤 위치를 되돌림"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST"
+   ],
+   "result": [
+    "DM_PLN_MKT_FCST, 이력 저장",
+    "82 는 DM_PLN_SALES_PLAN 반영"
+   ],
+   "diff": "40 은 중장기 계획 기간 밖 일자를 막음. 81 계열은 Cell/Car 등 환산 기준 정보를 확인함",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "Excel",
+   "trigger": "Excel(F11) 아이콘",
+   "when": "버튼 권한과 관계없이 표시. 권한 메타에는 EXCEL 있음",
+   "checks": [],
+   "steps": [
+    "화면에 조회된 그리드를 공통 기능으로 내려받음",
+    "서버를 다시 조회하지 않음"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ],
+   "result": [
+    "MktFcst 이름의 xlsx 파일"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "팝업",
+   "name": "Project, Model 선택",
+   "trigger": "신규 행 Project Code, Model 더블클릭",
+   "when": "신규 행, 컬럼 메타가 팝업 입력",
+   "checks": [
+    {
+     "ids": [
+      "TM027"
+     ],
+     "cond": "Model 팝업, 82 조회, Project 와 Model 이 둘 다 3자 미만",
+     "action": "팝업을 열지 않음"
+    }
+   ],
+   "steps": [
+    "행 값으로 팝업 조건을 채움",
+    "Project 선택: 코드, 이름, 상태, Owner, Biz Type 을 채우고 Model 을 비움",
+    "같은 Project 를 다시 고르면 Model 을 비우지 않음",
+    "Project 선택 뒤 Measure 후보를 미리 조회함",
+    "Model 선택: 첫 1건의 코드, 이름, Nick Name, Item Type 을 채움"
+   ],
+   "proc": [],
+   "result": [
+    "신규 행 값 변경. 기간 수량은 유지"
+   ],
+   "diff": "Model 값은 40 에서도 ITEM_ID 에 들어감. 40 그리드 컬럼은 ITEM_ID40",
+   "ids": [
+    "TE014",
+    "TE040"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Column Setting",
+   "trigger": "Column Setting 아이콘",
+   "when": "버튼 권한 COLUMN_SETUP",
+   "checks": [
+    {
+     "msg": [
+      "MSG01028"
+     ],
+     "cond": "고정 컬럼만 골라 숨김으로 옮김",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01029"
+     ],
+     "cond": "왼쪽 목록에서 고르지 않고 옮김",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01030"
+     ],
+     "cond": "오른쪽 목록에서 고르지 않고 옮김",
+     "action": "옮기지 않음"
+    },
+    {
+     "msg": [
+      "MSG01031"
+     ],
+     "cond": "표시 컬럼이 없음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TR006"
+     ],
+     "cond": "설정 저장 프로그램 오류",
+     "action": "저장하지 못함"
+    },
+    {
+     "ids": [
+      "TM028"
+     ],
+     "cond": "설정 저장 실패",
+     "action": "알림을 띄움"
+    }
+   ],
+   "steps": [
+    "현재 설정을 조회해 좌우 목록을 채움",
+    "저장하면 조회 결과를 먼저 비움",
+    "화면 컬럼에 바로 반영함",
+    "표시 컬럼의 순서, 폭, 색을 구분 C 로 저장함",
+    "컬럼 메타를 다시 받음"
+   ],
+   "proc": [
+    "DMF0002_GET_TITLESET_POPUP",
+    "SCM0002_SET_TITLESET_POPUP",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ],
+   "result": [
+    "사용자별 컬럼 구성 변경. Search 를 눌러야 데이터 표시"
+   ],
+   "diff": "Division 별 컬럼 메타 목록",
+   "ids": [
+    "TE044"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Measure 선택",
+   "trigger": "Measure 아이콘",
+   "when": "버튼 권한 MEASURE_SELECT",
+   "checks": [
+    {
+     "text": "Select at least one measure.",
+     "cond": "고른 Measure 없음",
+     "action": "적용하지 않음"
+    },
+    {
+     "ids": [
+      "TM028"
+     ],
+     "cond": "Measure 설정 저장 실패",
+     "action": "알림을 띄움"
+    }
+   ],
+   "steps": [
+    "Measure 메타와 현재 선택으로 좌우 목록을 채움",
+    "적용하면 조회 결과를 먼저 비움",
+    "고른 Measure 와 순서를 구분 M 으로 저장함",
+    "Measure 메타를 다시 받음"
+   ],
+   "proc": [
+    "SCM0002_SET_TITLESET_POPUP",
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA"
+   ],
+   "result": [
+    "다음 조회부터 고른 Measure 와 하위 Measure 표시"
+   ],
+   "diff": "82 에서 MKT_FCST_RP 를 고르면 RTF, VMI 하위 Measure 4개가 붙음",
+   "ids": [
+    "TE045"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "SSP 동기화 수량 비교",
+   "trigger": "일 칸 더블클릭",
+   "when": "Division 40, MKT_FCST_RP 행, 동기화 색 일 칸",
+   "checks": [],
+   "steps": [
+    "행 키와 일자를 넘겨 조회함",
+    "동기화, Carry Over, 미동기 수량을 목록으로 보여줌"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_GET_MKT_FCST_COMPARE_POPUP"
+   ],
+   "result": [
+    "비교 팝업 표시"
+   ],
+   "diff": "40 만",
+   "ids": [
+    "TE014",
+    "TE037",
+    "TE042"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "SSP 동기화 저장 결과",
+   "trigger": "저장 성공 응답",
+   "when": "응답에 동기화 목록 있음",
+   "checks": [],
+   "steps": [
+    "저장 성공 응답의 목록을 팝업에 넘김",
+    "저장 프로그램은 성공 때 0건, 오류 때 목록을 돌려줌",
+    "오류 응답은 메시지에서 끝나 팝업을 열지 않음"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST"
+   ],
+   "result": [
+    "현재 열리는 조건 없음"
+   ],
+   "diff": "목록은 40 오류 때만 있음",
+   "ids": [
+    "TE038"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "PR 발행, 조회",
+   "trigger": "우클릭 Request PR, View PR, Add History",
+   "when": "우클릭 메뉴가 꺼져 있어 현재 실행되지 않음",
+   "checks": [
+    {
+     "text": "선택된 셀이 없습니다.",
+     "cond": "고른 칸 없음",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "text": "일자컬럼에서만 사용가능합니다.",
+     "cond": "일 칸이 아님",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "text": "실적 구간이 포함되어 있습니다.",
+     "cond": "Request PR 에 이번 주 월요일 이전 일자",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "text": "Request 할 내용이 없습니다.",
+     "cond": "BNPIn 행에 0 이 아닌 수량이 없음",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "text": "Model 은 중복될 수 없습니다.",
+     "cond": "같은 Model 이 2건 이상",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "text": "Project 는 동일해야 합니다.",
+     "cond": "Project 가 2개 이상",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "text": "BNP In 메저행에서만 사용가능합니다.",
+     "cond": "View PR, Add History 가 BNPIn 행이 아님",
+     "action": "팝업을 열지 않음"
+    },
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "PR 팝업 Save",
+     "action": "취소하면 저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "PR 저장 오류에 내용이 없음",
+     "action": "팝업 유지"
+    },
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "PR 저장 성공",
+     "action": "건수를 붙여 알림"
+    },
+    {
+     "ids": [
+      "TR009",
+      "TR010"
+     ],
+     "cond": "SSP 요청 생성 또는 메일 발송 오류",
+     "action": "오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "고른 칸에서 BNPIn 행의 일 수량을 모음",
+    "대상과 발행 정보를 조회함. 조회 오류 문구가 있으면 알리고 닫음",
+    "PR Header, 구매 담당, 구매 그룹, Plant Site, SLOC, Item Detail 을 입력함",
+    "Add History 는 Qty 도 입력함",
+    "Save 하면 PR 상세를 넣고 MKT FCST 에 표시함",
+    "SSP 입고 요청을 만들고 메일을 보냄",
+    "성공하면 View PR 로 바꾸고 메인 그리드를 다시 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_GET_PRPOPUP",
+    "PKG_DMF0003.P_DMF0003_SAVE_PRPOPUP"
+   ],
+   "result": [
+    "PR 발행(현재 화면에서 실행 불가)"
+   ],
+   "diff": "40 은 ITEM_ID40, SCM_SITE_ID40 을 먼저 씀",
+   "ids": [
+    "TE015",
+    "TE016",
+    "TE017",
+    "TE018",
+    "TE019",
+    "TE032",
+    "TE033",
+    "TE034",
+    "TE035",
+    "TE036",
+    "TE041",
+    "TE043"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "PR 이력",
+   "trigger": "우클릭 View History",
+   "when": "우클릭 메뉴가 꺼져 있음",
+   "checks": [
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "이력 0건",
+     "action": "알리고 팝업을 닫음"
+    }
+   ],
+   "steps": [
+    "고른 칸 1개의 키와 일자로 이력을 조회함",
+    "행을 고르면 PR Header 를 바꿈",
+    "Close 로 닫음"
+   ],
+   "proc": [
+    "PKG_DMF0003.P_DMF0003_GET_PR_HISTORY_POPUP"
+   ],
+   "result": [
+    "PR 이력 표시(현재 화면에서 실행 불가)"
+   ],
+   "diff": "",
+   "ids": [
+    "TE030",
+    "TE031"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "Sort, Filter",
+   "trigger": "Sort(F3), Filter(F4) 버튼",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Sort: 고른 컬럼의 제목 클릭 정렬을 켜거나 끔",
+    "Filter: 고른 컬럼의 필터를 켜거나 끔"
+   ],
+   "proc": [],
+   "result": [
+    "그리드 정렬, 필터"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 공통",
+   "name": "조회 조건 저장",
+   "trigger": "Condition(F6), Reset Condition(F10) 버튼",
+   "when": "",
+   "checks": [
+    {
+     "msg": [
+      "MSG00010"
+     ],
+     "cond": "조건 저장 성공",
+     "action": "알림을 띄움"
+    },
+    {
+     "msg": [
+      "MSG00009"
+     ],
+     "cond": "Reset Condition 을 누름",
+     "action": "취소하면 초기화하지 않음"
+    },
+    {
+     "msg": [
+      "MSG00011"
+     ],
+     "cond": "초기화 성공 또는 조건 저장 실패",
+     "action": "알림을 띄움"
+    }
+   ],
+   "steps": [
+    "Condition: 현재 조회 조건을 사용자별로 저장함",
+    "Reset Condition: 저장된 조건을 지움. 현재 화면 조건은 그대로 둠",
+    "저장된 조건은 화면을 열 때 다시 채움"
+   ],
+   "proc": [],
+   "result": [
+    "사용자별 조회 조건 저장, 삭제"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TM009": "화면에서 쓰지 않는 메시지. 키 중복은 저장 때 MSG00043 으로 확인",
+  "TM010": "Division 을 자동 선택해 확인 부분을 주석 처리함",
+  "TM015": "쓰는 곳 없음. 편집할 수 없는 Division 은 버튼을 숨김",
+  "TM017": "복사 대상 확인을 부르는 곳 없음",
+  "TM020": "쓰는 곳 없음. FCST Type 은 콤보 후보로 제한",
+  "TM026": "화면 확인 부분 주석 처리. 저장 프로그램이 시간을 확인함",
+  "TR004": "고객 수요 증감 저장. 화면에서 부르지 않음",
+  "TR005": "PSI 시뮬레이션 계산. 화면에서 부르지 않음",
+  "TR011": "주간 확정 프로그램. 화면 저장은 CALL 값으로 불러 실행하지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_CAR_REF": "차량 수요 조회. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_CAR_PROPERTY": "차량 Maker, Model 콤보. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE_CAR": "차량 수요 그리드 제목. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_SAVE_DM_ANL_MKT_PSI_DETAIL": "고객 수요 증감 저장. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DPINIT": "고객 수요 증감 첫 입력값. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DPRESULT": "고객 수요 증감 결과. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DATA": "PSI 조회. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_AN_LOGIC": "PSI 시뮬레이션. 화면에서 부르지 않음",
+  "PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE_PSI": "PSI 그리드 제목. 화면에서 부르지 않음"
+ },
+ "grids": {
+  "Mkt Fcst": {
+   "title": "MKT FCST",
+   "summary": [
+    "식별 컬럼 + Measure 뒤에 조회 기간의 월, 주, 일 칸을 만듦",
+    "키 1건을 Measure 별 행으로 보여줌. 왼쪽 컬럼까지 값이 같으면 세로 병합",
+    "식별 컬럼은 신규 행만 입력. 조회된 행은 기간 칸만 입력",
+    "컬럼 표시, 순서, 폭, 색은 사용자별. 키 컬럼은 숨길 수 없음",
+    "Division 에 따라 컬럼 구성이 다름. 40 은 이름 끝이 40 인 키 컬럼을 씀",
+    "맨 아래 Sum 행은 기간 칸 합계"
+   ],
+   "groups": [
+    {
+     "name": "Division",
+     "edit": "조회 전용",
+     "columns": [
+      "DIVISION_ID",
+      "DIVISION_ID40"
+     ],
+     "rule": "신규 행은 조회 조건 Div 값. 40 은 DIVISION_ID40 을 보여줌"
+    },
+    {
+     "name": "키",
+     "edit": "신규 행만 필수 입력",
+     "columns": [
+      "END_CUSTOMER40",
+      "SCM_SITE_ID",
+      "SCM_SITE_ID40",
+      "PROJECT_CODE",
+      "ITEM_ID",
+      "ITEM_ID40",
+      "INCOTERMS",
+      "FCST_TYPE",
+      "DOM_EXP",
+      "PLANT_SITE_ID"
+     ],
+     "rule": "저장 키. Project Code, Model 은 더블클릭 팝업, 나머지는 콤보"
+    },
+    {
+     "name": "Measure",
+     "edit": "신규 행만 필수 입력",
+     "columns": [
+      "MEASURE"
+     ],
+     "rule": "초기값 MKT_FCST_RP. 행의 Division, Sales Site, Project 로 후보를 조회. 고정 컬럼"
+    },
+    {
+     "name": "신규 행 선택 입력",
+     "edit": "신규 행만 선택 입력",
+     "columns": [
+      "END_CUSTOMER",
+      "AS_FROM_SITE",
+      "ENERGE",
+      "CELL_QUANTITY"
+     ],
+     "rule": "AS From Site 만 저장함. 나머지는 저장 프로그램에 보내지 않음"
+    },
+    {
+     "name": "고객, 담당 정보",
+     "edit": "조회 전용",
+     "columns": [
+      "TEAM_ID",
+      "BIZ_TYPE",
+      "SOLDTO_CUSTOMER",
+      "COUNTRY_NAME",
+      "CITY_NAME",
+      "CUST_GROUP",
+      "OWNER",
+      "DMS_SALES",
+      "DMS_CUSTOMER",
+      "SENDER_NAME"
+     ],
+     "rule": "조회 프로그램이 기준 정보에서 채움"
+    },
+    {
+     "name": "Project, Model 정보",
+     "edit": "조회 전용",
+     "columns": [
+      "PROJECT_NAME",
+      "ITEM_NAME",
+      "NICK_NAME",
+      "ITEM_TYPE",
+      "APPLICATION",
+      "MDM_PROJECT_NAME",
+      "MIN_CAPACITY",
+      "FORECAST_INFO_BIZ_TYPE",
+      "CELL_TYPE",
+      "FORECAST_INFO_CELL_MODEL",
+      "FORECAST_INFO_CELL_PACK_COUNT",
+      "FORECAST_INFO_ALL",
+      "FORECAST_INFO_SPEC",
+      "FORECAST_INFOR_VERSION",
+      "CELL_MODEL_NICK_NAME",
+      "VMI_YN",
+      "CELL_PER_CAR",
+      "CELL_PER_MODULE",
+      "MODULE_PER_CAR"
+     ],
+     "rule": "품목, Site 기준 정보. 신규 행은 팝업에서 고른 값이 들어감"
+    },
+    {
+     "name": "이력",
+     "edit": "조회 전용",
+     "columns": [
+      "LAST_UPDATE_DATE",
+      "LAST_UPDATED_BY"
+     ],
+     "rule": "마지막 저장 일시와 저장한 사람"
+    }
+   ],
+   "notes": {
+    "PLANT_SITE_ID": "81 계열만. Division, Project, Model 로 후보 조회",
+    "END_CUSTOMER40": "40 만. Project Code 로 저장함",
+    "AS_FROM_SITE": "81 계열, 82. 고객향 Site 이고 FCST Type 이 W/S 4종일 때 입력",
+    "INCOTERMS": "비축향 Site 는 AS 목록",
+    "FCST_TYPE": "신규 행 후보는 FCST_TYPE_DM, 조회 표시는 ETC 제외 목록",
+    "VMI_YN": "82 신규 행은 Sales Site 변경 때 자동 입력",
+    "BIZ_TYPE": "신규 행은 Project 선택 때 채움",
+    "ENERGE": "82 만",
+    "CELL_QUANTITY": "82 만",
+    "SENDER_NAME": "82 에는 없음"
+   },
+   "unused": ""
+  },
+  "PSI": {
+   "title": "PSI",
+   "summary": [],
+   "groups": [],
+   "notes": {},
+   "unused": "고객 수요 증감 분석 영역이 TO-BE 화면에 없음"
+  },
+  "Car Fcst": {
+   "title": "Car Fcst",
+   "summary": [],
+   "groups": [],
+   "notes": {},
+   "unused": "차량 수요 계산 영역이 TO-BE 화면에 없음"
+  },
+  "Customer Demand Analysis": {
+   "title": "Customer Demand Analysis",
+   "summary": [],
+   "groups": [],
+   "notes": {},
+   "unused": "고객 수요 증감 입력 팝업이 TO-BE 화면에 없음"
+  }
+ }
+}

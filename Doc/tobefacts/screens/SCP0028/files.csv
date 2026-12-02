@@ -8,7 +8,7 @@
 "shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/shipment-lot-size.constants.ts","constants","187"
 "shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/shipment-lot-size.types.ts","types","26"
 "shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.module.scss","style","12"
-"shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx","page","407"
+"shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx","page","421"
 "shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/useShipmentLotSizeStore.ts","store","175"
 "shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/utils/shipmentLotSize.columns.ts","util","40"
 "shipping/shipment-lot-size","SCP0028","page","shipping","shipment-lot-size","features/shipping/src/pages/shipment-lot-size/utils/shipmentLotSize.derive.ts","util","34"

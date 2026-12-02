@@ -1,0 +1,315 @@
+{
+  "id": "20261130114223_SELF",
+  "at": "2026-11-30T11:42:23+09:00",
+  "ms": 1796006543023,
+  "source": "self",
+  "status": "applied",
+  "sig": "workbench.js|claude.end|중지 주체 없음",
+  "title": "Workbench AI 끝 기록에 중지 주체를 남기고 감시기의 실행 끝 판정을 함수 하나로 묶음",
+  "evidence": "workbench.js:1058, :1170, :171, :181, :983. orch-watch.js:293, :311. events.jsonl:3221~3226. orch-agent.js:292 는 stoppedBy 를 남겨 같은 초의 기록(events.jsonl:3222)에서 사건이 나지 않음 · 진단 사다리 묶음 L3|edits|orch-watch.js",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_watch.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "전: workbench.js claude.end 에 runId, stoppedBy 없음. orch-watch.js onEvent 가 proc.end, step.end, chain.end, claude.end 마다 중지 판정 조건을 따로 씀. claude.end 는 runStopped, cutRun 을 보지 않음. 후: endRun 이 wb.stopBy 를 정한 뒤 stopAll 이 지금 AI 프로세스에 그 값을 달아 두고, claude.end 가 그 값을 stoppedBy 로, 진행 중 실행의 runId 를 함께 남김(체인 밖 AI 는 stopReq 가 새로 시작되지 않으므로 프로세스에 단 값만 봄. 앞 실행의 중지 표시가 뒤 실행에 섞이지 않음). orch-watch.js 에 runEndOf(ev, beforeInit) 를 두어 skip(중지), cut(주인 없음), 빈 값(판정) 중 하나를 내고 4곳이 이 함수를 씀. cut 은 claude.end 에도 적용해 R7 대신 알림. R10 판정(beforeInit 일 때도 비교)과 R11 문턱은 종전 그대로. 중지가 아닌 exit 1 은 종전처럼 R7",
+  "verify": "node --check tools/VibeManager/workbench.js 와 orch-watch.js, node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager(웹뷰 파일). node tools/VibeManager/test/t_orch_watch.js tools/VibeManager: 반영 전 PASS 수 미측정(실행 승인 막힘) → 반영 뒤 추가 시험 3건 PASS(events.jsonl:3222~3223 값을 넣은 재현. 중지 주체 있는 claude.end exit 1 = 사건 0건, 주인 없는 claude.end exit 1 = 알림 1건, 중지 주체 없는 claude.end exit 1 = R7 1건), 기존 시험 FAIL 0. 실행 기록: Workbench claude.end(source orch 제외) 90줄 중 stoppedBy 필드 반영 전 0줄(11:4x 실측) → 반영 뒤 새로 중지한 AI 호출의 줄마다 stoppedBy 1개. 창 다시 로드 뒤 효력",
+  "rollback": "workbench.js, orch-watch.js, t_orch_watch.js 를 반영 직전 백업으로 되돌림. 새 필드는 읽는 쪽이 없으면 무시됨",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(중지 주체 없는 끝 기록)으로 11-20 R7 notice shutdown 3건, 11-23 1건. 11-20 10:30 과 11-22 00:48 수정 뒤에도 11-23 18:46:37 에 다시 남. Workbench claude.end 90줄 중 중지 주체 기록 0줄",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T12:10:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T12:20:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/148개 파일 통과(PASS 3069, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261201_self1210"
+    },
+    {
+      "at": "2026-12-01T12:20:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T12:37:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3073, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-watch.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T12:37:14+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 창 다시 로드 뒤 효력 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-01T12:37:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 반영 뒤 확인 1건. 반영 전 → 반영 뒤. 문장 규칙(doc_style.py --quiet): workbench.js 위반 0 → 'workbench.js | 문장 651 | 위반 0', orch-watch.js 위반 0 → 'orch-watch.js | 문장 96 | 위반 0'. 전체 시험 run_all.js: 반영 전 미측정 → 'ALL OK 파일 148/148 PASS 3073 FAIL 0 재실행 0 삭제 0 402.5s'(시작 12:22:46, t_orch_agent.js PASS 43 FAIL 0, 건너뜀 t_orch_agent_real.js · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T12-20-37_claude_orch.log",
+      "sec": 583,
+      "costUsd": 2.024498,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T18:03:33+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T18:02:41+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 멈추거나 창을 닫아 끝난 AI 대화가 AI 비정상 종료 사건으로 올라오지 않음",
+    "risk": "중지 표시가 잘못 붙으면 진짜 AI 실패 사건이 올라오지 않음. 시험 3번째 항목이 이 경우를 확인함",
+    "undo": "세 파일을 백업으로 되돌리고 창을 다시 로드하면 종전과 같음"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R7"
+    ],
+    "funcs": [
+      {
+        "file": "workbench.js",
+        "fn": "endRun"
+      },
+      {
+        "file": "workbench.js",
+        "fn": "stopAll"
+      },
+      {
+        "file": "orch-watch.js",
+        "fn": "onEvent"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_openfail.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_reloadcut.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_old.js",
+    "tools/VibeManager/test/t_orch_step_screen.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userstop.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_watch_skip_notarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796094636472,
+  "autoFp": "0967042680",
+  "applyStartMs": 1796095235928,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "창 다시 로드 뒤 효력",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-01T12:30:26+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T12:30:26+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3073, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self1210",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-watch.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1796096232684,
+  "synced": [
+    "orch-watch.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check workbench.js, orch-watch.js 출력 없이 끝남(반영 전, 반영 뒤). t_webview_syntax.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(전체 시험 기록 PASS 49, FAIL 0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_orch_watch.js 반영 전 ALL PASS(추가 시험 넣기 전, 건수 세지 않음) → 추가 시험 3건만 넣고 실행 SOME FAIL(주인 없는 claude.end 1건 FAIL, R7 open) → 반영 뒤 exit 0, PASS 54, FAIL 0(12:22:44)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "추가 시험 3건 PASS: 중지 주체 있음 = 사건 0건, 주인 없음 = 알림 1건(R7 resolved, reload cut), 중지 주체 없음 = R7 open 1건. 실행 기록: events.jsonl claude.end(source orch 제외) 168줄 중 stoppedBy 0줄(12:21:47, 개선안의 90줄은 다른 측정값). 반영 뒤 운영 기록은 창 다시 로드 전이라 미측정. 대신 가짜 claude 로 workbench.js 를 실행: endRun 으로 중지한 호출 stoppedBy '중지 단추' 1개, 이어서 중지 없이 exit 1 인 호출 stoppedBy 빈 값, 체인 호출 runId RUN_A, 체인 밖 대화 runId TST0001_1796095802987_ai"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orch-watch.js",
+      "tools/VibeManager/test/t_orch_watch.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 문장 규칙(doc_style.py --quiet): workbench.js 위반 0 → 'workbench.js | 문장 651 | 위반 0', orch-watch.js 위반 0 → 'orch-watch.js | 문장 96 | 위반 0'. 전체 시험 run_all.js: 반영 전 미측정 → 'ALL OK 파일 148/148 PASS 3073 FAIL 0 재실행 0 삭제 0 402.5s'(시작 12:22:46, t_orch_agent.js PASS 43 FAIL 0, 건너뜀 t_orch_agent_real.js, t_orch_agent_diag.js). t_s4_registry.js PASS 15(전체 시험 안). VMO 의 S4 검사 자체는 실행하지 않음. workbench.js CRLF 4134줄 → 4136줄(새 줄 2개), orch-watch.js, t_orch_watch.js LF 유지. 12:30:04 까지 실행",
+    "note": "창 다시 로드 뒤 효력. 대상 목록의 나머지 시험 파일은 고치지 않음. 개선안의 'stopReq 가 새로 시작되지 않음' 때문에 중지 주체는 프로세스에 단 값(child.vmStopBy)만 씀. runEndOf 는 userStopped 에 화면도 넘겨 claude.end 의 화면 단위 중지 표시도 판정에서 뺌(종전 창 번호만)"
+  },
+  "snap": "prop_20261130114223_SELF",
+  "effectiveMs": 1796115761378,
+  "effectiveAt": "2026-12-01T18:02:41+09:00"
+}

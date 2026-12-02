@@ -1,0 +1,84 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,Category,SCM0006_Mail_Setup.Category,그리드,SCM0006_Mail_Setup:34
+AC002,C,Category_Sheet1,SCM0006_Mail_Setup.Category_Sheet1,그리드,SCM0006_Mail_Setup:35
+AC003,C,cboModule,SCM0006_Mail_Setup.cboModule,콤보,SCM0006_Mail_Setup:38
+AC004,C,cboSubModule,SCM0006_Mail_Setup.cboSubModule,콤보,SCM0006_Mail_Setup:39
+AC005,C,cboActive,SCM0006_Mail_Setup.cboActive,콤보,SCM0006_Mail_Setup:40
+AC006,C,Message,SCM0006_Mail_Setup.Message,그리드,SCM0006_Mail_Setup:48
+AC007,C,Message_Sheet1,SCM0006_Mail_Setup.Message_Sheet1,그리드,SCM0006_Mail_Setup:49
+AC008,C,All_Receiver,SCM0006_Mail_Setup.All_Receiver,그리드,SCM0006_Mail_Setup:52
+AC009,C,All_Receiver_Sheet1,SCM0006_Mail_Setup.All_Receiver_Sheet1,그리드,SCM0006_Mail_Setup:53
+AC010,C,btnRDel,SCM0006_Mail_Setup.btnRDel,버튼,SCM0006_Mail_Setup:55
+AC011,C,btnRAdd,SCM0006_Mail_Setup.btnRAdd,버튼,SCM0006_Mail_Setup:56
+AC012,C,txtDept,SCM0006_Mail_Setup.txtDept,입력칸,SCM0006_Mail_Setup:59
+AC013,C,txtUser,SCM0006_Mail_Setup.txtUser,입력칸,SCM0006_Mail_Setup:60
+AC014,C,Sel_Receiver,SCM0006_Mail_Setup.Sel_Receiver,그리드,SCM0006_Mail_Setup:66
+AC015,C,Sel_Receiver_Sheet1,SCM0006_Mail_Setup.Sel_Receiver_Sheet1,그리드,SCM0006_Mail_Setup:67
+AE001,E,Form_Load,SCM0006_Mail_Setup.this Load,처리 함수 Form_Load,SCM0006_Mail_Setup..ctor:135
+AE002,E,SprCategory_CellClick,SCM0006_Mail_Setup.Category CellClick,처리 함수 SprCategory_CellClick,SCM0006_Mail_Setup..ctor:136
+AE003,E,SprCategory_ComboSelChange,SCM0006_Mail_Setup.Category ComboSelChange,처리 함수 SprCategory_ComboSelChange,SCM0006_Mail_Setup..ctor:137
+AE004,E,SprCategory_CellDoubleClick,SCM0006_Mail_Setup.Category CellDoubleClick,처리 함수 SprCategory_CellDoubleClick,SCM0006_Mail_Setup..ctor:138
+AE005,E,SprMessage_CellClick,SCM0006_Mail_Setup.Message CellClick,처리 함수 SprMessage_CellClick,SCM0006_Mail_Setup..ctor:140
+AE006,E,SprMessage_CellDoubleClick,SCM0006_Mail_Setup.Message CellDoubleClick,처리 함수 SprMessage_CellDoubleClick,SCM0006_Mail_Setup..ctor:141
+AE007,E,BtnRAdd_Click,SCM0006_Mail_Setup.btnRAdd Click,처리 함수 BtnRAdd_Click,SCM0006_Mail_Setup..ctor:142
+AE008,E,BtnRDel_Click,SCM0006_Mail_Setup.btnRDel Click,처리 함수 BtnRDel_Click,SCM0006_Mail_Setup..ctor:143
+AE009,E,Tx_Click,SCM0006_Mail_Setup.txtUser Click,처리 함수 Tx_Click,SCM0006_Mail_Setup..ctor:144
+AE010,E,Tx_Click,SCM0006_Mail_Setup.txtDept Click,처리 함수 Tx_Click,SCM0006_Mail_Setup..ctor:145
+AE011,E,Tx_Click,SCM0006_Mail_Setup.txtUser TextChanged,처리 함수 Tx_Click,SCM0006_Mail_Setup..ctor:146
+AE012,E,Tx_Click,SCM0006_Mail_Setup.txtDept TextChanged,처리 함수 Tx_Click,SCM0006_Mail_Setup..ctor:147
+AE013,E,Message_EditChange,SCM0006_Mail_Setup.Message EditChange,처리 함수 Message_EditChange,SCM0006_Mail_Setup..ctor:148
+AE014,E,All_Receiver_CellDoubleClick,SCM0006_Mail_Setup.All_Receiver CellDoubleClick,처리 함수 All_Receiver_CellDoubleClick,SCM0006_Mail_Setup..ctor:149
+AE015,E,CboModule_SelectedIndexChanged,SCM0006_Mail_Setup.cboModule SelectedIndexChanged,처리 함수 CboModule_SelectedIndexChanged,SCM0006_Mail_Setup.InitControls:184
+AS001,S,CommonData.CommonDataList [code=Module],CommonData.CommonDataList [code=Module], ,SCM0006_Mail_Setup.<field:dtModule>:38
+AS002,S,CommonData.CommonDataList [code=SubModule],CommonData.CommonDataList [code=SubModule], ,SCM0006_Mail_Setup.<field:dtSubModule>:39
+AS003,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0006_Mail_Setup.<field:dtYesOrNo>:40
+AS004,S,CommonData.CommonDataList [code=Cycle],CommonData.CommonDataList [code=Cycle], ,SCM0006_Mail_Setup.<field:dtCycle>:42
+AS005,S,CommonData.CommonDataList [code=CycleSub1],CommonData.CommonDataList [code=CycleSub1], ,SCM0006_Mail_Setup.<field:dtCycleSub1>:43
+AS006,S,CommonData.CommonDataList [code=CycleSub2_v2],CommonData.CommonDataList [code=CycleSub2_v2], ,SCM0006_Mail_Setup.<field:dtCycleSub2>:44
+AS007,S,CommonData.CommonDataList [code=CycleSub3],CommonData.CommonDataList [code=CycleSub3], ,SCM0006_Mail_Setup.<field:dtCycleSub3>:45
+AS008,S,CommonData.CommonDataList [code=LookupCommon],CommonData.CommonDataList [code=LookupCommon], ,SCM0006_Mail_Setup.<field:dtLang>:46
+AS009,S,SCM.SCM0006_GET_RECIPIENT_MASTER,SCM.SCM0006_GET_RECIPIENT_MASTER,"SP SCM0006_GET_RECIPIENT_MASTER EXEC:SCM0006_GET_RECIPIENT_MASTER, SELECT:SCM_ADM_RECIPIENT_LIST, REF:VALUE, REF:NODES",SCM0006_Mail_Setup.FindData_Main:368
+AS010,S,SCM.SCM0006_GET_USERINFO_LIST,SCM.SCM0006_GET_USERINFO_LIST,"SP SCM0006_GET_USERINFO_LIST EXEC:SCM0006_GET_USERINFO_LIST, SELECT:SCM_MST_SSO_DEPT_INFO, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USER",SCM0006_Mail_Setup.FindData_AllReceiver:417
+AS011,S,SCM.SCM0006_SAVE_RECIPIENT_MASTER,SCM.SCM0006_SAVE_RECIPIENT_MASTER,"SP SCM0006_SAVE_RECIPIENT_MASTER EXEC:SCM0006_SAVE_RECIPIENT_MASTER, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_SCM_ADM_RECIPIENT_LIST_HIST, MERGE:SCM_ADM_RECIPIENT_LIST, DELETE:SCM_ADM_RECIPIENT_LIST, DELETE:SCM_ADM_RECIPIENT_MESSAGE, DELETE:SCM_ADM_RECIPIENT_SMS_ASSIGN, DELETE:SCM_ADM_RECIPIENT_ASSIGN, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_RECIPIENT_LIST_H",SCM0006_Mail_Setup.SaveData:505
+AS012,S,SCM.SCM0006_SAVE_RECIPIENT_MESSAGE,SCM.SCM0006_SAVE_RECIPIENT_MESSAGE,"SP SCM0006_SAVE_RECIPIENT_MESSAGE EXEC:SCM0006_SAVE_RECIPIENT_MESSAGE, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_SCM_ADM_RECIPIENT_MESSAGE_HIST, MERGE:SCM_ADM_RECIPIENT_MESSAGE, DELETE:SCM_ADM_RECIPIENT_MESSAGE, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_RECIPIENT_MESSAGE_H",SCM0006_Mail_Setup.SaveData:600
+AS013,S,SCM.SCM0006_SAVE_RECIPIENT_ASSIGN,SCM.SCM0006_SAVE_RECIPIENT_ASSIGN,"SP SCM0006_SAVE_RECIPIENT_ASSIGN EXEC:SCM0006_SAVE_RECIPIENT_ASSIGN, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, EXEC:PR_SCM_ADM_RECIPIENT_ASSIGN_HIST, MERGE:SCM_ADM_RECIPIENT_ASSIGN, DELETE:SCM_ADM_RECIPIENT_ASSIGN, INSERT:SCM_SYS_LOG_BATCH, INSERT:SCM_ADM_RECIPIENT_ASSIGN_H",SCM0006_Mail_Setup.SaveData:680
+AS014,S,SCM.SCM0006_GET_RECIPIENT_MESSAGE,SCM.SCM0006_GET_RECIPIENT_MESSAGE,"SP SCM0006_GET_RECIPIENT_MESSAGE EXEC:SCM0006_GET_RECIPIENT_MESSAGE, SELECT:SCM_ADM_RECIPIENT_MESSAGE, SELECT:SCM_ADM_RECIPIENT_LIST, SELECT:SCM_ADM_LOOKUP_MASTER, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0006_Mail_Setup.ShowMessage:1331
+AS015,S,SCM.SCM0006_GET_RECIPIENT_ASSIGN,SCM.SCM0006_GET_RECIPIENT_ASSIGN,"SP SCM0006_GET_RECIPIENT_ASSIGN EXEC:SCM0006_GET_RECIPIENT_ASSIGN, SELECT:SCM_ADM_RECIPIENT_ASSIGN, SELECT:SCM_ADM_RECIPIENT_LIST, SELECT:SCM_MST_SSO_USER_INFO, SELECT:TB_FX_USER, SELECT:SCM_MST_SSO_DEPT_INFO",SCM0006_Mail_Setup.ShowReceiver:1370
+AB001,B,FindButton,SCM0006_Mail_Setup.FindButton,GRID_INIT:49 LOCAL:8 CALL_LOCAL:7 ENDPOINT:6 DATA_OP:6 BRANCH:5 CALL_EXT:5 RETURN:3 RESOURCE:2 GRID_BIND:2 GRID_LOCK:2 UI_MISC:2 EXPR:1 MESSAGE:1,SCM0006_Mail_Setup.FindButton
+AB002,B,InsertButton,SCM0006_Mail_Setup.InsertButton,DATA_OP:6 BRANCH:2 LOCAL:2 GRID_SET:2 GRID_LOCK:2 CALL_LOCAL:1,SCM0006_Mail_Setup.InsertButton
+AB003,B,DeleteButton,SCM0006_Mail_Setup.DeleteButton,BRANCH:4 DATA_OP:3,SCM0006_Mail_Setup.DeleteButton
+AB004,B,EditButton,SCM0006_Mail_Setup.EditButton,GRID_LOCK:6 BRANCH:4,SCM0006_Mail_Setup.EditButton
+AB005,B,SaveButton,SCM0006_Mail_Setup.SaveButton,LOCAL:77 EXPR:71 GRID_INIT:50 DATA_OP:38 BRANCH:31 ENDPOINT:18 RETURN:14 MESSAGE:13 CALL_LOCAL:12 FLOW:10 RESOURCE:6 CALL_EXT:6 GRID_BIND:3 GRID_LOCK:3 UI_MISC:3 VALIDATE:2,SCM0006_Mail_Setup.SaveButton
+AP001,P,SCM0006_PopSQL,SCM0006_PopSQL,if (!String.IsNullOrEmpty(strCategoryID) && !e.ColumnHeader && e.Column == siCategory.GetColumnIndex(DefColumns.VIEW)),SCM0006_Mail_Setup.SprCategory_CellClick:763
+AP002,P,SCM0006_PopContent,SCM0006_PopContent,else of (e.Column != siMessage.GetColumnIndex(DefColumns.MAIL_TITLE) && e.Column != siMessage.GetColumnIndex(DefColumns.MESSAGE_C…) ▸ if (this.siMessage.IsLock(siMessage.SheetName) == false && e.Column == siMessage.GetColumnIndex(DefColumns.MESSAGE_CONTENT)),SCM0006_Mail_Setup.SprMessage_CellDoubleClick:1168
+AM001,M,MSG00122,SCM0006_Mail_Setup.ChkCategoryValidation MSG00122,"try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (!string.IsNullOrEmpty(strMain)) ▸ if (strMain == ""MONTH"" || strMain == ""WEEK"") ▸ if (string.IsNullOrEmpty(strDetail) || string.IsNullOrEmpty(strTime))",SCM0006_Mail_Setup.ChkCategoryValidation:1428
+AM002,M,MSG00123,SCM0006_Mail_Setup.ChkCategoryValidation MSG00123,"try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (!string.IsNullOrEmpty(strMain)) ▸ else of (strMain == ""MONTH"" || strMain == ""WEEK"") ▸ if (string.IsNullOrEmpty(strDetail))",SCM0006_Mail_Setup.ChkCategoryValidation:1440
+AM003,M,MSG00124,SCM0006_Mail_Setup.ChkCategoryValidation MSG00124,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ else of (!string.IsNullOrEmpty(strMain)),SCM0006_Mail_Setup.ChkCategoryValidation:1449
+AM004,M,MSG00060,SCM0006_Mail_Setup.ChkCategoryValidation MSG00060,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (cntDuplicate > 1),SCM0006_Mail_Setup.ChkCategoryValidation:1489
+AM005,M,MSG00002,SCM0006_Mail_Setup.ChkMsgValidation MSG00002,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (string.IsNullOrWhiteSpace(str)),SCM0006_Mail_Setup.ChkMsgValidation:1257
+AM006,M,MSG00060,SCM0006_Mail_Setup.ChkMsgValidation MSG00060,try ▸ for (i < cnt) ▸ if (!string.IsNullOrEmpty(strAction)) ▸ if (cntDuplicate > 1),SCM0006_Mail_Setup.ChkMsgValidation:1297
+AM007,M,MSG00083,SCM0006_Mail_Setup.FindData_AllReceiver MSG00083,"if (deptTxt.ToString()=="""" && useridTxt.ToString() == """")",SCM0006_Mail_Setup.FindData_AllReceiver:404
+AM008,M,MSG00165,SCM0006_Mail_Setup.Message_EditChange MSG00165,if (this.siMessage.IsLock(siMessage.SheetName) == false) ▸ if (e.Column == siMessage.GetColumnIndex(DefColumns.MESSAGE_CONTENT)) ▸ if (Encoding.Default.GetByteCount(sContent) >= 4000),SCM0006_Mail_Setup.Message_EditChange:1209
+AM009,M,MSG00121,SCM0006_Mail_Setup.SaveData MSG00121,if (siCategory != null && siCategory.IsLock(siCategory.SheetName) == false) ▸ if (siCategory.SheetName == SpdSheet.siCategory) ▸ if (iCount > 0) ▸ if (isDelete),SCM0006_Mail_Setup.SaveData:503
+AM010,M,MSG00004,SCM0006_Mail_Setup.SaveData MSG00004,"if (siCategory != null && siCategory.IsLock(siCategory.SheetName) == false) ▸ if (siCategory.SheetName == SpdSheet.siCategory) ▸ if (iCount > 0) ▸ if (t.Success) ▸ if (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0006_Mail_Setup.SaveData:538
+AM011,M,MSG00006,SCM0006_Mail_Setup.SaveData MSG00006,"if (siCategory != null && siCategory.IsLock(siCategory.SheetName) == false) ▸ if (siCategory.SheetName == SpdSheet.siCategory) ▸ if (iCount > 0) ▸ if (t.Success) ▸ else of (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0006_Mail_Setup.SaveData:547
+AM012,M,MSG00060,SCM0006_Mail_Setup.SetSelData MSG00060,if (SourceSp.GetMaxRowIndex() >= 0 && SourceSp.ActiveSheet.ActiveRowIndex > -1 && !string.IsNullOrEmpty(strCategory)) ▸ if (crs != null) ▸ foreach (FarPoint.Win.Spread.Model.CellRange cr in crs) ▸ for (iRow < cr.Row + cr.RowCount) ▸ if (TartgetSp.SpreadObject.DataSource != null) ▸ if (iCheck > 0),SCM0006_Mail_Setup.SetSelData:1587
+AM013,M,MSG00111,SCM0006_Mail_Setup.SprCategory_CellClick MSG00111,if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(DefColumns.SUB_MODULE_CODE)) ▸ if (String.IsNullOrEmpty(strModule)),SCM0006_Mail_Setup.SprCategory_CellClick:802
+AM014,M,MSG00112,SCM0006_Mail_Setup.SprCategory_CellClick MSG00112,"if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(""DETAIL_CLASS_CODE"")) ▸ if (String.IsNullOrEmpty(strMain))",SCM0006_Mail_Setup.SprCategory_CellClick:827
+AM015,M,MSG00111,SCM0006_Mail_Setup.SprCategory_CellDoubleClick MSG00111,if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(DefColumns.SUB_MODULE_CODE)) ▸ if (String.IsNullOrEmpty(strModule)),SCM0006_Mail_Setup.SprCategory_CellDoubleClick:996
+AM016,M,MSG00112,SCM0006_Mail_Setup.SprCategory_CellDoubleClick MSG00112,"if (siCategory.IsLock(siCategory.SheetName) == false) ▸ if (e.Column == siCategory.GetColumnIndex(""DETAIL_CLASS_CODE"")) ▸ if (String.IsNullOrEmpty(strMain))",SCM0006_Mail_Setup.SprCategory_CellDoubleClick:1021
+AL001,L,EditButton.SwitchLock,SCM0006_Mail_Setup.EditButton siCategory.SwitchLock(),if (fps != null) ▸ if (fps.Name == SpdSheet.siCategory),SCM0006_Mail_Setup.EditButton:328
+AL002,L,EditButton.LockColumn,"SCM0006_Mail_Setup.EditButton siCategory.LockColumn(siCategory.GetColumnIndex(DefColumns.MODULE_CODE), siCateg",if (fps != null) ▸ if (fps.Name == SpdSheet.siCategory),SCM0006_Mail_Setup.EditButton:329
+AL003,L,EditButton.SwitchLock,SCM0006_Mail_Setup.EditButton siMessage.SwitchLock(),if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ if (fps.Name == SpdSheet.siMessage),SCM0006_Mail_Setup.EditButton:333
+AL004,L,EditButton.LockColumn,"SCM0006_Mail_Setup.EditButton siMessage.LockColumn(siMessage.GetColumnIndex(DefColumns.CATEGORY_ID), siMessage",if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ if (fps.Name == SpdSheet.siMessage),SCM0006_Mail_Setup.EditButton:334
+AL005,L,EditButton.SwitchLock,SCM0006_Mail_Setup.EditButton siSelReceiver.SwitchLock(),if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ else of (fps.Name == SpdSheet.siMessage) ▸ if (fps.Name == SpdSheet.siSelReceiver),SCM0006_Mail_Setup.EditButton:338
+AL006,L,EditButton.LockColumn,"SCM0006_Mail_Setup.EditButton siSelReceiver.LockColumn(siSelReceiver.GetColumnIndex(DefColumns.CATEGORY_ID), s",if (fps != null) ▸ else of (fps.Name == SpdSheet.siCategory) ▸ else of (fps.Name == SpdSheet.siMessage) ▸ if (fps.Name == SpdSheet.siSelReceiver),SCM0006_Mail_Setup.EditButton:339
+AL007,L,FindData_AllReceiver.LockColumn,"SCM0006_Mail_Setup.FindData_AllReceiver siAllReceiver.LockColumn(0, siAllReceiver.GetMaxColumnIndex(), true)",,SCM0006_Mail_Setup.FindData_AllReceiver:428
+AL008,L,FindData_Main.LockColumn,"SCM0006_Mail_Setup.FindData_Main siCategory.LockColumn(0, siCategory.GetMaxColumnIndex(), true)",,SCM0006_Mail_Setup.FindData_Main:381
+AL009,L,InsertRow.LockRange,"SCM0006_Mail_Setup.InsertRow siCategory.LockRange(insCell, siCategory.GetColumnIndex(DefColumns.VIEW), siCate",if (fps.Name == SpdSheet.siCategory),SCM0006_Mail_Setup.InsertRow:733
+AL010,L,InsertRow.LockRange,"SCM0006_Mail_Setup.InsertRow siMessage.LockRange(insCell, siMessage.GetColumnIndex(DefColumns.CATEGORY_DESC),",else of (fps.Name == SpdSheet.siCategory) ▸ if (fps.Name == SpdSheet.siMessage),SCM0006_Mail_Setup.InsertRow:745
+AL011,L,SetSelData.SwitchLock,SCM0006_Mail_Setup.SetSelData TartgetSp.SwitchLock(),if (SourceSp.GetMaxRowIndex() >= 0 && SourceSp.ActiveSheet.ActiveRowIndex > -1 && !string.IsNullOrEmpty(strCategory)) ▸ if (TartgetSp.IsLock(TartgetSp.SheetName)),SCM0006_Mail_Setup.SetSelData:1559
+AL012,L,SetSelData.LockColumn,"SCM0006_Mail_Setup.SetSelData TartgetSp.LockColumn(TartgetSp.GetColumnIndex(DefColumns.USE_TYPE_CODE), Tartget",if (SourceSp.GetMaxRowIndex() >= 0 && SourceSp.ActiveSheet.ActiveRowIndex > -1 && !string.IsNullOrEmpty(strCategory)) ▸ if (TartgetSp.IsLock(TartgetSp.SheetName)),SCM0006_Mail_Setup.SetSelData:1560
+AL013,L,SetSelData.LockRange,"SCM0006_Mail_Setup.SetSelData TartgetSp.LockRange(range, TartgetSp.GetColumnIndex(DefColumns.USE_TYPE_CODE), T",if (SourceSp.GetMaxRowIndex() >= 0 && SourceSp.ActiveSheet.ActiveRowIndex > -1 && !string.IsNullOrEmpty(strCategory)) ▸ if (crs != null) ▸ foreach (FarPoint.Win.Spread.Model.CellRange cr in crs) ▸ for (iRow < cr.Row + cr.RowCount),SCM0006_Mail_Setup.SetSelData:1616
+AL014,L,ShowMessage.LockColumn,"SCM0006_Mail_Setup.ShowMessage siMessage.LockColumn(0, siMessage.GetMaxColumnIndex(), true)",,SCM0006_Mail_Setup.ShowMessage:1342
+AL015,L,ShowReceiver.LockColumn,"SCM0006_Mail_Setup.ShowReceiver siSelReceiver.LockColumn(0, siSelReceiver.GetMaxColumnIndex(), true)",,SCM0006_Mail_Setup.ShowReceiver:1381

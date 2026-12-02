@@ -1,0 +1,145 @@
+{
+  "id": "20261130181917_SELF_2",
+  "at": "2026-11-30T18:19:17+09:00",
+  "ms": 1796030357996,
+  "source": "self",
+  "status": "applied",
+  "sig": "뒤 답변과 db 조회로 해소를 확인한 세션 남은 일 n문장을 발굴 예외에 등록 예외 n행",
+  "title": "뒤 답변과 DB 조회로 해소를 확인한 세션 남은 일 6문장을 발굴 예외에 등록(예외 5행)",
+  "evidence": "(a) 0af975be 10:36, 10:41 '반복 실행(`/loop`) 예약이 남아 있는지는 미확인'(2문장): 세션 d1e7f3cd jsonl 34084줄 11-30 10:49 '이 반복 작업을 10:49 에 멈췄습니다. 다음 점검은 예약하지 않았습니다.', .vibe/orch/batches/B20261130_104034.md:26. (b) 0af975be 10:36 '세션에 남은 일을 VMO 로 옮길까요?': 같은 세션 jsonl 76905줄 10:41 '탐지기가 없던 영역과 세션에 남은 일을 VMO 로 옮겼습니다', _ENGINE_MASTER.md:1991. (c) 0af975be 10:36 '세션에 남은 일 21건'(원문은 '옮겨지지 않은 것' 3번): 같은 10:41 답변 'VMO 가 찾아 둔 21건이 들어 있습니다', _ENGINE_MASTER.md:1991. 개별 문장은 각 세션 키로 따로 셈. (d) 8a8d6c8b 09:41 '겹침 여부 미확인': 같은 세션 09:57(6627줄) 'session_work_scan.py 동시 편집은 확인했습니다. VMO와 S-C의 변경이 둘 다 파일에 있고', B20261130_104034.md:24(_ENGINE_MASTER.md:1985). (e) f9277565 11:15 '로그 테이블에 행이 남았는지는 미확인': 사내 ZIOUI1 SELECT 11-30 18:17:31, SCM_MGR.SCM_SYS_LOG_BATCH 에서 program_name PKG_DMF0082, creation_date 10:55~12:00 범위 4행. 11:05:06 START, 11:05:41 END, 11:05:42 START, 11:05:44 END(P_DMF0082_GET_MAIN_DATA). PR_SCM_SYS_LOG_BATCH 원문 24행 pragma autonomous_transaction, 82행 commit 이라 ROLLBACK 으로 지워지지 않음. 시각은 Doc/verify/_vq/verify/DMF0082_302e6f3199de.json(at 11:05:44, 37.8초)과 일치",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 5행 없음, 다음 회차에 같은 문장이 올라옴. 후: _ENGINE_MASTER.md 에 먼저 (e) 조회 결과 1줄을 더하고('- HH:MM 추가: DMF0082 조회 확인 때 로그 4행 …', '미확인', '남은' 낱말 없이 적음) 그 줄 번호를 사유에 씀. improve_discover_ignore.csv 에 5행 추가(쉼표가 있는 값은 따옴표): 1) ^session:0af975be$ | 반복 실행.{0,12}예약이 남아 있는지는 미확인 | 세션 d1e7f3cd 10:49 멈춤, B20261130_104034.md:26 2) ^session:0af975be$ | 세션에 남은 일을 VMO 로 옮길까요 | 10:41 옮김, _ENGINE_MASTER.md:1991 3) ^session:0af975be$ | 세션에 남은 일 21건 | 10:41 옮김, _ENGINE_MASTER.md:1991 4) ^session:8a8d6c8b$ | 20261130092536_SELF로 닫아 겹침 여부 | 8a8d6c8b 09:57 확인, _ENGINE_MASTER.md:1985 5) ^session:f9277565$ | 로그 테이블에 행이 남았는지는 | SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.md:<추가 줄>. decided_at 2026-11-30, by VMO 확인. 로그 4행은 지우지 않음(DB 변경 없음)",
+  "verify": "1) improve_discover.py --selftest ALL PASS 2) engine_selfcheck.py PASS 3) improve_discover.py 실행 결과 D7|session:0af975be 6 → 2(개선안 1 전이면 남은 2문장 = 12시간 문장, 파일을 잡은 프로세스), 8a8d6c8b 5 → 4, f9277565 2 → 1(개선안 1 을 먼저 반영했으면 0af975be 1, 8a8d6c8b 3) 4) 새 5행의 reason 에 '대기', '사람 확인', '미확인' 낱말 없음(R278) 5) 기존 예외 12행 그대로",
+  "rollback": "추가한 5행과 _ENGINE_MASTER.md 1줄을 지움",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "예외 표 등록. 같은 결함 되풀이 조건에 해당하지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T08:21:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T08:23:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0821"
+    },
+    {
+      "at": "2026-12-01T08:23:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T08:41:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T08:41:39+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 2) engine_selfcheck.py PASS (engine_selfcheck.py 전체는 동시 반영 규칙(묶음의 마지막 안 뒤 VMO 게이트 1회)으로 실)"
+    },
+    {
+      "at": "2026-12-01T08:41:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 반영 전 12-01 08:24:43 (예외 12행): D7 session:0af975be 6, 8a8d6c8b 4, f9277565 2, D1 ENGINE_MASTER 8 → 반영 뒤 12-01 08:25:15 (예외 17행): 0af975be 2, 8a8d6c8b 3, f9277565 1, D1 ENGINE_MASTER 8, errors []. improve_discover.py --selftest 반영 전후 ALL PASS. CSV, _ENGINE_MASTER.md CR 0(LF 유지) · 변경 9개 파일 · 대상 목록 밖 변경 1개: Doc/verify/SCP0005/ledger_diff.json",
+      "log": ".vibe\\logs\\2026-12-01T08-23-43_20261130181917SELF2_claude_orch.log",
+      "sec": 124,
+      "costUsd": 1.0446231,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "scripts/rules/build_router.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/VibeManager/orch-consult.js",
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "tools/VibeManager/test/t_consult_wait.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:0af975be, D7|session:8a8d6c8b, D7|session:f9277565",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796080900662,
+  "autoFp": "03c06b2b3e",
+  "applyStartMs": 1796081022895,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "2) engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체는 동시 반영 규칙(묶음의 마지막 안 뒤 VMO 게이트 1회)으로 실행하지 않음",
+      "status": "open",
+      "at": "2026-12-01T08:25:52+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T08:25:52+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0821",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796082099016,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS, 반영 뒤 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 동시 반영 규칙(묶음의 마지막 안 뒤 VMO 게이트 1회)으로 실행하지 않음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "improve_discover.scan(3) 을 결과 파일 쓰기 없이 실행, errors []. 0af975be 6 → 2, 8a8d6c8b 4 → 3, f9277565 2 → 1. 예외 대상 6문장이 빠짐. 0af975be 는 '개선안 1 먼저 반영' 기대값 1 과 다르고 '개선안 1 전' 기대값 2 와 같음: 남은 2문장은 '나눠 실행은 실제 화면에서 미확인', '파일을 잡은 프로세스는 미확인' 이며 이번 예외 대상이 아님"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "새 5행 reason 에 '대기', '사람 확인', '미확인' 0건(정규식 확인)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "머리글 포함 앞 13줄 md5 96754a91f0eaaa668f4ec0c3fc6fbe3a 로 반영 전과 같음, git diff 5행 추가만"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/improve_discover_ignore.csv",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전 12-01 08:24:43 (예외 12행): D7 session:0af975be 6, 8a8d6c8b 4, f9277565 2, D1 ENGINE_MASTER 8 → 반영 뒤 12-01 08:25:15 (예외 17행): 0af975be 2, 8a8d6c8b 3, f9277565 1, D1 ENGINE_MASTER 8, errors []. improve_discover.py --selftest 반영 전후 ALL PASS. CSV, _ENGINE_MASTER.md CR 0(LF 유지)",
+    "note": "추가한 _ENGINE_MASTER.md 줄 번호 1997(예외 사유에 사용). 다른 안이 그 앞 줄에 행을 더하면 번호가 달라짐. (e)의 DB 조회, 세션 jsonl 원문은 다시 조회하지 않고 개선안 evidence 값을 옮김. 사내 DB 변경 없음. 설치 폴더와 CHANGELOG.md 는 건드리지 않음",
+    "followups": []
+  },
+  "snap": "prop_20261130181917_SELF_2"
+}

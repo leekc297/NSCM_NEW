@@ -1,0 +1,23 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0008,button,USER_GR_ID,Group ID,1,N,Y,Y,Y,,S,,0,N
+SYS0008,button,MNU_ID,Level 3 Menu,2,Y,Y,Y,Y,,S,,120,N
+SYS0008,button,MNU_MSG_NM,Title,3,Y,Y,Y,Y,,S,,200,N
+SYS0008,button,SHT_NM,Sheet Name,4,Y,Y,Y,Y,,S,,120,N
+SYS0008,button,MNU_BTN_CD,Button,5,Y,Y,Y,Y,,S,,100,N
+SYS0008,button,BTN_AUTH_YN,Auth,6,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0008,button,CREATED_BY,Created By,7,Y,Y,Y,Y,,S, ,120,N
+SYS0008,button,CREATION_DATE,Creation Date,8,Y,Y,Y,Y,,S, ,200,N
+SYS0008,button,LAST_UPDATED_BY,Last Updated By,9,Y,Y,Y,Y,,S, ,120,N
+SYS0008,button,LAST_UPDATE_DATE,Last Update Date,10,Y,Y,Y,Y,,S, ,200,N
+SYS0008,group,USER_GR_ID,Group ID,1,Y,Y,Y,Y,,S,,120,N
+SYS0008,group,USER_GR_NM,Group Name,2,Y,Y,Y,Y,,S,,170,N
+SYS0008,menu,USER_GR_ID,Group ID,1,N,Y,Y,Y,,S,,0,N
+SYS0008,menu,LEVEL_ONE_MNU_ID,Level 1 Desc,2,Y,Y,Y,Y,,S,,100,N
+SYS0008,menu,LEVEL_TWO_MNU_ID,Level 2 Desc,3,Y,Y,Y,Y,,S,,120,N
+SYS0008,menu,MNU_ID,Level 3 Menu,4,Y,Y,Y,Y,,S,,120,N
+SYS0008,menu,MNU_MSG_NM,Title,5,Y,Y,Y,Y,,S,,200,N
+SYS0008,menu,MNU_AUTH_YN,Auth,6,Y,Y,Y,Y,,M,FPComboBox,60,N
+SYS0008,menu,CREATED_BY,Created By,7,Y,Y,Y,Y,,S, ,120,N
+SYS0008,menu,CREATION_DATE,Creation Date,8,Y,Y,Y,Y,,S, ,200,N
+SYS0008,menu,LAST_UPDATED_BY,Last Updated By,9,Y,Y,Y,Y,,S, ,120,N
+SYS0008,menu,LAST_UPDATE_DATE,Last Update Date,10,Y,Y,Y,Y,,S, ,200,N

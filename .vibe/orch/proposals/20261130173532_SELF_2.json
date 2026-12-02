@@ -1,0 +1,208 @@
+{
+  "id": "20261130173532_SELF_2",
+  "at": "2026-11-30T17:35:32+09:00",
+  "ms": 1796027732927,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|카드경과가statusrun일때만나옴liven줄입장대기admit다른곳에",
+  "title": "사용자 지시 R311 같은 문제: tools/VibeManager/jobs.js:477 카드 경과가 status 'run' 일 때만 나옴(live, 471줄). 입장 대기(admit), 다른 곳에서 실행 중(busy) 카드와 상세(505줄)는 대기 ",
+  "evidence": "규칙 R311 \"실행 중 작업을 보이는 카드, 목록은 AI 단계와 대기 중에도 진도(끝난 단계/전체 단계)와 경과 시간을 시작 시각부터 1초마다 갱신해 보이고, 상태가 바뀌면 실행 중 항목이 보이게 목록을 스크롤함\" (원래 지시 2026-11-30 16:10 \"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후) 그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.\") · tools/VibeManager/jobs.js:477 +(live&&s.startedAt?'<span title=\"'+(KO?'시작 ':'start ')",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "job-runner.js 에서 status 가 admit, busy 로 처음 바뀔 때 s.waitAt=nowLocal() 을 남기고 run, wait 로 바뀌면 지움(사유만 바뀌면 유지). 카드와 상세에 '대기 <span class=\"el\" data-t0=waitAt>' 을 보임. 528줄 선택자는 #grid, #detail 을 이미 포함",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T21:14:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T21:21:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3238, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self2114"
+    },
+    {
+      "at": "2026-12-01T21:21:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 21:22:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201212257_SELF"
+    },
+    {
+      "at": "2026-12-01T21:31:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3261, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T21:31:46+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_ (실행한 부분은 통과. node --check tools/VibeManager/jobs.js: check_ok)"
+    },
+    {
+      "at": "2026-12-01T21:31:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-01 21:21:50 이후 편집 전 → 21:22:30~21:22:37 편집 뒤. node --check jobs.js: 오류 없음 → check_ok. doc_style.py jobs.js --quiet: '문장 72 | 위반 0' → '문장 72 | 위반 0'. t_jobs_prog_scroll.js: ALL PASS(28건) → ALL PASS(33건, 새 시험 'admit = 대기 시간', 'busy = 대기 시간', '카드와 상세에 표시' 포함). t_webview_syntax.js: ALL PASS → AL · 변경 13개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/verify/SCP0028/diff/P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP__45.md, Doc/verify/SCP0028/e2e/load_samples.csv, Doc/verify/SSP0005/e2e/load_samples.csv",
+      "log": ".vibe\\logs\\2026-12-01T21-21-22_20261130173532SELF2_claude_orch.log",
+      "sec": 90,
+      "costUsd": 1.1444090999999998,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/verify/SCP0028/diff/P_SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP__45.md",
+        "Doc/verify/SCP0028/e2e/load_samples.csv",
+        "Doc/verify/SSP0005/e2e/load_samples.csv",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_orch_bjrun.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T21:32:43+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T21:31:42+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    },
+    {
+      "at": "2026-12-02T06:54:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 작업을 보이는 카드, 목록은 AI 단계와 대기 중에도 진도(끝난 단계/전체 단계)와 경과 시간을 시작 시각부터 1초마다 갱신해 보이고, 상태가 바뀌면 실행 중 항목이 보이게 목록을 스크롤함 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R311|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796127244967,
+  "autoFp": "90778f53f0",
+  "applyStartMs": 1796127681548,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "실행한 부분은 통과. node --check tools/VibeManager/jobs.js: check_ok. t_webview_syntax.js: ALL PASS. run_all.js 는 미실행(전체 시험은 묶음 마지막에 VMO 게이트가 실행하라는 지시)",
+      "status": "closed",
+      "at": "2026-12-01T21:22:57+09:00",
+      "closedAt": "2026-12-01T21:32:43+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T21:31:42+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T21:22:57+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3261, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self2114",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1796128305969,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실행한 부분은 통과. node --check tools/VibeManager/jobs.js: check_ok. t_webview_syntax.js: ALL PASS. run_all.js 는 미실행(전체 시험은 묶음 마지막에 VMO 게이트가 실행하라는 지시)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_jobs_prog_scroll.js"
+    ],
+    "verify_result": "2026-12-01 21:21:50 이후 편집 전 → 21:22:30~21:22:37 편집 뒤. node --check jobs.js: 오류 없음 → check_ok. doc_style.py jobs.js --quiet: '문장 72 | 위반 0' → '문장 72 | 위반 0'. t_jobs_prog_scroll.js: ALL PASS(28건) → ALL PASS(33건, 새 시험 'admit = 대기 시간', 'busy = 대기 시간', '카드와 상세에 표시' 포함). t_webview_syntax.js: ALL PASS → ALL PASS. t_jobs_focus.js, t_jobs_recent.js: 반영 전 미측정 → ALL PASS. 시험은 waitAt 을 넣은 자료로 잼. 실제 VMW 화면 표시는 미확인",
+    "note": "일부 반영. before_after 의 job-runner.js waitAt 기록은 하지 않음(targets 에 없어 백업, 되돌리기 대상이 아님). 이 부분이 반영되기 전에는 대기 시간이 화면에 나오지 않으므로 R311 을 해결로 닫지 않음",
+    "followups": [
+      {
+        "title": "R311 나머지: job-runner.js 에서 입장 대기(admit), 다른 곳에서 실행 중(busy) 시작 시각 waitAt 을 남김",
+        "evidence": "tools/VibeManager/job-runner.js:301,303 이 status 를 busy, admit 으로 바꾸지만 waitAt 을 남기지 않음(편집 전 tools/VibeManager 의 .js, .json, .md 에서 waitAt 검색 결과는 orch-ladder.js 1개 파일뿐). jobs.js waitTxt 는 waitAt 이 없으면 빈 글을 냄. 개선안 20261130173532_SELF_2 의 before_after 에 있으나 targets 에 빠짐",
+        "targets": [
+          "tools/VibeManager/job-runner.js",
+          "tools/VibeManager/test/t_job_runner.js"
+        ],
+        "before_after": "status 가 admit, busy 로 처음 바뀔 때 s.waitAt=nowLocal() 을 남김. 사유(summary)만 바뀌면 유지. run, wait 로 바뀌는 곳(301, 304, 321줄, 다시 불러올 때 172, 174줄, 실행 시작 runOne)과 중지(cancel)에서 waitAt 을 지움. t_job_runner.js 에 기록, 유지, 지우기 시험 추가",
+        "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/t_job_runner.js tools/VibeManager · node tools/VibeManager/test/t_jobs_prog_scroll.js tools/VibeManager",
+        "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130173532_SELF_2",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

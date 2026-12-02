@@ -93,8 +93,12 @@ def ai_review_rows(mid, tri):
         return 0
     have = {t['row_id']: t for t in tri}
     n = 0
+    # T778(2026-12-01 SSP0014 F1·G2·G9): 검토 뒤 row_run 이 PASS·해당없음으로 다시 잰 행이 옛 검토 결과로 다시 처리 대상이 됐다 → 지금 원장 판정이 PASS·NA 면 뺀다
+    led_now = {r.get('row_id'): r.get('result') for r in _read(os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv'))}
     for x in rv:
         c = x.get('class') or ''
+        if led_now.get(x.get('row_id')) in ('PASS', 'NA'):
+            continue
         if c not in AI_ENGINE or x.get('verified') != 'Y' or (c == 'TOBE룰' and x.get('rule_ok') == 'Y' and x.get('apply') == 'Y'):
             continue   # 등록된 룰로 이미 반영된 행은 엔진이 그 룰을 읽게 하는 일만 남는다 → 아래에서 다루지 않음(룰 원장 NO_ENFORCER 점검 대상)
         hint = ('AI 판정 검토: ' + c + ' — ' + (x.get('fix_hint') or '').strip() + ' / ' + (x.get('reason') or '').strip() + ' / 근거 ' + (x.get('evidence_ref') or '').strip())[:600]
@@ -372,11 +376,36 @@ def wl_read(mid):
     return _read(p), meta
 
 
+def repair_scope():
+    try:
+        return json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('repairScope', '')
+    except Exception:
+        return ''
+
+
+def wl_blocking(mid, rows):
+    """해소 원장에서 게이트·반복을 막는 열린 행. 집계·AI후보·다음측정은 세지 않음.
+       T824(2026-12-02 SSP0005 T-9c47fb04·T-c02b5322): DB MODE 가이드 행은 분류에서 처리 대상이 아닌데 해소 원장에서는 닫을 방법 없이 열린 행으로 세어 게이트가 끝나지 않음
+       → DB MODE 이고 그 행 ID 를 적은 FE 가이드(FE_GUIDE*.md)가 있으면 세지 않음(판정은 미검증 그대로). 가이드가 없거나 다른 모드면 셈"""
+    import glob
+    op = [r for r in rows if r['state'] == 'open' and r['kind'] not in ('집계', 'AI후보', '다음측정')]
+    if repair_scope() != 'DB_ONLY' or not any(r['kind'] == '가이드' for r in op):
+        return op
+    txt = ''
+    for d in ('verify', 'gen'):
+        for f in glob.glob(os.path.join(ROOT, 'Doc', d, mid, '*FE_GUIDE*.md')):
+            try:
+                txt += open(f, encoding='utf-8', errors='replace').read() + '\n'
+            except OSError:
+                pass
+    return [r for r in op if not (r['kind'] == '가이드' and r['row_id'] and r['row_id'] in txt)]
+
+
 def wl_write(mid, rows, meta):
     vd = os.path.join(ROOT, 'Doc', 'verify', mid); os.makedirs(vd, exist_ok=True)
     with open(os.path.join(vd, WORKLIST), 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=WL_FIELDS, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
-    opened = [r for r in rows if r['state'] == 'open' and r['kind'] not in ('집계', 'AI후보', '다음측정')]
+    opened = wl_blocking(mid, rows)
     meta = dict(meta, menu_id=mid, at=now(), total=len(rows), open=len(opened), open_ai=sum(1 for r in rows if r['state'] == 'open' and r['kind'] == 'AI후보'),
                 by_kind=dict(collections.Counter(r['kind'] for r in opened)), closed=sum(1 for r in rows if r['state'] != 'open'))
     json.dump(meta, open(os.path.join(vd, WORKLIST.replace('.csv', '.json')), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -426,6 +455,22 @@ def worklist_update(mid, results, count=True):
     if not rows:
         return None
     res = {o['row_id']: o for o in results}
+    # T820(2026-12-02 SSP0005 5행): 시도 2회로 결정에 넘어간 행이 검사기를 더 고친 뒤의 row_run 에서 판정이 나도 결정으로 남음 → 가장 나중 row_run 기록이 닫힘이면 닫는다
+    last = {}
+    try:
+        with open(os.path.join(ROOT, 'Doc', 'verify', mid, 'row_run.jsonl'), encoding='utf-8') as fh:
+            for ln in fh:
+                try:
+                    x = json.loads(ln)
+                except ValueError:
+                    continue
+                last[x.get('row_id')] = x
+    except OSError:
+        pass
+    for w in rows:
+        lo = last.get(w['row_id'])
+        if w['state'] == 'decided' and (w.get('closed_by') or '').startswith('시도 ') and lo and lo.get('state') == '닫힘' and str(lo.get('at') or '') >= str(meta.get('created') or ''):
+            w['state'] = 'closed'; w['closed_by'] = f"row_run {lo.get('run', '')} 판정 {lo.get('after', '')}"; w['result'] = lo.get('after', '')
     for w in rows:
         o = res.get(w['row_id'])
         # T707(2026-11-27 SCP0005 V-6221c680·V-6fa3501a·V-c683c022): 앞 row_run 이 닫은 행이 다음 row_run 에서 미검증(열림)으로 돌아가도 닫힘으로 남았다 → 닫힌 행이 다시 열림이면 열어서 시도 횟수를 센다

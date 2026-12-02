@@ -1,178 +1,178 @@
 {
  "rule_id": "H4",
- "hash": "14376db41eb2aeef",
+ "hash": "8c636acbb1fec692",
  "groups": [
   {
    "rows": [
     "EG-176fe5e0"
    ],
-   "why": "ShipmentLotSizePopup을 Input 버튼으로 열었을 때의 스크롤 검사이며, Delete로 연 팝업은 상태가 다를 수 있어 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 스크롤 확인이며, Input 은 From Site 필수 표시·자동조회 없음으로 Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-1a5a4d45"
    ],
-   "why": "ShipmentLotSizePopup을 Input 버튼으로 열었을 때 뷰포트 안에 있는지 보는 검사이며, Delete로 연 경우와 상태가 다를 수 있어 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 뷰포트 확인으로, Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-1b00a92f"
    ],
-   "why": "ShipmentLotSizePopup을 Delete 버튼으로 열었을 때의 스크롤 검사로, Input 쪽과 상태가 다를 수 있어 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 스크롤 확인이며, Delete 는 열릴 때 자동조회로 그리드가 채워져 Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-3c0db5c9"
    ],
-   "why": "ItembyDivisionPopup 최대 크기 조절 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 최대 크기 조절 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-45768452"
    ],
-   "why": "ItembyDivisionPopup을 화면 밖으로 드래그하는 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 화면 밖 드래그 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-5387cb21"
    ],
-   "why": "ItembyDivisionPopup 가로 조절 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 가로 조절 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-598dcb4c"
    ],
-   "why": "ShipmentLotSizePopup을 Delete 버튼으로 열었을 때 뷰포트 안에 있는지 보는 검사로, 여는 버튼(상태)이 달라 Input 쪽과 묶지 않는다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 뷰포트 확인으로, Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-62b99a40"
    ],
-   "why": "Input 버튼으로 연 팝업의 최대 조절 검사이며, 기대 결과가 '뷰포트 제한'으로 Delete 쪽('닫기 보임' 포함)과 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 최대 크기 조절 확인으로, Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-6484f732"
    ],
-   "why": "Input 버튼으로 연 팝업의 가로 조절 검사이며, 기대 결과에 높이 810이 없어 Delete 쪽과 기대가 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 가로 조절 확인으로, Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-69e6afb2"
    ],
-   "why": "Input 버튼으로 연 팝업의 반대 방향 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 반대 방향 드래그 확인으로, Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-7aff185e"
    ],
-   "why": "ItembyDivisionPopup 반대 방향 드래그 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 반대 방향 드래그 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-7c065345"
    ],
-   "why": "Input 버튼으로 연 팝업의 화면 밖 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 화면 밖 드래그 확인으로, Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-89567901"
    ],
-   "why": "Delete 버튼으로 연 팝업의 축소 검사로, 여는 버튼(상태)이 달라 Input 쪽과 묶지 않는다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 축소 겹침 확인으로, 필수 표시가 없는 등 Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-9a56f5ab"
    ],
-   "why": "Delete 버튼으로 연 팝업의 화면 밖 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 화면 밖 드래그 확인으로, Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-a8934499"
    ],
-   "why": "ItembyDivisionPopup이 뷰포트 안에 있는지 보는 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 뷰포트 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-d52e6cd3"
    ],
-   "why": "Delete 버튼으로 연 팝업의 크게 조절 검사이며, 기대 결과가 Input 쪽 RESIZE_MAX와 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 최대 크기 조절 확인으로, Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-e793d7c4"
    ],
-   "why": "ItembyDivisionPopup 스크롤 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 스크롤 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-ede85c8d"
    ],
-   "why": "Delete 버튼으로 연 팝업의 반대 방향 드래그 검사로, 여는 버튼(상태)이 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 반대 방향 드래그 확인으로, Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-ef7af61a"
    ],
-   "why": "ItembyDivisionPopup 축소 검사로, 대상 팝업이 다르므로 단독으로 둔다."
+   "why": "ItembyDivision 팝업의 축소 겹침 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "EG-f094b59b"
    ],
-   "why": "Input 버튼으로 연 팝업의 축소 검사로, 여는 버튼(상태)이 달라 Delete 쪽과 묶지 않는다."
+   "why": "ShipmentLotSize 팝업 Input 모드의 축소 겹침 확인으로, 필수 표시가 있는 등 Delete 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "EG-f1dcb664"
    ],
-   "why": "Delete 버튼으로 연 팝업의 가로 조절(810 유지) 검사로, Input 쪽과 기대가 달라 단독으로 둔다."
+   "why": "ShipmentLotSize 팝업 Delete 모드의 가로 조절 확인으로, Input 모드와 상태가 달라 단독."
   },
   {
    "rows": [
     "T-ece165f6"
    ],
-   "why": "대조표 컬럼 너비(as-is/to-be)를 추적하는 행이라 성질이 달라 묶지 않는다."
+   "why": "대조표 4행(컬럼 폭 등)을 추적하는 행으로 화면 스크롤·높이 규칙과 확인 성질이 달라 단독."
   },
   {
    "rows": [
     "V-1dd68872"
    ],
-   "why": "스크롤바, 최소 크기, 조회조건 높이 36px를 한 번에 보는 복합 기대이고 조회 전후 조건도 없어, 조회 뒤 스크롤 검사와 다르다."
+   "why": "스크롤바·최소 크기·조회조건 높이를 함께 보는 복합 행으로 기대가 같은 행이 없어 단독."
   },
   {
    "rows": [
     "V-225e806d"
    ],
-   "why": "조회 뒤 헤더 글자가 잘리는지 보는 검사로, 다른 행과 대상이 다르다."
+   "why": "헤더 글자 잘림 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "V-5b9b110e"
    ],
-   "why": "조회 뒤 페이지·그리드 바깥 스크롤만 보는 검사로, 상태와 기대가 V-1dd68872와 다르다."
+   "why": "조회 뒤의 불필요 스크롤만 보는 행으로, 복합 행 V-1dd68872 와 조건·기대 범위가 달라 단독."
   },
   {
    "rows": [
     "V-8a4bb82a"
    ],
-   "why": "조회·Division 전환 전후 헤더 높이를 비교하는 검사로, 대상과 기대가 다르다."
+   "why": "조회·Division 전환 전후의 헤더 높이 확인은 이 행뿐이라 단독."
   },
   {
    "rows": [
     "V-9e35a1d4"
    ],
-   "why": "화면 폭 1920에서 조회조건 칸 겹침을 보는 검사로, 폭 조건이 1366과 다르다."
+   "why": "폭 1920 의 조회조건 겹침 확인으로 폭 1366 행과 상태가 달라 단독."
   },
   {
    "rows": [
     "V-abf7496d"
    ],
-   "why": "화면 폭 1366에서 조회조건 칸 겹침을 보는 검사로, 폭 조건이 1920과 다르다."
+   "why": "폭 1366 의 조회조건 겹침 확인으로 폭 1920 행과 상태가 달라 단독."
   }
  ],
  "why": "",
  "by": "AI",
- "at": "2026-11-25 02:07:01",
- "cost": 0.1024349
+ "at": "2026-12-01 21:41:26",
+ "cost": 0.184305
 }

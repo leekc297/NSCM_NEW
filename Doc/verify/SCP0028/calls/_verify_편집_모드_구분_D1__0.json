@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 252,
-  "at": "2026-11-24T17:57:54.859Z",
+  "dur": 217,
+  "at": "2026-12-01T11:50:41.592Z",
   "user": "minyonglee1",
   "test": "편집 모드 구분(D1)"
  }

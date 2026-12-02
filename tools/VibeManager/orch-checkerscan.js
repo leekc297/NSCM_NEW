@@ -35,7 +35,12 @@ function runScan(timeoutSec, script, outPath) {
   });
 }
 
-/** 스캔 결과 → 점검 항목(전부 warn · 진단은 이 모듈이 따로 함). key = S16|K1 · S16|C|<rule>|<서명 앞 40자> */
+/** 미검증 묶음 키. 결과가 ERROR 면 종전 키 그대로(seen 이어짐), 다른 결과는 뒤에 |결과 (개선안 20261201014606_SELF_2: 판정이 다른 묶음이 한 키로 겹침) */
+function clusterKey(c) {
+  return `S16|C|${c.rule_id}|${String(c.sig || '').slice(0, 40)}${c.result && c.result !== 'ERROR' ? `|${c.result}` : ''}`;
+}
+
+/** 스캔 결과 → 점검 항목(전부 warn · 진단은 이 모듈이 따로 함). key = S16|K1 · S16|C|<rule>|<서명 앞 40자>[|<결과>] */
 function itemsFrom(j) {
   const items = [];
   if (!j) return items;
@@ -44,7 +49,7 @@ function itemsFrom(j) {
     items.push({ level: 'warn', key: `S16|${d.id}`, rows: d.rows, what: `${d.id} ${d.name} ${d.rows}행/${(d.screens || []).length}화면`, detail: (d.samples || []).slice(0, 3).map(s => `${s.menu_id} ${s.row_id} ${s.rule_id || ''} ${s.result || ''}: ${String(s.evidence || '').slice(0, 120)}`).join(' | ') });
   }
   for (const c of j.clusters || []) {
-    items.push({ level: 'warn', key: `S16|C|${c.rule_id}|${String(c.sig || '').slice(0, 40)}`, rows: c.rows, what: `미검증 묶음 ${c.rule_id} ${c.result} ${c.rows}행/${(c.screens || []).length}화면`, detail: `${c.sig} · 예 ${(c.samples || []).slice(0, 2).map(s => `${s.menu_id} ${s.row_id}`).join(', ')}` });
+    items.push({ level: 'warn', key: clusterKey(c), rows: c.rows, what: `미검증 묶음 ${c.rule_id} ${c.result} ${c.rows}행/${(c.screens || []).length}화면`, detail: `${c.sig} · 예 ${(c.samples || []).slice(0, 2).map(s => `${s.menu_id} ${s.row_id}`).join(', ')}` });
   }
   return items;
 }
@@ -78,6 +83,20 @@ function newItems(items, seen) {
   return items.filter(it => !seen[it.key] || (it.rows || 0) > (seen[it.key].rows || 0));
 }
 
+/** 개선안 20261201014606_SELF_2: 이번 스캔 행 수가 지난 진단보다 줄었으면 기준(seen.rows)을 낮춤. 낮춘 키 목록을 돌려줌.
+ *  탐지기 K1~K6 = 행이 없으면 0. 묶음 = 이번 스캔에 있을 때만(상위 15개 밖으로 빠진 묶음은 그대로). 스캔 결과가 없거나 탐지기 목록이 없으면 하지 않음 */
+function lowerSeen(j, seen) {
+  if (!j || !Array.isArray(j.detectors) || !seen) return [];
+  const now = {}; for (const it of itemsFrom(j)) now[it.key] = Math.max(now[it.key] || 0, it.rows || 0);
+  const low = [];
+  for (const [k, v] of Object.entries(seen)) {
+    const n = now[k] !== undefined ? now[k] : (/^S16\|K[1-6]$/.test(k) ? 0 : null);
+    if (n === null || !v || n >= (v.rows || 0)) continue;
+    v.rows = n; v.lowAt = nowLocal(); low.push(k);
+  }
+  return low;
+}
+
 function diagPrompt(rel) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 VMO 자가진단 S16 검사기 판정 결함 진단이다. 파일을 고치지 않는다(읽기만).',
@@ -90,7 +109,8 @@ function diagPrompt(rel) {
     '- 개선안마다 근거(입력 항목 key, 원장 화면·행 번호, 소스 파일:줄)를 적는다. 소스에서 확인하지 못한 것은 올리지 않는다.',
     '- targets 는 저장소 기준 경로(tools/Harness/verify/…, Doc/e2e/specs/…, tools/E2E/lib/…). impact = fix(검사기 결함 수정) 또는 core(판정 기준 자체를 바꿈).',
     "- verify 에 'python tools/Harness/verify/engine_selfcheck.py PASS' 와 고친 파이썬 파일의 '--selftest ALL PASS'(있으면), spec 을 고쳤으면 'npx playwright test <spec> --list 로드 정상'(tools/E2E 에서 VERIFY_ID=<화면>)을 넣는다. 원장 변화 확인은 '다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인' 으로 적는다.",
-    '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "proposals": [{"key": "S16|…", "title": "…", "evidence": "…", "targets": ["…"], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
+    `- ${require('./orch-proptarget').FIELDS_RULE}`,
+    '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "proposals": [{"key": "S16|…", "title": "…", "evidence": "…", "targets": ["…"], "newFiles": [], "deletes": [], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
   ].join('\n');
 }
 
@@ -100,11 +120,13 @@ async function diagLedger(o) {
   if (!getPaths || c.checkerScanEnabled === false) return { skipped: true, why: '꺼짐' };
   const agent = o.agent; const imp = o.imp; if (!agent || !imp) return { skipped: true, why: '모듈 없음' };
   const meta = readJson(metaFile(), { seen: {} }); const gap = (Number(c.checkerDiagGapHours) || 6) * 3600000;
+  const j = readJson(outFile(), null);
+  if (lowerSeen(j, meta.seen).length) writeJson(metaFile(), meta); // 진단 간격과 관계없이 기준을 낮춤
   if (meta.lastMs && Date.now() - meta.lastMs < gap) return { skipped: true, why: '진단 간격 전' };
-  const j = readJson(outFile(), null); const items = itemsFrom(j); const fresh = newItems(items, meta.seen || {});
+  const items = itemsFrom(j); const fresh = newItems(items, meta.seen || {});
   if (!fresh.length) return { skipped: true, why: '새 항목 없음' };
   const inF = path.join(selfDir(), 'checker_diag_in.json');
-  writeJson(inF, { at: nowLocal(), scanAt: j && j.at, items: fresh.map(it => { const src = (j.detectors || []).find(d => `S16|${d.id}` === it.key) || (j.clusters || []).find(cl => it.key === `S16|C|${cl.rule_id}|${String(cl.sig || '').slice(0, 40)}`) || {}; return Object.assign({ key: it.key, what: it.what }, src); }) });
+  writeJson(inF, { at: nowLocal(), scanAt: j && j.at, items: fresh.map(it => { const src = (j.detectors || []).find(d => `S16|${d.id}` === it.key) || (j.clusters || []).find(cl => it.key === clusterKey(cl)) || {}; return Object.assign({ key: it.key, what: it.what }, src); }) });
   const rel = path.relative(P().root, inF).replace(/\\/g, '/');
   const r = await agent.withLock('checkerdiag', async () => agent.runClaude(diagPrompt(rel), { label: 'VMO 검사기 결함 진단(S16)', permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep'] }));
   if (r && r.busy) return { busy: true };
@@ -134,4 +156,4 @@ async function maybeDiagnose(o) {
   return Object.assign({}, a, { added, dups: (a.dups || 0) + (b.dups || 0), ledger: a, sessionWork: b, ok: !!(a.ok || b.added), skipped: !!(a.skipped && !b.added), busy: !!a.busy });
 }
 
-module.exports = { init, ready, check, maybeDiagnose, diagLedger, itemsFrom, rerunItem, newItems, diagPrompt };
+module.exports = { init, ready, check, maybeDiagnose, diagLedger, itemsFrom, clusterKey, lowerSeen, rerunItem, newItems, diagPrompt };

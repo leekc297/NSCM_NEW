@@ -1,0 +1,76 @@
+{
+ "id": "DMF0040",
+ "name": "MKT FCST Comparison",
+ "menuPath": "Demand > Demand Waterfall > MKT FCST Comparison",
+ "route": "demand/demand-waterfall/mkt-fcst-comparison",
+ "asisId": "DMF0040",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 12:41",
+ "fp": "81b8d74bea3d9fdf",
+ "captures": [
+  {
+   "file": "captures/DMF0040.png",
+   "from": "Doc/UserManual/DM/captures/DMF0040.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.module.scss",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.module.scss",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/index.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.constants.test.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.constants.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/mkt-fcst-comparison.types.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/MktFcstComparison.tsx",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/useMktFcstComparisonStore.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/utils/mkt-fcst-comparison.api.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/utils/mkt-fcst-comparison.searchCombos.ts",
+  "nscm-fe/features/demand/src/pages/mkt-fcst-comparison/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/demand/src/pages/mkt-fcst-comparison",
+ "docs": [
+  "Doc/화면분석서/DMF0040_MktFcstComparison_Cascade_Filter_전수.md",
+  "Doc/화면분석서/DMF0040_MktFcstComparison_제약매트릭스_상세.md",
+  "Doc/화면분석서/DMF0040_MktFcstComparison_주요이벤트_상세분석.md",
+  "Doc/asisfacts/screens/DMF0040/DMF0040_summary.md",
+  "Doc/asislive/DMF0040/latest.json",
+  "Doc/verify/DMF0040/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0040/facts/procs/PKG_DMF0040.P_DMF0040_GET_MKT_FCST_COMPARISON.sql",
+  "Doc/UIDesign/DMF0040/facts/procs/PKG_DMF0040.P_DMF0040_GET_SPREAD_TITLE.sql",
+  "Doc/UIDesign/DMF0040/facts/procs/SCM0002_SET_TITLESET_POPUP.sql",
+  "Doc/UIDesign/DMF0040/facts/procs/DMF0002_GET_TITLESET_POPUP.sql",
+  "Doc/UIDesign/DMF0040/facts/procs/PKG_SCM0002.P_SCM0002_GET_VERSIONBYWATERFALLPOPUP.sql",
+  "Doc/UIDesign/DMF0040/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0040/facts/procs/PKG_DMF0007.P_PR_PRINT_CLOB.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0040.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 24,
+  "E": 18,
+  "S": 13,
+  "B": 6,
+  "P": 7,
+  "M": 5,
+  "L": 1
+ },
+ "tobeCounts": {
+  "W": 5,
+  "B": 5,
+  "G": 1,
+  "M": 6,
+  "E": 34,
+  "P": 3,
+  "R": 4
+ },
+ "wiring": 5,
+ "noSource": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "20261201125314_SELF",
+  "at": "2026-12-01T12:53:14+09:00",
+  "ms": 1796097194835,
+  "source": "self",
+  "status": "pending",
+  "sig": "진단 기준 낮춤과 진단 지시문에 kn kn 추가",
+  "title": "진단 기준 낮춤과 진단 지시문에 K7~K9 추가",
+  "evidence": "tools/VibeManager/orch-checkerscan.js:93 의 /^S16\\|K[1-6]$/ 는 K7~K9 를 행 없음(0)으로 낮추지 않음. diagPrompt(104행)는 K1~K5 만 설명",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "before_after": "전: K1~K6 만 0 으로 낮추고 지시문은 K1~K5 설명. 후: K1~K9 를 낮추고 지시문에 K6~K9 설명 추가",
+  "verify": "node tools/VibeManager/test/t_checkerscan.js ALL PASS(K9 행 없음 → 0 시험 추가)",
+  "rollback": "orch-checkerscan.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015104_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

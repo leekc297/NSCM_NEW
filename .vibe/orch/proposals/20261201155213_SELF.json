@@ -1,0 +1,29 @@
+{
+  "id": "20261201155213_SELF",
+  "at": "2026-12-01T15:52:13+09:00",
+  "ms": 1796107933302,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn spdsubn_cellclick 배경색 팝업 결과 원자 n건 예외 판정",
+  "title": "DMF0003 spdSub1_CellClick 배경색, 팝업 결과 원자 5건 예외 판정",
+  "evidence": "L2 siSub1.GetBGColor 3건, popup.DialogResult 2건이 같은 문장 6291, 6392 에 남음(DMF0003_1_MktFcst.cs:6231, 6258, 6343, 6362)",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv"
+  ],
+  "before_after": "전: L2 2묶음 5원자. 후: 원문 확인 뒤 평가 재료 없음이면 예외 등록",
+  "verify": "lockfacts_scan.py --selftest, 스캔 전후 묶음 대조",
+  "rollback": "추가한 예외 행을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

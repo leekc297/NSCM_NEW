@@ -1,0 +1,28 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 353,
+  "at": "2026-12-01T11:44:35.080Z",
+  "user": "minyonglee1",
+  "test": "Insert — 그룹 차단 · Sort 유지 · 선택 행 위 · 병합 그룹 위"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
+  "status": 200,
+  "rows": 7711,
+  "dur": 351,
+  "at": "2026-12-01T11:44:38.469Z",
+  "user": "minyonglee1",
+  "test": "Insert — 그룹 차단 · Sort 유지 · 선택 행 위 · 병합 그룹 위"
+ }
+]

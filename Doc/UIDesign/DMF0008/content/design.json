@@ -1,0 +1,1130 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0008.png",
+   "title": "ERP EDI Master Validation 메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.14,
+     "y": 0.154,
+     "name": "조회 조건",
+     "desc": [
+      "Div 1개, 필수"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.552,
+     "y": 0.154,
+     "name": "마지막 갱신 정보",
+     "desc": [
+      "Last Update Start, Last Update End, Updated by"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.915,
+     "y": 0.154,
+     "name": "Search",
+     "desc": [
+      "Search(F5) 로 Summary 조회"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.689,
+     "y": 0.205,
+     "name": "버튼",
+     "desc": [
+      "Status Update",
+      "Sort, Filter, Condition, Reset Condition, Excel"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.205,
+     "y": 0.232,
+     "name": "Summary",
+     "desc": [
+      "EDI Sender 1건이 1행",
+      "정비필요, 정상, 예외처리 건수",
+      "건수 칸을 더블클릭함"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.51,
+     "y": 0.232,
+     "name": "Repair",
+     "desc": [
+      "EDI 조합별 점검 결과",
+      "행을 더블클릭하면 아래 탭을 조회함"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.76,
+     "y": 0.227,
+     "name": "점검 결과 칸",
+     "desc": [
+      "GSCM. Sales Site 부터 오른쪽 칸",
+      "확인필요는 빨간 글씨, 하늘색 바탕"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.197,
+     "y": 0.706,
+     "name": "아래 탭",
+     "desc": [
+      "Sales Site, SSPM 탭"
+     ]
+    },
+    {
+     "no": 9,
+     "x": 0.14,
+     "y": 0.83,
+     "name": "아래 그리드",
+     "desc": [
+      "고른 탭의 기준 정보",
+      "빨간 점은 필수 컬럼"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "고객 선택",
+   "entry": "Sales Site 신규 행의 Sold-To, Rep Ship-To 더블클릭. 신규 행이 없어 열리지 않음",
+   "desc": [
+    "행의 Division 은 고정. Sold-To, Ship-To 로 검색함",
+    "고른 1건을 Sold-To, Rep Ship-To 에 넣음",
+    "더블클릭하거나 행을 고르고 OK"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "Team 선택",
+   "entry": "Sales Site 신규 행의 Team Name 더블클릭. Team Name 은 숨김 컬럼이라 열리지 않음",
+   "desc": [
+    "Team 이름, 코드로 검색함. Division 을 넘기지 않음",
+    "고른 1건을 TEAM_ID, TEAM_NAME 에 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP003"
+   ],
+   "name": "Project 선택",
+   "entry": "SSPM 신규 행의 Project Code 더블클릭. 신규 행이 없어 열리지 않음",
+   "desc": [
+    "행의 Div, Team, End Customer, Sales Site 로 좁혀 엶. Project 만 입력함",
+    "고른 값을 Project Code, Project 에 넣음",
+    "행을 2건 이상 고르고 OK 하면 쉼표로 이어 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP004"
+   ],
+   "name": "Model 선택",
+   "entry": "SSPM 신규 행의 Model 더블클릭. 신규 행이 없어 열리지 않음",
+   "desc": [
+    "행의 Div, Model 로 좁혀 엶. Team, 고객, Site, Project 는 조회에 쓰지 않음",
+    "Item Type 초기값은 Product",
+    "고른 첫 1건을 Model, Model Name, Item Type 에 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP005"
+   ],
+   "name": "Owner 선택",
+   "entry": "SSPM 신규 행의 Owner 더블클릭. 신규 행이 없어 열리지 않음",
+   "desc": [
+    "행의 Div, Team, End Customer, Project, Sales Site 로 좁혀 엶",
+    "체크박스로 여러 명을 고름",
+    "사용자 ID 를 쉼표로 이어 Owner 에 넣음. 이름은 넣지 않음"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Div",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "저장된 조회 조건, 없으면 로그인 Division, 없으면 40",
+   "source": "MyDivision",
+   "behavior": "바꾸면 그리드 4개를 비우고 컬럼 메타를 다시 조회함. 빈 값 확인은 없음"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 ERP EDI MASTER 정비",
+   "when": "메뉴 권한",
+   "checks": [
+    {
+     "cond": "갱신 정보 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR007"
+     ]
+    }
+   ],
+   "steps": [
+    "시트 4개의 컬럼 메타를 조회함. 한 시트가 실패해도 나머지는 채움",
+    "저장된 조회 조건을 되살림",
+    "마지막 갱신 정보를 조회함. Summary 는 조회하지 않음"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_GET_UPDATE_HISTORY"
+   ],
+   "result": [
+    "Last Update Start, End, Updated by 표시"
+   ],
+   "diff": "Repair, SSPM 컬럼은 Division 으로 거름. Summary 는 40 일 때만 거름",
+   "ids": [
+    "TB020"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Summary 조회",
+   "trigger": "Search(F5) 버튼, F5 키",
+   "when": "F5 키는 SEARCH 권한",
+   "checks": [
+    {
+     "cond": "바뀐 행이 있음",
+     "action": "확인하면 조회하고 취소하면 멈춤",
+     "msg": [
+      "MSG00704"
+     ]
+    },
+    {
+     "cond": "Summary 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR002"
+     ]
+    }
+   ],
+   "steps": [
+    "버튼은 Repair, 아래 탭을 비우고 컬럼 메타를 다시 조회함. F5 키는 비우지 않음",
+    "Div 와 사용자, 메뉴 ID 로 Summary 를 조회함",
+    "52주 전 월요일 이후, ERP_STATUS S 인 EDI 를 조합 단위로 묶어 Sender 별 건수를 셈",
+    "마지막 갱신 정보를 함께 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY",
+    "PKG_DMF0008.P_DMF0008_GET_UPDATE_HISTORY"
+   ],
+   "result": [
+    "Summary 와 총 건수 표시"
+   ],
+   "diff": "SCM_ADM_USER_MNU_EDIT_AUTH_V 에 없는 Division 은 0건",
+   "ids": [
+    "TE001",
+    "TB019"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Division 변경",
+   "trigger": "조회 조건 Div 선택",
+   "when": "",
+   "checks": [
+    {
+     "cond": "바뀐 행이 있음",
+     "action": "확인하면 바꾸고 취소하면 이전 Div 유지",
+     "msg": [
+      "MSG00704"
+     ]
+    }
+   ],
+   "steps": [
+    "Div 값을 바꿈",
+    "그리드 4개와 마지막 Repair 선택을 비움",
+    "컬럼 메타를 다시 조회함"
+   ],
+   "proc": [],
+   "result": [
+    "빈 그리드. Search 를 눌러야 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE002"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Repair 조회",
+   "trigger": "Summary 건수 칸 더블클릭",
+   "when": "정비필요, 정상, 예외처리 칸",
+   "checks": [
+    {
+     "cond": "정비필요 칸의 값이 0",
+     "action": "조회하지 않음. Repair, 아래 탭은 그대로 둠",
+     "ids": [
+      "TM004"
+     ]
+    },
+    {
+     "cond": "Repair 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR005"
+     ]
+    }
+   ],
+   "steps": [
+    "누른 칸으로 구분 값을 정함. 정비필요 4, 정상 5, 예외처리 6",
+    "조회 조건의 Div, 행의 EDI Sender Name, 구분 값으로 Repair 를 조회함",
+    "아래 탭 2개와 마지막 Repair 선택을 비움"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_GET_EDI_MST_REPAIR"
+   ],
+   "result": [
+    "Repair 와 총 건수 표시"
+   ],
+   "diff": "Div, EDI Sender Name 칸은 반응 없음",
+   "ids": [
+    "TE013",
+    "TE018",
+    "TB009"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "확인필요 표시",
+   "trigger": "Repair 조회",
+   "when": "값이 확인필요",
+   "checks": [
+    {
+     "cond": "GSCM. Sales Site, Active SS 칸에 마우스를 올림",
+     "action": "안내 문구를 말풍선으로 보임",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "GSCM. SSPM ~ GSCM. PLANT 5칸에 마우스를 올림",
+     "action": "안내 문구를 말풍선으로 보임",
+     "ids": [
+      "TM002"
+     ]
+    }
+   ],
+   "steps": [
+    "7칸 중 값이 확인필요인 칸을 빨간 글씨, 하늘색 바탕으로 칠함"
+   ],
+   "proc": [],
+   "result": [
+    "GSCM. PROJECT 는 40 만 표시되는 컬럼 메타"
+   ],
+   "diff": "",
+   "ids": [
+    "TE003"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "아래 탭 선택",
+   "trigger": "Repair 행 더블클릭, 아래 탭 클릭",
+   "when": "Repair 행을 1번 이상 더블클릭함",
+   "checks": [],
+   "steps": [
+    "GSCM. SSPM 보다 왼쪽 칸은 Sales Site 탭, GSCM. SSPM 부터 오른쪽은 SSPM 탭을 엶",
+    "행의 Division, Sold-To, Ship-To, Model, Sales Site, 점검 결과를 기억함",
+    "열린 탭 1개만 조회함. 다른 탭은 눌렀을 때 조회함"
+   ],
+   "proc": [],
+   "result": [
+    "같은 탭을 다시 누르면 조회하지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE014",
+    "TE015"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "Sales Site 조회",
+   "trigger": "Sales Site 탭 열림",
+   "when": "기억한 Repair 행이 있음",
+   "checks": [
+    {
+     "cond": "조회 결과 0건",
+     "action": "조회 1번에 1번 알림",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "Sales Site 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR006"
+     ]
+    }
+   ],
+   "steps": [
+    "Division, Sold-To, Ship-To, Sales Site 로 찾음",
+    "0건이면 Sales Site 를 빼고 다시 찾음"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_GET_SALES_SITE"
+   ],
+   "result": [
+    "Sales Site 그리드 표시"
+   ],
+   "diff": "40 은 End Customer 를 acer 로 고정",
+   "ids": [
+    "TB013"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "SSPM 조회",
+   "trigger": "SSPM 탭 열림",
+   "when": "기억한 Repair 행이 있음",
+   "checks": [
+    {
+     "cond": "0건, GSCM. Sales Site 와 Active SS 가 확인필요",
+     "action": "Sales Site 탭으로 옮겨 조회함. 그 결과도 0건이면 알림",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "0건, Sales Site 와 Active SS 는 있고 GSCM. SSPM 이 확인필요",
+     "action": "알림",
+     "ids": [
+      "TM002"
+     ]
+    },
+    {
+     "cond": "SSPM 조회 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR004"
+     ]
+    }
+   ],
+   "steps": [
+    "Division, Model, Sales Site 로 조회함",
+    "이름이 -AS 로 끝나는 Sales Site 는 뺌",
+    "Module/Car 는 Cell/Car 를 Cell/Module 로 나눈 정수. Cell/Module 이 0 이면 1"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL"
+   ],
+   "result": [
+    "SSPM 그리드 표시"
+   ],
+   "diff": "SCM_ADM_USER_MNU_EDIT_AUTH_V 에 있는 Division 행만 조회함",
+   "ids": [
+    "TB018"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Status Update",
+   "trigger": "Status Update 버튼",
+   "when": "버튼 권한 STATUS_UPDATE",
+   "checks": [
+    {
+     "cond": "버튼을 누름",
+     "action": "취소하면 멈춤",
+     "ids": [
+      "TM007"
+     ]
+    },
+    {
+     "cond": "점검 프로그램 오류",
+     "action": "프로그램이 돌려준 오류 문구를 띄움. 다시 조회하지 않음",
+     "text": "SQL 오류 문구"
+    },
+    {
+     "cond": "서버가 403, 500 으로 응답",
+     "action": "오류로 보지 않고 완료 문구를 띄움",
+     "text": "Status Update 완료. 재조회합니다."
+    }
+   ],
+   "steps": [
+    "실행 중 표시를 띄우고 다시 누르지 못하게 함",
+    "PR_DM_DNM_EDI_CALLOFF_STATUS 를 실행함. 화면의 Div 를 보내지 않아 전체 Division 이 대상임",
+    "52주 안의 STATUS_CODE U, E 행을 Sales Site, SSPM, Project, Incoterms, Sales Plant 순서로 점검함",
+    "6개 상태가 S 이면 STATUS_CODE S, 그 밖은 E 로 저장함",
+    "공통 코드 DM_DNM_EDI_CALLOFF_ITEM_EXCLUDE 로 예외 여부를 넣거나 비우고 COMMIT 함",
+    "이 세션의 오류 기록이 있으면 실패로 돌려줌"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_STATUS_UPDATE"
+   ],
+   "result": [
+    "완료 문구 표시",
+    "Summary, 조회돼 있던 Repair, 마지막 갱신 정보를 다시 조회함",
+    "아래 탭은 그대로 둠"
+   ],
+   "diff": "DM Viewer 는 버튼 없음",
+   "ids": [
+    "TB003"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 삭제",
+   "trigger": "Delete(F9) 버튼",
+   "when": "버튼 권한 DELETE. 메뉴 단위로 판정함",
+   "checks": [
+    {
+     "cond": "아래 그리드가 조회 전용",
+     "action": "항상 알림이 뜨고 지우지 않음",
+     "ids": [
+      "TM009"
+     ]
+    }
+   ],
+   "steps": [
+    "열린 아래 탭의 선택 행 중 신규 행만 지움. 조회 전용이라 여기까지 오지 않음"
+   ],
+   "proc": [],
+   "result": [
+    "변화 없음"
+   ],
+   "diff": "DM Viewer 는 버튼 없음. 삭제 프로그램은 없음",
+   "ids": [
+    "TB004",
+    "TB007",
+    "TB010",
+    "TB015"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 추가(버튼 꺼짐)",
+   "trigger": "Insert 버튼 없음",
+   "when": "화면이 버튼을 끔. INSERT 권한은 등록됨",
+   "checks": [
+    {
+     "cond": "세션 그룹이 SCP Planner",
+     "action": "추가하지 않음",
+     "ids": [
+      "TM008"
+     ]
+    }
+   ],
+   "steps": [
+    "기억한 Repair 행이 없으면 멈춤",
+    "Sales Site 는 Div, Sold-To, Rep Ship-To 를 채움",
+    "SSPM 은 Div, Sales Site, Sold-To, Rep Ship-To, Model 을 채움"
+   ],
+   "proc": [],
+   "result": [
+    "실행되지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TB011",
+    "TB016"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "Sales Site 입력(조회 전용)",
+   "trigger": "Sales Site 셀 입력, 붙여넣기",
+   "when": "그리드를 조회 전용으로 둠",
+   "checks": [
+    {
+     "cond": "신규 행에서 조합한 Sales Site 가 다른 행과 같음",
+     "action": "알리고 Sales Site 를 비움",
+     "ids": [
+      "TM003"
+     ]
+    }
+   ],
+   "steps": [
+    "입력 허용 칸은 10개로 정해 둠. 조회 전용이라 입력이 시작되지 않음",
+    "신규 행은 Sold-To Customer, City 앞 2자리, 다음 3자리를 _ 로 이어 Sales Site 를 만듦",
+    "Country Name 을 비우면 국가, 도시 값을 비움. City Name 을 비우면 도시 코드를 비움"
+   ],
+   "proc": [],
+   "result": [
+    "실행되지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE004",
+    "TE005",
+    "TE006",
+    "TE007"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "SSPM 입력(조회 전용)",
+   "trigger": "SSPM 셀 입력, 붙여넣기",
+   "when": "그리드를 조회 전용으로 둠",
+   "checks": [],
+   "steps": [
+    "입력 허용 칸은 Sales Plant, EDI Incoterms, Active",
+    "신규 행의 Team 을 바꾸면 End Customer, Sales Site 를 비움",
+    "신규 행의 End Customer 를 바꾸면 Sales Site 를 비움"
+   ],
+   "proc": [],
+   "result": [
+    "입력할 수 없어 값이 바뀌지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE008",
+    "TE009",
+    "TE010",
+    "TE011"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "Sales Site 저장(버튼 꺼짐)",
+   "trigger": "Save 버튼 없음",
+   "when": "화면이 버튼을 끔. Sales Site 탭이 열림",
+   "checks": [
+    {
+     "cond": "저장 끝남",
+     "action": "알림",
+     "ids": [
+      "TM011"
+     ]
+    },
+    {
+     "cond": "바뀐 행이 없음",
+     "action": "저장하지 않음",
+     "ids": [
+      "TM012"
+     ]
+    },
+    {
+     "cond": "입력할 수 있는 필수 칸이 비어 있음",
+     "action": "첫 항목을 알리고 멈춤",
+     "msg": [
+      "MSG00429"
+     ]
+    },
+    {
+     "cond": "필수 값이 빈 행이 있음",
+     "action": "되돌리고 문구를 띄움",
+     "text": "필수 입력값을 확인하세요. / Div, Sales Site, Sold-To, Rep Ship-To, Customer Active 입력값을 확인하세요."
+    },
+    {
+     "cond": "저장 실패, 문구 없음",
+     "action": "입력한 값을 남기고 알림",
+     "ids": [
+      "TM010"
+     ]
+    }
+   ],
+   "steps": [
+    "바뀐 행의 값을 칸마다 ^ 로 이어 1번에 보냄",
+    "행마다 Site 이력, 고객 이력을 추가함. 고객 이력 프로그램은 COMMIT 함",
+    "SCM_MST_SITE_CUSTOMER, SCM_MST_SITE 를 수정하거나 추가함",
+    "COMMIT 함"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR"
+   ],
+   "result": [
+    "저장 문구를 띄우고 Sales Site 를 다시 조회함"
+   ],
+   "diff": "",
+   "ids": [
+    "TB012"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "SSPM 저장(버튼 꺼짐)",
+   "trigger": "Save 버튼 없음",
+   "when": "화면이 버튼을 끔. SSPM 탭이 열림",
+   "checks": [
+    {
+     "cond": "저장 성공",
+     "action": "알림",
+     "ids": [
+      "TM011"
+     ]
+    },
+    {
+     "cond": "고친 행이 없음",
+     "action": "저장하지 않음",
+     "ids": [
+      "TM012"
+     ]
+    },
+    {
+     "cond": "입력할 수 있는 필수 칸이 빔",
+     "action": "첫 항목만 알림",
+     "msg": [
+      "MSG00429"
+     ]
+    },
+    {
+     "cond": "필수 값이 빈 행이 있음",
+     "action": "문구를 띄움. 앞 행을 되돌리는 문장 없음",
+     "text": "필수 입력값을 확인하세요. / Div, Project Code, Sales Site, Model 입력값을 확인하세요."
+    },
+    {
+     "cond": "성공 결과가 없음",
+     "action": "저장 프로그램이 결과를 열기 전에 끝나 성공해도 실패로 봄",
+     "ids": [
+      "TM010"
+     ]
+    },
+    {
+     "cond": "SSPM 저장 DB 오류",
+     "action": "오류 문구를 띄움",
+     "ids": [
+      "TR003"
+     ]
+    }
+   ],
+   "steps": [
+    "고친 행의 값을 칸마다 ^ 로 이어 보냄",
+    "행마다 SCM_MST_SITE_ITEM_H 에 이력을 추가함",
+    "Division, Project, Sales Site, Model 이 같은 행을 수정하고 없으면 추가함",
+    "COMMIT 함"
+   ],
+   "proc": [
+    "PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR"
+   ],
+   "result": [
+    "성공이면 저장 문구, SSPM 다시 조회"
+   ],
+   "diff": "",
+   "ids": [
+    "TB017"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Sales Site 셀 팝업",
+   "trigger": "Sales Site 신규 행 더블클릭",
+   "when": "신규 행",
+   "checks": [],
+   "steps": [
+    "Sold-To, Rep Ship-To 는 고객, Team Name 은 Team 팝업을 엶",
+    "조회된 행은 반응 없음"
+   ],
+   "proc": [],
+   "result": [
+    "고른 값을 셀에 넣음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE016"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "SSPM 셀 팝업",
+   "trigger": "SSPM 신규 행 더블클릭",
+   "when": "신규 행",
+   "checks": [],
+   "steps": [
+    "Project Code, Model, Owner 칸에서 팝업을 엶",
+    "행의 Team, End Customer, Sales Site 가 비면 ALL 을 넘김"
+   ],
+   "proc": [],
+   "result": [
+    "고른 값을 행에 채움"
+   ],
+   "diff": "",
+   "ids": [
+    "TE017"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "버튼 대상 그리드",
+   "trigger": "그리드 영역 클릭",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "마지막에 누른 그리드를 Sort, Filter, Excel 대상으로 정함. 처음은 Summary",
+    "아래 영역은 열린 탭의 그리드가 대상임"
+   ],
+   "proc": [],
+   "result": [
+    "Delete 는 누른 그리드와 관계없이 열린 아래 탭에 적용함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE012"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "공통 버튼",
+   "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼",
+   "when": "",
+   "checks": [
+    {
+     "cond": "Condition 저장 성공",
+     "action": "알림",
+     "msg": [
+      "MSG00010"
+     ]
+    },
+    {
+     "cond": "Reset Condition 을 누름",
+     "action": "확인하면 저장된 조건을 지움",
+     "msg": [
+      "MSG00009"
+     ]
+    },
+    {
+     "cond": "Reset Condition 끝남",
+     "action": "알림",
+     "msg": [
+      "MSG00011"
+     ]
+    }
+   ],
+   "steps": [
+    "Condition 은 Div 와 마지막 선택 값(Sender, 구분, Site, Model, 거래처)을 저장함. 날짜 값은 뺌",
+    "Reset Condition 은 저장된 조건만 지움",
+    "Excel 은 대상 그리드를 ErpEdiMaster 이름으로 내려받음"
+   ],
+   "proc": [],
+   "result": [
+    "Reset Condition 뒤 화면 값은 그대로임"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TB001": "화면에서 부르지 않음. Div 는 MyDivision 콤보를 씀",
+  "TB002": "화면에서 부르지 않음. 같은 프로그램을 summary 시트로 부름",
+  "TB005": "화면에서 부르지 않음. SSPM 은 sspm 시트로 저장함",
+  "TB006": "화면에서 부르지 않음. SSPM 은 sspm 시트로 조회함",
+  "TB008": "화면에서 부르지 않음. Repair 는 조회 전용임",
+  "TB014": "화면에서 부르지 않음. Sales Site 는 salesSite 시트로 조회함",
+  "TM005": "조회 기간이 없어 쓰지 않는 상수",
+  "TM006": "기간 3년 확인용 상수. 쓰는 곳 없음",
+  "TR001": "SCM0001_GET_DIVISION 을 부르지 않음",
+  "SCM0001_GET_DIVISION": "Div 는 MyDivision 콤보를 씀. 부르는 곳 없음"
+ },
+ "grids": {
+  "summary": {
+   "title": "Summary",
+   "summary": [
+    "행 1건은 Division, EDI Sender",
+    "조회 전용",
+    "EDI Sender Name 순서"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "EDI_SENDER_NAME"
+     ],
+     "rule": ""
+    },
+    {
+     "name": "건수",
+     "edit": "입력 불가",
+     "columns": [
+      "GSCM_MASTER_DATA",
+      "SUCCESS",
+      "EXCEPTION_DATA"
+     ],
+     "rule": "품목, 거래처, 점검 상태가 같은 EDI 를 1건으로 셈. 더블클릭하면 Repair 조회"
+    }
+   ],
+   "notes": {
+    "GSCM_MASTER_DATA": "STATUS_CODE U, E. 예외 제외",
+    "SUCCESS": "STATUS_CODE S. 예외 제외",
+    "EXCEPTION_DATA": "EXCEPTION_FLAG Y"
+   },
+   "unused": ""
+  },
+  "repair": {
+   "title": "Repair",
+   "summary": [
+    "화면 제목은 List of SCM Master Data Requiring Maintenance",
+    "행 1건은 EDI 품목, 거래처, 점검 상태 조합",
+    "조회 전용",
+    "EDI Sender Code, Last Update 순서"
+   ],
+   "groups": [
+    {
+     "name": "EDI 값",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "EDI_SENDER_NAME",
+      "EDI_SENDER_CODE",
+      "CUST_UNLOADING_POINT",
+      "CUST_PLANT",
+      "CUST_ITEM_ID"
+     ],
+     "rule": "고객이 보낸 값"
+    },
+    {
+     "name": "ERP 값",
+     "edit": "입력 불가",
+     "columns": [
+      "ERP_SOLDTO",
+      "ERP_SHIPTO",
+      "ERP_ITEM_ID"
+     ],
+     "rule": "아래 탭 조회 조건으로 씀"
+    },
+    {
+     "name": "Sales Site 점검",
+     "edit": "입력 불가",
+     "columns": [
+      "GSCM_SALES_SITE_ID",
+      "ACTIVE_SS"
+     ],
+     "rule": "더블클릭하면 Sales Site 탭. 없으면 확인필요"
+    },
+    {
+     "name": "SSPM 점검",
+     "edit": "입력 불가",
+     "columns": [
+      "GSCM_SSPM",
+      "GSCM_SSPM_INCOTERMS",
+      "ACTIVE_SSPM",
+      "PROJECT_STATUS",
+      "PLANT_SITE_STATUS"
+     ],
+     "rule": "더블클릭하면 SSPM 탭. 없으면 확인필요"
+    },
+    {
+     "name": "상태, 이력",
+     "edit": "입력 불가",
+     "columns": [
+      "ERP_STATUS",
+      "INPUT_DATE",
+      "EXCEPTION_FLAG",
+      "LAST_UPDATE_DATE",
+      "EXCEPTION_DATE"
+     ],
+     "rule": "더블클릭하면 SSPM 탭"
+    }
+   ],
+   "notes": {
+    "ACTIVE_SS": "점검이 S 이면 Y",
+    "GSCM_SSPM": "ACTIVE_SSPM 과 같은 SSPM_STATUS 로 판정",
+    "GSCM_SSPM_INCOTERMS": "점검이 S 이면 SSPM 의 Incoterms",
+    "PROJECT_STATUS": "40 만 표시. 점검이 S 이면 Project Code",
+    "PLANT_SITE_STATUS": "점검이 S 이면 Plant Site ID",
+    "INPUT_DATE": "EDI 수신일 중 최근 값"
+   },
+   "unused": ""
+  },
+  "salesSite": {
+   "title": "Sales Site",
+   "summary": [
+    "행 1건은 Sales Site, Sold-To, Ship-To",
+    "조회 전용",
+    "빨간 점은 Div, Sales Site, Sold-To, Rep Ship-To, Site Active, Customer Active",
+    "컬럼 메타 조회에 Division 을 보내지 않음"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "SSCM_SITE_ID",
+      "REP_SOLDTO_CODE",
+      "REP_SHIPTO_CODE"
+     ],
+     "rule": "Sold-To, Rep Ship-To 는 신규 행 고객 팝업 대상"
+    },
+    {
+     "name": "입력 허용으로 정한 값",
+     "edit": "조회 전용이라 입력 불가",
+     "columns": [
+      "END_CUSTOMER",
+      "SOLDTO_CUSTOMER",
+      "COMPANY_ID",
+      "VMI_YN",
+      "SITE_VALID_YN",
+      "CUSTOMER_VALID_YN",
+      "REP_YN",
+      "COUNTRY_NAME",
+      "CITY_NAME",
+      "SHIP_PLAN_AUTO"
+     ],
+     "rule": "소스에 입력 허용 10칸으로 적혀 있음"
+    },
+    {
+     "name": "이력",
+     "edit": "입력 불가",
+     "columns": [
+      "LAST_UPDATE_DATE",
+      "LAST_UPDATED_BY"
+     ],
+     "rule": "SCM_MST_SITE 의 값"
+    }
+   ],
+   "notes": {
+    "END_CUSTOMER": "40 은 acer 로 고정",
+    "SHIP_PLAN_AUTO": "SCM_MST_SITE.ATTRIBUTE2",
+    "SITE_VALID_YN": "SCM_MST_SITE.VALID_YN",
+    "CUSTOMER_VALID_YN": "SCM_MST_SITE_CUSTOMER.VALID_YN"
+   },
+   "unused": ""
+  },
+  "sspm": {
+   "title": "SSPM",
+   "summary": [
+    "행 1건은 Sales Site, Project, Model",
+    "조회 전용",
+    "Division 별로 컬럼이 다름",
+    "REPORT_GROUP7, REPORT_GROUP8, OS_CORP, CONTRIBUTION_TYPE 은 Division 지정이 없음. 표시 여부 미확인"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "SCM_SITE_ID",
+      "PROJECT_CODE",
+      "PROJECT_NAME",
+      "ITEM_ID"
+     ],
+     "rule": "Sales Site, Project 는 81 계열, 82 만 표시"
+    },
+    {
+     "name": "담당, 거래처",
+     "edit": "입력 불가",
+     "columns": [
+      "DEPT_ID",
+      "DEPT_ID2",
+      "CUST_GROUP",
+      "END_CUSTOMER",
+      "END_CUSTOMER40",
+      "OWNER",
+      "USER_ID",
+      "SOLDTO_CODE",
+      "SHIPTO_CODE"
+     ],
+     "rule": "Sold-To, Rep Ship-To 는 REP_YN 이 Y 인 고객"
+    },
+    {
+     "name": "품목",
+     "edit": "입력 불가",
+     "columns": [
+      "ITEM_TYPE",
+      "CELL_TYPE",
+      "ITEM_CLASS_NAME",
+      "ITEM_NAME",
+      "PRODUCTION_PROCESS",
+      "NICK_NAME"
+     ],
+     "rule": "품목 대표 정보. Product Group, Production Process 는 40 만 표시"
+    },
+    {
+     "name": "81 계열 환산",
+     "edit": "입력 불가",
+     "columns": [
+      "CELL_PER_CAR",
+      "CELL_PER_MODULE",
+      "MODULE_PER_CAR"
+     ],
+     "rule": ""
+    },
+    {
+     "name": "입력 허용으로 정한 값",
+     "edit": "조회 전용이라 입력 불가",
+     "columns": [
+      "SALES_PLANT",
+      "EDI",
+      "VALID_YN"
+     ],
+     "rule": "소스에 입력 허용 3칸과 노란 칸 처리가 있음. 캡처의 Sales Plant 는 흰색"
+    },
+    {
+     "name": "판매 조건",
+     "edit": "입력 불가",
+     "columns": [
+      "SALES_COMPANY",
+      "BPMS_EXIST",
+      "CURRENCY",
+      "EDI_LT",
+      "VMI_LT"
+     ],
+     "rule": ""
+    },
+    {
+     "name": "조회 값이 없는 컬럼",
+     "edit": "입력 불가",
+     "columns": [
+      "CELL_TYPE_81",
+      "CELL_TYPE_82",
+      "KWH",
+      "CATHODE_MATERIALS",
+      "PARTIAL_PLAN_YN",
+      "REPORT_GROUP1",
+      "REPORT_GROUP2",
+      "REPORT_GROUP3",
+      "REPORT_GROUP4",
+      "REPORT_GROUP6",
+      "REPORT_GROUP7",
+      "REPORT_GROUP8",
+      "OS_CORP",
+      "CONTRIBUTION_TYPE"
+     ],
+     "rule": "조회 프로그램이 돌려주지 않아 빈 칸"
+    },
+    {
+     "name": "40 보고 값",
+     "edit": "입력 불가",
+     "columns": [
+      "ATTRIBUTE4",
+      "ATTRIBUTE5"
+     ],
+     "rule": "40 만 표시"
+    },
+    {
+     "name": "이력",
+     "edit": "입력 불가",
+     "columns": [
+      "LAST_UPDATE_DATE",
+      "LAST_UPDATED_BY"
+     ],
+     "rule": "SCM_MST_SITE_ITEM 의 값"
+    }
+   ],
+   "notes": {
+    "DEPT_ID": "부서 코드. 40 은 DEPT_ID2 부서 이름",
+    "OWNER": "사용자 이름. USER_ID 는 사용자 ID",
+    "CURRENCY": "저장 프로그램이 함께 저장함",
+    "EDI": "81 계열만 표시. SCM_MST_SITE_ITEM.ATTRIBUTE6",
+    "VMI_LT": "SCP_VMI_LT. 값이 없으면 0",
+    "ATTRIBUTE4": "국가 이름",
+    "MODULE_PER_CAR": "Cell/Car 를 Cell/Module 로 나눈 정수"
+   },
+   "unused": ""
+  }
+ }
+}

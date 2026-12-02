@@ -111,6 +111,15 @@ export function persistRespSamples(texts: string[], file: string): string[] {
   if (changed) { try { fs.writeFileSync(file, JSON.stringify(store, null, 1)); } catch { /* 쓰기 실패 = 이번 원천만 사용 */ } }
   return Object.entries(store).map(([k, v]) => `${k}:200 응답=${v.body}`);
 }
+/** T780(2026-12-01 SCP0028 MSG00031·MSG00284 4행 'main/SAVE 실제 응답 표본 없음'): crud 시험이 남긴 저장 왕복 기록(_save_obs.json · 실제 서버 응답)도 표본 원천 —
+ *  저장 시험(@verify)은 팝업 시험(@trace) 뒤에 돌아 그 실행의 증거 문구에는 아직 응답이 없다. 다른 화면 기록·200 아닌 응답은 쓰지 않는다 */
+export function saveObsTexts(file: string, menu: string): string[] {
+  try {
+    const o = JSON.parse(fs.readFileSync(file, 'utf8')) as { menu?: string; calls?: { sheet: string; btn: string; status: number; res?: string }[] };
+    if ((o.menu || '').toUpperCase() !== menu.toUpperCase()) return [];
+    return (o.calls || []).filter(c => c.status === 200 && (c.res || '').startsWith('{') && !(c.res || '').includes('E2E-FAKE')).map(c => `${c.sheet}/${c.btn}:200 응답=${c.res}`);
+  } catch { return []; }
+}
 function balanced(t: string, st: number): string {
   if (t[st] !== '{') return '';
   let d = 0; let inS = false; let esc = false;
@@ -166,6 +175,7 @@ export function runtimeEditAtoms(cond: string): { flag: string; cols: { col: str
   let flag = ''; const cols: { col: string; val: string }[] = [];
   for (const q of parts) {
     let m = /^RAW\(\s*\w+\s*==\s*CAppSetting\.Flag(\w)\s*\)$/.exec(q); if (m) { flag = m[1]; continue; }
+    m = /^COL\(CRUD_TYPE\)\s*==\s*"([IMUD])"$/.exec(q); if (m) { flag = m[1]; continue; }  // T781: 사실 추출이 행 상태 비교를 COL(CRUD_TYPE)=="M" 으로 적는 판(종전 RAW(action == CAppSetting.FlagM))
     m = /^COL\((\w+)\)\s*==\s*"([^"]*)"$/.exec(q); if (m) { cols.push({ col: m[1], val: m[2] }); continue; }
     return null;
   }

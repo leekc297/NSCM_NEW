@@ -1,0 +1,133 @@
+{
+  "id": "20261130225442_SELF",
+  "at": "2026-11-30T22:54:42+09:00",
+  "ms": 1796046882505,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/verify_query/verify_query.py|checkrepro파일에spool이없어결과를손으로복사해회신함repro는조",
+  "title": "사용자 지시 R315 같은 문제: tools/Analysis/verify_query/verify_query.py:837 CHECK, REPRO 파일에 SPOOL 이 없어 결과를 손으로 복사해 회신함. REPRO 는 조회 재실행 최대 8건이 DECLARE 블록 1개라 중간에 멈추면 ",
+  "evidence": "규칙 R315 \"로컬, 사내에서 시험한 케이스를 클라우드에서 다시 실행할 SQL 생성기는 종류별 일괄 실행 파일과 케이스별 결과 증빙 파일 추출을 함께 만들고, 한 케이스가 오류여도 다음 케이스로 진행하며 멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀\" (원래 지시 2026-11-30 21:23 \"오늘 로컬 오라클에서의 작업의 항목으로 내일 클라우드에서 종류별로 1.건너뜀, 2.오류, 3.알림에 대한 케이스별 실행을 하고 결과에 대한 증빙을 추출할 예정입니다. 이를 위해서 클라우드에서 일괄 실행할 수 있는 쿼리를 생성해주세요. 지금 생성해도 되고 아니면 22시 이후 실행 하고 결\") · tools/Analysis/verify_query/verify_query.py:837 io.open(path, 'w', encoding='utf-8', newline='\\n').write(head.rstrip() + '\\n-- 본문 지문 ' + h + '\\nSET DEFINE OFF\\nSET SERVEROUTPUT ON SIZE UNLIMITED\\n\\n' + body)",
+  "targets": [
+    "tools/Analysis/verify_query/verify_query.py"
+  ],
+  "before_after": "write_if_changed 머리에 SPOOL <파일 이름>.log, 끝에 SPOOL OFF 를 넣고 CHECK, REPRO 를 순서대로 부르는 일괄 실행 파일 1개를 추가함. repro_sql 은 호출마다 블록을 나누고 끝난 R 번호를 건너뛰게 함. 호출별 EXCEPTION, ROLLBACK 과 VQ 줄 형식은 그대로 둠. run_sql.py:34 는 SPOOL 줄을 무시하므로 사내 실행 확인에 영향 없음. 같은 본문 지문이면 옛 파일을 다시 쓰므로 머리를 바꿀 때 옛 판 재사용을 막아야 함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/verify_query/verify_query.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T16:44:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T16:45:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:39:05), 정의 정합 통과 · 백업 태그 20261201_self1644"
+    },
+    {
+      "at": "2026-12-01T16:45:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T17:08:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:08:39+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체는 같은 묶음 지시(다른 안 4건 반영 중)로 실행하지 않음. 웹뷰 파일이 아니라 t)"
+    },
+    {
+      "at": "2026-12-01T17:08:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 → 반영 뒤: python -u verify_query.py selftest PASS 26건 ALL PASS → PASS 37건 ALL PASS(추가 11건). node t_vq_route.js ALL PASS → ALL PASS('PASS verify_query.py selftest' 포함). 사내 ZIOUI1 SSP0046 REPRO 4호출(2026-12-01 16:51~16:53 무렵, Doc 파일은 만들지 않음): 'targets 4 len 19261 maxline 566 lint []', '1) full 4.4s  · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/make_docs.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T16-45-34_20261130225442SELF_claude_orch.log",
+      "sec": 435,
+      "costUsd": 1.863917,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/verify_query/verify_query.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:15:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:08:33+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "로컬, 사내에서 시험한 케이스를 클라우드에서 다시 실행할 SQL 생성기는 종류별 일괄 실행 파일과 케이스별 결과 증빙 파일 추출을 함께 만들고, 한 케이스가 오류여도 다음 케이스로 진행하며 멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀 규칙을 tools/Analysis/verify_query/verify_query.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R315|tools/Analysis/verify_query/verify_query.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796111057577,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796111133442,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체는 같은 묶음 지시(다른 안 4건 반영 중)로 실행하지 않음. 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 node tools/VibeManager/test/t_vq_route.js 실행: 반영 전 ALL PASS, 반영 뒤 ALL PASS",
+      "status": "closed",
+      "at": "2026-12-01T16:52:57+09:00",
+      "closedAt": "2026-12-01T17:15:05+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:08:33+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T16:52:57+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1644",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796112519205,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체는 같은 묶음 지시(다른 안 4건 반영 중)로 실행하지 않음. 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 node tools/VibeManager/test/t_vq_route.js 실행: 반영 전 ALL PASS, 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/verify_query/verify_query.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: python -u verify_query.py selftest PASS 26건 ALL PASS → PASS 37건 ALL PASS(추가 11건). node t_vq_route.js ALL PASS → ALL PASS('PASS verify_query.py selftest' 포함). 사내 ZIOUI1 SSP0046 REPRO 4호출(2026-12-01 16:51~16:53 무렵, Doc 파일은 만들지 않음): 'targets 4 len 19261 maxline 566 lint []', '1) full 4.4s err []', VQ|R1~R4 OK, 'VQ|END|재실행 끝'. 머리와 R1 만 실행 뒤 state 'VQ|SSP0046|915d4e|1|minyonglee1', 전체 다시 실행 '[끝남, 건너뜀] R1 PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST', R2~R4 OK, 'VQ|END|재실행 끝', state end None. CR 0, 0x08 0. 첫 사내 실행은 115초 제한에 걸려 출력 없이 끊김. 블록별로 다시 재니 R1 39.3초(그 뒤 3.2초), 오류 0건",
+    "note": "미실행: run_all.js 전체, SQL*Plus 또는 SQL Developer 의 SPOOL 저장과 RUN 파일 실행, 클라우드 실행, 호출 오류와 취소(ORA-01013) 때의 동작, V_DONE 직접 입력. 접속이 끊긴 뒤의 건너뛰기는 자동이 아님(DB 테이블을 만들지 않으려고 V_DONE 에 손으로 적는 방식). 취소한 호출이 있으면 VQ|END 대신 '[남음] R 번호' 를 출력함. 오류로 끝난 호출은 끝난 것으로 보고 건너뜀. 전부 끝나면 상태를 지움. before_after 에 없으나 같은 파일에서 함께 고친 것: 회신 해석 last_run, run_blocks 시작 때 CLIENT_INFO 초기화, 회신 글 실행 안내 줄, SPOOL 줄 잘림 방지 SET LINESIZE 32767 등. write_if_changed 를 같이 쓰는 FIX_GRANT 파일에도 SPOOL 이 들어감. 115초에 끊긴 실행이 남긴 DB 세션(SID 880, 16:51 무렵 ACTIVE)의 종료는 미확인. 시험용 임시 파일 vq_patch.py, vq_live.py, vq_time.py 가 C:/Users/LG/AppData/Local/Temp 에 남음",
+    "followups": []
+  },
+  "snap": "prop_20261130225442_SELF"
+}

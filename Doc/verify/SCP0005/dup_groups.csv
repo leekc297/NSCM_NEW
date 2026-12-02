@@ -1,22 +1,24 @@
 ﻿row_id,rep_row_id,source,rule_id,key,why
 T-6024581a,T-6024581a,TRACE,E4,E4|MSG:MSG00004|cs:SCP0005_DistributionRoute.cs:801|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-17cf8eb8,T-6024581a,ASIS,E4,E4|MSG:MSG00004|cs:SCP0005_DistributionRoute.cs:801|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
-T-6b08ef96,T-6024581a,TRACE,E4,E4|MSG:MSG00004|cs:SCP0005_DistributionRoute.cs:801|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 T-ece1c98b,T-ece1c98b,TRACE,E4,E4|MSG:MSG00043|cs:SCP0005_DistributionRoute.cs:813|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-3134fc3e,T-ece1c98b,ASIS,E4,E4|MSG:MSG00043|cs:SCP0005_DistributionRoute.cs:813|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
-T-f048d4a9,T-ece1c98b,TRACE,E4,E4|MSG:MSG00043|cs:SCP0005_DistributionRoute.cs:813|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 T-2c4e7c8a,T-2c4e7c8a,TRACE,E4,E4|MSG:MSG00265|cs:SCP0005_DistributionRoute.cs:381|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-4a0b6271,T-2c4e7c8a,ASIS,E4,E4|MSG:MSG00265|cs:SCP0005_DistributionRoute.cs:381|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
-T-e19b6757,T-2c4e7c8a,TRACE,E4,E4|MSG:MSG00265|cs:SCP0005_DistributionRoute.cs:381|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 T-6a512ae5,T-6a512ae5,TRACE,E4,E4|MSG:MSG00209|cs:SCP0005_DistributionRoute.cs:1007|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-3e95d2be,T-6a512ae5,ASIS,E4,E4|MSG:MSG00209|cs:SCP0005_DistributionRoute.cs:1007|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
-T-dba493fd,T-6a512ae5,TRACE,E4,E4|MSG:MSG00209|cs:SCP0005_DistributionRoute.cs:1007|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-a6608be1,V-a6608be1,CONFIRMED,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-5bd3f821,V-a6608be1,DEFECT,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-f853f3e7,V-f853f3e7,CONFIRMED,H7,H7|T:excel download 양식(공통 모듈)|def:DM-C7|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-8bcaae64,V-f853f3e7,DEFECT,H7,H7|T:excel download 양식(공통 모듈)|def:DM-C7|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-a78e9099,V-a78e9099,CONFIRMED,K1,K1|T:그리드 필터(f4)|def:DM-P6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-7211c6e0,V-a78e9099,DEFECT,K1,K1|T:그리드 필터(f4)|def:DM-P6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-612b1d63,V-612b1d63,CONFIRMED,K3,K3|T:그리드 ctrl+클릭 다중 선택(version 팝업 포함)|def:DM-116|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-f426f87d,V-612b1d63,DEFECT,K3,K3|T:그리드 ctrl+클릭 다중 선택(version 팝업 포함)|def:DM-116|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-0267c043,V-0267c043,CONFIRMED,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-d0aba9f6,V-0267c043,DEFECT,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-6905735e,V-6905735e,CONFIRMED,K3,K3|T:그리드 헤더 클릭|def:DM-176|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-9cf6606f,V-6905735e,DEFECT,K3,K3|T:그리드 헤더 클릭|def:DM-176|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-7dfaea7f,V-7dfaea7f,CONFIRMED,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-bc4dde6f,V-7dfaea7f,DEFECT,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-b454a7b3,V-b454a7b3,CONFIRMED,B4,B4|T:active 관리 마스터 기반 조회조건(end customer·sold to·sales site·model/nickname)|def:DM-211|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
@@ -25,8 +27,8 @@ V-9b7f9fbb,V-9b7f9fbb,CONFIRMED,H6,H6|T:from city 검색 버튼|def:SCPSSP-4|,�
 V-fe802ac0,V-9b7f9fbb,DEFECT,H6,H6|T:from city 검색 버튼|def:SCPSSP-4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-a2137b7c,V-a2137b7c,CONFIRMED,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
 V-82f2fbc5,V-a2137b7c,DEFECT,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
-EG-2b5a2da5,EG-2b5a2da5,RULE_SCREEN,F4,AI:EG-2b5a2da5,"LLM 같은 확인 판단(dedup_screen): 두 행은 대상(PKG_SCP0005 콤보 SQL 실존), 방법(소스·메타 정적 점검), 기대(TB_FX_* 참조 0 · ATTRIBUTE9 = 실존 콤보 SQL_ID)가 모두 같은 중복 행이다."
-EG-998f18d0,EG-2b5a2da5,RULE_SCREEN,F4,AI:EG-2b5a2da5,"LLM 같은 확인 판단(dedup_screen): 두 행은 대상(PKG_SCP0005 콤보 SQL 실존), 방법(소스·메타 정적 점검), 기대(TB_FX_* 참조 0 · ATTRIBUTE9 = 실존 콤보 SQL_ID)가 모두 같은 중복 행이다."
+EG-2b5a2da5,EG-2b5a2da5,RULE_SCREEN,F4,AI:EG-2b5a2da5,"LLM 같은 확인 판단(dedup_screen): 대상(콤보 SQL 실존 PKG_SCP0005), 조건(소스·메타 정적 점검), 기대 결과가 모두 같아 한 번의 정적 점검으로 확인된다."
+EG-998f18d0,EG-2b5a2da5,RULE_SCREEN,F4,AI:EG-2b5a2da5,"LLM 같은 확인 판단(dedup_screen): 대상(콤보 SQL 실존 PKG_SCP0005), 조건(소스·메타 정적 점검), 기대 결과가 모두 같아 한 번의 정적 점검으로 확인된다."
 EG-09469e15,EG-09469e15,RULE_SCREEN,H6,AI:EG-09469e15,"LLM 같은 확인 판단(dedup_screen): Both rows check OK → CLOSE button order on the same SCM0002_CitybyCountry popup opened in search-condition mode (btnFromSrch/btnToSrch), with the same expected result."
 EG-b395018a,EG-09469e15,RULE_SCREEN,H6,AI:EG-09469e15,"LLM 같은 확인 판단(dedup_screen): Both rows check OK → CLOSE button order on the same SCM0002_CitybyCountry popup opened in search-condition mode (btnFromSrch/btnToSrch), with the same expected result."
 EG-10f493b6,EG-10f493b6,RULE_SCREEN,H6,AI:EG-10f493b6,"LLM 같은 확인 판단(dedup_screen): Both rows check No. column width (41px) on the same popup opened in search-condition mode, with the same expected result."

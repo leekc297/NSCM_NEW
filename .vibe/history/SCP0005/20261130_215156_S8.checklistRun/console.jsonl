@@ -1,0 +1,31 @@
+{"t":1796043116346,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SCP0005 --no-docs\n","cls":"cmd"}}
+{"t":1796043116600,"m":{"type":"out","stream":"task","text":"[작업 1/2] CheckList 전체(run_verify)\n","cls":""}}
+{"t":1796043116603,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SCP0005\n","cls":""}}
+{"t":1796043168987,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 21:51:56 · 52.1s · rc=1\n","cls":""}}
+{"t":1796043168988,"m":{"type":"out","stream":"task","text":"[selfcheck] full · 52.0초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 1(신규 1) · selftest JS 40개·PY 88개 실행(DB 필요 4개 미실행)\n","cls":""}}
+{"t":1796043168988,"m":{"type":"out","stream":"task","text":"  [신규 실패] GEN_SMOKE: check.js BLOCK = 기대 건수 이하(새 BLOCK 코드 0) 실측 {\"MS1\":1} · 기대 {} · 늘어난 코드 MS1: AS-IS 메시지 ID 그대로 사용: MSG00097 — AS-IS '권한을 가진 Division이 없습니다.' / TO-BE MSG00097 \n","cls":""}}
+{"t":1796043168988,"m":{"type":"out","stream":"task","text":"[selfcheck] FAIL — 실행 투입 금지(위 항목 수정 뒤 다시) → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796043168988,"m":{"type":"out","stream":"task","text":"[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)\n","cls":""}}
+{"t":1796043168988,"m":{"type":"out","stream":"task","text":"[INFO] 엔진 변경 게이트 차단 — 이 화면의 결과 봉투·실행 모드 기록은 바꾸지 않음\n","cls":""}}
+{"t":1796043168997,"m":{"type":"out","stream":"task","text":"[시간] checklist:측정(전체) · 시작 21:51:56 · 52.4초 · rc=3\n","cls":""}}
+{"t":1796043168998,"m":{"type":"out","stream":"task","text":"[작업 2/2] 미검증 분류(unverified_resolve)\n","cls":""}}
+{"t":1796043169000,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\unverified_resolve.py SCP0005\n","cls":""}}
+{"t":1796043169100,"m":{"type":"out","stream":"task","text":"== 미검증 해소 1단계(분류·자동 재측정) SCP0005 · 라운드 3 · 2026-11-30 21:52:49 ==\n","cls":""}}
+{"t":1796043169101,"m":{"type":"out","stream":"task","text":"[INFO] 미검증 해소 보완 2026-11-27 13:33 · CheckList 재수행 전(보완 전 건수는 표시하지 않음, 재수행 뒤 표시) · 원장 2026-11-27 13:29\n","cls":""}}
+{"t":1796043169104,"m":{"type":"out","stream":"task","text":"[세부 1/3] 분류: 보완 전 원장이라 건수 표시 생략(행 목록 unverified_triage.csv)\n","cls":""}}
+{"t":1796043169106,"m":{"type":"out","stream":"task","text":"[세부 2/3] 자동 재측정\n","cls":""}}
+{"t":1796043169135,"m":{"type":"out","stream":"task","text":"[INFO] 결정 목록·AS-IS 시간초과·결정 집계 29행 → 담당 결정(권장안 적용 대상, 처리 대상에서 뺌)\n","cls":""}}
+{"t":1796043169185,"m":{"type":"out","stream":"task","text":"[세부 3/3] 기록: 보완 전 원장이라 건수 표시 생략, 건수는 CheckList 재수행 뒤 표시\n","cls":""}}
+{"t":1796043169189,"m":{"type":"out","stream":"task","text":"@@LINK 📋 미검증 분류|C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\unverified_triage.md\n","cls":""}}
+{"t":1796043169189,"m":{"type":"out","stream":"task","text":"[INFO] 보완 뒤 CheckList 재수행 전. 남은 건수는 CheckList 재수행 뒤 표시\n","cls":""}}
+{"t":1796043169199,"m":{"type":"out","stream":"task","text":"[시간] checklist:미검증 분류 · 시작 21:52:48 · 0.2초 · rc=0\n","cls":""}}
+{"t":1796043169202,"m":{"type":"out","stream":"task","text":"[INFO] 미검증 35행 · 처리 대상 5 · 사람 확인 0 · 결정 목록 31 · 보완 대기 0 · 집계 3\n","cls":""}}
+{"t":1796043169213,"m":{"type":"out","stream":"task","text":"■ 종료 exit 3, 로그 .vibe\\logs\\2026-11-30T21-51-56_SCP0005_1_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"bad"}}
+{"t":1796043169226,"m":{"type":"out","stream":"task","text":"✖ 실패 원인(로그의 [FAIL]/[ERROR] 줄):\n   [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)\n","cls":"bad"}}
+{"t":1796043169226,"m":{"type":"chat","role":"meta","text":"✖ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 실패 (exit 3)\n[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)\n로그: .vibe\\logs\\2026-11-30T21-51-56_SCP0005_1_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"}}
+{"t":1796043169304,"m":{"type":"fb","state":"step","id":1,"no":1,"status":"FAIL","code":3,"sec":54,"repairs":0}}
+{"t":1796043169408,"m":{"type":"out","stream":"task","text":"✖ [1/2] 1. CheckList 측정 — FAIL (exit 3) · 54s\n","cls":"bad"}}
+{"t":1796043169410,"m":{"type":"fb","state":"step","id":1,"no":2,"status":"NOT_RUN"}}
+{"t":1796043169414,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)' FAIL · 완료 0단계 · 54s\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)\n   → Doc\\gen\\SCP0005\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796043169414,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)"}}
+{"t":1796043169421,"m":{"type":"fb","state":"end","id":1,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)' FAIL · 완료 0단계 · 54s","sec":54}}

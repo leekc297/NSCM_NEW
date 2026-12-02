@@ -1,0 +1,61 @@
+{
+ "id": "SYS0019",
+ "name": "Batch Log",
+ "menuPath": "Admin > System > Batch Log (메뉴 ID SCM0016)",
+ "route": "admin/system/batch-log",
+ "asisId": "SCM0016",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 16:13",
+ "fp": "313d4112e65d851d",
+ "captures": [
+  {
+   "file": "captures/SYS0019.png",
+   "from": "Doc/UserManual/SYSTEM/captures/SYS0019.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/admin/src/pages/batch-log/batch-log.constants.ts",
+  "nscm-fe/features/admin/src/pages/batch-log/BatchLog.module.scss",
+  "nscm-fe/features/admin/src/pages/batch-log/BatchLog.tsx",
+  "nscm-fe/features/admin/src/pages/batch-log/components/BatchHistGrid.tsx",
+  "nscm-fe/features/admin/src/pages/batch-log/components/BatchLogForm.tsx",
+  "nscm-fe/features/admin/src/pages/batch-log/components/BatchLogGrid.tsx",
+  "nscm-fe/features/admin/src/pages/batch-log/components/BatchStepGrid.tsx",
+  "nscm-fe/features/admin/src/pages/batch-log/index.ts",
+  "nscm-fe/features/admin/src/pages/batch-log/useBatchLogStore.ts",
+  "nscm-fe/features/admin/src/pages/batch-log/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/admin/src/pages/batch-log",
+ "docs": [
+  "Doc/asisfacts/screens/SCM0016/SCM0016_summary.md",
+  "Doc/asislive/SCM0016/latest.json",
+  "Doc/verify/SCM0016/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/SYS0019/facts/procs/PKG_SCM0016.P_SCM0016_GET_BATCH_LOG.sql",
+  "Doc/UIDesign/SYS0019/facts/procs/PKG_SCM0016.P_SCM0016_GET_BATCH_LOG_HIST.sql",
+  "Doc/UIDesign/SYS0019/facts/procs/PKG_SCM0016.P_SCM0016_GET_BATCH_STEP_INFO.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/SYSTEM/content/SYS0019.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 7,
+  "E": 2,
+  "S": 4,
+  "B": 2,
+  "M": 1,
+  "L": 3
+ },
+ "tobeCounts": {
+  "W": 3,
+  "B": 3,
+  "G": 3,
+  "E": 8
+ },
+ "wiring": 3,
+ "noSource": []
+}

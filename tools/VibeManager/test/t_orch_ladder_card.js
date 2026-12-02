@@ -41,5 +41,19 @@ for (const lang of ['ko', 'en']) {
   chk(`${lang}: 실행 시각 = fmtD 형식(MM-DD 자르기 없음)`, o2.includes(', ' + fmtD('2026-11-26T02:41:21+09:00') + '</span>') && !o2.includes(', 11-26 02:41<'), fmtD('2026-11-26T02:41:21+09:00'));
   const o3 = ce({ proposal: 'P', effAt: '', targetMin: 30, runsAfter: [], note: '실측 대기: 효력 뒤 CheckList 0건' });
   chk(`${lang}: 효력 뒤 0건 = 사유 줄 1개`, (o3.match(/class="vs-kv"/g) || []).length === 1 && o3.includes('실측 대기: 효력 뒤 CheckList 0건') && ce(null) === '');
+  // 개선안 20261130154212_SELF_2(R305): 승인된 안의 카드 meta 줄과 상세에 대기 사유, 다음 시도 시각
+  const wm = new Function('esc', 'KO', `${dfSnip}\nfunction dtm(s){ return fmtD(s); }\nconst p2=n=>String(n).padStart(2,'0');\n${['hhmm', 'prWaitInfo', 'prWaitMeta', 'prWaitDet'].map(n => fnSrc(js, n)).join('\n')}; return { hhmm, meta: prWaitMeta, det: prWaitDet };`)(esc, ko);
+  const pp = fnSrc(js, 'paintProp') || js; chk(`${lang}: paintProp 이 meta 줄과 상세 대기 줄에 그림`, /\+prWaitMeta\(x\)\+/.test(pp) && /prWaitDet\(x\)/.test(pp));
+  const soon = Date.now() + 3600000, past = Date.now() - 3600000; const none = ko ? '대기 사유 기록 없음' : 'no wait reason recorded', late = ko ? ' 지남' : ' overdue';
+  for (const status of ['pending', 'apply-failed']) {
+    const x = { status, approvedWait: { why: '다른 조치 <중>', nextMs: soon } }; const m = wm.meta(x);
+    chk(`${lang} ${status}: meta 줄 사유와 다음 시도 시:분, 시각 title`, m.includes('다른 조치 &lt;중&gt;') && m.includes('>' + (ko ? '다음 시도 ' : 'next try ') + wm.hhmm(soon) + '<') && /class="pr-next" title="[^"]*\d\d:\d\d"/.test(m), m);
+    chk(`${lang} ${status}: 상세 대기 줄`, wm.det(x).includes('다른 조치 <중> · ') && wm.det(x).includes(wm.hhmm(soon)));
+    chk(`${lang} ${status}: 지난 시각 표시`, wm.meta({ status, approvedWait: { why: 'a', nextMs: past } }).includes(wm.hhmm(past) + late));
+    const e = { status, approvedWait: { by: '사용자', ms: 1 } }; chk(`${lang} ${status}: 값 없음 = 기록 없음 문구`, wm.meta(e).includes(none) && wm.det(e).includes(none) && !wm.meta(e).includes('NaN'));
+    chk(`${lang} ${status}: why 없으면 waitNote`, wm.meta({ status, waitNote: 'W1', approvedWait: {} }).includes('W1'));
+  }
+  chk(`${lang}: 80자 넘는 사유 = 줄임, 전체는 title`, (m => m.includes('title="' + 'x'.repeat(200) + '"') && m.includes('x'.repeat(80) + '…<'))(wm.meta({ status: 'pending', approvedWait: { why: 'x'.repeat(200), nextMs: soon } })));
+  chk(`${lang}: 승인 대기 아님 = meta 없음, pending waitNote 는 종전대로 상세에만`, wm.meta({ status: 'pending', waitNote: 'W' }) === '' && wm.det({ status: 'pending', waitNote: 'W' }) === 'W' && wm.det({ status: 'apply-failed', waitNote: 'W' }) === '' && wm.meta({ status: 'applied', approvedWait: { why: 'a' } }) === '');
 }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

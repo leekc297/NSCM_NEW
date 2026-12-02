@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 234,
-  "at": "2026-11-24T17:57:11.816Z",
+  "dur": 242,
+  "at": "2026-12-01T11:46:51.170Z",
   "user": "minyonglee1",
   "test": "@snap 그리드 헤더 텍스트(모델) ×시트"
  }

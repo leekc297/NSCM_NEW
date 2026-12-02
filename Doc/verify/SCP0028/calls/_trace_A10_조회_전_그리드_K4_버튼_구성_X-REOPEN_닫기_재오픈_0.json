@@ -7,8 +7,8 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 263,
-  "at": "2026-11-24T17:55:15.743Z",
+  "dur": 254,
+  "at": "2026-12-01T11:47:10.934Z",
   "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  }

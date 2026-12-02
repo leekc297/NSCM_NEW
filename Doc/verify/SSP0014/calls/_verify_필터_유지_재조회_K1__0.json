@@ -6,9 +6,9 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 324,
-  "at": "2026-11-24T18:04:14.502Z",
+  "rows": 8615,
+  "dur": 331,
+  "at": "2026-12-01T11:32:05.453Z",
   "user": "minyonglee1",
   "test": "필터 유지 재조회(K1)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 358,
-  "at": "2026-11-24T18:04:17.827Z",
+  "dur": 374,
+  "at": "2026-12-01T11:32:08.729Z",
   "user": "minyonglee1",
   "test": "필터 유지 재조회(K1)"
  },
@@ -33,8 +33,8 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 697,
-  "at": "2026-11-24T18:04:21.345Z",
+  "dur": 334,
+  "at": "2026-12-01T11:32:11.898Z",
   "user": "minyonglee1",
   "test": "필터 유지 재조회(K1)"
  }

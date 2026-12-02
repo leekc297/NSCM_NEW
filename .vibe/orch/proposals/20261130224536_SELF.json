@@ -1,0 +1,121 @@
+{
+  "id": "20261130224536_SELF",
+  "at": "2026-11-30T22:45:36+09:00",
+  "ms": 1796046336244,
+  "source": "self",
+  "status": "applied",
+  "sig": "원장 증거의 색 코드 esc 글자 탐지",
+  "title": "원장 증거의 색 코드(ESC) 글자 탐지",
+  "evidence": "22:4x 실측 verify_ledger.csv 13화면 ESC 300개. 0af975be 가 _snap, _trace 에서 고침(원문 70174, 70184줄). checker_defect_scan.py 에 해당 종류 없음",
+  "targets": [
+    "tools/Harness/verify/checker_defect_scan.py"
+  ],
+  "before_after": "전: 없음. 후: 증거에 0x1b 가 있는 행을 새 종류로 세고 보완 전 원장은 재측정 대기로 나눔",
+  "verify": "--selftest, 실데이터 13화면 300개와 대조",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T06:39:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:40:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:37:42), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0639"
+    },
+    {
+      "at": "2026-12-01T06:40:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 06:42:42",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201064242_SELF"
+    },
+    {
+      "at": "2026-12-01T06:49:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T06:49:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-01 06:42:24 확인. python -m py_compile 통과. --selftest 반영 전 'ALL PASS' → 반영 뒤 'ALL PASS'. 실데이터 반영 전 '원장 58개 · 119506행 · 탐지 … K5 22행/4화면 · K6 0행/0화면' → 반영 뒤 '… K6 0행/0화면 · K7 0행/0화면 … 재측정 대기 ESC 25행/13화면'. 비교 출력 'ESC 25 13 chars 300', 'awaiting same True clusters same True detectors K1-6 same Tr · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-01T06-40-39_20261130224536SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 1.4388312000000003,
+      "files": [
+        "tools/Harness/prompts/vmo_work_chkspeed.md",
+        "tools/Harness/prompts/vmo_work_discover.md",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/prompts/vmo_work_toolhealth.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130112714_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796074773693,
+  "autoFp": "a93151b23b",
+  "applyStartMs": 1796074839676,
+  "verifyJudge": {
+    "at": "2026-12-01T06:42:42+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0639",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796075361455,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/checker_defect_scan.py --selftest: 반영 전 ALL PASS(K7 없음) → 반영 뒤 ALL PASS, K7 시험 3건 PASS. 실데이터 --out 임시 파일: 반영 전 ESC 관련 종류 없음 → 반영 뒤 재측정 대기 ESC 25행/13화면, 글자 수 300개, K7 0행. 따로 센 원장 글자 수도 13화면 300개, 25행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/checker_defect_scan.py"
+    ],
+    "verify_result": "2026-12-01 06:42:24 확인. python -m py_compile 통과. --selftest 반영 전 'ALL PASS' → 반영 뒤 'ALL PASS'. 실데이터 반영 전 '원장 58개 · 119506행 · 탐지 … K5 22행/4화면 · K6 0행/0화면' → 반영 뒤 '… K6 0행/0화면 · K7 0행/0화면 … 재측정 대기 ESC 25행/13화면'. 비교 출력 'ESC 25 13 chars 300', 'awaiting same True clusters same True detectors K1-6 same True rows 119506 119506 ignored True'. 파일 바이트 'CR 0 0x1b 0 0x08 0'. engine_selfcheck.py, run_all.js 는 지시에 따라 실행하지 않음",
+    "note": "보완 시각 근거 = 세션 0af975be 기록 70174~70187줄(_snap.spec.ts, _trace.spec.ts 수정, 2026-11-26T09:07:11Z~09:07:24Z). 13화면 마지막 실측은 11-14 ~ 11-19 로 25행이 대기로 나뉨. 보완 시각은 targets 밖인 checker_scan_fixed.csv 대신 코드 상수 ESC_FIXED_AT 에 둠. 다른 보완 대기(T652 등)에 먼저 걸린 행은 그쪽에만 셈(실데이터 25행 중 해당 0행). 임시 파일은 삭제함. 작업 중 확인한 다음 추가 확인 후보는 대상 밖이라 고치지 않음",
+    "followups": [
+      {
+        "title": "검사기 판정 결함 진단 지시문에 K6, K7 설명 없음",
+        "evidence": "tools/VibeManager/orch-checkerscan.js:85 는 K1~K5 만 적고 3번째 줄 주석도 K1~K5. checker_defect_scan.py 는 K1~K7",
+        "targets": [
+          "tools/VibeManager/orch-checkerscan.js"
+        ],
+        "before_after": "전: 진단 지시문 K1~K5. 후: K6 표시 칸 그리드 없음, K7 증거 색 코드 글자 추가",
+        "verify": "node --check tools/VibeManager/orch-checkerscan.js, node tools/VibeManager/test/t_checkerscan.js",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130224536_SELF"
+}

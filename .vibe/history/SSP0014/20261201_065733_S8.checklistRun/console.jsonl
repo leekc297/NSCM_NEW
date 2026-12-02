@@ -1,0 +1,416 @@
+{"t":1796075853681,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0014 --no-docs\n","cls":"cmd"}}
+{"t":1796075854272,"m":{"type":"out","stream":"task","text":"[작업 1/2] CheckList 전체(run_verify)\n","cls":""}}
+{"t":1796075854272,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SSP0014\n","cls":""}}
+{"t":1796075861805,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 06:57:33 · 7.8s · rc=0\n","cls":""}}
+{"t":1796075861808,"m":{"type":"out","stream":"task","text":"[selfcheck] quick · 7.7초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)\n","cls":""}}
+{"t":1796075861808,"m":{"type":"out","stream":"task","text":"[selfcheck] PASS → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796075861808,"m":{"type":"out","stream":"task","text":"[재개 거부] SSP0014: 재개 신호 없음(VM_RESUME=1, --resume 없음) → 처음부터 실행\n","cls":""}}
+{"t":1796075861812,"m":{"type":"out","stream":"task","text":"[VM_INNER] run_verify run_id=20261201065741\n","cls":""}}
+{"t":1796075863645,"m":{"type":"out","stream":"task","text":"== 화면 소스 Download & Merge SSP0014 · DB MODE · 대상 nscm-fe/features/shipping/src/pages/shipment-model-pic · 2026-12-01 06:57:43 ==\n","cls":""}}
+{"t":1796075863647,"m":{"type":"out","stream":"task","text":"[세부 1/2] 공통 최신 받기 + 파일별 판정(미리보기 · 파일 변경 없음)\n","cls":""}}
+{"t":1796075863997,"m":{"type":"out","stream":"task","text":"⬇️ git fetch https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git (계정 gyucheollee297) …\n","cls":""}}
+{"t":1796075866608,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866608,"m":{"type":"out","stream":"task","text":"기준선 6f99270c0 → 최신 651891b2f 2026-11-30 18:02 eunjoo_hwang feat(SCP0126): 셀 콤보 드롭다운 화살표 — 상주 DataMap 전환 · 신규 커밋 100\n","cls":""}}
+{"t":1796075866608,"m":{"type":"out","stream":"task","text":"[FE] 대상 1건 분류 중 …\n","cls":""}}
+{"t":1796075866608,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"     12  동일\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"      1  공통 변경분 — 공통 원문 적용(로컬 보호 안 함)\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 12 · 결정 대기 0\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075866905,"m":{"type":"out","stream":"task","text":"미리보기 → C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261201_065743.md\n","cls":""}}
+{"t":1796075866918,"m":{"type":"out","stream":"task","text":"[세부 2/2] 적용 — 공통 651891b2f · 공통 원문 1 · 병합 0 · 삭제 0\n","cls":""}}
+{"t":1796075867644,"m":{"type":"out","stream":"task","text":"기준선 6f99270c0 → 최신 651891b2f 2026-11-30 18:02 eunjoo_hwang feat(SCP0126): 셀 콤보 드롭다운 화살표 — 상주 DataMap 전환 · 신규 커밋 100\n","cls":""}}
+{"t":1796075867644,"m":{"type":"out","stream":"task","text":"[FE] 대상 1건 분류 중 …\n","cls":""}}
+{"t":1796075867644,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"     12  동일\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"      1  공통 변경분 — 공통 원문 적용(로컬 보호 안 함)\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 12 · 결정 대기 0\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 1 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075870343,"m":{"type":"out","stream":"task","text":"✅ 일부 경로 적용 완료(기준선 미갱신 · 대상 features/shipping/src/pages/shipment-model-pic) — 보고 C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261201\\README.md\n","cls":""}}
+{"t":1796075870353,"m":{"type":"out","stream":"task","text":"@@LINK 📄 화면 소스 받기 보고|C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261201\\README.md\n","cls":""}}
+{"t":1796075870353,"m":{"type":"out","stream":"task","text":"[OK] SSP0014 화면 소스 받음 — 공통 원문 1 · 병합 0 · 삭제 0 · 백업 C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261201\n","cls":""}}
+{"t":1796075870363,"m":{"type":"out","stream":"task","text":"== UI CheckList SSP0014 (AS-IS SSP0014) ==\n","cls":""}}
+{"t":1796075870363,"m":{"type":"out","stream":"task","text":"[시간] screen_sync.py · 시작 06:57:43 · 6.8s · rc=0\n","cls":""}}
+{"t":1796075874770,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:57:50 진입 확인 작업자 1 · CPU 59.7% · 여유 메모리 3975MB · claude 20개 2290MB · node 7개 · 브라우저 22개 1142MB · java 2002MB\n","cls":""}}
+{"t":1796075875248,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075875249,"m":{"type":"out","stream":"task","text":"Running 1 test using 1 worker\n","cls":""}}
+{"t":1796075875250,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075885221,"m":{"type":"out","stream":"task","text":"[진입 확인] SSP0014 열림 · http://127.0.0.1:5173/view/SSP0014\n","cls":""}}
+{"t":1796075885366,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_open.spec.ts:15:7 › 진입 확인 SSP0014 @open › 화면 열기 1회 (4.7s)\n","cls":""}}
+{"t":1796075885960,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075885960,"m":{"type":"out","stream":"task","text":"  1 passed (11.1s)\n","cls":""}}
+{"t":1796075885980,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 15.4s · 열림\n","cls":""}}
+{"t":1796075885980,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 시작 06:57:50 · 15.6s · rc=0\n","cls":""}}
+{"t":1796075886901,"m":{"type":"out","stream":"task","text":"[DB 감시] 실행 중(pid 33860)\n","cls":""}}
+{"t":1796075886901,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075886901,"m":{"type":"out","stream":"task","text":"[단계1/8] 사전 작업(DB·Fact Pack·메타·스펙·smoke)\n","cls":""}}
+{"t":1796075889208,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796075889208,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\prereq.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796075889266,"m":{"type":"out","stream":"task","text":"== UI CheckList 사전 작업 점검 SSP0014 (AS-IS SSP0014)\n","cls":""}}
+{"t":1796075889266,"m":{"type":"out","stream":"task","text":"  $ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\DbConn\\probe.py\n","cls":""}}
+{"t":1796075889859,"m":{"type":"out","stream":"task","text":"    [OK] asis: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV — DB=LGCE_SCMDEV server=zio now=2026-12-01 06:58:09 · SP 2456 (0.1s)\n","cls":""}}
+{"t":1796075889859,"m":{"type":"out","stream":"task","text":"    [OK] tobe: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 — DB=ZIOUI1 host=localhost schema=SCM_MGR now=2026-12-01 06:58:09 · PKG/PROC 1123 · 사용 메뉴 183 (0.4s)\n","cls":""}}
+{"t":1796075889859,"m":{"type":"out","stream":"task","text":"    리포트: C:\\Projects\\NSCM\\Doc\\db\\probe_20261201_065809.md\n","cls":""}}
+{"t":1796075889859,"m":{"type":"out","stream":"task","text":"[세부 1/10] DB 접속(AS-IS MSSQL · TO-BE Oracle) — OK\n","cls":""}}
+{"t":1796075889859,"m":{"type":"out","stream":"task","text":"[OK] DB 접속(AS-IS MSSQL · TO-BE Oracle) — 전부 접속\n","cls":""}}
+{"t":1796075889859,"m":{"type":"out","stream":"task","text":"[세부 2/10] AS-IS Fact Pack(SSP0014) — OK\n","cls":""}}
+{"t":1796075889860,"m":{"type":"out","stream":"task","text":"[OK] AS-IS Fact Pack(SSP0014) — controls.csv, actions.csv, files.csv, endpoints.csv 있음\n","cls":""}}
+{"t":1796075890148,"m":{"type":"out","stream":"task","text":"[WAIT] 다른 실행(PID 5944)이 tobe_meta 을 사용 중 — 끝나면 이어서 진행(최대 120분)\n","cls":""}}
+{"t":1796075925171,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:58:20 pre 작업자 1 · CPU 26.2% · 여유 메모리 6840MB · claude 20개 2290MB · node 3개 · 브라우저 22개 1142MB · java 2103MB\n","cls":""}}
+{"t":1796075925172,"m":{"type":"out","stream":"task","text":"[세부 3/10] TO-BE DB 메타(Doc/tobefacts/db) — DONE\n","cls":""}}
+{"t":1796075925173,"m":{"type":"out","stream":"task","text":"[DONE] TO-BE DB 메타(Doc/tobefacts/db) — 20시간 지난 메타 → 다시 export · 다른 실행(PID 5944)이 tobe_meta 생산 중이라 0분 대기\n","cls":""}}
+{"t":1796075925173,"m":{"type":"out","stream":"task","text":"[WAIT] 다른 실행(PID 14616)이 tobe_index 을 사용 중 — 끝나면 이어서 진행(최대 120분)\n","cls":""}}
+{"t":1796075935292,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:58:50 pre 작업자 1 · CPU 86.4% · 여유 메모리 6240MB · claude 24개 3131MB · node 3개 · 브라우저 22개 1142MB · java 2218MB\n","cls":""}}
+{"t":1796075953130,"m":{"type":"out","stream":"task","text":"[세부 4/10] TO-BE 화면 인덱스(Doc/tobefacts/screens) — DONE\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[DONE] TO-BE 화면 인덱스(Doc/tobefacts/screens) — FE 소스가 인덱스보다 최신 → 재추출 · 다른 실행(PID 14616)이 tobe_index 생산 중이라 0분 대기\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[세부 5/10] FE 대조표(__asis-mapping__.md) — OK\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[OK] FE 대조표(__asis-mapping__.md) — nscm-fe\\features\\shipping\\src\\pages\\shipment-model-pic\\__asis-mapping__.md\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[세부 6/10] 조회조건 기준표(search_cond.csv) — OK\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[OK] 조회조건 기준표(search_cond.csv) — 화면 행 있음\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[세부 7/10] 골든 케이스(golden_cases.csv) — OK\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[OK] 골든 케이스(golden_cases.csv) — 3건 있음\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[세부 8/10] E2E plan(Doc/gen/<ID>/e2e_plan.json) — OK\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[OK] E2E plan(Doc/gen/<ID>/e2e_plan.json) — 있음\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"  $ node C:\\Projects\\NSCM\\tools\\E2E\\gen-e2e.js SSP0014\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"    SSP0014 테스트 모드 admin (users.json screens) → 계정 1: kijung03.kim\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"      SSP0014 → SSP0014  smoke/crud(save)/auth(1계정)/authcrud(기대 있음 1계정)  메타컬럼 Y\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"    스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projects\\NSCM\\Doc\\e2e\\specs  (계정×DIV 매트릭스 1행 · 색인 전체 29화면/35행)\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"      ⚠ SSP0014: 명부(users.json admins)에 SSP ADMIN 계정이 없어 ADMIN 검증 생략\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[세부 9/10] E2E 스펙(Doc/e2e/specs/<ID>.*) — DONE\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"[DONE] E2E 스펙(Doc/e2e/specs/<ID>.*) — rc=0 · 1s · SSP0014 테스트 모드 admin (users.json screens) → 계정 1: kijung03.kim SSP0014 → SSP0014 smoke/crud(save)/auth(1계정)/authcrud(기대 있음 1계정) 메타컬럼 Y 스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projects\\NS\n","cls":""}}
+{"t":1796075953132,"m":{"type":"out","stream":"task","text":"  $ cmd /c C:\\Projects\\NSCM\\tools\\E2E\\run-e2e.cmd smoke SSP0014\n","cls":""}}
+{"t":1796075964849,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:59:20 pre 작업자 1 · CPU 57.8% · 여유 메모리 4808MB · claude 22개 2798MB · node 7개 · 브라우저 38개 2562MB · java 2497MB\n","cls":""}}
+{"t":1796075995314,"m":{"type":"out","stream":"task","text":"[부하 기록] 06:59:50 pre 작업자 1 · CPU 85.1% · 여유 메모리 3601MB · claude 22개 2821MB · node 9개 · 브라우저 46개 3980MB · java 2290MB\n","cls":""}}
+{"t":1796076024930,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:00:20 pre 작업자 1 · CPU 55% · 여유 메모리 5902MB · claude 22개 2807MB · node 5개 · 브라우저 30개 2046MB · java 2393MB\n","cls":""}}
+{"t":1796076054748,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:00:50 pre 작업자 1 · CPU 55.6% · 여유 메모리 5052MB · claude 21개 2589MB · node 5개 · 브라우저 30개 2202MB · java 2403MB\n","cls":""}}
+{"t":1796076055747,"m":{"type":"out","stream":"task","text":"    Playwright smoke SSP0014  running - output goes to the log file\n","cls":""}}
+{"t":1796076055747,"m":{"type":"out","stream":"task","text":"    # E2E 결과 — 2026-12-01 07:00\n","cls":""}}
+{"t":1796076055747,"m":{"type":"out","stream":"task","text":"    \n","cls":""}}
+{"t":1796076055747,"m":{"type":"out","stream":"task","text":"    테스트 6 · PASS 6 · FAIL 0 · FLAKY 0 · SKIP 0\n","cls":""}}
+{"t":1796076055747,"m":{"type":"out","stream":"task","text":"    → C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0014\\_summary.md · 색인 C:\\Projects\\NSCM\\Doc\\e2e\\results\\_summary.md\n","cls":""}}
+{"t":1796076055747,"m":{"type":"out","stream":"task","text":"    log: C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_065912_smoke.log\n","cls":""}}
+{"t":1796076055748,"m":{"type":"out","stream":"task","text":"[세부 10/10] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — DONE\n","cls":""}}
+{"t":1796076055748,"m":{"type":"out","stream":"task","text":"[DONE] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — smoke 3건 실행 · rc=0 · 103s · cts\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_065912_smoke.log FE 5173 / BE 8080 responding Playwright smoke SSP0014 running - output goes to the log file # E2E 결과 — 2026-12-0\n","cls":""}}
+{"t":1796076055749,"m":{"type":"out","stream":"task","text":"== 사전 작업 {'OK': 6, 'DONE': 4} → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\prereq.json\n","cls":""}}
+{"t":1796076055756,"m":{"type":"out","stream":"task","text":"[시간] prereq.py · 시작 06:58:09 · 166.5s · rc=0\n","cls":""}}
+{"t":1796076055763,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076055763,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\opinion_intake.py SSP0014\n","cls":""}}
+{"t":1796076063094,"m":{"type":"out","stream":"task","text":"[의견 처리] 사용자의견 1건(원장에 있는 행 0) · 처리 기록 0건(이번에 닫힘 0) · 새로 처리할 의견 0건\n","cls":""}}
+{"t":1796076063095,"m":{"type":"out","stream":"task","text":"[의견 처리] 기록 0건 · 엔진 보완·룰 등록 대상(열림) 0건 · 구분  · 비용 $0.0000\n","cls":""}}
+{"t":1796076063119,"m":{"type":"out","stream":"task","text":"[시간] opinion_intake.py · 시작 07:00:55 · 7.4s · rc=0\n","cls":""}}
+{"t":1796076063122,"m":{"type":"out","stream":"task","text":"[AI 호출] opinion_intake.py · opinion 호출 0건(기억 0) · 효과 기록 0행 · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796076063122,"m":{"type":"out","stream":"task","text":"[WARN] AI opinion 호출 0건 — opinion_intake.py 가 AI 를 켠 채 실행됐지만 호출 없이 끝남(효과 기록 없음) · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796076063184,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076063184,"m":{"type":"out","stream":"task","text":"$ run-e2e.cmd crud SSP0014 --mode admin\n","cls":""}}
+{"t":1796076064749,"m":{"type":"out","stream":"task","text":"[DB 감시] 실행 중(pid 33860)\n","cls":""}}
+{"t":1796076064758,"m":{"type":"out","stream":"task","text":"RUNID 20261201_070103 - log C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_070103_crud.log\n","cls":""}}
+{"t":1796076064924,"m":{"type":"out","stream":"task","text":"FE 5173 / BE 8080 responding\n","cls":""}}
+{"t":1796076072061,"m":{"type":"out","stream":"task","text":"Playwright crud SSP0014  running - output goes to the log file\n","cls":""}}
+{"t":1796076084826,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:01:20 pre 작업자 1 · CPU 35.9% · 여유 메모리 5061MB · claude 22개 2788MB · node 7개 · 브라우저 30개 2186MB · java 2345MB\n","cls":""}}
+{"t":1796076114720,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:01:50 pre 작업자 1 · CPU 23.6% · 여유 메모리 5417MB · claude 21개 2516MB · node 11개 · 브라우저 30개 2166MB · java 2345MB\n","cls":""}}
+{"t":1796076144677,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:02:20 pre 작업자 1 · CPU 28.8% · 여유 메모리 5491MB · claude 20개 2289MB · node 8개 · 브라우저 30개 2201MB · java 2345MB\n","cls":""}}
+{"t":1796076157699,"m":{"type":"out","stream":"task","text":"# E2E 결과 — 2026-12-01 07:02\n","cls":""}}
+{"t":1796076157699,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076157699,"m":{"type":"out","stream":"task","text":"테스트 6 · PASS 6 · FAIL 0 · FLAKY 0 · SKIP 0\n","cls":""}}
+{"t":1796076157699,"m":{"type":"out","stream":"task","text":"→ C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0014\\_summary.md · 색인 C:\\Projects\\NSCM\\Doc\\e2e\\results\\_summary.md\n","cls":""}}
+{"t":1796076157711,"m":{"type":"out","stream":"task","text":"log: C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_070103_crud.log\n","cls":""}}
+{"t":1796076157778,"m":{"type":"out","stream":"task","text":"[OK] crud: 실행 · 전부 PASS · 1건 · 94.6s\n","cls":""}}
+{"t":1796076157783,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076157783,"m":{"type":"out","stream":"task","text":"$ run-e2e.cmd auth SSP0014 --mode admin\n","cls":""}}
+{"t":1796076159390,"m":{"type":"out","stream":"task","text":"[DB 감시] 실행 중(pid 33860)\n","cls":""}}
+{"t":1796076159401,"m":{"type":"out","stream":"task","text":"RUNID 20261201_070237 - log C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_070237_auth.log\n","cls":""}}
+{"t":1796076159600,"m":{"type":"out","stream":"task","text":"FE 5173 / BE 8080 responding\n","cls":""}}
+{"t":1796076166489,"m":{"type":"out","stream":"task","text":"Playwright auth SSP0014  running - output goes to the log file\n","cls":""}}
+{"t":1796076174862,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:02:50 pre 작업자 1 · CPU 46.5% · 여유 메모리 5184MB · claude 20개 2289MB · node 9개 · 브라우저 40개 3072MB · java 2293MB\n","cls":""}}
+{"t":1796076176091,"m":{"type":"out","stream":"task","text":"# E2E 결과 — 2026-12-01 07:02\n","cls":""}}
+{"t":1796076176091,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076176091,"m":{"type":"out","stream":"task","text":"테스트 6 · PASS 6 · FAIL 0 · FLAKY 0 · SKIP 0\n","cls":""}}
+{"t":1796076176091,"m":{"type":"out","stream":"task","text":"→ C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0014\\_summary.md · 색인 C:\\Projects\\NSCM\\Doc\\e2e\\results\\_summary.md\n","cls":""}}
+{"t":1796076176105,"m":{"type":"out","stream":"task","text":"log: C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_070237_auth.log\n","cls":""}}
+{"t":1796076176175,"m":{"type":"out","stream":"task","text":"[OK] auth: 실행 · 전부 PASS · 1건 · 18.4s\n","cls":""}}
+{"t":1796076176179,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076176179,"m":{"type":"out","stream":"task","text":"$ run-e2e.cmd authcrud SSP0014 --mode admin\n","cls":""}}
+{"t":1796076177796,"m":{"type":"out","stream":"task","text":"[DB 감시] 실행 중(pid 33860)\n","cls":""}}
+{"t":1796076177805,"m":{"type":"out","stream":"task","text":"RUNID 20261201_070256 - log C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_070256_authcrud.log\n","cls":""}}
+{"t":1796076178024,"m":{"type":"out","stream":"task","text":"FE 5173 / BE 8080 responding\n","cls":""}}
+{"t":1796076185171,"m":{"type":"out","stream":"task","text":"Playwright authcrud SSP0014  running - output goes to the log file\n","cls":""}}
+{"t":1796076195536,"m":{"type":"out","stream":"task","text":"# E2E 결과 — 2026-12-01 07:03\n","cls":""}}
+{"t":1796076195536,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076195536,"m":{"type":"out","stream":"task","text":"테스트 6 · PASS 6 · FAIL 0 · FLAKY 0 · SKIP 0\n","cls":""}}
+{"t":1796076195536,"m":{"type":"out","stream":"task","text":"→ C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0014\\_summary.md · 색인 C:\\Projects\\NSCM\\Doc\\e2e\\results\\_summary.md\n","cls":""}}
+{"t":1796076195553,"m":{"type":"out","stream":"task","text":"log: C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0014\\run_20261201_070256_authcrud.log\n","cls":""}}
+{"t":1796076195663,"m":{"type":"out","stream":"task","text":"[OK] authcrud: 실행 · 전부 PASS · 1건 · 19.5s\n","cls":""}}
+{"t":1796076195663,"m":{"type":"out","stream":"task","text":"[e2e_suite] SSP0014: crud 실행 · 전부 PASS · auth 실행 · 전부 PASS · authcrud 실행 · 전부 PASS → Doc\\verify\\SSP0014\\e2e_suite.json\n","cls":""}}
+{"t":1796076195663,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite.py · 시작 07:01:03 · 132.5s · rc=0\n","cls":""}}
+{"t":1796076196559,"m":{"type":"out","stream":"task","text":"[시간] 단계 pre 끝 · 5.2분\n","cls":""}}
+{"t":1796076196559,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076196559,"m":{"type":"out","stream":"task","text":"[단계2/8] AS-IS 사실 보강·자동 기대 행·검증 원장 — 세부 19개\n","cls":""}}
+{"t":1796076198269,"m":{"type":"out","stream":"task","text":"[세부 1/19] facts_defcols.py\n","cls":""}}
+{"t":1796076198270,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076198270,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_defcols.py SSP0014\n","cls":""}}
+{"t":1796076198355,"m":{"type":"out","stream":"task","text":"[facts_defcols] SSP0014: 컬럼 상수 이름 → 값 0곳(0종)\n","cls":""}}
+{"t":1796076198362,"m":{"type":"out","stream":"task","text":"[시간] facts_defcols.py · 시작 07:03:18 · 0.1s · rc=0\n","cls":""}}
+{"t":1796076198364,"m":{"type":"out","stream":"task","text":"[세부 2/19] facts_gridcols.py\n","cls":""}}
+{"t":1796076198364,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076198364,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_gridcols.py SSP0014\n","cls":""}}
+{"t":1796076198420,"m":{"type":"out","stream":"task","text":"SSP0014: 그리드 컬럼 선언 21행 (CODE 0 · META 21) → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\grid_columns_asis.csv · 프레임워크 기본값 12행 → Doc/asisfacts/framework/spreadinfo_defaults.csv\n","cls":""}}
+{"t":1796076198420,"m":{"type":"out","stream":"task","text":"[시간] facts_gridcols.py · 시작 07:03:18 · 0.1s · rc=0\n","cls":""}}
+{"t":1796076198421,"m":{"type":"out","stream":"task","text":"[세부 3/19] facts_dyncols.py\n","cls":""}}
+{"t":1796076198421,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076198421,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_dyncols.py SSP0014\n","cls":""}}
+{"t":1796076198476,"m":{"type":"out","stream":"task","text":"SSP0014: 동적 컬럼 패밀리 0건 → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\dyn_columns.csv\n","cls":""}}
+{"t":1796076198486,"m":{"type":"out","stream":"task","text":"[시간] facts_dyncols.py · 시작 07:03:18 · 0.1s · rc=0\n","cls":""}}
+{"t":1796076198496,"m":{"type":"out","stream":"task","text":"[세부 4/19] facts_cellclear.py\n","cls":""}}
+{"t":1796076198496,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076198496,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_cellclear.py SSP0014\n","cls":""}}
+{"t":1796076200324,"m":{"type":"out","stream":"task","text":"SSP0014: 셀 초기화 0건(무조건 0·조건부 0·컬럼 미해석 0) → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\cell_clear.csv\n","cls":""}}
+{"t":1796076200331,"m":{"type":"out","stream":"task","text":"[시간] facts_cellclear.py · 시작 07:03:18 · 1.8s · rc=0\n","cls":""}}
+{"t":1796076200334,"m":{"type":"out","stream":"task","text":"[세부 5/19] facts_cellrules.py\n","cls":""}}
+{"t":1796076200334,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076200334,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_cellrules.py SSP0014\n","cls":""}}
+{"t":1796076200420,"m":{"type":"out","stream":"task","text":"SSP0014: 21행(21컬럼) → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\cell_rules.csv\n","cls":""}}
+{"t":1796076200431,"m":{"type":"out","stream":"task","text":"[시간] facts_cellrules.py · 시작 07:03:20 · 0.1s · rc=0\n","cls":""}}
+{"t":1796076200433,"m":{"type":"out","stream":"task","text":"[세부 6/19] facts_lockrules.py\n","cls":""}}
+{"t":1796076200433,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076200433,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_lockrules.py SSP0014\n","cls":""}}
+{"t":1796076202349,"m":{"type":"out","stream":"task","text":"SSP0014: 잠금 규칙 7건(미해석 1) → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\lock_rules.csv\n","cls":""}}
+{"t":1796076202349,"m":{"type":"out","stream":"task","text":"  조건부 배경색 규칙 0건 → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\color_rules.csv\n","cls":""}}
+{"t":1796076202349,"m":{"type":"out","stream":"task","text":"  편집 기대 21컬럼 → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\edit_expect.csv (메인 시트 Shipment Model PIC, 클래스 SSP0014_ShipmentModelPIC, Insert 경로 .Insert 없음, 기존행 기본 N)\n","cls":""}}
+{"t":1796076202355,"m":{"type":"out","stream":"task","text":"[시간] facts_lockrules.py · 시작 07:03:20 · 1.9s · rc=0\n","cls":""}}
+{"t":1796076202358,"m":{"type":"out","stream":"task","text":"[세부 7/19] facts_combosrc.py\n","cls":""}}
+{"t":1796076202358,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076202358,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_combosrc.py SSP0014\n","cls":""}}
+{"t":1796076202692,"m":{"type":"out","stream":"task","text":"SSP0014: 콤보 원천 8행(바인딩 8 · 미해결 0) → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\combo_src.csv\n","cls":""}}
+{"t":1796076202699,"m":{"type":"out","stream":"task","text":"[시간] facts_combosrc.py · 시작 07:03:22 · 0.3s · rc=0\n","cls":""}}
+{"t":1796076202701,"m":{"type":"out","stream":"task","text":"[세부 8/19] facts_combovalues.py\n","cls":""}}
+{"t":1796076202701,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076202701,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_combovalues.py SSP0014\n","cls":""}}
+{"t":1796076203306,"m":{"type":"out","stream":"task","text":"SSP0014: 콤보 원천 2종 — 값 확보 1 · 미해석 1 → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\combo_values.json\n","cls":""}}
+{"t":1796076203319,"m":{"type":"out","stream":"task","text":"[시간] facts_combovalues.py · 시작 07:03:22 · 0.6s · rc=0\n","cls":""}}
+{"t":1796076203321,"m":{"type":"out","stream":"task","text":"[세부 9/19] facts_sortrules.py\n","cls":""}}
+{"t":1796076203321,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076203321,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_sortrules.py SSP0014\n","cls":""}}
+{"t":1796076204934,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:03:20 facts 작업자 1 · CPU 42.2% · 여유 메모리 5406MB · claude 20개 2288MB · node 12개 · 브라우저 40개 3167MB · java 2256MB\n","cls":""}}
+{"t":1796076205170,"m":{"type":"out","stream":"task","text":"SSP0014: SP 3 → 정렬 규칙 1 (SQL 1 · GRID 0 · CODE 0) · ORDER BY 없는 SP 2 → Doc/asisfacts/screens/SSP0014/sort_rules.csv\n","cls":""}}
+{"t":1796076205178,"m":{"type":"out","stream":"task","text":"[시간] facts_sortrules.py · 시작 07:03:23 · 1.9s · rc=0\n","cls":""}}
+{"t":1796076205181,"m":{"type":"out","stream":"task","text":"[세부 10/19] facts_prereq.py\n","cls":""}}
+{"t":1796076205181,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076205181,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_prereq.py SSP0014\n","cls":""}}
+{"t":1796076206823,"m":{"type":"out","stream":"task","text":"SSP0014: 선행 칸 0건(행 전체 0·칸 지정 0·미해석 0) → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\cell_prereq.csv\n","cls":""}}
+{"t":1796076206830,"m":{"type":"out","stream":"task","text":"[시간] facts_prereq.py · 시작 07:03:25 · 1.6s · rc=0\n","cls":""}}
+{"t":1796076206832,"m":{"type":"out","stream":"task","text":"[세부 11/19] facts_popup_meta.py\n","cls":""}}
+{"t":1796076206832,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076206832,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe -I C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_popup_meta.py SSP0014\n","cls":""}}
+{"t":1796076207156,"m":{"type":"out","stream":"task","text":"SSP0014 columns 21 measures 0 titleset 0 no_personal []\n","cls":""}}
+{"t":1796076207177,"m":{"type":"out","stream":"task","text":"[시간] facts_popup_meta.py · 시작 07:03:26 · 0.3s · rc=0\n","cls":""}}
+{"t":1796076207179,"m":{"type":"out","stream":"task","text":"[세부 12/19] facts_append_tables.py\n","cls":""}}
+{"t":1796076207179,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076207179,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe -I C:\\Projects\\NSCM\\tools\\Harness\\verify\\facts_append_tables.py SSP0014\n","cls":""}}
+{"t":1796076207240,"m":{"type":"out","stream":"task","text":"SSP0014: 저장 SP INSERT 표 1개 · 그중 저장마다 새 키 행 표 0개 → C:\\Projects\\NSCM\\Doc\\asisfacts\\screens\\SSP0014\\append_tables.csv\n","cls":""}}
+{"t":1796076207246,"m":{"type":"out","stream":"task","text":"[시간] facts_append_tables.py · 시작 07:03:27 · 0.1s · rc=0\n","cls":""}}
+{"t":1796076207248,"m":{"type":"out","stream":"task","text":"[세부 13/19] sheet_nav_gen.py\n","cls":""}}
+{"t":1796076207248,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076207248,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\sheet_nav_gen.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076207309,"m":{"type":"out","stream":"task","text":"[sheet_nav_gen] SSP0014: 상세 시트 진입 0건(새로 씀 0 · 사람 항목 유지 0)\n","cls":""}}
+{"t":1796076207316,"m":{"type":"out","stream":"task","text":"[시간] sheet_nav_gen.py · 시작 07:03:27 · 0.1s · rc=0\n","cls":""}}
+{"t":1796076207318,"m":{"type":"out","stream":"task","text":"[세부 14/19] form_scen_gen.py\n","cls":""}}
+{"t":1796076207318,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076207318,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\form_scen_gen.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076207699,"m":{"type":"out","stream":"task","text":"[form_scen_gen] SSP0014(AS-IS SSP0014) 폼 저장 단추 0개 · 활성 0건(dynamic 0) · 보류 0건 · 측정 보류 0건 · 다른 측정에 맡김 0건 · TO-BE 미구현 0건 · 같은 원문 TO-BE 화면에서 잼 0건 · 범위 밖(사용자 확정) 0건 — 폼 저장형 화면 아님(파일 안 만듦)\n","cls":""}}
+{"t":1796076207720,"m":{"type":"out","stream":"task","text":"[시간] form_scen_gen.py · 시작 07:03:27 · 0.4s · rc=0\n","cls":""}}
+{"t":1796076207722,"m":{"type":"out","stream":"task","text":"[세부 15/19] llm_facts.py\n","cls":""}}
+{"t":1796076207722,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076207722,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\llm_facts.py SSP0014\n","cls":""}}
+{"t":1796076207820,"m":{"type":"out","stream":"task","text":"[사실 검토] AS-IS SSP0014 · 추출본 6개(81행) · 원문 2개 · 프롬프트 2118자\n","cls":""}}
+{"t":1796076234712,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:03:50 facts 작업자 1 · CPU 20% · 여유 메모리 5295MB · claude 21개 2504MB · node 14개 · 브라우저 48개 3765MB · java 2426MB\n","cls":""}}
+{"t":1796076264940,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:04:20 facts 작업자 1 · CPU 28.1% · 여유 메모리 3686MB · claude 22개 2631MB · node 15개 · 브라우저 63개 5071MB · java 2426MB\n","cls":""}}
+{"t":1796076294971,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:04:50 facts 작업자 1 · CPU 27% · 여유 메모리 2843MB · claude 22개 2740MB · node 18개 · 브라우저 78개 6245MB · java 2428MB\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv USER_ID — 원문은 SetImageCell() 호출이 365행에서 주석 처리되어 381행이 실행되지 않고, USER_ID의 cellTypeImage는 InitSpread 225행에서 컬럼 단위로 설정된다. 추출본은 USER_ID의 근거를 호출되지 않는 381행으로\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv PART_LEADER — 원문은 InitSpread 226행에서 PART_LEADER 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 PART_LEADER의 source를 META로, cell_\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv TEAM_LEADER — 원문은 InitSpread 227행에서 TEAM_LEADER 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 TEAM_LEADER의 source를 META로, cell_\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv MAIL_USER1 — 원문은 InitSpread 229행에서 MAIL_USER1 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 MAIL_USER1의 source를 META로, cell_im\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv MAIL_USER2 — 원문은 InitSpread 230행에서 MAIL_USER2 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 MAIL_USER2의 source를 META로, cell_im\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv MAIL_USER3 — 원문은 InitSpread 231행에서 MAIL_USER3 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 MAIL_USER3의 source를 META로, cell_im\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv MAIL_USER4 — 원문은 InitSpread 232행에서 MAIL_USER4 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 MAIL_USER4의 source를 META로, cell_im\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"  [오추출] cell_rules.csv MAIL_USER5 — 원문은 InitSpread 233행에서 MAIL_USER5 컬럼 CellType을 cellTypeImage(BackgroundImage가 있는 TextCellType)로 설정한다. 추출본은 MAIL_USER5의 source를 META로, cell_im\n","cls":""}}
+{"t":1796076295039,"m":{"type":"out","stream":"task","text":"[사실 검토] 후보 8건 · 원문 인용 확인 8건 · 호출 1회 · 비용 $1.2766\n","cls":""}}
+{"t":1796076295052,"m":{"type":"out","stream":"task","text":"[시간] llm_facts.py · 시작 07:03:27 · 87.3s · rc=0\n","cls":""}}
+{"t":1796076295054,"m":{"type":"out","stream":"task","text":"[AI 호출] llm_facts.py · facts 호출 0건(기억 0) · 효과 기록 0행 · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796076295054,"m":{"type":"out","stream":"task","text":"[WARN] AI facts 호출 0건 — llm_facts.py 가 AI 를 켠 채 실행됐지만 호출 없이 끝남(효과 기록 없음) · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796076295056,"m":{"type":"out","stream":"task","text":"[세부 16/19] gen_expect.py\n","cls":""}}
+{"t":1796076295056,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076295056,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\gen_expect.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076295274,"m":{"type":"out","stream":"task","text":"SSP0014: 자동 행 4 {'P01': 1, 'P02': 1, 'P03': 1, 'P21': 1} · env -(sheet_columns 단일 Division 칸 없음 → 기본 계정·기본 조건)\n","cls":""}}
+{"t":1796076295274,"m":{"type":"out","stream":"task","text":"합계 4행 · 화면 1\n","cls":""}}
+{"t":1796076295292,"m":{"type":"out","stream":"task","text":"[시간] gen_expect.py · 시작 07:04:55 · 0.2s · rc=0\n","cls":""}}
+{"t":1796076295295,"m":{"type":"out","stream":"task","text":"[세부 17/19] scenario_env.py\n","cls":""}}
+{"t":1796076295295,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076295295,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\scenario_env.py SSP0014\n","cls":""}}
+{"t":1796076295497,"m":{"type":"out","stream":"task","text":"[실측 2026-12-01 07:04:55] SSP0014: Div조건 있음 · 기본 Div -(sheet_columns 단일 Division 칸 없음) · 계정 Div 40,81,82 · 필수조건 Div,Operation group · 마지막 관측 조회 최대 7710행\n","cls":""}}
+{"t":1796076295513,"m":{"type":"out","stream":"task","text":"[시간] scenario_env.py · 시작 07:04:55 · 0.2s · rc=0\n","cls":""}}
+{"t":1796076295515,"m":{"type":"out","stream":"task","text":"[세부 18/19] ledger.py\n","cls":""}}
+{"t":1796076295515,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076295515,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\ledger.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076297590,"m":{"type":"out","stream":"task","text":"  적용성: N 104 · UNKNOWN 16 · Y 723\n","cls":""}}
+{"t":1796076297598,"m":{"type":"out","stream":"task","text":"SSP0014: 1068행 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n","cls":""}}
+{"t":1796076297598,"m":{"type":"out","stream":"task","text":"  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110\n","cls":""}}
+{"t":1796076297613,"m":{"type":"out","stream":"task","text":"[시간] ledger.py · 시작 07:04:55 · 2.1s · rc=0\n","cls":""}}
+{"t":1796076297618,"m":{"type":"out","stream":"task","text":"[세부 19/19] criteria_build.py\n","cls":""}}
+{"t":1796076297618,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076297618,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\criteria_build.py SSP0014\n","cls":""}}
+{"t":1796076297814,"m":{"type":"out","stream":"task","text":"[기준 정리 SSP0014] 원장 1068행 · 요소 72개(BTN 7 · COL 21 · COND 10 · MSG 24 · POPUP 1 · SCREEN 1 · SP 8) · 검사엔진 행 358(요소 연결 213) · 결함 유형 행 710 · 실측 연결 11/34 · AI 묶음 37개\n","cls":""}}
+{"t":1796076297866,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 3/37 규칙 A5,A6,A7,A8,A9,B1 · 기억\n","cls":""}}
+{"t":1796076297871,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 1/37 규칙 A1,A10,A2,A3,A4 · 기억\n","cls":""}}
+{"t":1796076297877,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 4/37 규칙 B2,B3 · 기억\n","cls":""}}
+{"t":1796076297883,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 5/37 규칙 B4 · 기억\n","cls":""}}
+{"t":1796076297889,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 6/37 규칙 B4,B5 · 기억\n","cls":""}}
+{"t":1796076297895,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 2/37 규칙 A5 · 기억\n","cls":""}}
+{"t":1796076297901,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 7/37 규칙 B6,B7,B8 · 기억\n","cls":""}}
+{"t":1796076297907,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 9/37 규칙 C3,C4,C5 · 기억\n","cls":""}}
+{"t":1796076297913,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 10/37 규칙 D1,D2 · 기억\n","cls":""}}
+{"t":1796076297921,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 8/37 규칙 C1,C2 · 기억\n","cls":""}}
+{"t":1796076297928,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 12/37 규칙 E1,E2,E3 · 기억\n","cls":""}}
+{"t":1796076297934,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 13/37 규칙 E4,E5,E6,E7 · 기억\n","cls":""}}
+{"t":1796076297936,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 11/37 규칙 D3,D4,D5,D6,DB-SYN · 기억\n","cls":""}}
+{"t":1796076297944,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 14/37 규칙 F1 · 기억\n","cls":""}}
+{"t":1796076297958,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 16/37 규칙 F4,F5 · 기억\n","cls":""}}
+{"t":1796076297964,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 17/37 규칙 F6,F7,F8 · 기억\n","cls":""}}
+{"t":1796076297969,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 18/37 규칙 G1,G10 · 기억\n","cls":""}}
+{"t":1796076297975,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 19/37 규칙 G2,G3 · 기억\n","cls":""}}
+{"t":1796076297983,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 15/37 규칙 F1,F2,F3 · 기억\n","cls":""}}
+{"t":1796076297990,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 21/37 규칙 G5,G6,G7,G8 · 기억\n","cls":""}}
+{"t":1796076297998,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 22/37 규칙 G9,H1,H10,H11,H12,H2 · 기억\n","cls":""}}
+{"t":1796076298005,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 20/37 규칙 G4 · 기억\n","cls":""}}
+{"t":1796076298013,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 23/37 규칙 H3 · 기억\n","cls":""}}
+{"t":1796076298019,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 25/37 규칙 H5 · 기억\n","cls":""}}
+{"t":1796076298026,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 24/37 규칙 H4 · 기억\n","cls":""}}
+{"t":1796076298032,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 27/37 규칙 H7,H8,H9 · 기억\n","cls":""}}
+{"t":1796076298040,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 28/37 규칙 I1,I2,I3,I4 · 기억\n","cls":""}}
+{"t":1796076298046,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 26/37 규칙 H6 · 기억\n","cls":""}}
+{"t":1796076298053,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 30/37 규칙 J4,K1 · 기억\n","cls":""}}
+{"t":1796076298061,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 31/37 규칙 K2 · 기억\n","cls":""}}
+{"t":1796076298068,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 32/37 규칙 K3,K4,K5,K6,L1 · 기억\n","cls":""}}
+{"t":1796076298076,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 29/37 규칙 J1,J2,J3 · 기억\n","cls":""}}
+{"t":1796076298082,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 34/37 규칙 M2 · 기억\n","cls":""}}
+{"t":1796076298092,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 35/37 규칙 M3 · 기억\n","cls":""}}
+{"t":1796076298094,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 36/37 규칙 M3,M4,MS1 · 기억\n","cls":""}}
+{"t":1796076298096,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 37/37 규칙 N1,SC1 · 기억\n","cls":""}}
+{"t":1796076298097,"m":{"type":"out","stream":"task","text":"  · 기준 정리 묶음 33/37 규칙 L2,M1 · 기억\n","cls":""}}
+{"t":1796076300265,"m":{"type":"out","stream":"task","text":"[기준 정리 SSP0014] 기준 항목 959 · 확정 559 · 대상 아님 368 · 판단 대기 32 · 합침 109 · 대상 아님 361 · 판단 대기 58 · 룰 결합 247 · AI 호출 0(기억 37 · 실패 0)\n","cls":""}}
+{"t":1796076300265,"m":{"type":"out","stream":"task","text":"@@LINK 📐 기준 원장|Doc/verify/SSP0014/criteria/criteria.md\n","cls":""}}
+{"t":1796076300291,"m":{"type":"out","stream":"task","text":"[시간] criteria_build.py · 시작 07:04:57 · 2.7s · rc=0\n","cls":""}}
+{"t":1796076300294,"m":{"type":"out","stream":"task","text":"[AI 호출] criteria_build.py · criteria 호출 0건(기억 37) · 효과 기록 1행 · Doc/verify/SSP0014/llm_effect.csv\n","cls":""}}
+{"t":1796076300617,"m":{"type":"out","stream":"task","text":"[시간] 단계 facts 끝 · 1.7분\n","cls":""}}
+{"t":1796076300617,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076300617,"m":{"type":"out","stream":"task","text":"[단계3/8] 정적 검사·골든·대조표 추적 — 세부 10개\n","cls":""}}
+{"t":1796076301779,"m":{"type":"out","stream":"task","text":"[세부 1/10] syn_check.py\n","cls":""}}
+{"t":1796076301779,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076301779,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\syn_check.py SSP0014\n","cls":""}}
+{"t":1796076318218,"m":{"type":"out","stream":"task","text":"SSP0014: 검사 13 · 문제 0\n","cls":""}}
+{"t":1796076318251,"m":{"type":"out","stream":"task","text":"[시간] syn_check.py · 시작 07:05:01 · 16.5s · rc=0\n","cls":""}}
+{"t":1796076318256,"m":{"type":"out","stream":"task","text":"[세부 2/10] syn_fix.py — 건너뜀(앱 계정 접근 불가 객체 없음)\n","cls":""}}
+{"t":1796076318257,"m":{"type":"out","stream":"task","text":"[세부 3/10] sort_check.py\n","cls":""}}
+{"t":1796076318257,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076318257,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\sort_check.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076321469,"m":{"type":"out","stream":"task","text":"SSP0014: 정렬 대조 3행 — NA 2 · PASS 1 (TO-BE 원문 ZIOUI1 2026-12-01 07:05 조회) → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\sort_check.csv\n","cls":""}}
+{"t":1796076321469,"m":{"type":"out","stream":"task","text":"  [NA] SSP0014_GET_USER_ID_CHECK → PKG_SSP0014.P_SSP0014_GET_USER_ID_CHECK | AS-IS  | TO-BE  | AS-IS·TO-BE 모두 ORDER BY 없음 — 저장·검증 SP(이름 _CHECK) — 결과 순서 대상 아님(CR-075 ③)\n","cls":""}}
+{"t":1796076321469,"m":{"type":"out","stream":"task","text":"  [NA] SSP0014_SAVE_SHIPMENT_MODEL_PIC → PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC | AS-IS  | TO-BE  | AS-IS·TO-BE 모두 ORDER BY 없음 — 저장·검증 SP(이름 _SAVE) — 결과 순서 대상 아님(CR-075 ③)\n","cls":""}}
+{"t":1796076321492,"m":{"type":"out","stream":"task","text":"[시간] sort_check.py · 시작 07:05:18 · 3.2s · rc=0\n","cls":""}}
+{"t":1796076321494,"m":{"type":"out","stream":"task","text":"[세부 4/10] align_check.py\n","cls":""}}
+{"t":1796076321495,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076321495,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\align_check.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076323500,"m":{"type":"out","stream":"task","text":"SSP0014: H1 정렬 21컬럼 — {'PASS': 21} · 시트 대응 Shipment Model PIC→SSP0014/Shipment Model PIC → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\align_check.csv\n","cls":""}}
+{"t":1796076323529,"m":{"type":"out","stream":"task","text":"[시간] align_check.py · 시작 07:05:21 · 2.0s · rc=0\n","cls":""}}
+{"t":1796076323531,"m":{"type":"out","stream":"task","text":"[세부 5/10] popup_args_check.py\n","cls":""}}
+{"t":1796076323531,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076323531,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\popup_args_check.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076324793,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:05:20 static 작업자 1 · CPU 12.8% · 여유 메모리 2545MB · claude 21개 2516MB · node 17개 · 브라우저 79개 6543MB · java 2428MB\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"SSP0014: G5 팝업 인자 — AS-IS 호출 25 · TO-BE 사용처 2 · 짝 25 · 조회조건 필드 6 → {'FAIL': 9, 'ERROR': 8, 'NA': 11, 'PASS': 5} → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\popup_args.csv\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal ssoUserYn: 고정 플래그 SSOUserYN AS-IS false ↔ TO-BE ssoUserYn=N\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [ERROR] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:538 SsoUserModal : [확인 대상] AS-IS 고정 플래그 SingleSelectYn=true 를 TO-BE 팝업에 전달 안 함 — 팝업 기본값이 같은지 확인\n","cls":""}}
+{"t":1796076337261,"m":{"type":"out","stream":"task","text":"  [FAIL] nscm-fe/features/shipping/src/pages/shipment-model-pic/ShipmentModelPic.tsx:549 MaterialByDivisionModal preSearchParams.operationGroup: 연동 누락: Operation group(operationGroup='') — 화면 조회조건 Operation group(searchCondition.operationGroup) 이 있는데 팝업 조건 operationGroup 에 고정값 전달 · 팝업이 조회조건과 연동되지 않음(CR-0\n","cls":""}}
+{"t":1796076337280,"m":{"type":"out","stream":"task","text":"[시간] popup_args_check.py · 시작 07:05:23 · 13.7s · rc=0\n","cls":""}}
+{"t":1796076337281,"m":{"type":"out","stream":"task","text":"[세부 6/10] popup_data_check.py\n","cls":""}}
+{"t":1796076337281,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076337281,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\popup_data_check.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076339351,"m":{"type":"out","stream":"task","text":"SSP0014: M3 팝업 데이터 — AS-IS 개인화 팝업 없음 → 대상 0 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\popup_data.csv\n","cls":""}}
+{"t":1796076339361,"m":{"type":"out","stream":"task","text":"[시간] popup_data_check.py · 시작 07:05:37 · 2.1s · rc=0\n","cls":""}}
+{"t":1796076339363,"m":{"type":"out","stream":"task","text":"[세부 7/10] f10_check.py\n","cls":""}}
+{"t":1796076339363,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076339363,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\f10_check.py SSP0014\n","cls":""}}
+{"t":1796076339853,"m":{"type":"out","stream":"task","text":"SSP0014: 저장 PROC 1건 — PKG_SSP0014.P_SSP0014_SAVE_MODEL_PIC=PASS → Doc\\verify\\SSP0014\\f10_check.csv\n","cls":""}}
+{"t":1796076339873,"m":{"type":"out","stream":"task","text":"[시간] f10_check.py · 시작 07:05:39 · 0.5s · rc=0\n","cls":""}}
+{"t":1796076339875,"m":{"type":"out","stream":"task","text":"[세부 8/10] golden.py\n","cls":""}}
+{"t":1796076339875,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076339875,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\DbConn\\golden.py SSP0014\n","cls":""}}
+{"t":1796076339936,"m":{"type":"out","stream":"task","text":"As-is: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV\n","cls":""}}
+{"t":1796076339936,"m":{"type":"out","stream":"task","text":"To-Be: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1\n","cls":""}}
+{"t":1796076354822,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:05:50 static 작업자 1 · CPU 21.2% · 여유 메모리 2437MB · claude 20개 2293MB · node 18개 · 브라우저 78개 6485MB · java 2428MB\n","cls":""}}
+{"t":1796076360385,"m":{"type":"out","stream":"task","text":"[PASS] SSP0014:SSP0014_GET_SHIPMENT_MODEL_PIC\n","cls":""}}
+{"t":1796076360772,"m":{"type":"out","stream":"task","text":"[SKIP] SSP0014:SSP0014_SAVE_SHIPMENT_MODEL_PIC\n","cls":""}}
+{"t":1796076365268,"m":{"type":"out","stream":"task","text":"[PASS] SSP0014:SSP0014_GET_USER_ID_CHECK\n","cls":""}}
+{"t":1796076365295,"m":{"type":"out","stream":"task","text":"요약: PASS 52 · COLS 0 · ROWS 0 · DIFF 20 · ERR 1 · SKIP 206 → C:\\Projects\\NSCM\\Doc\\golden\\_summary.md\n","cls":""}}
+{"t":1796076365331,"m":{"type":"out","stream":"task","text":"[시간] golden.py · 시작 07:05:39 · 25.5s · rc=0\n","cls":""}}
+{"t":1796076365334,"m":{"type":"out","stream":"task","text":"[세부 9/10] b7_check.py\n","cls":""}}
+{"t":1796076365334,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076365334,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\b7_check.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796076372619,"m":{"type":"out","stream":"task","text":"SSP0014: B7(a) NA — 저장 SP SSP0014_SAVE_SHIPMENT_MODEL_PIC 대상 SSP_MST_MODEL_USER 와 콤보 원천 8종이 읽는 테이블이 겹치지 않음 — 이 화면 저장으로 바뀌는 후보 없음 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\b7_check.json\n","cls":""}}
+{"t":1796076372632,"m":{"type":"out","stream":"task","text":"[시간] b7_check.py · 시작 07:06:05 · 7.3s · rc=0\n","cls":""}}
+{"t":1796076372634,"m":{"type":"out","stream":"task","text":"[세부 10/10] mapping_trace.py\n","cls":""}}
+{"t":1796076372635,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076372635,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SSP0014 --asis SSP0014 --to-ledger\n","cls":""}}
+{"t":1796076376498,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 403행(원장 연결 없던 검사 인스턴스) — X-LOC:77 X-ROW:28 A1:22 E4:21 A5:20 D3:20 G1:19 H5:18 H2:18 X-REASON:16 M4:15 D1:15 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n","cls":""}}
+{"t":1796076376514,"m":{"type":"out","stream":"task","text":"SSP0014: 대조표 470행(FE 93 · 액션 377) → 인스턴스 511 — 행 미검증 405 · 검증완료 49 · 해당없음 15 · FAIL 1 | 인스턴스 NOT_RUN 222 · PASS 134 · ERROR 97 · NA 33 · REVIEW 21 · NOPATH 3 · FAIL 1 → Doc/verify/SSP0014/mapping_trace.md\n","cls":""}}
+{"t":1796076376527,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 시작 07:06:12 · 3.9s · rc=0\n","cls":""}}
+{"t":1796076376697,"m":{"type":"out","stream":"task","text":"[시간] 단계 static 끝 · 1.3분\n","cls":""}}
+{"t":1796076376697,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796076376697,"m":{"type":"out","stream":"task","text":"[단계4/8] E2E 검증엔진(@verify·@trace) · tier all\n","cls":""}}
+{"t":1796076381598,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 1개(SSP0005) · CPU 16%(기준 <80) · 여유 메모리 2305MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076384761,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:06:20 e2e 작업자 1 · CPU 20.3% · 여유 메모리 2333MB · claude 20개 2293MB · node 18개 · 브라우저 78개 6532MB · java 2428MB\n","cls":""}}
+{"t":1796076414924,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:06:50 e2e 작업자 1 · CPU 25% · 여유 메모리 2438MB · claude 20개 2294MB · node 18개 · 브라우저 78개 6510MB · java 2200MB\n","cls":""}}
+{"t":1796076416503,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 29%(기준 <80) · 여유 메모리 2496MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076444873,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:07:20 e2e 작업자 1 · CPU 13.1% · 여유 메모리 2397MB · claude 20개 2296MB · node 19개 · 브라우저 78개 6612MB · java 2203MB\n","cls":""}}
+{"t":1796076451264,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 19%(기준 <80) · 여유 메모리 2512MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076474802,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:07:50 e2e 작업자 1 · CPU 21.5% · 여유 메모리 2488MB · claude 20개 2297MB · node 17개 · 브라우저 79개 6678MB · java 2203MB\n","cls":""}}
+{"t":1796076486313,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 36%(기준 <80) · 여유 메모리 2216MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076504964,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:08:20 e2e 작업자 1 · CPU 33.1% · 여유 메모리 2800MB · claude 20개 2284MB · node 15개 · 브라우저 78개 6518MB · java 2197MB\n","cls":""}}
+{"t":1796076521328,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 18%(기준 <80) · 여유 메모리 2299MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076534852,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:08:50 e2e 작업자 1 · CPU 16.9% · 여유 메모리 2564MB · claude 20개 2285MB · node 18개 · 브라우저 78개 6565MB · java 2198MB\n","cls":""}}
+{"t":1796076556228,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 30%(기준 <80) · 여유 메모리 2394MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076564823,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:09:20 e2e 작업자 1 · CPU 17.2% · 여유 메모리 2397MB · claude 20개 2284MB · node 18개 · 브라우저 78개 6641MB · java 2200MB\n","cls":""}}
+{"t":1796076591172,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 23%(기준 <80) · 여유 메모리 2319MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076594871,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:09:50 e2e 작업자 1 · CPU 14.8% · 여유 메모리 2343MB · claude 20개 2285MB · node 17개 · 브라우저 78개 6675MB · java 2200MB\n","cls":""}}
+{"t":1796076624890,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:10:20 e2e 작업자 1 · CPU 17.6% · 여유 메모리 2265MB · claude 20개 2284MB · node 19개 · 브라우저 78개 6716MB · java 2200MB\n","cls":""}}
+{"t":1796076626095,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 16%(기준 <80) · 여유 메모리 2297MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076654957,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:10:50 e2e 작업자 1 · CPU 22.3% · 여유 메모리 2542MB · claude 20개 2282MB · node 19개 · 브라우저 78개 6672MB · java 2200MB\n","cls":""}}
+{"t":1796076661052,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 19%(기준 <80) · 여유 메모리 2584MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076685055,"m":{"type":"out","stream":"task","text":"[부하 기록] 07:11:20 e2e 작업자 1 · CPU 23.1% · 여유 메모리 2160MB · claude 20개 2282MB · node 17개 · 브라우저 78개 6806MB · java 2200MB\n","cls":""}}
+{"t":1796076695961,"m":{"type":"out","stream":"task","text":"[WAIT] SSP0014 부하 기준 초과·입장 대기 — 실행 중 2개(SCP0028,SSP0005) · CPU 17%(기준 <80) · 여유 메모리 2231MB(기준 ≥3072) · 30초 뒤 다시 잼(최대 240분)\n","cls":""}}
+{"t":1796076710623,"m":{"type":"out","stream":"task","text":"■ 종료 exit 1, 중지됨(사용자 지시), 로그 .vibe\\logs\\2026-12-01T06-57-33_SSP0014_6_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"warn"}}
+{"t":1796076710624,"m":{"type":"chat","role":"meta","text":"⏹ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 중지됨(사용자 지시) (exit 1)\n로그: .vibe\\logs\\2026-12-01T06-57-33_SSP0014_6_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"}}
+{"t":1796076710682,"m":{"type":"fb","state":"step","id":5,"no":1,"status":"CANCEL","code":1,"sec":860,"repairs":0}}
+{"t":1796076710683,"m":{"type":"out","stream":"task","text":"✖ [1/2] 1. CheckList 측정 — CANCEL (exit 1) · 860s\n","cls":"bad"}}
+{"t":1796076710685,"m":{"type":"fb","state":"step","id":5,"no":2,"status":"NOT_RUN"}}
+{"t":1796076710688,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/2 '1. CheckList 측정 — 취소 사유: 사용자 중지' CANCEL · 완료 0단계 · 860s\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 1회 호출 · 81행 · 1.28 USD(상한 없음)\n   → Doc\\gen\\SSP0014\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796076710688,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 1회 호출 · 81행 · 1.28 USD(상한 없음)"}}
+{"t":1796076710690,"m":{"type":"fb","state":"end","id":5,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/2 '1. CheckList 측정 — 취소 사유: 사용자 중지' CANCEL · 완료 0단계 · 860s","sec":860}}

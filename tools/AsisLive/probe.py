@@ -16,6 +16,9 @@ def show(host, names):
                 [(i if isinstance(i, str) else i.get("text")) for i in (c.get("items") or [])[:6]]), flush=True)
 
 def main():
+    # 2026-12-01 R281: 첫째, 둘째 인자가 '-' 로 시작하면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 를 화면 ID 로 보고 잠금과 런처를 시작했음
+    bad = [x for x in sys.argv[1:3] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     sid = sys.argv[1]; ops = json.loads(sys.argv[2]) if len(sys.argv) > 2 else []
     c0, w0, base = R.env_ready()
     if c0: print("[ERROR] " + w0); return c0

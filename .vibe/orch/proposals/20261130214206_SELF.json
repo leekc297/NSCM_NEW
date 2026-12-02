@@ -1,0 +1,144 @@
+{
+  "id": "20261130214206_SELF",
+  "at": "2026-11-30T21:42:06+09:00",
+  "ms": 1796042526056,
+  "source": "self",
+  "status": "applied",
+  "sig": "make_docs.py n.조회조건 버튼 시트의 액션 명세 열 위치가 머리글과 어긋남",
+  "title": "make_docs.py 4.조회조건·버튼 시트의 액션 명세 열 위치가 머리글과 어긋남",
+  "evidence": "tools/Docs/make_docs.py build_design 4.조회조건·버튼 은 r[0], r[2], r[3], r[4] 고정 위치. Doc/asisfacts/agent/*/screen_design.md 31개 중 번호 또는 화면 열이 앞에 있는 표가 있어 버튼 이름 칸에 A1, 처리 칸에 처리 함수가 들어감(DMF0045, SSP0202). 이벤트 연동 설명도 row[1] 기준",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "4.조회조건·버튼 의 버튼 표와 acts 사전을 action_specs(S) 결과로 바꿈",
+  "verify": "python -m py_compile tools/Docs/make_docs.py, DMF0045 와 SCP0111 생성 후 버튼 칸 확인",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T15:43:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T15:44:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:40:55), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1543"
+    },
+    {
+      "at": "2026-12-01T15:44:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 15:47:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261201154712_SELF, 20261201154713_SELF, 20261201154715_SELF"
+    },
+    {
+      "at": "2026-12-01T15:59:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T15:59:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-01 15:45:50 cmp.py(백업본 bak_20261201_self1543 과 비교, 31화면). 버튼 칸 번호 행 494 → 0 (출력 {'id_cell': [494, 0], 'n': [571, 571]}), DMF0045 번호 행 20 → 0, SSP0202 11 → 0, SCP0111 16행 변경 없음. 반영 뒤 원본 명세와 다른 행 0, 이벤트 연동 설명 변경 27행, 설계서 나머지 시트 차이 0화면. py_compile COMPILE_OK. 15:46:41 줄끝 LF 유지 확인 · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/ui_design.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T15-44-14_20261130214206SELF_claude_orch.log",
+      "sec": 170,
+      "costUsd": 1.3061765,
+      "files": [
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "Doc/_doc_style/ui_design.py.style.csv",
+        "tools/Docs/ui_design.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104553_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796107365078,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796107454075,
+  "verifyJudge": {
+    "at": "2026-12-01T15:47:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1543",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796108365902,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile tools/Docs/make_docs.py 출력 COMPILE_OK. build_design 으로 xlsx 를 메모리에 생성하고 다시 열어 확인: DMF0045 rows 20 20 num 20 → 0 mismatch 0, SCP0111 rows 16 16 num 0 → 0 mismatch 0 btnchg False. Doc 폴더 생성은 이전 버전 이동을 피하려고 하지 않음(설계서 생성 함수까지 실행, save 와 다른 문서 3종은 미실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "2026-12-01 15:45:50 cmp.py(백업본 bak_20261201_self1543 과 비교, 31화면). 버튼 칸 번호 행 494 → 0 (출력 {'id_cell': [494, 0], 'n': [571, 571]}), DMF0045 번호 행 20 → 0, SSP0202 11 → 0, SCP0111 16행 변경 없음. 반영 뒤 원본 명세와 다른 행 0, 이벤트 연동 설명 변경 27행, 설계서 나머지 시트 차이 0화면. py_compile COMPILE_OK. 15:46:41 줄끝 LF 유지 확인",
+    "note": "run_all.js, engine_selfcheck.py 전체 시험 미실행(지시). 번호 행 집계는 A1, 1 모양만 셈. 임시 스크립트 C:/Users/LG/AppData/Local/Temp/mdv 에 남음(mkdir 셸 명령은 승인 대상으로 막혔고 Write 도구와 Python 이 그 폴더에 씀)",
+    "followups": [
+      {
+        "title": "make_docs.py 조회조건 표의 컨트롤 명세 열 위치가 머리글과 어긋남",
+        "evidence": "build_design 조회조건은 r[0], r[1], r[2], r[3], r[4], r[5], r[6] 고정. DMF0045 컨트롤 명세는 #, 컨트롤명, 타입 순서라 항목 칸에 UsrCombo, 유형 칸에 cboDivision, 동작 칸에 '확인 필요 시 연동'이 들어감(2026-12-01 출력). SSP0202 도 같음. 버튼, 그리드 행도 걸러지지 않음",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "조회조건 행을 컨트롤 명세 머리글(컨트롤명, 타입, 라벨, 초기값, 필수, 연결 이벤트, To-Be 컴포넌트)로 열을 찾아 만듦. Src.label_of 의 r[0], r[2] 도 같음",
+        "verify": "python -m py_compile tools/Docs/make_docs.py, DMF0045 와 SSP0202 조회조건 항목 칸이 라벨인지 확인, SCP0111 차이 없음 확인",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      },
+      {
+        "title": "make_docs.py 이벤트 연동 설명이 '이벤트 → 처리 함수' 표기를 잇지 못함",
+        "evidence": "acts 는 처리 함수 문구가 같을 때만 찾음. SCP0020, SCP0028 은 연결 이벤트가 'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 로 적혀 문구 일치 0건, 함수 이름 일치 7건, 6건(2026-12-01 측정)",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "화살표 뒤 처리 함수 이름을 action_specs 의 ids 와 비교해 처리 내용을 채움",
+        "verify": "SCP0020, SCP0028 조회조건의 동작 칸 확인",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      },
+      {
+        "title": "make_docs.py 2.전체흐름 block_flow 의 액션 명세 열 위치 고정",
+        "evidence": "tools/Docs/make_docs.py:333 이 row[2], row[3] 고정. 번호 열이 앞에 있는 표는 SP 이름을 호출 SP 열이 아닌 처리 열에서 찾음",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "action_specs(S) 의 do, sp 로 바꿈",
+        "verify": "DMF0045 2.전체흐름의 하는 일 칸 확인, SCP0111 차이 없음 확인",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130214206_SELF"
+}

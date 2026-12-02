@@ -31,8 +31,8 @@
 | event:this.Load | Form_Load > InitControls | 154 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 156 | biz:CommonData.CommonDataList [code=DATA_SORT_METHOD] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 157 | biz:CommonData.CommonDataList [code=DEFAULT_FLAG] | BIZ_MATCH |  |
-| event:this.Load | Form_Load > InitControls | 159 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 159 | biz:CommonData.CommonDataList [code=CELL_CONTROL_OBJECT_TYPE_CODE] | BIZ_MATCH |  |
+| event:this.Load | Form_Load > InitControls | 159 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 160 | biz:CommonData.CommonDataList [code=HORIZONTAL_ALIGN_CODE] | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 162 | biz:CommonData.YesOrNo | BIZ_MATCH |  |
 | event:this.Load | Form_Load > InitControls | 164 | biz:CommonData.CommonDataList [code=DATA_SORT_METHOD] | BIZ_MATCH |  |
@@ -61,13 +61,13 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| DataBind | InitControls:162, InitControls:154 | UsrComboBox.DataBind | CODE, NAME |
+| DataBind | InitControls:154, InitControls:162 | UsrComboBox.DataBind | CODE, NAME |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
-| this | Load | Form_Load | .ctor:140 |
 | this | Load | Form_Load | .ctor:132 |
+| this | Load | Form_Load | .ctor:140 |
 
 ## 6. 컨트롤 (38개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |

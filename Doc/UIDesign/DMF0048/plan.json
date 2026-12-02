@@ -1,0 +1,71 @@
+{
+ "id": "DMF0048",
+ "name": "Sales Monitoring",
+ "menuPath": "Demand > Demand Plan > Sales Monitoring",
+ "route": "demand/demand-plan/sales-monitoring",
+ "asisId": "DMF0048",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 13:22",
+ "fp": "f4bd781487055b10",
+ "captures": [
+  {
+   "file": "captures/DMF0048.png",
+   "from": "Doc/UserManual/DM/captures/DMF0048.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.module.scss",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/index.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/sales-monitoring.constants.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/sales-monitoring.types.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/SalesMonitoring.module.scss",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/useSalesMonitoringStore.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/utils/sales-monitoring.combos.test.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/utils/sales-monitoring.combos.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/utils/sales-monitoring.merge.ts",
+  "nscm-fe/features/demand/src/pages/sales-monitoring/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/demand/src/pages/sales-monitoring",
+ "docs": [
+  "Doc/asisfacts/screens/DMF0048/DMF0048_summary.md",
+  "Doc/asislive/DMF0048/latest.json",
+  "Doc/verify/DMF0048/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0048/facts/procs/PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING.sql",
+  "Doc/UIDesign/DMF0048/facts/procs/PR_GET_DAY_RANGE.sql",
+  "Doc/UIDesign/DMF0048/facts/procs/PKG_DMF0048.P_DMF0048_GET_SPREAD_TITLE.sql",
+  "Doc/UIDesign/DMF0048/facts/procs/SCM0002_SET_TITLESET_POPUP.sql",
+  "Doc/UIDesign/DMF0048/facts/procs/DMF0002_GET_TITLESET_POPUP.sql",
+  "Doc/UIDesign/DMF0048/facts/procs/PR_SCM_SYS_LOG_BATCH.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0048.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 23,
+  "E": 18,
+  "S": 13,
+  "B": 2,
+  "P": 4,
+  "M": 5,
+  "L": 1
+ },
+ "tobeCounts": {
+  "W": 8,
+  "B": 8,
+  "G": 1,
+  "M": 6,
+  "E": 20,
+  "P": 2,
+  "R": 3
+ },
+ "wiring": 8,
+ "noSource": []
+}

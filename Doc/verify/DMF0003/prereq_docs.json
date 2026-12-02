@@ -1,0 +1,43 @@
+{
+ "menu_id": "DMF0003",
+ "asis_id": "DMF0003",
+ "generated": "2026-11-30 11:21:50",
+ "rc": 0,
+ "items": [
+  {
+   "key": "db",
+   "what": "DB 접속(AS-IS MSSQL · TO-BE Oracle)",
+   "status": "OK",
+   "producer": "tools/DbConn/probe.py",
+   "evidence": "전부 접속"
+  },
+  {
+   "key": "asis_pack",
+   "what": "AS-IS Fact Pack(DMF0003)",
+   "status": "OK",
+   "producer": "tools/AsisFacts/pack.ps1",
+   "evidence": "controls.csv, actions.csv, files.csv, endpoints.csv 있음"
+  },
+  {
+   "key": "tobe_meta",
+   "what": "TO-BE DB 메타(Doc/tobefacts/db)",
+   "status": "DONE",
+   "producer": "tools/DbConn/export_tobe_meta.py",
+   "evidence": "73시간 지난 메타 → 다시 export · rc=0 · 16s · _meta.csv 1563행 proc_params.csv 8820행 sheet_columns.csv 17288행 sheet_measures.csv 1763행 combo_sql.csv 747행 menu.csv 219행 msg_master.csv 5255행 btn_auth.csv 15153행 user_group.csv 23행 user_group_user.csv 13091행 user_group_menu.csv 2228행 users.csv 8613행 division.csv 14행 unit_auth.csv 25083행 tables.csv 6172행 columns.csv 19099행 procs_catalog.csv 2135행 완료: C:\\Projects\\NSCM\\Doc\\tobefacts\\db (성공 17 / 실패 0)"
+  },
+  {
+   "key": "tobe_index",
+   "what": "TO-BE 화면 인덱스(Doc/tobefacts/screens)",
+   "status": "OK",
+   "producer": "tools/TobeFacts/run.ps1",
+   "evidence": "nscm-fe\\features\\demand\\src\\pages\\mkt-fcst · 인덱스 최신"
+  },
+  {
+   "key": "gen_register",
+   "what": "생성 절차 산출물(Doc/gen/<ID>/register.json)",
+   "status": "OK",
+   "producer": "생성 절차(gen.js)",
+   "evidence": "있음"
+  }
+ ]
+}

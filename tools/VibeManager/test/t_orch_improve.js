@@ -247,6 +247,19 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('CHANGELOG: test/ 밖 파일 복사 → 미확인 VS Code 실화면(창 다시 로드 필요)', /^- 미확인: VS Code 실화면\(창 다시 로드 필요\)\.$/m.test(s1), s1);
     chk('CHANGELOG: test/ 파일만 복사 → 실화면 문구 없음', !/실화면/.test(s2) && !/^- 미확인:/m.test(s2), s2);
     chk('CHANGELOG: 반영 뒤 확인만 있음 → 미확인 줄에 그 문장만 · 복사 실패 → 실화면 + 복사 실패', /^- 미확인: 반영 뒤 확인 1건: 다음 자가진단 S6 건수\.$/m.test(s3) && /^- 미확인: VS Code 실화면\(창 다시 로드 필요\)\. 설치 폴더 복사 실패 1개\.$/m.test(s4), `${s3} | ${s4}`); }
+  // 개선안 20261130115502_SELF: changelogSelf 가 cl_records.jsonl 에 1줄(head, id, kind, files, open, reverted)을 붙이고 orch-history 가 그 값을 씀. 기록 쓰기 실패 = CHANGELOG 는 종전대로
+  { const rf = path.join(vibeDir, 'orch', 'history', 'cl_records.jsonl'); const rows = () => { try { return fs.readFileSync(rf, 'utf8').split(/\r?\n/).filter(Boolean).map(x => JSON.parse(x)); } catch { return []; } };
+    const hist = require(path.join(dir, 'orch-history')); const apply = t => (hist.applyRecords ? hist.applyRecords(hist.parseChangelog(t), rows())[0] : {});
+    W('tools/VibeManager/CHANGELOG.md', '# CHANGELOG\n'); const n0 = rows().length; const f1 = ['tools/VibeManager/orch-x.js', 'tools/VibeManager/test/t_x.js'];
+    const ok1 = im.changelogSelf({ id: '20261130000001_SELF', title: '결함 문구\n 정리', selfKey: 'S13|R12|x.js', evidence: '"인용 미확인"', before_after: '줄. 파일 줄바꿈 LF 유지. 미실행', postChecks: [{ text: '다음 자가진단. S6 건수' }] }, null, f1, { text: 'OK' }, { copied: ['orch-x.js'], fail: ['a: EBUSY'] }, 'trec', false);
+    const sec = R('tools/VibeManager/CHANGELOG.md').split('# CHANGELOG')[0]; const r1 = rows().slice(-1)[0] || {}; const c1 = apply(sec);
+    chk('기록 1줄: head = 제목 글, id, kind propagate, files = 변경 줄 목록, open 3건, reverted false', ok1 && rows().length === n0 + 1 && r1.head === sec.split('\n')[0].slice(3).trim() && r1.id === '20261130000001_SELF' && r1.kind === 'propagate' && JSON.stringify(r1.files) === JSON.stringify(f1) && JSON.stringify(r1.open) === JSON.stringify(['VS Code 실화면(창 다시 로드 필요).', '설치 폴더 복사 실패 1개.', '반영 뒤 확인 1건: 다음 자가진단. S6 건수.']) && r1.reverted === false && !/cl_records/.test(sec), JSON.stringify(r1));
+    chk('기록 적용: fix propagate, files 2개, unverified 3건, ask 0건', c1.fix === 'propagate' && JSON.stringify(c1.files) === JSON.stringify(f1) && JSON.stringify(c1.unverified) === JSON.stringify(r1.open) && c1.ask.length === 0, JSON.stringify(c1));
+    im.changelogSelf({ id: '20261130000002_INC', title: '되돌림' }, null, ['tools/VibeManager/orch-x.js'], null, { copied: [] }, '', true); const r2 = rows().slice(-1)[0] || {};
+    chk('기록 1줄: 되돌림 = reverted true, kind defect, open 0건', rows().length === n0 + 2 && r2.reverted === true && r2.kind === 'defect' && r2.open.length === 0 && /되돌림/.test(r2.head), JSON.stringify(r2));
+    const ap = fs.appendFileSync; fs.appendFileSync = function (f, ...a) { if (/cl_records\.jsonl$/.test(String(f))) { const e = new Error('EBUSY 주입'); e.code = 'EBUSY'; throw e; } return ap.call(this, f, ...a); };
+    let ok3; try { ok3 = im.changelogSelf({ id: 'T_RECFAIL', title: '기록 실패', evidence: 'e', before_after: 'b' }, null, f1, { text: 'OK' }, { copied: [] }, 'trec', false); } finally { fs.appendFileSync = ap; }
+    chk('기록 쓰기 실패 = CHANGELOG 절은 종전대로 씀, 기록 줄 수 그대로', ok3 === true && R('tools/VibeManager/CHANGELOG.md').includes('개선안 T_RECFAIL 승인') && rows().length === n0 + 2 && n0 >= 1, `ok3=${ok3} n=${rows().length} n0=${n0}`); }
   // 개선안 20261127005352_SELF: CHANGELOG 쓰기 실패 주입 → 대기 파일 1줄 → 다음 호출 때 두 절 모두 쓰고 대기 파일 0줄
   { const fr = require('../fs-retry'); const orig = fr.writeFileSyncRetry; const pf = path.join(vibeDir, 'orch', 'changelog_pending.jsonl');
     const cnt = () => { try { return fs.readFileSync(pf, 'utf8').split(/\r?\n/).filter(Boolean).length; } catch { return 0; } };

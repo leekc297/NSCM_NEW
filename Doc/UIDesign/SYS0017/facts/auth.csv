@@ -1,0 +1,20 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,allReceiver,SEARCH
+ADMIN,System Administrator,main,SAVE
+ADMIN,System Administrator,main,INSERT
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,main,DELETE
+ADMIN,System Administrator,message,SEARCH
+ADMIN,System Administrator,message,INSERT
+ADMIN,System Administrator,message,DELETE
+ADMIN,System Administrator,message,SAVE
+ADMIN,System Administrator,selReceiver,SAVE
+ADMIN,System Administrator,selReceiver,SEARCH
+ADMIN,System Administrator,selReceiver,DELETE
+ADMIN,System Administrator,sqlText,SAVE
+ADMIN,System Administrator,sqlText,SEARCH
+SCM PI Admin,SCM PI Admin,allReceiver,SEARCH
+SCM PI Admin,SCM PI Admin,main,SEARCH
+SCM PI Admin,SCM PI Admin,message,SEARCH
+SCM PI Admin,SCM PI Admin,selReceiver,SEARCH
+SCM PI Admin,SCM PI Admin,sqlText,SEARCH

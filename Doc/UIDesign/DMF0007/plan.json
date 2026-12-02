@@ -1,0 +1,63 @@
+{
+ "id": "DMF0007",
+ "name": "Customer FCST Master",
+ "menuPath": "Demand > Demand Master > Customer FCST Master",
+ "route": "demand/demand-master/customer-fcst-master",
+ "asisId": "DMF0007",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 11:58",
+ "fp": "edba072f427d1c8e",
+ "captures": [
+  {
+   "file": "captures/DMF0007.png",
+   "from": "Doc/UserManual/DM/captures/DMF0007.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterFcstGrid.tsx",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/componenets/CustomerFcstMasterForm.tsx",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/customer-fcst-master.constants.ts",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/customer-fcst-master.uniqueCheck.ts",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/CustomerFcstMaster.tsx",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/index.ts",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/useCustomerFcstMasterStore.ts",
+  "nscm-fe/features/master/src/pages/customer-forecast-master/utils/CustomerFcstMasterDateColumns.ts"
+ ],
+ "pageDir": "",
+ "docs": [
+  "Doc/asisfacts/screens/DMF0007/DMF0007_summary.md",
+  "Doc/asislive/DMF0007/latest.json",
+  "Doc/verify/DMF0007/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0007/facts/procs/PKG_DMF0007.P_DMF0007_SAVE_CUST_FCST_DATA.sql",
+  "Doc/UIDesign/DMF0007/facts/procs/PKG_DMF0007.P_DMF0007_GET_CUST_FCST_DATA.sql",
+  "Doc/UIDesign/DMF0007/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0007/facts/procs/PKG_DMF0007.P_PR_DM_MST_CUSTOMER_FCST_HIST.sql",
+  "Doc/UIDesign/DMF0007/facts/procs/PKG_DMF0007.P_PR_PRINT_CLOB.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0007.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 8,
+  "E": 10,
+  "S": 12,
+  "B": 6,
+  "M": 11,
+  "L": 14
+ },
+ "tobeCounts": {
+  "W": 2,
+  "B": 5,
+  "G": 3,
+  "M": 2,
+  "E": 6,
+  "R": 3
+ },
+ "wiring": 2,
+ "noSource": []
+}

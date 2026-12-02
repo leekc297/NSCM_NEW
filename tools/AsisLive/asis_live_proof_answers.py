@@ -322,6 +322,9 @@ def _excluded():
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전 화면 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
     src = P("Doc", "asislive", "_proof_live_targets.csv")
     if not os.path.exists(src): print("[ERROR] %s 없음. asis_live_proof_targets.py 먼저" % src); return 3
@@ -391,8 +394,12 @@ def main():
         rows.append([mid, k, n, st, os.path.relpath(pick[0], ROOT).replace("\\", "/") if pick else "", pick[2] if pick else "", len(rr)])
         tot[st] += n
     out = P("Doc", "asislive", "_proof_live_answers.csv")
+    cols = ["menu_id", "kind", "count", "state", "evidence", "observed", "runs"]; body = rows
+    if ids and os.path.exists(out):                           # 2026-12-01 화면 지정 실행 = 그 화면 행만 바꾸고 나머지 화면 행은 유지(asis_live_msg_cover.py 와 같은 방식)
+        with open(out, encoding="utf-8-sig", newline="") as fi: keep = [[r.get(c) or "" for c in cols] for r in csv.DictReader(fi) if r.get("menu_id") and r["menu_id"] not in ids]
+        body = sorted(keep + rows, key=lambda r: r[0])
     with open(out, "w", encoding="utf-8-sig", newline="") as fo:
-        w = csv.writer(fo); w.writerow(["menu_id", "kind", "count", "state", "evidence", "observed", "runs"]); w.writerows(rows)
+        w = csv.writer(fo); w.writerow(cols); w.writerows(body)
     print("[실측 %s] 화면 %d · 런처 몫 %d건: %s" % (time.strftime("%Y-%m-%d %H:%M"), len(cache), sum(agg.values()), ", ".join("%s %d" % kv for kv in tot.most_common())))
     bk = collections.defaultdict(collections.Counter)
     for mid, k, n, st, *_ in rows: bk[k][st] += n

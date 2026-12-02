@@ -1,0 +1,24 @@
+{
+ "proposal": {
+  "id": "20261130233509_VISION",
+  "title": "컨설팅: 읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 5xx 로는 버리지 않고, 버린 사유에 주소를 남김",
+  "evidence": "J20261130_220739/SCP0005.log '[세션 공유] 버림(서버 5xx), 시험 1개가 이어 씀' 59건, 같은 로그 '세션 공유 시험 59개'. test.ts:320 은 serverErrors 1건이면 dirty. nscm.ts:90 은 주소와 상태만 담고 메서드가 없음. E2E 결과 기록의 5xx 는 notice/44/attachments 가 대부분. e2e_suite_ingest.py 는 화면 밖 공통 경로 5xx 를 화면 판정 대상 아님으로 이미 처리함",
+  "targets": [
+   "tools/E2E/fixtures/test.ts",
+   "tools/E2E/lib/nscm.ts",
+   "tools/E2E/lib/share5xx.ts",
+   "tools/E2E/lib/share5xx.test.js"
+  ],
+  "before_after": "변경 전: /api/ 의 5xx 1건이면 공유 화면을 버림. 변경 후: GET 이고 주소가 /api/notice/<번호>/attachments 인 5xx 만 예외로 하여 공유를 이어 씀. 화면 ID 주소, call-proc, 그 밖의 5xx 는 종전대로 버림. 예외 건도 dberr 기록에는 그대로 남기고 버림 문구에 상태와 주소를 붙임. 공유를 실제로 이어 쓰는 첫 실행이므로 읽기 결과를 종전과 대조함",
+  "verify": "반영 때: 예외 함수 시험(공지 첨부 GET 500 = 유지, 같은 주소 POST = 버림, SCP0005 call-proc 500 = 버림, 두 종류가 섞임 = 버림), python tools/Harness/verify/e2e_shard.py --selftest, python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 다음 CheckList 의 버림 건수, read_min, 통과 못 해 차례 실행으로 간 시험 수를 이번 값(59건, 13.0분, 0개)과 비교하고 원장 전후 차이를 확인. 차이 난 시험은 session_share_off.json 에 적음",
+  "sig": "컨설팅 읽기 시험 세션 공유를 화면 밖 공지 첨부 조회 nxx 로는 버리지 않고 버린 사유에 주소를 남김"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "01:54:31 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/E2E/lib/share5xx.ts, tools/E2E/lib/share5xx.test.js. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261130233509_VISION"
+}

@@ -1,0 +1,187 @@
+{
+  "id": "20261130131851_SELF_2",
+  "at": "2026-11-30T13:18:51+09:00",
+  "ms": 1796012331706,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|상황판에서지금실행중n행보다앞에있는사람확인필요줄n행bneed에높이제",
+  "title": "사용자 지시 R303 같은 문제: tools/VibeManager/orchestra.js:317 상황판에서 지금 실행 중(513행)보다 앞에 있는 사람 확인 필요 줄(509행 bNeed)에 높이 제한이 없음. needUserTop(5) 로 5건까지 건마다 2",
+  "evidence": "규칙 R303 \"실행 중 작업과 같은 화면에 있는 보조 카드(BATCH JOB, 지난 목록, 설정)는 기본 높이를 요약 줄로 제한하고 상세 목록은 접어 두거나 카드 안에서 스크롤해 실행 중 작업이 첫 화면에 보이게 함\" (원래 지시 2026-11-30 11:37 \"BATCH JOB 이 상단에 큰 공간을 차지하고 있어서 실행중인 JOB 이 한눈에 보이지 않네요.\") · tools/VibeManager/orchestra.js:317 .needtop{border:1px solid var(--warn);border-left-width:4px;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:12px;display:flex;flex-direction:column;gap:4px}",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "위치는 유지(개선안 20261126164446_VISION 의 맨 위 표시)하고 .needtop 에 max-height:96px;overflow-y:auto, .needtop .nr{flex:none} 을 주고 .needtop .nh{position:sticky;top:0;background:var(--vscode-editor-background)} 로 건수 줄을 고정함. .nr 의 line, 다음 행동은 한 줄 말줄임으로 하고 전체 문구는 title 에 넣음. paintNeed 는 다시 그릴 때 scrollTop 을 유지하고 사건 탭 이동과 orch:needShown 전송은 그대로 둠",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T19:07:26+09:00",
+      "by": "VMO",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(자동 반영)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-01T19:08:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T19:10:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:06:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1909"
+    },
+    {
+      "at": "2026-12-01T19:10:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/te (node --check tools/VibeManager/orchestra.js 출력 없음(오류 없음), t_)"
+    },
+    {
+      "at": "2026-12-01T19:25:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-12-01 19:11:06) → 반영 뒤(19:11:39~19:12:13). node --check 오류 없음 → 오류 없음. doc_style '문장 94 | 위반 0' → '문장 94 | 위반 0'. t_webview_syntax, t_engine_block, t_webview_kit, t_webview_theme_sel 'ALL PASS' → 'ALL PASS'. 반영 뒤만 실행(반영 전 값 미측정) 14종 중 t_claude_usage, t_orch_ccwork, t_orch_errlog, t_orch_hi · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T19-10-14_20261130131851SELF2_claude_orch.log",
+      "sec": 130,
+      "costUsd": 1.0364046,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_jobs_recent.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T19:32:44+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T19:25:08+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    },
+    {
+      "at": "2026-12-02T06:55:05+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 작업과 같은 화면에 있는 보조 카드(BATCH JOB, 지난 목록, 설정)는 기본 높이를 요약 줄로 제한하고 상세 목록은 접어 두거나 카드 안에서 스크롤해 실행 중 작업이 첫 화면에 보이게 함 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R303|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796119722637,
+  "autoFp": "b140ba3ee5",
+  "applyStartMs": 1796119814244,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node --check tools/VibeManager/orchestra.js 출력 없음(오류 없음), t_webview_syntax.js ALL PASS. run_all.js 는 묶음 동시 반영 중 실행 금지라 미실행(VMO 게이트가 실행)",
+      "status": "closed",
+      "at": "2026-12-01T19:12:28+09:00",
+      "closedAt": "2026-12-01T19:32:44+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T19:25:08+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T19:12:28+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1909",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796120751973,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check tools/VibeManager/orchestra.js 출력 없음(오류 없음), t_webview_syntax.js ALL PASS. run_all.js 는 묶음 동시 반영 중 실행 금지라 미실행(VMO 게이트가 실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 19:11:06) → 반영 뒤(19:11:39~19:12:13). node --check 오류 없음 → 오류 없음. doc_style '문장 94 | 위반 0' → '문장 94 | 위반 0'. t_webview_syntax, t_engine_block, t_webview_kit, t_webview_theme_sel 'ALL PASS' → 'ALL PASS'. 반영 뒤만 실행(반영 전 값 미측정) 14종 중 t_claude_usage, t_orch_ccwork, t_orch_errlog, t_orch_history, t_orch_history_kind, t_orch_inc_time, t_orch_ladder_card, t_orch_ladder_recur_time, t_orch_plans, t_orch_usercheck, t_orch_userrule, t_vision_history, t_orch_unv 13종 'ALL PASS'. git diff --check 출력 없음. run_all.js 미실행",
+    "note": "targets 의 시험 파일 16개는 고치지 않음. 새 동작 전용 시험 없음. VS Code 실화면 미확인(창 다시 로드 필요). 개선안 문구 외 추가: .needtop scroll-padding-top:24px. 말줄임과 title 은 #bNeed 에만 적용, 높이 제한은 bEng 에도 적용"
+  },
+  "snap": "prop_20261130131851_SELF_2",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

@@ -1,0 +1,21 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,custFcstWaterfall,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+ADMIN,System Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,custFcstWaterfall,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM Planner,DM Planner,custFcstWaterfall,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),custFcstWaterfall,SEARCH
+DM Planner (W/S),DM Planner (W/S),spreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SAVE
+DM Planner (W/S),DM Planner (W/S),titleSet,SEARCH
+DM Viewer,DM Viewer,custFcstWaterfall,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SAVE
+DM Viewer,DM Viewer,titleSet,SEARCH

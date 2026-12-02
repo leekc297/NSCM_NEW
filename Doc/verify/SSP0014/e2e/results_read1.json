@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SSP0014\\ @verify\\ 필터\\ 항목·연속\\ 조회\\ 본문\\(K1·G6\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 동적\\ 칸\\ 정렬·방향키\\ 응답\\(K1·L1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ 필터\\ 유지\\ 재조회\\(K1\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SSP0014\\ @verify\\ 그리드\\ 컬럼\\ 프로브\\ —\\ 표시\\(A5\\)·기존행/신규행\\ 편집\\(D1\\)·입력\\ 후\\ 재편집·콤보\\ 후보\\(B1·B2\\)·숫자\\(E1\\)·날짜\\(E2\\)·다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0014\\ @verify\\ Division\\ 컬럼\\(A5\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -122,18 +116,18 @@
         {
           "title": "정합검증 SSP0014 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "필터 항목·연속 조회 본문(K1·G6)",
+              "title": "그리드 컬럼 프로브 — 표시(A5)·기존행/신규행 편집(D1)·입력 후 재편집·콤보 후보(B1·B2)·숫자(E1)·날짜(E2)·다국어(I2)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 420000,
+                  "timeout": 900000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,43 +137,92 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 112707,
+                      "duration": 61789,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\combo_runtime.json — UNKNOWN\n"
+                          "text": "[lap] 기존행 편집(D1) 5s\n"
+                        },
+                        {
+                          "text": "[lap] 신규행 6s\n"
+                        },
+                        {
+                          "text": "[lap] 입력 프로브 행 6s\n"
+                        },
+                        {
+                          "text": "[lap] 연쇄 프로브 행 6s\n"
+                        },
+                        {
+                          "text": "[lap] 콤보 후보+재편집 6s\n"
+                        },
+                        {
+                          "text": "[lap] E1 6s\n"
+                        },
+                        {
+                          "text": "[lap] H13 6s\n"
+                        },
+                        {
+                          "text": "[lap] E2 6s\n"
+                        },
+                        {
+                          "text": "[lap] C3 19s\n"
+                        },
+                        {
+                          "text": "[lap] D5 19s\n"
+                        },
+                        {
+                          "text": "[lap] K5 19s\n"
+                        },
+                        {
+                          "text": "[lap] H2 19s\n"
+                        },
+                        {
+                          "text": "[lap] A2 20s\n"
+                        },
+                        {
+                          "text": "[lap] C2 20s\n"
+                        },
+                        {
+                          "text": "[lap] C6 20s\n"
+                        },
+                        {
+                          "text": "[lap] E5 20s\n"
+                        },
+                        {
+                          "text": "[lap] E7 25s\n"
                         }
                       ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T18:02:01.593Z",
-                      "annotations": [],
-                      "attachments": [
+                      "stderr": [
                         {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read1\\artifacts\\_verify-정합검증-SSP0014-verify-필터-항목·연속-조회-본문-K1·G6--chromium\\video.webm"
+                          "text": "[inRow] CREATION_DATE: 편집 가능 행 탐색 시간 예산 초과(6초) — 훑은 범위 안에 편집 가능 행 없음\n"
+                        },
+                        {
+                          "text": "[inRow] LAST_UPDATE_DATE: 편집 가능 행 탐색 시간 예산 초과(6초) — 훑은 범위 안에 편집 가능 행 없음\n"
                         }
-                      ]
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:16:35.804Z",
+                      "annotations": [],
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-c6796291873ffce80f01",
+              "id": "d557cdbda6ec1bc6afb1-7d4d2994ed37e691a2ec",
               "file": "_verify.spec.ts",
-              "line": 2571,
-              "column": 7
+              "line": 458,
+              "column": 65
             },
             {
-              "title": "동적 칸 정렬·방향키 응답(K1·L1)",
+              "title": "Division 컬럼(A5)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 300000,
+                  "timeout": 1200000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -189,77 +232,22 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8719,
+                      "duration": 12685,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T18:03:57.442Z",
+                      "startTime": "2026-12-01T11:17:41.182Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read1\\artifacts\\_verify-정합검증-SSP0014-verify-동적-칸-정렬·방향키-응답-K1·L1--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-3a8be967111d9c4a23b8",
+              "id": "d557cdbda6ec1bc6afb1-0d2291685265f675d949",
               "file": "_verify.spec.ts",
-              "line": 2607,
-              "column": 7
-            },
-            {
-              "title": "필터 유지 재조회(K1)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 300000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 27251,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e_results.json — UNKNOWN\n"
-                        },
-                        {
-                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e_results.json — UNKNOWN\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T18:04:09.318Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\e2e\\read1\\artifacts\\_verify-정합검증-SSP0014-verify-필터-유지-재조회-K1--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-0f103c3d1dce8412e621",
-              "file": "_verify.spec.ts",
-              "line": 3241,
+              "line": 2516,
               "column": 7
             }
           ]
@@ -269,9 +257,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T18:02:00.506Z",
-    "duration": 160167.708,
-    "expected": 3,
+    "startTime": "2026-12-01T11:16:34.620Z",
+    "duration": 82240.788,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

@@ -17,6 +17,9 @@ lockfacts_scan.py 와 같은 계약: 출력 {at, totals, clusters:[{key, kind, w
 import collections, datetime, glob, hashlib, json, os, re, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 VER = os.path.join(ROOT, 'Doc', 'verify')
 GEN = os.path.join(HERE, 'form_scen_gen.py')
@@ -188,7 +191,7 @@ def main():
             print(f"[formscen_scan] 폼 시나리오 결과 변화 없음 · 지난 결과 유지({prev.get('at')})"); return 0
     r = scan(top, ids)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
+    write_json(out, r, indent=1)
     print(f"[formscen_scan] {r['screens']}화면 · " + ' · '.join(f'{k} {v}' for k, v in sorted(r['totals'].items())) + f" · 묶음 {r['cluster_count']}개 · 제외 {sum(r['ignored'].values())} → {os.path.relpath(out, ROOT)}")
     for c in r['clusters'][:10]:
         print(f"   {c['kind']:15} {c['count']:4} {','.join(c['screens'])} {c['what'][:90]}")

@@ -1,0 +1,40 @@
+{
+  "id": "20261201_100550_R12_ALL",
+  "at": "2026-12-01T10:05:50+09:00",
+  "ms": 1796087150182,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_orch_agent.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_orch_agent.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082/FULLRUN.md · 개선안 등록 20261201100219_INC(자동 반영 순서 대기 / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_orch_agent.js",
+    "file": "t_orch_agent.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-01T10:14:28+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-01T10:39:39+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-01T10:14:28+09:00"
+  },
+  "progressAt": "2026-12-01T10:14:28+09:00"
+}

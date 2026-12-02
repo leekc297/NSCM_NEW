@@ -1,0 +1,30 @@
+{
+  "id": "20261201172841_SELF",
+  "at": "2026-12-01T17:28:41+09:00",
+  "ms": 1796113721879,
+  "source": "self",
+  "status": "pending",
+  "sig": "vmw 속도 점검 업무에 회신 정리 단계 연결",
+  "title": "VMW 속도 점검 업무에 회신 정리 단계 연결",
+  "evidence": "tools/VibeManager/steps.json 1331~1390 줄에 perf_check.py 의 batch, ui, verify 만 있고 reply 실행 단계 없음. quick.json perfbatch, perfui",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "reply 를 VMW 에서 실행하는 단계와 회신 파일 입력을 추가함",
+  "verify": "node tools/VibeManager/test/t_perf_job.js",
+  "rollback": "두 파일의 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225445_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

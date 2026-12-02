@@ -1,0 +1,41 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,salesList/SEARCH,salesList/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST,
+TW002,W,salesListTitle/SEARCH,salesListTitle/SEARCH,PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE,
+TW003,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TW004,W,version/SEARCH,version/SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,
+TW005,W,versionPopup/SEARCH,versionPopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,
+TB001,B,salesList/SEARCH,salesList/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST,
+TB002,B,salesListTitle/SEARCH,salesListTitle/SEARCH,PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE,
+TB003,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB004,B,version/SEARCH,version/SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,
+TB005,B,versionPopup/SEARCH,versionPopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,
+TG001,G,ContributeSalesList,ContributeSalesList,컬럼 7개,
+TM001,M,MSG00701,MSG00701,버전은 1개만 선택해 주세요.,ContributeVersionModal.tsx:207 handleConfirm
+TM002,M,MSG00283,MSG00283,버전을 선택하세요.,contribute-view.constants.ts:49 (module) | useContributeViewValidation.ts:20 validateVersionSelected
+TM003,M,MSG01023,MSG01023,조회 조건에 해당하는 데이터가 없습니다.,contribute-view.constants.ts:50 (module)
+TM004,M,MSG00631,MSG00631,해외법인 기여도 미 맵핑된 마스터가 존재합니다.,ContributeView.tsx:156 ContributeView
+TM005,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,ContributeView.tsx:278 ContributeView
+TE001,E,onSearch,ContributeViewForm.tsx ContributeViewForm SearchArea.onSearch,onSearch,features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:132
+TE002,E,"<arrow> yearOptions.find,String,setSearchParams,String(opt?.NAME2??opt?.NAME??'').substring",ContributeViewForm.tsx ContributeViewForm CustomDropdown.onChange,"<arrow> yearOptions.find,String,setSearchParams,String(opt?.NAME2??opt?.NAME??'').substring",features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:145
+TE003,E,onOpenVersionPopup,ContributeViewForm.tsx ContributeViewForm InputField.onDoubleClick,onOpenVersionPopup,features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:184
+TE004,E,onOpenVersionPopup,ContributeViewForm.tsx ContributeViewForm Button.onClick,onOpenVersionPopup,features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:180
+TE005,E,<arrow> setSearchParams,ContributeViewForm.tsx ContributeViewForm CustomDropdown.onChange,<arrow> setSearchParams,features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:202
+TE006,E,<arrow> setSearchParams,ContributeViewForm.tsx ContributeViewForm InputField.onChange,<arrow> setSearchParams,features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:216
+TE007,E,<arrow> setSearchParams,ContributeViewForm.tsx ContributeViewForm Checkbox.onChange,<arrow> setSearchParams,features/master/src/pages/contribute-view/components/ContributeViewForm.tsx:245
+TE008,E,onFormatItem,ContributeViewGrid.tsx ContributeViewGrid DataGrid.formatItem,onFormatItem,features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx:183
+TE009,E,onDbl,ContributeVersionModal.tsx ContributeVersionModal g.hostElement?.dblclick,onDbl,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:237
+TE010,E,onSearch,ContributeVersionModal.tsx ContributeVersionModal SearchArea.onSearch,onSearch,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:267
+TE011,E,<arrow> setVersionType,ContributeVersionModal.tsx ContributeVersionModal CustomDropdown.onChange,<arrow> setVersionType,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:296
+TE012,E,"<arrow> setPeriod,dayjs,start.slice,end.slice",ContributeVersionModal.tsx ContributeVersionModal PeriodField.onChange,"<arrow> setPeriod,dayjs,start.slice,end.slice",features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:308
+TE013,E,<arrow> setDescription,ContributeVersionModal.tsx ContributeVersionModal InputField.onChange,<arrow> setDescription,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:323
+TE014,E,handleConfirm,ContributeVersionModal.tsx ContributeVersionModal Button.onClick,handleConfirm,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:360
+TE015,E,onClose,ContributeVersionModal.tsx ContributeVersionModal Button.onClick,onClose,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx:367
+TE016,E,<arrow> handleSearch,ContributeView.tsx ContributeView ContributeViewForm.onSearch,<arrow> handleSearch,features/master/src/pages/contribute-view/ContributeView.tsx:209
+TE017,E,<arrow> setVersionPopupOpen,ContributeView.tsx ContributeView ContributeViewForm.onOpenVersionPopup,<arrow> setVersionPopupOpen,features/master/src/pages/contribute-view/ContributeView.tsx:210
+TE018,E,<arrow> setVersionPopupOpen,ContributeView.tsx ContributeView ContributeVersionModal.onClose,<arrow> setVersionPopupOpen,features/master/src/pages/contribute-view/ContributeView.tsx:227
+TE019,E,handleVersionSelect,ContributeView.tsx ContributeView ContributeVersionModal.onSelect,handleVersionSelect,features/master/src/pages/contribute-view/ContributeView.tsx:228
+TE020,E,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:TITLESET_SHEET,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",ContributeView.tsx ContributeView ColumnLayoutModal.onSave,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:TITLESET_SHEET,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",features/master/src/pages/contribute-view/ContributeView.tsx:246
+TP001,P,ContributeVersionModal,ContributeVersionModal,,features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx
+TP002,P,ColumnLayoutModal,ColumnLayoutModal,,features/master/src/pages/contribute-view/ContributeView.tsx:232
+TR001,R,"PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR002,R,"PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",

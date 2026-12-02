@@ -1,0 +1,114 @@
+{
+ "layout": [{"file": "captures/DMF0004.png", "title": "Sales Site 메인 화면(Division 40)", "areas": [
+  {"no": 1, "x": 0.137, "y": 0.157, "name": "조회 조건", "desc": ["Div, End Customer, Sold-To Customer, Sales Site, Active", "Div, End Customer 는 필수 표시", "40 은 End Customer 가 ALL 로 잠김"]},
+  {"no": 2, "x": 0.37, "y": 0.199, "name": "Detail", "desc": ["아래 탭 표시 여부"]},
+  {"no": 3, "x": 0.912, "y": 0.2, "name": "Search", "desc": ["Search(F5)"]},
+  {"no": 4, "x": 0.173, "y": 0.25, "name": "조회 건수", "desc": ["커서가 있는 그리드의 조회 행 수"]},
+  {"no": 5, "x": 0.604, "y": 0.25, "name": "버튼", "desc": ["Insert, Delete, Save", "Sort, Filter, Condition, Reset Condition, Excel"]},
+  {"no": 6, "x": 0.268, "y": 0.278, "name": "Sales Site 그리드", "desc": ["Div. 부터 Update By 까지 15개 컬럼", "같은 값은 세로로 병합", "빨간 점은 필수 컬럼"]},
+  {"no": 7, "x": 0.765, "y": 0.278, "name": "Sales Site 입력 칸", "desc": ["노란 칸 Company, VMI, Active, Ship Plan Auto"]},
+  {"no": 8, "x": 0.285, "y": 0.75, "name": "아래 탭", "desc": ["Sales Customer, Sales Location, Sales Bucket", "경계선을 끌어 위아래 높이 조절"]},
+  {"no": 9, "x": 0.197, "y": 0.793, "name": "Sales Customer 그리드", "desc": ["Sales Site 1건의 Sold-To, Ship-To", "노란 칸 Rep, Active"]}
+ ]}],
+ "popups": [
+  {"ids": ["TP002"], "name": "City by Country", "entry": "Sales Site 새 행의 Country Name, City Name 더블클릭", "desc": ["조건 Country, City. 행의 이름을 처음 값으로 넣고 조회함", "Country, Country Name, City, City Name, State Name", "행 더블클릭 또는 OK 로 Country, City 코드와 이름을 채움", "프로그램 PKG_COM0000.P_COM0001_GET_CITY_BY_COUNTRY_POPUP"]},
+  {"ids": ["TP001"], "name": "Customer by Division", "entry": "Sales Customer 새 행의 Sold-To, Ship-To 더블클릭", "desc": ["조건 Division(조회한 값, 잠김), Sold-To, Ship-To", "Sold-To, Ship-To 코드와 이름, Ship-To Region, Ship-To City", "행 더블클릭 또는 OK 로 6개 칸을 채움", "프로그램 PKG_COM0000.P_COM0002_GET_CUSTOMER_BY_DIVISION_POPUP"]},
+  {"ids": ["TP003"], "name": "Sloc by Division", "entry": "Sales Location 새 행의 SLOC 더블클릭", "desc": ["조건 Division, Storage", "Div., Plant, Storage, Storage Description", "행 더블클릭 또는 OK 로 Plant, SLOC, SLOC Name 을 채움", "프로그램 PKG_COM0000.P_COM0003_GET_STORAGE_BY_DIVISION_POPUP"]}
+ ],
+ "conditions": [
+  {"place": "기본", "name": "Div", "type": "콤보(단일)", "required": true, "default": "로그인 Division, 목록에 없으면 첫 행", "source": "FilterMyDivision", "behavior": "바꾸면 나머지 조건을 ALL 로, 위아래 그리드를 비우고 컬럼을 다시 받음. 바뀐 행이 있으면 먼저 물음"},
+  {"place": "기본", "name": "End Customer", "type": "콤보(다중)", "required": true, "default": "ALL", "source": "FilterEndCustomerByDivision", "behavior": "81 계열, 82 만 사용. 바꾸면 Sales Site, Active 를 ALL 로 되돌림. 값이 없어도 조회를 막지 않음"},
+  {"place": "기본", "name": "Sold-To Customer", "type": "콤보(다중)", "required": false, "default": "ALL", "source": "dmf0004GetSoldtoCustomerData", "behavior": "Div 로 좁힘. 바꾸면 Sales Site 목록을 Sold-To 기준으로 바꾸고 Active 를 ALL 로 되돌림"},
+  {"place": "기본", "name": "Sales Site", "type": "콤보(다중)", "required": false, "default": "ALL", "source": "SiteByEndCustomer_DM, SiteByEndCustomer40_DM", "behavior": "81 계열, 82 는 SiteByEndCustomer_DM, 그 밖은 SiteByEndCustomer40_DM. Sold-To 를 바꾼 뒤에는 SiteByEndCustomerSold"},
+  {"place": "기본", "name": "Active", "type": "콤보(단일)", "required": false, "default": "ALL", "source": "YesOrNo", "behavior": "Sales Site 의 Active 를 거름. 아래 Customer, Location 은 더블클릭할 때의 값으로 거름"},
+  {"place": "기본", "name": "Detail", "type": "체크박스", "required": false, "default": "체크", "source": "", "behavior": "풀면 아래 탭을 숨김. Div, End Customer, Sold-To Customer 를 바꾸면 다시 체크됨"}
+ ],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Sales Site", "when": "메뉴 권한", "checks": [], "steps": ["그리드 4개의 컬럼 메타를 받음. Sales Site 만 Div 를 함께 보냄", "Sales Site 컬럼이 0건이면 Div 없이 다시 받음", "저장된 조회 조건이 있으면 조건에 넣음. Div 가 다르면 컬럼을 다시 받음", "Div 가 권한 목록에 없으면 로그인 Division 또는 첫 행으로 바꿈"], "proc": [], "result": ["조건과 빈 그리드 표시. 데이터는 조회하지 않음"], "diff": "40 은 salesSite_40, 그 밖은 salesSite 컬럼", "ids": []},
+  {"category": "조회", "name": "조회 조건 변경", "trigger": "Div, End Customer, Sold-To Customer, Sales Site, Active 선택", "when": "", "checks": [{"msg": ["MSG00704"], "cond": "Div 를 바꿀 때 저장 안 한 행이 있음", "action": "취소하면 이전 Div 유지, 확인하면 변경을 버림"}], "steps": ["바꾼 값을 조건에 넣고 하위 조건을 ALL 로 되돌림", "Sales Site 목록에 쓸 콤보 1개를 정해 다시 받음", "Div 변경은 조회 값을 지우고 컬럼을 다시 받음", "Div, End Customer, Sold-To Customer 변경은 Detail 을 체크함"], "proc": [], "result": ["Sales Site 목록 갱신. Div 변경은 위아래 그리드를 비움"], "diff": "End Customer 는 81 계열, 82 만 선택 가능", "ids": ["TE006", "TE007", "TE008"]},
+  {"category": "조회", "name": "Sales Site 조회", "trigger": "Search(F5) 버튼", "when": "", "checks": [{"msg": ["MSG00704"], "cond": "저장 안 한 행이 있음", "action": "취소하면 조회하지 않음"}, {"ids": ["TR006"], "cond": "조회 DB 오류", "action": "오류 문구를 띄움"}], "steps": ["조건 5개를 조회 값으로 정하고 아래 탭 조회 값을 지움", "컬럼 메타를 다시 받음", "SITE_TYPE 이 SALES 인 Site 를 조건으로 거름", "Rep Y, Active Y 인 고객에서 Sold-To, Rep Ship-To 를 붙임", "Division, End Customer, Site 설명, Site 코드 순으로 정렬. 40 은 End Customer 제외"], "proc": ["PKG_DMF0004.P_DMF0004_GET_SALES_SITE_DATA"], "result": ["Sales Site 행과 건수 표시"], "diff": "40 은 END_CUSTOMER 를 'acer' 로 돌려줌. 컬럼은 표시하지 않음", "ids": ["TB008", "TE005"]},
+  {"category": "조회", "name": "아래 탭 조회", "trigger": "Sales Site 행 더블클릭", "when": "입력할 수 없는 칸", "checks": [{"ids": ["TR003"], "cond": "상세 조회 DB 오류", "action": "오류 문구를 띄움"}], "steps": ["행의 Division, Sales Site 와 화면의 Active 값을 조회 값으로 정함", "Customer, Location 은 Active 로 거름. Bucket 은 거르지 않음", "Bucket 은 CONVERSION_TYPE WTOD 인 요일 행을 Mon~Sun 칸으로 펼침", "Customer, Location 은 조회할 Site 코드를 대소문자 구분 없이 비교함"], "proc": ["PKG_DMF0004.P_DMF0004_GET_SALES_SITE_DETAIL_DATA"], "result": ["탭 3개에 Sales Site 1건의 데이터 표시", "아래 탭의 저장 안 한 내용은 묻지 않고 새로 조회함"], "diff": "", "ids": ["TB003", "TE014"]},
+  {"category": "입력, 편집", "name": "입력 가능 범위", "trigger": "셀 편집, 붙여넣기", "when": "그리드별 SAVE 권한, 행 EDIT_FLAG 가 N 아님", "checks": [], "steps": ["SAVE 권한이 없는 그리드는 전체 읽기 전용", "EDIT_FLAG 가 N 인 행은 입력 불가. 새 행은 EDIT_FLAG 값이 없어 입력 가능", "새 행 전용 컬럼은 새 행만, 나머지 입력 컬럼은 기존 행도 입력함", "팝업 칸은 직접 칠 수 없고 팝업에서 고름. 새 행에 붙여넣기는 됨"], "proc": [], "result": ["입력할 수 있는 칸만 편집됨"], "diff": "EDIT_FLAG Y 는 ADMIN, DM ADMIN, DM Planner, SCM PI Admin, SCP Planner 그룹(2026-11-30 공통 코드)", "ids": []},
+  {"category": "입력, 편집", "name": "Sales Site 코드 생성", "trigger": "새 행의 Sold-To Customer 입력, 지역 팝업 선택", "when": "Sales Site 새 행", "checks": [], "steps": ["Sold-To Customer 이름이 들어오면 같은 Division 의 코드로 바꿈", "Sold-To Customer 코드_City 앞 2자리_City 3~5자리로 만듦", "Sold-To Customer 가 비었거나 City 가 5자리 미만이면 비움"], "proc": [], "result": ["Sales Site 칸을 채움. 예 Acculon Energy_US_CMH"], "diff": "", "ids": ["TE011"]},
+  {"category": "입력, 편집", "name": "Customer Rep 확인", "trigger": "Sales Customer 의 Rep 을 Y 로 변경", "when": "", "checks": [{"ids": ["TM002"], "cond": "같은 Sales Site 에 Rep Y 인 다른 행이 있음", "action": "알림 뒤 N 으로 되돌림"}], "steps": ["그리드의 다른 행에서 Rep Y 를 찾음"], "proc": [], "result": ["Rep Y 는 Sales Site 당 1건"], "diff": "", "ids": ["TE004"]},
+  {"category": "입력, 편집", "name": "Bucket Incoterms 확인", "trigger": "Sales Bucket 의 Incoterms 입력", "when": "", "checks": [{"ids": ["TM003"], "cond": "Division, Sales Site, Incoterms 가 같은 다른 행이 있음", "action": "알림 뒤 Incoterms 를 비움"}], "steps": ["그리드의 다른 행과 키 3개를 비교함"], "proc": [], "result": ["중복이 없으면 입력 값 유지"], "diff": "", "ids": ["TE002"]},
+  {"category": "행 추가, 삭제", "name": "행 추가", "trigger": "Insert(F8) 버튼", "when": "버튼 권한 INSERT, 커서가 있는 그리드의 SAVE 권한", "checks": [{"ids": ["TM001"], "cond": "아래 탭인데 Sales Site 를 더블클릭해 조회하지 않음", "action": "행을 추가하지 않음"}], "steps": ["조회된 행이 전부 EDIT_FLAG N 이면 추가하지 않음", "Division 은 조건의 Div, 아래 탭 Sales Site 는 조회한 Site 로 채움", "Active Y, VMI N, Ship Plan Auto N 으로 채움", "Customer 는 Rep Y 행이 없으면 Rep Y, 있으면 N", "선택한 행 위에 새 행을 넣음"], "proc": [], "result": ["커서가 있는 그리드에 새 행 1건"], "diff": "", "ids": ["TB006"]},
+  {"category": "행 추가, 삭제", "name": "행 삭제", "trigger": "Delete(F9) 버튼", "when": "버튼 권한 DELETE, 행 선택", "checks": [], "steps": ["커서가 있는 그리드에서 선택한 새 행만 지움", "조회된 행은 지우지 않음. 사용 중지는 Active N 으로 저장함"], "proc": [], "result": ["새 행 제거. 서버로 보내지 않음"], "diff": "", "ids": ["TB005"]},
+  {"category": "저장", "name": "Sales Site 저장", "trigger": "Save(F7) 버튼", "when": "커서가 Sales Site, 시트 site 의 SAVE 권한", "checks": [
+    {"msg": ["MSG00004"], "cond": "바뀐 행이 없음", "action": "저장하지 않음"},
+    {"msg": ["MSG00429"], "cond": "입력할 수 있는 필수 칸이 비어 있음", "action": "첫 항목을 알리고 멈춤"},
+    {"text": "Sales Plan 데이터가 있어 Active='N'으로 변경할 수 없습니다. Sales Site: ", "cond": "40, Active N 인데 Sales Plan 또는 실적 수량이 0 이 아님", "action": "전체 취소"},
+    {"text": "이미 존재하는 Site입니다. [", "cond": "새 행과 같은 Division, Site 가 있음(대소문자 무시)", "action": "전체 취소"},
+    {"text": "COMPANY_ID는 필수입니다.", "cond": "Company 가 비어 있음", "action": "전체 취소. 다른 필수 항목은 '항목 IS NULL' 문구"},
+    {"ids": ["TR005", "TR009"], "cond": "저장, 이력 DB 오류", "action": "변경을 되돌리고 오류를 띄움"}],
+   "steps": ["End Customer, Sold-To Customer 이름을 Division 기준 코드로 바꿈", "행마다 필수 값과 Active N 조건을 확인함", "새 행은 같은 Site 가 있는지 확인함", "기존 행이 Active N 이면 연결 고객의 Active, Rep 을 N 으로 바꿈", "Division, Site 가 같은 행을 수정하고 없으면 추가함", "저장한 행을 SCM_MST_SITE_H 에 복사하고 COMMIT 함", "Active N 으로 바꾼 Site 의 고객 이력을 추가함"], "proc": ["PKG_DMF0004.P_DMF0004_SAVE_SALES_SITE_DATA"], "result": ["MSG00002 표시", "Sales Site 콤보 목록을 다시 받음"], "diff": "40 은 END_CUSTOMER 를 '-' 로 저장. Active N 의 Sales Plan 확인은 40 만", "ids": ["TB007"]},
+  {"category": "저장", "name": "Sales Customer 저장", "trigger": "Save(F7) 버튼", "when": "커서가 Sales Customer, 시트 customer 의 SAVE 권한", "checks": [
+    {"msg": ["MSG00004"], "cond": "바뀐 행이 없음", "action": "저장하지 않음"},
+    {"msg": ["MSG00429"], "cond": "Sold-To, Ship-To, Rep, Active 가 비어 있음", "action": "첫 항목을 알리고 멈춤"},
+    {"text": "Invalid soldto - shipto mapping", "cond": "고객 마스터에 Sold-To, Ship-To 조합이 없음", "action": "전체 취소"},
+    {"text": "MDM에서 사용 중지되었습니다.", "cond": "Active Y 인데 고객 마스터 조합이 사용 중지", "action": "전체 취소"},
+    {"text": "구버전 soldto_code를 대표코드로 선택할 수 없습니다.", "cond": "Rep Y 인데 Sold-To 또는 Ship-To 가 구코드", "action": "전체 취소"},
+    {"text": "구코드 Sold-To / Ship-To 는 새로 등록할 수 없습니다. 신코드로 등록하세요.", "cond": "구코드를 새로 등록하거나 Active N 을 Y 로 바꿈", "action": "전체 취소"},
+    {"text": "Sales Site의 국가와 등록하려는 Shipto Code의 국가 코드가 다릅니다.", "cond": "새 Ship-To 앞 2자리가 Site 국가와 다름. 5자리 이상, 예외 Site 아님", "action": "전체 취소"},
+    {"text": "Ship-To Code가 이미 사용중입니다.", "cond": "다른 Sales Site 가 같은 조합을 사용 중", "action": "전체 취소"},
+    {"text": "Sales Site 에서 Rep값 설정이 중복되었습니다.", "cond": "저장 뒤 Rep Y 가 2건 이상", "action": "전체 취소"},
+    {"text": "하나의 Sales Site에 2개 이상의 Sold-To는 등록할 수 없습니다. Sold-To Code: ", "cond": "신코드로 바꿔 센 사용 중 Sold-To 가 2개 이상. 예외 Site 제외", "action": "전체 취소"},
+    {"ids": ["TR002"], "cond": "고객 저장 DB 오류", "action": "변경을 되돌리고 오류를 띄움"}],
+   "steps": ["행마다 고객 마스터, 구코드를 확인함", "같은 조합이 있으면 Rep, Active 를 수정함. Rep Y 면 다른 행을 먼저 N 으로 바꿈", "없으면 국가를 확인하고 추가함", "다른 Site 사용, Rep, Sold-To 건수를 확인함", "COMMIT 뒤 행마다 고객 이력을 추가함"], "proc": ["PKG_DMF0004.P_DMF0004_SAVE_SALES_SITE_CUSTOMER_DATA"], "result": ["MSG00002 표시. 같은 Site 의 Rep 갱신"], "diff": "예외 Site 는 공통 코드 SALES_SITE_ID_ADDTION", "ids": ["TB002"]},
+  {"category": "저장", "name": "Sales Location 저장", "trigger": "Save(F7) 버튼", "when": "커서가 Sales Location, 시트 location 의 SAVE 권한", "checks": [
+    {"msg": ["MSG00004"], "cond": "바뀐 행이 없음", "action": "저장하지 않음"},
+    {"ids": ["TM003"], "cond": "바뀐 행이 다른 행과 Division, Site, SLOC, Plant 가 같음", "action": "저장을 멈추고 중복 행으로 이동함"},
+    {"msg": ["MSG00429"], "cond": "SLOC, Active 가 비어 있음", "action": "첫 항목을 알리고 멈춤"},
+    {"text": "은(는) 존재하지 않는 Storage 입니다.", "cond": "SLOC 마스터에 사용 중인 Plant, SLOC 이 없음", "action": "전체 취소"},
+    {"text": "에서 이미 사용중입니다.", "cond": "다른 Site 가 같은 Plant, SLOC 을 사용 중", "action": "전체 취소"},
+    {"ids": ["TR004", "TR008"], "cond": "SLOC 저장, 이력 DB 오류", "action": "변경을 되돌리고 오류를 띄움"}],
+   "steps": ["행마다 필수 값을 확인함. Plant 가 비면 'PLANT_ID IS NULL' 문구로 취소함", "LOCATION_SEQ 가 없으면 채번함", "SLOC 마스터와 다른 Site 사용을 확인함", "이력을 추가하고 행을 수정하거나 추가함", "COMMIT 함"], "proc": ["PKG_DMF0004.P_DMF0004_SAVE_SALES_SITE_LOCATION_DATA"], "result": ["MSG00002 표시"], "diff": "", "ids": ["TB004"]},
+  {"category": "저장", "name": "Sales Bucket 저장", "trigger": "Save(F7) 버튼", "when": "커서가 Sales Bucket, 시트 bucket 의 SAVE 권한", "checks": [
+    {"msg": ["MSG00004"], "cond": "바뀐 행이 없음", "action": "저장하지 않음"},
+    {"ids": ["TM003"], "cond": "바뀐 행이 다른 행과 Division, Site, Incoterms 가 같음", "action": "저장을 멈추고 중복 행으로 이동함"},
+    {"msg": ["MSG00429"], "cond": "Incoterms 가 비어 있음", "action": "첫 항목을 알리고 멈춤"},
+    {"ids": ["TR001", "TR007"], "cond": "Bucket 저장, 이력 DB 오류", "action": "변경을 되돌리고 오류를 띄움"}],
+   "steps": ["행 1건을 요일 7건으로 나눔. Y 가 아니면 N", "요일마다 이력을 추가함", "Division, Site, Incoterms, 요일이 같은 행을 수정하고 없으면 추가함", "COMMIT 함"], "proc": ["PKG_DMF0004.P_DMF0004_SAVE_SALES_SITE_BUCKET_DATA"], "result": ["MSG00002 표시"], "diff": "", "ids": ["TB001"]},
+  {"category": "팝업", "name": "고객 팝업 선택", "trigger": "Sales Customer 새 행의 Sold-To, Ship-To 더블클릭", "when": "새 행", "checks": [{"ids": ["TM003"], "cond": "사용 중인 다른 행과 Sold-To, Ship-To 가 같음", "action": "알림 뒤 6개 칸을 비움"}], "steps": ["조회한 Division 과 행의 Sold-To, Ship-To 로 팝업을 엶", "고른 값이 다른 행과 겹치는지 확인함"], "proc": [], "result": ["Sold-To, Ship-To 코드와 이름, Region, City 를 채움"], "diff": "", "ids": ["TE013"]},
+  {"category": "팝업", "name": "SLOC 팝업 선택", "trigger": "Sales Location 새 행의 SLOC 더블클릭", "when": "새 행", "checks": [], "steps": ["조회한 Division 과 행의 SLOC 으로 팝업을 엶"], "proc": [], "result": ["Plant, SLOC, SLOC Name 을 채움"], "diff": "", "ids": ["TE015"]},
+  {"category": "화면 공통", "name": "버튼 대상과 아래 탭 표시", "trigger": "그리드 클릭, Detail 체크", "when": "", "checks": [], "steps": ["마지막에 커서가 들어간 그리드를 버튼 대상으로 정함", "Save 는 대상 시트의 SAVE 권한, Insert, Delete 는 메뉴 단위 권한으로 표시함", "Detail 을 풀면 아래 탭을 숨기고 대상을 Sales Site 로 바꿈"], "proc": [], "result": ["건수, Sort, Filter, Excel 도 대상 그리드 기준", "저장에 성공하면 MSG00002 를 띄우고 조회된 그리드 전체를 다시 조회함"], "diff": "", "ids": ["TE001", "TE003", "TE009", "TE010", "TE012"]},
+  {"category": "화면 공통", "name": "공통 버튼", "trigger": "Sort, Filter, Condition, Reset Condition, Excel 버튼", "when": "", "checks": [{"msg": ["MSG00009"], "cond": "Reset Condition 을 누름", "action": "확인하면 저장된 조건을 지움"}], "steps": ["Sort, Filter 는 대상 그리드에 적용함", "Condition 은 조회 조건을 저장함. Reset Condition 은 저장된 조건만 지움", "Excel 은 대상 그리드를 Sales Site 이름으로 내려받음"], "proc": [], "result": ["Reset Condition 뒤 화면의 조건과 그리드는 그대로임"], "diff": "", "ids": []}
+ ],
+ "excluded": {},
+ "grids": {
+  "salesSite": {"title": "Sales Site(81 계열, 82)", "summary": ["행 1건은 Sales Site 1개", "Division 40 은 salesSite_40 을 씀", "같은 값은 세로로 병합"], "groups": [
+    {"name": "키", "edit": "Sold-To Customer, End Customer 는 새 행만", "columns": ["DIVISION_ID", "END_CUSTOMER", "SOLDTO_CUSTOMER", "SCM_SITE_ID"], "rule": "End Customer, Sold-To Customer 필수"},
+    {"name": "기존 행 입력 값", "edit": "새 행, 기존 행", "columns": ["COMPANY_ID", "VMI_YN", "VALID_YN", "SHIP_PLAN_AUTO"], "rule": "VMI 외 필수. Y, N 은 YesOrNo 콤보"},
+    {"name": "대표 고객", "edit": "입력 불가", "columns": ["REP_SOLDTO_CODE", "REP_SHIPTO_CODE"], "rule": "Sales Customer 에서 Rep Y, Active Y 인 행의 값"},
+    {"name": "지역", "edit": "Country Name, City Name 은 새 행만 팝업", "columns": ["COUNTRY", "COUNTRY_NAME", "CITY", "CITY_NAME"], "rule": "이름 2개 필수. 코드는 팝업에서 함께 채움"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["LAST_UPDATE_DATE", "LAST_UPDATED_BY"], "rule": "저장할 때 채움"}],
+   "notes": {"SCM_SITE_ID": "새 행에서 자동 생성", "END_CUSTOMER": "EndCustomer 콤보", "SOLDTO_CUSTOMER": "SoldCustomer 콤보", "COMPANY_ID": "CompanyIdInternalTxn 콤보", "SHIP_PLAN_AUTO": "SCM_MST_SITE.ATTRIBUTE2"}, "unused": ""},
+  "salesSite_40": {"title": "Sales Site(40)", "summary": ["컬럼 조회 프로그램이 salesSite 에 Division 을 붙여 이 시트를 고름", "End Customer 컬럼이 없음", "그 밖의 입력 규칙은 salesSite 와 같음"], "groups": [
+    {"name": "키", "edit": "Sold-To Customer 는 새 행만", "columns": ["DIVISION_ID", "SOLDTO_CUSTOMER", "SCM_SITE_ID"], "rule": "Sold-To Customer 필수"},
+    {"name": "기존 행 입력 값", "edit": "새 행, 기존 행", "columns": ["COMPANY_ID", "VMI_YN", "VALID_YN", "SHIP_PLAN_AUTO"], "rule": "VMI 외 필수"},
+    {"name": "대표 고객", "edit": "입력 불가", "columns": ["REP_SOLDTO_CODE", "REP_SHIPTO_CODE"], "rule": "Rep Y, Active Y 인 고객"},
+    {"name": "지역", "edit": "Country Name, City Name 은 새 행만 팝업", "columns": ["COUNTRY", "COUNTRY_NAME", "CITY", "CITY_NAME"], "rule": "이름 2개 필수"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["LAST_UPDATE_DATE", "LAST_UPDATED_BY"], "rule": ""}],
+   "notes": {"VALID_YN": "Sales Plan 수량이 있으면 N 저장 거부"}, "unused": ""},
+  "salesCustomer": {"title": "Sales Customer", "summary": ["행 1건은 Sales Site 의 Sold-To, Ship-To 조합 1개", "같은 Sales Site 에 Rep Y 는 1건"], "groups": [
+    {"name": "키", "edit": "Sold-To, Ship-To 는 새 행만 팝업", "columns": ["DIVISION_ID", "SCM_SITE_ID", "SOLDTO_CODE", "SHIPTO_CODE"], "rule": "Sold-To, Ship-To 필수"},
+    {"name": "고객 정보", "edit": "입력 불가", "columns": ["SOLDTO_DESCRIPTION", "SHIPTO_DESCRIPTION", "SHIPTO_REGION_NAME", "SHIPTO_CITY_NAME"], "rule": "SCM_MST_CUSTOMER 값. 팝업에서 함께 채움"},
+    {"name": "입력 값", "edit": "새 행, 기존 행", "columns": ["REP_YN", "VALID_YN"], "rule": "필수, YesOrNo 콤보"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["LAST_UPDATE_DATE", "LAST_UPDATED_BY"], "rule": ""}], "notes": {}, "unused": ""},
+  "salesLocation": {"title": "Sales Location", "summary": ["행 1건은 Sales Site 의 Plant, SLOC 1개"], "groups": [
+    {"name": "키", "edit": "SLOC 만 새 행 팝업", "columns": ["DIVISION_ID", "SCM_SITE_ID", "PLANT_ID", "LOCATION_CODE"], "rule": "Plant 는 SLOC 팝업에서 함께 채움. SLOC 필수"},
+    {"name": "SLOC 이름", "edit": "입력 불가", "columns": ["LOCATION_DESCRIPTION"], "rule": "SCM_MST_SLOC 의 STORAGE_DESCRIPTION"},
+    {"name": "입력 값", "edit": "새 행, 기존 행", "columns": ["VALID_YN"], "rule": "필수, YesOrNo 콤보"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["LAST_UPDATE_DATE", "LAST_UPDATED_BY"], "rule": ""}], "notes": {}, "unused": ""},
+  "salesBucket": {"title": "Sales Bucket", "summary": ["행 1건은 Sales Site 의 Incoterms 1개", "저장할 때 요일 7건으로 나눔"], "groups": [
+    {"name": "키", "edit": "Incoterms 는 새 행만", "columns": ["DIVISION_ID", "SCM_SITE_ID", "INCOTERMS"], "rule": "Incoterms 필수, IncotermsEdit 콤보"},
+    {"name": "요일", "edit": "새 행, 기존 행", "columns": ["D_MON", "D_TUE", "D_WED", "D_THU", "D_FRI", "D_SAT", "D_SUN"], "rule": "YesOrNo 콤보. 빈 칸은 N 으로 저장"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["LAST_UPDATE_DATE", "LAST_UPDATED_BY"], "rule": "요일 7건 중 큰 값"}], "notes": {}, "unused": ""},
+  "countryPopup": {"unused": "지역 팝업은 COM0001 의 countryPopup 컬럼을 씀"},
+  "CountryPopup": {"unused": "AS-IS 시트 이름. TO-BE 화면이 조회하지 않음"},
+  "Sales Site": {"unused": "AS-IS 시트. TO-BE 는 salesSite, salesSite_40 을 씀"},
+  "Sales Customer": {"unused": "AS-IS 시트. TO-BE 는 salesCustomer 를 씀"},
+  "Sales Location": {"unused": "AS-IS 시트. TO-BE 는 salesLocation 을 씀"},
+  "Sales Bucket": {"unused": "AS-IS 시트. TO-BE 는 salesBucket 을 씀"}
+ }
+}

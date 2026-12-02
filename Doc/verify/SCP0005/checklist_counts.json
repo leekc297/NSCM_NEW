@@ -1,10 +1,10 @@
 {
  "menu_id": "SCP0005",
- "unverified_sheet": 458,
+ "unverified_sheet": 442,
  "unverified_by_reason": {
-  "측정못함": 14,
-  "상속생략": 374,
-  "대상불명": 70
+  "상속생략": 369,
+  "대상불명": 70,
+  "측정못함": 3
  },
- "direct_unmeasured": 274
+ "direct_unmeasured": 271
 }

@@ -1,0 +1,175 @@
+{
+  "id": "20261130104103_SELF_3",
+  "at": "2026-11-30T10:41:03+09:00",
+  "ms": 1796002863901,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch usercheck.js|n의u번호가건수n이고n에서읽은원장사본을n에서통째로",
+  "title": "사용자 지시 R288 같은 문제: tools/VibeManager/orch-usercheck.js:1132 1128, 1132 의 U 번호가 건수 + 1 이고, 1116 에서 읽은 원장 사본을 1141 에서 통째로 씀",
+  "evidence": "규칙 R288 \"여러 세션과 VMO 가 번호를 이어 붙이는 기록 문서는 번호 중복을 탐지기로 검사하고, 겹치면 참조가 적은 쪽을 마지막 번호 + 1 로 바꾸며 그 번호를 적은 주석과 문서를 같이 고침\" (원래 지시 2026-11-30 09:53 \"계속 개선항목 찾아서 진행\") · tools/VibeManager/orch-usercheck.js:1132 const id = `U${(L2.items || []).length + 1}`;",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "번호를 최대값 + 1 로 정하는 함수 1곳을 1128, 1132 가 같이 씀. 1141 에서 쓰기 직전 원장을 다시 읽어 새 항목만 더함",
+  "verify": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-usercheck.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:23:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:23:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2643, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:17:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1323"
+    },
+    {
+      "at": "2026-11-30T13:24:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T13:32:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-11-30T13:32:31+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManag (node --check orch-usercheck.js 오류 없음. run_all.js 는 지시(동시 반영 )"
+    },
+    {
+      "at": "2026-11-30T13:32:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(2026-11-30 13:24:49) → 반영 뒤(13:25:37~13:26:01). node --check orch-usercheck.js 오류 없음 → 오류 없음. t_orch_usercheck.js ALL PASS(추가 시험 없음) → ALL PASS, 추가 3건 PASS('원장 번호 = 최대값 + 1', '원장 합침', '원장 학습: U99 다음 새 항목 = U100'). doc_style.py orch-usercheck.js 'orch-usercheck.js | 문장 220 | 위반 0' → 위반 0. doc_st · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T13-24-03_20261130104103SELF3_claude_orch.log",
+      "sec": 130,
+      "costUsd": 1.2819821999999998,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T17:05:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-11-30T13:48:58+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "plain": {
+    "what": "여러 세션과 VMO 가 번호를 이어 붙이는 기록 문서는 번호 중복을 탐지기로 검사하고, 겹치면 참조가 적은 쪽을 마지막 번호 + 1 로 바꾸며 그 번호를 적은 주석과 문서를 같이 고침 규칙을 tools/VibeManager/orch-usercheck.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R288|tools/VibeManager/orch-usercheck.js",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796012622601,
+  "autoFp": "dbb7b8a1dd",
+  "applyStartMs": 1796012642922,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orch-usercheck.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node --check orch-usercheck.js 오류 없음. run_all.js 는 지시(동시 반영 중인 안의 편집이 섞임)로 실행하지 않음, VMO 게이트가 1회 실행. 대신 targets 의 시험 17개를 따로 실행해 17개 ALL PASS. 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음",
+      "status": "closed",
+      "at": "2026-11-30T13:26:19+09:00",
+      "closedAt": "2026-11-30T17:05:04+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-11-30T13:48:58+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-30T13:26:19+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1323",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796013151151,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node --check orch-usercheck.js 오류 없음. run_all.js 는 지시(동시 반영 중인 안의 편집이 섞임)로 실행하지 않음, VMO 게이트가 1회 실행. 대신 targets 의 시험 17개를 따로 실행해 17개 ALL PASS. 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전(2026-11-30 13:24:49) → 반영 뒤(13:25:37~13:26:01). node --check orch-usercheck.js 오류 없음 → 오류 없음. t_orch_usercheck.js ALL PASS(추가 시험 없음) → ALL PASS, 추가 3건 PASS('원장 번호 = 최대값 + 1', '원장 합침', '원장 학습: U99 다음 새 항목 = U100'). doc_style.py orch-usercheck.js 'orch-usercheck.js | 문장 220 | 위반 0' → 위반 0. doc_style.py t_orch_usercheck.js '문장 368 | 위반 15' → '문장 371 | 위반 15'. 반영 뒤 ALL PASS: t_usercheck_u17_u28, t_u33_consult, t_orch_userrule, t_fs_retry, t_job_list, t_json_retry, t_orch_ccwork, t_orch_history_kind, t_orch_hotreload(34), t_orch_ladder, t_orch_ladder_recur_time, t_orch_ledger, t_orch_plans, t_orch_propstate, t_orch_selfcheck_eligible, t_orch_vision. 이 16개의 반영 전 실행은 하지 않음",
+    "note": "번호 겹침 시험은 mergeLedger 를 직접 불러 확인함. 두 프로세스가 동시에 쓰는 시험은 하지 않음. 다시 읽고 바로 쓰므로 다른 프로세스가 그 사이에 쓰면 덮어씀(파일 잠금은 넣지 않음). 개선안 등록은 원장을 쓴 뒤 하므로 그 사이 프로세스가 끝나면 원장에는 pending-detector 가 남고 개선안은 없음. 실 원장 user_checks.json 은 고치지 않음. 남은 것: run_all.js 전체 시험(VMO 게이트)"
+  },
+  "snap": "prop_20261130104103_SELF_3"
+}

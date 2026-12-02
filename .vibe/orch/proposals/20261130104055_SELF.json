@@ -1,0 +1,147 @@
+{
+  "id": "20261130104055_SELF",
+  "at": "2026-11-30T10:40:55+09:00",
+  "ms": 1796002855065,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/menu view.js|draw가메뉴전체를비우고다시그리는데초점이있던구획머리단추나항목에초점을되돌리",
+  "title": "사용자 지시 R282 같은 문제: tools/VibeManager/menu-view.js:383 draw() 가 메뉴 전체를 비우고 다시 그리는데 초점이 있던 구획 머리 단추나 항목에 초점을 되돌리지 않음. 파일 안에 activeElement, focus()",
+  "evidence": "규칙 R282 \"웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임\" (원래 지시 2026-11-30 09:00 \"계속 개선항목 찾아서 진행\") · tools/VibeManager/menu-view.js:383 acc.textContent = '';",
+  "targets": [
+    "tools/VibeManager/menu-view.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "draw() 시작에서 acc 안 초점 요소의 키(구획 s.key 또는 dataset.s)를 적고, 끝에서 같은 키의 단추에 focus 함. 메뉴 밖에 초점이 있으면 건드리지 않음",
+  "verify": "node --check tools/VibeManager/menu-view.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/menu-view.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:23:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:24:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2643, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:17:14), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261130_self1323"
+    },
+    {
+      "at": "2026-11-30T13:24:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 13:26:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130132601_SELF"
+    },
+    {
+      "at": "2026-11-30T13:32:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 menu-view.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T13:32:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-11-30 13:24:33): node --check CHECK_OK, t_webview_syntax ALL PASS, t_webview_theme_sel ALL PASS(R282 시험 없음), doc_style 'menu-view.js | 문장 11 | 위반 0'. 반영 뒤(13:25:38): node --check 2개 파일 CHECK_OK, t_webview_syntax ALL PASS, t_webview_theme_sel ALL PASS(R282 7건 PASS), doc_style 'menu-view.js  · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/history.js.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/t_orch_usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T13-24-08_20261130104055SELF_claude_orch.log",
+      "sec": 107,
+      "costUsd": 0.8917308999999999,
+      "files": [
+        "Doc/_doc_style/history.js.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js"
+      ]
+    },
+    {
+      "at": "2026-11-30T16:55:52+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T16:55:03+09:00"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임 규칙을 tools/VibeManager/menu-view.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R282|tools/VibeManager/menu-view.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796012622932,
+  "autoFp": "dbb7b8a1dd",
+  "applyStartMs": 1796012648166,
+  "verifyJudge": {
+    "at": "2026-11-30T13:26:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261130_self1323",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "menu-view.js"
+  ],
+  "appliedMs": 1796013150086,
+  "synced": [
+    "menu-view.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check menu-view.js 통과(CHECK_OK). t_webview_syntax.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. run_all.js 는 blocked: 전체 시험 실행 금지 지시에 따라 VMO 게이트가 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/menu-view.js",
+      "tools/VibeManager/test/t_webview_theme_sel.js"
+    ],
+    "verify_result": "반영 전(2026-11-30 13:24:33): node --check CHECK_OK, t_webview_syntax ALL PASS, t_webview_theme_sel ALL PASS(R282 시험 없음), doc_style 'menu-view.js | 문장 11 | 위반 0'. 반영 뒤(13:25:38): node --check 2개 파일 CHECK_OK, t_webview_syntax ALL PASS, t_webview_theme_sel ALL PASS(R282 7건 PASS), doc_style 'menu-view.js | 문장 11 | 위반 0'. 새 시험에 커밋본 menu-view.js 를 넣어 실행: R282 7건 중 6건 FAIL, 1건 PASS(메뉴 밖 초점은 그대로), SOME FAIL → 반영 뒤 7건 PASS. run_all.js 미실행. doc_style 은 시험 파일에는 실행하지 않음",
+    "note": "키는 dataset.s 대신 구획 s.key, 항목 경로와 n.key 를 담은 dataset.fk. 근거 extension.js:398 hook 설명이 켜기, 끄기에 따라 바뀜. 이름이 같은 항목은 순번으로 구분. document.hasFocus() 가 false 이면 window focus 때 되돌림. 시험은 간이 DOM 실행이며 실화면 미확인",
+    "followups": [
+      {
+        "title": "메뉴 하위 항목 진입, 뒤로 단추 뒤 초점 자리 없음",
+        "evidence": "tools/VibeManager/menu-view.js 의 row() 진입 onclick 과 back.onclick 이 st.stack 을 바꿔 draw() 로 다시 그림. back 단추에 초점 키가 없고 진입하면 누른 항목이 없어져 되돌릴 대상이 없음(코드 확인, 실화면 미확인)",
+        "targets": [
+          "tools/VibeManager/menu-view.js",
+          "tools/VibeManager/test/t_webview_theme_sel.js"
+        ],
+        "before_after": "진입 뒤 초점 없음 → 뒤로 단추에 초점. 뒤로 간 뒤 초점 없음 → 들어갔던 항목에 초점",
+        "verify": "node --check tools/VibeManager/menu-view.js · node tools/VibeManager/test/t_webview_theme_sel.js",
+        "rollback": "tools/VibeManager/menu-view.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130104055_SELF",
+  "effectiveMs": 1796025303045,
+  "effectiveAt": "2026-11-30T16:55:03+09:00"
+}

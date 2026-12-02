@@ -15,6 +15,7 @@ Vibe_Manager(VM)가 실행한 작업의 사건 1건을 받아 처리한다. 사�
 - 승인: 자동 반영 기준(orch-selfcheck.js autoEligible)을 따른다. 승인 유지 = 실행 hook 스크립트·.claude/settings.json(에이전트가 자기 안전장치를 고치지 않음)·DB 객체(사내 DB 승인 절차 T18)·시험 계정 설정·작업 모드 변경. FE·BE 소스는 작업 모드를 따른다.
 - 컨설팅 검토(orch-consult.js · 하루 1회): VMO 는 IT 컨설턴트이자 DB·UI 를 모두 다루는 수석 엔지니어 입장에서 VM 전체를 진단하고(강점·약점·위험) 로드맵(지금·다음·나중)과 바로 개발할 개선안을 스스로 낸다. 보고 .vibe/orch/consult/last.md. 요청받지 않은 기능·UI/UX 도 필요하면 낸다.
 - 컨설팅 주제의 전문가 역할(2026-11-26 사용자 지시 R258): 주제 낱말로 역할(DB, UI/UX, C#.NET, React, Spring Boot)을 고르고, 역할 스킬(harness.json orch.consultSkills, 없으면 orch-consult.js 기본값 db, frontend-design, csharp-expert, winforms-expert, vercel-react-best-practices, java-springboot)을 Skill 도구로 먼저 불러 보고의 근거 칸에 쓴 스킬을 적는다. 불러지지 않은 스킬은 '스킬 없음: 이름'으로 적는다.
+- 생성기 추가와 속도 개선(2026-11-30 사용자 지시, 작업 영역 GENCAND): VM, VMW, VMO 작업이 한 번 끝나면 되풀이되는 부분을 생성기로 바꿀지 판단하고, 필요하면 tools/Gen 에 만들어 업무 단계에 연결한다. 결과가 종전과 같을 때만 반영하고 적용 전후 소요를 tools/Harness/rules/vmo_generators.csv 로 잰다. 효과가 없으면 종전 방식으로 되돌린다. 다른 세션이 맡은 작업(gen_candidate_ignore.csv)은 건드리지 않는다. 기준 = tools/Harness/prompts/vmo_work_gencand.md.
 - AI 주간 한도: 다 쓴 때만 멈춘다(orch.aiWeeklyStopPct 100 · 사용자 2026-11-26 '한도 걱정 말 것, 모자라면 계정을 추가').
 - 검사기 판정 결함 자가진단 = S16(tools/Harness/verify/checker_defect_scan.py · orch-checkerscan.js). 사용자 결정 예외 = tools/Harness/rules/checker_scan_ignore.csv.
 
@@ -123,6 +124,13 @@ Vibe_Manager(VM)가 실행한 작업의 사건 1건을 받아 처리한다. 사�
 - 원인 찾기는 `systematic-debugging`, 고쳤다·통과했다고 적기 전에는 `verification-before-completion`, L4 는 `vmo-concept-review`, 승인된 L4 전환 계획은 `writing-plans` 를 쓴다.
 - 결과의 개선안마다 `level`(L1~L4)과 `levelWhy`(올린 조건과 수치)를 적는다. L4 는 항상 impact core(사용자 승인).
 - L3·L4 진단은 VMO 가 묶음 원장(.vibe/orch/ladder.json)의 올림 조건으로 따로 부른다(orch-ladder.js). 사례 하나를 막는 안은 L2 로 낸다.
+
+## BATCH JOB(일괄 작업) 절차(2026-11-30 사용자 지시, orch-batch.js)
+- 순서: 전체 범위 확정 → 플랜 → 목록 순서대로 하나씩 → 마무리 → 그동안 나온 추가 항목 일괄(다음 BATCH JOB). 속도 개선 안이 있으면 속도 BATCH JOB 부터.
+- 반영 중 이 안의 대상 밖에서 더 필요한 것을 찾으면 고치지 않고 결과 JSON 의 followups 에 적는다.
+- 진단은 입력 항목 전체를 보고 올린다. 중간에 일부만 올리지 않는다.
+- VMO 상황판 'BATCH JOB' 카드에서 사용자가 요청 글, Claude 세션에서 하던 작업, 대기 개선안을 묶어 맡길 수 있다. 개선이 아닌 조사, 측정, 문서 작성도 항목이 된다. 진행 방식(순차, 병렬 2~10건)은 사용자가 고른다. 목록과 기록 = .vibe/orch/batches/<id>.md
+- 다른 세션이나 VMO 가 고치는 파일(요청 앞 목록, orch-busy.js)은 같은 내용을 다시 올리지 않고, 고치기 직전에 다시 읽는다.
 
 ## 결과 JSON
 

@@ -1,0 +1,29 @@
+{
+  "id": "20261201183137_SELF",
+  "at": "2026-12-01T18:31:37+09:00",
+  "ms": 1796117497164,
+  "source": "self",
+  "status": "pending",
+  "sig": "조사 as is 실측 초기 n n n n 원인 미확인 n문장",
+  "title": "조사: AS-IS 실측 초기(11-12~11-15) 원인 미확인 14문장",
+  "evidence": "_REPORT_session_open_20261201.md 부록 37, 38, 40, 42, 51, 55, 56, 57, 59, 60, 70, 82, 83, 84번",
+  "targets": [
+    "Doc/verify/_REPORT_asislive_open_20261201.md (신규)"
+  ],
+  "before_after": "Doc/asislive 최신 결과로 SCP0095, SCP0100 열기, SCP0111 Plan date, SCP0041 기간, 버튼 실패 유형, 콤보 항목 0개, 사용 중 Excel 을 다시 확인해 문장마다 닫힘 또는 남음으로 적음. 런처 실행은 하지 않음",
+  "verify": "표 행 수 14, 근거 칸 빈 행 0",
+  "rollback": "보고서 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015108_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

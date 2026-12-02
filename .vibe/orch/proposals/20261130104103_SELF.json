@@ -1,0 +1,129 @@
+{
+  "id": "20261130104103_SELF",
+  "at": "2026-11-30T10:41:03+09:00",
+  "ms": 1796002863069,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/prompts/vmo_work_discover.md|입력항목전체를원인별로묶어범위를먼저확정하는단계가없음",
+  "title": "사용자 지시 R286 같은 문제: tools/Harness/prompts/vmo_work_discover.md:16 입력 항목 전체를 원인별로 묶어 범위를 먼저 확정하는 단계가 없음",
+  "evidence": "규칙 R286 \"VMO 보완은 대상 전체 범위를 먼저 확정하고 플랜을 세운 뒤 목록 순서대로 하나씩 끝까지 진행하며, 도중에 생긴 추가 항목은 목록을 마무리한 뒤 다음 묶음으로 일괄 진행함\" (원래 지시 2026-11-30 09:52 \"VMO 에서 속도개선 관련 항목에 대해서나 보완 항목에 대해서 보완 진행 시 아래의 절차로 진행했으면 좋겠습니다. 속도 개선 관련 항목이면 속도 개선 관련 보완 필요 항목에 대해서 대상에 대해서 전체의 범위를 먼저 확정한 후, 이 범위에 대한 플랜을 수립하고, 플랜 수립 후 전체 개선 \") · tools/Harness/prompts/vmo_work_discover.md:16 ## 할 일(묶음마다)",
+  "targets": [
+    "tools/Harness/prompts/vmo_work_discover.md"
+  ],
+  "before_after": "vmo_work_chkspeed.md 11, 12, 17 행과 같은 범위 확정 단계와 남은 원인 목록을 넣음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/prompts/vmo_work_discover.md.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T17:15:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T17:22:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self1715"
+    },
+    {
+      "at": "2026-11-30T17:22:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T17:31:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T17:31:00+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 같은 묶음의 다른 안 편집이 섞여 )"
+    },
+    {
+      "at": "2026-11-30T17:31:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 범위 확정, 남은 원인 문구 grep 건수: 반영 전 0(.bak_20261130_self1715) → 반영 뒤 3. 파일 값: 3907바이트, CR 0, 줄 36 → 4308바이트, CR 0, 줄 38, 0x08 0. doc_style.py 위반: 3 → 3(기존 문장, 새 위반 0). t_orch_sessionwork.js: 반영 전 미측정 → 반영 뒤 14건 PASS, 'ALL PASS'(2026-11-30 17:23:01). run_all.js: 반영 전 미측정, 반영 뒤 미측정(지시에 따라 실행하지 않음). diff 17: · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/vmo_work_discover.md.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T17-22-14_20261130104103SELF_claude_orch.log",
+      "sec": 62,
+      "costUsd": 0.6154646999999999,
+      "files": [
+        "tools/Harness/prompts/vmo_work_discover.md",
+        "Doc/_doc_style/vmo_work_discover.md.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:45:00+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T02:35:04+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "VMO 보완은 대상 전체 범위를 먼저 확정하고 플랜을 세운 뒤 목록 순서대로 하나씩 끝까지 진행하며, 도중에 생긴 추가 항목은 목록을 마무리한 뒤 다음 묶음으로 일괄 진행함 규칙을 tools/Harness/prompts/vmo_work_discover.md 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R286|tools/Harness/prompts/vmo_work_discover.md",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796026529210,
+  "autoFp": "e6276dd4bf",
+  "applyStartMs": 1796026934099,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음(VMO 게이트가 1회 실행). 대상이 .md 라 t_webview_syntax.js 는 해당 없음. 대신 node tools/VibeManager/test/t_orch_sessionwork.js 실행, ALL PASS",
+      "status": "closed",
+      "at": "2026-11-30T17:23:20+09:00",
+      "closedAt": "2026-12-01T02:45:00+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T02:35:04+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-30T17:23:20+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self1715",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796027460330,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 같은 묶음의 다른 안 편집이 섞여 실행하지 않음(VMO 게이트가 1회 실행). 대상이 .md 라 t_webview_syntax.js 는 해당 없음. 대신 node tools/VibeManager/test/t_orch_sessionwork.js 실행, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/prompts/vmo_work_discover.md"
+    ],
+    "verify_result": "범위 확정, 남은 원인 문구 grep 건수: 반영 전 0(.bak_20261130_self1715) → 반영 뒤 3. 파일 값: 3907바이트, CR 0, 줄 36 → 4308바이트, CR 0, 줄 38, 0x08 0. doc_style.py 위반: 3 → 3(기존 문장, 새 위반 0). t_orch_sessionwork.js: 반영 전 미측정 → 반영 뒤 14건 PASS, 'ALL PASS'(2026-11-30 17:23:01). run_all.js: 반영 전 미측정, 반영 뒤 미측정(지시에 따라 실행하지 않음). diff 17:23:06 앞 실행, 바뀐 곳 = 제목 1행, 새 1번과 5번 추가, 번호 2~4 변경",
+    "note": "before_after 의 vmo_work_chkspeed.md 11, 12, 17행과 같은 단계를 넣음. '원인 1개에 개선안 1건'은 같은 파일 15행의 문구를 같이 옮긴 것. doc_style.py 위반 3건은 고치지 않은 기존 행이라 그대로 둠",
+    "followups": []
+  },
+  "snap": "prop_20261130104103_SELF"
+}

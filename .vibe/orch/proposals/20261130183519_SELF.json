@@ -1,0 +1,206 @@
+{
+  "id": "20261130183519_SELF",
+  "at": "2026-11-30T18:35:19+09:00",
+  "ms": 1796031319232,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn 사용자 지적 학습이 워크벤치 입력창 글을 읽게 하고 읽지 못한 입력이 남으면 sn 에 표시",
+  "title": "S13 사용자 지적 학습이 워크벤치 입력창 글을 읽게 하고, 읽지 못한 입력이 남으면 S13 에 표시",
+  "evidence": "입력 key S16|W|G|VM. 세션 a734bd8c(워크벤치 SSP0003) 11-30 17:48 요청 '갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요.' → CHANGELOG.md:9(17:59) workbench.js autoStatusHtml 결함 수정, status-ask.js 신규. 이 글은 세션 기록 170행에 entrypoint sdk-cli, promptSource sdk 로 있음(4, 139, 170, 354, 386행 5건 같음). orch-usercheck.js:1044 는 entrypoint 가 sdk-cli 인 user 줄을 건너뛰고, 1045 는 queued_command origin human 만 추가로 읽음. learn.json 에 '[작업 모드', '[화면 ', 11-30 워크벤치 글 검색 0건. 워크벤치 사람 입력은 .vibe/runs.log 에 '시각 TAB workbench TAB start TAB TAB prompt: 글' 또는 'prompt:inject: 글' 로 남음(2935, 2940, 2941행, 기록 = workbench.js:3414 api.record). events.jsonl claude.start 중 source prompt = 11-22 6, 11-23 21, 11-24 18, 11-25 15, 11-26 2, 11-27 1, 11-30 8건. 반증: learn.json untilMs 1796023116107(11-30 16:18:36)은 17:48 보다 앞이라 다음 회차 대상 시각이지만 1044 조건으로 제외됨",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "전: 워크벤치 입력창 글(sdk-cli)은 사람 프롬프트로 세지 않음. 후: pendingPrompts 가 .vibe/runs.log 의 workbench 'prompt:' 와 'prompt:inject:' 줄을 읽어 목록으로 두고, sdk-cli user 줄(tool_result 아님, isMeta 아님) 중 그 입력의 첫 줄 앞 60자가 글 끝부분에 있고 시각이 입력 뒤 0~600초인 것만 사람 프롬프트로 받음. 글은 '— 참고 후: ' 뒤부터(없으면 전체), vq-route 가 뒤에 붙인 글은 뺌. 실행 룰, 작업 모드, 화면 안내 글은 지움. 체인, 메뉴(source chain, menu), VMO 실행, VMW 단계는 runs.log prompt 줄이 없으므로 종전대로 뺌. 첫 줄이 6자 미만이거나 빈 입력은 종전 길이 조건대로 뺌. 같은 글이 두 번 나오지 않게 세션 id 와 시각으로 거름. 1회 소급은 remBackfill 과 같은 방식(learn.json wbBackfill, 40건씩)으로 2026-11-23 뒤 워크벤치 입력만 규칙으로 뽑고 지적 원장 coveredUntil 은 바꾸지 않음. check() 는 24시간 안 워크벤치 입력 중 세션 기록과 짝이 없는 건수를 S13 warn 1줄로 적음(사건 없음). 안 하는 것: status-ask.js, workbench.js 수정 없음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager ALL PASS · 새 시험: 임시 홈과 임시 runs.log 로 ① a734bd8c 170행 꼴(작업 모드 글 + 실행 룰 + '[화면 SSP0003] … — 참고 후: ' + 17:48 글) = 프롬프트 1건, 글은 '갑자기 건수현황이 …' 로 시작 ② runs.log 줄 없는 sdk-cli 글(체인 단계, VMO 진단 지시문) = 0건 ③ 끼워 넣은 글(prompt:inject, 앞 글 없음) = 1건 ④ 601초 뒤 글 = 0건 ⑤ claude-vscode 글 = 종전과 같은 건수 ⑥ 짝 없는 입력 1건 = S13 warn 1줄 · 실제 기록 읽기만 하는 측정(쓰기 없음): 2026-11-23 뒤 워크벤치 입력 수, 짝을 찾은 수, 못 찾은 수를 결과에 적음 · node --check · python tools/Harness/verify/session_work_scan.py --selftest ALL PASS · python tools/Harness/verify/engine_selfcheck.py PASS(신규 실패 0) · node tools/VibeManager/test/run_all.js 반영 전후 FAIL 수 비교. 실데이터 확인은 .vibe 에 쓰지 않음",
+  "rollback": "두 파일을 반영 전 사본으로 되돌림. learn.json 의 wbBackfill 키를 지움. 소급으로 생긴 규칙은 user_rules.json 에서 그 실행 시각의 행만 지움",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "사람 프롬프트를 읽는 경로 1개가 빠진 결함 1건(17:48 지적 재현 줄 있음). 같은 함수 pendingPrompts 는 11-23 그림 배열, 11-24 대기 메시지 배열, 11-28 안내 블록 때도 고쳤으나 셋은 글 형식, 이번은 entrypoint 조건이라 공통 원인으로 묶지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T10:49:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T10:58:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3042, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1049"
+    },
+    {
+      "at": "2026-12-01T10:58:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T11:14:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-01T11:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 ⑥ 짝 없는 입력 1건 = S13 warn 1줄 · 실제 기록 읽기만 하는 측정(쓰기 없음): 2026-11-23 뒤 워크벤치 입력 수, 짝을 찾은 수, 못 찾은 수를 결과에 적음 · node --check · py (실행한 부분은 통과: WB ⑥ warn 1줄, node --check 2파일 오류 0, session_wor)"
+    },
+    {
+      "at": "2026-12-01T11:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 실행 못 함 1건. 반영 전 → 반영 뒤. t_orch_usercheck.js PASS 294 → 312, FAIL 0 → 0, ALL PASS. 실제 기록 11-23 뒤 워크벤치 입력 76건 중 짝 0(짝 맞추는 분기가 없는 상태에서 잼) → 76, 못 찾음 76 → 0. 전체 프롬프트 516 → 592. 24시간 입력 8, 짝 8, 못 찾음 0. doc_style.py orch-usercheck.js 위반 0 → 0(문장 235 → 238). t_usercheck_u17_u28.js PASS 18 ALL PASS, t_orch_hotreload.j · 변경 27개 파일 · 대상 목록 밖 변경 19개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv, Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T10-58-41_20261130183519SELF_claude_orch.log",
+      "sec": 269,
+      "costUsd": 2.1701420000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/ui_design.py.style.csv",
+        "tools/Docs/test_ui_design.py",
+        "tools/Docs/ui_design.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796089748035,
+  "autoFp": "622a50ebe3",
+  "applyStartMs": 1796090320643,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "⑥ 짝 없는 입력 1건 = S13 warn 1줄 · 실제 기록 읽기만 하는 측정(쓰기 없음): 2026-11-23 뒤 워크벤치 입력 수, 짝을 찾은 수, 못 찾은 수를 결과에 적음 · node --check · python tools/Harness/verify/session_work_scan.py --selftest ALL PASS · python tools/Harness/verify/engine_selfcheck.py PASS(신규 실패 0) · node tools/VibeManager/test/run_all.js 반영 전후 FAIL 수 비교. 실데이터 확인은 .vibe 에 쓰지 않음",
+      "why": "실행한 부분은 통과: WB ⑥ warn 1줄, node --check 2파일 오류 0, session_work_scan.py --selftest ALL PASS, 실제 기록 읽기 측정(쓰기 함수 막음) 입력 76, 짝 76, 못 찾음 0. engine_selfcheck.py 와 run_all.js 전후 비교는 묶음 지시(전체 시험 실행 금지)로 실행하지 않",
+      "status": "open",
+      "at": "2026-12-01T11:03:16+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T11:03:16+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 3060, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1049",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796091298386,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_orch_usercheck.js: 반영 전 PASS 294, FAIL 0, ALL PASS → 반영 뒤 PASS 312, FAIL 0, ALL PASS. WB ① 1건, 글은 '갑자기 건수현황이 나온 이유는 …' 로 시작"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "PASS WB ② runs.log 입력 줄 없는 sdk-cli 글 = 0건(체인 단계, VMO 진단 지시문)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "PASS WB ③ 끼워 넣은 글(앞 글 없음) = 1건, queued_command 첨부 줄(origin 없음) = 1건"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "PASS WB ④ 601초 뒤 글 = 0건, 600초 = 1건, 입력보다 앞선 글 = 0건"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "PASS WB ⑤ claude-vscode 글 2건. 실제 기록의 워크벤치 글을 뺀 건수 516 → 516"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "실행한 부분은 통과: WB ⑥ warn 1줄, node --check 2파일 오류 0, session_work_scan.py --selftest ALL PASS, 실제 기록 읽기 측정(쓰기 함수 막음) 입력 76, 짝 76, 못 찾음 0. engine_selfcheck.py 와 run_all.js 전후 비교는 묶음 지시(전체 시험 실행 금지)로 실행하지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. t_orch_usercheck.js PASS 294 → 312, FAIL 0 → 0, ALL PASS. 실제 기록 11-23 뒤 워크벤치 입력 76건 중 짝 0(짝 맞추는 분기가 없는 상태에서 잼) → 76, 못 찾음 76 → 0. 전체 프롬프트 516 → 592. 24시간 입력 8, 짝 8, 못 찾음 0. doc_style.py orch-usercheck.js 위반 0 → 0(문장 235 → 238). t_usercheck_u17_u28.js PASS 18 ALL PASS, t_orch_hotreload.js PASS 34 ALL PASS, t_orch_userrule.js PASS 24 ALL PASS(세 시험은 반영 뒤만 실행). 줄바꿈 유지: orch-usercheck.js CRLF 0 → 0, t_orch_usercheck.js CRLF 822/822 → 857/857. 시각 2026-12-01 10:59:34 ~ 11:02:51",
+    "note": "queued_command 첨부 줄(origin 없음, sdk-cli)도 같은 짝 조건으로 받음: prompt:inject 글이 user 줄 없이 이 줄로 남기 때문(a734bd8c 310행). remBackfill 본문을 ruleBackfill 로 옮겨 wbBackfill 과 같이 씀. 24시간 안 파일의 읽기 캐시는 지우지 않음(check 가 짝 확인에 다시 씀). wbBackfill 실데이터 소급은 실행하지 않음. 나머지 시험 대상 16개 파일 수정 없음, 그중 t_usercheck_u17_u28.js 와 t_orch_userrule.js 만 실행",
+    "followups": []
+  },
+  "snap": "prop_20261130183519_SELF"
+}

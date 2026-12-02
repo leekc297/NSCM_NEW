@@ -1,0 +1,29 @@
+{
+  "id": "20261201172533_SELF",
+  "at": "2026-12-01T17:25:33+09:00",
+  "ms": 1796113533334,
+  "source": "self",
+  "status": "pending",
+  "sig": "user_manual.py 목록 표 없는 캡처 파일에서 사내 메뉴 id 가 장표 id 로 들어감",
+  "title": "user_manual.py 목록 표 없는 캡처 파일에서 사내 메뉴 ID 가 장표 ID 로 들어감",
+  "evidence": "cmd_prep 의 else 분기(목록 표 없음)는 sc['id'](SCM0016)를 code 로 쓰고 sc['id'] in seen 도 사내 메뉴 ID 로 비교함. 코드 읽기로 확인, 실행 재현은 미측정",
+  "targets": [
+    "tools/Docs/user_manual.py"
+  ],
+  "before_after": "else 분기에서 meta_ids() 를 거꾸로 찾아 SCM0016 → SYS0019 로 바꿔 seen 비교와 entries 에 넣음",
+  "verify": "목록 표 없는 캡처 폴더로 임시 폴더 prep SYSTEM 실행, order 에 SCM0016 없고 SYS0019 1건",
+  "rollback": "tools/Docs/user_manual.py 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161440_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

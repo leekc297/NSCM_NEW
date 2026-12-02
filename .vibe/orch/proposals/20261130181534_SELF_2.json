@@ -1,0 +1,163 @@
+{
+  "id": "20261130181534_SELF_2",
+  "at": "2026-11-30T18:15:34+09:00",
+  "ms": 1796030134665,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 그리드에 없는 칸 n개의 unknown 과 dmfn 조회 값 기간 칸 근사 n건을 예외로 등록 잠금 해석 예외 문구에 칸 이름 추가",
+  "title": "AS-IS 그리드에 없는 칸 8개의 UNKNOWN 과 DMF0021 조회 값 기간 칸 근사 19건을 예외로 등록(잠금 해석 예외 문구에 칸 이름 추가)",
+  "evidence": "(1) L1 16칸(입력 key L1|DMF0021 existing_row, L1|DMF0021 new_row, L1|DMF0049 existing_row, L1|DMF0049 new_row 각 4칸). DMF0049: CUTOFF_YYYYMMDD, BIZ_TYPE_NAME, DMS_CUSTOMER, ETC_DESCR 는 dbmeta SHEET_COLUMNS DMF0049 42행에 없고, 제목 SP(dbo.DMF0049_GET_SPREAD_TITLE.sql)는 SHEET_COLUMNS 만 읽음. 저장 결과 DMF0049_GET_SPREAD_TITLE.csv 에도 없음. DMF0021: TEAM_INCHARGE 는 메타 66행에 없음. KWH_CELL, KWH_MODULE, KWH_PACK 은 VALID_YN=N(2024-04-09). 제목 SP(dbo.DMF0021_GET_SPREAD_TITLE.sql) ELSE 가지는 VALID_YN='Y' 만, 사용자 지정 가지는 VALID_YN 검사가 없으나 저장된 TITLESET_USER 680행에 KWH_ 0행이고 저장 결과 CSV 에 KWH_, TEAM_INCHARGE 0행. GetColumnIndex 는 없으면 -1(SpreadInfo.cs:6423~6443)이라 DMF0049_Sales_ETC_Reports.cs:969~978, DMF0021_SalesPlan.cs:2984~3022 의 잠금 문장은 실행되지 않음(위 -1 검사). DMF0049_Sales_ETC_Reports.cs:996~997 은 CURRENCY 를 검사하므로 이 제외 근거에서 뺌. TO-BE 메타(Doc/tobefacts/db/sheet_columns.csv): DMF0049 4칸 없음, DMF0021 TEAM_INCHARGE 없음, KWH_ 3칸 valid_yn N. (2) L3 DMF0021 InsertRow 6건(3275, 3280, 3285, 3292, 3298, 3301): 끝 칸 i_EditStartCol 은 조회 결과 기간 칸 목록과 조회 결과 this_YYYYMM, this_YYYYMMWW 위치로 정해짐(DMF0021_SalesPlan.cs:3213~3257, 1796~1797). 예외 13행, 16행이 이미 같은 값의 가드를 평가 재료 없음으로 등록함. (3) L3 DMF0021 EditButton 13건: 시작 j 와 list_EDIT_*[x] 의 실제 칸 번호는 조회 결과 기간 칸 목록(cs:760~820, 912~918) 값. 예외 14행(sValue, 권한)과 같은 근거이고 안 2 반영 뒤 정적 칸은 남지 않음",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "tools/Harness/verify/lockfacts_scan.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: L1 사유 문구에 칸 이름이 없어 예외를 칸 단위로 지정할 수 없음. 후: lockfacts_scan.py scan() 의 L1 에서 ignored() 에 넘기는 문구 끝에 ' [칸이름]' 을 붙임(why 앞부분은 종전과 같음). 묶음 이름과 건수 계산은 그대로. 종전 예외 행의 L1 패턴은 search 라서 영향 없음. 예외 행 4개 추가: (a) DMF0021, new_row|existing_row, '메타 칸 순서에 없는 칸.*\\[(?:TEAM_INCHARGE|KWH_CELL|KWH_MODULE|KWH_PACK)\\]', (b) DMF0049, new_row|existing_row, '메타 칸 순서에 없는 칸.*\\[(?:CUTOFF_YYYYMMDD|BIZ_TYPE_NAME|DMS_CUSTOMER|ETC_DESCR)\\]', (c) DMF0021, EditButton:\\d+, '^LOOP~ siMain\\.LockRange\\(i, (?:j|list_EDIT_(?:Week|Month)\\[x\\]), i, ', (d) DMF0021, InsertRow:\\d+, '^LOOP~ siMain\\.LockRange\\(siMain\\.ActiveRowIndex, siMain\\.GetColumnIndex\\(DefColumns\\.MEASURE\\) \\+ 1, siMain\\.ActiveRowIndex, i_EditStartCol'. reason 에 위 파일:줄을 적음. (b) reason 에 ETC_DESCR 는 cs:996~997 을 뺀 근거로만 적음(열 -1 동작은 미확인). 쉼표가 든 칸은 큰따옴표로 감쌈. decided_at 은 반영 시각(date 실행값), by = VMO 원문 확인. lockfacts_scan.py selftest 에 '칸 이름으로 예외를 건다' 1건, '칸 이름이 다르면 안 걸린다' 1건 추가",
+  "verify": "안 2 반영 뒤에 실행. 1) python tools/Harness/verify/lockfacts_scan.py --selftest ALL PASS 2) python tools/Harness/verify/lockfacts_scan.py: L1 54 → 38(DMF0021 8, DMF0049 8 감소), L3 42 → 23(DMF0021 EditButton 13, InsertRow 6 감소, spdMain_ComboSelChange 5 유지), L5 0 유지, L2 88, L4 2 유지. 예외 수는 종전 ignored 합계에 35 증가. 묶음 5개 사라짐(L3 DMF0021 EditButton, InsertRow, L1 DMF0021 2, DMF0049 2 중 해당 묶음 6개이면 6으로 적음 — 실측값을 기록) 3) python tools/Harness/verify/lockfacts_scan.py --regen-compare 바뀐 칸 0(이 안은 해석 코드를 고치지 않음) 4) engine_selfcheck.py PASS 5) 기록: _checker_defects.md 새 T번호, _ENGINE_MASTER.md 한 줄. CheckList 는 실행하지 않음",
+  "rollback": "lockfacts_scan_ignore.csv 추가 4행과 lockfacts_scan.py 의 L1 문구 변경을 되돌림(.bak 복원). 기록 2개 파일의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "AS-IS 그리드에 없는 칸과 조회 값 기간 칸. 원문과 SP 저장 결과로 확인한 예외 등록. 화면 값으로 평가할 재료 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T12:42:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T12:50:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3073, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1242"
+    },
+    {
+      "at": "2026-12-01T12:50:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T13:09:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T13:09:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) engine_selfcheck.py PASS (engine_selfcheck.py 전체는 이 묶음에서 실행 금지(다른 안 편집이 섞임). VMO 게이트가 )"
+    },
+    {
+      "at": "2026-12-01T13:09:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 반영 전(12:52:19) 51화면 L1 20, L2 82, L3 44, L5 0, L6 0, 묶음 60, 예외 720, selftest ALL PASS → 반영 뒤(12:55:21) L1 4, L2 82, L3 25, L5 0, L6 0, 묶음 54, 예외 755, selftest ALL PASS. --regen-compare 51화면 실패 0, 행 수 차이 0, 바뀐 칸 0(12:57:14). 예외 csv 26 → 30행, 열 6개 고정, CR 0 · 변경 24개 파일 · 대상 목록 밖 변경 15개: Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+      "log": ".vibe\\logs\\2026-12-01T12-50-21_20261130181534SELF2_claude_orch.log",
+      "sec": 456,
+      "costUsd": 1.7918197000000002,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/lockfacts_scan.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch_fecpu.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|A|LOCKFACTS|L3|DMF0021 InsertRow 근사 칸 범위",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796096501487,
+  "autoFp": "bc0e00d76f",
+  "applyStartMs": 1796097020771,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체는 이 묶음에서 실행 금지(다른 안 편집이 섞임). VMO 게이트가 묶음 끝에 1회 실행. 대신 고친 파일의 py_compile 과 --selftest 실행",
+      "status": "open",
+      "at": "2026-12-01T12:58:03+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T12:58:03+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1242",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796098145038,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --selftest: 반영 전 ALL PASS, 반영 뒤 ALL PASS(새 2건 '칸 이름으로 예외를 건다', '칸 이름이 다르면 안 걸린다' PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "lockfacts_scan.py --out .vibe/tmp: L1 20 → 4(DMF0021 8, DMF0049 8 감소), L3 44 → 25(DMF0021 EditButton 13, InsertRow 6 감소, spdMain_ComboSelChange 5 유지), L5 0 → 0, L2 82 → 82, L4 0 → 0, L6 0 → 0, 예외 720 → 755(+35), 묶음 60 → 54(6개 사라짐). 안에 적힌 절대값(L1 54→38, L3 42→23, L2 88, L4 2)과는 다름. 반영 직전 값이 이미 달랐음(T764, T765 등 앞 안 반영 뒤). 감소 폭과 예외 증가는 안과 같아 pass 로 판정"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "--regen-compare --out .vibe/tmp/lf_regen.json: 51화면, 실패 0, 행 수 차이 0, 바뀐 칸 0, UNKNOWN 46 → 46, RAW 원자 810 → 810, exit 0(12:57:14 종료)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 이 묶음에서 실행 금지(다른 안 편집이 섞임). VMO 게이트가 묶음 끝에 1회 실행. 대신 고친 파일의 py_compile 과 --selftest 실행"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "_checker_defects.md 에 T766 1행(CRLF 유지), _ENGINE_MASTER.md 에 12-01 12:57 1줄(LF 유지). 앞 내용 변화 없음 확인. CheckList 미실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "tools/Harness/verify/lockfacts_scan.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전(12:52:19) 51화면 L1 20, L2 82, L3 44, L5 0, L6 0, 묶음 60, 예외 720, selftest ALL PASS → 반영 뒤(12:55:21) L1 4, L2 82, L3 25, L5 0, L6 0, 묶음 54, 예외 755, selftest ALL PASS. --regen-compare 51화면 실패 0, 행 수 차이 0, 바뀐 칸 0(12:57:14). 예외 csv 26 → 30행, 열 6개 고정, CR 0",
+    "note": "engine_selfcheck.py 전체 미실행(게이트 대상). 남은 L1 4건은 DMF0020(안 20261201013017_SELF_2 대상). 그 안의 L1 문구 수정은 여기서 들어갔으므로 예외 행만 추가하면 됨. ETC_DESCR 의 열 -1 동작은 미확인으로 사유에 적음. --regen-compare 가 DMF0021 등 51화면 잠금 사실 파일을 다시 썼으나 비교 항목(행 수, 칸 상태)은 바뀐 것 없음. 임시 파일 .vibe/tmp/lf_* 남음"
+  },
+  "snap": "prop_20261130181534_SELF_2"
+}

@@ -631,6 +631,10 @@
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this.btnSet | Click | btnSet_Click | InitializeComponent:545 |
+| this.btnOK | Click | btnOK_Click | InitializeComponent:583 |
+| this | Load | MeasureSetForm_Load | InitializeComponent:611 |
+| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:612 |
 | this | Load | Form_Load | .ctor:225 |
 | cbo_plan_group | SelectedIndexChanged | cbo_plan_group_changed | InitEvent:287 |
 | mcbo_planner | SelectedIndexChanged | mcbo_planner_changed | InitEvent:288 |
@@ -689,10 +693,6 @@
 | this.btnBucket | Click | btnBucket_Click | InitializeComponent:2205 |
 | this.btnCatagory | Click | btnCatagory_Click | InitializeComponent:2243 |
 | this.btnColumn | Click | btnColumn_Click | InitializeComponent:2281 |
-| this.btnSet | Click | btnSet_Click | InitializeComponent:545 |
-| this.btnOK | Click | btnOK_Click | InitializeComponent:583 |
-| this | Load | MeasureSetForm_Load | InitializeComponent:611 |
-| this | SizeChanged | MeasureSetForm_SizeChanged | InitializeComponent:612 |
 | this | Load | Form_Load | .ctor:161 |
 | this.dtpPeriod | ValueChanged | dtpPeriod_ValueChanged | InitializeComponent:180 |
 | this.btnSave | Click | btnSave_Click | InitializeComponent:256 |
@@ -740,15 +740,15 @@
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
 | LayoutControlItem | 73 | layoutControlItem2, layoutControlItem4, layoutControlItem3, layoutControlItem6, layoutControlItem7, layoutControlItem8, layoutControlItem9, Operation, layoutControlItem17, layoutControlItem5, lblImport, lblData, lblSql, layoutControlItem15, layoutControlItem13 … |
-| UsrButton | 31 | btnSql, btnExcelImport, btnToggleSave, btnMemo, btnMRP, usrButton2, btnRePlan, btnSimulation, btnMenu, btnRelease2, btnCreatePlan2, btnBucket, btnCatagory, btnColumn, btnSet … |
 | CheckBox | 31 | chk_yield, chk_inqty, chk_calAgingQty, chk_result, chk_act, chk_actSim, chk_wipSimAD, chk_inventory_simul, chk_inventory, chk_outqty, chk_wpp_outqty, chk_wpp_inqty, chk_mpp_outqty, chk_mpp_inqty, chk_wipAD … |
+| UsrButton | 31 | btnSet, btnOK, btnSql, btnExcelImport, btnToggleSave, btnMemo, btnMRP, usrButton2, btnRePlan, btnSimulation, btnMenu, btnRelease2, btnCreatePlan2, btnBucket, btnCatagory … |
 | UsrTextBox | 17 | txtNickName, txtPjtGroup, txtItem, txtNickName, txtMaterial, txtCellGroup, txtLocation, txtItem, txtElectrodType, txtBuilding, txtCellGroup, txtOperation, txtNickName, txtQty, txtLine … |
 | UsrLabel | 17 | lblPlanID, usrLabel1, labelMppWPP, usrLabel15, usrLabel13, usrLabel12, usrLabel11, usrLabel10, usrLabel9, usrLabel8, usrLabel7, usrLabel4, usrLabel2, usrLabel1, labelTitle … |
-| Label | 14 | label3, txtBuilding, txtBasic, txtDesc, txtCreation, txtCreator, label7, label6, label5, label4, label2, label1, label1, label2 |
+| Label | 14 | label1, label2, label3, txtBuilding, txtBasic, txtDesc, txtCreation, txtCreator, label7, label6, label5, label4, label2, label1 |
 | UsrLayoutControl | 10 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2 |
 | LayoutControlGroup | 10 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2 |
+| Panel | 8 | panel1, panel3, infoPanel, menuPanel, panel2, panel3, panel4, panel1 |
 | UsrCheckedList2 | 8 | mcbo_nicknamelt, mcbo_line, mcbo_operation, mcbo_factory, mcbo_plant, mcbo_site, mcbo_division, mcbo_planner |
-| Panel | 8 | infoPanel, menuPanel, panel2, panel3, panel4, panel1, panel1, panel3 |
 | FpSpread | 6 | spdMain, spdEdit, spdInfo, spdMain, spdMain, spdMain |
 | SheetView | 6 | spdMain_Sheet1, spdEdit_Sheet1, spdInfo_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
 | UsrConditionPanel | 5 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |

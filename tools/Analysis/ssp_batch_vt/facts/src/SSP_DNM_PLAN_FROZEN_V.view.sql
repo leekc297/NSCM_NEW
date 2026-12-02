@@ -1,0 +1,30 @@
+SELECT FN_GET_SCM_SITE_ID_PLANT(R.PLANT_ID
+                              , FN_GET_ITEM_OPERATION_GROUP(R.DIVISION_ID, R.ITEM_ID)
+                               ) AS SCM_SITE_ID
+     , R.COMPANY_ID
+     , R.DIVISION_ID
+     , R.SITE_ID
+     , R.PLANT_ID
+     , R.FACTORY_ID
+     , R.OPERATION_ID
+     , R.LOCATION
+     , R.TOP_ITEM_ID
+     , NVL(FI.PACKER_PLAN_ITEM_ID, R.ITEM_ID) ITEM_ID  /* 2018.06.29 */
+     , R.ITEM_ID ORIGIN_ITEM_ID  /* 2018.06.29 */
+     , R.FP_PRODUCTION_TYPE
+     , R.MARKET
+     , R.LINE_ID
+     , R.ELECTRODE_TYPE
+     , R.PLAN_DATE
+     , R.PLAN_QTY  /* OUT 수량 */
+       /* IN 수량 */
+     , CASE WHEN R.PLAN_IN_QTY <= 0 THEN R.PLAN_QTY
+            ELSE R.PLAN_IN_QTY
+       END PLAN_IN_QTY
+     , R.EQUIPMENT_ID
+  FROM SSP_DNM_FP_RELEASE_PLAN_V_SN R
+     , SCP_MST_FINAL_ITEM FI  /* 2018.06.29 */
+ WHERE R.DIVISION_ID = FI.DIVISION_ID(+)
+   AND R.ITEM_ID = FI.ITEM_ID(+)
+   AND NVL(R.FP_PRODUCTION_TYPE, '-') NOT IN ('TEST', 'REWORK', 'M/C')  /* 2018.05.14, 2018.06.18  Kim Jihye */
+       /* TEST : 공장 내부 Test  'M/C' : 형교환계획 */

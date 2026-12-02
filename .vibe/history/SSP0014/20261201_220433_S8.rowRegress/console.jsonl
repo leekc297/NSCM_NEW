@@ -1,0 +1,128 @@
+{"t":1796130273296,"m":{"type":"out","stream":"task","text":"▶ 퇴행 확인 — 이번 해소에서 row_run 이 돈 시험만 행 제한 없이 1회, 판정이 나 있던 행이 미검증으로 바뀌었는지 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/row_run.py SSP0014 --regress auto\n","cls":"cmd"}}
+{"t":1796130275813,"m":{"type":"out","stream":"task","text":"[퇴행 확인] 이번 해소에서 돈 시험 2개를 행 제한 없이 1회: 저장 세부(F1·F6) — 컬럼별 왕복·0 값 저장 | 조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9)\n","cls":""}}
+{"t":1796130275814,"m":{"type":"out","stream":"task","text":"$ node node_modules\\@playwright\\test\\cli.js test _verify _trace --grep 저장\\ 세부\\(F1·F6\\)\\ —\\ 컬럼별\\ 왕복·0\\ 값\\ 저장|조회조건\\ 텍스트\\ —\\ 대소문자\\ 무시\\(G8\\)·콤마\\ 다중값\\(G9\\) --workers 1 --reporter=list,json\n","cls":""}}
+{"t":1796130276759,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130276761,"m":{"type":"out","stream":"task","text":"Running 2 tests using 1 worker\n","cls":""}}
+{"t":1796130276763,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130333053,"m":{"type":"out","stream":"task","text":"[저장 세부] T64 저장 키 컬럼 제외 3: DIVISION_ID,FROM_SITE,ITEM_ID\n","cls":""}}
+{"t":1796130334527,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:05:34 USER_ID r0 시작\n","cls":""}}
+{"t":1796130363151,"m":{"type":"out","stream":"task","text":"[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n","cls":""}}
+{"t":1796130376959,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:06:16 USER_ID 끝 · 입력 5.4초 · 저장 응답 21.4초 · 재조회 8.7초 · 원복 6.0초 · DB 스냅샷 0.5초\n","cls":""}}
+{"t":1796130377607,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:06:17 PART_LEADER r0 시작\n","cls":""}}
+{"t":1796130389644,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:06:29 PART_LEADER 끝 · 입력 2.9초 · 저장 응답 1.4초 · 재조회 1.8초 · 원복 5.9초\n","cls":""}}
+{"t":1796130390021,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:06:29 TEAM_LEADER r28 시작\n","cls":""}}
+{"t":1796130417890,"m":{"type":"out","stream":"task","text":"[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n","cls":""}}
+{"t":1796130447318,"m":{"type":"out","stream":"task","text":"[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n","cls":""}}
+{"t":1796130482797,"m":{"type":"out","stream":"task","text":"[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n","cls":""}}
+{"t":1796130485320,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:05 TEAM_LEADER 끝 · 입력 7.7초 · 저장 응답 41.5초 · 재조회 15.6초 · 원복 30.7초\n","cls":""}}
+{"t":1796130485576,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:05 MAIL_USER1 r0 시작\n","cls":""}}
+{"t":1796130497457,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:17 MAIL_USER1 끝 · 입력 2.6초 · 저장 응답 1.5초 · 재조회 1.9초 · 원복 6.0초\n","cls":""}}
+{"t":1796130497844,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:17 MAIL_USER2 r0 시작\n","cls":""}}
+{"t":1796130509379,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:29 MAIL_USER2 끝 · 입력 2.7초 · 저장 응답 1.5초 · 재조회 1.9초 · 원복 5.5초\n","cls":""}}
+{"t":1796130509690,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:29 MAIL_USER3 r0 시작\n","cls":""}}
+{"t":1796130521110,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:41 MAIL_USER3 끝 · 입력 2.7초 · 저장 응답 1.5초 · 재조회 1.9초 · 원복 5.4초\n","cls":""}}
+{"t":1796130521433,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:41 MAIL_USER4 r0 시작\n","cls":""}}
+{"t":1796130532945,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:52 MAIL_USER4 끝 · 입력 2.6초 · 저장 응답 1.5초 · 재조회 1.9초 · 원복 5.5초\n","cls":""}}
+{"t":1796130533262,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:08:53 MAIL_USER5 r0 시작\n","cls":""}}
+{"t":1796130544584,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:09:04 MAIL_USER5 끝 · 입력 2.6초 · 저장 응답 1.4초 · 재조회 1.8초 · 원복 5.5초\n","cls":""}}
+{"t":1796130544854,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:09:04 VALID_YN r0 시작\n","cls":""}}
+{"t":1796130552318,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:09:12 VALID_YN 끝 · 입력 0.5초 · 저장 응답 1.4초 · 재조회 1.8초 · 원복 3.7초\n","cls":""}}
+{"t":1796130552318,"m":{"type":"out","stream":"task","text":"[저장 세부] 13:09:12 구간 합계 9칸 · 입력 29.6초 · 저장 응답 73.0초 · 재조회 37.2초 · 원복 74.1초 · DB 스냅샷 0.5초\n","cls":""}}
+{"t":1796130574473,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_verify.spec.ts:1969:7 › 정합검증 SSP0014 @verify › 저장 세부(F1·F6) — 컬럼별 왕복·0 값 저장 (4.9m)\n","cls":""}}
+{"t":1796130621506,"m":{"type":"out","stream":"task","text":"  ok 2 [chromium] › ..\\..\\Doc\\e2e\\specs\\_verify.spec.ts:4501:7 › 정합검증 SSP0014 @verify › 조회조건 텍스트 — 대소문자 무시(G8)·콤마 다중값(G9) (44.8s)\n","cls":""}}
+{"t":1796130622067,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796130622067,"m":{"type":"out","stream":"task","text":"  Slow test file: [chromium] › ..\\..\\Doc\\e2e\\specs\\_verify.spec.ts (5.6m)\n","cls":""}}
+{"t":1796130622068,"m":{"type":"out","stream":"task","text":"  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel\n","cls":""}}
+{"t":1796130622068,"m":{"type":"out","stream":"task","text":"  2 passed (5.8m)\n","cls":""}}
+{"t":1796130622095,"m":{"type":"out","stream":"task","text":"[시간] playwright 퇴행 확인 · 346.6s · rc=0\n","cls":""}}
+{"t":1796130622095,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\db_orphan_sessions.py SSP0014 --kill\n","cls":""}}
+{"t":1796130622559,"m":{"type":"out","stream":"task","text":"[실측 2026-12-01 22:10:22] SSP0014: 이 PC=LEE-03 · 화면 PKG=PKG_SSP0014 · 10분 이상 실행 중이거나 잠금 대기인 세션 0개 · 종료 대상 0개(기준 1800초)\n","cls":""}}
+{"t":1796130622588,"m":{"type":"out","stream":"task","text":"[시간] db_orphan_sessions.py · 0.5s · rc=0\n","cls":""}}
+{"t":1796130622588,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\restore_touched.py SSP0014 --keep-trace\n","cls":""}}
+{"t":1796130622934,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: RESTORE LAST_UPDATE_DATE\n","cls":""}}
+{"t":1796130622968,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:06:14) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623011,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'CN003256_40-A', 'MIF489266C11-I03']: RESTORE LAST_UPDATED_BY,LAST_UPDATE_DATE,TEAM_LEADER\n","cls":""}}
+{"t":1796130623046,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:08:02) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623082,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:08:14) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623116,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:08:26) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623150,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:08:38) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623186,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:08:50) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623224,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:09:01) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623258,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-016']: SKIP 기록 시각(2026-12-01 22:09:12) 이전 수정(2026-12-01 20:41:51) — 시험 변경 아님\n","cls":""}}
+{"t":1796130623301,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP_MST_MODEL_USER ['40', 'AZ00-A', 'MAMM9314U0A1-018']: RESTORE LAST_UPDATED_BY,LAST_UPDATE_DATE\n","cls":""}}
+{"t":1796130623327,"m":{"type":"out","stream":"task","text":"[restore_touched] SSP0014: 저장 기록 save_trace.json · 변경 {'SSP_MST_MODEL_USER': 3} · 생성 {} · 감사 판정 11건\n","cls":""}}
+{"t":1796130623346,"m":{"type":"out","stream":"task","text":"[시간] restore_touched.py · 0.8s · rc=1\n","cls":""}}
+{"t":1796130623346,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\cleanup_marker.py SSP0014\n","cls":""}}
+{"t":1796130623383,"m":{"type":"out","stream":"task","text":"SSP0014: 정리할 저장 키 없음(crud_keys.json)\n","cls":""}}
+{"t":1796130623388,"m":{"type":"out","stream":"task","text":"[시간] cleanup_marker.py · 0.0s · rc=0\n","cls":""}}
+{"t":1796130623389,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SSP0014 --asis SSP0014 --to-ledger\n","cls":""}}
+{"t":1796130629696,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 382행(원장 연결 없던 검사 인스턴스) — X-LOC:77 X-ROW:28 A1:22 A5:20 G1:19 E4:19 H5:18 H2:18 X-REASON:16 M4:15 D1:14 D3:13 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n","cls":""}}
+{"t":1796130629712,"m":{"type":"out","stream":"task","text":"SSP0014: 대조표 470행(FE 93 · 액션 377) → 인스턴스 511 — 행 검증완료 316 · FAIL 122 · 미검증 17 · 해당없음 15 | 인스턴스 PASS 357 · NA 92 · FAIL 37 · REVIEW 25 → Doc/verify/SSP0014/mapping_trace.md\n","cls":""}}
+{"t":1796130629729,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 6.3s · rc=0\n","cls":""}}
+{"t":1796130629729,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\eg_ingest.py SSP0014\n","cls":""}}
+{"t":1796130629903,"m":{"type":"out","stream":"task","text":"[eg_ingest] 적용성 보충 900행 → {'Y': 494, 'N': 23, 'UNKNOWN': 1}\n","cls":""}}
+{"t":1796130629944,"m":{"type":"out","stream":"task","text":"[eg_ingest] SSP0014: 팝업 406건·권한 111건·SP 문구 0건 → 원장 행 518 · 결과 {'PASS': 408, 'FAIL': 19, 'NA': 90, '판정필요': 1} · 규칙 대응 없음 ['AFTER_SORT', 'CLOSE_KEEP', 'COMBO', 'NOSEL']\n","cls":""}}
+{"t":1796130629954,"m":{"type":"out","stream":"task","text":"[시간] eg_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796130629954,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\e2e_suite_ingest.py SSP0014\n","cls":""}}
+{"t":1796130630135,"m":{"type":"out","stream":"task","text":"[e2e_suite_ingest] SSP0014: E2E 기록 crud 1 · auth 1 · authcrud 1 → 원장 ES- 행 4 · {'PASS': 3, 'NA': 1}\n","cls":""}}
+{"t":1796130630144,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796130630144,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\judge.py SSP0014\n","cls":""}}
+{"t":1796130638872,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀\n","cls":""}}
+{"t":1796130639174,"m":{"type":"out","stream":"task","text":"SSP0014: 판정 반영 E2E 1213 · META 2 · STATIC 12 · DEFECT 515 · USER_RESET 0 · AI_RESET 0 · REC_RESET 2 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 1 · SIMILAR_VERDICT 2 · ENGINE_FAIL_ERROR 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · F10 1 · SORT 1 · SORT_ACTUAL 1 · A6_OFFPATH 0 · A7 2 · SAVE_AUDIT 6 · ALIGN 21 · POPUP_ARGS 2 · I3_LANG 1 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · G9_ASIS_SINGLE 2 · POPUP_DATA 0 · W1 12 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 0 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 4 · P32_REVIEW 0 · MS1 4 · PATH_GAP_ERROR 5 · REVIEW_SWEEP 8 · SORT_REVIEW 0 · INSERT_NOOP_NA 0 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 0 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 0 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 0 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 0 · INHERIT_POPUP 12 · APPLICABLE_N 105 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 1 · BACKSTOP 0 · EVIDENCE_GATE 1 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 5 · DUP_REP 18 · EVIDENCE_DUP_TRIM 34\n","cls":""}}
+{"t":1796130639174,"m":{"type":"out","stream":"task","text":"  결과 분포: ERROR 4 · FAIL 49 · NA 817 · PASS 1270 · 판정필요 28\n","cls":""}}
+{"t":1796130639239,"m":{"type":"out","stream":"task","text":"[시간] judge.py · 9.1s · rc=0\n","cls":""}}
+{"t":1796130639263,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SSP0014 --asis SSP0014 --to-ledger\n","cls":""}}
+{"t":1796130643098,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 382행(원장 연결 없던 검사 인스턴스) — X-LOC:77 X-ROW:28 A1:22 A5:20 G1:19 E4:19 H5:18 H2:18 X-REASON:16 M4:15 D1:14 D3:13 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n","cls":""}}
+{"t":1796130643113,"m":{"type":"out","stream":"task","text":"SSP0014: 대조표 470행(FE 93 · 액션 377) → 인스턴스 511 — 행 검증완료 307 · FAIL 122 · 미검증 26 · 해당없음 15 | 인스턴스 PASS 356 · NA 92 · FAIL 37 · REVIEW 20 · ERROR 5 · NOPATH 1 → Doc/verify/SSP0014/mapping_trace.md\n","cls":""}}
+{"t":1796130643128,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 3.9s · rc=0\n","cls":""}}
+{"t":1796130643128,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\eg_ingest.py SSP0014\n","cls":""}}
+{"t":1796130643278,"m":{"type":"out","stream":"task","text":"[eg_ingest] 적용성 보충 900행 → {'Y': 494, 'N': 23, 'UNKNOWN': 1}\n","cls":""}}
+{"t":1796130643319,"m":{"type":"out","stream":"task","text":"[eg_ingest] SSP0014: 팝업 406건·권한 111건·SP 문구 0건 → 원장 행 518 · 결과 {'PASS': 408, 'FAIL': 19, 'NA': 90, '판정필요': 1} · 규칙 대응 없음 ['AFTER_SORT', 'CLOSE_KEEP', 'COMBO', 'NOSEL']\n","cls":""}}
+{"t":1796130643329,"m":{"type":"out","stream":"task","text":"[시간] eg_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796130643329,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\e2e_suite_ingest.py SSP0014\n","cls":""}}
+{"t":1796130643511,"m":{"type":"out","stream":"task","text":"[e2e_suite_ingest] SSP0014: E2E 기록 crud 1 · auth 1 · authcrud 1 → 원장 ES- 행 4 · {'PASS': 3, 'NA': 1}\n","cls":""}}
+{"t":1796130643521,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796130643521,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\judge.py SSP0014\n","cls":""}}
+{"t":1796130651552,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀\n","cls":""}}
+{"t":1796130651802,"m":{"type":"out","stream":"task","text":"SSP0014: 판정 반영 E2E 1213 · META 2 · STATIC 12 · DEFECT 515 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 1 · SIMILAR_VERDICT 2 · ENGINE_FAIL_ERROR 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · F10 1 · SORT 1 · SORT_ACTUAL 1 · A6_OFFPATH 0 · A7 2 · SAVE_AUDIT 6 · ALIGN 21 · POPUP_ARGS 2 · I3_LANG 1 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · G9_ASIS_SINGLE 2 · POPUP_DATA 0 · W1 12 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 0 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 4 · P32_REVIEW 0 · MS1 4 · PATH_GAP_ERROR 5 · REVIEW_SWEEP 7 · SORT_REVIEW 0 · INSERT_NOOP_NA 0 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 0 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 0 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 0 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 0 · INHERIT_POPUP 12 · APPLICABLE_N 105 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 1 · BACKSTOP 0 · EVIDENCE_GATE 1 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 5 · DUP_REP 18 · EVIDENCE_DUP_TRIM 34\n","cls":""}}
+{"t":1796130651802,"m":{"type":"out","stream":"task","text":"  결과 분포: ERROR 6 · FAIL 49 · NA 817 · PASS 1270 · 판정필요 26\n","cls":""}}
+{"t":1796130651863,"m":{"type":"out","stream":"task","text":"[시간] judge.py · 8.3s · rc=0\n","cls":""}}
+{"t":1796130651880,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SSP0014 --asis SSP0014 --to-ledger\n","cls":""}}
+{"t":1796130655666,"m":{"type":"out","stream":"task","text":"원장 편입: TRACE 382행(원장 연결 없던 검사 인스턴스) — X-LOC:77 X-ROW:28 A1:22 A5:20 G1:19 E4:19 H5:18 H2:18 X-REASON:16 M4:15 D1:14 D3:13 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n","cls":""}}
+{"t":1796130655681,"m":{"type":"out","stream":"task","text":"SSP0014: 대조표 470행(FE 93 · 액션 377) → 인스턴스 511 — 행 검증완료 307 · FAIL 122 · 미검증 26 · 해당없음 15 | 인스턴스 PASS 356 · NA 92 · FAIL 37 · REVIEW 20 · ERROR 6 → Doc/verify/SSP0014/mapping_trace.md\n","cls":""}}
+{"t":1796130655697,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 3.8s · rc=0\n","cls":""}}
+{"t":1796130655698,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\eg_ingest.py SSP0014\n","cls":""}}
+{"t":1796130655849,"m":{"type":"out","stream":"task","text":"[eg_ingest] 적용성 보충 900행 → {'Y': 494, 'N': 23, 'UNKNOWN': 1}\n","cls":""}}
+{"t":1796130655888,"m":{"type":"out","stream":"task","text":"[eg_ingest] SSP0014: 팝업 406건·권한 111건·SP 문구 0건 → 원장 행 518 · 결과 {'PASS': 408, 'FAIL': 19, 'NA': 90, '판정필요': 1} · 규칙 대응 없음 ['AFTER_SORT', 'CLOSE_KEEP', 'COMBO', 'NOSEL']\n","cls":""}}
+{"t":1796130655898,"m":{"type":"out","stream":"task","text":"[시간] eg_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796130655898,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\e2e_suite_ingest.py SSP0014\n","cls":""}}
+{"t":1796130656079,"m":{"type":"out","stream":"task","text":"[e2e_suite_ingest] SSP0014: E2E 기록 crud 1 · auth 1 · authcrud 1 → 원장 ES- 행 4 · {'PASS': 3, 'NA': 1}\n","cls":""}}
+{"t":1796130656087,"m":{"type":"out","stream":"task","text":"[시간] e2e_suite_ingest.py · 0.2s · rc=0\n","cls":""}}
+{"t":1796130656088,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\judge.py SSP0014\n","cls":""}}
+{"t":1796130664590,"m":{"type":"out","stream":"task","text":"[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀\n","cls":""}}
+{"t":1796130664877,"m":{"type":"out","stream":"task","text":"SSP0014: 판정 반영 E2E 1213 · META 2 · STATIC 12 · DEFECT 515 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 1 · SIMILAR_VERDICT 2 · ENGINE_FAIL_ERROR 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · F10 1 · SORT 1 · SORT_ACTUAL 1 · A6_OFFPATH 0 · A7 2 · SAVE_AUDIT 6 · ALIGN 21 · POPUP_ARGS 2 · I3_LANG 1 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · G9_ASIS_SINGLE 2 · POPUP_DATA 0 · W1 12 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 0 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 4 · P32_REVIEW 0 · MS1 4 · PATH_GAP_ERROR 5 · REVIEW_SWEEP 7 · SORT_REVIEW 0 · INSERT_NOOP_NA 0 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 0 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 0 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 0 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 0 · INHERIT_POPUP 12 · APPLICABLE_N 105 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 1 · BACKSTOP 0 · EVIDENCE_GATE 1 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 5 · DUP_REP 18 · EVIDENCE_DUP_TRIM 34\n","cls":""}}
+{"t":1796130664877,"m":{"type":"out","stream":"task","text":"  결과 분포: ERROR 6 · FAIL 49 · NA 817 · PASS 1270 · 판정필요 26\n","cls":""}}
+{"t":1796130664954,"m":{"type":"out","stream":"task","text":"[시간] judge.py · 8.9s · rc=0\n","cls":""}}
+{"t":1796130664977,"m":{"type":"out","stream":"task","text":"$ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\Harness\\verify\\mapping_trace.py SSP0014 --asis SSP0014\n","cls":""}}
+{"t":1796130668017,"m":{"type":"out","stream":"task","text":"SSP0014: 대조표 470행(FE 93 · 액션 377) → 인스턴스 511 — 행 검증완료 307 · FAIL 122 · 미검증 26 · 해당없음 15 | 인스턴스 PASS 356 · NA 92 · FAIL 37 · REVIEW 20 · ERROR 5 · NOPATH 1 → Doc/verify/SSP0014/mapping_trace.md\n","cls":""}}
+{"t":1796130668032,"m":{"type":"out","stream":"task","text":"[시간] mapping_trace.py · 3.1s · rc=0\n","cls":""}}
+{"t":1796130668032,"m":{"type":"out","stream":"task","text":"[INFO] 시험 데이터 구간 잠금 해제 — _run.dbwin.SSP0014.lock\n","cls":""}}
+{"t":1796130668127,"m":{"type":"out","stream":"task","text":"  퇴행 V-62f2170d: 판정필요 → ERROR · [화면 초기(선택 Div=40)] TO-BE 표시값 1건을 AS-IS 코드로 환산 못 함(표현 NAME) 예: ['?Warranty'] · AS-IS만 ['W'] · AS-IS 화면 하드코딩 항목 ['W:Warrnaty @SSP0014_Shipment\n","cls":""}}
+{"t":1796130668127,"m":{"type":"out","stream":"task","text":"  퇴행 V-3bb51520: 판정필요 → ERROR · [재실측 스냅샷 버튼] 골든 없음(승인 전) · 골든 없음 — 수신본 Doc\\verify\\SSP0014\\snap\\received\\버튼_Div_40.aria.yml 를 snap_validate.py 로 AS-IS 기대와 대조한 뒤 snap_approve\n","cls":""}}
+{"t":1796130668127,"m":{"type":"out","stream":"task","text":"  퇴행 T-d1bd8978: 판정필요 → ERROR · 실측[T-d1bd8978]: [대조표 오기 의심] PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP — 배선 메뉴 SCM0002,SCP0033,SSP0019 · 이 화면 실행 중 호출 0건(Doc/verify/SS\n","cls":""}}
+{"t":1796130668128,"m":{"type":"out","stream":"task","text":"  퇴행 T-bab6f023: 판정필요 → ERROR · PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP: SCM0002/ModelPopup/SEARCH, SCP0033/popup/SEARCH, SSP0019/popup/SEARCH — 화면 진입·조회 중 호출 없음(셀\n","cls":""}}
+{"t":1796130668128,"m":{"type":"out","stream":"task","text":"  퇴행 T-f5883fbb: 판정필요 → ERROR · 행 집계 — 대조표 ProgressForm(FindData/SaveData) '2' 의 F4 4요소: PASS:3 · ERROR:1\n","cls":""}}
+{"t":1796130668128,"m":{"type":"out","stream":"task","text":"[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분\n","cls":""}}
+{"t":1796130668142,"m":{"type":"out","stream":"task","text":"■ 종료 exit 2, 로그 .vibe\\logs\\2026-12-01T22-04-33_SSP0014_11_________________row_run_________________1__________________________.log\n","cls":"bad"}}
+{"t":1796130668156,"m":{"type":"out","stream":"task","text":"✖ 실패 원인(로그의 [FAIL]/[ERROR] 줄):\n   [ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분\n","cls":"bad"}}
+{"t":1796130668157,"m":{"type":"chat","role":"meta","text":"✖ 퇴행 확인 — 이번 해소에서 row_run 이 돈 시험만 행 제한 없이 1회, 판정이 나 있던 행이 미검증으로 바뀌었는지 실패 (exit 2)\n[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분\n로그: .vibe\\logs\\2026-12-01T22-04-33_SSP0014_11_________________row_run_________________1__________________________.log"}}
+{"t":1796130668240,"m":{"type":"fb","state":"step","id":3,"no":12,"status":"WARN","code":2,"sec":396,"repairs":0}}
+{"t":1796130668243,"m":{"type":"out","stream":"task","text":"⚠ [8/8] 8. 퇴행 확인 — WARN (exit 2) · 396s\n","cls":"warn"}}
+{"t":1796130668244,"m":{"type":"fb","state":"add","id":3,"step":{"no":13,"name":"9. 문서 갱신","kind":"task","optional":false}}}
+{"t":1796130668244,"m":{"type":"out","stream":"task","text":"\n── [9/9] 9. 문서 갱신\n","cls":"cmd"}}
+{"t":1796130668245,"m":{"type":"fb","state":"step","id":3,"no":13,"status":"RUN"}}
+{"t":1796130669006,"m":{"type":"out","stream":"task","text":"🔌 선행 확인: BE 8080 · FE 5173 기동 중(LISTEN)\n","cls":"ok"}}
+{"t":1796130669006,"m":{"type":"chat","role":"meta","text":"🔌 E2E 선행: BE·FE 기동 확인"}}
+{"t":1796130669014,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0014 --docs\n","cls":"cmd"}}
+{"t":1796130670088,"m":{"type":"out","stream":"task","text":"[작업 1/1] 문서 생성(CheckList · ActionItemList · UI 테스트 · 회귀 점검) — 판정은 지난 단계 결과 그대로\n","cls":""}}
+{"t":1796130670089,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SSP0014 --resume-docs\n","cls":""}}

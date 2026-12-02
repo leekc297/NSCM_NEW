@@ -1,0 +1,287 @@
+사용자 = minyonglee1, 기간 = 20261130~20270124
+== 머리글 / Pack Biz / 81
+ 정상 85행, .1초
+== 머리글 / Cell Biz / 81
+ 정상 85행, 0초
+== 조회 / Pack Biz / 81
+ 정상 475행, 13.9초
+== 조회 / Cell Biz / 81
+ 정상 90행, 1.4초
+== 조회 / Pack Biz / 82
+ 정상 820행, 5.2초
+== 조회 / Cell Biz / 82
+ 정상 20행, .8초
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+SVC USR
+VER
+NOW_DT 
+ocgscmd_p01 SCM_MGR 
+23.0.0.0.0 
+26/11/30
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+2026-11-30 10:32:02 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 10:32:02 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 10:10:48 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: 줄 1, 열7:PLS-00201: 'PKG_SSP0046' 식별자가 정의되어야 합니다 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+ORA-06550: 줄 1, 열7:PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 10:10:48 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: 줄 1, 열7:PLS-00201: 'PKG_SSP0046' 식별자가 정의되어야 합니다 
+ORA-06550: 줄 1, 열7:PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+2026-11-30 10:10:16 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: 줄 1, 열7:PLS-00201: 'PKG_SSP0046' 식별자가 정의되어야 합니다 
+ORA-06550: 줄 1, 열7:PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 10:10:16 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: 줄 1, 열7:PLS-00201: 'PKG_SSP0046' 식별자가 정의되어야 합니다 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+ORA-06550: 줄 1, 열7:PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:21:24 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: 줄 1, 열7:PLS-00201: 'PKG_SSP0046' 식별자가 정의되어야 합니다 
+ORA-06550: 줄 1, 열7:PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+2026-11-30 09:21:24 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: 줄 1, 열7:PLS-00201: 'PKG_SSP0046' 식별자가 정의되어야 합니다 
+ORA-06550: 줄 1, 열7:PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:16:52 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:16:52 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:15:40 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:15:40 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:15:29 minyonglee1 Pack Biz SEARCH /SSP0046/Pack%20Biz/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+LOG_DT CREATED_BY SHT_NM MNU_BTN_CD CALL_PGM_URL
+EXCT_MSG_CTN 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+2026-11-30 09:15:29 minyonglee1 spreadTitle SEARCH /SSP0046/spreadTitle/SEARCH/call-proc 
+NCommonDAO.selectList: ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'PKG_SSP0046' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+https://docs.oracle.com/error-help/db/ora-06550/ 
+14개 행이 선택되었습니다. 
+LOG_DT CREATED_BY SHT_NM
+SYS_LOG_MSG_CTN 
+2026-11-30 10:32:02 minyonglee1 spreadTitle 
+["com.lgcns.nscm.callProc",{"mnuBtnCd":"SEARCH","sheetName":"Pack Biz","sesUserId":null,"startYyyymmdd":"20261130","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"endYyyymmdd":"20270124","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE( #{startYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{endYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}"}] 
+2026-11-30 10:32:02 minyonglee1 Pack Biz 
+["com.lgcns.nscm.callProc",{"plantSiteId":"ALL","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","scmSiteId":"ALL","fromYyyymmdd":"20261130","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST( #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{teamId, mode=IN, jdbcType=VARCHAR}, #{customer, mode=IN, jdbcType=VARCHAR}, #{scmSiteId, mode=IN, jdbcType=VARCHAR}, #{plantSiteId, mode=IN, jdbcType=VARCHAR}, #{projectCode, mode=IN, jdbcType=VARCHAR}, #{itemId, mode=IN, jdbcType=VARCHAR}, #{fromYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{toYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}","itemId":"","projectCode":"","sesUserId":null,"teamId":"ALL","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"customer":"ALL","toYyyymmdd":"20270124"}] 
+2026-11-30 10:10:48 minyonglee1 Pack Biz 
+["com.lgcns.nscm.callProc",{"plantSiteId":"ALL","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","scmSiteId":"ALL","fromYyyymmdd":"20261130","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST( #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{teamId, mode=IN, jdbcType=VARCHAR}, #{customer, mode=IN, jdbcType=VARCHAR}, #{scmSiteId, mode=IN, jdbcType=VARCHAR}, #{plantSiteId, mode=IN, jdbcType=VARCHAR}, #{projectCode, mode=IN, jdbcType=VARCHAR}, #{itemId, mode=IN, jdbcType=VARCHAR}, #{fromYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{toYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}","itemId":"","projectCode":"","sesUserId":null,"teamId":"ALL","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"customer":"ALL","toYyyymmdd":"20270124"}] 
+LOG_DT CREATED_BY SHT_NM
+SYS_LOG_MSG_CTN 
+2026-11-30 10:10:48 minyonglee1 spreadTitle 
+["com.lgcns.nscm.callProc",{"mnuBtnCd":"SEARCH","sheetName":"Pack Biz","sesUserId":null,"startYyyymmdd":"20261130","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"endYyyymmdd":"20270124","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE( #{startYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{endYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}"}] 
+2026-11-30 10:10:16 minyonglee1 titleSet 
+["com.lgcns.nscm.callProc",{"columnType":"C","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","sesUserId":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"programId":"SSP0046","@o_rc1":null,"procExec":"{call DMF0002_GET_TITLESET_POPUP( #{programId, mode=IN, jdbcType=VARCHAR}, #{sheetName, mode=IN, jdbcType=VARCHAR}, #{columnType, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{mnuId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1})}"}] 
+2026-11-30 10:10:16 minyonglee1 Pack Biz 
+["com.lgcns.nscm.callProc",{"plantSiteId":"ALL","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","scmSiteId":"ALL","fromYyyymmdd":"20261130","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST( #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{teamId, mode=IN, jdbcType=VARCHAR}, #{customer, mode=IN, jdbcType=VARCHAR}, #{scmSiteId, mode=IN, jdbcType=VARCHAR}, #{plantSiteId, mode=IN, jdbcType=VARCHAR}, #{projectCode, mode=IN, jdbcType=VARCHAR}, #{itemId, mode=IN, jdbcType=VARCHAR}, #{fromYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{toYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}","itemId":"","projectCode":"","sesUserId":null,"teamId":"ALL","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"customer":"ALL","toYyyymmdd":"20270124"}] 
+LOG_DT CREATED_BY SHT_NM
+SYS_LOG_MSG_CTN 
+2026-11-30 10:10:16 minyonglee1 spreadTitle 
+["com.lgcns.nscm.callProc",{"mnuBtnCd":"SEARCH","sheetName":"Pack Biz","sesUserId":null,"startYyyymmdd":"20261130","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"endYyyymmdd":"20270124","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE( #{startYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{endYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}"}] 
+2026-11-30 10:10:12 minyonglee1 titleSet 
+["com.lgcns.nscm.callProc",{"columnType":"C","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","sesUserId":null,"divisionId":"","mnuId":"SSP0046","DATARESULT":null,"programId":"SSP0046","@o_rc1":null,"procExec":"{call DMF0002_GET_TITLESET_POPUP( #{programId, mode=IN, jdbcType=VARCHAR}, #{sheetName, mode=IN, jdbcType=VARCHAR}, #{columnType, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{mnuId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1})}"}] 
+2026-11-30 10:10:12 minyonglee1 titleSet 
+["com.lgcns.nscm.callProc",{"columnType":"C","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","sesUserId":null,"divisionId":"","mnuId":"SSP0046","DATARESULT":null,"programId":"SSP0046","@o_rc1":null,"procExec":"{call DMF0002_GET_TITLESET_POPUP( #{programId, mode=IN, jdbcType=VARCHAR}, #{sheetName, mode=IN, jdbcType=VARCHAR}, #{columnType, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{mnuId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1})}"}] 
+LOG_DT CREATED_BY SHT_NM
+SYS_LOG_MSG_CTN 
+2026-11-30 09:21:24 minyonglee1 Pack Biz 
+["com.lgcns.nscm.callProc",{"plantSiteId":"ALL","mnuBtnCd":"SEARCH","sheetName":"Pack Biz","scmSiteId":"ALL","fromYyyymmdd":"20261130","@o_rc1":null,"procExec":"{call PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST( #{sheetName, mode=IN, jdbcType=VARCHAR}, #{divisionId, mode=IN, jdbcType=VARCHAR}, #{teamId, mode=IN, jdbcType=VARCHAR}, #{customer, mode=IN, jdbcType=VARCHAR}, #{scmSiteId, mode=IN, jdbcType=VARCHAR}, #{plantSiteId, mode=IN, jdbcType=VARCHAR}, #{projectCode, mode=IN, jdbcType=VARCHAR}, #{itemId, mode=IN, jdbcType=VARCHAR}, #{fromYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{toYyyymmdd, mode=IN, jdbcType=VARCHAR}, #{sesUserId, mode=IN, jdbcType=VARCHAR}, #{@o_rc1, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data1}, #{@o_result_cursor, mode=OUT, jdbcType=CURSOR, javaType=java.sql.ResultSet, resultMap=data2})}","itemId":"","projectCode":"","sesUserId":null,"teamId":"ALL","@o_result_cursor":null,"divisionId":"81","mnuId":"SSP0046","DATARESULT":null,"customer":"ALL","toYyyymmdd":"20270124"}] 
+10개 행이 선택되었습니다. 
+선택된 행 없음
+선택된 행 없음
+NM TP LN_CORP LN_HERE RE
+FN_GET_ANL_SHIP_FROZEN_DAY_CNT FUNCTION 64 64 다름
+FN_GET_SSP_ETD_DATE FUNCTION 107 107 다름
+FN_STRING_SPLIT FUNCTION 38 38 다름
+PKG_SSP0046 PACKAGE 162 162 OK
+PKG_SSP0046 PACKAGE BODY 3163 3163 OK
+NM COL_CORP COL_HERE RE
+GT_SSP0046_BOH 5 5 OK
+GT_SSP0046_ETD 4 4 OK
+GT_SSP0046_LOC 3 3 OK
+GT_SSP0046_MEASURE 7 7 OK
+GT_SSP0046_MKT 12 12 OK
+GT_SSP0046_PIVOT 18 18 OK
+GT_SSP0046_PLAN 15 15 OK
+GT_SSP0046_PLAN_FG 16 16 OK
+GT_SSP0046_REQUESTOR 9 9 OK
+GT_SSP0046_SAVE 13 13 OK
+GT_SSP0046_SHIP_REQ 17 17 OK
+NM COL_CORP COL_HERE RE
+GT_SSP0046_SHIP_ROW 16 16 OK
+GT_SSP0046_STOCK 6 6 OK
+13개 행이 선택되었습니다. 
+TABLE_NAME COLUMN_NAME 
+SCM_ADM_USER_M LANG_CD 
+SCM_ADM_USER_M USER_ID 
+SCM_ADM_USER_M USER_NM 
+SCM_MST_SITE ATTRIBUTE6 
+SCM_MST_SITE SHIP_FROZEN 
+KIND OWNER_NM OBJ VAL 
+PRIV RL_SCM_DML DMF0002_GET_TITLESET_POPUP EXECUTE 
+PRIV RL_SCM_SEL DMF0002_GET_TITLESET_POPUP EXECUTE 
+PRIV SCMD_APP DMF0002_GET_TITLESET_POPUP EXECUTE 
+PRIV SCMP_APP DMF0002_GET_TITLESET_POPUP EXECUTE 
+PRIV RL_SCM_SEL PKG_SSP0046 EXECUTE 
+SYN SCMD_APP DMF0002_GET_TITLESET_POPUP SCM_MGR.DMF0002_GET_TITLESET_POPUP 
+SYN SCMP_APP DMF0002_GET_TITLESET_POPUP SCM_MGR.DMF0002_GET_TITLESET_POPUP 
+SYN SCMP_APP PKG_SSP0046 SCM_MGR.PKG_SSP0046 
+8개 행이 선택되었습니다. 
+SYNONYM_NAME TABLE_OWNER TABLE_NAME DB_LINK T
+-- -- -- -- -
+SCM_DNM_CELL_INHOUSE_PLAN_SN FP_MGR FP_CELL_INHOUSE_PLAN_H Y
+SCM_MST_ITEM_SN FP_MGR SCM_ITEM_M Y
+SHT BTN URL URL_HERE API_TP_CD U RESULT 
+-- -- -- -- -- - --
+Cell Biz SAVE PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST PROC_SAVE Y OK 
+Cell Biz SEARCH PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST PROC_SELECT Y OK 
+Pack Biz SAVE PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST PROC_SAVE Y OK 
+Pack Biz SEARCH PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST PROC_SELECT Y OK 
+spreadTitle SEARCH PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE PROC_SELECT Y OK 
+titleSet SAVE SCM0002_SET_TITLESET_POPUP SCM0002_SET_TITLESET_POPUP PROC_SAVE Y OK 
+titleSet SEARCH DMF0002_GET_TITLESET_POPUP DMF0002_GET_TITLESET_POPUP PROC_SELECT Y OK 
+7개 행이 선택되었습니다. 
+NM CNT_CORP CNT_HERE RE
+DMF0002_GET_TITLESET_POPUP 7 7 OK
+PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP 5 0 다름
+PKG_SSP0046.P_SSP0046_GET_BUCKET_TYPE_CODE 2 0 다름
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 8 0 다름
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 7 0 다름
+PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION 4 0 다름
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 9 0 다름
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 8 0 다름
+PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST 13 13 OK
+PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION 5 0 다름
+PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE 7 7 OK
+NM CNT_CORP CNT_HERE RE
+PKG_SSP0046.P_SSP0046_GET_TEAM_BY_DIVISION 3 0 다름
+PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST 15 15 OK
+13개 행이 선택되었습니다. 
+PROC_NM POS COL_NM COL_TP_CD ARGUMENT_NAME IN_OUT 
+PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP 1 P_DIVISION_ID IN 
+PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP 2 P_ITEM_ID IN 
+PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP 3 P_FROM_SITE IN 
+PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP 4 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP 5 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_BUCKET_TYPE_CODE 1 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_BUCKET_TYPE_CODE 2 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 1 P_START_YYYYMMDD IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 2 P_END_YYYYMMDD IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 3 P_CREATED_BY IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 4 P_PROGRAM_ID IN 
+PROC_NM POS COL_NM COL_TP_CD ARGUMENT_NAME IN_OUT 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 5 P_SHEET_NAME IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 6 P_DIVISION_ID IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 7 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE 8 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 1 P_START_YYYYMMDD IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 2 P_END_YYYYMMDD IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 3 P_CREATED_BY IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 4 P_PROGRAM_ID IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 5 P_SHEET_NAME IN 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 6 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX 7 O_RESULT_CURSOR OUT 
+PROC_NM POS COL_NM COL_TP_CD ARGUMENT_NAME IN_OUT 
+PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION 1 P_DIVISION_ID IN 
+PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION 2 P_DEPT_ID IN 
+PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION 3 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION 4 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 1 P_DIVISION_ID IN 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 2 P_DEPT_ID IN 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 3 P_END_CUSTOMER IN 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 4 P_PROJECT_CODE IN 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 5 P_SCM_SITE_ID IN 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 6 P_ITEM_ID IN 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 7 P_BIZ_TYPE IN 
+PROC_NM POS COL_NM COL_TP_CD ARGUMENT_NAME IN_OUT 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 8 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX 9 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 1 P_DIVISION_ID IN 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 2 P_DEPT_ID IN 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 3 P_END_CUSTOMER IN 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 4 P_SCM_SITE_ID IN 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 5 P_PROJECT_CODE IN 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 6 P_ETC IN 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 7 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX 8 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION 1 P_DIVISION_ID IN 
+PROC_NM POS COL_NM COL_TP_CD ARGUMENT_NAME IN_OUT 
+PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION 2 P_DEPT_ID IN 
+PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION 3 P_END_CUSTOMER IN 
+PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION 4 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION 5 O_RESULT_CURSOR OUT 
+PKG_SSP0046.P_SSP0046_GET_TEAM_BY_DIVISION 1 P_DIVISION_ID IN 
+PKG_SSP0046.P_SSP0046_GET_TEAM_BY_DIVISION 2 O_RC1 OUT 
+PKG_SSP0046.P_SSP0046_GET_TEAM_BY_DIVISION 3 O_RESULT_CURSOR OUT 
+51개 행이 선택되었습니다. 
+KIN SHEET_NAME CNT
+--- -- --
+COL Cell Biz 16
+COL ItemPopup 16
+COL Pack Biz 16
+COL ProjectPopup 13
+MEA Cell Biz 12
+MEA Pack Biz 11
+6개 행이 선택되었습니다. 
+선택된 행 없음
+선택된 행 없음
+TBL CNT OVER_CNT MAX_UPDATED_BY MAX_INCOTERMS MAX_FCST_TYPE
+DM_PLN_SHIPMENT_REQ 1833 0 11 3 3
+SSP_ANL_SHIP_CONFIRM 138 0 3
+선택된 행 없음
+선택된 행 없음

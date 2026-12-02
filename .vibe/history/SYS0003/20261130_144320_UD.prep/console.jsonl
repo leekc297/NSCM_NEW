@@ -1,0 +1,21 @@
+{"t":1796017400711,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>) \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py prep SYS0003\n","cls":"cmd"}}
+{"t":1796017401331,"m":{"type":"out","stream":"task","text":"== SYS0003: AS-IS GSCM_MENUITEMINFO (화면 대응표 map_screen.csv)\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"== UI CheckList 사전 작업 점검 SYS0003 (AS-IS GSCM_MENUITEMINFO)\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"  $ C:\\Python3.11.5\\python.exe C:\\Projects\\NSCM\\tools\\DbConn\\probe.py\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"    [OK] asis: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV — DB=LGCE_SCMDEV server=zio now=2026-11-30 14:43:21 · SP 2456 (0.1s)\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"    [OK] tobe: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 — DB=ZIOUI1 host=localhost schema=SCM_MGR now=2026-11-30 14:43:22 · PKG/PROC 1113 · 사용 메뉴 183 (0.6s)\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"    리포트: C:\\Projects\\NSCM\\Doc\\db\\probe_20261130_144322.md\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"[OK] DB 접속(AS-IS MSSQL · TO-BE Oracle) — 전부 접속\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"[OK] AS-IS Fact Pack(GSCM_MENUITEMINFO) — controls.csv, actions.csv, files.csv, endpoints.csv 있음\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"[OK] TO-BE DB 메타(Doc/tobefacts/db) — 3.4시간 전 export(기준 12시간)\n","cls":""}}
+{"t":1796017402187,"m":{"type":"out","stream":"task","text":"[OK] TO-BE 화면 인덱스(Doc/tobefacts/screens) — nscm-fe\\features\\admin\\src\\pages\\menu-management · 인덱스 최신\n","cls":""}}
+{"t":1796017402188,"m":{"type":"out","stream":"task","text":"[SKIP] 생성 절차 산출물(Doc/gen/<ID>/register.json) — 없음(다른 PC·생성 절차 밖 UI) — 생성 절차는 돌리지 않음. 문서의 페이지 폴더는 TO-BE 인덱스로 찾는다(make_docs)\n","cls":""}}
+{"t":1796017402188,"m":{"type":"out","stream":"task","text":"== 사전 작업 {'OK': 4, 'SKIP': 1} → C:\\Projects\\NSCM\\Doc\\verify\\SYS0003\\prereq_docs.json\n","cls":""}}
+{"t":1796017403520,"m":{"type":"out","stream":"task","text":"== 안에서 부르는 프로시저 0개\n","cls":""}}
+{"t":1796017403598,"m":{"type":"out","stream":"task","text":"== AS-IS 항목 32 {'C': 7, 'E': 5, 'S': 4, 'B': 5, 'P': 1, 'M': 2, 'L': 8} / TO-BE 항목 35 {'W': 6, 'B': 12, 'G': 3, 'M': 1, 'E': 6, 'P': 1, 'R': 6} / 배선 6 / 프로시저 본문 6 / 캡처 1(Doc/UserManual/SYSTEM/captures/SYS0003.png) / 분석 문서 3\n","cls":""}}
+{"t":1796017403648,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T14-43-20_SYS0003_102_UI_________AS-IS__TO-BE___________DB___________UI____Doc_UIDesign____ID__.log\n","cls":"ok"}}
+{"t":1796017403748,"m":{"type":"fb","state":"step","id":28,"no":1,"status":"OK","code":0,"sec":3,"repairs":0}}
+{"t":1796017403751,"m":{"type":"out","stream":"task","text":"✅ [1/7] 준비 — OK (exit 0) · 3s\n","cls":"ok"}}
+{"t":1796017403753,"m":{"type":"out","stream":"task","text":"\n── [2/7] 분석 내용 작성\n","cls":"cmd"}}
+{"t":1796017403756,"m":{"type":"fb","state":"step","id":28,"no":2,"status":"RUN"}}
+{"t":1796017403760,"m":{"type":"out","stream":"task","text":"⏳ [2/7] 분석 내용 작성: 동시 AI Agent 세션 상한 2개 사용 중. 자리가 나면 진행합니다\n","cls":"warn"}}

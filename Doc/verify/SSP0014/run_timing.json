@@ -277,5 +277,353 @@
     "min": 0.0
    }
   ]
+ },
+ {
+  "run_at": "2026-12-01 06:57:33",
+  "stopped": true,
+  "wall_min": 8.7,
+  "stage_sum_min": 8.6,
+  "unattributed_min": 0.1,
+  "stage_min": {
+   "pre": 5.6,
+   "facts": 1.7,
+   "static": 1.2
+  },
+  "top": [
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "06:58:09",
+    "min": 2.8
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "07:01:03",
+    "min": 2.2
+   },
+   {
+    "stage": "facts",
+    "tool": "llm_facts.py",
+    "start": "07:03:27",
+    "min": 1.5
+   },
+   {
+    "stage": "static",
+    "tool": "golden.py",
+    "start": "07:05:39",
+    "min": 0.4
+   },
+   {
+    "stage": "static",
+    "tool": "syn_check.py",
+    "start": "07:05:01",
+    "min": 0.3
+   },
+   {
+    "stage": "pre",
+    "tool": "진입 확인",
+    "start": "06:57:50",
+    "min": 0.3
+   },
+   {
+    "stage": "static",
+    "tool": "popup_args_check.py",
+    "start": "07:05:23",
+    "min": 0.2
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "06:57:33",
+    "min": 0.1
+   },
+   {
+    "stage": "pre",
+    "tool": "opinion_intake.py",
+    "start": "07:00:55",
+    "min": 0.1
+   },
+   {
+    "stage": "static",
+    "tool": "b7_check.py",
+    "start": "07:06:05",
+    "min": 0.1
+   }
+  ]
+ },
+ {
+  "run_at": "2026-12-01 07:11:55",
+  "stopped": true,
+  "wall_min": 5.2,
+  "stage_sum_min": 5.1,
+  "unattributed_min": 0.1,
+  "stage_min": {
+   "pre": 4.0,
+   "facts": 0.2,
+   "static": 0.9
+  },
+  "top": [
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "07:13:43",
+    "min": 2.2
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "07:12:17",
+    "min": 1.3
+   },
+   {
+    "stage": "static",
+    "tool": "popup_args_check.py",
+    "start": "07:16:35",
+    "min": 0.4
+   },
+   {
+    "stage": "static",
+    "tool": "syn_check.py",
+    "start": "07:16:16",
+    "min": 0.2
+   },
+   {
+    "stage": "pre",
+    "tool": "진입 확인",
+    "start": "07:12:06",
+    "min": 0.1
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "07:11:55",
+    "min": 0.1
+   },
+   {
+    "stage": "pre",
+    "tool": "opinion_intake.py",
+    "start": "07:13:37",
+    "min": 0.1
+   },
+   {
+    "stage": "static",
+    "tool": "mapping_trace.py",
+    "start": "07:17:03",
+    "min": 0.1
+   },
+   {
+    "stage": "static",
+    "tool": "sort_check.py",
+    "start": "07:16:28",
+    "min": 0.1
+   },
+   {
+    "stage": "pre",
+    "tool": "screen_sync.py",
+    "start": "07:12:03",
+    "min": 0.1
+   }
+  ]
+ },
+ {
+  "run_at": "2026-12-01 20:09:04",
+  "wall_min": 64.2,
+  "stage_sum_min": 62.7,
+  "unattributed_min": 1.5,
+  "e2e_tests": 126,
+  "e2e_retries": 0,
+  "stage_min": {
+   "pre": 5.2,
+   "facts": 0.3,
+   "static": 0.6,
+   "e2e": 27.2,
+   "eg": 6.7,
+   "diff": 15.5,
+   "post": 7.1
+  },
+  "top": [
+   {
+    "stage": "e2e",
+    "tool": "e2e_shard (E2E 나눠 실행)",
+    "start": "20:16:29",
+    "min": 27.2
+   },
+   {
+    "stage": "diff",
+    "tool": "asis_live_screen.py",
+    "start": "20:58:50",
+    "min": 7.3
+   },
+   {
+    "stage": "eg",
+    "tool": "eg_chain.py",
+    "start": "20:43:44",
+    "min": 6.7
+   },
+   {
+    "stage": "diff",
+    "tool": "diff_verify.py",
+    "start": "20:50:42",
+    "min": 4.4
+   },
+   {
+    "stage": "diff",
+    "tool": "asis_live_auto.py",
+    "start": "20:55:08",
+    "min": 3.7
+   },
+   {
+    "stage": "post",
+    "tool": "llm_review.py",
+    "start": "21:09:21",
+    "min": 3.4
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "20:12:11",
+    "min": 2.2
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "20:10:16",
+    "min": 1.8
+   },
+   {
+    "stage": "post",
+    "tool": "dedup_screen.py",
+    "start": "21:08:14",
+    "min": 1.1
+   },
+   {
+    "stage": "post",
+    "tool": "master_sweep.py",
+    "start": "21:06:27",
+    "min": 0.9
+   }
+  ],
+  "e2e_workers": {
+   "set_max": 10,
+   "acct_n": 10,
+   "workers_max": 2,
+   "workers_avg": 1.23,
+   "hold_n": 58,
+   "hold_cpu_n": 0,
+   "hold_mem_n": 58,
+   "read_min": 19.3,
+   "seq_min": 7.8
+  }
+ },
+ {
+  "run_at": "2026-12-01 21:14:23",
+  "wall_min": 3.8,
+  "stage_sum_min": 3.8,
+  "unattributed_min": 0.0,
+  "e2e_tests": 0,
+  "e2e_retries": 0,
+  "stage_min": {
+   "docs": 3.8
+  },
+  "top": [
+   {
+    "stage": "docs",
+    "tool": "llm_desc.py",
+    "start": "21:15:48",
+    "min": 2.1
+   },
+   {
+    "stage": "docs",
+    "tool": "engine_selfcheck.py",
+    "start": "21:14:23",
+    "min": 1.3
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "21:17:56",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "21:15:40",
+    "min": 0.1
+   },
+   {
+    "stage": "docs",
+    "tool": "regress.py",
+    "start": "21:18:08",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "precision.py",
+    "start": "21:18:10",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "checker_regress.py",
+    "start": "21:18:10",
+    "min": 0.0
+   }
+  ]
+ },
+ {
+  "run_at": "2026-12-01 22:11:09",
+  "wall_min": 0.5,
+  "stage_sum_min": 0.5,
+  "unattributed_min": 0.0,
+  "e2e_tests": 0,
+  "e2e_retries": 0,
+  "stage_min": {
+   "docs": 0.5
+  },
+  "top": [
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "22:11:25",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "make_verify_docs.py",
+    "start": "22:11:15",
+    "min": 0.2
+   },
+   {
+    "stage": "docs",
+    "tool": "engine_selfcheck.py",
+    "start": "22:11:09",
+    "min": 0.1
+   },
+   {
+    "stage": "docs",
+    "tool": "regress.py",
+    "start": "22:11:38",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "precision.py",
+    "start": "22:11:40",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "llm_desc.py",
+    "start": "22:11:25",
+    "min": 0.0
+   },
+   {
+    "stage": "docs",
+    "tool": "checker_regress.py",
+    "start": "22:11:39",
+    "min": 0.0
+   }
+  ]
  }
 ]

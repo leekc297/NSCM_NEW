@@ -1,0 +1,127 @@
+{
+  "id": "20261130205023_SELF",
+  "at": "2026-11-30T20:50:23+09:00",
+  "ms": 1796039423243,
+  "source": "self",
+  "status": "applied",
+  "sig": "진단 summary n자 자름으로 끝에 적은 남은 원인 목록이 빠짐",
+  "title": "진단 summary 600자 자름으로 끝에 적은 남은 원인 목록이 빠짐",
+  "evidence": "tools/VibeManager/orch-sessionwork.js:133 String(summary).slice(0, 600). vmo_work_chkspeed.md:17, vmo_work_discover.md:24, vmo_work_toolhealth.md:14 는 목록을 summary 끝에 적게 함. 잘린 실제 사례는 미확인",
+  "targets": [
+    "tools/Harness/prompts/vmo_work_chkspeed.md",
+    "tools/Harness/prompts/vmo_work_discover.md",
+    "tools/Harness/prompts/vmo_work_toolhealth.md"
+  ],
+  "before_after": "전: summary 끝. 후: summary 둘째 줄(vmo_work_lockfacts.md 25행과 같음)",
+  "verify": "세 파일에서 'summary 둘째 줄' 문구 검색 각 1건, node tools/VibeManager/test/t_orch_sessionwork.js ALL PASS",
+  "rollback": "대상 파일 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T06:39:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:40:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:37:42), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0639"
+    },
+    {
+      "at": "2026-12-01T06:40:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 06:41:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201064117_SELF"
+    },
+    {
+      "at": "2026-12-01T06:49:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T06:49:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 문구 검색 0건(06:40:53 전) → 3건(파일마다 1건). t_orch_sessionwork.js 'ALL PASS'(06:40:50) → 'ALL PASS'(2026-12-01 06:41:02). file 명령: 3개 파일 CRLF 표시 없음(전후 같음) · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-01T06-40-35_20261130205023SELF_claude_orch.log",
+      "sec": 38,
+      "costUsd": 0.6548058999999999,
+      "files": [
+        "tools/Harness/prompts/vmo_work_chkspeed.md",
+        "tools/Harness/prompts/vmo_work_discover.md",
+        "tools/Harness/prompts/vmo_work_toolhealth.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104102_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796074773416,
+  "autoFp": "a93151b23b",
+  "applyStartMs": 1796074835035,
+  "verifyJudge": {
+    "at": "2026-12-01T06:41:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2943, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0639",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796075361165,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -n 'summary 둘째 줄': 반영 전 0건 → 반영 뒤 chkspeed 17행, discover 24행, toolhealth 15행 각 1건. node tools/VibeManager/test/t_orch_sessionwork.js: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/prompts/vmo_work_chkspeed.md",
+      "tools/Harness/prompts/vmo_work_discover.md",
+      "tools/Harness/prompts/vmo_work_toolhealth.md"
+    ],
+    "verify_result": "문구 검색 0건(06:40:53 전) → 3건(파일마다 1건). t_orch_sessionwork.js 'ALL PASS'(06:40:50) → 'ALL PASS'(2026-12-01 06:41:02). file 명령: 3개 파일 CRLF 표시 없음(전후 같음)",
+    "note": "파일마다 1곳만 Edit. t_orch_sessionwork.js 는 같은 묶음의 다른 안 대상이라 실행만 함. run_all.js, engine_selfcheck.py 전체는 실행하지 않음(VMO 게이트). 잘린 실제 사례 미확인",
+    "followups": [
+      {
+        "title": "남은 진단 지시 4개 파일도 남은 원인 목록을 summary 끝에 적게 함",
+        "evidence": "Grep: vmo_work_asislive.md:22, vmo_work_facts.md:27, vmo_work_formscen.md:24 'summary 끝에 남은 원인', vmo_work_gencand.md:26 'summary 끝에 남은 후보'",
+        "targets": [
+          "tools/Harness/prompts/vmo_work_asislive.md",
+          "tools/Harness/prompts/vmo_work_facts.md",
+          "tools/Harness/prompts/vmo_work_formscen.md",
+          "tools/Harness/prompts/vmo_work_gencand.md"
+        ],
+        "before_after": "전: summary 끝. 후: summary 둘째 줄",
+        "verify": "네 파일에서 'summary 둘째 줄' 문구 검색 각 1건, node tools/VibeManager/test/t_orch_sessionwork.js ALL PASS",
+        "rollback": "대상 파일 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130205023_SELF"
+}

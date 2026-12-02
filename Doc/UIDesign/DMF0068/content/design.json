@@ -1,0 +1,899 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0068.png",
+   "title": "Demand Manager 메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.142,
+     "y": 0.1558,
+     "name": "조회 조건",
+     "desc": [
+      "Version, Period. 2개 필수 표시",
+      "Period 는 시작 월, 종료 월 2칸"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.334,
+     "y": 0.1558,
+     "name": "Version 팝업 버튼",
+     "desc": [
+      "돋보기 버튼. Version 칸 오른쪽"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.9081,
+     "y": 0.1558,
+     "name": "Search",
+     "desc": [
+      "Search(F5) 버튼"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.1722,
+     "y": 0.2053,
+     "name": "조회 건수",
+     "desc": [
+      "그리드 행 수. 1건이 2행이라 70건은 35세트"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.6002,
+     "y": 0.2053,
+     "name": "버튼",
+     "desc": [
+      "Insert, Delete, Save",
+      "Sort, Filter, Condition, Reset Condition, 엑셀 아이콘"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.1576,
+     "y": 0.2484,
+     "name": "No, 행 상태",
+     "desc": [
+      "No 는 세트 2행을 합쳐 첫 행 번호를 보임",
+      "행 상태는 행마다 따로 보임"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.1827,
+     "y": 0.2484,
+     "name": "Project",
+     "desc": [
+      "세트 2행을 합쳐 보임"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.3612,
+     "y": 0.2253,
+     "name": "수주 기간",
+     "desc": [
+      "시작, 종료 2칸. 세트 2행을 합쳐 보임",
+      "노란 칸. 값은 yyyyMM"
+     ]
+    },
+    {
+     "no": 9,
+     "x": 0.4342,
+     "y": 0.2147,
+     "name": "Measure",
+     "desc": [
+      "첫 행 QTY(Cell), 둘째 행 Sales Amt.(KRW)"
+     ]
+    },
+    {
+     "no": 10,
+     "x": 0.4812,
+     "y": 0.2147,
+     "name": "수주(품의), 수주(현재)",
+     "desc": [
+      "2행 노란 칸. 천 단위 쉼표"
+     ]
+    },
+    {
+     "no": 11,
+     "x": 0.5762,
+     "y": 0.2147,
+     "name": "실적, 계획, 잔고",
+     "desc": [
+      "실적, 계획, 잔고(실적 기준), 잔고(실적+계획 기준)",
+      "흰 칸. 오른쪽에 고정 열 경계선"
+     ]
+    },
+    {
+     "no": 12,
+     "x": 0.8398,
+     "y": 0.24,
+     "name": "월 칸",
+     "desc": [
+      "제목 yyyy.MM. Period 시작 월부터 이어짐",
+      "흰 칸. 정수로 보임"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "Version",
+   "entry": "Version 칸 오른쪽 돋보기 버튼",
+   "desc": [
+    "조건 Div(40 고정, 선택 불가), Period, Type, Description",
+    "열 때마다 Period 는 오늘 앞뒤 3개월, Type 은 REPORT_SP_W, Description 은 빈 값으로 되돌림",
+    "목록 Version, Description, Type, Create By, Create Date. 읽기 전용",
+    "OK 또는 행 더블클릭으로 고른 VERSION_NO 가 조회 조건 Version 에 들어감. Close 는 그대로 닫음"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Version",
+   "type": "입력 + 팝업",
+   "required": true,
+   "default": "빈 값",
+   "source": "Version 팝업의 VERSION_NO",
+   "behavior": "직접 입력하거나 팝업에서 고름. 입력한 값을 그대로 조회에 씀"
+  },
+  {
+   "place": "기본",
+   "name": "Period",
+   "type": "월 달력 2칸",
+   "required": true,
+   "default": "전년 1월 ~ 다음 해 12월",
+   "source": "화면 날짜",
+   "behavior": "yyyyMM 으로 보냄. 조회하면 월 칸 수와 제목이 바뀜. 고르기만 하면 그리드는 그대로임"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 Demand Manager",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "이전 조회 값을 비움",
+    "저장한 조회 조건을 탭마다 1번 채움. 화면에 없는 이름과 yyyyMM 이 아닌 Period 는 버림",
+    "Division 40 의 컬럼 메타를 받음",
+    "버튼 권한을 받아 Insert, Delete, Save 표시를 정함"
+   ],
+   "proc": [],
+   "result": [
+    "조회 조건과 빈 그리드 표시. 자동 조회 없음"
+   ],
+   "diff": "Division 40 확인 없음. 40 권한이 없어도 메뉴 권한이 있으면 열림",
+   "ids": []
+  },
+  {
+   "category": "화면 열림",
+   "name": "조회 조건 입력",
+   "trigger": "Version 입력, Period 월 선택",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Version: 입력한 글자를 그대로 담음",
+    "Period: 고른 월을 yyyyMM 으로 담고 지우면 빈 값"
+   ],
+   "proc": [],
+   "result": [
+    "Search 를 눌러야 그리드에 반영"
+   ],
+   "diff": "",
+   "ids": [
+    "TE002",
+    "TE004",
+    "TE022"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "F5 키는 버튼 권한 SEARCH. 조회 조건의 Search 버튼은 화면에서 권한을 확인하지 않음",
+   "checks": [
+    {
+     "cond": "저장하지 않은 변경이 있음",
+     "action": "확인하면 조회하고 취소하면 그대로 둠",
+     "msg": [
+      "MSG00704"
+     ]
+    },
+    {
+     "cond": "Version 이 빔",
+     "action": "조회하지 않음",
+     "ids": [
+      "TM011"
+     ]
+    },
+    {
+     "cond": "Period 시작 또는 종료가 빔",
+     "action": "{0} 에 Period 를 넣어 알리고 조회하지 않음",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "Period 가 yyyyMM 이 아님",
+     "action": "{0} 에 잘못된 값을 넣어 알리고 조회하지 않음",
+     "ids": [
+      "TM003"
+     ]
+    },
+    {
+     "cond": "Period 시작 월이 종료 월보다 늦음",
+     "action": "조회하지 않음",
+     "ids": [
+      "TM007"
+     ]
+    },
+    {
+     "cond": "조회 프로그램, Project 목록 프로그램 오류",
+     "action": "SCM_SYS_LOG_BATCH 에 남기고 오류를 돌려줌",
+     "ids": [
+      "TR001",
+      "TR003"
+     ]
+    }
+   ],
+   "steps": [
+    "위 확인을 순서대로 하고 1건이라도 걸리면 멈춤",
+    "삭제 표시를 비움",
+    "Division 40, Version, Period 로 수주를 조회함",
+    "Project 목록을 함께 받음. PROJECT_MODEL_MAPPING 을 이름 순으로 읽음",
+    "컬럼 메타를 다시 받고 Period 로 월 칸을 만듦. 최대 143개월",
+    "결과가 오면 삭제 표시와 변경 기록을 비움"
+   ],
+   "proc": [
+    "PKG_DMF0068.P_DMF0068_GET_ORDERLIST",
+    "PKG_DMF0068.P_DMF0068_GET_LOOKUPPROJECT"
+   ],
+   "result": [
+    "그리드와 조회 건수 표시. 추가했던 행은 사라짐"
+   ],
+   "diff": "수주는 Division 조건 없이 읽음. 행 EDIT_YN 이 N 이면 입력을 잠금",
+   "ids": [
+    "TE001",
+    "TE020",
+    "TB007",
+    "TB009"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회 값 만들기",
+   "trigger": "조회 프로그램 실행",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "DM_MDF_VERSION 에서 Version 의 확정 버전을 찾음. 없으면 계획만 0",
+    "Project 마다 Cell/Pack Count 를 구함. 0이면 DM_BIZ_TYPE_40 값을 쓰고, 그래도 0이고 ITEM_TYPE 이 H 이면 1",
+    "Version 이 R_S 로 시작하면 계획은 DM_PLN_SALES_PLAN_C, 그 밖은 DM_PLN_BP_FCST_C",
+    "실적은 DM_PLN_SALES_PLAN_RESULT. 수주 기간 안의 값만 씀",
+    "QTY(Cell) 은 수량 × Cell/Pack Count. Sales Amt.(KRW)는 금액 그대로",
+    "실적, 계획은 수주 기간 전체 합계. 월 값은 전월까지 실적, 당월부터 계획",
+    "잔고(실적 기준) = 수주(현재) - 실적. 잔고(실적+계획 기준) = 잔고(실적 기준) - 계획",
+    "월 값을 M1부터 순서대로 펼치고 Project, 수주 시작 월, Measure 순으로 정렬함"
+   ],
+   "proc": [
+    "PKG_DMF0068.P_DMF0068_GET_ORDERLIST"
+   ],
+   "result": [
+    "수주 1건에 2행과 월 값, EDIT_YN"
+   ],
+   "diff": "같은 Project 에 수주 기간이 2개 이상이면 실적, 계획, 월 값은 Project, Measure 합계가 각 행에 나옴",
+   "ids": []
+  },
+  {
+   "category": "조회",
+   "name": "그리드 표시",
+   "trigger": "조회 결과, 스크롤, 필터 적용",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "No, Project, 수주 기간은 같은 세트 2행을 합침. 행 상태는 합치지 않음",
+    "수주 기간 밖의 월은 0으로 표시. 월 값의 소수는 버림",
+    "입력 칸은 노랑, 나머지는 흰색. 음수는 빨강",
+    "제목 전체 높이를 48 로 맞추고 Project 칸에 목록을 붙임",
+    "필터를 다시 적용해도 추가한 행은 보이게 두고 고른 행을 유지함"
+   ],
+   "proc": [],
+   "result": [
+    "표시만 바꾸고 조회한 값은 그대로 둠"
+   ],
+   "diff": "",
+   "ids": [
+    "TE005",
+    "TE010",
+    "TE011"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Version 선택",
+   "trigger": "Version 돋보기 버튼",
+   "when": "화면에서 버튼 권한을 확인하지 않음",
+   "checks": [
+    {
+     "cond": "2행 이상 고름",
+     "action": "팝업을 닫지 않음",
+     "ids": [
+      "TM010"
+     ]
+    },
+    {
+     "cond": "고른 행이 없음",
+     "action": "팝업을 닫지 않음",
+     "ids": [
+      "TM011"
+     ]
+    },
+    {
+     "cond": "버전 목록 프로그램 오류",
+     "action": "SCM_SYS_LOG_BATCH 에 남기고 오류를 돌려줌",
+     "ids": [
+      "TR002"
+     ]
+    }
+   ],
+   "steps": [
+    "열면 기본 조건으로 되돌리고 바로 조회함",
+    "Period, Type, Description 을 바꾸면 바로 다시 조회함. Search 로도 조회",
+    "Division 40, Type 일치, Description 포함 버전을 VERSION_NO 내림차순으로 보임",
+    "SEND_YN 이 D, ATTRIBUTE1 이 MOVE 인 버전은 뺌",
+    "OK 또는 데이터 행 더블클릭: 고른 버전을 넣고 닫음. 제목을 더블클릭하면 아무 일 없음",
+    "Close: 값을 바꾸지 않고 닫음"
+   ],
+   "proc": [
+    "PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP"
+   ],
+   "result": [
+    "조회 조건 Version 이 바뀜. 다시 조회하지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE003",
+    "TE012",
+    "TE013",
+    "TE014",
+    "TE015",
+    "TE016",
+    "TE017",
+    "TE018",
+    "TE019",
+    "TE021",
+    "TE023",
+    "TB010"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "셀 입력",
+   "trigger": "노란 칸 입력, 붙여넣기",
+   "when": "버튼 권한 SAVE, 행 EDIT_YN 이 N 이 아님",
+   "checks": [],
+   "steps": [
+    "수주(품의), 수주(현재)는 2행에서 입력함",
+    "수주 기간 시작, 종료는 세트 첫 행에서만 입력함",
+    "Project 는 추가한 세트의 첫 행에서만 목록에서 고름",
+    "붙여넣기도 같은 조건으로 막음"
+   ],
+   "proc": [],
+   "result": [
+    "고친 행에 M 표시"
+   ],
+   "diff": "SAVE 권한이 없으면 그리드 전체 읽기 전용",
+   "ids": [
+    "TE006",
+    "TE007"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "짝 행 값 맞춤",
+   "trigger": "세트 첫 행의 Project, 시작, 종료 변경",
+   "when": "입력 또는 붙여넣기를 마침",
+   "checks": [],
+   "steps": [
+    "같은 세트의 둘째 행에 바뀐 값을 넣음"
+   ],
+   "proc": [],
+   "result": [
+    "합친 칸 값이 2행에서 같음"
+   ],
+   "diff": "",
+   "ids": [
+    "TE008",
+    "TE009"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "버튼 권한 INSERT",
+   "checks": [],
+   "steps": [
+    "고른 세트 위에 2행을 넣음. 정렬, 필터가 걸려 있어도 그 자리에 보임",
+    "2행에 같은 그룹 키를 주고 Measure 는 QTY(Cell), Sales Amt.(KRW)로 넣음",
+    "Project, 수주 기간, 수주(품의), 수주(현재)는 빈 값. 실적, 계획, 잔고는 0",
+    "EDIT_YN 은 Y 로 넣어 입력할 수 있게 함"
+   ],
+   "proc": [],
+   "result": [
+    "추가한 첫 행을 고르고 화면에 보이게 스크롤"
+   ],
+   "diff": "조회 전에는 Project 목록이 비어 있음",
+   "ids": [
+    "TB005"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 삭제",
+   "trigger": "Delete(F9) 버튼",
+   "when": "버튼 권한 DELETE, 고른 행 있음",
+   "checks": [],
+   "steps": [
+    "추가한 세트: 2행을 바로 지움",
+    "조회한 세트: 2행에 D 표시만 함. 다시 눌러도 표시를 풀지 않음",
+    "2행 이상을 골라도 조회한 세트는 첫 번째 고른 행의 세트만 표시함"
+   ],
+   "proc": [],
+   "result": [
+    "조회한 세트는 Save 를 눌러야 지워짐"
+   ],
+   "diff": "행 EDIT_YN 을 확인하지 않음",
+   "ids": [
+    "TB002"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE. 저장할 세트가 있음",
+   "checks": [
+    {
+     "cond": "추가, 수정, 삭제가 없음",
+     "action": "토스트를 띄우고 멈춤",
+     "ids": [
+      "TM014"
+     ]
+    },
+    {
+     "cond": "수주 기간, Project, Measure 가 빔",
+     "action": "{0} 에 Period, Project, Measure 를 넣어 알리고 저장 전체를 멈춤",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "수주(품의), 수주(현재)가 빔, 숫자가 아님, 정수부가 0 이하",
+     "action": "저장 전체를 멈춤",
+     "ids": [
+      "TM004"
+     ]
+    },
+    {
+     "cond": "수주 기간이 yyyyMM 이 아님",
+     "action": "{0} 에 잘못된 값을 넣어 알리고 저장 전체를 멈춤",
+     "ids": [
+      "TM003"
+     ]
+    },
+    {
+     "cond": "수주 시작 월이 종료 월보다 늦음",
+     "action": "저장 전체를 멈춤",
+     "ids": [
+      "TM007"
+     ]
+    },
+    {
+     "cond": "추가한 세트가 2행이 안 됨",
+     "action": "저장 전체를 멈춤",
+     "ids": [
+      "TM008"
+     ]
+    },
+    {
+     "cond": "같은 Project, Measure 의 수주 기간이 겹침",
+     "action": "저장하지 않고 삭제도 부르지 않음",
+     "ids": [
+      "TM006"
+     ]
+    },
+    {
+     "cond": "저장 프로그램의 그 밖의 오류",
+     "action": "되돌리고 기록함. 화면은 중복 문구를 띄우고 삭제를 부르지 않음",
+     "ids": [
+      "TM009",
+      "TR005"
+     ]
+    },
+    {
+     "cond": "저장 또는 삭제 성공",
+     "action": "토스트 1번",
+     "msg": [
+      "MSG00002"
+     ]
+    }
+   ],
+   "steps": [
+    "편집 중인 칸을 확정하고 추가, 수정한 행이 속한 세트 2행을 모음. 삭제 표시한 세트는 뺌",
+    "행 확인을 순서대로 함",
+    "Division 40, 현재 조회 조건 Version 과 행을 JSON 으로 보냄",
+    "DB 에 있는 수주와 함께 보낸 행에서 기간 중첩을 확인함",
+    "ATTRIBUTE1 이 같으면 기간, 수주(품의), 수주(현재)를 고치고 없으면 추가함",
+    "그룹 키가 빈 행은 같은 Project, 기간의 그룹 키를 쓰거나 새로 만듦",
+    "기간이 바뀐 행이 있으면 같은 그룹의 다른 행 기간도 맞추고 COMMIT",
+    "삭제 표시한 세트가 있으면 삭제 저장을 이어서 함",
+    "성공하면 같은 조건으로 다시 조회하고 스크롤 위치를 되돌림"
+   ],
+   "proc": [
+    "PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST_JSON"
+   ],
+   "result": [
+    "DM_PLN_ORDER_MGT 반영, 그리드 다시 조회"
+   ],
+   "diff": "저장 프로그램은 Division 편집 권한을 확인하지 않음",
+   "ids": [
+    "TB006"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "삭제 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "삭제 표시한 세트가 있음. 저장할 행이 있으면 저장 성공 뒤",
+   "checks": [
+    {
+     "cond": "삭제 프로그램 오류",
+     "action": "되돌리고 기록함. 먼저 저장한 값은 남음",
+     "ids": [
+      "TM012",
+      "TR004"
+     ]
+    }
+   ],
+   "steps": [
+    "삭제 표시한 세트의 그룹 키를 1번씩 보냄",
+    "같은 ATTRIBUTE2 의 2행을 지우고 COMMIT",
+    "성공하면 다시 조회함"
+   ],
+   "proc": [
+    "PKG_DMF0068.P_DMF0068_DEL_ORDERLIST_JSON"
+   ],
+   "result": [
+    "DM_PLN_ORDER_MGT 에서 2행 삭제"
+   ],
+   "diff": "삭제 프로그램은 Division 편집 권한을 확인하지 않음",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "엑셀 저장",
+   "trigger": "엑셀 아이콘",
+   "when": "화면에서 버튼 권한 EXCEL 을 확인하지 않음",
+   "checks": [],
+   "steps": [
+    "화면에 보이는 고정 컬럼과 월 칸을 제목 2단으로 내려받음. 조회를 다시 하지 않음",
+    "수주 기간 밖의 월은 화면의 0 대신 조회한 값을 씀. 파일 값은 미확인",
+    "파일 이름은 DemandManager 와 시각"
+   ],
+   "proc": [],
+   "result": [
+    "xlsx 파일"
+   ],
+   "diff": "",
+   "ids": [
+    "TB004"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "정렬, 필터",
+   "trigger": "Sort(F3), Filter(F4) 버튼",
+   "when": "고른 컬럼 있음",
+   "checks": [],
+   "steps": [
+    "Sort: 고른 컬럼의 제목 클릭 정렬을 켜거나 끔. 월 칸은 정렬하지 않음",
+    "Filter: 고른 컬럼의 필터를 켜거나 끔"
+   ],
+   "proc": [],
+   "result": [
+    "필터를 걸면 건수는 보이는 행 수"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 공통",
+   "name": "조회 조건 저장, 초기화",
+   "trigger": "Condition(F6), Reset Condition(F10) 버튼",
+   "when": "",
+   "checks": [
+    {
+     "cond": "조회 조건 저장 성공",
+     "action": "다음에 화면을 열 때 채움",
+     "msg": [
+      "MSG00010"
+     ]
+    },
+    {
+     "cond": "Reset Condition 을 누름",
+     "action": "확인하면 저장한 조건을 지움",
+     "msg": [
+      "MSG00009"
+     ]
+    },
+    {
+     "cond": "초기화 완료 또는 조건 저장 실패",
+     "action": "문구만 띄움",
+     "msg": [
+      "MSG00011"
+     ]
+    }
+   ],
+   "steps": [
+    "Condition: Version 을 사용자별로 저장함. Period 는 저장하지 않음",
+    "Reset Condition: 저장한 조건만 지움. 현재 조건과 그리드는 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "화면을 다시 열 때 적용"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TB001": "COLUMN_SETUP 배선과 권한만 있음. 화면에 컬럼 설정 버튼이 없음",
+  "TB003": "EDIT 배선과 권한만 있음. 조회 직후 바로 입력해 Edit 버튼이 없음",
+  "TB008": "SP_VER 배선과 권한만 있음. Version 팝업은 versionPopup 의 SEARCH 배선을 씀",
+  "TM002": "메시지 상수만 있음. 저장 성공은 MSG00002 토스트를 씀",
+  "TM005": "메시지 상수만 있음. 권한이 없으면 메시지 없이 잠금",
+  "TM013": "메시지 상수만 있음. Division 40 을 확인하는 소스 없음",
+  "DMF0002_GET_TITLESET_POPUP": "COLUMN_SETUP 배선만 있음. 화면 소스에 부르는 곳 없음"
+ },
+ "grids": {
+  "ContributeSalesList": {
+   "title": "Demand Manager",
+   "summary": [
+    "1건은 QTY(Cell), Sales Amt.(KRW) 2행 1세트",
+    "제목 2단. 시작, 종료는 수주 기간, 월 칸은 수주 기간 매출 상세 아래에 둠",
+    "Project 부터 잔고(실적+계획 기준)까지 고정",
+    "No, Project, 수주 기간은 세트 2행을 합침",
+    "월 칸은 컬럼 메타 대신 Period 로 만듦. 메타는 143건이고 M129 가 없음",
+    "행 EDIT_YN 이 N 이거나 SAVE 권한이 없으면 입력 칸이 없음"
+   ],
+   "groups": [
+    {
+     "name": "수주 대상",
+     "edit": "추가 세트 첫 행만 입력",
+     "columns": [
+      "PROJECT_NAME"
+     ],
+     "rule": "목록 PROJECT_MODEL_MAPPING. 둘째 행은 첫 행 값을 따름. 저장할 때 PROJECT_CODE"
+    },
+    {
+     "name": "수주 기간",
+     "edit": "세트 첫 행만 입력",
+     "columns": [
+      "ORDERSTART",
+      "ORDEREND"
+     ],
+     "rule": "yyyyMM 6자리. 같은 Project, Measure 의 다른 기간과 겹칠 수 없음. 둘째 행은 첫 행 값을 따름"
+    },
+    {
+     "name": "Measure",
+     "edit": "입력 없음",
+     "columns": [
+      "MEASURE"
+     ],
+     "rule": "QTY(Cell)은 MEA_1, Sales Amt.(KRW)는 SalesAmt_KRW 로 저장"
+    },
+    {
+     "name": "수주 값",
+     "edit": "2행 입력",
+     "columns": [
+      "ORDERAPPROVAL",
+      "ORDERNOW"
+     ],
+     "rule": "빈 값, 정수부 0 이하는 저장할 수 없음"
+    },
+    {
+     "name": "실적, 계획, 잔고",
+     "edit": "입력 없음",
+     "columns": [
+      "SRESULT",
+      "SPLAN",
+      "STOCK",
+      "STOCK2"
+     ],
+     "rule": "조회 프로그램이 계산한 값. 수주(현재)를 고친 잔고는 저장 뒤 다시 조회할 때 바뀜"
+    },
+    {
+     "name": "월 값",
+     "edit": "입력 없음",
+     "columns": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42",
+      "M43",
+      "M44",
+      "M45",
+      "M46",
+      "M47",
+      "M48",
+      "M49",
+      "M50",
+      "M51",
+      "M52",
+      "M53",
+      "M54",
+      "M55",
+      "M56",
+      "M57",
+      "M58",
+      "M59",
+      "M60",
+      "M61",
+      "M62",
+      "M63",
+      "M64",
+      "M65",
+      "M66",
+      "M67",
+      "M68",
+      "M69",
+      "M70",
+      "M71",
+      "M72",
+      "M73",
+      "M74",
+      "M75",
+      "M76",
+      "M77",
+      "M78",
+      "M79",
+      "M80",
+      "M81",
+      "M82",
+      "M83",
+      "M84",
+      "M85",
+      "M86",
+      "M87",
+      "M88",
+      "M89",
+      "M90",
+      "M91",
+      "M92",
+      "M93",
+      "M94",
+      "M95",
+      "M96",
+      "M97",
+      "M98",
+      "M99",
+      "M100",
+      "M101",
+      "M102",
+      "M103",
+      "M104",
+      "M105",
+      "M106",
+      "M107",
+      "M108",
+      "M109",
+      "M110",
+      "M111",
+      "M112",
+      "M113",
+      "M114",
+      "M115",
+      "M116",
+      "M117",
+      "M118",
+      "M119",
+      "M121",
+      "M122",
+      "M123",
+      "M124",
+      "M125",
+      "M126",
+      "M127",
+      "M128",
+      "M120",
+      "M130",
+      "M131",
+      "M132",
+      "M133",
+      "M134",
+      "M135",
+      "M136",
+      "M137",
+      "M138",
+      "M139",
+      "M140",
+      "M141",
+      "M142",
+      "M143",
+      "M144"
+     ],
+     "rule": "n번째 월이 Mn. 전월까지 실적, 당월부터 계획. 수주 기간 밖은 0으로 표시"
+    },
+    {
+     "name": "행 키",
+     "edit": "입력 없음",
+     "columns": [
+      "MEASURE2",
+      "KEYVALUE",
+      "KEYVALUE2"
+     ],
+     "rule": "폭 0. 저장, 삭제에 씀"
+    }
+   ],
+   "notes": {
+    "STOCK": "수주(현재) - 실적",
+    "STOCK2": "수주(현재) - 실적 - 계획",
+    "KEYVALUE": "행 키 ATTRIBUTE1",
+    "KEYVALUE2": "세트 그룹 키 ATTRIBUTE2. 병합, 추가, 삭제 단위",
+    "MEASURE2": "Measure 코드. 저장할 MEASURE 를 정함",
+    "M144": "화면이 143개월까지 만들어 쓰지 않음"
+   },
+   "unused": ""
+  }
+ }
+}

@@ -1,11 +1,11 @@
 {
  "menu_id": "SCP0028",
  "asis_id": "SCP0028",
- "at": "2026-11-25 02:36:26",
- "candidates": 3,
- "verified": 3,
+ "at": "2026-12-01 22:29:36",
+ "candidates": 1,
+ "verified": 1,
  "cached": false,
- "cost": 0.8527633000000002,
+ "cost": 1.2632826000000001,
  "facts": [
   "Doc/asisfacts/screens/SCP0028/grid_effective.csv",
   "Doc/asisfacts/screens/SCP0028/edit_expect.csv",

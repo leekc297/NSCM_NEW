@@ -1,0 +1,13 @@
+﻿page_key,menu_id,file,line,in_function,code,via
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,95,SearchBar,LBL00112,t
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,102,SearchBar,LBL00086,t
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,137,SearchBar,LBL00601,t
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,154,SearchBar,LBL00602,t
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,170,SearchBar,LBL00603,t
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,44,(module),MSG01306,PropertyAssignment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,45,(module),MSG01037,PropertyAssignment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,46,(module),MSG01310,PropertyAssignment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,47,(module),MSG00001,PropertyAssignment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,48,(module),MSG00283,PropertyAssignment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/contribute-main.constants.ts,49,(module),MSG00662,PropertyAssignment
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,303,ContributeMain,LBL00604,t

@@ -149,8 +149,8 @@ V-9496af63,SP,F10,C-76324f084c,대표,SP:PKG_SCP0028.P_SCP0028_GET_SHIPMENT_LOT_
 V-ddc8b74f,SP,F10,C-040d34c554,대표,SP:PKG_SCP0028.P_SCP0028_SAVE_SHIPMENT_LOT_SIZE,SP 이름,element,
 V-cb9cf45f,SP,A6,C-0142396ca3,대표,SP:SCP0028_GET_SHIPMENT_LOT_SIZE,SP 이름,element,
 V-871ad348,SP,A6,C-a113904ea7,대표,SP:SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,SP 이름,element,
-V-ccc89f0c,SP,A6,C-eca8b091b2,대표,POPUP:SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,팝업 이름,element,
-V-b3d480c3,SP,A6,C-eca8b091b2,대표,POPUP:SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,팝업 이름,element,
+V-ee7c600b,SP,A6,C-eca8b091b2,대표,POPUP:SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,팝업 이름,element,
+V-978f9625,SP,A6,C-eca8b091b2,대표,POPUP:SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP,팝업 이름,element,
 V-ee003a13,SP,A7,C-f6002572c3,대표,SP:SCP0028_GET_SHIPMENT_LOT_SIZE,SP 이름,element,
 V-8da88867,SP,A7,C-540f056179,대표,SP:SCP0028_GET_SHIPMENT_LOT_SIZE_INPUT,SP 이름,element,
 V-b9707c91,SEARCH,B1,C-7ceaacd345,대표,COND:VALID,조회조건 이름,element,
@@ -411,7 +411,7 @@ V-6bca7466,DEFECT,I2,C-1e4ec1366a,대표,MSG:MSG00099,AI element,element,"Lot Si
 V-b09ce897,DEFECT,I1,C-d3e3dcfe81,대표,MSG:MSG00099,AI element,element,"Lot Size*가 Increment*보다 작을 때 뜨는 검증 메시지(AS-IS MSG00099, TO-BE MSG01127)가 KO로 나오는지 보는 행이며, 이를 다루는 기준 항목이 없습니다."
 V-86208af2,DEFECT,E4,C-520d247514,구성원,COL:INCREMENT,AI 같은 확인,same,Increment > Lot Size 저장 시 KO 검증 문구를 보는 기준 항목 C-520d247514 와 같다.
 V-5349b028,DEFECT,E6,C-fed141472d,구성원,SCREEN,AI 같은 확인,same,텍스트 입력칸에서 드래그로 선택한 부분만 지워지는지 보는 기준 항목 C-fed141472d 와 같다.
-V-b53b6069,DEFECT,A7,C-f97c16a388,대표,SCREEN,AI absent,absent,SCP0028에는 RTF Measure와 AMT 금액 계산 기능이 없습니다. · 검색어가 화면에 있음: LOC 6곳
+V-b53b6069,DEFECT,A7,C-f97c16a388,대표,SCREEN,AI absent,absent,SCP0028에는 RTF Measure와 AMT 금액 계산 기능이 없습니다. · 검색어가 화면에 있음: LOC 7곳
 V-cd91e8b8,DEFECT,M4,C-73b1eb19ac,대표,SCREEN,AI absent,absent,"SCP0028 의 ITEM_ID(Model) 컬럼은 잠금 컬럼이라 그리드 셀에서 Model 팝업을 열지 않고, Model 팝업은 조회조건의 ITEMID 버튼에서만 연다. · 검색어 ButtonClicked, CellDoubleClick, cellPopup: AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"
 V-45ef80f7,DEFECT,H6,C-bc5b777e47,대표,SCREEN,AI absent,absent,"SCP0028 그리드 ITEM_ID(Model) 컬럼에는 셀 Model 팝업이 없고 Model 팝업은 조회조건에서만 연다. · 검색어 ButtonClicked, FPModal, CellPopup: AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"
 V-ce7c2f44,DEFECT,DB-SYN,C-cb567b6ee5,대표,SCREEN,AI absent,absent,"대상 PKG는 DMF 화면 PKG이고 SCP0028의 PKG_SCP0028은 목록에 없다. · 검색어 TB_FX_USER, PKG_DMF0003, PKG_DMF0082: AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"
@@ -708,7 +708,7 @@ V-c2d17b47,GENERAL,A7,C-f6002572c3,구성원,SP:SCP0028_GET_SHIPMENT_LOT_SIZE,AI
 V-18d24a88,GENERAL,A3,C-deba8d9f76,대표,SCREEN,AI same,same,조회 전 빈 그리드에 Sum/Subtotal 행을 표시하지 않는지 보는 확인이라 SCP0028 조회 전 합계 행 기준 항목과 같다.
 V-e91d24a6,GENERAL,A10,C-b5b00c669f,구성원,SCREEN,AI 같은 확인,same,조회 전 빈 그리드에 Sum 행을 표시하지 않는지 보는 확인이라 SCP0028 조회 전 합계 행 기준 항목과 같다.
 V-59819ad6,GENERAL,F1,C-874818ea95,대표,SCREEN,AI absent,absent,"SCP0028 에는 Unit Price(LOC) 컬럼이 없고, AS-IS 소스와 TO-BE 화면 폴더 모두에서 해당 식별자가 나오지 않는다. · 검색어 Unit Price, UNIT_PRICE, Price(LOC): AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"
-V-fd488edc,GENERAL,F6,C-a9c6d4b08b,대표,SCREEN,AI absent,absent,SCP0028 에는 Unit Price(LOC) 컬럼과 조회기간별 값 저장이 없다. · 검색어가 화면에 있음: LOC 6곳
+V-fd488edc,GENERAL,F6,C-a9c6d4b08b,대표,SCREEN,AI absent,absent,SCP0028 에는 Unit Price(LOC) 컬럼과 조회기간별 값 저장이 없다. · 검색어가 화면에 있음: LOC 7곳
 V-3add823f,GENERAL,E4,C-df802e58f0,대표,SCREEN,AI absent,absent,"SCP0028 에는 RTF 저장과 Sales Plan Waterfall 동기화가 없다. · 검색어 Waterfall, RTF: AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"
 V-99e06e78,GENERAL,F1,C-eb51d2c89b,대표,SCREEN,AI absent,absent,"SCP0028 에는 RTF 저장과 Sales Plan Waterfall 동기화 기능이 없다. · 검색어 Waterfall, Sales Plan, RTF_QTY: AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"
 V-8e8b2860,GENERAL,F7,C-c69748482b,대표,SCREEN,AI absent,absent,"SCP0028 저장은 SCP_MST_SHIPMENT_LOT_SIZE 와 이력 표만 바꾸고 RTF 판가 검증이나 Sales Plan Waterfall 연동은 없다. · 검색어 RTF, Waterfall, Sales Price: AS-IS 화면 소스·TO-BE 화면 폴더 16개 파일·요소 목록 0건"

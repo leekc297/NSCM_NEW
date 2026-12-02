@@ -61,6 +61,11 @@
         "tools/AsisFacts/README.md",
         "tools/AsisFacts/src/Link.cs"
       ]
+    },
+    {
+      "at": "2026-11-30T17:05:06+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 5건: v5 work_FACTS.json(2026-11-30 14:52:12) 묶음 15개에 6753fe69 없음"
     }
   ],
   "self": true,
@@ -107,8 +112,11 @@
       "n": 5,
       "text": "5) facts_scan.scan(200, base=임시 출력 폴더)로 6753fe69 묶음 2 → 0",
       "why": "facts_scan.scan(200) 정본 반영 전 묶음 6753fe69 2. 반영 뒤 값은 스캔 출력이 없어 미측정",
-      "status": "open",
-      "at": "2026-11-29T06:18:40+09:00"
+      "status": "closed",
+      "at": "2026-11-29T06:18:40+09:00",
+      "closedAt": "2026-11-30T17:05:06+09:00",
+      "closedBy": "facts",
+      "closedWhy": "work_FACTS.json(2026-11-30 14:52:12) 묶음 15개에 6753fe69 없음"
     },
     {
       "n": 7,

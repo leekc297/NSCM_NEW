@@ -1,0 +1,207 @@
+{
+  "id": "20261130154210_SELF",
+  "at": "2026-11-30T15:42:10+09:00",
+  "ms": 1796020930619,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch improve.js|사람이claudehooks대상안을승인해도approvedwait와사용자승인",
+  "title": "사용자 지시 R305 같은 문제: tools/VibeManager/orch-improve.js:562 사람이 .claude/hooks 대상 안을 승인해도 approvedWait 와 사용자 승인 이력이 남지 않음. lastBlock 이 같으면 다시 승인해도 기록이 ",
+  "evidence": "규칙 R305 \"사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림\" (원래 지시 2026-11-30 13:40 \"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.\") · tools/VibeManager/orch-improve.js:562 if (pr.lastBlock !== why) { pr.lastBlock = why; pr.userHold = true; pr.needsApproval = why; pr.waitNote = '세션 반영 필요(사용자 승인)'; log(pr, 'VMO', why); save(pr); } return { ok: false, why, session: true };",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "before_after": "isAutoBy(by) 가 아니면 holdPreflight 와 같이 pr.approvedWait 와 '승인' 이력을 남기고 save 를 lastBlock 비교 밖에서 부름. waitNote 는 '승인됨. Claude Code 세션에서 반영'. 세션 전용 대상을 Claude 로 반영하지 않는 것은 유지",
+  "verify": "node --check tools/VibeManager/orch-improve.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-improve.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T04:34:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T04:44:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2864, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0434"
+    },
+    {
+      "at": "2026-12-01T04:44:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 04:58:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201045802_SELF"
+    },
+    {
+      "at": "2026-12-01T05:04:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2870, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T05:04:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check: CHECK_OK → CHECK_OK. node C:/Projects/NSCM/tools/VibeManager/test/run_all.js C:/Projects/NSCM/tools/VibeManager: 'ALL OK 파일 144/144 PASS 2864 FAIL 0 재실행 0 삭제 0 357.7s' → 'ALL OK 파일 144/144 PASS 2870 FAIL 0 재실행 0 삭제 0 356s'. t_orch_selfapply.js: 반영 전 PASS 80, 시험만 더한 상태 'SOME FAIL'(새 시험  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-01T04-44-41_claude_orch.log",
+      "sec": 797,
+      "costUsd": 1.1773105,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_selfapply.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 승인한 VMO 개선안은 정한 시간 안에 반영을 시작하고 시작하지 못하면 대기 사유와 다음 시도 시각을 카드에 보이며 사유 없는 대기는 사건으로 올림 규칙을 tools/VibeManager/orch-improve.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R305|tools/VibeManager/orch-improve.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_run_end.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796067263616,
+  "autoFp": "669103752a",
+  "applyStartMs": 1796067880420,
+  "verifyJudge": {
+    "at": "2026-12-01T04:58:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2870, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0434",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796069043290,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orch-improve.js = CHECK_OK(반영 전, 반영 뒤). run_all.js = 반영 전 144/144 PASS 2864 FAIL 0 → 반영 뒤 144/144 PASS 2870 FAIL 0. 웹뷰 파일 아님(t_webview_syntax.js 는 run_all 안에서 PASS 49)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_selfapply.js"
+    ],
+    "verify_result": "node --check: CHECK_OK → CHECK_OK. node C:/Projects/NSCM/tools/VibeManager/test/run_all.js C:/Projects/NSCM/tools/VibeManager: 'ALL OK 파일 144/144 PASS 2864 FAIL 0 재실행 0 삭제 0 357.7s' → 'ALL OK 파일 144/144 PASS 2870 FAIL 0 재실행 0 삭제 0 356s'. t_orch_selfapply.js: 반영 전 PASS 80, 시험만 더한 상태 'SOME FAIL'(새 시험 6건 중 FAIL 4), 반영 뒤 PASS 86. doc_style.py orch-improve.js --quiet: '문장 183 | 위반 0' → '문장 184 | 위반 0'. 시각 2026-12-01 04:44:54 ~ 04:57:44. 건너뛴 시험(run_all skipped): t_orch_agent_real.js, t_orch_agent_diag.js",
+    "note": "git diff 확인과 CR 수 비교는 명령 권한에 막혀 미실행. 창 다시 로드 뒤 실화면 카드 표시는 미확인",
+    "followups": [
+      {
+        "title": "세션 전용 안의 승인됨 표시를 자동 반영 차례가 덮어씀",
+        "evidence": "tools/VibeManager/orch-selfcheck.js:1084 는 kind session 이고 waitNote 가 SESSION_NOTE 와 다르면 waitNote 를 SESSION_NOTE 로 바꾸고 이력 1건을 더함. approvedWait 를 보지 않음. autoEligible 이 code 로 본 안만 이 줄에 닿음. 실제 발생은 미확인",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_selfapply.js"
+        ],
+        "before_after": "waitNote 를 바꾸기 전 cur.approvedWait 가 있고 kind session 이면 waitNote 와 이력을 그대로 둠",
+        "verify": "node --check tools/VibeManager/orch-selfcheck.js · node tools/VibeManager/test/run_all.js",
+        "rollback": "tools/VibeManager/orch-selfcheck.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130154210_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

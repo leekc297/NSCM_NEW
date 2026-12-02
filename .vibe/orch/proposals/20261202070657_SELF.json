@@ -1,0 +1,129 @@
+{
+  "id": "20261202070657_SELF",
+  "at": "2026-12-02T07:06:57+09:00",
+  "ms": 1796162817256,
+  "source": "self",
+  "status": "applied",
+  "sig": "n개 화면 checklist 속도 분석과 적용 전 기준값 문서",
+  "title": "4개 화면 CheckList 속도 분석과 적용 전 기준값 문서",
+  "evidence": "Doc/verify/{SCP0005,SCP0028,SSP0005,SSP0014}/_timing.csv, run_timing.json, _test_timing.jsonl, FULLRUN.md",
+  "targets": [
+    "Doc/verify/_REPORT_checklist_speed_20261202.md (신규)"
+  ],
+  "before_after": "전: 없음. 후: 화면별 단계 소요, 시험 소요, 조회 횟수, waitWhy 합, 원인별 소요와 조치 항목 대응, 재수행 뒤 채울 '적용 후' 칸. 4화면 다음 CheckList 실행(사용자 실행) 뒤 같은 방법으로 다시 잼. 값은 전부 기록에서 잰 값만",
+  "verify": "문서의 숫자와 _timing.csv 값 대조, 문장 규칙 검사 python tools/Docs/doc_style.py 로 확인",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T07:23:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T07:25:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 152/152개 파일 통과(PASS 3523, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:01:51), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0723"
+    },
+    {
+      "at": "2026-12-02T07:25:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 07:30:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202073002_SELF"
+    },
+    {
+      "at": "2026-12-02T07:40:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T07:40:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 문서 파일 없음(07:26:03 ls: cannot access, 문장 규칙 검사 대상 없음) → 반영 뒤: 대조 108건 다름 0건, python tools/Docs/doc_style.py 위반 0(2026-12-02 07:29:44). waitWhy, 시험 소요, FULLRUN 값은 문서 생성 스크립트가 원자료에서 바로 더해 넣었고 대조 코드는 _timing.csv 값만 검사함 · 변경 13개 파일 · 대상 목록 밖 변경 3개: Doc/verify/SSP0005/sheet_data_cond.json, Doc/verify/SSP0005/sheet_data_cond.md, Doc/verify/_REPORT_checklist_speed_20261202.md",
+      "log": ".vibe\\logs\\2026-12-02T07-25-37_20261202070657SELF_claude_orch.log",
+      "sec": 261,
+      "costUsd": 2.3128195999999996,
+      "files": [
+        "tools/E2E/lib/pagereg.selftest.js",
+        "tools/E2E/lib/pagereg.ts",
+        "tools/E2E/lib/probe.ts",
+        "tools/E2E/playwright.config.ts",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/Harness/verify/diff_verify.py",
+        "tools/Harness/verify/engine_gate.py",
+        "tools/Harness/verify/run_verify.py",
+        "Doc/verify/SSP0005/sheet_data_cond.json",
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "Doc/verify/_REPORT_checklist_speed_20261202.md",
+        "tools/E2E/lib/condmemo.selftest.js",
+        "tools/E2E/lib/condmemo.ts"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_065542",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796163815042,
+  "autoFp": "9da661bd6d",
+  "applyStartMs": 1796163936830,
+  "verifyJudge": {
+    "at": "2026-12-02T07:30:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0723",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796164832389,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ckspeed_verify.py 로 문서 2, 5, 6절 값과 _timing.csv 재합 대조: 대조 108건, 다름 0건. doc_style.py: 문장 96, 위반 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_REPORT_checklist_speed_20261202.md"
+    ],
+    "verify_result": "반영 전: 문서 파일 없음(07:26:03 ls: cannot access, 문장 규칙 검사 대상 없음) → 반영 뒤: 대조 108건 다름 0건, python tools/Docs/doc_style.py 위반 0(2026-12-02 07:29:44). waitWhy, 시험 소요, FULLRUN 값은 문서 생성 스크립트가 원자료에서 바로 더해 넣었고 대조 코드는 _timing.csv 값만 검사함",
+    "note": "SCP0028 부하 입장 대기 900초는 .vibe/orch/events.jsonl 값. SSP0005 e2e 종료 코드 1 원인 미확인. followups: 재측정용 집계 스크립트 저장소 등록(이번 대상 밖이라 고치지 않음)",
+    "followups": [
+      {
+        "title": "4화면 적용 전후 비교 집계를 timing_report.py 에 추가",
+        "evidence": "이번 집계 스크립트는 C:/Users/LG/AppData/Local/Temp/ckspeed_gen.py 에만 있음",
+        "targets": [
+          "tools/Harness/verify/timing_report.py"
+        ],
+        "before_after": "전: 실행 1회 집계만. 후: 두 run_at 을 받아 단계, 시험, waitWhy 합을 비교 출력",
+        "verify": "이번 문서 값과 같은 run_at 으로 돌려 대조",
+        "rollback": "함수 제거",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202070657_SELF"
+}

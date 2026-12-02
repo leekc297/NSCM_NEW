@@ -251,12 +251,20 @@ class Screen:
 _TOBE_MENU = None
 
 
+def meta_of(sid):
+    """화면 ID → 사내 메뉴 ID — tools/Harness/rules/ui_design_split.csv meta_id(SYS0019 = SCM0016), 없으면 같은 ID"""
+    for r in rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv')):
+        if (r.get('id') or '').upper() == sid.upper() and (r.get('meta_id') or '').strip():
+            return r['meta_id'].strip().upper()
+    return sid.upper()
+
+
 def tobe_of(asis):
-    """AS-IS 화면 ID → TO-BE 메뉴 ID — tools/Harness/rules/map_screen.csv(run_verify asis_of 와 같은 원장), 없으면 같은 ID"""
+    """AS-IS 화면 ID → TO-BE 메뉴 ID — tools/Harness/rules/map_screen.csv(run_verify asis_of 와 같은 원장), 없으면 같은 ID. 사내 메뉴 ID 가 다르면 meta_of 로 바꿈"""
     for r in rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')):
         if (r.get('asis_id') or '').upper() == asis.upper() and r.get('tobe_id'):
-            return r['tobe_id'].upper()
-    return asis.upper()
+            return meta_of(r['tobe_id'])
+    return meta_of(asis)
 
 
 def tobe_menus():
@@ -1205,7 +1213,7 @@ def build(asis, vars_=None, mid=None):
         delegated[:] = [d for d in delegated if not (d.get('to') == 'search' and (d['meth'], d['asis_line']) in made)]
     # 2026-11-26 4차: TO-BE 화면·단추가 없으면 잴 수 없다 — 메뉴 미등록·미사용(use_yn ≠ Y) 화면은 전부, 처리 메서드가 TO-BE 매핑에서 ⏳·미구현·후속인 단추는 그 단추 시나리오만 _tobe_missing
     tobe_missing, covered = [], []
-    tm = tobe_menus().get((mid or tobe_of(asis)).upper())   # TO-BE 메뉴 ID(map_screen.csv AS-IS → TO-BE, 없으면 같은 ID)
+    tm = tobe_menus().get(meta_of(mid) if mid else tobe_of(asis))   # 사내 메뉴 ID(화면 ID → ui_design_split.csv meta_id, mid 없으면 map_screen.csv AS-IS → TO-BE 먼저)
     if gen or pending or blocked or delegated:
         if not tm or tm['use'] != 'Y':
             why = f"TO-BE 메뉴 {'미등록' if not tm else '미사용(USE_YN=' + tm['use'] + ')'} — {(tm or {}).get('src') or next((v['src'] for v in tobe_menus().values()), 'TO-BE 메뉴 원장 없음')}"
@@ -1459,6 +1467,10 @@ def selftest():
     a11 = next((s for s in allsc(sx['SCP0011']) if s['msg'] == 'MSG00096'), None)
     if not a11 or [t['op'] for t in a11.get('steps', [])][:1] != ['asAccount'] or not any(t['op'] == 'authGate' for t in a11['steps']):
         bad.append('SCP0011 권한 검사(CanUpdate)를 SAVE 권한 없는 계정 시나리오(asAccount · authGate)로 만들지 않음(5차)')
+    # 2026-12-01: 화면 ID 와 사내 메뉴 ID 가 다른 화면(ui_design_split.csv meta_id)
+    for s_, m_ in (('SYS0019', 'SCM0016'), ('SYS0020', 'SCM0007'), ('SYS0021', 'SCM0019'), ('SSP0020', 'SSP0020')):
+        if meta_of(s_) != m_ or not tobe_menus().get(meta_of(s_)):
+            bad.append(f'{s_} 사내 메뉴 {m_} 를 찾지 못함({meta_of(s_)})')
     np_, ns_ = 0, 0
     for sid in sorted(os.listdir(FACTS)):
         r = build(sid, {}) if os.path.isdir(os.path.join(FACTS, sid)) else {}

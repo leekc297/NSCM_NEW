@@ -1,0 +1,79 @@
+{
+ "layout": [{"file": "captures/SYS0008.png", "title": "Group Menu 메인 화면", "areas": [
+  {"no": 1, "x": 0.119, "y": 0.186, "name": "Group Info", "desc": ["Group ID, Group Name", "제목 옆에 건수 표시"]},
+  {"no": 2, "x": 0.833, "y": 0.153, "name": "버튼", "desc": ["Save(F7), Sort(F3), Filter(F4), Excel", "Search, Insert, Delete 버튼 없음"]},
+  {"no": 3, "x": 0.342, "y": 0.186, "name": "Menu Item Info", "desc": ["고른 그룹의 메뉴 권한", "Level 1 Desc, Level 2 Desc 는 같은 값을 합쳐 표시"]},
+  {"no": 4, "x": 0.655, "y": 0.187, "name": "메뉴 Auth", "desc": ["노란 칸. 빨간 점은 필수"]},
+  {"no": 5, "x": 0.8, "y": 0.187, "name": "이력 컬럼", "desc": ["Created By, Creation Date, Last Updated By, Last Update Date", "Search Auth Info 에도 같은 컬럼이 있음"]},
+  {"no": 6, "x": 0.52, "y": 0.753, "name": "크기 조절 선", "desc": ["두 그리드 사이 경계. 처음 비율 70 : 30"]},
+  {"no": 7, "x": 0.342, "y": 0.758, "name": "Search Auth Info", "desc": ["고른 메뉴의 시트, 버튼별 권한", "Level 3 Menu, Title, Sheet Name 은 같은 값을 합쳐 표시"]},
+  {"no": 8, "x": 0.645, "y": 0.76, "name": "버튼 Auth", "desc": ["시트, 버튼마다 Y, N"]}
+ ]}],
+ "popups": [],
+ "conditions": [{"name": "없음", "type": "-", "behavior": "조회 조건 없음"}],
+ "functions": [
+  {"category": "화면 열림", "name": "화면 열림", "trigger": "메뉴 Group Menu", "when": "메뉴 권한", "checks": [],
+   "steps": ["group, menu, button 시트의 컬럼 메타를 받음", "Auth 콤보 목록(YesOrNo)을 받음", "처음 열 때 그룹 목록을 조회함"],
+   "proc": [], "result": ["Group Info 만 채움. 나머지 두 그리드는 빈 상태"], "diff": "", "ids": []},
+  {"category": "조회", "name": "그룹 조회", "trigger": "화면 열림, F5 키", "when": "버튼 권한 group SEARCH", "checks": [
+    {"msg": ["MSG00704"], "cond": "F5 를 눌렀고 저장 안 한 행이 있음", "action": "취소하면 조회하지 않음. 확인하면 변경을 버리고 조회함"},
+    {"ids": ["TR003"], "cond": "그룹 조회 DB 오류", "action": "오류를 돌려줌"}],
+   "steps": ["USE_YN 이 Y 인 그룹을 USER_GR_ID 순으로 조회함", "Menu Item Info, Search Auth Info 의 조회 값을 비움"],
+   "proc": ["PKG_SYS0008.SYS0008_GET_USER_GR_DATA"], "result": ["Group Info 를 다시 채우고 다른 두 그리드를 비움"], "diff": "", "ids": ["TB003", "TE002"]},
+  {"category": "조회", "name": "메뉴 권한 조회", "trigger": "Group Info 행 더블클릭", "when": "버튼 권한 menu SEARCH", "checks": [
+    {"ids": ["TR005"], "cond": "메뉴 권한 조회 DB 오류", "action": "메뉴 목록을 채우지 못함"}],
+   "steps": ["더블클릭한 행의 USER_GR_ID 로 조회함", "1~3단계가 사용 중인 3단계 메뉴를 단계별 SORT_ORD 순으로 조회함", "권한 행이 없는 메뉴의 Auth 는 N", "Title 은 로그인 언어의 메뉴 이름", "저장 안 한 메뉴 행이 있어도 묻지 않고 조회함"],
+   "proc": ["PKG_SYS0008.SYS0008_GET_MNU_AUTH_DATA"], "result": ["Menu Item Info 를 채우고 Search Auth Info 를 비움"], "diff": "", "ids": ["TB005", "TE004"]},
+  {"category": "조회", "name": "버튼 권한 조회", "trigger": "Menu Item Info 의 Level 3 Menu, Title 칸 더블클릭", "when": "버튼 권한 button SEARCH", "checks": [
+    {"ids": ["TM001"], "cond": "더블클릭한 메뉴 행이 저장 안 한 행임", "action": "알림만 띄우고 조회하지 않음"},
+    {"ids": ["TM002"], "cond": "더블클릭한 메뉴의 Auth 가 Y 가 아님", "action": "알림을 띄우고 조회를 멈춤"},
+    {"ids": ["TR002"], "cond": "버튼 권한 조회 DB 오류", "action": "버튼 목록을 채우지 못함"}],
+   "steps": ["USER_GR_ID, MNU_ID 로 조회함. 다른 칸의 더블클릭은 조회하지 않음", "SCM_ADM_MNU_BTN_MPG_M 에 등록된 시트, 버튼을 MNU_ID, 메뉴 이름, SHT_NM, MNU_BTN_CD 순으로 조회함", "권한 행이 없는 버튼의 Auth 는 N"],
+   "proc": ["PKG_SYS0008.SYS0008_GET_BTN_AUTH_DATA"], "result": ["Search Auth Info 를 채움"], "diff": "", "ids": ["TB002", "TE005"]},
+  {"category": "입력, 편집", "name": "Auth 입력", "trigger": "Auth 칸 편집", "when": "버튼 권한 SAVE", "checks": [],
+   "steps": ["Menu Item Info, Search Auth Info 의 Auth 만 콤보에서 Y, N 을 고름", "다른 컬럼과 Group Info 는 입력 불가", "SAVE 권한이 화면에 1건도 없으면 두 그리드가 읽기 전용"],
+   "proc": [], "result": ["고친 행만 저장 대상이 됨"], "diff": "읽기 전용 판정은 시트를 나누지 않고 화면 단위로 함", "ids": []},
+  {"category": "저장", "name": "메뉴 권한 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 menu SAVE, 마지막 커서가 Menu Item Info", "checks": [
+    {"msg": ["MSG00429"], "cond": "고친 행의 메뉴 Auth 가 비어 있음", "action": "Auth 항목을 알리고 멈춤"},
+    {"msg": ["MSG00004"], "cond": "고친 메뉴 행이 0건", "action": "알림을 띄우고 멈춤"},
+    {"text": "버튼 권한을 먼저 회수하고 상위 메뉴 권한을 회수하세요.", "cond": "N 으로 바꾼 메뉴에 Y 인 버튼 권한이 남음", "action": "보낸 행 저장을 취소하고 문구를 띄움"},
+    {"text": "Duplicate key error. / Required value is missing. / Maximum data size exceeded.", "cond": "메뉴 저장에서 중복 키, 필수 값 누락, 길이 초과", "action": "저장을 취소하고 해당 문구를 띄움"},
+    {"ids": ["TR004"], "cond": "메뉴 저장의 그 밖의 DB 오류", "action": "저장을 취소하고 오류를 돌려줌"},
+    {"msg": ["MSG00002"], "cond": "메뉴 권한 저장 성공", "action": "성공을 알림"}],
+   "steps": ["고친 메뉴 행을 한 번에 보냄. 저장 여부는 묻지 않음", "USER_GR_ID, MNU_ID 가 있으면 USE_YN 을 고치고 없으면 추가함", "Y 로 바꾼 메뉴의 1, 2단계 메뉴 권한을 Y 로 맞춤", "N 으로 바꾼 메뉴의 2단계에 Y 인 하위 메뉴가 없으면 2단계를 N 으로 바꿈", "1단계도 Y 인 하위 메뉴가 없으면 N 으로 바꿈", "프로그램 안에서 COMMIT 함"],
+   "proc": ["PKG_SYS0008.SYS0008_SAVE_MNU_AUTH_DATA"], "result": ["조회돼 있는 그리드를 다시 조회함"], "diff": "", "ids": ["TB004", "TE003"]},
+  {"category": "저장", "name": "버튼 권한 저장", "trigger": "Save(F7) 버튼", "when": "버튼 권한 button SAVE, 마지막 커서가 Search Auth Info", "checks": [
+    {"msg": ["MSG00429"], "cond": "고친 행의 버튼 Auth 가 비어 있음", "action": "첫 항목을 알리고 멈춤"},
+    {"msg": ["MSG00004"], "cond": "고친 버튼 행이 0건", "action": "저장하지 않고 알림을 띄움"},
+    {"text": "메뉴 권한을 먼저 부여하고 하위 버튼 권한을 부여하세요.", "cond": "Y 로 바꾼 버튼의 메뉴 권한이 Y 로 저장돼 있지 않음", "action": "보낸 행 저장을 취소하고 문구를 띄움"},
+    {"text": "Duplicate key error. / Required value is missing. / Maximum data size exceeded.", "cond": "버튼 저장에서 중복 키, 필수 값 누락, 길이 초과", "action": "저장을 취소하고 해당 문구를 띄움"},
+    {"ids": ["TR001"], "cond": "버튼 저장의 그 밖의 DB 오류", "action": "저장을 취소하고 오류를 돌려줌"},
+    {"msg": ["MSG00002"], "cond": "버튼 권한 저장 성공", "action": "성공을 알림"}],
+   "steps": ["고친 버튼 행을 한 번에 보냄", "USER_GR_ID, MNU_ID, SHT_NM, MNU_BTN_CD 가 있으면 USE_YN 수정, 없으면 추가", "회수는 행을 지우지 않고 USE_YN 을 N 으로 저장함", "저장 프로그램에서 COMMIT 함"],
+   "proc": ["PKG_SYS0008.SYS0008_SAVE_BTN_AUTH_DATA"], "result": ["조회돼 있는 세 그리드를 다시 조회함"], "diff": "", "ids": ["TB001", "TE001"]},
+  {"category": "저장", "name": "그룹에 커서가 있을 때 저장", "trigger": "Save(F7) 버튼", "when": "화면을 연 직후 또는 마지막 커서가 Group Info", "checks": [
+    {"msg": ["MSG00004"], "cond": "Group Info 는 읽기 전용이라 고친 행이 없음", "action": "알림만 띄움"}],
+   "steps": ["Group Info 의 고친 행만 찾음. 다른 그리드의 고친 행은 보내지 않음"],
+   "proc": [], "result": ["저장되는 것 없음. 다른 그리드의 고친 값은 그대로 남음"], "diff": "", "ids": []},
+  {"category": "화면 공통", "name": "공통 버튼", "trigger": "Sort(F3), Filter(F4), Excel 버튼", "when": "", "checks": [],
+   "steps": ["마지막 커서가 있던 그리드에 적용함. 화면을 연 직후는 Group Info", "Excel 파일 이름은 Menu", "단축키는 그 그리드 안에 커서가 있을 때 동작함. F5 는 예외", "건수는 그리드 제목 옆에 나눠 표시함. 필터를 걸어도 조회 건수를 표시함"],
+   "proc": [], "result": ["Insert, Delete, Manual, Condition, Reset Condition, Upload 버튼은 없음"], "diff": "SAVE 권한이 없으면 Save 버튼을 숨김", "ids": []}
+ ],
+ "excluded": {},
+ "grids": {
+  "group": {"title": "Group Info", "summary": ["행 1건은 사용 중인 사용자 그룹 1개", "USER_GR_ID 순. 읽기 전용", "행을 더블클릭하면 메뉴 권한을 조회함"],
+   "groups": [{"name": "그룹", "edit": "입력 불가", "columns": ["USER_GR_ID", "USER_GR_NM"], "rule": "SCM_ADM_USER_GR_M 의 값"}], "notes": {}, "unused": ""},
+  "menu": {"title": "Menu Item Info", "summary": ["행 1건은 그룹의 3단계 메뉴 1개", "1~3단계 SORT_ORD 순. 같은 값의 셀을 합쳐 표시", "행 추가, 삭제 없음"],
+   "groups": [
+    {"name": "메뉴", "edit": "입력 불가", "columns": ["LEVEL_ONE_MNU_ID", "LEVEL_TWO_MNU_ID", "MNU_ID", "MNU_MSG_NM"], "rule": "메뉴 마스터의 값. MNU_ID 는 저장 키"},
+    {"name": "메뉴 권한", "edit": "필수 입력", "columns": ["MNU_AUTH_YN"], "rule": "콤보 YesOrNo. USE_YN 에 저장"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "저장할 때 로그인 사용자와 DB 시각을 넣음. 권한 행이 없으면 빈 값"}],
+   "notes": {"LEVEL_ONE_MNU_ID": "제목은 Level 1 Desc, 값은 1단계 메뉴 ID", "LEVEL_TWO_MNU_ID": "제목은 Level 2 Desc, 값은 2단계 메뉴 ID", "MNU_ID": "더블클릭하면 버튼 권한 조회", "MNU_MSG_NM": "로그인 언어의 메뉴 이름. 더블클릭하면 버튼 권한 조회"}, "unused": ""},
+  "button": {"title": "Search Auth Info", "summary": ["행 1건은 메뉴의 시트, 버튼 1개", "MNU_ID, 메뉴 이름, SHT_NM, MNU_BTN_CD 순. 같은 값의 셀을 합쳐 표시", "버튼 목록은 SYS0009 에서 등록함"],
+   "groups": [
+    {"name": "메뉴, 시트, 버튼", "edit": "입력 불가", "columns": ["MNU_ID", "MNU_MSG_NM", "SHT_NM", "MNU_BTN_CD"], "rule": "MNU_ID, SHT_NM, MNU_BTN_CD 는 저장 키"},
+    {"name": "버튼 권한", "edit": "필수 입력", "columns": ["BTN_AUTH_YN"], "rule": "콤보 YesOrNo. 메뉴 권한이 Y 일 때만 Y 로 저장됨"},
+    {"name": "이력", "edit": "입력 불가", "columns": ["CREATED_BY", "CREATION_DATE", "LAST_UPDATED_BY", "LAST_UPDATE_DATE"], "rule": "Menu Item Info 와 같은 방식으로 채움"}],
+   "notes": {}, "unused": ""}
+ }
+}

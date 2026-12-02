@@ -1,0 +1,29 @@
+{
+  "id": "20261201141102_SELF",
+  "at": "2026-12-01T14:11:02+09:00",
+  "ms": 1796101862947,
+  "source": "self",
+  "status": "pending",
+  "sig": "toolhealth_scan tn argv 값 추적 taint 과 bad 를 함수 이름 으로 구분",
+  "title": "toolhealth_scan T6: argv 값 추적(taint)과 bad 를 (함수, 이름)으로 구분",
+  "evidence": "asis_live_scen_src.py.bak_20261201_self0822 의 taint 에 x, s, out 등 29개 이름이 파일 전체로 공유되어 resolve 의 'if x not in out: out.append(x)' 가 옵션 검사로 잡히고 174줄 if out: return 에서 None. bad 만 (함수, 이름)으로 바꾼 사본도 None. taint 도 (함수, 이름)으로 바꾼 사본은 (220, 132). 93 → 95건, GONE 0, selftest ALL PASS(메모리 사본, 2026-12-01 14:10:36까지 실행)",
+  "targets": [
+    "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "전: taint, bad 가 이름만 모음. 후: 마디별 소속 함수 표를 만들어 taint 와 bad 에 (소속 함수, 이름)을 넣고, 같은 함수 또는 모듈 맨 위의 이름만 봄. 함수 호출로 넘긴 인자는 (불린 함수, 매개변수)로 넣음. 다른 판정 조건은 그대로. 새로 나온 파일은 tools/AsisLive/asis_live_scen_run.py (1664, 1681), tools/Harness/verify/combo_oracle.py (857, 1326), 2건 원문 미확인",
+  "verify": "한 함수에 out 대입과 if out: return 이 있고 main 에 검사 없는 쓰기가 있는 표본 = 나옴, 대입과 If 를 다른 함수에 나눈 표본 = 나옴, main 안의 bad 검사 = 안 나옴. selftest ALL PASS. T6_DIRS 전후 비교 GONE 0. 새로 나온 2건 원문 확인. engine_selfcheck.py PASS. _ENGINE_MASTER.md 1줄",
+  "rollback": "toolhealth_scan.py 를 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201014325_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,20 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0006,customerModelMapping,DIVISION_ID,Div.,1,Y,Y,Y,Y,,S,FPComboBox,50,N
+DMF0006,customerModelMapping,DEPT_ID,Team,3,Y,Y,Y,Y,,IO,FPComboBox,200,N
+DMF0006,customerModelMapping,END_CUSTOMER,End Customer,4,Y,Y,Y,Y,,IO,FPComboBox,160,N
+DMF0006,customerModelMapping,SCM_SITE_ID,Sales Site,5,Y,Y,Y,Y,,IM,FPComboBox,160,N
+DMF0006,customerModelMapping,PROJECT_CODE,PJT Code,7,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG,82",M,FPTextModal,140,N
+DMF0006,customerModelMapping,PROJECT_NAME,PJT,8,Y,Y,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG,82",S,,160,N
+DMF0006,customerModelMapping,CUSTOMER_PROJECT_CODE,Customer PJT,9,Y,Y,Y,Y,,IM,,120,N
+DMF0006,customerModelMapping,CUSTOMER_MODEL,Customer Model,10,Y,Y,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",IM,,120,N
+DMF0006,customerModelMapping,ITEM_ID,Model,11,Y,Y,Y,Y,,M,FPTextModal,160,N
+DMF0006,customerModelMapping,ITEM_CLASS_NAME,Model Type,12,Y,Y,Y,Y,,S,,100,N
+DMF0006,customerModelMapping,ITEM_NAME,Model Name,13,Y,Y,Y,Y,,S,,160,N
+DMF0006,customerModelMapping,CAPACITY,KW/h,14,Y,Y,Y,Y,,S,FPNumber,60,N
+DMF0006,customerModelMapping,CONVERT_QTY_PACK,Convert Qty(Pack),15,Y,Y,Y,Y,,O,FPNumber,90,N
+DMF0006,customerModelMapping,CONVERT_QTY_MODULE,Convert Qty(Module),16,Y,Y,Y,Y,,O,FPNumber,90,N
+DMF0006,customerModelMapping,CONVERT_QTY_CELL,Convert Qty(Cell),17,Y,Y,Y,Y,,O,FPNumber,90,N
+DMF0006,customerModelMapping,VALID_YN,Active,18,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0006,customerModelMapping,LAST_UPDATE_DATE,Update Date,19,Y,Y,Y,Y,,S,,140,N
+DMF0006,customerModelMapping,LAST_UPDATED_BY,Update By,20,Y,Y,Y,Y,,S,,120,N
+DMF0006,customerModelMapping,AUTHORITY_YN,AY,30,N,Y,Y,Y,,S,,0,N

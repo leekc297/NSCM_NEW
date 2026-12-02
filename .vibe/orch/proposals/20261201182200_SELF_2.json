@@ -1,0 +1,29 @@
+{
+  "id": "20261201182200_SELF_2",
+  "at": "2026-12-01T18:22:00+09:00",
+  "ms": 1796116920907,
+  "source": "self",
+  "status": "pending",
+  "sig": "prereq.py 가 띄운 asisfacts run.psn 을 도중에 중지하면 doc/asisfacts 가 섞이는 것을 막음",
+  "title": "prereq.py 가 띄운 AsisFacts run.ps1 을 도중에 중지하면 Doc/asisfacts 가 섞이는 것을 막음",
+  "evidence": "2026-11-30 14:39:29 prereq.py:225 가 run.ps1 을 Doc/asisfacts 에 직접 쓰게 실행, 14:55:02 VMO 중지(events.jsonl 10234행) 뒤 INPUT_MIXED 13. orch-longrun.js 는 임시 폴더 실행 뒤 exit 0 일 때만 교체하지만 prereq.py 경로는 원본 폴더에 직접 씀",
+  "targets": [
+    "tools/Harness/verify/prereq.py"
+  ],
+  "before_after": "전: prereq.py 가 run.ps1 을 원본 outDir 로 실행, 도중 중지 때 13종 csv 만 새것. 후: 임시 outDir 로 실행하고 exit 0 일 때만 교체, 또는 중지 때 앞서 쓴 csv 를 되돌림",
+  "verify": "prereq.py 자체 시험에 도중 중지 표본 추가 뒤 facts_scan.py INPUT_MIXED 0",
+  "rollback": "prereq.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130210934_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

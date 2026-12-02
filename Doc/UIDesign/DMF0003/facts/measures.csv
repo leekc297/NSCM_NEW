@@ -1,0 +1,22 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,small_class_label_name,large_class_label_name,default_flag,user_selectable_flag,division_id,valid_yn,created_by,creation_date,last_updated_by,last_update_date,attribute1,attribute2,attribute3,attribute4,attribute5,attribute6,attribute7,attribute8,attribute9,attribute10,input_tp_cd
+DMF0003,Mkt Fcst,RMA,RMA,100,RMA,,N,Y,40,Y,songkeeho,2019-07-10 15:21:15,kdmcc14,2023-05-03 22:18:21,,,,,,,,,,,S
+DMF0003,Mkt Fcst,AS_In_Plan,AS In Plan[R+P],420,,,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2021-09-13 15:52:52,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,AS_In_Req,AS In Request[R+P],410,,,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2021-09-13 15:52:52,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,AS_Inv,AS Inv.,430,,,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,hwi1993,2021-09-13 15:52:52,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,BALANCE,Balance,270,BALANCE,,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,"40,81,82",,,,,,,,,,S
+DMF0003,Mkt Fcst,CUST_FCST,Cust. FCST[P+P],50,CUST,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,IN_TRANSIT,In-Transit(ETA),260,MKT,,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,MKT_FCST,MKT FCST[P+P],60,MKT,,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,RTF_SCP,RTF[P+P],85,RTF,,N,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,songkeeho,2018-10-12 17:56:55,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,RTF_SYS_RP,RTF[R+P],90,RTF,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,songkeeho,2019-07-12 12:21:58,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,RTF_SYS_RP_CAR,RTF[R+P] CAR,91,RTF,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,songkeeho,2019-07-12 12:21:58,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,RTF_SYS_RP_CELL,RTF[R+P] CELL,92,RTF,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,songkeeho,2019-07-12 12:21:58,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,VMI_DIO,DIO,320,VMI_DIO,,N,Y,"40,82",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,VMI_In_Plan,VMI-In Plan[R+P],280,VMI_In_Plan,,N,Y,"40,82",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,VMI_In_Req,VMI-In Request[R+P],300,VMI_In_Req,,N,Y,"40,82",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,VMI_Inv,VMI Inv.,310,VMI_Inv,,N,Y,"40,82",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,MKT_FCST_ENERGY,MKT FCST[R+P] Energy(MWH),75,MKT,,N,Y,82,Y,rosia27,2022-12-21 12:43:25,jssbae,2024-09-03 12:20:47,,,,,,,,,,,S
+DMF0003,Mkt Fcst,MKT_FCST_RP,MKT FCST[R+P],70,MKT,,Y,Y,"40,82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,greenzun,2018-07-17 13:04:45,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,MKT_FCST_RP_CAR,MKT FCST[R+P] CAR,71,MKT,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,songkeeho,2019-07-12 12:21:58,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,MKT_FCST_RP_CELL,MKT FCST[R+P] CELL,72,MKT,,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,songkeeho,2019-07-12 12:21:58,hmyong,2024-02-07 15:28:44,,,,,,,,,,,S
+DMF0003,Mkt Fcst,RTF_ENERGY,RTF[R+P] Energy(MWH),96,RTF,,N,Y,82,Y,rosia27,2021-11-30 12:44:38,jssbae,2024-09-03 12:20:47,,,,,,,,,,,S

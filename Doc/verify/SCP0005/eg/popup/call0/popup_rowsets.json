@@ -1,0 +1,22 @@
+[
+ {
+  "run": 30192,
+  "at": "2026-11-30T14:02:42.319Z",
+  "display": null,
+  "call": 0,
+  "cls": "ExcelUploadForm2",
+  "trig": "BTN:btnEaxel_Upload",
+  "account": "minyonglee1",
+  "rows": -1,
+  "body": "",
+  "url": "",
+  "title": "Excel Upload",
+  "buttons": [
+   "0 KB\n/ 10MB",
+   "OK",
+   "Cancel"
+  ],
+  "columns": [],
+  "sample": []
+ }
+]

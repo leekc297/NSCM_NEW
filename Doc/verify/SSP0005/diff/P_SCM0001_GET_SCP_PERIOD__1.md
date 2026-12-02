@@ -1,10 +1,10 @@
 # SSP0005 · SCM0001_GET_SCP_PERIOD ↔ PKG_COM0000.P_SCM0001_GET_SCP_PERIOD
 
-- 실행 2026-11-20 08:53:29 · AS-IS As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV (readOnly) · TO-BE To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 (매 호출 rollback) · 호출 원천 calls
+- 실행 2026-12-01 23:58:26 · AS-IS As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV (readOnly) · TO-BE To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 (매 호출 rollback) · 호출 원천 calls
 - **판정 PASS** — 키 없이 판정 — 전 결과셋 행 집합 완전 일치(셋1 1행 · 한쪽 전용 0) · 키 원천 (행 집합) · 키  · golden 집합 판정 COLS
-- 호출 #1 sheet=Shipment Working Day btn=GET_SCP_PERIOD user=minyonglee1 FE 응답 행 2 · 원천 Doc\verify\SSP0005\calls\_snap__snap_그리드_헤더_텍스트_모델_시트_0.json
+- 호출 #1 sheet=Shipment Working Day btn=GET_SCP_PERIOD user=cnsytchoi FE 응답 행 2 · 원천 Doc\verify\SSP0005\calls\_snap__snap_그리드_헤더_텍스트_모델_시트_0.json
 - TO-BE 인자(FE 본문): `{"fromDate": "", "offsetMonth": "", "timeZone": ""}`
-- 세션 인자(호출 로그 SCM_COM_SQL_LOG): `{"sesLangCd": "KO", "sesUserId": "minyonglee1"}` · 같은 본문의 세션 조합 7종 중 최다(140회) 사용 — 나머지 [{'sesLangCd': 'EN', 'sesUserId': 'jinhuannj'}, {'sesLangCd': 'KO', 'sesUserId': 'kijung03.kim'}, {'sesLangCd': 'EN', 'sesUserId': 'iqromoh'}]
+- 세션 인자(호출 로그 SCM_COM_SQL_LOG): `{"sesLangCd": "KO", "sesUserId": "minyonglee1"}` · 같은 본문의 세션 조합 14종 중 최다(50회) 사용 — 나머지 [{'sesLangCd': 'KO', 'sesUserId': 'kijung03.kim'}, {'sesLangCd': 'KO', 'sesUserId': 'bindy122678'}, {'sesLangCd': 'KO', 'sesUserId': 'brightboy'}]
 - AS-IS 인자(번역): `{"p_from_date": "", "p_offset_month": "", "p_timezone": ""}`
 
 ### 결과셋 1  As-is 1행 ↔ To-Be O_RC1 1행

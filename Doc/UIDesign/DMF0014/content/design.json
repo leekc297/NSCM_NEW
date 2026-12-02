@@ -1,0 +1,1082 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0014.png",
+   "title": "Excel Upload 팝업을 연 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.899,
+     "y": 0.197,
+     "name": "조회 조건, Search",
+     "desc": [
+      "조회 조건 영역의 오른쪽 일부",
+      "Search(F5), 조건 펼침 버튼"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.172,
+     "y": 0.226,
+     "name": "Excel File",
+     "desc": [
+      "클립 아이콘으로 파일을 고름",
+      "크기 제한 10MB 표시"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.753,
+     "y": 0.226,
+     "name": "OK, Cancel",
+     "desc": [
+      "OK 는 검증 전이라 비활성",
+      "Cancel 은 팝업을 닫음"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.219,
+     "y": 0.305,
+     "name": "Upload Result",
+     "desc": [
+      "Success, Error, Total 건수"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.209,
+     "y": 0.38,
+     "name": "Error Detail",
+     "desc": [
+      "오류 행 그리드",
+      "올리기 전에는 No 제목만 있음"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.823,
+     "y": 0.164,
+     "name": "팝업 닫기",
+     "desc": [
+      "오른쪽 위 X"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.993,
+     "y": 0.245,
+     "name": "공통 버튼",
+     "desc": [
+      "Condition(F6), Reset Condition(F10), Excel 아이콘",
+      "왼쪽 버튼은 팝업에 가림"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.866,
+     "y": 0.285,
+     "name": "기간 컬럼 제목",
+     "desc": [
+      "윗줄 주차(W01), 아랫줄 시작일(20260101)",
+      "식별 컬럼은 팝업에 가림"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "Project 팝업",
+   "entry": "Project 칸의 돋보기 버튼. 81 계열, 82 만 열림",
+   "desc": [
+    "Div, Team, End Customer, Sales Site, Project 조건을 넘김. Team, 고객, Site 가 비면 ALL",
+    "고른 Project 코드를 쉼표로 이어 Project 칸에 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP003"
+   ],
+   "name": "Model 팝업",
+   "entry": "Model/Nickname 칸의 돋보기 버튼",
+   "desc": [
+    "Project 팝업 조건에 Model 과 사용 품목 Y 를 더해 넘김",
+    "고른 Model 을 쉼표로 이어 Model/Nickname 칸에 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP004"
+   ],
+   "name": "Excel Upload 팝업",
+   "entry": "Excel Upload 버튼",
+   "desc": [
+    "Excel File, OK, Cancel, Upload Result, Error Detail",
+    "Error Detail 은 Row, 식별 컬럼 13개, 오류 내용(MESSAGE_TEXT) 을 보여줌",
+    "Error Detail 제목은 식별 컬럼과 같으나 Customs Handbook* 만 DOM/EXP* 로 나옴"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Div",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "저장한 조회 조건, 없으면 로그인 Division, 그것도 없으면 40",
+   "source": "FilterMyDivision",
+   "behavior": "바꾸면 하위 조건을 비우고 Bucket 을 WEEKLY 로 되돌리며 그리드를 비움"
+  },
+  {
+   "place": "기본",
+   "name": "Team",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterTeambyDivision",
+   "behavior": "Div 로 좁힘. 바꾸면 End Customer 이하 조건을 비우고 Bucket 을 WEEKLY 로 되돌림. 그리드는 그대로 둠"
+  },
+  {
+   "place": "기본",
+   "name": "End Customer",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterEndCustomerByDivision",
+   "behavior": "Div, Team 으로 좁힘. 바꾸면 Sales Site 를 비움. 40 은 Project Code"
+  },
+  {
+   "place": "기본",
+   "name": "Sales Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterSiteByEndCustomer",
+   "behavior": "Div, End Customer 로 좁힘. 고객을 고르지 않으면 고객 목록 전체로 좁힘"
+  },
+  {
+   "place": "기본",
+   "name": "Plant Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "FilterFromSiteByDivision",
+   "behavior": "Div 로 좁힘. 81 계열, 82 가 아니면 잠금"
+  },
+  {
+   "place": "기본",
+   "name": "Project",
+   "type": "입력 + 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "Project 팝업",
+   "behavior": "값이 2개 이상이면 쉼표로 이음. ! 로 시작하면 제외 조건. 81 계열, 82 가 아니면 잠금"
+  },
+  {
+   "place": "기본",
+   "name": "Period",
+   "type": "기간",
+   "required": true,
+   "default": "오늘~6개월 뒤가 속한 주의 첫날~마지막 날",
+   "source": "PR_GET_DAY_RANGE",
+   "behavior": "시작일이 종료일보다 늦거나 2년을 넘으면 조회, Excel Form 을 멈춤. 저장한 기간이 있으면 그 값을 씀"
+  },
+  {
+   "place": "기본",
+   "name": "Bucket",
+   "type": "콤보(단일)",
+   "required": true,
+   "default": "WEEKLY",
+   "source": "BucketType",
+   "behavior": "DAILY, WEEKLY, MONTHLY. 바꿔도 그리드는 Search 를 눌러야 바뀜"
+  },
+  {
+   "place": "펼침",
+   "name": "Model/Nickname",
+   "type": "입력 + 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "Model 팝업",
+   "behavior": "입력 방법은 Project 와 같음. ITEM_ID 로 거름"
+  },
+  {
+   "place": "펼침",
+   "name": "Customer Handbook",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "빈 값(전체)",
+   "source": "DOM_EXP",
+   "behavior": "ALL 과 DOM/EXP 코드에서 1개 선택"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열림",
+   "trigger": "메뉴 Customer FCST Upload",
+   "when": "메뉴 권한",
+   "checks": [],
+   "steps": [
+    "이전 조회 결과와 저장 대상을 비움",
+    "저장한 조회 조건이 있으면 채움. 잘못된 Bucket, 기간은 버림",
+    "컬럼 메타를 전체용, Div 용으로 나눠 받음. 전체용은 Excel Form 에 씀",
+    "저장한 기간이 없으면 기본 기간을 1번 넣음",
+    "버튼 권한으로 Search, Save, Excel Form, Excel Upload 표시를 정함",
+    "SAVE 권한이 없으면 그리드를 잠금"
+   ],
+   "proc": [
+    "PR_GET_DAY_RANGE"
+   ],
+   "result": [
+    "조회 조건과 빈 그리드 표시. 자동으로 조회하지 않음"
+   ],
+   "diff": "DM Viewer, SSP ADMIN 은 Save 없음",
+   "ids": [
+    "TB009"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "Div 변경",
+   "trigger": "Div 콤보 선택",
+   "when": "저장 안 한 변경이 없거나 확인을 누른 때",
+   "checks": [
+    {
+     "msg": [
+      "MSG00704"
+     ],
+     "cond": "Div 를 바꿀 때 저장 안 한 변경이 있음",
+     "action": "취소하면 이전 Div 유지. 확인하면 변경을 버림"
+    }
+   ],
+   "steps": [
+    "Team, End Customer, Sales Site, Plant Site, Project, Model, Customer Handbook 을 비움",
+    "Bucket 을 WEEKLY 로 되돌림. Period 는 그대로 둠",
+    "조회 결과, 기간 컬럼, 저장 대상을 비움",
+    "새 Div 의 컬럼 메타를 받음"
+   ],
+   "proc": [],
+   "result": [
+    "빈 그리드 표시"
+   ],
+   "diff": "81 계열, 82 외에는 Plant Site, Project 를 잠금",
+   "ids": [
+    "TE007",
+    "TE019"
+   ]
+  },
+  {
+   "category": "화면 열림",
+   "name": "그 밖의 조회 조건 변경",
+   "trigger": "Div 외 조건 선택, 입력",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Team: End Customer, Sales Site, Plant Site, Project, Model, Customer Handbook 을 비우고 Bucket 을 WEEKLY 로 되돌림",
+    "End Customer: Sales Site 를 비움",
+    "나머지 조건: 값만 바꿈"
+   ],
+   "proc": [],
+   "result": [
+    "그리드는 Search 를 눌러야 바뀜"
+   ],
+   "diff": "",
+   "ids": [
+    "TE005",
+    "TE008",
+    "TE010",
+    "TE011"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회",
+   "trigger": "Search(F5) 버튼",
+   "when": "버튼 권한 SEARCH, 조회 중이 아님",
+   "checks": [
+    {
+     "msg": [
+      "MSG00704"
+     ],
+     "cond": "조회할 때 저장 안 한 변경이 있음",
+     "action": "취소하면 조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "Div 가 빔",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "Period 시작일이 종료일보다 늦음",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "Period 가 2년을 넘음",
+     "action": "조회하지 않음"
+    },
+    {
+     "ids": [
+      "TR001",
+      "TR005"
+     ],
+     "cond": "조회 프로그램 오류",
+     "action": "오류 내용을 기록하고 오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "빈 복수 조건은 ALL 로 보냄",
+    "기간 제목 조회로 Bucket 별 기간 컬럼을 만듦",
+    "MEASURE_GROUP 이 CUST_FCST 인 행을 조회 조건과 사용자 Division 권한으로 거름",
+    "DMF0007 에 Upload Bucket 이 같고 VALID_YN 이 Y 인 Measure 만 남김",
+    "시작일이 속한 주 첫날부터 종료일까지 수량을 Bucket 별로 더함",
+    "GET_ADMIN_GROUP 그룹이거나 품목 담당 팀이 사용자 팀에 있으면 EDIT_FLAG 를 Y 로 줌",
+    "Division, Sales Site, Plant Site, Customer Project, Customer Model 순으로 정렬"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_GET_CUST_FCST_UPLOAD_DATA",
+    "PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE"
+   ],
+   "result": [
+    "조회 결과와 건수 표시",
+    "EDIT_FLAG Y 행의 수량 칸을 노란색으로 표시",
+    "DAILY 제목 SAT 파란색, SUN 빨간색"
+   ],
+   "diff": "Customer Model 은 82 에서 표시하지 않음",
+   "ids": [
+    "TB006",
+    "TB010",
+    "TE006",
+    "TE013",
+    "TE018"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "기간 수량 입력",
+   "trigger": "기간 칸 입력",
+   "when": "SAVE 권한, EDIT_FLAG 가 Y 인 행",
+   "checks": [
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "식별 값 10개 중 빈 값이 있거나 81 의 Plant Site 가 빔",
+     "action": "컬럼 이름을 알림. 입력한 값은 남음"
+    }
+   ],
+   "steps": [
+    "식별 컬럼과 EDIT_FLAG 가 Y 가 아닌 행은 입력을 막음",
+    "입력을 끝내면 식별 값 10개, Plant Site 순으로 확인함",
+    "바뀐 칸을 저장 대상으로 기록함"
+   ],
+   "proc": [],
+   "result": [
+    "수정 행으로 표시"
+   ],
+   "diff": "Plant Site 는 Division 이 81 일 때만 필수. 81_HM 등은 확인하지 않음",
+   "ids": [
+    "TE014",
+    "TE015",
+    "TE020"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "수량 저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE",
+   "checks": [
+    {
+     "ids": [
+      "TM010"
+     ],
+     "cond": "조회 또는 저장이 끝나지 않음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM004"
+     ],
+     "cond": "바뀐 행에 빈 식별 값이 있음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TM005"
+     ],
+     "cond": "바뀐 기간 칸이 없음",
+     "action": "저장하지 않음"
+    },
+    {
+     "ids": [
+      "TR003"
+     ],
+     "cond": "저장 프로그램 오류",
+     "action": "오류 문구를 띄움. 다시 조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM012"
+     ],
+     "cond": "오류 문구가 없는 저장 실패",
+     "action": "다시 조회하지 않음"
+    },
+    {
+     "ids": [
+      "TM011"
+     ],
+     "cond": "저장 성공",
+     "action": "다시 조회함"
+    }
+   ],
+   "steps": [
+    "입력 중인 칸을 끝내고 바뀐 기간 칸마다 1건을 만듦",
+    "빈 칸은 0, 소수는 버려서 보냄. 저장 확인은 묻지 않음",
+    "같은 11개 키의 DM_PLN_CUSTOMER_PSI 행을 지우고 다시 넣음. BATCH_RESULT 는 UI",
+    "UI 행의 최소~최대 일자 사이 행도 UI 로 바꿈",
+    "DM_PLN_CUSTOMER_PSI_H 에 이력을 넣음",
+    "MKT FCST 반영을 부르고 확정함"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_SAVE_CUST_FCST_UPLOAD_DATA"
+   ],
+   "result": [
+    "DM_PLN_CUSTOMER_PSI, 이력, DM_PLN_MKT_FCST 반영",
+    "같은 조건으로 다시 조회"
+   ],
+   "diff": "40 도 40 외 반영 프로그램을 부름",
+   "ids": [
+    "TB005"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "MKT FCST 반영(40 외)",
+   "trigger": "수량 저장, 업로드 저장",
+   "when": "업로드는 Division 40 외. 수량 저장은 전체 Division",
+   "checks": [
+    {
+     "ids": [
+      "TR006",
+      "TR007"
+     ],
+     "cond": "매핑, CUST_FCST 생성 프로그램 오류",
+     "action": "오류를 기록하고 저장 프로그램으로 올림"
+    },
+    {
+     "text": "Project_code OR Item_ID 가 존재하지 않습니다.",
+     "cond": "Project 또는 품목이 NULL",
+     "action": "되돌리고 정상 종료함. 문구는 화면에 띄우지 않음"
+    }
+   ],
+   "steps": [
+    "BATCH_RESULT 가 UI 인 CUST_FCST 행 전체를 읽음",
+    "DMF0007 최신 PLAN_WEEK 에서 Upload Bucket 을 찾음",
+    "Project, 품목은 DMF0006 고객 모델에서 찾고 없으면 SCM_MST_SITE_ITEM 에서 찾음",
+    "품목 분류의 단위로 수량을 환산함. 환산값이 없으면 원래 수량",
+    "DM_MST_BUCKET_CONVERSION 요일로 나누고 나머지는 마지막 일자에 더함. 요일이 없으면 DEFAULT_BUCKET_DAY",
+    "DAILY 는 나누지 않음",
+    "BATCH_RESULT 를 SPLIT_COMPLETED 또는 UPLOAD_COMPLETED 로 바꿈",
+    "이번 주 월요일 이후이고 사용 기간에 든 일자를 DM_PLN_MKT_FCST 에 씀. 있으면 덮어씀",
+    "Division 별로 이번 주 월요일 이후 CUST_FCST 를 지우고 Customer Fcst, CUST_FCST_EDI 합으로 다시 만듦"
+   ],
+   "proc": [],
+   "result": [
+    "DM_PLN_MKT_FCST 반영"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "저장",
+   "name": "MKT FCST 반영(40 업로드)",
+   "trigger": "업로드 저장",
+   "when": "업로드 첫 행의 Division 이 40",
+   "checks": [
+    {
+     "text": "ERR_RTN: - Save verify failed (inserted={건수}, persisted={건수})",
+     "cond": "반영 중 오류로 전체가 되돌려져 남은 행이 0건",
+     "action": "오류를 기록만 하므로 업로드 저장에서 이 문구를 띄움"
+    }
+   ],
+   "steps": [
+    "Division 40 의 BATCH_RESULT UI 행을 읽음",
+    "품목은 고객 모델에서 찾음. Project 는 IM 으로 씀",
+    "40 외 반영과 같은 기준으로 수량을 나눔",
+    "파일 기간 전체를 DM_PLN_MKT_FCST 에 씀",
+    "올린 조합의 이번 주 월요일 이후 CUST_FCST 를 다시 만듦"
+   ],
+   "proc": [],
+   "result": [
+    "Division 40 의 MKT FCST 수량 갱신"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "Excel Form",
+   "trigger": "Excel Form 버튼",
+   "when": "버튼 권한 FORM_DATA. 조회하지 않아도 됨",
+   "checks": [
+    {
+     "ids": [
+      "TM001"
+     ],
+     "cond": "Div 가 빔",
+     "action": "내려받지 않음"
+    },
+    {
+     "ids": [
+      "TM002"
+     ],
+     "cond": "시작일이 종료일보다 늦음",
+     "action": "내려받지 않음"
+    },
+    {
+     "ids": [
+      "TM003"
+     ],
+     "cond": "기간이 2년을 넘음",
+     "action": "내려받지 않음"
+    },
+    {
+     "ids": [
+      "TM009"
+     ],
+     "cond": "기간 제목 조회 실패, 컬럼 메타 없음, 파일 만들기 실패",
+     "action": "조회 실패는 프로그램 문구가 있으면 그 문구를 띄움"
+    },
+    {
+     "ids": [
+      "TR005"
+     ],
+     "cond": "기간 제목 조회 프로그램 오류",
+     "action": "오류를 돌려줌"
+    }
+   ],
+   "steps": [
+    "현재 Period, Bucket 으로 기간 제목을 조회함",
+    "식별 컬럼 13개 뒤에 기간 시작일(YYYYMMDD)을 제목으로 붙임",
+    "식별 컬럼은 Division 과 관계없는 전체 컬럼 메타를 씀",
+    "기간은 187칸까지. 넘는 칸은 안내 없이 버림",
+    "데이터 행 없이 제목 1줄만 내려받음"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_GET_SPREAD_TITLE"
+   ],
+   "result": [
+    "DMF0014_Template 엑셀 파일 내려받기"
+   ],
+   "diff": "82 도 Customer Model* 을 넣음",
+   "ids": [
+    "TB003",
+    "TB010"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "name": "파일 선택과 양식 확인",
+   "trigger": "Excel Upload 버튼, Excel File 선택",
+   "when": "버튼 권한 UPLOAD. 파일은 xlsx, xls 1개",
+   "checks": [
+    {
+     "text": "이미 업로드된 파일이 있습니다. 기존 파일을 삭제한 후 다시 업로드해 주세요.",
+     "cond": "파일을 2개 이상 고름",
+     "action": "기존 파일만 남김"
+    },
+    {
+     "text": "엑셀 파일에 업로드할 데이터가 존재하지 않습니다.",
+     "cond": "데이터 행이 없거나 값이 전부 빔",
+     "action": "검증을 멈춤"
+    },
+    {
+     "text": "Invalid Column Header Title",
+     "cond": "등록한 제목 중 파일에 없는 제목이 있음",
+     "action": "없는 제목을 알리고 검증을 멈춤"
+    },
+    {
+     "text": "Invalid Excel Form.",
+     "cond": "앞 13개 제목의 순서, 이름이 등록값과 다름",
+     "action": "데이터 행 전체를 오류로 적고 뒤 검증을 하지 않음"
+    },
+    {
+     "msg": [
+      "MSG00618"
+     ],
+     "cond": "오류 문구가 없는 업로드 실패",
+     "action": "결과를 표시하지 않음"
+    },
+    {
+     "ids": [
+      "TR004"
+     ],
+     "cond": "검증 프로그램 오류",
+     "action": "오류 문구를 띄움"
+    },
+    {
+     "msg": [
+      "MSG00659"
+     ],
+     "cond": "검증이 끝남",
+     "action": "Upload Result 와 Error Detail 을 표시함"
+    }
+   ],
+   "steps": [
+    "파일을 고르면 바로 검증함. 파일을 바꾸면 이전 결과를 지움",
+    "서버가 파일 제목을 SCM_ADM_EXCEL_COLUMNS 등록 제목과 비교함",
+    "행을 SCM_ADM_EXCEL_UPLOAD 에 넣고 검증 프로그램을 mode 0 으로 부름",
+    "본인의 이전 업로드 행을 지우고 마지막 제목 행 뒤만 남김",
+    "Division 이 비었거나 TOTAL 인 행은 건너뜀",
+    "제목이 맞으면 행 검증을 함"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD"
+   ],
+   "result": [
+    "Success, Error, Total 건수 표시",
+    "오류 행을 Error Detail 에 표시"
+   ],
+   "diff": "",
+   "ids": [
+    "TB007"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "name": "업로드 행 검증(식별 값)",
+   "trigger": "파일 선택과 양식 확인 통과",
+   "when": "제목이 맞는 파일",
+   "checks": [
+    {
+     "text": "Duplication Key",
+     "cond": "식별 값 10개가 같은 행이 2건 이상",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Division",
+     "cond": "사용 중 Division 코드, 이름이 아님",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Sales Site",
+     "cond": "Division 의 사용 중 Site 가 아님",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Plant Site",
+     "cond": "81 이고 사용 중 Site 가 아님",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Customer Model",
+     "cond": "고객 모델에도 SCM_MST_SITE_ITEM 에도 없음(40 외)",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Project",
+     "cond": "Site 의 사용 중 Project 가 아니거나 빔(40 외)",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Model",
+     "cond": "Site, Project 의 사용 중 품목이 아니거나 품목 마스터에 없음(40 외)",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Customs Handbook",
+     "cond": "DOM/EXP 코드에 없음(40 외)",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Incoterms",
+     "cond": "INCOTERMS 코드에 없음",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid FCST Type",
+     "cond": "SALES_TYPE_CODE 코드와 설명에 없음",
+     "action": "그 행을 오류로 적음"
+    }
+   ],
+   "steps": [
+    "한 종류에서 오류가 나도 끝까지 확인하고 행에 문구를 / 로 이어 적음",
+    "문구 뒤에 [제목: 입력값] 을 붙임",
+    "Division, Sales Site 가 틀린 행은 그 뒤 Site 관련 확인을 하지 않음",
+    "Division 이름은 코드로, FCST Type 이름은 코드로 바꿈"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD"
+   ],
+   "result": [
+    "오류 문구를 Error Detail 에 표시"
+   ],
+   "diff": "40 여부는 첫 데이터 행의 Division 으로 정함",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "업로드 행 검증(Measure, 수량)",
+   "trigger": "업로드 행 검증(식별 값) 다음",
+   "when": "제목이 맞는 파일",
+   "checks": [
+    {
+     "text": "Invalid Measure Group",
+     "cond": "CUST_FCST 가 아님",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Measure",
+     "cond": "Site, Measure 가 DMF0007 사용 기준에 없음",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Measure Upload Bucket",
+     "cond": "파일 일자 간격의 Bucket 이 DMF0007 과 다름",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Upload UOM",
+     "cond": "UPLOAD_UOM_TYPE_CODE 코드에 없음",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Measure Upload UOM",
+     "cond": "DMF0007 의 Upload UOM 과 다름",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Please Input QTY",
+     "cond": "기간 칸 값이 숫자가 아님",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "Invalid Decimal",
+     "cond": "기간 칸 값에 소수가 있음",
+     "action": "그 행을 오류로 적음"
+    },
+    {
+     "text": "At least one value is required in {첫 기간} ~ {마지막 기간}.",
+     "cond": "행의 기간 칸이 전부 빔",
+     "action": "그 행을 오류로 적음"
+    }
+   ],
+   "steps": [
+    "2, 3번째 일자 간격이 1일이면 DAILY, 7일이면 WEEKLY, 그 외 MONTHLY 로 봄",
+    "빈 기간 칸은 오류로 보지 않음",
+    "한 행의 수량 오류는 30칸까지 적고 나머지는 건수로 적음",
+    "오류가 없는 행은 SUCCESS 로 바꿈",
+    "기간 칸이 전부 빈 SUCCESS 행을 서버가 오류로 바꿈"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD"
+   ],
+   "result": [
+    "Error 0 이면 OK 활성"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "업로드 저장",
+   "trigger": "Excel Upload 팝업 OK 버튼",
+   "when": "검증 완료, Error 0",
+   "checks": [
+    {
+     "msg": [
+      "MSG00152"
+     ],
+     "cond": "Success 가 0건",
+     "action": "저장하지 않음"
+    },
+    {
+     "text": "ERR_RTN: - Validation Check",
+     "cond": "저장할 때 오류 행이 남아 있음",
+     "action": "저장하지 않음"
+    },
+    {
+     "msg": [
+      "MSG00618"
+     ],
+     "cond": "오류 문구가 없는 저장 실패",
+     "action": "팝업을 닫지 않음"
+    },
+    {
+     "ids": [
+      "TR004"
+     ],
+     "cond": "저장 프로그램 오류",
+     "action": "전체를 되돌리고 오류를 돌려줌"
+    },
+    {
+     "msg": [
+      "MSG00606"
+     ],
+     "cond": "업로드 저장 성공",
+     "action": "팝업을 닫고 화면을 다시 조회함"
+    }
+   ],
+   "steps": [
+    "저장 확인은 묻지 않음",
+    "업로드 프로그램을 mode 1 로 부름",
+    "파일 최소~최대 일자에서 9개 키가 같은 CUST_FCST 행을 지움",
+    "값이 있는 칸만 DM_PLN_CUSTOMER_PSI 에 넣음. DMF0007 사용 기간이 아닌 칸은 0",
+    "Division 에 따라 MKT FCST 반영을 부르고 확정함",
+    "저장한 행이 0건이거나 남은 행이 0건이면 실패로 돌려줌"
+   ],
+   "proc": [
+    "PKG_DMF0014.P_DMF0014_CUST_FCST_EXCEL_UPLOAD"
+   ],
+   "result": [
+    "DM_PLN_CUSTOMER_PSI, DM_PLN_MKT_FCST 반영",
+    "조회한 상태면 다시 조회. 이력은 쓰지 않음"
+   ],
+   "diff": "",
+   "ids": [
+    "TB008",
+    "TE021",
+    "TE022"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "name": "업로드 취소",
+   "trigger": "Cancel 버튼, 팝업 닫기",
+   "when": "",
+   "checks": [
+    {
+     "msg": [
+      "MSG00684"
+     ],
+     "cond": "검증이 끝났고 Error 0 인데 저장하지 않음",
+     "action": "취소하면 팝업 유지"
+    }
+   ],
+   "steps": [
+    "고른 파일과 검증 결과를 지우고 닫음"
+   ],
+   "proc": [],
+   "result": [
+    "화면을 다시 조회하지 않음"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "엑셀",
+   "name": "Excel Download",
+   "trigger": "Excel 아이콘",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "그리드를 공통 다운로드로 내려받음",
+    "파일 이름은 Customer-Fcst-Upload"
+   ],
+   "proc": [],
+   "result": [
+    "그리드 엑셀 파일 내려받기"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "팝업",
+   "name": "Project 선택",
+   "trigger": "Project 칸의 돋보기 버튼",
+   "when": "Div 가 81 계열 또는 82",
+   "checks": [],
+   "steps": [
+    "현재 조회 조건을 넘겨 Project 팝업을 엶",
+    "고른 값을 Project 칸에 넣음"
+   ],
+   "proc": [],
+   "result": [
+    "Project 조건 변경. 다른 조건은 그대로 둠"
+   ],
+   "diff": "그 외 Division 은 버튼을 잠금",
+   "ids": [
+    "TE009"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "Model 선택",
+   "trigger": "Model/Nickname 칸의 돋보기 버튼",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "현재 조회 조건과 사용 품목 Y 를 넘겨 Model 팝업을 엶",
+    "고른 값을 Model/Nickname 칸에 넣음"
+   ],
+   "proc": [],
+   "result": [
+    "Model/Nickname 조건 변경"
+   ],
+   "diff": "",
+   "ids": [
+    "TE012"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "정렬, 필터",
+   "trigger": "Sort(F3), Filter(F4) 버튼",
+   "when": "고른 컬럼 있음",
+   "checks": [],
+   "steps": [
+    "Sort: 고른 컬럼의 제목 클릭 정렬을 켜거나 끔. 기간 컬럼도 켤 수 있는지는 미확인",
+    "Filter: 고른 컬럼의 필터를 켜거나 끔"
+   ],
+   "proc": [],
+   "result": [
+    "필터를 걸면 그리드를 다시 그림"
+   ],
+   "diff": "",
+   "ids": [
+    "TE017"
+   ]
+  },
+  {
+   "category": "화면 공통",
+   "name": "조회 조건 저장, 초기화",
+   "trigger": "Condition(F6), Reset Condition(F10) 버튼",
+   "when": "",
+   "checks": [
+    {
+     "msg": [
+      "MSG00010"
+     ],
+     "cond": "조회 조건 저장 성공",
+     "action": "다음에 화면을 열 때 복원함"
+    },
+    {
+     "msg": [
+      "MSG00009"
+     ],
+     "cond": "Reset Condition 을 누름",
+     "action": "확인하면 저장한 조건을 지움"
+    },
+    {
+     "msg": [
+      "MSG00011"
+     ],
+     "cond": "초기화 완료 또는 조건 저장 실패",
+     "action": "문구만 띄움"
+    }
+   ],
+   "steps": [
+    "Condition: 현재 조회 조건을 사용자별로 저장함",
+    "Reset Condition: 저장한 조건만 지움. 현재 화면 조건과 그리드는 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "화면을 다시 열 때 적용"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {
+  "TE001": "쓰지 않는 Excel Form 팝업의 칸 색",
+  "TE002": "쓰지 않는 Excel Form 팝업의 조회",
+  "TE003": "쓰지 않는 Excel Form 팝업의 내려받기",
+  "TE004": "쓰지 않는 Excel Form 팝업의 닫기",
+  "TE016": "제목 높이 48px 유지. 사용자가 하는 동작이 아님",
+  "TP001": "Excel Form 버튼이 바로 내려받기로 바뀌어 열지 않음",
+  "TB001": "Delete 버튼을 표시하지 않음. 버튼 메타와 권한만 남음",
+  "TB004": "Insert 버튼을 표시하지 않음. 버튼 메타와 권한만 남음",
+  "TB002": "Excel 아이콘은 공통 기능이라 이 버튼 권한을 보지 않음",
+  "TM006": "저장 확인을 묻지 않아 쓰는 곳 없음",
+  "TM007": "Insert 버튼이 없어 쓰는 곳 없음",
+  "TM008": "업로드 완료 문구는 MSG00606 을 씀",
+  "TR002": "FORM_DATA 조회를 부르지 않음",
+  "PKG_DMF0014.P_DMF0014_GET_EXCEL_FORM_DATA": "Excel Form 은 기간 제목 조회를 씀. FORM_DATA 는 버튼 표시 권한으로만 쓰임"
+ },
+ "grids": {
+  "FCST Upload": {
+   "title": "Customer FCST Upload",
+   "summary": [
+    "1행 = 식별 값 13개와 담당 팀이 같은 고객 FCST 1건",
+    "왼쪽은 식별 컬럼, 오른쪽은 Bucket 별 기간 컬럼. 제목 2줄",
+    "기간 컬럼 이름은 D_ 뒤에 시작일 8자리. 컬럼 메타에 없고 조회할 때 만듦",
+    "기간 윗줄은 DAILY 요일, WEEKLY 주차, MONTHLY 월 이름. 아랫줄은 시작일",
+    "기간 칸은 정수, 오른쪽 맞춤, 너비 100. EDIT_FLAG 가 Y 인 행만 입력",
+    "행 추가, 삭제 없음",
+    "Division, Sales Site, Plant Site, Customer Project, Measure 는 고정 컬럼 메타",
+    "콤보가 등록된 컬럼은 이름으로 표시하고 코드로 저장함. 등록값은 미확인"
+   ],
+   "groups": [
+    {
+     "name": "Division, Site",
+     "edit": "입력 불가",
+     "columns": [
+      "DIVISION_ID",
+      "SCM_SITE_ID",
+      "PLANT_SITE_ID"
+     ],
+     "rule": "수량을 고칠 때 값이 있어야 함. Plant Site 는 81 만"
+    },
+    {
+     "name": "고객",
+     "edit": "입력 불가",
+     "columns": [
+      "CUSTOMER_PROJECT_CODE",
+      "CUSTOMER_MODEL"
+     ],
+     "rule": "업로드할 때 고객 모델 또는 SCM_MST_SITE_ITEM 으로 확인함"
+    },
+    {
+     "name": "거래 조건",
+     "edit": "입력 불가",
+     "columns": [
+      "INCOTERMS",
+      "FCST_TYPE",
+      "DOM_EXP"
+     ],
+     "rule": "업로드할 때 공통 코드로 확인함"
+    },
+    {
+     "name": "Measure, 단위",
+     "edit": "입력 불가",
+     "columns": [
+      "MEASURE_GROUP",
+      "MEASURE",
+      "UPLOAD_UOM"
+     ],
+     "rule": "DMF0007 기준과 맞아야 업로드됨"
+    },
+    {
+     "name": "품목",
+     "edit": "입력 불가",
+     "columns": [
+      "PROJECT_CODE",
+      "ITEM_ID"
+     ],
+     "rule": "수량을 고칠 때 필수로 보지 않음. 사용자가 표시 여부를 고를 수 있음"
+    }
+   ],
+   "notes": {
+    "DIVISION_ID": "코드로 표시",
+    "CUSTOMER_MODEL": "82 는 표시하지 않음. 필수 확인은 함",
+    "DOM_EXP": "제목 Customs Handbook*",
+    "MEASURE_GROUP": "CUST_FCST 만 조회됨",
+    "PROJECT_CODE": "40 외 반영 때 고객 모델의 값으로 바뀜. 40 업로드는 반영 뒤 빈 값",
+    "ITEM_ID": "40 외 반영 때 고객 모델의 값으로 바뀜"
+   },
+   "unused": ""
+  }
+ }
+}

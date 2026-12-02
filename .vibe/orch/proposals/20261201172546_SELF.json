@@ -1,0 +1,29 @@
+{
+  "id": "20261201172546_SELF",
+  "at": "2026-12-01T17:25:46+09:00",
+  "ms": 1796113546791,
+  "source": "self",
+  "status": "pending",
+  "sig": "화면 대응표 asis_id 신규 를 as is id 로 돌려줌",
+  "title": "화면 대응표 asis_id '신규' 를 AS-IS ID 로 돌려줌",
+  "evidence": "ui_design.py asis_id_of 101행은 asis_id 가 화면ID 와 같을 때만 신규로 봄. 2026-12-01 17:24:45 출력 '[확인 목록] SYS0022 ... AS-IS 신규 연결 확인 필요'",
+  "targets": [
+    "tools/Docs/ui_design.py"
+  ],
+  "before_after": "asis_id '신규' 를 ID 로 반환 → 빈 값과 'AS-IS 대응 화면 없음(신규 화면)' 반환",
+  "verify": "asis_id_of('SYS0022') 반환값 확인, python tools/Docs/ui_design.py selftest",
+  "rollback": "tools/Docs/ui_design.py 의 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130161441_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

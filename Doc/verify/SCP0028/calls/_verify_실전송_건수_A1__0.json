@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 355,
-  "at": "2026-11-24T18:06:24.109Z",
-  "user": "candoism",
+  "dur": 238,
+  "at": "2026-12-01T13:49:03.094Z",
+  "user": "minyonglee1",
   "test": "실전송 건수(A1)"
  }
 ]

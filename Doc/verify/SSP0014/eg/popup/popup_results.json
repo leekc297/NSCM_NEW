@@ -14,11 +14,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:37:46.230Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -35,11 +35,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:638 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -56,11 +56,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -77,11 +77,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -95,14 +95,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -120,11 +120,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -141,11 +141,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.336Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -162,11 +162,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.337Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -184,11 +184,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.337Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -206,11 +206,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:37:46.231Z",
+  "at": "2026-12-01T11:45:23.337Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -227,13 +227,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 3건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 3건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:37:46.377Z",
+  "at": "2026-12-01T11:45:23.619Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -251,11 +251,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:37:46.378Z",
+  "at": "2026-12-01T11:45:23.619Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -273,11 +273,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:37:46.378Z",
+  "at": "2026-12-01T11:45:23.619Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -295,11 +295,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:37:48.631Z",
+  "at": "2026-12-01T11:45:25.909Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -315,13 +315,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:37:57.337Z",
+  "at": "2026-12-01T11:45:34.177Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -338,11 +338,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:37:57.337Z",
+  "at": "2026-12-01T11:45:34.177Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -359,11 +359,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:37:57.716Z",
+  "at": "2026-12-01T11:45:34.554Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -380,11 +380,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:37:57.718Z",
+  "at": "2026-12-01T11:45:34.556Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -403,11 +403,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:38:01.847Z",
+  "at": "2026-12-01T11:45:38.589Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -423,14 +423,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:38:01.847Z",
+  "at": "2026-12-01T11:45:38.589Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -449,11 +449,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:38:03.970Z",
+  "at": "2026-12-01T11:45:40.634Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -471,11 +471,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:38:05.937Z",
+  "at": "2026-12-01T11:45:42.664Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -494,11 +494,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:38:07.950Z",
+  "at": "2026-12-01T11:45:44.651Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -512,14 +512,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:38:10.450Z",
+  "at": "2026-12-01T11:45:46.808Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -537,11 +537,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:38:10.450Z",
+  "at": "2026-12-01T11:45:46.808Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -559,11 +559,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:38:10.450Z",
+  "at": "2026-12-01T11:45:46.808Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -581,11 +581,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:38:10.450Z",
+  "at": "2026-12-01T11:45:46.808Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -602,11 +602,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:38:10.450Z",
+  "at": "2026-12-01T11:45:46.808Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -623,11 +623,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:38:10.450Z",
+  "at": "2026-12-01T11:45:46.808Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -645,11 +645,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:38:11.428Z",
+  "at": "2026-12-01T11:45:47.657Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -666,11 +666,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:38:12.158Z",
+  "at": "2026-12-01T11:45:48.337Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -688,11 +688,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:38:13.109Z",
+  "at": "2026-12-01T11:45:49.261Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -710,11 +710,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:38:14.125Z",
+  "at": "2026-12-01T11:45:50.063Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -731,11 +731,11 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-24T16:38:14.974Z",
+  "at": "2026-12-01T11:45:50.934Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -752,11 +752,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:38:27.523Z",
+  "at": "2026-12-01T11:46:02.305Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -771,13 +771,13 @@
   ],
   "result": "PASS",
   "expected": "Close → 칸 값 유지",
-  "actual": "Close 닫힘 · 칸 'luping' → 'luping'",
+  "actual": "Close 닫힘 · 칸 'eunjin.choi' → 'eunjin.choi'",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:38:28.496Z",
+  "at": "2026-12-01T11:46:03.211Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -794,13 +794,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:38:30.358Z",
+  "at": "2026-12-01T11:46:04.732Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -815,13 +815,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 'luping' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 'eunjin.choi' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:638",
-  "at": "2026-11-24T16:38:32.195Z",
+  "at": "2026-12-01T11:46:06.564Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -838,11 +838,138 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:38:32.197Z",
+  "at": "2026-12-01T11:46:06.566Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 0,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:USER_ID",
+  "check": "CELL_TYPE",
+  "egs": [
+   "EG137"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:638) → 메타 FPModal/FPTextModal",
+  "actual": "USER_ID 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
+  "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:638",
+  "at": "2026-12-01T11:46:16.427Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 0,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:USER_ID",
+  "check": "CELL_KEYIN",
+  "egs": [
+   "EG137"
+  ],
+  "result": "PASS",
+  "expected": "FPTextModal = 키인 가능 + 팝업",
+  "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
+  "basis": "문서 GAPPI-16",
+  "at": "2026-12-01T11:46:16.427Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 0,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:USER_ID",
+  "check": "CELL_ICON",
+  "egs": [
+   "EG137"
+  ],
+  "result": "PASS",
+  "expected": "팝업 셀 아이콘 표시",
+  "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
+  "basis": "",
+  "at": "2026-12-01T11:46:16.462Z",
+  "mut": "",
+  "mctx": {
+   "calls": 2,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 0,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:USER_ID",
+  "check": "CELL_DELETE",
+  "egs": [
+   "EG104"
+  ],
+  "result": "NA",
+  "expected": "Delete 키 값 삭제 허용",
+  "actual": "'eunjin.choi'→''",
+  "basis": "문서 DM-18",
+  "at": "2026-12-01T11:46:16.971Z",
+  "mut": "",
+  "mctx": {
+   "calls": 5,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 0,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:USER_ID",
+  "check": "CELL_PASTE",
+  "egs": [
+   "EG104",
+   "EG159"
+  ],
+  "result": "PASS",
+  "expected": "붙여넣기 → USER_ID = 원천값 · 코드 컬럼 동반(문서 DM-18)",
+  "actual": "값 ''→'njzhoumengwei' (원천 'njzhoumengwei') · 바뀐 컬럼 [USER_ID,USER_NAME] · 원천과 같은 [USER_ID,USER_NAME]",
+  "basis": "문서 DM-18",
+  "at": "2026-12-01T11:46:18.235Z",
+  "mut": "",
+  "mctx": {
+   "calls": 6,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 0,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:USER_ID",
+  "check": "CELL_BADKEY",
+  "egs": [
+   "EG176"
+  ],
+  "result": "PASS",
+  "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
+  "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
+  "basis": "문서 SSP45REQ-23",
+  "at": "2026-12-01T11:46:22.057Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -861,11 +988,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:39:12.726Z",
+  "at": "2026-12-01T11:46:34.464Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -882,11 +1009,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:663 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -903,11 +1030,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -924,11 +1051,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -942,14 +1069,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -967,11 +1094,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -988,11 +1115,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1009,11 +1136,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1031,11 +1158,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:39:12.727Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1053,11 +1180,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:39:12.728Z",
+  "at": "2026-12-01T11:46:34.465Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1074,13 +1201,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 3건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 3건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:39:12.920Z",
+  "at": "2026-12-01T11:46:34.586Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1098,11 +1225,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:39:12.920Z",
+  "at": "2026-12-01T11:46:34.586Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1120,11 +1247,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:39:12.920Z",
+  "at": "2026-12-01T11:46:34.586Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1142,11 +1269,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:39:15.269Z",
+  "at": "2026-12-01T11:46:36.875Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1162,13 +1289,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:39:23.904Z",
+  "at": "2026-12-01T11:46:45.204Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1185,11 +1312,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:39:23.904Z",
+  "at": "2026-12-01T11:46:45.204Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1206,11 +1333,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:39:24.283Z",
+  "at": "2026-12-01T11:46:45.588Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1227,11 +1354,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:39:24.284Z",
+  "at": "2026-12-01T11:46:45.592Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1250,11 +1377,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:39:28.440Z",
+  "at": "2026-12-01T11:46:49.778Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1270,14 +1397,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:39:28.440Z",
+  "at": "2026-12-01T11:46:49.778Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1296,11 +1423,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:39:30.451Z",
+  "at": "2026-12-01T11:46:51.775Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1318,11 +1445,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:39:32.481Z",
+  "at": "2026-12-01T11:46:53.761Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1341,11 +1468,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:39:34.647Z",
+  "at": "2026-12-01T11:46:55.729Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1359,14 +1486,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:39:36.972Z",
+  "at": "2026-12-01T11:46:57.866Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1384,11 +1511,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:39:36.972Z",
+  "at": "2026-12-01T11:46:57.866Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1406,11 +1533,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:39:36.973Z",
+  "at": "2026-12-01T11:46:57.866Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1428,11 +1555,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:39:36.973Z",
+  "at": "2026-12-01T11:46:57.866Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1449,11 +1576,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:39:36.973Z",
+  "at": "2026-12-01T11:46:57.866Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1470,11 +1597,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:39:36.973Z",
+  "at": "2026-12-01T11:46:57.866Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1492,11 +1619,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:39:37.936Z",
+  "at": "2026-12-01T11:46:58.705Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1513,11 +1640,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:39:38.648Z",
+  "at": "2026-12-01T11:46:59.401Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1535,11 +1662,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:39:39.573Z",
+  "at": "2026-12-01T11:47:00.355Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1557,11 +1684,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:39:40.503Z",
+  "at": "2026-12-01T11:47:01.239Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1578,11 +1705,11 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-24T16:39:41.594Z",
+  "at": "2026-12-01T11:47:02.082Z",
   "mut": "",
   "mctx": {
    "calls": 10,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1599,11 +1726,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:39:54.480Z",
+  "at": "2026-12-01T11:47:13.255Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1620,11 +1747,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 'sethlee' → 'sethlee'",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:39:55.470Z",
+  "at": "2026-12-01T11:47:14.203Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1641,13 +1768,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:39:57.072Z",
+  "at": "2026-12-01T11:47:15.725Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1662,13 +1789,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 'sethlee' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 'sethlee' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:663",
-  "at": "2026-11-24T16:39:58.884Z",
+  "at": "2026-12-01T11:47:17.505Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1685,11 +1812,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:39:58.885Z",
+  "at": "2026-12-01T11:47:17.506Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1706,11 +1833,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:663) → 메타 FPModal/FPTextModal",
   "actual": "PART_LEADER 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:663",
-  "at": "2026-11-24T16:40:09.134Z",
+  "at": "2026-12-01T11:47:26.389Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1727,11 +1854,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:40:09.134Z",
+  "at": "2026-12-01T11:47:26.389Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1748,11 +1875,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:40:09.206Z",
+  "at": "2026-12-01T11:47:26.428Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1769,11 +1896,11 @@
   "expected": "Delete 키 값 삭제 허용",
   "actual": "'sethlee'→''",
   "basis": "문서 DM-18",
-  "at": "2026-11-24T16:40:09.733Z",
+  "at": "2026-12-01T11:47:26.940Z",
   "mut": "",
   "mctx": {
-   "calls": 4,
-   "rows": 8614,
+   "calls": 5,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1791,11 +1918,11 @@
   "expected": "붙여넣기 → PART_LEADER = 원천값 · 코드 컬럼 동반(문서 DM-18)",
   "actual": "값 ''→'njzhoumengwei' (원천 'njzhoumengwei') · 바뀐 컬럼 [PART_LEADER,PART_LEADER_NAME] · 원천과 같은 [PART_LEADER,PART_LEADER_NAME]",
   "basis": "문서 DM-18",
-  "at": "2026-11-24T16:40:11.122Z",
+  "at": "2026-12-01T11:47:28.179Z",
   "mut": "",
   "mctx": {
-   "calls": 5,
-   "rows": 8614,
+   "calls": 6,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1812,11 +1939,11 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:40:15.050Z",
+  "at": "2026-12-01T11:47:32.018Z",
   "mut": "",
   "mctx": {
-   "calls": 7,
-   "rows": 8614,
+   "calls": 8,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1835,11 +1962,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.217Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1856,11 +1983,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:688 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1877,11 +2004,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1898,11 +2025,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1916,14 +2043,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1941,11 +2068,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1962,11 +2089,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:40:26.401Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -1983,11 +2110,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:40:26.402Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2005,11 +2132,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:40:26.402Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2027,11 +2154,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:40:26.402Z",
+  "at": "2026-12-01T11:47:49.218Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2048,13 +2175,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 2건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 2건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:40:26.519Z",
+  "at": "2026-12-01T11:47:49.387Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2072,11 +2199,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:40:26.519Z",
+  "at": "2026-12-01T11:47:49.388Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2094,11 +2221,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:40:26.519Z",
+  "at": "2026-12-01T11:47:49.388Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2116,11 +2243,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:40:28.781Z",
+  "at": "2026-12-01T11:47:51.663Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2136,13 +2263,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:40:37.097Z",
+  "at": "2026-12-01T11:47:59.858Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2159,11 +2286,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:40:37.097Z",
+  "at": "2026-12-01T11:47:59.858Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2180,11 +2307,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:40:37.473Z",
+  "at": "2026-12-01T11:48:00.239Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2201,11 +2328,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:40:37.475Z",
+  "at": "2026-12-01T11:48:00.241Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2224,11 +2351,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:40:41.537Z",
+  "at": "2026-12-01T11:48:04.226Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2244,14 +2371,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:40:41.537Z",
+  "at": "2026-12-01T11:48:04.226Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2270,11 +2397,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:40:43.512Z",
+  "at": "2026-12-01T11:48:06.178Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2292,11 +2419,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:40:45.508Z",
+  "at": "2026-12-01T11:48:08.180Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2315,11 +2442,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:40:47.475Z",
+  "at": "2026-12-01T11:48:10.147Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2333,14 +2460,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:40:49.782Z",
+  "at": "2026-12-01T11:48:12.283Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2358,11 +2485,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:40:49.782Z",
+  "at": "2026-12-01T11:48:12.284Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2380,11 +2507,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:40:49.782Z",
+  "at": "2026-12-01T11:48:12.284Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2402,11 +2529,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:40:49.782Z",
+  "at": "2026-12-01T11:48:12.284Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2423,11 +2550,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:40:49.782Z",
+  "at": "2026-12-01T11:48:12.284Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2444,11 +2571,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:40:49.782Z",
+  "at": "2026-12-01T11:48:12.284Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2466,11 +2593,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:40:50.759Z",
+  "at": "2026-12-01T11:48:13.315Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2487,11 +2614,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:40:51.498Z",
+  "at": "2026-12-01T11:48:14.036Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2509,11 +2636,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:40:52.468Z",
+  "at": "2026-12-01T11:48:14.988Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2531,11 +2658,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:40:53.308Z",
+  "at": "2026-12-01T11:48:15.810Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2552,11 +2679,11 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-24T16:40:54.142Z",
+  "at": "2026-12-01T11:48:16.662Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2573,11 +2700,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:41:05.689Z",
+  "at": "2026-12-01T11:48:27.054Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2594,11 +2721,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:41:06.624Z",
+  "at": "2026-12-01T11:48:27.988Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2615,13 +2742,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:41:08.531Z",
+  "at": "2026-12-01T11:48:29.569Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2636,13 +2763,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 '' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:688",
-  "at": "2026-11-24T16:41:10.363Z",
+  "at": "2026-12-01T11:48:31.364Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2659,11 +2786,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:41:10.365Z",
+  "at": "2026-12-01T11:48:31.365Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2680,11 +2807,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:688) → 메타 FPModal/FPTextModal",
   "actual": "TEAM_LEADER 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:688",
-  "at": "2026-11-24T16:41:19.425Z",
+  "at": "2026-12-01T11:48:39.955Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2701,11 +2828,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:41:19.425Z",
+  "at": "2026-12-01T11:48:39.955Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2722,11 +2849,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:41:19.488Z",
+  "at": "2026-12-01T11:48:39.988Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2743,11 +2870,11 @@
   "expected": "Delete 값 삭제",
   "actual": "행 0 값 없음",
   "basis": "",
-  "at": "2026-11-24T16:41:19.497Z",
+  "at": "2026-12-01T11:48:39.992Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2763,13 +2890,13 @@
   ],
   "result": "PASS",
   "expected": "붙여넣기 → TEAM_LEADER = 원천값 · 코드 컬럼 동반(문서 DM-18)",
-  "actual": "값 ''→'guoxiaoliang' (원천 'guoxiaoliang') · 바뀐 컬럼 [TEAM_LEADER,TEAM_LEADER_NAME] · 원천과 같은 [TEAM_LEADER,TEAM_LEADER_NAME]",
+  "actual": "값 ''→'sethlee' (원천 'sethlee') · 바뀐 컬럼 [TEAM_LEADER,TEAM_LEADER_NAME] · 원천과 같은 [TEAM_LEADER,TEAM_LEADER_NAME]",
   "basis": "문서 DM-18",
-  "at": "2026-11-24T16:41:20.812Z",
+  "at": "2026-12-01T11:48:41.246Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2786,11 +2913,11 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:41:24.796Z",
+  "at": "2026-12-01T11:48:45.076Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2809,11 +2936,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.770Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2830,11 +2957,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:713 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2851,11 +2978,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2872,11 +2999,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2890,14 +3017,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2915,11 +3042,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2936,11 +3063,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2957,11 +3084,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -2979,11 +3106,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3001,11 +3128,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:41:36.348Z",
+  "at": "2026-12-01T11:47:43.771Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3022,13 +3149,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 2건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 2건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:41:36.468Z",
+  "at": "2026-12-01T11:47:43.885Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3046,11 +3173,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:41:36.468Z",
+  "at": "2026-12-01T11:47:43.885Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3068,11 +3195,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:41:36.468Z",
+  "at": "2026-12-01T11:47:43.885Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3090,11 +3217,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:38.789Z",
+  "at": "2026-12-01T11:47:46.154Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3110,13 +3237,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:41:47.682Z",
+  "at": "2026-12-01T11:47:54.433Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3133,11 +3260,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:47.682Z",
+  "at": "2026-12-01T11:47:54.433Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3154,11 +3281,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:41:48.060Z",
+  "at": "2026-12-01T11:47:54.816Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3175,11 +3302,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:41:48.062Z",
+  "at": "2026-12-01T11:47:54.819Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3198,11 +3325,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:41:52.812Z",
+  "at": "2026-12-01T11:47:58.683Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3218,14 +3345,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:41:52.812Z",
+  "at": "2026-12-01T11:47:58.683Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3244,11 +3371,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:41:54.803Z",
+  "at": "2026-12-01T11:48:00.649Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3266,11 +3393,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:41:56.850Z",
+  "at": "2026-12-01T11:48:02.618Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3289,11 +3416,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:41:58.857Z",
+  "at": "2026-12-01T11:48:04.556Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3307,14 +3434,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:42:01.095Z",
+  "at": "2026-12-01T11:48:06.695Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3332,11 +3459,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:42:01.095Z",
+  "at": "2026-12-01T11:48:06.695Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3354,11 +3481,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:01.095Z",
+  "at": "2026-12-01T11:48:06.695Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3376,11 +3503,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:42:01.095Z",
+  "at": "2026-12-01T11:48:06.695Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3397,11 +3524,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:42:01.095Z",
+  "at": "2026-12-01T11:48:06.695Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3418,11 +3545,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:42:01.095Z",
+  "at": "2026-12-01T11:48:06.695Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3440,11 +3567,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:02.054Z",
+  "at": "2026-12-01T11:48:07.547Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3461,11 +3588,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:02.792Z",
+  "at": "2026-12-01T11:48:08.257Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3483,11 +3610,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:03.778Z",
+  "at": "2026-12-01T11:48:09.196Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3505,11 +3632,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:42:04.647Z",
+  "at": "2026-12-01T11:48:10.051Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3522,15 +3649,15 @@
   "egs": [
    "EG337"
   ],
-  "result": "NA",
-  "expected": "축소 → 조건·버튼 간섭 없음",
-  "actual": "리사이즈 핸들 없음",
-  "basis": "",
-  "at": "2026-11-24T16:42:04.660Z",
+  "result": "PASS",
+  "expected": "축소 → 조건·버튼 겹침 없음",
+  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
+  "basis": "문서 DM-166",
+  "at": "2026-12-01T11:48:10.825Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3547,11 +3674,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:42:17.275Z",
+  "at": "2026-12-01T11:48:21.684Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3568,11 +3695,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 'junha.hwang' → 'junha.hwang'",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:42:18.261Z",
+  "at": "2026-12-01T11:48:22.615Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3589,13 +3716,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:42:19.901Z",
+  "at": "2026-12-01T11:48:24.148Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3610,13 +3737,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 'junha.hwang' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 'junha.hwang' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:713",
-  "at": "2026-11-24T16:42:21.781Z",
+  "at": "2026-12-01T11:48:25.914Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3633,11 +3760,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:42:21.782Z",
+  "at": "2026-12-01T11:48:25.915Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3654,11 +3781,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:713) → 메타 FPModal/FPTextModal",
   "actual": "MAIL_USER1 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:713",
-  "at": "2026-11-24T16:42:32.254Z",
+  "at": "2026-12-01T11:48:34.491Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3675,11 +3802,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:42:32.254Z",
+  "at": "2026-12-01T11:48:34.491Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3696,11 +3823,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:42:32.341Z",
+  "at": "2026-12-01T11:48:34.560Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3717,11 +3844,11 @@
   "expected": "Delete 키 값 삭제 허용",
   "actual": "'junha.hwang'→'junha.hwang'",
   "basis": "문서 DM-18",
-  "at": "2026-11-24T16:42:32.858Z",
+  "at": "2026-12-01T11:48:35.085Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3739,11 +3866,11 @@
   "expected": "붙여넣기",
   "actual": "다른 값 행 없음",
   "basis": "",
-  "at": "2026-11-24T16:42:32.879Z",
+  "at": "2026-12-01T11:48:35.102Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3760,11 +3887,11 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:42:37.002Z",
+  "at": "2026-12-01T11:48:39.005Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3783,11 +3910,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3804,11 +3931,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:738 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3825,11 +3952,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3846,11 +3973,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3864,14 +3991,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3889,11 +4016,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3910,11 +4037,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.494Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3931,11 +4058,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.495Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3953,11 +4080,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.495Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3975,11 +4102,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:42:50.045Z",
+  "at": "2026-12-01T11:48:00.495Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -3996,13 +4123,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 2건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 2건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:42:50.183Z",
+  "at": "2026-12-01T11:48:00.624Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4020,11 +4147,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:42:50.183Z",
+  "at": "2026-12-01T11:48:00.624Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4042,11 +4169,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:42:50.183Z",
+  "at": "2026-12-01T11:48:00.624Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4064,11 +4191,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:42:52.500Z",
+  "at": "2026-12-01T11:48:02.921Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4084,13 +4211,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:43:01.067Z",
+  "at": "2026-12-01T11:48:10.950Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4107,11 +4234,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:43:01.067Z",
+  "at": "2026-12-01T11:48:10.950Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4128,11 +4255,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:43:01.448Z",
+  "at": "2026-12-01T11:48:11.346Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4149,11 +4276,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:43:01.449Z",
+  "at": "2026-12-01T11:48:11.347Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4172,11 +4299,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:43:05.568Z",
+  "at": "2026-12-01T11:48:15.245Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4192,14 +4319,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:43:05.568Z",
+  "at": "2026-12-01T11:48:15.245Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4218,11 +4345,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:43:07.551Z",
+  "at": "2026-12-01T11:48:17.257Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4240,11 +4367,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:43:09.564Z",
+  "at": "2026-12-01T11:48:19.229Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4263,11 +4390,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:43:11.578Z",
+  "at": "2026-12-01T11:48:21.194Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4281,14 +4408,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:43:13.827Z",
+  "at": "2026-12-01T11:48:23.354Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4306,11 +4433,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:43:13.827Z",
+  "at": "2026-12-01T11:48:23.355Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4328,11 +4455,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:43:13.827Z",
+  "at": "2026-12-01T11:48:23.355Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4350,11 +4477,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:43:13.827Z",
+  "at": "2026-12-01T11:48:23.355Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4371,11 +4498,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:43:13.827Z",
+  "at": "2026-12-01T11:48:23.355Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4392,11 +4519,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:43:13.827Z",
+  "at": "2026-12-01T11:48:23.355Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4414,11 +4541,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:43:14.852Z",
+  "at": "2026-12-01T11:48:24.283Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4435,11 +4562,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:43:15.672Z",
+  "at": "2026-12-01T11:48:24.979Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4457,11 +4584,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:43:16.626Z",
+  "at": "2026-12-01T11:48:25.903Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4479,11 +4606,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:43:17.493Z",
+  "at": "2026-12-01T11:48:26.759Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4496,15 +4623,15 @@
   "egs": [
    "EG337"
   ],
-  "result": "NA",
-  "expected": "축소 → 조건·버튼 간섭 없음",
-  "actual": "리사이즈 핸들 없음",
-  "basis": "",
-  "at": "2026-11-24T16:43:17.506Z",
+  "result": "PASS",
+  "expected": "축소 → 조건·버튼 겹침 없음",
+  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
+  "basis": "문서 DM-166",
+  "at": "2026-12-01T11:48:27.634Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4521,11 +4648,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:43:29.891Z",
+  "at": "2026-12-01T11:48:38.489Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4542,11 +4669,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:43:30.874Z",
+  "at": "2026-12-01T11:48:39.409Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4563,13 +4690,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:43:32.482Z",
+  "at": "2026-12-01T11:48:40.932Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4584,13 +4711,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 '' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:738",
-  "at": "2026-11-24T16:43:34.371Z",
+  "at": "2026-12-01T11:48:42.745Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4607,11 +4734,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:43:34.373Z",
+  "at": "2026-12-01T11:48:42.747Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4628,11 +4755,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:738) → 메타 FPModal/FPTextModal",
   "actual": "MAIL_USER2 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:738",
-  "at": "2026-11-24T16:43:44.484Z",
+  "at": "2026-12-01T11:48:51.127Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4649,11 +4776,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:43:44.484Z",
+  "at": "2026-12-01T11:48:51.127Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4670,11 +4797,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:43:44.569Z",
+  "at": "2026-12-01T11:48:51.170Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4691,11 +4818,11 @@
   "expected": "Delete 값 삭제",
   "actual": "행 0 값 없음",
   "basis": "",
-  "at": "2026-11-24T16:43:44.581Z",
+  "at": "2026-12-01T11:48:51.175Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4713,11 +4840,11 @@
   "expected": "붙여넣기",
   "actual": "다른 값 행 없음",
   "basis": "",
-  "at": "2026-11-24T16:43:44.598Z",
+  "at": "2026-12-01T11:48:51.189Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4734,11 +4861,11 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:43:48.566Z",
+  "at": "2026-12-01T11:48:55.079Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4757,11 +4884,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:44:00.610Z",
+  "at": "2026-12-01T11:46:35.667Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4778,11 +4905,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:763 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:44:00.610Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4799,11 +4926,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:44:00.610Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4820,11 +4947,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:44:00.610Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4838,14 +4965,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:44:00.610Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4863,11 +4990,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:00.610Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4884,11 +5011,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:44:00.611Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4905,11 +5032,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:44:00.611Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4927,11 +5054,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:44:00.611Z",
+  "at": "2026-12-01T11:46:35.668Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4949,11 +5076,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:44:00.611Z",
+  "at": "2026-12-01T11:46:35.669Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4970,13 +5097,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 2건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 2건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:44:00.792Z",
+  "at": "2026-12-01T11:46:35.869Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -4994,11 +5121,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:44:00.793Z",
+  "at": "2026-12-01T11:46:35.869Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5016,11 +5143,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:44:00.793Z",
+  "at": "2026-12-01T11:46:35.869Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5038,11 +5165,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:03.157Z",
+  "at": "2026-12-01T11:46:38.161Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5058,13 +5185,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:44:11.921Z",
+  "at": "2026-12-01T11:46:46.983Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5081,11 +5208,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:11.921Z",
+  "at": "2026-12-01T11:46:46.983Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5102,11 +5229,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:44:12.315Z",
+  "at": "2026-12-01T11:46:47.375Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5123,11 +5250,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:44:12.317Z",
+  "at": "2026-12-01T11:46:47.377Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5146,11 +5273,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:44:16.454Z",
+  "at": "2026-12-01T11:46:51.412Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5166,14 +5293,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:44:16.454Z",
+  "at": "2026-12-01T11:46:51.412Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5192,11 +5319,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:44:18.436Z",
+  "at": "2026-12-01T11:46:53.395Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5214,11 +5341,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:44:20.423Z",
+  "at": "2026-12-01T11:46:55.366Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5237,11 +5364,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:44:22.390Z",
+  "at": "2026-12-01T11:46:57.340Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5255,14 +5382,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:44:24.772Z",
+  "at": "2026-12-01T11:46:59.470Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5280,11 +5407,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:44:24.772Z",
+  "at": "2026-12-01T11:46:59.470Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5302,11 +5429,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:24.772Z",
+  "at": "2026-12-01T11:46:59.470Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5324,11 +5451,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:44:24.772Z",
+  "at": "2026-12-01T11:46:59.470Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5345,11 +5472,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:44:24.772Z",
+  "at": "2026-12-01T11:46:59.470Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5366,11 +5493,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:44:24.772Z",
+  "at": "2026-12-01T11:46:59.470Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5388,11 +5515,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:25.798Z",
+  "at": "2026-12-01T11:47:00.421Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5409,11 +5536,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:26.696Z",
+  "at": "2026-12-01T11:47:01.186Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5431,11 +5558,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:27.673Z",
+  "at": "2026-12-01T11:47:02.123Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5453,11 +5580,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:44:28.609Z",
+  "at": "2026-12-01T11:47:02.967Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5470,15 +5597,15 @@
   "egs": [
    "EG337"
   ],
-  "result": "PASS",
-  "expected": "축소 → 조건·버튼 겹침 없음",
-  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
-  "basis": "문서 DM-166",
-  "at": "2026-11-24T16:44:29.505Z",
+  "result": "NA",
+  "expected": "축소 → 조건·버튼 간섭 없음",
+  "actual": "리사이즈 핸들 없음",
+  "basis": "",
+  "at": "2026-12-01T11:47:02.981Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5495,11 +5622,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:44:41.613Z",
+  "at": "2026-12-01T11:47:14.402Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5516,11 +5643,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:44:42.560Z",
+  "at": "2026-12-01T11:47:15.328Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5537,13 +5664,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:44:44.204Z",
+  "at": "2026-12-01T11:47:16.860Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5558,13 +5685,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 '' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:763",
-  "at": "2026-11-24T16:44:46.133Z",
+  "at": "2026-12-01T11:47:18.646Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5581,11 +5708,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:44:46.136Z",
+  "at": "2026-12-01T11:47:18.649Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5602,11 +5729,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:763) → 메타 FPModal/FPTextModal",
   "actual": "MAIL_USER3 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:763",
-  "at": "2026-11-24T16:44:56.962Z",
+  "at": "2026-12-01T11:47:27.446Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5623,11 +5750,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:44:56.962Z",
+  "at": "2026-12-01T11:47:27.446Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5644,11 +5771,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:44:57.039Z",
+  "at": "2026-12-01T11:47:27.495Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5665,11 +5792,11 @@
   "expected": "Delete 값 삭제",
   "actual": "행 0 값 없음",
   "basis": "",
-  "at": "2026-11-24T16:44:57.053Z",
+  "at": "2026-12-01T11:47:27.500Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5687,11 +5814,11 @@
   "expected": "붙여넣기",
   "actual": "다른 값 행 없음",
   "basis": "",
-  "at": "2026-11-24T16:44:57.076Z",
+  "at": "2026-12-01T11:47:27.516Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5708,11 +5835,751 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:45:01.298Z",
+  "at": "2026-12-01T11:47:31.363Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "TITLE",
+  "egs": [
+   "EG330",
+   "EG339",
+   "EG362"
+  ],
+  "result": "PASS",
+  "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
+  "actual": "제목 'User Popup'",
+  "basis": "문서 SCPSSP-16·GAP-33",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "IDENTITY",
+  "egs": [
+   "EG135"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
+  "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
+  "basis": "SSP0014_ShipmentModelPIC.cs:788 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "BTN_ORDER",
+  "egs": [
+   "EG342"
+  ],
+  "result": "FAIL",
+  "expected": "버튼 순서 OK → CLOSE",
+  "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
+  "basis": "문서 DM-C6 · CR-005",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "NO_COL",
+  "egs": [
+   "EG342"
+  ],
+  "result": "PASS",
+  "expected": "왼쪽 No. 컬럼 1개",
+  "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
+  "basis": "문서 DM-C8·DM-179",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "NO_WIDTH",
+  "egs": [
+   "EG342"
+  ],
+  "result": "PASS",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
+  "actual": "행머리 폭 50px · No 컬럼 폭 0px",
+  "basis": "문서 DM-179",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "COUNT",
+  "egs": [
+   "EG342",
+   "EG384"
+  ],
+  "result": "FAIL",
+  "expected": "조회 건수 표시",
+  "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "MERGE",
+  "egs": [
+   "EG316"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 병합 호출 facts",
+  "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
+  "basis": "",
+  "at": "2026-12-01T11:49:06.578Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "COND_ENABLED",
+  "egs": [
+   "EG278"
+  ],
+  "result": "PASS",
+  "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
+  "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
+  "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
+  "at": "2026-12-01T11:49:06.579Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "COND_LIST",
+  "egs": [
+   "EG278",
+   "EG330"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 조건 라벨 [User ID(Name)]",
+  "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
+  "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
+  "at": "2026-12-01T11:49:06.579Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "PERIOD",
+  "egs": [
+   "EG287",
+   "EG431"
+  ],
+  "result": "NA",
+  "expected": "팝업 Period = 메인 Period",
+  "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
+  "basis": "",
+  "at": "2026-12-01T11:49:06.579Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "DATA",
+  "egs": [
+   "EG441",
+   "EG440",
+   "EG370"
+  ],
+  "result": "PASS",
+  "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
+  "actual": "자동 조회 2건 · 행 8614 · 오류 없음 · 알림 ''",
+  "basis": "",
+  "at": "2026-12-01T11:49:06.751Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "ORDER",
+  "egs": [
+   "EG051",
+   "EG442"
+  ],
+  "result": "NA",
+  "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
+  "actual": "행 3000",
+  "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
+  "at": "2026-12-01T11:49:06.751Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "DYN_COLS",
+  "egs": [
+   "EG280",
+   "EG044"
+  ],
+  "result": "NA",
+  "expected": "팝업 기간 동적 컬럼",
+  "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
+  "basis": "",
+  "at": "2026-12-01T11:49:06.751Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "GRID_SORT",
+  "egs": [
+   "EG384",
+   "EG403"
+  ],
+  "result": "PASS",
+  "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
+  "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:49:09.044Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "GRID_FILTER",
+  "egs": [
+   "EG384",
+   "EG437"
+  ],
+  "result": "PASS",
+  "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
+  "basis": "문서 DM-C8·DM-P64",
+  "at": "2026-12-01T11:49:17.243Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "GRID_FILTER_COUNT",
+  "egs": [
+   "EG384"
+  ],
+  "result": "FAIL",
+  "expected": "필터 후 건수 표시",
+  "actual": "''",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:49:17.243Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "GRID_KEYS",
+  "egs": [
+   "EG403"
+  ],
+  "result": "PASS",
+  "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
+  "actual": "선택 행 1",
+  "basis": "문서 DM-C8",
+  "at": "2026-12-01T11:49:17.622Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "GRID_LOCK",
+  "egs": [
+   "EG119"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
+  "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
+  "basis": "UserInfoPopup.cs:188",
+  "at": "2026-12-01T11:49:17.623Z",
+  "mut": "",
+  "mctx": {
+   "calls": 3,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "FILTER_ARG",
+  "egs": [
+   "EG281",
+   "EG288",
+   "EG432"
+  ],
+  "result": "PASS",
+  "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
+  "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
+  "basis": "문서 GAPPI-23·DM-220",
+  "at": "2026-12-01T11:49:21.635Z",
+  "mut": "",
+  "mctx": {
+   "calls": 5,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "FILTER_ROWS",
+  "egs": [
+   "EG248",
+   "EG432",
+   "EG338"
+  ],
+  "result": "PASS",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
+  "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
+  "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
+  "at": "2026-12-01T11:49:21.636Z",
+  "mut": "",
+  "mctx": {
+   "calls": 5,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "FILTER_LIKE",
+  "egs": [
+   "EG261",
+   "EG432",
+   "EG338"
+  ],
+  "result": "PASS",
+  "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
+  "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
+  "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
+  "at": "2026-12-01T11:49:23.590Z",
+  "mut": "",
+  "mctx": {
+   "calls": 6,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "FILTER_CASE",
+  "egs": [
+   "EG297",
+   "EG432"
+  ],
+  "result": "PASS",
+  "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
+  "actual": "1 vs 1 · AS-IS UPPER=false",
+  "basis": "문서 GAP-506·SSP45REQ-13",
+  "at": "2026-12-01T11:49:25.564Z",
+  "mut": "",
+  "mctx": {
+   "calls": 7,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "FILTER_COMMA",
+  "egs": [
+   "EG299",
+   "EG432",
+   "EG071"
+  ],
+  "result": "PASS",
+  "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
+  "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
+  "basis": "문서 SSP45REQ-14",
+  "at": "2026-12-01T11:49:27.529Z",
+  "mut": "",
+  "mctx": {
+   "calls": 8,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "FILTER_ALL",
+  "egs": [
+   "EG261"
+  ],
+  "result": "PASS",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
+  "basis": "문서 DM-P29",
+  "at": "2026-12-01T11:49:29.678Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "COMBO",
+  "egs": [
+   "EG261",
+   "EG069"
+  ],
+  "result": "NA",
+  "expected": "팝업 콤보 조건",
+  "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
+  "basis": "",
+  "at": "2026-12-01T11:49:29.679Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "LAYOUT_VIEW",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "팝업·닫기·버튼 모두 뷰포트 안",
+  "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:49:29.679Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "LAYOUT_SCROLL",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
+  "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
+  "basis": "문서 DM-175",
+  "at": "2026-12-01T11:49:29.679Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "TOPLINE",
+  "egs": [
+   "EG336"
+  ],
+  "result": "PASS",
+  "expected": "머리 아래~첫 내용 사이 가로줄 없음",
+  "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
+  "basis": "문서 GAPPI-30·GAPPI-34",
+  "at": "2026-12-01T11:49:29.679Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "SECTION_TITLE",
+  "egs": [
+   "EG336"
+  ],
+  "result": "NA",
+  "expected": "섹션 타이틀 = 테두리 밖",
+  "actual": "타이틀 []",
+  "basis": "문서 DM-202",
+  "at": "2026-12-01T11:49:29.679Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "DRAG",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
+  "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:49:30.644Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "DRAG_BACK",
+  "egs": [
+   "EG322"
+  ],
+  "result": "PASS",
+  "expected": "반대 방향 드래그 → 뷰포트 안",
+  "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:49:31.380Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "RESIZE_W",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "가로만 조절 → 세로 불변(810)",
+  "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:49:32.334Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "RESIZE_MAX",
+  "egs": [
+   "EG322",
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
+  "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
+  "basis": "문서 GAPPI-24",
+  "at": "2026-12-01T11:49:33.213Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
+   "req": 0
+  }
+ },
+ {
+  "screen": "SSP0014",
+  "call": 6,
+  "cls": "UserInfoPopup",
+  "trig": "CELL:MAIL_USER4",
+  "check": "RESIZE_MIN",
+  "egs": [
+   "EG337"
+  ],
+  "result": "PASS",
+  "expected": "축소 → 조건·버튼 겹침 없음",
+  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
+  "basis": "문서 DM-166",
+  "at": "2026-12-01T11:49:34.065Z",
+  "mut": "",
+  "mctx": {
+   "calls": 9,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5729,11 +6596,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:46:11.865Z",
+  "at": "2026-12-01T11:49:44.542Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5750,11 +6617,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:46:12.830Z",
+  "at": "2026-12-01T11:49:45.462Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5771,13 +6638,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:46:14.453Z",
+  "at": "2026-12-01T11:49:47.029Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5792,13 +6659,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 '' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:788",
-  "at": "2026-11-24T16:46:16.393Z",
+  "at": "2026-12-01T11:49:48.799Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5815,11 +6682,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:46:16.396Z",
+  "at": "2026-12-01T11:49:48.801Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5836,11 +6703,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:788) → 메타 FPModal/FPTextModal",
   "actual": "MAIL_USER4 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:788",
-  "at": "2026-11-24T16:46:30.770Z",
+  "at": "2026-12-01T11:49:57.004Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5857,11 +6724,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:46:30.770Z",
+  "at": "2026-12-01T11:49:57.004Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5878,11 +6745,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:46:30.834Z",
+  "at": "2026-12-01T11:49:57.051Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5899,11 +6766,11 @@
   "expected": "Delete 값 삭제",
   "actual": "행 0 값 없음",
   "basis": "",
-  "at": "2026-11-24T16:46:30.840Z",
+  "at": "2026-12-01T11:49:57.055Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5921,11 +6788,11 @@
   "expected": "붙여넣기",
   "actual": "다른 값 행 없음",
   "basis": "",
-  "at": "2026-11-24T16:46:30.856Z",
+  "at": "2026-12-01T11:49:57.072Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5942,11 +6809,11 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:46:34.877Z",
+  "at": "2026-12-01T11:50:00.946Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5965,11 +6832,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'User Popup'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:46:49.114Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -5986,11 +6853,11 @@
   "expected": "AS-IS 팝업 'UserInfoPopup'(UserInfoPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'User Popup' · 제목 공통 토큰 [userinfo] · 클래스 공통 토큰 [user] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:813 · 06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6007,11 +6874,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6028,11 +6895,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [No] · 첫 컬럼 'User ID' · No. 1개 · 행머리 폭 50px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6046,14 +6913,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8613행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(34px, 8614행)",
   "actual": "행머리 폭 50px · No 컬럼 폭 0px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6071,11 +6938,11 @@
   "expected": "조회 건수 표시",
   "actual": "건수 문구 없음 · 팝업 글자 'User Popup User ID(Name) Search User ID User Name English Name Dept Name dkulakowski DAMIAN KUŁAKOWSKI DAMIAN KUŁAKOWSKI'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6092,11 +6959,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6113,11 +6980,11 @@
   "expected": "팝업 조건 'User ID(Name)' 입력 가능(AS-IS 비활성 문장 없음)",
   "actual": "TO-BE 'User ID(Name)' disabled=false · 값 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs:UserInfoPopup.Designer.cs:37",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6135,11 +7002,11 @@
   "expected": "AS-IS 조건 라벨 [User ID(Name)]",
   "actual": "TO-BE [User ID(Name):text] · 누락 [] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SystemMgmt.UIL/UserInfoPopup.cs",
-  "at": "2026-11-24T16:46:49.115Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6157,11 +7024,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [User ID(Name)]",
   "basis": "",
-  "at": "2026-11-24T16:46:49.116Z",
+  "at": "2026-12-01T11:46:49.340Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6178,13 +7045,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 2건 · 행 8613 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 2건 · 행 8614 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:46:49.245Z",
+  "at": "2026-12-01T11:46:49.502Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6202,11 +7069,11 @@
   "expected": "AS-IS UP_FX_GetUserInfoList ORDER BY 없음",
   "actual": "행 3000",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql",
-  "at": "2026-11-24T16:46:49.245Z",
+  "at": "2026-12-01T11:46:49.503Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6224,11 +7091,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:46:49.245Z",
+  "at": "2026-12-01T11:46:49.503Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6246,11 +7113,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → USER_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 USER_ID ASC · 2회 USER_ID DESC · 첫 행 '329navy'→'zzzbaby'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:46:51.526Z",
+  "at": "2026-12-01T11:46:51.772Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6266,13 +7133,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 8613→1→8613 · 건수 문구 '' ",
+  "actual": "아이콘 0→2 · 행 8614→1→8614 · 건수 문구 '' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:46:59.638Z",
+  "at": "2026-12-01T11:46:59.955Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6289,11 +7156,11 @@
   "expected": "필터 후 건수 표시",
   "actual": "''",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:46:59.638Z",
+  "at": "2026-12-01T11:46:59.955Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6310,11 +7177,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:47:00.022Z",
+  "at": "2026-12-01T11:47:00.349Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6331,11 +7198,11 @@
   "expected": "AS-IS 잠금 호출 있음(UserInfoPopup.cs:188 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-left'",
   "basis": "UserInfoPopup.cs:188",
-  "at": "2026-11-24T16:47:00.024Z",
+  "at": "2026-12-01T11:47:00.351Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6354,11 +7221,11 @@
   "expected": "'User ID(Name)'='zzzbaby' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"user\":\"zzzbaby\",\"ssoUserYn\":\"N\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:47:03.928Z",
+  "at": "2026-12-01T11:47:04.408Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6374,14 +7241,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8613행 중)",
+  "expected": "'User ID(Name)'='zzzbaby' → 값 포함 행만(기준 8614행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'User ID'",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:47:03.928Z",
+  "at": "2026-12-01T11:47:04.408Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6400,11 +7267,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'zzbab' → 포함 행(≥ 1)",
   "actual": "1행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.UP_FX_GetUserInfoList.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:47:05.925Z",
+  "at": "2026-12-01T11:47:06.460Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6422,11 +7289,11 @@
   "expected": "대소문자 무시 — 'ZZZBABY' 행수 = 'zzzbaby' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:47:07.947Z",
+  "at": "2026-12-01T11:47:08.498Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6445,11 +7312,11 @@
   "expected": "콤마 'zzzbaby,zzuzzung' → 두 값 모두 조회",
   "actual": "2행 · 'zzzbaby' true · 'zzuzzung' true · AS-IS 콤마 분해=false",
   "basis": "문서 SSP45REQ-14",
-  "at": "2026-11-24T16:47:10.172Z",
+  "at": "2026-12-01T11:47:10.492Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6463,14 +7330,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 8613행",
-  "actual": "8613행",
+  "expected": "조건 비우고 재조회 → 기준 8614행",
+  "actual": "8614행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:47:12.593Z",
+  "at": "2026-12-01T11:47:12.669Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6488,11 +7355,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [User ID(Name):text]",
   "basis": "",
-  "at": "2026-11-24T16:47:12.594Z",
+  "at": "2026-12-01T11:47:12.669Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6510,11 +7377,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:47:12.595Z",
+  "at": "2026-12-01T11:47:12.669Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6532,11 +7399,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 138px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:47:12.595Z",
+  "at": "2026-12-01T11:47:12.669Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6553,11 +7420,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1150,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:47:12.595Z",
+  "at": "2026-12-01T11:47:12.669Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6574,11 +7441,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:47:12.595Z",
+  "at": "2026-12-01T11:47:12.669Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6596,11 +7463,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:47:13.800Z",
+  "at": "2026-12-01T11:47:13.647Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6617,11 +7484,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":360,\"y\":135,\"w\":1200,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:47:14.790Z",
+  "at": "2026-12-01T11:47:14.389Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6639,11 +7506,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":248,\"y\":135,\"w\":1425,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:47:15.757Z",
+  "at": "2026-12-01T11:47:15.333Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6661,11 +7528,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:47:16.653Z",
+  "at": "2026-12-01T11:47:16.225Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6678,15 +7545,15 @@
   "egs": [
    "EG337"
   ],
-  "result": "PASS",
-  "expected": "축소 → 조건·버튼 겹침 없음",
-  "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
-  "basis": "문서 DM-166",
-  "at": "2026-11-24T16:47:17.525Z",
+  "result": "NA",
+  "expected": "축소 → 조건·버튼 간섭 없음",
+  "actual": "리사이즈 핸들 없음",
+  "basis": "",
+  "at": "2026-12-01T11:47:16.232Z",
   "mut": "",
   "mctx": {
    "calls": 9,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6703,11 +7570,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:47:31.391Z",
+  "at": "2026-12-01T11:47:27.029Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6724,11 +7591,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:47:32.298Z",
+  "at": "2026-12-01T11:47:27.964Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6745,13 +7612,13 @@
   ],
   "result": "NA",
   "expected": "단일/다중 선택 구분",
-  "actual": "AS-IS 인자 없음(multi='') 또는 행 8613",
+  "actual": "AS-IS 인자 없음(multi='') 또는 행 8614",
   "basis": "",
-  "at": "2026-11-24T16:47:33.870Z",
+  "at": "2026-12-01T11:47:29.486Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6766,13 +7633,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'dkulakowski' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
+  "actual": "대상 '' → 'dkulakowski' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [USER_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:813",
-  "at": "2026-11-24T16:47:35.758Z",
+  "at": "2026-12-01T11:47:31.268Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6789,11 +7656,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:47:35.760Z",
+  "at": "2026-12-01T11:47:31.270Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6810,11 +7677,11 @@
   "expected": "AS-IS 더블클릭 팝업 컬럼(SSP0014_ShipmentModelPIC.cs:813) → 메타 FPModal/FPTextModal",
   "actual": "MAIL_USER5 메타 입력 방식 [FPTextModal] · 직접 편집 true (행 0)",
   "basis": "문서 GAPPI-1·GAPPI-16 · SSP0014_ShipmentModelPIC.cs:813",
-  "at": "2026-11-24T16:47:45.679Z",
+  "at": "2026-12-01T11:47:40.169Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6831,11 +7698,11 @@
   "expected": "FPTextModal = 키인 가능 + 팝업",
   "actual": "editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요",
   "basis": "문서 GAPPI-16",
-  "at": "2026-11-24T16:47:45.679Z",
+  "at": "2026-12-01T11:47:40.170Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6852,11 +7719,11 @@
   "expected": "팝업 셀 아이콘 표시",
   "actual": "아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-left wj-cell-editable wj-cell-popup' · 메타 [FPTextModal]",
   "basis": "",
-  "at": "2026-11-24T16:47:45.700Z",
+  "at": "2026-12-01T11:47:40.280Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6873,11 +7740,11 @@
   "expected": "Delete 값 삭제",
   "actual": "행 0 값 없음",
   "basis": "",
-  "at": "2026-11-24T16:47:45.745Z",
+  "at": "2026-12-01T11:47:40.285Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6895,11 +7762,11 @@
   "expected": "붙여넣기",
   "actual": "다른 값 행 없음",
   "basis": "",
-  "at": "2026-11-24T16:47:45.764Z",
+  "at": "2026-12-01T11:47:40.303Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6916,11 +7783,11 @@
   "expected": "팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함)",
   "actual": "입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2E_BAD_KEY' · 메시지 '' · Save 요청 0건(응답 - · -) · 잘못된 값 포함 false · 알림 'SSP Planner 권한이 없는 사용자 입니다 .\nUser ID : ZZ_E2E_BAD_KEY\nConfirm' · 저장 전 검증 호출 USER_CHECK 뒤 저장 요청 없음 · 서버 검증 거부(저장 안 됨)",
   "basis": "문서 SSP45REQ-23",
-  "at": "2026-11-24T16:47:49.639Z",
+  "at": "2026-12-01T11:47:44.413Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 8614,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -6939,11 +7806,11 @@
   "expected": "제목 등록 문구 · '_' 폴백/코드 노출 0",
   "actual": "제목 'Material by Division'",
   "basis": "문서 SCPSSP-16·GAP-33",
-  "at": "2026-11-24T16:47:59.776Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -6960,11 +7827,11 @@
   "expected": "AS-IS 팝업 'Model by DivisionPopup'(SCM0002_ItembyDivisionPopup) 과 같은 팝업",
   "actual": "TO-BE 제목 'Material by Division' · 제목 공통 토큰 [division] · 클래스 공통 토큰 [division] · 호출 ",
   "basis": "SSP0014_ShipmentModelPIC.cs:849 · 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -6981,11 +7848,11 @@
   "expected": "버튼 순서 OK → CLOSE",
   "actual": "확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Open, Search]",
   "basis": "문서 DM-C6 · CR-005",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7002,11 +7869,11 @@
   "expected": "왼쪽 No. 컬럼 1개",
   "actual": "코너 [] · 첫 컬럼 'No' · No. 1개 · 행머리 폭 0px",
   "basis": "문서 DM-C8·DM-179",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7020,14 +7887,14 @@
    "EG342"
   ],
   "result": "PASS",
-  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 23434행)",
+  "expected": "No. 폭 ≥ 행수 자릿수 표시 폭(41px, 23437행)",
   "actual": "행머리 폭 0px · No 컬럼 폭 56px",
   "basis": "문서 DM-179",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7043,13 +7910,13 @@
   ],
   "result": "PASS",
   "expected": "조회 건수 표시",
-  "actual": "'총23,434'",
+  "actual": "'총23,437'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7066,11 +7933,11 @@
   "expected": "AS-IS 병합 호출 facts",
   "actual": "AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음)",
   "basis": "",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.429Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7087,11 +7954,11 @@
   "expected": "AS-IS Division 비활성(SCM0002_ItembyDivisionPopup.cs:164) → 팝업 Div 메인값 고정·수정 불가",
   "actual": "disabled=true · 값 [Mobility & IT Battery] · 메인 Div '40'",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs:SCM0002_ItembyDivisionPopup.cs:164",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.430Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7109,11 +7976,11 @@
   "expected": "AS-IS 조건 라벨 [Model, Division, Site, Project]",
   "actual": "TO-BE [Div:combo:비활성, Operation Group:text:비활성, Material:text] · 누락 [Model, Site, Project] · 라벨 차이 []",
   "basis": "06.UIL/GSCM.SCM.Popup.UIL/SCM0002_ItembyDivisionPopup.cs",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.430Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7131,11 +7998,11 @@
   "expected": "팝업 Period = 메인 Period",
   "actual": "팝업에 기간 칸 없음 — 조건 [Div, Operation Group, Material]",
   "basis": "",
-  "at": "2026-11-24T16:47:59.777Z",
+  "at": "2026-12-01T11:44:01.430Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7152,13 +8019,13 @@
   ],
   "result": "PASS",
   "expected": "팝업 조회 오류 없음 · 데이터 있음(No Permission 0)",
-  "actual": "자동 조회 2건 · 행 23434 · 오류 없음 · 알림 ''",
+  "actual": "자동 조회 2건 · 행 23437 · 오류 없음 · 알림 ''",
   "basis": "",
-  "at": "2026-11-24T16:47:59.896Z",
+  "at": "2026-12-01T11:44:01.626Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7176,11 +8043,11 @@
   "expected": "AS-IS ORDER BY D.DIVISION_ID, S.SCM_SITE_ID, S.SITE_DESCRIPTION, I.ITEM_ID, T.ITEM_NAME",
   "actual": "대조 키 [DIVISION_ID] · 미대조 [SCM_SITE_ID] · 행 3000 · 위반 없음",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql:64",
-  "at": "2026-11-24T16:47:59.897Z",
+  "at": "2026-12-01T11:44:01.628Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7198,11 +8065,11 @@
   "expected": "팝업 기간 동적 컬럼",
   "actual": "AS-IS 팝업에 루프 컬럼 생성 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:47:59.897Z",
+  "at": "2026-12-01T11:44:01.628Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7220,11 +8087,11 @@
   "expected": "F3(정렬 스위치) + 머리글 클릭 → ITEM_ID 오름/내림 토글(공통 그리드 규칙 CR-034)",
   "actual": "스위치 true · 1회 ITEM_ID ASC · 2회 ITEM_ID DESC · 첫 행 'AMDAU0348A'→'MUP647363A12'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:48:02.123Z",
+  "at": "2026-12-01T11:44:03.969Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7240,13 +8107,13 @@
   ],
   "result": "PASS",
   "expected": "F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원",
-  "actual": "아이콘 0→2 · 행 23434→4689→23434 · 건수 문구 '총4,689' ",
+  "actual": "아이콘 0→2 · 행 23437→4690→23437 · 건수 문구 '총4,690' ",
   "basis": "문서 DM-C8·DM-P64",
-  "at": "2026-11-24T16:48:09.350Z",
+  "at": "2026-12-01T11:44:11.283Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7261,13 +8128,13 @@
   ],
   "result": "PASS",
   "expected": "필터 후 건수 표시",
-  "actual": "'총4,689'",
+  "actual": "'총4,690'",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:48:09.350Z",
+  "at": "2026-12-01T11:44:11.283Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7284,11 +8151,11 @@
   "expected": "↓ 키 → 다음 행 선택(공통 그리드 단축키)",
   "actual": "선택 행 1",
   "basis": "문서 DM-C8",
-  "at": "2026-11-24T16:48:09.731Z",
+  "at": "2026-12-01T11:44:11.662Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7305,11 +8172,11 @@
   "expected": "AS-IS 잠금 호출 있음(SCM0002_ItembyDivisionPopup.cs:264 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);)",
   "actual": "편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center'",
   "basis": "SCM0002_ItembyDivisionPopup.cs:264",
-  "at": "2026-11-24T16:48:09.732Z",
+  "at": "2026-12-01T11:44:11.665Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7328,11 +8195,11 @@
   "expected": "'Material'='MUP647363A12' 조회 요청 본문에 값 포함(고정 '%' 금지)",
   "actual": "요청 1건 · 본문 {\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"MUP647363A12\",\"scpModuleType\":\"SSP0014\"}",
   "basis": "문서 GAPPI-23·DM-220",
-  "at": "2026-11-24T16:48:15.025Z",
+  "at": "2026-12-01T11:44:16.997Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7348,14 +8215,14 @@
    "EG338"
   ],
   "result": "PASS",
-  "expected": "'Material'='MUP647363A12' → 값 포함 행만(기준 23434행 중)",
+  "expected": "'Material'='MUP647363A12' → 값 포함 행만(기준 23437행 중)",
   "actual": "1행 · 전행 포함 true · 컬럼 'Material Code'",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:48:15.025Z",
+  "at": "2026-12-01T11:44:16.997Z",
   "mut": "",
   "mctx": {
    "calls": 4,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7374,11 +8241,11 @@
   "expected": "AS-IS LIKE 부분 일치 — 'UP647363A1' → 포함 행(≥ 1)",
   "actual": "2행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:48:17.478Z",
+  "at": "2026-12-01T11:44:19.491Z",
   "mut": "",
   "mctx": {
    "calls": 5,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7396,11 +8263,11 @@
   "expected": "대소문자 무시 — 'mup647363a12' 행수 = 'MUP647363A12' 행수",
   "actual": "1 vs 1 · AS-IS UPPER=false",
   "basis": "문서 GAP-506·SSP45REQ-13",
-  "at": "2026-11-24T16:48:19.933Z",
+  "at": "2026-12-01T11:44:21.810Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7419,11 +8286,11 @@
   "expected": "콤마 'MUP647363A12,MUP647363A11' → 두 값 모두 조회",
   "actual": "2행 · 'MUP647363A12' true · 'MUP647363A11' true · AS-IS 콤마 분해=true",
   "basis": "Doc/asisfacts/db/modules/dbo.SCM0002_GET_ITEM_BY_DIVISION_POPUP.sql (AS-IS LIKE)",
-  "at": "2026-11-24T16:48:22.560Z",
+  "at": "2026-12-01T11:44:24.434Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7437,14 +8304,14 @@
    "EG261"
   ],
   "result": "PASS",
-  "expected": "조건 비우고 재조회 → 기준 23434행",
-  "actual": "23434행",
+  "expected": "조건 비우고 재조회 → 기준 23437행",
+  "actual": "23437행",
   "basis": "문서 DM-P29",
-  "at": "2026-11-24T16:48:25.660Z",
+  "at": "2026-12-01T11:44:27.398Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7462,11 +8329,11 @@
   "expected": "팝업 콤보 조건",
   "actual": "활성 콤보 없음 — 조건 [Div:combo:비활성, Operation Group:text:비활성, Material:text]",
   "basis": "",
-  "at": "2026-11-24T16:48:25.660Z",
+  "at": "2026-12-01T11:44:27.399Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7484,11 +8351,11 @@
   "expected": "팝업·닫기·버튼 모두 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 []",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:48:25.660Z",
+  "at": "2026-12-01T11:44:27.399Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7506,11 +8373,11 @@
   "expected": "스크롤바 없이 버튼까지 한 화면(그리드 내부 제외)",
   "actual": "paperV=false paperH=false · 내용 초과 165px · 본문 스크롤 []",
   "basis": "문서 DM-175",
-  "at": "2026-11-24T16:48:25.660Z",
+  "at": "2026-12-01T11:44:27.399Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7527,11 +8394,11 @@
   "expected": "머리 아래~첫 내용 사이 가로줄 없음",
   "actual": "머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1300,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}]",
   "basis": "문서 GAPPI-30·GAPPI-34",
-  "at": "2026-11-24T16:48:25.660Z",
+  "at": "2026-12-01T11:44:27.399Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7548,11 +8415,11 @@
   "expected": "섹션 타이틀 = 테두리 밖",
   "actual": "타이틀 []",
   "basis": "문서 DM-202",
-  "at": "2026-11-24T16:48:25.660Z",
+  "at": "2026-12-01T11:44:27.399Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7570,11 +8437,11 @@
   "expected": "화면 밖으로 드래그 시도 → 뷰포트 안 유지",
   "actual": "드래그 후 rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810} · 뷰포트 1920x1080",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:48:26.547Z",
+  "at": "2026-12-01T11:44:28.220Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7591,11 +8458,11 @@
   "expected": "반대 방향 드래그 → 뷰포트 안",
   "actual": "rect {\"x\":285,\"y\":135,\"w\":1350,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:48:27.200Z",
+  "at": "2026-12-01T11:44:28.913Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7613,11 +8480,11 @@
   "expected": "가로만 조절 → 세로 불변(810)",
   "actual": "조절 후 {\"x\":173,\"y\":135,\"w\":1575,\"h\":810}",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:48:28.135Z",
+  "at": "2026-12-01T11:44:29.860Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7635,11 +8502,11 @@
   "expected": "크게 조절 → 뷰포트 안 · 닫기 보임",
   "actual": "rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true",
   "basis": "문서 GAPPI-24",
-  "at": "2026-11-24T16:48:28.960Z",
+  "at": "2026-12-01T11:44:30.720Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7656,11 +8523,11 @@
   "expected": "축소 → 조건·버튼 겹침 없음",
   "actual": "rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 []",
   "basis": "문서 DM-166",
-  "at": "2026-11-24T16:48:29.779Z",
+  "at": "2026-12-01T11:44:31.612Z",
   "mut": "",
   "mctx": {
    "calls": 8,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7677,11 +8544,11 @@
   "expected": "선택 없이 OK → 안내",
   "actual": "팝업 열 때 기본 선택 1행 — 선택 없음 상태 없음",
   "basis": "",
-  "at": "2026-11-24T16:48:41.149Z",
+  "at": "2026-12-01T11:44:43.163Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7698,11 +8565,11 @@
   "expected": "Close → 칸 값 유지",
   "actual": "Close 닫힘 · 칸 '' → ''",
   "basis": "문서 EG443",
-  "at": "2026-11-24T16:48:42.126Z",
+  "at": "2026-12-01T11:44:44.129Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7721,11 +8588,11 @@
   "expected": "AS-IS _bMultiSelect=true → 다중",
   "actual": "Ctrl+클릭 2행 → 선택 2행 · selectionMode=6",
   "basis": "SSP0014_ShipmentModelPIC.cs:849 · 문서 GAPPI-27",
-  "at": "2026-11-24T16:48:45.375Z",
+  "at": "2026-12-01T11:44:47.132Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7740,13 +8607,13 @@
   ],
   "result": "PASS",
   "expected": "OK → 대상 칸에 선택 값",
-  "actual": "대상 '' → 'AMDAU0348A' · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [ITEM_ID]",
+  "actual": "대상 '' → 'AMDAU0348A' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [ITEM_ID]",
   "basis": "SSP0014_ShipmentModelPIC.cs:849",
-  "at": "2026-11-24T16:48:47.158Z",
+  "at": "2026-12-01T11:44:48.935Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7763,11 +8630,11 @@
   "expected": "팝업 기간 → 메인 Period 반영",
   "actual": "AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0",
   "basis": "",
-  "at": "2026-11-24T16:48:47.160Z",
+  "at": "2026-12-01T11:44:48.937Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7786,11 +8653,11 @@
   "expected": "칸 표시 = 선택 행의 키 값만(설명 미부착)",
   "actual": "칸 'AMDAU0348A' · 행 값 일치 true · 괄호 false",
   "basis": "문서 DM-95·GAP-332",
-  "at": "2026-11-24T16:48:47.160Z",
+  "at": "2026-12-01T11:44:48.937Z",
   "mut": "",
   "mctx": {
    "calls": 3,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7808,11 +8675,11 @@
   "expected": "선택값으로 메인 조회 — 본문 키에 표시용 괄호 없음 · 행 > 0",
   "actual": "요청 값 포함 true · 괄호 false · 행 0 · 대조군 'Model/Nickname'='MAMM9314U0A1-016'(기본 조회 ITEM_ID 값) 조회 → 요청 값 포함 true · 2행 — 칸 연동·조회 정상(선택 품목은 이 조건 데이터 없음) · 본문 {\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"AMDAU0348A\",\"userId\":\"\",\"language\":\"KO\"}",
   "basis": "문서 GAP-439",
-  "at": "2026-11-24T16:49:50.143Z",
+  "at": "2026-12-01T11:45:51.604Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7829,11 +8696,11 @@
   "expected": "AS-IS 팝업 후 재조회·재정렬",
   "actual": "AS-IS 후처리 facts 없음",
   "basis": "",
-  "at": "2026-11-24T16:49:50.143Z",
+  "at": "2026-12-01T11:45:51.604Z",
   "mut": "",
   "mctx": {
    "calls": 6,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7850,11 +8717,11 @@
   "expected": "더블클릭 결과 = OK 결과('AMDAU0348A')",
   "actual": "더블클릭 'AMDAU0348A'",
   "basis": "문서 GAP-19",
-  "at": "2026-11-24T16:49:54.438Z",
+  "at": "2026-12-01T11:45:55.629Z",
   "mut": "",
   "mctx": {
    "calls": 7,
-   "rows": 23435,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7870,13 +8737,13 @@
   ],
   "result": "PASS",
   "expected": "버튼 테두리 포함 전 영역 클릭 → 팝업 열림",
-  "actual": "좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
+  "actual": "TO-BE 칸 'Model/Nickname' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36",
   "basis": "문서 SCPSSP-4",
-  "at": "2026-11-24T16:50:10.150Z",
+  "at": "2026-12-01T11:46:11.637Z",
   "mut": "",
   "mctx": {
-   "calls": 5,
-   "rows": 23435,
+   "calls": 6,
+   "rows": 23438,
    "req": 0
   }
  },
@@ -7893,11 +8760,11 @@
   "expected": "텍스트 입력 + 아이콘 팝업 공통 입력 칸",
   "actual": "입력 가능 true · 칸 'Model/Nickname'",
   "basis": "문서 GAPPI-1·GAPPI-16",
-  "at": "2026-11-24T16:50:21.851Z",
+  "at": "2026-12-01T11:46:22.564Z",
   "mut": "",
   "mctx": {
    "calls": 2,
-   "rows": 23435,
+   "rows": 8615,
    "req": 0
   }
  },
@@ -7912,13 +8779,13 @@
   ],
   "result": "PASS",
   "expected": "메인 입력 'ISUZU EV-LD' → 팝업 조건·요청 전달 · 그 기준 조회",
-  "actual": "팝업 조건 표시 [Material] · 요청 포함 true · 행 4 · 전행 포함 true · 본문 {\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"ISUZU EV-LD\",\"scpModuleType\":\"SSP0014\"} · AS-IS 인자 [_bMultiSelect=LITERAL,_DivisionID=CONTROL,_ScmSiteId=CONTROL,_ProjectCode=LITERAL,_ItemID=CONTROL]",
+  "actual": "입력값 = 같은 실행 MAIN 팝업 관측(popup_rowsets.json) · 팝업 조건 표시 [Material] · 요청 포함 true · 행 4 · 전행 포함 true · 본문 {\"sheetNm\":\"materialByDivisionPopup\"} {\"divisionId\":\"40\",\"operationGroup\":\"\",\"itemId\":\"ISUZU EV-LD\",\"scpModuleType\":\"SSP0014\"} · AS-IS 인자 [_bMultiSelect=LITERAL,_DivisionID=CONTROL,_ScmSiteId=CONTROL,_ProjectCode=LITERAL,_ItemID=CONTROL]",
   "basis": "SSP0014_ShipmentModelPIC.cs:849",
-  "at": "2026-11-24T16:50:23.990Z",
+  "at": "2026-12-01T11:46:22.564Z",
   "mut": "",
   "mctx": {
-   "calls": 3,
-   "rows": 23435,
+   "calls": 2,
+   "rows": 8615,
    "req": 0
   }
  }

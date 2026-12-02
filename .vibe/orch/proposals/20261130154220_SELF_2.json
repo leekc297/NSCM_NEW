@@ -1,0 +1,146 @@
+{
+  "id": "20261130154220_SELF_2",
+  "at": "2026-11-30T15:42:20+09:00",
+  "ms": 1796020940827,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/docs/user_manual.py|keepexclude를적용하면서사내메뉴useyn과다른id를남기지않음운영자",
+  "title": "사용자 지시 R308 같은 문제: tools/Docs/user_manual.py:221 keep, exclude 를 적용하면서 사내 메뉴 USE_YN 과 다른 ID 를 남기지 않음. 운영자 매뉴얼(active=True, ops_manual.py:16",
+  "evidence": "규칙 R308 \"문서, 작업 대상 화면 범위는 사내 DB 메뉴 USE_YN 값만으로 넣거나 빼지 않고 사용자가 정한 화면 범위 규칙을 먼저 따르며 둘이 다르면 확인 목록에 올림\" (원래 지시 2026-11-30 14:01 \"사내 DB 는 임시 작업용으로 되어 있는 거에요. DM 의 범위에는 DMF0003, DMF0020 2개 포함 확인 드립니다. 차후 ESS 관련 문서 작성 시 DMF0003_01, DMF0020_01 에 대해서는 별도 문서 작성을 위해서 메뉴 추가하도록 하겠습니다. 지금은 메뉴는 둘다 추\") · tools/Docs/user_manual.py:221 q = q.replace(\"m.use_yn = 'Y'\", \"(m.use_yn = 'Y' or m.mnu_id in (\" + ','.join(f\"'{x}'\" for x in keep) + '))')",
+  "targets": [
+    "tools/Docs/user_manual.py"
+  ],
+  "before_after": "select 에 m.use_yn 을 더하고 keep 인데 N 이거나 결과에 없는 ID, exclude 인데 Y 인 ID 를 모아 out 과 plan 의 scopeDiff(id, 규칙, USE_YN)에 적음. 열을 끝에 더해 행 풀기(239 for 문)와 name(237)의 순서를 같이 고치고 화면 포함 여부는 규칙 파일 값을 유지",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Docs/user_manual.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T16:44:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T16:45:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:39:05), 정의 정합 통과 · 백업 태그 20261201_self1644"
+    },
+    {
+      "at": "2026-12-01T16:45:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 16:47:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201164725_SELF"
+    },
+    {
+      "at": "2026-12-01T17:08:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:08:34+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 규칙으로 실행하지 않음(묶음 끝 VMO 게이트가 1회 실행). 대상이 )"
+    },
+    {
+      "at": "2026-12-01T17:08:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(user_manual.py.bak_20261201_self1644): 'active False scopeDiff null', 'active True scopeDiff null', 화면 수 DM 24, SCP 61, SSP 23, SYSTEM 19(active=True 도 같음) → 반영 뒤: '== [확인 필요] 화면 범위 규칙과 사내 메뉴 USE_YN 이 다른 화면 5: DMF0003(keep, USE_YN N), DMF0020(keep, USE_YN N), DMF0022(exclude, USE_YN Y), DMF0003 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-01T16-45-25_20261130154220SELF2_claude_orch.log",
+      "sec": 112,
+      "costUsd": 0.9277928999999998,
+      "files": [
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:15:07+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:08:33+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "문서, 작업 대상 화면 범위는 사내 DB 메뉴 USE_YN 값만으로 넣거나 빼지 않고 사용자가 정한 화면 범위 규칙을 먼저 따르며 둘이 다르면 확인 목록에 올림 규칙을 tools/Docs/user_manual.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R308|tools/Docs/user_manual.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796111056556,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796111124581,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 규칙으로 실행하지 않음(묶음 끝 VMO 게이트가 1회 실행). 대상이 웹뷰 파일이 아니어서 t_webview_syntax.js 는 해당 없음. 대신 python -m py_compile tools/Docs/user_manual.py 출력 없음(오류 없음), 사내 DB menu_tree 반영 전후 비교 실행",
+      "status": "closed",
+      "at": "2026-12-01T16:47:27+09:00",
+      "closedAt": "2026-12-01T17:15:07+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:08:33+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T16:47:27+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1644",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796112514112,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 규칙으로 실행하지 않음(묶음 끝 VMO 게이트가 1회 실행). 대상이 웹뷰 파일이 아니어서 t_webview_syntax.js 는 해당 없음. 대신 python -m py_compile tools/Docs/user_manual.py 출력 없음(오류 없음), 사내 DB menu_tree 반영 전후 비교 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/user_manual.py"
+    ],
+    "verify_result": "반영 전(user_manual.py.bak_20261201_self1644): 'active False scopeDiff null', 'active True scopeDiff null', 화면 수 DM 24, SCP 61, SSP 23, SYSTEM 19(active=True 도 같음) → 반영 뒤: '== [확인 필요] 화면 범위 규칙과 사내 메뉴 USE_YN 이 다른 화면 5: DMF0003(keep, USE_YN N), DMF0020(keep, USE_YN N), DMF0022(exclude, USE_YN Y), DMF0003_01(exclude, USE_YN Y), DMF0020_01(exclude, USE_YN Y)', active=True 는 DMF0022 를 뺀 4건. 화면 수 같음. menu_tree 결과 JSON 8종(모듈 4 x active 2) cmp 출력 'SAME'. py_compile 오류 없음. doc_style.py 위반: bak 2건 → 반영 뒤 0건(bak 의 2건은 파일 확장자가 달라 같은 조건 비교 아님). 확인 시각 2026-12-01 16:46:03~16:47:02. run_all.js 미실행, cmd_prep 미실행",
+    "note": "반영 전 값은 첫 측정 명령이 권한에 막혀 편집 뒤에 VMO 백업(bak_20261201_self1644)으로 잼. cmd_prep 은 content, plan.json 을 쓰므로 실행하지 않아 plan.json 의 scopeDiff 기록은 파일로 확인하지 않음. 조회 결과에 없는 keep ID 는 useYn '조회 결과 없음' 으로 적음. SCOPE_DIFF 는 마지막 menu_tree 조회 기준이고 목록이 바뀔 때만 출력함. 규칙 파일 전체를 비교하므로 다른 모듈 화면도 plan 에 들어감. 시험 스크립트와 JSON 은 저장소 밖 %TEMP%/um_snap 에 있음",
+    "followups": [
+      {
+        "title": "운영자 매뉴얼 plan 에 scopeDiff 기록",
+        "evidence": "tools/Docs/ops_manual.py:162, 182 가 um.menu_tree(active=True) 를 부르고 규칙과 다른 화면 4건이 출력만 되며 plan 에 남지 않음(2026-12-01 사내 DB 조회)",
+        "targets": [
+          "tools/Docs/ops_manual.py"
+        ],
+        "before_after": "cmd_prep 의 um.wj(os.path.join(d, PLAN), plan) 앞에 plan['scopeDiff'] = list(um.SCOPE_DIFF) 추가",
+        "verify": "python -m py_compile tools/Docs/ops_manual.py",
+        "rollback": "tools/Docs/ops_manual.py.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130154220_SELF_2"
+}

@@ -22,6 +22,12 @@ r = run(path.join(root, 'none.jsonl'), 'n2'); chk('세션 기록 없음 = 이어
 setH({ autoImproveScope: 'all' }); r = run(trNormal, 'n3'); chk("orch.autoImproveScope 'all' = 일반 세션도 막음(예전 동작)", r.j && r.j.decision === 'block', r.raw.slice(0, 200));
 setH({}); r = run(trImprove, 'i2', { CLAUDE_CODE_ENTRYPOINT: 'cli' }); chk('데스크톱 밖(VM 이 띄운 claude) = 이어가기 없음', !r.j, r.raw);
 setH({ autoImproveOnStop: false }); r = run(trImprove, 'i3'); chk('orch.autoImproveOnStop false = 이어가기 없음', !r.j, r.raw);
+// 2026-11-30 개선안 20261130104101_SELF(R286): BATCH JOB 목록의 안, 마무리 뒤로 미룬 안은 후보 아님
+{ setH({}); const bf = path.join(root, '.vibe', 'orch', 'batch.json'); const pf = path.join(pd, '20261126000001_SELF.json'); const p0 = fs.readFileSync(pf, 'utf8');
+  fs.writeFileSync(bf, JSON.stringify({ phase: 'run', order: ['20261126000001_SELF'], ids: [] })); r = run(trImprove, 'b1'); chk('BATCH JOB 목록에 있는 안 = 후보 아님', !r.j, r.raw.slice(0, 200));
+  fs.writeFileSync(bf, JSON.stringify({ phase: 'scope', ids: ['20261126000001_SELF'] })); r = run(trImprove, 'b2'); chk('범위 확정 중 목록(ids)의 안 = 후보 아님', !r.j, r.raw.slice(0, 200));
+  fs.writeFileSync(bf, '{깨짐'); r = run(trImprove, 'b3'); chk('BATCH JOB 기록을 읽지 못함 = 종전대로 후보', r.j && r.j.decision === 'block', r.raw.slice(0, 200)); fs.unlinkSync(bf);
+  fs.writeFileSync(pf, JSON.stringify(Object.assign(JSON.parse(p0), { batchWait: 'B1', autoWaitMs: now + 1200000 }))); r = run(trImprove, 'b4'); chk('마무리 뒤로 미룬 안(batchWait) = 후보 아님', !r.j, r.raw.slice(0, 200)); fs.writeFileSync(pf, p0); }
 // 2026-11-27 개선안 20261127105120_SELF: 자가진단 실패(열린 R12 사건, 개선안 없음)도 후보. 개선안이 그 사건을 가리키면 뺌. 둘 다 없으면 종료 허용
 { setH({}); const sd = path.join(root, '.vibe', 'orch', 'selfcheck'); const idd = path.join(root, '.vibe', 'orch', 'incidents'); fs.mkdirSync(sd, { recursive: true }); fs.mkdirSync(idd, { recursive: true });
   fs.renameSync(path.join(pd, '20261126000001_SELF.json'), path.join(root, 'moved.json')); // 대기 개선안 0건으로

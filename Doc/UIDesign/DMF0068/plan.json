@@ -1,0 +1,82 @@
+{
+ "id": "DMF0068",
+ "name": "Demand Manager",
+ "menuPath": "Demand > Demand Waterfall > Demand Manager",
+ "route": "demand/demand-waterfall/demand-manager",
+ "asisId": "DMF0068",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 13:58",
+ "fp": "2cab77a83ad8f88d",
+ "captures": [
+  {
+   "file": "captures/DMF0068.png",
+   "from": "Doc/UserManual/DM/captures/DMF0068.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/demand/src/pages/demand-manager/components/DemandManagerForm.module.scss",
+  "nscm-fe/features/demand/src/pages/demand-manager/components/DemandManagerForm.tsx",
+  "nscm-fe/features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx",
+  "nscm-fe/features/demand/src/pages/demand-manager/components/modals/index.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx",
+  "nscm-fe/features/demand/src/pages/demand-manager/components/modals/versionPopupModalStore.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/demand-manager.constants.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/demand-manager.types.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/DemandManager.module.scss",
+  "nscm-fe/features/demand/src/pages/demand-manager/DemandManager.tsx",
+  "nscm-fe/features/demand/src/pages/demand-manager/index.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/useDemandManagerStore.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/utils/demand-manager.api.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/utils/demand-manager.insertAnchor.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/utils/demand-manager.merge.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/utils/demand-manager.months.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/utils/demand-manager.save.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/utils/demand-manager.validate.ts",
+  "nscm-fe/features/demand/src/pages/demand-manager/__asis-mapping__.md"
+ ],
+ "pageDir": "nscm-fe/features/demand/src/pages/demand-manager",
+ "docs": [
+  "Doc/화면분석서/DMF0068_DemandManager_제약매트릭스_상세.md",
+  "Doc/화면분석서/DMF0068_DemandManager_주요이벤트_상세분석.md",
+  "Doc/asisfacts/screens/DMF0068/DMF0068_summary.md",
+  "Doc/asislive/DMF0068/latest.json",
+  "Doc/verify/DMF0068/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0068/facts/procs/DMF0002_GET_TITLESET_POPUP.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_DEL_ORDERLIST_JSON.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_GET_ORDERLIST.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST_JSON.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_GET_CONT_VIEW_VERSIONPOPUP.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_GET_LOOKUPPROJECT.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_DEL_ORDERLIST.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0068/facts/procs/PKG_DMF0068.P_DMF0068_SAVE_ORDERLIST.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0068.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 4,
+  "E": 2,
+  "S": 7,
+  "B": 6,
+  "P": 1,
+  "M": 19,
+  "L": 7
+ },
+ "tobeCounts": {
+  "W": 10,
+  "B": 10,
+  "G": 1,
+  "M": 14,
+  "E": 23,
+  "P": 1,
+  "R": 5
+ },
+ "wiring": 10,
+ "noSource": []
+}

@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 332,
-  "at": "2026-11-24T18:08:08.172Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 313,
+  "at": "2026-12-01T11:29:11.440Z",
+  "user": "hwayoung.lim",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 532,
-  "at": "2026-11-24T18:08:15.869Z",
-  "user": "minyonglee1",
+  "dur": 378,
+  "at": "2026-12-01T11:29:18.322Z",
+  "user": "hwayoung.lim",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"divisionId\":\"82\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 1793,
-  "dur": 248,
-  "at": "2026-11-24T18:08:24.725Z",
-  "user": "minyonglee1",
+  "dur": 162,
+  "at": "2026-12-01T11:29:25.261Z",
+  "user": "hwayoung.lim",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  }
 ]

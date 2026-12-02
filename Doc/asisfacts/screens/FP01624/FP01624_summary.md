@@ -342,7 +342,7 @@
 | CmbWppWeek_SelectedIndexChanged | week_row | START_DATE, END_DATE |
 | CreateDataLine | material_column | P_IN, P_IN_CELL, P_OUT, P_OUT_CELL |
 | drpPlanPeriod_changed | dtCheckPlanDate.Rows[0] | CREATE_PLAN_FIX_DATE |
-| DrpPlanPeriod_ValueChanged | Filter | MPP_WPP_PLAN_TYPE, BUCKET_FROM, BUCKET_TO |
+| DrpPlanPeriod_ValueChanged | Filter | BUCKET_FROM, BUCKET_TO, MPP_WPP_PLAN_TYPE |
 | ExcelColumnPopup_LineCheck | row | MARKET |
 | ExcelColumnPopup_Search | popup.Filter | MPP, PLAN_REVISION, PLAN_REVISON2, SITE_ID |
 | ExcelColumnPopup_Search | m.Tables[0].Rows[0] | SITE_ID |
@@ -371,7 +371,7 @@
 | GetPlanWeekOrMonth | Filter | MPP_WPP_PLAN_TYPE, PLAN_MONTH, PLAN_WEEK |
 | GetPlanWeekOrMonth | v.Row | CODE |
 | InitComponents | Filter | MPP_WPP_PLAN_TYPE, UOM_TYPE, PLAN_WEEK, PLAN_MONTH, LAST_REVISION, BUCKET_FROM, BUCKET_TO |
-| InitControls | Filter | MAIN_PLAN_WEEK, PLAN_WEEK, TODAY, BUCKET_FROM, BUCKET_TO, MPP_WPP_PLAN_TYPE, USER_ID, INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, LINE_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, TOP_ITEM_ID, ITEM_ID, PRODUCTION_TYPE, MARKET, PLAN_DATE, EQUIPMENT_ID, ELECTRODE_TYPE |
+| InitControls | Filter | USER_ID, BUCKET_FROM, BUCKET_TO, MAIN_PLAN_WEEK, PLAN_WEEK, TODAY, MPP_WPP_PLAN_TYPE, INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, LINE_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, TOP_ITEM_ID, ITEM_ID, PRODUCTION_TYPE, MARKET, PLAN_DATE, EQUIPMENT_ID, ELECTRODE_TYPE |
 | InitControls | week_row | START_DATE, END_DATE |
 | InitControls | SrcRow | INSTANCE_ID, COMPANY_ID, DIVISION_ID, SITE_ID, LINE_ID, PLANT_ID, FACTORY_ID, OPERATION_ID, ITEM_ID, PRODUCTION_TYPE, MARKET, EQUIPMENT_ID |
 | InitControls | memoInfo.Tables[0].Rows[0] | CREATOR, CREATION, MEMO, BUCKET_FROM, BUCKET_TO |
@@ -472,19 +472,67 @@
 ### 4-2. 호출하는 프레임워크 메타 소비 메서드 (DB 값으로 Grid/컨트롤 속성 결정)
 | 호출 메서드 | 호출 위치 | 프레임워크 구현 | 읽는 메타 컬럼 |
 |---|---|---|---|
-| GetCheckedListValue | InitControls:192, InitControls:199, InitControls:213, InitControls:229, CmbWppWeek_SelectedIndexChanged:323, CmbMppMonth_SelectedIndexChanged:339, radio_Changed:1218, radio_Changed:1258 | CString.GetCheckedListValue | CODE |
-| GetSpdTitle | CreateSpread:355, CreateSpread:363, CreateSpread:506, btnReportConfig_Click:5215, CreateSpread:213 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| GetCheckedListValue | InitComponents:248, InitComponents:249, InitComponents:254, SetChangeControl:293, SetChangeControl:305, SetChangeControl:313, SetChangeControl:322, SetChangeControl:330 | CString.GetCheckedListValue | CODE |
+| GetInnerTable | SetChangeControl:289, SetChangeControl:298, SetChangeControl:306, SetChangeControl:314, SetChangeControl:323, SetChangeControl:331, SetChangeControl:339, GetDivision:941 | DataService.GetInnerTable | ACTIVE_FLAG, ALL_LINE, AMEND_FLAG, AMEND_INSTANCE, AMEND_MAIN_FLAG, AMEND_UI_NAME, CODE, CONFIRM_AREA, DIVISION_ID, DIVISION_NAME, FACTORY_ID, FACTORY_NAME, INSTANCE_ID, INSTANCE_NAME, IN_ACT, IS_SAME_PLAN_ID, LINE_AUTH, LINE_ID, LINE_NAME, NAME, OPERATION_ID, OPERATION_NAME, PLANT_ID, PLANT_NAME, SHOP_GROUP_ID, SITE_ID, SITE_NAME, SORT_ORDER, USE_FLAG, USE_WOW_STATUS, VERSION_YN |
+| SetFilter | SetChangeControl:294, UIFindData:690, txtMaterial_changed:4970, drpPlanPeriod_changed:5015, drpPlanPeriod_changed:5016 | BaseForm.SetFilter | AllYn, Col, SheetName, Value |
+| GetSpdTitle | CreateSpread:506, btnReportConfig_Click:5215, CreateSpread:213, CreateSpread:355, CreateSpread:363 | SpreadInfo.GetSpdTitle | COLUMN_NAME, SORT_ORDER_NO |
+| FP_UpdateBatch2 | Run_getListValidation_LineAssign:1567, Run_saveAllHead:2164, Run_saveAllHead:2171, SaveAllBody:2260, Run_saveAll_UOM:2358, SaveAll_Past:3013, SaveAll_Past:3035, ExcelColumnPopup_ValidationData:3304 | DataService.FP_UpdateBatch2 | COUNT, EXCEPTION, RESULT |
+| FP_UpdateBatch | ExcelColumnPopup_ValidationData:3312, ExcelPopup_ImportValidationRow:3478 | DataService.FP_UpdateBatch | COUNT, RESULT |
 | FP_Log | OpenAndLoadExcelData:1111, OpenAndLoadExcelData:1117 | DataService.FP_Log | LOGTYPE, NOTE, USER_ID |
 | CommonDefaultLineCheck | DefaultLineCheck:1145, DefaultLineCheck:1154 | ExcelService.CommonDefaultLineCheck | BUCKET_FROM, BUCKET_TO, MESSAGE, QTY |
 | HasMemoAuthority | InitControls:135, InitControls:211, FindData:353, SaveToDB:529 | UserService.HasMemoAuthority | NowGroupID |
-| FP_UpdateBatch2 | SaveToDB:507, SaveToDB:560, Run_getListValidation_LineAssign:1567, Run_saveAllHead:2164, Run_saveAllHead:2171, SaveAllBody:2260, Run_saveAll_UOM:2358, SaveAll_Past:3013 | DataService.FP_UpdateBatch2 | COUNT, EXCEPTION, RESULT |
-| GetInnerTable | SetChangeControl:289, SetChangeControl:298, SetChangeControl:306, SetChangeControl:314, SetChangeControl:323, SetChangeControl:331, SetChangeControl:339, GetDivision:941 | DataService.GetInnerTable | ACTIVE_FLAG, ALL_LINE, AMEND_FLAG, AMEND_INSTANCE, AMEND_MAIN_FLAG, AMEND_UI_NAME, CODE, CONFIRM_AREA, DIVISION_ID, DIVISION_NAME, FACTORY_ID, FACTORY_NAME, INSTANCE_ID, INSTANCE_NAME, IN_ACT, IS_SAME_PLAN_ID, LINE_AUTH, LINE_ID, LINE_NAME, NAME, OPERATION_ID, OPERATION_NAME, PLANT_ID, PLANT_NAME, SHOP_GROUP_ID, SITE_ID, SITE_NAME, SORT_ORDER, USE_FLAG, USE_WOW_STATUS, VERSION_YN |
-| SetFilter | SetChangeControl:294, UIFindData:690, txtMaterial_changed:4970, drpPlanPeriod_changed:5015, drpPlanPeriod_changed:5016 | BaseForm.SetFilter | AllYn, Col, SheetName, Value |
-| FP_UpdateBatch | ExcelColumnPopup_ValidationData:3312, ExcelPopup_ImportValidationRow:3478 | DataService.FP_UpdateBatch | COUNT, RESULT |
 
 ## 5. 이벤트 배선
 | 대상 | 이벤트 | 핸들러 | 위치 |
 |---|---|---|---|
+| this | Load | Form_Load | .ctor:174 |
+| clbDivision | SelectedIndexChanged | clbDivision_changed | InitEvent:480 |
+| cboSite | SelectedIndexChanged | cboSite_changed | InitEvent:481 |
+| clbPlant | SelectedIndexChanged | cblPlant_changed | InitEvent:482 |
+| clbFactory | SelectedIndexChanged | clbBuilding_changed | InitEvent:483 |
+| cboOperation | SelectedIndexChanged | cboOperation_changed | InitEvent:485 |
+| cboLine | SelectedIndexChanged | cboLine_changed | InitEvent:486 |
+| txtMaterial | TextChanged | txtMaterial_changed | InitEvent:488 |
+| cboType | SelectedIndexChanged | cboType_changed | InitEvent:489 |
+| cboPlanWeek | SelectedIndexChanged | cboPlanWeek_changed | InitEvent:490 |
+| clbPlanRevision | SelectedIndexChanged | clbPlanRevision_changed | InitEvent:492 |
+| cbLast | CheckedChanged | cbLast_changed | InitEvent:494 |
+| drpPlanPeriod | ValueChanged | drpPlanPeriod_changed | InitEvent:495 |
+| cboUOM | SelectedIndexChanged | cboUOM_changed | InitEvent:496 |
+| popSql | OnSql | RunSqlSource | btnSql_Click:858 |
+| cboPlanWeek | SelectedIndexChanged | cboPlanWeek_changed | GetPlanWeekOrMonth:1007 |
+| cboPlanWeek | SelectedIndexChanged | cboPlanWeek_changed | GetPlanWeekOrMonth:1010 |
+| drpPlanPeriod | ValueChanged | drpPlanPeriod_changed | drpPlanPeriod_changed:4975 |
+| drpPlanPeriod | ValueChanged | drpPlanPeriod_changed | drpPlanPeriod_changed:4996 |
+| this.btnReportConfig | Click | btnReportConfig_Click | InitializeComponent:276 |
+| this.btnToggleSave | Click | btnToggleSave_Click | InitializeComponent:506 |
+| this.btnSql | Click | btnSql_Click | InitializeComponent:845 |
+| this.btnExcelImport | Click | btnExcelImport_Click | InitializeComponent:885 |
+| this.spdMain | ChildControlDeactivated | spdMain_ChildControlDeactivated | InitializeComponent:1155 |
+| this.spdMain | EditModeOn | spdMain_EditModeOn | InitializeComponent:1156 |
+| this.spdMain | EditModeOff | spdMain_EditModeOff | InitializeComponent:1157 |
+| this.spdMain | ActiveSheetChanged | spdMain_ActiveSheetChanged | InitializeComponent:1158 |
+| this.spdMain | TableChanged | spdMain_TableChanged | InitializeComponent:1159 |
+| this.spdMain | Change | spdMain_Change | InitializeComponent:1160 |
+| this.spdMain | DragFillBlockCompleted | spdMain_DragFillBlockCompleted | InitializeComponent:1161 |
+| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:1162 |
+| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:1163 |
+| this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:1164 |
+| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:1165 |
+| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:1166 |
+| this.spdMain | EditorFocused | spdMain_EditorFocused | InitializeComponent:1167 |
+| this.spdMain | SubEditorClosed | spdMain_SubEditorClosed | InitializeComponent:1168 |
+| this.spdMain | SubEditorOpening | spdMain_SubEditorOpening | InitializeComponent:1169 |
+| this.spdMain | TextChanged | spdMain_TextChanged | InitializeComponent:1170 |
+| this.spdMain | Enter | spdMain_Enter | InitializeComponent:1171 |
+| this.spdMain | KeyDown | spdMain_KeyDown | InitializeComponent:1172 |
+| this.spdMain | Leave | spdMain_Leave | InitializeComponent:1173 |
+| this.spdMain | Validating | spdMain_Validating | InitializeComponent:1174 |
+| this.spdMain | Validated | spdMain_Validated | InitializeComponent:1175 |
+| this.btnMemo | Click | btnMemo_Click | InitializeComponent:1336 |
+| this.btnWO | Click | btnWO_Click | InitializeComponent:1374 |
+| this | Load | Form_Load | .ctor:160 |
+| drpPlanPeriod | ValueChanged | DrpPlanPeriod_ValueChanged | InitControls:187 |
 | this.btnClose | Click | btnClose_Click | InitializeComponent:195 |
 | this.btnFind | Click | btnFind_Click | InitializeComponent:246 |
 | this.btnDownload | Click | btnDownload_Click | InitializeComponent:286 |
@@ -558,77 +606,29 @@
 | this.btnClose | Click | btnClose_Click | InitializeComponent:193 |
 | this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:246 |
 | this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:247 |
-| this | Load | Form_Load | .ctor:174 |
-| clbDivision | SelectedIndexChanged | clbDivision_changed | InitEvent:480 |
-| cboSite | SelectedIndexChanged | cboSite_changed | InitEvent:481 |
-| clbPlant | SelectedIndexChanged | cblPlant_changed | InitEvent:482 |
-| clbFactory | SelectedIndexChanged | clbBuilding_changed | InitEvent:483 |
-| cboOperation | SelectedIndexChanged | cboOperation_changed | InitEvent:485 |
-| cboLine | SelectedIndexChanged | cboLine_changed | InitEvent:486 |
-| txtMaterial | TextChanged | txtMaterial_changed | InitEvent:488 |
-| cboType | SelectedIndexChanged | cboType_changed | InitEvent:489 |
-| cboPlanWeek | SelectedIndexChanged | cboPlanWeek_changed | InitEvent:490 |
-| clbPlanRevision | SelectedIndexChanged | clbPlanRevision_changed | InitEvent:492 |
-| cbLast | CheckedChanged | cbLast_changed | InitEvent:494 |
-| drpPlanPeriod | ValueChanged | drpPlanPeriod_changed | InitEvent:495 |
-| cboUOM | SelectedIndexChanged | cboUOM_changed | InitEvent:496 |
-| popSql | OnSql | RunSqlSource | btnSql_Click:858 |
-| cboPlanWeek | SelectedIndexChanged | cboPlanWeek_changed | GetPlanWeekOrMonth:1007 |
-| cboPlanWeek | SelectedIndexChanged | cboPlanWeek_changed | GetPlanWeekOrMonth:1010 |
-| drpPlanPeriod | ValueChanged | drpPlanPeriod_changed | drpPlanPeriod_changed:4975 |
-| drpPlanPeriod | ValueChanged | drpPlanPeriod_changed | drpPlanPeriod_changed:4996 |
-| this.btnReportConfig | Click | btnReportConfig_Click | InitializeComponent:276 |
-| this.btnToggleSave | Click | btnToggleSave_Click | InitializeComponent:506 |
-| this.btnSql | Click | btnSql_Click | InitializeComponent:845 |
-| this.btnExcelImport | Click | btnExcelImport_Click | InitializeComponent:885 |
-| this.spdMain | ChildControlDeactivated | spdMain_ChildControlDeactivated | InitializeComponent:1155 |
-| this.spdMain | EditModeOn | spdMain_EditModeOn | InitializeComponent:1156 |
-| this.spdMain | EditModeOff | spdMain_EditModeOff | InitializeComponent:1157 |
-| this.spdMain | ActiveSheetChanged | spdMain_ActiveSheetChanged | InitializeComponent:1158 |
-| this.spdMain | TableChanged | spdMain_TableChanged | InitializeComponent:1159 |
-| this.spdMain | Change | spdMain_Change | InitializeComponent:1160 |
-| this.spdMain | DragFillBlockCompleted | spdMain_DragFillBlockCompleted | InitializeComponent:1161 |
-| this.spdMain | CellClick | spdMain_CellClick | InitializeComponent:1162 |
-| this.spdMain | CellDoubleClick | spdMain_CellDoubleClick | InitializeComponent:1163 |
-| this.spdMain | ButtonClicked | spdMain_ButtonClicked | InitializeComponent:1164 |
-| this.spdMain | ComboSelChange | spdMain_ComboSelChange | InitializeComponent:1165 |
-| this.spdMain | EditChange | spdMain_EditChange | InitializeComponent:1166 |
-| this.spdMain | EditorFocused | spdMain_EditorFocused | InitializeComponent:1167 |
-| this.spdMain | SubEditorClosed | spdMain_SubEditorClosed | InitializeComponent:1168 |
-| this.spdMain | SubEditorOpening | spdMain_SubEditorOpening | InitializeComponent:1169 |
-| this.spdMain | TextChanged | spdMain_TextChanged | InitializeComponent:1170 |
-| this.spdMain | Enter | spdMain_Enter | InitializeComponent:1171 |
-| this.spdMain | KeyDown | spdMain_KeyDown | InitializeComponent:1172 |
-| this.spdMain | Leave | spdMain_Leave | InitializeComponent:1173 |
-| this.spdMain | Validating | spdMain_Validating | InitializeComponent:1174 |
-| this.spdMain | Validated | spdMain_Validated | InitializeComponent:1175 |
-| this.btnMemo | Click | btnMemo_Click | InitializeComponent:1336 |
-| this.btnWO | Click | btnWO_Click | InitializeComponent:1374 |
-| this | Load | Form_Load | .ctor:160 |
-| drpPlanPeriod | ValueChanged | DrpPlanPeriod_ValueChanged | InitControls:187 |
 
 ## 6. 컨트롤 (285개, 상세는 controls.csv)
 | 유형 | 개수 | 컨트롤 |
 |---|---:|---|
-| LayoutControlItem | 93 | layoutControlItem2, layoutControlItem4, layoutControlItem5, layoutControlItem1, layoutControlItem2, layoutControlItem4, layoutControlItem5, layoutControlItem6, layoutControlItem3, layoutControlItem1, layoutControlItem8, layoutControlItem9, layoutControlItem7, layoutControlItem10, layoutControlItem11 … |
-| UsrButton | 35 | btnClose, btnFind, btnDownload, btnConfirm, btnSave, btnClose, btnFind, btnDownload, btnUpload, btnEquipment, btnLine, btnMaterial, btnClose, btnSave, btnClose … |
-| UsrLabel | 21 | usrLabel2, usrLabel7, usrLabel6, usrLabel16, usrLabel15, usrLabel14, usrLabel13, usrLabel11, usrLabel10, usrLabel4, usrLabel2, usrLabel1, usrLabel3, usrLabel5, txtCreator … |
+| LayoutControlItem | 93 | layoutControlItem11, layoutControlItem8, layoutControlItem19, layoutControlItem21, layoutControlItem20, layoutControlItem7, layoutControlItem5, layoutControlItem4, layoutControlItem12, layoutControlItem13, layoutControlItem6, layoutControlItem9, lblData, lblExcel, lblSql … |
+| UsrButton | 35 | btnReportConfig, btnToggleSave, btnSql, btnExcelImport, usrButton2, btnMemo, btnWO, btnClose, btnFind, btnDownload, btnConfirm, btnSave, btnClose, btnFind, btnDownload … |
+| UsrLabel | 21 | labelDescription, labelDesc, usrLabel2, usrLabel7, usrLabel6, usrLabel16, usrLabel15, usrLabel14, usrLabel13, usrLabel11, usrLabel10, usrLabel4, usrLabel2, usrLabel1, usrLabel3 … |
 | UsrLayoutControl | 18 | usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1, usrLayoutControl2, usrLayoutControl1 … |
 | LayoutControlGroup | 18 | layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1, layoutControlGroup2, layoutControlGroup1 … |
-| UsrCombo | 13 | cmbMppMonth, cmbWppWeek, cboInstance, cboProdType, cboMarket, cmbMppMonth, cmbWppWeek, cboPlanWeek, cboType, cboLine, cboOperation, cboSite, cboUOM |
-| UsrTextBox | 12 | txtPlanDescription, txtItem, txtElectrodType, txtBuilding, txtModel, txtOperation, txtEquipment, txtMemo, txtLine, usrTextBox1, txtPlanDescription, txtMaterial |
-| EmptySpaceItem | 11 | emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem5, emptySpaceItem4, emptySpaceItem1, emptySpaceItem2 |
+| UsrCombo | 13 | cboPlanWeek, cboType, cboLine, cboOperation, cboSite, cboUOM, cmbMppMonth, cmbWppWeek, cboInstance, cboProdType, cboMarket, cmbMppMonth, cmbWppWeek |
+| UsrTextBox | 12 | txtMaterial, txtPlanDescription, txtItem, txtElectrodType, txtBuilding, txtModel, txtOperation, txtEquipment, txtMemo, txtLine, usrTextBox1, txtPlanDescription |
+| EmptySpaceItem | 11 | emptySpaceItem5, emptySpaceItem4, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1, emptySpaceItem1, emptySpaceItem2, emptySpaceItem1 |
 | UsrConditionPanel | 9 | usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1, usrConditionPanel1 |
 | ImageList | 8 | imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1, imageList1 |
-| FpSpread | 8 | spdMain, spdMain, spdMain, spdMain, spdMain, spdMain, spdEdit, spdInfo |
-| SheetView | 8 | spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdEdit_Sheet1, spdInfo_Sheet1 |
+| FpSpread | 8 | spdMain, spdEdit, spdInfo, spdMain, spdMain, spdMain, spdMain, spdMain |
+| SheetView | 8 | spdMain_Sheet1, spdEdit_Sheet1, spdInfo_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1, spdMain_Sheet1 |
 | UsrRadio | 6 | radioWO, radioMPP, radioWPP, radioWO, radioMPP, radioWPP |
-| Panel | 5 | panel1, panel2, panel3, panel4, panel1 |
+| Panel | 5 | panel2, panel3, panel4, panel1, panel1 |
 | UsrCheckedList2 | 4 | clbDivision, clbPlanRevision, clbFactory, clbPlant |
 | RadioButton | 4 | radioWO, radioMRP, radioMPP, radioWPP |
 | UsrDateRangePicker2 | 3 | drpPlanPeriod, drpPeriod, drpPlanPeriod |
+| Label | 2 | label1, label8 |
 | UsrDateRangePicker | 2 | drpPlanPeriod, usrDateRangePicker1 |
-| Label | 2 | label8, label1 |
 | UsrCheckBox | 1 | cbLast |
 | UsrDateRangePickerWtWeek | 1 | drpPlanPeriod |
 | SplitContainer | 1 | splitter |
@@ -672,8 +672,8 @@
 
 ## 11. 코드로 정의된 Grid — 구성 방식: **META(프레임워크) (+코드 표시/라벨 변경)** (상세 grid_code.csv)
 메타만으로는 화면이 결정되지 않습니다. 아래 코드 정의(하드코딩 컬럼, DB 루프, 분기별 표시 변경)를 메타(10장)와 함께 봐야 합니다.
-- 코드에서 생성하는 시트: ColumnExcel, Memo, WOData, Main, Confirm
-- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@InitSpread:237, SetSheetHeaderColumn_FP@RefreshHeader:558, SetSheetHeaderColumn_FP@InitHeader:650
+- 코드에서 생성하는 시트: Main, Confirm, ColumnExcel, Memo, WOData
+- 메타 컬럼 생성 호출(프레임워크): SetSheetHeaderColumn_FP@RefreshHeader:558, SetSheetHeaderColumn_FP@InitHeader:650, SetSheetHeaderColumn_FP@InitSpread:237
 
 | 메서드 | 시트(추정) | 줄 | 구분 | API | 헤더 / 값 | 필드 | 분기 조건 |
 |---|---|---:|---|---|---|---|---|

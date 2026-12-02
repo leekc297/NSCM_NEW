@@ -1,0 +1,29 @@
+{
+  "id": "20261201103046_SELF",
+  "at": "2026-12-01T10:30:46+09:00",
+  "ms": 1796088646431,
+  "source": "self",
+  "status": "pending",
+  "sig": "asis_live_scen_run.py 도 only 를 읽지 않음",
+  "title": "asis_live_scen_run.py 도 --only= 를 읽지 않음",
+  "evidence": "tools/AsisLive/asis_live_scen_run.py 에서 '--only' 문자열 검색 0건, 같은 파일에서 sys.argv 를 쓰는 줄은 1664행 1곳. asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only= 를 붙여 호출",
+  "targets": [
+    "tools/AsisLive/asis_live_scen_run.py"
+  ],
+  "before_after": "전: run, conds, cells 단계가 전체 버튼과 컨트롤을 실행. 후: scen_input.only_pick 과 같은 규칙으로 실행 대상을 거름",
+  "verify": "계획 출력 시험으로 목록 행 수와 실행 분기 수를 대조",
+  "rollback": "asis_live_scen_run.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015106_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

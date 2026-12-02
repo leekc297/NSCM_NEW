@@ -1,0 +1,49 @@
+{
+  "id": "20261201162150_SELF",
+  "at": "2026-12-01T16:21:50+09:00",
+  "ms": 1796109710238,
+  "source": "self",
+  "status": "pending",
+  "sig": "intake followups area checker prompt verify rule",
+  "title": "BATCH JOB 범위 확정, followups, 작업 영역 진단, 검사기 진단 지시문에 verify 작성 규칙(VERIFY_RULE)이 없어 성립하지 않는 검증 기대값으로 반영이 되돌려지는 결함",
+  "evidence": "입력 checks S13 U21(24시간 4건), failed 20261201015106_SELF. VERIFY_RULE(orch-improve.js:52)은 orch-improve.js:343, orch-ladder.js:261, orch-selfcheck.js:807, 971, orch-vision.js:188 지시문에만 들어감. orch-batch.js:95(범위 확정 items 설명)와 299(followups 설명), orch-sessionwork.js TAIL(96~102행, 영역 진단과 세션 작업 진단 공용), orch-checkerscan.js diagPrompt(111행 뒤)에는 없음(VERIFY_RULE 건수 3파일 모두 0). 실패 안의 verify 원문: 20261201015105_SELF '실행 뒤 결과 JSON 이 같은 묶음 수인지 확인', 20261201015106_SELF 'only 지정 때 분기 수가 파일 행 수와 같은지 확인', 20261130221219_SELF '두 파일에서 T1~T6 표기 확인'(셋 다 반영 전 값 없음). 개선안 출처는 selfKey 로 확인: BQ|BQ20261130_112040 2건, FU|20261130112710_SELF_2 1건, T6|tools/Harness/verify/toolhealth_scan.py|scope 1건",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "변경 전: 네 지시문이 verify 칸을 채우라고만 적음 → 변경 후: ① orch-batch.js intakePrompt 의 items 설명 다음 줄에 require('./orch-improve').VERIFY_RULE ② orch-checkerscan.js diagPrompt 의 규칙 목록에 같은 상수 1줄(engine_selfcheck, selftest 지시 줄은 그대로 둠) ③ orch-sessionwork.js 공통 규칙에 같은 상수 1줄. 이 파일의 TAIL 은 모듈을 읽을 때 만들어지므로 orch-improve 를 areaPrompt, workPrompt 안에서 불러 순환 참조를 피함 ④ orch-batch.js note() 의 followups 설명 끝에 'verify 에는 확인 명령과 지금 잰 값, 이 안의 변경만으로 달라지는 기대값을 적고 지금 재지 못했으면 반영 전 미측정으로 적는다' 1문장. 판정과 반영 절차, 기존 시험은 바꾸지 않음. recurSig: rules [R12|S13|U21], funcs [orch-batch.js:intakePrompt, orch-batch.js:note, orch-checkerscan.js:diagPrompt, orch-sessionwork.js:areaPrompt, orch-sessionwork.js:workPrompt], events [selfcheck.autoapply status apply-failed 사유 '검증 실패' 이고 개선안 selfKey 가 BQ|, FU|, 작업 영역 또는 S16 키]",
+  "verify": "① 세 파일의 'VERIFY_RULE' 낱말 수: 반영 전 orch-batch.js 0, orch-checkerscan.js 0, orch-sessionwork.js 0 → 반영 뒤 기대 각 1 이상 ② 시험 추가: intakePrompt, diagPrompt, areaPrompt, workPrompt 결과가 VERIFY_RULE 을 포함하고 note() 결과가 followups 의 verify 문장을 포함함. 새 시험 줄 수는 반영 전 0 → 반영 뒤 5 이상. 기존 시험 수는 반영 전 미측정(명령 권한이 막힘) ③ 묶음 재현 시험: 실패 안 6건의 verify 원문을 시험 파일에 넣지 않고, 4개 지시문이 '반영 전 N → 반영 뒤 기대 M' 문구를 담는지로 확인함. 반영 뒤 확인(합격 판정에서 뺌): 창 다시 로드 뒤 새로 등록된 BQ, FU, 작업 영역 개선안의 반영 실패 중 사유가 '검증 실패' 인 건수",
+  "rollback": "대상 6개 파일을 반영 전으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(verify 글)의 반영 실패가 2건 이상: 2026-11-28 뒤 6건(20261128023949_SELF, 20261128171003_SELF, 20261130221219_SELF, 20261201014325_SELF_2, 20261201015105_SELF, 20261201015106_SELF). 6건 모두 규칙이 없는 지시문이 쓴 안임",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U21|count|20261201015106_SELF|1796109478000",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "20261202071254_SELF_2",
+  "at": "2026-12-02T07:12:54+09:00",
+  "ms": 1796163174697,
+  "source": "self",
+  "status": "pending",
+  "sig": "tools/docs n개 도구 사용법에 없는 옵션이면 문서와 보고 csv 를 만들지 않고 사용법만 출력",
+  "title": "tools/Docs 4개 도구: 사용법에 없는 옵션이면 문서와 보고 csv 를 만들지 않고 사용법만 출력",
+  "evidence": "입력 key T6|tools/Docs/doc_style.py|argv, T6|tools/Docs/make_docs.py|argv. make_docs.py:40 이 '--' 인자를 버려 'SCP0028 --help', 'SCP0028 --bogus' 가 903행부터 916~927행 문서 만들기, 897행 새 판 저장, 901행 이전 판을 old 로 옮기기까지 감. 'SCP0028 --out-desgin D' 는 D 를 화면ID 로 씀(31~40행). 35행은 값이 없으면 IndexError. doc_style.py:657 이 '--' 인자를 버려 'x.md --bogus' 가 675행, 380행 csv 쓰기까지 감(위반이나 제외 행이 있을 때). 'x.md --ouput D' 는 지정한 폴더를 쓰지 않고 Doc/_doc_style 에 씀. 656행은 --out 값이 없으면 IndexError. 같은 폴더 같은 종류(work_VERIFY.json 묶음): make_testcases.py:988 → 977행 저장, 981행 이전 판 옮김. md2xlsx.py:23 → 113행 저장, '-h' 는 화면ID '-H' 가 되어 109행 폴더와 파일 생성",
+  "targets": [
+    "tools/Docs/make_docs.py",
+    "tools/Docs/doc_style.py",
+    "tools/Docs/make_testcases.py",
+    "tools/Docs/md2xlsx.py"
+  ],
+  "before_after": "전: 모르는 옵션을 버리고 문서 또는 보고 csv 를 씀. 후: 인자를 읽은 뒤, 문서를 만들기 전에 검사해 사용법만 출력함(--help, -h 만이면 0, 그 밖 2). 허용 = make_docs.py: --out-design, --out-analysis, --out-test(값 필수). doc_style.py: --out(값 필수), --quiet, --hook(653행 분기는 종전 순서 유지). make_testcases.py, md2xlsx.py: --out(값 필수). 값이 없거나 '--' 로 시작하면 인자 오류. 화면ID 나 파일이 없을 때의 종료 코드는 종전 그대로. doc_style.py 는 --help 만 준 때 rc 2 → 0 으로 바뀜. 호출하는 쪽: steps.json make_docs.py 화면ID 만, orch-selfcheck.js:438, 675 가 '--out 폴더 --quiet', make_docs.py:923 이 make_testcases 를 import 하므로 검사는 실행 블록(985행 아래)에 둠. doc_style 을 import 하는 생성기는 함수만 부르므로 검사는 main 안에 둠. 문서 내용, 판 번호, 규칙은 고치지 않음. make_docs.py, make_testcases.py 는 대기 개선안(20261201154712_SELF, 154713, 154715, 162928, 162929, 172544, 174753, 195718, 110038)과 같은 파일이라 고치기 직전에 다시 읽음",
+  "verify": "1) python -m py_compile 4개 파일. 2) 임시 폴더 사본(Doc 하위 폴더 포함)에서 make_docs, make_testcases, md2xlsx: 'SCP0028 --help', 'SCP0028 -h' rc 0, 'SCP0028 --bogus', 'SCP0028 --out'(make_docs 는 --out-design) 값 없음 rc 2, 새 파일 0개, old 폴더 이동 0개. 반영 전 사본에서 '--bogus' 가 새 파일을 만듦을 먼저 확인. 3) doc_style 사본: '--help', '-h', 'x.md --help' rc 0, 'x.md --bogus', 'x.md --ouput D', 'x.md --out' rc 2, csv 0개. 4) 정상 인자: make_docs 'SCP0028'(출력 폴더 3개를 임시 폴더로 지정), make_testcases 'SCP0028 --out <임시>', md2xlsx 'SCP0028 --out <임시>' 의 파일 이름과 시트, 셀 값이 전후 같음(작성 시각 제외). doc_style 'x.md', 'a.js b.js --out <임시> --quiet' 의 출력, rc, csv 가 전후 같음. '--hook' 에 빈 JSON 입력 rc 0 이 전후 같음. 5) node tools/VibeManager/test/t_orch_selfcheck.js 결과가 전후 같음(doc_style.py 사본을 쓰는 시험). 6) python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS, t6_check 에서 4개 파일이 빠짐",
+  "rollback": "대상 4개 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "R281 종류를 다른 도구에 반영. 재발 묶음 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Docs/make_docs.py|argv",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

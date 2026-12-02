@@ -2,13 +2,13 @@
  "kind": "버튼",
  "scope": "Div 40",
  "codes": [
-  "UPLOAD_SAVE",
   "UPLOAD",
+  "UPLOAD_SAVE",
   "SEARCH",
-  "SEARCH_ROUTEID",
   "SEARCH_CITY",
-  "DELETE",
+  "SEARCH_ROUTEID",
   "INSERT",
+  "DELETE",
   "SAVE"
  ],
  "asis_buttons": [],

@@ -1,0 +1,242 @@
+{
+  "id": "20261201014324_SELF",
+  "at": "2026-12-01T01:43:24+09:00",
+  "ms": 1796057004849,
+  "source": "self",
+  "status": "applied",
+  "sig": "tools/asislive n개 도구 모르는 옵션이면 사용법만 찍고 끝냄 전 화면 재생성 런처 기동 방지",
+  "title": "tools/AsisLive 19개 도구: 모르는 옵션이면 사용법만 찍고 끝냄(전 화면 재생성, 런처 기동 방지)",
+  "evidence": "입력 key 5개: T6|tools/AsisLive/asis_live_cell_facts.py, asis_live_msg_cover.py, asis_live_proof_answers.py, asis_live_proof_targets.py, asis_live_save_cmp.py (각 |argv). ids = [… if not a.startswith('-')] 로 '-' 인자를 버리고 ID 가 비면 전 화면을 대상으로 함. --help 경로: cell_facts :111→:112→:118,:124 · msg_cover :114 S27 27화면→:115 AS-IS DB 접속→:167 · proof_answers :325→:394(_proof_live_answers.csv 218행 27화면) · proof_targets :57→:76,:80(_proof_live_targets.csv 730행 27화면) · save_cmp :71→:72→:65. 같은 폴더 같은 유형: save_draft.py:220→:215 · scen_cmp.py:210→:201 · scen_cov.py:80→:69 · scen_matrix.py:61→:53 · scen_spec.py:149→:140 · scen_unreached.py:106→:99 · scen_values.py:181→:173 · scen_src.py:220(전 화면, scan 누락) · scen_loop.py:43(--help 면 '조건 다름' 화면으로 asis_live_batch.py 실행, :68) · scen_event.py:156~157, scen_input.py:164~165(<ID> --오타 면 런처 실행) · asis_live_screen.py:237~239(<ID> --오타 면 묶음 실행) · winwatch.py:28(--help 를 로그 경로로 씀) · probe.py:19(--help 를 화면 ID 로 보고 잠금과 런처 시작). 11-30 에 고친 본보기: asis_live_cond.py:163~165, asis_live_scen.py:101~103.",
+  "targets": [
+    "tools/AsisLive/asis_live_cell_facts.py",
+    "tools/AsisLive/asis_live_msg_cover.py",
+    "tools/AsisLive/asis_live_proof_answers.py",
+    "tools/AsisLive/asis_live_proof_targets.py",
+    "tools/AsisLive/asis_live_save_cmp.py",
+    "tools/AsisLive/asis_live_save_draft.py",
+    "tools/AsisLive/asis_live_scen_cmp.py",
+    "tools/AsisLive/asis_live_scen_cov.py",
+    "tools/AsisLive/asis_live_scen_event.py",
+    "tools/AsisLive/asis_live_scen_input.py",
+    "tools/AsisLive/asis_live_scen_loop.py",
+    "tools/AsisLive/asis_live_scen_matrix.py",
+    "tools/AsisLive/asis_live_scen_spec.py",
+    "tools/AsisLive/asis_live_scen_src.py",
+    "tools/AsisLive/asis_live_scen_unreached.py",
+    "tools/AsisLive/asis_live_scen_values.py",
+    "tools/AsisLive/asis_live_screen.py",
+    "tools/AsisLive/asis_live_winwatch.py",
+    "tools/AsisLive/probe.py"
+  ],
+  "before_after": "전: --help, 옵션 오타가 들어오면 전 화면 파일을 다시 쓰거나 런처를 띄움. 후: main 첫 줄에서 허용 옵션 밖의 '-' 인자가 있으면 사용법만 출력하고 끝냄(--help, -h 는 0, 그 밖 2. 잠금, DB 접속, 파일 쓰기 전). asis_live_screen.py 는 그 도구의 인자 오류 코드 3(:238)을 따름(2 는 단계 실패 뜻, :270). 허용 목록: scen_event --scroll --key --paste --only= · scen_input --tabs --input --only= · scen_values --run --all-values --only= · scen_loop --rounds --fresh · screen --force --no-buttons --after-basic · 나머지는 옵션 없음. --only= 는 asis_live_screen.py:315 가 붙이는 인자라 빼면 실측 묶음이 멈춤. scen_loop 의 --rounds 다음 숫자는 종전대로 값으로 읽음. winwatch 는 argv[1], probe 는 argv[1]과 argv[2]가 '-' 로 시작하는지만 봄(probe 의 JSON 인자는 그대로). 쓰기 동작, 대상 화면, 산출 파일은 바꾸지 않음. 호출자 확인: asis_live_screen.py:264~270, :288~334, run_verify.py:1806(--after-basic), steps.json S1.live* 15개(ids 또는 ids + --run).",
+  "verify": "도구를 실제 폴더에서 실행하지 않음. 임시 폴더 사본에 '--help', '-h'(rc 0), '--bogus', '--bogus SCP0005'(rc 2, asis_live_screen 은 3)를 넣어 새 파일 0, 잠금 0, AS-IS DB 접속 0. 정상 인자는 가짜 자료 사본에서 종전과 같은 산출 파일. --only= 를 붙인 scen_input, scen_event, scen_values 는 인자 검사를 통과하는지(런처 앞에서 멈추는 가짜 세션). py_compile 19개. python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS 와 실행 결과에서 tools/AsisLive 의 T6 묶음이 excel.py 1개만 남는지. engine_selfcheck.py PASS. Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 1줄(시각은 date 실행값).",
+  "rollback": "19개 파일을 반영 전 .bak 으로 되돌림. 산출 파일은 바뀌지 않음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "파일마다 같은 결함 1건. 고친 뒤 같은 파일의 재발 기록은 확인하지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T08:22:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T08:24:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0822"
+    },
+    {
+      "at": "2026-12-01T08:24:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 08:34:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201083449_SELF"
+    },
+    {
+      "at": "2026-12-01T08:41:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T08:41:42+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 engine_selfcheck.py PASS. (engine_selfcheck.py 전체 시험은 묶음 지시로 실행하지 않음. VMO 게이트에서 1회 실행)"
+    },
+    {
+      "at": "2026-12-01T08:41:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 6건, 실행 못 함 1건. 2026-12-01 08:24:50~08:34:16. 인자 시험 '결과 어긋남 91, 90초'(반영 전) → '결과 어긋남 0, 25초'(반영 뒤). 정상 인자 비교 40건 '결과 어긋남 0, 225초'. 'T6 tools/AsisLive 19건' → 'T6 tools/AsisLive 1건 / T6|tools/AsisLive/asis_live_excel.py|argv'. toolhealth_scan --selftest 'ALL PASS' → 'ALL PASS'. 'py_compile 19'. engine_selfcheck 전체는 미 · 변경 44개 파일 · 대상 목록 밖 변경 12개: Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv, Doc/asisfacts/screens/DMF0021/lock_rules.csv, Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+      "log": ".vibe\\logs\\2026-12-01T08-24-12_20261201014324SELF_claude_orch.log",
+      "sec": 633,
+      "costUsd": 2.7084209999999995,
+      "files": [
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "scripts/rules/build_router.py",
+        "tools/AsisLive/asis_live_cell_facts.py",
+        "tools/AsisLive/asis_live_msg_cover.py",
+        "tools/AsisLive/asis_live_proof_answers.py",
+        "tools/AsisLive/asis_live_proof_targets.py",
+        "tools/AsisLive/asis_live_save_cmp.py",
+        "tools/AsisLive/asis_live_save_draft.py",
+        "tools/AsisLive/asis_live_scen_cmp.py",
+        "tools/AsisLive/asis_live_scen_cov.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/AsisLive/asis_live_scen_loop.py",
+        "tools/AsisLive/asis_live_scen_matrix.py",
+        "tools/AsisLive/asis_live_scen_spec.py",
+        "tools/AsisLive/asis_live_scen_src.py",
+        "tools/AsisLive/asis_live_scen_unreached.py",
+        "tools/AsisLive/asis_live_scen_values.py",
+        "tools/AsisLive/asis_live_screen.py",
+        "tools/AsisLive/asis_live_winwatch.py",
+        "tools/AsisLive/probe.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "Doc/verify/_REPORT_scp0005_d2d4_20261201.md",
+        "tools/VibeManager/test/t_consult_wait.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/AsisLive/asis_live_cell_facts.py|argv",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796080902204,
+  "autoFp": "03c06b2b3e",
+  "applyStartMs": 1796081052159,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 전체 시험은 묶음 지시로 실행하지 않음. VMO 게이트에서 1회 실행",
+      "status": "open",
+      "at": "2026-12-01T08:34:50+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T08:34:50+09:00",
+    "verified": true,
+    "text": "실행 통과 6건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0822",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796082102530,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "도구는 C:/Users/LG/AppData/Local/Temp/vmo_014324 사본에서만 실행. 실제 폴더에서는 정적 읽기, py_compile, toolhealth_scan 만 실행"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_args.py old/new: 94건(--help, -h, --bogus, --bogus SCP0005, SSP0021 --bogus) 어긋남 91 → 0. 반영 뒤 rc 0/2(screen 3), 바뀐 파일 0, 잠금·DB·실행 기록 0. t_args.py cmp: 정상 인자 40건 rc 와 산출 파일(시각 제외 md5) 같음, '결과 어긋남 0, 225초'. 런처·DB 는 가짜. SSP0021 scen_cmp, scen_matrix 는 전후 같은 오류 rc 1/1 이라 산출 비교는 SCP0028 로 함"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "scen_event, scen_input 'SSP0021 --only=...' = rc 3/3, 가짜 잠금(LOCK scen_event, LOCK scen_input)까지 진행. scen_values '--run --only=...' = rc 0/0, 가짜 실행기(scen_run.py SSP0021 --division 82)까지 진행. 사용법 출력으로 끝나지 않음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "t6.py: 'py_compile 19'. 파일마다 +3 -0, CR 수 변화는 CRLF 파일 3개에서 +3씩"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "toolhealth_scan.py --selftest 반영 전 ALL PASS → 반영 뒤 ALL PASS. 실행 결과(scan(ROOT, run_tests=False)) tools/AsisLive T6 19건 → 1건(asis_live_excel.py)"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체 시험은 묶음 지시로 실행하지 않음. VMO 게이트에서 1회 실행"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "_ENGINE_MASTER.md:1999 '- 12-01 08:34 추가: R281 같은 종류 19건(...)'. date 실행값 12-01_08:34:05"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_cell_facts.py",
+      "tools/AsisLive/asis_live_msg_cover.py",
+      "tools/AsisLive/asis_live_proof_answers.py",
+      "tools/AsisLive/asis_live_proof_targets.py",
+      "tools/AsisLive/asis_live_save_cmp.py",
+      "tools/AsisLive/asis_live_save_draft.py",
+      "tools/AsisLive/asis_live_scen_cmp.py",
+      "tools/AsisLive/asis_live_scen_cov.py",
+      "tools/AsisLive/asis_live_scen_event.py",
+      "tools/AsisLive/asis_live_scen_input.py",
+      "tools/AsisLive/asis_live_scen_loop.py",
+      "tools/AsisLive/asis_live_scen_matrix.py",
+      "tools/AsisLive/asis_live_scen_spec.py",
+      "tools/AsisLive/asis_live_scen_src.py",
+      "tools/AsisLive/asis_live_scen_unreached.py",
+      "tools/AsisLive/asis_live_scen_values.py",
+      "tools/AsisLive/asis_live_screen.py",
+      "tools/AsisLive/asis_live_winwatch.py",
+      "tools/AsisLive/probe.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-01 08:24:50~08:34:16. 인자 시험 '결과 어긋남 91, 90초'(반영 전) → '결과 어긋남 0, 25초'(반영 뒤). 정상 인자 비교 40건 '결과 어긋남 0, 225초'. 'T6 tools/AsisLive 19건' → 'T6 tools/AsisLive 1건 / T6|tools/AsisLive/asis_live_excel.py|argv'. toolhealth_scan --selftest 'ALL PASS' → 'ALL PASS'. 'py_compile 19'. engine_selfcheck 전체는 미실행",
+    "note": "반영 전 msg_cover 5건은 시험용 .env.asis 키 누락으로 DB 접속 전에 rc 3(시험 스크립트 결함, 고친 뒤 정상 인자 비교에서 DBCONNECT 기록 2/2 확인). scen_src 는 반영 전에도 T6 묶음에 없음(대상 18개 + excel = 19건). 임시 폴더 Temp/vmo_014324 남음",
+    "followups": [
+      {
+        "title": "SSP0021 에서 asis_live_scen_matrix.py KeyError 'control', asis_live_scen_cmp.py AttributeError 로 rc 1",
+        "evidence": "임시 사본(실자료 Doc/asislive/SSP0021) 실행 반영 전후 같음. scen_matrix.py:34 a[\"control\"] KeyError. scen_cmp 는 'str' object has no attribute 'get', 줄 번호 미확인. 실제 폴더 실행은 안 함",
+        "targets": [
+          "tools/AsisLive/asis_live_scen_matrix.py",
+          "tools/AsisLive/asis_live_scen_cmp.py"
+        ],
+        "before_after": "전: control 이 없거나 문자열인 acts 항목에서 예외로 끝나 scenario_matrix.csv, scenario_compare.csv 를 쓰지 않음. 후: 원인 acts 파일을 확인하고 그 형식을 읽거나 사유를 적고 건너뜀",
+        "verify": "SSP0021 사본에서 rc 0, 산출 파일 생성. SCP0028 산출 파일 전후 같음",
+        "rollback": "두 파일을 반영 전 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201014324_SELF"
+}

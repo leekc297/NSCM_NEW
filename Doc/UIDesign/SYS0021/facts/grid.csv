@@ -1,0 +1,6 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SCM0019,Main,DIVISION_ID,Div,1,Y,Y,-,Y,,S,,100,-
+SCM0019,Main,PLAN_START_YYYYMMDD,Plan Start Date,2,Y,Y,-,Y,,S,,140,-
+SCM0019,Main,FP_TARGET_YN,FP Target YN,3,Y,Y,-,Y,,O,FPComboBox,100,-
+SCM0019,Main,MRP_TARGET_YN,MRP Target YN,4,Y,Y,-,Y,,O,FPComboBox,100,-
+SCM0019,Main,DM_RTF_YN,DM RTF YN,5,Y,Y,-,Y,,O,FPComboBox,100,-

@@ -1,0 +1,37 @@
+{
+  "id": "20261201160652_VISION_2",
+  "at": "2026-12-01T16:06:52+09:00",
+  "ms": 1796108812713,
+  "source": "vision",
+  "status": "pending",
+  "sig": "gate flaky rerun failed test files only",
+  "title": "반영 뒤 게이트에서 시험만 실패했을 때 전체 게이트를 다시 돌리지 않고 실패한 시험 파일만 다시 실행",
+  "evidence": "orch-improve.js:766 newBad 가 S2 뿐이면 sc.gate(gOpt) 를 다시 호출하고 두 번 다 실패한 것(keepK)만 셈. orch-selfcheck.js:694-696 gate 는 반영 뒤에는 S1, S2, S4 를 모두 실행. events.jsonl selfcheck '개선안 반영 게이트' 연속 쌍(앞 실행 fail 2 또는 새 사건, 뒤 실행 정상): 12-01 02:27:45 348초 → 02:35:04 347초, 07:07:57 385초 → 07:15:03 381초, 09:30:56 390초 → 09:37:16 379초, 14:36:01 401초 → 14:43:17 394초 = 다시 실행 합계 1501초. 개선안 이력 '게이트 재실행: 한 번만 실패한 시험 1건' 13개 파일(20261130*, 20261201* 검색). 이 재실행 동안 자리가 잡혀 R1 조치도 밀림(events 11961, 11980, 11991행). 판정이 같은 근거: 지금도 keep 은 첫 실행에서 실패한 시험 중 다시 실패한 것만이고 다시 실행에서 새로 실패한 다른 시험은 keepK 로 빠짐. 시험 파일을 시험하는 실행기의 파일 지정 방식은 run_all.js 에서 이번에 확인하지 않음",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/run_all.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js"
+  ],
+  "before_after": "변경 전: 새로 어긋난 항목이 S2 시험뿐이면 S1, S2(시험 파일 전부), S4, 문장 규칙, 화면 게이트, 엔진 자기점검을 다시 실행. 변경 후: orch-selfcheck.js 에 rerunTests(파일 목록)을 두어 newBad 의 시험 파일만 같은 실행기와 같은 제한 시간으로 다시 실행하고 같은 항목 이름(S2 <파일> 실패)으로 돌려줌. orch-improve.js 766 은 이 결과로 keep 을 정하고 나머지 판정 값은 첫 게이트 값을 그대로 씀. run_all.js 에 파일 지정 실행이 없으면 추가하고 전체 실행 동작은 그대로 둠. 다시 실행 결과를 못 얻으면(실행기 오류, 시간 초과) 종전처럼 전체 게이트를 다시 실행. 이력 글에 다시 실행한 시험 이름과 초를 적음. 시험 파일을 이름으로 찾지 못하거나 'runner' 항목이면 전체 게이트",
+  "verify": "1) node tools/VibeManager/test/t_gate_flaky_rerun.js: 반영 전 파일 없음 → 반영 뒤 PASS. 시험 내용 = 한 번 실패 뒤 통과하는 시험은 제외, 두 번 실패는 어긋남으로 남음, S1 또는 S4 어긋남이 섞이면 다시 실행 없음, 다시 실행 결과 없음이면 전체 게이트 호출 1회. 2) 병렬 묶음(ctx.once post2)에서도 같은 함수 1회만 호출. 3) 반영 뒤 관찰: events.jsonl 에서 시험만 실패한 게이트 다음의 '개선안 반영 게이트' ran S1,S2,S4 실행이 반영 전 12-01 4쌍 → 반영 뒤 기대 0쌍",
+  "rollback": "대상 4개 파일을 .bak_<yyyymmdd>_self 사본으로 되돌리고 새 시험 파일을 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(orch-improve.js:766 이 시험 1개 확인에 sc.gate 전체를 다시 실행) 5건: 11-30 14:15:09 338초, 12-01 02:35:04 347초, 07:15:03 381초, 09:37:16 379초, 14:43:17 394초",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_gate_flaky_rerun.js"
+  ],
+  "plain": {
+    "what": "개선안을 반영한 뒤 시험 1개가 한 번 실패하면 지금은 시험 전체를 다시 돌려 6분 안팎이 더 걸림. 실패한 시험만 다시 돌려 같은 판정을 냄",
+    "risk": "파일만 따로 돌린 결과가 전체 실행 때와 다른 시험이 있으면 판정이 달라짐. 다른 시험과 함께 돌 때만 실패하는 시험은 흔들리는 시험으로 빠지며, 종전에도 한 번 통과하면 뺐음",
+    "undo": "대상 파일 사본으로 되돌리면 종전처럼 전체 게이트를 다시 돌림"
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

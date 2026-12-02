@@ -1,0 +1,14 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+SYS0016,main,MODULE,Module,1,Y,Y,Y,Y,,S,FPText,200,N
+SYS0016,main,NOTICE,Notice,3,Y,Y,Y,Y,,S,FPText,500,N
+SYS0016,main,ACTIVE,Active,4,Y,Y,Y,Y,,S,FPText,60,N
+SYS0016,main,CREATED_BY,등록자,5,Y,Y,Y,Y,,S,FPText,100,N
+SYS0016,main,PUBLICATION_PERIOD,게시기간,6,Y,Y,Y,Y,,S,FPText,300,N
+SYS0016,main,CREATION_DATE,Creation Date,7,Y,Y,Y,Y,,S,FPDate,200,N
+SYS0016,main,ACTION,관리,10,Y,Y,Y,Y,,S,FPText,200,N
+SYS0016,main,START_DATE,시작,111,N,Y,Y,Y,,S,FPDate,90,N
+SYS0016,main,END_DATE,종료,222,N,Y,Y,Y,,S,FPDate,90,N
+SYS0016,main,MAIN_POPUP_OPTION,Main,333,N,Y,Y,Y,,S,FPText,90,N
+SYS0016,main,SUB_POPUP_OPTION1,Sub1,444,N,Y,Y,Y,,S,FPText,90,N
+SYS0016,main,SUB_POPUP_OPTION2,Sub2,555,N,Y,Y,Y,,S,FPText,70,N
+SYS0016,main,SUB_MODULE,Sub Module,666,N,Y,Y,Y,,M,FPText,90,N

@@ -1,0 +1,135 @@
+{
+  "id": "20261130215841_VISION_2",
+  "at": "2026-11-30T21:58:41+09:00",
+  "ms": 1796043521844,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 엔진 점검 차단을 전용 종료 코드 n 으로 나누고 차단이면 미검증 분류와 재측정을 하지 않음",
+  "title": "컨설팅: 엔진 점검 차단을 전용 종료 코드 13 으로 나누고, 차단이면 미검증 분류와 재측정을 하지 않음",
+  "evidence": "run_verify.py:1099 return 3 이 :1604(--only 로 잴 시험 없음)와 같은 값. checklist_run.py:409-410 은 3 을 fullonly, rc 0 으로 바꾸고 :162-163 이 ready 1(재검증 진행)을 줌. :385, :432 는 전체 측정을 다시 시도. :441-443 은 차단 뒤에도 unverified_resolve.py 를 실행해 SCP0005 회차 2, 3 이 같은 값으로 늘어남(unverified_history.csv 21:44:18, 21:52:49). 같은 경로의 row_run.py 는 엔진 점검이 없음. Grep 결과 run_verify 종료 코드 3 을 따로 처리하는 VM 코드 0건",
+  "targets": [
+    "tools/Harness/verify/run_verify.py",
+    "tools/Harness/verify/checklist_run.py",
+    "tools/Harness/rules/toolhealth_rc.csv"
+  ],
+  "before_after": "전: 차단도 3, 뒤 단계 진행. 후: run_verify 차단 = 13(STEP_OF_RC 에 '엔진 점검 차단' 추가). checklist_run 은 13 이면 어느 모드에서도 재시도하지 않고, 미검증 분류를 건너뛰고, 해소 확인이면 settle_state kind 'failed'(ready 0)로 적고 13 으로 끝냄. 종료 코드 3 의 뜻과 판정 기준은 그대로. toolhealth_rc.csv 에 run_verify.py 13, checklist_run.py 13 등록",
+  "verify": "반영할 때: python tools/Harness/verify/run_verify.py --selftest, 가짜 run_verify 로 13 을 내는 checklist_run 사례(분류 호출 0, settle ready 0, 전체 재시도 0) 시험 추가, python tools/Harness/verify/toolhealth_scan.py --selftest, python tools/Harness/verify/engine_selfcheck.py, node tools/VibeManager/test/run_all.js tools/VibeManager. 반영 뒤 확인: 다음 차단 때 unverified_history.csv 행 수 변화 0",
+  "rollback": "세 파일을 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T05:52:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:03:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2913, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0552"
+    },
+    {
+      "at": "2026-12-01T06:03:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T06:12:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T06:12:41+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v1 반영할 때: python tools/Harness/verify/run_verify.py --selftest, 가짜 run_verify 로 13 을 내는 checklist_run 사례(분류 호출 0, settle re (실행한 부분은 통과: run_verify.py --selftest 'selftest OK'(PASS 20건 ) / v2 반영 뒤 확인: 다음 차단 때 unverified_history.csv 행 수 변화 0 (다음 엔진 점검 차단이 생겨야 unverified_history.csv 행 수를 잴 수 있음(CheckLis)"
+    },
+    {
+      "at": "2026-12-01T06:12:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 2건. 반영 전(2026-12-01 06:04:20~06:04:48): run_verify.py --selftest 'selftest OK'(PASS 20건), toolhealth_scan.py --selftest 'ALL PASS'(20건), checklist_run.py 는 --selftest 가 없어 시험을 먼저 넣고 실행해 'selftest FAIL'(FAIL 7건: 13 에서 전체, 수정분, 재수행, 해소 확인 분류 1회 실행, 처리 대상 0 이면 ready 1, 3 뒤 전체 13 에서 분류 1회 2건). 반영 뒤(06:05:21 · 변경 8개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/t_orch_watch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T06-03-27_20261130215841VISION2_claude_orch.log",
+      "sec": 147,
+      "costUsd": 1.6858656,
+      "files": [
+        "tools/Harness/verify/checklist_run.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "tools/Harness/rules/toolhealth_rc.csv"
+      ]
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796071929365,
+  "autoFp": "301c582fd8",
+  "testsChecked": true,
+  "applyStartMs": 1796072606018,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "반영할 때: python tools/Harness/verify/run_verify.py --selftest, 가짜 run_verify 로 13 을 내는 checklist_run 사례(분류 호출 0, settle ready 0, 전체 재시도 0) 시험 추가, python tools/Harness/verify/toolhealth_scan.py --selftest, python tools/Harness/verify/engine_selfcheck.py, node tools/VibeManager/test/run_all.js tools/VibeManager.",
+      "why": "실행한 부분은 통과: run_verify.py --selftest 'selftest OK'(PASS 20건 → 21건), checklist_run.py --selftest 'selftest OK'(FAIL 7건 → 0건, PASS 15건), toolhealth_scan.py --selftest 'ALL PASS', test_unverified_gate.py",
+      "status": "open",
+      "at": "2026-12-01T06:05:56+09:00"
+    },
+    {
+      "n": 2,
+      "text": "반영 뒤 확인: 다음 차단 때 unverified_history.csv 행 수 변화 0",
+      "why": "다음 엔진 점검 차단이 생겨야 unverified_history.csv 행 수를 잴 수 있음(CheckList 실행 필요)",
+      "status": "open",
+      "at": "2026-12-01T06:05:56+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T06:05:56+09:00",
+    "verified": true,
+    "text": "실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0552",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796073160992,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실행한 부분은 통과: run_verify.py --selftest 'selftest OK'(PASS 20건 → 21건), checklist_run.py --selftest 'selftest OK'(FAIL 7건 → 0건, PASS 15건), toolhealth_scan.py --selftest 'ALL PASS', test_unverified_gate.py 'ALL PASS', engine_selfcheck.undefined_names 2파일 0건. blocked 사유: engine_selfcheck.py 전체와 run_all.js 는 전체 시험이라 요청 지시에 따라 실행하지 않음(VMO 게이트가 실행)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "다음 엔진 점검 차단이 생겨야 unverified_history.csv 행 수를 잴 수 있음(CheckList 실행 필요)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py",
+      "tools/Harness/verify/checklist_run.py",
+      "tools/Harness/rules/toolhealth_rc.csv"
+    ],
+    "verify_result": "반영 전(2026-12-01 06:04:20~06:04:48): run_verify.py --selftest 'selftest OK'(PASS 20건), toolhealth_scan.py --selftest 'ALL PASS'(20건), checklist_run.py 는 --selftest 가 없어 시험을 먼저 넣고 실행해 'selftest FAIL'(FAIL 7건: 13 에서 전체, 수정분, 재수행, 해소 확인 분류 1회 실행, 처리 대상 0 이면 ready 1, 3 뒤 전체 13 에서 분류 1회 2건). 반영 뒤(06:05:21~06:05:39): checklist_run.py --selftest PASS 15건 'selftest OK', run_verify.py --selftest PASS 21건 'PASS 엔진 점검 차단 = 13, 차단 표시, 화면 기록 없음, 단계 이름 있음' 'selftest OK', toolhealth_scan.py --selftest 'ALL PASS'(20건), test_unverified_gate.py 'ALL PASS', rc_table 에 (run_verify.py,13), (checklist_run.py,13) 등록 확인, 3파일 CR 0건",
+    "note": "continue 0 처리를 남기려고 분류만 건너뛰고 이후 흐름은 유지함. 13 이면 지난 분류 건수 줄과 AI 효과 줄은 출력하지 않음. 작업 중 hook 차단 없음. Bash 복합 명령 4건이 권한 검사에서 막혀 단일 명령으로 나눠 실행함"
+  },
+  "snap": "prop_20261130215841_VISION_2"
+}

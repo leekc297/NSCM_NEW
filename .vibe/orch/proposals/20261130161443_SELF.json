@@ -1,0 +1,165 @@
+{
+  "id": "20261130161443_SELF",
+  "at": "2026-11-30T16:14:43+09:00",
+  "ms": 1796022883111,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/rules/map_screen.csv|사용자가정한sysnnoticesetupscmn이대응표에없음n",
+  "title": "사용자 지시 R310 같은 문제: tools/Harness/rules/map_screen.csv:14 사용자가 정한 SYS0016 = Notice Setup = SCM0010 이 대응표에 없음. 20행은 SCM0010,SYS0018,Notice Setup 임. 메",
+  "evidence": "규칙 R310 \"화면 대응표(화면 ID, 명칭, AS-IS ID)는 사내 메뉴의 ID, 명칭과 대조해 어긋나면 AS-IS 원문과 캡처를 연결하기 전에 확인 목록에 올리고, 사용자가 정한 연결은 같은 작업에서 대응표와 그 표를 읽는 생성기, 화면 범위 규칙(vmw_screen_rules.csv)에 같이 적용함\" (원래 지시 2026-11-30 15:23 \"SYS0016 Notice Setup 으로 연결, SYS0018 은 미사용 메뉴 입니다.\") · tools/Harness/rules/map_screen.csv:14 GSCM_BASECODE,SYS0016,Code,1ST,Common,xlsx",
+  "targets": [
+    "tools/Harness/rules/map_screen.csv"
+  ],
+  "before_after": "사용자가 정한 2건만 고침. SCM0010 행 tobe_id 를 SYS0016, DMF0043_01 행 tobe_id 를 DMF0043_01 로 바꾸고 source 를 manual 로 적음(tools/Recon/xlsx_to_csv.py 93행이 manual 행만 보존). GSCM_BASECODE 의 TO-BE 화면, SYS0002 2행, SCP0014, SYS0022, GSCM_MESSAGEINFO, 제외 화면 행은 추측으로 바꾸지 않고 확인 목록에 올림. SYS0016 이 2행이 되지 않게 GSCM_BASECODE 행의 처리를 먼저 사용자에게 확인함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/rules/map_screen.csv.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T14:21:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T14:22:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:17:35), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1421"
+    },
+    {
+      "at": "2026-12-01T14:22:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 14:24:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201142434_SELF, 20261201142434_SELF_2"
+    },
+    {
+      "at": "2026-12-01T14:45:10+09:00",
+      "by": "VMO",
+      "what": "게이트 재실행: 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_agent.js 실패: exit 1 · PASS 42 · FAIL 1 · FAIL (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082)"
+    },
+    {
+      "at": "2026-12-01T14:45:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T14:45:10+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험 실행 안 함,)"
+    },
+    {
+      "at": "2026-12-01T14:45:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(14:23:49) → 반영 뒤(14:24:03): DMF0043_01 tobe_id DMF0043_02, source xlsx → tobe_id DMF0043_01, source manual. 2268바이트 → 2270바이트, BOM True, CR 48, LF 48, 47행, TO-BE ID 중복 SYS0002 1건은 같음. SCM0010 은 SYS0018, GSCM_BASECODE 는 SYS0016 으로 변동 없음. python -u tools/Harness/verify/run_verify.py --selftest: 반 · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-01T14-22-59_20261130161443SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.9824556,
+      "files": [
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:52:17+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T14:43:17+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "화면 대응표(화면 ID, 명칭, AS-IS ID)는 사내 메뉴의 ID, 명칭과 대조해 어긋나면 AS-IS 원문과 캡처를 연결하기 전에 확인 목록에 올리고, 사용자가 정한 연결은 같은 작업에서 대응표와 그 표를 읽는 생성기, 화면 범위 규칙(vmw_screen_rules.csv)에 같이 적용함 규칙을 tools/Harness/rules/map_screen.csv 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R310|tools/Harness/rules/map_screen.csv",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796102493616,
+  "autoFp": "4117cba48a",
+  "applyStartMs": 1796102579123,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험 실행 안 함, 묶음 끝 VMO 게이트가 1회 실행)로 실행하지 않음. 대상이 CSV 라 t_webview_syntax.js 는 해당 없음. 대신 관련 시험 t_uidesign_job.js 14항목 ALL PASS(반영 뒤만 실행), run_verify.py --s",
+      "status": "closed",
+      "at": "2026-12-01T14:24:35+09:00",
+      "closedAt": "2026-12-01T14:52:17+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T14:43:17+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T14:24:35+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1421",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796103910550,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험 실행 안 함, 묶음 끝 VMO 게이트가 1회 실행)로 실행하지 않음. 대상이 CSV 라 t_webview_syntax.js 는 해당 없음. 대신 관련 시험 t_uidesign_job.js 14항목 ALL PASS(반영 뒤만 실행), run_verify.py --selftest 반영 전과 뒤 FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/map_screen.csv"
+    ],
+    "verify_result": "반영 전(14:23:49) → 반영 뒤(14:24:03): DMF0043_01 tobe_id DMF0043_02, source xlsx → tobe_id DMF0043_01, source manual. 2268바이트 → 2270바이트, BOM True, CR 48, LF 48, 47행, TO-BE ID 중복 SYS0002 1건은 같음. SCM0010 은 SYS0018, GSCM_BASECODE 는 SYS0016 으로 변동 없음. python -u tools/Harness/verify/run_verify.py --selftest: 반영 전 'selftest OK'(14:23:53), 반영 뒤 'selftest OK'(14:24:06), FAIL 0 → 0, 'PASS AS-IS 연결: SYS0016 = SCM0010(사용자가 정한 연결)', 'PASS AS-IS 연결: 사용자가 정한 연결이 없는 화면은 map_screen 첫 행과 같음(46화면)' 양쪽 동일. diff(.bak_20261201_self1421): 30행 1줄만 다름. node tools/VibeManager/test/t_uidesign_job.js: 'ALL PASS'.",
+    "note": "부분 반영. 승인 범위 2건 중 DMF0043_01 1건 반영, SCM0010 1건 하지 않음. 사유: before_after 가 SYS0016 이 2행이 되지 않게 GSCM_BASECODE 처리를 먼저 사용자에게 확인하라고 정했고, 승인 이력은 VMO 자동이며 사용자 확인 기록을 찾지 못함(검색 범위: tools/Harness/rules, tools/VibeManager, .vibe/orch/proposals, .vibe/orch/consult, Doc/verify/_TWO_SCREENS_DECISIONS.md). 완료로 처리하지 말 것. SYS0016 → SCM0010 은 ui_design_split.csv 를 먼저 읽는 run_verify.py asis_of, ui_design.py 에서 SCM0010 으로 나옴. map_screen.csv 만 읽는 스크립트는 SYS0016 을 GSCM_BASECODE 로 읽음. 사내 메뉴 명칭 Contribution Sales 와 대응표 명칭 해외법인 기여매출이 달라 DMF0043_01 의 명칭 대조에 [확인 필요] 1줄이 나오는 조건임(run_verify.screen_map_issue 원문 기준, 실행 미확인). xlsx_to_csv.py 를 임시 폴더에서 돌려 manual 행 보존을 재는 명령은 권한에 막혀 실행하지 않음(93행 원문으로만 확인).",
+    "followups": [
+      {
+        "title": "사용자 확인 필요: GSCM_BASECODE(Code) 의 TO-BE 화면을 정한 뒤 SCM0010 을 SYS0016 으로 연결",
+        "evidence": "tools/Harness/rules/map_screen.csv 14행 GSCM_BASECODE,SYS0016,Code 와 20행 SCM0010,SYS0018,Notice Setup. 사내 메뉴 SYS0016 = Notice Setup(Doc/tobefacts/db/menu.csv 205행). 사용자 지시 2026-11-30 15:23",
+        "targets": [
+          "tools/Harness/rules/map_screen.csv"
+        ],
+        "before_after": "사용자가 GSCM_BASECODE 의 TO-BE 화면을 정하면 그 값으로 14행을 manual 로 고치고, 같은 작업에서 20행 SCM0010 을 SCM0010,SYS0016,Notice Setup,1ST,Common,manual 로 고침. SYS0016 은 1행이어야 함",
+        "verify": "map_screen.csv 의 tobe_id SYS0016 행 수 1, 첫 행 asis_id SCM0010. python tools/Harness/verify/run_verify.py --selftest",
+        "rollback": "tools/Harness/rules/map_screen.csv.bak_<날짜>_self<시각>",
+        "impact": "core"
+      },
+      {
+        "title": "사용자 확인 목록: map_screen.csv 에서 TO-BE 연결을 정하지 않은 행",
+        "evidence": "SYS0002 2행(GSCM_USERINFO User, SYS0002 Term), SCP0014 Plan Problem, SYS0022 OLAP, GSCM_MESSAGEINFO, 제외 화면 행(DMF0022, DMF0051, DMF0081, SYS0015). 이번 반영에서 변경하지 않음",
+        "targets": [
+          "tools/Harness/rules/map_screen.csv"
+        ],
+        "before_after": "사용자가 행마다 TO-BE 화면을 정한 뒤 그 행만 manual 로 고침",
+        "verify": "map_screen.csv 의 tobe_id 중복 0건, 정한 행의 source manual",
+        "rollback": "tools/Harness/rules/map_screen.csv.bak_<날짜>_self<시각>",
+        "impact": "core"
+      }
+    ]
+  },
+  "snap": "prop_20261130161443_SELF"
+}

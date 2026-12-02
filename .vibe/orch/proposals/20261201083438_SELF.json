@@ -1,0 +1,29 @@
+{
+  "id": "20261201083438_SELF",
+  "at": "2026-12-01T08:34:38+09:00",
+  "ms": 1796081678742,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn 동적 칸 편집 기대 행 추가 여부",
+  "title": "DMF0044 동적 칸 편집 기대 행 추가 여부",
+  "evidence": "DMF0044_Sales_Reports.cs:337, 359 잠금이 동적 칸인데 edit_expect.csv 에 <DYNAMIC:LOOP> 행이 없음(전개하면 50 → 51행)",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py"
+  ],
+  "before_after": "전: 사업부별 전개로 새로 생긴 동적 칸 행을 쓰지 않음. 후: 동적 칸 행을 씀(DMF0044 50 → 51행)",
+  "verify": "lockfacts_scan.py --regen-compare 에서 행 수 차이가 DMF0044 1건뿐",
+  "rollback": "facts_lockrules.py dyn_old 조건을 다시 넣음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130181533_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

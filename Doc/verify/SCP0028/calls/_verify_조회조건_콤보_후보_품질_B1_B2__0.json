@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 270,
-  "at": "2026-11-24T18:02:35.140Z",
-  "user": "donghoon.lee",
+  "dur": 268,
+  "at": "2026-12-01T11:41:14.363Z",
+  "user": "jungyu9.kim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 231,
-  "at": "2026-11-24T18:02:40.898Z",
-  "user": "donghoon.lee",
+  "dur": 236,
+  "at": "2026-12-01T11:41:20.844Z",
+  "user": "jungyu9.kim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"HKI_KR_WJU\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 6,
-  "dur": 89,
-  "at": "2026-11-24T18:02:43.313Z",
-  "user": "donghoon.lee",
+  "dur": 96,
+  "at": "2026-12-01T11:41:23.314Z",
+  "user": "jungyu9.kim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 246,
-  "at": "2026-11-24T18:02:48.774Z",
-  "user": "donghoon.lee",
+  "dur": 318,
+  "at": "2026-12-01T11:41:29.495Z",
+  "user": "jungyu9.kim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 301,
-  "at": "2026-11-24T18:02:54.102Z",
-  "user": "donghoon.lee",
+  "dur": 233,
+  "at": "2026-12-01T11:41:34.514Z",
+  "user": "jungyu9.kim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 270,
-  "at": "2026-11-24T18:03:03.472Z",
-  "user": "donghoon.lee",
+  "dur": 284,
+  "at": "2026-12-01T11:41:43.271Z",
+  "user": "jungyu9.kim",
   "test": "조회조건 콤보 후보 품질(B1·B2)"
  }
 ]

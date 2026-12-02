@@ -103,6 +103,33 @@ const rowOf = id => L.readAll().find(r => r.id === id);
     chk('16:06 재현: 재개 체인(계보 resumedFrom) = R14 없음 · 재개 체인을 멈추지 않음', r14(Y).length === 0, JSON.stringify(r14(Y).map(i => i.title)));
     chk('계보 없는 중지 뒤 체인 = R14 유지(감지 약화 없음)', r14(Z).length === 1, JSON.stringify(r14(Z).map(i => i.title)));
     feed({ type: 'chain.end', runId: Y, wb: 'J9:SCP0028', ok: true, ms: Date.now() }); feed({ type: 'chain.end', runId: Z, wb: 'J10:SCP0005', ok: true, ms: Date.now(), stopped: true }); }
+  // ⑩-4 개선안 20261130212732_SELF: 요청 중지(stop_requests, 전제 agentRequest)는 '중지로 끝났는가' 로 판정. 아래 4건 = events.jsonl 의 실제 순서(장부 시각과의 차이 ms). 시각만 최근으로 옮김
+  { const n4 = Date.now() - 3600000; const ledger = path.join(vibeDir, 'orch', 'interventions.jsonl');
+    // [원래 장부 ID, 화면, 작업, runId, user.stop, step.end, chain.end]
+    const REAL = [['I20261125_195110_17', 'SCP0005', 'J20261125_194123', 'SCP0005_1795603283409', -760, 1039, 1058], ['I20261130_143516_14', 'DMF0081', 'J20261130_115214', 'DMF0081_1796016913999', -25, 515, 531], ['I20261130_155001_18', 'SYS0015', 'J20261130_115214', 'SYS0015_1796021398986', -41, 468, 485], ['I20261130_161142_20', 'SYS0018', 'J20261130_115214', 'SYS0018_1796022700812', -77, 408, 426]];
+    const addRow = (id, screen, job, ms, v) => fs.appendFileSync(ledger, JSON.stringify({ id, at: '', ms, kind: 'stop', rule: 'agent', inc: '', screen, job, runId: '', target: '', by: '사용자', premise: { key: 'agentRequest', why: '시험' }, undo: null, check: { dueMs: ms, verdict: v, why: v ? '중지 시각 또는 체인 시작 시각을 알 수 없음(runId -)' : '' } }) + '\n');
+    const seqOf = (screen, job, runId, ms, us, se, ce) => [{ type: 'user.stop', screen, job, runId, ms: ms + us }, { type: 'job.request', screen, job, action: 'stop', ms: ms + 3 }, { type: 'step.end', screen, job, runId, status: 'CANCEL', stopped: true, ms: ms + se }, { type: 'chain.end', screen, job, runId, ok: false, stopped: true, ms: ms + ce }];
+    const nFalse = () => L.readAll().filter(r => r.check && r.check.verdict === 'false').length; const f0 = nFalse(); const p0 = added.length;
+    evs = []; REAL.forEach(([id, scr, job, run, us, se, ce], i) => { const ms = n4 + i * 60000; addRow(id, scr, job, ms, 'unknown'); addRow(`${id}_new`, scr, job, ms, ''); evs.push(...seqOf(scr, job, run, ms, us, se, ce)); });
+    // 중지 3초 뒤 같은 runId 의 단계 시작
+    const mN = n4 + 600000; addRow('AR_noeffect', 'SCP0111', 'JN', mN, ''); evs.push(...seqOf('SCP0111', 'JN', 'SCP0111_1', mN, -100, 400, 5000), { type: 'step.start', screen: 'SCP0111', job: 'JN', runId: 'SCP0111_1', ms: mN - 100 + 3000 });
+    // user.stop 없음 · 다른 작업의 user.stop 만 있음 · 10초 밖 user.stop 만 있음
+    addRow('AR_none', 'SSP0020', 'JU', mN, ''); addRow('AR_otherjob', 'SSP0021', 'JA', mN, ''); evs.push(...seqOf('SSP0021', 'JB', 'SSP0021_1', mN, -100, 400, 500)); addRow('AR_far', 'SSP0022', 'JF', mN, ''); evs.push(...seqOf('SSP0022', 'JF', 'SSP0022_1', mN, -11000, 400, 500));
+    // user.stop 은 있고 끝 기록 없음 = 기한까지 대기 · 이미 미확인이고 근거 없음 = 1번만 다시 판정 · 7일 지난 행 = 다시 판정 안 함 · R14 미확인 = 다시 판정 안 함
+    addRow('AR_wait', 'SSP0023', 'JW', mN, ''); evs.push({ type: 'user.stop', screen: 'SSP0023', job: 'JW', runId: 'SSP0023_1', ms: mN - 100 }); addRow('AR_unk', 'SSP0024', 'JK', mN, 'unknown');
+    const mOld = Date.now() - 8 * 86400000; addRow('AR_old', 'SSP0025', 'JO', mOld, 'unknown'); evs.push(...seqOf('SSP0025', 'JO', 'SSP0025_1', mOld, -100, 400, 500));
+    fs.appendFileSync(ledger, JSON.stringify({ id: 'R14_unk', ms: mN, kind: 'stop', rule: 'R14', screen: 'SSP0026', job: 'JR', runId: '', premise: { key: 'chainStartedBeforeStop' }, check: { dueMs: mN, verdict: 'unknown' } }) + '\n'); evs.push(...seqOf('SSP0026', 'JR', 'SSP0026_1', mN, -100, 400, 500));
+    L.tick(); const V = id => rowOf(id).check.verdict;
+    chk('요청 중지: 실제 4건 새 판정 = 맞음', REAL.every(r => V(`${r[0]}_new`) === 'ok'), JSON.stringify(REAL.map(r => rowOf(`${r[0]}_new`).check.why)));
+    chk('요청 중지: 이미 미확인인 실제 4건 = 다시 판정해 맞음 · recheck 시각', REAL.every(r => V(r[0]) === 'ok' && !!rowOf(r[0]).check.recheck), JSON.stringify(REAL.map(r => rowOf(r[0]).check)));
+    chk('요청 중지: 중지 3초 뒤 단계 시작 = 효과 없음', V('AR_noeffect') === 'noeffect' && /요청 중지 뒤에도 단계 시작/.test(rowOf('AR_noeffect').check.why), JSON.stringify(rowOf('AR_noeffect').check));
+    chk('요청 중지: user.stop 없음, 다른 작업, 10초 밖 = 미확인', V('AR_none') === 'unknown' && V('AR_otherjob') === 'unknown' && V('AR_far') === 'unknown', [V('AR_none'), V('AR_otherjob'), V('AR_far')].join(','));
+    chk('요청 중지: 끝 기록 없음 = 기한까지 대기', V('AR_wait') === '', V('AR_wait'));
+    const rc1 = rowOf('AR_unk').check.recheck; evs.push(...seqOf('SSP0024', 'JK', 'SSP0024_1', mN, -100, 400, 500)); await new Promise(r => setTimeout(r, 1100)); L.tick(Date.now() + 1000);
+    chk('이미 미확인 = 1번만 다시 판정(뒤에 근거가 와도 그대로)', !!rc1 && V('AR_unk') === 'unknown' && rowOf('AR_unk').check.recheck === rc1, JSON.stringify(rowOf('AR_unk').check));
+    chk('7일 지난 행, R14 미확인 행 = 다시 판정 안 함', V('AR_old') === 'unknown' && !rowOf('AR_old').check.recheck && V('R14_unk') === 'unknown' && !rowOf('R14_unk').check.recheck, JSON.stringify([rowOf('AR_old').check, rowOf('R14_unk').check]));
+    L.tick(mN + 121 * 60000); chk('요청 중지: 끝 기록 없이 기한 지남 = 미확인', V('AR_wait') === 'unknown', V('AR_wait'));
+    chk('요청 중지 판정은 오판, 개선안, 관찰 모드를 만들지 않음', nFalse() === f0 && added.length === p0 && !L.observing('agent'), `${nFalse()}/${f0} ${added.length}/${p0}`); }
   // ⑪ 사용자 해제
   chk('사용자 해제', L.release('lock', '사용자') === true && !L.observing('lock') && L.release('lock', '사용자') === false);
   try { sc.dispose(); } catch { } try { heal.dispose(); } catch { } try { watch.dispose(); } catch { } try { st.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

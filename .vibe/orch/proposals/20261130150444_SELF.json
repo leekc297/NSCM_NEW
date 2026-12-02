@@ -1,0 +1,150 @@
+{
+  "id": "20261130150444_SELF",
+  "at": "2026-11-30T15:04:44+09:00",
+  "ms": 1796018684086,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn ignore ledger filerole",
+  "title": "반복 수정 집계가 탐지기 예외 원장(tools/Harness/rules/*_ignore.csv)의 행 등록을 결함 수정으로 세는 오판: 파일 역할 판정을 함수 하나로 묶고 예외 원장을 뺌",
+  "evidence": "diag_in S9|file|lockfacts_scan_ignore.csv 10건, S9|file|facts_scan_ignore.csv 8건. worklog.jsonl 11-24 이후 결함 절 실측(11-30 15시대): lockfacts_scan_ignore.csv 10절 중 9절, facts_scan_ignore.csv 8절 중 7절은 예외 원장과 .md 외에 고친 파일이 없음. 제목은 예외 행 등록임(예: 11-30 05:31 SCP0007 12원자 예외 등록). 나머지 1절씩은 facts_lockrules.py, facts_scan.py 와 함께 고침. orch-history.js:387, 389, 391 조건식 3개와 :393 집계에 예외 원장 조건 없음. orch-ladder.js:59~65 는 repeatFiles 의 defect 로 L3|edits 후보를 만들고 상위 l3FileTop 개를 진단함. 반증: 예외 원장이 코드 결함 때문에 되풀이 고쳐졌다면 함께 고친 원본이 다수여야 하나 18절 중 2절임",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "전: isTestPath, isMeasureOut, isReadme 3개를 따로 두고 예외 원장은 결함 원본으로 셈 → 후: fileRole(f) 함수 하나가 test, measure, readme, ledger, source 를 돌려줌. ledger = 경로가 tools/Harness/rules/ 아래이거나 경로 없는 이름이고 이름이 _ignore.csv 로 끝나는 파일. 집계에서 ledger 는 함께 고친 원본이 있는지와 관계없이 결함, 요청, 문구, propagate 건수에 넣지 않고 withSrc 만 올림. test, measure, readme 의 판정은 종전과 같음. vmo_work_areas.csv 는 8절 중 5절이 탐지기 원본과 함께 고친 절이라 종전대로 셈. 절의 fix 종류와 CHANGELOG 해석은 바꾸지 않음(대기 안 20261130115502_SELF 범위). 시험 사례 추가: 예외 원장만 고친 절 = 0건, 예외 원장과 facts_lockrules.py 를 함께 고친 절 = facts_lockrules.py 1건, vmo_work_areas.csv 만 고친 절 = 1건, 시험 파일과 README 사례는 종전 값. recurSig: rules 없음, funcs orch-history.js:aggregate 의 fileRole(반영 때 실제 함수 이름으로 적음), events 'repeatFiles 에 _ignore.csv 이름'",
+  "verify": "1) node tools/VibeManager/test/t_orch_history.js 반영 전 미측정(명령 권한에 막힘) → 추가한 사례가 PASS 로 늘어남. 2) 반영 뒤 이력 수집(stats.json 갱신) 1회 후 repeatFiles 에서 lockfacts_scan_ignore.csv 반영 전 있음(10) → 없음, facts_scan_ignore.csv 반영 전 있음(8) → 없음, facts_lockrules.py 반영 전 있음(14) → 있음, vmo_work_areas.csv 반영 전 있음(8) → 있음",
+  "rollback": "VMO 개선안 탭의 되돌리기 또는 orch-history.js, t_orch_history.js 의 .bak_ 사본 복원",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 집계(orch-history.js 383~393행)에서 결함 원본이 아닌 파일을 세는 오판이 4번째임. 앞선 3건: 시험 파일(20261126183313_SELF), 측정 산출물(20261126190703_SELF), README.md(20261130063642_SELF). 이번: 예외 원장 2개. 공통 원인 = 파일 역할을 종류마다 따로 만든 조건식(isTestPath, isMeasureOut, isReadme)으로 판정해 새 종류가 기본으로 결함 원본이 됨",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T05:52:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T06:03:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2913, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0552"
+    },
+    {
+      "at": "2026-12-01T06:03:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T06:12:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T06:12:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-01 06:03~06:05 실행. node --check orch-history.js: 출력 없음(오류 0). t_orch_history.js: ALL PASS → ALL PASS. t_orch_history_kind.js: ALL PASS → ALL PASS. t_orch_ladder_recur_time.js 반영 뒤 ALL PASS, t_orch_histauto.js 반영 뒤 ALL PASS(두 파일 반영 전 미측정). doc_style.py orch-history.js: 위반 0 → 위반 0. 실 원천 집계: l · 변경 8개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/t_orch_watch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T06-03-14_20261130150444SELF_claude_orch.log",
+      "sec": 129,
+      "costUsd": 1.5109607000000003,
+      "files": [
+        "tools/Harness/verify/checklist_run.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/test/t_orch_watch.js",
+        "Doc/_doc_style/t_orch_watch.js.style.csv",
+        "tools/Harness/rules/toolhealth_rc.csv"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S9",
+  "selfKey": "S9|file|lockfacts_scan_ignore.csv",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796071928834,
+  "autoFp": "301c582fd8",
+  "applyStartMs": 1796072593091,
+  "verifyJudge": {
+    "at": "2026-12-01T06:05:26+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2932, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0552",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796073160620,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history.js: 반영 전 ALL PASS(추가 사례 없음, 06:03) → 반영 뒤 ALL PASS(추가 사례 14건 PASS, 06:04)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "실 원천(CHANGELOG, 세션 기록, 개선안)으로 collect 1회를 임시 폴더에 실행함. .vibe 실데이터를 진단용으로 쓰지 않는 기준에 따라 실제 stats.json 은 갱신하지 않음. 반영 전(06:04:22) → 반영 뒤(06:05:01): lockfacts_scan_ignore.csv 있음(10) → 없음(withSrc 12), facts_scan_ignore.csv 있음(8) → 없음(withSrc 8), facts_lockrules.py 있음(14) → 있음(14), vmo_work_areas.csv 있음(8) → 있음(8). 목록 17개 → 15개, 나머지 파일 건수 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/test/t_orch_history.js"
+    ],
+    "verify_result": "2026-12-01 06:03~06:05 실행. node --check orch-history.js: 출력 없음(오류 0). t_orch_history.js: ALL PASS → ALL PASS. t_orch_history_kind.js: ALL PASS → ALL PASS. t_orch_ladder_recur_time.js 반영 뒤 ALL PASS, t_orch_histauto.js 반영 뒤 ALL PASS(두 파일 반영 전 미측정). doc_style.py orch-history.js: 위반 0 → 위반 0. 실 원천 집계: lockfacts_scan_ignore.csv 있음(10) → 없음, facts_scan_ignore.csv 있음(8) → 없음, facts_lockrules.py 14 → 14, vmo_work_areas.csv 8 → 8. 실제 stats.json 은 다음 VMO 수집 때 갱신",
+    "note": "recurSig funcs = orch-history.js:fileRole(buildStats 가 씀), rules 없음, events 'repeatFiles 에 _ignore.csv 이름'. 개선안의 aggregate 는 소스에 없는 이름이며 실제 함수는 buildStats. run_all.js 와 나머지 대상 시험 6개(t_fs_retry, t_orch_improve, t_orch_selfcheck, t_orch_usercheck, t_orch_userrule, t_s6_group)는 실행하지 않음(게이트 담당). 확인용 임시 파일 .vibe/tmp_20261130150444_collect.js 는 만들었다가 지움"
+  },
+  "snap": "prop_20261130150444_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

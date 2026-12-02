@@ -1,0 +1,29 @@
+{
+  "id": "20261201130154_SELF",
+  "at": "2026-12-01T13:01:54+09:00",
+  "ms": 1796097714454,
+  "source": "self",
+  "status": "pending",
+  "sig": "명령 편집 집계에 write_text write_bytes appendfilesync set content out file writealltext 추가",
+  "title": "명령 편집 집계에 write_text, write_bytes, appendFileSync, Set-Content, Out-File, WriteAllText 추가",
+  "evidence": "개선안 before_after 의 쓰기 대상 목록에 없어 세지 않음. 해당 호출 수는 미측정",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: open 쓰기, writeFileSync, sed -i, cp, mv, >, >> 만 셈. 후: 위 6종도 같은 경로 풀이로 셈. REC_V 를 1 올림",
+  "verify": "--selftest ALL PASS(6종마다 1회 항목), 처음부터 읽기 소요와 cmd_edits 증가 건수, 무작위 20건 대조",
+  "rollback": "session_work_scan.py 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130183519_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

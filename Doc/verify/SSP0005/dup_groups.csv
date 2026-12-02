@@ -1,0 +1,30 @@
+﻿row_id,rep_row_id,source,rule_id,key,why
+T-57fe96b8,T-57fe96b8,TRACE,E4,E4|MSG:MSG00135|cs:SSP0005_ShipmentWorkingDay.cs:676|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-6f1aea63,T-57fe96b8,ASIS,E4,E4|MSG:MSG00135|cs:SSP0005_ShipmentWorkingDay.cs:676|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-db2a4710,T-57fe96b8,TRACE,E4,E4|MSG:MSG00135|cs:SSP0005_ShipmentWorkingDay.cs:676|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-15ecca3e,T-15ecca3e,TRACE,J1,J1|CODE:this.SetDivisionAuthCheck|cs:SSP0005_ShipmentWorkingDay.cs:162|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-1a5e296e,T-15ecca3e,ASIS,J1,J1|CODE:this.SetDivisionAuthCheck|cs:SSP0005_ShipmentWorkingDay.cs:162|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-cb99a7cc,V-cb99a7cc,CONFIRMED,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-c1e6f01f,V-cb99a7cc,DEFECT,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-f46800f5,V-f46800f5,CONFIRMED,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-0a012ab4,V-f46800f5,DEFECT,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-e3998ea2,V-e3998ea2,CONFIRMED,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-ad028e16,V-e3998ea2,DEFECT,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-07108bad,V-07108bad,CONFIRMED,F5,F5|T:delete 버튼·crud status d flag|def:DM-207|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-575a77b7,V-07108bad,DEFECT,F5,F5|T:delete 버튼·crud status d flag|def:DM-207|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-d150a84e,V-d150a84e,CONFIRMED,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-abd1d540,V-d150a84e,DEFECT,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-4089d95c,V-4089d95c,SP,A6,AI:V-4089d95c,"LLM 같은 확인 판단(dedup_screen): 같은 SP(SSP0005_GET_SHIPMENT_WORKING_DAY)의 결과 행이 AS-IS ORDER BY 키(DIVISION_ID, COMPANY_ID) 순인지 확인하는 같은 검사다."
+T-267333fd,V-4089d95c,TRACE,A6,AI:V-4089d95c,"LLM 같은 확인 판단(dedup_screen): 같은 SP(SSP0005_GET_SHIPMENT_WORKING_DAY)의 결과 행이 AS-IS ORDER BY 키(DIVISION_ID, COMPANY_ID) 순인지 확인하는 같은 검사다."
+V-b97e26b3,V-b97e26b3,SP,A6,AI:V-b97e26b3,LLM 같은 확인 판단(dedup_screen): 같은 SP(SCP0009_GET_SHEET_CALENDAR_3SPAN)의 결과 행이 AS-IS ORDER BY SORT_ORDER_NO 순인지 확인하는 같은 검사다.
+T-29626914,V-b97e26b3,TRACE,A6,AI:V-b97e26b3,LLM 같은 확인 판단(dedup_screen): 같은 SP(SCP0009_GET_SHEET_CALENDAR_3SPAN)의 결과 행이 AS-IS ORDER BY SORT_ORDER_NO 순인지 확인하는 같은 검사다.
+T-8dfb6772,T-8dfb6772,TRACE,B4,AI:T-8dfb6772,"LLM 같은 확인 판단(dedup_screen): B04(cs:48 dtYesOrNo)는 cs:263의 GC01 일자 컬럼 콤보에만 쓰이는 원천이므로, 두 행은 같은 일자 컬럼 콤보의 Y/N 후보 집합을 같은 기대로 확인한다."
+T-bc504487,T-8dfb6772,TRACE,B4,AI:T-8dfb6772,"LLM 같은 확인 판단(dedup_screen): B04(cs:48 dtYesOrNo)는 cs:263의 GC01 일자 컬럼 콤보에만 쓰이는 원천이므로, 두 행은 같은 일자 컬럼 콤보의 Y/N 후보 집합을 같은 기대로 확인한다."
+EG-0fe4873e,EG-0fe4873e,RULE_SCREEN,F4,AI:EG-0fe4873e,"LLM 같은 확인 판단(dedup_screen): 대상(PKG_SSP0005 콤보 SQL 실존), 확인 방법(소스·메타 정적 점검), 기대 결과의 문구가 모두 같다."
+EG-6330192c,EG-0fe4873e,RULE_SCREEN,F4,AI:EG-0fe4873e,"LLM 같은 확인 판단(dedup_screen): 대상(PKG_SSP0005 콤보 SQL 실존), 확인 방법(소스·메타 정적 점검), 기대 결과의 문구가 모두 같다."
+EG-37acae97,EG-37acae97,RULE_SCREEN,F4,AI:EG-37acae97,"LLM 같은 확인 판단(dedup_screen): 대상(PKG_COM0000 콤보 SQL 실존), 확인 방법(소스·메타 정적 점검), 기대 결과의 문구가 모두 같다."
+EG-d80be6d7,EG-37acae97,RULE_SCREEN,F4,AI:EG-37acae97,"LLM 같은 확인 판단(dedup_screen): 대상(PKG_COM0000 콤보 SQL 실존), 확인 방법(소스·메타 정적 점검), 기대 결과의 문구가 모두 같다."
+T-50365a11,T-50365a11,TRACE,F4,AI:T-50365a11,LLM 같은 확인 판단(dedup_screen): P_SSP0005_GET 은 PKG_SSP0005.P_SSP0005_GET_SHIPMENT_WORKING_DAY 로 매핑되는 API_ID 이므로 같은 조회 프로시저 호출의 SQL 오류 0 을 확인한다.
+T-a9bbcb00,T-50365a11,TRACE,F4,AI:T-50365a11,LLM 같은 확인 판단(dedup_screen): P_SSP0005_GET 은 PKG_SSP0005.P_SSP0005_GET_SHIPMENT_WORKING_DAY 로 매핑되는 API_ID 이므로 같은 조회 프로시저 호출의 SQL 오류 0 을 확인한다.
+V-4068b6f5,V-4068b6f5,RULE_SCREEN,J1,AI:V-4068b6f5,LLM 같은 확인 판단(dedup_screen): 둘 다 조회조건 Division 의 계정별 후보가 권한 Division 으로 제한되는지와 단일 권한 자동 선택을 확인하며 기대 결과가 같다.
+V-9b27bdf0,V-4068b6f5,SEARCH,J1,AI:V-4068b6f5,LLM 같은 확인 판단(dedup_screen): 둘 다 조회조건 Division 의 계정별 후보가 권한 Division 으로 제한되는지와 단일 권한 자동 선택을 확인하며 기대 결과가 같다.

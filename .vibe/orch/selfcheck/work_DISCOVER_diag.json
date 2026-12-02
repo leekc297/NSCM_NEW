@@ -5,8 +5,8 @@
    "at": "2026-11-30 01:55:58"
   },
   "S16|A|DISCOVER|D1|ENGINE_MASTER": {
-   "rows": 11,
-   "at": "2026-11-29 12:54:31"
+   "rows": 14,
+   "at": "2026-12-02 06:47:23"
   },
   "S16|A|DISCOVER|D2|node:Error:UNKNOWN: unknown error, open 'C:\\Project": {
    "rows": 8,
@@ -53,8 +53,8 @@
    "at": "2026-11-27 20:38:55"
   },
   "S16|A|DISCOVER|D7|session:8a8d6c8b": {
-   "rows": 4,
-   "at": "2026-11-27 20:38:55"
+   "rows": 5,
+   "at": "2026-11-30 18:19:17"
   },
   "S16|A|DISCOVER|D7|session:ec66cd53": {
    "rows": 4,
@@ -69,8 +69,8 @@
    "at": "2026-11-30 09:22:11"
   },
   "S16|A|DISCOVER|D7|session:0af975be": {
-   "rows": 1,
-   "at": "2026-11-28 02:41:09"
+   "rows": 6,
+   "at": "2026-11-30 18:19:17"
   },
   "S16|A|DISCOVER|D7|session:e0c530f6": {
    "rows": 1,
@@ -89,16 +89,46 @@
    "at": "2026-11-28 02:41:09"
   },
   "S16|A|DISCOVER|D7|session:1a09d305": {
-   "rows": 1,
-   "at": "2026-11-28 02:41:09"
+   "rows": 7,
+   "at": "2026-12-02 06:47:23"
   },
   "S16|A|DISCOVER|D7|session:fb1fbaaf": {
    "rows": 1,
    "at": "2026-11-29 12:54:31"
+  },
+  "S16|A|DISCOVER|D7|session:f9277565": {
+   "rows": 2,
+   "at": "2026-11-30 18:19:17"
+  },
+  "S16|A|DISCOVER|D7|session:cb30e3d5": {
+   "rows": 5,
+   "at": "2026-12-02 06:47:23"
+  },
+  "S16|A|DISCOVER|D2|node:Error:page.origWait: Target page, context or b": {
+   "rows": 1,
+   "at": "2026-12-02 06:47:23"
+  },
+  "S16|A|DISCOVER|D7|session:3f9fd101": {
+   "rows": 8,
+   "at": "2026-12-02 06:47:23"
+  },
+  "S16|A|DISCOVER|D7|session:a734bd8c": {
+   "rows": 6,
+   "at": "2026-12-02 06:47:23"
+  },
+  "S16|A|DISCOVER|D7|session:f4cbc7c2": {
+   "rows": 5,
+   "at": "2026-12-02 06:47:23"
+  },
+  "S16|A|DISCOVER|D7|session:a1e9e1e0": {
+   "rows": 4,
+   "at": "2026-12-02 06:47:23"
   }
  },
- "lastMs": 1795998131769,
- "lastAt": "2026-11-30 09:22:11",
+ "lastMs": 1796161643660,
+ "lastAt": "2026-12-02 06:47:23",
  "lastResult": "개선안 2건",
- "summary": "입력 1묶음 D7|session:4f30164e 6문장. 거짓 경보 3건은 판정식 수정 개선안, 끝난 일 1건은 예외 행 개선안. 사람 확인 2건: (1) 07:25 세션 'VS Code 실화면은 미확인'(Console AI 작업 판의 단계 이름, 판 제목 title) = 창은 11-30 09:01:58 에 로드됨(.vibe/orch/activations.jsonl:129), 화면 확인만 남음. (2) 09:11 세션 '열린 VM 창의 S6 건수' = orch-history.js 설치본 09:11:33 이 창 로드 뒤라 창 다시 로드 뒤 S6 건수 확인. 같은 창 다시 로드 문구가 세션 dd2cfcda, 8a8d6c8b, d1e7f3cd, 28b90713 에도 있음(work_DISCOVER.json, 문장만 읽음). 추가 확인 후보: 세션 dd2cfcda 의 '남은 일 나누기 오판', '남은 일 831 → 809건'(이번 입력 밖이라 개선안에 넣지 않음). 미실행: --selftest 2종, engine_selfcheck.py. 대조 스크립트의 Temp 쓰기는 권한에서 거절됐고 파일은 만들어지지 않음."
+ "summary": "항목 8개 = 원인 6개. 개선안 2건(끝난 문장 정리, E2E 시간 초과 탐지). 탐지기 재실행은 명령 승인에 막혀 하지 않음.\n남은 원인: 없음(사람 몫은 아래).\n1) 끝났거나 거짓 경보인 문장 7건(판정 나): D1 1936·1987·1991행, 1a09d305 2건, a1e9e1e0 1건, cb30e3d5 1건. 개선안 1.\n2) D2 page.origWait(판정 나 + 탐지 누락 가): 시험 600초 초과 뒤 화면이 닫혀 나온 줄. 원인은 T791 로 고쳐졌고 같은 시험은 12-02 01:52, 02:15 통과. 개선안 2.\n3) 다음 CheckList 뒤 확인(판정 다): _ENGINE_MASTER.md 1895(SCP0005 전체 판정 대조), 1937(단축 시간. 동시 실행 예측은 SSP0005 로그 361·1391행에서 2건 통과 확인, 시간은 미측정), 1966(4화면 T691 0행), 1976(DMF0042 호출 10, 11. 화면 실행 기록은 11-27 까지), 1998(12-01 실행은 메뉴 SP 12.4초라 25초 초과 경로를 타지 않음), 2000(DMF0049, DMF0044), 2001(DMF0021), 2004(DMF000",
+ "left": {},
+ "remaining": []
 }

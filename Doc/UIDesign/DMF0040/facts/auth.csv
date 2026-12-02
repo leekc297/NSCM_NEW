@@ -1,0 +1,65 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,mktFcstComparison,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,version,SEARCH
+CAPA Planner,CAPA Planner,mktFcstComparison,SEARCH
+CAPA Planner,CAPA Planner,spreadTitle,SEARCH
+CAPA Planner,CAPA Planner,titleSet,SEARCH
+CAPA Planner,CAPA Planner,titleSet,SAVE
+CAPA Planner,CAPA Planner,version,SEARCH
+DM ADMIN,DM Administrator,mktFcstComparison,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,version,SEARCH
+DM Planner,DM Planner,mktFcstComparison,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner,DM Planner,version,SEARCH
+DM Viewer,DM Viewer,mktFcstComparison,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SEARCH
+DM Viewer,DM Viewer,titleSet,SAVE
+DM Viewer,DM Viewer,version,SEARCH
+FP Planner,FP Planner,mktFcstComparison,SEARCH
+FP Planner,FP Planner,spreadTitle,SEARCH
+FP Planner,FP Planner,titleSet,SEARCH
+FP Planner,FP Planner,titleSet,SAVE
+FP Planner,FP Planner,version,SEARCH
+FP Viewer,FP Viewer,mktFcstComparison,SEARCH
+FP Viewer,FP Viewer,spreadTitle,SEARCH
+FP Viewer,FP Viewer,titleSet,SEARCH
+FP Viewer,FP Viewer,titleSet,SAVE
+FP Viewer,FP Viewer,version,SEARCH
+SCM PI Admin,SCM PI Admin,mktFcstComparison,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,version,SEARCH
+SCM Viewer,SCM Viewer,mktFcstComparison,SEARCH
+SCM Viewer,SCM Viewer,spreadTitle,SEARCH
+SCM Viewer,SCM Viewer,titleSet,SEARCH
+SCM Viewer,SCM Viewer,titleSet,SAVE
+SCM Viewer,SCM Viewer,version,SEARCH
+SCP Planner,SCP Planner,mktFcstComparison,SEARCH
+SCP Planner,SCP Planner,spreadTitle,SEARCH
+SCP Planner,SCP Planner,titleSet,SAVE
+SCP Planner,SCP Planner,titleSet,SEARCH
+SCP Planner,SCP Planner,version,SEARCH
+SCP Tester,SCP Tester,mktFcstComparison,SEARCH
+SCP Tester,SCP Tester,spreadTitle,SEARCH
+SCP Tester,SCP Tester,titleSet,SAVE
+SCP Tester,SCP Tester,titleSet,SEARCH
+SCP Tester,SCP Tester,version,SEARCH
+SSP ADMIN,SSP ADMIN,mktFcstComparison,SEARCH
+SSP ADMIN,SSP ADMIN,spreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,titleSet,SEARCH
+SSP ADMIN,SSP ADMIN,version,SEARCH
+SSP Planner,SSP Planner,mktFcstComparison,SEARCH
+SSP Planner,SSP Planner,spreadTitle,SEARCH
+SSP Planner,SSP Planner,titleSet,SAVE
+SSP Planner,SSP Planner,titleSet,SEARCH
+SSP Planner,SSP Planner,version,SEARCH

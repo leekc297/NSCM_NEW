@@ -1,0 +1,58 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,Metal Link Price/EXCEL,Metal Link Price/EXCEL,PKG_DMF0074.P_DMF0074_GET_METAL_LINK_PRICE,
+TW002,W,Metal Link Price/SAVE,Metal Link Price/SAVE,PKG_DMF0074.P_DMF0074_EXCEL_UPLOAD,
+TW003,W,Metal Link Price/SEARCH,Metal Link Price/SEARCH,PKG_DMF0074.P_DMF0074_GET_METAL_LINK_PRICE,
+TW004,W,Metal Link Price/UPLOAD,Metal Link Price/UPLOAD,PKG_DMF0074.P_DMF0074_EXCEL_UPLOAD,
+TW005,W,template/SEARCH,template/SEARCH,PKG_DMF0074.P_DMF0074_GET_METAL_LINK_TEMPLATE,
+TW006,W,version/SEARCH,version/SEARCH,DMF0073_GET_VERSION_SALESPRICE,
+TB001,B,Metal Link Price/EXCEL,Metal Link Price/EXCEL,PKG_DMF0074.P_DMF0074_GET_METAL_LINK_PRICE,
+TB002,B,Metal Link Price/SAVE,Metal Link Price/SAVE,PKG_DMF0074.P_DMF0074_EXCEL_UPLOAD,
+TB003,B,Metal Link Price/SEARCH,Metal Link Price/SEARCH,PKG_DMF0074.P_DMF0074_GET_METAL_LINK_PRICE,
+TB004,B,Metal Link Price/UPLOAD,Metal Link Price/UPLOAD,PKG_DMF0074.P_DMF0074_EXCEL_UPLOAD,
+TB005,B,template/SEARCH,template/SEARCH,PKG_DMF0074.P_DMF0074_GET_METAL_LINK_TEMPLATE,
+TB006,B,version/SEARCH,version/SEARCH,DMF0073_GET_VERSION_SALESPRICE,
+TG001,G,Metal Link Price,Metal Link Price,컬럼 55개,
+TM001,M,MSG00137,MSG00137,이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.,metal-link-price.constants.ts:33 (module)
+TM002,M,MSG00283,MSG00283,버전을 선택하세요.,metal-link-price.constants.ts:35 (module)
+TM003,M,MSG00614,MSG00614,{0} 값은 필수 입력입니다.,metal-link-price.constants.ts:37 (module)
+TM004,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,metal-link-price.constants.ts:39 (module)
+TM005,M,MSG00097,MSG00097,Division 을 선택하세요.,metal-link-price.constants.ts:41 (module)
+TM006,M,MSG00255,MSG00255,버전은 최대 2개까지 선택할 수 있습니다.,metal-link-price.constants.ts:43 (module)
+TM007,M,MSG00265,MSG00265,Excel 업로드가 완료되었습니다. 재조회합니다.,metal-link-price.constants.ts:45 (module)
+TM008,M,MSG01015,MSG01015,다운로드할 템플릿 대상 데이터가 없습니다.,metal-link-price.constants.ts:49 (module)
+TE001,E,"<arrow> onPick,String",MetalLinkPriceForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String",features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:140
+TE002,E,onSubmit,MetalLinkPriceForm.tsx MetalLinkPriceForm SearchArea.onSearch,onSubmit,features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:165
+TE003,E,"<arrow> setSearchParams,String,setComboTrigger",MetalLinkPriceForm.tsx MetalLinkPriceForm CustomDropdown.onChange,"<arrow> setSearchParams,String,setComboTrigger",features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:180
+TE004,E,<arrow> setSearchParams,MetalLinkPriceForm.tsx MetalLinkPriceForm InputField.onChange,<arrow> setSearchParams,features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:251
+TE005,E,openModalOnEnter(() => setOpenPrjByDivisionModal(true)),MetalLinkPriceForm.tsx MetalLinkPriceForm InputField.onKeyDown,openModalOnEnter(() => setOpenPrjByDivisionModal(true)),features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:252
+TE006,E,<arrow> setOpenPrjByDivisionModal,MetalLinkPriceForm.tsx MetalLinkPriceForm Button.onClick,<arrow> setOpenPrjByDivisionModal,features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:259
+TE007,E,openModalOnEnter(() => setOpenModelByDivisionModal(true)),MetalLinkPriceForm.tsx MetalLinkPriceForm InputField.onKeyDown,openModalOnEnter(() => setOpenModelByDivisionModal(true)),features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:279
+TE008,E,<arrow> setOpenModelByDivisionModal,MetalLinkPriceForm.tsx MetalLinkPriceForm Button.onClick,<arrow> setOpenModelByDivisionModal,features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:285
+TE009,E,<arrow> setSearchParams,MetalLinkPriceForm.tsx MetalLinkPriceForm PeriodField.onChange,<arrow> setSearchParams,features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:300
+TE010,E,<arrow> setOpenVersionModal,MetalLinkPriceForm.tsx MetalLinkPriceForm Button.onClick,<arrow> setOpenVersionModal,features/demand/src/pages/metal-link-price/components/MetalLinkPriceForm.tsx:320
+TE011,E,formatHandler,MetalLinkPriceGrid.tsx MetalLinkPriceGrid g.formatItem,formatHandler,features/demand/src/pages/metal-link-price/components/MetalLinkPriceGrid.tsx:182
+TE012,E,onLayout,MetalLinkPriceGrid.tsx tick g.updatedLayout,onLayout,features/demand/src/pages/metal-link-price/components/MetalLinkPriceGrid.tsx:227
+TE013,E,onFilterApplied,MetalLinkPriceGrid.tsx MetalLinkPriceGrid f.filterApplied,onFilterApplied,features/demand/src/pages/metal-link-price/components/MetalLinkPriceGrid.tsx:255
+TE014,E,handleFind,MetalLinkTemplateModal.tsx MetalLinkTemplateModal SearchArea.onSearch,handleFind,features/demand/src/pages/metal-link-price/components/modals/MetalLinkTemplateModal.tsx:175
+TE015,E,handleExcel,MetalLinkTemplateModal.tsx MetalLinkTemplateModal Button.onClick,handleExcel,features/demand/src/pages/metal-link-price/components/modals/MetalLinkTemplateModal.tsx:214
+TE016,E,modalClose,MetalLinkTemplateModal.tsx MetalLinkTemplateModal Button.onClick,modalClose,features/demand/src/pages/metal-link-price/components/modals/MetalLinkTemplateModal.tsx:223
+TE017,E,onDbl,MetalLinkVersionModal.tsx MetalLinkVersionModal g.hostElement?.dblclick,onDbl,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:182
+TE018,E,handleFind,MetalLinkVersionModal.tsx MetalLinkVersionModal SearchArea.onSearch,handleFind,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:213
+TE019,E,"<arrow> setSearchParams,String",MetalLinkVersionModal.tsx MetalLinkVersionModal CustomDropdown.onChange,"<arrow> setSearchParams,String",features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:226
+TE020,E,<arrow> setSearchParams,MetalLinkVersionModal.tsx MetalLinkVersionModal PeriodField.onChange,<arrow> setSearchParams,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:235
+TE021,E,<arrow> setSearchParams,MetalLinkVersionModal.tsx MetalLinkVersionModal InputField.onChange,<arrow> setSearchParams,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:246
+TE022,E,modalClose,MetalLinkVersionModal.tsx MetalLinkVersionModal Button.onClick,modalClose,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:283
+TE023,E,handleApply,MetalLinkVersionModal.tsx MetalLinkVersionModal Button.onClick,handleApply,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx:293
+TE024,E,handleSearch,MetalLinkPrice.tsx MetalLinkPrice MetalLinkPriceForm.onSubmit,handleSearch,features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:277
+TE025,E,<arrow> setSearchParams,MetalLinkPrice.tsx MetalLinkPrice MetalLinkVersionModal.onApply,<arrow> setSearchParams,features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:345
+TE026,E,"<arrow> useSessionStore.getState,apiClient.post,Number",MetalLinkPrice.tsx MetalLinkPrice FcstUploadModal.onSave,"<arrow> useSessionStore.getState,apiClient.post,Number",features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:363
+TE027,E,"<arrow> setSearchParams,setFilters",MetalLinkPrice.tsx MetalLinkPrice FcstUploadModal.onUploaded,"<arrow> setSearchParams,setFilters",features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:389
+TP001,P,MetalLinkTemplateModal,MetalLinkTemplateModal,,features/demand/src/pages/metal-link-price/components/modals/MetalLinkTemplateModal.tsx
+TP002,P,MetalLinkVersionModal,MetalLinkVersionModal,,features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx
+TP003,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:300
+TP004,P,ItemByDivisionModal,ItemByDivisionModal,,features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:318
+TP005,P,FcstUploadModal,FcstUploadModal,,features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx:357
+TR001,R,"PKG_DMF0074.P_DMF0074_GET_METAL_LINK_PRICE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0074.P_DMF0074_GET_METAL_LINK_PRICE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0074.P_DMF0074_EXCEL_UPLOAD#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0074.P_DMF0074_EXCEL_UPLOAD,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_DMF0074.P_DMF0074_GET_METAL_LINK_TEMPLATE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0074.P_DMF0074_GET_METAL_LINK_TEMPLATE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"DMF0073_GET_VERSION_SALESPRICE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",DMF0073_GET_VERSION_SALESPRICE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",

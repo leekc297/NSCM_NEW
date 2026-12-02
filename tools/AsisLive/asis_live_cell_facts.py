@@ -108,7 +108,11 @@ COLS = ["menu_id", "grid", "sheet", "col_index", "tag", "label", "visible", "loc
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 2). 종전에는 --help 도 전 화면 파일을 다시 썼음
+    bad = [x for x in sys.argv[1:] if x.startswith("-")]
+    if bad: print(__doc__); sys.exit(0 if set(bad) <= {"-h", "--help"} else 2)
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
+    sel = set(ids)                                            # 지정 화면(빈 값 = 전체 실행)
     if not ids: ids = sorted({os.path.basename(os.path.dirname(d)) for d in glob.glob(P("Doc", "asislive", "*", "run_*_acts_states"))})
     summ = []
     for mid in ids:
@@ -121,8 +125,12 @@ def main():
         summ.append({"menu_id": mid, "cols": len(rows), **{k: ("있음" if k in ev else "") for k in KINDS}})
         print("%s 열 %d · 근거 %s" % (mid, len(rows), ", ".join(sorted(ev))), flush=True)
     sf = P("Doc", "asislive", "_cell_facts_summary.csv")
+    body = summ
+    if sel and os.path.exists(sf):                            # 2026-12-01 화면 지정 실행 = 그 화면 행만 바꾸고 나머지 화면 행은 유지(asis_live_msg_cover.py 와 같은 방식)
+        with open(sf, encoding="utf-8-sig", newline="") as fi: keep = [r for r in csv.DictReader(fi) if r.get("menu_id") and r["menu_id"] not in sel]
+        body = sorted(keep + summ, key=lambda r: r["menu_id"])
     with open(sf, "w", encoding="utf-8-sig", newline="") as fo:
-        w = csv.DictWriter(fo, fieldnames=["menu_id", "cols"] + KINDS); w.writeheader(); w.writerows(summ)
+        w = csv.DictWriter(fo, fieldnames=["menu_id", "cols"] + KINDS, extrasaction="ignore"); w.writeheader(); w.writerows(body)
     print("[실측 %s] 화면 %d · 열 사실 %d행" % (time.strftime("%Y-%m-%d %H:%M"), len(summ), sum(s["cols"] for s in summ)))
     print("@@LINK 📂 열 단위 AS-IS 사실 요약|%s" % sf)
     return 0

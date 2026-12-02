@@ -8,8 +8,8 @@
   "status": 200,
   "rows": 2,
   "dur": 93,
-  "at": "2026-11-24T16:53:58.635Z",
-  "user": "seongwon.j",
+  "at": "2026-12-01T11:49:30.503Z",
+  "user": "brightboy",
   "test": "Excel 2단계 차단(M1)"
  },
  {
@@ -17,12 +17,12 @@
   "sheet": "calendar",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0005/calendar/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261125\",\"endYyyymmdd\":\"20271121\"}",
+  "postData": "{\"startYyyymmdd\":\"20261201\",\"endYyyymmdd\":\"20271128\"}",
   "status": 200,
-  "rows": 437,
-  "dur": 112,
-  "at": "2026-11-24T16:53:58.776Z",
-  "user": "seongwon.j",
+  "rows": 436,
+  "dur": 94,
+  "at": "2026-12-01T11:49:30.616Z",
+  "user": "brightboy",
   "test": "Excel 2단계 차단(M1)"
  }
 ]

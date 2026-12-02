@@ -1,0 +1,150 @@
+{
+  "id": "20261130205952_SELF_2",
+  "at": "2026-11-30T20:59:52+09:00",
+  "ms": 1796039992670,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/analysis/ssp_it_precheck/apply_all.psn|검증쿼리사전점검시트n장에쿼리설명열과tobesqlasissql열을같이쓰고쿼",
+  "title": "사용자 지시 R314 같은 문제: tools/Analysis/ssp_it_precheck/apply_all.ps1:52 검증쿼리(사전점검) 시트 1장에 쿼리 설명 열과 TO-BE SQL, AS-IS SQL 열을 같이 쓰고, 쿼리 열 없는 목록 시트와 중복 행 확인이 없음",
+  "evidence": "규칙 R314 \"쿼리를 담는 목록 Excel 생성기는 쿼리 없는 목록 시트와 쿼리를 담은 목록별쿼리 시트를 나누고, 같은 지점의 중복 행은 1행으로 묶어 중복 0건을 확인한 뒤 제공함\" (원래 지시 2026-11-30 20:29 \"목록은 쿼리 없이 목록으로만 sheet 분리해주세요. 현재의 목록은 목록별쿼리 로 변경해주세요. 목록에 중복이 발생한 것이 없는지 확인해주세요. 중복이 있으면 중복제거해주세요.\") · tools/Analysis/ssp_it_precheck/apply_all.ps1:52 for ($c = 0; $c -lt 7; $c++) { $n.Cells.Item($r, $c + 1).Value2 = [string]$v[$c] }",
+  "targets": [
+    "tools/Analysis/ssp_it_precheck/apply_all.ps1"
+  ],
+  "before_after": "SQL 2열을 뺀 5열 목록 시트를 앞에 추가하고 지금 시트는 목록별쿼리 로 구분함. 쓰기 전에 $vq 의 ID 중복과 TO-BE SQL 중복을 세어 0건이 아니면 throw 하고 건수를 출력함. 지킬 것: 기존 검증쿼리 시트를 바꾸지 않음. 시트 이름을 바꾸면 gen_sql_files.py:40 의 안내 문구도 같이 바꿈",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Analysis/ssp_it_precheck/apply_all.ps1.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T16:44:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T16:45:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:39:05), 정의 정합 통과 · 백업 태그 20261201_self1645"
+    },
+    {
+      "at": "2026-12-01T16:45:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 16:51:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201165111_SELF"
+    },
+    {
+      "at": "2026-12-01T17:08:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T17:08:36+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 는 묶음 지시로 실행 금지(마지막 안 뒤 VMO 게이트 1회). 웹뷰 파일이 아니어서 t)"
+    },
+    {
+      "at": "2026-12-01T17:08:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. python %TEMP%/r314/run_r314.py before|after (V10 xlsx 의 27행으로 만든 임시 사본, pwsh 7 + Excel, 사전점검 구역 1번은 시험 사본에서만 뺌). 반영 전 → 반영 뒤: ID 중복 1건 입력 = rc 0, 28건 저장 → rc 1, '중복 확인 : 쿼리 28건 · ID 중복 1건 · TO-BE SQL 중복 1건' throw, 시트 추가 없음 / SQL 공백만 다른 중복 1건 입력 = rc 0, 28건 저장 → rc 1, 'ID 중복 0건 · TO-BE SQL 중복 1건(VQ-3 · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/make_docs.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T16-45-51_20261130205952SELF2_claude_orch.log",
+      "sec": 312,
+      "costUsd": 1.2533327,
+      "files": [
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/verify_query/verify_query.py"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:15:06+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T17:08:33+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "쿼리를 담는 목록 Excel 생성기는 쿼리 없는 목록 시트와 쿼리를 담은 목록별쿼리 시트를 나누고, 같은 지점의 중복 행은 1행으로 묶어 중복 0건을 확인한 뒤 제공함 규칙을 tools/Analysis/ssp_it_precheck/apply_all.ps1 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R314|tools/Analysis/ssp_it_precheck/apply_all.ps1",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796111059550,
+  "autoFp": "b7ee5fb99a",
+  "applyStartMs": 1796111150332,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 는 묶음 지시로 실행 금지(마지막 안 뒤 VMO 게이트 1회). 웹뷰 파일이 아니어서 t_webview_syntax.js 대상 아님. 대신 Excel COM 시험을 실행함(verify_result)",
+      "status": "closed",
+      "at": "2026-12-01T16:51:13+09:00",
+      "closedAt": "2026-12-01T17:15:06+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T17:08:33+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T16:51:13+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261201_self1645",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796112516702,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시로 실행 금지(마지막 안 뒤 VMO 게이트 1회). 웹뷰 파일이 아니어서 t_webview_syntax.js 대상 아님. 대신 Excel COM 시험을 실행함(verify_result)"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/apply_all.ps1"
+    ],
+    "verify_result": "python %TEMP%/r314/run_r314.py before|after (V10 xlsx 의 27행으로 만든 임시 사본, pwsh 7 + Excel, 사전점검 구역 1번은 시험 사본에서만 뺌). 반영 전 → 반영 뒤: ID 중복 1건 입력 = rc 0, 28건 저장 → rc 1, '중복 확인 : 쿼리 28건 · ID 중복 1건 · TO-BE SQL 중복 1건' throw, 시트 추가 없음 / SQL 공백만 다른 중복 1건 입력 = rc 0, 28건 저장 → rc 1, 'ID 중복 0건 · TO-BE SQL 중복 1건(VQ-36=VQ-99)' throw / 정상 27건 = 반영 전 rc 1(PasteSpecial 오류, 원인 미확인, 같은 실행의 다른 입력 2건은 rc 0) → 반영 뒤 rc 0, '중복 확인 : 쿼리 27건 · ID 중복 0건 · TO-BE SQL 중복 0건', 시트 순서 사전점검, 검증쿼리, 검증쿼리(사전점검) A1:E28, 목록별쿼리(사전점검) A1:G31. 검증쿼리 시트 값은 원본과 같음. git diff 30줄 추가 6줄 삭제. 2026-12-01 16:50:43",
+    "note": "파일 전체 실행은 미확인. 이 PC 에서 원본 28줄(현재 44줄)이 pwsh 7 과 5.1 양쪽에서 오류로 멈춤. 시트 이름은 목록 = 검증쿼리(사전점검), SQL 포함 = 목록별쿼리(사전점검) 로 정해 gen_sql_files.py:40 문구를 고치지 않음. SQL 비교는 힌트가 아닌 /* */ 주석과 공백 차이를 무시하고 빈 값과 '-' 는 제외함. 시험 파일은 %TEMP%/r314 에 남음.",
+    "followups": [
+      {
+        "title": "apply_all.ps1 사전점검 구역의 행 번호 변수 $T 와 글자 변수 $t 가 같은 변수라 덮어써지고, 28줄(현재 44줄) Value2 대입이 실패함",
+        "evidence": "PowerShell 변수는 대소문자를 구분하지 않음. $T = 301(현재 33줄)을 for 문의 $t = [string]$row[$c](현재 44줄)가 덮어씀. 반영 전 원본 실행에서 pwsh 7 'Unable to cast object of type System.String to type System.Int32', 5.1 'Specified cast is not valid'. 대입 오류의 원인은 미확인. 5.1 에서는 $xl.CutCopyMode = 0 도 XlCutCopyMode 변환 오류. pwsh 7 에서는 Range PasteSpecial 오류 1회(3회 실행 중 1회, 원인 미확인)",
+        "targets": [
+          "tools/Analysis/ssp_it_precheck/apply_all.ps1"
+        ],
+        "before_after": "글자 변수 이름을 $txt 로 바꾸고 Value2 대입 형을 문자로 맞춤. CutCopyMode 를 [bool] 로 대입",
+        "verify": "임시 사본으로 사전점검 구역까지 실행해 rc 0 과 케이스 건수 확인",
+        "rollback": "백업 파일로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130205952_SELF_2"
+}

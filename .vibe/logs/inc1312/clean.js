@@ -1,0 +1,1 @@
+const fs = require('fs'); fs.rmSync(__dirname + '/vmold', { recursive: true, force: true }); for (const n of ['red.js', 'real.js']) fs.rmSync(__dirname + '/' + n, { force: true }); console.log(fs.readdirSync(__dirname).join(' '));

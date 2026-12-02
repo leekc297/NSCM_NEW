@@ -1,0 +1,20 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,clbRunStatus,SCM0016_BatchLog.clbRunStatus,다중 선택,SCM0016_BatchLog:37
+AC002,C,spdMain,SCM0016_BatchLog.spdMain,그리드,SCM0016_BatchLog:41
+AC003,C,spdMain_Sheet1,SCM0016_BatchLog.spdMain_Sheet1,그리드,SCM0016_BatchLog:42
+AC004,C,spdStep,SCM0016_BatchLog.spdStep,그리드,SCM0016_BatchLog:45
+AC005,C,spdStep_Sheet1,SCM0016_BatchLog.spdStep_Sheet1,그리드,SCM0016_BatchLog:46
+AC006,C,spdHist,SCM0016_BatchLog.spdHist,그리드,SCM0016_BatchLog:47
+AC007,C,spdHist_Sheet1,SCM0016_BatchLog.spdHist_Sheet1,그리드,SCM0016_BatchLog:48
+AE001,E,Form_Load,SCM0016_BatchLog.this Load,처리 함수 Form_Load,SCM0016_BatchLog..ctor:104
+AE002,E,spdMain_CellDoubleClick,SCM0016_BatchLog.spdMain CellDoubleClick,처리 함수 spdMain_CellDoubleClick,SCM0016_BatchLog.InitEvent:142
+AS001,S,CommonData.CommonDataList [code=LookupCommon],CommonData.CommonDataList [code=LookupCommon], ,SCM0016_BatchLog.<field:dtRunStatus>:43
+AS002,S,SCM.SCM0016_GET_BATCH_LOG,SCM.SCM0016_GET_BATCH_LOG,"SP SCM0016_GET_BATCH_LOG EXEC:SCM0016_GET_BATCH_LOG, REF:FN_GET_LOOKUP_CODE_DESC, SELECT:SYSJOBS, SELECT:SYSJOBSCHEDULES, SELECT:SYSJOBHISTORY, SELECT:SERVERS, SELECT:SYSJOBSTEPS, SELECT:SYSSCHEDULES, REF:STRING_SPLIT, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0016_BatchLog.FindData:288
+AS003,S,SCM.SCM0016_GET_BATCH_STEP_INFO,SCM.SCM0016_GET_BATCH_STEP_INFO,"SP SCM0016_GET_BATCH_STEP_INFO EXEC:SCM0016_GET_BATCH_STEP_INFO, SELECT:SYSJOBSTEPS, SELECT:SYSJOBS",SCM0016_BatchLog.FindData_Step:322
+AS004,S,SCM.SCM0016_GET_BATCH_LOG_HIST,SCM.SCM0016_GET_BATCH_LOG_HIST,"SP SCM0016_GET_BATCH_LOG_HIST EXEC:SCM0016_GET_BATCH_LOG_HIST, REF:FN_GET_LOOKUP_CODE_DESC, SELECT:SYSJOBHISTORY, SELECT:SCM_ADM_LOOKUP_MASTER_DETAIL",SCM0016_BatchLog.FindData_Hist:358
+AB001,B,FindButton,SCM0016_BatchLog.FindButton,GRID_INIT:37 CALL_LOCAL:4 LOCAL:3 ENDPOINT:3 BRANCH:3 EXPR:1 RESOURCE:1 DATA_OP:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1,SCM0016_BatchLog.FindButton
+AB002,B,EditButton,SCM0016_BatchLog.EditButton,MESSAGE:1 RETURN:1,SCM0016_BatchLog.EditButton
+AM001,M,MSG00109,SCM0016_BatchLog.EditButton MSG00109,,SCM0016_BatchLog.EditButton:245
+AL001,L,FindData.LockColumn,"SCM0016_BatchLog.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,SCM0016_BatchLog.FindData:298
+AL002,L,FindData_Hist.LockColumn,"SCM0016_BatchLog.FindData_Hist siHist.LockColumn(0, siHist.GetMaxColumnIndex(), true)",,SCM0016_BatchLog.FindData_Hist:368
+AL003,L,FindData_Step.LockColumn,"SCM0016_BatchLog.FindData_Step siStep.LockColumn(0, siStep.GetMaxColumnIndex(), true)",,SCM0016_BatchLog.FindData_Step:332

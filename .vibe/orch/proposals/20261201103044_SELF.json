@@ -1,0 +1,29 @@
+{
+  "id": "20261201103044_SELF",
+  "at": "2026-12-01T10:30:44+09:00",
+  "ms": 1796088644618,
+  "source": "self",
+  "status": "pending",
+  "sig": "asis_live_screen.py 의 input 단계 목록이 scen_input 의 대상 이벤트를 담지 않음",
+  "title": "asis_live_screen.py 의 input 단계 목록이 scen_input 의 대상 이벤트를 담지 않음",
+  "evidence": "tools/AsisLive/asis_live_screen.py:173 정규식이 _Change, EditMode, LeaveCell 등만 보고 Changed, CellChanged, .Change 를 보지 않음. 2026-12-01 10:28:36 측정: 4화면 목록 30행 중 scen_input 대상 2행, scen_input 대상 65개 중 동적 62개가 목록 밖",
+  "targets": [
+    "tools/AsisLive/asis_live_screen.py"
+  ],
+  "before_after": "전: input 목록을 별도 정규식으로 만듦. 후: scen_input.targets, scen_event.targets 의 분기 ID 를 기준으로 목록을 만들고, 목록 0행이어서 단계를 건너뛰는 화면에 대상 동적 분기가 없는지 확인",
+  "verify": "4화면 목록 행 수와 scen_input 실행 분기 수가 같은지 plan 시험으로 확인",
+  "rollback": "asis_live_screen.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015106_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

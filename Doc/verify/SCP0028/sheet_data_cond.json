@@ -1,0 +1,7 @@
+{
+ "menu_id": "SCP0028",
+ "at": "2026-12-01 21:08:44",
+ "source": "sqllog_calls.json GET 호출 재실행(TO-BE 사내 Oracle · AS-IS MSSQL .env.asis)",
+ "div_opts": [],
+ "sheets": {}
+}

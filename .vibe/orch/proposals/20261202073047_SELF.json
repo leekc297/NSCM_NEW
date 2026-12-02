@@ -1,0 +1,29 @@
+{
+  "id": "20261202073047_SELF",
+  "at": "2026-12-02T07:30:47+09:00",
+  "ms": 1796164247495,
+  "source": "self",
+  "status": "pending",
+  "sig": "diff_verify procs 실행 때 호출 목록이 앞 전체 실행과 다르면 call_no 가 중복되고 옛 번호 행이 섞임",
+  "title": "diff_verify --procs 실행 때 호출 목록이 앞 전체 실행과 다르면 call_no 가 중복되고 옛 번호 행이 섞임",
+  "evidence": "2026-12-02 07:30 SSP0014 임시 사본 --procs 실행: diff_summary.csv 49행 → 54행. 유지한 28행은 앞 실행 번호, 새 26행은 지금 calls 번호라 #8, #10, #11, #12 등이 두 번 나옴. 앞 실행과 지금 호출 번호가 다른 원인(calls 폴더 변경)은 미확인",
+  "targets": [
+    "tools/Harness/verify/diff_verify.py"
+  ],
+  "before_after": "전: --procs 실행에서 유지 행은 옛 call_no 그대로 둠. 후: 유지 행의 (sheet, btn, params_tobe)로 지금 calls 의 번호를 다시 찾아 맞추고, 못 찾은 행은 '호출 목록 바뀜'을 note 에 적음. 판정은 바꾸지 않음",
+  "verify": "SSP0014 임시 사본에서 --procs 실행 뒤 diff_summary.csv 의 call_no 중복 0건, diff_verify.py py_compile 통과",
+  "rollback": "diff_verify.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202065118_SELF_2",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

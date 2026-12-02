@@ -1,0 +1,16 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,levelOneMenu,SAVE
+ADMIN,System Administrator,levelOneMenu,DELETE
+ADMIN,System Administrator,levelOneMenu,SEARCH
+ADMIN,System Administrator,levelOneMenu,INSERT
+ADMIN,System Administrator,levelThreeMenu,SAVE
+ADMIN,System Administrator,levelThreeMenu,SEARCH
+ADMIN,System Administrator,levelThreeMenu,DELETE
+ADMIN,System Administrator,levelThreeMenu,INSERT
+ADMIN,System Administrator,levelTwoMenu,SEARCH
+ADMIN,System Administrator,levelTwoMenu,DELETE
+ADMIN,System Administrator,levelTwoMenu,INSERT
+ADMIN,System Administrator,levelTwoMenu,SAVE
+SCM PI Admin,SCM PI Admin,levelOneMenu,SEARCH
+SCM PI Admin,SCM PI Admin,levelThreeMenu,SEARCH
+SCM PI Admin,SCM PI Admin,levelTwoMenu,SEARCH

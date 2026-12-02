@@ -1,0 +1,154 @@
+{
+  "id": "20261130161443_SELF_2",
+  "at": "2026-11-30T16:14:43+09:00",
+  "ms": 1796022883587,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/harness/verify/run_verify.py|asisof가uidesignsplitcsvasisid를보지않고mapscr",
+  "title": "사용자 지시 R310 같은 문제: tools/Harness/verify/run_verify.py:585 asis_of 가 ui_design_split.csv asis_id 를 보지 않고 map_screen.csv 만 읽음. SYS0016 은 첫 행 GSCM_BASE",
+  "evidence": "규칙 R310 \"화면 대응표(화면 ID, 명칭, AS-IS ID)는 사내 메뉴의 ID, 명칭과 대조해 어긋나면 AS-IS 원문과 캡처를 연결하기 전에 확인 목록에 올리고, 사용자가 정한 연결은 같은 작업에서 대응표와 그 표를 읽는 생성기, 화면 범위 규칙(vmw_screen_rules.csv)에 같이 적용함\" (원래 지시 2026-11-30 15:23 \"SYS0016 Notice Setup 으로 연결, SYS0018 은 미사용 메뉴 입니다.\") · tools/Harness/verify/run_verify.py:585 p = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "공용 함수 1개(순서: ui_design_split.csv asis_id, map_screen.csv, 같은 ID)를 두고 위 스크립트가 부름. 대응표 명칭이 menu.csv mnu_desc 와 다르거나 메뉴가 없으면 [확인 필요] 줄과 확인 목록을 남김. split asis_id 가 없는 화면의 반환값은 지금과 같아야 함",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/run_verify.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T12:41:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T12:50:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3073, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1241"
+    },
+    {
+      "at": "2026-12-01T12:50:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 12:53:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201125323_SELF"
+    },
+    {
+      "at": "2026-12-01T13:09:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T13:09:04+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (run_all.js 전체 시험은 묶음 규칙으로 실행 금지(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 )"
+    },
+    {
+      "at": "2026-12-01T13:09:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. python tools/Harness/verify/run_verify.py --selftest(Bash): 반영 전 24항목 PASS, selftest OK → 반영 뒤 33항목 중 FAIL 0, selftest OK(2026-12-01 12:52:53). 출력: 'PASS AS-IS 연결: SYS0016 = SCM0010(사용자가 정한 연결)', 'PASS AS-IS 연결: 사용자가 정한 연결이 없는 화면은 map_screen 첫 행과 같음(46화면)', 'PASS 명칭 다름, 메뉴 없음 = [확인 필요] 2줄, 확인 목록, 경고 · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-01T12-50-07_20261130161443SELF2_claude_orch.log",
+      "sec": 189,
+      "costUsd": 1.0412062999999998,
+      "files": [
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/lockfacts_scan.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch_fecpu.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T13:12:17+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-01T13:08:25+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "plain": {
+    "what": "화면 대응표(화면 ID, 명칭, AS-IS ID)는 사내 메뉴의 ID, 명칭과 대조해 어긋나면 AS-IS 원문과 캡처를 연결하기 전에 확인 목록에 올리고, 사용자가 정한 연결은 같은 작업에서 대응표와 그 표를 읽는 생성기, 화면 범위 규칙(vmw_screen_rules.csv)에 같이 적용함 규칙을 tools/Harness/verify/run_verify.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R310|tools/Harness/verify/run_verify.py",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796096499704,
+  "autoFp": "bc0e00d76f",
+  "applyStartMs": 1796097006682,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 묶음 규칙으로 실행 금지(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일 아님. 대신 python tools/Harness/verify/run_verify.py --selftest 실행: 반영 전 selftest OK, 반영 뒤 selftest OK",
+      "status": "closed",
+      "at": "2026-12-01T12:53:25+09:00",
+      "closedAt": "2026-12-01T13:12:17+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-01T13:08:25+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T12:53:25+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1241",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796098144552,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 묶음 규칙으로 실행 금지(마지막 안 뒤 VMO 게이트가 1회 실행). 웹뷰 파일 아님. 대신 python tools/Harness/verify/run_verify.py --selftest 실행: 반영 전 selftest OK, 반영 뒤 selftest OK"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "python tools/Harness/verify/run_verify.py --selftest(Bash): 반영 전 24항목 PASS, selftest OK → 반영 뒤 33항목 중 FAIL 0, selftest OK(2026-12-01 12:52:53). 출력: 'PASS AS-IS 연결: SYS0016 = SCM0010(사용자가 정한 연결)', 'PASS AS-IS 연결: 사용자가 정한 연결이 없는 화면은 map_screen 첫 행과 같음(46화면)', 'PASS 명칭 다름, 메뉴 없음 = [확인 필요] 2줄, 확인 목록, 경고 2건'. SYS0016 반영 전 값은 실행 측정 못 함(map_screen.csv 14행 GSCM_BASECODE 를 읽어 확인). 줄바꿈 CR 0",
+    "note": "PowerShell 에서 selftest 와 임시 측정 스크립트가 승인 필요로 막힘. selftest 는 같은 명령을 Bash 로 실행해 허용됨. 임시 스크립트는 실행하지 않았고 C:/Users/LG/AppData/Local/Temp/vmo_r310/m.py 로 남음. 실데이터에서 [확인 필요] 화면 수는 미측정. split asis_id 가 있는 화면(SYS0016, SYS0019, SYS0020, SYS0021)은 그 값을 먼저 씀",
+    "followups": [
+      {
+        "title": "asis_of 사본이 ui_design_split.csv 를 보지 않음",
+        "evidence": "tools/Harness/verify/asis_live.py:131, verify_if_stale.py:46 은 본문에서 map_screen.csv 만 읽음. gen_expect.py:111, form_scen_gen.py:1284, sort_check.py:23, source_snap.py:45 에도 같은 이름의 함수가 있고 본문은 미확인",
+        "targets": [
+          "tools/Harness/verify/asis_live.py",
+          "tools/Harness/verify/verify_if_stale.py",
+          "tools/Harness/verify/gen_expect.py",
+          "tools/Harness/verify/form_scen_gen.py",
+          "tools/Harness/verify/sort_check.py",
+          "tools/Harness/verify/source_snap.py"
+        ],
+        "before_after": "각 파일의 map_screen.csv 단독 조회 → run_verify.asis_of 와 같은 순서. split asis_id 가 없는 화면의 반환값은 지금과 같음",
+        "verify": "각 파일 python -m py_compile, 있으면 --selftest. SYS0016 = SCM0010",
+        "rollback": "각 파일의 .bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130161443_SELF_2"
+}

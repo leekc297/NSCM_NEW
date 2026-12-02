@@ -1,0 +1,24 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,dataType,SEARCH
+ADMIN,System Administrator,main,SEARCH
+ADMIN,System Administrator,main,DELETE
+ADMIN,System Administrator,main,SAVE
+ADMIN,System Administrator,main,INSERT
+DM ADMIN,DM Administrator,dataType,SEARCH
+DM ADMIN,DM Administrator,main,INSERT
+DM ADMIN,DM Administrator,main,SEARCH
+DM ADMIN,DM Administrator,main,SAVE
+DM ADMIN,DM Administrator,main,DELETE
+DM Planner,DM Planner,dataType,SEARCH
+DM Planner,DM Planner,main,SAVE
+DM Planner,DM Planner,main,INSERT
+DM Planner,DM Planner,main,SEARCH
+DM Planner,DM Planner,main,DELETE
+DM Planner (W/S),DM Planner (W/S),dataType,SEARCH
+DM Planner (W/S),DM Planner (W/S),main,SAVE
+DM Planner (W/S),DM Planner (W/S),main,INSERT
+DM Planner (W/S),DM Planner (W/S),main,DELETE
+DM Planner (W/S),DM Planner (W/S),main,SEARCH
+DM VIEWER,DM VIEWER,dataType,SEARCH
+DM Viewer,DM Viewer,dataType,SEARCH
+DM Viewer,DM Viewer,main,SEARCH

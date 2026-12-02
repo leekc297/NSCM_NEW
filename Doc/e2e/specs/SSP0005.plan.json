@@ -1,7 +1,7 @@
 {
   "id": "SSP0005",
   "mode": "admin",
-  "modeSource": "--mode",
+  "modeSource": "users.json screens",
   "menuId": "SSP0005",
   "divCascade": [],
   "divLabels": [
@@ -285,19 +285,19 @@
     ],
     "CAPA Planner": [
       "INSERT",
+      "DELETE",
       "SAVE",
       "SEARCH",
       "GET_SCP_PERIOD",
-      "EXCEL",
-      "DELETE"
+      "EXCEL"
     ],
     "DM ADMIN": [
-      "DELETE",
-      "EXCEL",
+      "SEARCH",
       "GET_SCP_PERIOD",
-      "INSERT",
+      "EXCEL",
       "SAVE",
-      "SEARCH"
+      "DELETE",
+      "INSERT"
     ],
     "DM Planner": [
       "SEARCH",
@@ -308,39 +308,6 @@
       "SAVE"
     ],
     "DM Viewer": [
-      "INSERT",
-      "GET_SCP_PERIOD",
-      "SAVE",
-      "EXCEL",
-      "SEARCH",
-      "DELETE"
-    ],
-    "FP Planner": [
-      "INSERT",
-      "DELETE",
-      "SEARCH",
-      "EXCEL",
-      "SAVE",
-      "GET_SCP_PERIOD"
-    ],
-    "FP Viewer": [
-      "EXCEL",
-      "GET_SCP_PERIOD",
-      "SEARCH",
-      "DELETE",
-      "INSERT",
-      "SAVE"
-    ],
-    "SCM PI Admin": [
-      "EXCEL",
-      "GET_SCP_PERIOD",
-      "INSERT",
-      "SAVE",
-      "SEARCH",
-      "DELETE",
-      "EDIT"
-    ],
-    "SCM Viewer": [
       "SAVE",
       "DELETE",
       "INSERT",
@@ -348,38 +315,71 @@
       "GET_SCP_PERIOD",
       "SEARCH"
     ],
-    "SCP Planner": [
-      "SAVE",
-      "DELETE",
+    "FP Planner": [
       "SEARCH",
-      "GET_SCP_PERIOD",
       "EXCEL",
-      "INSERT"
-    ],
-    "SCP Tester": [
-      "SEARCH",
       "GET_SCP_PERIOD",
-      "EXCEL",
       "SAVE",
-      "DELETE",
-      "INSERT"
+      "INSERT",
+      "DELETE"
     ],
-    "SSP ADMIN": [
+    "FP Viewer": [
+      "INSERT",
       "SEARCH",
       "GET_SCP_PERIOD",
       "EXCEL",
       "DELETE",
-      "SAVE",
-      "INSERT"
+      "SAVE"
     ],
-    "SSP Planner": [
+    "SCM PI Admin": [
+      "INSERT",
+      "GET_SCP_PERIOD",
+      "EXCEL",
       "DELETE",
+      "SAVE",
       "EDIT",
+      "SEARCH"
+    ],
+    "SCM Viewer": [
+      "SEARCH",
       "GET_SCP_PERIOD",
       "INSERT",
       "SAVE",
+      "EXCEL",
+      "DELETE"
+    ],
+    "SCP Planner": [
+      "GET_SCP_PERIOD",
+      "EXCEL",
+      "DELETE",
+      "SAVE",
       "SEARCH",
-      "EXCEL"
+      "INSERT"
+    ],
+    "SCP Tester": [
+      "INSERT",
+      "DELETE",
+      "SAVE",
+      "EXCEL",
+      "GET_SCP_PERIOD",
+      "SEARCH"
+    ],
+    "SSP ADMIN": [
+      "GET_SCP_PERIOD",
+      "SAVE",
+      "INSERT",
+      "EXCEL",
+      "DELETE",
+      "SEARCH"
+    ],
+    "SSP Planner": [
+      "EXCEL",
+      "DELETE",
+      "SEARCH",
+      "EDIT",
+      "SAVE",
+      "INSERT",
+      "GET_SCP_PERIOD"
     ],
     "SSP Viewer": [
       "INSERT",

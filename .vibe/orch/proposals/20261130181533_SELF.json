@@ -1,0 +1,215 @@
+{
+  "id": "20261130181533_SELF",
+  "at": "2026-11-30T18:15:33+09:00",
+  "ms": 1796030133684,
+  "source": "self",
+  "status": "applied",
+  "sig": "사업부마다 칸 순서가 다른 화면의 잠금 칸 범위를 제목 sp 저장 결과의 사업부별 순서로 전개 dmfn",
+  "title": "사업부마다 칸 순서가 다른 화면의 잠금 칸 범위를 제목 SP 저장 결과의 사업부별 순서로 전개(DMF0049)",
+  "evidence": "입력 key L3|DMF0049 EditButton 4건(419, 435, 444, 456), L3|DMF0049 InsertRow 4건(1068, 1084, 1093, 1105). 원인: facts_lockrules.py:1300~1301 이 SORT_ORDER_NO 만으로 order 를 만듦. 제목 SP(Doc/asisfacts/db/modules/dbo.DMF0049_GET_SPREAD_TITLE.sql)는 40 사업부는 SORT_ORDER_NO, 81 계열은 ATTRIBUTE2, 82 는 ATTRIBUTE3 으로 정렬하고 DIVISION_ID 에 든 칸만 냄. 저장 결과 Doc/asisfacts/db/grid/DMF0049_GET_SPREAD_TITLE.csv: 40 은 MEASURE 29번째(200) 다음 M_202610, 81 계열은 MEASURE 25번째(600) 다음 M_202610, 82 는 MEASURE 21번째(600) 다음 M_202610. 세 순서 모두 MEASURE 가 마지막 정적 칸. 메타 값: FCST_TYPE SORT 310, ATTRIBUTE2 60 / MEASURE SORT 200, ATTRIBUTE2 600. 결과: lock_rules.csv 의 InsertRow:988(FCST_TYPE~MEASURE, 81 사업부)이 RANGE 0칸, EditButton:409 와 InsertRow:1058(0~MEASURE)에 FCST_TYPE 등 11칸이 빠짐, 419, 423, 456, 1068, 1072, 1105(MEASURE+1~)에 실제로는 MEASURE 앞인 11칸이 들어가 편집 기대가 평가 불가 조건이 됨. 원문 DMF0049_Sales_ETC_Reports.cs:409, 419, 423, 456, 988, 1058, 1068, 1105, 화면 생성 cs:254~265, 메타 변환 SpreadInfo.cs:13939(CreateSheetHeaderColumnDtDiv)",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 칸 범위를 SORT_ORDER_NO 1개 순서로만 전개. 후: 메인 시트의 제목 SP 저장 결과가 있고 아래 조건을 모두 지킬 때만 사업부 묶음별 순서로 전개하고 합집합을 columns 에 넣음. 조건: (a) 저장 결과에서 정적 칸의 사업부별 상대 순서가 order 와 다름, (b) VALID_YN=Y 이고 DIVISION_ID 가 있는 칸이 그 DIVISION_ID 에 적힌 사업부마다 저장 결과에 있음(정적 칸이 하나도 없는 EE 사업부 결과는 빼고 봄). (b)가 아니면 종전 해석을 그대로 둠(사용자가 칸을 고르는 DMF0021, 일부 칸만 나오는 DMF0042 는 대상 아님). 메인 시트 order 파일 행 순서, edit_expect 행 수는 바꾸지 않음. 칸이 있는 모든 사업부에서 그 범위에 들어가면 규칙 추가 조건 없음, 일부 사업부에서만 들어가면 그 칸 규칙 앞에 해당 사업부 조건(DIV==\"40\", DIV[0:2]==\"81\", DIV==\"82\")을 build_exp 에서 붙임. lock_rules.csv 행 수는 그대로. 기대 변화(DMF0049): InsertRow:988 은 0칸 → 81 순서로 FCST_TYPE~MEASURE(FCST_TYPE, PLANT_SITE_ID, ITEM_ID, NICK_NAME, SCM_SITE_ID, PRODUCT_GROUP, CELL_PER_CAR, MODULE_PER_CAR, MODEL_TYPE, INCOTERMS, CURRENCY, VERSION_NO, MEASURE). 419, 423, 456, 1068, 1072, 1105 는 정적 11칸이 빠지고 <DYNAMIC:LOOP> 만. 409, 1058 은 FCST_TYPE 등 11칸 추가. 정렬값이 같은 칸(82 의 SCM_SITE_ID, VERSION_NO = 500)은 저장 결과 행 순서를 쓰고 ambiguous 표시는 종전 유지. DMF0049 L3 8건은 동적 칸 근사로 남음(수 감소 없음). 988 과 409, 1058 이 실제 범위로 풀리는 것이 이 안의 효과. 코드에 근거 주석(DMF0049 InsertRow:988). selftest: 사업부 순서 2종 표본(40 순서, 81 순서)에서 MEASURE+1 = 동적 칸만, FCST_TYPE~MEASURE = 13칸, 조건 (b) 불충족이면 종전 결과, 정적 칸 없는 EE 결과 무시",
+  "verify": "1) python tools/Harness/verify/facts_lockrules.py --selftest ALL PASS 2) python tools/Harness/verify/lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸은 DMF0049 에만(DMF0044, DMF0042 가 바뀌면 조건 (b)와 원문을 확인하고 맞을 때만 둠) 3) DMF0049 lock_rules.csv InsertRow:988 의 columns 0칸 → 13칸, 419 와 456 의 columns 가 <DYNAMIC:LOOP> 1칸, 409 와 1058 에 FCST_TYPE 있음 4) DMF0049 UNKNOWN 8칸 유지 5) python tools/Harness/verify/engine_selfcheck.py PASS 6) lockfacts_scan.py L3 42 유지, L1 54 유지(반영 전 값). CheckList 재수행과 화면 시험은 하지 않음(반영 뒤 DMF0049 D1 판정 변화는 다음 CheckList 실행에서 확인)",
+  "rollback": "facts_lockrules.py 의 이번 추가 부분을 되돌리고 DMF0049 사실을 다시 만들거나 .vibe/orch/selfcheck/lockfacts_snap 의 반영 전 사진으로 복원. 기록 2개 파일의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "DMF0049 잠금 칸 범위 오판. 같은 원인의 다른 화면은 미측정이라 L3 로 올리지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T08:22:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T08:24:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0822"
+    },
+    {
+      "at": "2026-12-01T08:24:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 08:34:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201083438_SELF"
+    },
+    {
+      "at": "2026-12-01T08:41:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T08:41:41+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v7 CheckList 재수행과 화면 시험은 하지 않음(반영 뒤 DMF0049 D1 판정 변화는 다음 CheckList 실행에서 확인) (다음 실행이 있어야 확인) / v5 5) python tools/Harness/verify/engine_selfcheck.py PASS (engine_selfcheck.py 전체 실행 금지 지시. VMO 게이트가 실행)"
+    },
+    {
+      "at": "2026-12-01T08:41:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 실행 못 함 1건, 반영 뒤 확인 1건. 반영 전(08:26~08:28): selftest ALL PASS, 재생성 51화면 바뀐 칸 0, UNKNOWN 80, L1 54, L3 42, DMF0049 988 0칸, 419 와 456 11칸, 409 와 1058 31칸. 반영 뒤(08:33:57 까지): selftest ALL PASS, 재생성 실패 0, 행 수 차이 0, 반영 전 사진 20261201_082601 대비 바뀐 칸 30(DMF0049 19, DMF0044 11), UNKNOWN 80, L1 54, L3 42, 988 13칸, 419 와 456 <DYNAMIC: · 변경 44개 파일 · 대상 목록 밖 변경 12개: Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv, Doc/asisfacts/screens/DMF0021/lock_rules.csv, Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+      "log": ".vibe\\logs\\2026-12-01T08-24-07_20261130181533SELF_claude_orch.log",
+      "sec": 626,
+      "costUsd": 3.0116876,
+      "files": [
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "scripts/rules/build_router.py",
+        "tools/AsisLive/asis_live_cell_facts.py",
+        "tools/AsisLive/asis_live_msg_cover.py",
+        "tools/AsisLive/asis_live_proof_answers.py",
+        "tools/AsisLive/asis_live_proof_targets.py",
+        "tools/AsisLive/asis_live_save_cmp.py",
+        "tools/AsisLive/asis_live_save_draft.py",
+        "tools/AsisLive/asis_live_scen_cmp.py",
+        "tools/AsisLive/asis_live_scen_cov.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/AsisLive/asis_live_scen_loop.py",
+        "tools/AsisLive/asis_live_scen_matrix.py",
+        "tools/AsisLive/asis_live_scen_spec.py",
+        "tools/AsisLive/asis_live_scen_src.py",
+        "tools/AsisLive/asis_live_scen_unreached.py",
+        "tools/AsisLive/asis_live_scen_values.py",
+        "tools/AsisLive/asis_live_screen.py",
+        "tools/AsisLive/asis_live_winwatch.py",
+        "tools/AsisLive/probe.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "Doc/verify/_REPORT_scp0005_d2d4_20261201.md",
+        "tools/VibeManager/test/t_consult_wait.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|A|LOCKFACTS|L3|DMF0049 EditButton 근사 칸 범위",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796080901950,
+  "autoFp": "03c06b2b3e",
+  "applyStartMs": 1796081047065,
+  "postChecks": [
+    {
+      "n": 7,
+      "text": "CheckList 재수행과 화면 시험은 하지 않음(반영 뒤 DMF0049 D1 판정 변화는 다음 CheckList 실행에서 확인)",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-01T08:34:39+09:00"
+    },
+    {
+      "n": 5,
+      "text": "5) python tools/Harness/verify/engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체 실행 금지 지시. VMO 게이트가 실행",
+      "status": "open",
+      "at": "2026-12-01T08:34:39+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T08:34:39+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0822",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796082101666,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "facts_lockrules.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(T763 8건 추가, FAIL 0). 마지막 코드 수정 뒤 실행"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "lockfacts_scan.py --regen-compare 51화면 실패 0, 행 수 차이 0. 반영 전 사진 20261201_082601 과 compare(): 바뀐 칸 30 = DMF0049 19, DMF0044 11, 행 수 차이 0. DMF0044 는 조건 (b) 불충족 0건, 원문 DMF0044_Sales_Reports.cs:288, 327~359 확인 뒤 둠. 중간판에서 DMF0044 edit_expect.csv 50 → 51 이 나와 코드를 고치고 다시 실행"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "DMF0049 lock_rules.csv: 988 은 0 → 13칸, 419 와 456 은 11칸 → <DYNAMIC:LOOP> 1칸, 409 와 1058 은 31 → 42칸이고 FCST_TYPE 있음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "DMF0049 edit_expect.csv UNKNOWN 8 → 8"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체 실행 금지 지시. VMO 게이트가 실행"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "lockfacts_scan.py: L3 42 → 42, L1 54 → 54 (L2 88, L4 2, L5 0, L6 0 도 같음)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md",
+      "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+      "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+      "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+      "Doc/asisfacts/screens/DMF0044/edit_expect.csv"
+    ],
+    "verify_result": "반영 전(08:26~08:28): selftest ALL PASS, 재생성 51화면 바뀐 칸 0, UNKNOWN 80, L1 54, L3 42, DMF0049 988 0칸, 419 와 456 11칸, 409 와 1058 31칸. 반영 뒤(08:33:57 까지): selftest ALL PASS, 재생성 실패 0, 행 수 차이 0, 반영 전 사진 20261201_082601 대비 바뀐 칸 30(DMF0049 19, DMF0044 11), UNKNOWN 80, L1 54, L3 42, 988 13칸, 419 와 456 <DYNAMIC:LOOP> 1칸, 409 와 1058 42칸. lockfacts_scan.py --selftest ALL PASS(08:34 이후)",
+    "note": "engine_selfcheck.py 는 이 세션에서 실행하지 않음. DMF0044 의 새 동적 칸 행 1개는 행 수 유지 조건 때문에 edit_expect.csv 에 쓰지 않음. 재생성 명령이 51화면 사실 파일을 다시 씀. 임시 파일 8개(.vibe/orch/selfcheck/_lr_*)는 지움. 사진 폴더는 최근 10개만 남는 종전 동작으로 오래된 것이 정리됨",
+    "followups": [
+      {
+        "title": "DMF0044 동적 칸 편집 기대 행 추가 여부",
+        "evidence": "DMF0044_Sales_Reports.cs:337, 359 잠금이 동적 칸인데 edit_expect.csv 에 <DYNAMIC:LOOP> 행이 없음(전개하면 50 → 51행)",
+        "targets": [
+          "tools/Harness/verify/facts_lockrules.py"
+        ],
+        "before_after": "전: 사업부별 전개로 새로 생긴 동적 칸 행을 쓰지 않음. 후: 동적 칸 행을 씀(DMF0044 50 → 51행)",
+        "verify": "lockfacts_scan.py --regen-compare 에서 행 수 차이가 DMF0044 1건뿐",
+        "rollback": "facts_lockrules.py dyn_old 조건을 다시 넣음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130181533_SELF"
+}

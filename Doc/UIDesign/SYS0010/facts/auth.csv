@@ -1,0 +1,27 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,lookupDetail,INSERT
+ADMIN,System Administrator,lookupDetail,SAVE
+ADMIN,System Administrator,lookupDetail,SEARCH
+ADMIN,System Administrator,lookupDetail,DELETE
+ADMIN,System Administrator,lookupMaster,SEARCH
+ADMIN,System Administrator,lookupMaster,INSERT
+ADMIN,System Administrator,lookupMaster,SAVE
+ADMIN,System Administrator,lookupMaster,DELETE
+DM ADMIN,DM Administrator,lookupDetail,SAVE
+DM ADMIN,DM Administrator,lookupDetail,INSERT
+DM ADMIN,DM Administrator,lookupDetail,SEARCH
+DM ADMIN,DM Administrator,lookupDetail,DELETE
+DM ADMIN,DM Administrator,lookupMaster,INSERT
+DM ADMIN,DM Administrator,lookupMaster,DELETE
+DM ADMIN,DM Administrator,lookupMaster,SAVE
+DM ADMIN,DM Administrator,lookupMaster,SEARCH
+DM Viewer,DM Viewer,lookupDetail,SEARCH
+DM Viewer,DM Viewer,lookupMaster,SEARCH
+SCM PI Admin,SCM PI Admin,lookupDetail,DELETE
+SCM PI Admin,SCM PI Admin,lookupDetail,SEARCH
+SCM PI Admin,SCM PI Admin,lookupDetail,INSERT
+SCM PI Admin,SCM PI Admin,lookupDetail,SAVE
+SCM PI Admin,SCM PI Admin,lookupMaster,SEARCH
+SCM PI Admin,SCM PI Admin,lookupMaster,SAVE
+SCM PI Admin,SCM PI Admin,lookupMaster,DELETE
+SCM PI Admin,SCM PI Admin,lookupMaster,INSERT

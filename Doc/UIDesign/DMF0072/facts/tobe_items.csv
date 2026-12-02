@@ -1,0 +1,44 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,dataType/SEARCH,dataType/SEARCH,PKG_DMF0072.P_DMF0072_GET_DATA_TYPE_LIST,
+TW002,W,main/SAVE,main/SAVE,PKG_DMF0072.P_DMF0072_SAVE_NNMASTER_MAPPING,
+TW003,W,main/SEARCH,main/SEARCH,PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING_WRAPPER,
+TB001,B,dataType/SEARCH,dataType/SEARCH,PKG_DMF0072.P_DMF0072_GET_DATA_TYPE_LIST,
+TB002,B,main/DELETE,main/DELETE,프로그램 없음,
+TB003,B,main/INSERT,main/INSERT,프로그램 없음,
+TB004,B,main/SAVE,main/SAVE,PKG_DMF0072.P_DMF0072_SAVE_NNMASTER_MAPPING,
+TB005,B,main/SEARCH,main/SEARCH,PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING_WRAPPER,
+TG001,G,NNMasterMapping,NNMasterMapping,컬럼 1개,
+TG002,G,main,main,컬럼 23개,
+TM001,M,MSG00608,MSG00608,신규 입력 (Insert) 한 행만 삭제할 수 있습니다.,NnMasterMapping.tsx:179 handleDelete
+TM002,M,MSG00004,MSG00004,수정한 내용이 없습니다.,NnMasterMapping.tsx:195 handleSave
+TM003,M,MSG00610,MSG00610,"Valid From, Valid To, Model Code 값은 필수 입력입니다.",NnMasterMapping.tsx:219 handleSave
+TM004,M,MSG00611,MSG00611,유효한 날짜 형식이 아닙니다. (YYYYMMDD),NnMasterMapping.tsx:228 handleSave
+TM005,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,NnMasterMapping.tsx:235 handleSave
+TM006,M,MSG00612,MSG00612,Data Type Code 값은 필수 입력입니다.,NnMasterMapping.tsx:242 handleSave
+TM007,M,MSG00613,MSG00613,End Customer 값은 필수 입력입니다.,NnMasterMapping.tsx:249 handleSave
+TM008,M,MSG00614,MSG00614,{0} 값은 필수 입력입니다.,NnMasterMapping.tsx:268 handleSave
+TM009,M,MSG00615,MSG00615,Active Flag 값은 필수 입력입니다.,NnMasterMapping.tsx:277 handleSave
+TM010,M,MSG00616,MSG00616,Unloading(≤35) / Plant(≤10) / Customer Item ID(≤50) 최대 입력길이 초과.,NnMasterMapping.tsx:290 handleSave
+TM011,M,MSG00003,MSG00003,저장에 실패하였습니다.,NnMasterMapping.tsx:352 handleSave
+TM012,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,NnMasterMapping.tsx:356 handleSave
+TM013,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,NnMasterMapping.tsx:360 handleSave
+TE001,E,"<arrow> onPick,String",NnMasterMappingForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String",features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:163
+TE002,E,onSearch,NnMasterMappingForm.tsx NnMasterMappingForm SearchArea.onSearch,onSearch,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:191
+TE003,E,<arrow> set,NnMasterMappingForm.tsx NnMasterMappingForm CustomDropdown.onChange,<arrow> set,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:205
+TE004,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String",NnMasterMappingForm.tsx NnMasterMappingForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String",features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:221
+TE005,E,<arrow> set,NnMasterMappingForm.tsx NnMasterMappingForm InputField.onChange,<arrow> set,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:282
+TE006,E,<arrow> setOpenProjectModal,NnMasterMappingForm.tsx NnMasterMappingForm InputField.onDoubleClick,<arrow> setOpenProjectModal,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:294
+TE007,E,<arrow> setOpenProjectModal,NnMasterMappingForm.tsx NnMasterMappingForm Button.onClick,<arrow> setOpenProjectModal,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:290
+TE008,E,<arrow> setOpenItemModal,NnMasterMappingForm.tsx NnMasterMappingForm InputField.onDoubleClick,<arrow> setOpenItemModal,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:324
+TE009,E,<arrow> setOpenItemModal,NnMasterMappingForm.tsx NnMasterMappingForm Button.onClick,<arrow> setOpenItemModal,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:320
+TE010,E,attach,NnMasterMappingGrid.tsx NnMasterMappingGrid grid.updatedLayout,attach,features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx:112
+TE011,E,handleBeginningEdit,NnMasterMappingGrid.tsx NnMasterMappingGrid g.beginningEdit,handleBeginningEdit,features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx:172
+TE012,E,handleFormatItem,NnMasterMappingGrid.tsx NnMasterMappingGrid g.formatItem,handleFormatItem,features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx:203
+TE013,E,handleCellEditEnded,NnMasterMappingGrid.tsx NnMasterMappingGrid DataGrid.cellEditEnded,handleCellEditEnded,features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx:349
+TE014,E,handleSearch,NnMasterMapping.tsx NnMasterMapping NnMasterMappingForm.onSearch,handleSearch,features/master/src/pages/nn-master-mapping/NnMasterMapping.tsx:387
+TE015,E,handleGridDblClick,NnMasterMappingGrid.tsx dblClick,handleGridDblClick,features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx:350
+TP001,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:339
+TP002,P,ItemByDivisionModal,ItemByDivisionModal,,features/master/src/pages/nn-master-mapping/components/NnMasterMappingForm.tsx:358
+TP003,P,CustomerModal,CustomerModal,,features/master/src/pages/nn-master-mapping/components/NnMasterMappingGrid.tsx:352
+TR001,R,"PKG_DMF0072.P_DMF0072_SAVE_NNMASTER_MAPPING#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0072.P_DMF0072_SAVE_NNMASTER_MAPPING,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0072.P_DMF0072_GET_NNMASTER_MAPPING,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

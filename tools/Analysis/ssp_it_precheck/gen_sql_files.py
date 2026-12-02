@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """SSP 통합테스트 사전점검 단계 SQL 파일 3종 생성 + 검증(2026-11-25 사용자 지시)
   ① 검증쿼리 Oracle(TO-BE) 한 파일 ② 검증쿼리 MSSQL(AS-IS) 한 파일 ③ 단위별 데이터 산출 실행 명령 Oracle 한 파일
+  ④ 검증쿼리 Oracle 일괄 실행 한 파일(SQL*Plus · 쿼리별 SPOOL 결과 파일 · 오류여도 다음 쿼리 진행)
   python -u gen_sql_files.py <시험일 YYYYMMDD> <V10 xlsx> <scn JSON> <출력 폴더> [--no-db]
   형태 : DBeaver 에서 그대로 실행(바인드 변수 · DECLARE(MSSQL) · SQL*Plus 명령 · 단독 / 없음). 쿼리마다 위에 주석으로 내용 표기"""
 import sys, os, re, io, json, time, datetime, warnings
@@ -47,6 +48,26 @@ def query_file(side):
         L += [BAR, f'-- [{r[0]}] {cmt(r[2])}', f'-- 분류 : {cmt(r[1])}', f'-- 대상 : {cmt(r[3])}', f'-- 확인 : {cmt(r[4])}',
               '-- 사용 : ' + (' / '.join(f'사전점검 No {n}({cmt(t)})' for n, t in u) if u else '테스트케이스 시트'), BAR, r[side] + ';', '']
     return '\n'.join(L), sel
+
+
+def batch_file(sel):
+    """Oracle 검증쿼리 일괄 실행(SQL*Plus). 쿼리마다 결과 파일 1개, 오류가 나도 다음 쿼리로 진행"""
+    pre = f'SSP_VQ_{T}_'
+    L = [BAR, f'-- SSP 통합테스트 시나리오(e2e) 사전점검 단계 검증쿼리 일괄 실행 · Oracle(TO-BE) · {len(sel)}개',
+         f'-- 시험일(PLAN_DATE) = {T}',
+         '-- 실행 : SQL*Plus 에서 이 파일을 @ 로 실행(NLS_LANG = KOREAN_KOREA.AL32UTF8). DBeaver 는 검증쿼리 파일을 씀',
+         f'-- 결과 : 현재 폴더에 쿼리마다 {pre}VQ-번호.log 1개. 같은 이름은 덮어씀',
+         '-- 쿼리가 오류여도 다음 쿼리로 진행하고 오류 문구는 그 쿼리의 결과 파일에 남음. 조회만 수행(변경 문장 없음)',
+         f'-- 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} · tools/Analysis/ssp_it_precheck/gen_sql_files.py', BAR,
+         'SET DEFINE OFF', 'SET ECHO OFF', 'SET FEEDBACK ON', 'SET TIMING ON', 'SET PAGESIZE 50000', 'SET LINESIZE 32767', 'SET TAB OFF',
+         'SET TRIMSPOOL ON', 'SET SQLBLANKLINES ON', 'SET MARKUP CSV ON QUOTE ON',
+         'WHENEVER SQLERROR CONTINUE', 'WHENEVER OSERROR CONTINUE', 'ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;', '']
+    for k, r in enumerate(sel, 1):
+        L += [f'SPOOL {pre}{r[0]}.log', f'PROMPT [{r[0]}] ({k}/{len(sel)}) {cmt(r[2]).rstrip("- ")}',
+              "SELECT SYS_CONTEXT('USERENV', 'DB_NAME') AS DB_NAME, TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS RUN_DT FROM DUAL;",
+              r[5] + ';', 'SPOOL OFF', '']
+    L += [f'PROMPT [끝] 결과 파일 {len(sel)}개 = {pre}VQ-번호.log', '']
+    return '\n'.join(L)
 
 
 def exec_file():
@@ -151,6 +172,11 @@ for k, txt in (('ora', ora_txt), ('ms', ms_txt), ('ex', ex_txt)):
     io.open(os.path.join(OUT, names[k]), 'w', encoding='utf-8', newline='\r\n').write(txt)
     stm = [s for s in re.split(r';\n\n', txt) if s.strip()]
     print(f'{names[k]} : {txt.count(chr(10)) + 1}줄 · 금지 형태 {file_lint(txt, allow_slash=(k == "ex"))[:3] or 0}')
+# 일괄 실행 파일 : 쿼리마다 PROMPT · SPOOL 이 1개씩인지, 원문이 DBeaver 파일과 같은지, 한 줄 길이(SQL*Plus 입력 한도 2499) 확인
+bat_txt = batch_file(ora_rows); bat_name = f'SSP_사전점검_검증쿼리_일괄실행_ORACLE_{T}.sql'
+io.open(os.path.join(OUT, bat_name), 'w', encoding='utf-8', newline='\r\n').write(bat_txt)
+print(f'{bat_name} : 쿼리 {len(ora_rows)} · PROMPT', len(re.findall(r'(?m)^PROMPT \[VQ-', bat_txt)), '· SPOOL', len(re.findall(r'(?m)^SPOOL SSP_VQ_', bat_txt)), '· SPOOL OFF', len(re.findall(r'(?m)^SPOOL OFF$', bat_txt)),
+      '· 원문 불일치', sum(1 for r in ora_rows if r[5] + ';\nSPOOL OFF' not in bat_txt or r[5] + ';' not in ora_txt), '· 2499 초과 줄', sum(1 for x in bat_txt.split('\n') if len(x.encode('utf-8')) > 2499))
 # 블록 안 빈 줄 검사(실행 명령 파일)
 blocks = re.findall(r'(?ms)^(?:DECLARE|BEGIN)\n.*?^END;', ex_txt)
 print('실행 블록', len(blocks), '· 블록 안 빈 줄', sum(1 for b in blocks if '\n\n' in b), '· 쿼리 안 빈 줄', sum(1 for r in ora_rows if '\n\n' in r[5]) + sum(1 for r in ms_rows if '\n\n' in r[6]))

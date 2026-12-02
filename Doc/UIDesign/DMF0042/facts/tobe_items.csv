@@ -1,0 +1,138 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,Biz Plan/COLUMN_SETUP,Biz Plan/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TW002,W,Biz Plan/CUTOFF,Biz Plan/CUTOFF,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_FCST_CUTOFF,
+TW003,W,Biz Plan/DELETE,Biz Plan/DELETE,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TW004,W,Biz Plan/EXCEL,Biz Plan/EXCEL,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TW005,W,Biz Plan/EXCHANGE_RATE,Biz Plan/EXCHANGE_RATE,PKG_DMF0042.P_DMF0042_GET_EXCHANGE_PRICE,
+TW006,W,Biz Plan/INSERT,Biz Plan/INSERT,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TW007,W,Biz Plan/MEASURE_SELECT,Biz Plan/MEASURE_SELECT,DMF0002_GET_TITLESET_POPUP,
+TW008,W,Biz Plan/REPLACE,Biz Plan/REPLACE,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_REPLACE_BY_CUTOFF,
+TW009,W,Biz Plan/SAVE,Biz Plan/SAVE,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_FCST,
+TW010,W,Biz Plan/SEARCH,Biz Plan/SEARCH,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TW011,W,Biz Plan/SET_PRICE,Biz Plan/SET_PRICE,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_FCST_PRICE_CONV,
+TW012,W,cutoffVersion/SEARCH,cutoffVersion/SEARCH,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BP_CUTOFF_VERSION,
+TW013,W,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TW014,W,exchangeRate/SAVE,exchangeRate/SAVE,PKG_DMF0042.P_DMF0042_SAVE_DM_BP_EXCHANGE_RATE,
+TW015,W,exchangeRate/SEARCH,exchangeRate/SEARCH,PKG_DMF0042.P_DMF0042_GET_EXCHANGE_PRICE,
+TW016,W,futurePrice/SEARCH,futurePrice/SEARCH,PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP,
+TW017,W,futurePriceData/SEARCH,futurePriceData/SEARCH,PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP_DATA,
+TW018,W,mdfVersion/SEARCH,mdfVersion/SEARCH,PKG_DMF0042.P_DMF0042_GET_DM_MDF_VERSION,
+TW019,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0042.P_DMF0042_GET_SPREAD_TITLE,
+TW020,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW021,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB001,B,Biz Plan/COLUMN_SETUP,Biz Plan/COLUMN_SETUP,DMF0002_GET_TITLESET_POPUP,
+TB002,B,Biz Plan/CUTOFF,Biz Plan/CUTOFF,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_FCST_CUTOFF,
+TB003,B,Biz Plan/DELETE,Biz Plan/DELETE,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TB004,B,Biz Plan/EXCEL,Biz Plan/EXCEL,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TB005,B,Biz Plan/EXCHANGE_RATE,Biz Plan/EXCHANGE_RATE,PKG_DMF0042.P_DMF0042_GET_EXCHANGE_PRICE,
+TB006,B,Biz Plan/INSERT,Biz Plan/INSERT,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TB007,B,Biz Plan/MEASURE_SELECT,Biz Plan/MEASURE_SELECT,DMF0002_GET_TITLESET_POPUP,
+TB008,B,Biz Plan/REPLACE,Biz Plan/REPLACE,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_REPLACE_BY_CUTOFF,
+TB009,B,Biz Plan/SAVE,Biz Plan/SAVE,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_FCST,
+TB010,B,Biz Plan/SEARCH,Biz Plan/SEARCH,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BUSINESS_PLAN_DATA,
+TB011,B,Biz Plan/SET_PRICE,Biz Plan/SET_PRICE,PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_FCST_PRICE_CONV,
+TB012,B,cutoffVersion/SEARCH,cutoffVersion/SEARCH,PKG_DMF0042.P_DMF0042_GET_DM_PLN_BP_CUTOFF_VERSION,
+TB013,B,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TB014,B,exchangeRate/SAVE,exchangeRate/SAVE,PKG_DMF0042.P_DMF0042_SAVE_DM_BP_EXCHANGE_RATE,
+TB015,B,exchangeRate/SEARCH,exchangeRate/SEARCH,PKG_DMF0042.P_DMF0042_GET_EXCHANGE_PRICE,
+TB016,B,futurePrice/SEARCH,futurePrice/SEARCH,PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP,
+TB017,B,futurePriceData/SEARCH,futurePriceData/SEARCH,PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP_DATA,
+TB018,B,mdfVersion/SEARCH,mdfVersion/SEARCH,PKG_DMF0042.P_DMF0042_GET_DM_MDF_VERSION,
+TB019,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0042.P_DMF0042_GET_SPREAD_TITLE,
+TB020,B,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TB021,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TG001,G,Biz Plan,Biz Plan,컬럼 56개,
+TM001,M,MSG00097,MSG00097,Division 을 선택하세요.,business-plan.constants.ts:96 (module)
+TM002,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,business-plan.constants.ts:98 (module)
+TM003,M,MSG00677,MSG00677,조회 기간은 6년 이상 설정 할 수 없습니다.,business-plan.constants.ts:101 (module)
+TM004,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,business-plan.constants.ts:103 (module)
+TM005,M,MSG00113,MSG00113,필수 입력 컬럼이 없습니다.,business-plan.constants.ts:105 (module)
+TM006,M,MSG00227,MSG00227,Insert 된 행이 있어 Bucket 을 변경할 수 없습니다.,business-plan.constants.ts:107 (module)
+TM007,M,MSG00043,MSG00043,저장시 중복 오류가 발생하였습니다.,business-plan.constants.ts:109 (module)
+TM008,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,business-plan.constants.ts:111 (module)
+TM009,M,MSG00004,MSG00004,수정한 내용이 없습니다.,business-plan.constants.ts:113 (module)
+TM010,M,MSG00676,MSG00676,저장할 대상 데이터가 없습니다.,business-plan.constants.ts:115 (module)
+TM011,M,MSG00679,MSG00679,Business Plan 데이터는 정수로 입력해 주세요.,business-plan.constants.ts:118 (module)
+TM012,M,MSG00678,MSG00678,변경된 환율을 적용하시겠습니까?,business-plan.constants.ts:120 (module)
+TM013,M,MSG00033,MSG00033,실행하시겠습니까?,business-plan.constants.ts:122 (module)
+TM014,M,MSG00675,MSG00675,Manual Cutoff가 완료되었습니다.[Division ID : {0}] {1},business-plan.constants.ts:124 (module)
+TM015,M,MSG00680,MSG00680,변경 중인 데이터가 있어 수행할 수 없습니다. 저장 또는 취소 후 다시 시도해 주세요.,business-plan.constants.ts:127 (module)
+TM016,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,business-plan.constants.ts:129 (module) | BusinessPlanModals.tsx:108 alertSaveFailed
+TE001,E,handleSearch,BusinessPlan.tsx BusinessPlan BusinessPlanForm.onSearch,handleSearch,features/demand/src/pages/business-plan/BusinessPlan.tsx:624
+TE002,E,handleDivisionChange,BusinessPlan.tsx BusinessPlan BusinessPlanForm.onDivisionChange,handleDivisionChange,features/demand/src/pages/business-plan/BusinessPlan.tsx:625
+TE003,E,handlePopupCellDblClick,BusinessPlan.tsx BusinessPlan BusinessPlanGrid.onPopupCellDblClick,handlePopupCellDblClick,features/demand/src/pages/business-plan/BusinessPlan.tsx:655
+TE004,E,"<arrow> setPopupRow,closers[key]",BusinessPlan.tsx BusinessPlan BusinessPlanModals.onClose,"<arrow> setPopupRow,closers[key]",features/demand/src/pages/business-plan/BusinessPlan.tsx:671
+TE005,E,"<arrow> refetch,Promise.resolve",BusinessPlan.tsx BusinessPlan BusinessPlanModals.onRefetch,"<arrow> refetch,Promise.resolve",features/demand/src/pages/business-plan/BusinessPlan.tsx:684
+TE006,E,clearGridOnSettingChange,BusinessPlan.tsx BusinessPlan BusinessPlanModals.onSettingChanged,clearGridOnSettingChange,features/demand/src/pages/business-plan/BusinessPlan.tsx:698
+TE007,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",BusinessPlanForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:165
+TE008,E,onSearch,BusinessPlanForm.tsx BusinessPlanForm SearchArea.onSearch,onSearch,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:203
+TE009,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String,onDivisionChange",BusinessPlanForm.tsx BusinessPlanForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String,onDivisionChange",features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:220
+TE010,E,<arrow> set,BusinessPlanForm.tsx BusinessPlanForm BizTypeField.onChange,<arrow> set,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:308
+TE011,E,<arrow> set,BusinessPlanForm.tsx BusinessPlanForm PeriodField.onChange,<arrow> set,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:318
+TE012,E,"<arrow> validation.validateBucketChange,hasPendingChanges,set",BusinessPlanForm.tsx BusinessPlanForm CustomDropdown.onChange,"<arrow> validation.validateBucketChange,hasPendingChanges,set",features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:330
+TE013,E,<arrow> set,BusinessPlanForm.tsx BusinessPlanForm ProjectField.onChange,<arrow> set,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:348
+TE014,E,<arrow> set,BusinessPlanForm.tsx BusinessPlanForm ItemField.onChange,<arrow> set,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:360
+TE015,E,<arrow> set,BusinessPlanForm.tsx BusinessPlanForm OwnerField.onChange,<arrow> set,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:372
+TE016,E,<arrow> set,BusinessPlanForm.tsx BusinessPlanForm Checkbox.onChange,<arrow> set,features/demand/src/pages/business-plan/components/BusinessPlanForm.tsx:410
+TE017,E,formatHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.formatItem,formatHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:591
+TE018,E,beginningEditHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:657
+TE019,E,beginningEditHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.pastingCell,beginningEditHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:659
+TE020,E,cellEditEndedHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:772
+TE021,E,pastedCellHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.pastedCell,pastedCellHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:782
+TE022,E,selectionChangedHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.selectionChanged,selectionChangedHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:809
+TE023,E,clickAsDblHandler,BusinessPlanGrid.tsx BusinessPlanGrid g.hostElement.click,clickAsDblHandler,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:920
+TE024,E,handleScrollInvalidate,BusinessPlanGrid.tsx BusinessPlanGrid g.scrollPositionChanged,handleScrollInvalidate,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:924
+TE025,E,applyHeaderHeight,BusinessPlanGrid.tsx BusinessPlanGrid g.updatedLayout,applyHeaderHeight,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:1028
+TE026,E,applyDynVisibility,BusinessPlanGrid.tsx BusinessPlanGrid g.updatedLayout,applyDynVisibility,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:1078
+TE027,E,onFilterApplied,BusinessPlanGrid.tsx BusinessPlanGrid f.filterApplied,onFilterApplied,features/demand/src/pages/business-plan/components/BusinessPlanGrid.tsx:1141
+TE028,E,"<arrow> onSettingChanged,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",BusinessPlanModals.tsx BusinessPlanModals ColumnLayoutModal.onSave,"<arrow> onSettingChanged,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",features/demand/src/pages/business-plan/components/BusinessPlanModals.tsx:209
+TE029,E,"<arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,alertSaveFailed",BusinessPlanModals.tsx BusinessPlanModals MeasureSelectModal.onApply,"<arrow> applyVisibleMeasures,staticMeasures.map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map,alertSaveFailed",features/demand/src/pages/business-plan/components/BusinessPlanModals.tsx:256
+TE030,E,formatHandler,ExchangeRateModal.tsx setup g.formatItem,formatHandler,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:401
+TE031,E,cellEditEndedHandler,ExchangeRateModal.tsx setup g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:442
+TE032,E,pastedHandler,ExchangeRateModal.tsx setup g.pastedCell,pastedHandler,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:446
+TE033,E,normalizeHeader,ExchangeRateModal.tsx loop g.updatedLayout,normalizeHeader,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:564
+TE034,E,handleFind,ExchangeRateModal.tsx ExchangeRateModal SearchArea.onSearch,handleFind,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:744
+TE035,E,"<arrow> setApplied,String",ExchangeRateModal.tsx ExchangeRateModal CustomDropdown.onChange,"<arrow> setApplied,String",features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:759
+TE036,E,"<arrow> setApplied,toYm",ExchangeRateModal.tsx ExchangeRateModal PeriodField.onChange,"<arrow> setApplied,toYm",features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:772
+TE037,E,handleInsert,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,handleInsert,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:816
+TE038,E,handleDelete,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,handleDelete,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:825
+TE039,E,<arrow> handleSave,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,<arrow> handleSave,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:834
+TE040,E,<arrow> modalClose,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,<arrow> modalClose,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx:842
+TE041,E,toggleLeft,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onToggleLeft,toggleLeft,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:229
+TE042,E,toggleRight,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onToggleRight,toggleRight,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:230
+TE043,E,toggleAllLeft,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onToggleAllLeft,toggleAllLeft,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:231
+TE044,E,toggleAllRight,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onToggleAllRight,toggleAllRight,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:232
+TE045,E,moveToUser,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onMoveRight,moveToUser,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:233
+TE046,E,moveToBase,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onMoveLeft,moveToBase,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:234
+TE047,E,reorderRight,MeasureSelectModal.tsx MeasureSelectModal ColumnSelectDualList.onReorderRight,reorderRight,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:235
+TE048,E,handleDefault,MeasureSelectModal.tsx MeasureSelectModal Button.onClick,handleDefault,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:244
+TE049,E,modalClose,MeasureSelectModal.tsx MeasureSelectModal Button.onClick,modalClose,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:251
+TE050,E,handleOk,MeasureSelectModal.tsx MeasureSelectModal Button.onClick,handleOk,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx:260
+TE051,E,formatHandler,ReplaceByCutoffModal.tsx ReplaceByCutoffModal g.formatItem,formatHandler,features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx:142
+TE052,E,<arrow> refetch,ReplaceByCutoffModal.tsx ReplaceByCutoffModal SearchArea.onSearch,<arrow> refetch,features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx:233
+TE053,E,"<arrow> setRange,toYm",ReplaceByCutoffModal.tsx ReplaceByCutoffModal PeriodField.onChange,"<arrow> setRange,toYm",features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx:247
+TE054,E,<arrow> handleReplace,ReplaceByCutoffModal.tsx ReplaceByCutoffModal Button.onClick,<arrow> handleReplace,features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx:288
+TE055,E,<arrow> modalClose,ReplaceByCutoffModal.tsx ReplaceByCutoffModal Button.onClick,<arrow> modalClose,features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx:295
+TE056,E,formatHandler,VersionCutoffModal.tsx VersionCutoffModal g.formatItem,formatHandler,features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx:168
+TE057,E,"<arrow> description.trim,refetch,setAppliedDescription",VersionCutoffModal.tsx VersionCutoffModal SearchArea.onSearch,"<arrow> description.trim,refetch,setAppliedDescription",features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx:255
+TE058,E,<arrow> setDescription,VersionCutoffModal.tsx VersionCutoffModal InputField.onChange,<arrow> setDescription,features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx:300
+TE059,E,<arrow> setPeriod,VersionCutoffModal.tsx VersionCutoffModal PeriodField.onChange,<arrow> setPeriod,features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx:316
+TE060,E,<arrow> handleCutoff,VersionCutoffModal.tsx VersionCutoffModal Button.onClick,<arrow> handleCutoff,features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx:358
+TE061,E,modalClose,VersionCutoffModal.tsx VersionCutoffModal Button.onClick,modalClose,features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx:365
+TP001,P,BusinessPlanModals,BusinessPlanModals,,features/demand/src/pages/business-plan/components/BusinessPlanModals.tsx
+TP002,P,ExchangeRateModal,ExchangeRateModal,,features/demand/src/pages/business-plan/components/modals/ExchangeRateModal.tsx
+TP003,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx
+TP004,P,ReplaceByCutoffModal,ReplaceByCutoffModal,,features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx
+TP005,P,VersionCutoffModal,VersionCutoffModal,,features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx
+TP006,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/demand/src/pages/business-plan/components/BusinessPlanModals.tsx:127
+TP007,P,ItemByDivisionModal,ItemByDivisionModal,,features/demand/src/pages/business-plan/components/BusinessPlanModals.tsx:156
+TP008,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/business-plan/components/BusinessPlanModals.tsx:189
+TR001,R,"PKG_DMF0042.P_DMF0042_GET_EXCHANGE_PRICE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_GET_EXCHANGE_PRICE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR002,R,"PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_REPLACE_BY_CUTOFF#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_SAVE_DM_PLN_BP_REPLACE_BY_CUTOFF,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR003,R,"PKG_DMF0042.P_DMF0042_GET_DM_PLN_BP_CUTOFF_VERSION#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_GET_DM_PLN_BP_CUTOFF_VERSION,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR004,R,"PKG_DMF0042.P_DMF0042_SAVE_DM_BP_EXCHANGE_RATE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_SAVE_DM_BP_EXCHANGE_RATE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR005,R,"PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR006,R,"PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_GET_SCM_MST_FUTURE_PRICE_POPUP_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR007,R,"PKG_DMF0042.P_DMF0042_GET_DM_MDF_VERSION#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_GET_DM_MDF_VERSION,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR008,R,"PKG_DMF0042.P_DMF0042_GET_SPREAD_TITLE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0042.P_DMF0042_GET_SPREAD_TITLE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR009,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

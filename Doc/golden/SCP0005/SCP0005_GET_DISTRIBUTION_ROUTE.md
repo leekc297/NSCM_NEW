@@ -1,6 +1,6 @@
 # SCP0005 · SCP0005_GET_DISTRIBUTION_ROUTE ↔ PKG_SCP0005.P_SCP0005_GET_DISTRIBUTION_ROUTE
 
-- 실행: 2026-11-27 10:52:06
+- 실행: 2026-11-30 22:16:27
 - 파라미터: `{"p_from_country": "", "p_from_city": "", "p_to_country": "", "p_to_city": "", "p_transport_mode": "", "p_valid_yn": ""}`
 - 종류: GET
 

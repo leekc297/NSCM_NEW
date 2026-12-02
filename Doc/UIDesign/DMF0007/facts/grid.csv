@@ -1,0 +1,42 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0007,Customer FCST,PLAN_WEEK,Paln Week,1,Y,Y,Y,Y,,S,,0,N
+DMF0007,Customer FCST,DIVISION_ID,Div*,2,Y,Y,N,Y,,S,FPComboBox,30,N
+DMF0007,Customer FCST,CUSTOMER_CODE,End Customer*,4,Y,Y,N,Y,,S,FPComboBox,80,N
+DMF0007,Customer FCST,SCM_SITE_ID,Sales Site*,5,Y,Y,N,Y,,S,FPComboBox,120,N
+DMF0007,Customer FCST,SUMMARY_BUCKET_TYPE,Bucket Type*,6,Y,Y,N,Y,,S,FPComboBox,0,N
+DMF0007,Customer FCST,MEASURE_GROUP,Group*,7,Y,Y,N,Y,,S,,0,N
+DMF0007,Customer FCST,MEASURE,Measure*,8,Y,Y,N,Y,,S,,80,Y
+DMF0007,Customer FCST,EDI_FCST_YN,EDI FCST Y/N*,9,Y,Y,N,Y,,S,FPComboBox,0,N
+DMF0007,Customer FCST,UPLOAD_UOM,Upload UOM*,11,Y,Y,N,Y,,S,FPComboBox,60,N
+DMF0007,Customer FCST,UPLOAD_BUCKET_TYPE,Upload Bucket Type*,12,Y,Y,N,Y,,S,FPComboBox,55,N
+DMF0007,Customer FCST,VALID_YN,Active*,13,Y,Y,N,Y,,S,FPComboBox,45,N
+DMF0007,Customer FCST,UPLOAD_ORDER,UPLOAD ORDER,14,N,Y,Y,Y,,S,,0,Y
+DMF0007,Customer FCST,EDIT_FLAG,Edit Flag,250,N,N,Y,Y,,S,,0,N
+DMF0007,Customer PSI,PLAN_WEEK,Paln Week,1,Y,Y,Y,Y,,S,,0,N
+DMF0007,Customer PSI,DIVISION_ID,Div*,2,Y,Y,N,Y,,S,FPComboBox,30,N
+DMF0007,Customer PSI,CUSTOMER_CODE,End Customer*,4,Y,Y,N,Y,,S,FPComboBox,80,N
+DMF0007,Customer PSI,SCM_SITE_ID,Sales Site*,5,Y,Y,N,Y,,S,FPComboBox,120,N
+DMF0007,Customer PSI,SUMMARY_BUCKET_TYPE,Bucket Type*,6,Y,Y,N,Y,,S,FPComboBox,80,N
+DMF0007,Customer PSI,MEASURE_GROUP,Group*,7,Y,Y,N,Y,,S,,60,N
+DMF0007,Customer PSI,MEASURE,Name*,8,Y,Y,N,Y,,S,,80,Y
+DMF0007,Customer PSI,EDI_FCST_YN,EDI FCST Y/N*,9,Y,Y,N,Y,,S,FPComboBox,0,N
+DMF0007,Customer PSI,CUSTOMER_PSI,Customer PSI*,10,Y,Y,N,Y,,S,FPComboBox,60,N
+DMF0007,Customer PSI,UPLOAD_UOM,Upload UOM*,11,Y,Y,N,Y,,S,FPComboBox,60,N
+DMF0007,Customer PSI,UPLOAD_BUCKET_TYPE,Upload Bucket Type*,12,Y,Y,N,Y,,S,FPComboBox,55,N
+DMF0007,Customer PSI,VALID_YN,Active*,13,Y,Y,N,Y,,S,FPComboBox,45,N
+DMF0007,Customer PSI,LAST_UPDATE_DATE,Update Date,14,Y,N,Y,Y,,S,FPDateTime,140,N
+DMF0007,Customer PSI,LAST_UPDATED_BY,Update By,15,Y,N,Y,Y,,S,,120,N
+DMF0007,Customer PSI,EDIT_FLAG,Edit Flag,250,N,N,Y,Y,,S,,0,N
+DMF0007,customerFcst,PLAN_WEEK,Paln Week,1,N,Y,Y,Y,,S,,0,Y
+DMF0007,customerFcst,DIVISION_ID,Div,2,Y,Y,Y,Y,,S,FPComboBox,50,N
+DMF0007,customerFcst,CUSTOMER_CODE,End Customer,4,Y,Y,Y,Y,,IM,FPComboBox,160,N
+DMF0007,customerFcst,SCM_SITE_ID,Sales Site,5,Y,Y,Y,Y,,IM,FPComboBox,200,N
+DMF0007,customerFcst,SUMMARY_BUCKET_TYPE,Bucket Type,6,N,Y,Y,Y,,S,FPComboBox,0,Y
+DMF0007,customerFcst,MEASURE_GROUP,Group,7,N,Y,Y,Y,,S,,80,Y
+DMF0007,customerFcst,MEASURE,Measure,8,Y,Y,Y,Y,,IM,FPComboBox,120,Y
+DMF0007,customerFcst,EDI_FCST_YN,EDI FCST Y/N,9,N,N,Y,Y,,S,FPComboBox,0,Y
+DMF0007,customerFcst,UPLOAD_UOM,Upload UOM,11,Y,Y,Y,Y,,IM,FPComboBox,60,N
+DMF0007,customerFcst,UPLOAD_BUCKET_TYPE,Upload Bucket Type,12,Y,Y,Y,Y,,IM,FPComboBox,60,N
+DMF0007,customerFcst,VALID_YN,Active,13,Y,Y,Y,Y,,M,FPComboBox,60,N
+DMF0007,customerFcst,UPLOAD_ORDER,UPLOAD ORDER,14,N,Y,Y,Y,,S,,0,Y
+DMF0007,customerFcst,EDIT_FLAG,Edit Flag,250,N,Y,Y,Y,,S,,0,N

@@ -1,0 +1,76 @@
+{
+  "id": "20261202065759_SELF",
+  "at": "2026-12-02T06:57:59+09:00",
+  "ms": 1796162279390,
+  "source": "self",
+  "status": "pending",
+  "sig": "재발 서명 빈 조건 미측정 표시 orch ladder recurof",
+  "title": "재발 서명에 셀 조건이 없으면 '서명 재발 0건' 대신 '재발 미측정'으로 적고, 서명 양식에 셀 조건 1개 이상을 요구",
+  "evidence": "orch-recursig.js:45-57, orch-ladder.js:203-213, 259. 20261130114449_SELF recurSig rules [], events []. proposals 폴더 Grep 44개 중 23개 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "전: 서명이 funcs 만 있으면 recurOf 가 n 0을 돌려 why 에 '서명 재발 0건(없음)'. 후: (1) rules 와 events 가 모두 비면 why 에 '재발 미측정(서명에 사건 규칙, 이벤트 조건 없음)'으로 적고, 효력 뒤 올라온 INC, SELF 개선안(자기 runs 의 안 제외) 중 recurSig.funcs 가 같은 파일과 함수인 것이 있으면 '함수 겹침 N건(표시만)'을 붙임. L4 로 올리지 않는 동작은 같음. rules, events 가 있는 서명의 문구와 건수는 바꾸지 않음 (2) structPrompt 서명 지시에 rules 또는 events 를 1개 이상 적고, S 점검 결함이면 rules 에 'R12|<점검 항목 키 앞부분>'(예 R12|S1|undef) 형태를 쓸 수 있으며, 없으면 recurSig.note 에 이유를 적으라고 함. orch-recursig.js 는 20261201231418_INC(대기) 대상이라 고치지 않음",
+  "verify": "시험 t_orch_ladder.js 에 추가: (1) funcs 만 있는 서명의 구조 개선안 → why 에 '재발 미측정', '서명 재발 0건' 없음, L4 없음(반영 전 '서명 재발 0건', 이 묶음의 why 문구로 확인) (2) 효력 뒤 올라온 개선안 1개의 funcs 가 같은 파일과 함수 → '함수 겹침 1건', L4 없음 (3) 기존 R14 서명 시험('서명 재발 0건' 과 '서명 재발 1건(R14 1)') 결과 같음 (4) structPrompt 문구에 'R12|' 포함(반영 전 0 → 반영 뒤 1). 시험 PASS 수는 반영 전 미측정",
+  "rollback": "orch-ladder.js, t_orch_ladder.js 를 반영 백업으로 되돌림. 저장된 서명은 바뀌지 않음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "recurSig 있는 안 44개 중 rules, events 가 모두 빈 안 23개. 이 묶음의 '서명 재발 0건(없음)'은 그 중 1건에서 나옴. 같은 원인 사례 2건 이상",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "다시 났는지 셀 수 없는 개선안을 '다시 안 남'으로 적던 것을 '못 잼'으로 적고, 다음 진단부터 셀 조건을 적게 함",
+    "risk": "문구만 바뀌고 사다리 올림 동작은 같음. 앞으로 개선안에 이유 글이 더 붙음",
+    "undo": "개선안 탭의 되돌리기 버튼 또는 .bak 파일로 복원"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "structPrompt"
+      }
+    ],
+    "events": [],
+    "note": "사건 규칙을 남기는 경로가 없는 표시 결함. 함수 겹침으로만 대조"
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

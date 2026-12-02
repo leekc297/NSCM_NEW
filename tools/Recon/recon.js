@@ -70,7 +70,7 @@ for (const id of [...ids].sort()) {
   const parsed = asisScreens.find(d => up(d) === id); const sdir = parsed ? path.join(cfg.asisOutDir, 'screens', parsed) : '';
   const cnt = f => parsed ? rc(path.join(sdir, f)).filter(r => r.variant !== 'legacy').length : '';
   const spsParsed = parsed ? [...new Set(rc(path.join(sdir, 'endpoints.csv')).filter(r => r.variant !== 'legacy' && r.status === 'MATCH' && /^SP\s/.test(r.sp_or_sql || '')).map(r => r.sp_or_sql.replace(/^SP\s+/, '').split('.').pop()))] : [];
-  const genDir = path.join(cfg.genOutDir, tobeId); const gen = ex(genDir) ? 'Y' : (ex(path.join(cfg.genOutDir, id)) ? 'Y' : '');
+  const genDir = path.join(cfg.genOutDir, tobeId); const gen = ex(path.join(genDir, 'register.json')) || ex(path.join(cfg.genOutDir, id, 'register.json')) ? 'Y' : '';
   const chk = ex(path.join(genDir, 'CHECK.md')) ? ((/BLOCK (\d+) \/ WARN (\d+)/.exec(fs.readFileSync(path.join(genDir, 'CHECK.md'), 'utf8')) || []).slice(1).join('/') || '') : '';
   const gap = gapSum.get(tobeId) || gapSum.get(id); const agentDir = path.join(cfg.asisOutDir, 'agent', id);
   const docs = ex(agentDir) ? `${DOCS1.filter(f => ex(path.join(agentDir, f))).length}/5+${DOCS2.filter(f => ex(path.join(agentDir, f))).length}/3` : '';

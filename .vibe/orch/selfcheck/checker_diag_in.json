@@ -1,73 +1,86 @@
 {
- "at": "2026-11-28 09:53:41",
- "scanAt": "2026-11-28 09:26:59",
+ "at": "2026-12-02 06:34:55",
+ "scanAt": "2026-12-02 04:33:44",
  "items": [
   {
-   "key": "S16|K6",
-   "what": "K6 표시되는 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정) 207행/10화면",
-   "id": "K6",
-   "name": "표시되는 칸의 '현재 그리드에 없음' 해당없음(다른 Division·시트 미측정)",
-   "rows": 207,
+   "key": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
+   "what": "미검증 묶음 X-LOC ERROR 294행/13화면",
+   "rule_id": "X-LOC",
+   "result": "ERROR",
+   "sig": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W#)",
+   "rows": 294,
    "screens": [
+    "DMF0042",
+    "SCP0016",
     "SCP0020",
-    "SCP0084",
-    "SCP0104",
+    "SCP0037",
+    "SCP0041",
+    "SCP0108",
+    "SCP0131",
     "SSP0003",
-    "SSP0015",
+    "SSP0005",
     "SSP0021",
     "SSP0023",
-    "SSP0024",
     "SSP0060",
     "SSP0200"
    ],
    "samples": [
     {
+     "menu_id": "DMF0042",
+     "row_id": "T-f574b22b",
+     "target": "— · 파리티 확인(무변경): 분모0 가드 기구현 / Cutoff 재조회 없음=파리티·Replace 재조회=기적용 / 6년 자동보정 ",
+     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
+    },
+    {
+     "menu_id": "SCP0016",
+     "row_id": "T-3ba7861f",
+     "target": "3 · BtnProject_Click(1304)",
+     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
+    },
+    {
      "menu_id": "SCP0020",
-     "row_id": "V-0974197f",
-     "rule_id": "D1",
-     "result": "NA",
-     "target": "Plant.OPERATION_NAME (Operation)",
-     "evidence": "신규행 r0 OPERATION_NAME: 현재 그리드에 없음(Division·개인화·다른 시트) — 표시 여부는 A5 행에서 판정"
+     "row_id": "T-0b8653ba",
+     "target": "1 Layout · usrLayoutControl1 / layoutControlGroup1 (orphan dead)",
+     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
+    }
+   ]
+  },
+  {
+   "key": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입|판정필요",
+   "what": "미검증 묶음 X-LOC 판정필요 99행/9화면",
+   "rule_id": "X-LOC",
+   "result": "판정필요",
+   "sig": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요",
+   "rows": 99,
+   "screens": [
+    "DMF0035",
+    "DMF0040",
+    "DMF0048",
+    "DMF0053",
+    "DMF0072",
+    "DMF0074",
+    "SCP0100",
+    "SYS0010",
+    "SYS0014"
+   ],
+   "samples": [
+    {
+     "menu_id": "DMF0035",
+     "row_id": "T-a5d844b6",
+     "target": "mktFcstWaterfall · PKG_DMF0035.P_DMF0035_GET_MKT_FCST_WATERFALL",
+     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요"
     },
     {
-     "menu_id": "SCP0084",
-     "row_id": "V-bebe5b41",
-     "rule_id": "H2",
-     "result": "NA",
-     "target": "Long Term Stock.OCCR_RSN_CD (발생사유 유형)",
-     "evidence": "OCCR_RSN_CD 현재 그리드에 없음"
+     "menu_id": "DMF0040",
+     "row_id": "T-46fa7d3d",
+     "target": "FilterTeambyDivision (#1) · Division",
+     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요"
     },
     {
-     "menu_id": "SCP0104",
-     "row_id": "V-51cbb73f",
-     "rule_id": "D1",
-     "result": "NA",
-     "target": "SOP_ASSEMBLY.SITE_NAME (Site Name)",
-     "evidence": "신규행 r0 SITE_NAME: 현재 그리드에 없음(Division·개인화·다른 시트) — 표시 여부는 A5 행에서 판정"
-    },
-    {
-     "menu_id": "SSP0003",
-     "row_id": "V-81b4ee5f",
-     "rule_id": "D1",
-     "result": "NA",
-     "target": "Shipment Change Request Confirm Detail.CHK (ALL)",
-     "evidence": "기존행 r0 CHK: 현재 그리드에 없음(Division·개인화·다른 시트) — 표시 여부는 A5 행에서 판정"
-    },
-    {
-     "menu_id": "SSP0015",
-     "row_id": "V-3ed7cc08",
-     "rule_id": "D1",
-     "result": "NA",
-     "target": "Hold stock.REMARKS (Remarks)",
-     "evidence": "기존행 r0 REMARKS: 현재 그리드에 없음(Division·개인화·다른 시트) — 표시 여부는 A5 행에서 판정"
-    },
-    {
-     "menu_id": "SSP0021",
-     "row_id": "V-fea5c5c9",
-     "rule_id": "H2",
-     "result": "NA",
-     "target": "Hold stock.DIVISION_ID (Div)",
-     "evidence": "DIVISION_ID 현재 그리드에 없음"
+     "menu_id": "DMF0048",
+     "row_id": "T-564a9f44",
+     "target": "DB SP · `_artifacts/_deploy_packages/DMF0048_SALES_MONITORING_20260704/01_SP/`",
+     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요"
     }
    ]
   }

@@ -1,0 +1,65 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,bucket,SAVE
+ADMIN,System Administrator,customer,SAVE
+ADMIN,System Administrator,customer,SEARCH
+ADMIN,System Administrator,location,SAVE
+ADMIN,System Administrator,site,DELETE
+ADMIN,System Administrator,site,SEARCH
+ADMIN,System Administrator,site,SAVE
+ADMIN,System Administrator,site,INSERT
+CAPA Planner,CAPA Planner,customer,SEARCH
+CAPA Planner,CAPA Planner,site,SEARCH
+DM ADMIN,DM Administrator,bucket,SAVE
+DM ADMIN,DM Administrator,customer,SEARCH
+DM ADMIN,DM Administrator,customer,SAVE
+DM ADMIN,DM Administrator,location,SAVE
+DM ADMIN,DM Administrator,site,INSERT
+DM ADMIN,DM Administrator,site,SEARCH
+DM ADMIN,DM Administrator,site,DELETE
+DM ADMIN,DM Administrator,site,SAVE
+DM Planner,DM Planner,bucket,SAVE
+DM Planner,DM Planner,customer,SAVE
+DM Planner,DM Planner,customer,SEARCH
+DM Planner,DM Planner,location,SAVE
+DM Planner,DM Planner,site,SEARCH
+DM Planner,DM Planner,site,SAVE
+DM Planner,DM Planner,site,INSERT
+DM Planner,DM Planner,site,DELETE
+DM Planner (W/S),DM Planner (W/S),bucket,SAVE
+DM Planner (W/S),DM Planner (W/S),customer,SAVE
+DM Planner (W/S),DM Planner (W/S),customer,SEARCH
+DM Planner (W/S),DM Planner (W/S),location,SAVE
+DM Planner (W/S),DM Planner (W/S),site,SAVE
+DM Planner (W/S),DM Planner (W/S),site,INSERT
+DM Planner (W/S),DM Planner (W/S),site,DELETE
+DM Planner (W/S),DM Planner (W/S),site,SEARCH
+DM Viewer,DM Viewer,customer,SEARCH
+DM Viewer,DM Viewer,site,SEARCH
+FP Planner,FP Planner,customer,SEARCH
+FP Planner,FP Planner,site,SEARCH
+FP Viewer,FP Viewer,customer,SEARCH
+FP Viewer,FP Viewer,site,SEARCH
+SCM PI Admin,SCM PI Admin,bucket,SAVE
+SCM PI Admin,SCM PI Admin,customer,SAVE
+SCM PI Admin,SCM PI Admin,customer,SEARCH
+SCM PI Admin,SCM PI Admin,location,SAVE
+SCM PI Admin,SCM PI Admin,site,DELETE
+SCM PI Admin,SCM PI Admin,site,INSERT
+SCM PI Admin,SCM PI Admin,site,SEARCH
+SCM PI Admin,SCM PI Admin,site,SAVE
+SCM Viewer,SCM Viewer,customer,SEARCH
+SCM Viewer,SCM Viewer,site,SEARCH
+SCP Planner,SCP Planner,customer,SEARCH
+SCP Planner,SCP Planner,site,SEARCH
+SCP Tester,SCP Tester,bucket,SAVE
+SCP Tester,SCP Tester,customer,SEARCH
+SCP Tester,SCP Tester,customer,SAVE
+SCP Tester,SCP Tester,location,SAVE
+SCP Tester,SCP Tester,site,DELETE
+SCP Tester,SCP Tester,site,SAVE
+SCP Tester,SCP Tester,site,INSERT
+SCP Tester,SCP Tester,site,SEARCH
+SSP ADMIN,SSP ADMIN,customer,SEARCH
+SSP ADMIN,SSP ADMIN,site,SEARCH
+SSP Planner,SSP Planner,customer,SEARCH
+SSP Planner,SSP Planner,site,SEARCH

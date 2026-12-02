@@ -1,0 +1,3299 @@
+{
+ "menu_id": "SSP0005",
+ "at": "2026-12-02 07:51:54",
+ "sec": 3.2,
+ "calls": 60,
+ "fp": {
+  "ver": 1,
+  "ddl": {
+   "PKG_COM0000": {
+    "PACKAGE": "2026-11-17 19:30:30",
+    "PACKAGE BODY": "2026-11-30 20:33:16"
+   },
+   "PKG_SSP0005": {
+    "PACKAGE": "2026-11-24 13:55:26",
+    "PACKAGE BODY": "2026-11-24 13:55:28"
+   }
+  },
+  "combo": "a9a6803e7c7fbb86"
+ },
+ "limits": {
+  "budget_sec": 180,
+  "call_sec": 30,
+  "row_cap": 1000
+ },
+ "sqllog_at": "2026-12-01 23:58:23",
+ "procs_run": {
+  "PKG_SSP0005.P_SSP0005_GET_SHIPMENT_WORKING_DAY": 57,
+  "PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN": 3
+ },
+ "skipped": [],
+ "sheets": {
+  "Shipment Working Day": {
+   "proc": "PKG_SSP0005.P_SSP0005_GET_SHIPMENT_WORKING_DAY",
+   "note": "",
+   "user": "minyonglee1",
+   "base_calls": 191,
+   "args_without_cand": [],
+   "by_cond": {
+    "Company": {
+     "arg": "companyId",
+     "src": "dyn_facts.json combos",
+     "multi": false,
+     "items": [
+      {
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc.",
+       "rows": 0,
+       "ms": 79,
+       "note": "",
+       "id": "010"
+      },
+      {
+       "code": "AU00",
+       "text": "LG CHEM AUSTRAILIA PTY LT",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "012"
+      },
+      {
+       "code": "AZ00",
+       "text": "LGES Arizona, Inc.",
+       "rows": 0,
+       "ms": 39,
+       "note": "",
+       "id": "014"
+      },
+      {
+       "code": "EG00",
+       "text": "LG Ensol Europe GmbH",
+       "rows": 0,
+       "ms": 39,
+       "note": "",
+       "id": "016"
+      },
+      {
+       "code": "GM00",
+       "text": "Ultium Cells LLC",
+       "rows": 1,
+       "ms": 45,
+       "note": "",
+       "id": "018"
+      },
+      {
+       "code": "HD00",
+       "text": "L-H Battery Company, Inc.",
+       "rows": 0,
+       "ms": 44,
+       "note": "",
+       "id": "020"
+      },
+      {
+       "code": "HG00",
+       "text": "HLBMA LLC",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "022"
+      },
+      {
+       "code": "HM00",
+       "text": "PT. HLI Green Power",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "024"
+      },
+      {
+       "code": "HQ00",
+       "text": "LG Energy Solution",
+       "rows": 3,
+       "ms": 53,
+       "note": "",
+       "id": "026"
+      },
+      {
+       "code": "IL00",
+       "text": "LG ES India PVT.LTD",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "027"
+      },
+      {
+       "code": "MI00",
+       "text": "LGES Michigan Inc.",
+       "rows": 3,
+       "ms": 53,
+       "note": "",
+       "id": "028"
+      },
+      {
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)",
+       "rows": 3,
+       "ms": 53,
+       "note": "",
+       "id": "029"
+      },
+      {
+       "code": "NB00",
+       "text": "LGES Tech (Nanjing)",
+       "rows": 3,
+       "ms": 53,
+       "note": "",
+       "id": "030"
+      },
+      {
+       "code": "NJ00",
+       "text": "LGES (Nanjing)",
+       "rows": 3,
+       "ms": 53,
+       "note": "",
+       "id": "031"
+      },
+      {
+       "code": "ST00",
+       "text": "NextStar Energy Inc.",
+       "rows": 0,
+       "ms": 40,
+       "note": "",
+       "id": "032"
+      },
+      {
+       "code": "VT00",
+       "text": "LGES Vertech Inc",
+       "rows": 0,
+       "ms": 40,
+       "note": "",
+       "id": "033"
+      },
+      {
+       "code": "WA00",
+       "text": "LGES Wroclaw Sp. z o.o.",
+       "rows": 3,
+       "ms": 52,
+       "note": "",
+       "id": "034"
+      }
+     ]
+    },
+    "Div": {
+     "arg": "divisionId",
+     "src": "dyn_facts.json combos",
+     "multi": true,
+     "items": [
+      {
+       "code": "81",
+       "text": "81 Automotive Battery",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "011"
+      },
+      {
+       "code": "40",
+       "text": "40 Mobility & IT Battery",
+       "rows": 0,
+       "ms": 40,
+       "note": "",
+       "id": "013"
+      },
+      {
+       "code": "82",
+       "text": "82 ESS Battery",
+       "rows": 0,
+       "ms": 40,
+       "note": "",
+       "id": "015"
+      },
+      {
+       "code": "81_UC",
+       "text": "81_UC Automotive Battery(UC)",
+       "rows": 0,
+       "ms": 40,
+       "note": "",
+       "id": "017"
+      },
+      {
+       "code": "81_HM",
+       "text": "81_HM Automotive Battery(HM)",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "019"
+      },
+      {
+       "code": "81_ST",
+       "text": "81_ST Automotive Battery(ST)",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "021"
+      },
+      {
+       "code": "81_HD",
+       "text": "81_HD Automotive Battery(HD)",
+       "rows": 0,
+       "ms": 41,
+       "note": "",
+       "id": "023"
+      },
+      {
+       "code": "81_HG",
+       "text": "81_HG Automotive Battery(HG)",
+       "rows": 0,
+       "ms": 40,
+       "note": "",
+       "id": "025"
+      }
+     ]
+    }
+   },
+   "by_div": {
+    "81": {
+     "text": "81 Automotive Battery",
+     "rows": 1,
+     "id": "035",
+     "note": ""
+    },
+    "40": {
+     "text": "40 Mobility & IT Battery",
+     "rows": 1,
+     "id": "038",
+     "note": ""
+    },
+    "82": {
+     "text": "82 ESS Battery",
+     "rows": 1,
+     "id": "041",
+     "note": ""
+    },
+    "81_UC": {
+     "text": "81_UC Automotive Battery(UC)",
+     "rows": 0,
+     "id": "017",
+     "note": ""
+    },
+    "81_HM": {
+     "text": "81_HM Automotive Battery(HM)",
+     "rows": 0,
+     "id": "019",
+     "note": ""
+    },
+    "81_ST": {
+     "text": "81_ST Automotive Battery(ST)",
+     "rows": 0,
+     "id": "021",
+     "note": ""
+    },
+    "81_HD": {
+     "text": "81_HD Automotive Battery(HD)",
+     "rows": 0,
+     "id": "023",
+     "note": ""
+    },
+    "81_HG": {
+     "text": "81_HG Automotive Battery(HG)",
+     "rows": 0,
+     "id": "008",
+     "note": ""
+    }
+   },
+   "picks": {
+    "rows_0": "001",
+    "rows_1": "018",
+    "rows_2": "059",
+    "rows_3": "034",
+    "rows_5plus": null,
+    "rows_1plus": "026",
+    "save_test": "034"
+   },
+   "measured": 60,
+   "unmeasured": 0,
+   "tried": [
+    {
+     "id": "001",
+     "kind": "base",
+     "changed": [],
+     "value": "",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 79,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "002",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "GM00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "GM00",
+       "text": "Ultium Cells LLC"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 45,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "003",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "40 Mobility & IT Battery, 82 ESS Battery, 81_UC Automotive Battery(UC), 81_HM Automotive Battery(HM), 81_ST Automotive Battery(ST), 81_HD Automotive Battery(HD), 81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "004",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "82 ESS Battery, 81_UC Automotive Battery(UC), 81_HM Automotive Battery(HM), 81_ST Automotive Battery(ST), 81_HD Automotive Battery(HD), 81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "005",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "81_UC Automotive Battery(UC), 81_HM Automotive Battery(HM), 81_ST Automotive Battery(ST), 81_HD Automotive Battery(HD), 81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "006",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HM,81_ST,81_HD,81_HG",
+       "text": "81_HM Automotive Battery(HM), 81_ST Automotive Battery(ST), 81_HD Automotive Battery(HD), 81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "007",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_ST,81_HD,81_HG",
+       "text": "81_ST Automotive Battery(ST), 81_HD Automotive Battery(HD), 81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "008",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HG",
+       "text": "81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "009",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HD,81_HG",
+       "text": "81_HD Automotive Battery(HD), 81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "010",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "AE00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 79,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "011",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81",
+     "div": "81",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81",
+       "text": "81 Automotive Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "012",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "AU00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AU00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AU00",
+       "text": "LG CHEM AUSTRAILIA PTY LT"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "013",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "40",
+     "div": "40",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "40",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40",
+       "text": "40 Mobility & IT Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "014",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "AZ00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "AZ00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AZ00",
+       "text": "LGES Arizona, Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "015",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "82",
+     "div": "82",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "82",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "82",
+       "text": "82 ESS Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "016",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "EG00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "EG00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "EG00",
+       "text": "LG Ensol Europe GmbH"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "017",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_UC",
+     "div": "81_UC",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_UC",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_UC",
+       "text": "81_UC Automotive Battery(UC)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "018",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "GM00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "GM00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "GM00",
+       "text": "Ultium Cells LLC"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 45,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "019",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HM",
+     "div": "81_HM",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_HM",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HM",
+       "text": "81_HM Automotive Battery(HM)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "020",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "HD00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "HD00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HD00",
+       "text": "L-H Battery Company, Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 44,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "021",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_ST",
+     "div": "81_ST",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_ST",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_ST",
+       "text": "81_ST Automotive Battery(ST)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "022",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "HG00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "HG00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HG00",
+       "text": "HLBMA LLC"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "023",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HD",
+     "div": "81_HD",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_HD",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HD",
+       "text": "81_HD Automotive Battery(HD)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "024",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "HM00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "HM00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HM00",
+       "text": "PT. HLI Green Power"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "025",
+     "kind": "one",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HG",
+     "div": "81_HG",
+     "cond": {
+      "companyId": "AE00",
+      "divisionId": "81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "AE00",
+       "text": "LGES Arizona ESS Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HG",
+       "text": "81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:54",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "026",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "HQ00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 53,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "027",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "IL00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "IL00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "IL00",
+       "text": "LG ES India PVT.LTD"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "028",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "MI00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 53,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "029",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "NA00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 53,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "030",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "NB00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "NB00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NB00",
+       "text": "LGES Tech (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 53,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "031",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "NJ00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "NJ00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NJ00",
+       "text": "LGES (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 53,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "032",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "ST00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "ST00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "ST00",
+       "text": "NextStar Energy Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "033",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "VT00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "VT00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "VT00",
+       "text": "LGES Vertech Inc"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "034",
+     "kind": "one",
+     "changed": [
+      "companyId"
+     ],
+     "value": "WA00",
+     "div": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+     "cond": {
+      "companyId": "WA00",
+      "divisionId": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "WA00",
+       "text": "LGES Wroclaw Sp. z o.o."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG",
+       "text": "SELECT ALL"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 52,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "035",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81",
+     "div": "81",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81",
+       "text": "81 Automotive Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 44,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "036",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81",
+     "div": "81",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81",
+       "text": "81 Automotive Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 43,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "037",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81",
+     "div": "81",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81",
+       "text": "81 Automotive Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 43,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "038",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "40",
+     "div": "40",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "40",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40",
+       "text": "40 Mobility & IT Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 44,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "039",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "40",
+     "div": "40",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "40",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40",
+       "text": "40 Mobility & IT Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 43,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "040",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "40",
+     "div": "40",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "40",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40",
+       "text": "40 Mobility & IT Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 44,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "041",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "82",
+     "div": "82",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "82",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "82",
+       "text": "82 ESS Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 46,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "042",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "82",
+     "div": "82",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "82",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "82",
+       "text": "82 ESS Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 47,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "043",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "82",
+     "div": "82",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "82",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "82",
+       "text": "82 ESS Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1,
+     "capped": false,
+     "ms": 43,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "044",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_UC",
+     "div": "81_UC",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81_UC",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_UC",
+       "text": "81_UC Automotive Battery(UC)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:55",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "045",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_UC",
+     "div": "81_UC",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81_UC",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_UC",
+       "text": "81_UC Automotive Battery(UC)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "046",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_UC",
+     "div": "81_UC",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81_UC",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_UC",
+       "text": "81_UC Automotive Battery(UC)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 42,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "047",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HM",
+     "div": "81_HM",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81_HM",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HM",
+       "text": "81_HM Automotive Battery(HM)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "048",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HM",
+     "div": "81_HM",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81_HM",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HM",
+       "text": "81_HM Automotive Battery(HM)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "049",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HM",
+     "div": "81_HM",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81_HM",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HM",
+       "text": "81_HM Automotive Battery(HM)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "050",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_ST",
+     "div": "81_ST",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81_ST",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_ST",
+       "text": "81_ST Automotive Battery(ST)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "051",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_ST",
+     "div": "81_ST",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81_ST",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_ST",
+       "text": "81_ST Automotive Battery(ST)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "052",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_ST",
+     "div": "81_ST",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81_ST",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_ST",
+       "text": "81_ST Automotive Battery(ST)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "053",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HD",
+     "div": "81_HD",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81_HD",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HD",
+       "text": "81_HD Automotive Battery(HD)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "054",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HD",
+     "div": "81_HD",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81_HD",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HD",
+       "text": "81_HD Automotive Battery(HD)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "055",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HD",
+     "div": "81_HD",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81_HD",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HD",
+       "text": "81_HD Automotive Battery(HD)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 39,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "056",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HG",
+     "div": "81_HG",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HG",
+       "text": "81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "057",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HG",
+     "div": "81_HG",
+     "cond": {
+      "companyId": "MI00",
+      "divisionId": "81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "MI00",
+       "text": "LGES Michigan Inc."
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HG",
+       "text": "81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 40,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "058",
+     "kind": "div",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "81_HG",
+     "div": "81_HG",
+     "cond": {
+      "companyId": "NA00",
+      "divisionId": "81_HG",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "NA00",
+       "text": "LGES Battery (Nanjing)"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "81_HG",
+       "text": "81_HG Automotive Battery(HG)"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 41,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "059",
+     "kind": "key",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "",
+     "div": "40,81",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "40,81",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40,81",
+       "text": "40 Mobility & IT Battery, 81 Automotive Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 2,
+     "capped": false,
+     "ms": 51,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "060",
+     "kind": "key",
+     "changed": [
+      "divisionId"
+     ],
+     "value": "",
+     "div": "40,81,82",
+     "cond": {
+      "companyId": "HQ00",
+      "divisionId": "40,81,82",
+      "fromYyyymmdd": "20261201",
+      "toYyyymmdd": "20271128"
+     },
+     "ui": [
+      {
+       "label": "Company",
+       "arg": "companyId",
+       "code": "HQ00",
+       "text": "LG Energy Solution"
+      },
+      {
+       "label": "Div",
+       "arg": "divisionId",
+       "code": "40,81,82",
+       "text": "40 Mobility & IT Battery, 81 Automotive Battery, 82 ESS Battery"
+      },
+      {
+       "label": "",
+       "arg": "fromYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      },
+      {
+       "label": "",
+       "arg": "toYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 3,
+     "capped": false,
+     "ms": 52,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    }
+   ]
+  },
+  "calendar": {
+   "proc": "PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN",
+   "note": "",
+   "user": "minyonglee1",
+   "base_calls": 814,
+   "args_without_cand": [],
+   "by_cond": {},
+   "by_div": {},
+   "picks": {
+    "rows_0": null,
+    "rows_1": null,
+    "rows_2": null,
+    "rows_3": null,
+    "rows_5plus": "001",
+    "rows_1plus": "002",
+    "save_test": null
+   },
+   "measured": 3,
+   "unmeasured": 0,
+   "tried": [
+    {
+     "id": "001",
+     "kind": "base",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {
+      "endYyyymmdd": "20271128",
+      "startYyyymmdd": "20261201"
+     },
+     "ui": [
+      {
+       "label": "",
+       "arg": "endYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      },
+      {
+       "label": "",
+       "arg": "startYyyymmdd",
+       "code": "20261201",
+       "text": "20261201"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 435,
+     "capped": false,
+     "ms": 100,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "002",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {
+      "endYyyymmdd": "20271128",
+      "startYyyymmdd": "20211201"
+     },
+     "ui": [
+      {
+       "label": "",
+       "arg": "endYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      },
+      {
+       "label": "",
+       "arg": "startYyyymmdd",
+       "code": "20211201",
+       "text": "20211201"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1000,
+     "capped": true,
+     "ms": 117,
+     "note": "",
+     "at": "2026-12-02 07:51:56",
+     "user": "minyonglee1"
+    },
+    {
+     "id": "003",
+     "kind": "rec",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {
+      "endYyyymmdd": "20271128",
+      "startYyyymmdd": "20241201"
+     },
+     "ui": [
+      {
+       "label": "",
+       "arg": "endYyyymmdd",
+       "code": "20271128",
+       "text": "20271128"
+      },
+      {
+       "label": "",
+       "arg": "startYyyymmdd",
+       "code": "20241201",
+       "text": "20241201"
+      }
+     ],
+     "ui_ok": true,
+     "rows": 1000,
+     "capped": true,
+     "ms": 114,
+     "note": "",
+     "at": "2026-12-02 07:51:57",
+     "user": "minyonglee1"
+    }
+   ]
+  }
+ }
+}

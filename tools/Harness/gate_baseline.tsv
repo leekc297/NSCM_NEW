@@ -1,4 +1,4 @@
-# gate_baseline at=2026-11-30 09:55:10 scope=DB_ONLY n=2171
+# gate_baseline at=2026-12-02 04:20:02 scope=DB_ONLY n=2171
 7c96382057cfe34a58f5f888e569655b1129dbf6	features/admin/src/pages/api-management/ApiManagement.tsx
 81009d898eaf22768313d0dd4d7ee1e3873d2e66	features/admin/src/pages/api-management/components/ApiManagementForm.tsx
 17d46be54005b058aeaae52fdb07960ae4ac8493	features/admin/src/pages/batch-log/__asis-mapping__.md
@@ -984,7 +984,7 @@ f8ed2ba0d1ec80fc92005ff95940ff9131dff7cc	features/shipping/src/pages/shipment-lo
 422fac1f75e432a845c51841c27533bd90b151e5	features/shipping/src/pages/shipment-lot-size/index.ts
 9f53520e9b8da0f141cc226fec82a3165687a2a4	features/shipping/src/pages/shipment-lot-size/shipment-lot-size.constants.ts
 deb486a38471fa361094953adbe501f516312d8e	features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.module.scss
-41f47ae2943047c8e02570965f49e1330eccc985	features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx
+d534b7c3512b00b8bcc2c43b12df3da7db4c7728	features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx
 da54f1e0ae368d1ef80f880562bc53251b2db46e	features/shipping/src/pages/shipment-lot-size/shipment-lot-size.types.ts
 53a8419bb78d71d566cad36de1018925e0091213	features/shipping/src/pages/shipment-lot-size/useShipmentLotSizeStore.ts
 432bb9b9299bb1d4d1518191515f353ae1926f74	features/shipping/src/pages/shipment-lot-size/utils/shipmentLotSize.columns.ts
@@ -1006,7 +1006,7 @@ f7be108160ad46c6cb9fe6259f8f9f57a171be6b	features/shipping/src/pages/shipment-ma
 38c7949cac8bb127641da82abb40d2df04053679	features/shipping/src/pages/shipment-master-electrode/utils/shipmentMasterElectrodeColumns.ts
 494ff12679cbbd7197e5c54f2c9c99331419e842	features/shipping/src/pages/shipment-master-electrode/utils/shipmentMasterElectrodeEditLock.ts
 6ed911dd1f15f41d3bd3a477655cea8b9796d5a9	features/shipping/src/pages/shipment-model-pic/__asis-mapping__.md
-56f08a8ecbf20094a9ba21a3dec559384d2f8ec2	features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx
+6fc74919dc3f6dcc007e71d8d065c1319d4929f5	features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicForm.tsx
 247ea36f3bbfb3aeb3977164d6ccc2440f9c7521	features/shipping/src/pages/shipment-model-pic/components/ShipmentModelPicGrid.tsx
 08ee888f697bbe502638a8ba6f2103f18d0e332b	features/shipping/src/pages/shipment-model-pic/hooks/useShipmentModelPicValidation.ts
 d46d0f04db544fc4799bb5de79142c9a40717377	features/shipping/src/pages/shipment-model-pic/index.ts

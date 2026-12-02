@@ -1,0 +1,126 @@
+SELECT X.DIVISION_ID
+       , X.COMPANY_ID
+       , X.PLANT_ID
+       , X.SCM_SITE_ID
+       , X.ITEM_ID
+       , X.ITEM_ID_NICK_NAME
+       , X.ITEM_UOM
+       , X.ELECTRODE_TYPE
+       , X.PACKAGE_TYPE
+       , X.PACKAGE_TYPE_CODE
+       , X.DOM_EXP_TYPE
+       , X.FACTORY_ID
+       , X.FACTORY_NAME
+       , X.ELECTRODE_POST_OPER_CODE
+       , X.ELECTRODE_POST_OPER
+       , X.ELECTRODE_POST_OPER_LT
+       , X.PC_ROLL_LENGTH
+       , X.BOX_PER_CUT
+       , X.STEELCRATE_PER_CUT
+       , X.STEELRACK_PER_CUT
+       , X.MODEL_ID
+       , X.MODEL_ID_NICK_NAME
+       , X.CELL_TYPE_GROUP_CODE
+       , X.CELL_TYPE
+       , X.LANE
+       , X.UOM_CONVERT_IN_TACT_TIME
+       , X.UOM_CONVERT
+       , X.CONVERT_QTY_CELL
+       , 1 / (X.UOM_CONVERT * X.CONVERT_QTY_CELL)  AS METER_PER_CELL
+       , X.UOM_CONVERT * X.CONVERT_QTY_CELL        AS CELL_PER_METER
+       , 1 / X.UOM_CONVERT                         AS CONVERT_TO_PCM
+       , 1 / X.UOM_CONVERT / X.LANE                AS CONVERT_TO_JRM
+       , NVL(CASE WHEN X.ITEM_UOM = 'M' THEN X.UOM_CONVERT * X.CONVERT_QTY_CELL
+                  ELSE 1 / X.CONVERT_QTY_CELL END, 1)  AS CONVERT_TO_CELL
+       , NVL(CASE WHEN X.ITEM_UOM = 'M' THEN X.UOM_CONVERT * X.CONVERT_QTY_CELL / X.PC_ROLL_LENGTH * (1 / (X.UOM_CONVERT * X.CONVERT_QTY_CELL)) / X.LANE
+                  ELSE 1 / (X.PC_ROLL_LENGTH * X.LANE) END, 1)  AS CONVERT_TO_PC_ROLL_LENGTH
+       , X.ASSY_DIVISION_ID
+       , X.ASSY_SCM_SITE_ID
+    FROM (SELECT S.DIVISION_ID
+               , S.SCM_SITE_ID
+               , S.ITEM_ID
+               , MAX(MS.COMPANY_ID)              AS COMPANY_ID
+               , MAX(MS.PLANT_ID)                AS PLANT_ID
+               , MAX(U.ITEM_UOM)                 AS ITEM_UOM
+               , MAX(F.NICK_NAME)                AS ITEM_ID_NICK_NAME
+               , MAX(F.ELECTRODE_TYPE)           AS ELECTRODE_TYPE
+               , MAX(F.CELL_ITEM_ID)             AS MODEL_ID
+               , MAX(CF.NICK_NAME)               AS MODEL_ID_NICK_NAME
+               , MAX(CF.CELL_TYPE_GROUP_CODE)    AS CELL_TYPE_GROUP_CODE
+               , MAX(LC.SEGMENT2)                AS CELL_TYPE
+               , MIN(CASE WHEN T.ITEM_UOM = 'EA' THEN NVL(T.UOM_CONVERT_VALUE, 1.0) ELSE 1.0 END)  AS UOM_CONVERT
+               , MIN(T.UOM_CONVERT_VALUE)        AS UOM_CONVERT_IN_TACT_TIME
+               , CASE WHEN MIN(NVL(TO_NUMBER(T.ATTRIBUTE1), 1) / NVL(TO_NUMBER(L.ATTRIBUTE1), 1)) = 0 THEN 1
+                      ELSE MIN(NVL(TO_NUMBER(T.ATTRIBUTE1), 1) / NVL(TO_NUMBER(L.ATTRIBUTE1), 1)) END  AS LANE
+               , MIN(CASE WHEN F.CONVERT_QTY_CELL = 0 THEN 1 ELSE F.CONVERT_QTY_CELL END)  AS CONVERT_QTY_CELL
+               , MIN(CASE WHEN NVL(M.PC_ROLL_LENGTH, 1) = 0 THEN 1 ELSE NVL(M.PC_ROLL_LENGTH, 1) END)  AS PC_ROLL_LENGTH
+               , MIN(M.PC_ROLL_LENGTH)           AS PC_ROLL_LENGTH_ORG
+               , MAX(M.DOM_EXP_TYPE_CODE)        AS DOM_EXP_TYPE
+               , MAX(M.PACKAGE_TYPE_CODE)        AS PACKAGE_TYPE_CODE
+               , MAX(LP.SEGMENT2)                AS PACKAGE_TYPE
+               , MAX(M.FACTORY_ID)               AS FACTORY_ID
+               , MAX(B.FACTORY_NAME)             AS FACTORY_NAME
+               , MAX(M.ELECTRODE_POST_OPER_CODE) AS ELECTRODE_POST_OPER_CODE
+               , MAX(LO.SEGMENT4)                AS ELECTRODE_POST_OPER
+               , MAX(LO.SEGMENT5)                AS ELECTRODE_POST_OPER_LT
+               , MAX(M.BOX_PER_CUT)              AS BOX_PER_CUT
+               , MAX(M.STEELCRATE_PER_CUT)       AS STEELCRATE_PER_CUT
+               , MAX(M.STEELRACK_PER_CUT)        AS STEELRACK_PER_CUT
+               , MAX(LS.DIVISION_ID)             AS ASSY_DIVISION_ID
+               , MAX(LS.SCM_SITE_ID)             AS ASSY_SCM_SITE_ID
+            FROM SCM_MST_SITE_ITEM S
+            JOIN SCP_MST_FINAL_ITEM F
+              ON F.DIVISION_ID = S.DIVISION_ID
+             AND F.ITEM_ID     = S.ITEM_ID
+             AND F.OPERATION_GROUP = 'E'
+            JOIN (SELECT DISTINCT DIVISION_ID, ITEM_ID, ITEM_UOM FROM SCM_MST_ITEM_SN) U
+              ON U.DIVISION_ID = F.DIVISION_ID
+             AND U.ITEM_ID     = F.ITEM_ID
+            JOIN SCP_MST_FINAL_ITEM CF
+              ON 1 = 1
+             AND CF.ITEM_ID = F.CELL_ITEM_ID
+            JOIN SCM_MST_SITE MS
+              ON MS.DIVISION_ID = S.DIVISION_ID
+             AND MS.SCM_SITE_ID = S.SCM_SITE_ID
+             AND MS.SITE_TYPE   = 'PLANT'
+
+            LEFT OUTER JOIN SCM_ADM_LOOKUP_MASTER_DETAIL LC
+              ON LC.LOOKUP_TYPE = 'CELL_TYPE_GROUP_CODE'
+             AND LC.SEGMENT1    = CF.CELL_TYPE_GROUP_CODE
+            LEFT OUTER JOIN SCP_MST_TACT_TIME T
+              ON T.DIVISION_ID   = S.DIVISION_ID
+             AND T.PLANT_SITE_ID = S.SCM_SITE_ID
+             AND T.ITEM_ID       = S.ITEM_ID
+            LEFT OUTER JOIN SCM_ADM_LOOKUP_MASTER_DETAIL L
+              ON L.LOOKUP_TYPE = 'ELECTRODE_LINE_WIDE_RATE'
+             AND L.SEGMENT1    = T.PLANT_SITE_ID
+             AND L.SEGMENT4    = T.LINE_ID
+            LEFT OUTER JOIN SSP_MST_SHIP_MASTER_EE M
+              ON M.DIVISION_ID = S.DIVISION_ID
+             AND M.SCM_SITE_ID = S.SCM_SITE_ID
+             AND M.ITEM_ID     = S.ITEM_ID
+            LEFT OUTER JOIN SCM_ADM_LOOKUP_MASTER_DETAIL LP
+              ON LP.LOOKUP_TYPE = 'ELECTRODE_PACKAGE_TYPE'
+             AND LP.SEGMENT1    = M.PACKAGE_TYPE_CODE
+            LEFT OUTER JOIN SCM_MST_FACTORY_SN B
+              ON B.COMPANY_ID  = MS.COMPANY_ID
+             AND B.PLANT_ID    = MS.PLANT_ID
+             AND B.DIVISION_ID = M.DIVISION_ID
+             AND B.FACTORY_ID  = M.FACTORY_ID
+            LEFT OUTER JOIN SCM_ADM_LOOKUP_MASTER_DETAIL LO
+              ON LO.LOOKUP_TYPE = 'ELECTRODE_POST_OPER_CODE'
+             AND LO.SEGMENT1    = M.DIVISION_ID
+             AND LO.SEGMENT2    = M.ELECTRODE_POST_OPER_CODE
+            LEFT OUTER JOIN SCM_ADM_LOOKUP_MASTER_DETAIL LA
+              ON LA.LOOKUP_TYPE = 'ELECTRODE_ASSY_PLANT_MAPPING'
+             AND LA.SEGMENT3    = MS.DIVISION_ID
+             AND LA.SEGMENT4    = MS.PLANT_ID
+             AND LA.VALID_YN    = 'Y'
+            LEFT OUTER JOIN SCM_MST_SITE LS
+              ON LS.DIVISION_ID = LA.SEGMENT1
+             AND LS.PLANT_ID    = LA.SEGMENT2
+             AND LS.SITE_TYPE   = 'PLANT'
+             AND LS.OPERATION_GROUP = 'A'
+           GROUP BY S.DIVISION_ID
+                  , S.SCM_SITE_ID
+                  , S.ITEM_ID) X

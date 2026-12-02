@@ -1,0 +1,10 @@
+{"t":1796024645399,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 내용 검사: 빠진 항목, 근거, 문장 규칙 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py check SYS0017 --part design\n","cls":"cmd"}}
+{"t":1796024647271,"m":{"type":"out","stream":"task","text":"== SYS0017 design 검사: 고칠 것 0건 (AS-IS 항목 83, TO-BE 항목 92)\n","cls":""}}
+{"t":1796024647278,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T16-44-05_SYS0017_181_UI____________________________.log\n","cls":"ok"}}
+{"t":1796024647464,"m":{"type":"fb","state":"step","id":40,"no":6,"status":"OK","code":0,"sec":2,"repairs":0}}
+{"t":1796024647471,"m":{"type":"out","stream":"task","text":"✅ [6/7] 설계 내용 검사 — OK (exit 0) · 2s\n","cls":"ok"}}
+{"t":1796024647473,"m":{"type":"out","stream":"task","text":"\n── [7/7] UI 설계서 Excel\n","cls":"cmd"}}
+{"t":1796024647477,"m":{"type":"fb","state":"step","id":40,"no":7,"status":"RUN"}}
+{"t":1796024647500,"m":{"type":"out","stream":"task","text":"▶ UI 설계서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build SYS0017 --part design\n","cls":"cmd"}}
+{"t":1796024648146,"m":{"type":"out","stream":"task","text":"== SYS0017 design 검사: 고칠 것 0건 (AS-IS 항목 83, TO-BE 항목 92)\n","cls":""}}
+{"t":1796024648815,"m":{"type":"out","stream":"task","text":"[OK] Doc/화면설계서/SYS0017_MailSetup_UI설계서_v1.0.xlsx (시트 9개, 268KB)\n","cls":""}}

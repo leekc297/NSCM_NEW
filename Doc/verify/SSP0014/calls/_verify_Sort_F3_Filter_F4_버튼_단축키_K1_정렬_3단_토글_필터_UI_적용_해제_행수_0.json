@@ -6,10 +6,10 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 320,
-  "at": "2026-11-24T18:10:26.560Z",
-  "user": "minyonglee1",
+  "rows": 8615,
+  "dur": 303,
+  "at": "2026-12-01T11:30:59.750Z",
+  "user": "hwayoung.lim",
   "test": "Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용/해제 행수"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 384,
-  "at": "2026-11-24T18:10:29.920Z",
-  "user": "minyonglee1",
+  "dur": 355,
+  "at": "2026-12-01T11:31:03.146Z",
+  "user": "hwayoung.lim",
   "test": "Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용/해제 행수"
  }
 ]

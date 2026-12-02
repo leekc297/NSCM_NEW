@@ -1,0 +1,171 @@
+{
+  "id": "20261130215843_VISION_2",
+  "at": "2026-11-30T21:58:43+09:00",
+  "ms": 1796043523529,
+  "source": "vision",
+  "status": "applied",
+  "sig": "컨설팅 컨설팅 대기 기록 consult.wait 을 사유가 바뀔 때와 n분마다만 남김",
+  "title": "컨설팅: 컨설팅 대기 기록(consult.wait)을 사유가 바뀔 때와 5분마다만 남김",
+  "evidence": "events.jsonl consult.wait 34줄. 21:45:56~21:49:59 은 같은 사유 '에이전트가 다른 일 중'이 약 20초마다 기록됨. orch-consult.js:148-151 이 시도마다 cev 를 부름. orch-usercheck.js:881(U33)은 요청 뒤 3분 안의 대기, 시작, 끝 기록 유무만 봄",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "before_after": "전: 20초마다 1줄. 후: 처음 대기 1줄, 사유가 바뀔 때 1줄, 같은 사유면 5분마다 1줄. onDone waiting 호출과 화면의 대기 표시는 그대로. U33 판정에 필요한 첫 대기 기록은 유지",
+  "verify": "반영할 때: t_consult_wait.js(첫 기록 1, 같은 사유 반복 0, 사유 변경 1, 5분 뒤 1), t_u33_consult.js ALL PASS, node tools/VibeManager/test/run_all.js tools/VibeManager, node --check. 반영 뒤 확인: 다음 컨설팅 대기 구간의 줄 수",
+  "rollback": "orch-consult.js 를 .bak 사본으로 되돌리고 t_consult_wait.js 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T08:21:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T08:21:48+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 9개 더함: tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_json_retry.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_orch_consult.js, tools/VibeManager/test/t_orch_consult_roles.js, tools/VibeManager/test/t_orch_proptarget.js"
+    },
+    {
+      "at": "2026-12-01T08:23:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0821"
+    },
+    {
+      "at": "2026-12-01T08:23:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-consult.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v1 반영할 때: t_consult_wait.js(첫 기록 1, 같은 사유 반복 0, 사유 변경 1, 5분 뒤 1), t_u33_consult.js ALL PASS, node tools/VibeManager/test/ru (run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 1회 실행). 나머지는 실행함: node ) / v2 반영 뒤 확인: 다음 컨설팅 대기 구간의 줄 수 (설치 폴더 반영과 다음 컨설팅 대기 발생이 필요함. 기준값: 반영 전 events.jsonl 에서 consu)"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 2건. 2026-12-01 08:25:37~08:25:46 반영 뒤, 08:24:27~08:25:28 반영 전. t_consult_wait: 'exit 1 PASS 4 | SOME FAIL' → 'exit 0 PASS 9 | ALL PASS'. 같은 사유 15회 기록 15줄 → 1줄, 사유 변경 6줄 → 2줄, 16회(300초) 16줄 → 2줄, 31회(600초) 31줄 → 3줄. t_u33_consult 'exit 0 PASS 9 | ALL PASS' → 같음. t_orch_consult 14, t_orch_consult_roles 12 · 변경 10개 파일 · 대상 목록 밖 변경 1개: Doc/verify/SCP0005/ledger_diff.json",
+      "log": ".vibe\\logs\\2026-12-01T08-23-38_20261130215843VISION2_claude_orch.log",
+      "sec": 144,
+      "costUsd": 0.9559987999999999,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "scripts/rules/build_router.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-consult.js",
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "tools/VibeManager/test/t_consult_wait.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T09:00:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T08:59:55+09:00"
+    }
+  ],
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796080900394,
+  "autoFp": "03c06b2b3e",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_consult_roles.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_u33_consult.js"
+  ],
+  "applyStartMs": 1796081018137,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "반영할 때: t_consult_wait.js(첫 기록 1, 같은 사유 반복 0, 사유 변경 1, 5분 뒤 1), t_u33_consult.js ALL PASS, node tools/VibeManager/test/run_all.js tools/VibeManager, node --check.",
+      "why": "run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 1회 실행). 나머지는 실행함: node --check 통과(orch-consult.js, t_consult_wait.js), t_consult_wait.js 반영 전 PASS 4 FAIL 5(SOME FAIL) → 반영 뒤 PASS 9 FAIL 0(ALL PASS): 첫 기록 1, 같은 사",
+      "status": "open",
+      "at": "2026-12-01T08:26:07+09:00"
+    },
+    {
+      "n": 2,
+      "text": "반영 뒤 확인: 다음 컨설팅 대기 구간의 줄 수",
+      "why": "설치 폴더 반영과 다음 컨설팅 대기 발생이 필요함. 기준값: 반영 전 events.jsonl 에서 consult.wait 문자열이 든 줄 87(2026-12-01 08:24:27)",
+      "status": "open",
+      "at": "2026-12-01T08:26:07+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T08:26:07+09:00",
+    "verified": true,
+    "text": "실행 못 함 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0821",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-consult.js"
+  ],
+  "appliedMs": 1796082100078,
+  "synced": [
+    "orch-consult.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 1회 실행). 나머지는 실행함: node --check 통과(orch-consult.js, t_consult_wait.js), t_consult_wait.js 반영 전 PASS 4 FAIL 5(SOME FAIL) → 반영 뒤 PASS 9 FAIL 0(ALL PASS): 첫 기록 1, 같은 사유 15회 1줄, 사유 변경 2줄, 5분 뒤 2줄. t_u33_consult.js 반영 전 ALL PASS(9) → 반영 뒤 ALL PASS(9)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "설치 폴더 반영과 다음 컨설팅 대기 발생이 필요함. 기준값: 반영 전 events.jsonl 에서 consult.wait 문자열이 든 줄 87(2026-12-01 08:24:27)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-consult.js",
+      "tools/VibeManager/test/t_consult_wait.js"
+    ],
+    "verify_result": "2026-12-01 08:25:37~08:25:46 반영 뒤, 08:24:27~08:25:28 반영 전. t_consult_wait: 'exit 1 PASS 4 | SOME FAIL' → 'exit 0 PASS 9 | ALL PASS'. 같은 사유 15회 기록 15줄 → 1줄, 사유 변경 6줄 → 2줄, 16회(300초) 16줄 → 2줄, 31회(600초) 31줄 → 3줄. t_u33_consult 'exit 0 PASS 9 | ALL PASS' → 같음. t_orch_consult 14, t_orch_consult_roles 12, t_fs_retry 25, t_json_retry 14, t_orch_afterwork 11, t_orch_proptarget 23, t_preflight_newfile 14, t_orch_usercheck 258 전후 ALL PASS. node --check 출력 'check-ok'. python tools/Docs/doc_style.py: 'orch-consult.js | 문장 56 | 위반 0' → 같음, 't_consult_wait.js | 문장 12 | 위반 0'. orch-consult.js CR 0 → 0, LF 189 → 191, 0x08 0건(반영 뒤). run_all.js 미실행",
+    "note": "targets 의 기존 시험 9개는 고칠 곳이 없어 수정하지 않음. AI 주간 한도 사유(L.why) 문구가 시도마다 바뀌는지는 미확인이며, 바뀌면 사유 변경으로 1줄씩 남음. 실행 보조 파일 C:/Users/LG/AppData/Local/Temp/cw_run.py(저장소 밖)를 만들어 썼고 지우지 않음"
+  },
+  "snap": "prop_20261130215843_VISION_2",
+  "effectiveMs": 1796083195884,
+  "effectiveAt": "2026-12-01T08:59:55+09:00"
+}

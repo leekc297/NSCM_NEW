@@ -1,0 +1,67 @@
+{
+ "id": "DMF0006",
+ "name": "Customer Model Mapping",
+ "menuPath": "Demand > Demand Master > Customer Model Mapping",
+ "route": "demand/demand-master/customer-model-mapping",
+ "asisId": "DMF0006",
+ "asisWhy": "화면 대응표 map_screen.csv",
+ "author": "조재훈",
+ "date": "2026-11-30",
+ "at": "2026-11-30 11:56",
+ "fp": "a6d749bd0add03cf",
+ "captures": [
+  {
+   "file": "captures/DMF0006.png",
+   "from": "Doc/UserManual/DM/captures/DMF0006.png"
+  }
+ ],
+ "pageFiles": [
+  "nscm-fe/features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.module.scss",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/components/CustomerModelMappingForm.tsx",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/components/CustomerModelMappingGrid.tsx",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/customer-model-mapping.constants.ts",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/customer-model-mapping.duplicateCheck.ts",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/customer-model-mapping.gridCombos.ts",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/customer-model-mapping.types.ts",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/CustomerModelMapping.tsx",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/index.ts",
+  "nscm-fe/features/master/src/pages/customer-model-mapping/useCustomerModelMappingStore.ts"
+ ],
+ "pageDir": "",
+ "docs": [
+  "Doc/asisfacts/screens/DMF0006/DMF0006_summary.md",
+  "Doc/asislive/DMF0006/latest.json",
+  "Doc/verify/DMF0006/mapping_trace.csv"
+ ],
+ "procFiles": [
+  "Doc/UIDesign/DMF0006/facts/procs/PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA.sql",
+  "Doc/UIDesign/DMF0006/facts/procs/PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA.sql",
+  "Doc/UIDesign/DMF0006/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+  "Doc/UIDesign/DMF0006/facts/procs/PKG_DMF0006.P_PR_DM_MST_CUSTOMER_MODEL_MAPPING_HIST.sql",
+  "Doc/UIDesign/DMF0006/facts/procs/PKG_SCM_USER_MNU.PR_SCM_EDIT_YN.sql"
+ ],
+ "manual": [
+  "Doc/UserManual/DM/content/DMF0006.json"
+ ],
+ "previousContent": "",
+ "asisCounts": {
+  "C": 13,
+  "E": 13,
+  "S": 6,
+  "B": 6,
+  "P": 2,
+  "M": 6,
+  "L": 30
+ },
+ "tobeCounts": {
+  "W": 2,
+  "B": 4,
+  "G": 1,
+  "M": 2,
+  "E": 14,
+  "P": 2,
+  "R": 3
+ },
+ "wiring": 2,
+ "noSource": []
+}

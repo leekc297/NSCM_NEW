@@ -1,0 +1,257 @@
+{
+  "id": "20261130104052_SELF",
+  "at": "2026-11-30T10:40:52+09:00",
+  "ms": 1796002852834,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|클릭으로여는divlindataincndatagon",
+  "title": "사용자 지시 R282 같은 문제: tools/VibeManager/orchestra.js:677 클릭으로 여는 div, li(677 data-inc, 684·1108·1184 data-go, 743 data-kc, 802 data-pk, 999 data-sp",
+  "evidence": "규칙 R282 \"웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임\" (원래 지시 2026-11-30 09:00 \"계속 개선항목 찾아서 진행\") · tools/VibeManager/orchestra.js:677 return '<div class=\"nr\" data-inc=\"'+esc(x.id)+'\" title=\"'+esc(x.id)+'\">",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "각 요소에 tabindex=\"0\" role=\"button\" 을 붙이고 target 이 그 요소일 때만 Enter, Space 로 click 하는 공용 keydown 1곳을 둠. .nr, .kpi[data-go], .tle, .hc-it, .a-go 에 :focus-visible 테두리를 넣음. innerHTML 로 다시 그린 뒤 같은 data-* 값 요소에 focus 를 되돌림(jobs.js cardRefocus 방식)",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T10:46:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T10:52:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 53개 파일 통과, 시험 138/138개 파일 통과(PASS 2575, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261130_self1046"
+    },
+    {
+      "at": "2026-11-30T10:52:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T11:19:04+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 17개(orchestra.js AI 편집 28건만 되돌림(반영 전과 같음) / t_webview_syntax.js AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-11-30T13:33:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T13:33:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2658, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:32:25), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261130_self1333"
+    },
+    {
+      "at": "2026-11-30T13:33:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 13:37:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130133725_SELF"
+    },
+    {
+      "at": "2026-11-30T13:49:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2670, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-11-30T13:49:02+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/te (run_all.js 전체 시험은 동시 반영 안의 편집이 섞여 실행 금지 지시에 따라 실행하지 않음(VMO 게)"
+    },
+    {
+      "at": "2026-11-30T13:49:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전(13:33:58): node --check SYNTAX_OK, t_webview_syntax.js ALL PASS(R282 검사 없음), doc_style orchestra.js 위반 1 → 반영 뒤(13:36:51): node --check SYNTAX_OK, t_webview_syntax.js ALL PASS, 'PASS orchestra R282: 클릭 칸 9곳 tabindex, role  9', 'PASS orchestra R282: :focus-visible 테두리 5종', 'PASS orchestra R282:  · 변경 46개 파일 · 대상 목록 밖 변경 41개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Harness/gate_baseline.tsv, Doc/UIDesign/DMF0042/content/analysis.json, Doc/UIDesign/DMF0043/content/analysis.json",
+      "log": ".vibe\\logs\\2026-11-30T13-33-27_20261130104052SELF_claude_orch.log",
+      "sec": 232,
+      "costUsd": 1.6668279,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_ccwork.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "Doc/UIDesign/DMF0042/content/analysis.json",
+        "Doc/UIDesign/DMF0043/content/analysis.json",
+        "Doc/UIDesign/DMF0043_01/_inputs.json",
+        "Doc/UIDesign/DMF0043_01/_run_view.py",
+        "Doc/UIDesign/DMF0043_01/captures/DMF0043_01.png",
+        "Doc/UIDesign/DMF0043_01/content/_fp.json",
+        "Doc/UIDesign/DMF0043_01/content/analysis.json",
+        "Doc/UIDesign/DMF0043_01/content/design.json",
+        "Doc/UIDesign/DMF0043_01/facts/asis_diff.csv",
+        "Doc/UIDesign/DMF0043_01/facts/asis_items.csv",
+        "Doc/UIDesign/DMF0043_01/facts/auth.csv",
+        "Doc/UIDesign/DMF0043_01/facts/calls.csv",
+        "Doc/UIDesign/DMF0043_01/facts/grid.csv",
+        "Doc/UIDesign/DMF0043_01/facts/measures.csv",
+        "Doc/UIDesign/DMF0043_01/facts/procs/DMF0002_GET_TITLESET_POPUP.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_CONTRIBUTION_SALES_LIST.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_DMF0043.P_DMF0043_GET_SALES_LIST_SPREAD_TITLE.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PKG_SCM_USER_MNU.PR_SCM_EDIT_YN.sql",
+        "Doc/UIDesign/DMF0043_01/facts/procs/PR_SCM_SYS_LOG_BATCH.sql",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_asis_refs.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_controls.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_endpoints.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_events.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_files.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_grid_columns.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_items.csv",
+        "Doc/UIDesign/DMF0043_01/facts/tobe_messages.csv",
+        "Doc/UIDesign/DMF0043_01/facts/wiring.csv",
+        "Doc/UIDesign/DMF0043_01/marked/DMF0043_01.png",
+        "Doc/UIDesign/DMF0043_01/plan.json",
+        "Doc/gen/DMF0042/FULLRUN.md",
+        "Doc/gen/DMF0043/FULLRUN.md",
+        "Doc/화면분석서/DMF0042_BusinessPlan_분석서_v1.0.xlsx",
+        "Doc/화면분석서/DMF0043_01_ContributionSales_분석서_v1.0.xlsx",
+        "Doc/화면분석서/DMF0043_ContributionRateReg_분석서_v1.0.xlsx"
+      ]
+    },
+    {
+      "at": "2026-11-30T16:55:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-11-30T16:55:03+09:00"
+    },
+    {
+      "at": "2026-11-30T17:05:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-11-30T13:48:58+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "plain": {
+    "what": "웹뷰에서 클릭으로 여는 링크, 카드, 단추 역할 요소는 키보드(Tab 초점, Enter, Space)로도 열리고, 다시 그린 뒤 초점이 있던 요소에 초점을 다시 두며 초점 테두리를 보임 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R282|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796013182531,
+  "autoFp": "3dcd155940",
+  "applyStartMs": 1796013206981,
+  "interrupted": true,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "run_all.js 전체 시험은 동시 반영 안의 편집이 섞여 실행 금지 지시에 따라 실행하지 않음(VMO 게이트가 실행). 실행한 부분: node --check tools/VibeManager/orchestra.js → SYNTAX_OK, node tools/VibeManager/test/t_webview_syntax.js → ALL PASS(R282 검사",
+      "status": "closed",
+      "at": "2026-11-30T13:37:26+09:00",
+      "closedAt": "2026-11-30T17:05:05+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-11-30T13:48:58+09:00 게이트 S2 ok:0(시험 실패 0), S1 ok:0"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-11-30T13:37:26+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 54개 파일 통과, 시험 140/140개 파일 통과(PASS 2670, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261130_self1333",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796014142242,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "run_all.js 전체 시험은 동시 반영 안의 편집이 섞여 실행 금지 지시에 따라 실행하지 않음(VMO 게이트가 실행). 실행한 부분: node --check tools/VibeManager/orchestra.js → SYNTAX_OK, node tools/VibeManager/test/t_webview_syntax.js → ALL PASS(R282 검사 5건 PASS 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_webview_syntax.js"
+    ],
+    "verify_result": "반영 전(13:33:58): node --check SYNTAX_OK, t_webview_syntax.js ALL PASS(R282 검사 없음), doc_style orchestra.js 위반 1 → 반영 뒤(13:36:51): node --check SYNTAX_OK, t_webview_syntax.js ALL PASS, 'PASS orchestra R282: 클릭 칸 9곳 tabindex, role  9', 'PASS orchestra R282: :focus-visible 테두리 5종', 'PASS orchestra R282: Enter, Space 만 클릭, 누르고 있으면 1번, 안쪽 요소는 기본 동작 2 / 1,1,1,0,0,0,0', 'PASS orchestra R282: 다시 그린 뒤 초점 되돌림(값, 글자, 순번 · 없는 칸, 창 초점 없음, 상자 밖은 옮기지 않음) [0,2,1,-1,-1,null]', 'PASS orchestra R282: 다시 그리는 상자 8곳 초점 기억', doc_style 'orchestra.js | 문장 93 | 위반 1 | 추상어 1 | 표지 3'. 13:36~13:37 targets 시험 14개 파일(t_claude_usage, t_orch_ccwork, t_orch_errlog, t_orch_history, t_orch_history_kind, t_orch_inc_time, t_orch_ladder_card, t_orch_ladder_recur_time, t_orch_plans, t_orch_unv, t_orch_userrule, t_vision_history, t_webview_kit, t_webview_theme_sel) 각각 ALL PASS. 이 14개의 반영 전 값은 개별로 재지 못함(셸 변수 명령 차단). VMO 반영 전 게이트 기록은 140/140개 파일 통과(PASS 2658, FAIL 0). t_orch_usercheck.js 는 동시 반영 안의 대상이라 반영 뒤 실행하지 않음. orchestra.js CRLF 유지",
+    "note": "실제 웹뷰 키보드 동작은 미확인(창 다시 로드 뒤 확인). 검증은 모의 요소 실행까지. targets 중 t_webview_syntax.js 만 고침",
+    "followups": [
+      {
+        "title": "orchestra.js 의 기간, 방식 선택 칩(.kchip)과 규칙별, 출처별 막대(.hb)도 키보드로 고를 수 없음",
+        "evidence": "tlBar 의 span.kchip data-ch, paintInc 의 div.hb data-kr, paintProp 의 div.hb data-ps 는 클릭으로만 동작하고 tabindex 가 없음. 승인된 테두리 목록(.nr, .kpi[data-go], .tle, .hc-it, .a-go) 밖이라 고치지 않음",
+        "targets": [
+          "tools/VibeManager/orchestra.js",
+          "tools/VibeManager/test/t_webview_syntax.js"
+        ],
+        "before_after": "클릭만 → tabindex=\"0\" role=\"button\" 추가, KB_SEL 에 .kchip[data-ch], .hb 추가, kbKey 에 ch, kr, ps 추가, :focus-visible 테두리, tlBar 의 칩 다시 그리기에 kbGet, kbBack 적용",
+        "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js",
+        "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130104052_SELF",
+  "effectiveMs": 1796025303045,
+  "effectiveAt": "2026-11-30T16:55:03+09:00"
+}

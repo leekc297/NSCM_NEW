@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2019,
-  "at": "2026-11-27T03:04:16.795Z",
-  "user": "minyonglee1",
+  "dur": 1383,
+  "at": "2026-11-30T13:21:48.616Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2048,
-  "at": "2026-11-27T03:04:25.276Z",
-  "user": "minyonglee1",
+  "dur": 1380,
+  "at": "2026-11-30T13:21:55.433Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 812,
-  "at": "2026-11-27T03:04:27.766Z",
-  "user": "minyonglee1",
+  "dur": 611,
+  "at": "2026-11-30T13:21:57.654Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1898,
-  "at": "2026-11-27T03:04:40.231Z",
-  "user": "minyonglee1",
+  "dur": 1419,
+  "at": "2026-11-30T13:22:06.833Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 833,
-  "at": "2026-11-27T03:04:42.744Z",
-  "user": "minyonglee1",
+  "dur": 517,
+  "at": "2026-11-30T13:22:09.106Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1973,
-  "at": "2026-11-27T03:04:54.481Z",
-  "user": "minyonglee1",
+  "dur": 1401,
+  "at": "2026-11-30T13:22:17.624Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 788,
-  "at": "2026-11-27T03:04:57.036Z",
-  "user": "minyonglee1",
+  "dur": 480,
+  "at": "2026-11-30T13:22:19.838Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -98,9 +98,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1966,
-  "at": "2026-11-27T03:05:09.543Z",
-  "user": "minyonglee1",
+  "dur": 1338,
+  "at": "2026-11-30T13:22:28.970Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -111,9 +111,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 880,
-  "at": "2026-11-27T03:05:12.191Z",
-  "user": "minyonglee1",
+  "dur": 517,
+  "at": "2026-11-30T13:22:31.213Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -124,9 +124,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1928,
-  "at": "2026-11-27T03:05:24.339Z",
-  "user": "minyonglee1",
+  "dur": 1502,
+  "at": "2026-11-30T13:22:40.869Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -137,9 +137,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 840,
-  "at": "2026-11-27T03:05:26.906Z",
-  "user": "minyonglee1",
+  "dur": 540,
+  "at": "2026-11-30T13:22:43.171Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -150,9 +150,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2116,
-  "at": "2026-11-27T03:05:38.958Z",
-  "user": "minyonglee1",
+  "dur": 1532,
+  "at": "2026-11-30T13:22:52.051Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -163,9 +163,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 824,
-  "at": "2026-11-27T03:05:41.518Z",
-  "user": "minyonglee1",
+  "dur": 527,
+  "at": "2026-11-30T13:22:54.414Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -176,9 +176,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1854,
-  "at": "2026-11-27T03:05:54.388Z",
-  "user": "minyonglee1",
+  "dur": 1405,
+  "at": "2026-11-30T13:23:03.707Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -189,9 +189,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 803,
-  "at": "2026-11-27T03:05:57.332Z",
-  "user": "minyonglee1",
+  "dur": 510,
+  "at": "2026-11-30T13:23:05.924Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -202,9 +202,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1905,
-  "at": "2026-11-27T03:06:09.774Z",
-  "user": "minyonglee1",
+  "dur": 1406,
+  "at": "2026-11-30T13:23:14.921Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -215,9 +215,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 669,
-  "at": "2026-11-27T03:06:12.169Z",
-  "user": "minyonglee1",
+  "dur": 477,
+  "at": "2026-11-30T13:23:17.184Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -228,9 +228,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2057,
-  "at": "2026-11-27T03:06:24.091Z",
-  "user": "minyonglee1",
+  "dur": 1490,
+  "at": "2026-11-30T13:23:25.788Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -241,9 +241,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 806,
-  "at": "2026-11-27T03:06:26.592Z",
-  "user": "minyonglee1",
+  "dur": 480,
+  "at": "2026-11-30T13:23:28.021Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -254,9 +254,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1849,
-  "at": "2026-11-27T03:06:39.023Z",
-  "user": "minyonglee1",
+  "dur": 1466,
+  "at": "2026-11-30T13:23:37.610Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -267,9 +267,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 774,
-  "at": "2026-11-27T03:06:42.029Z",
-  "user": "minyonglee1",
+  "dur": 565,
+  "at": "2026-11-30T13:23:40.028Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -280,9 +280,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1914,
-  "at": "2026-11-27T03:06:54.449Z",
-  "user": "minyonglee1",
+  "dur": 1384,
+  "at": "2026-11-30T13:23:49.071Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -293,9 +293,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 761,
-  "at": "2026-11-27T03:06:56.938Z",
-  "user": "minyonglee1",
+  "dur": 518,
+  "at": "2026-11-30T13:23:51.265Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -306,9 +306,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1917,
-  "at": "2026-11-27T03:07:08.892Z",
-  "user": "minyonglee1",
+  "dur": 2614,
+  "at": "2026-11-30T13:24:01.049Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -319,9 +319,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 730,
-  "at": "2026-11-27T03:07:11.953Z",
-  "user": "minyonglee1",
+  "dur": 619,
+  "at": "2026-11-30T13:24:02.284Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -332,9 +332,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1908,
-  "at": "2026-11-27T03:07:24.538Z",
-  "user": "minyonglee1",
+  "dur": 1576,
+  "at": "2026-11-30T13:24:11.882Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -345,9 +345,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 770,
-  "at": "2026-11-27T03:07:27.041Z",
-  "user": "minyonglee1",
+  "dur": 692,
+  "at": "2026-11-30T13:24:14.312Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -358,9 +358,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1874,
-  "at": "2026-11-27T03:07:39.393Z",
-  "user": "minyonglee1",
+  "dur": 1517,
+  "at": "2026-11-30T13:24:23.920Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -371,9 +371,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 766,
-  "at": "2026-11-27T03:07:42.434Z",
-  "user": "minyonglee1",
+  "dur": 648,
+  "at": "2026-11-30T13:24:26.395Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -384,9 +384,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1909,
-  "at": "2026-11-27T03:07:54.177Z",
-  "user": "minyonglee1",
+  "dur": 1368,
+  "at": "2026-11-30T13:24:35.890Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -397,9 +397,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 793,
-  "at": "2026-11-27T03:07:56.752Z",
-  "user": "minyonglee1",
+  "dur": 705,
+  "at": "2026-11-30T13:24:38.259Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -410,9 +410,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1842,
-  "at": "2026-11-27T03:08:08.973Z",
-  "user": "minyonglee1",
+  "dur": 1704,
+  "at": "2026-11-30T13:24:48.634Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -423,9 +423,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 1942,
-  "at": "2026-11-27T03:08:15.207Z",
-  "user": "minyonglee1",
+  "dur": 1984,
+  "at": "2026-11-30T13:24:53.760Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -436,9 +436,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 814,
-  "at": "2026-11-27T03:08:18.288Z",
-  "user": "minyonglee1",
+  "dur": 648,
+  "at": "2026-11-30T13:24:55.952Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -449,9 +449,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2199,
-  "at": "2026-11-27T03:08:26.247Z",
-  "user": "minyonglee1",
+  "dur": 1595,
+  "at": "2026-11-30T13:25:02.447Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -462,9 +462,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2150,
-  "at": "2026-11-27T03:08:27.650Z",
-  "user": "minyonglee1",
+  "dur": 1815,
+  "at": "2026-11-30T13:25:03.234Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  },
  {
@@ -475,9 +475,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2808,
-  "at": "2026-11-27T03:08:27.660Z",
-  "user": "minyonglee1",
+  "dur": 1989,
+  "at": "2026-11-30T13:25:03.235Z",
+  "user": "bindy122678",
   "test": "문서 시나리오 4/4"
  }
 ]

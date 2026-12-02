@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2288,
-  "at": "2026-11-27T02:11:14.952Z",
+  "dur": 1522,
+  "at": "2026-11-30T13:25:51.100Z",
   "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 1137,
-  "at": "2026-11-27T02:11:20.205Z",
+  "dur": 517,
+  "at": "2026-11-30T13:25:56.151Z",
   "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  }

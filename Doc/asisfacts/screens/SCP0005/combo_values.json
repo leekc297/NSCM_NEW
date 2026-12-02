@@ -1,6 +1,6 @@
 {
  "screen": "SCP0005",
- "generated": "2026-11-27 10:50:30",
+ "generated": "2026-11-30 22:13:45",
  "vars": {
   "dtTransMode": {
    "sp": "UP_FX_GetCommonDataList",

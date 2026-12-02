@@ -3,6 +3,7 @@
 AS-IS 실행 결과가 1순위 정답(사용자 원칙 11-06): 공통행 값 불일치 = DIFF(FAIL) · 단독행(건수) 차이 = 판정필요 · 비교 불가 = SKIP(미검증, 사유 명시).
 
   python tools/Harness/verify/diff_verify.py <ID>          # → Doc/verify/<ID>/diff/<proc>__<n>.md|.csv · diff_summary.csv
+  --force = AS-IS 시간 초과 기록(Doc/verify/<ID>/asis_timeout.json, 7일)과 같은 실행 앞 판정을 쓰지 않고 다시 실행 · --selftest = 자체 시험(DB 접속 없음)
 
 입력
   Doc/verify/<ID>/calls/*.json   E2E 가 포착한 모든 non-SAVE call-proc [{menu,sheet,btn,url,postData,status,rows,dur,at,user,test}] (없으면 a1_live.json 의 calls[] 폴백)
@@ -13,7 +14,7 @@ AS-IS 실행 결과가 1순위 정답(사용자 원칙 11-06): 공통행 값 불
               ERR(실행 오류) / SKIP(kind≠GET · 짝 없음 · UNRESOLVED 인자 — 사유에 인자명 전부)
 안전: AS-IS 접속은 dbconn 'asis' readOnly(write 미지정) · kind=GET 만 실행 · TO-BE 는 매 호출 finally rollback · commit 호출 0건
 """
-import csv, datetime, glob, hashlib, json, os, re, sys
+import csv, datetime, glob, hashlib, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -24,7 +25,117 @@ import dbconn, golden  # golden: run_asis/run_tobe/compare/KEYPROF/COLPROF/ORDER
 RULES = P('tools', 'Harness', 'rules')
 SUM_COLS = ['call_no', 'sheet', 'btn', 'asis_sp', 'tobe_proc', 'set', 'key_source', 'keys', 'asis_rows', 'tobe_rows', 'common', 'asis_only', 'tobe_only', 'cols_only_a', 'cols_only_t',
             'verdict', 'diff_cells', 'order', 'unresolved', 'params_asis', 'params_tobe', 'retry', 'note', 'md', 'measured_at']
+TM_COLS = ['run_at', 'call_no', 'asis_sp', 'asis_sec', 'asis_calls', 'tobe_sec', 'cmp_sec', 'verdict']
 csv.field_size_limit(10 ** 8)
+
+
+def timed(tm, seg, fn, *a, **kw):
+    """fn 을 부르고 걸린 초를 tm[seg] 에 더한다(예외가 나도 더함). AS-IS 는 호출 횟수도 센다"""
+    t0 = time.monotonic()
+    if seg == 'asis_sec':
+        tm['asis_calls'] = tm.get('asis_calls', 0) + 1
+    try:
+        return fn(*a, **kw)
+    finally:
+        tm[seg] = tm.get(seg, 0.0) + time.monotonic() - t0
+
+
+def write_timing(vd, run_at, row, tm):
+    """호출별 소요 1행을 Doc/verify/<ID>/diff_timing.csv 에 덧붙임(2026-12-02 VMO 20261202065118_SELF_2). diff 폴더는 실행 때 비우므로 밖에 둠. DB 를 부르지 않은 호출은 적지 않음. 쓰기 실패는 무시(판정 영향 없음)"""
+    if not tm.get('asis_calls'):
+        return
+    try:
+        p = os.path.join(vd, 'diff_timing.csv'); new = not os.path.exists(p) or os.path.getsize(p) == 0
+        with open(p, 'a', encoding='utf-8-sig', newline='') as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(TM_COLS)
+            w.writerow([run_at, row.get('call_no', ''), row.get('asis_sp', ''), round(tm.get('asis_sec', 0.0), 1), tm['asis_calls'], round(tm.get('tobe_sec', 0.0), 1), round(tm.get('cmp_sec', 0.0), 1), row.get('verdict', '')])
+    except (OSError, ValueError):
+        pass
+
+
+# 2026-12-02 VMO 20261202070654_SELF_2(SCP0028 #46, #48 AS-IS 시간 초과 300초씩, 실행마다 반복): 시간 초과를 Doc/verify/<ID>/asis_timeout.json 에 남기고 SP, 인자, 원문 지문이 같고 7일 안이면 다시 기다리지 않음(판정 ERR 은 같음)
+TMO_DAYS = 7
+TMO_RE = r'HYT00|Query timeout expired'
+TS_FMT = '%Y-%m-%d %H:%M:%S'
+CITE_COLS = ['key_source', 'keys', 'asis_rows', 'tobe_rows', 'common', 'asis_only', 'tobe_only', 'cols_only_a', 'cols_only_t', 'verdict', 'diff_cells', 'order', 'retry']
+
+
+class AsisTimeoutReuse(Exception):
+    """앞 실행의 시간 초과 기록을 다시 씀(AS-IS 를 부르지 않음)"""
+    def __init__(self, rec):
+        super().__init__(rec.get('err') or ''); self.rec = rec
+
+
+def args_key(*parts):
+    return hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False, default=str).encode('utf-8')).hexdigest()
+
+
+def fp_of(file_text, live_text):
+    """원문 지문 = 수집 파일(asis_sp_src) + 지금 AS-IS DB 원문. 둘 중 하나라도 없으면 ''(재사용, 기록 안 함)"""
+    return args_key(file_text, live_text) if file_text and live_text else ''
+
+
+def sp_fp(ca, sp):
+    try:
+        import asis_sp_src
+        cur = ca.cursor()
+        cur.execute("SELECT m.definition FROM sys.sql_modules m WHERE m.object_id = OBJECT_ID(?)", f'dbo.[{sp}]')
+        r = cur.fetchone()
+        return fp_of(asis_sp_src._text(sp)[1], r[0] if r else '')
+    except Exception:
+        return ''
+
+
+def load_tmo(p):
+    try:
+        with open(p, encoding='utf-8') as f:
+            j = json.load(f)
+        return j if isinstance(j, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def tmo_fresh(rec, now):
+    try:
+        age = now - datetime.datetime.strptime(rec['at'], TS_FMT)
+    except (KeyError, TypeError, ValueError):
+        return False
+    return datetime.timedelta(0) <= age <= datetime.timedelta(days=TMO_DAYS)
+
+
+def run_asis_memo(tm, ca, sp, ps, path, limit, force=False, fp=sp_fp, run=None, clock=datetime.datetime.now, mask=str):
+    """AS-IS 실행 1회. 기록(SP, 인자 전체, 지문 같음 · 7일 안 · 기록 상한 ≥ 지금 상한)이 있으면 AsisTimeoutReuse, 없으면 실행하고 시간 초과면 기록"""
+    k = args_key(sp.upper(), ps)
+    rec = load_tmo(path).get(k)
+    if rec and not force and tmo_fresh(rec, clock()) and float(rec.get('limit') or 0) >= limit:
+        f = fp(ca, sp)
+        if f and f == rec.get('fp'):
+            raise AsisTimeoutReuse(rec)
+    t0 = clock()
+    try:
+        return timed(tm, 'asis_sec', run or golden.run_asis, ca, sp, ps)
+    except Exception as ex:
+        sec = (clock() - t0).total_seconds()
+        if re.search(TMO_RE, str(ex)) and sec >= limit * 0.9:
+            f = fp(ca, sp)
+            if f:
+                try:
+                    st = {x: r for x, r in load_tmo(path).items() if tmo_fresh(r, clock())}
+                    st[k] = {'sp': sp, 'params': ps, 'fp': f, 'at': clock().strftime(TS_FMT), 'sec': round(sec, 1), 'limit': limit, 'err': mask(str(ex)).splitlines()[0][:300]}
+                    with open(path + '.tmp', 'w', encoding='utf-8') as fh:
+                        json.dump(st, fh, ensure_ascii=False, indent=1)
+                    os.replace(path + '.tmp', path)
+                except (OSError, ValueError, TypeError):
+                    pass
+        raise
+
+
+def cite_row(row, src):
+    """같은 실행에서 AS-IS SP, AS-IS 인자, TO-BE PROC, TO-BE 본문이 같은 앞 호출(PASS, DIFF)의 판정을 옮겨 적음"""
+    row.update({c: src[c] for c in CITE_COLS if c in src})
+    row['note'] = f"같은 실행 #{src.get('call_no')} 판정 인용(AS-IS SP, 인자, TO-BE 본문 같음) · {src.get('note', '')} · 원본 {src.get('md', '')}"
 
 
 def rd(p):
@@ -241,7 +352,82 @@ def load_alias():
     return out
 
 
+def selftest():
+    import tempfile
+    bad, total = [], 0
+
+    def chk(name, ok):
+        nonlocal total
+        total += 1
+        print(('PASS ' if ok else 'FAIL ') + name)
+        if not ok: bad.append(name)
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'asis_timeout.json')
+        st = {'now': datetime.datetime(2026, 12, 1, 21, 0, 0), 'fp': 'A', 'runs': 0, 'mode': 'timeout', 'dur': 300}
+
+        def run(cx, sp, ps):
+            st['runs'] += 1
+            st['now'] += datetime.timedelta(seconds=st['dur'])
+            if st['mode'] == 'timeout': raise RuntimeError("('HYT00', '[HYT00] Query timeout expired (0)')")
+            if st['mode'] == 'err': raise RuntimeError('[42000] 다른 오류')
+            return [(['A'], [[1]])]
+
+        def call(ps, force=False, limit=300, sp='SP_X', tm=None, path=None):
+            """반환 (결과, 실행 횟수)"""
+            b = st['runs']
+            try:
+                run_asis_memo({} if tm is None else tm, None, sp, ps, path or p, limit, force, fp=lambda c, s: st['fp'], run=run, clock=lambda: st['now'])
+                r = 'ok'
+            except AsisTimeoutReuse as e:
+                r = 'reuse ' + e.rec['at']
+            except RuntimeError:
+                r = 'error'
+            return r, st['runs'] - b
+        a = {'p_a': '1', 'p_flag': 'I'}
+        chk('처음 = 실행, 시간 초과', call(a) == ('error', 1))
+        rec = list(load_tmo(p).values())
+        chk('기록 1건(SP, 인자, 지문, 시각, 초)', len(rec) == 1 and (rec[0]['sp'], rec[0]['params'], rec[0]['fp'], rec[0]['at'], rec[0]['sec']) == ('SP_X', a, 'A', '2026-12-01 21:05:00', 300.0))
+        tm = {}
+        chk('지문 같음 = 재사용(실행 0회, 소요 기록 없음)', call(a, tm=tm) == ('reuse 2026-12-01 21:05:00', 0) and not tm)
+        st['mode'] = 'ok'
+        chk('재사용이 예외 문구를 종전과 같이 냄', re.search(TMO_RE, str(AsisTimeoutReuse(rec[0]))) is not None)
+        chk('인자 1개 다름 = 실행', call({'p_a': '1', 'p_flag': 'D'}) == ('ok', 1))
+        chk('긴 인자 끝만 다름 = 실행(800자 잘림 비교 아님)', args_key('S', {'x': 'a' * 900 + '1'}) != args_key('S', {'x': 'a' * 900 + '2'}))
+        chk('다른 SP = 실행', call(a, sp='SP_Y') == ('ok', 1))
+        st['fp'] = 'B'
+        chk('지문 다름 = 재실행', call(a) == ('ok', 1))
+        st['fp'] = ''
+        chk('지문 없음 = 재실행', call(a) == ('ok', 1))
+        st['fp'] = 'A'
+        chk('--force = 재실행', call(a, force=True) == ('ok', 1))
+        chk('상한을 늘림 = 재실행', call(a, limit=600) == ('ok', 1))
+        st['now'] = datetime.datetime(2026, 12, 8, 21, 5, 0)
+        chk('7일 = 재사용', call(a)[1] == 0)
+        st['now'] += datetime.timedelta(seconds=1)
+        chk('7일 경과 = 재실행', call(a) == ('ok', 1))
+        st['mode'] = 'timeout'; st['fp'] = ''
+        q = os.path.join(d, 'b.json')
+        chk('지문 없음 = 기록 안 함', call(a, path=q) == ('error', 1) and not os.path.exists(q))
+        st['fp'] = 'A'; st['dur'] = 5
+        chk('상한 전에 난 HYT00 = 기록 안 함', call(a, path=q) == ('error', 1) and not os.path.exists(q))
+        st['mode'] = 'err'; st['dur'] = 300
+        chk('다른 오류 = 기록 안 함', call(a, path=q) == ('error', 1) and not os.path.exists(q))
+        with open(q, 'w', encoding='utf-8') as f: f.write('{깨짐')
+        st['mode'] = 'timeout'
+        chk('기록 파일 깨짐 = 실행 뒤 다시 씀', call(a, path=q) == ('error', 1) and len(load_tmo(q)) == 1)
+    chk('지문 = 파일, DB 원문 둘 다 있을 때만', fp_of('x', 'y') != '' and fp_of('', 'y') == '' and fp_of('x', None) == '' and fp_of('x', 'y') != fp_of('x', 'z'))
+    src = {'call_no': 3, 'sheet': 'main', 'verdict': 'DIFF', 'diff_cells': 2, 'common': 10, 'keys': 'K', 'note': '공통 10행 중 불일치 셀 2', 'md': 'diff/x__3.md'}
+    row = {'call_no': 9, 'sheet': 'popup'}; cite_row(row, src)
+    chk('같은 실행 앞 판정 인용', (row['call_no'], row['sheet'], row['verdict'], row['diff_cells'], row['common']) == (9, 'popup', 'DIFF', 2, 10) and '#3 판정 인용' in row['note'] and 'md' not in row)
+    chk('인용 키 = TO-BE 본문이 다르면 다름', args_key('S', 'P', a, {'x': 1}) != args_key('S', 'P', a, {'x': 2}) and args_key('S', 'P', a, {'x': 1, 'y': 2}) == args_key('S', 'P', a, {'y': 2, 'x': 1}))
+    print(f'selftest {total - len(bad)}/{total}')
+    return 1 if bad else 0
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
+    force = '--force' in sys.argv  # AS-IS 시간 초과 기록, 같은 실행 앞 판정을 쓰지 않고 다시 실행
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__); return 2
@@ -300,10 +486,11 @@ def main():
         try: ct.call_timeout = _qt * 1000  # oracledb 왕복 상한(ms)
         except Exception: pass
     sqllog = load_sqllog(mid)
+    tmo_p = os.path.join(vd, 'asis_timeout.json'); done = {}
     hdr = f"- 실행 {now} · AS-IS {dbconn.describe('asis', cfg)} (readOnly) · TO-BE {dbconn.describe('tobe', cfg)} (매 호출 rollback) · 호출 원천 {src_kind}"
     try:
         for n, c in enumerate(calls, 1):
-            body = dict(c['body'])
+            body = dict(c['body']); tm = {}; ck = ''
             for k, v in (replay.get('overrides') or {}).items():
                 body[k] = v
             if replay.get('division'):
@@ -344,24 +531,28 @@ def main():
                     unresolved = [f"{k}='{body[k]}'(E2E 입력 시험 중 포착된 호출 — 대조 대상 아님)" for k in bad_in]
                 row['params_asis'] = json.dumps(aps, ensure_ascii=False)[:800]; row['unresolved'] = ','.join(unresolved)
                 md.append(f"- AS-IS 인자(번역): `{json.dumps(aps, ensure_ascii=False)[:1500]}`" + (f" · 번역 메모: {' · '.join(notes)[:600]}" if notes else ''))
+                ck = '' if unresolved else args_key(sp.upper(), proc.upper(), aps, body)  # 잘리지 않은 인자 전체
                 if unresolved:
                     row.update(verdict='SKIP', note='인자 미해결(UNRESOLVED): ' + ','.join(unresolved) + ' — param_map.csv 에 값/대응 지정'); md.append(f"- SKIP: {row['note']}")
+                elif ck in done and not force:
+                    cite_row(row, done[ck]); md.insert(3, f"- **판정 {row['verdict']}** — {row['note']}")
                 else:
                     try:
-                        a_sets = golden.run_asis(ca, sp, aps); retry = ''
+                        asis = lambda p: run_asis_memo(tm, ca, sp, p, tmo_p, _qt, force, mask=lambda s: dbconn.mask(s, cfg))
+                        a_sets = asis(aps); retry = ''
                         # 2026-11-07 T136: 재시도 조건 = 첫 결과셋(본 조회) 0행 — 종전 '전체 결과셋 합 0' 은 보조 셋(SCP0037 RC2 3,016행 코드 목록)이 있으면 본 조회 0행을 재시도하지 않았다
                         if a_sets and len(a_sets[0][1]) == 0:  # a1_live.py:233 과 같은 재시도 — 'ALL'→'' 만, 그래도 0행이면 ''→'ALL' 만(동시에 바꾸면 빈 값 인자가 깨진다)
                             for label, alt in (("'ALL'→''", {k: ('' if v == 'ALL' else v) for k, v in aps.items()}), ("''→'ALL'", {k: ('ALL' if v == '' else v) for k, v in aps.items()})):
                                 if alt == aps:
                                     continue
-                                a2 = golden.run_asis(ca, sp, alt)
+                                a2 = asis(alt)
                                 md.append(f"- 재시도 {label}: AS-IS {sum(len(s[1]) for s in a2)}행 ← `{json.dumps(alt, ensure_ascii=False)[:500]}`")
                                 if a2 and len(a2[0][1]) > 0:
                                     a_sets, aps, retry = a2, alt, f"0행 → {label} 재실행"
                                     break
                         row['retry'] = retry
                         try:
-                            t_sets, missing = golden.run_tobe(ct, proc, bind_like_be(ct, proc, body, md))
+                            t_sets, missing = timed(tm, 'tobe_sec', lambda: golden.run_tobe(ct, proc, bind_like_be(ct, proc, body, md)))
                             if missing: md.append(f"- TO-BE 인자 중 값 없음(NULL 전달): {', '.join(missing)}")
                         finally:
                             ct.rollback()
@@ -370,7 +561,7 @@ def main():
                         if (pair.get('rs_map') or 'ordinal') != 'ordinal':
                             rs_map = {int(x.split(':')[0]): x.split(':')[1] for x in pair['rs_map'].split(';') if ':' in x}
                         golden.COLPROF.clear(); golden.ORDERPROF.clear(); golden.KEYPROF.clear()
-                        gv, lines = golden.compare(a_sets, t_sets, keys=keys, norm=norm, alias=alias, rs_map=rs_map)
+                        gv, lines = timed(tm, 'cmp_sec', golden.compare, a_sets, t_sets, keys=keys, norm=norm, alias=alias, rs_map=rs_map)
                         md += lines
                         kp = golden.KEYPROF[0] if golden.KEYPROF else {}
                         op = golden.ORDERPROF[0] if golden.ORDERPROF else {}
@@ -427,14 +618,17 @@ def main():
                         # 2026-11-20 T524(SCP0028 AD-21ed1ed9 외 3행 · 호출 #47 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 'I' · From Site 30개): AS-IS DEV MSSQL 이 상한 안에 결과를 못 냄(HYT00).
                         #   21:59 실측 From Site 'HQ07-A' 1개도 150초 초과(MI00-P 14.6초 2145행) — 후보 1175품목 × To Site 129 행마다 스칼라 함수 3개. 다시 돌려도 같은 결과라 '재실행' 이 아니다.
                         #   → 시간 초과를 표시해 분류표가 결정 목록(AS-IS 실행 시간 초과)으로 보낸다. 같은 SP 다른 인자 판정 건수를 붙인다(대체 근거 · 판정은 ERROR 유지)
-                        if not tb and re.search(r'HYT00|Query timeout expired', em):
+                        if not tb and re.search(TMO_RE, em):
+                            rec = ex.rec if isinstance(ex, AsisTimeoutReuse) else None
+                            lim = rec.get('limit') if rec else _qt
                             same = [x for x in summary if (x.get('tobe_proc') or '').upper() == proc.upper() and x.get('verdict') in ('PASS', 'DIFF', 'ROWS_ONLY')]
-                            em = f"[AS-IS 실행 시간 초과 {_qt}초] AS-IS DEV DB 가 이 인자로 상한 안에 결과를 내지 못함(같은 SP 다른 인자 판정 {len(same)}건: " + ', '.join(f"#{x.get('call_no')} {x.get('verdict')}" for x in same[:6]) + ') · ' + em
+                            em = f"[AS-IS 실행 시간 초과 {lim}초] AS-IS DEV DB 가 이 인자로 상한 안에 결과를 내지 못함(같은 SP 다른 인자 판정 {len(same)}건: " + ', '.join(f"#{x.get('call_no')} {x.get('verdict')}" for x in same[:6]) + ') · ' + em + (f" · 앞 실행 시간 초과 재사용({rec.get('at')})" if rec else '')
                         row.update(verdict='ERR_TOBE' if tb else 'ERR', note=('TO-BE 조회 실패 — ' if tb else '') + em); md.append(f"- {row['verdict']}: {row['note']}")
             mp = os.path.join(od, f'{short}__{n}.md')
             with open(mp, 'w', encoding='utf-8') as f: f.write('\n'.join(md) + '\n')
             row['md'] = os.path.relpath(mp, ROOT)
-            summary.append(row)
+            if ck and row['verdict'] in ('PASS', 'DIFF'): done.setdefault(ck, row)
+            summary.append(row); write_timing(vd, now, row, tm)
             print(f"[{row['verdict']}] #{n} {c['sheet']}/{c['btn']} {sp or '-'} ↔ {proc or '-'} · {row.get('note', '')[:140]}", flush=True)
     finally:
         for cx in (ca, ct):

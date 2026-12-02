@@ -1,0 +1,18 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,column/SAVE,column/SAVE,PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN,
+TW002,W,column/SEARCH,column/SEARCH,PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP,
+TW003,W,measure/SAVE,measure/SAVE,PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE,
+TB001,B,column/DELETE,column/DELETE,프로그램 없음,
+TB002,B,column/SAVE,column/SAVE,PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN,
+TB003,B,column/SEARCH,column/SEARCH,PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP,
+TB004,B,measure/SAVE,measure/SAVE,PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE,
+TG001,G,column,column,컬럼 37개,
+TG002,G,measure,measure,컬럼 23개,
+TM001,M,MSG00003,MSG00003,저장에 실패하였습니다.,useUICategorySetupSave.ts:59 mutationFn | useUICategorySetupSave.ts:73 onError
+TM002,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,useUICategorySetupSave.ts:68 onSuccess
+TE001,E,setFilters,UICategorySetupForm.tsx UICategorySetupForm SearchArea.onSearch,setFilters,features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx:24
+TE002,E,<arrow> setSearchParams,UICategorySetupForm.tsx UICategorySetupForm InputField.onChange,<arrow> setSearchParams,features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx:37
+TE003,E,<arrow> setSearchParams,UICategorySetupForm.tsx UICategorySetupForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx:71
+TR001,R,"PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_COLUMN,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0004.P_SYS0004_GET_UI_CATEGORY_SETUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR003,R,"PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0004.P_SYS0004_SAVE_UI_CATEGORY_SETUP_MEASURE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

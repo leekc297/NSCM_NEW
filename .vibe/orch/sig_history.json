@@ -99,6 +99,59 @@
       "ms": 1795544765254,
       "screen": "SCP0005",
       "key": "SCP0005_1795544667372|1"
+    },
+    {
+      "ms": 1796042658446,
+      "screen": "SCP0005",
+      "key": "SCP0005_1796042623786|1"
+    },
+    {
+      "ms": 1796043169305,
+      "screen": "SCP0005",
+      "key": "SCP0005_1796043115309|1"
+    }
+  ],
+  "UD.prep | [FAIL] <ID> UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행": [
+    {
+      "ms": 1796009842439,
+      "screen": "DMF0022",
+      "key": "DMF0022_1796009841815|1"
+    },
+    {
+      "ms": 1796014334283,
+      "screen": "DMF0051",
+      "key": "DMF0051_1796014333659|1"
+    },
+    {
+      "ms": 1796014456497,
+      "screen": "DMF0052",
+      "key": "DMF0052_1796014455480|1"
+    }
+  ],
+  "UD.prep | [FAIL] DMFN_N UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행": [
+    {
+      "ms": 1796012310932,
+      "screen": "DMF0043_02",
+      "key": "DMF0043_02_1796012310413|1"
+    }
+  ],
+  "S8.checklistRun | [FAIL] smoke 결과(<path> · 없으면 공용) — 실행 실패 — smoke 근거 규칙(GN·KN·SCN·KN·KN·IN)을 측정할 수 없어 검증을 중단한다 · rc=N · Ns · s/cjs/loader:N:N) at Module._load (node:internal/modules/cjs/loader:N:N) at wrapModuleLoad (": [
+    {
+      "ms": 1796075925346,
+      "screen": "SSP0005",
+      "key": "SSP0005_1796075851121|1"
+    },
+    {
+      "ms": 1796076072390,
+      "screen": "SCP0028",
+      "key": "SCP0028_1796075851068|1"
+    }
+  ],
+  "S8.unverifiedGate | [ERROR] 미검증 해소 전: 열린 행 N — 행마다 시도 횟수와 닫는 방법": [
+    {
+      "ms": 1796152849508,
+      "screen": "SSP0005",
+      "key": "SSP0005_1796123342037|15"
     }
   ]
 }

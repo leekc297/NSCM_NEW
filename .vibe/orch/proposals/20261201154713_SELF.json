@@ -1,0 +1,29 @@
+{
+  "id": "20261201154713_SELF",
+  "at": "2026-12-01T15:47:13+09:00",
+  "ms": 1796107633804,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_docs.py 이벤트 연동 설명이 이벤트 처리 함수 표기를 잇지 못함",
+  "title": "make_docs.py 이벤트 연동 설명이 '이벤트 → 처리 함수' 표기를 잇지 못함",
+  "evidence": "acts 는 처리 함수 문구가 같을 때만 찾음. SCP0020, SCP0028 은 연결 이벤트가 'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 로 적혀 문구 일치 0건, 함수 이름 일치 7건, 6건(2026-12-01 측정)",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "화살표 뒤 처리 함수 이름을 action_specs 의 ids 와 비교해 처리 내용을 채움",
+  "verify": "SCP0020, SCP0028 조회조건의 동작 칸 확인",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130214206_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

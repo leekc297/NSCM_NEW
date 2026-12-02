@@ -1,0 +1,234 @@
+{
+ "purpose": "로그인 사용자가 권한 그룹과 Division 을 골라 권한을 신청하고 승인 결과를 확인함",
+ "overview": [
+  "위쪽 Authority, Division 그리드와 아래 User Info, My Authority List 로 구성. 조회 조건 없음",
+  "Authority 1행 선택 → Division 체크 → Add 로 신청 행 저장 → 행 체크 → Request 로 승인 요청 순서",
+  "Add 는 APPROVAL_RESULT 를 비워 저장하고 Request 가 REQUESTING 으로 바꿈. Request 때 Language, Time Zone 도 저장함",
+  "권한 그룹 SCM_ADM_USER_GR_M, 사용자 SSO 정보, Division 을 읽고 신청은 SCM_MST_AUTH_REQUEST 에 저장함",
+  "SYS0012 가 REQUESTING 행을 승인, 반려함. 결과가 My Authority List 의 Approval Result, Reject Reason 에 나옴",
+  "My Authority List 는 신청 행과, 신청 없이 그룹에 받은 Division 권한(Approval User 가 Group User)을 함께 보임"
+ ],
+ "scope": [],
+ "flow": [
+  {"step": "1", "name": "권한 그룹 등록", "desc": "신청할 권한 그룹과 사용 여부를 SCM_ADM_USER_GR_M 에 등록함", "related": "SYS0007", "here": false},
+  {"step": "2", "name": "권한 신청", "desc": "그룹과 Division 을 골라 신청 행을 저장하고 승인을 요청함", "related": "SYS0011", "here": true},
+  {"step": "3", "name": "승인, 반려", "desc": "REQUESTING 행을 APPROVED 또는 REJECT 로 바꿈", "related": "SYS0012", "here": false},
+  {"step": "4", "name": "권한 반영", "desc": "승인되면 그룹 소속과 Division 권한을 추가하고 GUEST 소속을 중지함", "related": "P_SYS0012_APPROVE", "here": false}
+ ],
+ "flowSummary": "SCM_ADM_USER_GR_M 의 사용 그룹을 받아 SCM_MST_AUTH_REQUEST 의 REQUESTING 행을 SYS0012 에 넘김",
+ "sps": {
+  "PKG_SYS0011.P_SYS0011_GET_AUTH_DATA": "사용 중인 권한 그룹을 시스템 구분과 COMMON 으로 조회. REQ_NO_DISPLAY 룩업 그룹은 뺌",
+  "PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA": "VALID_YN Y 인 Division 을 ID 순으로 조회",
+  "PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA": "로그인 사용자의 신청 행과, 신청 행이 없는 그룹별 Division 권한을 합쳐 조회",
+  "PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA": "SSO 사용자, 부서와 SCM 사용자의 Language, Time Zone 조회",
+  "PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA": "CRUD_TYPE D 삭제, I 추가, M 요청을 저장하고 확정한 뒤 SCM_AUTH_REQ_MAIL_SEND 를 부름",
+  "PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA": "SCM 사용자의 Language, Time Zone 저장. 사용자가 없으면 추가",
+  "P_SCM0008_GET_DIVISION_LIST": "division RETRIEVE 에 연결. 화면에서 부르지 않고 사내 DB 에 없음",
+  "P_SCM0008_GET_AUTH_GROUP_INFO": "main RETRIEVE 에 연결. 화면에서 부르지 않고 사내 DB 에 없음",
+  "P_SCM0008_GET_MY_AUTH_LIST": "myAuth RETRIEVE 에 연결. 화면에서 부르지 않고 사내 DB 에 없음",
+  "P_SCM0008_GET_CURRENT_USER": "userInfo RETRIEVE 에 연결. 화면에서 부르지 않고 사내 DB 에 없음"
+ },
+ "tables": {
+  "SCM_MST_AUTH_REQUEST": "사용자, 그룹, Division, Plant 별 권한 신청과 승인 결과",
+  "SCM_ADM_USER_M": "SCM 사용자. 이름, 부서, 언어, 시간대, 사용 여부",
+  "SCM_ADM_USER_GR_M": "권한 그룹 ID, 이름, 사용 여부, 시스템 구분",
+  "SCM_ADM_USER_GR_UNIT_AUTH_MPG_M": "그룹, 사용자별 Division, Plant 권한",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "그룹 설명(AUTH_REQ_MAIL_SEND), 신청 목록에서 뺄 그룹(REQ_NO_DISPLAY)",
+  "SCM_MST_DIVISION": "Division ID, 이름, 유효 여부",
+  "SCM_MST_PLANT_SN": "Division 별 Plant 이름",
+  "SCM_MST_VENDOR": "Plant 이름이 없을 때 쓰는 Vendor 이름",
+  "SCM_MST_SSO_USER_INFO": "SSO 사용자 이름, 영문 이름, 부서 ID",
+  "SCM_MST_SSO_DEPT_INFO": "SSO 부서 이름"
+ },
+ "saveTargets": [
+  {"item": "USER_ID, GROUP_ID, DIVISION_ID, PLANT_ID", "rule": "SCM_MST_AUTH_REQUEST 키. Division, Plant 가 비면 '-' 로 저장. Add 는 Plant 를 보내지 않아 '-' 임"},
+  {"item": "Add(CRUD_TYPE I)", "rule": "키가 없을 때만 추가하고 CREATED_BY, CREATION_DATE 를 씀. 키가 있으면 바꾸지 않음"},
+  {"item": "Request(CRUD_TYPE M)", "rule": "APPROVAL_RESULT 를 REQUESTING, CREATION_DATE 를 DB 시각으로 바꿈. 승인자, 반려 사유, 수정자, 수정일은 비움"},
+  {"item": "Delete(CRUD_TYPE D)", "rule": "체크한 행의 키와 같은 신청 행을 삭제함. 승인 결과는 보지 않음"},
+  {"item": "LANG_CD, TMZ_CD", "rule": "Request 저장이 끝난 뒤 별도 호출로 SCM_ADM_USER_M 에 저장. 새 사용자는 USE_YN Y, PERM_KEP_CNC_YN N 으로 추가"},
+  {"item": "저장 단위", "rule": "신청 행과 사용자 정보를 프로그램별로 확정함. 오류가 나면 그 프로그램 작업만 취소함"}
+ ],
+ "rules": [
+  {"axis": "권한", "item": "22개 권한 그룹", "rule": "버튼 권한 13개가 그룹 22개에 같게 연결됨. 그룹별 차이 없음"},
+  {"axis": "권한", "item": "Authority 목록", "rule": "USE_YN Y, SYSTEM_CD 가 배포 시스템 또는 COMMON 인 그룹. REQ_NO_DISPLAY 에 유효로 등록된 그룹은 뺌"},
+  {"axis": "권한", "item": "My Authority List", "rule": "로그인 사용자 본인 행만 조회, 저장함"},
+  {"axis": "표시, 숨김", "item": "USER_GR_ID, My Authority List 의 DIVISION_ID", "rule": "컬럼 메타 VISIBLE N. 저장 키로만 씀"},
+  {"axis": "표시, 숨김", "item": "툴바", "rule": "Request, Sort, Filter, Excel 만 표시. Insert, Delete, Save, Condition, Reset Condition, Manual, Upload 숨김"},
+  {"axis": "표시, 숨김", "item": "조회 조건 영역, Search 버튼", "rule": "표시 안 함. 다시 조회는 F5 로 함"},
+  {"axis": "표시, 숨김", "item": "그리드 3개의 No", "rule": "컬럼 메타에 없는 행 번호를 화면에서 붙임"}
+ ],
+ "combos": [
+  {"item": "Language", "source": "콤보 Language, 룩업 LANGUAGE", "rule": "VALID_YN Y 를 DISPLAY_SEQ 순으로 표시. 빈 값 선택 항목 없음"},
+  {"item": "Time Zone", "source": "콤보 TimeZone, 룩업 TIME_ZONE", "rule": "VALID_YN Y 를 DISPLAY_SEQ 순으로 표시. 빈 값 선택 항목 없음"}
+ ],
+ "changes": [
+  {
+   "category": "조회", "title": "화면 열림, 다시 조회",
+   "asis": "화면을 열 때와 조회 버튼을 누를 때 그룹, 내 신청, Division 순으로 조회. 다시 조회하면 첫 행을 선택함",
+   "tobe": "탭을 처음 열 때 4개 영역을 조회함. F5 는 4개 영역과 컬럼 메타를 다시 읽음",
+   "status": "방식 변경",
+   "note": "조회 조건이 없어 조건 영역과 Search 버튼을 표시하지 않음",
+   "ids": ["AE002", "AB001"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx", "nscm-fe/features/authority/src/pages/auth-request/useAuthRequestStore.ts", "nscm-fe/packages/shared/src/components/organisms/sub-title/SubTitle.tsx"]
+  },
+  {
+   "category": "그리드", "title": "Authority 그리드",
+   "asis": "REQ_NO_DISPLAY 를 뺀 사용 그룹을 정렬 지정 없이 조회. Authority, Description 표시. 전체 입력 불가",
+   "tobe": "시스템 구분 조건을 더하고 USER_GR_ID 순으로 조회. Authority, Desc 표시. 입력 불가, 행 단위 선택",
+   "status": "방식 변경",
+   "note": "REQ_NO_DISPLAY 는 유효 행만 봄. 메일 주소 숨김 컬럼을 조회하지 않음. 숨김 컬럼 2개의 열 고정 없음",
+   "ids": ["AC004", "AC005", "AS007", "AL001"],
+   "src": ["PKG_SYS0011.P_SYS0011_GET_AUTH_DATA", "nscm-fe/features/authority/src/pages/auth-request/components/AuthorityGrid.tsx", "컬럼 메타"]
+  },
+  {
+   "category": "그리드", "title": "Division 그리드",
+   "asis": "Division 전체를 ID 와 이름을 이은 1개 컬럼으로 표시. 체크 칸만 입력 가능",
+   "tobe": "VALID_YN Y 인 Division 을 Div., Div. Name 2개 컬럼으로 표시. 행 체크만 가능",
+   "status": "방식 변경",
+   "note": "유효 Division 조건 추가, 컬럼 분리. 사내 DB 는 14건이 VALID_YN Y 로 표시 건수 같음",
+   "ids": ["AC002", "AC003", "AS009", "AL002", "AL003"],
+   "src": ["PKG_SYS0011.P_SYS0011_GET_DIVISION_DATA", "nscm-fe/features/authority/src/pages/auth-request/components/DivisionGrid.tsx", "컬럼 메타"]
+  },
+  {
+   "category": "그리드", "title": "My Authority List 조회, 컬럼",
+   "asis": "신청 행과 그룹에 받은 권한을 합쳐 조회. Authority ~ Approval Date 는 입력 불가. Plant 는 숨김",
+   "tobe": "같은 두 자료를 합쳐 USER_GR_ID, DIVISION_ID, PLANT_ID 순으로 조회. 그리드 전체 입력 불가",
+   "status": "방식 변경",
+   "note": "Reject Reason 은 AS-IS 맨 뒤, TO-BE 는 Approval User 와 순서 값 70 이 같음. Plant 컬럼은 메타에 없음",
+   "ids": ["AC013", "AC014", "AS008", "AL006"],
+   "src": ["PKG_SYS0011.P_SYS0011_GET_MY_AUTH_DATA", "nscm-fe/features/authority/src/pages/auth-request/components/MyAuthorityListGrid.tsx", "컬럼 메타"]
+  },
+  {
+   "category": "그리드", "title": "My Authority List 전체 체크",
+   "asis": "체크 머리글을 누르면 잠기지 않은 행을 전체 체크 또는 해제. 조회 때 미요청, REQUESTING 행을 체크해 둠",
+   "tobe": "공통 그리드의 행 체크를 사용함. 조회 때 체크를 풀고 방금 Add 한 행만 체크함",
+   "status": "방식 변경",
+   "note": "조회 직후 체크되는 행이 다름. AS-IS 는 그대로 Request 를 누르면 미요청 행이 요청됨",
+   "ids": ["AE004"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/components/MyAuthorityListGrid.tsx", "nscm-fe/packages/shared/src/components/organisms/data-grid/dataGridUtils.ts"]
+  },
+  {
+   "category": "입력, 편집", "title": "승인 행 잠금",
+   "asis": "결과가 비었거나 REQUESTING, REJECT 인 행만 체크 가능. 나머지는 체크된 채 잠겨 요청, 삭제에서 빠짐",
+   "tobe": "승인 행을 잠그지 않음. APPROVED 행도 체크해 요청, 삭제할 수 있음",
+   "status": "미구현",
+   "note": "화면과 저장 프로그램에 승인 결과 확인이 없음. Request 는 REQUESTING 행만 거름",
+   "ids": ["AL004"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx", "PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA"]
+  },
+  {
+   "category": "저장", "title": "신청 행 추가(Add)",
+   "asis": "선택한 그룹과 체크한 Division 을 저장. 같은 키가 있으면 승인 결과, 반려 사유를 비우고 다시 씀. 저장 메시지 없음",
+   "tobe": "그룹 미선택, Division 미체크를 먼저 확인. 없는 키만 추가하고 Division 체크를 풀고 저장 메시지를 띄움",
+   "status": "방식 변경",
+   "note": "같은 키를 다시 Add 하면 바뀌는 값이 없어도 저장 메시지가 나옴. 확인 2건과 저장 메시지 추가",
+   "ids": ["AC015", "AE005", "AS005"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx", "PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA"]
+  },
+  {
+   "category": "저장", "title": "신청 행 삭제(Delete)",
+   "asis": "잠기지 않은 체크 행을 삭제하고 MSG00031 '삭제 하였습니다.' 표시 뒤 전체 재조회",
+   "tobe": "체크한 행을 삭제하고 MSG00031 '삭제되었습니다.' 표시 뒤 4개 영역 재조회",
+   "status": "방식 변경",
+   "note": "삭제 대상에 승인 행이 들어감. 메시지를 확인 창 대신 알림으로 띄움",
+   "ids": ["AC016", "AE006", "AS003", "AM003"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx", "PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA"]
+  },
+  {
+   "category": "저장", "title": "승인 요청(Request)",
+   "asis": "REQUESTING 이 아닌 체크 행을 요청으로 변경. 사용자 정보 저장, 장기 미접속 해제까지 한 번에 확정하고 메일 발송",
+   "tobe": "REQUESTING 이 아닌 체크 행을 요청으로 변경하고 메일 발송. 성공하면 사용자 언어, 시간대를 따로 저장",
+   "status": "방식 변경",
+   "note": "장기 미접속 해제, 기본 그룹 저장이 없음. 요청할 행이 없으면 AS-IS 는 무반응, TO-BE 는 안내 메시지",
+   "ids": ["AC001", "AE007", "AS004", "AM004"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx", "PKG_SYS0011.P_SYS0011_SAVE_MY_AUTH_DATA", "PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA"]
+  },
+  {
+   "category": "메시지, 검증", "title": "Request, Delete 전 확인",
+   "asis": "행 없음 MSG00005, 미체크 MSG00021. Request 는 Language, Time Zone 누락을 모아 MSG00002 로 1번에 표시",
+   "tobe": "행 없음 MSG00020, 미체크 MSG00021. Request 는 Language LBL00611, Time Zone LBL00733 을 차례로 1건씩 표시",
+   "status": "방식 변경",
+   "note": "메시지 번호와 문구가 다름. 두 값이 비면 안내가 2번 나뉘어 나옴",
+   "ids": ["AM001"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx"]
+  },
+  {
+   "category": "화면 구성", "title": "User Info 표시",
+   "asis": "User ID, User Name, Department 입력 불가. 등록 사용자는 TB_FX_USER, 새 사용자는 로그인 정보에서 채움",
+   "tobe": "User ID, User Name, Department 를 글자로 표시. SSO 사용자 정보를 기준으로 한 번에 조회",
+   "status": "방식 변경",
+   "note": "새 사용자 구분을 없애고 SSO 정보로 합침. SSO 에 없는 등록 사용자는 값이 비어 나옴",
+   "ids": ["AC008", "AC009", "AC010", "AS006"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/components/UserInfoDetail.tsx", "PKG_SYS0011.P_SYS0011_GET_USER_INFO_DATA"]
+  },
+  {
+   "category": "입력, 편집", "title": "Language, Time Zone 콤보",
+   "asis": "맨 위에 빈 항목을 넣음. 새 사용자는 빈 값, 등록 사용자는 저장된 값을 선택",
+   "tobe": "빈 항목 없이 저장된 값을 선택. SCM 사용자에 값이 없으면 빈 채로 두고 필수 표시",
+   "status": "방식 변경",
+   "note": "빈 항목 제거. 값을 고른 뒤에는 탭을 닫을 때까지 고른 값이 조회 값보다 먼저 보임",
+   "ids": ["AC011", "AC012", "AS001", "AS002"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/components/UserInfoDetail.tsx", "nscm-fe/features/authority/src/pages/auth-request/useAuthRequestStore.ts", "nscm-fe/packages/shared/src/components/molecules/customDropdown/CustomDropdown.tsx"]
+  },
+  {
+   "category": "입력, 편집", "title": "Email, Cell Phone 입력칸",
+   "asis": "숨겨져 보이지 않음. Request 때 두 값을 NULL 로 저장",
+   "tobe": "입력칸 없음. 두 컬럼을 저장하지 않음",
+   "status": "제외",
+   "note": "AS-IS 에서 숨긴 입력칸. TO-BE 는 기존 이메일, 전화번호를 지우지 않음",
+   "ids": ["AC006", "AC007"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/components/UserInfoDetail.tsx", "PKG_SYS0011.P_SYS0011_SAVE_USER_INFO_DATA"]
+  },
+  {
+   "category": "화면 구성", "title": "툴바 추가, 삭제, 편집, 저장 버튼",
+   "asis": "버튼을 눌러도 동작 없음. 저장은 호출이 주석 처리됨",
+   "tobe": "툴바에 Insert, Delete, Save 를 표시하지 않음. 추가, 삭제는 My Authority List 의 Add, Delete 로 함",
+   "status": "제외",
+   "note": "AS-IS 동작 내용 없음",
+   "ids": ["AB002", "AB003", "AB004", "AB005"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx"]
+  },
+  {
+   "category": "기타", "title": "Plant 조회, Division 클릭",
+   "asis": "Plant 조회와 Plant 열 잠금은 남아 있으나 연결이 끊김. Division 셀 클릭은 안의 코드가 주석 처리됨",
+   "tobe": "Plant 그리드 없음. Division 클릭에 따른 추가 조회 없음",
+   "status": "제외",
+   "note": "Plant 조회는 부르는 곳 없음. Division 클릭은 동작 내용 없음",
+   "ids": ["AL005", "AE003"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/components/DivisionGrid.tsx"]
+  },
+  {
+   "category": "메시지, 검증", "title": "부서 없는 사용자 차단",
+   "asis": "부서 ID 가 없으면 MSG00154 를 띄우고 Add, Delete, Request 를 막는 코드가 있음. 호출 2곳은 주석 처리됨",
+   "tobe": "부서 ID 확인 없음",
+   "status": "제외",
+   "note": "부르는 곳 없음",
+   "ids": ["AM002"],
+   "src": ["nscm-fe/features/authority/src/pages/auth-request/AuthRequest.tsx"]
+  },
+  {
+   "category": "화면 구성", "title": "창 크기 변경 때 열 너비",
+   "asis": "창 크기를 바꿀 때 열 너비를 맞추는 코드가 주석 처리됨",
+   "tobe": "열 너비는 컬럼 메타 값을 사용함",
+   "status": "제외",
+   "note": "AS-IS 동작 내용 없음",
+   "ids": ["AE001"],
+   "src": ["컬럼 메타"]
+  }
+ ],
+ "issues": [
+  {"item": "SAVE_USER_INFO_DATA 수정 문장의 LANG_CD, TMZ_CD 에 M. 이 없음. 사내 DB 실행 계획에서 SCM_ADM_USER_M 자기 값을 다시 씀", "rule": "M.LANG_CD, M.TMZ_CD 로 고침. 등록 사용자의 저장 전후 값 비교는 미실행"},
+  {"item": "APPROVED 행을 체크해 Request 하면 REQUESTING 으로, Delete 하면 신청 행이 삭제됨. AS-IS 는 잠금", "rule": "승인 행 체크를 막거나 저장 프로그램에서 승인 행을 뺄지 확인"},
+  {"item": "Group User 행을 삭제, 요청하면 SCM_MST_AUTH_REQUEST 에 같은 키가 없어 0건 처리되고 성공 메시지가 나옴", "rule": "Group User 행을 대상에서 빼거나 처리 0건을 안내"},
+  {"item": "SAVE_MY_AUTH_DATA 가 Add, Delete 때도 SCM_AUTH_REQ_MAIL_SEND 를 부름. AS-IS 는 Request 때만 부름", "rule": "CRUD_TYPE M 행이 있을 때만 부를지 확인"},
+  {"item": "메일은 사용자 정보 저장 전에 발송됨. SCM_ADM_USER_M 에 없는 새 사용자는 메일 대상 조회에서 빠짐", "rule": "AS-IS 처럼 사용자 저장 뒤 메일 발송으로 순서 변경 확인"},
+  {"item": "사내 DB 의 SCM_ADM_RECIPIENT_LIST CATEGORY_ID 74 유효 행 0건. 메일 수신자와 제목, 본문을 만들 자료가 없음", "rule": "수신 설정 이관 여부 확인"},
+  {"item": "AS-IS Request 의 TB_FX_UserLockList 해제, 기본 그룹과 그룹 소속 저장, 암호 초기값 저장이 TO-BE 저장 프로그램에 없음", "rule": "다른 화면이나 로그인에서 처리하는지 확인. 기본 그룹은 SYS0012 승인이 소속을 추가함"},
+  {"item": "같은 키를 다시 Add 할 때 AS-IS 는 반려 결과를 비움. TO-BE 는 추가만 해 REJECT 가 그대로 남음", "rule": "REJECT 행은 Request 로 다시 요청할 수 있음. Add 동작을 AS-IS 에 맞출지 확인"},
+  {"item": "RETRIEVE 4건이 P_SCM0008 로 시작하는 프로그램에 연결됨. 사내 DB 에 4개가 없고 화면에서 부르지 않음", "rule": "RETRIEVE, myAuth ADD, DELETE, REQUEST 버튼 정리 확인"},
+  {"item": "캡처의 Authority 10건에 System Administrator 가 있음. 사내 DB 는 ADMIN 이 REQ_NO_DISPLAY 에 유효로 있어 조회되지 않음", "rule": "캡처는 stg 화면임. stg 의 REQ_NO_DISPLAY 등록 값 확인"},
+  {"item": "userInfo 컬럼 메타는 DEPT_NM, 조회 프로그램과 화면은 DEPT_NAME 을 씀", "rule": "User Info 는 컬럼 메타로 그리지 않아 표시 영향 없음. 이름 통일 확인"},
+  {"item": "APPROVAL_RESULT 값 ERROR END 가 사내 DB 에 272건 있음. AS-IS 는 잠기는 행이고 TO-BE 는 체크 가능함", "rule": "값의 발생 경로 미확인. 요청, 삭제 허용 여부 확인"},
+  {"item": "업무 흐름을 DM 마인드맵과 3단계 분석 문서에서 찾지 못함", "rule": "SYS0007, SYS0012 가 읽고 쓰는 테이블로 흐름을 적음. 업무 담당 확인 필요"}
+ ]
+}

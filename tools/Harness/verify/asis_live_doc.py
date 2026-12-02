@@ -3,7 +3,7 @@
 
 문서 생성기(make_test_report.py · tools/Docs/make_docs.py)가 공통으로 쓴다.
   load(mid)                → 실측 묶음(dict) 또는 None(실측 없음·상태 OK 아님)
-  add_sheet(wb, mid, name) → 시트 1장 추가: 실측 개요 · 화면 캡처 · 실행 시 호출 SP(인자·건수) · 조회조건 · 그리드 구성
+  add_sheet(wb, mid, name) → 시트 1장 추가: 실행 개요 · 화면 캡처 · 실행 시 호출 SP(인자·건수) · 조회조건 · 그리드 구성
                              반환 = {'shots': n, 'calls': n, 'conditions': n, 'sheets': n} 또는 None(시트를 만들지 않음)
 실측이 없으면 아무것도 추가하지 않는다(문서 내용을 지어내지 않는다). 번호 붙은 표준 시트(설계서 8 · 분석서 10)는 건드리지 않고 '부록' 시트로만 붙인다.
 """
@@ -71,7 +71,7 @@ def _sec(ws, r, text):
     return r + 1
 
 
-def add_sheet(wb, mid, name='AS-IS 실측'):
+def add_sheet(wb, mid, name='AS-IS 실행 화면'):
     L = load(mid)
     if not L:
         return None
@@ -79,10 +79,10 @@ def add_sheet(wb, mid, name='AS-IS 실측'):
     for i, w in enumerate([8, 26, 44, 12, 12, 90], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     r = 1
-    t = ws.cell(r, 1); t.value = f"{L['id']} AS-IS 실측 — 현행 프로그램 실행 결과"; t.font = Font(bold=True, size=14); r += 1
+    t = ws.cell(r, 1); t.value = f"{L['id']} AS-IS 실행 화면 — 현행 프로그램 실행 결과"; t.font = Font(bold=True, size=14); r += 1
     ws.cell(r, 1).value = ('AS-IS 런처를 이 PC 에서 구동해 화면을 열고 조회한 기록임. 조회 조건은 AS-IS 화면이 처음 열릴 때의 기본값임(TO-BE 시험 조건과 같다는 보장 없음).'); r += 2
 
-    r = _sec(ws, r, '1. 실측 개요'); r = _hdr(ws, r, ['', '항목', '값'])
+    r = _sec(ws, r, '1. 실행 개요'); r = _hdr(ws, r, ['', '항목', '값'])
     scr, fnd = run.get('screen') or {}, run.get('find') or {}
     for k, v in [('실행 시각', f"{run.get('started')} ~ {run.get('ended')}"), ('계정', run.get('user_id')), ('화면', f"{scr.get('form_text')} ({scr.get('form_type')})"),
                  ('조회 결과', f"{fnd.get('total')} · {fnd.get('time_status')}"), ('접속 서버', run.get('client_base_url')),

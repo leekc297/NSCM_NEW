@@ -1,0 +1,128 @@
+{
+  "id": "20261130132601_SELF",
+  "at": "2026-11-30T13:26:01+09:00",
+  "ms": 1796012761101,
+  "source": "self",
+  "status": "applied",
+  "sig": "메뉴 하위 항목 진입 뒤로 단추 뒤 초점 자리 없음",
+  "title": "메뉴 하위 항목 진입, 뒤로 단추 뒤 초점 자리 없음",
+  "evidence": "tools/VibeManager/menu-view.js 의 row() 진입 onclick 과 back.onclick 이 st.stack 을 바꿔 draw() 로 다시 그림. back 단추에 초점 키가 없고 진입하면 누른 항목이 없어져 되돌릴 대상이 없음(코드 확인, 실화면 미확인)",
+  "targets": [
+    "tools/VibeManager/menu-view.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "진입 뒤 초점 없음 → 뒤로 단추에 초점. 뒤로 간 뒤 초점 없음 → 들어갔던 항목에 초점",
+  "verify": "node --check tools/VibeManager/menu-view.js · node tools/VibeManager/test/t_webview_theme_sel.js",
+  "rollback": "tools/VibeManager/menu-view.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T19:07:26+09:00",
+      "by": "VMO",
+      "what": "열린 일 장부: 마지막 기록 뒤 66분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(자동 반영)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-01T19:09:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T19:10:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3132, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:06:22), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1909"
+    },
+    {
+      "at": "2026-12-01T19:10:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T19:25:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 menu-view.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T19:25:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-01 19:10:32): node --check CHECK_OK, t_webview_theme_sel.js ALL PASS(R282 menu 7건), doc_style 'menu-view.js | 문장 11 | 위반 0 |'. 반영 전 소스에 새 시험 실행: 'FAIL R282 menu: 하위 항목 진입 뒤 뒤로 단추 초점' 등 7건 FAIL, SOME FAIL(종료 코드 1). → 반영 뒤(19:11:49): CHECK_OK, t_webview_theme_sel.js ALL PASS(R282 menu 15건 · 변경 11개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/orchestra.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-01T19-10-19_20261130132601SELF_claude_orch.log",
+      "sec": 109,
+      "costUsd": 1.0500177999999998,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_jobs_recent.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "tools/VibeManager/test/t_webview_theme_sel.js",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/toolhealth_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:55:04+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T06:54:05+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130104055_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796119722941,
+  "autoFp": "b140ba3ee5",
+  "applyStartMs": 1796119819378,
+  "verifyJudge": {
+    "at": "2026-12-01T19:12:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1909",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "menu-view.js"
+  ],
+  "appliedMs": 1796120750822,
+  "synced": [
+    "menu-view.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/menu-view.js 오류 없음(CHECK_OK). node tools/VibeManager/test/t_webview_theme_sel.js 'ALL PASS', R282 menu 15건 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/menu-view.js",
+      "tools/VibeManager/test/t_webview_theme_sel.js"
+    ],
+    "verify_result": "반영 전(2026-12-01 19:10:32): node --check CHECK_OK, t_webview_theme_sel.js ALL PASS(R282 menu 7건), doc_style 'menu-view.js | 문장 11 | 위반 0 |'. 반영 전 소스에 새 시험 실행: 'FAIL R282 menu: 하위 항목 진입 뒤 뒤로 단추 초점' 등 7건 FAIL, SOME FAIL(종료 코드 1). → 반영 뒤(19:11:49): CHECK_OK, t_webview_theme_sel.js ALL PASS(R282 menu 15건), doc_style 'menu-view.js | 문장 11 | 위반 0 |'. t_webview_syntax.js ALL PASS(19:11:58, menu-view 는 이 시험 대상에 없음). CR 수 두 파일 0 → 0",
+    "note": "VS Code 실화면은 미확인(창 다시 로드 필요). run_all.js 전체 시험은 묶음 지시에 따라 실행하지 않음"
+  },
+  "snap": "prop_20261130132601_SELF",
+  "effectiveMs": 1796162045911,
+  "effectiveAt": "2026-12-02T06:54:05+09:00"
+}

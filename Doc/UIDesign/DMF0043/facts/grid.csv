@@ -1,0 +1,22 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,visible_flag,default_flag,user_selectable_flag,valid_yn,division_id,input_tp_cd,cell_control_object_type_code,column_width,fixed_flag
+DMF0043,ContributeMain,VER_SEQ,버전,40,N,Y,Y,Y,40,S,,0,N
+DMF0043,ContributeMain,DEPARTMENT_ID,부문,60,Y,Y,Y,Y,40,S,FPComboBox,100,N
+DMF0043,ContributeMain,DEPT_ID,팀,70,Y,Y,Y,Y,40,S,FPComboBox,100,N
+DMF0043,ContributeMain,END_CUST_REPORT,고객군,80,Y,Y,Y,Y,40,S,FPComboBox,100,N
+DMF0043,ContributeMain,SOLDTO_CUST_REPORT,판매처,90,Y,Y,Y,Y,40,S,FPComboBox,100,N
+DMF0043,ContributeMain,DM_BIZ_TYPE,형태,110,Y,Y,Y,Y,40,S,FPComboBox,100,N
+DMF0043,ContributeMain,EDIT_FLAG,Edit Flag,800,N,N,Y,Y,40,S,,0,N
+DMF0043,ContributeRate,VER_SEQ,No,10,Y,Y,Y,Y,40,S,,40,N
+DMF0043,ContributeRate,YYYY,Year,20,Y,Y,Y,Y,40,S,,80,N
+DMF0043,ContributeRate,VERSION_NM,Version,30,Y,Y,Y,Y,40,S,,200,N
+DMF0043,ContributeRate,VALID_YN,VALID_YN,40,Y,Y,Y,Y,40,S,FPComboBox,80,N
+DMF0043,ContributeRate,DESCRIPTION,Memo,50,Y,Y,Y,Y,40,S,,500,N
+DMF0043,ratePopup,DIVISION_ID,Division,1,Y,Y,Y,Y,,S,,100,N
+DMF0043,ratePopup,YYYYMM,YYYYMM,2,Y,Y,Y,Y,,S,,100,N
+DMF0043,ratePopup,OS_CORP_CD,OS Corp,3,Y,Y,Y,Y,,S,,100,N
+DMF0043,ratePopup,CONTRIBUTION_TYPE,Type,4,Y,Y,Y,Y,,S,,80,N
+DMF0043,ratePopup,CONTRIBUTION_RATIO,Ratio,5,Y,Y,Y,Y,,S,,80,N
+DMF0043,versionPopup,VER_SEQ,Ver Seq,1,Y,Y,Y,Y,,S,,90,N
+DMF0043,versionPopup,YYYY,Year,2,Y,Y,Y,Y,,M,FPNumberText,90,N
+DMF0043,versionPopup,VERSION_NM,Version,3,Y,Y,Y,Y,,M,,220,N
+DMF0043,versionPopup,VALID_YN,VALID_YN,4,Y,Y,Y,Y,,M,FPComboBox,90,N

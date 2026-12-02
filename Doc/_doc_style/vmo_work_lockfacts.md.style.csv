@@ -8,15 +8,15 @@
 ,L11,기호,자 GROUP · DIV · COL(X),가운뎃점 나열 → 쉼표,- 평가기 = tools/E2E/lib/condeval.ts (원자 GROUP · DIV · COL(X) · SRCH(c) · SHEET · SELF~ · COL(X)~ · EXISTS · INLOOKUP · AUTH),문장
 ,L11,기호,· SHEET · SELF~ · COL(X)~,가운뎃점 나열 → 쉼표,- 평가기 = tools/E2E/lib/condeval.ts (원자 GROUP · DIV · COL(X) · SRCH(c) · SHEET · SELF~ · COL(X)~ · EXISTS · INLOOKUP · AUTH),문장
 ,L11,기호,EXISTS · INLOOKUP · AUTH),가운뎃점 나열 → 쉼표,- 평가기 = tools/E2E/lib/condeval.ts (원자 GROUP · DIV · COL(X) · SRCH(c) · SHEET · SELF~ · COL(X)~ · EXISTS · INLOOKUP · AUTH),문장
-,L14,기호,kColumn · LockRange · SetLock,가운뎃점 나열 → 쉼표,1. 원문 파일의 그 줄과 앞뒤 40줄을 읽는다. 프레임워크 메서드(LockColumn · LockRange · SetLockFlag · SwitchLock · Insert 등)는 GSCM/01.Framework/GSCM.Windows.Forms/Class/SpreadInfo.cs 와 UI/BaseForm.cs 에서 정의를 Grep 해 의미를 확인한다.,문장
-,L14,기호,ockFlag · SwitchLock · Insert,가운뎃점 나열 → 쉼표,1. 원문 파일의 그 줄과 앞뒤 40줄을 읽는다. 프레임워크 메서드(LockColumn · LockRange · SetLockFlag · SwitchLock · Insert 등)는 GSCM/01.Framework/GSCM.Windows.Forms/Class/SpreadInfo.cs 와 UI/BaseForm.cs 에서 정의를 Grep 해 의미를 확인한다.,문장
-,L16,기호,풀 수 있음 → facts,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),- (가) 원문 구조·프레임워크 의미로 풀 수 있음 → facts_lockrules.py(필요하면 condeval.ts)를 고치는 개선안.,문장
-,L18,기호,재료가 없음 → tools,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"- (나) 조회 결과 값 · 다른 표 · 제목 SP 결과 · 활성 셀처럼 화면 값으로 평가할 재료가 없음 → tools/Harness/rules/lockfacts_scan_ignore.csv 에 행을 넣는 개선안(screen,ref,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)",문장
-,L18,기호,조회 결과 값 · 다른 표 · 제목 SP 결,가운뎃점 나열 → 쉼표,"- (나) 조회 결과 값 · 다른 표 · 제목 SP 결과 · 활성 셀처럼 화면 값으로 평가할 재료가 없음 → tools/Harness/rules/lockfacts_scan_ignore.csv 에 행을 넣는 개선안(screen,ref,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)",문장
-,L18,기호,"d_at,by · reason 에 원문 파일:줄 근거 · by = VM",가운뎃점 나열 → 쉼표,"- (나) 조회 결과 값 · 다른 표 · 제목 SP 결과 · 활성 셀처럼 화면 값으로 평가할 재료가 없음 → tools/Harness/rules/lockfacts_scan_ignore.csv 에 행을 넣는 개선안(screen,ref,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)",문장
-,L23,기호,으로 TRUE · FALSE 를 접는 안은 올리지 않는다. 못 풀면 RAW · UNKNOWN,가운뎃점 나열 → 쉼표,3. 원문에서 확인하지 못한 것은 올리지 않고 summary 에 적는다. 추측으로 TRUE · FALSE 를 접는 안은 올리지 않는다. 못 풀면 RAW · UNKNOWN 이 맞다(= 미검증).,문장
-,L26,기호,(같은 메서드 · 같은 컨트롤 · 같은 가드 블,가운뎃점 나열 → 쉼표,- 다른 화면 결과를 바꾸면 안 된다. 일반 규칙으로 고치되 적용 조건을 좁게(같은 메서드 · 같은 컨트롤 · 같은 가드 블록 등) 잡는다.,문장
-,L27,번역투,험할 수 있는 경우).,'~의 경우' → '~은' · '~이면' · '~할 때',- 고친 곳에 근거(화면 메서드:줄)를 주석으로 남긴다. facts_lockrules.py selftest() 에 시험을 더한다(Resolver 메서드로 시험할 수 있는 경우).,문장
-,L28,추측,고치는 중일 수 있다. 반영,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 같은 파일을 다른 세션이 고치는 중일 수 있다. 반영 직전에 파일을 다시 읽고 해당 부분만 고친다.,문장
-,L32,기호,e` 실패 0 · 행 수 차이 0 · 바뀐 칸이 근,가운뎃점 나열 → 쉼표,2. `python tools/Harness/verify/lockfacts_scan.py --regen-compare` 실패 0 · 행 수 차이 0 · 바뀐 칸이 근거 화면에만 있고 바뀐 값이 원문과 일치. 다른 화면 칸이 바뀌었으면 그 칸 원문을 확인해 맞을 때만 둔다(틀리면 조건을 좁히거나 되돌림),문장
-,L37,기호,번호 행(결함 · 원인 · 수정 · 검증,가운뎃점 나열 → 쉼표,- Doc/verify/_checker_defects.md 표 끝에 새 T번호 행(결함 · 원인 · 수정 · 검증 수치),문장
+,L15,기호,kColumn · LockRange · SetLock,가운뎃점 나열 → 쉼표,2. 원문 파일의 그 줄과 앞뒤 40줄을 읽는다. 프레임워크 메서드(LockColumn · LockRange · SetLockFlag · SwitchLock · Insert 등)는 GSCM/01.Framework/GSCM.Windows.Forms/Class/SpreadInfo.cs 와 UI/BaseForm.cs 에서 정의를 Grep 해 의미를 확인한다.,문장
+,L15,기호,ockFlag · SwitchLock · Insert,가운뎃점 나열 → 쉼표,2. 원문 파일의 그 줄과 앞뒤 40줄을 읽는다. 프레임워크 메서드(LockColumn · LockRange · SetLockFlag · SwitchLock · Insert 등)는 GSCM/01.Framework/GSCM.Windows.Forms/Class/SpreadInfo.cs 와 UI/BaseForm.cs 에서 정의를 Grep 해 의미를 확인한다.,문장
+,L17,기호,풀 수 있음 → facts,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),- (가) 원문 구조·프레임워크 의미로 풀 수 있음 → facts_lockrules.py(필요하면 condeval.ts)를 고치는 개선안.,문장
+,L19,기호,재료가 없음 → tools,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),"- (나) 조회 결과 값 · 다른 표 · 제목 SP 결과 · 활성 셀처럼 화면 값으로 평가할 재료가 없음 → tools/Harness/rules/lockfacts_scan_ignore.csv 에 행을 넣는 개선안(screen,ref,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)",문장
+,L19,기호,조회 결과 값 · 다른 표 · 제목 SP 결,가운뎃점 나열 → 쉼표,"- (나) 조회 결과 값 · 다른 표 · 제목 SP 결과 · 활성 셀처럼 화면 값으로 평가할 재료가 없음 → tools/Harness/rules/lockfacts_scan_ignore.csv 에 행을 넣는 개선안(screen,ref,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)",문장
+,L19,기호,"d_at,by · reason 에 원문 파일:줄 근거 · by = VM",가운뎃점 나열 → 쉼표,"- (나) 조회 결과 값 · 다른 표 · 제목 SP 결과 · 활성 셀처럼 화면 값으로 평가할 재료가 없음 → tools/Harness/rules/lockfacts_scan_ignore.csv 에 행을 넣는 개선안(screen,ref,pattern,reason,decided_at,by · reason 에 원문 파일:줄 근거 · by = VMO 원문 확인)",문장
+,L24,기호,으로 TRUE · FALSE 를 접는 안은 올리지 않는다. 못 풀면 RAW · UNKNOWN,가운뎃점 나열 → 쉼표,4. 원문에서 확인하지 못한 것은 올리지 않고 summary 에 적는다. 추측으로 TRUE · FALSE 를 접는 안은 올리지 않는다. 못 풀면 RAW · UNKNOWN 이 맞다(= 미검증).,문장
+,L28,기호,(같은 메서드 · 같은 컨트롤 · 같은 가드 블,가운뎃점 나열 → 쉼표,- 다른 화면 결과를 바꾸면 안 된다. 일반 규칙으로 고치되 적용 조건을 좁게(같은 메서드 · 같은 컨트롤 · 같은 가드 블록 등) 잡는다.,문장
+,L29,번역투,험할 수 있는 경우).,'~의 경우' → '~은' · '~이면' · '~할 때',- 고친 곳에 근거(화면 메서드:줄)를 주석으로 남긴다. facts_lockrules.py selftest() 에 시험을 더한다(Resolver 메서드로 시험할 수 있는 경우).,문장
+,L30,추측,고치는 중일 수 있다. 반영,'~일 수 있다' → 확인했으면 단정 · 못 했으면 '미확인',- 같은 파일을 다른 세션이 고치는 중일 수 있다. 반영 직전에 파일을 다시 읽고 해당 부분만 고친다.,문장
+,L34,기호,e` 실패 0 · 행 수 차이 0 · 바뀐 칸이 근,가운뎃점 나열 → 쉼표,2. `python tools/Harness/verify/lockfacts_scan.py --regen-compare` 실패 0 · 행 수 차이 0 · 바뀐 칸이 근거 화면에만 있고 바뀐 값이 원문과 일치. 다른 화면 칸이 바뀌었으면 그 칸 원문을 확인해 맞을 때만 둔다(틀리면 조건을 좁히거나 되돌림),문장
+,L39,기호,번호 행(결함 · 원인 · 수정 · 검증,가운뎃점 나열 → 쉼표,- Doc/verify/_checker_defects.md 표 끝에 새 T번호 행(결함 · 원인 · 수정 · 검증 수치),문장

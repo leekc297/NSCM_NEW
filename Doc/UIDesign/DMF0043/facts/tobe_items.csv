@@ -1,0 +1,54 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,ContributeMain/SAVE,ContributeMain/SAVE,PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,
+TW002,W,ContributeMain/SEARCH,ContributeMain/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA,
+TW003,W,ContributeMain/VERSION_MGMT,ContributeMain/VERSION_MGMT,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,
+TW004,W,mainTitle/SEARCH,mainTitle/SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE,
+TW005,W,ratePopup/SEARCH,ratePopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP,
+TW006,W,version/SAVE,version/SAVE,PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER,
+TW007,W,version/SEARCH,version/SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,
+TW008,W,versionPopup/SEARCH,versionPopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,
+TW009,W,yearPopup/SEARCH,yearPopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP,
+TB001,B,ContributeMain/SAVE,ContributeMain/SAVE,PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,
+TB002,B,ContributeMain/SEARCH,ContributeMain/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA,
+TB003,B,ContributeMain/VERSION_MGMT,ContributeMain/VERSION_MGMT,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,
+TB004,B,ContributeMain/VERSION_MGT,ContributeMain/VERSION_MGT,프로그램 없음,
+TB005,B,mainTitle/SEARCH,mainTitle/SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE,
+TB006,B,ratePopup/SEARCH,ratePopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP,
+TB010,B,version/DELETE,version/DELETE,프로그램 없음,
+TB011,B,version/EDIT,version/EDIT,프로그램 없음,
+TB012,B,version/INSERT,version/INSERT,프로그램 없음,
+TB013,B,version/SAVE,version/SAVE,PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER,
+TB014,B,version/SEARCH,version/SEARCH,PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,
+TB015,B,versionPopup/SEARCH,versionPopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,
+TB016,B,yearPopup/SEARCH,yearPopup/SEARCH,PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP,
+TG001,G,ContributeMain,ContributeMain,컬럼 7개,
+TG002,G,ContributeRate,ContributeRate,컬럼 5개,
+TG004,G,ratePopup,ratePopup,컬럼 5개,
+TG005,G,versionPopup,versionPopup,컬럼 4개,
+TM001,M,MSG01306,MSG01306,입력한 데이터가 100을 초과하거나 미만입니다.,contribute-main.constants.ts:44 (module)
+TM002,M,MSG01037,MSG01037,{0}~{1} 사이의 수를 입력하세요.,contribute-main.constants.ts:45 (module)
+TM003,M,MSG01310,MSG01310,구분값을 입력해 주세요.,contribute-main.constants.ts:46 (module)
+TM004,M,MSG00001,MSG00001,저장 하시겠습니까?,contribute-main.constants.ts:47 (module)
+TM005,M,MSG00283,MSG00283,버전을 선택하세요.,contribute-main.constants.ts:48 (module)
+TM006,M,MSG00662,MSG00662,조회 후 수정모드로 가능합니다.,contribute-main.constants.ts:49 (module)
+TE001,E,handler,ContributeMainGrid.tsx ContributeMainGrid grid.formatItem,handler,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx:255
+TE002,E,handler,ContributeMainGrid.tsx ContributeMainGrid grid.beginningEdit,handler,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx:284
+TE003,E,handler,ContributeMainGrid.tsx ContributeMainGrid grid.pastingCell,handler,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx:291
+TE004,E,editEndingHandler,ContributeMainGrid.tsx ContributeMainGrid grid.cellEditEnding,editEndingHandler,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx:338
+TE005,E,pastingHandler,ContributeMainGrid.tsx ContributeMainGrid grid.pastingCell,pastingHandler,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx:339
+TE006,E,onSearch,SearchBar.tsx SearchBar SearchArea.onSearch,onSearch,features/master/src/pages/contribute-main/components/SearchBar.tsx:97
+TE007,E,"<arrow> yearOptions.find,String,setSearchParams,String(opt?.NAME2??opt?.NAME??'').substring,onYearChange",SearchBar.tsx SearchBar CustomDropdown.onChange,"<arrow> yearOptions.find,String,setSearchParams,String(opt?.NAME2??opt?.NAME??'').substring,onYearChange",features/master/src/pages/contribute-main/components/SearchBar.tsx:114
+TE008,E,<arrow> setSearchParams,SearchBar.tsx SearchBar Checkbox.onChange,<arrow> setSearchParams,features/master/src/pages/contribute-main/components/SearchBar.tsx:135
+TE009,E,"<arrow> setSearchParams,globalThis.setTimeout",SearchBar.tsx SearchBar Checkbox.onChange,"<arrow> setSearchParams,globalThis.setTimeout",features/master/src/pages/contribute-main/components/SearchBar.tsx:148
+TE010,E,handleSearch,ContributeMain.tsx ContributeMain SearchBar.onSearch,handleSearch,features/master/src/pages/contribute-main/ContributeMain.tsx:331
+TE011,E,resetGrid,ContributeMain.tsx ContributeMain SearchBar.onYearChange,resetGrid,features/master/src/pages/contribute-main/ContributeMain.tsx:331
+TP001,P,ContributeVersionModal,ContributeVersionModal,,features/master/src/pages/contribute-main/ContributeMain.tsx:350
+TR001,R,"PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR002,R,"PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA#-20001, $$PLSQL_UNIT || ' Error: ' || SQLERRM",PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA,"-20001, $$PLSQL_UNIT || ' Error: ' || SQLERRM",
+TR003,R,"PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR004,R,"PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE#-20001, '[DMF0043_GET_MAIN_SPREAD_TITLE wrapper] SQLCODE=' || SQLCODE || ' / SQL",PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE,"-20001, '[DMF0043_GET_MAIN_SPREAD_TITLE wrapper] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM",
+TR005,R,"PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR006,R,"PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR007,R,"PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR008,R,"PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR009,R,"PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE_CORE#-20001 ,'[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE_CORE,"-20001 ,'[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA",

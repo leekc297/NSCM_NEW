@@ -1,0 +1,654 @@
+{
+ "purpose": "로그인 사용자의 Home 에 띄울 공지를 등록, 수정, 삭제하고 게시기간과 팝업 노출을 정함",
+ "overview": [
+  "조회 조건(Module, Active), 공지 목록 그리드 1개, 등록 창, 미리보기 창으로 구성",
+  "작업 순서: 목록 조회 → Insert(F8) 또는 행의 수정 → 등록 창 입력 → 미리보기 → 저장",
+  "등록 창은 Basic Information, Publication Period, Message Setup 3개 구역",
+  "본문 이미지는 첨부 테이블에 올리고 본문에는 파일 ID 만 남김. 첨부파일은 10개, 1개 500MB 까지",
+  "앞 단계에서 받는 데이터 없음. Active Y 공지를 Home 목록과 팝업이 읽음"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "공지 목록 조회",
+   "desc": "Module, Active 로 등록된 공지 확인",
+   "related": "",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "공지 등록, 수정",
+   "desc": "제목, 본문, 이미지, 첨부, 게시기간, 팝업 노출 저장",
+   "related": "SYS0016",
+   "here": true
+  },
+  {
+   "step": "3",
+   "name": "Home 공지 목록",
+   "desc": "Active Y 이고 오늘이 게시기간 안인 공지를 등록일 최신순으로 표시",
+   "related": "Home",
+   "here": false
+  },
+  {
+   "step": "4",
+   "name": "Home 공지 팝업",
+   "desc": "팝업 노출 Y 공지를 띄움. 오늘 하루 열지 않기를 고른 공지는 제외, Guest 제외",
+   "related": "Home",
+   "here": false
+  }
+ ],
+ "flowSummary": "앞 단계에서 받는 것 없음. Active, 게시기간, 팝업 노출, 본문을 Home 으로 넘김. Home 은 같은 조회 프로그램을 로그인 권한만으로 부름",
+ "sps": {
+  "PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER": "공지 마스터에 EN 본문, 등록자 이름, 이미지 파일명을 붙여 조회",
+  "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER": "CRUD_TYPE 별로 공지와 본문을 신규(I), 수정(M), 삭제(D)",
+  "PR_SCM_SYS_LOG_BATCH": "조회 오류 때 입력값과 오류 내용을 별도 트랜잭션으로 기록"
+ },
+ "tables": {
+  "SCM_ADM_NOTICE_MASTER": "공지 번호, Module, 제목, Active, 게시기간, 팝업 노출",
+  "SCM_ADM_NOTICE_CONTENT_MASTER": "공지별 언어별 제목, 본문, 이미지 파일 ID",
+  "SCM_COM_ATCH_FILE_M": "올린 이미지 파일. 구분값 NOTICE",
+  "SCM_ADM_USER_M": "등록자 ID 와 이름",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행, 오류 로그"
+ },
+ "saveTargets": [
+  {
+   "item": "NOTICE_ID",
+   "rule": "신규는 SCM_ADM_NOTICE_MASTER 최댓값+1. 수정, 삭제는 받은 번호로 찾음"
+  },
+  {
+   "item": "MODULE_CODE, SUB_MODULE_CODE",
+   "rule": "Module 과 자동 입력된 Sub Module 저장. 수정 때도 바꿈"
+  },
+  {
+   "item": "SCM_ADM_NOTICE_MASTER.NOTICE_TITLE",
+   "rule": "Notice 입력값의 앞뒤 공백을 지워 저장"
+  },
+  {
+   "item": "VALID_YN, POPUP_YN",
+   "rule": "신규는 값이 없으면 N, 수정은 값이 없으면 기존 값 유지"
+  },
+  {
+   "item": "START_DATE, END_DATE",
+   "rule": "YYYY-MM-DD 값을 날짜로 저장. 비우면 NULL"
+  },
+  {
+   "item": "SCM_ADM_NOTICE_CONTENT_MASTER.NOTICE_TITLE",
+   "rule": "Notice Title 앞뒤 공백을 지워 저장. 비어도 저장됨"
+  },
+  {
+   "item": "NOTICE_CONTENT",
+   "rule": "허용한 태그와 속성만 남긴 HTML 저장. 이미지는 파일 ID 로 주소를 다시 만듦"
+  },
+  {
+   "item": "NOTICE_IMAGE",
+   "rule": "기존 값을 그대로 저장. 값이 바뀌고 다른 공지가 쓰지 않으면 이전 파일 행 삭제"
+  },
+  {
+   "item": "LANGUAGE_CODE",
+   "rule": "화면이 보내지 않아 EN 으로 저장"
+  },
+  {
+   "item": "CREATED_BY, LAST_UPDATED_BY",
+   "rule": "로그인 사용자 ID. 일시는 SYSDATE"
+  },
+  {
+   "item": "첨부 목록",
+   "rule": "공지 저장 뒤 파일 ID 목록 전체를 다시 저장. 삭제 때는 빈 목록을 보냄"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "권한",
+   "item": "ADMIN, SCM PI Admin",
+   "rule": "main 시트 SEARCH, INSERT, SAVE 사용. DELETE 버튼 권한은 없고 삭제도 SAVE 로 처리"
+  },
+  {
+   "axis": "권한",
+   "item": "Insert(F8) 버튼",
+   "rule": "INSERT 권한이 없으면 숨김. 등록 창 저장, 삭제 버튼은 화면에서 권한을 보지 않음"
+  },
+  {
+   "axis": "권한",
+   "item": "Home 공지 조회",
+   "rule": "메뉴 권한 없이 로그인만 확인. Module ALL, Active Y 로 조회"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "게시기간",
+   "rule": "종료일 달력은 시작일부터 선택. 저장 때 시작일이 늦으면 MSG00108. Home 은 비운 쪽을 제한 없음으로 봄"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "START_DATE, END_DATE, MAIN_POPUP_OPTION, SUB_POPUP_OPTION1, SUB_POPUP_OPTION2, SUB_MODULE",
+   "rule": "컬럼 메타에서 표시 안 함"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "등록 창 삭제 버튼",
+   "rule": "수정으로 열었을 때만 표시"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "등록 창 버튼 잠금",
+   "rule": "본문 이미지 올리는 중에는 미리보기, 저장, 삭제, 취소 사용 불가. 저장 중에는 저장, 삭제 사용 불가"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "툴바",
+   "rule": "저장, 삭제, 엑셀, 조건 저장, 조건 초기화, Upload, Manual 버튼 숨김"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Module(조회)",
+   "source": "NoticeModule",
+   "rule": "SCM_ADM_NOTICE_MASTER 의 MODULE_CODE 중복 제거. ALL 포함 다중 선택"
+  },
+  {
+   "item": "Module(등록 창)",
+   "source": "NoticeModule",
+   "rule": "조회 조건과 같은 후보에서 1개 선택"
+  },
+  {
+   "item": "Sub Module(자동 입력)",
+   "source": "NoticeSubModule",
+   "rule": "PARENT_CODE 가 Module 과 같은 첫 값. 화면에는 보이지 않음"
+  },
+  {
+   "item": "Active(조회)",
+   "source": "YesOrNo",
+   "rule": "Y, N 에 ALL 추가"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Active 조건과 화면 초기값",
+   "asis": "Active 콤보 Y, N, ALL. 화면을 열면 Y 로 시작",
+   "tobe": "Active 콤보 Y, N, ALL. ALL 로 시작하고 저장한 조건이 있으면 그 값으로 시작",
+   "status": "방식 변경",
+   "note": "초기값 Y → ALL",
+   "ids": [
+    "AC007",
+    "AS003",
+    "AE001"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx",
+    "features/admin/src/pages/notice-setup/useNoticeSetupStore.ts"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Module 조건",
+   "asis": "단일 선택. 코드 SMS_MAIL_SEND_SYSTEM 의 Module",
+   "tobe": "다중 선택. 등록된 공지의 MODULE_CODE 목록(NoticeModule)",
+   "status": "방식 변경",
+   "note": "2026-09-11 사용자 요구로 다중 선택. 후보 출처가 코드 → 공지 마스터로 바뀜",
+   "ids": [
+    "AC005",
+    "AS001"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx",
+    "features/admin/src/pages/notice-setup/notice-setup.constants.ts",
+    "PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Sub Module 조건",
+   "asis": "Module 을 바꾸면 그 Module 의 Sub Module 로 목록을 다시 채움. 등록 그리드 콤보에도 씀",
+   "tobe": "조건 없음. 조회에는 ALL 을 보냄",
+   "status": "제외",
+   "note": "2026-09-11 사용자 요구로 조건 삭제. 등록 값은 Module 선택 때 자동 입력",
+   "ids": [
+    "AC006",
+    "AE010",
+    "AS002"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx",
+    "features/admin/src/pages/notice-setup/useNoticeSetupStore.ts"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "공지 목록 조회",
+   "asis": "Module, Sub Module, Active 로 SCM_ADM_NOTICE_MASTER 조회. 메시지 그리드는 비움",
+   "tobe": "같은 조건으로 마스터, EN 본문, 등록자, 이미지 파일명을 한 번에 조회",
+   "status": "방식 변경",
+   "note": "정렬이 NOTICE_ID 오름차순 → CREATION_DATE, NOTICE_ID 내림차순(Module, Sub Module 다음)",
+   "ids": [
+    "AB001",
+    "AS008"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx",
+    "PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "공지 목록 그리드",
+   "asis": "Notice 그리드. Module, Sub Module, Notice, Active, Period 3개 컬럼. 조회 뒤 잠금, Notice 외 더블클릭 막음",
+   "tobe": "읽기 전용. 등록자, 게시기간, Creation Date, 관리(수정, 미리보기) 컬럼 추가. Sub Module, Period 컬럼 표시 안 함",
+   "status": "방식 변경",
+   "note": "셀 입력을 등록 창 입력으로 바꿈. 컬럼은 메타로 구성",
+   "ids": [
+    "AC001",
+    "AC002",
+    "AL005",
+    "AE004"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "메시지 조회와 표시",
+   "asis": "공지 행을 누르면 Message 그리드에 언어별 제목, 본문, 이미지 표시. 조회 뒤 잠금",
+   "tobe": "목록 조회 때 본문을 같이 받아 수정 창, 미리보기 창에 표시. 별도 그리드 없음",
+   "status": "방식 변경",
+   "note": "언어별 행 → EN 1건만 조회",
+   "ids": [
+    "AC008",
+    "AC009",
+    "AE002",
+    "AS014",
+    "AL007"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupGrid.tsx",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "공지와 메시지 추가",
+   "asis": "Notice 행은 Active Y 로 추가. Message 행은 공지당 1건, 공지명 잠금",
+   "tobe": "Insert(F8)로 등록 창 열기. Module, Sub Module DM, Active Y, 팝업 노출 Y 로 시작",
+   "status": "방식 변경",
+   "note": "공지와 메시지를 등록 창 1개에서 입력",
+   "ids": [
+    "AB002",
+    "AL006"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx",
+    "features/admin/src/pages/notice-setup/notice-setup.util.ts",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "편집 시작",
+   "asis": "Edit 버튼으로 그리드별 잠금을 풀고 NOTICE_ID 는 잠금 유지",
+   "tobe": "행의 수정을 누르면 등록 창이 열려 바로 입력. NOTICE_ID 입력칸 없음",
+   "status": "방식 변경",
+   "note": "Edit 버튼 없음",
+   "ids": [
+    "AB004",
+    "AL001",
+    "AL003",
+    "AL004"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupGrid.tsx",
+    "features/admin/src/pages/notice-setup/useNoticeSetupStore.ts",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "기존 공지 Module 잠금",
+   "asis": "기존 행은 Module, Sub Module 을 고칠 수 없음",
+   "tobe": "수정 창에서 Module 을 바꿀 수 있고 저장하면 MODULE_CODE, SUB_MODULE_CODE 를 바꿈",
+   "status": "미구현",
+   "note": "수정 창 Module 콤보에 잠금 없음",
+   "ids": [
+    "AL002"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "Sub Module 입력",
+   "asis": "Module 이 비어 있으면 Sub Module 선택을 막고 MSG00111 표시",
+   "tobe": "입력칸 없음. Module 을 고르면 연결된 Sub Module 을 자동 입력",
+   "status": "방식 변경",
+   "note": "2026-09-16 사용자 요구. Module 과 Sub Module 을 1:1 로 봄",
+   "ids": [
+    "AM011"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "노출 주기 입력",
+   "asis": "Main, Sub1, Sub2 콤보로 월, 주, 일, 실시간 주기 입력. Main 을 바꾸면 Sub1, Sub2 비움",
+   "tobe": "게시기간(시작일, 종료일)과 팝업 노출 Y, N 입력",
+   "status": "방식 변경",
+   "note": "CYCLE_CLASS_CODE, DETAIL_CLASS_CODE, SEND_TIME_TEXT 는 조회만 하고 저장하지 않음",
+   "ids": [
+    "AS004",
+    "AS005",
+    "AS006",
+    "AE003"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "노출 주기 필수 확인",
+   "asis": "Main 미입력 MSG00124, 월과 주의 Sub1, Sub2 MSG00122, 일과 실시간의 Sub1 MSG00123, Main 전 Sub1 선택 MSG00112",
+   "tobe": "",
+   "status": "제외",
+   "note": "주기 입력칸이 없음. 시작일이 종료일보다 늦으면 MSG00108 표시하고 저장 중단",
+   "ids": [
+    "AM002",
+    "AM003",
+    "AM004",
+    "AM012"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "본문 입력 창",
+   "asis": "Notice Content 셀 더블클릭으로 글자 입력 창을 열고, 잠금 상태에서는 보기만 함",
+   "tobe": "등록 창 안 편집기에서 입력. 제목 크기, 굵게, 기울임, 밑줄, 목록, 링크, 이미지, 서식 지우기 버튼",
+   "status": "방식 변경",
+   "note": "본문을 HTML 로 저장. 허용하지 않은 태그와 속성은 지움",
+   "ids": [
+    "AE006",
+    "AP001"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx",
+    "features/admin/src/pages/notice-setup/notice-setup.util.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "이미지 올리기",
+   "asis": "Upload 셀을 누르면 파일을 골라 서버 GSCM.NOTICE 에 공지 번호로 저장. 공지당 1개",
+   "tobe": "본문에 이미지를 여러 개 넣음(파일 선택, 붙여넣기). 첨부파일 칸을 따로 둠",
+   "status": "방식 변경",
+   "note": "이미지 jpg, jpeg, png, gif, webp 15MB 까지. NOTICE_IMAGE 는 입력칸 없이 기존 값 유지",
+   "ids": [
+    "AE005"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "features/admin/src/pages/notice-setup/useNoticeImageUpload.ts",
+    "features/admin/src/pages/notice-setup/useAttachmentUpload.ts",
+    "nscm-be/src/main/java/com/lgcns/nscm/general/file/ImageValidator.java"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "본문 글자 수 제한",
+   "asis": "본문이 800byte 이상이면 MSG00165 표시하고 이전 값으로 되돌림",
+   "tobe": "글자 수 제한 없음",
+   "status": "방식 변경",
+   "note": "2026-11-24 NOTICE_CONTENT 를 CLOB 으로 변경",
+   "ids": [
+    "AE007",
+    "AM006"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER",
+    "Doc/verify/SYS0016/FE_GUIDE_20261124_1455.md"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "공지 저장",
+   "asis": "공지 저장 프로그램이 바뀐 행을 저장. 성공 MSG00004(건수), 실패 MSG00006",
+   "tobe": "등록 창 저장으로 공지와 본문을 같이 저장. 성공 MSG00002, 실패는 서버 메시지 또는 MSG00003",
+   "status": "방식 변경",
+   "note": "번호 시퀀스 → 최댓값+1. 수정은 NOTICE_ID 로만 찾음. 이력 SCM_ADM_NOTICE_MASTER_H 는 남기지 않음",
+   "ids": [
+    "AB005",
+    "AS009",
+    "AM008",
+    "AM009"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER",
+    "packages/shared/src/hooks/useCustomQueryClient.ts"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "메시지 저장",
+   "asis": "update_notice 가 NOTICE_ID 로 찾아 본문을 수정하거나 추가. 언어가 비면 EN",
+   "tobe": "같은 저장에서 NOTICE_ID, LANGUAGE_CODE(EN)로 찾아 수정하고 없으면 추가",
+   "status": "방식 변경",
+   "note": "언어 조건 추가. 바뀌기 전 이미지 파일은 다른 공지가 쓰지 않으면 삭제",
+   "ids": [
+    "AS010",
+    "AS011"
+   ],
+   "src": [
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "메시지만 삭제",
+   "asis": "Message 행을 지우고 저장하면 공지는 두고 본문만 삭제",
+   "tobe": "",
+   "status": "미구현",
+   "note": "공지 단위 삭제만 있음",
+   "ids": [
+    "AS012",
+    "AS013"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "공지 삭제",
+   "asis": "Delete 로 표시한 뒤 저장할 때 MSG00121 확인. 공지와 메시지 같이 삭제",
+   "tobe": "수정 창 삭제에서 MSG00024 확인 뒤 공지와 본문을 바로 삭제하고 첨부 연결을 비움",
+   "status": "방식 변경",
+   "note": "행 표시 뒤 저장 → 즉시 삭제",
+   "ids": [
+    "AB003",
+    "AM007"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "공지 제목 중복 확인",
+   "asis": "그리드에 같은 Notice 가 2건 이상이면 MSG00060 표시하고 저장 중단",
+   "tobe": "",
+   "status": "미구현",
+   "note": "화면과 저장 프로그램에 중복 확인 없음",
+   "ids": [
+    "AM005"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "공지당 메시지 1건 확인",
+   "asis": "같은 공지의 메시지가 2건 이상이면 MSG00060 표시하고 저장 중단",
+   "tobe": "등록 창 1개에 본문 1건만 있고 EN 으로 저장",
+   "status": "방식 변경",
+   "note": "화면 구조로 2건 입력이 안 됨",
+   "ids": [
+    "AM001"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "메시지 제목 필수 확인",
+   "asis": "Notice Title 이 비면 MSG00002 표시. 표시 뒤에도 저장은 이어짐",
+   "tobe": "",
+   "status": "미구현",
+   "note": "필수 확인은 Module, Sub Module, Notice, Active 만 있음",
+   "ids": [
+    "AM010"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/NoticeSetup.tsx"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "미리보기",
+   "asis": "Preview Notice 버튼으로 선택한 메시지를 알림 창에 표시. 이미지는 서버에서 내려받음",
+   "tobe": "목록과 등록 창의 미리보기로 모달 표시. 첨부 목록, 게시기간, 이미지 확대 포함",
+   "status": "방식 변경",
+   "note": "저장 전 내용도 볼 수 있음",
+   "ids": [
+    "AC003",
+    "AE009"
+   ],
+   "src": [
+    "features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupGrid.tsx",
+    "features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx",
+    "features/admin/src/pages/notice-setup/useNoticeSetupStore.ts"
+   ]
+  },
+  {
+   "category": "기타",
+   "title": "공지 알림 시험",
+   "asis": "Test Message 버튼으로 로그인 때 공지 알림을 다시 실행",
+   "tobe": "",
+   "status": "제외",
+   "note": "AS-IS 가 화면을 열 때 버튼을 숨김",
+   "ids": [
+    "AC004",
+    "AE008"
+   ],
+   "src": []
+  },
+  {
+   "category": "기타",
+   "title": "언어 코드 목록",
+   "asis": "LookupCommon 언어 목록을 읽어 둠",
+   "tobe": "",
+   "status": "제외",
+   "note": "부르는 곳 없음",
+   "ids": [
+    "AS007"
+   ],
+   "src": []
+  }
+ ],
+ "issues": [
+  {
+   "item": "NoticeModule 후보가 등록된 공지에서만 나옴. 공지가 없는 Module 은 고를 수 없음",
+   "rule": "AS-IS 코드 SMS_MAIL_SEND_SYSTEM 을 출처로 쓸지 확인"
+  },
+  {
+   "item": "필수값 미입력 안내에 쓰는 MSG00023 문구가 \"SCM 권한이 없습니다. 권한 신청하세요.\" 임",
+   "rule": "필수 입력 문구의 메시지 ID 로 교체 확인"
+  },
+  {
+   "item": "게시기간 오류에 쓰는 MSG00108 문구가 \"조회 기간이 잘못되었습니다 (시작일 > 종료일).\" 임",
+   "rule": "게시기간 문구로 교체 확인"
+  },
+  {
+   "item": "첨부 저장 방식이 화면 소스는 POST, 2026-11-24 가이드는 PUT",
+   "rule": "공통 서버 소스를 받은 뒤 방식 확인"
+  },
+  {
+   "item": "로컬 nscm-be 에 첨부 올리기, 내려받기, 목록 주소가 없음. 첨부 동작 미확인",
+   "rule": "공통 서버 소스를 받은 뒤 동작 확인"
+  },
+  {
+   "item": "첨부 1개 상한이 화면 500MB, 로컬 nscm-be 설정 100MB, 공통 서버 설정 500MB",
+   "rule": "공통 서버 소스를 받은 뒤 상한 확인"
+  },
+  {
+   "item": "신규 저장 뒤 첨부를 연결할 공지 번호를 현재 조회 조건으로 다시 조회해 찾음. 조건 밖의 Module, Active 면 찾지 못함",
+   "rule": "저장 프로그램이 새 NOTICE_ID 를 돌려주게 할지 결정"
+  },
+  {
+   "item": "신규 번호가 최댓값+1. 두 사람이 같이 저장할 때 번호 중복 여부 미확인",
+   "rule": "AS-IS 처럼 시퀀스 사용 여부 결정"
+  },
+  {
+   "item": "이력 SCM_ADM_NOTICE_MASTER_H 를 AS-IS 는 저장 때마다 남기고 TO-BE 저장 프로그램은 남기지 않음",
+   "rule": "이력 필요 여부 결정"
+  },
+  {
+   "item": "기존 공지 Module 잠금, 제목 중복 확인, Notice Title 필수 확인, 본문만 삭제가 TO-BE 에 없음",
+   "rule": "AS-IS 동작을 넣을지 결정"
+  },
+  {
+   "item": "Home 공지에 사용자 그룹별 Module 조건이 없음. AS-IS 로그인 알림은 그룹에 맞는 Module 공지만 표시",
+   "rule": "Module 별 노출 범위 결정"
+  },
+  {
+   "item": "NOTICE_IMAGE 값이 AS-IS 는 파일명, TO-BE 는 첨부 파일 ID. 옮겨 온 공지의 이미지 표시 미확인",
+   "rule": "기존 공지 이미지 표시 확인"
+  },
+  {
+   "item": "컬럼 메타 이름 MAIN_POPUP_OPTION, SUB_POPUP_OPTION1, 2 와 조회 결과 이름 POPUP_MAIN_CD, POPUP_SUB1_CD, POPUP_SUB2_CD 가 다름",
+   "rule": "숨긴 컬럼 정리 여부 결정"
+  },
+  {
+   "item": "Sort(F3), Filter(F4) 버튼이 소스에는 표시, 2026-11-09 캡처에는 없음",
+   "rule": "최신 화면으로 다시 캡처"
+  },
+  {
+   "item": "첨부 개수 초과, 첨부 크기 초과, 첨부 저장 실패 안내가 메시지 ID 없는 한글 고정 문구임",
+   "rule": "메시지 마스터 등록"
+  },
+  {
+   "item": "Notice, Notice Title 은 화면 글자 수 제한이 없고 저장 프로그램 입력 칸은 500. 넘는 값의 저장 결과 미확인",
+   "rule": "화면 입력 길이 제한 확인"
+  },
+  {
+   "item": "저장한 조회 조건을 읽어 오지만 조건 저장(F6) 버튼이 없음",
+   "rule": "버튼 표시 여부 결정"
+  },
+  {
+   "item": "화면 폴더에 AS-IS 대조표(__asis-mapping__.md)가 없음. AS-IS 소스와 TO-BE 소스를 직접 비교함",
+   "rule": "대조표 작성"
+  },
+  {
+   "item": "업무 흐름 자료(DM_분석_마인드맵, _phase3)에 공지 흐름이 없어 화면 작업 순서로 씀",
+   "rule": "업무 흐름 확인"
+  }
+ ]
+}

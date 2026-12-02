@@ -1,6 +1,6 @@
 {
 "id": "SSP0005",
-"at": "2026-11-25 03:17:34",
+"at": "2026-12-02 03:55:39",
 "asis": {
 "insertStmts": [],
 "headerSpan": [
@@ -55,7 +55,11 @@
 "SSP0005_ShipmentWorkingDay.ClearUsrCheckedList",
 "SSP0005_ShipmentWorkingDay.SetChangedPeriod"
 ],
-"hasMerge": false
+"hasMerge": false,
+"noopButtons": {
+"INSERT": "SSP0005_ShipmentWorkingDay.cs:335",
+"DELETE": "SSP0005_ShipmentWorkingDay.cs:340"
+}
 },
 "db": {
 "menu": {
@@ -787,9 +791,9 @@
 }
 ],
 "now": {
-"now_": "2026-11-25 03:17",
+"now_": "2026-12-02 03:55",
 "dow": "WED",
-"hm": "0317"
+"hm": "0355"
 },
 "titleset": {
 "tobeRows": 0,
@@ -837,15 +841,11 @@
 "COM0013",
 "COM0014",
 "CommonPopup",
-"DMF0003",
 "DMF0003_01",
 "DMF0004",
 "DMF0005",
-"DMF0005_01",
 "DMF0035",
-"DMF0035_01",
 "DMF0040",
-"DMF0045",
 "DMF0082",
 "Demand",
 "Demand_Master",
@@ -894,6 +894,7 @@
 "SSP0025",
 "SSP0026",
 "SSP0045",
+"SSP0046",
 "SSP0060",
 "SSP0200",
 "SSP0201",
@@ -946,7 +947,6 @@
 "COM0013",
 "COM0014",
 "CommonPopup",
-"DMF0045",
 "Demand",
 "Demand_Master",
 "Popup",
@@ -974,6 +974,7 @@
 "SSP0025",
 "SSP0026",
 "SSP0045",
+"SSP0046",
 "SSP0060",
 "SSP0200",
 "SSP0201",
@@ -1027,15 +1028,11 @@
 "COM0013",
 "COM0014",
 "CommonPopup",
-"DMF0003",
 "DMF0003_01",
 "DMF0004",
 "DMF0005",
-"DMF0005_01",
 "DMF0035",
-"DMF0035_01",
 "DMF0040",
-"DMF0045",
 "DMF0082",
 "Demand",
 "Demand_Master",
@@ -1084,6 +1081,7 @@
 "SSP0025",
 "SSP0026",
 "SSP0045",
+"SSP0046",
 "SSP0060",
 "SSP0200",
 "SSP0201",
@@ -1143,7 +1141,6 @@
 "COM0013",
 "COM0014",
 "CommonPopup",
-"DMF0045",
 "Demand",
 "Demand_Master",
 "Popup",
@@ -1171,6 +1168,7 @@
 "SSP0025",
 "SSP0026",
 "SSP0045",
+"SSP0046",
 "SSP0060",
 "SSP0200",
 "SSP0201",
@@ -1224,15 +1222,11 @@
 "COM0013",
 "COM0014",
 "CommonPopup",
-"DMF0003",
 "DMF0003_01",
 "DMF0004",
 "DMF0005",
-"DMF0005_01",
 "DMF0035",
-"DMF0035_01",
 "DMF0040",
-"DMF0045",
 "DMF0082",
 "Demand",
 "Demand_Master",
@@ -1281,6 +1275,7 @@
 "SSP0025",
 "SSP0026",
 "SSP0045",
+"SSP0046",
 "SSP0060",
 "SSP0200",
 "SSP0201",

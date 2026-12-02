@@ -1,0 +1,86 @@
+{
+ "seen": {
+  "S16|A|VERIFY|T5|tools/Harness/verify/asis_live_rows.py|rc3": {
+   "rows": 7,
+   "at": "2026-11-30 18:30:18"
+  },
+  "S16|A|VERIFY|T5|tools/Harness/verify/asis_live_auto.py|rc3": {
+   "rows": 3,
+   "at": "2026-11-30 18:30:18"
+  },
+  "S16|A|VERIFY|T5|tools/Harness/verify/prereq.py|rc6": {
+   "rows": 1,
+   "at": "2026-11-30 18:30:18"
+  },
+  "S16|A|VERIFY|T6|scripts/rules/build_router.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|scripts/rules/inventory_check.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_cell_facts.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_excel.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_msg_cover.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_proof_answers.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_proof_targets.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_save_cmp.py|argv": {
+   "rows": 1,
+   "at": "2026-12-01 01:43:24"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLive/asis_live_scen_run.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/AsisLocal/gen_foxquery_supplement.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/DbConn/export_tobe_meta.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/DbConn/gen_golden_cases.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/DbConn/probe.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/DbConn/run_sql.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/doc_style.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/make_docs.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 07:12:53"
+  }
+ },
+ "lastMs": 1796163173670,
+ "lastAt": "2026-12-02 07:12:53",
+ "lastResult": "개선안 3건",
+ "summary": "항목 8개 = 원인 2개(모르는 옵션을 막는 분기 없음 7건, 결함 아님 1건).\n남은 원인: 없음. 결함 7건을 영역별 개선안 3건에 나눔(ASISLIVE 1, TOOLS 4, DOCS_TOOL 2). 도구 실행 없이 원문만 읽음.\n결함 아님: T6|tools/AsisLocal/gen_foxquery_supplement.py|argv. 쓰기 98행이 89행 if APPLY(11행 --apply) 안에만 있고 DB 는 조회만 함.\n같은 폴더 확인: tools/DbConn 은 meta_apply.py 가 같은 종류라 2번 안에 넣음. golden.py:744~752 는 반영됨. list_asis_programs.py, bucket_day.py 는 파일 쓰기와 DB 쓰기 없음. tools/Docs 는 make_testcases.py, md2xlsx.py 가 같은 종류라 3번 안에 넣음. screen_status.py:252~254 는 반영됨, ops_manual.py, ui_design.py, user_manual.py, vm_intro.py 는 argparse 사용. tools/AsisLive 의 asis_live_excel.py 는 인자가 snap, clos",
+ "left": {},
+ "remaining": []
+}

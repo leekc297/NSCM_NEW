@@ -1,0 +1,26 @@
+{
+  "id": "20261202085920_SELF",
+  "at": "2026-12-02T08:59:20+09:00",
+  "ms": 1796169560851,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 대기 초 합 n초 과 손 합산 n초 차이 원인 확인",
+  "title": "P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인",
+  "evidence": ".vibe/tmp/p8_test.json SSP0005 count 20468, 개선안 evidence 23522초(07:03 분석)",
+  "targets": [
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 차이 미확인. 후: 손 합산 기준(시험 파일, 시간 구간, 사유 종류)을 확인해 같으면 그대로 두고, 다르면 구간이나 사유를 맞춤",
+  "verify": "같은 실행을 두 방법으로 합산해 대조",
+  "rollback": "사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070655_SELF",
+  "kind": "fix"
+}

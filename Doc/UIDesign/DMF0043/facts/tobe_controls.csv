@@ -1,0 +1,19 @@
+﻿page_key,menu_id,file,line,in_function,component,props
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx,360,ContributeMainGrid,DataGrid,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,94,SearchBar,SearchArea,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,100,SearchBar,FormItem,"label=t('LBL00086', '_Year') | required=true"
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,108,SearchBar,CustomDropdown,value=searchParams.verSeq
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,129,SearchBar,FormItem,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,133,SearchBar,Checkbox,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,137,SearchBar,Label,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,142,SearchBar,FormItem,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,146,SearchBar,Checkbox,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,154,SearchBar,Label,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,159,SearchBar,FormItem,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,163,SearchBar,Checkbox,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/components/SearchBar.tsx,170,SearchBar,Label,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,325,ContributeMain,MainTitle,title=title | menuId=DMF0043
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,331,ContributeMain,SearchBar,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,332,ContributeMain,SubTitle,menuId=DMF0043
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,343,ContributeMain,ContributeMainGrid,
+master/contribute-main,DMF0043,features/master/src/pages/contribute-main/ContributeMain.tsx,350,ContributeMain,ContributeVersionModal,

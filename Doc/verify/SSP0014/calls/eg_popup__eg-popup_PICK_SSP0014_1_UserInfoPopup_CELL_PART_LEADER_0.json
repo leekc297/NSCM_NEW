@@ -1,0 +1,80 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 364,
+  "at": "2026-12-01T11:47:07.005Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #1 UserInfoPopup CELL:PART_LEADER"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
+  "status": 200,
+  "rows": 7711,
+  "dur": 386,
+  "at": "2026-12-01T11:47:11.344Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #1 UserInfoPopup CELL:PART_LEADER"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"sethlee\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 2,
+  "dur": 119,
+  "at": "2026-12-01T11:47:11.925Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #1 UserInfoPopup CELL:PART_LEADER"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 287,
+  "at": "2026-12-01T11:47:12.064Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #1 UserInfoPopup CELL:PART_LEADER"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"sethlee\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 2,
+  "dur": 112,
+  "at": "2026-12-01T11:47:14.341Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #1 UserInfoPopup CELL:PART_LEADER"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 279,
+  "at": "2026-12-01T11:47:14.469Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #1 UserInfoPopup CELL:PART_LEADER"
+ }
+]

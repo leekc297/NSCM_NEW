@@ -1,0 +1,29 @@
+{
+  "id": "20261201082544_SELF",
+  "at": "2026-12-01T08:25:44+09:00",
+  "ms": 1796081144576,
+  "source": "self",
+  "status": "pending",
+  "sig": "toolhealth_rc.csv 의 asis_live_auto.py 줄 번호 근거 갱신",
+  "title": "toolhealth_rc.csv 의 asis_live_auto.py 줄 번호 근거 갱신",
+  "evidence": "tools/Harness/rules/toolhealth_rc.csv:2 근거가 asis_live_auto.py:121, :123, :130, :133, :136, :151, :157 을 가리키나 이번 추가로 이 반환 위치가 뒤로 밀림. rc 3 의 뜻은 그대로",
+  "targets": [
+    "tools/Harness/rules/toolhealth_rc.csv"
+  ],
+  "before_after": "전: 옛 줄 번호. 후: 이번 반영 뒤 줄 번호",
+  "verify": "asis_live_auto.py 의 return 3 위치와 대조, toolhealth_scan.py --selftest ALL PASS",
+  "rollback": "백업 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130183018_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

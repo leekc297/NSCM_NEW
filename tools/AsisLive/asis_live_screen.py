@@ -234,6 +234,9 @@ def save(mid, out):
 
 
 def main():
+    # 2026-12-01 R281: 목록에 없는 옵션이면 사용법만 출력(--help, -h 는 0, 그 밖 3 = 이 도구의 인자 오류 코드). 종전에는 <ID> --오타 도 실측 묶음을 실행했음
+    bad = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--force", "--no-buttons", "--after-basic")]
+    if bad: print(__doc__); return 0 if set(bad) <= {"-h", "--help"} else 3
     av = sys.argv[1:]; ids = [a.upper() for a in av if not a.startswith("-")]
     if len(ids) != 1: print(__doc__); return 3
     mid = ids[0]; force = "--force" in av; buttons = "--no-buttons" not in av

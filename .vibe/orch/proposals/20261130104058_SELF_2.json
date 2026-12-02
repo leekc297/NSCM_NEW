@@ -1,0 +1,53 @@
+{
+  "id": "20261130104058_SELF_2",
+  "at": "2026-11-30T10:40:58+09:00",
+  "ms": 1796002858965,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|.claude/hooks/readme.md|ncheckvmdocstylepy추가뒤settingsjson연결은이",
+  "title": "사용자 지시 R284 같은 문제: .claude/hooks/README.md:1 11-27 check-vm-doc-style.py 추가 뒤 settings.json 연결은 이 폴더 12 + 하네스 3 = 15 이고 settings.local.",
+  "evidence": "규칙 R284 \"도구 소스의 동작을 바꾸면 그 도구 README 에 적은 동작 설명과 파일:줄을 같은 작업에서 갱신함\" (원래 지시 2026-11-30 09:32 \"README.md:34 문구도 고쳐줘\") · .claude/hooks/README.md:1 (2026-11-26 동기화 — 실측 11 스크립트 + 하네스 hook 3 = `settings.json` 연결 14)",
+  "targets": [
+    ".claude/hooks/README.md"
+  ],
+  "before_after": "1, 8, 10 행을 12 스크립트 + 하네스 3 = 연결 15, settings.local.json 1 로 고치고 실측 일자를 적음. 36 행 ps1 14개는 그대로 맞음",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": ".claude/hooks/README.md.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T13:06:04+09:00",
+      "by": "VMO",
+      "what": "세션 반영 필요(사용자 승인): .claude/hooks/README.md 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영"
+    },
+    {
+      "at": "2026-11-30T13:48:18+09:00",
+      "by": "사용자승인-세션1a09d305",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-11-30T13:48:18+09:00",
+      "by": "사용자승인-세션1a09d305",
+      "what": "반영 완료(세션 직접 보완) · 사용자 승인. README 1, 8, 10행을 12 스크립트 + 하네스 3 = 연결 15, settings.local.json 1 로 고침. run_all 140/140 PASS 2670 FAIL 0. 백업 .bak_20261130_appr"
+    }
+  ],
+  "plain": {
+    "what": "도구 소스의 동작을 바꾸면 그 도구 README 에 적은 동작 설명과 파일:줄을 같은 작업에서 갱신함 규칙을 .claude/hooks/README.md 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R284|.claude/hooks/README.md",
+  "kind": "fix",
+  "needsApproval": "세션 반영 필요(사용자 승인): .claude/hooks/README.md 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
+  "lastBlock": "세션 반영 필요(사용자 승인): .claude/hooks/README.md 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
+  "userHold": true,
+  "waitNote": "",
+  "claimedBy": "사용자승인-세션1a09d305",
+  "appliedMs": 1796014098602
+}

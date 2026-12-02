@@ -1,0 +1,129 @@
+{
+  "id": "20261130112713_SELF",
+  "at": "2026-11-30T11:27:13+09:00",
+  "ms": 1796005633538,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 사실 출력의 행 순서가 파일 경로 순인지 보는 점검",
+  "title": "AS-IS 사실 출력의 행 순서가 파일 경로 순인지 보는 점검",
+  "evidence": "T759: 행 순서와 seq 가 실행마다 달라 DMF0021, FP00629, FP00631, DEMO001 원장이 바뀜. 사용자 지시 '순서 고치기' 로 고침. facts_scan.py 입력 점검은 INPUT_MIXED, INPUT_STALE 2종(:17~18)이라 못 잡음. S-A 답변: files.csv, calls.csv, members.csv 가 파일 경로 순, 전체 root 2회 반복 대조는 하지 않음",
+  "targets": [
+    "tools/Harness/verify/facts_scan.py",
+    "tools/Harness/prompts/vmo_work_facts.md"
+  ],
+  "before_after": "전: 순서가 다시 흐트러져도 모름. 후: INPUT_ORDER = 위 3개 csv 에서 파일 경로 순이 깨진 파일 수와 seq 가 줄어드는 행 수를 totals 에 냄. 0 이 아니면 진단 지시에 추출기 병렬 쓰기부터 보게 적음. 추출기는 실행하지 않음. 대기 안 20261130104102_SELF 도 vmo_work_facts.md 를 고침, 부분이 다름",
+  "verify": "1) --selftest: 정렬 0, 두 줄 바꾸면 1 이상. 2) 정본(11-30 10:40 판) 실측 INPUT_ORDER 0 기대(반영 전 미측정). 0 이 아니면 비교 기준을 Program.cs ForOrdered 순서와 대조. 다른 totals 유지",
+  "rollback": "두 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T21:01:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T21:07:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self2101"
+    },
+    {
+      "at": "2026-11-30T21:07:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30 21:09:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261130210934_SELF"
+    },
+    {
+      "at": "2026-11-30T21:20:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T21:20:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 21:08:19: selftest ALL PASS 18, UNRESOLVED 55 WRAPS_FOX_REQUEST 733 BIZ_NOT_FOUND 120 COMBO_UNRESOLVED 61 INPUT_MIXED 13 INPUT_STALE 0 → 반영 뒤 21:09:10~21:09:12: COMPILE_OK, selftest ALL PASS 23 SELFTEST_EXIT0, 같은 6개 값 유지 + INPUT_ORDER 0, clusters same True, ignored same True. 두 파일 CRLF 0, 0x08  · 변경 5개 파일 · 대상 목록 밖 변경 2개: tools/Analysis/ssp_batch_vt/cases/MAIL.py, tools/Analysis/ssp_batch_vt/engine.sql",
+      "log": ".vibe\\logs\\2026-11-30T21-07-52_20261130112713SELF_claude_orch.log",
+      "sec": 98,
+      "costUsd": 0.9705054,
+      "files": [
+        "tools/Harness/prompts/vmo_work_asislive.md",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/Analysis/ssp_batch_vt/cases/MAIL.py",
+        "tools/Analysis/ssp_batch_vt/engine.sql"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796040058218,
+  "autoFp": "7ee6cc96a3",
+  "applyStartMs": 1796040472332,
+  "verifyJudge": {
+    "at": "2026-11-30T21:09:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 143/144개 파일 통과(PASS 2797, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self2101",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796041250409,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_scan.py --selftest: 반영 전 18 PASS ALL PASS → 반영 뒤 23 PASS ALL PASS. 정렬 0, 같은 파일 안 두 줄 1, 파일이 다른 두 줄 2(files 1, seq 1), files.csv 1, members.csv 1, file 열 없음 None"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "facts_scan.py --out 임시 파일(work_FACTS.json 안 씀): INPUT_ORDER 점검 없음 → 0(csv 3종 files 0, seq 0). 반영 전 별도 측정 스크립트도 경로 순 깨짐 0, seq 감소 0(files 3312행, calls 737818행, members 149786행). 대상은 11-30 14:40 판(10:40 판은 남아 있지 않음). 다른 totals 6개, clusters, ignored 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_scan.py",
+      "tools/Harness/prompts/vmo_work_facts.md"
+    ],
+    "verify_result": "반영 전 21:08:19: selftest ALL PASS 18, UNRESOLVED 55 WRAPS_FOX_REQUEST 733 BIZ_NOT_FOUND 120 COMBO_UNRESOLVED 61 INPUT_MIXED 13 INPUT_STALE 0 → 반영 뒤 21:09:10~21:09:12: COMPILE_OK, selftest ALL PASS 23 SELFTEST_EXIT0, 같은 6개 값 유지 + INPUT_ORDER 0, clusters same True, ignored same True. 두 파일 CRLF 0, 0x08 0. 전체 시험(run_all.js, engine_selfcheck.py) 미실행",
+    "note": "못 잰 csv 가 있으면 INPUT_ORDER null(미측정), csv 별 값은 input_order. members.csv 는 seq 열이 없어 같은 파일 안 행 순서는 못 봄. 임시 결과 파일 2개 삭제함",
+    "followups": [
+      {
+        "title": "INPUT_MIXED 13 원인 확인",
+        "evidence": "Doc/asisfacts files.csv, calls.csv, members.csv 2026-11-30 14:40:11, endpoint_usage.csv 10:38:56. 추출기 소스 변경 없음(INPUT_STALE 0). 14:40 에 무엇이 썼는지 미확인",
+        "targets": [
+          "Doc/asisfacts"
+        ],
+        "before_after": "전: 13종 csv 가 endpoint_usage.csv 보다 새것. 후: 14:40 에 쓴 실행을 찾고 run.ps1 전체 실행 1회로 판을 맞춤",
+        "verify": "facts_scan.py INPUT_MIXED 0",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130112713_SELF"
+}

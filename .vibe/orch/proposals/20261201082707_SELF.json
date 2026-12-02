@@ -1,0 +1,30 @@
+{
+  "id": "20261201082707_SELF",
+  "at": "2026-12-01T08:27:07+09:00",
+  "ms": 1796081227268,
+  "source": "self",
+  "status": "pending",
+  "sig": "doc/tobefacts/_index.csv n n n 판 와 인덱스에 없는 scpn 화면 폴더 확인",
+  "title": "Doc/tobefacts/_index.csv(2026-10-16 판)와 인덱스에 없는 SCP0015 화면 폴더 확인",
+  "evidence": "Doc/tobefacts/_index.csv 2026-10-16 19:15:34, Doc/tobefacts/screens/SCP0015/SCP0015_summary.md 2026-10-22 12:50, screens/_index.csv 에 SCP0015 행 없음(grep 0건)",
+  "targets": [
+    "Doc/tobefacts/_index.csv",
+    "Doc/tobefacts/screens/SCP0015"
+  ],
+  "before_after": "전: 옛 판이 남아 사실 파일로 읽힐 수 있는지 미확인. 후: 읽는 도구를 확인해 지우거나 남길지 정함",
+  "verify": "읽는 도구 목록 grep",
+  "rollback": "백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130224535_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

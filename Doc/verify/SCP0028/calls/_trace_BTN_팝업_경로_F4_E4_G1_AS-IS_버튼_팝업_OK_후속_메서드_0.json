@@ -1,0 +1,54 @@
+[
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 140,
+  "at": "2026-12-01T13:42:47.801Z",
+  "user": "minyonglee1",
+  "test": "BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"D\"}",
+  "status": 200,
+  "rows": 394,
+  "dur": 128,
+  "at": "2026-12-01T13:43:02.915Z",
+  "user": "minyonglee1",
+  "test": "BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"EG01_81-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
+  "status": 200,
+  "rows": 1,
+  "dur": 1624,
+  "at": "2026-12-01T13:44:06.969Z",
+  "user": "minyonglee1",
+  "test": "BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드"
+ },
+ {
+  "menu": "SCP0028",
+  "sheet": "popup",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SCP0028/popup/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"EG01_81-W,HQ05-W\",\"toSite\":\"\",\"itemId\":\"\",\"actionFlag\":\"I\"}",
+  "status": 200,
+  "rows": 967,
+  "dur": 1641,
+  "at": "2026-12-01T13:45:11.649Z",
+  "user": "minyonglee1",
+  "test": "BTN 팝업 경로(F4·E4·G1) = AS-IS 버튼 → 팝업 → OK → 후속 메서드"
+ }
+]

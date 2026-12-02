@@ -1,0 +1,3 @@
+﻿sheet,btn,proc,params,write,read,source
+main,SAVE,PKG_SCM0019.P_SCM0019_SAVE_SCP_INTERFACE_BLOCKING,"activeFlag, divisionId, planStartYyyymmdd, fpTargetYn, mrpTargetYn, dmRtfYn, sesUserId",SCP_PLN_INTERFACE_YN,,Y
+main,SEARCH,PKG_SCM0019.P_SCM0019_GET_SCP_INTERFACE_BLOCKING,"divisionId, fromYyyymmdd, toYyyymmdd, sesUserId, mnuId",,SCP_PLN_INTERFACE_YN,Y

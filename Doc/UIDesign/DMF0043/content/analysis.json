@@ -1,0 +1,111 @@
+{
+ "purpose": "연도별 기여도 버전에 부문, 팀, 고객군, 판매처, 제품군, 형태별 해외법인 기여율을 월 또는 연 단위로 등록함",
+ "overview": [
+  "조회 조건(Year, By Year, Discard, History), 기여율 그리드 1개, Contribution Version 팝업으로 구성됨",
+  "작업 순서: 팝업에서 연도 버전 등록 → Year 선택 → Search → 지역 비율과 구분 입력 → Save",
+  "행은 Division 40 Sales Site 품목(SCM_MST_SITE_ITEM)에서 만들고 비율은 DM_MST_CONTRIBUTE_RATIO_DTL 에서 붙임",
+  "저장은 행의 키 단위로 그 버전의 비율을 지우고 화면 값을 다시 넣음",
+  "Contribution Sales(DMF0043_01)가 저장한 비율을 읽음. 두 화면이 PKG_DMF0043 을 같이 씀"
+ ],
+ "scope": [],
+ "flow": [
+  {"step": "1", "name": "기여도 버전 등록", "desc": "연도 버전을 추가하고 앞 버전 비율을 복사함", "related": "DMF0043 Contribution Version 팝업", "here": false},
+  {"step": "2", "name": "기여율 등록", "desc": "행마다 지역 비율과 구분을 월 또는 연 단위로 저장함", "related": "DMF0043", "here": true},
+  {"step": "3", "name": "기여 매출 조회", "desc": "저장한 비율을 매출 금액에 씀", "related": "DMF0043_01", "here": false}
+ ],
+ "flowSummary": "SCM_MST_SITE_ITEM 에서 행의 키를 받음. 저장한 비율은 DMF0043_01 이 읽음",
+ "sps": {
+  "PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO": "^ 로 이은 값을 나눠 키 단위로 MST, DTL 을 지우고 다시 넣음. 연 값은 12개월로 늘림",
+  "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA": "전체, Discard, History 3가지로 키별 비율을 월, 연 칸으로 펼쳐 조회함",
+  "PKG_DMF0043.P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP": "판매 계획 버전 목록 조회. DMF0043 은 부르지 않고 DMF0043_01 이 부름",
+  "PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE": "기본 컬럼과 월 12개, 연 1개의 지역 칸 제목을 조회함",
+  "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP": "연도별 기여도 버전 목록 조회. ALL 이면 전체",
+  "PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER": "기여도 버전 추가, 수정, 삭제. 최대 VER_SEQ 에 비율이 없으면 앞 버전 비율을 복사함",
+  "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA": "VALID_YN=Y 버전을 연도 내림차순으로 조회. Year 콤보 후보",
+  "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP": "팝업 Year 후보 조회. ALL 다음 연도 오름차순",
+  "PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE_CORE": "지역 코드로 월, 연 칸 목록을 임시 테이블에 채움",
+  "PKG_SCM_USER_MNU.PR_SCM_EDIT_YN": "사용자, 메뉴별 Division EDIT_YN 조회",
+  "PR_SCM_SYS_LOG_BATCH": "프로그램 실행 로그를 남김. 별도 트랜잭션이라 저장을 되돌려도 남음"
+ },
+ "tables": {
+  "DM_MST_CONTRIBUTE_RATIO_DTL": "버전, 키, 월, 지역별 구분과 비율",
+  "DM_MST_CONTRIBUTE_RATIO_MST": "버전별 키(부문, 팀, 고객군, 판매처, 제품군, 형태)",
+  "DM_MST_CONTRIBUTE_VER": "연도별 기여도 버전과 사용 여부",
+  "DM_MDF_VERSION": "판매 계획 버전 목록. DMF0043_01 이 씀",
+  "DM_MST_ITEM_SINGLE_V": "품목 기준 정보. 형태(FORECAST_INFO_BIZ_TYPE)를 읽음",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "공통 코드. 지역 DM_OS_CORP_CD, INTERNAL_TXN 을 읽음",
+  "SCM_ADM_USER_MNU_EDIT_AUTH_V": "사용자, 메뉴별 Division 편집 권한",
+  "SCM_MST_SHEET_COLUMNS": "시트별 컬럼 메타",
+  "SCM_MST_SITE": "Site. SITE_TYPE=SALES 만 씀",
+  "SCM_MST_SITE_ITEM": "Site 품목. 고객군, 판매처, 제품군, OWNER, DEPT_ID 를 읽음",
+  "SCM_MST_SSO_DEPT_INFO": "부서. 상위 부서를 부문으로 씀",
+  "SCM_MST_SSO_USER_INFO": "사용자와 소속 부서. OWNER 로 팀을 찾을 때 읽음",
+  "SCM_MST_TITLESET_USER": "사용자 컬럼 설정. 제목 작성 프로그램이 건수를 셈",
+  "SCM_SYS_CALENDAR_M": "월 달력. 연 값을 12개월로 늘릴 때 읽음",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 로그"
+ },
+ "saveTargets": [
+  {"item": "DM_MST_CONTRIBUTE_RATIO_MST", "rule": "저장한 키의 행을 지우고 키마다 1행 넣음"},
+  {"item": "DM_MST_CONTRIBUTE_RATIO_DTL", "rule": "저장한 키의 월, 지역 행을 전부 지우고 보낸 칸만 넣음"},
+  {"item": "CONTRIBUTION_RATIO", "rule": "월 칸은 그 달 값, 연 칸은 그 해 12개월에 같은 값. 빈 칸은 보내지 않음"},
+  {"item": "CONTRIBUTION_TYPE", "rule": "같은 기간 구분(RBU_0999) 칸 값을 지역 행마다 넣음. 구분 칸은 비율로 저장하지 않음"},
+  {"item": "VER_SEQ", "rule": "행에 없으면 조회 조건 Year 의 VER_SEQ 를 씀"},
+  {"item": "DM_MST_CONTRIBUTE_VER", "rule": "VER_SEQ 로 찾아 있으면 수정, 없으면 추가, D 행은 삭제"},
+  {"item": "버전 저장 뒤 비율 복사", "rule": "최대 VER_SEQ 에 MST 행이 없으면 MST 의 최대 VER_SEQ 비율을 새 연도 월로 바꿔 복사함"}
+ ],
+ "rules": [
+  {"axis": "Division", "item": "조회, 저장 대상", "rule": "Division 40 고정. 선택 칸 없음"},
+  {"axis": "권한", "item": "ADMIN, DM ADMIN", "rule": "ContributeMain SEARCH, SAVE, VERSION_MGMT 와 version INSERT, DELETE, SAVE 가 등록됨"},
+  {"axis": "권한", "item": "그리드 잠금", "rule": "ContributeMain SAVE 가 없으면 그리드 전체가 읽기 전용. 팝업은 version SAVE 로 정함"},
+  {"axis": "기간, Bucket", "item": "월 칸", "rule": "선택 연도 1~12월에 지역 칸. 칸 이름 M#YYYYMM#지역코드"},
+  {"axis": "기간, Bucket", "item": "연 칸", "rule": "Y#YYYY#지역코드. 조회 값은 선택 연도에서 오늘과 같은 달의 비율"},
+  {"axis": "표시, 숨김", "item": "By Year", "rule": "체크하면 Y# 칸, 해제하면 M# 칸만 그림. 저장도 보이는 단위만 보냄"},
+  {"axis": "표시, 숨김", "item": "행 잠금", "rule": "키 6개 중 빈 값이 있거나 History 행이면 EDIT_FLAG=N. N 행의 비율, 구분 칸은 회색 잠금"},
+  {"axis": "표시, 숨김", "item": "Discard", "rule": "월 합계가 100 이 아닌 달이 있는 키와 비율이 없는 키만 표시함"},
+  {"axis": "표시, 숨김", "item": "History", "rule": "Sales Site 품목에 없는 키만 표시함"}
+ ],
+ "combos": [
+  {"item": "Year", "source": "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA", "rule": "연도(버전명) 표시, 값은 VER_SEQ"},
+  {"item": "팝업 Year", "source": "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_YEAR_POPUP", "rule": "ALL 과 등록된 연도"},
+  {"item": "부문, 팀, 고객군, 판매처, 형태(그리드)", "source": "컬럼 메타 FPComboBox", "rule": "코드를 이름으로 표시함. 콤보 ID 는 준비 자료에 없어 미확인"},
+  {"item": "지역 칸", "source": "SCM_ADM_LOOKUP_MASTER_DETAIL DM_OS_CORP_CD", "rule": "VALID_YN=Y, SEGMENT4=N. 제목에 구분(RBU_0999)이 들어 있음"}
+ ],
+ "changes": [
+  {"category": "조회 조건", "title": "Year 변경", "asis": "Year 를 바꾸면 선택 연도로 그리드 제목만 다시 만듦", "tobe": "By Year 를 풀고 조회 결과와 저장 안 한 편집을 비움. 다시 조회하지 않음", "status": "방식 변경", "note": "앞 연도 결과가 바뀐 조건과 같이 남지 않게 함", "ids": ["AC001", "AE006", "AS006"], "src": ["features/master/src/pages/contribute-main/components/SearchBar.tsx", "features/master/src/pages/contribute-main/ContributeMain.tsx", "PKG_DMF0043.P_DMF0043_GET_MAIN_VARSION_DATA"]},
+  {"category": "조회 조건", "title": "By Year 전환", "asis": "년도별 체크에 따라 연 칸 또는 월 칸만 표시함", "tobe": "체크에 따라 연 칸 또는 월 칸만 그림. 다시 조회하지 않음", "status": "동일", "note": "", "ids": ["AC002", "AE001"], "src": ["features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx", "features/master/src/pages/contribute-main/components/SearchBar.tsx"]},
+  {"category": "메시지, 검증", "title": "편집 상태에서 By Year 막기", "asis": "편집 상태에서 년도별을 바꾸면 MSG00266 을 띄우고 칸을 바꾸지 않음", "tobe": "", "status": "미구현", "note": "MSG00662 가 상수에만 있고 띄우는 곳 없음. 확인 없이 칸이 바뀜", "ids": ["AM004"], "src": []},
+  {"category": "조회 조건", "title": "Discard, History", "asis": "하나를 바꾸면 다른 하나를 풀고 그리드 제목만 다시 만듦. 조회는 Find 로 함", "tobe": "하나를 바꾸면 다른 하나를 풀고 바로 조회함. 저장 안 한 편집 확인 없음", "status": "방식 변경", "note": "조회 값 p_dis(ALL, N), p_his(N, Y) 는 같음", "ids": ["AC003", "AC005", "AE002", "AE004"], "src": ["features/master/src/pages/contribute-main/components/SearchBar.tsx"]},
+  {"category": "화면 구성", "title": "화면 열림", "asis": "Year 후보를 채우고 선택 연도 제목으로 그리드를 그림. 조회하지 않음", "tobe": "컬럼 메타, 저장된 조회 조건, Year 후보를 받음. 지역 칸은 Search 뒤에 그림", "status": "방식 변경", "note": "제목 프로그램을 조회 때 부름. 저장 조건에서 yyyy 는 빠짐", "ids": ["AE005"], "src": ["features/master/src/pages/contribute-main/useContributeMainStore.ts", "features/master/src/pages/contribute-main/components/SearchBar.tsx", "nscm-fe/packages/foundation/src/utils/gridAction.ts"]},
+  {"category": "조회", "title": "기여율 조회", "asis": "제목을 다시 만들고 연도, 버전, Discard, History 로 조회. 부문이 없는 행도 나오고 정렬 지정 없음", "tobe": "같은 조건으로 조회. 부문이 없는 행은 빼고 키 6개 순으로 정렬함", "status": "방식 변경", "note": "Discard, History 는 팀을 OWNER 대신 DEPT_ID 로 찾음(2026-09-06). 전체 조회는 OWNER 그대로임", "ids": ["AB001", "AS002"], "src": ["features/master/src/pages/contribute-main/ContributeMain.tsx", "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_MAIN_DATA", "nscm-fe/packages/shared/src/components/organisms/search-area/SearchArea.tsx"]},
+  {"category": "그리드", "title": "월, 연 지역 칸", "asis": "제목 프로그램이 지역 코드로 2단 제목을 만듦. 칸 폭 80, 키 컬럼까지 틀 고정", "tobe": "제목 프로그램 결과로 2단 제목을 그림. 칸 폭 104. 고정은 컬럼 메타 Fixed 로 정하고 현재 전 컬럼 N", "status": "방식 변경", "note": "칸 폭은 2026-11-22 변경. 사용자 컬럼 설정이 있으면 AS-IS 는 제목을 돌려주지 않음", "ids": ["AC006", "AC007", "AS001"], "src": ["features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx", "PKG_DMF0043.P_DMF0043_GET_MAIN_SPREAD_TITLE", "컬럼 메타"]},
+  {"category": "입력, 편집", "title": "편집 상태와 행 잠금", "asis": "조회 뒤 전체 잠금. Edit 로 풀고 키 칸과 EDIT_FLAG=N 행은 잠금. History 면 Edit 가 동작하지 않음", "tobe": "Edit 버튼 없음. EDIT_FLAG=Y 행의 월, 연 칸을 바로 입력하고 N 행은 회색 잠금", "status": "방식 변경", "note": "History 행은 프로그램이 EDIT_FLAG=N 으로 줌", "ids": ["AB004", "AL001", "AL002", "AL003", "AL004"], "src": ["features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx", "nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx"]},
+  {"category": "입력, 편집", "title": "지운 칸 0 채움", "asis": "수정 행의 비율 칸이 비면 0 을 넣음. 구분 칸은 제외", "tobe": "편집, 붙여넣기 뒤 빈 비율 칸에 0 을 넣음. 구분 칸은 제외", "status": "동일", "note": "", "ids": ["AE007"], "src": ["features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx", "nscm-fe/packages/shared/src/components/organisms/data-grid/DataGrid.tsx"]},
+  {"category": "입력, 편집", "title": "행 추가, 삭제", "asis": "추가, 삭제 버튼 본문이 주석임. 행 추가 코드가 구분 칸에 유형 콤보를 닮", "tobe": "", "status": "제외", "note": "부르는 곳 없음. TO-BE 는 추가, 삭제 버튼을 숨김", "ids": ["AB002", "AB003", "AS004"], "src": []},
+  {"category": "저장", "title": "기여율 저장", "asis": "수정 행의 값 있는 칸을 ^ 로 이어 저장. 성공하면 건수 MSG00004 를 띄우고 다시 조회함", "tobe": "같은 칸을 ^ 로 이어 저장. 성공 MSG00002, 실패 MSG00618 토스트. 성패와 상관없이 다시 조회함", "status": "방식 변경", "note": "건수 표시 없음. 성공 판단이 결과 글자 success 에서 응답 상태 200 으로 바뀜", "ids": ["AB005", "AS003", "AM003"], "src": ["features/master/src/pages/contribute-main/ContributeMain.tsx", "PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_RATIO"]},
+  {"category": "메시지, 검증", "title": "비율 합계 확인", "asis": "연 또는 월 합계가 100, 0 이 아니거나 월 단위 값이 12개월이 아니면 MSG00303", "tobe": "같은 확인에 MSG01306 과 기간, 합계를 붙임. 한 칸이 0~100 밖이면 MSG01037", "status": "방식 변경", "note": "메시지 번호 변경. 0~100 확인은 2026-11-22 추가", "ids": ["AM001"], "src": ["features/master/src/pages/contribute-main/utils/validators.ts", "features/master/src/pages/contribute-main/ContributeMain.tsx"]},
+  {"category": "메시지, 검증", "title": "구분 값 확인", "asis": "비율이 있는 기간의 구분 칸이 비면 MSG00308", "tobe": "같은 확인에 MSG01310. 구분 칸에 숫자를 넣으면 값을 버리고 안내함", "status": "방식 변경", "note": "메시지 번호 변경. 숫자 차단은 TO-BE 에서 추가", "ids": ["AM002"], "src": ["features/master/src/pages/contribute-main/utils/validators.ts", "features/master/src/pages/contribute-main/components/ContributeMainGrid.tsx"]},
+  {"category": "엑셀", "title": "엑셀 내려받기", "asis": "그리드를 화면 이름과 시각을 붙인 xlsx 로 저장. 병합 없음", "tobe": "공통 엑셀 버튼으로 ContributeMain 이름에 시각을 붙여 저장함", "status": "방식 변경", "note": "공통 엑셀 기능 사용", "ids": ["AB006"], "src": ["nscm-fe/packages/shared/src/components/organisms/sub-title/SubTitle.tsx", "nscm-fe/packages/foundation/src/utils/gridAction.ts", "features/master/src/pages/contribute-main/ContributeMain.tsx"]},
+  {"category": "팝업", "title": "기여도 버전 관리", "asis": "연도별 버전 조회, 추가, 삭제, 저장. ADMIN, DM ADMIN 외에는 편집 버튼 숨김. 저장 건수 MSG00004", "tobe": "같은 작업을 함. 버튼은 version 시트 권한으로 표시. 연도 4자리, 버전명, 사용 여부 확인 추가", "status": "방식 변경", "note": "그룹 이름 비교를 버튼 권한으로 바꿈. F8, F9 추가. 저장 알림은 MSG00002", "ids": ["AC004", "AE003", "AP001"], "src": ["features/master/src/components/contributeVersionModal/ContributeVersionModal.tsx", "features/master/src/pages/contribute-main/ContributeMain.tsx", "PKG_DMF0043.P_DMF0043_SAVE_DM_MST_CONTRIBUTE_VER", "PKG_DMF0043.P_DMF0043_GET_CONTRIBUTE_RATE_POPUP", "버튼 권한"]},
+  {"category": "기타", "title": "공통 코드 조회 함수", "asis": "공통 코드 값을 조회하는 함수가 있음", "tobe": "", "status": "제외", "note": "부르는 곳 없음", "ids": ["AS005"], "src": []}
+ ],
+ "issues": [
+  {"item": "Condition 저장에서 yyyy 가 빠져 화면을 열면 yyyy 는 올해, VER_SEQ 는 저장값임. 저장한 Year 가 올해가 아니면 서로 다름", "rule": "VER_SEQ 로 yyyy 를 다시 맞출지 확인 필요"},
+  {"item": "제품군(PRODUCT_GROUP): 컬럼 메타 자료에 없음. 2026-11-09 캡처에는 판매처와 형태 사이에 보임", "rule": "컬럼 메타 사용 여부 확인 필요"},
+  {"item": "팝업 컬럼 메타 versionPopup 이 준비 자료에 없음. 팝업 소스는 versionPopup 메타로 그리드를 그림", "rule": "준비 자료에 versionPopup 시트 추가 필요"},
+  {"item": "고정 컬럼: AS-IS 실행 화면 10칸, 사용자 매뉴얼 형태까지, 컬럼 메타 FIXED_FLAG 전 컬럼 N", "rule": "컬럼 메타 확인 필요"},
+  {"item": "By Year: 사용자 매뉴얼은 편집 상태면 메시지가 뜬다고 적음. TO-BE 소스는 막지 않음", "rule": "구현 여부 확인 필요"},
+  {"item": "팀 기준: 전체 조회는 OWNER 첫 사용자 부서, Discard 와 History 는 SCM_MST_SITE_ITEM.DEPT_ID", "rule": "한 기준으로 맞출지 확인 필요"},
+  {"item": "History 조회는 DTL 을 VER_SEQ 없이 키로만 붙여 같은 연도 다른 버전 비율이 섞임. AS-IS 도 같음", "rule": "VER_SEQ 조건 추가 여부 확인 필요"},
+  {"item": "저장 프로그램 2개가 결과 커서(O_RC1, O_RC2)를 열지 않음. AS-IS 는 success 글자를 돌려줌", "rule": "서버가 빈 커서를 처리하는지 확인 필요"},
+  {"item": "저장이 실패해도 다시 조회함. 입력한 값이 화면에 남는지 미확인", "rule": "실패 때 다시 조회할지 확인 필요"},
+  {"item": "저장 인자 13개: AS-IS NVARCHAR(MAX), TO-BE VARCHAR2. 한 번에 저장할 수 있는 행 수 미확인", "rule": "최대 저장 행 수 측정 필요"},
+  {"item": "연 단위 저장은 값 1개를 12개월에 넣어 달마다 다른 비율이 사라짐. AS-IS 도 같음", "rule": "저장 전 안내 여부 확인 필요"},
+  {"item": "버전을 지워도 MST, DTL 행이 남고, 새 버전 복사가 그 남은 최대 VER_SEQ 를 읽음", "rule": "삭제 버전 비율 처리 확인 필요"},
+  {"item": "VERSION_MGMT 버튼에 P_DMF0043_GET_CONT_VIEW_VERSIONPOPUP 이 등록됨. 화면은 버튼 표시 권한으로만 씀", "rule": "버튼 프로그램 등록 정리 여부 확인 필요"},
+  {"item": "VERSION_MGT, version EDIT 버튼은 화면이 쓰지 않음", "rule": "등록 삭제 여부 확인 필요"},
+  {"item": "제목 프로그램 주석은 사용자 컬럼 설정을 쓴다고 하나 결과 커서는 설정과 상관없이 같은 칸을 돌려줌", "rule": "화면 주석 정리 필요"},
+  {"item": "__asis-mapping__.md 는 팝업을 ContributeRateModal, ContributeVersionModal 2개로 적음. 화면은 ContributeVersionModal 만 엶", "rule": "대조표 갱신 필요"},
+  {"item": "업무 흐름 근거: DM_분석_마인드맵.html, _analysis/_phase3 에 DMF0043 기재 없음. 프로그램이 읽고 쓰는 테이블로 적음", "rule": "앞 단계 화면 확인 필요"},
+  {"item": "조회 행 수: AS-IS 2026-11-12 개발 DB 1,527행, TO-BE 캡처 2026-11-09 1,538행. DB 와 일자가 다름", "rule": "같은 데이터로 비교 필요"}
+ ]
+}

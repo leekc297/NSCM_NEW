@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 전용\\ 버튼\\ 확인창\\(M2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 조회조건\\ 겹침\\(H4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 레이아웃·조회\\ 묶음\\(H4·N1·G1·L2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 정렬·필터\\ 상태\\ Insert\\(D6\\)·붙여넣기\\ 후보\\ 외\\(F3\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SCP0028\\ @verify\\ 버튼\\ 경로\\ 메시지·모달\\ 조건\\(E4·B3·B4·G4\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SCP0028\\ @trace\\ H2\\ 조건부\\ 배경색\\ =\\ AS\\-IS\\ 행\\ 조건\\(color_rules\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 실전송\\ 건수\\(A1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SCP0028\\ @verify\\ 이름·ID\\ 조건\\ 건수\\(A1\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -19,7 +19,7 @@
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
-    "globalTeardown": "C:\\Projects\\NSCM\\tools\\E2E\\video_keep.js",
+    "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
     "grepInvert": null,
@@ -66,13 +66,7 @@
           "baseURL": "http://127.0.0.1:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "video": {
-            "mode": "on",
-            "size": {
-              "width": 1280,
-              "height": 720
-            }
-          },
+          "video": "off",
           "headless": true,
           "launchOptions": {},
           "viewport": {
@@ -113,6 +107,59 @@
   },
   "suites": [
     {
+      "title": "_trace.spec.ts",
+      "file": "_trace.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "검증엔진 SCP0028 @trace",
+          "file": "_trace.spec.ts",
+          "line": 742,
+          "column": 6,
+          "specs": [
+            {
+              "title": "H2 조건부 배경색 = AS-IS 행 조건(color_rules)",
+              "ok": true,
+              "tags": [
+                "trace"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7826,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T11:41:24.328Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "61ae7fb993b6ecef23da-096e659eaee0153820a6",
+              "file": "_trace.spec.ts",
+              "line": 3405,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "_verify.spec.ts",
       "file": "_verify.spec.ts",
       "column": 0,
@@ -122,18 +169,18 @@
         {
           "title": "정합검증 SCP0028 @verify",
           "file": "_verify.spec.ts",
-          "line": 290,
+          "line": 389,
           "column": 6,
           "specs": [
             {
-              "title": "조회조건 겹침(H4)",
+              "title": "실전송 건수(A1)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 240000,
+                  "timeout": 300000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -143,46 +190,37 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9836,
+                      "duration": 9590,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
+                          "text": "[세션 공유] SCP0028 실전송 건수(A1): 화면 지문 다름, 주소로 다시 엶\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:52:49.136Z",
+                      "startTime": "2026-12-01T11:41:36.428Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0028-verify-조회조건-겹침-H4--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-8b6e817fb0e78c711089",
+              "id": "d557cdbda6ec1bc6afb1-623b36f3d6feeee9517b",
               "file": "_verify.spec.ts",
-              "line": 2262,
+              "line": 2460,
               "column": 7
             },
             {
-              "title": "레이아웃·조회 묶음(H4·N1·G1·L2)",
+              "title": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 420000,
+                  "timeout": 600000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -192,46 +230,43 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 18982,
+                      "duration": 216602,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
+                          "text": "[세션 공유] SCP0028 버튼 경로 메시지·모달 조건(E4·B3·B4·G4): 화면 지문 다름, 주소로 다시 엶\n"
                         },
                         {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
+                          "text": "[required 팝업] From Site: 후보 없음(목록 0개) ← 'From Site 값은 필수 입력 항목입니다. Confirm'\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(대화상자 남음), 시험 3개가 이어 씀\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:56:04.542Z",
+                      "startTime": "2026-12-01T11:41:46.104Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0028-verify-레이아웃·조회-묶음-H4·N1·G1·L2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-8fa87eb01d7a3b600ffc",
+              "id": "d557cdbda6ec1bc6afb1-48c1ea53e1a50e291256",
               "file": "_verify.spec.ts",
-              "line": 2547,
+              "line": 3014,
               "column": 7
             },
             {
-              "title": "전용 버튼 확인창(M2)",
+              "title": "이름·ID 조건 건수(A1)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 420000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -241,87 +276,22 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 15488,
+                      "duration": 511,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-24T17:59:27.291Z",
+                      "startTime": "2026-12-01T11:45:22.944Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0028-verify-전용-버튼-확인창-M2--chromium\\video.webm"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-2be54424ac67cd3e6dc5",
+              "id": "d557cdbda6ec1bc6afb1-b5a39f68fa9285433a6a",
               "file": "_verify.spec.ts",
-              "line": 2693,
-              "column": 7
-            },
-            {
-              "title": "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 420000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 35449,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024 · e2e-read SCP0028)이 이 계정 언어를 바꾸는 중 — 끝날 때까지 로그인 대기\n"
-                        },
-                        {
-                          "text": "[langacct] heeyoung123: 다른 실행(pid 47024)의 언어 시험이 180초 넘게 계속 — 로그인 진행\n"
-                        },
-                        {
-                          "text": "[Insert 전제] SCP0028 신규 행 없음 → 행 선택 후 재시도 — [전제 T312] 보이는 그리드 행 수 1990 · 탭 0개 / '그리드 0' 첫 행 선택 후 Insert → 신규 행 없음\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-24T18:02:47.280Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Projects\\NSCM\\Doc\\verify\\SCP0028\\e2e\\read9\\artifacts\\_verify-정합검증-SCP0028-verif-93af4-상태-Insert-D6-·붙여넣기-후보-외-F3--chromium\\video.webm"
-                        }
-                      ]
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-10e5da0a25462fe153a1",
-              "file": "_verify.spec.ts",
-              "line": 3117,
+              "line": 3098,
               "column": 7
             }
           ]
@@ -331,8 +301,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T17:52:47.916Z",
-    "duration": 826848.799,
+    "startTime": "2026-12-01T11:41:23.036Z",
+    "duration": 244153.338,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,

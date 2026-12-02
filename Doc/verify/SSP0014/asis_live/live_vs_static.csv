@@ -33,4 +33,4 @@ CONDITION,cboValidYN,Y,Valid,LIVE,layout=usrLayoutControl2 visible=True
 CONDITION,txtUser,Y,User ID(Name),LIVE,layout=usrLayoutControl2 visible=True
 CONDITION,btnItemId,Y,layoutControlItem4,LIVE,layout=usrLayoutControl2 visible=True
 CONDITION,txtItemId,Y,Model,LIVE,layout=usrLayoutControl2 visible=True
-GRID,spdMain/Shipment Model PIC,정적 컬럼 사실 21행(시트 미지정 포함),컬럼 23(보임 21) · 헤더 1단 · 행 7667 · 고정 1,LIVE,실측 = 메타·코드가 실제로 만든 최종 컬럼(조건 분기 적용 결과)
+GRID,spdMain/Shipment Model PIC,정적 컬럼 사실 21행(시트 미지정 포함),컬럼 23(보임 21) · 헤더 1단 · 행 7710 · 고정 1,LIVE,실측 = 메타·코드가 실제로 만든 최종 컬럼(조건 분기 적용 결과)

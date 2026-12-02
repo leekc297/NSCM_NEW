@@ -45,6 +45,11 @@ const txt = w => w.got.filter(m => m.type === 'out').map(m => m.text).join('');
   // 나중에 화면 ID 를 지정한 창 = 처음부터 다시 받음(1번만)
   const B = fake('TST0002'); const r1 = M.mirrorAttach(B); const n1 = B.got.length; const r2 = M.mirrorAttach(B);
   chk('나중에 연 창: 쌓아 둔 내용 전달', r1 === true && txt(B).includes(`VMW ${j.id} · TST0002`) && B.got.some(m => m.type === 'fb' && m.state === 'end'), `${n1}건`);
+  { const fb = B.got.filter(m => m.type === 'fb'); const now = Date.now(); const st = fb.find(m => m.state === 'start');
+    chk('나중에 연 창: 단계 보드 메시지에 보낸 시각(ms)', fb.length > 0 && fb.every(m => m.ms > 0 && m.ms <= now) && st && now - st.ms >= 3000, st && `${now - st.ms}ms 전`);
+    chk('나중에 연 창: ms 는 사본에만(실시간 창 메시지에는 없음)', A.got.filter(m => m.type === 'fb').every(m => m.ms === undefined)); }
+  { const js = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    chk('웹뷰: 시작 시각 = m.ms||Date.now()', ['t0:ms||Date.now()', 't0:m.ms||Date.now()', 's.t0=m.ms||Date.now()', "newRun(String(m.text),m.ms)", "endRun(m.text||'',m.ok!==false,m.ms)"].every(x => js.includes(x))); }
   chk('나중에 연 창: 두 번 보내지 않음', r2 === false && B.got.length === n1);
   // 이력 파일에 업무 작업 번호
   const hd = path.join(vibeDir, 'history', 'TST0001'); const metas = fs.readdirSync(hd).map(n => JSON.parse(fs.readFileSync(path.join(hd, n, 'meta.json'), 'utf8')));

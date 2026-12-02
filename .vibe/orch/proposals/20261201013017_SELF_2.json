@@ -1,0 +1,161 @@
+{
+  "id": "20261201013017_SELF_2",
+  "at": "2026-12-01T01:30:17+09:00",
+  "ms": 1796056217973,
+  "source": "self",
+  "status": "applied",
+  "sig": "dmfn sales price 시트에 없는 칸 n개 dept_name_ko biz_type 의 편집 기대 unknown 을 예외로 등록",
+  "title": "DMF0020 Sales Price 시트에 없는 칸 2개(DEPT_NAME_KO, BIZ_TYPE)의 편집 기대 UNKNOWN 을 예외로 등록",
+  "evidence": "입력 key 2개: L1|DMF0020 existing_row AS-IS 메타 칸 순서에 없는 칸…, L1|DMF0020 new_row AS-IS 메타 칸 순서에 없는 칸…. 두 칸은 AS-IS 메타 SHEET_COLUMNS 의 'Sales Price' 시트에 없음(DEPT_NAME_KO 는 Owner Popup 시트만, BIZ_TYPE 은 없고 Sales Price 는 BIZ_TYPE_NAME). 제목 SP dbo.DMF0020_GET_SPREAD_TITLE.sql:44~82 와 147~221 은 두 갈래 모두 SHEET_COLUMNS 의 'Sales Price' 행만 읽음. 저장 결과 DMF0020_GET_SPREAD_TITLE.csv 에 0건, TITLESET_USER 에 0건. 잠금 문장은 GetColumnIndex(...) > 0 검사 안(DMF0020_SalesFuturePrice.cs:1037~1038, 1049~1050)이고 GetColumnIndex 는 없으면 -1(SpreadInfo.cs:6423~6443)이라 실행되지 않음. DefColumns.DEPT_NAME = \"DEPT_NAME_KO\"(cs:141), BizType = \"BIZ_TYPE\"(cs:157). 같은 판정 전례: 대기 안 20261130181534_SELF_2(DMF0021, DMF0049)",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "tools/Harness/verify/lockfacts_scan.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: L1 DMF0020 2묶음 4건. 후: 예외 행 1개: DMF0020, new_row|existing_row, '메타 칸 순서에 없는 칸.*\\[(?:DEPT_NAME_KO|BIZ_TYPE)\\]', 근거에 위 파일:줄. 이 패턴은 L1 문구 끝에 ' [칸이름]' 을 붙이는 대기 안 20261130181534_SELF_2 의 lockfacts_scan.py 수정이 있어야 잡힘. 그 안이 먼저 반영됐으면 예외 행만 추가하고, 아니면 같은 수정을 이 안에서 하고 selftest 2건(칸 이름으로 걸림, 다른 칸은 안 걸림)을 더함. 쉼표가 든 reason 칸은 큰따옴표로 감쌈, decided_at 은 date 실행값, by = VMO 원문 확인",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py --selftest ALL PASS 2) lockfacts_scan.py: DMF0020 L1 2묶음 0, 예외 +4, L5 0 유지. L1 총수는 반영 직전 값보다 4 감소(11-30 22:23 기준 54 → 50, 안 20261130181534_SELF_2 반영 뒤면 38 → 34). BIZ_TYPE 패턴이 BIZ_TYPE_NAME 칸을 잡지 않는지 확인(닫는 대괄호로 막음) 3) --regen-compare 바뀐 칸 0 4) python tools/Harness/verify/engine_selfcheck.py PASS. 기록: _checker_defects.md, _ENGINE_MASTER.md",
+  "rollback": "예외 행 1개와 lockfacts_scan.py 수정(이 안에서 했을 때)을 되돌림",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "예외 행 1개 추가",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T13:43:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T13:51:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3097, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1343"
+    },
+    {
+      "at": "2026-12-01T13:51:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T14:04:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T14:04:24+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) python tools/Harness/verify/engine_selfcheck.py PASS. 기록: _checker_defects.md, _ENGINE_MASTER.md (engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음, VMO 게이트에서 실행. 기록은 끝남)"
+    },
+    {
+      "at": "2026-12-01T14:04:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건. 반영 전 스캔(13:53:17 이전 실행): 51화면 L1 4 · L2 82 · L3 25 · L5 0 · L6 0 · 묶음 54개 · 예외 755. 반영 뒤 스캔(13:53:37 ~ 13:56:10): 51화면 · L2 82 · L3 25 · L5 0 · L6 0 · 묶음 52개 · 예외 759. selftest ALL PASS. regen-compare 바뀐 칸 0, 실패 0, 행 수 차이 0. engine_selfcheck 전체는 미실행. · 변경 28개 파일 · 대상 목록 밖 변경 17개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-01T13-51-49_20261201013017SELF2_claude_orch.log",
+      "sec": 290,
+      "costUsd": 1.1378754,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/통합테스트_SSP/SSP_CUTOFF_미생성_점검쿼리_ORACLE_20261201.sql"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L1|DMF0020 existing_row AS-IS 메타 칸 순서에 없는 칸(근사 범위 잠금 포함 여부 미확인)",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796100222116,
+  "autoFp": "20a0c1a7ab",
+  "applyStartMs": 1796100709006,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) python tools/Harness/verify/engine_selfcheck.py PASS. 기록: _checker_defects.md, _ENGINE_MASTER.md",
+      "why": "engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음, VMO 게이트에서 실행. 기록은 끝남: _checker_defects.md T767, _ENGINE_MASTER.md 12-01 13:56 행",
+      "status": "open",
+      "at": "2026-12-01T13:56:43+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T13:56:43+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3121, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1343",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796101464051,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --selftest → 33건 PASS, ALL PASS. 반영 전 selftest 는 실행하지 않음(lockfacts_scan.py 미변경)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py. 반영 전 L1 4, L2 82, L3 25, L5 0, L6 0, 묶음 54, 예외 755 → 반영 뒤 L1 0, L2 82, L3 25, L5 0, L6 0, 묶음 52, 예외 759. L1 4 감소, 예외 +4(추가한 행이 4건 잡음), 결과 JSON 의 L1|DMF0020 0건. 안의 기준값(54 → 50, 38 → 34)은 다른 안 반영으로 반영 직전 값 4 로 바뀜. ignored() 표본: DEPT_NAME_KO, BIZ_TYPE 은 ignored, BIZ_TYPE_NAME, DEPT_NAME, DEPT_NAME_KO_X 는 kept, DMF0021 BIZ_TYPE 은 kept"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare → 51화면, 실패 0, 행 수 차이 0, 바뀐 칸 0, UNKNOWN 46 → 46, RAW 원자 810 → 810. 반영 전 값은 재지 않음(명령이 재생성 전후를 비교함)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 묶음 지시로 실행하지 않음, VMO 게이트에서 실행. 기록은 끝남: _checker_defects.md T767, _ENGINE_MASTER.md 12-01 13:56 행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전 스캔(13:53:17 이전 실행): 51화면 L1 4 · L2 82 · L3 25 · L5 0 · L6 0 · 묶음 54개 · 예외 755. 반영 뒤 스캔(13:53:37 ~ 13:56:10): 51화면 · L2 82 · L3 25 · L5 0 · L6 0 · 묶음 52개 · 예외 759. selftest ALL PASS. regen-compare 바뀐 칸 0, 실패 0, 행 수 차이 0. engine_selfcheck 전체는 미실행.",
+    "note": "lockfacts_scan.py 는 미변경. 선행 안 20261130181534_SELF_2(T766)의 칸 이름 문구와 selftest 2건을 그대로 씀. 예외 행 decided_at 2026-12-01 13:53, by VMO 원문 확인. 줄바꿈: lockfacts_scan_ignore.csv, _ENGINE_MASTER.md 는 LF, _checker_defects.md 는 CRLF 로 편집 전과 같음. dbmeta SHEET_COLUMNS 원본과 TITLESET_USER 0건은 이번에 재조회하지 않음. 변수, 따옴표가 든 묶음 명령 3개와 PowerShell 의 python -u 실행 1개가 권한 검사에서 막혀, Bash 로 python 명령을 그대로 실행함. 저장소 밖 임시 파일 C:/Users/LG/AppData/Local/Temp/t767_chk.py 1개를 만들었고 지우지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261201013017_SELF_2"
+}

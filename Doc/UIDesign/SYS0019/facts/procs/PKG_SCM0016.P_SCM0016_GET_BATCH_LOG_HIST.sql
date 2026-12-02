@@ -1,0 +1,28 @@
+PROCEDURE P_SCM0016_GET_BATCH_LOG_HIST(
+    P_JOB_ID IN VARCHAR2, P_USER_ID IN VARCHAR2, P_MENU_ID IN VARCHAR2,
+    O_RC1 OUT SYS_REFCURSOR, O_RESULT_CURSOR OUT SYS_REFCURSOR) IS
+    V_ERR VARCHAR2(4000);
+  BEGIN
+    OPEN O_RC1 FOR
+      SELECT D.JOB_NAME                                                     AS JOB_ID,
+--             TO_CHAR(NVL(D.ACTUAL_START_DATE, D.LOG_DATE), 'YYYY-MM-DD HH24:MI:SS') AS RUN_DATE,
+             TO_CHAR(NVL(D.ACTUAL_START_DATE, D.LOG_DATE) AT TIME ZONE 'Asia/Seoul'
+                    , 'YYYY-MM-DD HH24:MI:SS')                              AS RUN_DATE,
+             F_STATUS_CD(D.STATUS)                                          AS RUN_STATUS,
+             F_STATUS_NM(F_STATUS_CD(D.STATUS))                             AS RUN_STATUS_NAME,
+             F_FMT_DUR(D.RUN_DURATION)                                      AS RUN_DURATION,
+             NVL(D.ERRORS, D.ADDITIONAL_INFO)                               AS RUN_STATUS_MESSAGE
+        FROM ALL_SCHEDULER_JOB_RUN_DETAILS D
+       WHERE D.OWNER = SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA')
+         AND D.JOB_NAME = P_JOB_ID
+       ORDER BY D.LOG_DATE DESC
+       FETCH FIRST 100 ROWS ONLY;
+
+    OPEN O_RESULT_CURSOR FOR
+      SELECT '0' AS CODE, 'success' AS MSG, '' AS "EVENT" FROM DUAL;
+  EXCEPTION
+    WHEN OTHERS THEN
+      V_ERR := SQLERRM;
+      OPEN O_RESULT_CURSOR FOR
+        SELECT '-1' AS CODE, V_ERR AS MSG, '' AS "EVENT" FROM DUAL;
+  END P_SCM0016_GET_BATCH_LOG_HIST;

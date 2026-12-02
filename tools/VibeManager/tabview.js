@@ -28,8 +28,8 @@ function mdToHtml(md, opts = {}) {
   const inlX = s => { let t = esc(s);
     t = t.replace(/`([^`]+)`/g, (m, c) => `<code>${c}</code>`);
     t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<i>$2</i>').replace(/~~([^~]+)~~/g, '<s>$1</s>');
-    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => { if (/^https?:\/\//i.test(href)) return `<a data-ext="${esc(href)}">${txt}</a>`; const abs = path.isAbsolute(href) ? href : path.resolve(baseDir, href); return `<a data-open="${esc(abs)}" title="${esc(abs)}">${txt}</a>`; });
-    t = t.replace(/(?<![\w"=/\\>])((?:[A-Za-z]:[\\/]|(?:Doc|tools|nscm-fe|nscm-be|_artifacts)[\\/])[^\s<>"'`|)\]]+)/g, (m, pth) => { const abs = path.isAbsolute(pth) ? pth : path.join(root || baseDir, pth); return fs.existsSync(abs) ? `<a data-open="${esc(abs)}" class="pth">${m}</a>` : m; });
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => { if (/^https?:\/\//i.test(href)) return `<a tabindex="0" role="link" data-ext="${esc(href)}">${txt}</a>`; const abs = path.isAbsolute(href) ? href : path.resolve(baseDir, href); return `<a tabindex="0" role="link" data-open="${esc(abs)}" title="${esc(abs)}">${txt}</a>`; });
+    t = t.replace(/(?<![\w"=/\\>])((?:[A-Za-z]:[\\/]|(?:Doc|tools|nscm-fe|nscm-be|_artifacts)[\\/])[^\s<>"'`|)\]]+)/g, (m, pth) => { const abs = path.isAbsolute(pth) ? pth : path.join(root || baseDir, pth); return fs.existsSync(abs) ? `<a tabindex="0" role="link" data-open="${esc(abs)}" class="pth">${m}</a>` : m; });
     return t.replace(/✅/g, '<span class="okk">✅</span>').replace(/❌|✖/g, m => `<span class="badd">${m}</span>`); };
   const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n'); const out = []; let i = 0;
   const listStack = []; // {indent, type}
@@ -95,7 +95,7 @@ function folderView(dir) {
   const fmtT = d => d ? dfmt.fmtDT(d) : ''; // 2026-11-23 Windows 일자 형식
   const icon = r => r.dir ? '📁' : /\.md$/i.test(r.name) ? '📝' : /\.csv$/i.test(r.name) ? '📊' : /\.(xlsx|xlsm)$/i.test(r.name) ? '📗' : /\.(sql|pks|pkb)$/i.test(r.name) ? '🗄️' : /\.(json)$/i.test(r.name) ? '🧾' : IMG_RE.test(r.name) ? '🖼️' : '📄';
   const parent = path.dirname(dir);
-  return `<div class="folderw"><div class="csvn">${rows.length}개 · <a data-open="${esc(parent)}">⬆ 상위 폴더</a></div><table class="csvt folder"><thead><tr><th></th><th>이름</th><th>크기</th><th>수정</th></tr></thead><tbody>${rows.map(r => `<tr><td>${icon(r)}</td><td><a data-open="${esc(r.full)}">${esc(r.name)}</a></td><td class="num">${r.dir ? '' : fmtSize(r.size)}</td><td class="mono">${fmtT(r.mtime)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="folderw"><div class="csvn">${rows.length}개 · <a tabindex="0" role="link" data-open="${esc(parent)}">⬆ 상위 폴더</a></div><table class="csvt folder"><thead><tr><th></th><th>이름</th><th>크기</th><th>수정</th></tr></thead><tbody>${rows.map(r => `<tr><td>${icon(r)}</td><td><a tabindex="0" role="link" data-open="${esc(r.full)}">${esc(r.name)}</a></td><td class="num">${r.dir ? '' : fmtSize(r.size)}</td><td class="mono">${fmtT(r.mtime)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 // ── 줄 단위 diff(LCS) — 공통 접두/접미 제거 후 DP, 너무 크면 중간을 통째로 교체 표시 ──

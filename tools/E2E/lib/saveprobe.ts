@@ -7,7 +7,9 @@ import { probe } from './probe';
 import { identExclude, linkedCols, emptyLike, sameRestore } from './rowlink';  // T534 연동 칸(USER_ID → USER_NAME) · T555 빈 값 표시 원복
 
 /** Save 뒤 요청이 없을 때 사유 — 변경 인식 실패(결함) · 업무 검증 차단(입력값 문제 · 결함 아님) · 사유 불명(측정 실패) */
-export function classifyNoCall(msg: string): 'NOCHANGE' | 'VALIDATION' | 'UNKNOWN' { if (!msg.trim() || /성공|success/i.test(msg)) return 'UNKNOWN'; if (/수정한 내용|변경.*없|No change|nothing/i.test(msg)) return 'NOCHANGE'; return 'VALIDATION'; }
+/** 2026-12-02 T811(SSP0005 F1 등 4행 '업무 검증 차단'으로 잘못 적음): 저장 요청이 서버에 닿지 않았다는 화면 알림(공용 오류 처리 문구). 업무 검증도 저장 결함도 아니다 */
+export const NET_FAIL = /서버에 연결할 수 없|네트워크 상태 또는 서버 기동|cannot connect to the server|network error/i;
+export function classifyNoCall(msg: string): 'NOCHANGE' | 'VALIDATION' | 'UNKNOWN' { if (!msg.trim() || /성공|success/i.test(msg) || NET_FAIL.test(msg)) return 'UNKNOWN'; if (/수정한 내용|변경.*없|No change|nothing/i.test(msg)) return 'NOCHANGE'; return 'VALIDATION'; }
 /** 2026-11-27 20261127220209_REVIEW(SCP0005 저장 세부 칸마다 15~22초 · 구간 기록 없음): 칸 왕복 구간별 소요(ms) — 입력(준비 포함) · 저장 응답 · 재조회(행 다시 찾기 포함) · 원복 저장 · DB 스냅샷(afterSave) */
 export type PhaseMs = { edit: number; save: number; requery: number; restore: number; snap: number };
 export const newPhase = (): PhaseMs => ({ edit: 0, save: 0, requery: 0, restore: 0, snap: 0 });
@@ -263,7 +265,7 @@ async function cellRoundTrip0(nscm: Nscm, row: number, b: string, value: string 
   if (h1.length !== 1) { const cand = await Promise.all(h1.slice(0, 4).map(async r => `r${r}=${(await probe.displayText(p, r, b).catch(() => null)) ?? '?'}`)); t.got = '(판독 안 함)'; t.note += ` 재조회 행 식별 ${h1.length}건${cand.length ? ` — 후보 ${b} 값 ${cand.join(' · ')}` : ''}`;
     // 0건 = 행을 잃음(이후 칸도 같은 행을 못 찾음) → 중단. 2건 이상 = 저장이 행을 나눔(SCP0111 BOH 값별 조회 행 분리) → 이 칸만 판독 불가로 두고 다음 칸·다음 시험 계속(DB 는 체인 끝 restore_touched 가 복원 — 11-18 00:22 실측 잔존 0)
     t.stop = h1.length === 0; if (h1.length > 1) t.note += ' · 다음 칸 계속(DB 복원은 restore_touched)'; return t; }
-  t.got = (await probe.displayText(p, h1[0], b)) ?? ''; t.ok = !s1.err && same(t.got, nv);
+  t.got = (await probe.displayText(p, h1[0], b)) ?? ''; t.ok = !s1.err && same(t.got, t.next);  // T772(2026-12-01 SSP0014 V-9bcbf1f5 TEAM_LEADER 'kwonl' 차단 → 'sethlee' 저장 · 재조회 'sethlee' 인데 NG): T372 재시도로 바뀐 저장 값(t.next)과 비교(종전 = 처음 고른 값 nv)
   if (same(t.got, orig)) { t.restored = true; t.newRow = h1[0]; return t; }  // 저장이 값을 바꾸지 않음 — 원복 불필요
   // 2026-11-25 T556(SCP0005 V-4e4af2a4 '원복 입력 실패 · 이후 컬럼 중단' → F1 31칸 중 1칸 · F6·2행 저장 3행 '[측정 중단]'): 원복을 끝내지 못해도
   //   (1) 편집 전 값이 touched_rows 에 기록됐고(rec) (2) 행을 다시 찾을 유일한 ID 칸(idKey)이 있으면 그 행은 체인 끝 restore_touched 가 DB 에서 되돌린다 →
@@ -277,7 +279,8 @@ async function cellRoundTrip0(nscm: Nscm, row: number, b: string, value: string 
   to('restore'); const rt = await restoreCell(nscm, h1[0], b, orig);  // T555: 원값 '/'·'-'·'' 이고 후보에 없으면 칸 비우기로 원복
   if (!rt.ok) return delegate(`원복 입력 실패(${rt.how.slice(0, 80)})`);
   if (rt.how.startsWith('빈 값 표시')) t.note += ` · 원복 ${rt.how}(T555)`;
-  await saveReload(nscm);
+  const s2 = await saveReload(nscm);
+  if (s2.precheck) t.note += ` · 원복 저장이 저장 전 검증에 막힘 '${orig}'(${s2.msg.slice(0, 60)})`;  // T772: 원복 실패 원인 기록(판정 변경 없음)
   let h2 = await probe.findRowsByIdentity(p, ident, ex);
   if (h2.length !== 1 && idKey) { const hid2 = await rowsById(p, idKey); if (hid2.length === 1) h2 = hid2; }  // T452 · T457 ID 칸 먼저
   if (h2.length !== 1) { const near2 = await probe.findRowNear(p, ident, ex); if (near2) h2 = [near2.row]; }

@@ -1,0 +1,39 @@
+﻿row_id,rep_row_id,source,rule_id,key,why
+T-4bc8caac,T-4bc8caac,TRACE,J1,J1|CODE:this.SetDivisionAuthCheck|cs:SSP0014_ShipmentModelPIC.cs:179|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-b53141f3,T-4bc8caac,ASIS,J1,J1|CODE:this.SetDivisionAuthCheck|cs:SSP0014_ShipmentModelPIC.cs:179|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-927730ac,T-927730ac,TRACE,E4,E4|MSG:MSG00004|cs:SSP0014_ShipmentModelPIC.cs:524|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-339a10c5,T-927730ac,ASIS,E4,E4|MSG:MSG00004|cs:SSP0014_ShipmentModelPIC.cs:524|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-de1acc73,T-927730ac,TRACE,E4,E4|MSG:MSG00004|cs:SSP0014_ShipmentModelPIC.cs:524|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-01a15dbe,T-01a15dbe,TRACE,E4,E4|MSG:MSG00284|cs:SSP0014_ShipmentModelPIC.cs:542|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-28e0310f,T-01a15dbe,ASIS,E4,E4|MSG:MSG00284|cs:SSP0014_ShipmentModelPIC.cs:542|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+T-64d2c285,T-01a15dbe,TRACE,E4,E4|MSG:MSG00284|cs:SSP0014_ShipmentModelPIC.cs:542|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-31bac514,V-31bac514,CONFIRMED,B4,B4|T:조회조건 sales site·end customer·sold to customer·plant site·team 콤보|def:DM-C2|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-effdd7ff,V-31bac514,DEFECT,B4,B4|T:조회조건 sales site·end customer·sold to customer·plant site·team 콤보|def:DM-C2|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-67eb700a,V-67eb700a,CONFIRMED,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-23f8352d,V-67eb700a,DEFECT,H4,H4|T:main grid 컬럼 폭|def:DM-C4|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-f0afce9a,V-f0afce9a,CONFIRMED,K1,K1|T:그리드 필터(f4)|def:DM-P6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-a2bb9da9,V-f0afce9a,DEFECT,K1,K1|T:그리드 필터(f4)|def:DM-P6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-0a7c8441,V-0a7c8441,CONFIRMED,B2,B2|T:그리드 combo(sales site 화면 insert 시 end customer·sold-to customer)|def:DM-P8|신규행,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-788e51ee,V-0a7c8441,DEFECT,B2,B2|T:그리드 combo(sales site 화면 insert 시 end customer·sold-to customer)|def:DM-P8|신규행,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-97b5ddd0,V-97b5ddd0,CONFIRMED,K3,K3|T:그리드 ctrl+클릭 다중 선택(version 팝업 포함)|def:DM-116|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-9839bb73,V-97b5ddd0,DEFECT,K3,K3|T:그리드 ctrl+클릭 다중 선택(version 팝업 포함)|def:DM-116|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-35dd07f7,V-35dd07f7,CONFIRMED,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-10570d79,V-35dd07f7,DEFECT,H4,H4|T:화면 축소 시 조회조건·스크롤|def:DM-128|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-0e45db29,V-0e45db29,CONFIRMED,G2,G2|T:key-in 조회조건(project·model/nickname·owner 등) 콤마 다중 입력|def:DM-129|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-00f9bbb9,V-0e45db29,DEFECT,G2,G2|T:key-in 조회조건(project·model/nickname·owner 등) 콤마 다중 입력|def:DM-129|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-b03b2833,V-b03b2833,CONFIRMED,K3,K3|T:그리드 헤더 클릭|def:DM-176|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-d628ea4b,V-b03b2833,DEFECT,K3,K3|T:그리드 헤더 클릭|def:DM-176|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-623526d0,V-623526d0,CONFIRMED,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-8b5c406e,V-623526d0,DEFECT,H4,H4|T:조회조건·버튼 배치 / 조회조건 콤보 드롭다운|def:DM-182|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-f4554768,V-f4554768,CONFIRMED,B4,B4|T:active 관리 마스터 기반 조회조건(end customer·sold to·sales site·model/nickname)|def:DM-211|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-a597cfb4,V-f4554768,DEFECT,B4,B4|T:active 관리 마스터 기반 조회조건(end customer·sold to·sales site·model/nickname)|def:DM-211|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-c4c80373,V-c4c80373,CONFIRMED,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+V-e923eeff,V-c4c80373,DEFECT,H8,H8|T:총 건수 표시|def:SCPSSP-6|,같은 확인 키(규칙·대상·근거 위치·조건 종류)
+EG-9f85ff95,EG-9f85ff95,RULE_SCREEN,A1,AI:EG-9f85ff95,LLM 같은 확인 판단(dedup_screen): 모두 메인 조회(SSP0014_GET_SHIPMENT_MODEL_PIC)를 같은 조건으로 실행해 행수·키 집합을 AS-IS 와 비교하는 동일 확인이다.
+V-cd97a0bd,EG-9f85ff95,RULE_SCREEN,A1,AI:EG-9f85ff95,LLM 같은 확인 판단(dedup_screen): 모두 메인 조회(SSP0014_GET_SHIPMENT_MODEL_PIC)를 같은 조건으로 실행해 행수·키 집합을 AS-IS 와 비교하는 동일 확인이다.
+T-60d21cf6,EG-9f85ff95,TRACE,A1,AI:EG-9f85ff95,LLM 같은 확인 판단(dedup_screen): 모두 메인 조회(SSP0014_GET_SHIPMENT_MODEL_PIC)를 같은 조건으로 실행해 행수·키 집합을 AS-IS 와 비교하는 동일 확인이다.
+T-e5899c29,EG-9f85ff95,TRACE,A1,AI:EG-9f85ff95,LLM 같은 확인 판단(dedup_screen): 모두 메인 조회(SSP0014_GET_SHIPMENT_MODEL_PIC)를 같은 조건으로 실행해 행수·키 집합을 AS-IS 와 비교하는 동일 확인이다.
+V-7ac6b179,V-7ac6b179,RULE_SCREEN,E3,AI:V-7ac6b179,"LLM 같은 확인 판단(dedup_screen): 둘 다 USER_ID(User ID*) 컬럼의 필수 입력 검증이라, USER_ID만 비우고 저장해 차단과 안내를 확인하는 한 번의 측정으로 판정된다."
+T-eefc1d46,V-7ac6b179,TRACE,E3,AI:V-7ac6b179,"LLM 같은 확인 판단(dedup_screen): 둘 다 USER_ID(User ID*) 컬럼의 필수 입력 검증이라, USER_ID만 비우고 저장해 차단과 안내를 확인하는 한 번의 측정으로 판정된다."
+EG-57a50c96,EG-57a50c96,RULE_SCREEN,F4,AI:EG-57a50c96,"LLM 같은 확인 판단(dedup_screen): 두 행은 PKG_SSP0014 콤보 SQL이 실제로 있는지를 같은 소스·메타 정적 점검으로 확인하며, 대상·조건·기대 결과 문장이 모두 같습니다."
+EG-a067e551,EG-57a50c96,RULE_SCREEN,F4,AI:EG-57a50c96,"LLM 같은 확인 판단(dedup_screen): 두 행은 PKG_SSP0014 콤보 SQL이 실제로 있는지를 같은 소스·메타 정적 점검으로 확인하며, 대상·조건·기대 결과 문장이 모두 같습니다."

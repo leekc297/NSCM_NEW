@@ -1,0 +1,29 @@
+{
+  "id": "20261202084455_SELF",
+  "at": "2026-12-02T08:44:55+09:00",
+  "ms": 1796168695032,
+  "source": "self",
+  "status": "pending",
+  "sig": "readme 도구 등록부의 cond_plan.py 진입점 표기를 run_verify 연결로 고침",
+  "title": "README 도구 등록부의 cond_plan.py 진입점 표기를 run_verify 연결로 고침",
+  "evidence": "tools/Harness/README.md:323 '손 실행(진입점 연결 없음)'. 이번 반영으로 run_verify.py:1535 가 실행함",
+  "targets": [
+    "tools/Harness/README.md"
+  ],
+  "before_after": "전: 손 실행(진입점 연결 없음). 후: run_verify facts 단계(E2E 앞)에서 실행, 부분 재측정과 정적 게이트는 있는 cond_plan.json 사용",
+  "verify": "README.md 의 cond_plan.py 행에 run_verify 표기가 있고 '진입점 연결 없음' 이 없음",
+  "rollback": "README.md 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070651_SELF_2",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

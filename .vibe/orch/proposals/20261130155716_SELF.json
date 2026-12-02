@@ -1,0 +1,118 @@
+{
+  "id": "20261130155716_SELF",
+  "at": "2026-11-30T15:57:16+09:00",
+  "ms": 1796021836418,
+  "source": "self",
+  "status": "applied",
+  "sig": "자동 batch job 범위 확정 scope 단계에 목록 파일이 없어 전체 기록 단추가 없는 파일을 가리킴",
+  "title": "자동 BATCH JOB 범위 확정(scope) 단계에 목록 파일이 없어 '전체 기록' 단추가 없는 파일을 가리킴",
+  "evidence": "orch-batch.js tick 의 scope 시작(writeJson 뒤 say)에 mdWrite 없음. view() 의 file 은 파일 유무와 관계없이 경로를 냄. orchestra.js:897 이 data-bjf 로 그 경로를 씀. 단추를 눌렀을 때 동작은 미확인",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "전: scope 단계에 파일 없음. 후: scope 시작과 항목 추가 때 mdWrite 로 '범위 확정 중' 파일을 씀",
+  "verify": "t_orch_batch.js: scope 단계에서 md 존재(반영 전 FAIL)",
+  "rollback": "두 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T04:01:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T04:01:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2856, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:59:29), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0401"
+    },
+    {
+      "at": "2026-12-01T04:01:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T04:14:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2859, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T04:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-01 04:01:58~04:08:41. t_orch_batch.js: 시험 추가 전 ALL PASS → 시험 추가 뒤 코드 반영 전 FAIL 3건, SOME FAIL → 코드 반영 뒤 ALL PASS(PASS 69). t_orch_wave.js: ALL PASS → ALL PASS(PASS 18). node --check orch-batch.js 통과. doc_style.py: 'orch-batch.js | 문장 85 | 위반 0' → '문장 85 | 위반 0'. run_all.js(반영 뒤만 실행): 'ALL OK  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-01T04-01-40_claude_orch.log",
+      "sec": 434,
+      "costUsd": 1.0106534,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:30:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130112711_SELF_3",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796065287658,
+  "autoFp": "87bbf02c1a",
+  "applyStartMs": 1796065299803,
+  "verifyJudge": {
+    "at": "2026-12-01T04:08:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2859, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0401",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796066098553,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js: 반영 전(시험만 추가, 04:02:20) 'FAIL 범위 확정 시작 때 목록 파일이 있고 화면 자료의 경로와 같음' 포함 FAIL 3건 → 반영 뒤(04:02:32 시작) ALL PASS, PASS 69건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-01 04:01:58~04:08:41. t_orch_batch.js: 시험 추가 전 ALL PASS → 시험 추가 뒤 코드 반영 전 FAIL 3건, SOME FAIL → 코드 반영 뒤 ALL PASS(PASS 69). t_orch_wave.js: ALL PASS → ALL PASS(PASS 18). node --check orch-batch.js 통과. doc_style.py: 'orch-batch.js | 문장 85 | 위반 0' → '문장 85 | 위반 0'. run_all.js(반영 뒤만 실행): 'ALL OK 파일 144/144 PASS 2859 FAIL 0 ... 356.9s'",
+    "note": "before_after 에 없는 변경 1건: 요청에 밀려 없어진 자동 BATCH JOB 의 범위 확정 중 md 를 request() 에서 지움. 이 시험의 반영 전 FAIL 은 같은 초에 만든 앞 묶음과 번호가 같아 앞 묶음의 파일이 있었을 때 나오는 것으로 추론했고 따로 확인하지 않음. t_orch_wave.js 는 변경 없음. run_all.js 전체는 지시 범위 밖이었으나 1회 실행함. '전체 기록' 단추의 실화면 동작 미확인"
+  },
+  "snap": "prop_20261130155716_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

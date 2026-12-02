@@ -7,8 +7,8 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 2141,
-  "at": "2026-11-27T03:12:44.756Z",
+  "dur": 1718,
+  "at": "2026-11-30T14:00:13.621Z",
   "user": "minyonglee1",
   "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 894,
-  "at": "2026-11-27T03:12:47.716Z",
+  "dur": 813,
+  "at": "2026-11-30T14:00:16.272Z",
   "user": "minyonglee1",
   "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
  }

@@ -1,0 +1,154 @@
+{
+  "id": "20261130183519_SELF_2",
+  "at": "2026-11-30T18:35:19+09:00",
+  "ms": 1796031319867,
+  "source": "self",
+  "status": "applied",
+  "sig": "세션 작업 집계가 명령과 패치 스크립트로 고친 편집을 세고 워크벤치에서 사람이 시킨 편집도 셈",
+  "title": "세션 작업 집계가 명령과 패치 스크립트로 고친 편집을 세고, 워크벤치에서 사람이 시킨 편집도 셈",
+  "evidence": "입력 key S16|W|G|VM. session_work_scan.py feed() 336~349 는 Edit, Write, MultiEdit, NotebookEdit 의 file_path 만 세고, Bash, PowerShell 은 done, T번호, 검증 명령만 읽음. 세션 1a09d305 는 11-30 에 저장소 밖 스크립트로 VM 을 고침: 19674행 p_bar.py(jobs.js, 11:28 절), 19745행 p_bj.py(orchestra.js, CHANGELOG.md, 11:37 절), 20121행 p_exc.py(job-runner.js, vmw_screen_rules.csv, 13:52 절), 21730행 p_par10.py(chain-runner.js, job-runner.js 등, VMW 동시 10개 절), 21885행 p_bjrun.py(orchestra.js, BATCH JOB 카드 절), 19707행 Bash(test/t_uidesign_job.js, CHANGELOG.md). 집계 결과는 1a09d305 의 VM 편집 6회, 전부 11-23~11-24 시험 파일(session_work_state.json 재집계 18:3x). 그래서 G|VM last_edit 가 11-30 11:08:13 에 머물고, orch-sessionwork.js newWork 의 다시 진단 조건(lastEdit 이 지난 진단 뒤)이 이 편집을 보지 못함. 워크벤치 세션 a734bd8c(sdk-cli)는 status-ask.js, t_status_ask.js 를 Write(237, 262행)하고 workbench.js 를 ed.py 로 고쳤으나 HUMAN(claude-desktop, claude-vscode) 조건으로 빠짐. 같은 저장소의 orch-busy.js:35~37 과 orch-usercheck.js:1002~1015 는 명령과 패치 스크립트의 저장소 파일을 이미 읽음",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 도구 편집(Edit 등)만 셈. 후: Bash, PowerShell 의 쓰기 명령과 저장소 밖에 Write 한 .py, .js, .ps1, .sh 패치 스크립트에서 쓰기 대상으로 나온 저장소 파일을 호출마다 파일당 1회로 edlog 에 넣고 'cmd' 표시를 둠. 쓰기 대상 = open(…, 'w'|'wb'|'a'), writeFileSync, rep 또는 load 로 고친 뒤 같은 스크립트에서 쓰는 파일, sed -i, cp 또는 mv 의 끝 인자, > 와 >> 대상. 경로는 글자 그대로의 변수 대입(F = '…', B = '…/tools/VibeManager/', B + 'orchestra.js')과 줄의 cwd, 명령 안 cd 로만 풀고, 풀어서 저장소에 있는 파일일 때만 셈. 풀지 못하면 세지 않고 unresolved_cmds 건수로만 남김. .bak_, 임시 폴더, 설치 폴더 경로는 뺌. 읽기만 하는 명령과 글 속 파일 이름은 세지 않음. 결과에 edits(합), cmd_edits(그중 명령 편집)를 따로 냄. 사람 세션 = 종전 2종 + 워크벤치(sdk-cli) 중 .vibe/runs.log 의 workbench prompt 입력과 글이 맞는 세션(앞 개선안과 같은 판정 조건, entry 값 'workbench', 첫 사람 입력 뒤 편집만). VMO 실행(VMO_HEAD)과 VMW 작업, 체인은 종전대로 뺌. vmo_edits, pre_edits, old_edits 계산은 같은 식을 씀. REC_V 2 → 3(옛 상태는 처음부터 다시 읽음). _ENGINE_MASTER.md 에 반영 기록 1줄",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS(기존 항목 그대로 + 새 항목: p_bar 꼴 F 대입 = jobs.js 1회, p_bj 꼴 B + 'orchestra.js' = 1회, 19707행 꼴 cd tools/VibeManager 뒤 test/t_x.js 쓰기 = 1회, grep 과 cat 읽기 = 0회, .bak_ 복사 = 0회, 풀지 못한 변수 = edits 0, unresolved_cmds 1, runs.log 짝 있는 sdk-cli 세션 = 포함, 짝 없는 sdk-cli = 제외, VMO 지시문 세션 = 제외, done 뒤 개선안 대상 명령 편집 = vmo_edits) · 실제 기록 실행은 --out 임시 파일, 상태 파일은 사본으로 바꿔 실행: 1a09d305 의 11-30 VM 편집에 jobs.js, orchestra.js, job-runner.js 가 있고 a734bd8c 의 workbench.js, status-ask.js 가 있음, G|VM last_edit 가 11-30 11:08:13 보다 뒤임 · 처음부터 다시 읽는 소요를 재서 적음(orch-sessionwork.js 제한 900초 안) · 무작위 20개 명령 편집을 원문과 대조해 잘못 센 건수를 적음 · node tools/VibeManager/test/t_orch_sessionwork.js tools/VibeManager ALL PASS · python tools/Harness/verify/improve_discover.py --selftest ALL PASS · python tools/Harness/verify/session_work_scan.py 실행 뒤 VM 은 covered 유지(W 에 없음) · python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "session_work_scan.py 를 반영 전 사본으로 되돌림. REC_V 가 2 로 돌아가면 상태 파일은 다음 실행에서 처음부터 다시 읽음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "집계 경로 1곳의 누락 1건. 재현 줄 6곳(19674, 19707, 19745, 20121, 21730, 21885)과 워크벤치 세션 1개로 확인",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T12:41:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T12:50:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3073, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1242"
+    },
+    {
+      "at": "2026-12-01T12:50:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 13:01:54",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201130153_SELF, 20261201130154_SELF"
+    },
+    {
+      "at": "2026-12-01T13:09:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-01T13:09:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-01 12:52~13:01. 반영 전 → 반영 뒤: selftest PASS 65 ALL PASS → PASS 82 ALL PASS, 사람 세션 22 → 38, VM 편집 90 → 411(cmd_edits 319), vmo_edits 517 → 728, G|VM last_edit 2026-11-30 11:08:13 → 2026-12-01 09:44:18, 1a09d305 11-30 VM 편집 0 → 18개 파일, a734bd8c sdk-cli(제외) → workbench(포함), unresolved_cmds 없음 →  · 변경 24개 파일 · 대상 목록 밖 변경 15개: Doc/asisfacts/screens/DMF0003/edit_expect.csv, Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+      "log": ".vibe\\logs\\2026-12-01T12-50-14_20261130183519SELF2_claude_orch.log",
+      "sec": 694,
+      "costUsd": 3.411658100000001,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/checker_defect_scan.py",
+        "tools/Harness/verify/lockfacts_scan.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_watch_fecpu.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796096500591,
+  "autoFp": "bc0e00d76f",
+  "applyStartMs": 1796097013793,
+  "verifyJudge": {
+    "at": "2026-12-01T13:01:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 148/148개 파일 통과(PASS 3081, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self1242",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796098145551,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "session_work_scan.py --selftest PASS 82, FAIL 0, ALL PASS. 새 항목 17개(명령 편집 13, 워크벤치 4). 상태 파일을 빈 사본으로 바꿔 처음부터 읽기: 67.1초(제한 900초), 1a09d305 11-30 VM 편집에 jobs.js 9, orchestra.js 2, job-runner.js 6, a734bd8c 에 workbench.js 2, status-ask.js 4, G|VM last_edit 2026-12-01 09:44:18. 무작위 20건 원문 대조 잘못 셈 0, 조건부 복사 1건(0af975be 65395행) 복사 여부 미확인. t_orch_sessionwork.js ALL PASS. improve_discover.py --selftest ALL PASS. 기본 실행 뒤 VM 은 covered 이고 W 에 없음. engine_selfcheck.py 전체는 이 묶음 지시로 실행하지 않음(VMO 게이트에서 실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-01 12:52~13:01. 반영 전 → 반영 뒤: selftest PASS 65 ALL PASS → PASS 82 ALL PASS, 사람 세션 22 → 38, VM 편집 90 → 411(cmd_edits 319), vmo_edits 517 → 728, G|VM last_edit 2026-11-30 11:08:13 → 2026-12-01 09:44:18, 1a09d305 11-30 VM 편집 0 → 18개 파일, a734bd8c sdk-cli(제외) → workbench(포함), unresolved_cmds 없음 → 198, W 0 → 2, G 4 → 6, 처음부터 읽기 23.2초 → 67.1초. CR 1817, LF 1817, 0x08 0",
+    "note": "REC_V 는 20261130224534_SELF 가 이미 3 으로 올려 4 로 올림. 'done 뒤 개선안 대상 명령 편집 = vmo_edits' 는 종전 식(done 시각 앞의 대상 편집)으로 시험함. engine_selfcheck.py 전체 시험은 미실행(묶음 지시)",
+    "followups": [
+      {
+        "title": "명령 편집을 세면서 새로 나온 W 묶음 2개(OTHER:.vibe/orch, OTHER:tools/CloudPkg)의 영역 지정",
+        "evidence": "12-01 13:00 session_work.json: W|OTHER:.vibe/orch 7회(개선안, 사건, 답변 기록 파일을 명령으로 고침, 세션 4), W|OTHER:tools/CloudPkg 2회(cloud_pkg.py, patchgen.py, 세션 1a09d305, 83b3c64c)",
+        "targets": [
+          "tools/Harness/rules/vmo_work_areas.csv"
+        ],
+        "before_after": "전: 두 경로가 영역 목록에 없어 이어받을 작업으로 오름. 후: .vibe/ = ignore(기록), tools/CloudPkg/ = 영역 행 1개(담당 여부는 진단에서 정함)",
+        "verify": "python tools/Harness/verify/session_work_scan.py 실행 뒤 W 0, --selftest ALL PASS",
+        "rollback": "추가한 행 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "명령 편집 집계에 write_text, write_bytes, appendFileSync, Set-Content, Out-File, WriteAllText 추가",
+        "evidence": "개선안 before_after 의 쓰기 대상 목록에 없어 세지 않음. 해당 호출 수는 미측정",
+        "targets": [
+          "tools/Harness/verify/session_work_scan.py"
+        ],
+        "before_after": "전: open 쓰기, writeFileSync, sed -i, cp, mv, >, >> 만 셈. 후: 위 6종도 같은 경로 풀이로 셈. REC_V 를 1 올림",
+        "verify": "--selftest ALL PASS(6종마다 1회 항목), 처음부터 읽기 소요와 cmd_edits 증가 건수, 무작위 20건 대조",
+        "rollback": "session_work_scan.py 를 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261130183519_SELF_2"
+}

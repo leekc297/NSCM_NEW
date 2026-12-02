@@ -1,0 +1,29 @@
+{
+  "id": "20261201083040_SELF",
+  "at": "2026-12-01T08:30:40+09:00",
+  "ms": 1796081440684,
+  "source": "self",
+  "status": "pending",
+  "sig": "dn dn 단계별 기준선 분리",
+  "title": "D2~D4 단계별 기준선 분리",
+  "evidence": "SCP0005 baseline D2_before, D3_before, D4_before 의 verify_ledger.csv SHA1 eb4aa4d9 동일(sha1sum 08:29:02)",
+  "targets": [
+    "tools/Harness/verify/ledger_diff.py"
+  ],
+  "before_after": "같은 원장을 기준선으로 보관해 단계별 영향을 가를 수 없음 → 보관할 때 앞 기준선과 같은 내용이면 알림",
+  "verify": "ledger_diff.py --selftest 에 같은 내용 보관 시험 1건",
+  "rollback": "파일 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015107_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

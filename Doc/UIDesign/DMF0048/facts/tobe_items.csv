@@ -1,0 +1,49 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,Sales Monitoring/COLUMN_SETUP,Sales Monitoring/COLUMN_SETUP,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TW002,W,Sales Monitoring/EXCEL,Sales Monitoring/EXCEL,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TW003,W,Sales Monitoring/MEASURE_SELECT,Sales Monitoring/MEASURE_SELECT,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TW004,W,Sales Monitoring/SEARCH,Sales Monitoring/SEARCH,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TW005,W,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TW006,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0048.P_DMF0048_GET_SPREAD_TITLE,
+TW007,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW008,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TB001,B,Sales Monitoring/COLUMN_SETUP,Sales Monitoring/COLUMN_SETUP,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TB002,B,Sales Monitoring/EXCEL,Sales Monitoring/EXCEL,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TB003,B,Sales Monitoring/MEASURE_SELECT,Sales Monitoring/MEASURE_SELECT,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TB004,B,Sales Monitoring/SEARCH,Sales Monitoring/SEARCH,PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,
+TB005,B,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TB006,B,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0048.P_DMF0048_GET_SPREAD_TITLE,
+TB007,B,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TB008,B,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TG001,G,Sales Monitoring,Sales Monitoring,컬럼 50개,
+TM001,M,MSG00137,MSG00137,이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.,sales-monitoring.constants.ts:61 (module)
+TM002,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,sales-monitoring.constants.ts:63 (module)
+TM003,M,MSG00164,MSG00164,조회 기간은 3년 이내로 입력해주세요.,sales-monitoring.constants.ts:65 (module)
+TM004,M,MSG00097,MSG00097,Division 을 선택하세요.,sales-monitoring.constants.ts:67 (module)
+TM005,M,MSG00227,MSG00227,Insert 된 행이 있어 Bucket 을 변경할 수 없습니다.,sales-monitoring.constants.ts:69 (module)
+TM006,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,SalesMonitoring.tsx:196 alertSaveFailed
+TE001,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",SalesMonitoringForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:160
+TE002,E,onSearch,SalesMonitoringForm.tsx SalesMonitoringForm SearchArea.onSearch,onSearch,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:190
+TE003,E,"<arrow> set,String",SalesMonitoringForm.tsx SalesMonitoringForm CustomDropdown.onChange,"<arrow> set,String",features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:204
+TE004,E,<arrow> set,SalesMonitoringForm.tsx SalesMonitoringForm PeriodField.onChange,<arrow> set,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:280
+TE005,E,<arrow> set,SalesMonitoringForm.tsx SalesMonitoringForm CustomDropdown.onChange,<arrow> set,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:292
+TE006,E,"<arrow> set,toArr",SalesMonitoringForm.tsx SalesMonitoringForm CustomDropdown.onChange,"<arrow> set,toArr",features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:310
+TE007,E,<arrow> set,SalesMonitoringForm.tsx SalesMonitoringForm ProjectField.onChange,<arrow> set,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:344
+TE008,E,<arrow> set,SalesMonitoringForm.tsx SalesMonitoringForm ItemField.onChange,<arrow> set,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:356
+TE009,E,<arrow> set,SalesMonitoringForm.tsx SalesMonitoringForm OwnerField.onChange,<arrow> set,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:378
+TE010,E,<arrow> set,SalesMonitoringForm.tsx SalesMonitoringForm Checkbox.onChange,<arrow> set,features/demand/src/pages/sales-monitoring/components/SalesMonitoringForm.tsx:404
+TE011,E,formatHandler,SalesMonitoringGrid.tsx SalesMonitoringGrid g.formatItem,formatHandler,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:464
+TE012,E,beginningEditHandler,SalesMonitoringGrid.tsx SalesMonitoringGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:471
+TE013,E,handleScrollInvalidate,SalesMonitoringGrid.tsx SalesMonitoringGrid g.scrollPositionChanged,handleScrollInvalidate,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:475
+TE014,E,onLayout,SalesMonitoringGrid.tsx tick g.updatedLayout,onLayout,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:566
+TE015,E,applyDynVisibility,SalesMonitoringGrid.tsx SalesMonitoringGrid g.updatedLayout,applyDynVisibility,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:619
+TE016,E,applyFooter,SalesMonitoringGrid.tsx SalesMonitoringGrid g.updatedLayout,applyFooter,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:670
+TE017,E,onFilterApplied,SalesMonitoringGrid.tsx SalesMonitoringGrid f.filterApplied,onFilterApplied,features/demand/src/pages/sales-monitoring/components/SalesMonitoringGrid.tsx:697
+TE018,E,handleSearch,SalesMonitoring.tsx SalesMonitoring SalesMonitoringForm.onSearch,handleSearch,features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx:315
+TE019,E,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",SalesMonitoring.tsx SalesMonitoring ColumnLayoutModal.onSave,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx:361
+TE020,E,"<arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).//필수:저장키는팝업조회와같은상수를써야한다(다르면재진입시개인화유실).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map",SalesMonitoring.tsx SalesMonitoring MeasureSelectModal.onApply,"<arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).//필수:저장키는팝업조회와같은상수를써야한다(다르면재진입시개인화유실).columnType:TITLESET_MEASURE_TYPE,rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map",features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx:410
+TP001,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx:344
+TP002,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/sales-monitoring/SalesMonitoring.tsx:405
+TR001,R,"PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING#-20010, 'MSG01505 조회 칸 수 ' || TO_CHAR(NVL(REGEXP_COUNT(V_COLLIST, ','), 0) + NVL",PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,"-20010, 'MSG01505 조회 칸 수 ' || TO_CHAR(NVL(REGEXP_COUNT(V_COLLIST, ','), 0) + NVL(REGEXP_COUNT(V_PV_COL_LIST, ','), 0) + 4) || '개가 1,000개를 넘습니다(Bucket ' || P_BUCKET || ' ' || P_FROM_YYYYMMDD || '~' || P_TO_YYYYMMDD || ').'",
+TR002,R,"PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING#-20001 ,SUBSTRB('[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' ",PKG_DMF0048.P_DMF0048_GET_DM_PLN_SALES_MONITORING,"-20001 ,SUBSTRB('[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_IN_PARA_DATA, 1, 1900)",
+TR003,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

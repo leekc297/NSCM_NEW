@@ -85,6 +85,7 @@ async function check() {
   return { items, info };
 }
 
+const LEFT_MAX = 3; // 같은 묶음을 남은 원인으로 다시 올리는 횟수 상한(넘으면 seen 에 기록, 건수가 늘면 다시 진단)
 const newItems = (items, seen) => items.filter(it => !seen[it.key] || (it.rows || 0) > (seen[it.key].rows || 0));
 // VMO 20261129043433_SELF: 세션 작업 항목은 진단(seen.at) 뒤 새 편집(lastEdit)이 있으면 다시 진단(7일 범위가 움직여 횟수가 줄어도 오름). 시각이 없으면 횟수 비교
 const newWork = (items, seen) => items.filter(it => { const s = seen[it.key]; return s && s.at && it.lastEdit ? it.lastEdit > s.at : newItems([it], seen).length > 0; });
@@ -96,7 +97,9 @@ const TAIL = [
   '- 개선안마다 근거(입력 항목 key, 파일:줄, 세션 id 앞 8자와 요청 인용, T번호)를 적는다. 확인하지 못한 것은 올리지 않고 summary 에 적는다. 최대 3건.',
   '- 대상 아님: 실행 hook·.claude/settings·작업 모드·DB 객체 적용·AS-IS 원문(GSCM/)·원장과 CheckList 결과물 직접 수정·DB MODE 의 nscm-fe·nscm-be. 계정·비밀값은 옮기지 않는다.',
   '- targets 는 저장소 기준 경로. impact = fix(결함 수정·기능 추가) 또는 core(판정 기준 자체를 바꿈).',
-  '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "proposals": [{"key": "…", "title": "…", "evidence": "…", "targets": ["…"], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
+  "- 3건에 들지 못해 올리지 못한 원인의 입력 항목 key 는 remaining 배열에 입력의 key 그대로 적는다(summary 에 '남은 원인'을 적었어도 적는다). 다음 진단 입력에 다시 오른다. 올릴 것이 없는 항목과 미확인 항목은 넣지 않는다. 남은 것이 없으면 빈 배열.",
+  `- ${require('./orch-proptarget').FIELDS_RULE}`,
+  '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "remaining": ["입력 항목 key"], "proposals": [{"key": "…", "title": "…", "evidence": "…", "targets": ["…"], "newFiles": [], "deletes": [], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
 ];
 function areaPrompt(a, inRel) {
   let hint = ''; try { hint = fs.readFileSync(path.join(P().root, a.hint), 'utf8'); } catch { hint = `(진단 지시 파일 ${a.hint || '없음'} 을 읽지 못함 · 영역 이름과 탐지기 출력만으로 판단)`; }
@@ -129,7 +132,14 @@ async function diagRun(o, meta, metaF, fresh, inF, input, prompt, label, lockKey
       const a = imp.add(Object.assign({}, p, { selfKey: p.key || '', check: 'S16' }), 'self'); if (a.id) added++; else dups++;
     }
   }
-  meta.seen = meta.seen || {}; for (const it of fresh) meta.seen[it.key] = { rows: it.rows, at: meta.lastAt };
+  // VMO 20261130205030_SELF: 결과 remaining 에 있는 묶음은 seen 에 넣지 않아 다음 진단에 다시 오름(묶음마다 LEFT_MAX 번까지). 입력 key 는 탐지기 key(영역) 또는 S16 key(세션 작업)
+  const remain = new Set((out && Array.isArray(out.remaining) ? out.remaining : []).map(k => String(k).trim()));
+  meta.seen = meta.seen || {}; meta.left = meta.left || {}; meta.remaining = [];
+  fresh.forEach((it, i) => {
+    const inKey = String(((input.items || [])[i] || {}).key || ''); const n = meta.left[it.key] || 0;
+    if ((remain.has(it.key) || remain.has(inKey)) && n < LEFT_MAX) { meta.left[it.key] = n + 1; meta.remaining.push(it.key); return; }
+    meta.seen[it.key] = { rows: it.rows, at: meta.lastAt }; delete meta.left[it.key];
+  });
   meta.lastResult = out ? `개선안 ${added}건${dups ? `, 중복 ${dups}건` : ''}` : `결과 JSON 없음(exit ${r && r.code})`; meta.summary = String((out && out.summary) || '').slice(0, 600);
   writeJson(metaF, meta);
   if (added && o.notify) { try { o.notify(`VMO ${label}: 개선안 ${added}건(자동 반영 대상)`); } catch { } }

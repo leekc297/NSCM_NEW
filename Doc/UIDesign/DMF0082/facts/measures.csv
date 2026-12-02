@@ -1,0 +1,25 @@
+﻿program_id,sheet_name,column_name,column_label_name,sort_order_no,small_class_label_name,large_class_label_name,default_flag,user_selectable_flag,division_id,valid_yn,created_by,creation_date,last_updated_by,last_update_date,attribute1,attribute2,attribute3,attribute4,attribute5,attribute6,attribute7,attribute8,attribute9,attribute10,input_tp_cd
+DMF0082,FcstNPrice,LOC,Unit Price(LOC),120,LOC,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-05 15:26:34,admin,2026-07-30 20:18:36,,,,,,,,,,,S
+DMF0082,FcstNPrice,MKT_FCST_PP,MKT FCST[P+P],10,MKT FCST[P+P],,N,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-12 16:44:36,admin,2026-07-30 20:18:36,,,,,MKT_FCST,,,,,,S
+DMF0082,FcstNPrice,MKT_FCST,MKT FCST[R+P],20,MKT FCST[R+P],,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-05 15:26:34,admin,2026-07-30 20:18:36,,,,,RTF_SYS_RP,,,,,,S
+DMF0082,FcstNPrice,RTF_SCP,RTF[P+P],28,,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-11 20:14:03,admin,2026-08-11 20:14:03,,,,,,,,,,,S
+DMF0082,FcstNPrice,RTF_SYS_RP,RTF[R+P],30,RTF,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-05 15:26:34,admin,2026-07-30 20:18:36,,,,,,,,,,,S
+DMF0082,FcstNPrice,IN_TRANSIT,In-Transit(ETA),39,,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-11 20:14:03,admin,2026-08-11 20:14:03,,,,,,,,,,,S
+DMF0082,FcstNPrice,BALANCE,Balance,40,BALANCE,,N,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-05 15:26:34,admin,2026-07-30 20:18:36,,,,,,,,,,,S
+DMF0082,FcstNPrice,SCM_FCST,SCM FCST[R+P],45,SCM FCST[R+P],,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2025-04-15 14:22:36,minyonglee1,2026-09-02 17:37:00,,,,,RTF_SYS_RP,,,,,,S
+DMF0082,FcstNPrice,FCST_GAP,Fcst Gap(MKT vs SCM),46,Fcst Gap(MKT vs SCM),,N,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2025-07-23 17:11:14,minyonglee1,2026-09-02 17:37:00,,,,,,,,,,,S
+DMF0082,FcstNPrice,CUST_FCST,Cust. FCST[P+P],47,,,Y,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-11 19:58:22,admin,2026-08-11 19:58:22,,,,,,,,,,,S
+DMF0082,FcstNPrice,VMI_In_Plan,VMI-In Plan[R+P],50,VMI_In_Plan,,N,Y,40,Y,admin,2025-02-05 15:26:34,admin,2026-09-15 11:11:21,,,,,,,,,,,S
+DMF0082,FcstNPrice,MKT_FCST_RP_CELL,MKT FCST[R+P] CELL,22,MKT,,N,Y,"82,81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-25 18:03:46,admin,2026-08-25 18:03:46,,,,,,,,,,,S
+DMF0082,FcstNPrice,VMI_In_Req,VMI-In Request[R+P],60,VMI_In_Req,,N,Y,40,Y,admin,2025-02-05 15:26:34,admin,2026-09-15 11:11:21,,,,,,,,,,,S
+DMF0082,FcstNPrice,USD,Unit Price(USD),110,USD,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-05 15:26:34,admin,2026-07-30 20:18:36,,,,,,,,,,,S
+DMF0082,FcstNPrice,KRW,Unit Price(KRW),100,KRW,,Y,Y,"40,81,81_UC,81_HM,81_ST,81_HD,81_HG,82",Y,admin,2025-02-05 15:26:34,admin,2026-07-30 20:18:36,,,,,,,,,,,S
+DMF0082,FcstNPrice,MKT_AMT_LOC,MKT FCST Amt.(LOC),90,MKT_LOC,,N,Y,40,Y,admin,2025-02-05 15:26:34,admin,2026-09-15 11:11:21,,,,,,,,,,,S
+DMF0082,FcstNPrice,MKT_AMT_KRW,MKT FCST Amt.(KRW),80,MKT_KRW,,N,Y,40,Y,admin,2025-02-05 15:26:34,admin,2026-09-15 11:11:21,,,,,,,,,,,S
+DMF0082,FcstNPrice,AS_Inv,AS Inv.,74,,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-11 20:14:04,admin,2026-08-11 20:14:04,,,,,,,,,,,S
+DMF0082,FcstNPrice,AS_In_Plan,AS In Plan[R+P],73,,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-11 20:14:03,admin,2026-08-11 20:14:03,,,,,,,,,,,S
+DMF0082,FcstNPrice,AS_In_Req,AS In Request[R+P],72,,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-11 20:14:03,admin,2026-08-11 20:14:03,,,,,,,,,,,S
+DMF0082,FcstNPrice,VMI_Inv,VMI Inv.,70,VMI_Inv,,N,Y,40,Y,admin,2025-02-05 15:26:34,admin,2026-09-15 11:11:21,,,,,,,,,,,S
+DMF0082,FcstNPrice,RTF_SYS_RP_CELL,RTF[R+P] CELL,32,RTF,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-25 18:03:46,admin,2026-08-25 18:03:46,,,,,,,,,,,S
+DMF0082,FcstNPrice,RTF_SYS_RP_CAR,RTF[R+P] CAR,31,RTF,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-25 18:03:46,admin,2026-08-25 18:03:46,,,,,,,,,,,S
+DMF0082,FcstNPrice,MKT_FCST_RP_CAR,MKT FCST[R+P] CAR,21,MKT,,N,Y,"81,81_UC,81_HM,81_ST,81_HD,81_HG",Y,admin,2026-08-25 18:03:46,admin,2026-08-25 18:03:46,,,,,,,,,,,S

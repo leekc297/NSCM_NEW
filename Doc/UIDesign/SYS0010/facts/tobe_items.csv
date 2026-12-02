@@ -1,0 +1,31 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,lookupDetail/SAVE,lookupDetail/SAVE,PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL,
+TW002,W,lookupDetail/SEARCH,lookupDetail/SEARCH,PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER_DETAIL,
+TW003,W,lookupMaster/SAVE,lookupMaster/SAVE,PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER,
+TW004,W,lookupMaster/SEARCH,lookupMaster/SEARCH,PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER,
+TB001,B,lookupDetail/DELETE,lookupDetail/DELETE,프로그램 없음,
+TB002,B,lookupDetail/INSERT,lookupDetail/INSERT,프로그램 없음,
+TB003,B,lookupDetail/SAVE,lookupDetail/SAVE,PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL,
+TB004,B,lookupDetail/SEARCH,lookupDetail/SEARCH,PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER_DETAIL,
+TB005,B,lookupMaster/DELETE,lookupMaster/DELETE,프로그램 없음,
+TB006,B,lookupMaster/INSERT,lookupMaster/INSERT,프로그램 없음,
+TB007,B,lookupMaster/SAVE,lookupMaster/SAVE,PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER,
+TB008,B,lookupMaster/SEARCH,lookupMaster/SEARCH,PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER,
+TG001,G,lookupDetail,lookupDetail,컬럼 28개,
+TG002,G,lookupMaster,lookupMaster,컬럼 28개,
+TM001,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,Lookup.tsx:141 onSuccess
+TM002,M,MSG00624,MSG00624,먼저 Lookup Type을 선택해 주세요.,Lookup.tsx:165 onInsert
+TM003,M,MSG00060,MSG00060,중복된 키가 존재합니다.,Lookup.tsx:199 alertDuplicate
+TE001,E,handleGotFocus,LookupDetailGrid.tsx LookupDetailGrid DataGrid.gotFocus,handleGotFocus,features/admin/src/pages/lookup/components/LookupDetailGrid.tsx:70
+TE002,E,onSubmit,LookupForm.tsx LookupForm SearchArea.onSearch,onSubmit,features/admin/src/pages/lookup/components/LookupForm.tsx:62
+TE003,E,<arrow> setSearchParams,LookupForm.tsx LookupForm InputField.onChange,<arrow> setSearchParams,features/admin/src/pages/lookup/components/LookupForm.tsx:74
+TE004,E,<arrow> setSearchParams,LookupForm.tsx LookupForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/lookup/components/LookupForm.tsx:95
+TE005,E,handleGotFocus,LookupMasterGrid.tsx LookupMasterGrid DataGrid.gotFocus,handleGotFocus,features/admin/src/pages/lookup/components/LookupMasterGrid.tsx:59
+TE006,E,handleSubmit,Lookup.tsx Lookup LookupForm.onSubmit,handleSubmit,features/admin/src/pages/lookup/Lookup.tsx:285
+TE007,E,handleDblClick,LookupMasterGrid.tsx dblClick,handleDblClick,features/admin/src/pages/lookup/components/LookupMasterGrid.tsx:60
+TR001,R,"PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL#-20001 , '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V",PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL,"-20001 , '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V_LOG_MESSAGE || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER_DETAIL#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER_DETAIL,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR003,R,"PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V_",PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V_LOG_MESSAGE || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR004,R,"PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_SYS0010.P_SYS0010_GET_LOOKUP_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR005,R,"PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL_HIST#-20001 , '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V",PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_DETAIL_HIST,"-20001 , '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V_LOG_MESSAGE || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR006,R,"PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_HIST#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V_",PKG_SYS0010.P_SYS0010_SAVE_LOOKUP_MASTER_HIST,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_LOG_DESC || ' / SQLERRM=' || V_LOG_MESSAGE || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

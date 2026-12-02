@@ -1,0 +1,81 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,division/SEARCH,division/SEARCH,SCM0001_GET_DIVISION,
+TW002,W,main/SEARCH,main/SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,
+TW003,W,main/STATUS_UPDATE,main/STATUS_UPDATE,PKG_DMF0008.P_DMF0008_STATUS_UPDATE,
+TW004,W,project/SAVE,project/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,
+TW005,W,project/SEARCH,project/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,
+TW006,W,repair/SAVE,repair/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR,
+TW007,W,repair/SEARCH,repair/SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_REPAIR,
+TW008,W,salesSite/SAVE,salesSite/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR,
+TW009,W,salesSite/SEARCH,salesSite/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE,
+TW010,W,site/SEARCH,site/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE,
+TW011,W,sspm/SAVE,sspm/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,
+TW012,W,sspm/SEARCH,sspm/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,
+TW013,W,summary/SEARCH,summary/SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,
+TW014,W,updateHistory/SEARCH,updateHistory/SEARCH,PKG_DMF0008.P_DMF0008_GET_UPDATE_HISTORY,
+TB001,B,division/SEARCH,division/SEARCH,SCM0001_GET_DIVISION,
+TB002,B,main/SEARCH,main/SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,
+TB003,B,main/STATUS_UPDATE,main/STATUS_UPDATE,PKG_DMF0008.P_DMF0008_STATUS_UPDATE,
+TB004,B,project/DELETE,project/DELETE,프로그램 없음,
+TB005,B,project/SAVE,project/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,
+TB006,B,project/SEARCH,project/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,
+TB007,B,repair/DELETE,repair/DELETE,프로그램 없음,
+TB008,B,repair/SAVE,repair/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR,
+TB009,B,repair/SEARCH,repair/SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_REPAIR,
+TB010,B,salesSite/DELETE,salesSite/DELETE,프로그램 없음,
+TB011,B,salesSite/INSERT,salesSite/INSERT,프로그램 없음,
+TB012,B,salesSite/SAVE,salesSite/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_EDI_REPAIR,
+TB013,B,salesSite/SEARCH,salesSite/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE,
+TB014,B,site/SEARCH,site/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE,
+TB015,B,sspm/DELETE,sspm/DELETE,프로그램 없음,
+TB016,B,sspm/INSERT,sspm/INSERT,프로그램 없음,
+TB017,B,sspm/SAVE,sspm/SAVE,PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,
+TB018,B,sspm/SEARCH,sspm/SEARCH,PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,
+TB019,B,summary/SEARCH,summary/SEARCH,PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,
+TB020,B,updateHistory/SEARCH,updateHistory/SEARCH,PKG_DMF0008.P_DMF0008_GET_UPDATE_HISTORY,
+TG001,G,repair,repair,컬럼 21개,
+TG002,G,salesSite,salesSite,컬럼 25개,
+TG003,G,sspm,sspm,컬럼 59개,
+TG004,G,summary,summary,컬럼 5개,
+TM001,M,MSG00445,MSG00445,Sales Site UI에서 Sales Site를 추가하시기 바랍니다.,ErpEdiMasterRepairGrid.tsx:87 handleFormatItem | ErpEdiMaster.tsx:416 ErpEdiMaster
+TM002,M,MSG00446,MSG00446,Sales Site Project Model UI에서 데이터를 추가하시기 바랍니다.,ErpEdiMasterRepairGrid.tsx:88 handleFormatItem | ErpEdiMaster.tsx:449 ErpEdiMaster
+TM003,M,MSG00060,MSG00060,중복된 키가 존재합니다.,ErpEdiMasterSalesSiteGrid.tsx:149 applyAutoScmSiteId
+TM004,M,MSG00605,MSG00605,정비할 데이터가 없습니다.,ErpEdiMasterSummaryGrid.tsx:52 handleDblClick
+TM005,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,erp-edi-master.constants.ts:44 (module)
+TM006,M,MSG00164,MSG00164,조회 기간은 3년 이내로 입력해주세요.,erp-edi-master.constants.ts:45 (module)
+TM007,M,MSG00033,MSG00033,실행하시겠습니까?,ErpEdiMaster.tsx:249 handleStatusUpdate
+TM008,M,MSG00096,MSG00096,권한이 없습니다.,ErpEdiMaster.tsx:314 handleInsert
+TM009,M,MSG00113,MSG00113,필수 입력 컬럼이 없습니다.,ErpEdiMaster.tsx:349 handleDelete
+TM010,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,ErpEdiMaster.tsx:479 postSave | ErpEdiMaster.tsx:490 postSave | ErpEdiMaster.tsx:503 postSave
+TM011,M,MSG00606,MSG00606,저장되었습니다.,ErpEdiMaster.tsx:494 postSave
+TM012,M,MSG00004,MSG00004,수정한 내용이 없습니다.,ErpEdiMaster.tsx:520 handleSave
+TE001,E,"<arrow> clearAllGrids,setSummaryFilters,fetchStaticColumns",ErpEdiMasterForm.tsx ErpEdiMasterForm SearchArea.onSearch,"<arrow> clearAllGrids,setSummaryFilters,fetchStaticColumns",features/master/src/pages/erp-edi-master/components/ErpEdiMasterForm.tsx:36
+TE002,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams,clearAllGrids,fetchStaticColumns",ErpEdiMasterForm.tsx ErpEdiMasterForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams,clearAllGrids,fetchStaticColumns",features/master/src/pages/erp-edi-master/components/ErpEdiMasterForm.tsx:53
+TE003,E,handleFormatItem,ErpEdiMasterRepairGrid.tsx ErpEdiMasterRepairGrid DataGrid.formatItem,handleFormatItem,features/master/src/pages/erp-edi-master/components/ErpEdiMasterRepairGrid.tsx:99
+TE004,E,handleBeginningEdit,ErpEdiMasterSalesSiteGrid.tsx ErpEdiMasterSalesSiteGrid grid.beginningEdit,handleBeginningEdit,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:97
+TE005,E,handleBeginningEdit,ErpEdiMasterSalesSiteGrid.tsx ErpEdiMasterSalesSiteGrid grid.pastingCell,handleBeginningEdit,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:99
+TE006,E,handleFormatItem,ErpEdiMasterSalesSiteGrid.tsx ErpEdiMasterSalesSiteGrid DataGrid.formatItem,handleFormatItem,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:208
+TE007,E,handleCellEditEnded,ErpEdiMasterSalesSiteGrid.tsx ErpEdiMasterSalesSiteGrid DataGrid.cellEditEnded,handleCellEditEnded,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:209
+TE008,E,handleBeginningEdit,ErpEdiMasterSspmGrid.tsx ErpEdiMasterSspmGrid grid.beginningEdit,handleBeginningEdit,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:85
+TE009,E,handleBeginningEdit,ErpEdiMasterSspmGrid.tsx ErpEdiMasterSspmGrid grid.pastingCell,handleBeginningEdit,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:87
+TE010,E,handleFormatItem,ErpEdiMasterSspmGrid.tsx ErpEdiMasterSspmGrid DataGrid.formatItem,handleFormatItem,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:171
+TE011,E,handleCellEditEnded,ErpEdiMasterSspmGrid.tsx ErpEdiMasterSspmGrid DataGrid.cellEditEnded,handleCellEditEnded,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:172
+TE012,E,<arrow> setFocusedSheet,ErpEdiMaster.tsx ErpEdiMaster div.onClickCapture,<arrow> setFocusedSheet,features/master/src/pages/erp-edi-master/ErpEdiMaster.tsx:605
+TE013,E,handleSummaryDoubleClick,ErpEdiMaster.tsx ErpEdiMaster ErpEdiMasterSummaryGrid.onDblClick,handleSummaryDoubleClick,features/master/src/pages/erp-edi-master/ErpEdiMaster.tsx:617
+TE014,E,handleRepairDoubleClick,ErpEdiMaster.tsx ErpEdiMaster ErpEdiMasterRepairGrid.onDblClick,handleRepairDoubleClick,features/master/src/pages/erp-edi-master/ErpEdiMaster.tsx:646
+TE015,E,handleDblClick,ErpEdiMasterRepairGrid.tsx dblClick,handleDblClick,features/master/src/pages/erp-edi-master/components/ErpEdiMasterRepairGrid.tsx:98
+TE016,E,handleDblClick,ErpEdiMasterSalesSiteGrid.tsx dblClick,handleDblClick,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:207
+TE017,E,handleDblClick,ErpEdiMasterSspmGrid.tsx dblClick,handleDblClick,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:170
+TE018,E,handleDblClick,ErpEdiMasterSummaryGrid.tsx dblClick,handleDblClick,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSummaryGrid.tsx:66
+TP001,P,CustomerModal,CustomerModal,,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:213
+TP002,P,TeamModal,TeamModal,,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSalesSiteGrid.tsx:221
+TP003,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:176
+TP004,P,ItemByDivisionModal,ItemByDivisionModal,,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:191
+TP005,P,OwnerByDivisionModal,OwnerByDivisionModal,,features/master/src/pages/erp-edi-master/components/ErpEdiMasterSspmGrid.tsx:217
+TR001,R,"SCM0001_GET_DIVISION#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0001_GET_DIVISION,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0008.P_DMF0008_GET_EDI_MST_SUMMARY,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE",
+TR003,R,"PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0008.P_DMF0008_SAVE_SALES_SITE_PROJECT_EDI_REPAIR,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR004,R,"PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL#-20001, '[' || v_program_name || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0008.P_DMF0008_GET_SALES_SITE_PROJECT_MODEL,"-20001, '[' || v_program_name || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR005,R,"PKG_DMF0008.P_DMF0008_GET_EDI_MST_REPAIR#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",PKG_DMF0008.P_DMF0008_GET_EDI_MST_REPAIR,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR006,R,"PKG_DMF0008.P_DMF0008_GET_SALES_SITE#-20001, '[' || v_program_name || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PKG_DMF0008.P_DMF0008_GET_SALES_SITE,"-20001, '[' || v_program_name || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / PARAMS=' || v_in_para_data",
+TR007,R,"PKG_DMF0000.P_DMF0000_GET_UPDATE_HISTORY#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0000.P_DMF0000_GET_UPDATE_HISTORY,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

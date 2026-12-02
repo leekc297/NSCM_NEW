@@ -19,7 +19,7 @@ const vs = new Proxy({}, { get: (t, k) => {
 const JOBS = { J3: { id: 'J3', status: 'idle' }, J2: { id: 'J2', status: 'running' }, J1: { id: 'J1', status: 'interrupted', resumable: true } };
 const listeners = new Set();
 const fakeJr = { init() { }, list: () => ['J3', 'J2', 'J1'].map(id => ({ id, status: JOBS[id].status })), get: id => (JOBS[id] ? Object.assign({ screens: [] }, JOBS[id]) : null),
-  on: fn => { listeners.add(fn); return () => listeners.delete(fn); }, batchItems: () => [], loadCfg: () => ({}), start: () => true };
+  on: fn => { listeners.add(fn); return () => listeners.delete(fn); }, batchItems: () => [], loadCfg: () => ({}), screenRules: () => new Map(), openUnits: () => [], activeUnits: () => new Map(), start: () => true };
 const emit = (id, kind, data) => { for (const fn of listeners) fn(id, kind, data); };
 const orig = Module._load; Module._load = function (r, parent, ...a) { if (r === 'vscode') return vs; if (/job-runner$/.test(r) && parent && /jobs\.js$/.test(parent.filename || '')) return fakeJr; return orig.call(this, r, parent, ...a); };
 const J = require(path.join(dir, 'jobs'));
@@ -29,7 +29,14 @@ const lastJob = pn => { const m = pn.posts.filter(x => x.type === 'job').pop(); 
 (async () => {
   J.open(api); const A = panelsMade[0];
   try { await A.recv({ type: 'ready' }); } catch (e) { /* init 의 화면 목록 등은 가짜 경로라 실패해도 됨 */ }
-  chk('열 때 실행 중 작업(J2)을 고름', lastJob(A) === 'J2', lastJob(A));
+  // 2026-11-30: 창이 예외를 오류 알림(note)으로 바꿔 위 catch 에 오지 않음 → 알림으로 확인. 가짜가 아닌 실물 job-runner 의 내보낸 이름도 대조
+  const bad = A.posts.filter(m => m.type === 'note' && m.bad).map(m => m.text);
+  chk('창을 열 때 오류 알림 0건', bad.length === 0, bad.join(' / '));
+  const rd = f => require('fs').readFileSync(path.join(dir, f), 'utf8');
+  const exp = new Set(((/module\.exports\s*=\s*\{([^}]*)\}/.exec(rd('job-runner.js')) || [])[1] || '').split(',').map(s => s.split(':')[0].trim()).filter(Boolean));
+  const used = [...new Set([...rd('jobs.js').matchAll(/\bjr\.([A-Za-z_$][\w$]*)\(/g)].map(m => m[1]))]; const none = used.filter(n => !exp.has(n));
+  chk('jobs.js 가 부르는 job-runner 함수 = 실물에 있음', used.length > 0 && none.length === 0, none.join(', ') || (used.length ? '' : '호출을 찾지 못함'));
+  chk('열 때 실행 중 작업(J2)을 고름',lastJob(A) === 'J2', lastJob(A));
   A.posts.length = 0; JOBS.J3.status = 'running'; emit('J3', 'start', { id: 'J3' });
   chk('start 알림 = 목록 갱신', A.posts.some(m => m.type === 'jobs'));
   chk('보던 작업이 실행 중이면 그대로(J2)', !A.posts.some(m => m.type === 'job'));

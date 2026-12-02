@@ -141,13 +141,13 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 - **끄기·미측정**: 환경변수 `VERIFY_ASIS_LIVE=off` · 대상 아님/환경 미비/잠금 대기 초과 = rc 3(미측정)으로 체인 계속(판정 행을 만들지 않음).
 - **대상 제외(사용자 결정 2026-11-13)**: FP 화면 전체 · Material 필수 4개(FP02510 · FP02800N · SCP0008 · SCP0038).
 - **VM**: 작업 `S1.live*`(목록은 아래 등록부의 `tools/AsisLive/` · `tools/AsisLocal/` 표 "진입" 열) · 체인 `full`·`docs`·`new-asis-full`·`autofix-full`·`testreport` 의 선택 단계 `S1.live`(실측이 없을 때만).
-- **문서**: `verify/asis_live_doc.py` 가 테스트결과서 'AS-IS 실측' · 화면설계서·UI분석서 '부록.AS-IS 실측' 시트를 만든다(실측이 없으면 시트 없음).
+- **문서**: `verify/asis_live_doc.py` 가 테스트결과서 'AS-IS 실측' · 화면설계서·UI분석서 '부록.AS-IS 실행 화면' 시트를 만든다(실측이 없으면 시트 없음).
 - 진행 기록·결정 이력 = `Doc/verify/_ENGINE_MASTER.md` 의 "AS-IS Live" 절 이하 · VM 변경 = `tools/VibeManager/CHANGELOG.md` 2.0.5~.
 
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-11-30 09:17 · 도구 292개 · 손 실행 44개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-02 07:51 · 도구 300개 · 손 실행 46개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -170,7 +170,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `asis_live_datafind.py` | 다른 도구가 사용: asis_live_run.py, asis_live_scen_run.py | AS-IS 런처 조회 0행 → 데이터 있는 조회조건 자동 탐색·재조회(2026-11-17 사용자 지시: 배치에서 사람이 시트·조건을 지정하지 않는다). |
 | `asis_live_excel.py` | 다른 도구가 사용: asis_live_scen_event.py, asis_live_scen_input.py, asis_live_scen_run.py | 런처가 띄운 Excel 기록·종료 (2026-11-13 · 사용자 지시 "EXCEL DOWN 등으로 런처가 EXCEL 을 실행한 경우에도 EXCEL 확인 후 종료") |
 | `asis_live_fill.py` | 다른 도구가 사용: asis_live_batch.py, asis_live_datafind.py, asis_live_save.py 외 2 | AS-IS 실측 2차 — 필수 조회조건을 "가장 최근 값"으로 채운다 (2026-11-12 · 사용자 결정 "최근 값으로 진행") |
-| `asis_live_msg_cover.py` | 다른 도구가 사용: asis_live_proof_answers.py | AS-IS 경로 메시지 실측 대조 (2026-11-15) |
+| `asis_live_msg_cover.py` | 다른 도구가 사용: asis_live_cell_facts.py, asis_live_proof_answers.py, asis_live_proof_targets.py | AS-IS 경로 메시지 실측 대조 (2026-11-15) |
 | `asis_live_overlap.py` | 다른 도구가 사용: asis_live_scen_cov.py | asis_live_overlap.py — 런처 실행이 서로 겹친 실행 폴더 찾기 (2026-11-14 잠금 결함 사후 점검) |
 | `asis_live_proof_answers.py` | 다른 도구가 사용: asis_live_proof_join.py, sort_check.py | asis_live_proof_answers.py — 런처 몫 미증명 항목(_proof_live_targets.csv)마다 AS-IS 런처 실행 결과(정답)가 있는지 연결한다 (2026-11-15, 27화면 미검증·미판단 0 작업) |
 | `asis_live_proof_join.py` | 손 실행(진입점 연결 없음) | asis_live_proof_join.py — 런처 정답 연결(_proof_live_answers.csv)에 판정 단위와 다음 조치를 붙인다 (2026-11-16 사용자 지시: 정적으로 되는 것은 정적으로, 런처는 동적 항목만) |
@@ -216,7 +216,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | 도구 | 진입 | 머리말 첫 줄 |
 |---|---|---|
 | `bucket_day.py` | 다른 도구가 사용: _verify.spec.ts | 사업부 기본 Bucket 요일 — AS-IS UP_FX_GetCommonDataList 'DefaultBucketDay'(SCM_ADM_LOOKUP_MASTER_DETAIL LOOKUP_TYPE='DEFAULT_BUCKET_DAY' SEGMENT1=Division SE |
-| `dbconn.py` | 다른 도구가 사용: a1_live.py, all_cols_check.py, asis_batch_facts.py 외 73 | dbconn — NSCM DB 접속정보 레지스트리 (비밀번호는 절대 출력/저장하지 않는다) |
+| `dbconn.py` | 다른 도구가 사용: a1_live.py, all_cols_check.py, asis_batch_facts.py 외 75 | dbconn — NSCM DB 접속정보 레지스트리 (비밀번호는 절대 출력/저장하지 않는다) |
 | `export_tobe_meta.py` | 체인 pre(prereq 안) / VM S2.export | export_tobe_meta — To-Be Oracle 메타를 CSV 로 내려 Doc        obefacts\db\ 에 둔다 (gap.js / gen.js / E2E 생성기가 읽는다). |
 | `gen_golden_cases.py` | 체인 pre(prereq 안) / VM S4.goldgen | gen_golden_cases — 화면별 골든 케이스 초안 생성 (As-is SP ↔ To-Be PKG.PROC 짝 + 파라미터) |
 | `golden.py` | 체인 static / VM S4.golden | golden — As-is SP(MSSQL) 와 To-Be PKG.PROC(Oracle) 를 같은 파라미터로 실행해 결과셋을 대조한다. |
@@ -229,18 +229,21 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 
 | 도구 | 진입 | 머리말 첫 줄 |
 |---|---|---|
-| `doc_archive.py` | 다른 도구가 사용: make_docs.py, make_test_report.py, make_testcases.py 외 1 | 버전 문서 공용 — 다음 버전 번호 · 이전 버전 old/ 이동 (2026-10-28 사용자 요청) |
-| `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 11 | 문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13 |
+| `doc_archive.py` | 다른 도구가 사용: make_docs.py, make_test_report.py, make_testcases.py 외 2 | 버전 문서 공용 — 다음 버전 번호 · 이전 버전 old/ 이동 (2026-10-28 사용자 요청) |
+| `doc_style.py` | 다른 도구가 사용: llm_desc.py, make_docs.py, make_test_report.py 외 12 | 문서 문장 규칙 검사 — 사용자 상시 지시 2026-11-13 |
 | `make_docs.py` | VM S3.xlsx | make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다. |
 | `make_testcases.py` | 다른 도구가 사용: doc_archive.py, make_docs.py | make_testcases — 단위테스트(TestCases4) 를 '실제 사용자 흐름' 으로 재구성해 생성한다 (2026-10-27 사용자 지시). |
 | `md2xlsx.py` | 다른 도구가 사용: agent.ps1 | md2xlsx — 화면 문서(MD) + Fact Pack CSV + GAP CSV 를 사용자가 보는 Excel 1권으로 묶는다. |
 | `ops_draw.py` | 다른 도구가 사용: ops_manual.py, vm_intro.py | 운영자 매뉴얼 그림, 표 그리기(2026-11-24 사용자 지적 반영). ops_manual.py 가 부름. |
 | `ops_manual.py` | VM OM.prep·OM.check·OM.build | 운영자 매뉴얼 생성기(VMW 업무 '🛠 운영자 매뉴얼'). 2026-11-24 사용자 지시. |
 | `ops_struct.py` | 다른 도구가 사용: ops_manual.py, ops_tobe.py, test_ops_struct.py | 운영자 매뉴얼 구성 규칙(2026-11-24 사용자 확정). ops_manual.py 가 부름. |
-| `ops_tobe.py` | 다른 도구가 사용: ops_manual.py, test_ops_struct.py | 운영자 매뉴얼 TO-BE 사실 수집(2026-11-24 사용자 지시). ops_manual.py prep 이 부름. |
+| `ops_tobe.py` | 다른 도구가 사용: ops_manual.py, test_ops_struct.py, ui_design.py | 운영자 매뉴얼 TO-BE 사실 수집(2026-11-24 사용자 지시). ops_manual.py prep 이 부름. |
 | `screen_status.py` | 다른 도구가 사용: make_verify_docs.py, workbench.js | 화면 건수 현황판 생성 (샘플 2026-11-18). |
 | `test_ops_struct.py` | 손 실행(진입점 연결 없음) | ops_struct.py, ops_tobe.py 규칙 시험(2026-11-24 운영자 매뉴얼 확정 구성, 배치 = TO-BE). 실제 DB, PPT 생성 없음. 출력 줄 = PASS/FAIL, 끝 = ALL PASS/SOME FAIL |
+| `test_ui_design.py` | 다른 도구가 사용: ui_design.py | ui_design 자기 시험: 임시 폴더에 작은 화면 자료를 만들어 검사, Excel 생성, 결과 확인. DB 와 공용 폴더를 쓰지 않음 |
 | `test_vm_intro.py` | 손 실행(진입점 연결 없음) | vm_intro.py 규칙 시험(2026-11-24 VM 소개 자료). 실제 저장소를 읽어 측정하고, 출력은 임시 폴더. 출력 줄 = PASS/FAIL, 끝 = ALL PASS/SOME FAIL |
+| `ui_design.py` | VM UD.prep·UD.check.analysis·UD.build.analysis·UD.check.design 외 1 | ui_design: 화면별 분석서, UI 설계서 Excel 생성 (VMW 업무 'UI 설계서', 2026-11-30 사용자 지시) |
+| `ui_design_lookup.py` | VM UD.lookup | ui_design_lookup: UI 설계서 1단계 자료 찾기 (VMW 업무 'UI 설계서' 준비 다음 단계 UD.lookup) |
 | `user_manual.py` | VM UM.prep·UM.check·UM.build | user_manual: 모듈별 사용자 매뉴얼 PPTX 생성 (VMW 업무 '📘 사용자 매뉴얼', 2026-11-23 사용자 지시) |
 | `vm_intro.py` | VM VI.prep·VI.check·VI.build | VM 소개 자료 생성기(VMW 업무 '🎤 VM 소개 자료'). 2026-11-24 사용자 지시. |
 
@@ -253,7 +256,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `gen-e2e.js` | 체인 pre(prereq 안) / VM S7.gen | gen-e2e — Fact Pack(e2e_plan.json) + Oracle 메타 + 테스트계정 → Playwright 스펙 생성 |
 | `lint_tpl_regex.py` | 손 실행(진입점 연결 없음) | E2E 스펙·프로브의 템플릿 문자열(백틱) 안 단일 역슬래시 정규식 검사(2026-11-02 T40) — JS 가 \d·\s 의 역슬래시를 버려 정규식이 조용히 깨진다 |
 | `probe-accounts.js` | VM S7.probe | probe-accounts — accounts.json 의 계정(+ defaultAccount + scenarios 계정)을 BE 로그인으로 실제 확인해 loginOk 를 기록한다. |
-| `report.js` | 다른 도구가 사용: e2e_paths.py, gen_expect.py, gen_expect_recall.py 외 3 | port — Playwright results.json → 화면별 Doc/e2e/results/<ID>/_summary.csv·_summary.md(정본) + 공용 색인 Doc/e2e/results/_summary.csv·_summary.md (화면×종류 판정, 어노테 |
+| `report.js` | 다른 도구가 사용: e2e_paths.py, e2e_suite.py, gen_expect.py 외 4 | port — Playwright results.json → 화면별 Doc/e2e/results/<ID>/_summary.csv·_summary.md(정본) + 공용 색인 Doc/e2e/results/_summary.csv·_summary.md (화면×종류 판정, 어노테 |
 | `run-e2e.cmd` | 체인 e2e / 체인 pre(prereq 안) / VM S7.smoke·S7.crud·S7.auth·S7.authcrud 외 1 | 2E batch runner: deps check -> run lock -> FE/BE check -> accounts/specs -> Playwright -> report |
 | `runlock.js` | 체인 e2e·eg | unlock — run-e2e.cmd 의 동시 실행 방지 + 실행 ID 발급 (2026-10-21) |
 | `trace_gif.py` | 다른 도구가 사용: video_keep.js | TO-BE 실측 녹화 — Playwright 실행 기록(trace.zip)의 화면 장면(screencast)을 GIF 1개로 묶는다 (2026-11-20 사용자 지시 '녹화') |
@@ -296,26 +299,28 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `asis_delete.py` | 다른 도구가 사용: _trace.spec.ts, asisdelete.selftest.js, gen_expect.py 외 1 | AS-IS Delete 동작 판정 단일 원천(2026-11-09 T173 — SSP0025 2·4번 허위 FAIL) |
 | `asis_fp.py` | 다른 도구가 사용: asis_live_auto.py, asis_live_screen.py, source_snap.py | AS-IS 실측 재사용 기준 = 원장 지문 (2026-11-20 사용자 지시) |
 | `asis_layout.py` | 다른 도구가 사용: judge.py | AS-IS 조회조건 패널 배치 순서 — 디자이너 LayoutControl 좌표(그룹 오프셋 누적) 기준 위→아래 줄, 줄 안 왼→오른 (2026-10-30 SCP0100 조치 필요 6번 계기 · 검사기 결함 T11) |
-| `asis_live.py` | 다른 도구가 사용: b7_check.py, facts_auth.py, facts_cellclear.py 외 2 | AS-IS 실행되지 않는 코드(진입점 미연결 메서드) 판정 — 검사기 공통 (2026-10-30 SCP0041 조치 필요 3번 계기 · 검사기 결함 T4) |
+| `asis_live.py` | 다른 도구가 사용: b7_check.py, checker_defect_scan.py, facts_auth.py 외 3 | AS-IS 실행되지 않는 코드(진입점 미연결 메서드) 판정 — 검사기 공통 (2026-10-30 SCP0041 조치 필요 3번 계기 · 검사기 결함 T4) |
 | `asis_live_auto.py` | 체인 diff | CheckList 실행 중 AS-IS 런처 자동 구동 (사용자 2026-11-13: "VM CHECKLIST 실행 시 AS-IS 실구동 런처 자동구동해서 필요한 데이터 취합") |
 | `asis_live_doc.py` | 다른 도구가 사용: make_docs.py, make_test_report.py | AS-IS 실측(Doc/asislive/<ID>/latest.json) → 문서(xlsx) 시트 (2026-11-12 · 승인 플랜 velvet-conjuring-lake P3) |
 | `asis_live_ingest.py` | 체인 diff | AS-IS 실측(Doc/asislive/<ID>/latest.json) → 검증 엔진 입력 (2026-11-12 · 승인 플랜 velvet-conjuring-lake P2) |
 | `asis_live_rows.py` | 체인 post | AS-IS 실구동 결과 ↔ TO-BE 결과 건수·데이터 대조 → A1 판정 행 (사용자 2026-11-13) |
-| `asis_sem.py` | 다른 도구가 사용: facts_combosrc.py, facts_defcols.py, facts_popup.py 외 1 | AS-IS C# 의미 분석 조회(2026-11-25 사용자 지시 'VM 의 AS-IS 파서에도 의미 분석 기능이 빠졌으면 추가') |
-| `asis_sp_src.py` | 다른 도구가 사용: gen_param_map.py, golden.py | AS-IS SP 원문(Doc/asisfacts/db/modules/<schema>.<SP>.sql) 판독 공용 함수 (2026-11-18 미검증 해소) |
-| `asis_variant.py` | 다른 도구가 사용: asis_layout.py, asis_live.py, asis_live_scen_unreached.py 외 18 | AS-IS facts variant 판정 단일 원천(2026-11-09 SSP0024·SSP0025 CheckList exit 6 — 검사기 결함 T172). |
+| `asis_sem.py` | 다른 도구가 사용: facts_combosrc.py, facts_defcols.py, facts_popup.py 외 2 | AS-IS C# 의미 분석 조회(2026-11-25 사용자 지시 'VM 의 AS-IS 파서에도 의미 분석 기능이 빠졌으면 추가') |
+| `asis_sp_src.py` | 다른 도구가 사용: diff_verify.py, gen_param_map.py, golden.py | AS-IS SP 원문(Doc/asisfacts/db/modules/<schema>.<SP>.sql) 판독 공용 함수 (2026-11-18 미검증 해소) |
+| `asis_variant.py` | 다른 도구가 사용: asis_layout.py, asis_live.py, asis_live_scen_unreached.py 외 20 | AS-IS facts variant 판정 단일 원천(2026-11-09 SSP0024·SSP0025 CheckList exit 6 — 검사기 결함 T172). |
 | `asislive_scan.py` | 손 실행(진입점 연결 없음) | asislive_scan.py — AS-IS 실측(런처) 실패 묶음 탐지(개선안 20261128031615_SELF · 2026-11-28) |
 | `b7_check.py` | 체인 static | B7 기준 데이터 변경 후 후보 갱신 — (a) 이 화면 저장이 콤보 원천을 바꾸는가 정적 대조 (2026-10-28) |
 | `backlog_types.py` | 손 실행(진입점 연결 없음) | 전수 목록의 '아직 증명 안 됨' 을 보완 유형으로 묶는다 (2026-11-12 주기 방식 — 일괄 보완의 작업 단위) |
 | `bg_style_check.py` | 체인 post | AS-IS 조건부 셀 스타일(SetBGColor/SetFontColor/SetForeColor) ↔ TO-BE 화면 스타일 코드 존재(H2 정적 · EG312 · SCPSSP-14) — Doc/verify/<ID>/bg_style.csv (2026-11-03) |
-| `checker_defect_scan.py` | 다른 도구가 사용: orch-afterwork.js, orch-checkerscan.js, orch-dict.js 외 1 | checker_defect_scan.py — 검사기 판정 결함 탐색(2026-11-26 사용자 지시 'VMO 가 지금 하고 있는 보완 작업을 자가진단해서 보완 · 자동 승인') |
+| `checker_defect_scan.py` | 다른 도구가 사용: judge.py, orch-afterwork.js, orch-checkerscan.js 외 2 | checker_defect_scan.py — 검사기 판정 결함 탐색(2026-11-26 사용자 지시 'VMO 가 지금 하고 있는 보완 작업을 자가진단해서 보완 · 자동 승인') |
 | `checker_regress.py` | 체인 docs | 검사기 자체 회귀(P3 · 2026-11-06 근본 보완 · W8 플랜 1-6 확장) — 골든 화면의 원장 판정 스냅숏을 기준으로, 검사기·공용 컴포넌트를 고친 뒤 판정이 어떻게 바뀌었는지 대조한다. |
 | `checklist_run.py` | VM S8.checklistRecheck·S8.checklistRun·S8.wlRound·S8.unverifiedGate 외 2 | VM 🔎 CheckList 체인의 1단계·3단계 실행기 (2026-11-18 사용자 지시) |
 | `checklist_selftest.py` | 다른 도구가 사용: mutate.ts | CheckList 자기검증(변이 시험) — 검사기가 오류를 실제로 잡는지 화면마다 기계적으로 증명 (2026-10-28) |
+| `chkspeed_scan.py` | 손 실행(진입점 연결 없음) | chkspeed_scan.py — CheckList 속도 저하 묶음 탐지(2026-11-30 사용자 지시 '탐지기 넣기' · VMO 작업 영역 CHKSPEED) |
 | `cleanup_marker.py` | 체인 post | 정합검증 CRUD 실제 저장 마커 행 정리 — 사내 DB(tobe)에서 E2E 마커 행과 그 저장이 연쇄로 만든 행을 백업 후 삭제(2026-10-24) |
 | `combo_branch_filter.py` | 다른 도구가 사용: eg_auth.spec.ts | AS-IS 조회조건 콤보가 BigFilter(SSP_BIGFILTER)를 거칠 때, 그 결과셋을 만드는 SP @Code 분기 본문의 ATTRIBUTE3 필터를 찾는다. |
 | `combo_live_check.py` | 체인 post | 콤보 응답 ↔ DB 최신 후보 대조(B7 · EG075 · DM-P1/DM-216) — Doc/verify/<ID>/combo_live.csv (2026-11-03) |
 | `combo_oracle.py` | 체인 post | 콤보 후보 AS-IS 원천 비교(W1 · B4 집합 / B3 순서) — Doc/verify/<ID>/combo_oracle.json (2026-10-24) |
+| `cond_plan.py` | 손 실행(진입점 연결 없음) | 조회조건 계획 생성기 — 사전 데이터 분석으로 시험에 쓸 조회조건과 시나리오를 만든다(2026-12-02 개선안 20261202070651_SELF). |
 | `coverage.py` | 체인 post | 검사 커버리지 집계 — Doc/verify/<ID>/coverage.csv + 봉투 summary.coverage (2026-10-30 WP8-b · 검사기 결함 T13 "Playwright passed ≠ 판정") |
 | `criteria_build.py` | 다른 도구가 사용: judge.py, make_verify_docs.py, port_review.py 외 1 | 기준 원장(대조표 원장의 기준) 정리 — AS-IS 파싱 목록 · AS-IS 실측 목록 · TO-BE RULE 을 화면 요소에 묶는다 (2026-11-20 사용자 지시) |
 | `db_orphan_sessions.py` | 체인 docs·post | 검증 실행이 사내 Oracle 에 남긴 장시간 세션 찾기·종료 (2026-11-12 T250) |
@@ -338,9 +343,9 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `display_sort_check.py` | 체인 post | 콤보 후보 표시명 정렬(2026-11-03 엔진 갭 EG053) |
 | `doc_patterns.py` | 다른 도구가 사용: gen_expect.py, pattern_coverage.py | doc_patterns.py — 문서 행 → 결함 패턴 연결표(W8-3, 2026-11-05) |
 | `doc_proof.py` | 다른 도구가 사용: doc_patterns.py, engine_audit.py, run_docs_batch.py | 3개 문서(defects_classified.csv) 기준 검증엔진 입증 현황 — 진행율의 단일 출처(2026-10-31 사용자: 감·예측 금지, 3개 문서 전체 확인 가능해야 함) |
-| `dup_audit.py` | 손 실행(진입점 연결 없음) | CheckList 중복 실태표(2026-11-25 사용자 승인 플랜 '검사 대상 중복 제거' D0) |
+| `dup_audit.py` | 다른 도구가 사용: session_work_scan.py | CheckList 중복 실태표(2026-11-25 사용자 승인 플랜 '검사 대상 중복 제거' D0) |
 | `e2e_paths.py` | 다른 도구가 사용: e2e_suite.py, e2e_suite_ingest.py, judge.py 외 4 | e2e_paths — 화면별 E2E 결과·로그 위치 찾기 (2026-11-06 사용자 지시: 화면 ID 중간 폴더) |
-| `e2e_shard.py` | 다른 도구가 사용: eg_chain.py, langacct.ts, orch-dict.js 외 3 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
+| `e2e_shard.py` | 다른 도구가 사용: _verify.spec.ts, eg_chain.py, langacct.ts 외 5 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
 | `e2e_suite.py` | 다른 도구가 사용: check-plan-before-test.ps1, e2e_suite_ingest.py, row_run.py 외 2 | CheckList 안에서 E2E 테스트 4종 실행 (2026-11-18 사용자 지시) |
 | `e2e_suite_ingest.py` | 다른 도구가 사용: e2e_suite.py, row_run.py, run_verify.py | E2E 테스트 결과 중 CheckList 판정에 들어가지 않던 기능 시험 → 원장 ES- 행 (2026-11-18 사용자 지시 |
 | `eg_chain.py` | 체인 eg | 엔진 갭 전용 검사기 실행(2026-11-01) — 팝업(eg_popup)·Division·권한(eg_auth). run_verify 가 화면 잠금을 쥔 채로 부른다(--tier all/slow) |
@@ -380,12 +385,13 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `formscen_scan.py` | 다른 도구가 사용: orch-selfcheck.js | formscen_scan.py — 폼 저장형 생성 시나리오 결과 묶음(2026-11-27 VMO 20261127132743_SELF |
 | `g2_asis.py` | 다른 도구가 사용: _verify.spec.ts | G2 선택 조회 '조건 밖 값' 확인 — 화면이 보낸 같은 인자로 AS-IS 조회 SP 를 실행해 AS-IS 결과에도 같은 값이 나오는지 (2026-11-10 T217) |
 | `gap267_setprice_run.py` | 손 실행(진입점 연결 없음) | GAP-267 Set Price(DMF0042 · Div 40) 1회 실측 + 자동 복원 — 사용자 직접 실행용 (2026-11-04) |
+| `gen_candidate_scan.py` | 손 실행(진입점 연결 없음) | gen_candidate_scan.py — 작업이 끝난 뒤 생성기로 바꿀 후보와 생성기 효과를 찾는다(2026-11-30 사용자 지시 · VMO 작업 영역 GENCAND) |
 | `gen_cleanup_spec.py` | 체인 e2e | 메뉴별 실저장 정리 정의 자동 생성(2026-10-31) — 저장 PROC(PROC_M SAVE/INS/UPD/DEL) 본문을 사내오라클 ALL_SOURCE 에서 새로 읽어 하위 호출까지(깊이 3) DML 대상 테이블을 찾는다. |
 | `gen_expect.py` | 체인 facts | gen_expect.py <ID>... / --all [--report] — 화면 사실 → 자동 기대 행 (W8-2, 2026-11-04 사용자 지시) |
 | `gen_expect_recall.py` | 다른 도구가 사용: doc_patterns.py, expect_rows.py, gen_expect.py | gen_expect_recall.py [--write] — 자동 생성기 재현율(W8-2 합격 기준, 2026-11-04) |
 | `gen_param_map.py` | 체인 diff | AS-IS SP ↔ TO-BE PROC 짝(sp_pair.csv)·인자 번역표(param_map.csv) 생성 — 차등 검증(diff_verify.py)의 데이터 원천(2026-11-06 플랜 2-2) |
 | `gen_param_map_manual.py` | 손 실행(진입점 연결 없음) | 수동 지정 짝(sp_pair.csv source=manual)의 인자 번역표(param_map.csv) 행 생성 (2026-11-16 · SSP0020·SCP0104 차등 검증 'AS-IS 인자 {}' 실행 오류) |
-| `grid_absent_guard.py` | 다른 도구가 사용: judge.py | grid_absent_guard.py — '현재 그리드에 없음' 해당없음과 같은 실행의 실측이 어긋나면 미검증(ERROR)으로 (2026-11-26 사용자 '그리드에 없음 해당없음 확인 → 넣어줘') |
+| `grid_absent_guard.py` | 다른 도구가 사용: judge.py, session_work_scan.py | grid_absent_guard.py — '현재 그리드에 없음' 해당없음과 같은 실행의 실측이 어긋나면 미검증(ERROR)으로 (2026-11-26 사용자 '그리드에 없음 해당없음 확인 → 넣어줘') |
 | `guess_scan.py` | 손 실행(진입점 연결 없음) | 추측 지점 원장(2026-11-11 · 플랜 §1) — 도구·체인이 '실행해서 재지 않고' 추정·근사·이름 규칙·LLM 서술로 결론을 내는 지점을 전수 목록으로 관리한다. |
 | `i18n_lang_check.py` | 체인 post | 언어 전환 문구 판정(2026-11-02 엔진 갭 EG361) |
 | `i18n_static.py` | 체인 post | 다국어 정적 점검(2026-11-01 엔진 갭 EG451·EG356·EG364) |
@@ -393,7 +399,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `improve_discover.py` | 다른 도구가 사용: orch-history.js, session_work_scan.py | improve_discover.py — VMO 보완 대상 발굴(2026-11-27 사용자 지시 '현재 작업을 이어받는 것만이 아니고, 보완 대상을 도출하는 기능을 폭넓게 VMO 기능으로') |
 | `judge.py` | 체인 post | 검증 항목 원장 판정 — Doc/verify/<ID>/verify_ledger.csv 의 result·evidence·tobe_ref 를 채운다. |
 | `judge_e4f1_selftest.py` | 손 실행(진입점 연결 없음) | judge.py 의 저장 성공 메시지(E4) ← F1(CRUD 실저장) 승계 규칙(T292) 변이 입증 |
-| `judge_lockfile_selftest.py` | 손 실행(진입점 연결 없음) | judge.py lock_rule_file_ok(VMO 20261128162910_SELF · R275 · T688 소비처 일치) 입증 |
+| `judge_lockfile_selftest.py` | 다른 도구가 사용: session_work_scan.py | judge.py lock_rule_file_ok(VMO 20261128162910_SELF · R275 · T688 소비처 일치) 입증 |
 | `judge_popup_selftest.py` | 손 실행(진입점 연결 없음) | judge.py 의 팝업 문장 → 팝업 클래스 해석(T269) 변이 입증 |
 | `keyset_guard.py` | 손 실행(진입점 연결 없음) | 키 범위 스냅샷·복원 — 자동 복원기(restore_touched)가 못 되살리는 '지우고 다시 넣기·삭제' 저장 시험용 (2026-11-04 · GAP-175) |
 | `ledger.py` | 체인 facts | 화면 검증 항목 원장 생성 — Doc/verify/<ID>/verify_ledger.csv |
@@ -436,7 +442,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `repair_plan.py` | 손 실행(진입점 연결 없음) | 보완 계획 — fixlist.csv(조치 필요·판정 필요 행) × fix_recipes.csv(규칙별 보정 레시피) → Doc/verify/<ID>/repair_plan.md (2026-11-08 · 사용자 결정 '순차 진행' (c)) |
 | `repair_scope.py` | 다른 도구가 사용: repair_close.py | 보완 영향 범위 산출(EN-23 · 2026-11-11) — 직전 정합검증 뒤에 '실제로 바뀐 것'을 측정하고, 그 변경이 걸리는 원장 행·검사 규칙을 사실로 계산한다. |
 | `restore_touched.py` | 체인 post | 시험이 원복하지 못한 기존 행 자동 복원(2026-11-02 T39 — DMF0005 저장 SP 가 다른 칸까지 변경) |
-| `row_probe.py` | 다른 도구가 사용: checklist_run.py | 미검증 행 확인 재측정(2026-11-25 사용자: 검사기 보완이 고친 행을 바로 확인 · 🧪 미검증 해소가 묶음마다 부름) |
+| `row_probe.py` | 다른 도구가 사용: checklist_run.py, session_work_scan.py | 미검증 행 확인 재측정(2026-11-25 사용자: 검사기 보완이 고친 행을 바로 확인 · 🧪 미검증 해소가 묶음마다 부름) |
 | `row_run.py` | VM S8.rowRegress | 행 단위 측정기(2026-11-25 사용자 승인 플랜 '행 단위 해소' P1). CheckList 측정 1회 뒤 미검증 행을 그 행만 다시 재서 닫는다 |
 | `run_docs_batch.py` | 손 실행(진입점 연결 없음) | 3개 문서가 지목한 메뉴 전체에 정합검증 실행(2026-10-31) — 문서 행 많은 메뉴부터 · 동시 상한 3(BE 풀 · 메모리 기록) |
 | `run_verify.py` | 체인 진입점 / VM S8.verify·S8.verifyStatic | 화면 정합검증 한 번에 실행 — Vibe_Manager '🔎 화면 정합검증' 이 부르는 진입점 |
@@ -445,9 +451,10 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `save_diff.py` | 손 실행(진입점 연결 없음) | save_diff.py — EN-02 ③ 저장 SP 실행 대조 (2026-11-11 · 플랜 '추측 대신 실행' M1 · 사용자 승인 2026-11-11 "AS-IS DEV 저장 SP 트랜잭션+ROLLBACK 대조 허용") |
 | `save_diff_targets.py` | 다른 도구가 사용: save_diff.py, sqllog_calls.py | save_diff_targets.py — EN-02 ③ 저장 SP 실행 대조의 대상·제외 목록 (2026-11-11 · 플랜 '추측 대신 실행' M1) |
 | `save_residue.py` | 다른 도구가 사용: cleanup_marker.py, gen_cleanup_spec.py, run_docs_batch.py | 실저장 잔존 변경 실측(2026-10-31) — 저장 대상 테이블에서 E2E 계정이 --since 이후 만들거나 고친 행 수를 DB 에서 센다. 정리가 끝났다는 주장의 증거. |
+| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 7 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
 | `scenario_env.py` | 체인 facts | scenario_env.py <ID> [...] — 화면별 데이터 전제 프로필(W8-5, 2026-11-05) → Doc/verify/<ID>/scenario_env.json |
-| `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 3 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |
-| `session_work_scan.py` | 다른 도구가 사용: improve_discover.py, orch-selfcheck.js, orch-sessionwork.js | session_work_scan.py — 사람이 진행한 Claude 세션(데스크톱·VS Code)의 보완 작업 수집(2026-11-27 사용자 지시 |
+| `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 4 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |
+| `session_work_scan.py` | 다른 도구가 사용: improve_discover.py, orch-batch.js, orch-selfcheck.js 외 2 | session_work_scan.py — 사람이 진행한 Claude 세션(데스크톱·VS Code)의 보완 작업 수집(2026-11-27 사용자 지시 |
 | `set_auto_improve_scope.py` | VM S8.autoImproveScope | 작업 종료 뒤 개선안 이어 진행 대상 세션 범위 — tools/Harness/harness.json orch.autoImproveScope 를 읽고 쓴다 |
 | `set_harness_flag.py` | VM S8.flagSnapAutoApprove·S8.flagLlmReviewLean·S8.flagDedupGeneral·S8.flagDedupScreen 외 3 | harness.json 켜고 끄는 키 설정. 개선안 20261124040955_SELF_2, 사용자 지시 R131(harness.json 에서 켜고 끄는 기능 설정은 VM 환경설정 화면에 항목을 둠) |
 | `set_live_view.py` | VM S8.asisView·S8.tobeView | AS-IS·TO-BE 실측 화면 방식 설정 — tools/Harness/harness.json 의 asisLiveView · e2eView 를 읽고 쓴다(2026-11-20 사용자 지시 '환경설정에 AS-IS 설정 · TO-BE 설정 2개 · 창 없이 실행/창 띄우기/ |
@@ -475,6 +482,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `titleset_check.py` | 체인 post | 사용자 칸·Measure 설정(SCM_MST_TITLESET_USER) 정합(2026-11-02 엔진 갭 EG025·EG399) |
 | `titleset_guard.py` | 다른 도구가 사용: _verify.spec.ts | 컬럼 설정 Save 시험용 개인화 스냅샷·복원 (2026-11-04 · EG021/EG392) |
 | `tobe_rule_registry.py` | 다른 도구가 사용: engine_selfcheck.py, unverified_resolve.py | TO-BE 룰 원장(2026-11-11 · 플랜 §3) — 흩어진 TO-BE 룰을 1룰 1행으로 모으고, 각 룰이 어느 단계에서 무엇으로 강제되는지를 코드 실측으로 붙인다. |
+| `toolhealth_scan.py` | 손 실행(진입점 연결 없음) | toolhealth_scan.py — 탐지기가 없던 도구 영역의 결함 탐지(2026-11-30 사용자 지시 'VMO 로 옮기기' · VMO 작업 영역 VERIFY, HARNESS, TOOLS) |
 | `trace_all.py` | 손 실행(진입점 연결 없음) | 전 화면 대조표 검증 커버리지 집계 (사용자 지시 2026-10-26 — '전체에 대해서 검증을 제대로 하도록') |
 | `unverified_resolve.py` | VM S8.unverified | CheckList 미검증 자동 해소 1단계: 분류 + 자동 재측정 (2026-11-18 사용자 지시) |
 | `validate_classified.py` | 다른 도구가 사용: defects_sources_merge.py | 분류 CSV(Doc/verify/sources/_classified/*.csv 또는 defects_classified.csv) 형식·일관성 검사 — 보고만(자동 수정 없음) |

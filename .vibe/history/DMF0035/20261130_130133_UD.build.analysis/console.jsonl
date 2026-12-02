@@ -1,0 +1,9 @@
+{"t":1796011293146,"m":{"type":"out","stream":"task","text":"▶ 분석서 Excel 생성과 결과 검사 \n  $ python C:\\Projects\\NSCM/tools/Docs/ui_design.py build DMF0035 --part analysis\n","cls":"cmd"}}
+{"t":1796011293957,"m":{"type":"out","stream":"task","text":"== DMF0035 analysis 검사: 고칠 것 0건 (AS-IS 항목 79, TO-BE 항목 116)\n","cls":""}}
+{"t":1796011294346,"m":{"type":"out","stream":"task","text":"[OK] Doc/화면분석서/DMF0035_DemandPlanWaterfall_분석서_v1.0.xlsx (시트 7개, 32KB)\n","cls":""}}
+{"t":1796011294412,"m":{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-11-30T13-01-33_DMF0035_39_____Excel__________.log\n","cls":"ok"}}
+{"t":1796011294515,"m":{"type":"fb","state":"step","id":10,"no":4,"status":"OK","code":0,"sec":1,"repairs":0}}
+{"t":1796011294521,"m":{"type":"out","stream":"task","text":"✅ [4/7] 분석서 Excel — OK (exit 0) · 1s\n","cls":"ok"}}
+{"t":1796011294522,"m":{"type":"out","stream":"task","text":"\n── [5/7] UI 설계 내용 작성\n","cls":"cmd"}}
+{"t":1796011294524,"m":{"type":"fb","state":"step","id":10,"no":5,"status":"RUN"}}
+{"t":1796011294527,"m":{"type":"out","stream":"task","text":"⏳ [5/7] UI 설계 내용 작성: 동시 AI Agent 세션 상한 2개 사용 중. 자리가 나면 진행합니다\n","cls":"warn"}}

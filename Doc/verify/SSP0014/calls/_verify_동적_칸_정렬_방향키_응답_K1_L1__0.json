@@ -6,9 +6,9 @@
   "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
   "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
   "status": 200,
-  "rows": 8614,
-  "dur": 345,
-  "at": "2026-11-24T18:04:02.305Z",
+  "rows": 8615,
+  "dur": 319,
+  "at": "2026-12-01T11:31:50.986Z",
   "user": "minyonglee1",
   "test": "동적 칸 정렬·방향키 응답(K1·L1)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
   "status": 200,
   "rows": 7711,
-  "dur": 372,
-  "at": "2026-11-24T18:04:05.621Z",
+  "dur": 351,
+  "at": "2026-12-01T11:31:54.383Z",
   "user": "minyonglee1",
   "test": "동적 칸 정렬·방향키 응답(K1·L1)"
  }

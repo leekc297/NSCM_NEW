@@ -1,16 +1,22 @@
 [
  {
-  "row_id": "T-57fe96b8",
+  "row_id": "V-6f1aea63",
   "rule_id": "E4",
   "target": "MSG00135",
   "same": [
-   "T-db2a4710"
+   "T-57fe96b8"
   ]
  },
  {
-  "row_id": "T-db2a4710",
+  "row_id": "V-34e1b890",
+  "rule_id": "A5",
+  "target": "SSP0005 스냅샷 헤더 Shipment Working Day",
+  "same": []
+ },
+ {
+  "row_id": "T-57fe96b8",
   "rule_id": "E4",
   "target": "",
-  "folded_into": "T-57fe96b8"
+  "folded_into": "V-6f1aea63"
  }
 ]

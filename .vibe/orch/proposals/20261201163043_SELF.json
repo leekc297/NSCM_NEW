@@ -1,0 +1,29 @@
+{
+  "id": "20261201163043_SELF",
+  "at": "2026-12-01T16:30:43+09:00",
+  "ms": 1796110243083,
+  "source": "self",
+  "status": "pending",
+  "sig": "prereq.py smoke 실행 뒤 요약 갱신 확인",
+  "title": "prereq.py smoke 실행 뒤 요약 갱신 확인",
+  "evidence": "prereq.py:360~362 는 실행 뒤 summary_rows 가 있고 rc 0, 1 이면 DONE. SCP0005 crud 처럼 결과 파일 쓰기가 실패하면 rc 1 이고 요약은 지난 행임",
+  "targets": [
+    "tools/Harness/verify/prereq.py"
+  ],
+  "before_after": "변경 전: rc 1 + 지난 요약 = DONE. 변경 후: e2e_suite.not_fresh_why 와 같은 기준으로 갱신 안 됨이면 FAIL",
+  "verify": "prereq.py --selftest 에 rc 1 + 갱신 안 됨 표본 추가",
+  "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130233508_VISION",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

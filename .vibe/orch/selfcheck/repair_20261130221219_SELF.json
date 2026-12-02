@@ -1,0 +1,61 @@
+{
+ "proposal": {
+  "id": "20261130221219_SELF",
+  "title": "작업 영역 표와 하네스 README 의 탐지 종류 표기 T1~T5 → T1~T6",
+  "evidence": "tools/Harness/rules/vmo_work_areas.csv VERIFY 행 '도구 결함(toolhealth_scan.py T1~T5)'. README.md 는 toolhealth 언급이 있고 표기 내용은 미확인",
+  "targets": [
+   "tools/Harness/rules/vmo_work_areas.csv",
+   "tools/Harness/README.md"
+  ],
+  "before_after": "전: T1~T5. 후: T1~T6",
+  "verify": "두 파일에서 T1~T6 표기 확인",
+  "sig": "작업 영역 표와 하네스 readme 의 탐지 종류 표기 tn tn tn tn",
+  "check": "FU",
+  "selfKey": "FU|20261130112710_SELF_2"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "Grep 'T1~T[0-9]': vmo_work_areas.csv 12행 T1~T6 1건(기대와 맞음), README.md No matches found(기대와 다름). README 에는 반영 전에도 T1~T5 가 없었음"
+   }
+  ],
+  "changed_files": [
+   "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "verify_result": "Grep(2026-12-01 15:33 무렵, 같은 호출 묶음의 date 출력 15:33:43). vmo_work_areas.csv: 반영 전 'toolhealth_scan.py T1~T5' 1건 → 반영 뒤 출력 '12:T1~T6' 1건, T1~T5 0건. README.md: 반영 전 T1~T5 0건, T1~T6 0건 → 반영 뒤 'No matches found'. CR 수, CSV 파싱, git diff 는 명령 승인이 막혀 미확인",
+  "note": "README.md 는 483행만 toolhealth_scan.py 를 적고 탐지 종류 표기가 없음. 483행은 inventory_check.py --write-registry 자동 생성 구간(150행 '직접 고치지 말고 다시 생성한다')이라 고치지 않음. 안을 고칠 때 targets 와 verify 를 vmo_work_areas.csv 로 좁히면 v1 이 맞음",
+  "followups": [
+   {
+    "title": "탐지 종류 표기 개선안의 확인 범위를 vmo_work_areas.csv 로 좁힘(README 표기는 docstring 첫 줄에서 생성됨)",
+    "evidence": "tools/Harness/README.md:150 자동 생성 안내, :483 toolhealth_scan.py 행에 T1~T5 없음. scripts/rules/inventory_check.py:263-278 docline 이 docstring 첫 줄을 150자까지 옮김",
+    "targets": [
+     "tools/Harness/verify/toolhealth_scan.py",
+     "tools/Harness/README.md"
+    ],
+    "before_after": "README 에도 표기가 필요할 때만 함. 전: docstring 첫 줄에 탐지 종류 표기 없음. 후: 첫 줄 앞 150자 안에 T1~T6 을 넣고 inventory_check.py --write-registry 로 README 다시 생성",
+    "verify": "python scripts/rules/inventory_check.py --write-registry 실행 뒤 README 의 toolhealth_scan.py 행에서 T1~T6 확인",
+    "rollback": "두 파일 사본 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "08:23:48 VMO: 반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0822",
+  "08:23:52 VMO: 반영 시작",
+  "08:24:53 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전(Grep, 2026-12-01 08:24:04 전후): CSV 12행 T1~T5 1건, README 탐지 종류 표기 0건. 바이트 CSV 7452 CR 27 LF 27, README 82661 CR 0 LF 492. 반영 뒤(python, 08:24:36): 'vmo_work_areas.csv 7452 CR 27 LF 27 T1~T5 0 T1~T6 1', 'rows 27 field counts [8, 9]', 'README.md 82661 CR 0 LF 492 T1~T5 0 T1~ · AI 편집만 되돌림(대상 파일 2개) · 1건씩 다시(실패로 세지 않음)",
+  "15:32:18 VMO 자동(게이트 통과 조건): 승인",
+  "15:33:03 VMO: 반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:31:02), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self1532",
+  "15:33:07 VMO: 반영 시작",
+  "15:34:03 VMO: 반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201153402_SELF",
+  "15:34:03 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). Grep(2026-12-01 15:33 무렵, 같은 호출 묶음의 date 출력 15:33:43). vmo_work_areas.csv: 반영 전 'toolhealth_scan.py T1~T5' 1건 → 반영 뒤 출력 '12:T1~T6' 1건, T1~T5 0건. README.md: 반영 전 T1~T5 0건, T1~T6 0건 → 반영 뒤 'No matches f · 대상 파일 2개 복원(vmo_work_areas.csv AI 편집 1건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261130221219_SELF"
+}

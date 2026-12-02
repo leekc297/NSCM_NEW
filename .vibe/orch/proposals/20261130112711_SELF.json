@@ -1,0 +1,115 @@
+{
+  "id": "20261130112711_SELF",
+  "at": "2026-11-30T11:27:11+09:00",
+  "ms": 1796005631058,
+  "source": "self",
+  "status": "applied",
+  "sig": "master_sweep.py delta_scope.py screen_status.py 의 모르는 옵션 처리",
+  "title": "master_sweep.py, delta_scope.py, screen_status.py 의 모르는 옵션 처리",
+  "evidence": "세션 4f30164e 11-30 09:56 '--help 나 오타를 그대로 받아들이는 구조입니다. 이번에 고치지 않았습니다'. master_sweep.py:320~321 은 첫 인자를 화면 ID 로 씀. delta_scope.py main 은 --dry 오타면 dry 없이 decide 를 실행함. screen_status.py:252~259 는 '--HELP' 폴더를 만들고 status.json 을 씀",
+  "targets": [
+    "tools/Harness/verify/master_sweep.py",
+    "tools/Harness/verify/delta_scope.py",
+    "tools/Docs/screen_status.py"
+  ],
+  "before_after": "전: 위 동작. 후: 목록에 없는 옵션이면 사용법만 찍고 --help, -h 는 0, 그 밖은 2. 화면 ID, --selftest, --dry 는 종전대로. screen_status.py 는 문서 도구 영역이지만 R281 결함 1곳만 고침",
+  "verify": "임시 폴더 사본에 '--help', '--bogus', 'X --dyr' 실행: 새 파일 0, 종료 코드 0, 2, 2(반영 전 미측정). master_sweep, delta_scope --selftest 결과 유지",
+  "rollback": "세 파일 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-11-30T17:15:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-11-30T17:22:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261130_self1715"
+    },
+    {
+      "at": "2026-11-30T17:22:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-11-30T17:31:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-11-30T17:31:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-11-30 17:23:24~17:23:35 반영 뒤 측정. --help / --bogus / 'X --dyr' 종료 코드: 반영 전 0, 0, 0(새 파일 1~2개씩) → 반영 뒤 0, 2, 2(새 파일 0). -h 0, 'X --help' 0. 'delta_scope X --dry' 는 전후 rc 0, 새 파일 2개로 같음. selftest master_sweep 21/21 → 21/21, delta_scope 20 PASS → 20 PASS. py_compile 3개 통과. 저장소에서 'delta_scope.py --d · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/vmo_work_discover.md.style.csv",
+      "log": ".vibe\\logs\\2026-11-30T17-22-19_20261130112711SELF_claude_orch.log",
+      "sec": 100,
+      "costUsd": 1.1700307,
+      "files": [
+        "tools/Docs/screen_status.py",
+        "tools/Harness/prompts/vmo_work_discover.md",
+        "tools/Harness/verify/delta_scope.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/master_sweep.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "Doc/_doc_style/vmo_work_discover.md.style.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_104034",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796026529498,
+  "autoFp": "e6276dd4bf",
+  "applyStartMs": 1796026939096,
+  "verifyJudge": {
+    "at": "2026-11-30T17:24:02+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 55개 파일 통과, 시험 142/143개 파일 통과(PASS 2771, FAIL 5), 정의 정합 통과, 엔진 자기점검 신규 실패 1"
+  },
+  "selfTag": "20261130_self1715",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796027460659,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u vmo_opt_check.py(임시 폴더 사본에서 3개 파일 실행, master_sweep.py 의 DB 접속은 빈 결과를 주는 대역 사용). 반영 전: 3개 파일 모두 --help rc 0, --bogus rc 0, 'X --dyr' rc 0 이고 새 파일은 master_sweep 1개, delta_scope 2개, screen_status 2개씩. 반영 뒤: 3개 파일 모두 --help rc 0, --bogus rc 2, 'X --dyr' rc 2, 새 파일 0. 'X' 는 전후 rc 0 과 새 파일 목록 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "--selftest 반영 전 → 반영 뒤: master_sweep 21/21 rc 0 → 21/21 rc 0, delta_scope PASS 20 FAIL 0 ALL PASS rc 0 → PASS 20 FAIL 0 ALL PASS rc 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/master_sweep.py",
+      "tools/Harness/verify/delta_scope.py",
+      "tools/Docs/screen_status.py"
+    ],
+    "verify_result": "2026-11-30 17:23:24~17:23:35 반영 뒤 측정. --help / --bogus / 'X --dyr' 종료 코드: 반영 전 0, 0, 0(새 파일 1~2개씩) → 반영 뒤 0, 2, 2(새 파일 0). -h 0, 'X --help' 0. 'delta_scope X --dry' 는 전후 rc 0, 새 파일 2개로 같음. selftest master_sweep 21/21 → 21/21, delta_scope 20 PASS → 20 PASS. py_compile 3개 통과. 저장소에서 'delta_scope.py --dry X' 실행 rc 2, Doc/verify/--* 파일 0건",
+    "note": "master_sweep.py 의 DB 접속은 대역으로 시험했고 실 DB 화면 실행은 하지 않음. delta_scope.py 첫 인자 --dry 를 화면 ID 로 쓰던 동작도 같은 조건문에서 막음(안에 없던 동작 1건). 종전에 무시되던 남는 옵션(예 'X --dry' 를 master_sweep.py, screen_status.py 에 준 것)은 이제 rc 2. 확인한 호출처 run_verify.py:1870, workbench.js:844 는 화면 ID 만 넘기고 checklist_run.py:361 은 decide 를 직접 부름. row_run.py:31 의 목록을 실행하는 인자는 미확인. 임시 시험 파일 C:/Users/LG/AppData/Local/Temp/vmo_opt_check.py 는 삭제 명령이 승인되지 않아 남음. 전체 시험은 지시대로 미실행"
+  },
+  "snap": "prop_20261130112711_SELF"
+}

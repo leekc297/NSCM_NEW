@@ -1,0 +1,754 @@
+{
+ "purpose": "모듈별 알림 메일의 발송 주기, 언어별 제목과 본문, 수신자, 대상 SQL 을 관리함",
+ "overview": [
+  "위쪽 조회 조건, Category 그리드 1개. 아래 Message Setup 탭과 Mail Setup(수신자) 탭",
+  "수신자 탭은 왼쪽 사용자 목록, 오른쪽 수신자 목록, 가운데 추가, 제거 버튼",
+  "Category 등록 → 행 선택 → 언어별 제목, 본문 입력 → 수신자 추가 → Save 순서",
+  "SQL VIEW 창에서 메일 대상 데이터를 뽑는 SQL 을 보고 고침. Mail Content 창에서 본문을 입력함",
+  "메일 발송은 배치가 함. 저장한 Category, Message, 수신자, SQL 을 배치가 읽음",
+  "구분값은 MAIL 고정. SMS Setup(SCM0007)과 Category, Message 프로그램을 함께 씀"
+ ],
+ "scope": [],
+ "flow": [
+  {
+   "step": "1",
+   "name": "코드 등록",
+   "desc": "모듈, 발송 주기, 주기 상세, 언어 코드를 등록함",
+   "related": "SYS0010",
+   "here": false
+  },
+  {
+   "step": "2",
+   "name": "메일 설정",
+   "desc": "Category, 본문, 수신자, SQL 을 등록함",
+   "related": "SYS0017",
+   "here": true
+  },
+  {
+   "step": "3",
+   "name": "발송 대상 선정",
+   "desc": "Active=Y 이고 주기, 시각이 맞는 Category 를 고름",
+   "related": "SCM_ADM_MAIL_SEND_BATCH_MST",
+   "here": false
+  },
+  {
+   "step": "4",
+   "name": "메일 발송",
+   "desc": "수신자가 있으면 그 수신자에게, 없으면 SQL 의 수신자에게 보냄",
+   "related": "SCM_ADM_MAIL_SEND_DATA, SCM_ADM_MAIL_SEND_BATCH",
+   "here": false
+  }
+ ],
+ "flowSummary": "공통 코드와 SSO 사용자를 받아 메일 설정을 저장하고 발송 배치로 넘김",
+ "sps": {
+  "PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST": "SSO 사용자를 부서, 사용자로 부분 일치 조회. 부서 이름은 사용자 언어로 고름",
+  "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER": "Category 등록, 수정, 삭제. 번호를 만들고 이력을 남김. 삭제면 Message, 수신자도 지움",
+  "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER": "Module, Sub Module, Active 로 Category 조회. 조건마다 쉼표로 이은 값을 받음",
+  "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE": "Category, Language 별 제목과 본문을 등록, 수정, 삭제. 이력을 남김",
+  "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE": "Category 의 언어별 제목과 본문 조회",
+  "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN": "Category 별 수신자를 등록, 삭제. 이력을 남김",
+  "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN": "Category 의 수신자와 부서, 메일, 전화 조회",
+  "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U": "Category 의 SQL_LONG_TEXT 수정. 이력 없음",
+  "PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT": "Category 의 SQL_LONG_TEXT 조회",
+  "PR_SCM_SYS_LOG_BATCH": "프로그램 시작, 종료, 오류 기록",
+  "PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST": "저장하려는 Category 값을 이력에 추가",
+  "PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_MESSAGE_HIST": "저장하려는 Message 값을 이력에 추가",
+  "PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_ASSIGN_HIST": "저장하려는 수신자 값을 이력에 추가"
+ },
+ "tables": {
+  "SCM_ADM_USER_M": "TO-BE 사용자 정보(메일, 전화, 언어)",
+  "SCM_MST_SSO_DEPT_INFO": "SSO 부서와 언어별 부서 이름",
+  "SCM_MST_SSO_USER_INFO": "SSO 사용자",
+  "SCM_ADM_RECIPIENT_ASSIGN": "Category 별 메일 수신자",
+  "SCM_ADM_RECIPIENT_LIST": "메일, SMS Category 와 발송 주기, SQL",
+  "SCM_ADM_RECIPIENT_MESSAGE": "Category, 언어별 제목과 본문",
+  "SCM_ADM_RECIPIENT_SMS_ASSIGN": "SMS 수신자. 구분값이 SMS 일 때만 지움",
+  "SCM_ADM_LOOKUP_MASTER": "공통 코드 종류",
+  "SCM_ADM_LOOKUP_MASTER_DETAIL": "공통 코드 값. 언어 이름 조회에 씀",
+  "SCM_SYS_LOG_BATCH": "프로그램 실행 기록",
+  "SCM_ADM_RECIPIENT_LIST_H": "Category 변경 이력",
+  "SCM_ADM_RECIPIENT_MESSAGE_H": "Message 변경 이력",
+  "SCM_ADM_RECIPIENT_ASSIGN_H": "수신자 변경 이력"
+ },
+ "saveTargets": [
+  {
+   "item": "CATEGORY_ID",
+   "rule": "빈 값이면 SEQ1_SCM_ADM_RECIPIENT_LIST 번호. 있으면 그 값으로 수정"
+  },
+  {
+   "item": "CATEGORY_DESC, Main, Sub1~Sub3, VALID_YN",
+   "rule": "USE_TYPE_CODE, CATEGORY_ID, Module, Sub Module 이 같으면 수정, 없으면 등록"
+  },
+  {
+   "item": "MAIL_TITLE, MESSAGE_CONTENT",
+   "rule": "USE_TYPE_CODE, CATEGORY_ID, LANGUAGE_CODE 가 같으면 수정, 없으면 등록. D 는 삭제"
+  },
+  {
+   "item": "수신자 USER_ID",
+   "rule": "USE_TYPE_CODE, CATEGORY_ID, USER_ID 로 등록. 있으면 수정자와 수정일만 바꿈. D 는 삭제"
+  },
+  {
+   "item": "SQL_LONG_TEXT",
+   "rule": "USE_TYPE_CODE, Module, Sub Module, CATEGORY_ID 가 같은 행의 SQL 과 수정자, 수정일을 바꿈"
+  },
+  {
+   "item": "이력 테이블 3개",
+   "rule": "행을 저장하기 전에 저장하려는 값 1건을 추가. 삭제도 추가"
+  }
+ ],
+ "rules": [
+  {
+   "axis": "권한",
+   "item": "ADMIN",
+   "rule": "그리드 4개와 SQL 조회. Category, Message, 수신자, SQL 저장 가능"
+  },
+  {
+   "axis": "권한",
+   "item": "SCM PI Admin",
+   "rule": "조회 권한만 있음. Insert, Delete, Save 버튼 숨김. SQL VIEW 창 확인 버튼은 보임"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Main=MONTH",
+   "rule": "Sub1 은 일자(M01~M31), Sub2 는 시각(D01~D24), Sub3 은 분(H00~H50)"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Main=WEEK",
+   "rule": "Sub1 은 요일(W01~W07). Sub2, Sub3 은 MONTH 와 같음"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Main=DAY",
+   "rule": "Sub1 은 시각(D01~D24), Sub2 는 분(H00~H50). Sub3 은 쓰지 않음"
+  },
+  {
+   "axis": "기간, Bucket",
+   "item": "Main=RT",
+   "rule": "Sub1 은 R01. 주기 배치 대상에서 빠지고 Category 를 지정해 부를 때 보냄"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Category 그리드",
+   "rule": "USE_TYPE_CODE, SUB_MODULE_CODE, CATEGORY_ID 숨김"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "Message, 사용자, 수신자 그리드",
+   "rule": "USE_TYPE_CODE, CATEGORY_ID, EMAIL, CELLPHONENUM, LANGUAGE 숨김"
+  },
+  {
+   "axis": "표시, 숨김",
+   "item": "SQL VIEW 버튼",
+   "rule": "CATEGORY_ID 가 있는 행에만 표시"
+  }
+ ],
+ "combos": [
+  {
+   "item": "Module",
+   "source": "MailModule(SMS_MAIL_SEND_SYSTEM)",
+   "rule": "SEGMENT1 코드, SEGMENT3 이름. 조회 조건은 ALL 추가, 여러 개 선택"
+  },
+  {
+   "item": "Active",
+   "source": "YesOrNo",
+   "rule": "Y, N. 조회 조건은 ALL 추가"
+  },
+  {
+   "item": "Main",
+   "source": "MailSendCycle(MAIL_SEND_CYCLE)",
+   "rule": "DAY 일 1회, WEEK 주 1회, MONTH 월 1회, RT Real Time"
+  },
+  {
+   "item": "Sub1, Sub2, Sub3",
+   "source": "MailSendCycleDetail(MAIL_SEND_CYCLE_DETAIL)",
+   "rule": "69건. 상위 코드 DAY 24, HOUR 6, MONTH 31, RT 1, WEEK 7. 화면에서 좁히지 않음"
+  },
+  {
+   "item": "Language",
+   "source": "MailLanguage(LANGUAGE)",
+   "rule": "SEGMENT1 코드, SEGMENT2 이름. 추가한 행만 선택"
+  },
+  {
+   "item": "Sub Module",
+   "source": "MailSubModule(SMS_MAIL_SEND_SYSTEM)",
+   "rule": "숨긴 컬럼. 화면에서 고르지 않음"
+  }
+ ],
+ "changes": [
+  {
+   "category": "조회 조건",
+   "title": "Module 조건",
+   "asis": "SMS_MAIL_SEND_SYSTEM 목록에서 1개 선택. 처음 값 ALL",
+   "tobe": "MailModule 목록에서 여러 개 선택. 처음 값 ALL. 저장한 조회 조건이 있으면 그 값",
+   "status": "방식 변경",
+   "note": "여러 개 선택과 조건 저장 추가. 쉼표로 이은 값을 넘김",
+   "ids": [
+    "AC003",
+    "AS001"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailSetupForm.tsx",
+    "features/admin/src/pages/mail-setup/useMailSetupStore.ts",
+    "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Sub Module 조건과 컬럼",
+   "asis": "조회 조건과 그리드에 Sub Module 있음. Module 값으로 목록을 좁히고 Module 이 없으면 MSG00111",
+   "tobe": "조회 조건 없음. 그리드 컬럼은 숨김. 조회 때 빈 값을 넘김",
+   "status": "제외",
+   "note": "2026-09-11 요구사항 203. 화면과 그리드에서 Sub Module 을 뺌",
+   "ids": [
+    "AC004",
+    "AS002",
+    "AE015",
+    "AM013",
+    "AM015"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailSetupForm.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "조회 조건",
+   "title": "Active 조건",
+   "asis": "ALL, Y, N 중 선택. 처음 값 Y",
+   "tobe": "YesOrNo 목록에 ALL 추가. 처음 값 Y",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC005",
+    "AS003"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailSetupForm.tsx",
+    "features/admin/src/pages/mail-setup/useMailSetupStore.ts"
+   ]
+  },
+  {
+   "category": "화면 구성",
+   "title": "화면 열기",
+   "asis": "그리드 4개의 컬럼과 콤보를 소스에서 만듦. Department, User ID 라벨은 용어로 바꿈",
+   "tobe": "그리드 4개의 컬럼을 컬럼 메타에서 읽음. 라벨은 다국어 라벨",
+   "status": "방식 변경",
+   "note": "컬럼 구성을 UI Category Setup 에서 관리함",
+   "ids": [
+    "AE001"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/useMailSetupStore.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "Category 조회",
+   "asis": "커서가 All_Receiver 에 있으면 사용자, 아니면 Category 조회. 아래 그리드 3개를 비움",
+   "tobe": "Search(F5) 는 Category 조회, 선택한 Category 를 비움. 수신자 탭에 검색값이 있으면 사용자도 조회",
+   "status": "방식 변경",
+   "note": "커서 위치 대신 열린 탭과 검색값으로 정함",
+   "ids": [
+    "AB001",
+    "AS009"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/useMailSetupStore.ts",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MASTER"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "사용자 조회",
+   "asis": "Department, User ID 를 넣고 Find. 검색칸을 누르면 커서가 All_Receiver 로 바뀜. 결과는 입력 불가",
+   "tobe": "검색칸 옆 Search 버튼으로 조회. 탭을 열면 현재 검색값으로 조회. 결과는 입력 불가",
+   "status": "방식 변경",
+   "note": "빈 값으로 탭을 열면 전체 사용자 조회. 대소문자 구분 없이 부분 일치",
+   "ids": [
+    "AC008",
+    "AC009",
+    "AC012",
+    "AC013",
+    "AS010",
+    "AE009",
+    "AE010",
+    "AE011",
+    "AE012",
+    "AL007"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx",
+    "PKG_SYS0017.P_SYS0017_GET_USERINFO_LIST"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "사용자 조회 조건 없음",
+   "asis": "Department, User ID 가 비면 MSG00083 에 두 라벨을 넣어 알리고 조회하지 않음",
+   "tobe": "Search 버튼에서 공백을 뺀 값이 비면 MSG00691 을 알리고 조회하지 않음",
+   "status": "방식 변경",
+   "note": "MSG00691 의 {0} 에 라벨을 넣지 않음",
+   "ids": [
+    "AM007"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx"
+   ]
+  },
+  {
+   "category": "조회",
+   "title": "Message, 수신자 조회",
+   "asis": "잠긴 Category 행을 더블클릭하면 Message 와 수신자를 조회함",
+   "tobe": "Category 행을 고르면 CATEGORY_ID 로 Message 와 수신자를 조회. 탭 이름 옆에 건수 표시",
+   "status": "방식 변경",
+   "note": "더블클릭 대신 행 선택. 편집 중에도 조회됨",
+   "ids": [
+    "AE004",
+    "AS014",
+    "AS015"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx",
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/useMailSetupStore.ts",
+    "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_MESSAGE",
+    "PKG_SYS0017.P_SYS0017_GET_RECIPIENT_ASSIGN"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "Category 그리드",
+   "asis": "제목 2줄. Main, Sub1~Sub3 위에 Period 묶음. Main 은 MAIL_SEND_CYCLE 목록",
+   "tobe": "컬럼 메타로 만든 제목 1줄. Main 은 MailSendCycle 목록. CATEGORY_ID, SUB_MODULE_CODE 숨김",
+   "status": "방식 변경",
+   "note": "Period 묶음 제목 없음. Sub Module 숨김",
+   "ids": [
+    "AC001",
+    "AC002",
+    "AS004"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "Message 그리드",
+   "asis": "Category, Language, Mail Title, Mail Content. Category 는 세로 병합. Language 는 LANGUAGE 목록",
+   "tobe": "같은 컬럼. Category 는 추가한 행까지 세로 병합. Language 는 MailLanguage 목록",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AC006",
+    "AC007",
+    "AS008"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "그리드",
+   "title": "수신자 그리드",
+   "asis": "Category, Name, Department 표시. User ID, Email, TEL, Language 숨김",
+   "tobe": "Category, User ID, Name, Department 표시. Email, TEL, Language 숨김",
+   "status": "방식 변경",
+   "note": "User ID 컬럼을 표시함",
+   "ids": [
+    "AC014",
+    "AC015"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "편집 시작",
+   "asis": "조회 뒤 그리드 3개가 잠김. Edit 버튼으로 커서가 있는 그리드의 잠금을 바꿈",
+   "tobe": "Edit 버튼 없음. 조회 직후 입력 가능",
+   "status": "방식 변경",
+   "note": "조회 즉시 입력하는 TO-BE 기준(CR-084, CR-093)",
+   "ids": [
+    "AB004",
+    "AL001",
+    "AL003",
+    "AL005",
+    "AL008",
+    "AL014",
+    "AL015"
+   ],
+   "src": [
+    "packages/foundation/src/utils/gridUtils.ts",
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "키 컬럼 잠금",
+   "asis": "Module, Message 의 Category 와 Language, 수신자 컬럼을 잠금. Language 는 추가한 행만 입력",
+   "tobe": "MODULE_CODE, LANGUAGE_CODE 는 추가한 행만 입력. CATEGORY_DESC 와 수신자 컬럼은 입력 불가",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AL002",
+    "AL004",
+    "AL006",
+    "AE005"
+   ],
+   "src": [
+    "packages/foundation/src/utils/gridUtils.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 추가",
+   "asis": "Category 는 Active=Y, SQL VIEW 잠금. Message 는 선택한 Category 를 넣고 Category 이름을 잠금",
+   "tobe": "Insert(F8) 동작과 처음 값이 같음. 추가한 Category 행에는 VIEW 버튼이 없음. 수신자는 추가 안 됨",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AB002",
+    "AL009",
+    "AL010"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "행 삭제",
+   "asis": "커서가 있는 Category, Message, 수신자 행에 삭제 표시. Category 저장 때 MSG00121 확인 후 함께 삭제",
+   "tobe": "Message, 수신자는 삭제 표시. Category 는 저장 전 추가 행만 지움. 기존 행은 Active=N 으로 사용 안 함",
+   "status": "방식 변경",
+   "note": "Category 삭제 때 Message, 수신자가 지워지는 것을 막음. MSG00694 확인은 뜨는 경로 없음",
+   "ids": [
+    "AB003",
+    "AM009"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "packages/foundation/src/utils/gridAction.ts"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "주기 하위 콤보 좁힘",
+   "asis": "Main 으로 Sub1, Sub1 로 Sub2 를 좁힘. RT 의 Sub2, DAY 와 RT 의 Sub3 은 입력 불가. 상위가 없으면 MSG00112",
+   "tobe": "Sub1~Sub3 이 MailSendCycleDetail 69건을 그대로 보여줌. 입력 제한과 MSG00112 없음",
+   "status": "미구현",
+   "note": "좁힘 계산은 소스에 있으나 부르는 곳 없음. 컬럼 메타에도 연동 조건 없음",
+   "ids": [
+    "AE002",
+    "AS005",
+    "AS006",
+    "AS007",
+    "AM014",
+    "AM016"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx",
+    "features/admin/src/pages/mail-setup/mail-setup.util.ts",
+    "packages/foundation/src/utils/columnMapping.ts",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "주기 하위 값 비우기",
+   "asis": "Main 을 바꾸면 Sub1~Sub3, Sub1 을 바꾸면 Sub2 와 Sub3, Sub2 를 바꾸면 Sub3 을 비움",
+   "tobe": "상위 값을 바꿔도 하위 값이 남음",
+   "status": "미구현",
+   "note": "Category 그리드에 값 변경 처리 없음. 컬럼 메타 연동 조건도 없음",
+   "ids": [
+    "AE003"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx",
+    "packages/foundation/src/utils/columnMapping.ts"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "저장 대상",
+   "asis": "편집 중인 Category, Message, 수신자를 차례로 저장. 컬럼의 필수 입력을 먼저 확인",
+   "tobe": "열린 탭의 그리드와 Category 를 함께 저장. 변경 행이 없으면 하지 않음. 컬럼 필수 확인 없음",
+   "status": "방식 변경",
+   "note": "닫힌 탭의 변경은 저장하지 않음. Module, Category, Mail Title, Mail Content 빈 값을 막지 않음",
+   "ids": [
+    "AB005"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "packages/shared/src/components/organisms/sub-title/SubTitle.tsx",
+    "features/admin/src/pages/mail-setup/mail-setup.util.ts"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "Category 저장",
+   "asis": "변경 행을 ^ 로 이어 1번 호출. CATEGORY_ID 가 비면 번호를 만듦. 이력 뒤 저장. 저장 뒤 재조회",
+   "tobe": "같은 방식. 이력의 CATEGORY_ID 에 새로 만든 번호를 넣음",
+   "status": "방식 변경",
+   "note": "등록자를 빈 값으로 보냄. 추가 행은 SUB_MODULE_CODE 가 빈 값",
+   "ids": [
+    "AS011"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER",
+    "PKG_SYS0017.P_PR_SCM_ADM_RECIPIENT_LIST_HIST"
+   ]
+  },
+  {
+   "category": "저장",
+   "title": "Message, 수신자 저장",
+   "asis": "변경 행을 ^ 로 이어 저장. 행마다 이력 추가 뒤 등록, 수정, 삭제. 저장 뒤 그 Category 를 재조회",
+   "tobe": "키, 이력, 등록, 수정, 삭제 순서가 같음. 저장 뒤 그 Category 를 재조회",
+   "status": "방식 변경",
+   "note": "등록자, 수정자를 빈 값으로 보내고 프로그램의 사용자 입력값으로 채우게 함",
+   "ids": [
+    "AS012",
+    "AS013"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE",
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_ASSIGN"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "주기 필수 확인",
+   "asis": "Main 없음 MSG00124, MONTH 와 WEEK 는 Sub1, Sub2 필수 MSG00122, DAY 와 RT 는 Sub1 필수 MSG00123",
+   "tobe": "같은 조건과 문구. 번호는 MSG00697, MSG00695, MSG00696. 삭제 표시 행은 확인하지 않음",
+   "status": "동일",
+   "note": "",
+   "ids": [
+    "AM001",
+    "AM002",
+    "AM003"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/mail-setup.util.ts"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "Category, Language 중복 확인",
+   "asis": "CATEGORY_ID 중복, CATEGORY_ID 와 Language 중복이면 MSG00060 을 알리고 저장하지 않음",
+   "tobe": "저장 전 중복 확인 없음",
+   "status": "미구현",
+   "note": "같은 Language 를 2행 저장하면 뒤 행이 앞 행을 덮음",
+   "ids": [
+    "AM004",
+    "AM006"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MESSAGE"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "Language 필수 확인",
+   "asis": "변경 행의 Language 가 비면 MSG00002 에 라벨을 넣어 알림",
+   "tobe": "삭제 표시가 아닌 변경 행의 Language 가 비면 MSG00429 를 알림",
+   "status": "방식 변경",
+   "note": "MSG00429 의 {0} 에 라벨을 넣지 않음",
+   "ids": [
+    "AM005"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "저장 결과 알림",
+   "asis": "성공은 MSG00004 에 건수를 넣어 알림. 실패는 MSG00006",
+   "tobe": "성공은 MSG00002 를 잠깐 띄우고 건수 없음. 실패는 MSG00003",
+   "status": "방식 변경",
+   "note": "TO-BE 공용 문구 사용. 서버 응답 403, 500 은 실패로 잡지 않음",
+   "ids": [
+    "AM010",
+    "AM011"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "packages/foundation/src/apis/axios-interceptors.ts"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "SQL VIEW",
+   "asis": "CATEGORY_ID 가 있는 행의 SQL VIEW 를 누르면 8조각으로 나눈 SQL 을 이어 표시. OK 로 저장",
+   "tobe": "VIEW 버튼이나 칸 더블클릭으로 열고 SQL 을 한 번에 읽음. 확인으로 저장하면 창을 닫음",
+   "status": "방식 변경",
+   "note": "SQL_LONG_TEXT 를 한 컬럼으로 주고받음. 줄바꿈 바꾸기 없음",
+   "ids": [
+    "AP001"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailCategoryGrid.tsx",
+    "features/admin/src/pages/mail-setup/components/MailSqlDialog.tsx",
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "PKG_SYS0017.P_SYS0017_GET_SQL_LONG_TEXT",
+    "PKG_SYS0017.P_SYS0017_SAVE_RECIPIENT_MASTER_U"
+   ]
+  },
+  {
+   "category": "팝업",
+   "title": "Mail Content 창",
+   "asis": "Mail Content 더블클릭. 편집 중이면 3,700 byte 까지 입력, 잠긴 상태면 내용이 있을 때 보기만",
+   "tobe": "Mail Content 더블클릭으로 열고 입력 가능. 4,000 byte 이상이면 MSG00165. 확인하면 셀에 넣음",
+   "status": "방식 변경",
+   "note": "한도를 3,700 에서 4,000 byte 로 바꿈. 보기 전용으로 여는 경로 없음. 글자 수는 UTF-8 기준",
+   "ids": [
+    "AP002",
+    "AE006"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx",
+    "features/admin/src/pages/mail-setup/components/MailContentDialog.tsx",
+    "features/admin/src/pages/mail-setup/mail-setup.util.ts",
+    "features/admin/src/pages/mail-setup/MailSetup.tsx"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "본문 직접 입력 한도",
+   "asis": "그리드에서 Mail Content 를 4,000 byte 이상 입력하면 MSG00165 를 알리고 앞 내용으로 되돌림",
+   "tobe": "그리드 직접 입력에는 확인 없음. MSG00165 는 Mail Content 창에만 있음",
+   "status": "미구현",
+   "note": "MESSAGE_CONTENT 컬럼 길이 4,000 byte. 컬럼 메타 최대 길이 값 없음",
+   "ids": [
+    "AM008",
+    "AE013"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx",
+    "features/admin/src/pages/mail-setup/components/MailContentDialog.tsx",
+    "컬럼 메타"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "수신자 추가",
+   "asis": "추가 버튼이나 더블클릭으로 고른 사용자를 수신자에 넣고 잠금. 넣은 사용자는 왼쪽 목록에서 뺌",
+   "tobe": "추가 버튼은 고른 행, 더블클릭은 그 행 1건을 넣음. 왼쪽 목록은 그대로. Save 로 저장",
+   "status": "방식 변경",
+   "note": "왼쪽 목록에서 빼지 않음. 수신자 컬럼은 컬럼 메타로 입력 불가",
+   "ids": [
+    "AC011",
+    "AE007",
+    "AE014",
+    "AL011",
+    "AL012",
+    "AL013"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx"
+   ]
+  },
+  {
+   "category": "메시지, 검증",
+   "title": "수신자 중복 확인",
+   "asis": "같은 사용자가 있으면 MSG00060 에 User ID 를 넣어 알리고 멈춤. 앞서 넣은 행은 남음",
+   "tobe": "고른 사용자 중 1명이라도 있으면 MSG00060 을 알리고 넣지 않음. 삭제 표시 행은 비교하지 않음",
+   "status": "방식 변경",
+   "note": "문구에 User ID 없음",
+   "ids": [
+    "AM012"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "title": "수신자 제거",
+   "asis": "제거 버튼으로 삭제 표시. 직전에 추가한 사용자는 왼쪽 목록에 되돌림",
+   "tobe": "제거 버튼이나 더블클릭으로 저장 전 행은 지우고 저장된 행은 삭제 표시. Save 로 반영",
+   "status": "방식 변경",
+   "note": "왼쪽 목록에서 빼지 않으므로 되돌림 없음. 더블클릭 제거 추가",
+   "ids": [
+    "AC010",
+    "AE008"
+   ],
+   "src": [
+    "features/admin/src/pages/mail-setup/MailSetup.tsx",
+    "features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "item": "추가한 Category 의 SUB_MODULE_CODE 가 빈 값. SCM_ADM_RECIPIENT_LIST 는 빈 값을 받지 않음",
+   "rule": "추가 행 저장이 실패하는지 화면에서 확인. 넣을 값 결정"
+  },
+  {
+   "item": "Sub1~Sub3 좁힘, 입력 제한, 하위 값 비우기 없음. MSG00112 없음",
+   "rule": "컬럼 메타 연동 조건 또는 화면 처리 추가 결정"
+  },
+  {
+   "item": "Main=DAY 인 행에 Sub3 을 넣을 수 있음. AS-IS 발송 배치는 DAY 에서 Sub2 만 분으로 씀",
+   "rule": "DAY, RT 의 Sub3 입력 제한 추가 결정"
+  },
+  {
+   "item": "서버 응답 403, 500 이 오류로 잡히지 않아 저장 실패 뒤 성공 알림으로 이어짐(소스 확인)",
+   "rule": "화면에서 확인. 저장 뒤 응답 상태 확인 추가 결정"
+  },
+  {
+   "item": "화면은 등록자, 수정자를 빈 값으로 보냄. 저장 프로그램 4개의 사용자 입력값은 호출 설정에 없음",
+   "rule": "2026-07 이후 이력 14건은 등록자가 있음. 그 저장 경로는 미확인. 저장 1건으로 확인"
+  },
+  {
+   "item": "Module, Category, Mail Title, Mail Content 의 빈 값 확인 없음",
+   "rule": "공용 필수 확인 적용 결정"
+  },
+  {
+   "item": "Language 중복 확인 없음. 그리드 본문 직접 입력 4,000 byte 확인 없음",
+   "rule": "저장 전 확인 추가 결정"
+  },
+  {
+   "item": "MSG00691, MSG00429 의 {0} 에 라벨을 넣지 않음",
+   "rule": "라벨을 넣도록 수정"
+  },
+  {
+   "item": "sqlText 는 VARCHAR 로 등록, 프로그램은 CLOB. SQL 4,000자 초과 25건, 최대 51,411자",
+   "rule": "4,000자 초과 SQL 저장은 미확인. 화면에서 확인"
+  },
+  {
+   "item": "저장 때 ^ 로 행을 나눔. 제목, 본문, Category 이름에 ^ 가 있으면 행 값이 밀림",
+   "rule": "^ 입력 제한 결정"
+  },
+  {
+   "item": "수신자 탭의 화면 이름이 Mail Setup(LBL00774). 소스 기본 문구는 Receiver Setup",
+   "rule": "탭 이름 확인"
+  },
+  {
+   "item": "닫힌 탭의 변경은 Save 때 저장하지 않음. AS-IS 는 편집 중인 그리드를 함께 저장",
+   "rule": "탭을 바꿀 때 변경이 남는지는 미확인. 화면에서 확인"
+  },
+  {
+   "item": "DM 마인드맵에 메일 흐름 없음. AS-IS 발송 배치 소스로 흐름을 씀",
+   "rule": "TO-BE 발송 배치 본문은 미확인"
+  }
+ ]
+}

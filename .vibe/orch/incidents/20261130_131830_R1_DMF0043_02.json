@@ -1,0 +1,123 @@
+{
+  "id": "20261130_131830_R1_DMF0043_02",
+  "at": "2026-11-30T13:18:30+09:00",
+  "ms": 1796012310934,
+  "rule": "R1",
+  "ruleName": "실행 실패",
+  "title": "준비 실패 (exit 4) — 📐 UI 설계서",
+  "screen": "DMF0043_02",
+  "sig": "UD.prep | [FAIL] DMFN_N UI 캡처 없음. <path> 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행",
+  "count": 1,
+  "repeat": {
+    "same": 1,
+    "all": 1,
+    "screens": [
+      "DMF0043_02"
+    ],
+    "dup": false
+  },
+  "detail": "[FAIL] DMF0043_02 UI 캡처 없음. Doc/UserManual/*/captures/DMF0043_02.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, DOCX, ZIP, 그림을 넣고 다시 실행",
+  "evidence": {
+    "runId": "DMF0043_02_1796012310413",
+    "task": "UD.prep",
+    "actor": "script",
+    "failFrom": "run",
+    "repairs": 0
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-11-30T13:18:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-11-30T13:21:25+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 env: 업무 대상 ID DMF0043_02 는 Doc/tobefacts/db/menu.csv 와 nscm-fe/features 에 없음. 해외법인 기여매출의 메뉴 ID 는 DMF0043_01(menu.csv:59, contribute-view.constants.ts:14)이고 tools/Harness/rules/map_screen.csv:30, Doc/recon/_input/dev_targets.csv:30, 대사표_화면.csv:46 이 TO-BE 를 DMF0043_02 로 적음. tools/VibeManager/flow-panel.js: · 허용 범위 밖 파일 변경 48개: Doc/UIDesign/DMF0035/content/design.json, Doc/UIDesign/DMF0035/marked/DMF0035.png, Doc/UIDesign/DMF0044/captures/DMF0044.png, Doc/UIDesign/DMF0044/content/_fp.json, Doc/UIDesign/DMF0044/facts/asis_diff.csv, Doc/UIDesign/DMF0044/facts/asis_items.csv, Doc/UIDesign/DMF0044/facts/auth.csv, Doc/UIDesign/DMF0044/facts/calls.csv · 개선안 등록 20261130132125_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-11-30T13-18-56_claude_orch.log",
+      "sec": 144,
+      "turns": 59,
+      "costUsd": 1.5459787,
+      "files": []
+    },
+    {
+      "at": "2026-11-30T13:36:34+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "env",
+    "level": "L2",
+    "levelWhy": "실행 실패 1건. 같은 업무 DMF0022 사건과 서명 문구는 다르지만 실패 문구가 같음. 원인은 다름(DMF0022 캡처 없음, DMF0043_02 화면 ID 대응 오류)",
+    "cause": "업무 대상 ID DMF0043_02 는 Doc/tobefacts/db/menu.csv 와 nscm-fe/features 에 없음. 해외법인 기여매출의 메뉴 ID 는 DMF0043_01(menu.csv:59, contribute-view.constants.ts:14)이고 tools/Harness/rules/map_screen.csv:30, Doc/recon/_input/dev_targets.csv:30, 대사표_화면.csv:46 이 TO-BE 를 DMF0043_02 로 적음. tools/VibeManager/flow-panel.js:37 이 대사표의 tobe_id 를 화면 목록으로 쓰고, tools/Docs/ui_design.py:320-323 이 메뉴 확인(331-333)보다 캡처를 먼저 봐서 캡처 없음(종료 코드 4)으로 멈춤.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "매뉴얼 캡처, 사내 메뉴 사본, FE 소스, 대응표, 업무 화면 목록 대조",
+        "result": "DMF0043_01.png 있음, DMF0043_02 캡처와 메뉴 0건. 업무 J20261130_115214 에 DMF0043, DMF0043_02 있고 DMF0043_01 없음. recent_sel.json 에도 DMF0043_02 로 남음"
+      },
+      {
+        "grade": "A",
+        "what": "DMF0022 사건과 개선안 확인",
+        "result": "20261130124711_INC, 20261130124850_INC 가 BATCH JOB B20261130_104034 마무리 뒤 대기. 124711_INC 는 캡처 유무만 알리고 메뉴에 없는 ID 는 다루지 않음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-11-30 13:20:46 까지 파일 대조만 실행. python -B tools/Docs/ui_design.py selftest 와 서명 비교 node 명령은 권한 승인 필요로 미실행. 준비 단계 재실행은 미실행(캡처 입력과 화면 ID 가 같음)",
+    "status": "proposal",
+    "next_for_user": "1) 개발 대상 원본과 Doc/recon/_input/dev_targets.csv, 대사표_화면.csv, tools/Harness/rules/map_screen.csv 의 해외법인 기여매출 TO-BE ID 를 DMF0043_01 로 고칠지 정함(권장: 고침. map_screen.csv 는 CheckList 쪽 스크립트도 읽음). 2) 대응을 고친 뒤 DMF0043_01 로 📐 UI 설계서 업무를 새로 만들어 실행. DMF0043_02 는 대상에서 뺌. DMF0043_01 의 준비 단계 통과 여부는 미확인. DMF0043_02 캡처는 만들지 않음",
+    "proposal": {
+      "title": "사내 메뉴에 없는 화면 ID 를 업무 만들 때 알림",
+      "level": "L2",
+      "levelWhy": "대응표 오류로 없는 화면 ID 가 11:52:14 업무에 들어가 13:18:30 준비 단계에서 드러난 1건",
+      "evidence": "사건 20261130_131830_R1_DMF0043_02. flow-panel.js:37 은 tobe_id 를 메뉴와 대조하지 않음. job-runner.js:74 는 ID 형식만 검사. menu.csv:58-59 에 DMF0043, DMF0043_01 만 있음",
+      "targets": [
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_uidesign_job.js"
+      ],
+      "before_after": "변경 전: 메뉴에 없는 ID 도 업무에 들어가고 캡처를 넣으라는 안내로 실패. 변경 후: create 가 화면 단위 업무에서 subIds 업무의 ID 를 menu.csv mnu_id 와 대조해 없는 화면을 job.unknownScreens 에 저장하고, jobs.js create 가 '사내 메뉴에 없는 화면 N개: <ID 목록>. 화면 대응표 TO-BE ID 확인' 을 note 로 표시. 실행은 막지 않음. menu.csv 가 없으면 검사하지 않음. 20261130124711_INC 와 같은 파일이므로 반영 직전에 다시 읽음",
+      "verify": "t_uidesign_job.js 표본 추가: 메뉴에 있는 ID 와 없는 ID 를 섞으면 unknownScreens 가 없는 ID 만, menu.csv 가 없으면 빈 목록. node tools/VibeManager/test/t_uidesign_job.js, test/run_all.js FAIL 0",
+      "rollback": "대상 3개 파일을 반영 전 백업으로 되돌림",
+      "impact": "fix"
+    },
+    "followups": [
+      {
+        "title": "하위 화면 ID(_02)가 사건 서명에서 지워지지 않아 같은 실패를 다른 서명으로 셈",
+        "level": "L2",
+        "levelWhy": "결함 1건. 같은 문구의 DMF0022 사건과 서명이 갈림",
+        "evidence": "orch-events.js:74, 78 과 orch-errlog.js:36 정규식은 DMF0043_02 의 _02 를 포함하지 않아 'DMFN_N' 으로 남음. DMF0022 서명은 '<ID>', 이 사건 서명은 'DMFN_N', 과거 사건 0건으로 나옴",
+        "targets": [
+          "tools/VibeManager/orch-events.js",
+          "tools/VibeManager/orch-errlog.js",
+          "tools/VibeManager/test/t_orch_events.js"
+        ],
+        "before_after": "변경 전: \\b[A-Z]{2,4}\\d{4}[A-Z]?\\b. 변경 후: \\b[A-Z]{2,4}\\d{4}[A-Z]?(?:_\\d{2})?\\b. 기존 ID 서명은 종전과 같음",
+        "verify": "t_orch_events.js 에 DMF0022 와 DMF0043_02 의 같은 실패 문구가 같은 서명인 표본 추가. run_all.js FAIL 0",
+        "rollback": "대상 3개 파일을 백업으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "UI 설계서 준비 단계가 메뉴에 없는 화면에 캡처를 넣으라고 안내함",
+        "level": "L2",
+        "levelWhy": "안내 오류 1건",
+        "evidence": "ui_design.py:320 캡처 확인이 331-333 메뉴 확인보다 먼저임. DMF0043_02 는 캡처를 넣어도 메뉴 확인에서 종료 코드 4",
+        "targets": [
+          "tools/Docs/ui_design.py",
+          "tools/Docs/test_ui_design.py"
+        ],
+        "before_after": "변경 전: 캡처 없음 안내. 변경 후: refresh 전에도 menu.csv 사본이 있고 이름이 없으면 '사내 메뉴에 없음. 화면 대응표의 TO-BE ID 확인' 을 캡처 안내 앞에 출력하고 종료 코드 4. 사본이 12시간(META_MAX_H) 넘었으면 먼저 확인하지 않고 종전 순서",
+        "verify": "test_ui_design.py 에 메뉴 없는 ID 표본 추가. python tools/Docs/ui_design.py selftest",
+        "rollback": "대상 2개 파일을 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261130132125_INC",
+  "shownAt": "2026-11-30T13:21:36+09:00",
+  "shownMs": 1796012496910
+}

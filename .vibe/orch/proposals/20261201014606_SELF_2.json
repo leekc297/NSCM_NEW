@@ -1,0 +1,198 @@
+{
+  "id": "20261201014606_SELF_2",
+  "at": "2026-12-01T01:46:06+09:00",
+  "ms": 1796057166670,
+  "source": "self",
+  "status": "applied",
+  "sig": "orch checkerscan.js 다시 진단 기준이 과거 최댓값이라 행 수가 줄었다 다시 늘어도 진단하지 않고 판정 결과가 다른 묶음이 같은 키로 겹침",
+  "title": "orch-checkerscan.js 다시 진단 기준이 과거 최댓값이라 행 수가 줄었다 다시 늘어도 진단하지 않고, 판정 결과가 다른 묶음이 같은 키로 겹침",
+  "evidence": "입력 S16|W|G|CHECKER(맡은 점검 S16). orch-checkerscan.js:77~79 newItems 는 현재 rows 가 seen.rows 보다 클 때만 새 항목으로 봄. :120 은 진단 때 rows 를 저장하고 낮추는 코드가 없음. checker_diag.json seen ↔ checker_scan.json(11-30 23:15:37) 현재: K1 94 → 0, K2 1069 → 2, K3 1052 → 1, K5 199 → 22, K6 207 → 0, D1 '[측정 경로 없음] 조회 후 Insert' 687 → 193, X-ROW 423 → 290. 새 결함이 나도 K2 는 1,070행, K3 는 1,053행이 될 때까지 진단에 오르지 않음. 세션 작업 쪽은 같은 조건을 20261129043433_SELF 가 고쳤으나 S16 원장 쪽은 남음. 키 겹침: :47, :107 키에 결과 칸이 없어 X-LOC ERROR 293행과 X-LOC 판정필요 100행이 같은 키 S16|C|X-LOC|… 로 합쳐짐(seen 293, 판정필요 100행 묶음은 따로 진단된 적 없음). level L2.",
+  "targets": [
+    "tools/VibeManager/orch-checkerscan.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "before_after": "변경 전: seen.rows 는 진단 때만 바뀜. 변경 후: diagLedger 시작에서 진단 간격과 관계없이 탐지기 K1~K6 은 이번 스캔 rows 가 seen.rows 보다 작으면(행이 없으면 0) 낮추고, 묶음은 이번 스캔에 있을 때만 낮춤(상위 15개 밖으로 빠진 묶음은 그대로). 낮춘 뒤 newItems 로 새 항목을 고름. 항목 키 = S16|C|rule_id|sig 앞 40자 에서 결과가 ERROR 가 아니면 뒤에 |결과 를 붙임(ERROR 키는 종전과 같아 seen 이어짐). :107 의 find 도 같은 키 함수를 씀. 진단 간격(checkerDiagGapHours)과 진단 지시는 그대로.",
+  "verify": "node tools/VibeManager/test/t_checkerscan.js(시험 추가: seen 1069 · 현재 2 → 낮춰 저장하고 진단 안 함, 이어서 현재 5 → 새 항목. K1 행 없음 → 0. 상위 밖으로 빠진 묶음 seen 유지. X-LOC ERROR 와 판정필요 키가 다름, ERROR 키는 종전과 같음). test/run_all.js PASS. python tools/Harness/verify/engine_selfcheck.py PASS. 반영 뒤 checker_diag.json seen K2·K3 값이 checker_scan.json 현재 행 수와 같은지 확인. python tools/Harness/verify/session_work_scan.py 에서 CHECKER 가 W 에 없음(covered)",
+  "rollback": "orch-checkerscan.js 와 t_checkerscan.js 를 변경 전으로 되돌리고 checker_diag.json seen 값은 다음 진단에서 다시 채워짐",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T08:21:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T08:23:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 146/146개 파일 통과(PASS 2981, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:21:03), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261201_self0821"
+    },
+    {
+      "at": "2026-12-01T08:23:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01 08:26:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261201082649_SELF"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-checkerscan.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v5 python tools/Harness/verify/engine_selfcheck.py PASS. (engine_selfcheck.py 전체 실행은 묶음 반영 중 금지. 묶음 마지막 안 뒤 VMO 게이트가 실) / v6 반영 뒤 checker_diag.json seen K2·K3 값이 checker_scan.json 현재 행 수와 같은지 확인. (실제 checker_diag.json 은 설치본 교체, 창 다시 로드 뒤 S16 이 돌아야 바뀜(수정 시각 )"
+    },
+    {
+      "at": "2026-12-01T08:41:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 2건, 게이트 판정 1건. 2026-12-01 08:24:38 반영 전, 08:26:26 반영 뒤. t_checkerscan.js ALL PASS 15건 → ALL PASS 21건. 실데이터 사본: K1 94 → 0, K2 1069 → 0, K3 1052 → 0, K4 2 → 0, K5 199 → 22, K6 207 → 0, D1 '[측정 경로 없음]' 687 → 193, X-ROW 423 → 290, X-ROW '<C>:# · <C>:#' 112 → 111, 새 항목은 X-LOC 판정필요 100행 1건. node --check 2파일 정상. t_fs_ret · 변경 16개 파일 · 대상 목록 밖 변경 6개: Doc/asisfacts/screens/DMF0014/edit_expect.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0021/edit_expect.csv, Doc/asisfacts/screens/DMF0021/lock_rules.csv, Doc/verify/SCP0005/ledger_diff.json",
+      "log": ".vibe\\logs\\2026-12-01T08-23-33_20261201014606SELF2_claude_orch.log",
+      "sec": 190,
+      "costUsd": 1.3016344,
+      "files": [
+        "Doc/asisfacts/screens/DMF0014/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "scripts/rules/build_router.py",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/facts_scan.py",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "Doc/verify/SCP0005/ledger_diff.json",
+        "tools/VibeManager/test/t_consult_wait.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T09:00:43+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T08:59:55+09:00"
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|CHECKER",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796080900128,
+  "autoFp": "03c06b2b3e",
+  "applyStartMs": 1796081013215,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 전체 실행은 묶음 반영 중 금지. 묶음 마지막 안 뒤 VMO 게이트가 실행",
+      "status": "open",
+      "at": "2026-12-01T08:26:50+09:00"
+    },
+    {
+      "n": 6,
+      "text": "반영 뒤 checker_diag.json seen K2·K3 값이 checker_scan.json 현재 행 수와 같은지 확인.",
+      "why": "실제 checker_diag.json 은 설치본 교체, 창 다시 로드 뒤 S16 이 돌아야 바뀜(수정 시각 11-28 09:54 그대로). 실데이터 사본에서는 K2 1069 → 0, K3 1052 → 0 이고 checker_scan.json(12-01 07:22:28) 현재 K2 0, K3 0 과 같음",
+      "status": "open",
+      "at": "2026-12-01T08:26:50+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T08:26:50+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 2건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 147/147개 파일 통과(PASS 2996, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261201_self0821",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-checkerscan.js"
+  ],
+  "appliedMs": 1796082100448,
+  "synced": [
+    "orch-checkerscan.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_checkerscan.js 08:26:26 ALL PASS, exit 0. '⑥ 간격 안: K2 1069 → 2 로 낮춰 저장, 진단 안 함' PASS, '⑥ 현재 5 = 새 항목으로 진단, 판정필요 묶음도 따로 진단' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'⑥ K1 행 없음 → 0, 상위 밖 묶음 유지, 있는 묶음 293 → 290' PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'⑥ ERROR 키 = 종전 키, 판정필요 키는 다름' PASS"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체 실행은 묶음 반영 중 금지. 묶음 마지막 안 뒤 VMO 게이트가 실행"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "실제 checker_diag.json 은 설치본 교체, 창 다시 로드 뒤 S16 이 돌아야 바뀜(수정 시각 11-28 09:54 그대로). 실데이터 사본에서는 K2 1069 → 0, K3 1052 → 0 이고 checker_scan.json(12-01 07:22:28) 현재 K2 0, K3 0 과 같음"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --out <임시 파일>: 이어받을 작업(W) 0개, CHECKER covered. 반영 전 W 0 → 반영 뒤 W 0. CHECKER 는 G 에만 있음(반영 전후 같음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-checkerscan.js",
+      "tools/VibeManager/test/t_checkerscan.js"
+    ],
+    "verify_result": "2026-12-01 08:24:38 반영 전, 08:26:26 반영 뒤. t_checkerscan.js ALL PASS 15건 → ALL PASS 21건. 실데이터 사본: K1 94 → 0, K2 1069 → 0, K3 1052 → 0, K4 2 → 0, K5 199 → 22, K6 207 → 0, D1 '[측정 경로 없음]' 687 → 193, X-ROW 423 → 290, X-ROW '<C>:# · <C>:#' 112 → 111, 새 항목은 X-LOC 판정필요 100행 1건. node --check 2파일 정상. t_fs_retry, t_orch_afterwork 반영 전후 ALL PASS, t_orch_proptarget 반영 뒤 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet: '문장 22 | 위반 0' → '문장 22 | 위반 0'. 줄바꿈: orch-checkerscan.js CRLF 159/159, t_checkerscan.js CRLF 0(반영 전과 같은 LF). 실데이터 확인은 임시 폴더 사본으로 했고 .vibe 의 checker_diag.json 은 쓰지 않음. session_work_scan.py 는 결과를 임시 파일에 썼고 읽은 위치 상태 파일은 도구가 갱신함",
+    "note": "개선안 근거의 K2 현재 2, K3 현재 1 은 11-30 23:15 스캔 값임. 12-01 07:22 스캔은 K2 0, K3 0 임. 낮춘 seen 항목에 lowAt(낮춘 시각)을 더함. 진단 실행 중 다른 호출이 낮춘 값은 진단 끝의 저장이 덮고 다음 호출에서 다시 낮춤. 전체 시험 run_all.js 는 실행하지 않음",
+    "followups": [
+      {
+        "title": "탐지기 K7, K8 도 다시 진단 기준 낮춤에 넣음",
+        "evidence": "checker_scan.json(12-01 07:22:28) detectors 에 K7, K8 이 있음. orch-checkerscan.js lowerSeen 은 승인 범위대로 행이 없으면 0 을 K1~K6 에만 적용함. K7, K8 은 행이 1행 이상 남았을 때만 낮아지고 0행이 되면 seen 이 그대로 남음",
+        "targets": [
+          "tools/VibeManager/orch-checkerscan.js",
+          "tools/VibeManager/test/t_checkerscan.js"
+        ],
+        "before_after": "변경 전: /^S16\\|K[1-6]$/ 만 0 으로 낮춤. 변경 후: 이번 스캔 detectors 에 있는 탐지기 id 전부를 0 으로 낮춤",
+        "verify": "node tools/VibeManager/test/t_checkerscan.js(시험 추가: seen K7 3 · 현재 0행 → 0)",
+        "rollback": "orch-checkerscan.js lowerSeen 의 정규식을 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201014606_SELF_2",
+  "effectiveMs": 1796083195884,
+  "effectiveAt": "2026-12-01T08:59:55+09:00"
+}

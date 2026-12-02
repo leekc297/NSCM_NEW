@@ -1,0 +1,29 @@
+{
+  "id": "20261201162701_SELF",
+  "at": "2026-12-01T16:27:01+09:00",
+  "ms": 1796110021880,
+  "source": "self",
+  "status": "pending",
+  "sig": "테스트결과서 시트 이름 as is 실측 과 시트 안 제목 as is 실행 화면 불일치",
+  "title": "테스트결과서 시트 이름 'AS-IS 실측'과 시트 안 제목 'AS-IS 실행 화면' 불일치",
+  "evidence": "tools/Harness/verify/make_test_report.py:483 asis_live_doc.add_sheet(wb, mid, 'AS-IS 실측')",
+  "targets": [
+    "tools/Harness/verify/make_test_report.py"
+  ],
+  "before_after": "483행 시트 이름 'AS-IS 실측' → 'AS-IS 실행 화면'",
+  "verify": "make_test_report.py 로 SCP0096 테스트결과서를 생성해 시트 이름과 1행 제목 확인",
+  "rollback": "make_test_report.py 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130220859_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

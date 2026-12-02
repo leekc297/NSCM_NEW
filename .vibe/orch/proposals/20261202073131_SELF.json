@@ -1,0 +1,29 @@
+{
+  "id": "20261202073131_SELF",
+  "at": "2026-12-02T07:31:31+09:00",
+  "ms": 1796164291016,
+  "source": "self",
+  "status": "pending",
+  "sig": "sheet_data_cond.json 의 div 에 다중 선택 값 쉼표로 이은 코드 이 들어감",
+  "title": "sheet_data_cond.json 의 div 에 다중 선택 값(쉼표로 이은 코드)이 들어감",
+  "evidence": "SSP0005 실행 출력 'Div 81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG'. 소비처 smoke-extra.ts 784행은 nscm.setDivision(code) 에 한 값을 넘김. 쉼표 값을 넘긴 결과는 미확인. SSP0005 는 이번 측정에서 행이 0 이라 divs 에는 들어가지 않음",
+  "targets": [
+    "tools/Harness/verify/sheet_data_cond.py"
+  ],
+  "before_after": "전: divs, both 에 쉼표 값이 그대로 들어감. 후: 쉼표 값은 divs, both 에서 빼거나 한 코드씩 나눔(tried 에는 남김)",
+  "verify": "--selftest 에 쉼표 값 사례를 더해 통과",
+  "rollback": "sheet_data_cond.py 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070650_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

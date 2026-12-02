@@ -1,0 +1,137 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,exchange/SAVE,exchange/SAVE,PKG_DMF0020.P_DMF0020_SAVE_DM_MST_EXCHANGE_RATE_ALL,
+TW002,W,exchange/SEARCH,exchange/SEARCH,PKG_DMF0020.P_DMF0020_GET_FUTUREPRICE_INFO,
+TW003,W,exchangeRate/SAVE,exchangeRate/SAVE,PKG_DMF0020.P_DMF0020_SAVE_DM_MST_EXCHANGE_RATE_ALL,
+TW004,W,exchangeRate/SEARCH,exchangeRate/SEARCH,PKG_DMF0020.P_DMF0020_GET_FUTUREPRICE_INFO,
+TW005,W,main/SAVE,main/SAVE,PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL,
+TW006,W,main/SEARCH,main/SEARCH,PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE,
+TW007,W,main/SPREAD_TITLE_DATE,main/SPREAD_TITLE_DATE,PKG_DMF0020.P_DMF0020_GET_SPREAD_TITLE_DATE,
+TW008,W,mainTitle/SEARCH,mainTitle/SEARCH,DMF0020_GET_SPREAD_TITLE,
+TW009,W,owner/SEARCH,owner/SEARCH,DMF0020_GET_OWNER_DATA,
+TW010,W,priceBatch/SAVE,priceBatch/SAVE,PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_POPUP,
+TW011,W,priceBatch/SEARCH,priceBatch/SEARCH,PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP,
+TW012,W,priceBatchInput/SAVE,priceBatchInput/SAVE,DMF0020_SAVE_SCM_MST_FUTURE_PRICE_POPUP,
+TW013,W,priceBatchInput/SEARCH,priceBatchInput/SEARCH,DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP,
+TW014,W,salesPriceRange/SAVE,salesPriceRange/SAVE,PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_CONVERSION,
+TW015,W,salesPriceRange/SEARCH,salesPriceRange/SEARCH,PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE_POPUP,
+TW016,W,salesPriceTemplate/SEARCH,salesPriceTemplate/SEARCH,PKG_DMF0020.P_DMF0020_GET_SALES_PRICE_TEMPLATE,
+TW017,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TW018,W,version/SEARCH,version/SEARCH,DMF0073_GET_VERSION_SALESPRICE,
+TW019,W,week/SEARCH,week/SEARCH,DMF0020_GET_WEEKDATA,
+TG001,G,Owner Popup,Owner Popup,컬럼 9개,
+TG002,G,Sales Price,Sales Price,컬럼 24개,
+TG003,G,Sales Price Save All,Sales Price Save All,컬럼 23개,
+TG004,G,Sales Price Template,Sales Price Template,컬럼 19개,
+TM001,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,ExchangeRateModal.tsx:384 handleFind | PriceBatchInputModal.tsx:626 handleFind | PriceBatchInputModal.tsx:751 runSave | useSalesFuturePriceValidation.ts:39 validateFind
+TM002,M,MSG00409,MSG00409,과거 구간은 일괄입력이 불가합니다. 현재/미래 구간으로 기간 설정해주세요.,PriceBatchInputModal.tsx:633 handleFind
+TM003,M,MSG00330,MSG00330,기간을 다시 선택하여 주십시오.(월요일),PriceBatchInputModal.tsx:641 handleFind
+TM004,M,MSG00097,MSG00097,Division 을 선택하세요.,PriceBatchInputModal.tsx:646 handleFind | useSalesFuturePriceValidation.ts:27 validateFind | sales-future-price.constants.ts:384 (module)
+TM005,M,MSG00004,MSG00004,수정한 내용이 없습니다.,PriceBatchInputModal.tsx:682 runSave | sales-future-price.constants.ts:405 (module)
+TM006,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,PriceBatchInputModal.tsx:846 runSave | PriceBatchInputModal.tsx:861 runSave | SalesPriceRangeModal.tsx:210 handleSave | SalesPriceRangeModal.tsx:220 handleSave
+TM007,M,MSG00606,MSG00606,저장되었습니다.,PriceBatchInputModal.tsx:850 runSave | SalesPriceRangeModal.tsx:216 handleSave | SalesFuturePrice.tsx:801 handleSave
+TM008,M,MSG00014,MSG00014,행이 선택되지 않았습니다.,SalesPriceRangeModal.tsx:150 handleSave
+TM009,M,MSG00284,MSG00284,Grid 가 준비되지 않았습니다.,SalesPriceVersionModal.tsx:164 handleApply
+TM010,M,MSG00283,MSG00283,버전을 선택하세요.,SalesPriceVersionModal.tsx:170 handleApply | SalesPriceVersionModal.tsx:184 handleApply | useSalesFuturePriceValidation.ts:32 validateFind | sales-future-price.constants.ts:393 (module)
+TM011,M,MSG00255,MSG00255,버전은 최대 2개까지 선택할 수 있습니다.,SalesPriceVersionModal.tsx:176 handleApply | sales-future-price.constants.ts:391 (module)
+TM012,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,useSalesFuturePriceValidation.ts:105 validateSaveRows
+TM013,M,MSG00043,MSG00043,저장시 중복 오류가 발생하였습니다.,useSalesFuturePriceValidation.ts:143 validateSaveRows | sales-future-price.constants.ts:383 (module)
+TM014,M,MSG00113,MSG00113,필수 입력 컬럼이 없습니다.,useSalesFuturePriceValidation.ts:161 validateEdit | sales-future-price.constants.ts:386 (module)
+TM015,M,MSG00448,MSG00448,현재 버전이 아닙니다.,useSalesFuturePriceValidation.ts:166 validateEdit | sales-future-price.constants.ts:403 (module)
+TM016,M,MSG00412,MSG00412,Price Exist 컬럼 정보 누락.,useSalesFuturePriceValidation.ts:171 validateEdit | sales-future-price.constants.ts:395 (module)
+TM017,M,MSG00227,MSG00227,Insert 된 행이 있어 Bucket 을 변경할 수 없습니다.,useSalesFuturePriceValidation.ts:191 validateBucketChange | sales-future-price.constants.ts:404 (module)
+TM018,M,MSG00013,MSG00013,필수 입력란을 입력해 주세요.,sales-future-price.constants.ts:381 (module)
+TM019,M,MSG00001,MSG00001,저장 하시겠습니까?,sales-future-price.constants.ts:382 (module)
+TM020,M,MSG00135,MSG00135,편집 모드에서는 이 기능을 사용할 수 없습니다.,sales-future-price.constants.ts:387 (module)
+TM021,M,MSG00137,MSG00137,이전 작업이 아직 실행 중입니다. 잠시 후 다시 시도해주세요.,sales-future-price.constants.ts:388 (module) | SalesFuturePrice.tsx:511 handleSave
+TM022,M,MSG00142,MSG00142,환율 정보가 잠겨있어 변경할 수 없습니다.,sales-future-price.constants.ts:389 (module)
+TM023,M,MSG01161,MSG01161,매출계획 생성이 완료되었습니다. [Divison ID : {0} ] {1},sales-future-price.constants.ts:390 (module)
+TM024,M,MSG00265,MSG00265,Excel 업로드가 완료되었습니다. 재조회합니다.,sales-future-price.constants.ts:392 (module)
+TM025,M,MSG00408,MSG00408,Price 일괄 입력 조건이 충족되지 않았습니다.,sales-future-price.constants.ts:394 (module)
+TM026,M,MSG00414,MSG00414,Division 40 환경에서 Project 필수.,sales-future-price.constants.ts:396 (module)
+TM027,M,MSG00447,MSG00447,Currency를 입력하세요.,sales-future-price.constants.ts:399 (module)
+TM028,M,MSG01429,MSG01429,화면에 조회된 기간의 데이터만 Currency가 변경됩니다.\n\r기간을 확인하시고 Currency 변경을 진행해주세요.,sales-future-price.constants.ts:402 (module)
+TM029,M,MSG01430,MSG01430,해당 사업부 편집은\n\rDemand - Demand Plan - FcstPrice MGMT\n\r에서 할 수 있습니다.,sales-future-price.constants.ts:411 (module)
+TE001,E,formatHandler,ExchangeRateModal.tsx ExchangeRateModal g.formatItem,formatHandler,features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:252
+TE002,E,normalizeHeader,ExchangeRateModal.tsx loop g.updatedLayout,normalizeHeader,features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:359
+TE003,E,handleFind,ExchangeRateModal.tsx ExchangeRateModal SearchArea.onSearch,handleFind,features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:416
+TE004,E,"<arrow> setDivisionId,String",ExchangeRateModal.tsx ExchangeRateModal CustomDropdown.onChange,"<arrow> setDivisionId,String",features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:428
+TE005,E,"<arrow> setPeriodFrom,date?.format",ExchangeRateModal.tsx ExchangeRateModal DatePickerCalendar.onChange,"<arrow> setPeriodFrom,date?.format",features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:447
+TE006,E,"<arrow> setPeriodTo,date?.format",ExchangeRateModal.tsx ExchangeRateModal DatePickerCalendar.onChange,"<arrow> setPeriodTo,date?.format",features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:461
+TE007,E,modalClose,ExchangeRateModal.tsx ExchangeRateModal Button.onClick,modalClose,features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx:513
+TE008,E,formatHandler,PriceBatchInputModal.tsx PriceBatchInputModal g.formatItem,formatHandler,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:949
+TE009,E,beginningEditHandler,PriceBatchInputModal.tsx PriceBatchInputModal g.beginningEdit,beginningEditHandler,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:962
+TE010,E,beginningEditHandler,PriceBatchInputModal.tsx PriceBatchInputModal g.pastingCell,beginningEditHandler,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:963
+TE011,E,handleScrollInvalidate,PriceBatchInputModal.tsx PriceBatchInputModal g.scrollPositionChanged,handleScrollInvalidate,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:967
+TE012,E,reattachDataMaps,PriceBatchInputModal.tsx PriceBatchInputModal g.updatedLayout,reattachDataMaps,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1065
+TE013,E,normalizeHeader,PriceBatchInputModal.tsx loop g.updatedLayout,normalizeHeader,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1134
+TE014,E,handleFind,PriceBatchInputModal.tsx PriceBatchInputModal SearchArea.onSearch,handleFind,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1242
+TE015,E,"<arrow> setDivisionId,String",PriceBatchInputModal.tsx PriceBatchInputModal CustomDropdown.onChange,"<arrow> setDivisionId,String",features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1258
+TE016,E,setSalesSite,PriceBatchInputModal.tsx PriceBatchInputModal SalesSiteField.onChange,setSalesSite,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1271
+TE017,E,<arrow> setProjectCode,PriceBatchInputModal.tsx PriceBatchInputModal InputField.onChange,<arrow> setProjectCode,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1286
+TE018,E,<arrow> setOpenProject,PriceBatchInputModal.tsx PriceBatchInputModal InputField.onDoubleClick,<arrow> setOpenProject,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1287
+TE019,E,<arrow> setOpenProject,PriceBatchInputModal.tsx PriceBatchInputModal Button.onClick,<arrow> setOpenProject,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1293
+TE020,E,<arrow> setItemId,PriceBatchInputModal.tsx PriceBatchInputModal InputField.onChange,<arrow> setItemId,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1309
+TE021,E,<arrow> setOpenItem,PriceBatchInputModal.tsx PriceBatchInputModal InputField.onDoubleClick,<arrow> setOpenItem,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1310
+TE022,E,<arrow> setOpenItem,PriceBatchInputModal.tsx PriceBatchInputModal Button.onClick,<arrow> setOpenItem,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1316
+TE023,E,"<arrow> setPeriodFrom,snapMonday,setPeriodTo",PriceBatchInputModal.tsx PriceBatchInputModal PeriodField.onChange,"<arrow> setPeriodFrom,snapMonday,setPeriodTo",features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1328
+TE024,E,handleExcel,PriceBatchInputModal.tsx PriceBatchInputModal Button.onClick,handleExcel,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1374
+TE025,E,handleSave,PriceBatchInputModal.tsx PriceBatchInputModal Button.onClick,handleSave,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1384
+TE026,E,modalClose,PriceBatchInputModal.tsx PriceBatchInputModal Button.onClick,modalClose,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1391
+TE027,E,formatHandler,SalesPriceRangeModal.tsx SalesPriceRangeModal g.formatItem,formatHandler,features/master/src/pages/sales-future-price/components/modals/SalesPriceRangeModal.tsx:133
+TE028,E,handleExcel,SalesPriceRangeModal.tsx SalesPriceRangeModal Button.onClick,handleExcel,features/master/src/pages/sales-future-price/components/modals/SalesPriceRangeModal.tsx:296
+TE029,E,handleSave,SalesPriceRangeModal.tsx SalesPriceRangeModal Button.onClick,handleSave,features/master/src/pages/sales-future-price/components/modals/SalesPriceRangeModal.tsx:307
+TE030,E,modalClose,SalesPriceRangeModal.tsx SalesPriceRangeModal Button.onClick,modalClose,features/master/src/pages/sales-future-price/components/modals/SalesPriceRangeModal.tsx:315
+TE031,E,onDbl,SalesPriceVersionModal.tsx SalesPriceVersionModal g.hostElement?.dblclick,onDbl,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:198
+TE032,E,handleFind,SalesPriceVersionModal.tsx SalesPriceVersionModal SearchArea.onSearch,handleFind,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:230
+TE033,E,"<arrow> setSearchParams,String",SalesPriceVersionModal.tsx SalesPriceVersionModal CustomDropdown.onChange,"<arrow> setSearchParams,String",features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:243
+TE034,E,<arrow> setSearchParams,SalesPriceVersionModal.tsx SalesPriceVersionModal PeriodField.onChange,<arrow> setSearchParams,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:252
+TE035,E,<arrow> setSearchParams,SalesPriceVersionModal.tsx SalesPriceVersionModal InputField.onChange,<arrow> setSearchParams,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:263
+TE036,E,modalClose,SalesPriceVersionModal.tsx SalesPriceVersionModal Button.onClick,modalClose,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:305
+TE037,E,handleApply,SalesPriceVersionModal.tsx SalesPriceVersionModal Button.onClick,handleApply,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx:315
+TE038,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",SalesFuturePriceForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:168
+TE039,E,onSearch,SalesFuturePriceForm.tsx SalesFuturePriceForm SearchArea.onSearch,onSearch,features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:185
+TE040,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String",SalesFuturePriceForm.tsx SalesFuturePriceForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String",features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:199
+TE041,E,<arrow> set,SalesFuturePriceForm.tsx SalesFuturePriceForm ProjectField.onChange,<arrow> set,features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:252
+TE042,E,<arrow> set,SalesFuturePriceForm.tsx SalesFuturePriceForm PeriodField.onChange,<arrow> set,features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:265
+TE043,E,<arrow> set,SalesFuturePriceForm.tsx SalesFuturePriceForm ItemField.onChange,<arrow> set,features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:284
+TE044,E,<arrow> set,SalesFuturePriceForm.tsx SalesFuturePriceForm OwnerField.onChange,<arrow> set,features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:296
+TE045,E,"<arrow> validate.validateBucketChange,set",SalesFuturePriceForm.tsx SalesFuturePriceForm BucketField.onChange,"<arrow> validate.validateBucketChange,set",features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:308
+TE046,E,onVersionOpen,SalesFuturePriceForm.tsx SalesFuturePriceForm VersionField.onOpenPopup,onVersionOpen,features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:314
+TE047,E,"<arrow> thisWeekMonday,end.setDate,start.getDate,set,yyyymmddOf",SalesFuturePriceForm.tsx SalesFuturePriceForm SearchOverRangeField.onChange,"<arrow> thisWeekMonday,end.setDate,start.getDate,set,yyyymmddOf",features/master/src/pages/sales-future-price/components/SalesFuturePriceForm.tsx:320
+TE048,E,formatHandler,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.formatItem,formatHandler,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:619
+TE049,E,beginningEditHandler,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.beginningEdit,beginningEditHandler,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:773
+TE050,E,pastingCellHandler,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.pastingCell,pastingCellHandler,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:803
+TE051,E,cellEditEndedHandler,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.cellEditEnded,cellEditEndedHandler,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:968
+TE052,E,cellEditEndedHandler,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.pastedCell,cellEditEndedHandler,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:969
+TE053,E,clickAsDblHandler,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.hostElement.click,clickAsDblHandler,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:1015
+TE054,E,handleScrollInvalidate,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.scrollPositionChanged,handleScrollInvalidate,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:1021
+TE055,E,applyHeaderHeight,SalesFuturePriceGrid.tsx SalesFuturePriceGrid g.updatedLayout,applyHeaderHeight,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:1233
+TE056,E,onFilterApplied,SalesFuturePriceGrid.tsx SalesFuturePriceGrid f.filterApplied,onFilterApplied,features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx:1259
+TE057,E,handleSearch,SalesFuturePrice.tsx SalesFuturePrice SalesFuturePriceForm.onSearch,handleSearch,features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:898
+TE058,E,<arrow> setOpenVersion,SalesFuturePrice.tsx SalesFuturePrice SalesFuturePriceForm.onVersionOpen,<arrow> setOpenVersion,features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:899
+TE059,E,handlePopupCellDblClick,SalesFuturePrice.tsx SalesFuturePrice SalesFuturePriceGrid.onPopupCellDblClick,handlePopupCellDblClick,features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:964
+TE060,E,<arrow> refetch,SalesFuturePrice.tsx SalesFuturePrice PriceBatchInputModal.onSaveResult,<arrow> refetch,features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:985
+TE061,E,"<arrow> setRangeRows,setOpenRange",SalesFuturePrice.tsx SalesFuturePrice PriceBatchInputModal.onRangeOver,"<arrow> setRangeRows,setOpenRange",features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:987
+TE062,E,"<arrow> setSearchCondition,normalizeVersionIds",SalesFuturePrice.tsx SalesFuturePrice SalesPriceVersionModal.onApply,"<arrow> setSearchCondition,normalizeVersionIds",features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:997
+TE063,E,<arrow> refetch,SalesFuturePrice.tsx SalesFuturePrice SalesPriceRangeModal.onSaved,<arrow> refetch,features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:1005
+TE064,E,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업이조회에쓰는값과동일해야한다—상수한곳에서만가져온다.sheetName:TITLESET_SHEET,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",SalesFuturePrice.tsx SalesFuturePrice ColumnLayoutModal.onSave,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업이조회에쓰는값과동일해야한다—상수한곳에서만가져온다.sheetName:TITLESET_SHEET,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:1024
+TP001,P,ExchangeRateModal,ExchangeRateModal,,features/master/src/pages/sales-future-price/components/modals/ExchangeRateModal.tsx
+TP002,P,PriceBatchInputModal,PriceBatchInputModal,,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx
+TP003,P,SalesPriceRangeModal,SalesPriceRangeModal,,features/master/src/pages/sales-future-price/components/modals/SalesPriceRangeModal.tsx
+TP004,P,SalesPriceVersionModal,SalesPriceVersionModal,,features/master/src/pages/sales-future-price/components/modals/SalesPriceVersionModal.tsx
+TP005,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1399
+TP006,P,ItemByDivisionModal,ItemByDivisionModal,,features/master/src/pages/sales-future-price/components/modals/PriceBatchInputModal.tsx:1421
+TP007,P,ColumnLayoutModal,ColumnLayoutModal,,features/master/src/pages/sales-future-price/SalesFuturePrice.tsx:1008
+TR001,R,"PKG_DMF0020.P_DMF0020_SAVE_DM_MST_EXCHANGE_RATE_ALL#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0020.P_DMF0020_SAVE_DM_MST_EXCHANGE_RATE_ALL,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0020.P_DMF0020_GET_FUTUREPRICE_INFO#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0020.P_DMF0020_GET_FUTUREPRICE_INFO,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR003,R,"PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE",
+TR004,R,PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL#MSG00452,PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL,MSG00452 ,
+TR005,R,"PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR006,R,"PKG_DMF0020.P_DMF0020_GET_SPREAD_TITLE_DATE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0020.P_DMF0020_GET_SPREAD_TITLE_DATE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP#-20001, 'DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP ERROR: ' || SQLERRM",PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP,"-20001, 'DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP ERROR: ' || SQLERRM",
+TR008,R,"DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP#-20001, 'DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP ERROR: ' || SQLERRM",DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP,"-20001, 'DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP ERROR: ' || SQLERRM",
+TR009,R,"PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_CONVERSION#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0020.P_DMF0020_SAVE_SCM_MST_FUTURE_PRICE_CONVERSION,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR010,R,"PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0020.P_DMF0020_GET_SCM_MST_FUTURE_PRICE_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR011,R,"PKG_DMF0020.P_DMF0020_GET_SALES_PRICE_TEMPLATE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_DMF0020.P_DMF0020_GET_SALES_PRICE_TEMPLATE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR012,R,"DMF0073_GET_VERSION_SALESPRICE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLER",DMF0073_GET_VERSION_SALESPRICE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || v_in_para_data",
+TR013,R,"PKG_DMF0020.P_PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW_SINGLE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_ERR_CODE || ' / SQLERRM='",PKG_DMF0020.P_PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW_SINGLE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_ERR_CODE || ' / SQLERRM=' || V_SQL_ERR_MSG || ' / BACKTRACE=' || V_SQL_BACKTRACE",

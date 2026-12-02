@@ -1,0 +1,29 @@
+{
+  "id": "20261202063739_SELF_2",
+  "at": "2026-12-02T06:37:39+09:00",
+  "ms": 1796161059786,
+  "source": "self",
+  "status": "pending",
+  "sig": "상태 열이 없는 대조표에서 미이식 칸을 상태로 읽지 못해 제외 행이 x loc 로 판정됨",
+  "title": "상태 열이 없는 대조표에서 '미이식' 칸을 상태로 읽지 못해 제외 행이 X-LOC 로 판정됨",
+  "evidence": "SCP0020 원장 1872줄 T-0b8653ba 'usrLayoutControl1 / layoutControlGroup1 (orphan dead)'. 대조표 nscm-fe/features/supply/src/pages/tact-time/__asis-mapping__.md:9 머리글 '영역|AS-IS|To-Be|파일'(상태 열 없음), 12줄 칸 '미이식 (design 01 §1 dead)'. tools/Harness/verify/mapping_trace.py:440 의 상태 열 없는 표 대체 정규식은 구현|미구현|제외|해당없음|부분|완료|OK|N/A 만 받고, :540 RX_EXCL_ST 는 '미이식'을 제외 행으로 정의함. 두 목록이 달라 상태가 빈 값이 되고 :559 에서 X-LOC 로 감. tact-time 소스(ts, tsx, scss)에 usrLayoutControl1, layoutControlGroup1 이 0건이라 11-17 식별자 확인으로도 풀리지 않음. 상태 열이 없는 다른 표의 '미이식' 칸(capa-teep-report:215, 218, 220, production-plan-waterfall:173 등)은 머리글을 확인하지 않아 영향 건수 미측정. 개선안 20261202042754_INC('해당 없음' 띄어쓰기)와 같은 파일이며 내용은 겹치지 않음.",
+  "targets": [
+    "tools/Harness/verify/mapping_trace.py"
+  ],
+  "before_after": "변경 전: 440줄은 상태 열이 없을 때 첫 칸부터 기존 정규식에 맞는 칸만 상태로 씀. 변경 후: 기존 정규식에 맞는 칸이 하나도 없을 때만, 둘째 칸 이후에서 '^(?:\\*\\*)?(미이식|이식 ?안 ?함)' 으로 시작하는 칸을 상태로 씀(앞뒤 ** 는 뗌). 기존 정규식에 먼저 맞는 행의 상태는 바뀌지 않음. 해당 행은 X-REASON 으로 감(540, 552). SCP0020 T-0b8653ba 는 근거 글 'dead' 가 RX_REASON(1040)에 맞음. 사유에 근거가 없는 '미이식' 행은 기존 규칙(1411)대로 FAIL 이 됨",
+  "verify": "python tools/Harness/verify/mapping_trace.py --selftest ALL PASS(사례 추가: 상태 열 없는 표의 '미이식 (design 01 §1 dead)' = 제외 행, 같은 표의 '구현' 칸이 있는 행 = 종전 상태 유지, 상태 열이 있는 표 = 종전과 같음). python tools/Harness/verify/engine_selfcheck.py PASS. 바꾸기 전후 전 화면 대조표의 제외 행(is_excl) 수와 바뀐 행 목록 비교, 바뀐 행이 '미이식'으로 시작하는 칸만 있는지 확인. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인",
+  "rollback": "mapping_trace.py 440줄 추가분 원복",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "오판 1건(SCP0020 T-0b8653ba)",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
+  "kind": "fix",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행"
+}

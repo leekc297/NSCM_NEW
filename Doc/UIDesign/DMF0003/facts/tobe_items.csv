@@ -1,0 +1,123 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,Mkt Fcst/COLUMN_SETUP,Mkt Fcst/COLUMN_SETUP,PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA,
+TW002,W,Mkt Fcst/DELETE,Mkt Fcst/DELETE,PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST,
+TW003,W,Mkt Fcst/EXCEL,Mkt Fcst/EXCEL,PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA,
+TW004,W,Mkt Fcst/INSERT,Mkt Fcst/INSERT,PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA,
+TW005,W,Mkt Fcst/MEASURE_SELECT,Mkt Fcst/MEASURE_SELECT,PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA,
+TW006,W,Mkt Fcst/SAVE,Mkt Fcst/SAVE,PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST,
+TW007,W,Mkt Fcst/SEARCH,Mkt Fcst/SEARCH,PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA,
+TW008,W,car/SEARCH,car/SEARCH,PKG_DMF0003.P_DMF0003_GET_DM_ANL_CAR_REF,
+TW009,W,carProperty/SEARCH,carProperty/SEARCH,PKG_DMF0003.P_DMF0003_GET_DM_ANL_CAR_PROPERTY,
+TW010,W,carTitle/SEARCH,carTitle/SEARCH,PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE_CAR,
+TW011,W,custDemand/SAVE,custDemand/SAVE,PKG_DMF0003.P_DMF0003_SAVE_DM_ANL_MKT_PSI_DETAIL,
+TW012,W,custDemandInit/SEARCH,custDemandInit/SEARCH,PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DPINIT,
+TW013,W,custDemandResult/SEARCH,custDemandResult/SEARCH,PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DPRESULT,
+TW014,W,dayRange/SEARCH,dayRange/SEARCH,PR_GET_DAY_RANGE,
+TW015,W,prHistory/SEARCH,prHistory/SEARCH,PKG_DMF0003.P_DMF0003_GET_PR_HISTORY_POPUP,
+TW016,W,prPopup/SAVE,prPopup/SAVE,PKG_DMF0003.P_DMF0003_SAVE_PRPOPUP,
+TW017,W,prPopup/SEARCH,prPopup/SEARCH,PKG_DMF0003.P_DMF0003_GET_PRPOPUP,
+TW018,W,psi/SEARCH,psi/SEARCH,PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_DATA,
+TW019,W,psiLogic/SEARCH,psiLogic/SEARCH,PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_AN_LOGIC,
+TW020,W,psiTitle/SEARCH,psiTitle/SEARCH,PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE_PSI,
+TW021,W,spreadTitle/SEARCH,spreadTitle/SEARCH,PKG_DMF0003.P_DMF0003_GET_SPREAD_TITLE,
+TW022,W,sspCompare/SEARCH,sspCompare/SEARCH,PKG_DMF0003.P_DMF0003_GET_MKT_FCST_COMPARE_POPUP,
+TW023,W,titleSet/SAVE,titleSet/SAVE,SCM0002_SET_TITLESET_POPUP,
+TW024,W,titleSet/SEARCH,titleSet/SEARCH,DMF0002_GET_TITLESET_POPUP,
+TG001,G,Car Fcst,Car Fcst,컬럼 2개,
+TG002,G,Customer Demand Analysis,Customer Demand Analysis,컬럼 10개,
+TG003,G,Mkt Fcst,Mkt Fcst,컬럼 61개,
+TG004,G,PSI,PSI,컬럼 17개,
+TM001,M,MSG00652,MSG00652,No history found.,PrHistoryModal.tsx:87 PrHistoryModal
+TM002,M,MSG00649,MSG00649,Issue PR?,PrModal.tsx:152 handleSave
+TM003,M,MSG00651,MSG00651,Failed to issue PR.,PrModal.tsx:190 handleSave | PrModal.tsx:203 handleSave
+TM004,M,MSG00650,MSG00650,PR issued.,PrModal.tsx:196 handleSave
+TM005,M,MSG00429,MSG00429,{0} 값은 필수 입력 항목입니다.,mkt-fcst.constants.ts:305 (module)
+TM006,M,MSG00113,MSG00113,필수 입력 컬럼이 없습니다.,mkt-fcst.constants.ts:307 (module)
+TM007,M,MSG00001,MSG00001,저장 하시겠습니까?,mkt-fcst.constants.ts:309 (module)
+TM008,M,MSG00043,MSG00043,저장시 중복 오류가 발생하였습니다.,mkt-fcst.constants.ts:311 (module)
+TM009,M,MSG00260,MSG00260,중복된 조합이 존재합니다 (Division/Project/Item/일자/Measure).,mkt-fcst.constants.ts:313 (module)
+TM010,M,MSG00097,MSG00097,Division 을 선택하세요.,mkt-fcst.constants.ts:315 (module)
+TM011,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,mkt-fcst.constants.ts:317 (module)
+TM012,M,MSG01505,MSG01505,조회 기간은 2년 이내로 입력해주세요.,mkt-fcst.constants.ts:320 (module)
+TM013,M,MSG00227,MSG00227,Insert 된 행이 있어 Bucket 을 변경할 수 없습니다.,mkt-fcst.constants.ts:322 (module)
+TM014,M,MSG00152,MSG00152,저장할 데이터가 없습니다.,mkt-fcst.constants.ts:324 (module)
+TM015,M,MSG00448,MSG00448,현재 버전이 아닙니다.,mkt-fcst.constants.ts:326 (module)
+TM016,M,MSG00660,MSG00660,MKT FCST 수량이 입력된 일자가 없습니다.,mkt-fcst.constants.ts:329 (module)
+TM017,M,MSG00661,MSG00661,복사할 데이터를 선택하세요.,mkt-fcst.constants.ts:331 (module)
+TM018,M,MSG00662,MSG00662,조회 후 수정모드로 가능합니다.,mkt-fcst.constants.ts:333 (module)
+TM019,M,MSG00663,MSG00663,AS From-Site 를 ALL 로 저장할 수 없습니다.,mkt-fcst.constants.ts:335 (module)
+TM020,M,MSG00664,MSG00664,FcstType 코드가 유효하지 않습니다.,mkt-fcst.constants.ts:337 (module)
+TM021,M,MSG00665,MSG00665,조회 기간을 입력하세요.,mkt-fcst.constants.ts:339 (module)
+TM022,M,MSG00666,MSG00666,실적 수량보다 작은 숫자를 넣을 수 없습니다.,mkt-fcst.constants.ts:341 (module)
+TM023,M,MSG00096,MSG00096,권한이 없습니다.,mkt-fcst.constants.ts:344 (module)
+TM024,M,MSG00476,MSG00476,고객향 사이트로 Fcst Type을 AS 또는 WS로 등록하시는 경우 AS FROM SITE는 필수로 입력이 필요합니다.,mkt-fcst.constants.ts:346 (module)
+TM025,M,MSG00477,MSG00477,SCP Planner 권한사용자의 수정 가능한 시간이 아닙니다.,mkt-fcst.constants.ts:348 (module)
+TM026,M,MSG00478,MSG00478,{0} 권한의 수정 가능 시간({1} {2}~{3}) 동안에는 {4} 권한으로 수정할 수 없습니다.,mkt-fcst.constants.ts:350 (module)
+TM027,M,MSG01165,MSG01165,ESS 혹은 ESS를 포함할 때 프로젝트 코드나 모델 코드는 3자리 이상이어야 합니다.,mkt-fcst.constants.ts:353 (module)
+TM028,M,MSG00618,MSG00618,저장 중 오류가 발생했습니다.,MktFcst.tsx:343 alertSaveFailed | MktFcst.tsx:772 handleSave | MktFcst.tsx:794 handleSave
+TM029,M,MSG00606,MSG00606,저장되었습니다.,MktFcst.tsx:776 handleSave
+TM030,M,MSG00004,MSG00004,수정한 내용이 없습니다.,mkt-fcst.validate.ts:101 validateSaveRows
+TE001,E,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",MktFcstForm.tsx multiField CustomDropdown.onChange,"<arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String",features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:154
+TE002,E,onSearch,MktFcstForm.tsx MktFcstForm SearchArea.onSearch,onSearch,features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:196
+TE003,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,String,set",MktFcstForm.tsx MktFcstForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,String,set",features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:210
+TE004,E,<arrow> set,MktFcstForm.tsx MktFcstForm PeriodField.onChange,<arrow> set,features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:317
+TE005,E,"<arrow> setAlert,t,setBucketKey,set",MktFcstForm.tsx MktFcstForm CustomDropdown.onChange,"<arrow> setAlert,t,setBucketKey,set",features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:330
+TE006,E,<arrow> set,MktFcstForm.tsx MktFcstForm ProjectField.onChange,<arrow> set,features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:366
+TE007,E,<arrow> set,MktFcstForm.tsx MktFcstForm ItemField.onChange,<arrow> set,features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:378
+TE008,E,"<arrow> set,String(options??'').split(',').filter,String(options??'').split,String",MktFcstForm.tsx MktFcstForm CustomDropdown.onChange,"<arrow> set,String(options??'').split(',').filter,String(options??'').split,String",features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:400
+TE009,E,<arrow> set,MktFcstForm.tsx MktFcstForm OwnerField.onChange,<arrow> set,features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:415
+TE010,E,<arrow> set,MktFcstForm.tsx MktFcstForm Checkbox.onChange,<arrow> set,features/demand/src/pages/mkt-fcst/components/MktFcstForm.tsx:430
+TE011,E,formatHandler,MktFcstGrid.tsx MktFcstGrid g.formatItem,formatHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1195
+TE012,E,beginningEditHandler,MktFcstGrid.tsx MktFcstGrid g.beginningEdit,beginningEditHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1450
+TE013,E,cellEditEndedHandler,MktFcstGrid.tsx MktFcstGrid g.cellEditEnded,cellEditEndedHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1705
+TE014,E,dblclickHandler,MktFcstGrid.tsx MktFcstGrid g.hostElement.dblclick,dblclickHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1774
+TE015,E,<arrow> ,MktFcstGrid.tsx contextMenuHandler li.mouseenter,<arrow> ,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1870
+TE016,E,<arrow> ,MktFcstGrid.tsx contextMenuHandler li.mouseleave,<arrow> ,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1871
+TE017,E,"<arrow> e.preventDefault,e.stopPropagation,handlePrAction",MktFcstGrid.tsx contextMenuHandler li.mousedown,"<arrow> e.preventDefault,e.stopPropagation,handlePrAction",features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1873
+TE018,E,dismissOutside,MktFcstGrid.tsx contextMenuHandler document.mousedown,dismissOutside,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1883
+TE019,E,dismissOutside,MktFcstGrid.tsx contextMenuHandler document.contextmenu,dismissOutside,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1884
+TE020,E,editChangeHandler,MktFcstGrid.tsx MktFcstGrid g.cellEditEnding,editChangeHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1898
+TE021,E,blockQtyDotKey,MktFcstGrid.tsx MktFcstGrid g.hostElement.keydown,blockQtyDotKey,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1907
+TE022,E,truncQtyOnCommit,MktFcstGrid.tsx MktFcstGrid g.cellEditEnding,truncQtyOnCommit,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:1918
+TE023,E,pastingCellHandler,MktFcstGrid.tsx MktFcstGrid g.pastingCell,pastingCellHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2035
+TE024,E,pastedCellHandler,MktFcstGrid.tsx MktFcstGrid g.pastedCell,pastedCellHandler,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2036
+TE025,E,handleScrollInvalidate,MktFcstGrid.tsx MktFcstGrid g.scrollPositionChanged,handleScrollInvalidate,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2040
+TE026,E,applyHeaderHeight,MktFcstGrid.tsx MktFcstGrid g.updatedLayout,applyHeaderHeight,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2155
+TE027,E,applyDynVisibility,MktFcstGrid.tsx MktFcstGrid g.updatedLayout,applyDynVisibility,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2208
+TE028,E,onFilterApplied,MktFcstGrid.tsx MktFcstGrid f.filterApplied,onFilterApplied,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2239
+TE029,E,applyFooter,MktFcstGrid.tsx MktFcstGrid g.updatedLayout,applyFooter,features/demand/src/pages/mkt-fcst/components/MktFcstGrid.tsx:2288
+TE030,E,onSelection,PrHistoryModal.tsx PrHistoryModal g.selectionChanged,onSelection,features/demand/src/pages/mkt-fcst/components/modals/PrHistoryModal.tsx:106
+TE031,E,modalClose,PrHistoryModal.tsx PrHistoryModal Button.onClick,modalClose,features/demand/src/pages/mkt-fcst/components/modals/PrHistoryModal.tsx:208
+TE032,E,<arrow> setPrHeader,PrModal.tsx PrModal InputField.onChange,<arrow> setPrHeader,features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx:277
+TE033,E,<arrow> setPuchMgr,PrModal.tsx PrModal InputField.onChange,<arrow> setPuchMgr,features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx:291
+TE034,E,<arrow> setPuchGroup,PrModal.tsx PrModal InputField.onChange,<arrow> setPuchGroup,features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx:305
+TE035,E,handleSave,PrModal.tsx PrModal Button.onClick,handleSave,features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx:339
+TE036,E,modalClose,PrModal.tsx PrModal Button.onClick,modalClose,features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx:347
+TE037,E,modalClose,SspSyncCompareModal.tsx SspSyncCompareModal Button.onClick,modalClose,features/demand/src/pages/mkt-fcst/components/modals/SspSyncCompareModal.tsx:115
+TE038,E,modalClose,SspSyncResultModal.tsx SspSyncResultModal Button.onClick,modalClose,features/demand/src/pages/mkt-fcst/components/modals/SspSyncResultModal.tsx:75
+TE039,E,handleSearch,MktFcst.tsx MktFcst MktFcstForm.onSearch,handleSearch,features/demand/src/pages/mkt-fcst/MktFcst.tsx:905
+TE040,E,"<arrow> toCellStr,isEssItemPopupBlocked,cell,setAlert,t,setPopupGroupId",MktFcst.tsx MktFcst MktFcstGrid.onPopupCellDblClick,"<arrow> toCellStr,isEssItemPopupBlocked,cell,setAlert,t,setPopupGroupId",features/demand/src/pages/mkt-fcst/MktFcst.tsx:935
+TE041,E,handlePrContext,MktFcst.tsx MktFcst MktFcstGrid.onPrContext,handlePrContext,features/demand/src/pages/mkt-fcst/MktFcst.tsx:966
+TE042,E,handleSspCompare,MktFcst.tsx MktFcst MktFcstGrid.onSspCompare,handleSspCompare,features/demand/src/pages/mkt-fcst/MktFcst.tsx:967
+TE043,E,<arrow> refetch,MktFcst.tsx MktFcst PrModal.onSaved,<arrow> refetch,features/demand/src/pages/mkt-fcst/MktFcst.tsx:1114
+TE044,E,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",MktFcst.tsx MktFcst ColumnLayoutModal.onSave,"<arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet",features/demand/src/pages/mkt-fcst/MktFcst.tsx:1141
+TE045,E,"<arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:'M',rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map",MktFcst.tsx MktFcst MeasureSelectModal.onApply,"<arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:'M',rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map",features/demand/src/pages/mkt-fcst/MktFcst.tsx:1193
+TP001,P,PrHistoryModal,PrHistoryModal,,features/demand/src/pages/mkt-fcst/components/modals/PrHistoryModal.tsx
+TP002,P,PrModal,PrModal,,features/demand/src/pages/mkt-fcst/components/modals/PrModal.tsx
+TP003,P,SspSyncCompareModal,SspSyncCompareModal,,features/demand/src/pages/mkt-fcst/components/modals/SspSyncCompareModal.tsx
+TP004,P,SspSyncResultModal,SspSyncResultModal,,features/demand/src/pages/mkt-fcst/components/modals/SspSyncResultModal.tsx
+TP005,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/demand/src/pages/mkt-fcst/MktFcst.tsx:971
+TP006,P,ItemByDivisionModal,ItemByDivisionModal,,features/demand/src/pages/mkt-fcst/MktFcst.tsx:1045
+TP007,P,ColumnLayoutModal,ColumnLayoutModal,,features/demand/src/pages/mkt-fcst/MktFcst.tsx:1123
+TP008,P,MeasureSelectModal,MeasureSelectModal,,features/demand/src/pages/mkt-fcst/MktFcst.tsx:1187
+TR001,R,"PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0003.P_DMF0003_GET_MKT_FCST_DATA,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR002,R,"PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST#-20901, SUBSTR('RTF BALANCE 생성 실패 : ' || V_BAL_MESSAGE, 1, 450)",PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST,"-20901, SUBSTR('RTF BALANCE 생성 실패 : ' || V_BAL_MESSAGE, 1, 450)",
+TR003,R,"PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0003.P_DMF0003_SAVE_MKT_FCST,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR004,R,"PKG_DMF0003.P_DMF0003_SAVE_DM_ANL_MKT_PSI_DETAIL#-20001, '오류가 발생했습니다.'",PKG_DMF0003.P_DMF0003_SAVE_DM_ANL_MKT_PSI_DETAIL,"-20001, '오류가 발생했습니다.'",
+TR005,R,"PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_AN_LOGIC#-20001, SQLERRM",PKG_DMF0003.P_DMF0003_GET_DM_ANL_MKT_PSI_AN_LOGIC,"-20001, SQLERRM",
+TR006,R,"SCM0002_SET_TITLESET_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",SCM0002_SET_TITLESET_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR007,R,"PKG_DMF0003.P_DMF0003_MKT_FCST_SALES_PLAN_SYNC#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || ",PKG_DMF0003.P_DMF0003_MKT_FCST_SALES_PLAN_SYNC,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",
+TR008,R,"PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW_MKT_FCST_SAVE#-20001 , '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' ||",PR_DM_ANL_SALES_PLAN_AMT_CREATE_LOCAL_KRW_MKT_FCST_SAVE,"-20001 , '[' || V_PROGRAM_NAME || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE",
+TR009,R,"PR_SSP_ANL_ESS_REQ#-20001, V_LOG_MESSAGE",PR_SSP_ANL_ESS_REQ,"-20001, V_LOG_MESSAGE",
+TR010,R,"PKG_DMF0003.P_SCM_ADM_MAIL_SEND#-20001 , '[' ||V_PROGRAM_NAME||'] SQLCODE=' ||SQLCODE||' / SQLERRM=' ||SQLERRM||",PKG_DMF0003.P_SCM_ADM_MAIL_SEND,"-20001 , '[' ||V_PROGRAM_NAME||'] SQLCODE=' ||SQLCODE||' / SQLERRM=' ||SQLERRM||' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE||' / PARAMS=' ||V_IN_PARA_DATA",
+TR011,R,"PR_DM_PLN_MKT_FCST_C_QTY_BALANCE_CREATE#-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQL",PR_DM_PLN_MKT_FCST_C_QTY_BALANCE_CREATE,"-20001, '[' || V_PROGRAM_NAME || '] SQLCODE=' || SQLCODE || ' / SQLERRM=' || SQLERRM || ' / ' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE",

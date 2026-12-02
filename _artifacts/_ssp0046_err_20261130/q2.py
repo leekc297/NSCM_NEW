@@ -1,0 +1,10 @@
+import sys,time
+exec(open('_artifacts/_ssp0046_err_20261130/q1.py',encoding='utf-8').read().split("q('who'")[0])
+q('menu',"select * from scm_mgr.scm_adm_mnu_m where mnu_id='SSP0046'")
+q('btn',"select b.mnu_id,b.sht_nm,b.mnu_btn_cd,b.api_id,b.use_yn,a.api_tp_cd,a.api_url,a.use_yn from scm_mgr.scm_adm_mnu_btn_mpg_m b left join scm_mgr.scm_adm_api_m a on a.api_id=b.api_id where b.mnu_id='SSP0046' order by 2,3")
+q('procm',"select proc_nm,sort_ord,col_nm,data_tp_cd,col_tp_cd,last_update_date from scm_mgr.scm_adm_proc_m where proc_nm like '%SSP0046%' order by 1,2",lim=200)
+q('args',"select object_name,position,argument_name,data_type,in_out from dba_arguments where owner='SCM_MGR' and package_name='PKG_SSP0046' order by 1,2",lim=200)
+q('syslog',"select to_char(log_st_dtm,'mm-dd hh24:mi:ss') t,created_by,sht_nm,mnu_btn_cd,log_tp_cd,call_pgm_url,sys_log_msg_ctn,exct_msg_ctn from scm_mgr.scm_com_sys_log where mnu_id='SSP0046' order by sys_log_id desc fetch first 20 rows only",lim=20)
+q('sqllog range',"select min(log_seq),max(log_seq),min(create_date),count(*) from scm_mgr.scm_com_sql_log where log_seq>(select max(log_seq)-880000 from scm_mgr.scm_com_sql_log)")
+q('sqllog',"select log_seq,to_char(execute_time,'mm-dd hh24:mi:ss') t,created_by,sql_id,sql_type,elapsed_ms,result_count,dbms_lob.substr(sql_text,300,1) s,dbms_lob.substr(params,900,1) p,dbms_lob.substr(exception,1500,1) e from scm_mgr.scm_com_sql_log where log_seq>(select max(log_seq)-880000 from scm_mgr.scm_com_sql_log) and exception is not null and (dbms_lob.instr(sql_text,'SSP0046')>0 or dbms_lob.instr(params,'SSP0046')>0) order by log_seq desc",lim=30)
+q('sheetcols',"select sheet_name,division_id,count(*),max(last_update_date) from scm_mgr.scm_mst_sheet_columns where upper(menu_id)='SSP0046' group by sheet_name,division_id")

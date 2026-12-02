@@ -7,9 +7,9 @@
   "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"fromSite\":\"\",\"toSite\":\"\",\"transMode\":\"\",\"itemId\":\"\",\"valid\":\"\"}",
   "status": 200,
   "rows": 1991,
-  "dur": 239,
-  "at": "2026-11-24T18:16:14.654Z",
-  "user": "candoism",
+  "dur": 258,
+  "at": "2026-12-01T11:41:37.782Z",
+  "user": "kimcd",
   "test": "조회 전 합계·기간 이상값·정렬 Copy(A10·N1·K1)"
  }
 ]

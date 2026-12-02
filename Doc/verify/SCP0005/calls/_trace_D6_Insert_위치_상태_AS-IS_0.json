@@ -7,9 +7,9 @@
   "postData": "{\"country\":\"\",\"city\":\"\"}",
   "status": 200,
   "rows": 89418,
-  "dur": 4560,
-  "at": "2026-11-27T02:13:54.583Z",
-  "user": "minyonglee1",
+  "dur": 1387,
+  "at": "2026-11-30T13:25:12.202Z",
+  "user": "cnsytchoi",
   "test": "D6 Insert 위치·상태 = AS-IS"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"fromCountry\":\"\",\"fromCity\":\"\",\"toCountry\":\"\",\"toCity\":\"\",\"transportMode\":\"\",\"validYn\":\"\"}",
   "status": 200,
   "rows": 8081,
-  "dur": 2003,
-  "at": "2026-11-27T02:13:59.212Z",
-  "user": "minyonglee1",
+  "dur": 519,
+  "at": "2026-11-30T13:25:16.936Z",
+  "user": "cnsytchoi",
   "test": "D6 Insert 위치·상태 = AS-IS"
  }
 ]

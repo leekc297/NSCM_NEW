@@ -1,0 +1,154 @@
+PROCEDURE P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE (
+      P_DIVISION_ID       IN VARCHAR2
+    , P_SCM_SITE_ID        IN VARCHAR2
+    , P_PROJECT_CODE   IN VARCHAR2
+    , P_ACTIVE_FLAG    IN VARCHAR2
+    , P_USER_ID     IN VARCHAR2
+    , O_RC1              OUT SYS_REFCURSOR
+    , O_RESULT_CURSOR    OUT SYS_REFCURSOR
+) IS
+-- 2026.10.08 POJ 모델 · 프로젝트 코드를 대소문자 · 끝 공백 무시로 연결(AS-IS 와 같은 비교 규칙)
+    V_GROUP_ID   VARCHAR2(50) := '';
+    V_ROW_CNT	      NUMBER := 0;
+BEGIN
+    --  클라우드 세션 기본값 0 에서는 통계 없는 대상(JSON_TABLE · FN_SPLITSTRING)이
+    --  파국계획을 타 조회가 분 단위로 늘어난다(사내 12초 대 클라우드 16분+ 실증).
+    --  Oracle 기본값 2 복원. 암묵적 커밋이 없어 롤백에 영향 없다.
+    EXECUTE IMMEDIATE 'ALTER SESSION SET optimizer_dynamic_sampling = 2';
+    /* ADMIN 그룹 조회 */
+    SELECT CASE WHEN COUNT(1) > 0 THEN 'ADMIN' ELSE '' END
+      INTO V_GROUP_ID
+      FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+     WHERE LOOKUP_TYPE = 'GET_ADMIN_GROUP'
+       AND VALID_YN = 'Y'
+       AND SEGMENT2 = 'ALL'
+       AND SEGMENT1 IN ( SELECT DISTINCT USER_GR_ID
+                         FROM   SCM_ADM_USER_GR_UNIT_AUTH_MPG_M A
+                         WHERE  USER_ID = P_USER_ID
+                         AND    UNIT_TP_CD = 'D'
+                         AND    UNIT_ID = P_DIVISION_ID )
+     ;
+    OPEN O_RC1 FOR
+    WITH
+    ITEM_AGG AS (
+        SELECT
+              T.DIVISION_ID
+            , T.ITEM_ID
+            , MAX(T.ITEM_NAME) AS ITEM_NAME
+            , MAX(T.ITEM_CLASS_NAME) AS ITEM_CLASS_NAME
+            , MAX(T.NICK_NAME) AS NICK_NAME
+            , CASE MIN(CASE WHEN T.ITEM_TYPE = 'P' THEN 1
+                            WHEN T.ITEM_TYPE = 'H' THEN 2
+                            WHEN T.ITEM_TYPE = 'Q' THEN 3
+                            ELSE 4 END)
+                  WHEN 1 THEN 'P'
+                  WHEN 2 THEN 'H'
+                  WHEN 3 THEN 'Q'
+                  ELSE 'R'
+              END AS ITEM_TYPE
+        FROM SCM_MST_ITEM_SN T
+        WHERE T.DIVISION_ID = P_DIVISION_ID
+        GROUP BY T.DIVISION_ID, T.ITEM_ID
+    ),
+    CUST_ITEM AS (
+        SELECT
+              DIVISION_ID
+            , SCM_SITE_ID
+            , PROJECT_CODE
+            , ITEM_ID
+            , MAX(CUSTOMER_MODEL) AS CUSTOMER_MODEL
+        FROM DM_MST_CUSTOMER_MODEL
+        GROUP BY DIVISION_ID, SCM_SITE_ID, PROJECT_CODE, ITEM_ID
+    )
+    SELECT DISTINCT
+          SI.DIVISION_ID
+        , SI.SCM_SITE_ID
+        , SI.PROJECT_CODE
+        , PJ.PROJECT_NAME
+        , PJ.PROJECT_STATUS
+        , SI.SALES_PLAN_ADJUST_YN
+        , IA.ITEM_TYPE
+        , IA.ITEM_CLASS_NAME
+        , SI.ITEM_ID
+        , CASE WHEN SI.DIVISION_ID LIKE '81%' THEN TO_NUMBER(SI.ATTRIBUTE8) ELSE 0 END AS KWH
+        , CI.CUSTOMER_MODEL
+        , IA.NICK_NAME
+        , SI.BPMS_EXIST
+        , SI.OWNER
+        , FN_GET_MULTI_OWNER_NAME(SI.OWNER, ',', '1') AS OWNER_NAME
+        , SI.VALID_YN
+        , SI.CELL_PER_CAR
+        , SI.CELL_PER_MODULE
+        , CASE
+              WHEN NVL(SI.CELL_PER_MODULE, 0) = 0 THEN NULL
+              ELSE SI.CELL_PER_CAR / SI.CELL_PER_MODULE
+          END AS MODULE_PER_CAR
+        , SI.SALES_COMPANY
+        , SI.SALES_PLANT
+        , SI.LAST_UPDATE_DATE
+        , SI.LAST_UPDATED_BY
+        , CASE WHEN (FN_GET_DEPT_LIST(P_USER_ID, SI.DEPT_ID) = 'Y' OR V_GROUP_ID = 'ADMIN')
+               THEN 'Y' ELSE 'N' END AS EDIT_FLAG
+        , SI.ATTRIBUTE6
+        , SI.EDI_LT
+        FROM SCM_MST_SITE_ITEM SI
+    LEFT JOIN SCM_MST_PROJECT PJ
+           ON PJ.DIVISION_ID = SI.DIVISION_ID
+          --AND PJ.PROJECT_CODE = SI.PROJECT_CODE
+          AND UPPER(PJ.PROJECT_CODE) = UPPER(SI.PROJECT_CODE)    -- 2026.10.08 POJ 프로젝트 코드 대소문자 무시 연결
+    LEFT JOIN SCM_MST_SITE ST
+           ON ST.DIVISION_ID = SI.DIVISION_ID
+          AND ST.SCM_SITE_ID = SI.SCM_SITE_ID
+    LEFT JOIN ITEM_AGG IA
+           ON IA.DIVISION_ID = SI.DIVISION_ID
+          --AND IA.ITEM_ID = SI.ITEM_ID
+          AND UPPER(RTRIM(IA.ITEM_ID, ' ' || UNISTR('\3000'))) = UPPER(RTRIM(SI.ITEM_ID, ' ' || UNISTR('\3000')))    -- 2026.10.08 POJ 모델 대소문자 · 끝 공백 무시 연결
+    LEFT JOIN CUST_ITEM CI
+           ON CI.DIVISION_ID = SI.DIVISION_ID
+          AND CI.SCM_SITE_ID = SI.SCM_SITE_ID
+          AND CI.PROJECT_CODE = SI.PROJECT_CODE
+          AND CI.ITEM_ID = SI.ITEM_ID
+    WHERE IA.ITEM_TYPE IN ('R', 'Q')
+      AND SI.DIVISION_ID = P_DIVISION_ID
+      AND SI.PROJECT_CODE = P_PROJECT_CODE
+      AND SI.SCM_SITE_ID = P_SCM_SITE_ID
+      AND ( P_ACTIVE_FLAG IS NULL
+         OR P_ACTIVE_FLAG = 'ALL'
+         OR SI.VALID_YN = P_ACTIVE_FLAG )   /* AS-IS 는 'ALL'·빈값이면 조건 미적용 */
+    ORDER BY
+          SI.DIVISION_ID
+        , SI.SCM_SITE_ID
+        , SI.PROJECT_CODE
+        , SI.ITEM_ID
+    ;
+        /*
+       , SCM_MST_PROJECT PJ
+       , SCM_MST_SITE ST
+       , ITEM_AGG IA
+       , CUST_ITEM CI
+    WHERE IA.ITEM_TYPE IN ('R', 'Q')
+      AND SI.DIVISION_ID = P_DIVISION_ID
+      AND SI.PROJECT_CODE = P_PROJECT_CODE
+      AND SI.SCM_SITE_ID = P_SCM_SITE_ID
+      AND SI.VALID_YN  = P_ACTIVE_FLAG
+      AND PJ.DIVISION_ID(+) = SI.DIVISION_ID
+      AND PJ.PROJECT_CODE(+) = SI.PROJECT_CODE
+      AND ST.DIVISION_ID(+) = SI.DIVISION_ID
+      AND ST.SCM_SITE_ID(+) = SI.SCM_SITE_ID
+      AND IA.DIVISION_ID(+) = SI.DIVISION_ID
+      AND IA.ITEM_ID(+) = SI.ITEM_ID
+      AND CI.DIVISION_ID(+) = SI.DIVISION_ID
+      AND CI.SCM_SITE_ID(+) = SI.SCM_SITE_ID
+      AND CI.PROJECT_CODE(+) = SI.PROJECT_CODE
+      AND CI.ITEM_ID(+) = SI.ITEM_ID*/
+     V_ROW_CNT := V_ROW_CNT + SQL%ROWCOUNT;
+     OPEN O_RESULT_CURSOR FOR
+          SELECT '0' AS CODE, 'SUCCESS' AS MSG, TO_CHAR(V_ROW_CNT) AS EVENT FROM DUAL;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(-20001,
+        '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) ||
+        ' / SQLERRM=' || SQLERRM ||
+        ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE ||
+        ' / PARAMS=' || '-' );
+END P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE;

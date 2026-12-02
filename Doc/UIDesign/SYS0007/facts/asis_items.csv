@@ -1,0 +1,19 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,txtSearch,GroupInfo.txtSearch,입력칸,GroupInfo:33
+AC002,C,spdMain,GroupInfo.spdMain,그리드,GroupInfo:37
+AC003,C,spdMain_Sheet1,GroupInfo.spdMain_Sheet1,그리드,GroupInfo:38
+AE001,E,Form_Load,GroupInfo.this Load,처리 함수 Form_Load,GroupInfo..ctor:65
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,GroupInfo.<field:dtYesOrNo>:41
+AS002,S,SystemManager.UP_FX_GetGroupInfoList,SystemManager.UP_FX_GetGroupInfoList,"SP UP_FX_GetGroupInfoList EXEC:UP_FX_GETGROUPINFOLIST, SELECT:TB_FX_GROUPINFO",GroupInfo.FindData:170
+AS003,S,SystemManager.UP_FX_SaveGroupInfo,SystemManager.UP_FX_SaveGroupInfo,"SP UP_FX_SaveGroupInfo EXEC:UP_FX_SAVEGROUPINFO, MERGE:TB_FX_GROUPINFO",GroupInfo.SaveData:252
+AS004,S,SystemManager.UP_FX_DeleteGroupInfo,SystemManager.UP_FX_DeleteGroupInfo,"SP UP_FX_DeleteGroupInfo EXEC:UP_FX_DELETEGROUPINFO, DELETE:TB_FX_GROUPMENUAUTHEXTENSION, DELETE:TB_FX_GROUPMENUAUTH, DELETE:TB_FX_USERGROUPINFO, DELETE:TB_FX_GROUPINFO",GroupInfo.SaveData:253
+AB001,B,FindButton,GroupInfo.FindButton,GRID_INIT:8 LOCAL:3 ENDPOINT:3 CALL_LOCAL:2 DATA_OP:2 RESOURCE:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1 FLAG:1 BRANCH:1,GroupInfo.FindButton
+AB002,B,InsertButton,GroupInfo.InsertButton,DATA_OP:4 CALL_LOCAL:1 BRANCH:1 EXPR:1 LOCAL:1 GRID_SET:1,GroupInfo.InsertButton
+AB003,B,DeleteButton,GroupInfo.DeleteButton,BRANCH:2 DATA_OP:1,GroupInfo.DeleteButton
+AB004,B,EditButton,GroupInfo.EditButton,BRANCH:2 GRID_LOCK:2 FLAG:1,GroupInfo.EditButton
+AB005,B,SaveButton,GroupInfo.SaveButton,DATA_OP:13 GRID_INIT:8 EXPR:6 BRANCH:6 LOCAL:5 ENDPOINT:5 FLOW:4 UI_PROP:4 CALL_LOCAL:3 RETURN:3 CALL_EXT:3 MESSAGE:2 RESOURCE:2 STATE_RESET:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1 FLAG:1,GroupInfo.SaveButton
+AM001,M,MSG00002,GroupInfo.SaveData MSG00002,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (cnt > 0),GroupInfo.SaveData:236
+AM002,M,MSG00004,GroupInfo.SaveData MSG00004,if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain),GroupInfo.SaveData:268
+AL001,L,EditButton.SwitchLock,GroupInfo.EditButton siMain.SwitchLock(),"if (this.fps != null) ▸ if (fps.Name == ""spdMain"")",GroupInfo.EditButton:143
+AL002,L,EditButton.LockColumn,"GroupInfo.EditButton siMain.LockColumn(0, siMain.GetColumnIndex(DefColumns.GroupID), true)","if (this.fps != null) ▸ if (fps.Name == ""spdMain"")",GroupInfo.EditButton:145
+AL003,L,FindData.LockColumn,"GroupInfo.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,GroupInfo.FindData:178

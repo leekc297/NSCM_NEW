@@ -1,0 +1,13 @@
+{"t":1796152849260,"m":{"type":"out","stream":"task","text":"▶ 미검증 해소 게이트 — 해소 확인 결과(unverified_settle.json) 처리 대상 전체 해소 전이면 남은 행·사유를 적고 오류(재검증 안 함) \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0005 --gate\n","cls":"cmd"}}
+{"t":1796152849408,"m":{"type":"out","stream":"task","text":"[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법\n","cls":""}}
+{"t":1796152849408,"m":{"type":"out","stream":"task","text":"  - T-9c47fb04 X-LOC · 유형 가이드 · 시도 0회 · FE 가이드(DB MODE)\n","cls":""}}
+{"t":1796152849408,"m":{"type":"out","stream":"task","text":"  - T-c02b5322 X-LOC · 유형 가이드 · 시도 0회 · FE 가이드(DB MODE)\n","cls":""}}
+{"t":1796152849408,"m":{"type":"out","stream":"task","text":"@@LINK 📋 해소 원장|C:\\Projects\\NSCM\\Doc\\verify\\SSP0005\\unverified_worklist.csv\n","cls":""}}
+{"t":1796152849419,"m":{"type":"out","stream":"task","text":"■ 종료 exit 1, 로그 .vibe\\logs\\2026-12-02T04-20-49_SSP0005_25_______________________unverified_settle.json_________________________________________.log\n","cls":"bad"}}
+{"t":1796152849436,"m":{"type":"out","stream":"task","text":"✖ 실패 원인(로그의 [FAIL]/[ERROR] 줄):\n   [ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법\n","cls":"bad"}}
+{"t":1796152849436,"m":{"type":"chat","role":"meta","text":"✖ 미검증 해소 게이트 — 해소 확인 결과(unverified_settle.json) 처리 대상 전체 해소 전이면 남은 행·사유를 적고 오류(재검증 안 함) 실패 (exit 1)\n[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법\n로그: .vibe\\logs\\2026-12-02T04-20-49_SSP0005_25_______________________unverified_settle.json_________________________________________.log"}}
+{"t":1796152849505,"m":{"type":"fb","state":"step","id":2,"no":15,"status":"FAIL","code":1,"sec":0,"repairs":0}}
+{"t":1796152849586,"m":{"type":"out","stream":"task","text":"✖ [11/11] 7. 미검증 해소 게이트 — FAIL (exit 1) · 0s\n","cls":"bad"}}
+{"t":1796152849591,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 11/11 '7. 미검증 해소 게이트' FAIL · 완료 10단계 · 29508s\n원인:\n[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법\n   실행 주체: Script 9단계 · AI Agent 2회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 49회 호출 · 837행 · 16.24 USD(상한 없음)\n   → Doc\\gen\\SSP0005\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796152849591,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 9단계 · AI Agent 2회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 49회 호출 · 837행 · 16.24 USD(상한 없음)"}}
+{"t":1796152849597,"m":{"type":"fb","state":"end","id":2,"ok":false,"warn":false,"summary":"✖ 체인 중단: 11/11 '7. 미검증 해소 게이트' FAIL · 완료 10단계 · 29508s\n원인:\n[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법","sec":29508}}

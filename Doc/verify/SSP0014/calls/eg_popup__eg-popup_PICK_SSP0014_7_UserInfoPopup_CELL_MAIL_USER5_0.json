@@ -1,0 +1,54 @@
+[
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 345,
+  "at": "2026-12-01T11:47:20.567Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #7 UserInfoPopup CELL:MAIL_USER5"
+ },
+ {
+  "menu": "SSP0014",
+  "sheet": "main",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0014/main/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"40\",\"operationGroup\":\"\",\"fromSite\":\"\",\"validYn\":\"\",\"itemId\":\"\",\"userId\":\"\",\"language\":\"KO\"}",
+  "status": 200,
+  "rows": 7711,
+  "dur": 335,
+  "at": "2026-12-01T11:47:24.861Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #7 UserInfoPopup CELL:MAIL_USER5"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 283,
+  "at": "2026-12-01T11:47:25.795Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #7 UserInfoPopup CELL:MAIL_USER5"
+ },
+ {
+  "menu": "COM0010",
+  "sheet": "ssoUser",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0010/ssoUser/SEARCH/call-proc",
+  "postData": "{\"user\":\"\",\"ssoUserYn\":\"N\"}",
+  "status": 200,
+  "rows": 8615,
+  "dur": 291,
+  "at": "2026-12-01T11:47:28.259Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0014 #7 UserInfoPopup CELL:MAIL_USER5"
+ }
+]

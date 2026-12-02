@@ -625,6 +625,20 @@
           "kind": "chain",
           "chainId": "docs",
           "needsId": true,
+          "jobInputs": [
+            {
+              "name": "author",
+              "label": "작성자",
+              "label_en": "Author"
+            },
+            {
+              "name": "date",
+              "label": "작성일",
+              "label_en": "Date",
+              "type": "date"
+            }
+          ],
+          "inputsFile": "Doc/gen/${id}/_doc_inputs.json",
           "outputs": [
             "Doc/화면설계서/${id}_*_화면설계서_v*.xlsx",
             "Doc/화면분석서/${id}_*_UI분석서_v*.xlsx",
@@ -686,7 +700,141 @@
           ]
         },
         {
+          "label": "📐 UI 설계서",
+          "maxPar": 10,
+          "maxClaude": 10,
+          "desc": "화면별: 분석서 → UI 캡처를 넣은 UI 설계서(기능 단위)",
+          "label_en": "📐 UI design",
+          "desc_en": "per screen: UI analysis → UI design with captures",
+          "batch": true,
+          "kind": "chain",
+          "chainId": "uidesign",
+          "needsId": true,
+          "subIds": true,
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭",
+          "hint": "고른 화면마다 AS-IS 파싱과 분석 자료로 분석서를 만들고, 사용자 매뉴얼에 쓴 UI 캡처(Doc/UserManual/<모듈>/captures)를 넣어 UI 설계서를 만듦. 매뉴얼 캡처가 없는 화면은 UI 캡처 입력칸의 파일에서 찾고, 거기에도 없으면 준비 단계에서 멈춤. 결과 = Doc/화면분석서/<화면ID>_<이름>_분석서_v<N>.0.xlsx, Doc/화면설계서/<화면ID>_<이름>_UI설계서_v<N>.0.xlsx",
+          "jobInputs": [
+            {
+              "name": "author",
+              "label": "작성자",
+              "label_en": "Author"
+            },
+            {
+              "name": "date",
+              "label": "작성일",
+              "label_en": "Date",
+              "type": "date"
+            },
+            {
+              "name": "captures",
+              "label": "UI 캡처(매뉴얼에 없을 때)",
+              "label_en": "UI captures (if not in manual)",
+              "type": "file",
+              "multi": true,
+              "optional": true,
+              "perScreen": {
+                "files": [
+                  "Doc/UserManual/*/captures/${id}.png",
+                  "Doc/UserManual/*/captures/${id}.jpg",
+                  "Doc/UserManual/*/captures/${id}.jpeg",
+                  "Doc/UserManual/*/captures/${id}_#.png",
+                  "Doc/UserManual/*/captures/${id}_#.jpg",
+                  "Doc/UserManual/*/captures/${id}_#.jpeg"
+                ],
+                "idFrom": {
+                  "file": "tools/Harness/rules/ui_design_split.csv",
+                  "column": "capture_id"
+                }
+              },
+              "filters": {
+                "PowerPoint, Word, ZIP, 그림": [
+                  "pptx",
+                  "docx",
+                  "zip",
+                  "png",
+                  "jpg"
+                ]
+              }
+            }
+          ],
+          "inputsFile": "Doc/UIDesign/${id}/_inputs.json",
+          "outputs": [
+            "Doc/화면분석서/${id}_*_분석서_v*.xlsx",
+            "Doc/화면설계서/${id}_*_UI설계서_v*.xlsx"
+          ],
+          "steps": [
+            {
+              "task": "UD.prep",
+              "title": "준비",
+              "desc": "AS-IS, TO-BE 분석 자료, 사내 DB 배선, UI 캡처"
+            },
+            {
+              "task": "UD.lookup",
+              "title": "자료 찾기",
+              "desc": "GSCM 파일, 공통 파일, AS-IS 프로시저, 메시지, 콤보 위치",
+              "optional": true
+            },
+            {
+              "claude": "분석 내용 작성: 화면 ${id}. tools/Docs/ui_design_analysis.md 를 Read 하고 그대로 따름. 결과 = Doc/UIDesign/${id}/content/analysis.json. 이미 있는 항목은 유지하고 빠진 항목만 채움(끊긴 뒤 이어서 하기).",
+              "title": "분석 내용 작성",
+              "desc": "AS-IS 대비 변경을 기능으로 취합, 권한, Division"
+            },
+            {
+              "task": "UD.check.analysis",
+              "title": "분석 내용 검사",
+              "desc": "빠진 항목, 근거, 문장 규칙",
+              "repair": {
+                "claudeOf": "📐 UI 설계서 내용 보완 (check 실패 항목)",
+                "rounds": 2
+              }
+            },
+            {
+              "task": "UD.build.analysis",
+              "title": "분석서 Excel",
+              "desc": "Doc/화면분석서"
+            },
+            {
+              "claude": "UI 설계 내용 작성: 화면 ${id}. tools/Docs/ui_design_design.md 를 Read 하고 그대로 따름. 캡처 그림을 Read 로 열어 번호 위치를 정함. 결과 = Doc/UIDesign/${id}/content/design.json. 이미 있는 항목은 유지하고 빠진 항목만 채움(끊긴 뒤 이어서 하기).",
+              "title": "UI 설계 내용 작성",
+              "desc": "캡처 영역, 조회 조건, 기능 정의, 그리드 묶음"
+            },
+            {
+              "task": "UD.check.design",
+              "title": "설계 내용 검사",
+              "desc": "빠진 항목, 번호 위치, 문장 규칙",
+              "repair": {
+                "claudeOf": "📐 UI 설계서 내용 보완 (check 실패 항목)",
+                "rounds": 2
+              }
+            },
+            {
+              "task": "UD.build.design",
+              "title": "UI 설계서 Excel",
+              "desc": "Doc/화면설계서"
+            }
+          ]
+        },
+        {
+          "label": "📐 UI 설계서 내용 보완 (check 실패 항목)",
+          "label_en": "📐 UI design content fix",
+          "kind": "claude",
+          "needsId": true,
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭",
+          "hint": "UI 설계서 업무의 내용 검사 실패 항목 보완(체인 수선 단계가 부름)",
+          "prompt": "python tools/Docs/ui_design.py check ${id} --part analysis 를 실행하고, Doc/UIDesign/${id}/content/design.json 이 있으면 check ${id} --part design 도 실행해 [FAIL] 항목을 확인하고 content 파일을 고침. 기준은 tools/Docs/ui_design_analysis.md, tools/Docs/ui_design_design.md 를 Read 하고 따름. 소스로 확인한 내용만 씀. 소스, DB 는 고치지 않음. [FAIL] 0 이 될 때까지 검사를 다시 실행.",
+          "proofTasks": [
+            "UD.check.analysis",
+            "UD.check.design"
+          ]
+        },
+        {
           "label": "📘 사용자 매뉴얼",
+          "maxPar": 10,
+          "maxClaude": 10,
           "desc": "모듈별 PPT: 양식 샘플 + 최신 UI 캡처",
           "label_en": "📘 User manual",
           "desc_en": "PPT per module: template + latest UI captures",
@@ -829,6 +977,8 @@
         },
         {
           "label": "🛠 운영자 매뉴얼",
+          "maxPar": 10,
+          "maxClaude": 10,
           "desc": "모듈별 PPT: 양식 구조 + 분석 자료 흐름과 운영 절차",
           "label_en": "🛠 Operator manual",
           "desc_en": "PPT per module: template structure + analysis flow and operations",
@@ -952,6 +1102,8 @@
         },
         {
           "label": "🎤 VM 소개 자료",
+          "maxPar": 10,
+          "maxClaude": 10,
           "desc": "대상 선택 · PPT, Google Slides, PDF, HTML",
           "label_en": "🎤 VM introduction deck",
           "desc_en": "audience · PPT, Google Slides, PDF, HTML",
@@ -1080,6 +1232,55 @@
           "sub_icon": "🔭",
           "hint": "VM 소개 자료 업무의 내용 검사 실패 항목 보완(체인 수선 단계가 부름). ID = 대상(EXEC, DEV, SHARE)",
           "prompt": "python tools/Docs/vm_intro.py check --module ${id} 를 실행해 [FAIL] 항목을 확인하고 Doc/VMIntro/${id}/content/slides.json 을 고침. 기준은 아래와 같음.\nVM 소개 자료 ${id} 대상 내용 작성(2026-11-24 사용자 지시, tools/Docs/vm_intro.py). 대상 EXEC = 경영진 보고(12~18장), DEV = 개발자와 운영 교육(22~36장), SHARE = 사내 공유(15~22장).\n읽을 것: Doc/VMIntro/${id}/facts.json(측정값: VM 버전, 메뉴 묶음과 항목, VMW 업무, 실행 단계, 시험, 규칙, 산출물, VMO 사건과 개선안), content/slides_auto.json(초안, 장 구성과 미래 로드맵), tools/VibeManager/quick.json(메뉴 이름, 업무 설명 hint), tools/VibeManager/rules/*.md.\n씀: Doc/VMIntro/${id}/content/slides.json = { \"audience\": \"${id}\", \"title\": \"…\", \"slides\": [장표] }. 초안을 바탕으로 '작성 필요' 를 모두 채우고 대상에 맞게 헤드라인과 설명을 다듬음.\n 장표 kind = cover(title, subtitle, tag) · agenda(items) · section(title, lead) · kpi(kpis:[{fact, note}], items) · cards(cards:[{head, text 또는 items}]) · process(steps:[{name, text}], kpis) · columns(left/right:{head, items}) · list(items, note) · table(table:{columns, rows}) · roadmap(phases:[{head, when, items}]) · closing(title, subtitle). notes = 발표자 메모.\n 수치 규칙(감, 예측 금지): 수치 카드는 fact 키만 적고 값을 쓰지 않음(빌드가 facts.json 값을 넣음). 본문 숫자는 facts.json 값만. 기간, 효과, 절감률 같은 추정 수치를 쓰지 않음.\n 디자인: 비즈니스 제안서 형태(남색 표지, 헤드라인 제목, 수치 카드, 단계 그림). 제목 = 결론 한 문장(30자 안팎), 카드와 단계 글 = 짧게(20자 안팎).\n 목적, 추진 배경, 차별점(2026-11-24 사용자): 목적 = 웹 개발자가 아닌 일반 사용자가 Vibe 도구로 웹 개발. 지금의 바이브 코딩 산출물은 60~70% 수준이라 사람이 손봐야 쓰지만 VM 목표는 95% 이상으로 사람 보정 없이 사용. VMO 오케스트라 에이전트가 자가 진단, 자가 보완으로 산출물 수준을 올리고 오류를 줄이는 개선을 사람 없이 이어감. 초안의 목적(cards), 추진 배경(columns), 차별점(table), VMO 장을 유지하고 다듬음. 예상 효과(kpi): 대체 가능 개발자 수는 facts.json 의 est.* 값만 씀(측정 화면 수 × 가정 화면당 공수 × 목표 수준). 장표에 '예상(가정 기반 계산, 실측 아님)' 과 계산식을 남김. 다른 효과 수치를 만들지 않음.\n 미래 로드맵(2026-11-24 사용자): 지금 C#.NET → React 이지만 PowerBuilder, Visual Basic, MiPlatform, XPlatform 등 4GL, X-Platform 을 AS-IS 로 받고 TO-BE 도 React 외에 고를 수 있게 넓히는 단계 로드맵. 초안의 로드맵 표와 roadmap 장을 유지하고 다듬음(일정 날짜, 기간 숫자는 쓰지 않음).\n 문장: tools/VibeManager/rules/50_DOC_STYLE.md. 장표 글은 개조식('~함', '~임'). 수식어, 번역투, 추측 어미, 줄표, 장식 기호 금지. 'AI 가 만들었다' 같은 말을 쓰지 않음. 용어 = JOB(잡 대신).\n끝나면 python tools/Docs/vm_intro.py check --module ${id} 를 실행해 [FAIL] 0 을 확인. 남으면 그 항목을 고치고 다시 실행."
+        },
+        {
+          "label": "🩻 검증 쿼리(SQL ERROR)",
+          "label_en": "🩻 Check queries (SQL error)",
+          "desc": "클라우드: 오류 로그, 객체, 원문, 컬럼, 권한, 버튼 연결 비교와 조회 재실행",
+          "desc_en": "cloud: error log, objects, source, columns, grants, wiring, re-run",
+          "kind": "task",
+          "task": "VQ.sqlerror",
+          "needsId": true,
+          "hint": "AI 없이 만듦. 사내 ZIOUI1 최신 원문과 최근 화면 호출로 CHECK, REPRO 2개 파일을 만들고 사내에서 실행해 오류를 확인. 내용이 앞 판과 같으면 앞 파일과 확인 결과를 다시 씀. 결과 = Doc/verify/<화면ID>/CLOUD_VQ_*.sql",
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭"
+        },
+        {
+          "label": "🩻 검증 쿼리(사용자 이력)",
+          "label_en": "🩻 Check queries (user)",
+          "desc": "클라우드: 사용자 1명의 오류 내역, 사용 이력",
+          "desc_en": "cloud: errors and usage of one user",
+          "kind": "task",
+          "task": "VQ.user",
+          "hint": "결과 = Doc/verify/_common/CLOUD_USER_*_<사용자>_<일자>.sql",
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭"
+        },
+        {
+          "label": "🩻 검증 쿼리 회신 해석",
+          "label_en": "🩻 Read cloud result",
+          "desc": "회신 파일의 이상, 확인, 오류 번호 정리와 권한 조치 SQL",
+          "desc_en": "summarize cloud result",
+          "kind": "task",
+          "task": "VQ.reply",
+          "needsId": true,
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭"
+        },
+        {
+          "label": "🩻 검증 쿼리 기존 작업분",
+          "label_en": "🩻 Past check queries",
+          "desc": "이 화면과 같은 종류의 지난 쿼리, 답변 목록",
+          "desc_en": "past queries of this screen",
+          "kind": "task",
+          "task": "VQ.find",
+          "needsId": true,
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭"
         },
         {
           "label": "⏱ BATCHJOB 속도 점검 쿼리",

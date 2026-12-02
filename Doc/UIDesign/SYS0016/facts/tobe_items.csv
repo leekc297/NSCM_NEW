@@ -1,0 +1,47 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,main/SAVE,main/SAVE,PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER,
+TW002,W,main/SEARCH,main/SEARCH,PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER,
+TB001,B,main/INSERT,main/INSERT,프로그램 없음,
+TB002,B,main/SAVE,main/SAVE,PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER,
+TB003,B,main/SEARCH,main/SEARCH,PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER,
+TG001,G,main,main,컬럼 13개,
+TM001,M,MSG00003,MSG00003,저장에 실패하였습니다.,NoticeRichTextEditor.tsx:357 insertImageFile | NoticeSetupDialog.tsx:132 handleAttachmentChange
+TM002,M,MSG00023,MSG00023,SCM 권한이 없습니다. 권한 신청하세요.,NoticeSetup.tsx:106 handleSave
+TM003,M,MSG00108,MSG00108,조회 기간이 잘못되었습니다 (시작일 > 종료일).,NoticeSetup.tsx:114 handleSave
+TM004,M,MSG00024,MSG00024,선택한 Notice를 삭제하시겠습니까?,NoticeSetup.tsx:153 handleDelete
+TE001,E,handleKeyDown,NoticePreviewDialog.tsx NoticePreviewDialog document.keydown,handleKeyDown,features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx:57
+TE002,E,closePreview,NoticePreviewDialog.tsx NoticePreviewDialog button.onClick,closePreview,features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx:81
+TE003,E,handleContentClick,NoticePreviewDialog.tsx NoticePreviewDialog div.onClick,handleContentClick,features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx:102
+TE004,E,<arrow> setZoomedImage,NoticePreviewDialog.tsx NoticePreviewDialog button.onClick,<arrow> setZoomedImage,features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx:117
+TE005,E,setPreviewHideToday,NoticePreviewDialog.tsx NoticePreviewDialog Checkbox.onChange,setPreviewHideToday,features/admin/src/pages/notice-setup/components/NoticePreviewDialog.tsx:156
+TE006,E,handleToolbarMouseDown,NoticeRichTextEditor.tsx NoticeRichTextEditor button.onMouseDown,handleToolbarMouseDown,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:624
+TE007,E,<arrow> applyTextFormat,NoticeRichTextEditor.tsx NoticeRichTextEditor button.onClick,<arrow> applyTextFormat,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:625
+TE008,E,<arrow> handleToggleStyle,NoticeRichTextEditor.tsx NoticeRichTextEditor button.onClick,<arrow> handleToggleStyle,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:653
+TE009,E,<arrow> runCommand,NoticeRichTextEditor.tsx NoticeRichTextEditor button.onClick,<arrow> runCommand,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:681
+TE010,E,handleCreateLink,NoticeRichTextEditor.tsx NoticeRichTextEditor button.onClick,handleCreateLink,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:699
+TE011,E,"<arrow> saveEditorSelection,imageInputRef.current?.click",NoticeRichTextEditor.tsx NoticeRichTextEditor button.onClick,"<arrow> saveEditorSelection,imageInputRef.current?.click",features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:709
+TE012,E,handleImageInputChange,NoticeRichTextEditor.tsx NoticeRichTextEditor input.onChange,handleImageInputChange,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:721
+TE013,E,clearNoticeFormatting,NoticeRichTextEditor.tsx NoticeRichTextEditor button.onClick,clearNoticeFormatting,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:728
+TE014,E,handleInput,NoticeRichTextEditor.tsx NoticeRichTextEditor div.onInput,handleInput,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:741
+TE015,E,handlePaste,NoticeRichTextEditor.tsx NoticeRichTextEditor div.onPaste,handlePaste,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:742
+TE016,E,syncContent,NoticeRichTextEditor.tsx NoticeRichTextEditor div.onBlur,syncContent,features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx:743
+TE017,E,"<arrow> rawSubModules.find,setDraft",NoticeSetupDialog.tsx NoticeSetupDialog CustomDropdown.onChange,"<arrow> rawSubModules.find,setDraft",features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:180
+TE018,E,<arrow> setDraft,NoticeSetupDialog.tsx NoticeSetupDialog InputField.onChange,<arrow> setDraft,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:221
+TE019,E,<arrow> setDraft,NoticeSetupDialog.tsx NoticeSetupDialog input.onChange,<arrow> setDraft,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:240
+TE020,E,<arrow> handleDateChange,NoticeSetupDialog.tsx NoticeSetupDialog DatePickerCalendar.onChange,<arrow> handleDateChange,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:305
+TE021,E,handleAttachmentChange,NoticeSetupDialog.tsx NoticeSetupDialog input.onChange,handleAttachmentChange,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:361
+TE022,E,<arrow> removeAttachment,NoticeSetupDialog.tsx NoticeSetupDialog button.onClick,<arrow> removeAttachment,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:390
+TE023,E,openDraftPreview,NoticeSetupDialog.tsx NoticeSetupDialog Button.onClick,openDraftPreview,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:420
+TE024,E,onSave,NoticeSetupDialog.tsx NoticeSetupDialog Button.onClick,onSave,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:427
+TE025,E,onDelete,NoticeSetupDialog.tsx NoticeSetupDialog Button.onClick,onDelete,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:435
+TE026,E,closeEditor,NoticeSetupDialog.tsx NoticeSetupDialog Button.onClick,closeEditor,features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx:443
+TE027,E,onSearch,NoticeSetupForm.tsx NoticeSetupForm SearchArea.onSearch,onSearch,features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx:51
+TE028,E,<arrow> setSearchParams,NoticeSetupForm.tsx NoticeSetupForm CustomDropdown.onChange,<arrow> setSearchParams,features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx:68
+TE029,E,formatActions,NoticeSetupGrid.tsx NoticeSetupGrid grid.formatItem,formatActions,features/admin/src/pages/notice-setup/components/NoticeSetupGrid.tsx:79
+TE030,E,handleSearch,NoticeSetup.tsx NoticeSetup NoticeSetupForm.onSearch,handleSearch,features/admin/src/pages/notice-setup/NoticeSetup.tsx:206
+TE031,E,handleSave,NoticeSetup.tsx NoticeSetup NoticeSetupDialog.onSave,handleSave,features/admin/src/pages/notice-setup/NoticeSetup.tsx:216
+TE032,E,handleDelete,NoticeSetup.tsx NoticeSetup NoticeSetupDialog.onDelete,handleDelete,features/admin/src/pages/notice-setup/NoticeSetup.tsx:216
+TP001,P,NoticeSetupDialog,NoticeSetupDialog,,features/admin/src/pages/notice-setup/NoticeSetup.tsx:216
+TP002,P,NoticePreviewDialog,NoticePreviewDialog,,features/admin/src/pages/notice-setup/NoticeSetup.tsx:217
+TR001,R,"PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0016.P_SYS0016_SAVE_NOTICE_CONTENT_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE",
+TR002,R,"PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_",PKG_SYS0016.P_SYS0016_GET_NOTICE_CONTENT_MASTER,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || V_SQL_CODE || ' / SQLERRM=' || V_SQL_ERRMSG || ' / BACKTRACE=' || V_BACKTRACE || ' / PARAMS=' || V_PROC_INPUT",

@@ -1,0 +1,244 @@
+{
+  "id": "20261201011251_SELF",
+  "at": "2026-12-01T01:12:51+09:00",
+  "ms": 1796055171346,
+  "source": "self",
+  "status": "applied",
+  "sig": "syncincidents raised 밖 rn 사건 닫기",
+  "title": "닫힌 R12 사건이 다시 열리면 raised.json 에 없어 자가진단이 다시 닫지 못하는 결함: syncIncidents 가 장부에 없는 열린 R12 사건도 이번 점검 결과로 닫음",
+  "evidence": "입력 openIncidents 20261130_205745_R12_ALL(S13|U28|aiUsageShown|ui), 입력 S13 info.per.U28 = 0. orch-selfcheck.js:572~583 syncIncidents 는 raised.json 에 있는 키만 닫고(581), 닫을 때 그 키를 지움(delete raised[key]). 이 사건은 21:49:18 닫히며 키가 지워졌고 21:50:04 조치 시작으로 acting 이 됨(events.jsonl 11233, 11240줄). 23:54:24 열린 일 장부가 acting → open 으로 바꿈(11440줄). 2026-12-01 01:10 대 실측: raised.json 키 1개(S2|t_jobs_focus.js), 닫히지 않은 R12 사건 2건 중 raised.json 에 없는 것 1건(이 사건). orch-worklist.js 는 R12 담당을 selfdiag 로 두고 마지막 기록 뒤 60분마다 진단에 넘김: 21:27:32, 23:54:24 기록, 이번 진단이 다시 받음. 반증 확인: 다른 닫기 경로가 있으면 22시 이후 점검에서 닫혀야 하나 사건 actions 에 21:49:18 뒤 닫기 기록이 없음. 조치 시작을 막는 부분은 대기 안 20261130215843_VISION 이 맡아 이 안에 넣지 않음. 21:50:04 조치가 수동 요청이었는지는 미확인",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "변경 전: syncIncidents 가 raised.json 에 남은 키의 사건만 닫음 → 변경 후: 그 뒤에 watch.list(400) 에서 rule R12, status open 또는 acting, evidence.check 가 ran 안, evidence.key 가 이번 now 에 없음, raised.json 값에 그 id 없음인 사건을 같은 문구('다시 점검한 결과 S# 항목에서 사라짐')로 resolved 로 바꿈. 빼는 것: handler.by 가 autoapply 인 사건, orch-agent status().current 가 그 id 인 사건, need-user 사건, 점검 오류 키(<점검 번호>|error)가 이번 결과에 있는 점검의 사건. ran 은 지금처럼 호출부가 넘긴 값(지문이 바뀐 회차는 S1~S4 빠짐)을 씀. raised.json 키로 닫는 종전 줄은 그대로 둠",
+  "verify": "1) node tools/VibeManager/test/t_orch_selfcheck.js 에 사례 5건 추가: (가) raised.json 에 없는 open R12 사건, 이번 결과에 키 없음 → resolved (나) 같은 사건이 이번 결과에 fail 로 있음 → open 유지 (다) 그 점검이 ran 에 없음 → open 유지 (라) handler autoapply 인 acting 사건 → acting 유지 (마) need-user 사건 → need-user 유지. 반영 전 미측정(node 실행이 권한 승인 대기) → 반영 뒤 추가 5건 PASS. 2) 창 로드 뒤 S13 점검 1회, S13 에 U28 항목이 없을 때 .vibe/orch/incidents/20261130_205745_R12_ALL.json status open → 반영 뒤 기대 resolved, 같은 조건에서 20261130_140930_R12_ALL(S2, raised.json 에 있음)은 이 변경으로 바뀌지 않음",
+  "rollback": "대상 2개 파일을 반영 전 백업으로 되돌림. 닫은 사건은 다음 점검에서 같은 항목이 나오면 새 사건으로 올라옴",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "resolved 뒤 다시 바뀐 R12 사건 2건(events.jsonl 2026-11-23T21:55:14 20261123_181345_R12_ALL_2 resolved → need-user, 2026-11-30T21:50:04 20261130_205745_R12_ALL resolved → acting). 앞 사건은 자동 점검이 닫지 않고 11-26 16:13 세션이 닫음. 구조 개선을 반영한 이력이 없어 L3 로 올리지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-01T04:15:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-01T04:15:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2859, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:14:58), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261201_self0415"
+    },
+    {
+      "at": "2026-12-01T04:15:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-01T04:29:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2864, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-01T04:29:36+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 2) 창 로드 뒤 S13 점검 1회, S13 에 U28 항목이 없을 때 .vibe/orch/incidents/20261130_205745_R12_ALL.json status open → 반영 뒤 기대 resolved (창 다시 로드 필요. 실제 사건 20261130_205745_R12_ALL 은 04:23 open. 대신 임)"
+    },
+    {
+      "at": "2026-12-01T04:29:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 반영 전 → 반영 뒤. t_orch_selfcheck.js: 추가 시험 넣기 전 ALL PASS(04:16:14~18), 추가 시험만 넣은 상태 (가) FAIL 과 SOME FAIL → 코드 반영 뒤 추가 5건 PASS, ALL PASS(04:16:56). node --check orch-selfcheck.js 오류 없음. doc_style.py orch-selfcheck.js --quiet: 위반 0(요청에 적힌 반영 전 값) → 'orch-selfcheck.js | 문장 316 | 위반 0'(04:17:01). run_all.j · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-01T04-15-50_claude_orch.log",
+      "sec": 460,
+      "costUsd": 1.1820357000000001,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-01T07:29:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-01T07:29:09+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "openIncidents 20261130_205745_R12_ALL",
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "syncIncidents"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident.update",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796066138038,
+  "autoFp": "c34b543832",
+  "applyStartMs": 1796066150253,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "2) 창 로드 뒤 S13 점검 1회, S13 에 U28 항목이 없을 때 .vibe/orch/incidents/20261130_205745_R12_ALL.json status open → 반영 뒤 기대 resolved, 같은 조건에서 20261130_140930_R12_ALL(S2, raised.json 에 있음)은 이 변경으로 바뀌지 않음",
+      "why": "창 다시 로드 필요. 실제 사건 20261130_205745_R12_ALL 은 04:23 open. 대신 임시 폴더에 사건 2건과 raised.json 을 복사해 run(['S13']) 실행(임시 폴더라 S13 항목 0건): 205745 open → resolved(04:23:13 '다시 점검한 결과 S13 항목에서 사라짐'), 140930 resolved",
+      "status": "open",
+      "at": "2026-12-01T04:23:34+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-01T04:23:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 56개 파일 통과, 시험 144/144개 파일 통과(PASS 2864, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261201_self0415",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796066975960,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfcheck.js. 사례 5건 추가, 코드 반영 전 (가) FAIL [\"open\",{}], (나)~(마) PASS, SOME FAIL → 반영 뒤 5건 PASS, ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "창 다시 로드 필요. 실제 사건 20261130_205745_R12_ALL 은 04:23 open. 대신 임시 폴더에 사건 2건과 raised.json 을 복사해 run(['S13']) 실행(임시 폴더라 S13 항목 0건): 205745 open → resolved(04:23:13 '다시 점검한 결과 S13 항목에서 사라짐'), 140930 resolved → resolved. 140930 은 이미 resolved 이고 raised.json 에 없어 안에 적힌 조건(open, 장부에 있음)은 확인하지 못함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfcheck.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. t_orch_selfcheck.js: 추가 시험 넣기 전 ALL PASS(04:16:14~18), 추가 시험만 넣은 상태 (가) FAIL 과 SOME FAIL → 코드 반영 뒤 추가 5건 PASS, ALL PASS(04:16:56). node --check orch-selfcheck.js 오류 없음. doc_style.py orch-selfcheck.js --quiet: 위반 0(요청에 적힌 반영 전 값) → 'orch-selfcheck.js | 문장 316 | 위반 0'(04:17:01). run_all.js: 반영 전 미측정 → 파일 144, PASS 2864, FAIL 0, 357.7초. 줄바꿈: orch-selfcheck.js CR 줄 1226 → 1234(전체 줄 1234). S4 는 따로 실행하지 않음",
+    "note": "targets 의 나머지 시험 파일 43개는 before_after 에 변경이 없어 고치지 않음. 남은 확인: 창 다시 로드와 S13 점검 뒤 20261130_205745_R12_ALL resolved 여부"
+  },
+  "snap": "prop_20261201011251_SELF",
+  "effectiveMs": 1796077749874,
+  "effectiveAt": "2026-12-01T07:29:09+09:00"
+}

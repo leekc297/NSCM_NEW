@@ -1,0 +1,33 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,txtSearch,MenuItemInfo.txtSearch,입력칸,MenuItemInfo:33
+AC002,C,spdLevel1,MenuItemInfo.spdLevel1,그리드,MenuItemInfo:39
+AC003,C,spdLevel1_Sheet1,MenuItemInfo.spdLevel1_Sheet1,그리드,MenuItemInfo:40
+AC004,C,spdLevel2,MenuItemInfo.spdLevel2,그리드,MenuItemInfo:41
+AC005,C,spdLevel2_Sheet1,MenuItemInfo.spdLevel2_Sheet1,그리드,MenuItemInfo:42
+AC006,C,spdLevel3,MenuItemInfo.spdLevel3,그리드,MenuItemInfo:43
+AC007,C,spdLevel3_Sheet1,MenuItemInfo.spdLevel3_Sheet1,그리드,MenuItemInfo:44
+AE001,E,Form_Load,MenuItemInfo.this Load,처리 함수 Form_Load,MenuItemInfo..ctor:93
+AE002,E,SpdLevel1_CellDoubleClick,MenuItemInfo.spdLevel1 CellDoubleClick,처리 함수 SpdLevel1_CellDoubleClick,MenuItemInfo..ctor:95
+AE003,E,SpdLevel2_CellDoubleClick,MenuItemInfo.spdLevel2 CellDoubleClick,처리 함수 SpdLevel2_CellDoubleClick,MenuItemInfo..ctor:96
+AE004,E,SpdLevel2_CellClick,MenuItemInfo.spdLevel2 CellClick,처리 함수 SpdLevel2_CellClick,MenuItemInfo..ctor:97
+AE005,E,SpdLevel3_CellClick,MenuItemInfo.spdLevel3 CellClick,처리 함수 SpdLevel3_CellClick,MenuItemInfo..ctor:98
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,MenuItemInfo.<field:dtYesOrNo>:46
+AS002,S,SystemManager.UP_FX_GetMenuItemInfoList,SystemManager.UP_FX_GetMenuItemInfoList,"SP UP_FX_GetMenuItemInfoList EXEC:UP_FX_GETMENUITEMINFOLIST, SELECT:TB_FX_MENUITEMINFO, SELECT:TB_FX_PROGRAMINFO",MenuItemInfo.FindData:315
+AS003,S,SystemManager.UP_FX_SaveMenuItemInfo,SystemManager.UP_FX_SaveMenuItemInfo,"SP UP_FX_SaveMenuItemInfo EXEC:UP_FX_SAVEMENUITEMINFO, SELECT:TB_FX_MENUITEMINFO, MERGE:TB_FX_MENUITEMINFO",MenuItemInfo.SaveData:460
+AS004,S,SystemManager.UP_FX_DeleteMenuItemInfo,SystemManager.UP_FX_DeleteMenuItemInfo,"SP UP_FX_DeleteMenuItemInfo EXEC:UP_FX_DELETEMENUITEMINFO, DELETE:TB_FX_MENUTITLEINFO, DELETE:TB_FX_MENUITEMINFO, DELETE:TB_FX_USERMENUAUTH, DELETE:TB_FX_USERMENUAUTHEXTENSION, DELETE:TB_FX_GROUPMENUAUTH, DELETE:TB_FX_GROUPMENUAUTHEXTENSION",MenuItemInfo.SaveData:461
+AB001,B,FindButton,MenuItemInfo.FindButton,GRID_INIT:54 DATA_OP:8 CALL_LOCAL:7 LOCAL:7 BRANCH:6 CALL_EXT:5 FLOW:3 ENDPOINT:3 RESOURCE:1 RETURN:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1 FLAG:1,MenuItemInfo.FindButton
+AB002,B,InsertButton,MenuItemInfo.InsertButton,DATA_OP:10 LOCAL:9 BRANCH:6 FLOW:3 EXPR:3 RETURN:2 GRID_LOCK:2 CALL_LOCAL:1 GRID_SET:1,MenuItemInfo.InsertButton
+AB003,B,DeleteButton,MenuItemInfo.DeleteButton,DATA_OP:3 FLOW:3 BRANCH:2,MenuItemInfo.DeleteButton
+AB004,B,EditButton,MenuItemInfo.EditButton,GRID_LOCK:5 FLOW:3 BRANCH:2,MenuItemInfo.EditButton
+AB005,B,SaveButton,MenuItemInfo.SaveButton,GRID_INIT:54 DATA_OP:29 LOCAL:21 BRANCH:12 FLOW:10 EXPR:9 CALL_EXT:9 CALL_LOCAL:8 ENDPOINT:5 UI_PROP:4 RETURN:3 MESSAGE:2 RESOURCE:2 STATE_RESET:1 GRID_BIND:1 GRID_LOCK:1 UI_MISC:1 FLAG:1,MenuItemInfo.SaveButton
+AP001,P,ProgramInfoPopup,ProgramInfoPopup,if (siLevel2.ActiveSheet.Columns[CAppSetting.StringAction].Visible) ▸ if (e.Column == siLevel2.GetColumnIndex(DefColumns.ProgramPopup)),MenuItemInfo.SpdLevel2_CellClick:612
+AM001,M,MSG00002,MenuItemInfo.SaveData MSG00002,if (spreadLevel != null && spreadLevel.IsLock(spreadLevel.SheetName) == false) ▸ if (cnt > 0),MenuItemInfo.SaveData:444
+AM002,M,MSG00004,MenuItemInfo.SaveData MSG00004,if (spreadLevel != null && spreadLevel.IsLock(spreadLevel.SheetName) == false),MenuItemInfo.SaveData:476
+AL001,L,EditButton.SwitchLock,MenuItemInfo.EditButton siLevel1.SwitchLock(),"if (this.fps != null) ▸ switch (fps.Name) case ""spdLevel1"":",MenuItemInfo.EditButton:261
+AL002,L,EditButton.SwitchLock,MenuItemInfo.EditButton siLevel2.SwitchLock(),"if (this.fps != null) ▸ switch (fps.Name) case ""spdLevel2"":",MenuItemInfo.EditButton:264
+AL003,L,EditButton.LockColumn,"MenuItemInfo.EditButton siLevel2.LockColumn(0, siLevel2.GetColumnIndex(DefColumns.PrntMenuID), true)","if (this.fps != null) ▸ switch (fps.Name) case ""spdLevel2"":",MenuItemInfo.EditButton:265
+AL004,L,EditButton.SwitchLock,MenuItemInfo.EditButton siLevel3.SwitchLock(),"if (this.fps != null) ▸ switch (fps.Name) case ""spdLevel3"":",MenuItemInfo.EditButton:268
+AL005,L,EditButton.LockColumn,"MenuItemInfo.EditButton siLevel3.LockColumn(0, siLevel3.GetColumnIndex(DefColumns.PrntMenuID), true)","if (this.fps != null) ▸ switch (fps.Name) case ""spdLevel3"":",MenuItemInfo.EditButton:269
+AL006,L,FindData.LockColumn,"MenuItemInfo.FindData spreadLevel.LockColumn(0, spreadLevel.GetMaxColumnIndex(), true)",,MenuItemInfo.FindData:337
+AL007,L,InsertRow.LockRange,"MenuItemInfo.InsertRow spreadLevel.LockRange(insCell, spreadLevel.GetColumnIndex(DefColumns.PrntMenuID)","if (spreadLevel != null && spreadLevel.IsLock(spreadLevel.SheetName) == false) ▸ if (fps.Name == ""spdLevel2"")",MenuItemInfo.InsertRow:540
+AL008,L,InsertRow.LockRange,"MenuItemInfo.InsertRow spreadLevel.LockRange(insCell, spreadLevel.GetColumnIndex(""Level1MenuID""), sprea","if (spreadLevel != null && spreadLevel.IsLock(spreadLevel.SheetName) == false) ▸ else of (fps.Name == ""spdLevel2"") ▸ if (fps.Name == ""spdLevel3"")",MenuItemInfo.InsertRow:542

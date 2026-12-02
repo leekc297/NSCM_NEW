@@ -1,0 +1,722 @@
+{
+ "layout": [
+  {
+   "file": "captures/DMF0006.png",
+   "title": "메인 화면",
+   "areas": [
+    {
+     "no": 1,
+     "x": 0.14,
+     "y": 0.155,
+     "name": "조회 조건",
+     "desc": [
+      "Div, Team, End Customer, Sales Site 콤보",
+      "Project, Model/Nickname 은 돋보기로 팝업을 엶",
+      "Customer PJT, Customer Model 직접 입력"
+     ]
+    },
+    {
+     "no": 2,
+     "x": 0.92,
+     "y": 0.155,
+     "name": "Search 와 펼침",
+     "desc": [
+      "Search(F5) 로 조회함",
+      "화살표를 누르면 Active 조건이 나옴"
+     ]
+    },
+    {
+     "no": 3,
+     "x": 0.167,
+     "y": 0.248,
+     "name": "조회 건수",
+     "desc": [
+      "총 건수를 보여줌"
+     ]
+    },
+    {
+     "no": 4,
+     "x": 0.604,
+     "y": 0.248,
+     "name": "버튼",
+     "desc": [
+      "Insert(F8), Delete(F9), Save(F7) 는 권한이 있을 때 보임",
+      "Sort, Filter, Condition, Reset Condition, Excel 은 공통 버튼"
+     ]
+    },
+    {
+     "no": 5,
+     "x": 0.157,
+     "y": 0.29,
+     "name": "연결 키 컬럼",
+     "desc": [
+      "Div, Team, End Customer, Sales Site, Customer PJT, Customer Model",
+      "같은 값은 병합함",
+      "신규 행에서만 입력함. Div 는 조회 전용"
+     ]
+    },
+    {
+     "no": 6,
+     "x": 0.563,
+     "y": 0.29,
+     "name": "Model 컬럼",
+     "desc": [
+      "Model 은 더블클릭하면 모델 팝업이 열림",
+      "Model Type, Model Name, KW/h 는 조회 전용"
+     ]
+    },
+    {
+     "no": 7,
+     "x": 0.785,
+     "y": 0.336,
+     "name": "Convert Qty 컬럼",
+     "desc": [
+      "Pack, Module, Cell 환산 수량",
+      "노란 칸은 입력, 회색 칸은 Model Type 에 따라 잠긴 칸"
+     ]
+    },
+    {
+     "no": 8,
+     "x": 0.9305,
+     "y": 0.29,
+     "name": "Active, 이력 컬럼",
+     "desc": [
+      "Active 는 Y, N",
+      "Update Date 는 조회 전용"
+     ]
+    }
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "ids": [
+    "TP001"
+   ],
+   "name": "프로젝트 팝업(COM0005)",
+   "entry": "Project 돋보기 또는 칸 더블클릭, 그리드 PJT Code 더블클릭",
+   "desc": [
+    "Div, Team, End Customer, Sales Site 는 받은 값 표시만 함",
+    "Project 는 쉼표로 나눠 입력해 다시 조회함. 열 때 받은 값으로 바로 조회함",
+    "OK 또는 행 더블클릭으로 고름. 조회 조건은 Project 에 쉼표로 이어 넣음",
+    "그리드는 첫 행의 값을 PROJECT_CODE, PROJECT_NAME 에 넣음"
+   ]
+  },
+  {
+   "ids": [
+    "TP002"
+   ],
+   "name": "모델 팝업(COM0008)",
+   "entry": "Model/Nickname 돋보기 또는 칸 더블클릭, 그리드 Model 더블클릭",
+   "desc": [
+    "Div, Team, End Customer, Sales Site, Project 는 받은 값 표시만 함",
+    "Model 은 쉼표로 나눠 입력해 다시 조회함. 열 때 받은 값으로 바로 조회함",
+    "OK 또는 행 더블클릭으로 고름. 조회 조건은 Model/Nickname 에 쉼표로 이어 넣음",
+    "그리드는 첫 행의 값을 ITEM_ID, ITEM_CLASS_NAME, ITEM_NAME 에 넣음"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "place": "기본",
+   "name": "Div",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "세션 Division, 권한 목록에 없으면 첫 값",
+   "source": "FilterMyDivision",
+   "behavior": "바꾸면 하위 조건 8개와 그리드를 비우고 컬럼 메타를 다시 받음. 바뀐 행이 있으면 먼저 물음"
+  },
+  {
+   "place": "기본",
+   "name": "Team",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "FilterTeambyDivision",
+   "behavior": "Div 로 좁힌 목록. 바꾸면 End Customer, Sales Site, 입력 조건 4개, Active 를 초기값으로 되돌림"
+  },
+  {
+   "place": "기본",
+   "name": "End Customer",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "EndCustomerByDivisionDept, 40 은 EndCustomerByDivision40",
+   "behavior": "Div, Team 기준 목록. 바꾸면 Sales Site 를 ALL 로 되돌림"
+  },
+  {
+   "place": "기본",
+   "name": "Sales Site",
+   "type": "콤보(다중)",
+   "required": false,
+   "default": "ALL",
+   "source": "SiteByEndCustomer, 40 은 ScmSitebyEndCustomer40",
+   "behavior": "End Customer 를 고르지 않으면 End Customer 목록 전체 기준. 40 은 End Customer 와 관계없음"
+  },
+  {
+   "place": "기본",
+   "name": "Project",
+   "type": "입력, 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "프로젝트 팝업",
+   "behavior": "쉼표로 나눠 입력. PROJECT_CODE, PROJECT_NAME 부분 일치. 40 은 입력과 팝업 잠금"
+  },
+  {
+   "place": "기본",
+   "name": "Model/Nickname",
+   "type": "입력, 팝업",
+   "required": false,
+   "default": "빈 값",
+   "source": "모델 팝업",
+   "behavior": "쉼표로 나눠 입력. ITEM_ID 부분 일치"
+  },
+  {
+   "place": "기본",
+   "name": "Customer PJT",
+   "type": "입력",
+   "required": false,
+   "default": "빈 값",
+   "source": "직접 입력",
+   "behavior": "쉼표로 나눠 입력. CUSTOMER_PROJECT_CODE 부분 일치"
+  },
+  {
+   "place": "기본",
+   "name": "Customer Model",
+   "type": "입력",
+   "required": false,
+   "default": "빈 값",
+   "source": "직접 입력",
+   "behavior": "쉼표로 나눠 입력. CUSTOMER_MODEL 부분 일치"
+  },
+  {
+   "place": "펼침",
+   "name": "Active",
+   "type": "콤보(단일)",
+   "required": false,
+   "default": "Y",
+   "source": "YesOrNo",
+   "behavior": "ALL, Y, N. VALID_YN 일치"
+  }
+ ],
+ "functions": [
+  {
+   "category": "화면 열림",
+   "name": "화면 열기",
+   "trigger": "메뉴 선택",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "세션 Division 을 Div 에 넣음. 권한 목록에 없으면 목록 첫 값을 넣음",
+    "Div 기준 컬럼 메타 customerModelMapping 을 받아 그리드를 만듦",
+    "Condition 으로 저장해 둔 조회 조건이 있으면 넣음",
+    "버튼 권한으로 Insert, Delete, Save 를 표시함"
+   ],
+   "proc": [],
+   "result": [
+    "자동 조회 없음"
+   ],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "조회",
+   "name": "Div 변경",
+   "trigger": "Div 콤보 선택",
+   "when": "",
+   "checks": [
+    {
+     "cond": "저장 안 한 변경이 있음",
+     "action": "확인하면 변경을 버리고 바꿈. 취소하면 Div 를 그대로 둠",
+     "msg": [
+      "MSG00704"
+     ]
+    }
+   ],
+   "steps": [
+    "Div 를 바꾸고 하위 조건 8개를 초기값으로 되돌림",
+    "조회 결과와 저장 안 한 행을 비움",
+    "바꾼 Div 로 컬럼 메타를 다시 받음"
+   ],
+   "proc": [],
+   "result": [
+    "그리드가 빈 상태가 됨"
+   ],
+   "diff": "40 은 Project 조건 잠금",
+   "ids": [
+    "TE002"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회 조건 입력",
+   "trigger": "Team, End Customer, Sales Site, 입력 조건, Active 변경",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Team 은 End Customer, Sales Site, 입력 조건 4개, Active 를 초기값으로 되돌림",
+    "End Customer 는 Sales Site 를 ALL 로 되돌림",
+    "End Customer, Sales Site 목록은 앞 조건이 바뀔 때 다시 조회함"
+   ],
+   "proc": [],
+   "result": [
+    "Search 를 누를 때까지 그리드는 그대로임"
+   ],
+   "diff": "",
+   "ids": [
+    "TE003",
+    "TE004"
+   ]
+  },
+  {
+   "category": "조회",
+   "name": "조회",
+   "trigger": "Search(F5)",
+   "when": "",
+   "checks": [
+    {
+     "cond": "저장 안 한 변경이 있음",
+     "action": "확인하면 변경을 버리고 조회함",
+     "msg": [
+      "MSG00704"
+     ]
+    },
+    {
+     "cond": "조회 프로그램 오류",
+     "action": "SCM_SYS_LOG_BATCH 에 남기고 오류를 돌려줌",
+     "ids": [
+      "TR002"
+     ]
+    }
+   ],
+   "steps": [
+    "조회 조건 9개를 보냄",
+    "GET_ADMIN_GROUP 공통 코드로 관리자 그룹인지 정함",
+    "SCM_ADM_USER_MNU_EDIT_AUTH_V 에 있는 Division 행만 남김",
+    "Sales Site 는 SITE_TYPE SALES, VALID_YN Y 인 행만 조회함",
+    "SCM_MST_SITE_ITEM 의 DEPT_ID 로 Team 을 붙임",
+    "Project 이름은 PROJECT_VER_SEQ 가 가장 큰 행에서 가져옴",
+    "Div, 상위 부서, End Customer, Sales Site, PJT Code 순으로 정렬함"
+   ],
+   "proc": [
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA"
+   ],
+   "result": [
+    "그리드와 총 건수가 바뀜. 같은 값은 병합함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE001",
+    "TB004"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "조회 조건 Project 팝업",
+   "trigger": "Project 돋보기, 칸 더블클릭",
+   "when": "Div 가 40 이 아님",
+   "checks": [],
+   "steps": [
+    "현재 조회 조건을 넘겨 프로젝트 팝업을 엶",
+    "고른 PROJECT_CODE 를 쉼표로 이어 Project 에 넣음"
+   ],
+   "proc": [],
+   "result": [],
+   "diff": "40 은 열리지 않음",
+   "ids": [
+    "TE005",
+    "TE006"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "조회 조건 Model 팝업",
+   "trigger": "Model/Nickname 돋보기, 칸 더블클릭",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "현재 조회 조건을 넘겨 모델 팝업을 엶",
+    "고른 ITEM_ID 를 쉼표로 이어 Model/Nickname 에 넣음"
+   ],
+   "proc": [],
+   "result": [],
+   "diff": "",
+   "ids": [
+    "TE007",
+    "TE008"
+   ]
+  },
+  {
+   "category": "팝업",
+   "name": "그리드 PJT Code, Model 팝업",
+   "trigger": "PJT Code, Model 셀 더블클릭",
+   "when": "SAVE 권한이 있고 입력할 수 있는 칸",
+   "checks": [],
+   "steps": [
+    "PJT Code 는 프로젝트 팝업, Model 은 모델 팝업을 엶",
+    "행의 Div, Team, End Customer, Sales Site, PJT Code 를 넘김. 빈 Team 등은 ALL",
+    "모델 팝업에는 행의 Active, Model 도 넘김",
+    "PJT 를 고르면 PJT Code, PJT 를 넣고 Model, Model Type, Model Name 을 비움",
+    "Model 을 고르면 Model, Model Type, Model Name 을 넣음"
+   ],
+   "proc": [],
+   "result": [
+    "행에 변경 표시가 됨"
+   ],
+   "diff": "컬럼 메타 ATTRIBUTE1 목록 밖 Division 은 프로젝트 팝업을 열지 않음",
+   "ids": [
+    "TE014"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "PJT Code 입력 제한",
+   "trigger": "PJT Code 셀 편집 시작, 셀 표시",
+   "when": "컬럼 메타에 PROJECT_CODE 가 있음",
+   "checks": [],
+   "steps": [
+    "컬럼 메타 ATTRIBUTE1 의 Division 목록과 행의 Div 를 비교함",
+    "목록에 없으면 편집을 막고 노란색과 팝업 표시를 지움",
+    "목록이 비어 있으면 막지 않음"
+   ],
+   "proc": [],
+   "result": [],
+   "diff": "40 은 컬럼이 없음",
+   "ids": []
+  },
+  {
+   "category": "입력, 편집",
+   "name": "Model Type 별 Convert Qty 잠금",
+   "trigger": "Convert Qty 셀 편집 시작, 셀 표시",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Model Type 에 MODULE 이 있으면 Convert Qty(Cell) 을 잠금",
+    "CELL 이 있으면 3개를 입력함",
+    "PACK 이 있으면 Convert Qty(Module), Convert Qty(Cell) 을 잠금",
+    "그 밖의 값은 3개를 입력함"
+   ],
+   "proc": [],
+   "result": [
+    "잠긴 칸은 회색. 잠겨도 수량은 유지함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE010",
+    "TE011"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "Convert Qty 음수 처리",
+   "trigger": "Convert Qty 입력, 붙여넣기",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "0 보다 작은 값을 0 으로 바꿈",
+    "원래 값과 비교해 변경 표시를 다시 정함"
+   ],
+   "proc": [],
+   "result": [],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "입력, 편집",
+   "name": "Team 콤보 목록",
+   "trigger": "Team 셀 표시, 신규 행 Team 선택",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "컬럼 메타 콤보와 TeambyDivision 목록을 합쳐 이름을 보여줌",
+    "신규 행은 TeambyDivision 목록에서 고름. 목록이 비면 컬럼 메타 콤보를 보여줌",
+    "컬럼을 다시 그려도 합친 목록을 다시 붙임"
+   ],
+   "proc": [],
+   "result": [],
+   "diff": "",
+   "ids": [
+    "TE009"
+   ]
+  },
+  {
+   "category": "입력, 편집",
+   "name": "상위 셀 변경 때 하위 셀 비우기",
+   "trigger": "Team, End Customer, Sales Site, PJT Code 입력, 붙여넣기",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "Team 은 End Customer, Sales Site, PJT Code, PJT, Model, Model Type, Model Name 을 비움",
+    "End Customer 는 Sales Site 부터 Model Name 까지 비움",
+    "Sales Site 는 PJT Code 부터 Model Name 까지 비움",
+    "PJT Code 는 PJT, Model, Model Type, Model Name 을 비움"
+   ],
+   "proc": [],
+   "result": [
+    "비운 칸은 변경 표시를 다시 정함"
+   ],
+   "diff": "",
+   "ids": [
+    "TE012",
+    "TE013"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 추가",
+   "trigger": "Insert(F8) 버튼",
+   "when": "버튼 권한 INSERT, 그리드 입력 가능",
+   "checks": [],
+   "steps": [
+    "커서 위치에 신규 행을 넣음",
+    "Div 는 조회 조건 Div, Active 는 Y",
+    "Convert Qty 3개와 KW/h 는 0"
+   ],
+   "proc": [],
+   "result": [
+    "신규 행은 병합하지 않음. 조회 전에도 추가할 수 있음"
+   ],
+   "diff": "",
+   "ids": [
+    "TB002"
+   ]
+  },
+  {
+   "category": "행 추가, 삭제",
+   "name": "행 삭제",
+   "trigger": "Delete(F9) 버튼",
+   "when": "버튼 권한 DELETE, 선택한 행",
+   "checks": [],
+   "steps": [
+    "선택한 행 중 신규 행을 지움",
+    "저장된 행은 그대로 둠"
+   ],
+   "proc": [],
+   "result": [
+    "저장된 연결은 Active N 으로 바꿔 관리함"
+   ],
+   "diff": "",
+   "ids": [
+    "TB001"
+   ]
+  },
+  {
+   "category": "저장",
+   "name": "저장",
+   "trigger": "Save(F7) 버튼",
+   "when": "버튼 권한 SAVE",
+   "checks": [
+    {
+     "cond": "신규, 수정 행이 없음",
+     "action": "저장하지 않음",
+     "msg": [
+      "MSG00004"
+     ]
+    },
+    {
+     "cond": "키 4개가 같은 행이 있음",
+     "action": "키 이름과 값을 보이고 저장을 멈춤",
+     "ids": [
+      "TM001"
+     ]
+    },
+    {
+     "cond": "중복 확인 조회가 실패함",
+     "action": "저장을 멈춤",
+     "ids": [
+      "TM002"
+     ]
+    },
+    {
+     "cond": "필수 컬럼이 비어 있음",
+     "action": "첫 컬럼 제목을 알리고 저장을 멈춤",
+     "msg": [
+      "MSG00429"
+     ]
+    },
+    {
+     "cond": "저장, 이력 프로그램 오류",
+     "action": "SCM_SYS_LOG_BATCH 에 남기고 오류를 돌려줌",
+     "ids": [
+      "TR001",
+      "TR003"
+     ]
+    },
+    {
+     "cond": "저장 성공",
+     "action": "성공 문구를 보이고 다시 조회함",
+     "msg": [
+      "MSG00002"
+     ]
+    }
+   ],
+   "steps": [
+    "편집 중인 칸을 마치고 신규 행과 수정 행을 모음",
+    "신규 행의 키 4개를 그리드 안 다른 행과 비교함",
+    "신규 행마다 조회 프로그램을 불러 저장된 행과 키 4개를 비교함. Active 는 ALL",
+    "키는 대문자로 바꾸고 앞뒤 빈칸을 뺀 값으로 비교함",
+    "키 4개 중 빈 값이 있으면 중복 비교에서 뺌",
+    "입력 구분 M, IM 컬럼의 빈 값을 확인함",
+    "바뀐 행을 서버로 보내고 저장 프로그램이 ^ 로 이은 값을 행별로 나눔",
+    "I 는 같은 키 행을 지우고 추가함. M 은 키 4개로 찾아 수정함",
+    "행마다 DM_MST_CUSTOMER_MODEL_H 에 이력을 추가함",
+    "끝에서 한 번에 확정함. 오류가 나면 전체를 되돌림"
+   ],
+   "proc": [
+    "PKG_DMF0006.P_PR_DM_MST_SAVE_CUSTOMER_MODEL_MAPPING_DATA",
+    "PKG_DMF0006.P_DMF0006_GET_CUSTOMER_MODEL_MAPPING_DATA"
+   ],
+   "result": [
+    "저장한 값과 Update Date, Update By 가 조회됨"
+   ],
+   "diff": "40 은 PJT Code 컬럼이 없어 필수 확인을 하지 않음",
+   "ids": [
+    "TB003"
+   ]
+  },
+  {
+   "category": "엑셀",
+   "name": "엑셀 다운로드",
+   "trigger": "Excel 버튼",
+   "when": "",
+   "checks": [],
+   "steps": [
+    "그리드를 Customer-Model-Mapping 과 시각을 붙인 파일로 내려받음"
+   ],
+   "proc": [],
+   "result": [],
+   "diff": "",
+   "ids": []
+  },
+  {
+   "category": "화면 공통",
+   "name": "공통 버튼",
+   "trigger": "Sort, Filter, Condition, Reset Condition, Search Area",
+   "when": "",
+   "checks": [
+    {
+     "cond": "Condition 저장 성공",
+     "action": "저장했다고 알림",
+     "msg": [
+      "MSG00010"
+     ]
+    },
+    {
+     "cond": "Reset Condition 을 누름",
+     "action": "확인하면 저장된 조건을 지움",
+     "msg": [
+      "MSG00009"
+     ]
+    }
+   ],
+   "steps": [
+    "Sort, Filter 는 그리드에 적용함",
+    "Condition 은 조회 조건을 사용자별로 저장함",
+    "Reset Condition 은 저장된 조회 조건을 지움",
+    "Search Area 는 조회 조건 영역을 접고 펼침"
+   ],
+   "proc": [],
+   "result": [
+    "Reset Condition 뒤 화면의 조건과 그리드는 그대로임"
+   ],
+   "diff": "",
+   "ids": []
+  }
+ ],
+ "excluded": {},
+ "grids": {
+  "customerModelMapping": {
+   "title": "Customer Model Mapping",
+   "summary": [
+    "행 1건 = Division, Customer PJT, Customer Model, Sales Site 조합",
+    "컬럼 19개 중 18개 표시. AUTHORITY_YN 은 숨김",
+    "같은 값은 병합함. 신규 행은 병합하지 않음",
+    "SAVE 권한이 없으면 그리드 전체 잠금",
+    "40 은 PROJECT_CODE, PROJECT_NAME 이 없음",
+    "82 는 CUSTOMER_MODEL 이 없음"
+   ],
+   "groups": [
+    {
+     "name": "키",
+     "edit": "신규 행만 입력. Div 는 조회 전용",
+     "columns": [
+      "DIVISION_ID",
+      "SCM_SITE_ID",
+      "CUSTOMER_PROJECT_CODE",
+      "CUSTOMER_MODEL"
+     ],
+     "rule": "저장 키 4개. 신규 행에서 필수"
+    },
+    {
+     "name": "담당, 고객",
+     "edit": "신규 행만 입력",
+     "columns": [
+      "DEPT_ID",
+      "END_CUSTOMER"
+     ],
+     "rule": "Sales Site 를 좁히는 값. 저장하지 않음"
+    },
+    {
+     "name": "PJT",
+     "edit": "PJT Code 입력, PJT 조회 전용",
+     "columns": [
+      "PROJECT_CODE",
+      "PROJECT_NAME"
+     ],
+     "rule": "직접 입력하면 Model 을 비움"
+    },
+    {
+     "name": "Model",
+     "edit": "Model 입력, 나머지 조회 전용",
+     "columns": [
+      "ITEM_ID",
+      "ITEM_CLASS_NAME",
+      "ITEM_NAME",
+      "CAPACITY"
+     ],
+     "rule": "모델 팝업에서 고르면 Model Type, Model Name 이 함께 바뀜"
+    },
+    {
+     "name": "환산 수량",
+     "edit": "Model Type 에 따라 입력",
+     "columns": [
+      "CONVERT_QTY_PACK",
+      "CONVERT_QTY_MODULE",
+      "CONVERT_QTY_CELL"
+     ],
+     "rule": "신규 행 초기값 0. 음수는 0 으로 바꿈"
+    },
+    {
+     "name": "사용 여부",
+     "edit": "입력, 필수",
+     "columns": [
+      "VALID_YN"
+     ],
+     "rule": "신규 행 초기값 Y. 저장된 행은 N 으로 바꿔 사용을 끝냄"
+    },
+    {
+     "name": "이력",
+     "edit": "조회 전용",
+     "columns": [
+      "LAST_UPDATE_DATE",
+      "LAST_UPDATED_BY"
+     ],
+     "rule": "저장 프로그램이 저장 시각과 로그인 사용자를 넣음"
+    }
+   ],
+   "notes": {
+    "DIVISION_ID": "신규 행은 조회 조건 Div 값",
+    "DEPT_ID": "SCM_MST_SITE_ITEM 의 DEPT_ID 로 조회함",
+    "END_CUSTOMER": "SCM_MST_SITE 의 END_CUSTOMER 로 조회함",
+    "SCM_SITE_ID": "좁힘 기준은 DIVISION_ID, END_CUSTOMER",
+    "CUSTOMER_MODEL": "컬럼 메타 DIVISION_ID 목록에 82 가 없음",
+    "PROJECT_CODE": "필수. 컬럼 메타 ATTRIBUTE1 목록 밖 Division 은 입력과 팝업 잠금",
+    "ITEM_ID": "필수. 더블클릭하면 모델 팝업",
+    "CAPACITY": "조회 프로그램이 0 을 돌려줌",
+    "CONVERT_QTY_MODULE": "Model Type 이 PACK 이면 잠금",
+    "CONVERT_QTY_CELL": "Model Type 이 MODULE, PACK 이면 잠금"
+   },
+   "unused": ""
+  }
+ }
+}

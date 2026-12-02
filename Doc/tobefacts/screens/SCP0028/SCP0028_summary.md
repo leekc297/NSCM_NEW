@@ -16,7 +16,7 @@
 | features/shipping/src/pages/shipment-lot-size/shipment-lot-size.constants.ts | constants | 187 |
 | features/shipping/src/pages/shipment-lot-size/shipment-lot-size.types.ts | types | 26 |
 | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.module.scss | style | 12 |
-| features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | page | 407 |
+| features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | page | 421 |
 | features/shipping/src/pages/shipment-lot-size/useShipmentLotSizeStore.ts | store | 175 |
 | features/shipping/src/pages/shipment-lot-size/utils/shipmentLotSize.columns.ts | util | 40 |
 | features/shipping/src/pages/shipment-lot-size/utils/shipmentLotSize.derive.ts | util | 34 |
@@ -30,7 +30,7 @@
 | (useTabComboQueries) | hook | 2 | Y | ShipmentLotSizeBatchModal.tsx:79 ShipmentLotSizeForm.tsx:54 |
 | SCP0028/popup//call-proc | hook | 1 | Y | ShipmentLotSizeBatchModal.tsx:96 |
 | SCP0028/main//call-proc | hook | 1 | Y | ShipmentLotSize.tsx:85 |
-| /SCP0028/main/INSERT/call-proc | http | 1 | Y | ShipmentLotSize.tsx:215 |
+| /SCP0028/main/INSERT/call-proc | http | 1 | Y | ShipmentLotSize.tsx:230 |
 | /admin/menu/SCP0028/column | http | 1 | Y | useShipmentLotSizeStore.ts:130 |
 | /admin/menu/SCP0028/search-conditions | http | 1 | Y | useShipmentLotSizeStore.ts:151 |
 | /SCP0028/main/SAVE/call-proc | http | 1 | Y | shipmentLotSize.saveRequest.ts:78 |
@@ -69,11 +69,11 @@
 | g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-lot-size/components/ShipmentLotSizeGrid.tsx | 104 |
 | g | updatedLayout | applyMerge | addHandler | features/shipping/src/pages/shipment-lot-size/components/ShipmentLotSizeGrid.tsx | 117 |
 | DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-lot-size/components/ShipmentLotSizeGrid.tsx | 145 |
-| ShipmentLotSizeForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 321 |
-| ShipmentLotSizeForm | onItemSearch | <arrow> setItemModalOpen | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 322 |
-| ShipmentLotSizeGrid | onFocus | <arrow>  | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 358 |
-| ShipmentLotSizeBatchModal | onClose | <arrow> setBatchMode | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 399 |
-| ShipmentLotSizeBatchModal | onConfirm | <arrow> handleBatchDeleteConfirm,handleBatchInputConfirm | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 400 |
+| ShipmentLotSizeForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 335 |
+| ShipmentLotSizeForm | onItemSearch | <arrow> setItemModalOpen | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 335 |
+| ShipmentLotSizeGrid | onFocus | <arrow>  | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 370 |
+| ShipmentLotSizeBatchModal | onClose | <arrow> setBatchMode | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 411 |
+| ShipmentLotSizeBatchModal | onConfirm | <arrow> handleBatchDeleteConfirm,handleBatchInputConfirm | jsx | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 412 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -147,7 +147,7 @@
 | kind | snippet | file | line |
 |---|---|---|---|
 | code | AS-IS `if (action_flag=="D") { if (GMessageBox("MSG00016") != Yes) return; }` (cs:362~364). | features/shipping/src/pages/shipment-lot-size/components/modals/ShipmentLotSizeBatchModal.tsx | 202 |
-| jsx | 저장검증 3종(design 03 §4.3): LOT<INC / 0값 (클라) → 통과 후 메타 필수검증(saveWithValidation) → SAVE. | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 191 |
+| jsx | 저장검증 3종(design 03 §4.3): LOT<INC / 0값 (클라) → 통과 후 메타 필수검증(saveWithValidation) → SAVE. | features/shipping/src/pages/shipment-lot-size/ShipmentLotSize.tsx | 206 |
 | endpoint | ui-dynamic-property-management — admin SCM_MST_SHEET_COLUMNS 동적 fetch(미등록 시 빈 배열 → constants | features/shipping/src/pages/shipment-lot-size/useShipmentLotSizeStore.ts | 21 |
 
 ## 10. __asis-mapping__.md 상태

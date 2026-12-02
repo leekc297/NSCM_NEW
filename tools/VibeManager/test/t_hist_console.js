@@ -2,7 +2,7 @@
 //   사용: node test/t_hist_console.js <VibeManager 폴더>
 'use strict';
 const Module = require('module'); const path = require('path'); const fs = require('fs'); const os = require('os');
-const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? {} : orig.call(this, r, ...a); };
+const VS = {}; const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? VS : orig.call(this, r, ...a); };
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const H = require(path.join(dir, 'history'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
@@ -31,6 +31,58 @@ const L = H.list(p); const base = f => (f || []).map(x => path.basename(x)).join
 chk('예전 단일 실행 = 시작 뒤 가장 가까운 자기 로그 1개(서버 로그, 다음 단계 로그 제외)', base(H.consoleLogs(p, L.find(x => x.dir === s1)).files) === '2026-11-24T10-00-01_wb1_1_a.log', base(H.consoleLogs(p, L.find(x => x.dir === s1)).files));
 chk('예전 체인 = 구간 안 단계 로그 전부', H.consoleLogs(p, L.find(x => x.dir === ch)).files.length === 4);
 chk('예전 AI 실행 = claude 로그', base(H.consoleLogs(p, L.find(x => x.dir === cl)).files) === '2026-11-24T10-00-06_claude_wb1.log');
+// 3-1) 2026-11-30 개선안 20261130104055_SELF_2(R282): 단독 Revision 창을 열어 만든 HTML 의 초점 코드를 모의 요소로 실행
+{ let msg = null; const wv = { html: '', onDidReceiveMessage: f => { msg = f; } };
+  VS.ViewColumn = { One: 1 }; VS.window = { createWebviewPanel: () => ({ webview: wv, onDidDispose() { }, reveal() { } }) };
+  H.open({ paths: () => p }); msg({ type: 'select', dir: d2 });
+  const js = (wv.html.match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('Revision 창 스크립트 구문', js && !syn, syn);
+  const i = js.indexOf('const fKey='); const seg = i < 0 ? '' : js.slice(i);
+  const mkEl = (sel, data, up) => { const e = { dataset: data, n: 0, id: '', matches: q => q === sel, closest: () => up, focus() { e.n++; } }; return e; };
+  const run = (els, st, hasFocus, active) => { const ev = {}; const body = {}; const state = { v: st };
+    const document = { body, activeElement: active || body, hasFocus: () => hasFocus, addEventListener: (k, f) => { ev[k] = f; }, querySelectorAll: () => els };
+    new Function('vscode', 'document', 'window', 'SEL', seg)({ getState: () => state.v, setState: v => { state.v = v; } }, document, { addEventListener: (k, f) => { ev['w_' + k] = f; } }, d2); return { ev, state }; };
+  const mk6 = () => { const a = mkEl('.it', { dir: d1 }), b = mkEl('.it', { dir: d2 }); return [a, b, mkEl('a.wb', { wb: 'DMF0082' }, b), mkEl('.f', { file: 'db/x.sql' }), mkEl('.live', { file: 'db/x.sql' }), mkEl('.tabs button[data-m]', { m: 'date' })]; };
+  const back = []; let keep = true;
+  for (let k = 0; seg && k < 6; k++) { const r = run(mk6(), { q: 'a', lw: 300, collapsed: false }, true); r.ev.focusin({ target: mk6()[k] }); const s = r.state.v; keep = keep && s.q === 'a' && s.lw === 300 && s.collapsed === false; const n = mk6(); run(n, s, true); back.push(n.map(x => x.n).join('')); }
+  chk('R282 다시 그린 뒤 같은 행, 링크, 파일, 단추 1곳에만 초점', back.join() === '100000,010000,001000,000100,000010,000001', back.join());
+  chk('R282 setState 의 q, lw, collapsed 유지', !!seg && keep);
+  if (seg) { const n = mk6(); const r = run(n, { focus: 'it|' + d2 }, false); const n0 = n[1].n; r.ev.w_focus(); chk('R282 창에 초점이 없으면 초점이 돌아올 때 되돌림', n0 === 0 && n[1].n === 1);
+    const n2 = mk6(); run(n2, { focus: 'it|' + d2 }, true, {}); chk('R282 다른 요소에 초점이 있으면 옮기지 않음', n2.every(x => x.n === 0)); }
+}
+// 3-2) 2026-12-02 개선안 20261130173531_SELF(R311): 진행 중 행 경과, 목록 위치
+{ const g = H.begin(p, 'DMF0082', 'S1.run', 'x', 'none', { label: '도는 실행' }); const cut = old('chain_cut', '2026-11-24T09:00:00+09:00', null, null);
+  const rowOf = (h, d) => (h.split('<div class="hit').find(x => x.slice(0, x.indexOf('>')).includes(`data-dir="${d}"`)) || '').split('</div>')[0]; // 행 뒤(끼워 넣은 코드) 제외
+  const cutRow = () => rowOf(H.innerHtml(p, 'date', '', 'all', 'task'), cut);
+  const h = H.innerHtml(p, 'date', g, 'all', 'task');
+  chk('R311 도는 행 = 경과(data-t0)와 data-live', /data-live="1"/.test(rowOf(h, g)) && /class="el" data-t0="\d+"/.test(rowOf(h, g)) && /\(진행중, 경과/.test(h));
+  chk('R311 끊긴 행 = 미종료, 경과 없음', /미종료/.test(cutRow()) && !/data-t0|data-live/.test(cutRow()));
+  const pd = path.join(vibeDir, 'orch', 'chain_progress'); fs.mkdirSync(pd, { recursive: true }); const pf = path.join(pd, 'X_1.json'); const rec = { runId: 'X_1', screen: 'X', job: '', startedAt: '2026-11-24T09:00:00+09:00', ownerPid: process.ppid };
+  fs.writeFileSync(pf, JSON.stringify(rec)); chk('R311 다른 창이 돌리는 체인 = 경과', /data-live/.test(cutRow()) && /data-t0/.test(cutRow()));
+  fs.writeFileSync(pf, JSON.stringify(Object.assign({ interruptedAt: 'x' }, rec))); chk('R311 끊김 기록(interruptedAt) = 경과 없음', !/data-live|data-t0/.test(cutRow()));
+  fs.writeFileSync(pf, JSON.stringify(Object.assign({}, rec, { ownerPid: 99999999 }))); chk('R311 주인 프로세스 없음 = 경과 없음', !/data-live|data-t0/.test(cutRow())); fs.unlinkSync(pf);
+  H.finish(p, g, 0); chk('R311 끝난 행 = 경과 멈춤', !/data-live|data-t0/.test(rowOf(H.innerHtml(p, 'date', '', 'all', 'task'), g)));
+  // 단독 Revision 창: 도는 스냅샷 이력의 경과와 1초 갱신 코드
+  { const wv = { html: '' }; let msg = null; VS.window = { createWebviewPanel: () => ({ webview: Object.assign(wv, { onDidReceiveMessage: f => { msg = f; } }), onDidDispose() { }, reveal() { } }) };
+    const g2 = H.begin(p, 'DMF0082', 'S5.pkg', 'x', 'pkg', {}); const src = fs.readFileSync(path.join(dir, 'history.js'), 'utf8');
+    delete require.cache[require.resolve(path.join(dir, 'history'))]; const H2 = require(path.join(dir, 'history')); const g3 = H2.begin(p, 'DMF0082', 'S5.pkg', 'y', 'pkg', {}); H2.open({ paths: () => p });
+    const rw = d => wv.html.split('<div class="it').find(x => x.slice(0, x.indexOf('>')).includes(`data-dir="${d}"`)) || '';
+    chk('R311 Revision 창 도는 행 = 경과, 창을 다시 로드하기 전 행 = 미종료', /data-live/.test(rw(g3)) && /data-t0/.test(rw(g3)) && /미종료/.test(rw(g2)) && !/data-t0/.test(rw(g2)) && !!msg);
+    const js = (wv.html.match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('R311 Revision 창 스크립트 구문, 1초 갱신', js && !syn && js.includes('setInterval(histTick,1000)') && src.length > 0, syn);
+    H2.finish(p, g3, 0); H.finish(p, g2, 0); }
+  // Workbench 조각에 끼워 넣은 코드(onerror)를 모의 요소로 실행
+  const code = ((h.match(/onerror="([^"]*)"/) || [])[1] || '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+  const el = { dataset: { t0: String(Date.now() - 65000) }, textContent: '' }; const ticks = []; const win = {};
+  const draw = (dirs, o) => { const L = Object.assign({ isConnected: true, clientHeight: 100, scrollTop: 0, on: null, addEventListener: (k, f) => { L.on = f; }, getBoundingClientRect: () => ({ top: 0, bottom: 100 }) }, o);
+    const rows = dirs.map(([d, y, hid]) => ({ dataset: { dir: d }, getClientRects: () => (hid ? [] : [1]), getBoundingClientRect: () => ({ top: y - L.scrollTop, bottom: y + 20 - L.scrollTop }) })); L.querySelectorAll = () => rows;
+    const img = { dataset: { k: 'task|date|all' }, closest: () => ({ querySelector: () => L }) };
+    new Function('window', 'document', 'setInterval', 'clearInterval', code).call(img, win, { querySelectorAll: () => [el] }, (x, ms) => { ticks.push([x, ms]); return ticks.length; }, () => { }); return L; };
+  let L2 = draw([['a', 500]]); chk('R311 새 진행 중 행 = 보이게 옮김', L2.scrollTop === 420, L2.scrollTop);
+  chk('R311 1초 갱신 타이머 1개', ticks.length === 1 && ticks[0][1] === 1000); ticks[0][0](); chk('R311 경과 글 갱신', el.textContent === '1분 5초', el.textContent);
+  L2.scrollTop = 37; L2.on(); L2 = draw([['a', 500]]); chk('R311 같은 행만 있으면 scrollTop 복원, 타이머 그대로', L2.scrollTop === 37 && ticks.length === 1, L2.scrollTop);
+  L2 = draw([]); chk('R311 행이 끝나도 scrollTop 복원', L2.scrollTop === 37); L2 = draw([['h', 900, true]]); chk('R311 걸러져 숨은 행으로는 옮기지 않음', L2.scrollTop === 37);
+  L2 = draw([['b', 5]]); chk('R311 위쪽 새 행으로 옮김', L2.scrollTop === 5, L2.scrollTop);
+  L2 = draw([['c', 300]], { clientHeight: 0 }); const n0 = L2.scrollTop; L2.clientHeight = 100; ticks[ticks.length - 1][0](); chk('R311 숨은 탭 = 보일 때 옮김', n0 === 0 && L2.scrollTop === 220, L2.scrollTop);
+}
 // 4) workbench 연결(소스 확인)
 const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('workbench: spawnStream 이 로그를 실행, 체인 이력에 연결', /for \(const hd of \[opts && opts\.hist, this\._chainHist\]\) if \(hd\) history\.addLog\(hd, logF\)/.test(wb) && /hist: hdir \}, 'task', task\.title\)/.test(wb));

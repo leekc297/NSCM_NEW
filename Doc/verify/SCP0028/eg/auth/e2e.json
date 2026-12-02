@@ -544,6 +544,310 @@
   }
  },
  {
+  "eg": "EG022",
+  "screen": "SCP0028",
+  "target": "Measure 버튼",
+  "ctx": "전체 Div",
+  "result": "NA",
+  "expected": "Measure 버튼",
+  "actual": "버튼·설정 창 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG402",
+  "screen": "SCP0028",
+  "target": "Measure 버튼",
+  "ctx": "전체 Div",
+  "result": "NA",
+  "expected": "Measure 버튼",
+  "actual": "버튼·설정 창 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG160",
+  "screen": "SCP0028",
+  "target": "Column 버튼",
+  "ctx": "전체 Div",
+  "result": "NA",
+  "expected": "Column Setting 버튼",
+  "actual": "버튼·설정 창 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG109",
+  "screen": "SCP0028",
+  "target": "Insert 그룹 차단",
+  "ctx": "SCP0028",
+  "result": "NA",
+  "expected": "AS-IS Insert GROUP 분기",
+  "actual": "InsertButton·InsertRow 경로에 GROUP guard MESSAGE 없음",
+  "asis": "facts_auth",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG373",
+  "screen": "SCP0028",
+  "target": "Insert 차단 메시지",
+  "ctx": "SCP0028",
+  "result": "NA",
+  "expected": "AS-IS Insert GROUP 분기",
+  "actual": "GROUP guard MESSAGE 없음",
+  "asis": "facts_auth",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG140",
+  "screen": "SCP0028",
+  "target": "병합 그룹 위 삽입",
+  "ctx": "병합 DIVISION_ID r0~35 · 선택 r1",
+  "result": "ERROR",
+  "expected": "신규행 ≤ 그룹 맨 위 r0 — GAPSELF-15",
+  "actual": "신규행 r-1 · 메시지 -",
+  "asis": "SCP0028_Shipment_Lot_Size.cs:202",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 1991,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG319",
+  "screen": "SCP0028",
+  "target": "병합 그룹 위 삽입",
+  "ctx": "병합 DIVISION_ID r0~35 · 선택 r1",
+  "result": "ERROR",
+  "expected": "신규행 ≤ 그룹 맨 위 r0 — GAPSELF-15",
+  "actual": "신규행 r-1 · 메시지 -",
+  "asis": "SCP0028_Shipment_Lot_Size.cs:202",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 1991,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG126",
+  "screen": "SCP0028",
+  "target": "Sort 유지 Insert",
+  "ctx": "정렬 OPERATION_GROUP_ID asc · 선택 r2",
+  "result": "ERROR",
+  "expected": "Insert 후 정렬 유지 — DM-32",
+  "actual": "정렬 전 OPERATION_GROUP_ID asc → 후 OPERATION_GROUP_ID asc · 신규행 r-1",
+  "asis": "SCP0028_Shipment_Lot_Size.cs:202",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 1991,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG377",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "AS-IS GROUP·행 값 잠금 규칙",
+  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
+  "asis": "edit_expect.csv",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG378",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "AS-IS GROUP·행 값 잠금 규칙",
+  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
+  "asis": "edit_expect.csv",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG124",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "AS-IS GROUP·행 값 잠금 규칙",
+  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
+  "asis": "edit_expect.csv",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG123",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "AS-IS GROUP·행 값 잠금 규칙",
+  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
+  "asis": "edit_expect.csv",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG113",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "GET_ADMIN_GROUP_MEASURE 행",
+  "actual": "이 메뉴 룩업 0행(SEGMENT2=SCP0028)",
+  "asis": "SCM_ADM_LOOKUP_MASTER_DETAIL",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG376",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "GET_ADMIN_GROUP_MEASURE 행",
+  "actual": "이 메뉴 룩업 0행(SEGMENT2=SCP0028)",
+  "asis": "SCM_ADM_LOOKUP_MASTER_DETAIL",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG067",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "전체",
+  "result": "NA",
+  "expected": "GET_ADMIN_GROUP_MEASURE 행",
+  "actual": "이 메뉴 룩업 0행(SEGMENT2=SCP0028)",
+  "asis": "SCM_ADM_LOOKUP_MASTER_DETAIL",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG315",
+  "screen": "SCP0028",
+  "target": "헤더 병합",
+  "ctx": "SCP0028",
+  "result": "NA",
+  "expected": "AS-IS ColumnHeaderSpan 문장",
+  "actual": "없음 · TO-BE 헤더 1행 병합 0개",
+  "asis": "facts_auth",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 1991,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG032",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "계정쌍",
+  "result": "NA",
+  "expected": "TITLESET_USER 보유·미보유 계정쌍",
+  "actual": "이 화면 칸 설정 없음: AS-IS SCM_MST_TITLESET_USER PROGRAM_ID=SCP0028 0행 · TO-BE 0행 · 화면 PKG 참조 0곳",
+  "asis": "SCM_MST_TITLESET_USER",
+  "note": "",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG395",
+  "screen": "SCP0028",
+  "target": "SCP0028",
+  "ctx": "저장 후 비움",
+  "result": "NA",
+  "expected": "Column 버튼",
+  "actual": "버튼 없음",
+  "asis": "",
+  "note": "",
+  "mctx": {
+   "calls": 1,
+   "rows": 1991,
+   "req": 0
+  }
+ },
+ {
+  "eg": "EG380",
+  "screen": "SCP0028",
+  "target": "무권한 첫 화면",
+  "ctx": "GUEST/-/GUEST",
+  "result": "FAIL",
+  "expected": "Auth Request(권한 신청) 화면 메인 — DM-247",
+  "actual": "URL /view/home · 안내창 'You are not authorized to NSCM. Apply for permission.' · 안내창 확인 뒤 URL /view/home · 본문 SCM 공급망관리시스템 Supply Chain Management system Demand Authority KOR G Guest Home Close others",
+  "asis": "DM-247·GAP-475",
+  "note": "명부 GUEST 전용 계정 1",
+  "mctx": {
+   "calls": 0,
+   "rows": -1,
+   "req": 0
+  }
+ },
+ {
   "eg": "EG382",
   "screen": "SCP0028",
   "target": "메뉴 트리",
@@ -2156,294 +2460,6 @@
   "mctx": {
    "calls": 1,
    "rows": 141,
-   "req": 0
-  }
- },
- {
-  "eg": "EG022",
-  "screen": "SCP0028",
-  "target": "Measure 버튼",
-  "ctx": "전체 Div",
-  "result": "NA",
-  "expected": "Measure 버튼",
-  "actual": "버튼·설정 창 없음",
-  "asis": "",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG402",
-  "screen": "SCP0028",
-  "target": "Measure 버튼",
-  "ctx": "전체 Div",
-  "result": "NA",
-  "expected": "Measure 버튼",
-  "actual": "버튼·설정 창 없음",
-  "asis": "",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG160",
-  "screen": "SCP0028",
-  "target": "Column 버튼",
-  "ctx": "전체 Div",
-  "result": "NA",
-  "expected": "Column Setting 버튼",
-  "actual": "버튼·설정 창 없음",
-  "asis": "",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG109",
-  "screen": "SCP0028",
-  "target": "Insert 그룹 차단",
-  "ctx": "SCP0028",
-  "result": "NA",
-  "expected": "AS-IS Insert GROUP 분기",
-  "actual": "InsertButton·InsertRow 경로에 GROUP guard MESSAGE 없음",
-  "asis": "facts_auth",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG373",
-  "screen": "SCP0028",
-  "target": "Insert 차단 메시지",
-  "ctx": "SCP0028",
-  "result": "NA",
-  "expected": "AS-IS Insert GROUP 분기",
-  "actual": "GROUP guard MESSAGE 없음",
-  "asis": "facts_auth",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG140",
-  "screen": "SCP0028",
-  "target": "병합 그룹 위 삽입",
-  "ctx": "병합 DIVISION_ID r0~36 · 선택 r1",
-  "result": "ERROR",
-  "expected": "신규행 ≤ 그룹 맨 위 r0 — GAPSELF-15",
-  "actual": "신규행 r-1 · 메시지 -",
-  "asis": "SCP0028_Shipment_Lot_Size.cs:202",
-  "note": "",
-  "mctx": {
-   "calls": 1,
-   "rows": 1991,
-   "req": 0
-  }
- },
- {
-  "eg": "EG319",
-  "screen": "SCP0028",
-  "target": "병합 그룹 위 삽입",
-  "ctx": "병합 DIVISION_ID r0~36 · 선택 r1",
-  "result": "ERROR",
-  "expected": "신규행 ≤ 그룹 맨 위 r0 — GAPSELF-15",
-  "actual": "신규행 r-1 · 메시지 -",
-  "asis": "SCP0028_Shipment_Lot_Size.cs:202",
-  "note": "",
-  "mctx": {
-   "calls": 1,
-   "rows": 1991,
-   "req": 0
-  }
- },
- {
-  "eg": "EG126",
-  "screen": "SCP0028",
-  "target": "Sort 유지 Insert",
-  "ctx": "정렬 OPERATION_GROUP_ID asc · 선택 r2",
-  "result": "ERROR",
-  "expected": "Insert 후 정렬 유지 — DM-32",
-  "actual": "정렬 전 OPERATION_GROUP_ID asc → 후 OPERATION_GROUP_ID asc · 신규행 r-1",
-  "asis": "SCP0028_Shipment_Lot_Size.cs:202",
-  "note": "",
-  "mctx": {
-   "calls": 1,
-   "rows": 1991,
-   "req": 0
-  }
- },
- {
-  "eg": "EG377",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "AS-IS GROUP·행 값 잠금 규칙",
-  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
-  "asis": "edit_expect.csv",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG378",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "AS-IS GROUP·행 값 잠금 규칙",
-  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
-  "asis": "edit_expect.csv",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG124",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "AS-IS GROUP·행 값 잠금 규칙",
-  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
-  "asis": "edit_expect.csv",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG123",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "AS-IS GROUP·행 값 잠금 규칙",
-  "actual": "edit_expect 규칙 0건 중 GROUP·COL 조건 없음",
-  "asis": "edit_expect.csv",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG113",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "GET_ADMIN_GROUP_MEASURE 행",
-  "actual": "이 메뉴 룩업 0행(SEGMENT2=SCP0028)",
-  "asis": "SCM_ADM_LOOKUP_MASTER_DETAIL",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG376",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "GET_ADMIN_GROUP_MEASURE 행",
-  "actual": "이 메뉴 룩업 0행(SEGMENT2=SCP0028)",
-  "asis": "SCM_ADM_LOOKUP_MASTER_DETAIL",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG067",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "전체",
-  "result": "NA",
-  "expected": "GET_ADMIN_GROUP_MEASURE 행",
-  "actual": "이 메뉴 룩업 0행(SEGMENT2=SCP0028)",
-  "asis": "SCM_ADM_LOOKUP_MASTER_DETAIL",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG315",
-  "screen": "SCP0028",
-  "target": "헤더 병합",
-  "ctx": "SCP0028",
-  "result": "NA",
-  "expected": "AS-IS ColumnHeaderSpan 문장",
-  "actual": "없음 · TO-BE 헤더 1행 병합 0개",
-  "asis": "facts_auth",
-  "note": "",
-  "mctx": {
-   "calls": 1,
-   "rows": 1991,
-   "req": 0
-  }
- },
- {
-  "eg": "EG032",
-  "screen": "SCP0028",
-  "target": "SCP0028",
-  "ctx": "계정쌍",
-  "result": "NA",
-  "expected": "TITLESET_USER 보유·미보유 계정쌍",
-  "actual": "이 화면 칸 설정 없음: AS-IS SCM_MST_TITLESET_USER PROGRAM_ID=SCP0028 0행 · TO-BE 0행 · 화면 PKG 참조 0곳",
-  "asis": "SCM_MST_TITLESET_USER",
-  "note": "",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
-   "req": 0
-  }
- },
- {
-  "eg": "EG380",
-  "screen": "SCP0028",
-  "target": "무권한 첫 화면",
-  "ctx": "GUEST/-/GUEST",
-  "result": "FAIL",
-  "expected": "Auth Request(권한 신청) 화면 메인 — DM-247",
-  "actual": "URL /view/home · 안내창 'You are not authorized to NSCM. Apply for permission.' · 안내창 확인 뒤 URL /view/home · 본문 SCM 공급망관리시스템 Supply Chain Management system Demand Authority KOR G Guest Home Close others",
-  "asis": "DM-247·GAP-475",
-  "note": "명부 GUEST 전용 계정 1",
-  "mctx": {
-   "calls": 0,
-   "rows": -1,
    "req": 0
   }
  }

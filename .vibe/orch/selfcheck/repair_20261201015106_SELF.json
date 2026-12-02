@@ -1,0 +1,74 @@
+{
+ "proposal": {
+  "id": "20261201015106_SELF",
+  "title": "asis_live_screen.py 가 넘기는 --only 를 scen_input, scen_event, scen_values 가 읽지 않음",
+  "evidence": "tools/AsisLive/asis_live_screen.py:315 args + ['--only=' + rel]. asis_live_scen_input.py:164~165, asis_live_scen_event.py:156~157, asis_live_scen_values.py:181 에 --only 처리 없음. work_VERIFY_diag.json 추가 확인 후보 ②",
+  "targets": [
+   "tools/AsisLive/asis_live_scen_input.py",
+   "tools/AsisLive/asis_live_scen_event.py",
+   "tools/AsisLive/asis_live_scen_values.py"
+  ],
+  "before_after": "전: 동적 분기만 넘긴다는 주석과 달리 전체 분기를 실행. 후: --only 파일의 분기만 실행하고 파일이 없거나 비면 종전 동작을 하고 그 사실을 출력. 먼저 asis_live_screen.py 의 어느 단계가 세 도구에 --only 를 넘기는지 확인하고, 넘기지 않는 도구는 고치지 않음. 실행 대상이 줄어드는 변경이라 빠진 분기가 정적 판정 목록에 있는지 대조",
+  "verify": "런처를 띄우지 않는 계획 출력 시험: --only 지정 때 분기 수가 파일 행 수와 같은지 확인",
+  "sig": "asis_live_screen.py 가 넘기는 only 를 scen_input scen_event scen_values 가 읽지 않음",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261130_112040"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "plan_test.py(런처 잠금 함수를 False 로 바꿔 실행 직전에 멈춤, 4화면)와 all_screens.py(145화면, 메모리 분류)를 실행. 파일 행의 분기 집합과 실행 분기 집합이 같은 화면: values 145/145, event 143/145, input 17/145. event 2화면(SCP0046, SCP0104)은 목록에서 빠진 동적 분기 3건을 실행해서 다름. input 은 파일 행 2335 중 1980건이 도구의 진입 이벤트가 아니고, 목록에서 빠진 동적 분기 366건을 실행해서 다름. 제외한 분기는 input 111, event 139, values 1437건이고 이 중 정적 판정이 아닌 것은 0건. 런처 기동 없음."
+   }
+  ],
+  "changed_files": [
+   "tools/AsisLive/asis_live_scen_input.py",
+   "tools/AsisLive/asis_live_scen_event.py",
+   "tools/AsisLive/asis_live_scen_values.py"
+  ],
+  "verify_result": "반영 전(measure.py, 145화면): --only 를 읽지 않아 전체 실행 input 832, event 522, values 2627건. 반영 뒤(all_screens.py): input 721, event 383, values 1190건. plan_test.py 출력: 'DMF0042 목록 7건 = 실행 7 + 이 도구 대상 아님 0 · 목록 밖 106건 = 정적 판정이라 제외 106 + 정적 판정 목록에 없어 실행 0 · 실행 합계 7 / 전체 113'(values). 'DMF0042 목록 1건 = 실행 1 … 실행 합계 1 / 전체 2'(event). 'DMF0042 목록 6건 = 실행 1 + 이 도구 대상 아님 5 · 목록 밖 54건 … 실행 합계 54 / 전체 55'(input). 파일 없음(input)과 빈 파일(event, values)은 '전체 분기 실행' 출력. 저장 안전 기준 전체 유지 True(input). 세 파일 ast.parse 오류 0. 시각 2026-12-01 16:17:26(date 실행값)",
+  "note": "fail 은 런처 실행 오류가 아니라 단계별 목록 파일과 도구 대상의 차이. 개선안 문구(파일의 분기만 실행)와 다른 점: 목록에 없어도 scen_units.csv 에서 정적으로 판정되지 않은 분기는 실행함(동적 분기 369건 누락 방지). scen_units.csv 가 없으면 정적 근거가 없어 전체를 실행함. 값 도출 파일 scenario_values.csv 는 전체 행을 쓰고 실행할 값만 줄임. scenario_values_plan.json 은 --only 범위로 쓰임. 실제 런처 실행과 묶음 실행은 하지 않음.",
+  "followups": [
+   {
+    "title": "asis_live_screen.py 의 단계별 목록 정규식이 도구의 진입 이벤트와 다름",
+    "evidence": "asis_live_screen.py:169~176 RUN_KIND. input: 목록에서 빠진 동적 분기 366건(.Changed 269, _Changed 76, .EditChange 14, .CellChanged 3, ActiveSheetChanging 2, ActiveSheetChanged 2), 이 중 323건은 어느 단계 목록에도 없음. 목록에 있으나 도구 대상이 아닌 1980건(SHEET 축 1968, TextChanged 7, SelectionChanged 5). event: ClipboardPasting 2건(SCP0046), TopChange 1건(SCP0104). 2026-12-01 why.py 출력",
+    "targets": [
+     "tools/AsisLive/asis_live_screen.py"
+    ],
+    "before_after": "전: 목록이 도구 대상과 다르고 동적 분기 0건으로 판단된 단계는 런처를 띄우지 않음. 후: 목록을 도구의 진입 정규식으로 만듦",
+    "verify": "145화면에서 input, event 의 실행 분기 집합과 목록이 같은지 확인",
+    "rollback": "파일을 반영 전으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "asis_live_scen_run.py 가 --only 를 읽지 않음",
+    "evidence": "asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only 를 넘기지만 asis_live_scen_run.py 에는 --only 처리 없음(grep)",
+    "targets": [
+     "tools/AsisLive/asis_live_scen_run.py"
+    ],
+    "before_after": "전: 전체 분기를 실행. 후: 세 도구와 같은 기준(정적 판정 분기만 제외)으로 실행",
+    "verify": "런처 없는 계획 출력으로 제외 분기가 정적 판정 목록에 있는지 확인",
+    "rollback": "파일을 반영 전으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "10:27:50 VMO: 반영 시작",
+  "10:30:47 VMO: 반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201103044_SELF, 20261201103046_SELF",
+  "10:30:47 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전(10:28:36 m_only.py, 10:29:32 plan_only.py): --only 를 줘도 전체 분기 대상. 대상 input 65, event 4, values 114(4화면), --only 관련 출력 0줄. 반영 뒤(10:30:06 plan_only.py): '[DMF0042] --only 목록 1행 · 실행 분기 1 … 정적 판정으로 뺀 분기 1'(event), '--only 목록 7행 · 실행 분기 7 … 정적 판정으로 뺀 분기 106'(values), '--only · AI 편집만 되돌림(대상 파일 3개) · 1건씩 다시(실패로 세지 않음)",
+  "16:08:16 VMO 자동(게이트 통과 조건): 승인",
+  "16:14:59 VMO: 반영 전 게이트: 구문 검사 57개 파일 통과, 시험 149/149개 파일 통과(PASS 3124, FAIL 0), 정의 정합 통과 · 백업 태그 20261201_self1608",
+  "16:15:07 VMO: 반영 시작",
+  "16:17:58 VMO: 반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261201161755_SELF, 20261201161757_SELF",
+  "16:17:58 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 반영 전(measure.py, 145화면): --only 를 읽지 않아 전체 실행 input 832, event 522, values 2627건. 반영 뒤(all_screens.py): input 721, event 383, values 1190건. plan_test.py 출력: 'DMF0042 목록 7건 = 실행 7 + 이 도구 대상 아님 0 · 목록 밖 · 대상 파일 3개 복원(asis_live_scen_input.py AI 편집 4건만 되돌림(반영 전과 같음) / asis_live_scen_event.py AI 편집 4건만 되돌림(반영 전과 같음) / asis_live_scen_values.py AI 편집 10건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261201015106_SELF"
+}

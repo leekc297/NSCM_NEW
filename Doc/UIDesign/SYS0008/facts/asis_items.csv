@@ -1,0 +1,27 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,spdMain,GroupMenuAuth.spdMain,그리드,GroupMenuAuth:36
+AC002,C,spdMain_Sheet1,GroupMenuAuth.spdMain_Sheet1,그리드,GroupMenuAuth:37
+AC003,C,spdSub,GroupMenuAuth.spdSub,그리드,GroupMenuAuth:38
+AC004,C,spdSub_Sheet1,GroupMenuAuth.spdSub_Sheet1,그리드,GroupMenuAuth:39
+AE001,E,Form_Load,GroupMenuAuth.this Load,처리 함수 Form_Load,GroupMenuAuth..ctor:103
+AE002,E,SpdMain_CellDoubleClick,GroupMenuAuth.spdMain CellDoubleClick,처리 함수 SpdMain_CellDoubleClick,GroupMenuAuth..ctor:104
+AE003,E,SpdSub_CellClick,GroupMenuAuth.spdSub CellClick,처리 함수 SpdSub_CellClick,GroupMenuAuth..ctor:105
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,GroupMenuAuth.<field:dtYesOrNo>:58
+AS002,S,SystemManager.UP_FX_GetGroupInfoList,SystemManager.UP_FX_GetGroupInfoList,"SP UP_FX_GetGroupInfoList EXEC:UP_FX_GETGROUPINFOLIST, SELECT:TB_FX_GROUPINFO",GroupMenuAuth.FindData:264
+AS003,S,SystemManager.UP_FX_GetGroupMenuAuthList,SystemManager.UP_FX_GetGroupMenuAuthList,"SP UP_FX_GetGroupMenuAuthList EXEC:UP_FX_GETGROUPMENUAUTHLIST, SELECT:TB_FX_MENUITEMINFO, SELECT:TB_FX_PROGRAMINFO, SELECT:TB_FX_GROUPMENUAUTH",GroupMenuAuth.FindData:296
+AS004,S,SystemManager.UP_FX_SaveGroupMenuAuth,SystemManager.UP_FX_SaveGroupMenuAuth,"SP UP_FX_SaveGroupMenuAuth EXEC:UP_FX_SAVEGROUPMENUAUTH, MERGE:TB_FX_GROUPMENUAUTH",GroupMenuAuth.SaveData:448
+AS005,S,SystemManager.UP_FX_DeleteGroupMenuAuth,SystemManager.UP_FX_DeleteGroupMenuAuth,"SP UP_FX_DeleteGroupMenuAuth EXEC:UP_FX_DELETEGROUPMENUAUTH, DELETE:TB_FX_GROUPMENUAUTHEXTENSION, DELETE:TB_FX_GROUPMENUAUTH",GroupMenuAuth.SaveData:449
+AB001,B,FindButton,GroupMenuAuth.FindButton,LOCAL:32 GRID_INIT:28 CALL_LOCAL:15 BRANCH:11 DATA_OP:10 GRID_SET:9 ENDPOINT:8 CALL_EXT:8 EXPR:8 RETURN:6 FLAG:5 RESOURCE:2 GRID_BIND:2 GRID_LOCK:2 UI_MISC:2 FLOW:2 STATE_RESET:1,GroupMenuAuth.FindButton
+AB002,B,DeleteButton,GroupMenuAuth.DeleteButton,BRANCH:2 DATA_OP:1,GroupMenuAuth.DeleteButton
+AB003,B,EditButton,GroupMenuAuth.EditButton,GRID_LOCK:3 BRANCH:2 FLAG:1,GroupMenuAuth.EditButton
+AB004,B,SaveButton,GroupMenuAuth.SaveButton,LOCAL:34 GRID_INIT:28 DATA_OP:26 CALL_LOCAL:16 BRANCH:16 EXPR:14 CALL_EXT:11 ENDPOINT:10 GRID_SET:9 RETURN:8 FLOW:6 FLAG:5 UI_PROP:4 RESOURCE:3 STATE_RESET:2 MESSAGE:2 GRID_BIND:2 GRID_LOCK:2 UI_MISC:2,GroupMenuAuth.SaveButton
+AB005,B,OnShown,GroupMenuAuth.OnShown,LOCAL:25 CALL_LOCAL:13 BRANCH:9 DATA_OP:7 ENDPOINT:5 EXPR:5 CALL_EXT:5 RETURN:4 FLAG:4 GRID_SET:3 POPUP:2 RESOURCE:1 UI_MISC:1 FLOW:1,GroupMenuAuth.OnShown
+AP001,P,MenuItemInfoPopup,MenuItemInfoPopup,"if (fps.Name == ""spdSub"") ▸ if (siSub != null && siSub.IsLock(siSub.SheetName) == false)",GroupMenuAuth.InsertRow:477
+AM001,M,MSG00002,GroupMenuAuth.SaveData MSG00002,if (siSub != null && siSub.IsLock(siSub.SheetName) == false) ▸ if (siSub.SheetName == SpdSheet.shtSub) ▸ if (cnt > 0),GroupMenuAuth.SaveData:432
+AM002,M,MSG00004,GroupMenuAuth.SaveData MSG00004,if (siSub != null && siSub.IsLock(siSub.SheetName) == false) ▸ if (siSub.SheetName == SpdSheet.shtSub),GroupMenuAuth.SaveData:464
+AL001,L,EditButton.SwitchLock,GroupMenuAuth.EditButton siSub.SwitchLock(),"if (this.fps != null) ▸ if (fps.Name == ""spdSub"")",GroupMenuAuth.EditButton:235
+AL002,L,EditButton.LockColumn,"GroupMenuAuth.EditButton siSub.LockColumn(0, siSub.GetColumnIndex(DefColumns.Title), true)","if (this.fps != null) ▸ if (fps.Name == ""spdSub"")",GroupMenuAuth.EditButton:237
+AL003,L,EditButton.LockColumn,"GroupMenuAuth.EditButton siSub.LockColumn(siSub.GetColumnIndex(DefHelpColumns.HELP_YN), siSub.GetColumnIn","if (this.fps != null) ▸ if (fps.Name == ""spdSub"")",GroupMenuAuth.EditButton:238
+AL004,L,FindData.LockColumn,"GroupMenuAuth.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",,GroupMenuAuth.FindData:272
+AL005,L,FindData.LockColumn,"GroupMenuAuth.FindData siSub.LockColumn(0, siSub.GetMaxColumnIndex(), true)",try,GroupMenuAuth.FindData:306
+AL006,L,InsertRow.LockRange,"GroupMenuAuth.InsertRow siSub.LockRange(insCell, siSub.GetColumnIndex(DefColumns.GroupID), siSub.GetColu","if (fps.Name == ""spdSub"") ▸ if (siSub != null && siSub.IsLock(siSub.SheetName) == false) ▸ if (popup.ShowDialog() == DialogResult.OK) ▸ foreach (var selMenuItem in popup.SelectedMenuItemInfoList)",GroupMenuAuth.InsertRow:508

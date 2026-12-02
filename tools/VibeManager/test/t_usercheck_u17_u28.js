@@ -52,6 +52,13 @@ r = D.aiUsageShown({ params: { toleranceMin: 2 } }, x());
 chk('U28 ② 화면이 정상 조회 뒤에 5시간 전 값을 그림 = fail(웹뷰 보고 key), 보낼 값은 정상', r.length === 1 && r[0].key === 'S13|U28|aiUsageShown|ui' && /상황판이 그린/.test(r[0].what), JSON.stringify(r));
 uc.noteUi({ tab: 'ai', shownAt: now - 3 * 60000, pct: 52, source: 'api' });
 chk('U28 ② 화면이 최신 값을 그림 = 통과', D.aiUsageShown({ params: { toleranceMin: 2 } }, x()).length === 0);
+// 개선안 20261130212731_SELF: 가려진 창의 보고는 기록하지 않음
+const uiTxt = () => fs.readFileSync(path.join(vibeDir, 'orch', 'usercheck', 'ui.json'), 'utf8'); const before = uiTxt();
+const hr = uc.noteUi({ tab: 'ai', shownAt: now - 5 * 3600000, pct: 40, source: 'logs', visible: false });
+chk('U28 ② 가려진 창(visible false)의 5시간 전 값 = ui.json ai 그대로, fail 0건', hr && hr.ai === 0 && hr.hidden === true && uiTxt() === before && D.aiUsageShown({ params: { toleranceMin: 2 } }, x()).length === 0, JSON.stringify(hr));
+uc.noteUi({ tab: 'ai', shownAt: now - 5 * 3600000, pct: 40, source: 'logs', visible: true }); r = D.aiUsageShown({ params: { toleranceMin: 2 } }, x());
+chk('U28 ② 보이는 창(visible true)의 5시간 전 값 = fail 1건', r.length === 1 && r[0].key === 'S13|U28|aiUsageShown|ui', JSON.stringify(r));
+chk('U28 ② workbench.js orch:uiStat 줄에 panel.visible 과 noteUi(m)', fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8').split(/\r?\n/).some(ln => /case 'orch:uiStat'/.test(ln) && /panel\.visible/.test(ln) && /noteUi\(m\)/.test(ln)));
 { const u2 = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'usercheck', 'ui.json'), 'utf8')); u2.ai.ms = now - 3 * 60000 + 30000; u2.ai.shownAt = now - 9 * 3600000; fs.writeFileSync(path.join(vibeDir, 'orch', 'usercheck', 'ui.json'), JSON.stringify(u2)); }
 chk('U28 ② 정상 조회 뒤 60초 안 보고(다시 그리기 전) = 판정 안 함', D.aiUsageShown({ params: { toleranceMin: 2 } }, x()).length === 0);
 fs.writeFileSync(sf, JSON.stringify({ lastTry: now, lastOk: 0, err: 'x', pid: process.pid })); usage = null;

@@ -69,6 +69,11 @@
         "Doc/asisfacts_cmp/xref/pre/semantic_report.csv",
         "Doc/asisfacts_cmp/xref/selftest.txt"
       ]
+    },
+    {
+      "at": "2026-11-30T17:05:06+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 2건: v4 work_FACTS.json(2026-11-30 14:52:12) 묶음 15개에 89e96eee 없음"
     }
   ],
   "self": true,
@@ -101,8 +106,11 @@
       "n": 4,
       "text": "4) python tools/Harness/verify/facts_scan.py 에서 U|89e96eee 25 → 15",
       "why": "반영 전 facts_scan 묶음 'U|89e96eee|fox 후보식 {?pServiceCallName}' count 10(원시 25 중 15건은 T713 예외). 반영 뒤 값은 Doc/asisfacts 재생성(run.ps1, 권한 차단) 뒤 측정 가능. 기대 10 → 0",
-      "status": "open",
-      "at": "2026-11-28T10:13:25+09:00"
+      "status": "closed",
+      "at": "2026-11-28T10:13:25+09:00",
+      "closedAt": "2026-11-30T17:05:06+09:00",
+      "closedBy": "facts",
+      "closedWhy": "work_FACTS.json(2026-11-30 14:52:12) 묶음 15개에 89e96eee 없음"
     }
   ],
   "verifyJudge": {

@@ -24,6 +24,8 @@ function go(){if(done)return;done=true;const out=o=>console.log(JSON.stringify(o
 const fakeCmd = W('.vibe/fake_claude.cmd', `@node "${fake}" %*\r\n`);
 const items = [
   { label: '느린 업무', kind: 'chain', chainId: 'slow', batch: true, steps: [{ task: 'T.slow', title: '1. 실행' }] },
+  { label: '단순 문서', kind: 'chain', chainId: 'doc', batch: true, maxPar: 6, steps: [{ task: 'T.slow', title: '1. 실행' }] },
+  { label: '단순 AI', kind: 'chain', chainId: 'docai', batch: true, maxPar: 4, maxClaude: 4, steps: [{ claude: '화면 ${id}', title: '1. Claude' }] },
   { label: 'Claude 업무', kind: 'chain', chainId: 'cl', batch: true, steps: [{ claude: '화면 ${id}', title: '1. Claude' }] },
   { label: 'CheckList 형태', kind: 'chain', chainId: 'checklist', batch: true, steps: [{ task: 'S8.checklistRun', title: '1. CheckList' }] },
   { label: '새 화면 생성', kind: 'chain', chainId: 'full', batch: true, newScreen: true, steps: [{ task: 'T.slow', title: '1. 생성' }] },
@@ -60,6 +62,17 @@ const stt = j => j.screens.map(s => `${s.id}:${s.status}`).join(' ');
   let sawRamp = ''; const un2 = jr.on((id, kind, d) => { if (kind === 'job') { const s = d.screens.find(x => x.status === 'admit'); if (s) sawRamp = s.summary; } });
   j = jr.create({ itemLabel: '느린 업무', screens: ['TST0021', 'TST0022'], mode: 'par', maxPar: 2 }); jr.start(j.id); a = await waitEnd(j.id); un2();
   chk('입장 간격 안에는 동시 시작 안 함', a.status === 'done' && maxOverlap('times.txt') === 1 && /입장 간격 60초/.test(sawRamp), sawRamp);
+  // 2026-11-30 업무별 상한: 공용 상한 3(세션 1) 이어도 maxPar 6, maxClaude 4 업무는 그 값까지. 없는 업무는 공용 상한
+  reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 101, jobLoadMemFreeMinMB: 0, jobRampSec: 0, jobMaxPar: 3, jobMaxClaude: 1 });
+  const D6 = ['TST0061', 'TST0062', 'TST0063', 'TST0064', 'TST0065', 'TST0066', 'TST0067'];
+  j = jr.create({ itemLabel: '단순 문서', screens: D6, mode: 'par', maxPar: 10 }); jr.start(j.id); a = await waitEnd(j.id);
+  chk('업무별 동시 상한 6', a.status === 'done' && maxOverlap('times.txt') === 6, `겹침 ${maxOverlap('times.txt')}`);
+  reset('times.txt'); j = jr.create({ itemLabel: '느린 업무', screens: D6.slice(0, 5), mode: 'par', maxPar: 10 }); jr.start(j.id); a = await waitEnd(j.id);
+  chk('상한 없는 업무는 공용 상한 3', a.status === 'done' && maxOverlap('times.txt') === 3, `겹침 ${maxOverlap('times.txt')}`);
+  reset('.vibe/ctimes.txt'); j = jr.create({ itemLabel: '단순 AI', screens: D6.slice(0, 4), mode: 'par', maxPar: 4 }); jr.start(j.id); a = await waitEnd(j.id);
+  chk('업무별 AI 세션 상한(공용 1 이어도 2개 이상 겹침)', a.status === 'done' && maxOverlap('.vibe/ctimes.txt') >= 2, `겹침 ${maxOverlap('.vibe/ctimes.txt')} ${stt(a)}`);
+  chk('업무 목록에 상한이 실림', jr.batchItems().find(x => x.label === '단순 AI').maxClaude === 4 && jr.batchItems().find(x => x.label === '느린 업무').maxPar === 0);
+  reset('.vibe/ctimes.txt'); reset('times.txt');
   // 4) CheckList 형태(스스로 부하 입장) = 부하 기준과 무관하게 최대 동시 수만 적용
   reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 0, jobRampSec: 60 });
   chk('CheckList 형태 판별', jr.batchItems().find(x => x.label === 'CheckList 형태').selfAdmit === true && jr.batchItems().find(x => x.label === '느린 업무').selfAdmit === false);

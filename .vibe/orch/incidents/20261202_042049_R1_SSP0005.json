@@ -1,0 +1,122 @@
+{
+  "id": "20261202_042049_R1_SSP0005",
+  "at": "2026-12-02T04:20:49+09:00",
+  "ms": 1796152849510,
+  "rule": "R1",
+  "ruleName": "실행 실패",
+  "title": "7. 미검증 해소 게이트 실패 (exit 1) — 🔎 CheckList 전체기능 재점검",
+  "screen": "SSP0005",
+  "sig": "S8.unverifiedGate | [ERROR] 미검증 해소 전: 열린 행 N — 행마다 시도 횟수와 닫는 방법",
+  "count": 1,
+  "repeat": {
+    "same": 1,
+    "all": 1,
+    "screens": [
+      "SSP0005"
+    ],
+    "dup": false
+  },
+  "detail": "[ERROR] 미검증 해소 전: 열린 행 2 — 행마다 시도 횟수와 닫는 방법",
+  "evidence": {
+    "runId": "SSP0005_1796123342037",
+    "task": "S8.unverifiedGate",
+    "actor": "script",
+    "failFrom": "run",
+    "repairs": 0
+  },
+  "status": "need-user",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-02T04:23:09+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-02T04:27:55+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: DB MODE 가이드 행(T-9c47fb04, T-c02b5322)을 분류(unverified_resolve.py:661)는 처리 대상에서 빼는데 해소 원장 wl_write(수정 전 383줄)와 gate(checklist_run.py 수정 전 219줄)는 열린 행으로 세었음. 원장에 이 행을 닫는 경로가 없어 게이트가 rc 1 로 끝남. · 수정 3개 파일 · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202042754_INC, 20261202042754_INC_2",
+      "grade": "B",
+      "log": ".vibe\\logs\\2026-12-02T04-23-14_claude_orch.log",
+      "sec": 275,
+      "turns": 50,
+      "costUsd": 2.1687713,
+      "files": [
+        "tools/Harness/verify/checklist_run.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/unverified_resolve.py"
+      ]
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "DB MODE 가이드 행(T-9c47fb04, T-c02b5322)을 분류(unverified_resolve.py:661)는 처리 대상에서 빼는데 해소 원장 wl_write(수정 전 383줄)와 gate(checklist_run.py 수정 전 219줄)는 열린 행으로 세었음. 원장에 이 행을 닫는 경로가 없어 게이트가 rc 1 로 끝남.",
+    "level": "L2",
+    "levelWhy": "같은 서명 과거 사건 0건, S8.unverifiedGate 종료 5건 중 실패 1건. 재발 조건 해당 없음",
+    "actions": [
+      {
+        "grade": "B",
+        "what": "unverified_resolve.py 에 wl_blocking, repair_scope 추가, checklist_run.py gate 가 사용. 가이드 행은 DB_ONLY 이고 행 ID 가 적힌 FE_GUIDE*.md 가 있을 때만 세지 않음. 백업 .bak_20261202_orch 3개",
+        "result": "판정 ERROR, 상태 open 유지. 통과 때 행 ID 출력"
+      },
+      {
+        "grade": "B",
+        "what": "test_unverified_gate.py 에 T824 시험 5건 추가",
+        "result": "ALL PASS"
+      },
+      {
+        "grade": "A",
+        "what": "실패한 게이트 단독 재실행(checklist_run.py SSP0005 --gate)",
+        "result": "[OK] 열린 행 0, 가이드 2행 미검증 그대로 출력"
+      },
+      {
+        "grade": "B",
+        "what": "Doc/verify/_checker_defects.md 에 T824 추가",
+        "result": "1행 추가"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/unverified_resolve.py",
+      "tools/Harness/verify/checklist_run.py",
+      "tools/Harness/verify/test_unverified_gate.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/SSP0005/unverified_worklist.csv",
+      "Doc/verify/SSP0005/unverified_worklist.json"
+    ],
+    "verify": "12-02 04:26 수정 뒤 test_unverified_gate.py ALL PASS, unverified_resolve.py --selftest OK, checklist_run.py --selftest OK. 04:26~04:27 checklist_run.py SSP0005 --gate 통과(종료 코드 별도 확인 안 함, [OK] 출력), engine_selfcheck.py full 52.2초 PASS(selftest JS 47개, PY 93개, DB 필요 4개 미실행). 수정 전 실패 증거 = 04:20:49 사건 로그. 체인 8, 9단계 미실행. row_run.py --selftest 단독은 미실행",
+    "status": "need-user",
+    "next_for_user": "SSP0005 의 8. 퇴행 확인(python tools/Harness/verify/row_run.py SSP0005 --regress auto)과 9. 문서 갱신(python tools/Harness/verify/checklist_run.py SSP0005 --docs)을 실행. 또는 CheckList 를 다시 실행. 결정 목록 R-01~R-04 회신(Doc/verify/SSP0005/_unverified_decisions.md). R-04 는 FE_GUIDE_20261202_0354.md 를 화면 폴더에 반영하면 2행을 다시 잴 수 있음",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "대조표 상태 '해당 없음'(띄어쓰기)을 제외 행으로 인식",
+        "evidence": "tools/Harness/verify/mapping_trace.py:540 RX_EXCL_ST 는 '해당없음'만 받음. SSP0005 대조표 79줄 상태 '해당 없음'이 X-LOC 검사로 감(T-9c47fb04 AI 판정 검토 메모와 일치). 다른 화면 영향 건수 미측정",
+        "targets": [
+          "tools/Harness/verify/mapping_trace.py"
+        ],
+        "before_after": "해당없음 → 해당 ?없음(540, 440, 2507줄 함께 확인)",
+        "verify": "mapping_trace.py --selftest 추가 사례, 바꾸기 전후 화면별 제외 행 수 비교",
+        "rollback": "정규식 원복",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "오판 1건"
+      },
+      {
+        "title": "해소 원장 '화면선행', '사람' 행의 닫는 경로 확인",
+        "evidence": "두 유형도 처리 대상에서 빠지나(unverified_resolve.py counts) 게이트는 열린 행으로 셈. 조사한 원장 4개에 열린 행 0건, 실패 사례 없음",
+        "targets": [
+          "tools/Harness/verify/unverified_resolve.py"
+        ],
+        "before_after": "닫는 조건(선행 FAIL 연결, 사람 확인 결정 등록)이 있으면 게이트를 막지 않음",
+        "verify": "test_unverified_gate.py 추가 사례",
+        "rollback": "함수 원복",
+        "impact": "fix",
+        "level": "L2",
+        "levelWhy": "같은 코드 구조, 사례 0건"
+      }
+    ]
+  },
+  "snap": "20261202_042049_R1_SSP0005",
+  "shownAt": "2026-12-02T04:27:56+09:00",
+  "shownMs": 1796153276030
+}

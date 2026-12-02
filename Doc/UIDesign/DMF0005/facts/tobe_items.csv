@@ -1,0 +1,80 @@
+﻿id,kind,key,name,detail,ref
+TW001,W,modelChange/SAVE,modelChange/SAVE,PKG_DMF0005_01.P_DMF0005_01_SAVE_MODEL_CHANGE_POPUP,
+TW002,W,production/SAVE,production/SAVE,PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION,
+TW003,W,production/SEARCH,production/SEARCH,PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION,
+TW004,W,purchase/SEARCH,purchase/SEARCH,PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE,
+TB001,B,modelChange/SAVE,modelChange/SAVE,PKG_DMF0005_01.P_DMF0005_01_SAVE_MODEL_CHANGE_POPUP,
+TB002,B,production/DELETE,production/DELETE,프로그램 없음,
+TB003,B,production/INSERT,production/INSERT,프로그램 없음,
+TB004,B,production/MODEL_CHANGE,production/MODEL_CHANGE,프로그램 없음,
+TB005,B,production/SAVE,production/SAVE,PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION,
+TB006,B,production/SEARCH,production/SEARCH,PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION,
+TB007,B,purchase/SEARCH,purchase/SEARCH,PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE,
+TG001,G,Production,Production,컬럼 84개,
+TG002,G,Purchase,Purchase,컬럼 32개,
+TG003,G,production,production,컬럼 69개,
+TG004,G,production_40,production_40,컬럼 36개,
+TG005,G,production_81,production_81,컬럼 34개,
+TG006,G,production_82,production_82,컬럼 29개,
+TG007,G,purchase,purchase,컬럼 25개,
+TG008,G,purchase_81,purchase_81,컬럼 24개,
+TG009,G,purchase_82,purchase_82,컬럼 17개,
+TM001,M,MSG00014,MSG00014,행이 선택되지 않았습니다.,ModelCodeChangeModal.tsx:104 handleDelete
+TM002,M,MSG00004,MSG00004,수정한 내용이 없습니다.,ModelCodeChangeModal.tsx:121 handleSave | SalesSiteProjectModel.tsx:164 handleSave
+TM003,M,MSG01192,MSG01192,"Module/Car는 0보다 큰 정수이여야만 합니다.\n\rCell/Car, Cell/Module 수량을 다시 입력 하십시오.",SalesSiteProjectModelGrid.tsx:227 applyModulePerCar
+TM004,M,MSG01148,MSG01148,{0}를 수정 중이어서 조회를 할 수 없습니다.,SalesSiteProjectModelGrid.tsx:539 handleGridDblClick
+TM005,M,MSG00096,MSG00096,권한이 없습니다.,SalesSiteProjectModel.tsx:138 handleInsert
+TM006,M,MSG00613,MSG00613,End Customer 값은 필수 입력입니다.,SalesSiteProjectModel.tsx:201 handleSave
+TM007,M,MSG00614,MSG00614,{0} 값은 필수 입력입니다.,SalesSiteProjectModel.tsx:202 handleSave
+TM008,M,MSG00003,MSG00003,저장에 실패하였습니다.,useSalesSiteProjectModelSave.ts:66 mutationFn | useSalesSiteProjectModelSave.ts:79 onError
+TM009,M,MSG00002,MSG00002,성공적으로 저장되었습니다.,useSalesSiteProjectModelSave.ts:74 onSuccess
+TE001,E,<arrow> handleExcel,ModelCodeChangeModal.tsx ModelCodeChangeModal Button.onClick,<arrow> handleExcel,features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx:180
+TE002,E,handleInsert,ModelCodeChangeModal.tsx ModelCodeChangeModal Button.onClick,handleInsert,features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx:189
+TE003,E,handleDelete,ModelCodeChangeModal.tsx ModelCodeChangeModal Button.onClick,handleDelete,features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx:196
+TE004,E,handleSave,ModelCodeChangeModal.tsx ModelCodeChangeModal Button.onClick,handleSave,features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx:206
+TE005,E,modalClose,ModelCodeChangeModal.tsx ModelCodeChangeModal Button.onClick,modalClose,features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx:215
+TE006,E,onSubmit,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm SearchArea.onSearch,onSubmit,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:163
+TE007,E,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams,setOpenPurchaseGrid",SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm CustomDropdown.onChange,"<arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,setSearchParams,setOpenPurchaseGrid",features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:179
+TE008,E,"<arrow> setSearchParams,setOpenPurchaseGrid",SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm CustomDropdown.onChange,"<arrow> setSearchParams,setOpenPurchaseGrid",features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:220
+TE009,E,<arrow> setSearchParams,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm CustomDropdown.onChange,<arrow> setSearchParams,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:251
+TE010,E,<arrow> setSearchParams,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm InputField.onChange,<arrow> setSearchParams,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:313
+TE011,E,<arrow> setOpenProjectByDivisionModal,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm Button.onClick,<arrow> setOpenProjectByDivisionModal,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:309
+TE012,E,<arrow> setOpenItemByDivisionModal,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm Button.onClick,<arrow> setOpenItemByDivisionModal,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:335
+TE013,E,<arrow> setOpenOwnerByDivisionModal,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm Button.onClick,<arrow> setOpenOwnerByDivisionModal,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:360
+TE014,E,"<arrow> setActiveTab,setOpenPurchaseGrid",SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm Checkbox.onChange,"<arrow> setActiveTab,setOpenPurchaseGrid",features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:405
+TE015,E,<arrow> setSearchParams,SalesSiteProjectModelForm.tsx SalesSiteProjectModelForm Checkbox.onChange,<arrow> setSearchParams,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:418
+TE016,E,handleCopying,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.copying,handleCopying,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:172
+TE017,E,handlePastedTeam,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.pastedCell,handlePastedTeam,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:173
+TE018,E,handleClearTeam,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.hostElement.keydown,handleClearTeam,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:174
+TE019,E,handleEditEnded,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.cellEditEnded,handleEditEnded,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:274
+TE020,E,handlePasted,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.pasted,handlePasted,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:275
+TE021,E,handleVmiEditEnded,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.cellEditEnded,handleVmiEditEnded,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:355
+TE022,E,handleVmiPasted,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.pasted,handleVmiPasted,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:356
+TE023,E,cancelIfLocked,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.beginningEdit,cancelIfLocked,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:574
+TE024,E,cancelIfLocked,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.pastingCell,cancelIfLocked,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:575
+TE025,E,unmarkLocked,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid grid.formatItem,unmarkLocked,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:576
+TE026,E,handleFocus,SalesSiteProjectModelGrid.tsx SalesSiteProjectModelGrid DataGrid.gotFocus,handleFocus,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:596
+TE027,E,handleFocus,SalesSiteProjectModelPurchaseGrid.tsx SalesSiteProjectModelPurchaseGrid DataGrid.gotFocus,handleFocus,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx:110
+TE028,E,handler,sales-site-project-model.editBaseline.ts useEditBaseline grid.cellEditEnded,handler,features/master/src/pages/sales-site-project-model/sales-site-project-model.editBaseline.ts:92
+TE029,E,handler,sales-site-project-model.editBaseline.ts useEditBaseline grid.pastedCell,handler,features/master/src/pages/sales-site-project-model/sales-site-project-model.editBaseline.ts:93
+TE030,E,editEndingHandler,sales-site-project-model.salesCompanyGuard.ts useSalesCompanyGuard grid.cellEditEnding,editEndingHandler,features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts:661
+TE031,E,pastingHandler,sales-site-project-model.salesCompanyGuard.ts useSalesCompanyGuard grid.pastingCell,pastingHandler,features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts:662
+TE032,E,editEndedHandler,sales-site-project-model.salesCompanyGuard.ts useSalesCompanyGuard grid.cellEditEnded,editEndedHandler,features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts:663
+TE033,E,editEndedHandler,sales-site-project-model.salesCompanyGuard.ts useSalesCompanyGuard grid.pastedCell,editEndedHandler,features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts:664
+TE034,E,updatedLayoutHandler,sales-site-project-model.salesCompanyGuard.ts useSalesCompanyGuard grid.updatedLayout,updatedLayoutHandler,features/master/src/pages/sales-site-project-model/sales-site-project-model.salesCompanyGuard.ts:665
+TE035,E,handleSubmit,SalesSiteProjectModel.tsx SalesSiteProjectModel SalesSiteProjectModelForm.onSubmit,handleSubmit,features/master/src/pages/sales-site-project-model/SalesSiteProjectModel.tsx:285
+TE036,E,handleGridDblClick,SalesSiteProjectModelGrid.tsx dblClick,handleGridDblClick,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:597
+TE037,E,handleUserIdCellClick,SalesSiteProjectModelPurchaseGrid.tsx dblClick,handleUserIdCellClick,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelPurchaseGrid.tsx:111
+TP001,P,ModelCodeChangeModal,ModelCodeChangeModal,,features/master/src/pages/sales-site-project-model/componenets/ModelCodeChangeModal.tsx
+TP002,P,ProjectByDivisionModal,ProjectByDivisionModal,,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:435
+TP003,P,ItemByDivisionModal,ItemByDivisionModal,,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:442
+TP004,P,OwnerByDivisionModal,OwnerByDivisionModal,,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelForm.tsx:449
+TP005,P,TeamModal,TeamModal,,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:599
+TP006,P,OwnerModal,OwnerModal,,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:606
+TP007,P,ProjectModal,ProjectModal,,features/master/src/pages/sales-site-project-model/componenets/SalesSiteProjectModelGrid.tsx:652
+TR001,R,"PKG_DMF0005_01.P_DMF0005_01_SAVE_MODEL_CHANGE_POPUP#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_DMF0005_01.P_DMF0005_01_SAVE_MODEL_CHANGE_POPUP,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR002,R,"PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR003,R,PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION#MSG00210,PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION,"MSG00210 동일한 EndCustomer, SalesSite, Model에 대하여 중복저장이 불가합니다.",
+TR004,R,PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION#MSG00156,PKG_DMF0005_01.P_DMF0005_01_SAVE_SALES_SITE_MODEL_PRODUCTION,MSG00156 해당프로젝트에 연결된 모델이 없습니다. 프로젝트 모델 연결 정보를 확인해주세요.,
+TR005,R,"PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PRODUCTION,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",
+TR006,R,"PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE#-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM='",PKG_DMF0005_01.P_DMF0005_01_GET_SALES_SITE_MODEL_PURCHASE,"-20001, '[' || $$PLSQL_UNIT || '] SQLCODE=' || TO_CHAR(SQLCODE) || ' / SQLERRM=' || SQLERRM || ' / BACKTRACE=' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE || ' / PARAMS=' || '-'",

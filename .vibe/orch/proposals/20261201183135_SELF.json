@@ -1,0 +1,29 @@
+{
+  "id": "20261201183135_SELF",
+  "at": "2026-12-01T18:31:35+09:00",
+  "ms": 1796117495889,
+  "source": "self",
+  "status": "pending",
+  "sig": "조사 n n n n n n n vmo 사건 기록 멈춤과 반영 게이트 n초 원인",
+  "title": "조사: 2026-11-26 19:27~20:53 VMO 사건 기록 멈춤과 반영 게이트 4021초 원인",
+  "evidence": "d1e7f3cd.jsonl:25034, _REPORT_session_vs_detector_20261130.md 42행, _REPORT_session_open_20261201.md 부록 244번",
+  "targets": [
+    "Doc/verify/_REPORT_vmo_stall_20261126.md (신규)"
+  ],
+  "before_after": ".vibe/orch/events.jsonl, .vibe/orch/vm_errors.jsonl, 자가진단 S2 info.slow 기록에서 그 구간을 읽어 원인 또는 자료 없음으로 적음",
+  "verify": "보고서에 구간 기록 줄 수와 원인 또는 '자료 없음' 1줄이 있음",
+  "rollback": "보고서 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015108_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

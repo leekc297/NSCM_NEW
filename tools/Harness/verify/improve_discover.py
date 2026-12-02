@@ -12,8 +12,8 @@ VMO 작업 영역 DISCOVER(tools/Harness/rules/vmo_work_areas.csv)로 등록돼 
   D5 AS-IS 사실 결손           Doc/asisfacts/screens/<ID> 중 원장(Doc/verify/<ID>/verify_ledger.csv)이 있는데 잠금 사실(lock_rules.csv)이 없는 화면 · files.csv parse_errors > 0
   D6 근거 없는 예외 등록       tools/Harness/rules/*ignore*.csv 의 reason 빈 행
   D7 사람 세션이 남긴 미확인   .vibe/orch/selfcheck/session_work.json open_items(session_work_scan.py 가 데스크톱·VS Code 세션 답변에서 모음)
-  D8 결함 번호 중복            Doc/verify/_checker_defects.md 의 같은 T번호 행 2개 이상(여러 세션이 같은 때에 마지막 번호 + 1 을 씀, 2026-11-30 T755 2행)
-예외 = tools/Harness/rules/improve_discover_ignore.csv(source 정규식, pattern 정규식, reason)
+  D8 결함 번호 중복            Doc/verify/_checker_defects.md 의 같은 T번호 행 2개 이상(여러 세션이 같은 때에 마지막 번호 + 1 을 씀, 2026-11-30 T755 2행) · tools/VibeManager/user_rules.json(R#), user_checks.json(U#) 의 같은 items id 2건 이상
+예외 = tools/Harness/rules/improve_discover_ignore.csv(source 정규식, pattern 정규식, reason). 가린 건수가 0인 예외 행은 경고(결과 ignore_zero)로 냄. 원천 오류가 있으면 재지 않음(null)
 
   python tools/Harness/verify/improve_discover.py [--out <json>] [--days 3] [--if-changed]
   python tools/Harness/verify/improve_discover.py --selftest
@@ -21,11 +21,16 @@ VMO 작업 영역 DISCOVER(tools/Harness/rules/vmo_work_areas.csv)로 등록돼 
 import collections, csv, datetime, glob, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_DISCOVER.json')
 IGN = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'improve_discover_ignore.csv')
 SW = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'session_work.json')
 DEFECTS = os.path.join(ROOT, 'Doc', 'verify', '_checker_defects.md')
+USER_IDS = (('rno', '사용자 지시 규칙 번호(R) 중복', os.path.join(ROOT, 'tools', 'VibeManager', 'user_rules.json')),
+            ('uno', '사용자 지적 번호(U) 중복', os.path.join(ROOT, 'tools', 'VibeManager', 'user_checks.json')))
 RX_OPEN = re.compile(r'미확인|확인되지 않|확인 안 됨|다음 CheckList 실행|다음 실행 뒤|남은 UNKNOWN|남은 것|남은 일|미완료|미구현|창을? 다시 로드')
 RX_TODO = re.compile(r'(?:#|//)\s*(?:TODO|FIXME|XXX|HACK)\b|(?:#|//).*(?:임시 처리|임시로 (?:막|끔|건너)|나중에 고칠)')  # 주석 안 표시만('미구현'은 대조표 업무 용어라 뺌)
 RX_NOT_OPEN = re.compile(r'커밋(?:은)? 하지 않|force-push|푸시(?:는)? 하지 않|이관하지 않았|더 진행하지 않았|추측으로 고치지 않|(?:바꿨|고쳤|풀렸|적었)습니다|사람이 확인할 대상|^D[1-8] |D[1-8] 사람 세션|[\x27‘"]미확인·남은 일|^변경 (?:전|후):|"\s*[},]')  # 평상 보고 · 끝난 보고 · 탐지기 설명문(인용 포함) · 개선안 변경 전/후 문장 · JSON 조각(11-27 20261127203856_SELF, 11-28 20261128024110_SELF)
@@ -58,24 +63,25 @@ def recent(p, days):
         return False
 
 
-def ignores():
+def ignores(bad=None):
     out = []
     for r in rd(IGN):
         try:
             out.append((re.compile(r.get('source') or '.*'), re.compile(r.get('pattern') or '.*'), r.get('reason', '')))
-        except re.error:
-            pass
+        except re.error as e:
+            if bad is not None:
+                bad.append({'source': r.get('source') or '', 'pattern': r.get('pattern') or '', 'reason': r.get('reason') or '', 'why': f'정규식 오류: {e}'})
     return out
 
 
 class Acc:
     def __init__(self, ign):
-        self.cl = {}; self.ign = ign; self.ignored = collections.Counter()
+        self.cl = {}; self.ign = ign; self.ignored = collections.Counter(); self.hits = collections.Counter()
 
     def add(self, kind, source, what, ref, text, n=1):
-        for s_, p_, why in self.ign:
+        for i_, (s_, p_, why) in enumerate(self.ign):
             if s_.search(source) and p_.search(text or what):
-                self.ignored[(why or '예외')[:60]] += n; return
+                self.hits[i_] += n; self.ignored[(why or '예외')[:60]] += n; return
         k = f'{kind}|{source}'[:120]
         c = self.cl.setdefault(k, {'key': k, 'kind': kind, 'what': what[:200], 'count': 0, 'screens': [], 'refs': [], 'samples': []})
         c['count'] += n
@@ -84,6 +90,10 @@ class Acc:
         if len(c['samples']) < 6 and text:
             c['samples'].append({'ref': ref, 'text': text[:300]})
 
+    def zero(self):
+        """가린 건수가 0인 예외 행(F6)"""
+        return [{'source': s_.pattern, 'pattern': p_.pattern, 'reason': why or '', 'why': '가린 건수 0'} for i, (s_, p_, why) in enumerate(self.ign) if not self.hits[i]]
+
 
 # 2026-11-29: '- 미확인' 으로 시작하지 않는 줄의 설명 속 '미확인'(따옴표 인용, 건수 변화, 문구·줄 이름)은 남은 일이 아님. CHANGELOG 전체 설명 줄 134개로 대조해 빠지는 줄 원문을 확인함
 RX_QUOTE = re.compile(r"'[^']*'|\"[^\"]*\"|‘[^’]*’|“[^”]*”")
@@ -91,7 +101,12 @@ RX_QUOTE = re.compile(r"'[^']*'|\"[^\"]*\"|‘[^’]*’|“[^”]*”")
 RX_DESC = re.compile(r'미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:[김음아았습깁]|겼(?!던)))|→)|미확인으로(?!\s*남(?:[김음아았습깁]|겼(?!던)))\s|미확인\s*(?:문구|줄)')
 # session_work_scan.py 도 같은 식을 가져다 씀
 RX_STAY = re.compile(r'[\'"‘“]?(?:원인 )?미확인[\'"’”]?으로 (?:남아|남았|남깁|남겼|적었|적혀)(?!던)')  # '미확인으로 남아/적었' = 남은 일(인용을 지우기 전에 봄)
-RX_DESC2 = re.compile(r'미확인 문장|미확인뿐인 조각|남은 일로 [세셌]|끝난 남은 일|남은 일(?:이 없음을 확인했|은 0건입니다)')  # 탐지기 설명, 끝난 확인 보고 속 낱말
+RX_DESC2 = re.compile(r'미확인 문장|미확인뿐인 조각|남은 일로 [세셌]|끝난 남은 일|남은 일(?:이 없음을 확인했|은 0건입니다)'  # 탐지기 설명, 끝난 확인 보고 속 낱말
+                      # VMO 20261130112706_SELF: 답변 첫 줄, 옮김·확정 보고, 검사 이름, 건수 변화, 절 제목, 일감 이름, 다음 행동이 없는 동작 설명. 이 글만 지우고 나머지 글로 판정함
+                      r'|^[\s*`>-]*\[T\d\d[^\]]*?적용:[^\]]*(?:\]|$)|남은 일을 (?:(?!못 )[^.,|]){0,40}?(?:옮겼|확정하게 했)|남은 일 나누기'
+                      r'|남은 일이 [\d,]+건에서 [\d,]+건|남은 일 [\d,]+\s*건?\s*→\s*[\d,]+\s*건|남은 일[*`]* \(BATCH JOB 요청|미확인 목록 묶기|남은 것: 인자 없이 실행하면 종전대로 [가-힣]+함'
+                      # VMO 20261130181917_SELF(T761): 동작 설명으로 문장이 끝남, 앞에 적은 미확인을 확인했다는 보고(일부, N건 중, 못, 않음이 끼면 남은 일)
+                      r'|남은 (?:것|일)을 적고 마무리(?:합니다|함)(?=[.\s]*$)|미확인이라고 적은 (?:(?!미확인|못 | 중 |일부|않)[^.|]|\.(?=\w)){1,60}?확인했습니다')
 
 
 def changelog_open(l):
@@ -264,7 +279,25 @@ def dup_tnos(text):
     return [(k, v) for k, v in seen.items() if len(v) > 1]
 
 
+def dup_ids(text):
+    """JSON items 에서 같은 id 가 2건 이상 → [(번호, [(items 순번 0부터, 설명 60자)])]. id 없는 항목과 다른 칸(also 등)의 번호는 세지 않음"""
+    seen = collections.OrderedDict()
+    for i, x in enumerate(json.loads(text).get('items') or []):
+        k = str(x.get('id') or '').strip()
+        if k:
+            seen.setdefault(k, []).append((i, str(x.get('rule') or x.get('symptom') or x.get('quote') or '').strip()[:60]))
+    return [(k, v) for k, v in seen.items() if len(v) > 1]
+
+
 def d8_tno(acc, days):
+    # VMO 20261130104104_SELF(R288): T 번호 + 사용자 지시 규칙 R#, 사용자 지적 U#
+    for src, what, p in USER_IDS:
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding='utf-8-sig') as f:
+            dups = dup_ids(f.read())
+        for k, v in dups:
+            acc.add('D8', src, what, f'{relp(p)} items[{v[-1][0]}]', f'{k} {len(v)}건: ' + ' / '.join(f'items[{n}] {d}' for n, d in v))
     if not os.path.exists(DEFECTS):
         return
     for k, v in dup_tnos(open(DEFECTS, encoding='utf-8', errors='replace').read()):
@@ -276,7 +309,7 @@ DETECTORS = (d1_records, d2_logs, d3_todo, d4_selftest, d5_facts, d6_ignores, d7
 
 def fingerprint(days):
     h = hashlib.sha1()
-    srcs = [os.path.join(ROOT, 'Doc', 'verify', '_ENGINE_MASTER.md'), os.path.join(ROOT, 'tools', 'VibeManager', 'CHANGELOG.md'), SW, IGN, DEFECTS]
+    srcs = [os.path.join(ROOT, 'Doc', 'verify', '_ENGINE_MASTER.md'), os.path.join(ROOT, 'tools', 'VibeManager', 'CHANGELOG.md'), SW, IGN, DEFECTS] + [u[2] for u in USER_IDS]
     srcs += [p for p in glob.glob(os.path.join(ROOT, '.vibe', 'logs', '*')) if recent(p, days)]
     for d, g in (('tools/Harness/verify', '*.py'), ('tools/E2E/lib', '*.ts'), ('tools/VibeManager', '*.js'), ('tools/Harness/rules', '*ignore*.csv')):
         srcs += glob.glob(os.path.join(ROOT, d, g))
@@ -290,7 +323,7 @@ def fingerprint(days):
 
 
 def scan(days=3):
-    acc = Acc(ignores()); errs = []
+    ibad = []; acc = Acc(ignores(ibad)); errs = []
     for d in DETECTORS:
         try:
             d(acc, days)
@@ -298,8 +331,60 @@ def scan(days=3):
             errs.append(f'{d.__name__}: {e}')
     cls = sorted(acc.cl.values(), key=lambda c: (c['kind'], -c['count']))
     tot = collections.Counter(c['kind'] for c in cls)
-    return {'at': now(), 'days': days, 'totals': dict(tot), 'clusters': cls, 'cluster_count': len(cls), 'ignored': dict(acc.ignored), 'errors': errs,
+    return {'at': now(), 'days': days, 'totals': dict(tot), 'clusters': cls, 'cluster_count': len(cls), 'ignored': dict(acc.ignored), 'ignore_zero': None if errs else ibad + acc.zero(), 'errors': errs,
             'tool': 'tools/Harness/verify/improve_discover.py'}
+
+
+# 자기 시험 표본(session_work_scan.py --selftest 도 같은 표본을 씀)
+DESC3_OFF = ('[T00 적용: 남은 영역 탐지기, 세션에 남은 일 BATCH JOB 등록 / Read: 이번 턴에 룰 파일을 열지 않음(자동 첨부 앞부분만)]',
+             '탐지기가 없던 영역과 세션에 남은 일을 VMO 로 옮겼습니다.', '세션에 남은 일** (BATCH JOB 요청 `BQ20261130_104034`)',
+             '세션 8개(이 세션, S-A, S-B)의 남은 일을 한 목록으로 확정하게 했습니다.', 'S6 남은 일 나누기 오판 1건을 새로 찾아 고쳤고, done 처리했습니다.',
+             '게이트를 통과한 절의 run_all 실행 조각과 낱말 나열은 세지 않음 | 남은 일 831 → 809건(09:11:43) |', '| 210411 | S-Z | 자가진단 S6 미확인 목록 묶기 |',
+             '임시 출력에서 세션 4f30164e의 남은 일이 6건에서 5건이 됐고, `engine_selfcheck`는 PASS 신규 0입니다.', '남은 것: 인자 없이 실행하면 종전대로 저장함.',
+             '항목이 12시간 동안 하나도 안 끝나면 남은 것을 적고 마무리합니다.', '앞에서 미확인이라고 적은 `session_work_scan.py` 동시 편집은 확인했습니다.')
+DESC3_ON = ('남은 일은 4건이고 원인은 미확인입니다.', '원인은 미확인입니다.', '[T00 적용: 남은 일 등록] 원인은 미확인입니다.', '남은 일을 VMO 로 옮겼는지는 미확인입니다.',
+            '남은 일을 VMO 로 못 옮겼습니다.', '남은 일을 VMO 로 옮길까요?', '남은 일이 6건에서 5건이 됐고 5건의 원인은 미확인입니다.', '남은 일 4건',
+            '| 210411 | S-Z | 자가진단 S6 | 미확인 |', '남은 것: 인자 없이 실행하면 저장되는 동작 고치기',
+            '남은 것을 적고 마무리하는 동작은 미확인입니다.', '남은 것을 적고 마무리합니다, 실제 회차는 미확인입니다.', '앞에서 미확인이라고 적은 3건 중 2건을 확인했습니다.',
+            '앞에서 미확인이라고 적은 A 는 확인했습니다, B 는 미확인입니다.', '앞에서 미확인이라고 적은 A 는 확인하지 못했습니다.', '앞에서 미확인이라고 적은 일부를 확인했습니다.',
+            '미확인이라고 적은 것이 남았는지 미확인입니다.')
+
+
+# VMO 20261201015103_SELF_2(F6): D1 표본 (원천, 남은 일이면 True, 줄). 잡히면 안 되는 쪽 = 설명 줄 오탐 문구
+D1_SAMPLES = (
+    ('ENGINE_MASTER', True, '- 원인은 미확인입니다.'),
+    ('ENGINE_MASTER', True, '- 원장 반영은 다음 CheckList 실행 뒤 확인'),
+    ('ENGINE_MASTER', False, '- 인용, 건수 변화, 탐지기 설명 속 낱말을 남은 일로 세지 않음.'),
+    ('ENGINE_MASTER', False, "- 두 줄은 반영 전 상태와 계획인데, 그 안의 '미확인', '미측정'을 남은 일로 셌습니다."),
+    ('CHANGELOG', True, '- 원인: 강제 종료 경위는 미확인.'),
+    ('CHANGELOG', True, '- 확인: 미확인 3건 남음'),
+    ('CHANGELOG', False, "- 변경: 적을 것이 없으면 '- 미확인:' 줄을 뺌"),
+    ('CHANGELOG', False, '- 근거: 묶음 1개가 미확인 4건으로 나뉨'),
+)
+
+
+def d1_sample_errors(samples, ign):
+    """D1 표본마다 d1_records 를 임시 기록 문서로 돌려 다른 판정 [문구]. 예외 행이 잡혀야 할 표본을 가리면 그 사유를 적음"""
+    global ROOT
+    import tempfile
+    out = []; keep = ROOT
+    with tempfile.TemporaryDirectory() as td:
+        ps = {'ENGINE_MASTER': os.path.join(td, 'Doc', 'verify', '_ENGINE_MASTER.md'), 'CHANGELOG': os.path.join(td, 'tools', 'VibeManager', 'CHANGELOG.md')}
+        for p in ps.values():
+            os.makedirs(os.path.dirname(p))
+        try:
+            ROOT = td
+            for i, (src, want, line) in enumerate(samples):
+                for k, p in ps.items():
+                    with open(p, 'w', encoding='utf-8') as f:
+                        f.write('## 절\n' + (line + '\n' if k == src else ''))
+                a = Acc(ign); d1_records(a, 3)
+                if bool(a.cl) != want:
+                    out.append(f'D1 표본 {i} ' + (f"예외 행이 가림({', '.join(a.ignored)})" if want and a.ignored else '못 잡음' if want else '오탐') + f': {line[:60]}')
+        finally:
+            ROOT = keep
+    have = {(s, w) for s, w, _ in samples}
+    return out + [f"{s} {'잡힘' if w else '안 잡힘'} 표본 없음" for s in ('ENGINE_MASTER', 'CHANGELOG') for w in (True, False) if (s, w) not in have]
 
 
 def selftest():
@@ -312,6 +397,15 @@ def selftest():
     a.add('D1', 'CHANGELOG', 'x', 'r1', '미확인: 창 다시 로드 뒤 실화면')
     a.add('D1', 'CHANGELOG', 'x', 'r2', '미확인: 원장 반영')
     chk('예외 일치는 빼고 셈', a.cl['D1|CHANGELOG']['count'] == 1 and sum(a.ignored.values()) == 1)
+    chk('F6 가린 건수 0 예외 행 = 경고', a.zero() == [] and [z['reason'] for z in Acc(a.ign).zero()] == ['실화면 확인은 사람'])
+    # VMO 20261201015103_SELF_2(F6): D1 표본(실제 예외 행 적용) · 표본 1건을 뒤집으면 어긋남 1건 · 표본을 가리는 예외 행
+    ri = ignores(); se = d1_sample_errors(D1_SAMPLES, ri)
+    chk('F6 D1 표본(실제 예외 행 적용)' + (' ' + ' / '.join(se) if se else ''), se == [])
+    for i, (s_, w_, l_) in enumerate(D1_SAMPLES):
+        fl = [x for x in d1_sample_errors(D1_SAMPLES[:i] + ((s_, not w_, l_),) + D1_SAMPLES[i + 1:], ri) if not x.endswith(' 표본 없음')]
+        chk(f'F6 D1 표본 {i}({s_}) 뒤집으면 어긋남 1건', len(fl) == 1 and fl[0].startswith(f'D1 표본 {i} '))
+    chk('F6 예외 행이 잡혀야 할 표본을 가림 · 표본 빠짐 = 어긋남', d1_sample_errors(D1_SAMPLES, [(re.compile('^CHANGELOG$'), re.compile('경위는'), '넓은 예외')]) == ['D1 표본 4 예외 행이 가림(넓은 예외): - 원인: 강제 종료 경위는 미확인.']
+        and d1_sample_errors([s for s in D1_SAMPLES if s[:2] != ('CHANGELOG', False)], []) == ['CHANGELOG 안 잡힘 표본 없음'])
     seg = 'Traceback (most recent call last):\n  File "C:\\\\x\\\\judge.py", line 12, in f\nKeyError: \'A\'\n'
     m = RX_TB.search(seg); fs = RX_TB_FILE.findall(seg[m.end():]); er = RX_TB_ERR.search(seg[m.end():])
     chk('Traceback 파일·줄·오류', fs and fs[-1][1] == '12' and er.group(1) == 'KeyError')
@@ -331,9 +425,17 @@ def selftest():
     chk('같은 낱말이 있어도 남은 일은 유지', all(record_open(s) for s in (
         '남은 일이 없는지 미확인입니다.', '남은 일은 10건입니다.', '남은 일로 셌던 3건의 원인은 미확인입니다.',
         '미확인뿐인 조각의 처리는 다음 실행 뒤 확인합니다.', '남은 일이 없음을 확인하지 못했습니다.')))
+    # VMO 20261130112706_SELF: 표본 원문 = work_DISCOVER.json 10:45 · 남은 일 유지 문장은 같은 낱말을 씀
+    chk('답변 첫 줄·옮김 보고·검사 이름·건수 변화·일감 이름·동작 설명 제외', not any(record_open(s) for s in DESC3_OFF))
+    chk('옮김 보고·건수 변화와 같은 낱말이 있어도 남은 일은 유지', all(record_open(s) for s in DESC3_ON))
     _dt = '| 번호 | 내용 |\n|---|---|\n| T1 | 가 |\n| T2 | 나 |\n```\n| T2 | 예시 |\n```\n| T12 | 다 T2 | T1 |\n'
     chk('결함 번호 중복 없음(코드 블록, 다른 칸의 번호는 안 셈)', dup_tnos(_dt) == [])
     chk('결함 번호 중복 1건', dup_tnos(_dt + '| T2 | 라 |\n') == [('T2', [(4, '나'), (9, '라')])])
+    _dj = [{'id': 'R1', 'rule': '가', 'also': [{'id': 'R2'}]}, {'id': 'R2', 'rule': '나'}, {'id': 'R12', 'rule': 'R2'}, {'rule': '번호 없음'}, {'rule': '번호 없음'}]
+    chk('R#, U# 번호 중복 없음(다른 칸의 번호, 번호 없는 항목은 안 셈)', dup_ids(json.dumps({'items': _dj})) == [] and dup_ids('{}') == [])
+    chk('R# 번호 중복 1건', dup_ids(json.dumps({'items': _dj + [{'id': 'R2', 'quote': '라'}]})) == [('R2', [(1, '나'), (5, '라')])])
+    chk('U# 번호 중복 1건', dup_ids(json.dumps({'items': [{'id': 'U9', 'symptom': '가'}, {'id': 'U10'}, {'id': 'U9', 'symptom': '나'}]})) == [('U9', [(0, '가'), (2, '나')])])
+    chk('D8 원천 = user_rules.json, user_checks.json', [(u[0], os.path.basename(u[2]), os.path.exists(u[2])) for u in USER_IDS] == [('rno', 'user_rules.json', True), ('uno', 'user_checks.json', True)])
     chk('끝난 보고 제외',bool(RX_NOT_OPEN.search("'원인 미확인'을 위 확인 결과로 바꿨습니다.")) and not RX_NOT_OPEN.search('원인은 미확인입니다.'))
     chk('탐지기 설명문·JSON 조각 제외', bool(RX_NOT_OPEN.search('D7 사람 세션이 남긴 미확인 문장')) and bool(RX_NOT_OPEN.search('미확인", "measure": 1')))
     chk('탐지기 설명문 인용·변경 전/후 문장 제외', all(RX_NOT_OPEN.search(s) for s in ("탐지기 설명문('D7 사람 세션이 남긴 미확인 문장')", "답변에 남긴 '미확인·남은 일' 문장을 모읍니다.", '변경 후: check.js 가 정해진 미구현 건수를 내는지 확인.')) and not RX_NOT_OPEN.search('원인은 미확인입니다.'))
@@ -377,6 +479,24 @@ def selftest():
         chk('앞 절의 개선안이 다음 절에 이어지지 않음', [x[3] for x in nx] == [''])
     r = scan(3)
     chk('실제 스캔 실행(원천 오류 0)', not r['errors'])
+    global IGN, DETECTORS
+    keep_ = IGN, DETECTORS
+    with tempfile.TemporaryDirectory() as d_:
+        try:
+            IGN = os.path.join(d_, 'ign.csv')
+            with open(IGN, 'w', encoding='utf-8', newline='') as f:
+                csv.writer(f).writerows([['source', 'pattern', 'reason'], ['^S$', '가림', '가'], ['^S$', '없음', '나'], ['[', 'x', '다']])
+
+            def one_(acc, days):
+                acc.add('D1', 'S', 'w', 'r', '가림')
+
+            def boom_(acc, days):
+                raise ValueError('원천 오류')
+            DETECTORS = (one_,); z = scan(3)['ignore_zero']
+            DETECTORS = (boom_,); ze = scan(3)['ignore_zero']
+        finally:
+            IGN, DETECTORS = keep_
+    chk('F6 scan 예외 경고 = 정규식 오류 행 · 가린 건수 0 행 · 원천 오류면 재지 않음', [(x['reason'], x['why'].split(':')[0]) for x in z] == [('다', '정규식 오류'), ('나', '가린 건수 0')] and ze is None)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 
@@ -400,10 +520,12 @@ def main():
             pass
     r = scan(days); r['fingerprint'] = fp
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    json.dump(r, open(out + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(out + '.tmp', out)
+    write_json(out, r, indent=1)
     print(f"[discover] 최근 {days:g}일 · " + ' · '.join(f'{k} {v}묶음' for k, v in sorted(r['totals'].items())) + f" · 예외 {sum(r['ignored'].values())} · 원천 오류 {len(r['errors'])} → {relp(out)}")
     for e in r['errors']:
         print('  !', e)
+    for z in r['ignore_zero'] or []:
+        print(f"  ! 경고 예외 행 {z['why']}: {z['source']} / {z['pattern']} ({z['reason'][:60]})")
     return 0
 
 

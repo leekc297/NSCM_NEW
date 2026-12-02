@@ -1,0 +1,31 @@
+{
+  "id": "20261201175302_SELF",
+  "at": "2026-12-01T17:53:02+09:00",
+  "ms": 1796115182147,
+  "source": "self",
+  "status": "pending",
+  "sig": "lookup 이관 회신 비교를 vmw 단계와 시험에 연결",
+  "title": "LOOKUP 이관 회신 비교를 VMW 단계와 시험에 연결",
+  "evidence": "steps.json 에 LK.gen, LK.verify 만 있음(1293행, 1312행). t_lk_job.js 는 단계를 LK.gen,LK.verify 로 고정 확인하고 reply selftest 를 부르지 않음",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/test/t_lk_job.js"
+  ],
+  "before_after": "LK.reply 단계(lookup_migrate.py reply --module) 추가, 회신이 온 뒤 따로 실행하는 업무로 연결. t_lk_job.js 에 lookup_migrate.py selftest 실행 확인 추가",
+  "verify": "node tools/VibeManager/test/t_lk_job.js",
+  "rollback": "세 파일의 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225446_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

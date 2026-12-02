@@ -1,0 +1,21 @@
+﻿id,kind,key,name,detail,ref
+AC001,C,clbDivision,SCM0019_SCP_Interface_Blocking.clbDivision,다중 선택,SCM0019_SCP_Interface_Blocking:37
+AC002,C,spdMain,SCM0019_SCP_Interface_Blocking.spdMain,그리드,SCM0019_SCP_Interface_Blocking:41
+AC003,C,spdMain_Sheet1,SCM0019_SCP_Interface_Blocking.spdMain_Sheet1,그리드,SCM0019_SCP_Interface_Blocking:42
+AC004,C,drpPeriod,SCM0019_SCP_Interface_Blocking.drpPeriod,기간,SCM0019_SCP_Interface_Blocking:44
+AE001,E,Form_Load,SCM0019_SCP_Interface_Blocking.this Load,처리 함수 Form_Load,SCM0019_SCP_Interface_Blocking..ctor:73
+AS001,S,CommonData.YesOrNo,CommonData.YesOrNo, ,SCM0019_SCP_Interface_Blocking.<field:dtYesOrNo>:39
+AS002,S,CommonData.CommonDataList [code=PERIOD_ || PERIOD_DEFAULT],CommonData.CommonDataList [code=PERIOD_ || PERIOD_DEFAULT], ,SCM0019_SCP_Interface_Blocking.InitControls:108
+AS003,S,SCM.SCM0019_GET_SCP_INTERFACE_BLOCKING,SCM.SCM0019_GET_SCP_INTERFACE_BLOCKING,"SP SCM0019_GET_SCP_INTERFACE_BLOCKING EXEC:SCM0019_GET_SCP_INTERFACE_BLOCKING, SELECT:SCP_PLN_INTERFACE_YN, REF:FN_GET_BUCKET_YYYYMMDD, REF:FN_SPLITSTRING, REF:FN_DATE_TO_CHAR, REF:FN_GET_START_YYYYMMDD, SELECT:SCM_SYS_CALENDAR_M",SCM0019_SCP_Interface_Blocking.FindData:190
+AS004,S,CommonData.CommonDataList [code=PERIOD_{p:value} || PERIOD_DEFAULT],CommonData.CommonDataList [code=PERIOD_{p:value} || PERIOD_DEFAULT], ,SCM0019_SCP_Interface_Blocking.SetChangedPeriod:230
+AS005,S,SCM.SCM0019_SAVE_SCP_INTERFACE_BLOCKING,SCM.SCM0019_SAVE_SCP_INTERFACE_BLOCKING,"SP SCM0019_SAVE_SCP_INTERFACE_BLOCKING EXEC:SCM0019_SAVE_SCP_INTERFACE_BLOCKING, EXEC:PR_SCM_SYS_LOG_BATCH, REF:SCM_ARR_SPL_CNT, REF:SCM_ARR_SPL_VAL, UPDATE:SCP_PLN_INTERFACE_YN, INSERT:SCM_SYS_LOG_BATCH",SCM0019_SCP_Interface_Blocking.SaveData:283
+AB001,B,FindButton,SCM0019_SCP_Interface_Blocking.FindButton,LOCAL:3 EXPR:3 LOG:3 ENDPOINT:3 DATA_OP:3 CALL_LOCAL:2 POPUP:2 RETURN:2 UI_PROP:2 UI_MISC:2 GRID_INIT:2 VALIDATE:1 RESOURCE:1 GRID_BIND:1 GRID_LOCK:1,SCM0019_SCP_Interface_Blocking.FindButton
+AB002,B,InsertButton,SCM0019_SCP_Interface_Blocking.InsertButton,,SCM0019_SCP_Interface_Blocking.InsertButton
+AB003,B,SaveButton,SCM0019_SCP_Interface_Blocking.SaveButton,LOCAL:16 EXPR:14 DATA_OP:9 ENDPOINT:6 BRANCH:4 CALL_LOCAL:3 RETURN:3 LOG:3 RESOURCE:2 MESSAGE:2 POPUP:2 UI_PROP:2 UI_MISC:2 GRID_INIT:2 FLOW:1 VALIDATE:1 GRID_BIND:1 GRID_LOCK:1,SCM0019_SCP_Interface_Blocking.SaveButton
+AB004,B,DeleteButton,SCM0019_SCP_Interface_Blocking.DeleteButton,,SCM0019_SCP_Interface_Blocking.DeleteButton
+AB005,B,EditButton,SCM0019_SCP_Interface_Blocking.EditButton,GRID_LOCK:2 FLAG:1,SCM0019_SCP_Interface_Blocking.EditButton
+AM001,M,MSG00004,SCM0019_SCP_Interface_Blocking.SaveData MSG00004,"if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (iCount > 0) ▸ if (t.Success) ▸ if (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0019_SCP_Interface_Blocking.SaveData:308
+AM002,M,MSG00006,SCM0019_SCP_Interface_Blocking.SaveData MSG00006,"if (siMain != null && siMain.IsLock(siMain.SheetName) == false) ▸ if (siMain.SheetName == SpdSheet.shtMain) ▸ if (iCount > 0) ▸ if (t.Success) ▸ else of (t.DataSet.Tables[0].Rows[0][0].ToString() == ""S"")",SCM0019_SCP_Interface_Blocking.SaveData:317
+AL001,L,EditButton.SwitchLock,SCM0019_SCP_Interface_Blocking.EditButton siMain.SwitchLock(),,SCM0019_SCP_Interface_Blocking.EditButton:156
+AL002,L,EditButton.LockColumn,"SCM0019_SCP_Interface_Blocking.EditButton siMain.LockColumn(siMain.GetColumnIndex(DefColumns.DIVISION_ID), siMain.GetColum",,SCM0019_SCP_Interface_Blocking.EditButton:157
+AL003,L,FindData.LockColumn,"SCM0019_SCP_Interface_Blocking.FindData siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true)",try,SCM0019_SCP_Interface_Blocking.FindData:205

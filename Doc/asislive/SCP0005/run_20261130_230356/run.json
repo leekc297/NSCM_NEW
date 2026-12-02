@@ -1,0 +1,140 @@
+{
+ "id": "SCP0005",
+ "started": "2026-11-30 23:03:56.360",
+ "tool": "asis_live_run.py",
+ "steps": [
+  {
+   "step": "open",
+   "cmd": "open",
+   "at": "2026-11-30 23:04:14.908",
+   "in_menu": true,
+   "open_timed_out": false,
+   "form_type": "GSCM.SCP.Master.UIL.SCP0005_DistributionRoute",
+   "form_text": "Distribution Route",
+   "assembly": "C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SCP\\Master\\SCP0005_DistributionRoute.dll",
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-11-30 23:04:20.427"
+  },
+  {
+   "step": "dump_load",
+   "cmd": "dump",
+   "at": "2026-11-30 23:04:23.808",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0005\\run_20261130_230356\\dump_load.json",
+   "control_count": 28,
+   "grid_count": 1,
+   "total": "Sum : 0",
+   "time_status": "DB : s, UI : s",
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-11-30 23:04:23.829"
+  },
+  {
+   "step": "shot_load",
+   "cmd": "shot",
+   "at": "2026-11-30 23:04:23.989",
+   "method": "PrintWindow",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0005\\run_20261130_230356\\shots\\SCP0005_01_load.png",
+   "width": 1723,
+   "height": 1035,
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-11-30 23:04:24.096"
+  },
+  {
+   "step": "find",
+   "cmd": "find",
+   "at": "2026-11-30 23:04:24.567",
+   "call_timed_out": false,
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-11-30 23:04:25.130"
+  },
+  {
+   "step": "dump_find",
+   "cmd": "dump",
+   "at": "2026-11-30 23:04:44.942",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0005\\run_20261130_230356\\dump_find.json",
+   "control_count": 28,
+   "grid_count": 1,
+   "total": "Total : 8,076",
+   "time_status": "DB : 1.167s, UI : 14.29s",
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-11-30 23:04:44.982"
+  },
+  {
+   "step": "shot_find",
+   "cmd": "shot",
+   "at": "2026-11-30 23:04:45.307",
+   "method": "PrintWindow",
+   "path": "C:\\Projects\\NSCM\\Doc\\asislive\\SCP0005\\run_20261130_230356\\shots\\SCP0005_02_find.png",
+   "width": 1723,
+   "height": 1035,
+   "dialog_count": 0,
+   "ok": true,
+   "done": "2026-11-30 23:04:45.443"
+  },
+  {
+   "step": "sweep",
+   "ok": true,
+   "left": 0,
+   "dialogs_open": 0,
+   "closed": 0,
+   "error": null
+  }
+ ],
+ "status": "OK",
+ "gate": {
+  "opened": true,
+  "grid_headers": true,
+  "grid_rows": true,
+  "shots": 2,
+  "calls": 16,
+  "calls_with_params": 16
+ },
+ "client_base_url": "http://localhost:8086/",
+ "other_launchers": [],
+ "scenario": null,
+ "menu_warm_sec": 0.68,
+ "menu_warm_rows": 255,
+ "user_id": "jaeuk.shin",
+ "prev_user_id": "jaeuk.shin",
+ "main": {
+  "title": "SCM DEV ",
+  "user": "DEV ENV : Login : 신재욱 [업무혁신.SCM PI.공급/생산SCM PI팀]",
+  "menu_count": 255
+ },
+ "screen": {
+  "form_type": "GSCM.SCP.Master.UIL.SCP0005_DistributionRoute",
+  "form_text": "Distribution Route",
+  "assembly": "C:\\Projects\\NSCM\\GSCM\\02.Launcher\\GSCM.Launcher\\bin\\Debug\\SCP\\Master\\SCP0005_DistributionRoute.dll"
+ },
+ "find": {
+  "signaled": true,
+  "time_status": "DB : 1.167s, UI : 14.29s",
+  "total": "Total : 8,076",
+  "how": "status"
+ },
+ "t_open": "2026-11-30 23:04:14.860",
+ "t_find": "2026-11-30 23:04:24.270",
+ "dialogs": [],
+ "popups_closed": [],
+ "dump_used": "dump_find.json",
+ "counts": {
+  "controls": 28,
+  "layout_items": 13,
+  "grids": 1,
+  "sheets": 1,
+  "header_cols": 40,
+  "data_rows": 50,
+  "grid_rows": 8076,
+  "calls_total": 25,
+  "calls_screen": 16,
+  "calls_find": 6,
+  "dialogs": 0
+ },
+ "why": "",
+ "ended": "2026-11-30 23:04:47.730",
+ "exit": 0
+}

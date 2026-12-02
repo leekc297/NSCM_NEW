@@ -1,0 +1,113 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,Sales Plan,INSERT
+ADMIN,System Administrator,Sales Plan,DELETE
+ADMIN,System Administrator,Sales Plan,SAVE
+ADMIN,System Administrator,Sales Plan,EXCEL
+ADMIN,System Administrator,Sales Plan,COLUMN_SETUP
+ADMIN,System Administrator,Sales Plan,MEASURE_SELECT
+ADMIN,System Administrator,Sales Plan,SEARCH
+ADMIN,System Administrator,dayRange,SEARCH
+ADMIN,System Administrator,measureInfo,SEARCH
+ADMIN,System Administrator,spreadTitle,SEARCH
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,titleSet,SAVE
+CAPA Planner,CAPA Planner,Sales Plan,COLUMN_SETUP
+CAPA Planner,CAPA Planner,Sales Plan,EXCEL
+CAPA Planner,CAPA Planner,Sales Plan,MEASURE_SELECT
+CAPA Planner,CAPA Planner,Sales Plan,SEARCH
+CAPA Planner,CAPA Planner,dayRange,SEARCH
+CAPA Planner,CAPA Planner,measureInfo,SEARCH
+CAPA Planner,CAPA Planner,spreadTitle,SEARCH
+CAPA Planner,CAPA Planner,titleSet,SEARCH
+DM ADMIN,DM Administrator,Sales Plan,SEARCH
+DM ADMIN,DM Administrator,Sales Plan,INSERT
+DM ADMIN,DM Administrator,Sales Plan,SAVE
+DM ADMIN,DM Administrator,Sales Plan,DELETE
+DM ADMIN,DM Administrator,Sales Plan,MEASURE_SELECT
+DM ADMIN,DM Administrator,Sales Plan,COLUMN_SETUP
+DM ADMIN,DM Administrator,Sales Plan,EXCEL
+DM ADMIN,DM Administrator,dayRange,SEARCH
+DM ADMIN,DM Administrator,measureInfo,SEARCH
+DM ADMIN,DM Administrator,spreadTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SAVE
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM Planner,DM Planner,Sales Plan,SEARCH
+DM Planner,DM Planner,Sales Plan,SAVE
+DM Planner,DM Planner,Sales Plan,MEASURE_SELECT
+DM Planner,DM Planner,Sales Plan,INSERT
+DM Planner,DM Planner,Sales Plan,EXCEL
+DM Planner,DM Planner,Sales Plan,COLUMN_SETUP
+DM Planner,DM Planner,Sales Plan,DELETE
+DM Planner,DM Planner,dayRange,SEARCH
+DM Planner,DM Planner,measureInfo,SEARCH
+DM Planner,DM Planner,spreadTitle,SEARCH
+DM Planner,DM Planner,titleSet,SAVE
+DM Planner,DM Planner,titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),Sales Plan,SEARCH
+DM Planner (W/S),DM Planner (W/S),Sales Plan,SAVE
+DM Planner (W/S),DM Planner (W/S),Sales Plan,MEASURE_SELECT
+DM Planner (W/S),DM Planner (W/S),Sales Plan,INSERT
+DM Planner (W/S),DM Planner (W/S),Sales Plan,EXCEL
+DM Planner (W/S),DM Planner (W/S),Sales Plan,DELETE
+DM Planner (W/S),DM Planner (W/S),Sales Plan,COLUMN_SETUP
+DM Planner (W/S),DM Planner (W/S),dayRange,SEARCH
+DM Planner (W/S),DM Planner (W/S),measureInfo,SEARCH
+DM Planner (W/S),DM Planner (W/S),spreadTitle,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SEARCH
+DM Planner (W/S),DM Planner (W/S),titleSet,SAVE
+DM Viewer,DM Viewer,Sales Plan,MEASURE_SELECT
+DM Viewer,DM Viewer,Sales Plan,EXCEL
+DM Viewer,DM Viewer,Sales Plan,SEARCH
+DM Viewer,DM Viewer,Sales Plan,COLUMN_SETUP
+DM Viewer,DM Viewer,dayRange,SEARCH
+DM Viewer,DM Viewer,measureInfo,SEARCH
+DM Viewer,DM Viewer,spreadTitle,SEARCH
+DM Viewer,DM Viewer,titleSet,SEARCH
+FP Planner,FP Planner,Sales Plan,SEARCH
+FP Planner,FP Planner,Sales Plan,MEASURE_SELECT
+FP Planner,FP Planner,Sales Plan,COLUMN_SETUP
+FP Planner,FP Planner,Sales Plan,EXCEL
+FP Planner,FP Planner,dayRange,SEARCH
+FP Planner,FP Planner,measureInfo,SEARCH
+FP Planner,FP Planner,spreadTitle,SEARCH
+FP Planner,FP Planner,titleSet,SEARCH
+FP Viewer,FP Viewer,Sales Plan,EXCEL
+FP Viewer,FP Viewer,Sales Plan,MEASURE_SELECT
+FP Viewer,FP Viewer,Sales Plan,SEARCH
+FP Viewer,FP Viewer,Sales Plan,COLUMN_SETUP
+FP Viewer,FP Viewer,dayRange,SEARCH
+FP Viewer,FP Viewer,measureInfo,SEARCH
+FP Viewer,FP Viewer,spreadTitle,SEARCH
+FP Viewer,FP Viewer,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,Sales Plan,SEARCH
+SCM PI Admin,SCM PI Admin,Sales Plan,SAVE
+SCM PI Admin,SCM PI Admin,Sales Plan,DELETE
+SCM PI Admin,SCM PI Admin,Sales Plan,EXCEL
+SCM PI Admin,SCM PI Admin,Sales Plan,MEASURE_SELECT
+SCM PI Admin,SCM PI Admin,Sales Plan,INSERT
+SCM PI Admin,SCM PI Admin,Sales Plan,COLUMN_SETUP
+SCM PI Admin,SCM PI Admin,dayRange,SEARCH
+SCM PI Admin,SCM PI Admin,measureInfo,SEARCH
+SCM PI Admin,SCM PI Admin,spreadTitle,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SEARCH
+SCM PI Admin,SCM PI Admin,titleSet,SAVE
+SCP Planner,SCP Planner,Sales Plan,COLUMN_SETUP
+SCP Planner,SCP Planner,Sales Plan,DELETE
+SCP Planner,SCP Planner,Sales Plan,EXCEL
+SCP Planner,SCP Planner,Sales Plan,INSERT
+SCP Planner,SCP Planner,Sales Plan,MEASURE_SELECT
+SCP Planner,SCP Planner,Sales Plan,SEARCH
+SCP Planner,SCP Planner,Sales Plan,SAVE
+SCP Planner,SCP Planner,dayRange,SEARCH
+SCP Planner,SCP Planner,measureInfo,SEARCH
+SCP Planner,SCP Planner,spreadTitle,SEARCH
+SCP Planner,SCP Planner,titleSet,SEARCH
+SCP Planner,SCP Planner,titleSet,SAVE
+SSP ADMIN,SSP ADMIN,Sales Plan,EXCEL
+SSP ADMIN,SSP ADMIN,Sales Plan,SEARCH
+SSP ADMIN,SSP ADMIN,Sales Plan,MEASURE_SELECT
+SSP ADMIN,SSP ADMIN,Sales Plan,COLUMN_SETUP
+SSP ADMIN,SSP ADMIN,dayRange,SEARCH
+SSP ADMIN,SSP ADMIN,measureInfo,SEARCH
+SSP ADMIN,SSP ADMIN,spreadTitle,SEARCH
+SSP ADMIN,SSP ADMIN,titleSet,SEARCH

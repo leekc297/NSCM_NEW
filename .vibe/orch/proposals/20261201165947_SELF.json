@@ -1,0 +1,29 @@
+{
+  "id": "20261201165947_SELF",
+  "at": "2026-12-01T16:59:47+09:00",
+  "ms": 1796111987478,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen_ui dmfn n초 무출력 원인 확인",
+  "title": "gen_ui('DMF0045') 580초 무출력 원인 확인",
+  "evidence": "2026-12-01 16:48~16:58 임시 폴더에서 gen_ui 호출부터 실행했으나 첫 [OUT] 줄 전에 580초 경과. 원인 미확인, 접속 자체는 0.5초",
+  "targets": [
+    "tools/Analysis/perf_check/perf_check.py"
+  ],
+  "before_after": "원인 확인 뒤 결정(로그 표본 조회 SCM_COM_SQL_LOG 50만 행 범위 등 생성 전 조회의 소요를 잰 뒤)",
+  "verify": "python perf_check.py ui --module DMF0045 소요 측정",
+  "rollback": "없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130225442_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796170446062,
+  "batchWait": "B20261202_065542"
+}

@@ -1,0 +1,11 @@
+﻿group,groupName,sheet,btn
+ADMIN,System Administrator,salesList,SEARCH
+ADMIN,System Administrator,salesListTitle,SEARCH
+ADMIN,System Administrator,titleSet,SEARCH
+ADMIN,System Administrator,version,SEARCH
+ADMIN,System Administrator,versionPopup,SEARCH
+DM ADMIN,DM Administrator,salesList,SEARCH
+DM ADMIN,DM Administrator,salesListTitle,SEARCH
+DM ADMIN,DM Administrator,titleSet,SEARCH
+DM ADMIN,DM Administrator,version,SEARCH
+DM ADMIN,DM Administrator,versionPopup,SEARCH

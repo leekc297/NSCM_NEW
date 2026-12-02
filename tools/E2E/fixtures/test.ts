@@ -6,6 +6,7 @@ import { Nscm, CFG, FE, beLogMark, beLogErrors } from '../lib/nscm';
 import { installRequestMutations, flushMutationLog } from '../lib/mutate';
 import { installWriteGuard, recordKind, type Guard } from '../lib/writeguard';
 import { pageReg } from '../lib/pagereg';
+import { shareDirtyReason } from '../lib/share5xx';
 export type Opts = { account: string; division: string };
 
 // 2026-11-06(속도 개선 ① 계측): 테스트 1건의 시간을 구간별로 잰다 — 로그인 · 화면 열기 · 조회 · 고정 대기(page.waitForTimeout) · 나머지(본문).
@@ -317,7 +318,9 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
     await use(n);
     tm.mark();
     if (sh && (wg.writes.length || wg.blocked.length)) sh.dirty = '쓰기 요청';
-    if (sh && n.serverErrors.length) sh.dirty = '서버 5xx';
+    // 2026-12-01: 화면 밖 공지 첨부 조회(GET /api/notice/<숫자>/attachments) 5xx 만으로는 버리지 않음. 사유에 상태와 주소를 남김(lib/share5xx.ts)
+    const dirty5xx = sh ? shareDirtyReason(n.serverErrors) : '';
+    if (sh && dirty5xx) sh.dirty = dirty5xx;
     if (sh && n.consoleErrors.some(x => x.startsWith('pageerror'))) sh.dirty = '페이지 예외';
     let thrown: unknown = null;
     try {
