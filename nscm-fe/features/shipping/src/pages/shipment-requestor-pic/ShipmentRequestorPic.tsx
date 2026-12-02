@@ -324,77 +324,83 @@ export const ShipmentRequestorPic = ({ tabId, title }: PageProps<MENU_ID>) => {
   };
 
   // 변경행만 ^-delim 조립 -> SAVE SP (design 03 §4.3, DMF0020 handleSave 경로).
+  const runSave = async (dirty: Record<string, unknown>[]) => {
+    // 저장 전 사용자 등록 검증(GET_USER_ID_CHECK) — 미등록 시 안내 후 중단(design 03 §4.3 V11).
+    //   메시지는 AS-IS MSG00251 의 TO-BE 등가 MSG01261(문구 역조회, constants MSG 주석).
+    const check = await checkUsersRegistered(dirty);
+    if (!check.ok) {
+      void setAlert({
+        type: 'alert',
+        content: check.invalidUser
+          ? msg(
+              MSG.USER_NOT_REGISTERED,
+              '_This user does not have permission to the SSP Planner. User ID : {0}',
+              check.invalidUser
+            )
+          : msg(MSG.SAVE_FAIL, '_Save failed.'),
+      });
+      return;
+    }
+
+    // 저장 파라미터(design 03 §4.3): activeFlag(CRUD_TYPE) / division_id / to_site / item_id /
+    //   user_id / valid_yn / part_leader / team_leader. MERGE 키 = division+to_site+item(3컬럼, 07 보완3).
+    const acc: Record<string, string[]> = {
+      activeFlag: [],
+      divisionId: [],
+      toSite: [],
+      itemId: [],
+      userId: [],
+      validYn: [],
+      partLeader: [],
+      teamLeader: [],
+    };
+    for (const r of dirty) {
+      acc.activeFlag.push(str(r.CRUD_TYPE) || 'M');
+      acc.divisionId.push(str(r.DIVISION_ID));
+      acc.toSite.push(str(r.TO_SITE));
+      acc.itemId.push(str(r.ITEM_ID));
+      acc.userId.push(str(r.USER_ID));
+      acc.validYn.push(str(r.VALID_YN));
+      acc.partLeader.push(str(r.PART_LEADER));
+      acc.teamLeader.push(str(r.TEAM_LEADER));
+    }
+    const payload: Record<string, string> = {};
+    for (const [k, arr] of Object.entries(acc)) payload[k] = arr.join('^');
+    // createId = SAVE SP P_CREATE_ID(단일 스칼라, 세션 UserId). '^' 다행 join 금지(감사컬럼 오염 방지).
+    //   BE 가 가로채는 createdBy 키명 회피(nscm-patterns §5-11).
+    payload.createId = sessionUserId ?? '';
+
+    try {
+      const res = await apiClient.post<Record<string, unknown>>(
+        `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
+        payload
+      );
+      // false-success 차단(nscm-patterns §5-10) — 인터셉터가 500/CODE≠0 도 resolve 할 수 있다.
+      if (res.status >= 400 || Number(res.data?.code)) {
+        const reason =
+          (res.data as { message?: string })?.message?.trim() ||
+          msg(MSG.SAVE_FAIL, '_Save failed.');
+        void setAlert({ type: 'alert', content: reason });
+        return; // 편집 유지 — 사용자가 수정 후 재저장.
+      }
+      void setToast({
+        type: 'success',
+        message: msg(MSG.SAVE_SUCCESS, '_{0} data saved.', dirty.length),
+      });
+      editTrackerRef.current?.clearChanges();
+      void refetch?.();
+    } catch (e) {
+      const reason = e instanceof Error ? e.message : msg(MSG.SAVE_FAIL, '_Save failed.');
+      void setAlert({ type: 'alert', content: reason });
+    }
+  };
   const doSave = (dirty: Record<string, unknown>[]) => {
     void (async () => {
       if (savingRef.current) return;
-      // 저장 전 사용자 등록 검증(GET_USER_ID_CHECK) — 미등록 시 안내 후 중단(design 03 §4.3 V11).
-      //   메시지는 AS-IS MSG00251 의 TO-BE 등가 MSG01261(문구 역조회, constants MSG 주석).
-      const check = await checkUsersRegistered(dirty);
-      if (!check.ok) {
-        void setAlert({
-          type: 'alert',
-          content: check.invalidUser
-            ? msg(
-                MSG.USER_NOT_REGISTERED,
-                '_This user does not have permission to the SSP Planner. User ID : {0}',
-                check.invalidUser
-              )
-            : msg(MSG.SAVE_FAIL, '_Save failed.'),
-        });
-        return;
-      }
-
-      // 저장 파라미터(design 03 §4.3): activeFlag(CRUD_TYPE) / division_id / to_site / item_id /
-      //   user_id / valid_yn / part_leader / team_leader. MERGE 키 = division+to_site+item(3컬럼, 07 보완3).
-      const acc: Record<string, string[]> = {
-        activeFlag: [],
-        divisionId: [],
-        toSite: [],
-        itemId: [],
-        userId: [],
-        validYn: [],
-        partLeader: [],
-        teamLeader: [],
-      };
-      for (const r of dirty) {
-        acc.activeFlag.push(str(r.CRUD_TYPE) || 'M');
-        acc.divisionId.push(str(r.DIVISION_ID));
-        acc.toSite.push(str(r.TO_SITE));
-        acc.itemId.push(str(r.ITEM_ID));
-        acc.userId.push(str(r.USER_ID));
-        acc.validYn.push(str(r.VALID_YN));
-        acc.partLeader.push(str(r.PART_LEADER));
-        acc.teamLeader.push(str(r.TEAM_LEADER));
-      }
-      const payload: Record<string, string> = {};
-      for (const [k, arr] of Object.entries(acc)) payload[k] = arr.join('^');
-      // createId = SAVE SP P_CREATE_ID(단일 스칼라, 세션 UserId). '^' 다행 join 금지(감사컬럼 오염 방지).
-      //   BE 가 가로채는 createdBy 키명 회피(nscm-patterns §5-11).
-      payload.createId = sessionUserId ?? '';
-
+      // 진입 즉시 잠근다 — 아래 사용자 등록 검증(서버 호출) 동안 들어온 두 번째 호출을 막는다(2026-11-26).
       savingRef.current = true;
       try {
-        const res = await apiClient.post<Record<string, unknown>>(
-          `/${MENU_ID}/${SHEETS.MAIN}/SAVE/call-proc`,
-          payload
-        );
-        // false-success 차단(nscm-patterns §5-10) — 인터셉터가 500/CODE≠0 도 resolve 할 수 있다.
-        if (res.status >= 400 || Number(res.data?.code)) {
-          const reason =
-            (res.data as { message?: string })?.message?.trim() ||
-            msg(MSG.SAVE_FAIL, '_Save failed.');
-          void setAlert({ type: 'alert', content: reason });
-          return; // 편집 유지 — 사용자가 수정 후 재저장.
-        }
-        void setToast({
-          type: 'success',
-          message: msg(MSG.SAVE_SUCCESS, '_{0} data saved.', dirty.length),
-        });
-        editTrackerRef.current?.clearChanges();
-        void refetch?.();
-      } catch (e) {
-        const reason = e instanceof Error ? e.message : msg(MSG.SAVE_FAIL, '_Save failed.');
-        void setAlert({ type: 'alert', content: reason });
+        await runSave(dirty);
       } finally {
         savingRef.current = false;
       }

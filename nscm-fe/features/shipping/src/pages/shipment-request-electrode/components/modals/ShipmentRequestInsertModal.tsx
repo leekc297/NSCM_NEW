@@ -60,8 +60,7 @@ interface Props {
 }
 
 // 날짜 토큰 → yyyymmdd 8자리. FPDate 가 Date 객체로 바인딩될 수 있어 Date 도 흡수한다(그 외는 save.ymd8 위임).
-const toYmd8 = (v: unknown): string =>
-  v instanceof Date ? dayjs(v).format('YYYYMMDD') : ymd8(v);
+const toYmd8 = (v: unknown): string => (v instanceof Date ? dayjs(v).format('YYYYMMDD') : ymd8(v));
 
 const isValidYmd8 = (s: string): boolean =>
   /^\d{8}$/.test(s) && dayjs(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`).isValid();
@@ -80,7 +79,8 @@ const col = (
   colWth: width,
   visible: true,
   display: true,
-  inputTpCd: opts?.edit || opts?.combo ? CELL_INPUT_EDIT_TYPE.OPTIONAL : CELL_INPUT_EDIT_TYPE.SEARCH_ONLY,
+  inputTpCd:
+    opts?.edit || opts?.combo ? CELL_INPUT_EDIT_TYPE.OPTIONAL : CELL_INPUT_EDIT_TYPE.SEARCH_ONLY,
   // 날짜 편집은 FPDate(달력 피커 — 사용자 요구 2026-11-04). wijmo InputDate 는 빈 셀 편집 시 "오늘"을 기본
   //   커밋하므로, 출하일 하한(D+1) 검증은 cellEditEnded 인라인이 아니라 저장 시(handleSave)에만 한다 — 인라인이면
   //   피커를 열기만 해도 오늘이 커밋돼 MSG00194 가 조기 발화한다(사용자 신고).
@@ -152,8 +152,7 @@ export const ShipmentRequestInsertModal = ({
         CRUD_TYPE: 'I',
         DIVISION_ID: str(p.DIVISION_ID),
         // AS-IS 저장 p_division_id = _pDivision_org(siMain TEMPCOLUMN, SORT 26 실측) — 미존재 시 폴백.
-        DIVISION_ORG:
-          str(p.TEMPCOLUMN) || str(p.ORIGIN_FROM_DIVISION_ID) || str(p.DIVISION_ID),
+        DIVISION_ORG: str(p.TEMPCOLUMN) || str(p.ORIGIN_FROM_DIVISION_ID) || str(p.DIVISION_ID),
         SCM_SITE_ID: str(p.SCM_SITE_ID),
         PLANT_ID: str(p.PLANT_ID),
         FROM_SITE: str(p.FROM_SITE),
@@ -271,7 +270,10 @@ export const ShipmentRequestInsertModal = ({
     if (!open) return;
     let raf = 0;
     let attachedGrid: FlexGridType<ShipmentRequestInsertRow> | undefined;
-    const onEdit = (sender: FlexGridType<ShipmentRequestInsertRow>, e: { row: number; col: number }) => {
+    const onEdit = (
+      sender: FlexGridType<ShipmentRequestInsertRow>,
+      e: { row: number; col: number }
+    ) => {
       const binding = sender.columns[e.col]?.binding ?? '';
       const r = sender.rows[e.row]?.dataItem as ShipmentRequestInsertRow | undefined;
       if (!r) return;
@@ -318,6 +320,7 @@ export const ShipmentRequestInsertModal = ({
   const required = (label: string): string =>
     t('MSG00429', '{0} is required.').replace('{0}', label);
 
+  const savingRef = useRef(false);
   const handleSave = async () => {
     const g = gridRef.current;
     g?.finishEditing();
@@ -331,24 +334,30 @@ export const ShipmentRequestInsertModal = ({
       return str(r[c.colNm as keyof ShipmentRequestInsertRow]).trim() === '';
     });
     if (emptyCol) {
-      void setAlert({ type: 'alert', content: required((emptyCol.colLblNm ?? '').replace('*', '')) });
+      void setAlert({
+        type: 'alert',
+        content: required((emptyCol.colLblNm ?? '').replace('*', '')),
+      });
       return;
     }
 
     // S3 날짜형식(cs:499-508) — MSG00049 재번호(MSG00611).
     const shipYmd = toYmd8(r.SHIPMENT_DATE);
     if (!isValidYmd8(shipYmd)) {
-      void setAlert({ type: 'alert', content: t(MSG.INVALID_DATE, 'Invalid date format. (YYYYMMDD)') });
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.INVALID_DATE, 'Invalid date format. (YYYYMMDD)'),
+      });
       return;
     }
     // 출하일 하한(MSG00194) — 편집 가드를 우회(직접 입력/붙여넣기)한 경우 대비해 저장 시 재검증.
     if (shipYmd < minShipYmd) {
       void setAlert({
         type: 'alert',
-        content: t(MSG.CHANGE_REQ_MIN_SHIP, 'Change requests are possible from the current D+{0} ship date.').replace(
-          '{0}',
-          String(dDay)
-        ),
+        content: t(
+          MSG.CHANGE_REQ_MIN_SHIP,
+          'Change requests are possible from the current D+{0} ship date.'
+        ).replace('{0}', String(dDay)),
       });
       return;
     }
@@ -393,6 +402,9 @@ export const ShipmentRequestInsertModal = ({
       debugMode: 'N',
     };
 
+    // 동기 재진입 차단 — saving state 는 다음 렌더에야 버튼을 잠가 그 사이 두 번 전송될 수 있다(2026-11-26).
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     try {
       const result = await postShipmentRequestSave(payload);
@@ -415,7 +427,10 @@ export const ShipmentRequestInsertModal = ({
       if (result.code === 'X') {
         void setAlert({
           type: 'confirm',
-          content: t(MSG.STANDARD_INFO, 'Standard information is not registered. Would you like to view the reference?'),
+          content: t(
+            MSG.STANDARD_INFO,
+            'Standard information is not registered. Would you like to view the reference?'
+          ),
           onConfirm: () => window.open(STANDARD_MANUAL_URL, '_blank', 'noopener,noreferrer'),
         });
         return;
@@ -424,11 +439,18 @@ export const ShipmentRequestInsertModal = ({
         type: 'alert',
         content:
           result.message ||
-          t(MSG.SYSTEM_ERROR, 'A system error occurred. Capture the screen and contact the administrator.'),
+          t(
+            MSG.SYSTEM_ERROR,
+            'A system error occurred. Capture the screen and contact the administrator.'
+          ),
       });
     } catch {
-      void setAlert({ type: 'alert', content: t(CRUD_MSG.SAVE_FAIL.id, CRUD_MSG.SAVE_FAIL.fallback) });
+      void setAlert({
+        type: 'alert',
+        content: t(CRUD_MSG.SAVE_FAIL.id, CRUD_MSG.SAVE_FAIL.fallback),
+      });
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   };

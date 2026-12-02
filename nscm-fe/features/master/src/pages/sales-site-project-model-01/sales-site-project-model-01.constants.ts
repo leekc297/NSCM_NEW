@@ -4,7 +4,8 @@ import {
   type ItemModalCondition,
 } from '../../components/itemByDivisionModal/item-by-division-modal.constants';
 
-export const MENU_ID = 'DMF0005_01' as const;
+// 2026-11-26 메뉴 ID DMF0005_01 -> DMF0005. 호출 SP 는 DB 메뉴 버튼 매핑(API_ID P_DMF0005_01_*)으로 PKG_DMF0005_01 그대로.
+export const MENU_ID = 'DMF0005' as const;
 export type MENU_ID = typeof MENU_ID;
 
 export enum SHEETS {

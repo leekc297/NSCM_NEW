@@ -4,7 +4,7 @@ import {
   type CellRangeEventArgs,
   CellType,
   type Column,
-  type DataMap,
+  DataMap,
   type FlexGrid as FlexGridType,
   type FormatItemEventArgs,
   GroupRow,
@@ -37,7 +37,10 @@ import styles from '../MktFcst01.module.scss';
 import type { BucketInfo, CurrentWeekInfo, MeasureMeta } from '../useMktFcst01Store';
 import { useMktFcst01Store } from '../useMktFcst01Store';
 import {
+  hidesPrdnCtryOptNa,
   normalizePrdnCtry,
+  prdnCtryOptAfterChange,
+  PRDN_CTRY_MEASURE,
   PRDN_CTRY_NA,
   PRDN_CTRY_OPT_NA,
   toCellStr,
@@ -97,26 +100,28 @@ const spColumnWidth = (raw: string | number | null | undefined): number | undefi
 // [DMF0003_01] Prod. Country · Prod. Country Option 편집 판정 (요건 14 · 15, 사용자 결정 2026-11-06).
 //   칸 설정 입력 구분(IO = 신규 행만)과 무관하게 화면이 직접 판정한다 — 기존 행도 고칠 수 있어야 한다.
 //   · 화면 편집 가능(사업부 · 권한, editable) 이 아니면 잠금.
-//   · 신규 행은 늘 열림.
+//   · Measure 가 MKT FCST[R+P](PRDN_CTRY_MEASURE) 가 아닌 줄은 신규 · 기존 모두 잠금(2026-11-26 요청).
+//     저장 필수 검사(save.ts findMissingPrdnCtry)도 이 Measure 줄만 본다. 다른 Measure 로 바꾸면 99 · N/A 를 자동으로 넣는다.
+//   · 신규 행은 열림.
 //   · 기존 행은 그 줄이 편집 가능(EDIT_FLAG = Y)하고, 조회 프로시저가 수정 불가(PRDN_CTRY_EDIT_YN = N,
 //     화 00:15 Cutoff 이후 SCP 확정 전)로 내려주지 않은 행만 열림.
 export const PRDN_CTRY_MODAL_KEY = 'PRDN_CTRY';
 const isPrdnCtryColumn = (binding: string): boolean =>
   binding === 'PRDN_CTRY' || binding === 'PRDN_CTRY_OPT';
-const canEditPrdnCtry = (row: MktFcst01Row | undefined, editable: boolean): boolean => {
-  if (!editable || !row) return false;
-  if (row.CRUD_TYPE === 'I') return true;
-  const rec = row as Record<string, unknown>;
-  return toCellStr(rec.EDIT_FLAG) === 'Y' && toCellStr(rec.PRDN_CTRY_EDIT_YN).trim() !== 'N';
-};
-
-// [DMF0003_01] 82 는 Prod. Country · Option 이 필수다(요건 14) — 칸 제목에 '*' 를 붙인다.
+// [DMF0003_01] 82 는 Prod. Country · Option 이 필수다(요건 14, 2026-11-27 화면 검사 복원) — 칸 제목에 '*' 를 붙인다.
 //   칸 설정 이름에 이미 '*' 가 있으면(관리자가 바꾼 경우) 그대로 둔다. 40 · 81 은 선택이라 붙이지 않는다.
 const PRDN_CTRY_REQUIRED_DIVISION = '82';
 const prdnCtryHeader = (binding: string, header: string, division: string): string =>
   isPrdnCtryColumn(binding) && division === PRDN_CTRY_REQUIRED_DIVISION && !header.endsWith('*')
     ? `${header}*`
     : header;
+const canEditPrdnCtry = (row: MktFcst01Row | undefined, editable: boolean): boolean => {
+  if (!editable || !row) return false;
+  if (toCellStr(row.MEASURE).trim() !== PRDN_CTRY_MEASURE) return false;
+  if (row.CRUD_TYPE === 'I') return true;
+  const rec = row as Record<string, unknown>;
+  return toCellStr(rec.EDIT_FLAG) === 'Y' && toCellStr(rec.PRDN_CTRY_EDIT_YN).trim() !== 'N';
+};
 
 // 동적 컬럼 kind 서열 — M(월)=0 상위 … D(일)=2 하위. 표시 규칙/드릴다운 판정용.
 const DYN_RANK = { M: 0, W: 1, D: 2 } as const;
@@ -722,6 +727,8 @@ export const MktFcst01Grid = ({
 
   // 편집 시작 셀의 (binding, oldVal) — cellEditEnded 에서 실제 값 변경 여부 판정(불필요 clear 방지).
   const editingCellRef = useRef<{ binding: string; oldVal: unknown } | null>(null);
+  // [DMF0003_01] Prod. Country Option 전체 후보 DataMap - 편집 중 N/A 를 뺀 목록으로 바꿨을 때만 담는다.
+  const prdnOptFullMapRef = useRef<DataMap | null>(null);
 
   // ⭐ 동적 기간 컬럼 메타 — GET_SPREAD_TITLE 결과를 1차 소스로 사용 (DMF0020 패턴).
   //   ⭐ Sum 체크박스(AS-IS chkSum L4723/4772/4782) — 활성 bucket 외에 상위 합계 prefix 도 함께 렌더:
@@ -1368,6 +1375,22 @@ export const MktFcst01Grid = ({
           binding,
           oldVal: row ? (row as Record<string, unknown>)[binding] : undefined,
         };
+        // Option 후보 - 그 줄의 Prod. Country 가 99(N/A) 가 아니면 N/A 를 뺀 목록으로 잠시 바꾼다(2026-11-26 요청).
+        //   전체 목록은 prdnOptFullMapRef 에 두고 cellEditEnded 에서 되돌린다(다른 줄의 표시명 변환 보호).
+        if (binding === 'PRDN_CTRY_OPT' && col.dataMap) {
+          const fullMap = prdnOptFullMapRef.current ?? col.dataMap;
+          if (hidesPrdnCtryOptNa((row as Record<string, unknown> | undefined)?.PRDN_CTRY)) {
+            const valuePath = fullMap.selectedValuePath;
+            const items = (fullMap.collectionView.sourceCollection as Record<string, unknown>[]).filter(
+              item => toCellStr(item[valuePath]).trim() !== PRDN_CTRY_OPT_NA
+            );
+            prdnOptFullMapRef.current = fullMap;
+            col.dataMap = new DataMap(items, valuePath, fullMap.displayMemberPath);
+          } else if (col.dataMap !== fullMap) {
+            col.dataMap = fullMap;
+            prdnOptFullMapRef.current = null;
+          }
+        }
         return;
       }
 
@@ -1666,6 +1689,22 @@ export const MktFcst01Grid = ({
           }
         }
       }
+      // [DMF0003_01] Measure 를 바꾸면 Prod. Country · Option 을 다시 정한다. MKT FCST[R+P] 가 아니면 99 · N/A
+      //   (2026-11-27 요청). 그 Measure 줄은 두 칸이 잠겨 사용자가 값을 넣을 수 없다(canEditPrdnCtry).
+      //   같은 행에 Prod. Country · Option 을 함께 붙여넣었으면 붙여넣은 값을 둔다(keepCols).
+      //   MKT FCST[R+P] 로 되돌리면 두 칸을 비운다(같은 날 요청) - 칸이 열리고 저장 필수 검사가 입력을 요구한다.
+      if (binding === 'MEASURE' && changed) {
+        const toRp = toCellStr(newVal).trim() === PRDN_CTRY_MEASURE;
+        for (const item of view.items) {
+          if (item.CRUD_TYPE === 'I' && item.INSERT_GROUP_ID === gid) {
+            const rec = item as Record<string, unknown>;
+            if (!keepCols.includes('PRDN_CTRY')) rec.PRDN_CTRY = toRp ? '' : PRDN_CTRY_NA;
+            if (!keepCols.includes('PRDN_CTRY_OPT')) {
+              rec.PRDN_CTRY_OPT = toRp ? '' : PRDN_CTRY_OPT_NA;
+            }
+          }
+        }
+      }
       // Sales site 변경 시 Measure 값 강제(AS 사이트→AS_In_Req / 일반→MKT_FCST_RP)는 2026-09-15
       //   요구로 제거했다 — measure 신규행은 메타대로만 가고 화면단 하드코딩을 걷어낸다. 사용자가
       //   후보 목록(콤보 응답)에서 자유롭게 고른다. 짝이던 편집 후보 필터(filterMeasureEditRows)도
@@ -1699,21 +1738,26 @@ export const MktFcst01Grid = ({
     //   기존 행은 바꾼 칸을 EditTracker 에 기록한다. 공용 EditTracker 가 입력값 그대로를 먼저 기록해 두므로,
     //   정리한 값으로 다시 기록해야 원래 값과 같아진 경우(예: 1,2 → 2,1 입력) 변경 표시가 풀린다.
     //   신규 행은 CRUD_TYPE 이 I 라 기록하지 않는다(저장이 행 전체를 보낸다).
-    const applyPrdnCtryInput = (row: MktFcst01Row): void => {
+    //   Prod. Country 가 바뀌면 Option 을 새 값에 맞춰 다시 정한다(2026-11-27 요청, prdnCtryOptAfterChange).
+    //   예전에 99 로 자동 입력된 N/A 가 99 를 뺀 뒤에도 남던 문제를 막는다.
+    const setPrdnCell = (
+      row: MktFcst01Row,
+      b: 'PRDN_CTRY' | 'PRDN_CTRY_OPT',
+      value: string
+    ): void => {
       const rec = row as Record<string, unknown>;
-      const isInsert = row.CRUD_TYPE === 'I';
-      const setCell = (b: 'PRDN_CTRY' | 'PRDN_CTRY_OPT', value: string): void => {
-        const current = rec[b];
-        rec[b] = value;
-        if (!isInsert) {
-          editTrackerRef?.current?.storeChange(row, b, (current ?? '') as never, value);
-        }
-      };
-      const normalized = normalizePrdnCtry(toCellStr(rec.PRDN_CTRY));
-      setCell('PRDN_CTRY', normalized);
-      if (normalized === PRDN_CTRY_NA && toCellStr(rec.PRDN_CTRY_OPT).trim() !== PRDN_CTRY_OPT_NA) {
-        setCell('PRDN_CTRY_OPT', PRDN_CTRY_OPT_NA);
+      const current = rec[b];
+      rec[b] = value;
+      if (row.CRUD_TYPE !== 'I') {
+        editTrackerRef?.current?.storeChange(row, b, (current ?? '') as never, value);
       }
+    };
+    const applyPrdnCtryInput = (row: MktFcst01Row, oldVal: unknown): void => {
+      const rec = row as Record<string, unknown>;
+      const normalized = normalizePrdnCtry(toCellStr(rec.PRDN_CTRY));
+      setPrdnCell(row, 'PRDN_CTRY', normalized);
+      const nextOpt = prdnCtryOptAfterChange(oldVal, normalized, rec.PRDN_CTRY_OPT);
+      if (nextOpt !== null) setPrdnCell(row, 'PRDN_CTRY_OPT', nextOpt);
     };
 
     // 편집 종료 — (A) 정적 cols = Insert 행 group 동기화 / (B) 동적 cols(D_/W_/M_) = 재계산 cascade.
@@ -1736,6 +1780,11 @@ export const MktFcst01Grid = ({
       ) {
         col.dataMap = dataMapsRef.current[binding];
       }
+      // [DMF0003_01] Option 편집 중 N/A 를 뺀 후보로 바꿨으면 전체 후보로 되돌린다(beginningEdit 짝).
+      if (binding === 'PRDN_CTRY_OPT' && prdnOptFullMapRef.current) {
+        col.dataMap = prdnOptFullMapRef.current;
+        prdnOptFullMapRef.current = null;
+      }
 
       // ===== (B) 동적 셀(D_/W_/M_) 재계산 cascade (보강스펙 §2, AS-IS L3282~4175) =====
       if (dynKindOf(binding) && /^[MWD]_/.test(binding)) {
@@ -1751,11 +1800,11 @@ export const MktFcst01Grid = ({
       }
 
       // [DMF0003_01] Prod. Country 직접 입력 — 팝업 선택과 같은 값이 되게 맞춘다(사용자 요청 2026-11-09).
-      //   번호 정리(공백 · 중복 제거, 번호순)를 하고, 99(N/A) 하나면 Option 도 N/A 로 맞춘다.
-      //   붙여넣기는 대상이 아니다(같은 날 사용자 결정).
+      //   번호 정리(공백 · 중복 제거, 번호순)를 하고, 값이 바뀌었으면 Option 을 초기화한다(99 하나면 N/A).
+      //   붙여넣기는 번호 정리 대상이 아니다(같은 날 사용자 결정) - Option 초기화만 flushPastedCascade 가 한다.
       if (binding === 'PRDN_CTRY') {
         const prdnRow = s.rows[e.row]?.dataItem as MktFcst01Row | undefined;
-        if (prdnRow) applyPrdnCtryInput(prdnRow);
+        if (prdnRow) applyPrdnCtryInput(prdnRow, editingCellRef.current?.oldVal);
       }
 
       // ===== (A) 정적 셀 — 그룹 동기화 + cascade clear (붙여넣기와 공유하는 applyStaticCascade) =====
@@ -1911,6 +1960,21 @@ export const MktFcst01Grid = ({
         e.cancel = !state.editable;
         if (e.cancel) return;
       }
+      // [DMF0003_01] Prod. Country · Option 붙여넣기 - 직접 편집과 같은 판정(canEditPrdnCtry: Measure ·
+      //   수정 가능 시간). 공용 기본 핸들러는 칸 설정 IO(신규 행)만 보므로 여기서 덮는다(2026-11-26 요청).
+      //   Option 은 그 줄 Prod. Country 가 99 가 아니면 N/A 를 받지 않는다(콤보 후보와 같은 규칙).
+      if (isPrdnCtryColumn(b)) {
+        const prdnRow = s.rows[e.row]?.dataItem as MktFcst01Row | undefined;
+        e.cancel = !canEditPrdnCtry(prdnRow, editableRef.current);
+        if (e.cancel) return;
+        if (
+          b === 'PRDN_CTRY_OPT' &&
+          toCellStr(e.data).trim().toUpperCase() === PRDN_CTRY_OPT_NA &&
+          hidesPrdnCtryOptNa((prdnRow as Record<string, unknown> | undefined)?.PRDN_CTRY)
+        ) {
+          e.data = '';
+        }
+      }
       // Ctrl+V 는 에디터를 안 거치므로 값에서 직접 버린다. 셀 거부는 안 한다(대량 붙여넣기가 막힌다).
       if (isQtyBinding(b)) e.data = truncQty(e.data);
       // 행 단위 편집 콤보(ROW_PARAM_EDIT_COMBO: MEASURE/AS_FROM_SITE/PLANT_SITE_ID) 붙여넣기 검증 —
@@ -1962,6 +2026,19 @@ export const MktFcst01Grid = ({
           const row = g.rows[c.row]?.dataItem as MktFcst01Row | undefined;
           if (row) runDynRecalc(g, c.row, c.binding, row);
           continue;
+        }
+        // [DMF0003_01] Prod. Country 를 붙여넣어 값이 바뀌면 Option 을 초기화한다(2026-11-27 요청).
+        //   같은 줄에 Option 도 함께 붙여넣었으면 그 값을 살린다.
+        if (
+          c.binding === 'PRDN_CTRY' &&
+          !(pastedByRow.get(c.row) ?? []).includes('PRDN_CTRY_OPT')
+        ) {
+          const row = g.rows[c.row]?.dataItem as MktFcst01Row | undefined;
+          if (row) {
+            const rec = row as Record<string, unknown>;
+            const nextOpt = prdnCtryOptAfterChange(c.oldVal, rec.PRDN_CTRY, rec.PRDN_CTRY_OPT);
+            if (nextOpt !== null) setPrdnCell(row, 'PRDN_CTRY_OPT', nextOpt);
+          }
         }
         applyStaticCascade(
           g,

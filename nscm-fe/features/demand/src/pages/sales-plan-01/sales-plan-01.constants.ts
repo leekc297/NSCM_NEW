@@ -1,5 +1,9 @@
-export const MENU_ID = 'DMF0021_01' as const;
+// 2026-11-26 메뉴 ID DMF0021_01 -> DMF0021. 메뉴 · 버튼 권한 · call-proc · 조회조건 저장은 MENU_ID,
+//   컬럼 · Measure · 개인화(titleset) 메타와 Measure 콤보는 META_PROGRAM_ID - PKG_DMF0021_01 의 PROGRAM_ID 와 같아야 한다.
+//   2026-11-27 메타 PROGRAM_ID 도 DMF0021_01 -> DMF0021 로 옮겼다(원본 메타는 DMF0021_ORG). UI Category Setup 에서 DMF0021 로 보인다.
+export const MENU_ID = 'DMF0021' as const;
 export type MENU_ID = typeof MENU_ID;
+export const META_PROGRAM_ID = 'DMF0021' as const;
 
 // DMF0021_01 Sales Plan_01 — Sales Plan(DMF0021, features/demand/src/pages/sales-plan) 복제 화면.
 //   메뉴 ID 와 호출 패키지(PKG_DMF0021_01)만 다르고 조회 조건 · 버튼 · 저장 동작은 원본과 같다.

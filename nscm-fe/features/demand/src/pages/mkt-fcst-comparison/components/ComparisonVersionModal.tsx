@@ -266,6 +266,7 @@ export const ComparisonVersionModal = ({
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                       />

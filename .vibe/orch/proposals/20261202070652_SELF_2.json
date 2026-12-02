@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:06:52+09:00",
   "ms": 1796162812705,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "조건 계획을 팝업 권한 저장 시험에도 적용 findrowacrossdivisions popknrun 팝업 필수 콤보",
   "title": "조건 계획을 팝업, 권한, 저장 시험에도 적용(findRowAcrossDivisions, popk3run, 팝업 필수 콤보)",
   "evidence": "findRowAcrossDivisions 호출 _verify.spec.ts:1229, 2121 이 Division 후보를 전부 25초 대기로 순회. 팝업은 popk3run.ts:107 fillPopRows 가 후보 6개 순회. SSP0005 eg_chain 1273.9초(앞 5회 중앙값 665초)",
@@ -20,10 +20,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T09:16:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T09:16:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:11:05), 정의 정합 통과 · 백업 태그 20261202_self0916"
+    },
+    {
+      "at": "2026-12-02T09:16:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 09:19:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202091931_SELF"
+    },
+    {
+      "at": "2026-12-02T09:26:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T09:26:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 09:17:05 반영 전 condplan.selftest 22건 PASS, ALL PASS → 09:18:45 반영 뒤 30건 PASS, ALL PASS. popk3.selftest 52/52. tsc --noEmit(tools/E2E) error TS 0건. git diff --stat 4개 파일 58줄 추가, 6줄 삭제(09:19:05) · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/condplan.ts",
+      "log": ".vibe\\logs\\2026-12-02T09-16-41_20261202070652SELF2_claude_orch.log",
+      "sec": 166,
+      "costUsd": 1.5125648000000003,
+      "files": [
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/condplan.ts",
+        "tools/E2E/lib/popk3run.ts",
+        "tools/E2E/lib/smoke-extra.ts"
+      ]
+    }
+  ],
   "self": true,
   "check": "BQ",
   "selfKey": "BQ|BQ20261202_065542",
   "kind": "fix",
-  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/E2E/lib/condplan.ts(VMO 반영 20261202070652_SELF), tools/E2E/lib/smoke-extra.ts(VMO 반영 20261202070652_SELF)"
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/E2E/lib/condplan.ts(VMO 반영 20261202070652_SELF), tools/E2E/lib/smoke-extra.ts(VMO 반영 20261202070652_SELF)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796170587104,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796170599898,
+  "verifyJudge": {
+    "at": "2026-12-02T09:19:31+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self0916",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796171173944,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/E2E/lib/condplan.selftest.js: 반영 전 22건 통과 → 반영 뒤 30건 통과(ALL PASS, 팝업 표본 추가 8건 포함). node tools/E2E/lib/popk3.selftest.js 52/52 통과. tsc --noEmit -p tools/E2E/tsconfig.json 오류 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/condplan.ts",
+      "tools/E2E/lib/smoke-extra.ts",
+      "tools/E2E/lib/popk3run.ts",
+      "tools/E2E/lib/condplan.selftest.js"
+    ],
+    "verify_result": "2026-12-02 09:17:05 반영 전 condplan.selftest 22건 PASS, ALL PASS → 09:18:45 반영 뒤 30건 PASS, ALL PASS. popk3.selftest 52/52. tsc --noEmit(tools/E2E) error TS 0건. git diff --stat 4개 파일 58줄 추가, 6줄 삭제(09:19:05)",
+    "note": "후보는 빼지 않고 순서만 바꿈. 채택은 종전대로 다시 조회해 행이 나온 때만. 계획 파일이 없으면 종전 순서, 상한 6개 유지. 현재 계획 파일은 SSP0005 1건이고 시트는 Shipment Working Day, calendar 2개라 팝업 쪽은 계획 값이 들어올 때부터 동작함. condplan.selftest.js 는 targets 밖이지만 verify 가 요구하는 팝업 표본 추가분이라 고침",
+    "followups": [
+      {
+        "title": "조건 계획에 팝업 조회 조건 측정 추가",
+        "evidence": "tools/Harness/verify/cond_plan.py 에 팝업 측정 코드 없음(grep 'pop' 결과 무관 줄만). SSP0005 cond_plan.json sheets = Shipment Working Day, calendar 2개",
+        "targets": [
+          "tools/Harness/verify/cond_plan.py"
+        ],
+        "before_after": "전: 메인 조회 PROC 만 재서 popk3run 의 계획 순서가 쓰일 값이 없음. 후: AS-IS 팝업 호출 사실(E02 facts)의 팝업 조회 PROC 도 콤보 값별로 재서 sheets[팝업 조회 시트].by_cond 에 남김",
+        "verify": "python tools/Harness/verify/cond_plan.py --selftest 와 node tools/E2E/lib/condplan.selftest.js",
+        "rollback": "cond_plan.py 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202070652_SELF_2"
 }

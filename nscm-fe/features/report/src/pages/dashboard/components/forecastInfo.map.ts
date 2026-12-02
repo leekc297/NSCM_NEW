@@ -1,4 +1,4 @@
-// forecastInfo 위젯 — P_DMD0001_GET_FORECAST_INFO 의 o_rc1(GBN/LABEL/VALUE)을
+// forecastInfo 위젯 — P_DMF0084_GET_FORECAST_INFO 의 o_rc1(GBN/LABEL/VALUE)을
 //   컴포넌트가 쓰는 { logic: 글머리 목록, info: 라벨-값 표 }로 변환한다.
 //   GBN='logic' → VALUE 만(LABEL null), GBN='info' → {LABEL, VALUE}. 정렬은 SP(SORT_ORD)가 보장.
 

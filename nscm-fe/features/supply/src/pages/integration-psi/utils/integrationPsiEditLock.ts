@@ -23,6 +23,11 @@ export interface AuthContext {
   isAdmin: boolean; // AS-IS NowGroupID==ADMIN — ADMIN 저장(SAVE_PSI_ADMIN) + DIVISION_ID/PLANT_ID/TO_SITE 편집
   isPiAdmin: boolean; // SCM PI Admin — BOH_QTY 편집 허용(cs:564-570)
   isPlanner: boolean; // SCP Planner — BOH_QTY 편집 허용(cs:564-570)
+  // 편집모드 진입 자격 — AS-IS 는 Edit 버튼(BaseForm.OnClickEditButton)이 그룹 U 권한(TB_FX_GroupMenuAuth
+  //   BASICACLU)을 확인해 없으면 MSG00096 으로 막았다. U 가 없는 그룹(SCM Viewer·SCP Tester)은 편집모드에 못
+  //   들어가 기간셀·BOH 가 전부 잠긴 채였다. TO-BE 는 이 U 권한을 SAVE 버튼 권한으로 본다(그룹 구성 일치 실측
+  //   2026-11-27). 이 값이 false 면 아래 measure 규칙과 무관하게 편집·노랑 표시를 하지 않는다.
+  canSave: boolean;
 }
 
 // isEdit = ADMIN | SCM PI Admin | SCP Planner → BOH_QTY 편집 허용 (design 03 §3-Lock cs:564-570).
@@ -140,6 +145,7 @@ export const isInsertRowCellEditable = (binding: string, auth: AuthContext): boo
 //        - 비ESS·소형(40): measureFlag=='6'(seqFlag[1]) 이면 해제 (L8/L12, cs:650/692)
 //      해제된 행은 isEdit 권한(SCM PI Admin/SCP Planner)일 때만 실제 편집 가능.
 export const isBohCellEditable = (row: Row, ctx: EditLockContext): boolean => {
+  if (!ctx.auth.canSave) return false; // 편집모드 진입 자격(U=SAVE) 없음 — AS-IS 는 Edit 버튼부터 막힌다
   if (ctx.auth.isAdmin) return true; // ① ADMIN: 전 행 BOH 편집(cs:573 분기, BOH 미잠금)
   // ② 그 외: division별 BOH 해제 조건 — ESS=measure INV / 비ESS=measureFlag 6
   const bohUnlocked =

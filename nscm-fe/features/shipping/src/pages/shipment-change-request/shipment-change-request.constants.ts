@@ -260,9 +260,11 @@ export const MSG = {
   SAVE_CONFIRM: 'MSG00001', // 저장 확인 다이얼로그 "Would you like to save it?" (AS-IS 번호 MSG00012). iter-3 GAP-11: TO-BE MSG00012='Maximum of 10 tabs allowed.' 오매핑을 실측(EN/KO.json) 정문구 MSG00001 로 수정
   SAVE_SUCCESS: 'MSG00672', // 저장 성공(건수)
   SAVE_FAIL: 'MSG00003', // 저장 실패
-  // R8 ERP 중단기간 차단 — **TO-BE 등가 미등록**(역조회 0건). 번호를 다른 코드로 빌리면 그 코드가
-  //   등록되는 순간 엉뚱한 문구가 뜬다(#114) → AS-IS 번호 유지 + 영문 fallback. 자매 SSP0200 도 동일.
-  ERP_BLOCK: 'MSG01202',
+  // R8 ERP 중단기간 차단.
+  //   정정(2026-11-26): 종전 주석은 'TO-BE 등가 미등록'이라 했으나 MSG01275 가 등록돼 있다(KO 문구가 AS-IS
+  //   화면 문구와 같음, 자매 SSP0200·0060·0021·0023 이 이미 사용).
+  // AS-IS MSG00267(ERP 중단기간, {0}=PERIOD) = TO-BE MSG01275. 종전 MSG01202 는 'ERP 에 D/O 가 생성돼 변경 불가' 문구라 뜻이 달랐다(2026-11-26 교정).
+  ERP_BLOCK: 'MSG01275',
   // AS-IS MSG00174 -> 등가 MSG01189 'You have already requested to change your shipment plan'
   //   (SHIPMENT_STATUS='R' 저장 차단. MSG00174 는 TO-BE 미등록 — ora.py 실측 0행)
   ALREADY_COMPLETE: 'MSG01189',

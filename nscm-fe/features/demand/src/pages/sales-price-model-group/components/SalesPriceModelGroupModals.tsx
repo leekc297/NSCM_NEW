@@ -179,6 +179,9 @@ export const SalesPriceModelGroupModals = ({
         }
         preSearchParams={{ ...cellPreSearch, itemId: '' } as never}
         callFromCell={false}
+        // 조회조건 Model Group 팝업(ModelGroupField)과 같은 제목을 쓴다.
+        headerTitle={t('LBL01328', '_Model Group Popup')}
+        modelLabel={`${t('LBL01092', '_Model Group')}/\n${t('LBL00618', '_Model/Nickname')}`}
       />
 
       <PriceBatchInputModal

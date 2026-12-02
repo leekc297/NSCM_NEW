@@ -3,10 +3,7 @@
 import { FileExceluploadIcon } from '@lges/design-system/icon';
 import type { FlexGrid as FlexGridType } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
-import {
-  MaterialByDivisionModal,
-  MeasureSelectModal,
-} from 'features/master/src/components';
+import { MaterialByDivisionModal, MeasureSelectModal } from 'features/master/src/components';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 
 import { apiClient } from '@foundation/apis';
@@ -22,10 +19,7 @@ import { Panel, PanelGroup, PanelSeparator } from '@shared/panel';
 import { useMessageStore, useSessionStore, useUIStore } from '@shared/stores';
 
 import { ExcelUploadModal } from './components/modals/ExcelUploadModal';
-import {
-  OrderDetailModal,
-  type OrderDetailContext,
-} from './components/modals/OrderDetailModal';
+import { OrderDetailModal, type OrderDetailContext } from './components/modals/OrderDetailModal';
 import { ShipmentPlanElectrodeDetailBar } from './components/ShipmentPlanElectrodeDetailBar';
 import { ShipmentPlanElectrodeDetailGrid } from './components/ShipmentPlanElectrodeDetailGrid';
 import { ShipmentPlanElectrodeForm } from './components/ShipmentPlanElectrodeForm';
@@ -187,8 +181,7 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
   //   useTabProcQuery(→apiClient.callProc)는 response.result 를 키 정규화 없이 그대로 반환하므로
   //   소문자 o_rc1 로 읽으면 undefined → 그리드(특히 CALENDAR 동적 날짜컬럼) 조용히 빈결과.
   //   [[proc-cursor-key-colnm-vs-fe-read]] 와 같은 계열(커서 래퍼 키 대소문자 축).
-  const rd = <T,>(data: unknown): T[] =>
-    (data as { O_RC1?: T[] } | undefined)?.O_RC1 ?? [];
+  const rd = <T,>(data: unknown): T[] => (data as { O_RC1?: T[] } | undefined)?.O_RC1 ?? [];
 
   const mainRows = useMemo<MainRow[]>(() => rd<MainRow>(mainData), [mainData]);
   const calendarRows = useMemo(() => rd<CalendarRow>(calendarData), [calendarData]);
@@ -227,7 +220,12 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
   useEffect(() => {
     clearFilters();
     if (!initialized) {
-      void fetchStaticColumns([SHEETS.MAIN, SHEETS.PLAN_DETAIL, SHEETS.STOCK_DETAIL, SHEETS.SHIPMENT_RESULT]);
+      void fetchStaticColumns([
+        SHEETS.MAIN,
+        SHEETS.PLAN_DETAIL,
+        SHEETS.STOCK_DETAIL,
+        SHEETS.SHIPMENT_RESULT,
+      ]);
       void fetchStaticMeasures();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -238,7 +236,6 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
   useEffect(() => {
     mainEditTrackerRef.current?.clearChanges();
     planDetailEditTrackerRef.current?.clearChanges();
-
   }, [sc.divisionId, sc.companyId]);
 
   // ── Find (F5 — 01 R10) ──
@@ -310,6 +307,19 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
       apiClient.post(`/${MENU_ID}/${SHEETS.PLAN_DETAIL}/SAVE/call-proc`, body),
   });
 
+  // 연쇄의 서버 호출(deps.post)마다 공통 스피너(useIsBusy([tabId]))가 뜨게 한다 — 연쇄 앞단(상태검사·초안·ERP
+  //   송신)은 apiClient.post 직호출이라 종전엔 마지막 확정 저장 전까지 스피너가 없었다(SSP 통합테스트 2026-11-26).
+  //   연쇄 전체가 아니라 호출 단위로 감싼다: 연쇄는 중간에 안내창을 await 하는데, 공용 알림은 한 칸이라 다른
+  //   알림이 덮으면 앞 Promise 가 안 풀린다. 전체를 감싸면 그때 스피너가 영영 남아 탭을 못 쓴다.
+  //   retry 0(기본 1 이면 실패한 호출을 한 번 더 보낸다) · networkMode always(오프라인이면 멈췄다가 나중에 저절로
+  //   전송되는 것을 막는다 — 종전처럼 즉시 실패).
+  const { mutateAsync: runBusyPost } = useMutation({
+    mutationKey: [tabId, SHEETS.PLAN_DETAIL, 'SAVE_CHAIN'],
+    mutationFn: (task: () => Promise<unknown>) => task(),
+    retry: 0,
+    networkMode: 'always',
+  });
+
   // 상단 Simulation(Main) 저장도 동일하게 뮤테이션 경유로 — 저장 동안 전역 busy 스피너 표시(useIsBusy).
   const { mutateAsync: simuSaveAsync } = useMutation({
     mutationKey: [tabId, SHEETS.MAIN, 'SAVE_SHIPMENT_PLAN_SIMU'],
@@ -326,8 +336,10 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
     //   MSG00292 경고 후 저장을 진행하나(cs:5949~5955 return 없음), TO-BE 는 과거 Plan 편집을 editLock 으로
     //   원천 차단(최신 Plan 만 편집 가능)해 변경 셀이 없으므로 payload 가 비어 저장이 자연 no-op 된다.
     if (!mainEditable) return;
-    const rows = (mainGridRef.current?.collectionView?.sourceCollection ??
-      []) as Record<string, unknown>[];
+    const rows = (mainGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+      string,
+      unknown
+    >[];
     const tracker = mainEditTrackerRef.current;
     const { payload, negatives } = collectMainSaveRows(
       rows,
@@ -428,8 +440,10 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
   const handleSave = () => {
     // Detail 저장 — PlanDetail(확정)만 편집 대상. StockDetail/ShipmentResult 는 read-only.
     if (activeDetailSheet !== SHEETS.PLAN_DETAIL) return;
-    const rows = (planDetailGridRef.current?.collectionView?.sourceCollection ??
-      []) as Record<string, unknown>[];
+    const rows = (planDetailGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+      string,
+      unknown
+    >[];
     const dirty = rows.filter(r => str(r.EDIT_MAIN) === 'Y' || str(r.CRUD_TYPE));
     if (dirty.length === 0) {
       // 변경 0건 저장 = toast(error) — modal alert 금지 (NSCM 표준)
@@ -561,7 +575,8 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
     // 확정 전 ERP 연쇄 — utils/shipment-plan-electrode.erpChain.ts runErpChain(deps 주입, 분기 테스트 있음).
     //   AS-IS SaveData_Detail cs:2515(중단기간) → cs:2543 GetERPInterface → cs:2643 CONFIRM 순서.
     const erpDeps: ErpChainDeps = {
-      post: (url, body) => apiClient.post(url, body),
+      post: (url, body) =>
+        runBusyPost(() => apiClient.post(url, body)) as ReturnType<ErpChainDeps['post']>,
       getCombo: params => apiClient.getCombo(params),
       t: (key, fallback) => t(key, fallback),
       alert: content => setAlert({ type: 'alert', content }),
@@ -698,7 +713,12 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
     //   다운로드되는 회귀 방지, SSP0026/SSP0202 선례).
     excel: () => {
       const g = mainGridRef.current;
-      if (g) void GridAction.excelDownload(g, 'ShipmentPlanElectrode', useUIStore.getState().setProgress);
+      if (g)
+        void GridAction.excelDownload(
+          g,
+          'ShipmentPlanElectrode',
+          useUIStore.getState().setProgress
+        );
     },
     manual: false,
     upload: false,
@@ -721,33 +741,30 @@ export const ShipmentPlanElectrode = ({ tabId, title }: PageProps<MENU_ID>) => {
       const res = await apiClient.post<{
         O_RC1?: Record<string, string | number | null>[];
         o_rc1?: Record<string, string | number | null>[];
-      }>(
-        `/${MENU_ID}/${SHEETS.MAIN}/GET_SHIPMENT_PLAN_DETAIL_EXCEL/call-proc`,
-        {
-          divisionId: sc.divisionId,
-          companyId: sc.companyId,
-          fromSite: sc.fromSite.join(','), // 다중선택 CSV(미선택='')
-          itemId: sc.detailItemId, // txtItemId2
-          modelId: sc.detailModelId.toUpperCase(), // txtModel2 (AS-IS ToUpper 없음이나 FE detail 축 규약 유지)
-          nickName: sc.detailNickName.toUpperCase(), // txtNickName2
-          requestor: sc.detailRequestor, // txtRequestor
-          planStartYyyymmdd: sc.planDateYyyymmdd,
-          fromYyyymmdd: sc.planDetailShipFrom, // drpPeriod2 Text1
-          toYyyymmdd: sc.planDetailShipTo, // drpPeriod2 Text2
-          dblFlag: 'N', // AS-IS p_dbl_flag="N"
-          realFlag: realFlag ? 'Y' : 'N',
-          language: session.langCd ?? '',
-          programId: PROGRAM_ID,
-          sheetName: ADMIN_SHEET_NAME[SHEETS.PLAN_DETAIL] ?? '', // AS-IS "Shipment Plan Detail"
-          nonChk,
-          myModelChk: sc.chkMyModel ? 'Y' : 'N',
-          delegateeChk: sc.chkDelegateeModel ? 'Y' : 'N',
-          partLeaderChk: sc.chkPartLeader ? 'Y' : 'N',
-          teamLeaderChk: sc.chkTeamLeader ? 'Y' : 'N',
-          userId: session.userId ?? '',
-          debugMode: 'F',
-        }
-      );
+      }>(`/${MENU_ID}/${SHEETS.MAIN}/GET_SHIPMENT_PLAN_DETAIL_EXCEL/call-proc`, {
+        divisionId: sc.divisionId,
+        companyId: sc.companyId,
+        fromSite: sc.fromSite.join(','), // 다중선택 CSV(미선택='')
+        itemId: sc.detailItemId, // txtItemId2
+        modelId: sc.detailModelId.toUpperCase(), // txtModel2 (AS-IS ToUpper 없음이나 FE detail 축 규약 유지)
+        nickName: sc.detailNickName.toUpperCase(), // txtNickName2
+        requestor: sc.detailRequestor, // txtRequestor
+        planStartYyyymmdd: sc.planDateYyyymmdd,
+        fromYyyymmdd: sc.planDetailShipFrom, // drpPeriod2 Text1
+        toYyyymmdd: sc.planDetailShipTo, // drpPeriod2 Text2
+        dblFlag: 'N', // AS-IS p_dbl_flag="N"
+        realFlag: realFlag ? 'Y' : 'N',
+        language: session.langCd ?? '',
+        programId: PROGRAM_ID,
+        sheetName: ADMIN_SHEET_NAME[SHEETS.PLAN_DETAIL] ?? '', // AS-IS "Shipment Plan Detail"
+        nonChk,
+        myModelChk: sc.chkMyModel ? 'Y' : 'N',
+        delegateeChk: sc.chkDelegateeModel ? 'Y' : 'N',
+        partLeaderChk: sc.chkPartLeader ? 'Y' : 'N',
+        teamLeaderChk: sc.chkTeamLeader ? 'Y' : 'N',
+        userId: session.userId ?? '',
+        debugMode: 'F',
+      });
       // false-success 판별(인터셉터가 500/403 도 resolve) — 실패 시 빈 양식으로 폴백하지 않고 알림.
       if (res.status >= 400 || Number(res.data?.code)) {
         void setAlert({ type: 'alert', content: t('MSG00618', '_An error occurred.') });

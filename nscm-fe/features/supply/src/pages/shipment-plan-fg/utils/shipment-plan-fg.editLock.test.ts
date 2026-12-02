@@ -151,7 +151,18 @@ describe('computeIsEditable', () => {
   });
 
   it('PR: 다음 단계(MA) 미생성이면 Y', () => {
-    expect(computeIsEditable([statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0 })], 'PR', '1')).toBe(true);
+    expect(computeIsEditable([statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0, PLAN_SEQ: '1' })], 'PR', '1')).toBe(true);
+  });
+
+  it('PR: 차수가 여러 개면 최종(최대 PLAN_SEQ) 차수만 Y (AS-IS 의도적 차이)', () => {
+    const rows = [
+      statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0, PLAN_SEQ: '1' }),
+      statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0, PLAN_SEQ: '3' }),
+      statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0, PLAN_SEQ: '2' }),
+    ];
+    expect(computeIsEditable(rows, 'PR', '3')).toBe(true);
+    expect(computeIsEditable(rows, 'PR', '2')).toBe(false);
+    expect(computeIsEditable(rows, 'PR', '1')).toBe(false);
   });
 
   it('PR: MA 가 생성돼 있고 PLAN_STATUS 가 실패(-1)가 아니면 N', () => {
@@ -190,7 +201,9 @@ describe('computeIsEditable', () => {
       statusRow({ PLAN_TYPE: 'FN', PLAN_TYPE_SEQ: 3, PLAN_STATUS: 1 }),
     ];
     expect(computeIsEditable(rows, 'MA', '1')).toBe(false);
-    expect(computeIsEditable([statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0 }), rows[1]], 'PR', '1')).toBe(false);
+    expect(
+      computeIsEditable([statusRow({ PLAN_TYPE: 'PR', PLAN_TYPE_SEQ: 0, PLAN_SEQ: '1' }), rows[1]], 'PR', '1'),
+    ).toBe(false);
   });
 
   it('TE(PLAN_TYPE_SEQ 없음)만 있으면 다음 단계로 보지 않는다', () => {

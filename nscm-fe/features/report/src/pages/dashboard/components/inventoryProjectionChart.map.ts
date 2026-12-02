@@ -1,4 +1,4 @@
-// 재고 전망 — P_DMD0001_GET_INVENTORY_PROJECTION 의 Long o_rc1(CATEGORY·SERIES·VALUE·LABEL)을
+// 재고 전망 — P_DMF0084_GET_INVENTORY_PROJECTION 의 Long o_rc1(CATEGORY·SERIES·VALUE·LABEL)을
 //   Wide 포인트[{x, onHand, demand, inbound, safety}] + 부족 마커로 피벗한다.
 //   SERIES: 수치 4종 + shortageMark(VALUE 없음·LABEL 에 문구). 없는 값은 null 보존.
 

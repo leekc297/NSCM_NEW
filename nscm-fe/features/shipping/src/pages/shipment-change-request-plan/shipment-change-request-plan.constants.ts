@@ -72,7 +72,7 @@ export const COMBO = {
   DEPT_NAME: 'Dept',
   // 주의: 승인자(Approval) 후보는 **콤보가 아니다.** AS-IS 원본 SP
   //   `PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST` 를 `/SSP0200/main/USER_CHECK/call-proc` 으로 직호출한다
-  //   (`components/modals/ApprovalUserModal.tsx`). 종전 화면 전용 콤보 `SSP0200_ApprovalUserList` 는
+  //   (`features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx` — 2026-11-27 공용 폴더로 이동). 종전 화면 전용 콤보 `SSP0200_ApprovalUserList` 는
   //   권한 판정 조인이 틀려(`SCM_ADM_USER_GR_MPG_M` — AS-IS 는 GrpName 표시용으로만 쓴다) 폐기했다.
   //   되살리지 말 것: design/15_register_approval_user_proc.sql · 16_retire_approval_user_combo.sql.
 } as const;

@@ -1,4 +1,4 @@
-// 수요 예측 추이 — P_DMD0001_GET_DEMAND_TREND 의 Long o_rc1(CATEGORY·SERIES·VALUE)을
+// 수요 예측 추이 — P_DMF0084_GET_DEMAND_TREND 의 Long o_rc1(CATEGORY·SERIES·VALUE)을
 //   카테고리 공유 Wide 포인트[{x, actual, mktFcst, aiFcst}]로 피벗한다. SERIES 3종, 없는 값은 null 보존.
 
 export type DemandTrendApiRow = Record<string, string | number | null | undefined>;

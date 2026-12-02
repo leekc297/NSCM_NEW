@@ -70,10 +70,7 @@ import {
   findMissingRequired,
   type MainSaveFolded,
 } from './utils/shipment-plan.save';
-import {
-  applyTransModeRouteKeys,
-  withTransModeRouteKeys,
-} from './utils/shipment-plan.transMode';
+import { applyTransModeRouteKeys, withTransModeRouteKeys } from './utils/shipment-plan.transMode';
 
 const str = (v: unknown): string =>
   typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '';
@@ -162,14 +159,11 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
     queryKey: [tabId, 'sspUserCheck', session.userId],
     queryFn: async () => {
       try {
-        const res = await apiClient.post(
-          `/${MENU_ID}/${SHEETS.MAIN}/${USER_CHECK_BTN}/call-proc`,
-          {
-            userId: session.userId ?? '',
-            language: session.langCd ?? '',
-            ssoUserYn: 'N',
-          }
-        );
+        const res = await apiClient.post(`/${MENU_ID}/${SHEETS.MAIN}/${USER_CHECK_BTN}/call-proc`, {
+          userId: session.userId ?? '',
+          language: session.langCd ?? '',
+          ssoUserYn: 'N',
+        });
         // 판정 불가(403 USER_CHECK 버튼권한 미등록 / 비정상 응답)는 **낙관 허용** — 비SSP 로 단정하지
         //   않는다(gap-audit iter-5 G04). USER_CHECK 버튼권한 범위가 같은 화면 EDIT 권한 범위보다
         //   좁아(FP Planner·SCM PI Admin 단일소속 117명은 EDIT 권한이 있는데 USER_CHECK 미보유)
@@ -225,9 +219,7 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
   const [orderDetailCtx, setOrderDetailCtx] = useState<OrderDetailContext | null>(null);
   // I15 — 저장 시 음수로 걸린 일자셀(행객체 -> binding 집합). AS-IS 는 재조회(Re_Design)까지 색이
   //   남으므로 여기서도 재조회·음수해소 저장 때만 비운다.
-  const [negativeCells, setNegativeCells] = useState<Map<object, Set<string>>>(
-    () => new Map()
-  );
+  const [negativeCells, setNegativeCells] = useState<Map<object, Set<string>>>(() => new Map());
   const [cellPopupRow, setCellPopupRow] = useState<WijmoRowItem | null>(null);
   const [cellPopupKind, setCellPopupKind] = useState<'item' | 'project' | null>(null);
 
@@ -342,9 +334,7 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
     () => ({
       // I04 — TransMode 셀콤보는 행 route 로 재조회된다(ATTRIBUTE10='D'). EE 치환·site 공백
       //   폴백을 끝낸 파생키를 여기서 심어야 공용 훅이 올바른 바인드 값을 싣는다.
-      [SHEETS.PLAN_DETAIL]: withTransModeRouteKeys(
-        (planDetailData?.o_rc1 ?? []) as WijmoRowItem[]
-      ),
+      [SHEETS.PLAN_DETAIL]: withTransModeRouteKeys((planDetailData?.o_rc1 ?? []) as WijmoRowItem[]),
       [SHEETS.STOCK_DETAIL]: (stockDetailData?.o_rc1 ?? []) as WijmoRowItem[],
       [SHEETS.OWMS_DETAIL]: (owmsDetailData?.o_rc1 ?? []) as WijmoRowItem[],
       [SHEETS.HOLD_STOCK]: (holdStockData?.o_rc1 ?? []) as WijmoRowItem[],
@@ -407,12 +397,18 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
     if (error.message === SAVE_RESULT_X) {
       void setAlert({
         type: 'confirm',
-        content: t(MSG.STD_INFO_NOT_REGISTERED, '_기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?'),
+        content: t(
+          MSG.STD_INFO_NOT_REGISTERED,
+          '_기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?'
+        ),
         onConfirm: openStandardManual,
       });
       return;
     }
-    void setAlert({ type: 'alert', content: error.message || t(MSG.SAVE_FAILED, '__Save failed.') });
+    void setAlert({
+      type: 'alert',
+      content: error.message || t(MSG.SAVE_FAILED, '__Save failed.'),
+    });
   };
 
   // Main 저장 — 편집 D_셀을 15 IN '^'-폴딩 단일 객체로(collectMainSaveRows). R8: 성공 시 Request 팝업 오픈.
@@ -438,7 +434,7 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
   });
 
   // PlanDetail Confirm 저장 — dirty 행을 38 IN '^'-폴딩 단일 객체로(collectConfirmSaveRows).
-  const { mutate: mutateConfirm } = useMutation({
+  const { mutateAsync: mutateConfirmAsync } = useMutation({
     mutationKey: [tabId, SHEETS.PLAN_DETAIL, 'SAVE'],
     mutationFn: async (payload: ConfirmSaveFolded) => {
       const res = await apiClient.post(`/${MENU_ID}/${SHEETS.PLAN_DETAIL}/SAVE/call-proc`, payload);
@@ -467,9 +463,22 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
   //   SAVE_SHIPMENT_REQUEST_CONFIRM(cs:3286, planDetail/SAVE). 종전 TO-BE 는 마지막 CONFIRM 1회만 불러
   //   변경요청 초안·ERP 송신이 전혀 일어나지 않았다. 연쇄 본문은 utils/shipment-plan.erpChain.ts.
   //   CONFIRM 은 ERP 가 거절한 CONFIRM_ID 를 빼고 보낸다(AS-IS errConfrimList2, cs:3217~3228).
+  // 연쇄의 서버 호출(deps.post)마다 공통 스피너(useIsBusy([tabId]))가 뜨게 한다 — 연쇄 앞단(상태검사·초안·ERP
+  //   송신)은 apiClient.post 직호출이라 종전엔 마지막 확정 저장 전까지 스피너가 없었다(SSP 통합테스트 2026-11-26).
+  //   연쇄 전체가 아니라 호출 단위로 감싼다: 연쇄는 중간에 안내창을 await 하는데, 공용 알림은 한 칸이라 다른
+  //   알림이 덮으면 앞 Promise 가 안 풀린다. 전체를 감싸면 그때 스피너가 영영 남아 탭을 못 쓴다.
+  //   retry 0(기본 1 이면 실패한 호출을 한 번 더 보낸다) · networkMode always(오프라인이면 멈췄다가 나중에 저절로
+  //   전송되는 것을 막는다 — 종전처럼 즉시 실패).
+  const { mutateAsync: runBusyPost } = useMutation({
+    mutationKey: [tabId, SHEETS.PLAN_DETAIL, 'SAVE_CHAIN'],
+    mutationFn: (task: () => Promise<unknown>) => task(),
+    retry: 0,
+    networkMode: 'always',
+  });
   const erpDeps = useMemo<ErpChainDeps>(
     () => ({
-      post: (url, body) => apiClient.post(url, body),
+      post: (url, body) =>
+        runBusyPost(() => apiClient.post(url, body)) as ReturnType<ErpChainDeps['post']>,
       getCombo: params => apiClient.getCombo(params),
       t: (key, fallback) => t(key, fallback),
       alert: content => setAlert({ type: 'alert', content }),
@@ -477,36 +486,43 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
       userId: session.userId ?? '',
       timeZone: sessionTimeZone(session),
     }),
-    [t, setAlert, session]
+    [t, setAlert, session, runBusyPost]
   );
   const detailSavingRef = useRef(false);
+  const runDetailConfirmChain = async (dirty: Record<string, unknown>[]): Promise<void> => {
+    const allRows = (planDetailGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+      string,
+      unknown
+    >[];
+    const { proceed, excludeRows, excludeConfirmIds } = await runDetailErpChain(erpDeps, {
+      dirty,
+      allRows,
+      meta: {
+        userId: session.userId ?? '',
+        userDeptId: '', // AS-IS Dept_ID — 세션에 부서 없음(B11 보류)
+        title: DRAFTING_TITLE.DETAIL,
+        programId: MENU_ID,
+      },
+    });
+    if (!proceed) return;
+    // CONFIRM 대상 = 성공 단위 행 + 단위를 타지 않는 신규 'I'·CHANGE_TYPE 'P' 행(검토 R3).
+    //   실패 단위(DRAFTING 'X'·실패·요청번호 없음, E, F/C_E, 'B' 적재 실패, 예외)의 행 전체와 ERP 거절 CONFIRM_ID
+    //   (AS-IS errConfrimList2) 행은 뺀다 — 초안·ERP 없이 확정되면 ERP 와 계획이 어긋난다.
+    const targets = dirty.filter(
+      r => !excludeRows.has(r) && !excludeConfirmIds.has(str(r.CONFIRM_ID).trim())
+    );
+    // dirty 행 → 38 IN '^'-폴딩 단일 객체(collectConfirmSaveRows, 키=PROC_M COL_NM).
+    //   남은 행이 없으면 AS-IS 처럼 CONFIRM 을 부르지 않는다(cs:3283 iCount>0).
+    const payload = collectConfirmSaveRows(targets, session.userId ?? '');
+    // CONFIRM 이 끝날 때까지 기다린다 — 종전 mutate(비대기)는 가드가 CONFIRM 진행 중에 풀렸다.
+    //   실패 안내는 mutation onError(handleSaveError)가 하므로 여기선 삼킨다.
+    if (payload) await mutateConfirmAsync(payload).catch(() => undefined);
+  };
   const runDetailConfirmSave = async (dirty: Record<string, unknown>[]): Promise<void> => {
     if (detailSavingRef.current) return; // 연쇄 진행 중 재진입 차단
     detailSavingRef.current = true;
     try {
-      const allRows = (planDetailGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
-      const { proceed, excludeRows, excludeConfirmIds } = await runDetailErpChain(erpDeps, {
-        dirty,
-        allRows,
-        meta: {
-          userId: session.userId ?? '',
-          userDeptId: '', // AS-IS Dept_ID — 세션에 부서 없음(B11 보류)
-          title: DRAFTING_TITLE.DETAIL,
-          programId: MENU_ID,
-        },
-      });
-      if (!proceed) return;
-      // CONFIRM 대상 = 성공 단위 행 + 단위를 타지 않는 신규 'I'·CHANGE_TYPE 'P' 행(검토 R3).
-      //   실패 단위(DRAFTING 'X'·실패·요청번호 없음, E, F/C_E, 'B' 적재 실패, 예외)의 행 전체와 ERP 거절 CONFIRM_ID
-      //   (AS-IS errConfrimList2) 행은 뺀다 — 초안·ERP 없이 확정되면 ERP 와 계획이 어긋난다.
-      const targets = dirty.filter(
-        r => !excludeRows.has(r) && !excludeConfirmIds.has(str(r.CONFIRM_ID).trim())
-      );
-      // dirty 행 → 38 IN '^'-폴딩 단일 객체(collectConfirmSaveRows, 키=PROC_M COL_NM).
-      //   남은 행이 없으면 AS-IS 처럼 CONFIRM 을 부르지 않는다(cs:3283 iCount>0).
-      const payload = collectConfirmSaveRows(targets, session.userId ?? '');
-      if (payload) mutateConfirm(payload);
+      await runDetailConfirmChain(dirty);
     } finally {
       detailSavingRef.current = false;
     }
@@ -557,7 +573,6 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
     mainEditTrackerRef.current?.clearChanges();
     planDetailEditTrackerRef.current?.clearChanges();
     holdStockEditTrackerRef.current?.clearChanges();
-
   }, [sc.divisionId, sc.companyId]);
 
   // ── 최신 아닌 Plan 읽기전용 안내 (gap-audit iter-5 G18) ──
@@ -709,8 +724,10 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
       // 편집 사전조건 (AS-IS SaveData_Main L2935 `IsLock(shtMain)==false` 가드 — 편집 불가면 조용히 무시,
       //   gap-audit I2). 편집 기본 ON 이므로 canEdit·최신Plan·활성그리드=main 을 mainEditable 로 판정.
       if (!mainEditable) return;
-      const rows = (mainGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
+      const rows = (mainGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+        string,
+        unknown
+      >[];
       const dayCols = calendarRows
         .map(r => str(r.COLUMN_NAME))
         .filter(b => b.startsWith('D_'))
@@ -770,8 +787,10 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
 
     // Detail 저장 — 활성 sheet 분기
     if (activeDetailSheet === SHEETS.PLAN_DETAIL) {
-      const rows = (planDetailGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
+      const rows = (planDetailGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+        string,
+        unknown
+      >[];
       const dirty = rows.filter(r => str(r.EDIT_MAIN) === 'Y' || str(r.CRUD_TYPE));
       if (dirty.length === 0) {
         // 변경 0건 저장 = toast(error) — modal alert 금지 (NSCM 표준, gap-audit J4.
@@ -799,8 +818,14 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
       for (const row of dirty) {
         if (shipDateRange) {
           const digits = str(row.SHIPMENT_DATE).replace(/\D/g, '').slice(0, 8);
-          const d = digits.length === 8 ? dayjs(`${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`) : undefined;
-          if (d?.isValid() && (d.isAfter(shipDateRange.max, 'day') || d.isBefore(shipDateRange.min, 'day'))) {
+          const d =
+            digits.length === 8
+              ? dayjs(`${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`)
+              : undefined;
+          if (
+            d?.isValid() &&
+            (d.isAfter(shipDateRange.max, 'day') || d.isBefore(shipDateRange.min, 'day'))
+          ) {
             void setAlert({
               type: 'alert',
               content: t(
@@ -845,7 +870,9 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
     if (activeDetailSheet === SHEETS.HOLD_STOCK) {
       // 값 원본 = siMain 활성행 (Detail 자신 아님 — 03 §3-E). 활성행 없으면 조용히 중단.
       const g = mainGridRef.current;
-      const mainRow = g ? (GridUtils.getRow(g, g.selection?.row ?? -1) as MainRow | undefined) : undefined;
+      const mainRow = g
+        ? (GridUtils.getRow(g, g.selection?.row ?? -1) as MainRow | undefined)
+        : undefined;
       if (!mainRow) return;
       const target = holdStockGridRef.current;
       if (!target) return;
@@ -1020,7 +1047,8 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
   };
   const focusedGridRef = (
     activeGrid === 'detail'
-      ? (detailGridRefBySheet[activeDetailSheet as keyof typeof detailGridRefBySheet] ?? mainGridRef)
+      ? (detailGridRefBySheet[activeDetailSheet as keyof typeof detailGridRefBySheet] ??
+        mainGridRef)
       : mainGridRef
   ) as RefObject<FlexGridType | undefined>;
   const focusedGridFilterRef = (
@@ -1155,26 +1183,26 @@ export const ShipmentPlan = ({ tabId, title }: PageProps<MENU_ID>) => {
         <Panel defaultSize={45} minSize='92px'>
           <div className={styles.detailArea}>
             <ShipmentPlanDetailBar
-            onDetailSearch={handleDetailSearch}
-            onNew={handleNew}
-            onModelSearch={() => setOpenItemDetailBar(true)}
-            onRequestorSearch={() => setOpenRequestor(true)}
-          />
-          <ShipmentPlanDetailGrid
-            rowsBySheet={rowsBySheet}
-            gridRefs={detailGridRefBySheet}
-            gridFilterRefs={detailGridFilterRefBySheet}
-            editTrackerRefs={{
-              [SHEETS.PLAN_DETAIL]: planDetailEditTrackerRef,
-              [SHEETS.HOLD_STOCK]: holdStockEditTrackerRef,
-            }}
-            staticColumns={staticColumns}
-            editable={detailEditable}
-            onItemCellSearch={row => openCellPopup('item', row)}
-            onProjectCellSearch={row => openCellPopup('project', row)}
-            onConfirmDetail={setConfirmDetailNo}
-            onOrderDetail={setOrderDetailCtx}
-          />
+              onDetailSearch={handleDetailSearch}
+              onNew={handleNew}
+              onModelSearch={() => setOpenItemDetailBar(true)}
+              onRequestorSearch={() => setOpenRequestor(true)}
+            />
+            <ShipmentPlanDetailGrid
+              rowsBySheet={rowsBySheet}
+              gridRefs={detailGridRefBySheet}
+              gridFilterRefs={detailGridFilterRefBySheet}
+              editTrackerRefs={{
+                [SHEETS.PLAN_DETAIL]: planDetailEditTrackerRef,
+                [SHEETS.HOLD_STOCK]: holdStockEditTrackerRef,
+              }}
+              staticColumns={staticColumns}
+              editable={detailEditable}
+              onItemCellSearch={row => openCellPopup('item', row)}
+              onProjectCellSearch={row => openCellPopup('project', row)}
+              onConfirmDetail={setConfirmDetailNo}
+              onOrderDetail={setOrderDetailCtx}
+            />
           </div>
         </Panel>
       </PanelGroup>

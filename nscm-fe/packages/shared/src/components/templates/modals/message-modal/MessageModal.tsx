@@ -184,6 +184,7 @@ export const MessageModal = ({
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         defaultValue={initialMessage}
                         onChange={event =>
                           handleFilterChange(modalFilters.type, event.target.value)

@@ -81,7 +81,7 @@ export const COMBO = {
 } as const;
 
 export const LOOKUP = {
-  CHANGE_REQ_STATUS: 'CHANGE_REQ_STATUS', // Status: D/Q/A/P/R/S/O/E (+ALL 선두, 기본 D=Drafting, AS-IS 패리티)
+  CHANGE_REQ_STATUS: 'CHANGE_REQ_STATUS', // Status: D/Q/A/P/R/S/O/E (+ALL 선두, 기본 Q=Requested — DEFAULT_STATUS 주석)
   CHANGE_REQ_TYPE: 'CHANGE_REQ_TYPE', // Change Type: P/C/N/A (+ALL 선두, 기본 ALL). 'P'=컬럼분기 트리거
 } as const;
 
@@ -97,7 +97,9 @@ export const ALL = 'ALL';
 //   AS-IS 콤보 데이터 순서가 ALL 선두 + CODE 정렬이라 [ALL(0), A-Approved(1), D-Drafting(2), ...] 가 되어 index2=Drafting 이
 //   된다(사용자 실행화면 확인 2026-10-01). TO-BE lookup(LookupCommon)은 DISPLAY_SEQ 정렬(D=1,Q=2,...)이고 값으로 선택하므로
 //   AS-IS 와 동일 표시가 되려면 코드값 'D'(Drafting)를 기본으로 둔다(index 재현이 아니라 의미값 매핑).
-export const DEFAULT_STATUS = 'D'; // AS-IS index2 = Drafting (코드값 'D')
+// Status 초기값 = Requested('Q'). 종전 'D'(Drafting, AS-IS SelectedIndex=2 로 판단한 값)에서 변경 —
+//   이 화면은 요청(Requested) 건을 승인·반려하는 용도라 SSP 통합테스트에서 변경 요청(사용자 지시 2026-11-26).
+export const DEFAULT_STATUS = 'Q';
 export const DEFAULT_CHANGE_TYPE = ALL; // cboChangeType idx0 = ALL
 export const PERIOD_OFFSET_DAY = 14; // Period 기본 D-14 (from=오늘-14, to=오늘. SCM0001_GET_SCP_DAY_PERIOD offset -14)
 
@@ -223,7 +225,8 @@ export const MSG = {
   REJECT_CONFIRM: 'MSG01204', // "Are you sure you want to Reject?" (AS-IS MSG00191)
   SELF_REJECT_CONFIRM: 'MSG01205', // "Are you sure you want to your request Self Reject?" (AS-IS MSG00192)
   REJECT_REASON_REQUIRED: 'MSG00181', // "Please enter the reason for rejection." (AS-IS MSG00181)
-  ERP_BLOCK: 'MSG01395', // "Due to ERP I/F, changes can be made after ..." (AS-IS MSG00267)
+  // AS-IS MSG00267(ERP 중단기간, {0}=PERIOD) = TO-BE MSG01275. 종전 MSG01395 는 '이전 작업 2분 이후 변경 가능' 문구라 뜻이 달랐다(2026-11-26 교정).
+  ERP_BLOCK: 'MSG01275',
   ENGINE_PROCESSING: 'MSG01294', // "SSP Daily Plan Processing now. Please, Try again ..." (AS-IS MSG00291)
   SAVE_SUCCESS: 'MSG00002', // "Saved successfully."
   SAVE_FAIL: 'MSG00003', // "Failed to save." (AS-IS MSG00284 보안조치 실패 — 오매핑 회피)

@@ -395,6 +395,7 @@ export const WaterfallVersionModal = ({
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                       />

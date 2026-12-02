@@ -11,6 +11,7 @@ import type { Locator, Page } from '@playwright/test';
 import type { Nscm } from './nscm';
 import type { PopK3 } from './popk3';
 import { findMemo, noteZero, saveMemo, zeroSet } from './condmemo';
+import { loadPlan, popCondItems, popOrder } from './condplan';
 import { closeDialogSafely } from './smoke-extra';
 import { labelVariants } from './labeltrans';
 import { cellPoint, dialogCount, filterByF4, mainPopRoot, mainPopTrigger, mainPopupConds, measure, PopNet, pickRows, popRows, popSearch, settle, sortByF3, waitPopRows, waitPopup } from './popupprobe';
@@ -138,13 +139,17 @@ export async function fillPopRows(p: Page, dlg: Locator, tag: string, net: PopNe
     else if (o.texts.length) await closeList();
   }
   let order: number[] | null = null;
-  for (let i = 0; i < 6 && rows <= 0; i++) {
+  // 2026-12-02 20261202070652_SELF_2: 조회조건 계획(cond_plan.json)에 팝업 조회 시트(또는 팝업 제목)의 이 콤보 값별 행 수가 있으면 행이 있는 값(최대 3개)을 먼저, 0행 값은 끝으로. 계획이 없으면 종전 6개 순서
+  const pItems = popCondItems(loadPlan(), [...new Set([...s0.recs.map(r => r.sheet), title])], c.label);
+  for (let i = 0; i < 9 && rows <= 0; i++) {
     if (order && i >= order.length) break;
+    if (!order && i >= 6) break;
     const o = await openList();
     if (!o.texts.length) { trail.push(`${c.label} 후보 목록 안 열림`); break; }
     if (!order) {
       const ks = [0, 1, 2, 3, 4, 5].map(n => o.hasAll ? n + 1 : n).filter(n => n < o.texts.length); const z = key && user ? zeroSet([key], user) : new Set<string>();
       order = [...ks.filter(n => !z.has(o.texts[n])), ...ks.filter(n => z.has(o.texts[n]))];
+      if (pItems.length) { const po = popOrder(pItems, o.texts, order, o.hasAll); order = po.order; if (po.planned.length) trail.push(`조회조건 계획 후보 ${po.planned.map(k => `'${o.texts[k]}'`).join(', ')} 먼저`); }
     }
     const k = order[i]; if (k === undefined || k >= o.texts.length) { await closeList(); break; }
     await pick(o, k, false);

@@ -99,6 +99,7 @@ export const UICategorySetupForm = () => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={searchParams.columnLabelName}
                   onChange={e => {
                     setSearchParams({ columnLabelName: e.target.value });

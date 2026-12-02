@@ -70,7 +70,7 @@ $muted: #8a94a6;
 .header {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 10px;
   background: $panel-bg;
   border: 1px solid $border;
@@ -110,6 +110,8 @@ $muted: #8a94a6;
   display: flex;
   align-items: center;
   gap: 6px;
+  margin-left: auto; // 조회조건 콤보는 왼쪽, 새로고침 + 최근 업데이트는 오른쪽 끝
+
   padding-left: 10px;
   border-left: 1px solid $border;
   color: $muted;

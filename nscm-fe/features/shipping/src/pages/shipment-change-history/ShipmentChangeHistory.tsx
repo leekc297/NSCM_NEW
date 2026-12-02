@@ -101,6 +101,15 @@ export const ShipmentChangeHistory = ({ tabId, title }: PageProps<MENU_ID>) => {
     [rows, sc.chkCurrent]
   );
 
+  // F6(Condition) 저장 대상 — Shipment Date(fromDate/toDate) 제외(사용자 지시 2026-12-01).
+  //   공통 EXCLUDED_DATE_PARAM(gridAction) 정규식은 'fromYyyymmdd' 형식만 걸러, 이 화면의 fromDate/toDate 는
+  //   저장돼 왔다. SubTitle 에 넘기는 searchParam 에서 두 날짜 키를 떼어 저장 대상에서만 제외한다
+  //   (조회 query 는 store.filters 를 쓰므로 검색 동작은 불변 · 복원도 저장 안 된 키는 패치하지 않음).
+  const conditionSaveParam = useMemo(() => {
+    const { fromDate: _fromDate, toDate: _toDate, ...rest } = sc;
+    return rest;
+  }, [sc]);
+
   // 진입 — 개인화 조회조건 복원(SubTitle F6 저장분, 1회). GET /admin/menu/SSP0019/search-conditions
   //   → searchCondition 패치. 저장(searchParam prop)만 배선돼 있고 복원이 누락돼 재진입/새로고침 시
   //   저장조건이 소실되던 것을 해소(basic-check #3, 자매 shipment-plan-mobility-it 파리티).
@@ -225,7 +234,7 @@ export const ShipmentChangeHistory = ({ tabId, title }: PageProps<MENU_ID>) => {
         excelFileName='ShipmentChangeHistory'
         useHotkey={true}
         hotkeyConfig={hotkeyConfig}
-        searchParam={sc}
+        searchParam={conditionSaveParam}
       />
 
       <div className={styles.gridWrapper}>

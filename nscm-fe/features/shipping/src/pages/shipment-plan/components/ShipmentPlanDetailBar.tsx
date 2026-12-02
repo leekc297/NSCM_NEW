@@ -154,6 +154,7 @@ export const ShipmentPlanDetailBar = ({
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   className={commonStyles.popupSearchField}
                   value={sc.requestorName || sc.requestorId}
                   InputProps={{

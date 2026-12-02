@@ -18,6 +18,8 @@ interface Props {
   projectCodes: string[];
   disabled?: boolean;
   gridSize?: number;
+  // 팝업 안 Model 검색조건 라벨. 안 주면 공용 팝업 기본 라벨(Price Batch Input 은 주지 않는다).
+  popupModelLabel?: string;
 }
 
 // 조회조건 Model Group (설계서 [개요] B16) — 공용 ITEM 팝업(COM0008)에서 Model 을 고르면 그 Model 의 Model Group 을 쓴다.
@@ -33,6 +35,7 @@ export const ModelGroupField = ({
   projectCodes,
   disabled,
   gridSize = 3,
+  popupModelLabel,
 }: Props) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -92,8 +95,9 @@ export const ModelGroupField = ({
         }
         multiCheckbox
         callFromCell={false}
-        // 헤더 문구 — 2026-11-25 요청 'Model Group Pop-up'. 이 화면 한 곳만 써서 라벨 채번 없이 문자열로 둔다.
-        headerTitle='Model Group Pop-up'
+        // 팝업 제목 — 그리드 셀 팝업(SalesPriceModelGroupModals)과 같은 라벨을 쓴다.
+        headerTitle={t('LBL01328', '_Model Group Popup')}
+        modelLabel={popupModelLabel}
       />
     </Grid>
   );

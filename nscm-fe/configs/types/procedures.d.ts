@@ -15,12 +15,12 @@ interface Base {
 interface RawProcedureMap extends Base {
 
   /**
-   * DMD0001 AS 수요예측 대시보드 — 위젯별 조회 프로시저(PKG_DMD0001.P_DMD0001_GET_*).
-   *   sheetName = 등록 SHT_NM(글자 그대로). proc IN 파라미터는 DB 실측(ora.py args PKG_DMD0001).
+   * DMD0001 AS 수요예측 대시보드 — 위젯별 조회 프로시저(PKG_DMF0084.P_DMF0084_GET_*).
+   *   sheetName = 등록 SHT_NM(글자 그대로). proc IN 파라미터는 DB 실측(ora.py args PKG_DMF0084).
    *   BE 가 'P_' 제거 후 snake→camel 로 요청 키를 유도(BaseService). response o_rc1 은 permissive 로
    *   두고, 각 위젯 배선 시 실제 커서 컬럼으로 정제한다(추정 금지, 실측 우선).
    */
-  DMD0001: {
+  DMF0084: {
     forecastInfo: {
       request: {
         yyyymmdd: string; // P_YYYYMMDD
@@ -2555,9 +2555,9 @@ interface RawProcedureMap extends Base {
     };
   };
   /**
-   * Sales Site Project Model
+   * Sales Site Project Model (원본, 2026-11-26 메뉴 ID DMF0005 -> DMF0005_ORG 로 비활성. 호출 SP 는 PKG_DMF0005)
    */
-  DMF0005: {
+  DMF0005_ORG: {
     production: {
       request: {
         divisionId: string;
@@ -2661,9 +2661,9 @@ interface RawProcedureMap extends Base {
     };
   };
   /**
-   * Sales Site Project Model (Model Group) — DMF0005 복제 화면. 호출 SP 는 PKG_DMF0005_01.
+   * Sales Site Project Model (Model Group) — DMF0005 복제 화면. 2026-11-26 메뉴 ID DMF0005_01 -> DMF0005. 호출 SP 는 PKG_DMF0005_01 그대로.
    */
-  DMF0005_01: {
+  DMF0005: {
     production: {
       request: {
         divisionId: string;
@@ -4179,6 +4179,8 @@ interface RawProcedureMap extends Base {
    * 조회 결과에 더 붙는 칸은 response 의 index signature 로 받는다.
    */
   DMF0021_01: RawProcedureMap['DMF0021'];
+  /** 원본 Sales Plan — 2026-11-26 메뉴 ID DMF0021 -> DMF0021_ORG 로 비활성(DMF0021 은 sales-plan-01 이 사용). 계약은 같다. */
+  DMF0021_ORG: RawProcedureMap['DMF0021'];
   /**
    * DMF0035_01 — Demand Plan Waterfall_01 (DMF0035 복제 화면, MKT FCST · SALES 에 조회 전용 칸
    * Group Id · Prod. Country · Prod. Country Option · Model Group · Price Representative 추가)
@@ -4189,6 +4191,8 @@ interface RawProcedureMap extends Base {
    * 조회 결과에 더 붙는 칸은 response 의 index signature 로 받는다.
    */
   DMF0035_01: RawProcedureMap['DMF0035'];
+  /** 원본 Demand Plan Waterfall — 2026-11-26 메뉴 ID DMF0035 -> DMF0035_ORG 로 비활성(DMF0035 는 demand-plan-waterfall-01 이 사용). 계약은 같다. */
+  DMF0035_ORG: RawProcedureMap['DMF0035'];
   DMF0049: {
     'MDF Reports': {
       request: {

@@ -7,6 +7,7 @@
   python perf_check.py --selftest   reply 자체 시험(DB 접속 없음)
   원문 기준 = 실행 때 사내 ZIOUI1 에서 새로 읽은 ALL_SOURCE · ALL_ARGUMENTS · ALL_SCHEDULER_JOBS · SCM_COM_SQL_LOG(파일 머리에 조회 시각과 LAST_DDL_TIME)
   일괄 실행 파일 = <쿼리 파일 이름>_일괄.sql (SQL*Plus @파일, SQL Developer F5). 결과 파일(SPOOL) 1개, 블록이 오류여도 다음 블록 진행. 실행 중 감시 [U4-M*] 는 뺌
+  이어서 실행 파일 = <쿼리 파일 이름>_일괄_이어서.sql. reply 가 결과 파일에서 끝난 블록을 읽어 만듦(끝난 블록 건너뜀, DB 에 쓰지 않음)
   출력 폴더 = quick.json 해당 업무 outputs 의 폴더(경로는 quick.json 1곳)
   배치 쿼리 원형 = Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_40_실행로그_점검쿼리_20261125.sql(2026-11-25 nscm-12 세션)
   UI 쿼리 원형 = Doc/verify/DMF0045/cloud_perf/DMF0045_CLOUD_QUERY_CHECK_20261125.sql(2026-11-25 DMF0045 세션)"""
@@ -128,22 +129,33 @@ def tag_of(base):
     return re.sub(r'_+', '_', re.sub(r'[^A-Za-z0-9_]', '', base))
 
 
-def batch_text(base, parts, stmts):
+GUARD_RE = r'ALTER SESSION (SET|DISABLE)\b'   # 스키마 고정, COMMIT 막기. 새 접속마다 다시 실행
+
+
+def batch_text(base, parts, stmts, skip=()):
     """일괄 실행 파일 내용. 순서는 쿼리 파일과 같고 실행 중 감시 [U4-M*](새 접속 창에서 실행)는 뺌.
-    스키마 고정, COMMIT 막기가 실패하면 뒤 재실행이 다른 객체를 부르거나 COMMIT 하므로 그 두 블록만 오류 때 멈춤"""
+    스키마 고정, COMMIT 막기가 실패하면 뒤 재실행이 다른 객체를 부르거나 COMMIT 하므로 그 두 블록만 오류 때 멈춤.
+    skip = 앞 회신에서 끝난 블록 키(이어서 실행 파일). 스키마 고정, COMMIT 막기 블록은 skip 에 있어도 넣음"""
     tag = tag_of(base); log = tag + '_RESULT.log'
     st = {x['key']: x for x in stmts}
-    out = [LINE, '-- %s 일괄 실행' % base, '-- 실행 : SQL*Plus @파일 또는 SQL Developer F5. DBeaver 는 쿼리 파일 %s.sql 을 씀' % base,
+    gone = [x['key'] for x in stmts if x['key'] in skip and not re.match(GUARD_RE, x['sql'])]
+    out = [LINE, '-- %s 일괄 실행%s' % (base, ' · 이어서' if skip else ''), '-- 실행 : SQL*Plus @파일 또는 SQL Developer F5. DBeaver 는 쿼리 파일 %s.sql 을 씀' % base,
            '-- SQL*Plus 는 실행 전 NLS_LANG=KOREAN_KOREA.AL32UTF8 설정',
            '-- 결과 : 실행 폴더의 %s 파일 1개를 회신. 다시 실행하면 같은 파일 뒤에 이어 씀' % log,
+           '-- 멈춘 뒤 : 회신 정리(reply)가 결과 파일에서 끝난 블록을 읽어 %s_일괄_이어서.sql 을 만듦. 그 파일은 끝난 블록을 건너뜀(DB 에 쓰지 않음)' % base,
            '-- 블록 오류 = ORA- 줄 또는 [키] 오류 줄. 다음 블록으로 진행함',
-           '-- 스키마 고정, COMMIT 막기 블록이 오류면 ROLLBACK 하고 멈춤', LINE] + BATCH_SET + ['SPOOL %s APPEND' % log, 'PROMPT', 'PROMPT ===== START %s' % tag, "SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS START_DT FROM DUAL;", '']
+           '-- 스키마 고정, COMMIT 막기 블록이 오류면 ROLLBACK 하고 멈춤']
+    if skip:
+        out += ['-- 이어서 실행 : 앞 회신에서 끝난 블록 %d개 건너뜀(%s). 스키마 고정, COMMIT 막기 블록은 다시 실행' % (len(gone), ', '.join(gone) or '없음')]
+    out += [LINE] + BATCH_SET + ['SPOOL %s APPEND' % log, 'PROMPT', 'PROMPT ===== START %s' % tag, "SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS START_DT FROM DUAL;", '']
     for part in parts:
         key, title = re.search(r'(?m)^-- \[([^\]]+)\] (.*)$', part).groups()
         if key.startswith('U4-M'):
             continue
         x = st[key]
-        guard = re.match(r'ALTER SESSION (SET|DISABLE)\b', x['sql'])
+        guard = re.match(GUARD_RE, x['sql'])
+        if key in skip and not guard:
+            continue
         body = part if x['plsql'] else '\n'.join(ln.replace("', '", "',\n '") if len(ln) > 2000 else ln for ln in part.split('\n'))   # SQL*Plus 한 줄 길이 제한
         out += ['PROMPT', 'PROMPT ===== [%s] %s' % (key, title)] + (['WHENEVER SQLERROR EXIT FAILURE ROLLBACK'] if guard else [])
         out += [body.rstrip('\n')] + (['WHENEVER SQLERROR CONTINUE'] if guard else []) + ['PROMPT', 'PROMPT ===== END [%s]' % key, '']
@@ -820,7 +832,7 @@ def sent_files(dirp):
     """보낸 쿼리 파일: {태그: (base, [(키, 제목)])}. 파일 머리 '-- [키] 제목' 줄에서 읽음"""
     out = {}
     for n in sorted(os.listdir(dirp)) if os.path.isdir(dirp) else []:
-        if n.endswith('.sql') and not n.endswith('_일괄.sql'):
+        if n.endswith('.sql') and not n.endswith(('_일괄.sql', '_일괄_이어서.sql')):
             s = io.open(os.path.join(dirp, n), encoding='utf-8-sig', errors='replace').read()
             ks = re.findall(r'(?m)^-- =+\r?\n-- \[([A-Z]\d[A-Z0-9-]*)\] ([^\r\n]*)', s)
             if ks:
@@ -921,6 +933,45 @@ def reply_xlsx(dst, base, keys, runs, files):
     return dst, warn, cnt
 
 
+def parts_of(f):
+    """보낸 쿼리 파일 → (블록 글 목록, 블록 정보). 블록 = block() 이 쓴 '-- ===' 줄과 '-- [키] 제목' 줄로 시작"""
+    s = io.open(f, encoding='utf-8-sig').read()
+    parts = re.split(r'(?m)^(?=-- =+\n-- \[[A-Z]\d[A-Z0-9-]*\] )', s)[1:]
+    stmts = []
+    for p in parts:
+        key = re.search(r'(?m)^-- \[([^\]]+)\] ', p).group(1)
+        body = p.split(LINE + '\n', 2)[-1]
+        stmts.append(dict(key=key, sql=body.strip(), plsql=body.rstrip().endswith('\n/')))
+    return parts, stmts
+
+
+def done_keys(runs):
+    """회차 목록에서 끝난 블록 키(정상 또는 오류로 끝 표지까지 저장된 것). 끊김, 결과 미확인은 끝나지 않음"""
+    out = set()
+    for r in runs:
+        for b in r['blocks']:
+            j = judge_block(b, bool(r['tag'] and r.get('start_mark')))
+            if j['status'] in ('정상', '오류') and not j['cut']:
+                out.add(b['key'])
+    return out
+
+
+def write_resume(dirp, base, done):
+    """R315 이어서 실행 파일 <base>_일괄_이어서.sql. 끝난 블록이 있고 남은 블록이 있을 때만 만듦. 남은 블록이 없거나 끝난 블록이 없으면 옛 파일을 지움.
+    건너뛰기 판단 = 회신 결과 파일(DB 에 쓰지 않음). 결과는 같은 _RESULT.log 에 이어 쓰고 reply 는 키마다 끝까지 저장된 늦은 회차를 씀"""
+    f = os.path.join(dirp, base + '.sql'); fr = os.path.join(dirp, base + '_일괄_이어서.sql')
+    if not os.path.exists(f):
+        return None, []
+    parts, stmts = parts_of(f)
+    left = [x['key'] for x in stmts if x['key'] not in done and not x['key'].startswith('U4-M') and not re.match(GUARD_RE, x['sql'])]
+    if not left or not (done & {x['key'] for x in stmts}):
+        if os.path.exists(fr):
+            os.remove(fr)
+        return None, left
+    io.open(fr, 'w', encoding='utf-8', newline='\r\n').write(batch_text(base, parts, stmts, skip=done))
+    return fr, left
+
+
 def reply_run(dirp, meta, paths):
     """회신 파일을 보낸 쿼리 파일별로 나눠 Excel 1개씩"""
     fs = []
@@ -969,6 +1020,11 @@ def reply_run(dirp, meta, paths):
         for w in warn:
             print('[확인]', w)
         warn_all += len(warn)
+        done = done_keys(runs)
+        fr, left = write_resume(dirp, base, done)
+        if fr:
+            print('[OUT]', os.path.relpath(fr, ROOT).replace(os.sep, '/') if os.path.splitdrive(fr)[0].lower() == os.path.splitdrive(ROOT)[0].lower() else fr)
+            print('이어서 실행 : 남은 블록 %d개 : %s · 끝난 블록은 건너뜀, 스키마 고정, COMMIT 막기 블록은 다시 실행' % (len(left), ', '.join(left)))
         if not runs:
             rc = 1
     print('결과 :', '확인 필요 %d건' % warn_all if warn_all else '빠짐 없음')
@@ -1031,10 +1087,22 @@ def selftest():
         chk('소요, 행 수, PROC_SEC', R['U1'][4] == 7.5 and R['U1'][5] == 1 and R['U4-1'][6:9] == (1.2, 0.3, 1.5) and '초과' in R['U1'][9], R)
         chk('결과 값 안의 ORA 는 오류로 보지 않음, 열 나눔', w['U1']['A2'].value == 12 and w['U1']['B2'].value == '=x' and w['U1']['B2'].data_type == 's', [[c.value for c in r] for r in w['U1'].iter_rows()])
         chk('빠짐 없음(없는 키 0, 파일 끝 표지 있음)', '회신에 없는 키' not in o and '끝 표지 없는 파일' not in o and rc == 0 and w['회신 파일']['F2'].value == '있음' and w['회신 파일']['D2'].value == '2026-12-01 09:30:00', o)
+        rf = os.path.join(d, base + '_일괄_이어서.sql')
+        chk('온전한 회신(오류 블록도 끝 표지 있음): 이어서 실행 파일 없음', not os.path.exists(rf) and '이어서 실행' not in o, o)
         rc, o, w, R = go(log, head % (tag, 1) + b('U0-0', 'Session altered.') + b('U1', 'A\n---\n1\n', end=False))
         chk('끊긴 파일: 끝 표지 없는 파일, 끊김, 없는 키', R['U1'][3] == '끊김' and '끝 표지 없는 파일' in o and '회신에 없는 키 3개 : U2, U4-1, U9' in o and [r[0] for r in w['회신에 없는 키'].iter_rows(min_row=2, values_only=True)] == ['U2', 'U4-1', 'U9', 'U1'], o)
+        rt =io.open(rf, encoding='utf-8').read() if os.path.exists(rf) else ''
+        chk('끊긴 파일: 이어서 실행 파일 = 끝난 블록 건너뜀, 스키마 고정 다시 실행, 같은 결과 파일·표지',
+            'PROMPT ===== [U0-0]' in rt and all('PROMPT ===== END [%s]' % k in rt for k in ('U1', 'U2', 'U4-1', 'U9')) and '[U4-M1]' not in rt
+            and 'SPOOL %s_RESULT.log APPEND' % tag in rt and 'PROMPT ===== START ' + tag in rt and '이어서 실행 : 남은 블록 4개 : U1, U2, U4-1, U9' in o and 'BEGIN NULL; END;\n/' in rt, o + rt[:300])
+        rc, o2, w2, R2 = go(log, head % (tag, 1) + b('U0-0', 'Session altered.') + b('U1', u1) + b('U2', 'x', end=False))
+        rt2 = io.open(rf, encoding='utf-8').read() if os.path.exists(rf) else ''
+        chk('끊긴 파일 2: U1 건너뜀, U2 부터', 'PROMPT ===== [U0-0]' in rt2 and 'PROMPT ===== [U1]' not in rt2 and all('PROMPT ===== [%s]' % k in rt2 for k in ('U2', 'U4-1', 'U9')) and '끝난 블록 1개 건너뜀(U1)' in rt2, o2 + rt2[:600])
+        sent = sent_files(d)
+        chk('이어서 실행 파일은 보낸 쿼리 파일로 세지 않음', list(sent) == [tag], list(sent))
         rc, o, w, R = go(log, head % (tag, 1) + b('U0-0', 'Session altered.') + b('U1', 'x', end=False) + full.replace('09:01', '09:05'))
         chk('이어 쓴 2회차: 늦은 회차 결과, 앞 회차 끝 표지 없음 표시', R['U1'][3] == '정상' and R['U1'][12] == 2 and '회차 1 끝 표지 없음' in o, o)
+        chk('이어 쓴 2회차: 남은 블록 없음 = 이어서 실행 파일 지움', not os.path.exists(rf) and '이어서 실행' not in o, o)
         rc, o, w, R = go(log, full.replace('1 row selected', '1 행이 선택되었습니다').replace('ERROR at line 1:', '1행에 오류:').replace('Elapsed:', '경   과:').replace('PL/SQL procedure successfully completed', 'PL/SQL 처리가 정상적으로 완료되었습니다').replace('Session altered', '세션이 변경되었습니다').replace('Rollback complete', '선택된 레코드가 없습니다'), enc='cp949')
         chk('한글 메시지, cp949', [R[k][3] for k in ('U0-0', 'U1', 'U2', 'U4-1', 'U9')] == ['정상', '정상', '오류', '정상', '정상'] and R['U1'][4] == 7.5 and R['U9'][5] == 0, R)
         hm = '<html><head><style>x</style></head><body>===== START %s<br>\n===== [U1] 제목<br>\n<table><tr><th>\nA</th><th>B</th></tr>\n<tr><td>\n7\n</td><td>&lt;v&gt;</td></tr></table>\n1 row selected.<br>\n===== END [U1]<br>\n===== END %s<br></body></html>' % (tag, tag)

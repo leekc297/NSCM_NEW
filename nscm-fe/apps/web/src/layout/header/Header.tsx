@@ -17,7 +17,7 @@ export const Header = () => {
   const session = useSessionStore(state => state.session);
   const setSidebarOpen = useUIStore(state => state.setSidebarOpen);
   const setSidebarMenu = useUIStore(state => state.setSidebarMenu);
-  const sidebarMenu = useUIStore(state => state.sidebarMenu);
+  const sidebarMenuId = useUIStore(state => state.sidebarMenuId);
   const setActiveTab = useMDIStore(state => state.setActiveTab);
 
   const [settingOpen, setSettingOpen] = useState(false);
@@ -65,8 +65,7 @@ export const Header = () => {
         {session.menus?.map(menu => (
           <Link
             className={clsx(styles.menuLink, {
-              // 참조 비교하면 sessionStorage 에서 복원된 sidebarMenu 는 별개 객체라 항상 어긋난다
-              [styles.selected]: !!menu.mnuId && menu.mnuId === sidebarMenu?.mnuId,
+              [styles.selected]: !!menu.mnuId && String(menu.mnuId) === sidebarMenuId,
             })}
             to='#'
             onClick={() => handleClickMenu(menu)}

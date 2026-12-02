@@ -1,5 +1,8 @@
-export const MENU_ID = 'DMF0021' as const;
+// 2026-11-26 원본 화면 비활성: 메뉴 ID DMF0021 -> DMF0021_ORG (DMF0021 는 sales-plan-01 이 사용).
+//   메타(컬럼 · Measure · 개인화)는 원래 PROGRAM_ID 'DMF0021' 그대로 - PKG_DMF0021 가 코드에 직접 쓴다.
+export const MENU_ID = 'DMF0021_ORG' as const;
 export type MENU_ID = typeof MENU_ID;
+export const META_PROGRAM_ID = 'DMF0021' as const;
 
 // AS-IS DMF0021_SalesPlan.cs (Demand > Demand Plan > Sales Plan / 판매계획 — GSCM.DM.Forms.UIL 5,599줄 정본):
 //   - 메인 그리드 : PIVOT wide format (정적 66컬럼 admin 메타 + 기간 동적 M_/W_/D_ 3단 헤더)

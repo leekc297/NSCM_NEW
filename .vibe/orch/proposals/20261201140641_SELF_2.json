@@ -18,7 +18,40 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T11:01:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T11:04:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self1101"
+    },
+    {
+      "at": "2026-12-02T11:04:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 11:06:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202110608_SELF, 20261202110609_SELF"
+    },
+    {
+      "at": "2026-12-02T11:06:10+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: quick.json 만 고치면 동작하지 않고 시험 2건이 새로 실패해 반영하지 않음. 1) perf_check.py verify(1137행)는 _inputs.json 의 verify 값을 읽지 않음. read_inputs 는 perfbatch 생성에만 씀(317행). N 을 골라도 ZIOUI1 실행 확인이 돎. LOOKUP 이관은 lookup_migrate.py 124행, 333행이 verify 를 읽음. 2) t_perf_job.js 18행이 perfbatch 입력칸 'targets,days', 19행이 perfui · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-02T11-04-46_20261201140641SELF2_claude_orch.log",
+      "sec": 77,
+      "costUsd": 0.898262,
+      "files": [
+        "tools/Analysis/ssp_it_precheck/gen_kpi_sql.py",
+        "tools/Harness/verify/chkspeed_scan.py"
+      ]
+    }
+  ],
   "plain": {
     "what": "쿼리 변환, 쿼리 제공 요청에서 사용자가 실행하지 말라고 하면 DB 실행 없이 쿼리만 바로 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 표시함 규칙을 tools/VibeManager/quick.json 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +61,19 @@
   "check": "S13",
   "selfKey": "S13|R332|tools/VibeManager/quick.json",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796170446062,
-  "batchWait": "B20261202_065542"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 0,
+  "autoMs": 1796176893661,
+  "autoFp": "6fc26e7216",
+  "applyStartMs": 1796177085671,
+  "verifyJudge": {
+    "at": "2026-12-02T11:06:10+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "noWave": true
 }

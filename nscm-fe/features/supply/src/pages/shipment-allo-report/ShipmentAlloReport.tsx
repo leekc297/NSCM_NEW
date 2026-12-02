@@ -24,6 +24,7 @@ import {
   fillPivotValues,
   insertSummaryRows,
   mergeMainWithGap,
+  sortRowsAsis,
 } from './utils/shipment-allo-report.columns';
 
 // AS-IS GSCM.SCP.Forms.UIL/Analysis/SCP0055_Shipment_Allo_Report(1,486줄) — Main/Gap 탭 2그리드
@@ -32,11 +33,16 @@ import {
 //   PKG_SCP0055 배포 완료(PACKAGE/BODY VALID, 멤버 GET_PLAN/GET_NOTE/SAVE_PLAN — ora.py 실측 2026-11-03).
 //   Team 콤보=SCM0001_TeamByDivision 확정. Excel 은 확인창 없이 바로 다운로드(AS-IS MSG00100 3분기
 //   미재현 — 사용자 결정 2026-11-02, handleExcel 참조).
-const buildRowsFor = (data: unknown, monthsForTab: PivotMonthMeta[]): ShipmentAlloRow[] => {
+// withTotal: 기준월 Total 칸은 Main 시트에만 채운다(AS-IS RefreshGridGAP 은 svMain 만 계산 — Gap 은 빈 칸).
+const buildRowsFor = (
+  data: unknown,
+  monthsForTab: PivotMonthMeta[],
+  withTotal: boolean
+): ShipmentAlloRow[] => {
   const d = data as { o_rc1?: unknown[]; o_rc2?: TeamRow[]; o_rc3?: unknown[] } | undefined;
   if (!d?.o_rc2) return [];
   const base = buildBaseRows(d.o_rc2);
-  return fillPivotValues(base, (d.o_rc1 ?? []) as never, (d.o_rc3 ?? []) as never, monthsForTab);
+  return fillPivotValues(base, (d.o_rc1 ?? []) as never, (d.o_rc3 ?? []) as never, monthsForTab, withTotal);
 };
 
 // 비고 매핑 키 — AS-IS RefreshNote 의 조회 키와 동일(P_SITE_ID, P_DEPT_ID[요약행은 TEAM_NAME],
@@ -147,11 +153,15 @@ export const ShipmentAlloReport = ({ tabId, title }: PageProps<typeof MENU_ID>) 
     [gapFilter]
   );
 
-  const gapRows = useMemo(() => buildRowsFor(gapQuery.data, gapMonths), [gapQuery.data, gapMonths]);
-  const mainRowsRaw = useMemo(() => buildRowsFor(mainQuery.data, months), [mainQuery.data, months]);
+  // Gap 시트도 AS-IS 는 Main 과 같은 4키로 정렬한다(MergeGrid cs:680 svGap.SortRows) — SP 반환 순서 그대로 두지 않는다.
+  const gapRows = useMemo(
+    () => sortRowsAsis(buildRowsFor(gapQuery.data, gapMonths, false)),
+    [gapQuery.data, gapMonths]
+  );
+  const mainRowsRaw = useMemo(() => buildRowsFor(mainQuery.data, months, true), [mainQuery.data, months]);
   // Main⊇Gap 행 보장 + GAP 계산(design 03 §3.1) + 요약행 삽입(RefreshGridGAP). 비고 로드 전 뼈대.
   const mainRowsBase = useMemo(() => {
-    const merged = mergeMainWithGap(mainRowsRaw, gapRows);
+    const merged = mergeMainWithGap(mainRowsRaw, gapRows, months);
     const withGap = applyGap(merged, gapRows);
     return insertSummaryRows(withGap, months, true);
   }, [mainRowsRaw, gapRows, months]);

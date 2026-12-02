@@ -11,10 +11,10 @@ import {
   isPivotCellValueEmpty,
 } from './integrationPsiEditLock';
 
-const GENERAL: AuthContext = { isAdmin: false, isPiAdmin: false, isPlanner: false };
-const PLANNER: AuthContext = { isAdmin: false, isPiAdmin: false, isPlanner: true };
-const PI_ADMIN: AuthContext = { isAdmin: false, isPiAdmin: true, isPlanner: false };
-const ADMIN: AuthContext = { isAdmin: true, isPiAdmin: false, isPlanner: false };
+const GENERAL: AuthContext = { isAdmin: false, isPiAdmin: false, isPlanner: false, canSave: true };
+const PLANNER: AuthContext = { isAdmin: false, isPiAdmin: false, isPlanner: true, canSave: true };
+const PI_ADMIN: AuthContext = { isAdmin: false, isPiAdmin: true, isPlanner: false, canSave: true };
+const ADMIN: AuthContext = { isAdmin: true, isPiAdmin: false, isPlanner: false, canSave: true };
 
 const ctxOf = (auth: AuthContext, division = '81'): EditLockContext => ({
   division,
@@ -204,5 +204,14 @@ describe('hasEditAuth — 관리컬럼 가시성은 ADMIN 전용', () => {
     expect(hasEditAuth(PI_ADMIN)).toBe(false);
     expect(hasEditAuth(PLANNER)).toBe(false);
     expect(hasEditAuth(GENERAL)).toBe(false);
+  });
+});
+
+describe('canSave — 편집모드 진입 자격(AS-IS 그룹 U 권한 = TO-BE SAVE)', () => {
+  it('SAVE 권한이 없으면 BOH 는 그룹(ADMIN/PI Admin/Planner)과 무관하게 잠긴다', () => {
+    const inv = { MEASURE: 'INV', SEQ_FLAG: '16' };
+    expect(isBohCellEditable(inv, ctxOf({ ...PLANNER, canSave: false }, '81'))).toBe(false);
+    expect(isBohCellEditable(inv, ctxOf({ ...ADMIN, canSave: false }, '81'))).toBe(false);
+    expect(isBohCellEditable(inv, ctxOf(PLANNER, '81'))).toBe(true);
   });
 });

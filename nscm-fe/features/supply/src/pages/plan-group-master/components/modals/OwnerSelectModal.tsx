@@ -235,9 +235,9 @@ export const OwnerSelectModal = ({
                   render={() => (
                     <InputField
                       fullWidth
+                      allowHangul
                       value={userInput}
                       onChange={event => setUserInput(event.target.value)}
-                      onKeyDown={event => event.key === 'Enter' && handleSearch()}
                     />
                   )}
                 />

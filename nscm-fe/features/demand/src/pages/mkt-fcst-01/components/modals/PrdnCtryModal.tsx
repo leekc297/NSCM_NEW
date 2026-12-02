@@ -6,8 +6,9 @@ import { CustomDialog, DataGrid, ResultArea } from '@shared/components';
 import { useTabProcQuery } from '@shared/hooks';
 import { Button, ProgressIndicator } from '@shared/lges';
 import { ControlConfirmIcon } from '@shared/lges-icons';
+import { useMessageStore } from '@shared/stores';
 
-import { MENU_ID, SHEETS } from '../../mkt-fcst-01.constants';
+import { MENU_ID, MSG, SHEETS } from '../../mkt-fcst-01.constants';
 import styles from '../../MktFcst01.module.scss';
 import { useMktFcst01Store } from '../../useMktFcst01Store';
 import {
@@ -21,7 +22,7 @@ import {
 //   Suffix Gr. 별 Cell · Pack · Link Site(모델 코드 14 · 15 · 16 자리 생산국)를 보여 주고, 체크한 Suffix Gr. 를
 //   번호순 · 쉼표로 이어 셀에 넣는다. 머리글 체크 = 99 를 뺀 모두 선택. Skip = 99(N/A) 단독(Option 은 호출부가 N/A 로 맞춘다).
 //   조회: prdnCtry / SEARCH → PKG_DMF0003_01.P_DMF0003_01_GET_PRDN_CTRY_POPUP (사업부 · 사용자).
-//   99 와 다른 번호를 함께 고르면 저장 프로시저가 막는다(설계서 메시지 · 검증) — 팝업은 그대로 넘긴다.
+//   99 와 다른 번호는 함께 고를 수 없다 - 팝업이 체크를 막고 MSG01507 을 띄운다(2026-11-27 요청).
 //   N/A 상수와 값 정리 규칙은 셀 직접 입력과 같이 쓰도록 utils/mkt-fcst-01.cell 에 둔다.
 export { PRDN_CTRY_NA, PRDN_CTRY_OPT_NA };
 
@@ -36,8 +37,15 @@ interface PrdnCtryModalProps {
   onConfirm: (result: { prdnCtry: string; skip: boolean }) => void;
 }
 
-export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }: PrdnCtryModalProps) => {
+export const PrdnCtryModal = ({
+  open,
+  modalClose,
+  divisionId,
+  value,
+  onConfirm,
+}: PrdnCtryModalProps) => {
   const { t } = useTranslation();
+  const setAlert = useMessageStore.getState().setAlert;
   const gridRef = useRef<FlexGrid<PrdnCtryRow>>();
   const gridFilterRef = useRef<FlexGridFilter | undefined>();
 
@@ -58,17 +66,39 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
   });
   const itemsSource = useMemo(() => data?.o_rc1 ?? [], [data]);
 
-  // 열 때 셀 값의 번호를 체크해 둔다. 같은 Suffix Gr. 가 두 행이면 둘 다 체크된다.
-  useEffect(() => {
-    const g = gridRef.current;
-    if (!open || !g) return;
-    const current = new Set(value.split(',').map(v => v.trim()).filter(Boolean));
+  // 열 때 셀에 이미 있는 번호를 체크해 둔다(2026-11-27 요청). 같은 Suffix Gr. 가 두 행이면 둘 다 체크된다.
+  //   팝업이 열리는 순간에는 그리드가 아직 없고, 캐시된 조회 결과로 다시 열면 itemsSource 도 그대로라
+  //   effect 만으로는 체크가 걸리지 않았다. 그래서 그리드가 생길 때(initialized)와 행이 다시 그려질 때
+  //   (loadedRows, 재조회 결과 도착)마다 셀 값대로 맞춘다.
+  //   사용자가 그리드를 한 번 누르면 그 뒤로는 덮어쓰지 않는다(pendingPickRef = false).
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  const pendingPickRef = useRef(false);
+  const applyInitialPick = (g: FlexGrid<PrdnCtryRow>) => {
+    if (!pendingPickRef.current || g.rows.length === 0) return;
+    const current = new Set(normalizePrdnCtry(valueRef.current).split(',').filter(Boolean));
     for (const row of g.rows) {
       const item = row.dataItem as PrdnCtryRow | undefined;
       row.isSelected = !!item && current.has(toCellStr(item.SUFFIX_GR).trim());
     }
     g.invalidate();
-  }, [open, value, itemsSource]);
+  };
+  const applyInitialPickRef = useRef(applyInitialPick);
+  applyInitialPickRef.current = applyInitialPick;
+
+  const handleGridInitialized = (g: FlexGrid<PrdnCtryRow>) => {
+    pendingPickRef.current = true;
+    g.loadedRows.addHandler(() => applyInitialPickRef.current(g));
+    applyInitialPickRef.current(g);
+  };
+
+  // 그리드를 닫지 않고 다시 여는 경우(다이얼로그가 그리드를 유지할 때)도 열 때마다 셀 값으로 다시 맞춘다.
+  useEffect(() => {
+    if (!open) return;
+    pendingPickRef.current = true;
+    const g = gridRef.current;
+    if (g) applyInitialPickRef.current(g);
+  }, [open, value]);
 
   // 마지막 칸(Link Site)이 남는 폭을 채워 오른쪽 빈 영역을 없앤다(사용자 요청 2026-11-12).
   //   칸 폭은 메타(COLUMN_WIDTH) 그대로 두고 마지막 칸만 Wijmo star('*')로 바꾼다 — 팝업 크기를 바꾸거나
@@ -99,7 +129,8 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
   useEffect(() => {
     if (!open) return;
 
-    const isNaRow = (item: PrdnCtryRow | undefined) => toCellStr(item?.SUFFIX_GR).trim() === PRDN_CTRY_NA;
+    const isNaRow = (item: PrdnCtryRow | undefined) =>
+      toCellStr(item?.SUFFIX_GR).trim() === PRDN_CTRY_NA;
     // 머리글 체크박스 = 그리드 안 체크박스 중 데이터 행(행 머리글 · 셀)에 속하지 않는 것.
     const isHeaderCheckbox = (g: FlexGrid<PrdnCtryRow>, target: EventTarget | null): boolean => {
       if (!(target instanceof HTMLInputElement) || target.type !== 'checkbox') return false;
@@ -108,12 +139,52 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
       return cellType === CellType.TopLeft || cellType === CellType.ColumnHeader;
     };
 
+    // 행 체크박스를 눌러 새로 체크하려는데 99 와 다른 번호가 섞이게 되는지(2026-11-27 요청).
+    //   99 가 체크된 상태에서 다른 번호를 체크하거나, 다른 번호가 체크된 상태에서 99 를 체크하면 true.
+    //   체크를 푸는 클릭은 막지 않는다.
+    const isNaConflictClick = (g: FlexGrid<PrdnCtryRow>, e: MouseEvent): boolean => {
+      const target = e.target;
+      if (!(target instanceof HTMLInputElement) || target.type !== 'checkbox') return false;
+      if (!g.hostElement?.contains(target)) return false;
+      const ht = g.hitTest(e);
+      if (ht.row < 0 || (ht.cellType !== CellType.RowHeader && ht.cellType !== CellType.Cell)) {
+        return false;
+      }
+      const clicked = g.rows[ht.row];
+      if (!clicked || clicked.isSelected) return false;
+      const clickedNa = isNaRow(clicked.dataItem as PrdnCtryRow | undefined);
+      return g.rows.some(
+        row =>
+          row !== clicked &&
+          row.isSelected &&
+          isNaRow(row.dataItem as PrdnCtryRow | undefined) !== clickedNa
+      );
+    };
+
     // null = 이번 클릭은 머리글 체크박스가 아니다.
     let allPickedBefore: boolean | null = null;
     const capture = (e: MouseEvent) => {
       allPickedBefore = null;
       const g = gridRef.current;
-      if (!g || !isHeaderCheckbox(g, e.target)) return;
+      if (!g) return;
+      // 그리드를 누르면 사용자가 고르기 시작한 것 - 열 때 셀 값 체크(applyInitialPick)를 더는 덮어쓰지 않는다.
+      if (e.target instanceof Node && g.hostElement?.contains(e.target))
+        pendingPickRef.current = false;
+      // 99 와 다른 번호를 함께 체크하려 하면 Selector 까지 가기 전에 클릭을 끊고 알린다.
+      //   preventDefault = 체크박스 표시가 바뀌지 않게, stopPropagation = 그리드 host 의 Selector 가 못 받게.
+      if (isNaConflictClick(g, e)) {
+        e.preventDefault();
+        e.stopPropagation();
+        void setAlert({
+          type: 'alert',
+          content: t(
+            MSG.PRDN_CTRY_NA_ALONE,
+            '_Suffix Gr. 99(N/A)는 다른 항목과 함께 선택할 수 없습니다.'
+          ),
+        });
+        return;
+      }
+      if (!isHeaderCheckbox(g, e.target)) return;
       const others = g.rows.filter(row => !isNaRow(row.dataItem as PrdnCtryRow | undefined));
       allPickedBefore = others.length > 0 && others.every(row => row.isSelected);
     };
@@ -133,7 +204,7 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
       document.removeEventListener('click', capture, true);
       document.removeEventListener('click', adjust);
     };
-  }, [open]);
+  }, [open, setAlert, t]);
 
   const handleOk = () => {
     const g = gridRef.current;
@@ -142,6 +213,18 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
     for (const row of g.rows) {
       const item = row.dataItem as PrdnCtryRow | undefined;
       if (row.isSelected && item) picked.push(toCellStr(item.SUFFIX_GR));
+    }
+    // 클릭 말고 다른 길(예: 예전에 1,99 로 저장된 값을 열어 그대로 확인)로 99 와 다른 번호가 함께 남았으면 닫지 않는다.
+    const picks = normalizePrdnCtry(picked.join(',')).split(',').filter(Boolean);
+    if (picks.length > 1 && picks.includes(PRDN_CTRY_NA)) {
+      void setAlert({
+        type: 'alert',
+        content: t(
+          MSG.PRDN_CTRY_NA_ALONE,
+          '_Suffix Gr. 99(N/A)는 다른 항목과 함께 선택할 수 없습니다.'
+        ),
+      });
+      return;
     }
     // 하나도 고르지 않으면 셀을 비운다(설계서 popup-3 확인 버튼).
     onConfirm({ prdnCtry: normalizePrdnCtry(picked.join(',')), skip: false });
@@ -172,7 +255,7 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
       customHeaderTitle={
         <div className='headerContainer'>
           <div className='headerDot' />
-          <h2 className='headerTitle'>{t('LBL01278', 'Prod. Country')}</h2>
+          <h2 className='headerTitle'>{t('LBL01336', '_Prod. Country Popup')}</h2>
         </div>
       }
       customContentArea={
@@ -184,7 +267,12 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
               open={isLoading || isFetching}
               placement='parent'
             />
-            <ResultArea title='' count={itemsSource.length} gridRef={gridRef} gridFilterRef={gridFilterRef}>
+            <ResultArea
+              title=''
+              count={itemsSource.length}
+              gridRef={gridRef}
+              gridFilterRef={gridFilterRef}
+            >
               <DataGrid<PrdnCtryRow>
                 gridRef={gridRef}
                 gridFilterRef={gridFilterRef}
@@ -194,12 +282,27 @@ export const PrdnCtryModal = ({ open, modalClose, divisionId, value, onConfirm }
                 headersVisibility={HeadersVisibility.All}
                 staticColumns={staticColumns}
                 itemsSource={itemsSource}
+                initialized={grid =>
+                  handleGridInitialized(grid as unknown as FlexGrid<PrdnCtryRow>)
+                }
               />
             </ResultArea>
           </div>
           <div className={styles.modalButtonWrapper}>
-            <Button appearance='outlined' priority='normal' size='medium' buttonLabel='Close' onClick={modalClose} />
-            <Button appearance='outlined' priority='normal' size='medium' buttonLabel='Skip' onClick={handleSkip} />
+            <Button
+              appearance='outlined'
+              priority='normal'
+              size='medium'
+              buttonLabel='Close'
+              onClick={modalClose}
+            />
+            <Button
+              appearance='outlined'
+              priority='normal'
+              size='medium'
+              buttonLabel='Skip'
+              onClick={handleSkip}
+            />
             <Button
               appearance='contained'
               priority='primary'

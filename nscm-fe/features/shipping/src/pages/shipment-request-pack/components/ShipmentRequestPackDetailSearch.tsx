@@ -92,6 +92,7 @@ export const ShipmentRequestPackDetailSearch = ({ onSearch }: Props) => {
                 labelAlign='right'
                 render={() => (
                   <PopupInput
+                    allowHangul
                     value={sp.requestor}
                     onChange={v => setSearchParams({ requestor: v })}
                     onOpen={() => setOpenRequestor(true)}

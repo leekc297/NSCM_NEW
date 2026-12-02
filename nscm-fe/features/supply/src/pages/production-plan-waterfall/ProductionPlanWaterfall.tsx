@@ -55,7 +55,6 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
   const setFilters = useProductionPlanWaterfallStore(s => s.setFilters);
   const setTitleFilters = useProductionPlanWaterfallStore(s => s.setTitleFilters);
   const setSearchParams = useProductionPlanWaterfallStore(s => s.setSearchParams);
-  const setChkAll = useProductionPlanWaterfallStore(s => s.setChkAll);
   const clearFilters = useProductionPlanWaterfallStore(s => s.clearFilters);
   const openSearchArea = useProductionPlanWaterfallStore(s => s.openSearchArea);
   const setOpenSearchArea = useProductionPlanWaterfallStore(s => s.setOpenSearchArea);
@@ -324,25 +323,13 @@ export const ProductionPlanWaterfall = ({ tabId, title }: PageProps<MENU_ID>) =>
             buttonLabel: '',
           },
         ]}
-        // Sum·All·Gap 체크박스를 그리드 건수 오른쪽(afterCount)으로 배치(사용자 지시 2026-11-18, SCP0013 동형).
+        // Sum 체크박스만 그리드 건수 오른쪽(afterCount)에 유지. All·Gap 은 조회영역으로 이동(사용자 지시 2026-11-27).
         afterCount={
-          <>
-            <Checkbox
-              labelText={t(LBL.SUM, '_Sum')}
-              checked={sc.chkSum}
-              onChange={checked => setSearchParams({ chkSum: checked })}
-            />
-            <Checkbox
-              labelText={t(LBL.ALL, '_All')}
-              checked={sc.chkAll}
-              onChange={checked => setChkAll(checked)}
-            />
-            <Checkbox
-              labelText={t(LBL.GAP, '_Gap')}
-              checked={sc.chkGap}
-              onChange={checked => setSearchParams({ chkGap: checked })}
-            />
-          </>
+          <Checkbox
+            labelText={t(LBL.SUM, '_Sum')}
+            checked={sc.chkSum}
+            onChange={checked => setSearchParams({ chkSum: checked })}
+          />
         }
       />
 

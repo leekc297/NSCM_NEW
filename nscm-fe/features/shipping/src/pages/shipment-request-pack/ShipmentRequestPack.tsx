@@ -204,8 +204,7 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       },
     ],
   });
-  const defaultBucketDay =
-    (defaultBucketDayRows?.[0] as { CODE?: string } | undefined)?.CODE ?? '';
+  const defaultBucketDay = (defaultBucketDayRows?.[0] as { CODE?: string } | undefined)?.CODE ?? '';
 
   // 그리드 셀 콤보 바인드 파라미터(@divisionId/@mnuId) — 공용 DataGrid 가 콤보 SQL @키 치환에 쓴다.
   //   값은 인용 포함(working 예시 customer-fcst-upload GRID_COMBO_PARAMS 동형). 미전달 시 @divisionId
@@ -329,13 +328,17 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
   const packRowsShown = useMemo(() => {
     const vis = visibleMeasures[SHEETS.PACK];
     return vis
-      ? packRows.filter(r => vis.includes(String((r as { MEASURE?: string | number }).MEASURE ?? '')))
+      ? packRows.filter(r =>
+          vis.includes(String((r as { MEASURE?: string | number }).MEASURE ?? ''))
+        )
       : packRows;
   }, [packRows, visibleMeasures]);
   const cellRowsShown = useMemo(() => {
     const vis = visibleMeasures[SHEETS.CELL];
     return vis
-      ? cellRows.filter(r => vis.includes(String((r as { MEASURE?: string | number }).MEASURE ?? '')))
+      ? cellRows.filter(r =>
+          vis.includes(String((r as { MEASURE?: string | number }).MEASURE ?? ''))
+        )
       : cellRows;
   }, [cellRows, visibleMeasures]);
   const activeRows = activeMainSheet === 'pack' ? packRowsShown : cellRowsShown;
@@ -354,14 +357,21 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
   //   경계는 371일 고정이 아니라 연 가산 후 7일(윤년 보정, shipment-request-semi 선례). 메시지 {0}=371 라벨.
   const validatePeriod = (from: string, to: string): boolean => {
     if (!from || !to) {
-      void setAlert({ type: 'alert', content: t(PERIOD_MSG.EMPTY, '_Please enter the search period.') });
+      void setAlert({
+        type: 'alert',
+        content: t(PERIOD_MSG.EMPTY, '_Please enter the search period.'),
+      });
       return false;
     }
     if (from > to) {
-      void setAlert({ type: 'alert', content: t(PERIOD_MSG.ORDER, '_Invalid period (start > end).') });
+      void setAlert({
+        type: 'alert',
+        content: t(PERIOD_MSG.ORDER, '_Invalid period (start > end).'),
+      });
       return false;
     }
-    const toDay = (ymd: string) => dayjs(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`);
+    const toDay = (ymd: string) =>
+      dayjs(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`);
     const limit = toDay(from).add(1, 'year').add(7, 'day').format('YYYYMMDD');
     if (to >= limit) {
       void setAlert({
@@ -419,7 +429,10 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
   const handleCellModelDblClick = (row: CellRow) => {
     const rec = row as unknown as Record<string, string | undefined>;
     const selectFirst = (term: string) =>
-      setAlert({ type: 'alert', content: t('MSG01126', '_First, select {0}.').replace('{0}', term) });
+      setAlert({
+        type: 'alert',
+        content: t('MSG01126', '_First, select {0}.').replace('{0}', term),
+      });
     if (!String(rec.FROM_SITE ?? '').trim()) {
       void selectFirst(t('LBL00022', 'From Site'));
       return;
@@ -589,7 +602,11 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       if (gridRefCell.current) GridAction.removeRow(gridRefCell.current, true);
       return;
     }
-    if (activeGrid === 'spdDetail' && activeDetailSheet === 'requestDetail' && gridRefRequest.current) {
+    if (
+      activeGrid === 'spdDetail' &&
+      activeDetailSheet === 'requestDetail' &&
+      gridRefRequest.current
+    ) {
       GridAction.removeRow(gridRefRequest.current, true);
     }
   };
@@ -626,7 +643,10 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       //   SCM_ADM_MSG_M 미등록('_' fallback) → 문구 동일 MSG01296 재매핑(convert-core §4.1 문구 역조회).
       await setAlert({
         type: 'alert',
-        content: t('MSG01296', '_BOD (Trans mode, Incoterms) information corresponding to Div, From Site, To Site is invalid.'),
+        content: t(
+          'MSG01296',
+          '_BOD (Trans mode, Incoterms) information corresponding to Div, From Site, To Site is invalid.'
+        ),
       });
       return;
     }
@@ -637,12 +657,20 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       const confirmDay = String(row?.CONFIRM_DAY ?? '');
       await setAlert({
         type: 'alert',
-        content: t('MSG01320', '_Shipment date cannot be entered before {0}.').replace('{0}', confirmDay),
+        content: t('MSG01320', '_Shipment date cannot be entered before {0}.').replace(
+          '{0}',
+          confirmDay
+        ),
       });
       return;
     }
     const detail = String(result?.o_rc2?.[0]?.ERR_MESSAGE ?? '');
-    await setAlert({ type: 'alert', content: detail || t('MSG01075', '_System error. Capture the screen and pass it on to the system manager.') });
+    await setAlert({
+      type: 'alert',
+      content:
+        detail ||
+        t('MSG01075', '_System error. Capture the screen and pass it on to the system manager.'),
+    });
   };
 
   // 메인(Pack/Cell) 저장 선검증(AS-IS SaveData cs:1581/1584/1637) — 필수값(V4)·중복입력(V5)·음수수량(V6).
@@ -675,13 +703,34 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
     // V6 음수 수량 — Auto-Sync 가 W/M 음수는 하위 D 합계로 원복하므로 D 음수만 잔존(AS-IS nDayQty<0).
     //   표준상 셀 색칠 없이 알림만(validation-fail-alert-only).
     if (changes.some(c => Number(String(c.qty).replace(/,/g, '')) < 0)) {
-      await setAlert({ type: 'alert', content: t('MSG00699', '_Please enter an integer greater than 0.') });
+      await setAlert({
+        type: 'alert',
+        content: t('MSG00699', '_Please enter an integer greater than 0.'),
+      });
       return false;
     }
     return true;
   };
 
+  // 중복 저장 차단(2026-11-26). 저장이 서버 호출(await)이라 응답 전에 Save 를 다시 누르면 같은
+  //   변경분이 두 번 전송됐다. 잠금은 저장 POST 구간에만 건다 — 이 함수는 안내창을 await 하는데, 공용 알림은
+  //   한 칸이라 다른 알림이 덮으면 앞 Promise 가 안 풀린다. 안내창까지 잠그면 그때 저장이 영영 막힌다.
+  //   · savePostingRef : 저장 POST 진행 중이면 새 호출을 시작하지 않는다.
+  //   · saveSeqRef     : 겹쳐 들어온 호출 중 마지막 것만 POST 한다(검증 await 사이에 들어온 호출 대비).
+  const savePostingRef = useRef(false);
+  const saveSeqRef = useRef(0);
   const handleSave = async () => {
+    if (savePostingRef.current) return;
+    const seq = ++saveSeqRef.current;
+    const lockedPost = async <T,>(send: () => Promise<T>): Promise<T | undefined> => {
+      if (savePostingRef.current || seq !== saveSeqRef.current) return undefined;
+      savePostingRef.current = true;
+      try {
+        return await send();
+      } finally {
+        savePostingRef.current = false;
+      }
+    };
     const userId = useSessionStore.getState().session.userId ?? '';
 
     if (activeGrid === 'spdMain' && activeMainSheet === 'pack') {
@@ -696,10 +745,13 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       const packChangedRows = packRows.filter(r => r.CRUD_TYPE === 'I' || packOriginals.has(r));
       if (!(await validateMainSave(SHEETS.PACK, packRows, packChangedRows, changes))) return;
       try {
-        const res = await apiClient.post<{ o_rc1?: SaveResultRow[]; o_rc2?: SaveResultRow[] }>(
-          `/${MENU_ID}/pack/SAVE/call-proc`,
-          buildSavePackPayload(changes, userId)
+        const res = await lockedPost(() =>
+          apiClient.post<{ o_rc1?: SaveResultRow[]; o_rc2?: SaveResultRow[] }>(
+            `/${MENU_ID}/pack/SAVE/call-proc`,
+            buildSavePackPayload(changes, userId)
+          )
         );
+        if (!res) return; // 다른 저장이 진행 중이거나 더 늦은 호출이 있다 — 이 호출은 보내지 않는다.
         await interpretSaveResult(res.data?.result, () => {
           tracker.clearChanges();
           void refetchPack();
@@ -722,10 +774,13 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       const cellChangedRows = cellRows.filter(r => r.CRUD_TYPE === 'I' || cellOriginals.has(r));
       if (!(await validateMainSave(SHEETS.CELL, cellRows, cellChangedRows, changes))) return;
       try {
-        const res = await apiClient.post<{ o_rc1?: SaveResultRow[]; o_rc2?: SaveResultRow[] }>(
-          `/${MENU_ID}/cell/SAVE/call-proc`,
-          buildSaveCellPayload(changes, userId)
+        const res = await lockedPost(() =>
+          apiClient.post<{ o_rc1?: SaveResultRow[]; o_rc2?: SaveResultRow[] }>(
+            `/${MENU_ID}/cell/SAVE/call-proc`,
+            buildSaveCellPayload(changes, userId)
+          )
         );
+        if (!res) return; // 다른 저장이 진행 중이거나 더 늦은 호출이 있다 — 이 호출은 보내지 않는다.
         await interpretSaveResult(res.data?.result, () => {
           tracker.clearChanges();
           void refetchCell();
@@ -739,7 +794,11 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
     if (activeGrid === 'spdDetail' && activeDetailSheet === 'requestDetail') {
       const tracker = editTrackerRefRequest.current;
       if (!tracker) return;
-      const changes = collectRequestDetailChanges(requestDetailRows, tracker, searchParams.divisionId);
+      const changes = collectRequestDetailChanges(
+        requestDetailRows,
+        tracker,
+        searchParams.divisionId
+      );
       if (changes.length === 0) {
         await setAlert({ type: 'alert', content: t('MSG00004', '_No changes to save.') });
         return;
@@ -782,13 +841,19 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       }
       // V14 저장 전 확인(AS-IS SaveData_Detail cs:1942). AS-IS MSG00012 는 TO-BE 에서 "탭 10개 제한"
       //   으로 의미 반전이라, 동일 문구 MSG00001("Would you like to save it?")로 재매핑(2026-10-23 실측).
-      const confirmed = await setAlert({ type: 'confirm', content: t('MSG00001', '_Would you like to save it?') });
+      const confirmed = await setAlert({
+        type: 'confirm',
+        content: t('MSG00001', '_Would you like to save it?'),
+      });
       if (!confirmed) return;
       try {
-        const res = await apiClient.post<{ o_rc1?: SaveResultRow[]; o_rc2?: SaveResultRow[] }>(
-          `/${MENU_ID}/requestDetail/SAVE/call-proc`,
-          buildSaveRequestDetailPayload(changes, userId)
+        const res = await lockedPost(() =>
+          apiClient.post<{ o_rc1?: SaveResultRow[]; o_rc2?: SaveResultRow[] }>(
+            `/${MENU_ID}/requestDetail/SAVE/call-proc`,
+            buildSaveRequestDetailPayload(changes, userId)
+          )
         );
+        if (!res) return; // 다른 저장이 진행 중이거나 더 늦은 호출이 있다 — 이 호출은 보내지 않는다.
         await interpretSaveResult(res.data?.result, () => {
           tracker.clearChanges();
           void refetchRequestDetail();
@@ -832,14 +897,19 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
   //   (convert-core §2.4 — 편집 기본 ON, 권한은 화면 오픈 시 1회).
   const hotkeyConfig: HotkeyConfig = {
     search: () => handleSearch(),
-    insert: canEdit && hasButton('INSERT') ? handleInsert : (() => undefined),
-    delete: canEdit && hasButton('DELETE') ? handleDelete : (() => undefined),
-    save: canEdit && hasButton('SAVE') ? () => void handleSave() : (() => undefined),
+    insert: canEdit && hasButton('INSERT') ? handleInsert : () => undefined,
+    delete: canEdit && hasButton('DELETE') ? handleDelete : () => undefined,
+    save: canEdit && hasButton('SAVE') ? () => void handleSave() : () => undefined,
     // Excel 다운로드는 포커스와 무관하게 항상 활성 메인 그리드(pack/cell)를 받는다 — grid prop 이 포커스로
     //   바뀌어 하단 그리드가 다운로드되는 회귀 방지(SSP0202 선례). 파일명은 SubTitle 기본과 동일.
     excel: () => {
       const g = mainGridRef.current as FlexGrid | undefined;
-      if (g) void GridAction.excelDownload(g, 'Shipment Request Pack', useUIStore.getState().setProgress);
+      if (g)
+        void GridAction.excelDownload(
+          g,
+          'Shipment Request Pack',
+          useUIStore.getState().setProgress
+        );
     },
     manual: false,
     upload: false,
@@ -875,51 +945,54 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
       <PanelGroup className={styles.bodyPanelGroup} orientation='vertical'>
         <Panel defaultSize={40} minSize={20}>
           <div className={styles.gridArea}>
-            <TabWrapper persist onTabClick={index => setActiveMainSheet(index === 0 ? 'pack' : 'cell')}>
-            {[
-            <TabItem key='pack' label={t('LBL_PACK_BIZ', 'Pack Biz')}>
-              <ShipmentRequestPackMainGrid<PackRow>
-                sheet={SHEETS.PACK}
-                rows={packRowsShown}
-                gridRef={gridRefPack}
-                gridFilterRef={gridFilterRefPack}
-                editTrackerRef={editTrackerRefPack}
-                staticColumns={staticColumns[SHEETS.PACK]}
-                measures={staticMeasures[SHEETS.PACK]}
-                spreadTitle={spreadTitleRows}
-                bucketType={searchParams.bucketType}
-                isEditMode={canEdit}
-                confirmDay={confirmDayPack}
-                onDrillDetail={handleDrillDetail}
-                onFocus={() => setActiveGrid('spdMain')}
-              />
-            </TabItem>,
-            /* Cell Biz 탭 — PGM_AUTH_ID 게이트(canSeeCellBiz)가 참일 때만 노출(AS-IS AddSheet(shtCell) 조건) */
-            ...(canSeeCellBiz
-              ? [
-              <TabItem key='cell' label={t('LBL_CELL_BIZ', 'Cell Biz')}>
-                <ShipmentRequestPackMainGrid<CellRow>
-                  sheet={SHEETS.CELL}
-                  rows={cellRowsShown}
-                  gridRef={gridRefCell}
-                  gridFilterRef={gridFilterRefCell}
-                  editTrackerRef={editTrackerRefCell}
-                  staticColumns={staticColumns[SHEETS.CELL]}
-                  measures={staticMeasures[SHEETS.CELL]}
-                  spreadTitle={spreadTitleRows}
-                  bucketType={searchParams.bucketType}
-                  isEditMode={canEdit}
-                  confirmDay={confirmDayCell}
-                  comboParams={gridComboParams}
-                  defaultBucketDay={defaultBucketDay}
-                  onFocus={() => setActiveGrid('spdMain')}
-                  onCellModelDblClick={handleCellModelDblClick}
-                  onBodCellDblClick={handleBodCellDblClick}
-                />
-              </TabItem>,
-                ]
-              : []),
-            ]}
+            <TabWrapper
+              persist
+              onTabClick={index => setActiveMainSheet(index === 0 ? 'pack' : 'cell')}
+            >
+              {[
+                <TabItem key='pack' label={t('LBL_PACK_BIZ', 'Pack Biz')}>
+                  <ShipmentRequestPackMainGrid<PackRow>
+                    sheet={SHEETS.PACK}
+                    rows={packRowsShown}
+                    gridRef={gridRefPack}
+                    gridFilterRef={gridFilterRefPack}
+                    editTrackerRef={editTrackerRefPack}
+                    staticColumns={staticColumns[SHEETS.PACK]}
+                    measures={staticMeasures[SHEETS.PACK]}
+                    spreadTitle={spreadTitleRows}
+                    bucketType={searchParams.bucketType}
+                    isEditMode={canEdit}
+                    confirmDay={confirmDayPack}
+                    onDrillDetail={handleDrillDetail}
+                    onFocus={() => setActiveGrid('spdMain')}
+                  />
+                </TabItem>,
+                /* Cell Biz 탭 — PGM_AUTH_ID 게이트(canSeeCellBiz)가 참일 때만 노출(AS-IS AddSheet(shtCell) 조건) */
+                ...(canSeeCellBiz
+                  ? [
+                      <TabItem key='cell' label={t('LBL_CELL_BIZ', 'Cell Biz')}>
+                        <ShipmentRequestPackMainGrid<CellRow>
+                          sheet={SHEETS.CELL}
+                          rows={cellRowsShown}
+                          gridRef={gridRefCell}
+                          gridFilterRef={gridFilterRefCell}
+                          editTrackerRef={editTrackerRefCell}
+                          staticColumns={staticColumns[SHEETS.CELL]}
+                          measures={staticMeasures[SHEETS.CELL]}
+                          spreadTitle={spreadTitleRows}
+                          bucketType={searchParams.bucketType}
+                          isEditMode={canEdit}
+                          confirmDay={confirmDayCell}
+                          comboParams={gridComboParams}
+                          defaultBucketDay={defaultBucketDay}
+                          onFocus={() => setActiveGrid('spdMain')}
+                          onCellModelDblClick={handleCellModelDblClick}
+                          onBodCellDblClick={handleBodCellDblClick}
+                        />
+                      </TabItem>,
+                    ]
+                  : []),
+              ]}
             </TabWrapper>
           </div>
         </Panel>
@@ -989,7 +1062,9 @@ export const ShipmentRequestPack = ({ tabId, title }: PageProps<MENU_ID>) => {
         open={openExcelUpload}
         modalClose={() => setOpenExcelUpload(false)}
         sheetName={ADMIN_SHEET_NAME[SHEETS.REQUEST_DETAIL_EXCEL]}
-        headerLabels={(staticColumns[SHEETS.REQUEST_DETAIL_EXCEL] ?? []).map(c => c.colLblNm ?? c.colNm)}
+        headerLabels={(staticColumns[SHEETS.REQUEST_DETAIL_EXCEL] ?? []).map(
+          c => c.colLblNm ?? c.colNm
+        )}
         onSave={handleExcelUploadSave}
         onUploaded={() => {
           // AS-IS btnExcelUpload_Click(cs:4437) 업로드 후 재조회 — 하단을 Request Detail 탭으로 전환 +

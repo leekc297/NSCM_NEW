@@ -277,7 +277,14 @@ export const ShipmentChangeRequestPlanMainGrid = ({
       }
       if (!isRowEditable(row, canEdit)) {
         // ERP 확정행이면 사유를 알린다(R-25 / CP-13). 그 외(권한/상태)는 조용히 차단이 AS-IS 패리티다.
-        if (isErpConfirmed(row)) {
+        //   안내는 **더블클릭으로 편집을 시도했을 때만** 띄운다. 종전엔 편집 진입마다(선택된 셀을 한 번 더
+        //   클릭·키 입력·붙여넣기) 떠서, SO·DO 가 발행된 행을 훑어보는 것만으로 안내창이 반복됐다
+        //   (SSP 통합테스트 2026-11-27 — 운영 불편). 그 밖의 진입은 편집만 조용히 막는다.
+        //   참고: AS-IS 는 값이 실제로 바뀌는 시점(shtMain_Change, cs:6198~6213)에 MSG00189 를 띄운다.
+        //   더블클릭 판정: 이 그리드는 셀을 한 번 클릭할 때마다 편집 진입(click 이벤트)을 시도한다. dblclick
+        //   이벤트로는 오지 않으므로(실측) click 의 연속 횟수(detail)로 본다 — 더블클릭의 두 번째 클릭이 2.
+        const byDblClick = e.data instanceof MouseEvent && e.data.detail >= 2;
+        if (isErpConfirmed(row) && byDblClick) {
           onBlocked(MSG.ERP_DO_CREATED, 'In ERP, DO is created and can not request change.');
         }
         e.cancel = true;

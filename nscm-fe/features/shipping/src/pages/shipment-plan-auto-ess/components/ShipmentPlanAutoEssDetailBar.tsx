@@ -134,6 +134,7 @@ export const ShipmentPlanAutoEssDetailBar = ({
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   className={commonStyles.popupSearchField}
                   value={sc.requestorName || sc.requestorId}
                   InputProps={{

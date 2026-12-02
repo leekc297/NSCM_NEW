@@ -135,7 +135,7 @@
 
 1. **저장 실행체인** — 수정저장(`SAVE_DRAFTING`, AS-IS `GetERPInterface` 2번 루프 축) · 신규 2단계(`SEARCH_NEW`→`SAVE_DRAFTING`) · 요청완료(`SAVE_COMPLETE`). 현재 `handleSave` 는 단일 `useProcMutation`, `handleChangeRequest` 는 **toast 만** 띄우는 stub 이다(실제 저장 없음 — 사용자에게 성공으로 보인다. 메타 등록과 함께 최우선 해소 대상).
 2. **SP 반환코드 이름기반 읽기**(`readResultCode`/`resultCodeOf`) — ①의 실행체인과 세트.
-3. **승인자 권한 제한 팝업** — `ApprovalUserModal`(`PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST` 직호출). `USER_CHECK` 메타 필요. 현재는 공용 `SsoUserModal`(SCM_ADM_USER_M 전건, 권한필터 없음).
+3. **승인자 권한 제한 팝업** — `ApprovalUserModal`(`PKG_SSP0002.P_SSP0002_GET_USER_INFO_LIST` 직호출). `USER_CHECK` 메타 필요. 현재는 공용 `SsoUserModal`(SCM_ADM_USER_M 전건, 권한필터 없음). **해소(2026-11-27)**: SSP0200 의 `ApprovalUserModal` 을 `features/shipping/src/components/approval-user-modal` 로 옮겨 SSP0200·SSP0201 공용으로 쓴다(`menuId` prop). 조회 경로 `/SSP0201/main/USER_CHECK/call-proc` 는 버튼맵·그룹권한 등록이 필요하다(등록 전에는 403 → 빈 목록).
 4. **Period 기본값 SP** — AS-IS 는 `GetDayRange("")` = `SCM0001_GET_SCP_DAY_PERIOD`(p_offset_day=30, cs:2712~2727). **해소(2026-10-26)**: TO-BE 도 실 SP 를 쓴다 — `store.fetchDayRange` 가 `/SSP0201/main/GET_SCP_DAY_PERIOD/call-proc`(공용 API `SCM0001_SCP_DAY_PERIOD_GET`) 호출(자매 SSP0200 동일). 버튼맵/권한은 `design/32_register_day_period_btn_auth.sql`. dayjs 는 Plan Type 'P' 의 fromDate=오늘+9D 가산 1곳만(AS-IS 도 C# 클라 계산). 30일 영업일·타임존 범위는 SP 몫.
 5. **Excel 버튼** — `EXCEL` 메타 미등록이라 현재 `excel: false` 로 명시 차단(기본 핸들러 부활 방지). 등록 시 키를 빼면 자동 노출.
 6. **Cancel 버튼 권한축** — SSP0200 은 `hasButton('DELETE')`. SSP0201 은 DELETE 미등록이라 `canEdit`(EDIT)로 잠정 게이트했다. DELETE 등록 회차에 SSP0200 과 맞춘다.

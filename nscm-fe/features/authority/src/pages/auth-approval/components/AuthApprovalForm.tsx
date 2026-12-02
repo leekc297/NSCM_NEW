@@ -75,6 +75,7 @@ export const AuthApprovalForm = ({ onSearch }: Props) => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={sc.userId}
                   onChange={e => setSc({ userId: e.target.value })}
                 />
@@ -89,6 +90,7 @@ export const AuthApprovalForm = ({ onSearch }: Props) => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={sc.department}
                   onChange={e => setSc({ department: e.target.value })}
                 />

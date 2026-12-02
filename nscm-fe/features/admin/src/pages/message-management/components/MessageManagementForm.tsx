@@ -55,6 +55,7 @@ export const MessageManagementForm = () => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={searchParams.message}
                   onChange={event => setSearchParams({ message: event.target.value })}
                 />

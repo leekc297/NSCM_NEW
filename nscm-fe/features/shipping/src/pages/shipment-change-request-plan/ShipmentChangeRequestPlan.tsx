@@ -7,9 +7,10 @@ import type { PageProps } from '@foundation/models';
 import { GridAction, GridUtils, type EditTracker } from '@foundation/utils';
 import { MainTitle, SubTitle } from '@shared/components';
 import { useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';
-import { ProgressIndicator } from '@shared/lges';
 import { Panel, PanelGroup, PanelSeparator } from '@shared/panel';
 import { useMessageStore, useSessionStore } from '@shared/stores';
+
+import { useTabBusyHold } from '../../hooks/useTabBusyHold';
 
 import { ChangeRequestPlanSubGrid } from './components/ChangeRequestPlanSubGrid';
 import { OrderDetailModal, type OrderDetailContext } from './components/modals/OrderDetailModal';
@@ -131,9 +132,13 @@ export const ShipmentChangeRequestPlan = ({ tabId, title }: PageProps<MENU_ID>) 
   const [orderDetail, setOrderDetail] = useState<OrderDetailContext | null>(null);
   const [openApproval, setOpenApproval] = useState(false);
   const [openInsertMultiple, setOpenInsertMultiple] = useState(false);
-  // 저장/요청확정/요청취소 서버 작업 중 로딩 — 조회 로딩(전역 useIsBusy 스피너)과 동일한 딤 오버레이 +
-  //   원형 스피너를 렌더한다. 수동 apiClient post 경로라 전역 스피너가 안 잡혀 액션 훅이 토글한다(2026-10-01).
-  const [actionLoading, setActionLoading] = useState(false);
+  // 저장/요청확정/요청취소 서버 작업 중 로딩 — 전역 스피너(MDIContainer useIsBusy([tabId])) 하나로 표시한다.
+  //   수동 apiClient post 경로는 react-query 밖이라 전역 스피너가 안 잡힌다. 그래서 종전엔 화면이 자체
+  //   오버레이(딤 + 원형)를 따로 그렸는데, 작업 뒤 재조회(refetchAll)가 전역 스피너를 켜면서 스피너가
+  //   두 개로 보였다(SSP 통합테스트 2026-11-27, Request Complete). 자체 오버레이를 없애고, 작업이 도는 동안
+  //   끝나지 않는 mutation 하나를 걸어 전역 스피너가 이어서 뜨게 한다 — 작업 종료와 재조회 시작이 같은
+  //   순간이라 스피너가 끊기지 않는다. 구현은 공용 훅 useTabBusyHold(자매 SSP0003 과 공유).
+  const setActionLoading = useTabBusyHold(tabId, 'ssp0200');
 
   const { data: mainData, refetch: refetchMain } = useTabProcQuery<MENU_ID, SHEETS.MAIN>({
     menuId: MENU_ID,
@@ -659,13 +664,6 @@ export const ShipmentChangeRequestPlan = ({ tabId, title }: PageProps<MENU_ID>) 
         data={orderDetail}
         onClose={() => setOrderDetail(null)}
       />
-
-      {/* 저장/요청확정/요청취소 진행 스피너 — 조회 로딩과 동일한 딤 오버레이 + 중앙 원형(기준: 조회 로딩). */}
-      {actionLoading && (
-        <div className={styles.actionSpinner}>
-          <ProgressIndicator shape='circular' open />
-        </div>
-      )}
     </>
   );
 };

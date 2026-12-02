@@ -219,6 +219,7 @@ export const RequestInfoPanel = ({
             <InputField
               size='small'
               fullWidth
+              allowHangul
               disabled={disabled}
               value={requestInfo.title}
               onChange={e => onChange({ title: e.target.value })}
@@ -267,6 +268,7 @@ export const RequestInfoPanel = ({
             <InputField
               type='textarea'
               fullWidth
+              allowHangul
               height={56}
               // 멀티라인 제외 표식 — panel sx 의 단행 28px 규칙이 이 칸을 건드리지 않도록
               //   [class*="reasonDetailField"] 로 제외한다(:has 미사용 우회, 2026-11-12).

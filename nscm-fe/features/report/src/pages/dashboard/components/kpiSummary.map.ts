@@ -1,6 +1,6 @@
 import type { KpiAccent, KpiCard, KpiDeltaDir } from '../demand-as-dashboard.types';
 
-// KPI 요약 — P_DMD0001_GET_KPI 의 o_rc1(KPI_KEY·KPI_VALUE·UNIT·DELTA_VALUE·DELTA_DIR)을 변환한다.
+// KPI 요약 — P_DMF0084_GET_KPI 의 o_rc1(KPI_KEY·KPI_VALUE·UNIT·DELTA_VALUE·DELTA_DIR)을 변환한다.
 //   값·단위·증감은 SP. 아이콘·accent(색)는 FE(KPI_KEY 조인, 표시 전용). 라벨 텍스트는 FE 하드코딩이
 //   아니라 labelCode(i18n) 로 두고 컴포넌트가 t() 해석한다(사용자 결정 2026-11-23).
 

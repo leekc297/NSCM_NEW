@@ -183,6 +183,7 @@ export const ShipmentPlanElectrodeDetailBar = ({
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   className={commonStyles.popupSearchField}
                   value={sc.detailRequestor}
                   InputProps={{

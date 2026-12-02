@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "acting",
   "notice": false,
   "actions": [
     {
@@ -41,12 +41,87 @@
       "by": "VMO",
       "grade": "A",
       "what": "열린 일 장부: 마지막 기록 뒤 63분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 1건 등록"
+    },
+    {
+      "at": "2026-12-02T09:26:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-02T09:27:46+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-improve.js:522 noteWait 가 다음 시도 시각을 기록 시각 + 15초(:519 pumpMs)로 적고, :885 noteSkipped 는 사유가 같으면 다시 적지 않음. 20261201155212_SELF 는 23:02:38 DB MODE 작업 모드 대기로 기록된 뒤 그 시각이 23:02:53 에 지나 갱신되지 않았고, orch-usercheck.js:186 apOver 가 이를 지남으로 읽어 :190 에서 사유 있는 대기를 fail 로 올림. · 개선안 등록 20261202092744_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202092745_INC, 20261202092746_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-02T09-26-18_claude_orch.log",
+      "sec": 82,
+      "turns": 16,
+      "costUsd": 1.0902765,
+      "files": []
     }
   ],
   "handler": {
-    "by": "selfdiag",
-    "ref": "20261202051535_SELF",
-    "at": "2026-12-02T05:15:35+09:00"
+    "by": "autoapply",
+    "ref": "20261202092744_INC",
+    "at": "2026-12-02T09:27:46+09:00"
   },
-  "progressAt": "2026-12-02T05:15:35+09:00"
+  "progressAt": "2026-12-02T09:27:46+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-improve.js:522 noteWait 가 다음 시도 시각을 기록 시각 + 15초(:519 pumpMs)로 적고, :885 noteSkipped 는 사유가 같으면 다시 적지 않음. 20261201155212_SELF 는 23:02:38 DB MODE 작업 모드 대기로 기록된 뒤 그 시각이 23:02:53 에 지나 갱신되지 않았고, orch-usercheck.js:186 apOver 가 이를 지남으로 읽어 :190 에서 사유 있는 대기를 fail 로 올림.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "20261201155212_SELF.json approvedWait(ms 1796133758930, nextMs 1796133773930, tries 1)과 orch-improve.js:519~533, :558~572, :880~896, orch-usercheck.js:183~191 읽기",
+        "result": "nextMs 가 사건 시각 1796137267877 보다 앞섬. 갱신 경로 없음 확인"
+      },
+      {
+        "grade": "A",
+        "what": "대기 안 대조",
+        "result": "20261201095103_SELF, 20261201193936_SELF 가 같은 원인(orch-improve.js:885 nextMs)을 고치는 pending 안. 20261202051535_SELF 가 이 둘을 중복 1쌍으로 기록함. 새 안 등록 안 함"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 바꾼 파일 없음. 대기 안 반영 뒤 확인: 같은 사유로 막힌 승인 안을 pumpApprovals 2회(사이 15초 넘음) 돌리면 approvedWait.nextMs 가 지금 이후이고, U3 점검이 approvedWait fail 0건, approvedQueue warn 1건",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261201193936_SELF",
+      "level": "L2",
+      "levelWhy": "결함 1건(사건 20261202_000107_R12_ALL). 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 해당 없음",
+      "title": "같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새로 등록하지 않음)",
+      "evidence": "orch-improve.js:519, :522, :885 / orch-usercheck.js:186, :188, :190 / 20261201155212_SELF approvedWait.nextMs 1796133773930 < 사건 ms 1796137267877",
+      "targets": [
+        "tools/VibeManager/orch-improve.js"
+      ],
+      "before_after": "20261201193936_SELF 의 before_after 그대로. 이 사건은 근거 사례로 그 안 history 에 1줄 더함",
+      "verify": "위 verify 와 같음",
+      "rollback": "orch-improve.js 를 반영 전 백업 태그로 되돌림"
+    },
+    "followups": [
+      {
+        "title": "작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김",
+        "evidence": "orch-improve.js:528~533 holdPreflight 는 noteWait 만 부르고 log(pr, by, '승인') 없음. 세션 대기 경로 :566 은 남김. 20261201155212_SELF history 에 승인 줄 없이 approvedWait.by '사용자'만 있음",
+        "targets": [
+          "tools/VibeManager/orch-improve.js"
+        ],
+        "before_after": "전: DB MODE 대기 승인은 이력에 승인자, 시각 없음. 후: 사람 승인이고 approvedWait 가 새로 생길 때 log(pr, by, '승인') 1줄",
+        "verify": "DB MODE 에서 FE 대상 안을 '사용자'로 approve 하면 history 에 승인 1줄, 'VMO 자동'이면 0줄",
+        "rollback": "추가한 1줄 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반영 대기 대신 화면별 보완 판정 항목으로 옮김",
+        "evidence": "제목, before_after 가 차이 판정('TO-BE 룰인지 결함인지 판정')이고 verify 도 AS-IS 비교임. 그런데 targets 가 FE 파일 2개라 DB MODE 에서 무기한 반영 대기(orch-improve.js:572)",
+        "targets": [
+          "nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx",
+          "nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx"
+        ],
+        "before_after": "전: FE 수정 대기 안으로 남음. 후: DMF0020 화면별 보완 판정 대상(결정 목록)으로 옮기고 이 안은 정리",
+        "verify": "DMF0020 Monthly 조회 뒤 지난 달 칸 편집 가능 여부 AS-IS, TO-BE 비교 결과가 판정 기록에 남음",
+        "rollback": "안 상태를 pending 으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261202092744_INC"
 }

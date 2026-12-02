@@ -1,0 +1,30 @@
+{
+  "id": "20261202105219_SELF",
+  "at": "2026-12-02T10:52:19+09:00",
+  "ms": 1796176339856,
+  "source": "self",
+  "status": "pending",
+  "sig": "이어서 실행 때 오류 블록 다시 실행 여부 결정",
+  "title": "이어서 실행 때 오류 블록 다시 실행 여부 결정",
+  "evidence": "perf_check.py done_keys 가 끝 표지까지 저장된 오류 블록도 끝난 블록으로 봄(권장안으로 진행). 사용자 취소(ORA-01013)로 끝난 블록도 건너뛰게 됨",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+    "tools/Analysis/perf_check/perf_check.py"
+  ],
+  "before_after": "결정 목록에 항목 추가(선택: 오류 블록 건너뜀 / ORA-01013 만 다시 실행). 되돌리기 = done_keys 조건에서 '오류' 제외",
+  "verify": "python tools/Analysis/perf_check/perf_check.py --selftest",
+  "rollback": "결정 목록 항목 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201165946_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796178089719,
+  "batchWait": "B20261202_100507",
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행"
+}

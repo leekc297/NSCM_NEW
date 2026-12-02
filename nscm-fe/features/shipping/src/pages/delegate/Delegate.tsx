@@ -187,97 +187,104 @@ export const Delegate = ({ tabId, title }: PageProps<MENU_ID>) => {
   };
 
   // 위임 저장 (btnSave → SaveData → SAVE_DELEGATE, design 03 §4-3).
+  const runSave = async () => {
+    // 위임자 실존 검증(UserName_Search, cs:341-344). AS-IS BtnSave_Click(cs:344, 패치본):
+    //   `string.IsNullOrEmpty(sDelegateeID) && UserName_Search(txtDelegatee.Text) == false → return`
+    //   — **확정 id(sDelegateeID)가 비어 있을 때만** txtDelegatee.Text 로 UserName_Search 를 돌린다(&&
+    //   단축평가). 팝업에서 이름을 고르면 sDelegateeID 가 확정되므로(cs:849) 저장 시 재검색을 하지 않고
+    //   그 UserID 로 바로 저장한다. 이름을 수동 편집하면 sDelegateeID='' 로 리셋되고(cs:951 =
+    //   DelegateForm onChange delegateeId:''), 그때만 재검색한다. 주석 cs:342 "원본 … UserName_Search
+    //   무조건 호출" 은 동명이인(다건) 선택이 저장 때 뒤집히던 버그 [E20261001-001262] 라 이 가드로 고쳤다.
+    //   TO-BE 도 동일하게 "확정 id 가 없을 때만" 재검색한다 — 직전 구현의 `|| input.delegatee.trim()`
+    //   은 선택(id 확정) 후에도 이름만 있으면 재검색해 그 버그를 되살렸다(사용자 확인 2026-11-18).
+    //   빈값 저장(화면 열자마자 Save)은 delegateeId 가 빈값이라 여전히 빈 검색 → 다건(MSG01305)로 간다
+    //   (2026-11-10 "빈값도 검색에 태운다" 파리티 유지). 1건=UserID 확정(cs:795) / 다건=MSG00302 / 0건=MSG00301.
+    let delegateeId = input.delegateeId;
+    if (!delegateeId) {
+      const found = await searchDelegatee(input.delegatee);
+      if (found.status === 'one') {
+        delegateeId = found.userId;
+        // AS-IS cs:796-799 — 1건 확정 시 입력칸을 타이핑값(ID 등) 대신 정식 사용자명으로 치환한다.
+        //   (팝업 선택 경로는 handleUserSelected 가 이미 이름을 넣으므로 불변.)
+        setInput({ delegateeId: found.userId, delegatee: found.userName });
+      } else if (found.status === 'many' || found.status === 'none') {
+        // AS-IS: 다건=MSG00302 / 0건=MSG00301 "검색창 여시겠습니까?" Yes → 팝업 오픈.
+        const key = found.status === 'many' ? MSG.DELEGATEE_MULTI : MSG.DELEGATEE_NOTFOUND;
+        const def =
+          found.status === 'many'
+            ? 'This is a multiple-searched User. Open search box?'
+            : 'No user were found. Open search box?';
+        // 확인창을 기다리는 동안은 잠금을 푼다 — 공용 알림이 다른 알림에 덮이면 이 Promise 가 안 풀려 저장이 영영 막힌다.
+        savingRef.current = false;
+        const openIt = await setAlert({ type: 'confirm', content: t(key, { defaultValue: def }) });
+        if (openIt) setOpenUser(true);
+        return;
+      } else {
+        // 호출 실패(네트워크·권한 등) — 검증 불가로 저장 중단(false-success 방지).
+        void setAlert({
+          type: 'alert',
+          content: t(MSG.EXEC_ERROR, 'Error occurred during execution.'),
+        });
+        return;
+      }
+    }
+
+    // Validation_Check (298/305/134/219/097/105/296/297) — rs1 hidden 키로 중첩 판정 (design 03 §4-3).
+    const v = validateSave({ ...input, delegateeId }, delegateRows);
+    if (!v.ok) {
+      // 동적 key(v.msgKey) — 일반 string key 오버로드는 defaultValue 를 2번째 위치 인자(string)로 받는다.
+      void setAlert({ type: 'alert', content: t(v.msgKey ?? '', v.msgDefault ?? '') });
+      return;
+    }
+
+    // AS-IS BtnSave_Click(cs:352)은 확인 다이얼로그 없이 SaveData 직접 호출 — 저장 confirm 없음.
+    // SAVE_DELEGATE payload — division ^-join(다중) × delegatee × period (design 03 §4-3).
+    //   COL_NM(camelCase) = PROC_M 계약(P_ 제거 + snake→camel). p_user_id 는 BE 세션 주입.
+    const payload = {
+      divisionId: input.divisionIds.join('^'),
+      delegateeId,
+      fromDate: input.fromDate,
+      toDate: input.toDate,
+      language: langCd ?? '',
+      debugMode: 'F',
+    };
+
+    try {
+      const res = await apiClient.post<Record<string, unknown>>(
+        `/${MENU_ID}/${SHEETS.DELEGATE}/${BTN.SAVE}/call-proc`,
+        payload
+      );
+      // false-success 차단(§5-10) — 인터셉터가 500/CODE≠0 도 resolve 할 수 있다.
+      if (res.status >= 400 || Number(res.data?.code)) {
+        const reason =
+          (res.data as { message?: string })?.message?.trim() ||
+          t(MSG.EXEC_ERROR, 'Error occurred during execution.');
+        void setAlert({ type: 'alert', content: reason });
+        return;
+      }
+      // MSG00672='{0} data saved.' 의 {0} 는 i18next 보간자({{ }})가 아니라 수동 치환 대상이다
+      //   (자매 선례 ShipmentChangeRequest.tsx — t() 의 보간 options 로 넘기면 치환되지 않는다).
+      void setToast({
+        type: 'success',
+        message: t(MSG.SAVE_SUCCESS, { defaultValue: '{0} data saved.' }).replace(
+          '{0}',
+          String(input.divisionIds.length)
+        ),
+      });
+      void refetch?.();
+    } catch (e) {
+      const msg =
+        e instanceof Error ? e.message : t(MSG.EXEC_ERROR, 'Error occurred during execution.');
+      void setAlert({ type: 'alert', content: msg });
+    }
+  };
   const handleSave = () => {
     void (async () => {
       if (savingRef.current) return;
-
-      // 위임자 실존 검증(UserName_Search, cs:341-344). AS-IS BtnSave_Click(cs:344, 패치본):
-      //   `string.IsNullOrEmpty(sDelegateeID) && UserName_Search(txtDelegatee.Text) == false → return`
-      //   — **확정 id(sDelegateeID)가 비어 있을 때만** txtDelegatee.Text 로 UserName_Search 를 돌린다(&&
-      //   단축평가). 팝업에서 이름을 고르면 sDelegateeID 가 확정되므로(cs:849) 저장 시 재검색을 하지 않고
-      //   그 UserID 로 바로 저장한다. 이름을 수동 편집하면 sDelegateeID='' 로 리셋되고(cs:951 =
-      //   DelegateForm onChange delegateeId:''), 그때만 재검색한다. 주석 cs:342 "원본 … UserName_Search
-      //   무조건 호출" 은 동명이인(다건) 선택이 저장 때 뒤집히던 버그 [E20261001-001262] 라 이 가드로 고쳤다.
-      //   TO-BE 도 동일하게 "확정 id 가 없을 때만" 재검색한다 — 직전 구현의 `|| input.delegatee.trim()`
-      //   은 선택(id 확정) 후에도 이름만 있으면 재검색해 그 버그를 되살렸다(사용자 확인 2026-11-18).
-      //   빈값 저장(화면 열자마자 Save)은 delegateeId 가 빈값이라 여전히 빈 검색 → 다건(MSG01305)로 간다
-      //   (2026-11-10 "빈값도 검색에 태운다" 파리티 유지). 1건=UserID 확정(cs:795) / 다건=MSG00302 / 0건=MSG00301.
-      let delegateeId = input.delegateeId;
-      if (!delegateeId) {
-        const found = await searchDelegatee(input.delegatee);
-        if (found.status === 'one') {
-          delegateeId = found.userId;
-          // AS-IS cs:796-799 — 1건 확정 시 입력칸을 타이핑값(ID 등) 대신 정식 사용자명으로 치환한다.
-          //   (팝업 선택 경로는 handleUserSelected 가 이미 이름을 넣으므로 불변.)
-          setInput({ delegateeId: found.userId, delegatee: found.userName });
-        } else if (found.status === 'many' || found.status === 'none') {
-          // AS-IS: 다건=MSG00302 / 0건=MSG00301 "검색창 여시겠습니까?" Yes → 팝업 오픈.
-          const key = found.status === 'many' ? MSG.DELEGATEE_MULTI : MSG.DELEGATEE_NOTFOUND;
-          const def =
-            found.status === 'many'
-              ? 'This is a multiple-searched User. Open search box?'
-              : 'No user were found. Open search box?';
-          const openIt = await setAlert({ type: 'confirm', content: t(key, { defaultValue: def }) });
-          if (openIt) setOpenUser(true);
-          return;
-        } else {
-          // 호출 실패(네트워크·권한 등) — 검증 불가로 저장 중단(false-success 방지).
-          void setAlert({
-            type: 'alert',
-            content: t(MSG.EXEC_ERROR, 'Error occurred during execution.'),
-          });
-          return;
-        }
-      }
-
-      // Validation_Check (298/305/134/219/097/105/296/297) — rs1 hidden 키로 중첩 판정 (design 03 §4-3).
-      const v = validateSave({ ...input, delegateeId }, delegateRows);
-      if (!v.ok) {
-        // 동적 key(v.msgKey) — 일반 string key 오버로드는 defaultValue 를 2번째 위치 인자(string)로 받는다.
-        void setAlert({ type: 'alert', content: t(v.msgKey ?? '', v.msgDefault ?? '') });
-        return;
-      }
-
-      // AS-IS BtnSave_Click(cs:352)은 확인 다이얼로그 없이 SaveData 직접 호출 — 저장 confirm 없음.
-      // SAVE_DELEGATE payload — division ^-join(다중) × delegatee × period (design 03 §4-3).
-      //   COL_NM(camelCase) = PROC_M 계약(P_ 제거 + snake→camel). p_user_id 는 BE 세션 주입.
-      const payload = {
-        divisionId: input.divisionIds.join('^'),
-        delegateeId,
-        fromDate: input.fromDate,
-        toDate: input.toDate,
-        language: langCd ?? '',
-        debugMode: 'F',
-      };
-
+      // 진입 즉시 잠근다 — 아래 위임자 검색(서버 호출) 동안 들어온 두 번째 호출을 막는다(2026-11-26).
       savingRef.current = true;
       try {
-        const res = await apiClient.post<Record<string, unknown>>(
-          `/${MENU_ID}/${SHEETS.DELEGATE}/${BTN.SAVE}/call-proc`,
-          payload
-        );
-        // false-success 차단(§5-10) — 인터셉터가 500/CODE≠0 도 resolve 할 수 있다.
-        if (res.status >= 400 || Number(res.data?.code)) {
-          const reason =
-            (res.data as { message?: string })?.message?.trim() ||
-            t(MSG.EXEC_ERROR, 'Error occurred during execution.');
-          void setAlert({ type: 'alert', content: reason });
-          return;
-        }
-        // MSG00672='{0} data saved.' 의 {0} 는 i18next 보간자({{ }})가 아니라 수동 치환 대상이다
-        //   (자매 선례 ShipmentChangeRequest.tsx — t() 의 보간 options 로 넘기면 치환되지 않는다).
-        void setToast({
-          type: 'success',
-          message: t(MSG.SAVE_SUCCESS, { defaultValue: '{0} data saved.' }).replace(
-            '{0}',
-            String(input.divisionIds.length)
-          ),
-        });
-        void refetch?.();
-      } catch (e) {
-        const msg =
-          e instanceof Error ? e.message : t(MSG.EXEC_ERROR, 'Error occurred during execution.');
-        void setAlert({ type: 'alert', content: msg });
+        await runSave();
       } finally {
         savingRef.current = false;
       }

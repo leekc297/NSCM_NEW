@@ -1,9 +1,9 @@
 {
- "at": "2026-12-02 08:53:51",
+ "at": "2026-12-02 11:00:29",
  "days": 7.0,
- "sessions_read": 818,
- "sessions_human": 32,
- "unresolved_cmds": 196,
+ "sessions_read": 827,
+ "sessions_human": 33,
+ "unresolved_cmds": 193,
  "areas": [
   {
    "area": "VM",
@@ -23,31 +23,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -888,9 +888,9 @@
    "status": "human",
    "detector": "",
    "note": "사용자 요청별 업무 산출물(세션 a18c192b 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항… 제시해주세요' · 25875bb6 'SSP_FLOW.html… 보기가 쉽지 않습니다') · 생성 쿼리 반복 결함은 S13 사용자 규칙 R221·R225·R226 이 맡음(VMO 진단 2026-11-27)",
-   "edits": 132,
-   "cmd_edits": 89,
-   "old_edits": 42,
+   "edits": 122,
+   "cmd_edits": 88,
+   "old_edits": 52,
    "vmo_edits": 12,
    "pre_edits": 0,
    "last_edit": "2026-11-30 22:16:04",
@@ -1008,14 +1008,14 @@
     "tools/Analysis/verify_query/verify_query.py": 8,
     "tools/Analysis/ssp_it_precheck/lookup_merge_gen.py": 7,
     "tools/Analysis/ssp_batch_vt/fix6_gen.py": 4,
-    "tools/Analysis/ssp_it_precheck/gen_sql_files.py": 4,
     "tools/Analysis/verify_query/kinds.csv": 4,
     "tools/Analysis/ssp_batch_vt/cases/CUTOFF.py": 3,
     "tools/Analysis/ssp_batch_vt/cases/MAIL.py": 3,
     "tools/Analysis/ssp_batch_vt/evidence_xlsx.py": 3,
     "tools/Analysis/ssp_batch_vt/baseline.py": 2,
     "tools/Analysis/ssp_batch_vt/cases/README.md": 2,
-    "tools/Analysis/ssp_batch_vt/facts/defect_asis.csv": 2
+    "tools/Analysis/ssp_batch_vt/facts/defect_asis.csv": 2,
+    "tools/Analysis/ssp_batch_vt/cases/ALLESS.py": 2
    },
    "days": [
     "2026-11-25",
@@ -1041,31 +1041,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -1430,9 +1430,9 @@
    "status": "human",
    "detector": "",
    "note": "DB 객체는 T18 승인 절차",
-   "edits": 97,
+   "edits": 95,
    "cmd_edits": 52,
-   "old_edits": 5,
+   "old_edits": 7,
    "vmo_edits": 0,
    "pre_edits": 0,
    "last_edit": "2026-12-01 16:06:58",
@@ -1906,31 +1906,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -2176,31 +2176,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -2456,31 +2456,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -2636,31 +2636,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -2767,31 +2767,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -3044,31 +3044,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -3693,31 +3693,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -4033,31 +4033,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -4157,31 +4157,31 @@
      "entry": "claude-desktop",
      "title": "VM 기능개선",
      "start": "2026-11-10 17:07",
-     "end": "2026-11-30 10:41",
+     "end": "2026-12-02 10:59",
      "asks": [
       {
-       "at": "2026-11-29 07:55",
-       "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: Project: NSCM at `C:\\Projects\\NSCM` (AS-IS C# WinForms GSCM → React/Spring Boot/Oracle). User requests in th"
+       "at": "2026-12-02 10:35",
+       "text": "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요."
       },
       {
-       "at": "2026-11-30 09:32",
-       "text": "지금 시험"
+       "at": "2026-12-02 10:39",
+       "text": "권장안으로 P0 시작"
       },
       {
-       "at": "2026-11-30 09:34",
-       "text": "SCP0005 팝업,권한 검사기를 실행을 중단하고 다른 작업 진행할게요. 현재 클로드 데스크탑으로 실행중인 보완관련 내용이 VMO 에서 자동발생 하도록 되어 있나요? 오늘부터는 클로드 데스크탑에서 별도 실행하지 않고, VMO 자동발생으로 보완을 진행하고 싶어요"
+       "at": "2026-12-02 10:42",
+       "text": "P0 진행 상황 확인해줘"
       },
       {
-       "at": "2026-11-30 09:48",
-       "text": "탐지기 넣기"
+       "at": "2026-12-02 10:52",
+       "text": "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요."
       },
       {
-       "at": "2026-11-30 10:35",
-       "text": "현재 다른 클로드 데스크탑의 다른 세션에서 진행중이거나 개선사항을 더 찾아서 개선 진행 하던 부분이 전부 VMO 의 기능에 추가 되었나요?"
+       "at": "2026-12-02 10:55",
+       "text": "AS-IS 없이 TO-BE 신규 생성프로젝트의 경우 DB 설계, UI 설계를 해서 문서로 전달하거나 할 수도 있지만, AI에게 DB부터 UI 까지의 생성을 요구할 수도 있습니다. 이때, 어떤 분야의 업무에 대한 프로젝트를 진행할지, 그리고 규모도 소규모로할지, 중소기업용으로 할지, 엔터프라이저급으로 할지에 따라 DB 구조부터 UI 구성까지 모든것이 달라져야 합니다. 이부분은 예전 .SMARTMES 생성 시 작업을 했던 부분이니 이 부분까지 추가해서 권장안 다시 제시해주세요."
       },
       {
-       "at": "2026-11-30 10:36",
-       "text": "VMO 로 옮기기"
+       "at": "2026-12-02 10:59",
+       "text": "권장안 확정"
       }
      ],
      "cmds": [
@@ -4619,6 +4619,84 @@
  ],
  "open_items": [
   {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-11-30 10:36",
+   "text": "오류 때 그 파일을 잡은 프로세스는 미확인입니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-11-30 10:36",
+   "text": "탐지기 없는 영역과 세션에 남은 일을 VMO 로 옮길까요? 선택은 'VMO 로 옮기기', '지금은 안 함'입니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-11-30 10:41",
+   "text": "남은 일은 VS Code 창을 다시 로드해야 시작하고, 커밋은 하지 않았습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-11-30 10:41",
+   "text": "VM 기능개선2 의 반복 실행(`/loop`) 예약이 남아 있는지는 미확인입니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-02 10:37",
+   "text": "네 기술의 파일 형식은 제품 일반 지식으로 적었고 실제 소스와 대조하지 않았습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-02 10:42",
+   "text": "P0 은 아직 시작하지 않았습니다.** 요청 `BQ20261202_103955`는 대기 줄에 있고, 결과 폴더 `Doc/vm_multi_project/p0` 도 아직 없습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-02 10:58",
+   "text": "실제 프로젝트 자료로 확인하지 않았습니다."
+  },
+  {
+   "session": "0af975be",
+   "title": "VM 기능개선",
+   "at": "2026-12-02 10:59",
+   "text": "P0 요청 `BQ20261202_103955`는 대기 줄에 있고 아직 시작하지 않았습니다."
+  },
+  {
+   "session": "b00b7562",
+   "title": "SSP WEEKLY 계획 수립 방식",
+   "at": "2026-12-02 09:54",
+   "text": "어제 클라우드에서 돌린 DB는 이번에 조회하지 않았습니다."
+  },
+  {
+   "session": "b00b7562",
+   "title": "SSP WEEKLY 계획 수립 방식",
+   "at": "2026-12-02 09:54",
+   "text": "어제 클라우드에서 본 WEEKLY 행이 어느 테이블, 어느 PLAN_NAME 인지는 확인하지 않았습니다."
+  },
+  {
+   "session": "b00b7562",
+   "title": "SSP WEEKLY 계획 수립 방식",
+   "at": "2026-12-02 09:54",
+   "text": "현재 값은 다시 조회하지 않았습니다."
+  },
+  {
+   "session": "b00b7562",
+   "title": "SSP WEEKLY 계획 수립 방식",
+   "at": "2026-12-02 10:00",
+   "text": "미리 적재한 행인지 화면이나 다른 경로에서 넣는 행인지는 확인하지 못했습니다."
+  },
+  {
+   "session": "b00b7562",
+   "title": "SSP WEEKLY 계획 수립 방식",
+   "at": "2026-12-02 10:00",
+   "text": "어제 클라우드에서 본 WEEKLY 행이 어느 테이블에 있었는지도 이번에 조회하지 않았습니다."
+  },
+  {
    "session": "1a09d305",
    "title": "VMO TAGPAGE VM 기능 아이콘",
    "at": "2026-12-01 07:26",
@@ -4991,54 +5069,6 @@
    "text": "작은 root 에서는 578.6초에서 524.5초, 508.1초로 줄었고, 전체 시간이 늘어난 원인은 확인하지 않았습니다."
   },
   {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 09:37",
-   "text": "나눠 실행은 실제 화면에서 미확인입니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:33",
-   "text": "실제 BATCH JOB 1회와 실제 Claude 병렬 반영은 미확인이고, 커밋은 하지 않았습니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:36",
-   "text": "세션에 남은 일 21건**: VMO 가 세션 기록에서 찾아 둔 '미확인, 남은 일' 문장이며 대부분 창 다시 로드나 CheckList 뒤에 확인할 것입니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:36",
-   "text": "VM 기능개선2 의 반복 실행(`/loop`) 예약이 남아 있는지는 미확인입니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:36",
-   "text": "오류 때 그 파일을 잡은 프로세스는 미확인입니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:36",
-   "text": "탐지기 없는 영역과 세션에 남은 일을 VMO 로 옮길까요? 선택은 'VMO 로 옮기기', '지금은 안 함'입니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:41",
-   "text": "남은 일은 VS Code 창을 다시 로드해야 시작하고, 커밋은 하지 않았습니다."
-  },
-  {
-   "session": "0af975be",
-   "title": "VM 기능개선",
-   "at": "2026-11-30 10:41",
-   "text": "VM 기능개선2 의 반복 실행(`/loop`) 예약이 남아 있는지는 미확인입니다."
-  },
-  {
    "session": "8b406c0a",
    "title": "VMO 개선안 보완 S-B 분석·문서 도구 10건",
    "at": "2026-11-26 16:55",
@@ -5307,36 +5337,6 @@
    "title": "MD·Hook·Rule·하네스 현행 기준 전체 정리",
    "at": "2026-11-14 11:26",
    "text": "늦게 끝난 FE 검색에서 앞선 답의 미확인 1건이 풀렸습니다."
-  },
-  {
-   "session": "ec66cd53",
-   "title": "MD·Hook·Rule·하네스 현행 기준 전체 정리",
-   "at": "2026-11-14 11:26",
-   "text": "`DMF0013_SAVE_CUST_PSI_UPLOAD_DATA` 가 사내 DB 에 있는지는 조회하지 않았습니다."
-  },
-  {
-   "session": "ec66cd53",
-   "title": "MD·Hook·Rule·하네스 현행 기준 전체 정리",
-   "at": "2026-11-14 11:26",
-   "text": "[보완 후보 문서](Doc/_rules_consolidation/2026-11-14_RULE_VS_CODE_보완후보.md) 13-2 절의 미확인 항목을 이 내용으로 고쳤습니다."
-  },
-  {
-   "session": "ec66cd53",
-   "title": "MD·Hook·Rule·하네스 현행 기준 전체 정리",
-   "at": "2026-11-26 21:24",
-   "text": "남은 항목은 [보완 후보 문서](Doc/_rules_consolidation/2026-11-14_RULE_VS_CODE_보완후보.md) 13-1, 13-2 절의 미확인 목록에 있습니다."
-  },
-  {
-   "session": "e0c530f6",
-   "title": "VMO 개선안 보완 S-D2 점검 모듈 7건",
-   "at": "2026-11-26 15:58",
-   "text": "커밋은 하지 않았습니다."
-  },
-  {
-   "session": "e0c530f6",
-   "title": "VMO 개선안 보완 S-D2 점검 모듈 7건",
-   "at": "2026-11-26 15:58",
-   "text": "적용하려면 VS Code 창을 다시 로드해야 하고, 실화면은 확인하지 않았습니다."
   }
  ],
  "cluster_count": 7,
@@ -5347,5 +5347,5 @@
  },
  "ignored": {},
  "tool": "tools/Harness/verify/session_work_scan.py",
- "fingerprint": "f118948c2b1dbec4686190cfe0a988b38eb8dded"
+ "fingerprint": "6ac841461617cd419b3504a38556db00925f0c6c"
 }

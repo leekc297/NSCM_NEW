@@ -49,7 +49,7 @@ const syncSidebarToTab = (tab: AnyTab | undefined) => {
   const rootMenu = useSessionStore.getState().findMenuPath(String(tab.mnuId))?.[0];
   if (!rootMenu) return;
   const ui = useUIStore.getState();
-  if (ui.sidebarMenu?.mnuId === rootMenu.mnuId) return;
+  if (ui.sidebarMenuId === String(rootMenu.mnuId)) return;
   ui.setSidebarMenu(rootMenu);
 };
 

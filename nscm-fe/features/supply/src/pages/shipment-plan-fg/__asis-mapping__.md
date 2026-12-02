@@ -10,6 +10,7 @@ TO-BE: `nscm-fe/features/supply/src/pages/shipment-plan-fg/`
 |---|---|---|
 | `usrConditionPanel1`(HidePanel) | `MainTitle openSearchArea/toggleOpenSearchArea` | 구현 |
 | `splitContainer1/2`(고정비율 425/581, 958), 하단 서브그리드 `spdPeggingInfo`/`spdPlanProblem` | `ShipmentPlanFgGrid` 단일 그리드 레이아웃. 더블클릭 상세 모달도 두지 않는다 | **의도적 제외**(사용자 결정 2026-10-06) — TO-BE 는 spdMain 하나만 쓴다. 이전에 임시로 있던 `PeggingInfoModal`/`PlanProblemModal` 과 관련 스토어·상수·컬럼 정의, DB 등록분(§16)을 모두 제거했다 |
+| `.cs:3585-3601` GetIsEditable PR 분기 — 다음 단계(MA) 미생성이면 차수 무관 Y(190604 Confirm 조건 제외) | `computeIsEditable`(`utils/shipment-plan-fg.editLock.ts`) — PR 은 O_RC2 PR 행 중 최대 PLAN_SEQ 차수일 때만 Y | **의도적 차이**(PI 요청사항, 2026-11-27) — PR 은 최종 차수만 편집 가능하다. PLAN_STATUS 는 보지 않는다(최종 차수가 에러종료(-1)여도 그 차수를 편집 — PI 확인). 서버 저장 체크(`SCP0013_GET_PLAN_TYPE_SAVE_YN`)는 차수를 보지 않으므로 FE 게이트가 유일한 차단이다 |
 | `.cs:1211-1218` CboDivision_SelectedIndexChanged→btnNewControl, `.cs:3985/4000` Set_FixButtonEnabled 의 btnNew 비활성 | `canCreateNew = !isLockedPlan && !(EE && A)`(`ShipmentPlanFg.tsx`) — FN/TE/비최신 Seq/EE+A 모두 New 비활성(2026-10-06 정정, 이전엔 TE·비최신 Seq 누락) | 구현 |
 | `.cs:3990` `dtPlanSeq.Max(CODE)` | `latestPlanSeq` = Seq 옵션 숫자 최댓값(`ShipmentPlanFgForm.tsx`) | 구현 — 이전엔 마지막 옵션(콤보 SQL `plan_seq DESC` 이므로 최솟값)을 써서 Seq 가 2개 이상이면 기본 상태에서 Fix/Unfix 가 비활성이었다(2026-10-06 정정) |
 | `.cs:3977-4004` Set_FixButtonEnabled | `isLockedPlan` 파생상태 | 구현 |

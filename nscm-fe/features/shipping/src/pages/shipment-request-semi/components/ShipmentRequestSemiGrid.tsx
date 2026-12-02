@@ -347,6 +347,7 @@ export const ShipmentRequestSemiGrid = ({
 
     // ── 기간셀 입력 클램프(N-05) — AS-IS `NumberCellType.MinimumValue/MaximumValue` 대응 ──
     //   AS-IS 는 셀타입이 ±9,999,999,999 를 넘는 입력 자체를 받지 않는다(SpreadInfo.cs:11014-11015).
+    //   TO-BE 는 상한을 9자리(±999,999,999)로 더 좁혔다 — 근거는 constants 의 PIVOT_QTY_MAX 주석.
     //   Wijmo Column 에는 상·하한 속성이 없으므로 커밋 시점에 에디터 값을 잘라 등가로 만든다
     //   (자매 선례 `mkt-fcst/components/MktFcstGrid.tsx:1777-1784` 의 소수 절단과 같은 기법).
     //   `activeEditor.value` 를 고쳐야 EditTracker 가 클램프 전 값을 '수정' 으로 잡지 않는다.

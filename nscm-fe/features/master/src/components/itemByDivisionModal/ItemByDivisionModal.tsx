@@ -79,6 +79,8 @@ interface ItemByDivisionModalProps {
   // 호출 화면별 헤더 title 커스터마이즈 (옵션). 기본값: LBL00343 '_ItemByDivisionPopup'
   // 예: DMF0072 NN Master Mapping 에서는 'Model/Nickname Popup' 으로 표시 (사용자 요구 2026-06-02)
   headerTitle?: string;
+  // Model 검색조건 라벨(옵션). 미지정이면 LBL00618 = 기존 동작 그대로. 문구에 줄바꿈 문자를 넣으면 그 자리에서 줄을 바꾼다.
+  modelLabel?: string;
   // ⭐ 멀티 선택 모드(옵션, default false). true 시 체크박스 컬럼으로 선택(재기동 시 carry/프리체크 없음).
   //   미지정 화면은 기존 동작(MultiRange 선택, dblClick 단건) 그대로 → 회귀 0.
   multiCheckbox?: boolean;
@@ -139,6 +141,7 @@ export const ItemByDivisionModal = ({
   preSearchParams,
   callFromCell: _callFromCell,
   headerTitle,
+  modelLabel,
   multiCheckbox = false,
   visibleConditions = DEFAULT_ITEM_MODAL_CONDITIONS,
   visibleColumns,
@@ -583,7 +586,8 @@ export const ItemByDivisionModal = ({
                   <Grid size={4}>
                     <FormItem
                       className={commonStyles.formItem}
-                      label={t('LBL00618', '_Model/Nickname')}
+                      sx={modelLabel ? { '& > div:first-of-type': { whiteSpace: 'pre-line' } } : undefined}
+                      label={modelLabel ?? t('LBL00618', '_Model/Nickname')}
                       labelAlign='right'
                       render={() => (
                         <InputField

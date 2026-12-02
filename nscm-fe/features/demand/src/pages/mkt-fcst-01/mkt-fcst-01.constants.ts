@@ -341,6 +341,9 @@ export const MSG = {
   // ESS 조회 가드 (Model 셀 팝업 오픈 차단) — AS-IS MSG00147 문구. TO-BE DB 에는 MSG00147 이 없고
   //   같은 문구(KO/EN 동일)가 MSG01165 로 등록돼 있어 그 코드를 쓴다 (2026-10-14 개발 DB 실측).
   ESS_ITEM_SEARCH: 'MSG01165',
+  // Prod. Country 팝업 99 단독 선택 — MSG01507 "Suffix Gr. 99(N/A)는 다른 항목과 함께 선택할 수 없습니다."
+  //   (2026-11-27 사용자 채번. 작성 시점 개발 DB 미등록 - 등록 전에는 fallback 이 보인다)
+  PRDN_CTRY_NA_ALONE: 'MSG01507',
 } as const;
 
 // ⭐ AS-IS 권한 그룹명 원문 (UserInfoContext["NowGroupID"] 비교 문자열 — .cs 정확 일치, 공백·괄호 포함).

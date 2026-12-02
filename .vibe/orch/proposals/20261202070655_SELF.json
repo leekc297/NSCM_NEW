@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:06:55+09:00",
   "ms": 1796162815378,
   "source": "self",
-  "status": "applying",
+  "status": "applied",
   "sig": "탐지기 pn 추가 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림",
   "title": "탐지기 P8 추가: 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림",
   "evidence": "chkspeed_scan.py P1~P7 은 조회조건 순회를 세지 않음. 23522초는 _test_timing.jsonl waitWhy 를 손으로 합산해서 나옴(이번 분석 07:03)",
@@ -34,6 +34,28 @@
       "at": "2026-12-02T08:57:05+09:00",
       "by": "VMO",
       "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 08:59:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202085920_SELF, 20261202085921_SELF"
+    },
+    {
+      "at": "2026-12-02T09:11:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T09:11:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 08:57~08:59. 반영 전 → 반영 뒤: selftest PASS 47 → 49(ALL PASS), 실제 탐지 P8 0 → 3(SSP0005 20:09 20468초, DMF0042 11-26 17:39 3643초, SCP0028 12-01 20:09 392초), 읽기 실패 0건. py_compile OK, CR 수 0 = HEAD 0 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-02T08-57-05_20261202070655SELF_claude_orch.log",
+      "sec": 131,
+      "costUsd": 1.2711542000000002,
+      "files": [
+        "tools/Harness/prompts/vmo_work_chkspeed.md",
+        "tools/Harness/verify/chkspeed_scan.py"
+      ]
     }
   ],
   "self": true,
@@ -46,5 +68,65 @@
   "autoTries": 1,
   "autoMs": 1796169339056,
   "autoFp": "b84070459d",
-  "applyStartMs": 1796169425477
+  "applyStartMs": 1796169425477,
+  "verifyJudge": {
+    "at": "2026-12-02T08:59:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0855",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796170313339,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/chkspeed_scan.py --selftest: 반영 전 PASS 47 ALL PASS → 반영 뒤 PASS 49 ALL PASS(추가 2건 'PASS P8 waitWhy rows, noResp 합 316초…', 'PASS P8 조회 20회 = 앞 중앙값 10회 2배…'). python tools/Harness/verify/chkspeed_scan.py --out .vibe/tmp/p8_test.json: 반영 전 '묶음 9개 · P1 3 · P2 1 · P3 3 · P5 1 · P6 1' → 반영 뒤 '묶음 12개 · P1 3 · P2 1 · P3 3 · P5 1 · P6 1 · P8 3', key 'P8|SSP0005|26-12-01 20:09|cond' run_at 2026-12-01 20:09:04 count 20468, '조회 712회(앞 5회 중앙값 111회), cond_plan.json 있음, 빠짐 15건'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/chkspeed_scan.py",
+      "tools/Harness/prompts/vmo_work_chkspeed.md"
+    ],
+    "verify_result": "2026-12-02 08:57~08:59. 반영 전 → 반영 뒤: selftest PASS 47 → 49(ALL PASS), 실제 탐지 P8 0 → 3(SSP0005 20:09 20468초, DMF0042 11-26 17:39 3643초, SCP0028 12-01 20:09 392초), 읽기 실패 0건. py_compile OK, CR 수 0 = HEAD 0",
+    "note": "P8 = cond_waits() 가 실행 구간 시험(_open.spec.ts 포함, passed/failed/timedOut)의 waitWhy rows, noResp 초와 n.search 를 합산. 결과 항목에 cond_plan, wait_drop 칸 추가. 다른 안의 대상(condplan.ts, smoke-extra.ts)은 읽거나 고치지 않음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행 안 함(VMO 게이트 몫).",
+    "followups": [
+      {
+        "title": "P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인",
+        "evidence": ".vibe/tmp/p8_test.json SSP0005 count 20468, 개선안 evidence 23522초(07:03 분석)",
+        "targets": [
+          "tools/Harness/verify/chkspeed_scan.py"
+        ],
+        "before_after": "전: 차이 미확인. 후: 손 합산 기준(시험 파일, 시간 구간, 사유 종류)을 확인해 같으면 그대로 두고, 다르면 구간이나 사유를 맞춤",
+        "verify": "같은 실행을 두 방법으로 합산해 대조",
+        "rollback": "사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "cond_plan.json 유무를 실행 당시 기준으로 기록",
+        "evidence": "chkspeed_scan.py P8 은 탐지를 돌린 시각에 Doc/verify/<ID>/cond_plan.json 이 있는지만 봄. 실행 당시 유무는 _test_timing.jsonl 에 기록되지 않음",
+        "targets": [
+          "tools/E2E/fixtures/test.ts",
+          "tools/Harness/verify/chkspeed_scan.py"
+        ],
+        "before_after": "전: 탐지 시각에 파일이 있는지로 판정. 후: 시험 기록에 condPlan 칸을 남기고 P8 이 그 값을 씀",
+        "verify": "chkspeed_scan.py --selftest, 다음 CheckList 뒤 P8 samples 확인",
+        "rollback": "사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202070655_SELF"
 }

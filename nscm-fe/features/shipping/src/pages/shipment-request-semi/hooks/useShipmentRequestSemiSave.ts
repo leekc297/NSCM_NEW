@@ -81,7 +81,7 @@ export const useShipmentRequestSemiSave = ({
         });
         return;
       }
-      // 자릿수 초과(정수부 10자리 초과) — SP 가 ORA-01438 로 실패하기 전에 셀 표시 + 안내 후 중단.
+      // 자릿수 초과(정수부 9자리 초과, PIVOT_QTY_MAX) — 셀 표시 + 안내 후 중단.
       const overMax = findOverMaxCells(cells);
       if (overMax.length > 0) {
         onNegativeCells(overMax); // 같은 InvalidColor 표시 경로를 쓴다(해당 셀 배경 강조)

@@ -1,11 +1,11 @@
 import { MaterialByDivisionModal, ProjectByDivisionModal } from 'features/master/src/components';
+import { ApprovalUserModal } from 'features/shipping/src/components';
 
 import { useSessionStore } from '@shared/stores';
 
 import { COLUMN, EXCLUDED_DIVISION, MENU_ID } from '../shipment-change-request-plan.constants';
 import type { RequestInfo } from '../shipment-change-request-plan.types';
 
-import { ApprovalUserModal } from './modals/ApprovalUserModal';
 import { InsertMultipleModal } from './modals/InsertMultipleModal';
 
 interface Props {
@@ -133,6 +133,7 @@ export const ShipmentChangeRequestPlanModals = ({
         채운다(사용자 지시 2026-10-01). appDeptId 가 요청확정 payload approvalDeptId 로 저장돼야 SSP0003
         디테일 조인(B.DEPT_ID=A.APPROVAL_DEPT)이 성립해 승인부서명이 표시된다. */}
     <ApprovalUserModal
+      menuId={MENU_ID}
       open={openApproval}
       modalClose={() => setOpenApproval(false)}
       setSelectedValue={(userId, userNm, userEngNm, deptNm, deptId) =>

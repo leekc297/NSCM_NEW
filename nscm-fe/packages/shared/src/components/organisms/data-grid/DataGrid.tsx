@@ -1598,6 +1598,11 @@ const DataGridComp = <T extends WijmoRowItem = WijmoRowItem>({
     // (isEditorClear) 그 즉시 apply() 를 호출해 실제 필터에도 반영한다.
     const filterOptions = {
       filterColumns: [''],
+      // 엑셀 "필터에 현재 선택 내용 추가" 와 동일. 값 필터 드롭다운에 체크박스(기본 off)를 노출해,
+      //   이미 일부 값으로 필터가 걸린 상태에서 텍스트 검색한 결과를 기존 선택을 지우지 않고 누적시킨다
+      //   (wijmo 기본 showIncludeSelection=false 라 미노출이었다. 라벨은 culture 미로드라 영문
+      //   "Include Current Selection" — 필터 메뉴의 다른 라벨들과 동일하게 영문으로 뜬다).
+      showIncludeSelection: true,
       // 값 목록형 필터의 고유값 상한. wijmo 기본값 250 이라 그보다 고유값이 많은 컬럼은
       //   앞에서 250개만 목록에 실리고 나머지는 목록에 없는 값 = 체크 안 된 값 = 숨김이 된다
       //   (SYS0001 Message ID 702건 — 정렬상 LBL 이 250개를 채워 MNU 가 통째로 사라짐).

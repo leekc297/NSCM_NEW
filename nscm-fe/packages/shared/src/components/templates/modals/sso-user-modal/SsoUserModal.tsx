@@ -191,6 +191,7 @@ export const SsoUserModal = ({
                   render={() => (
                     <InputField
                       fullWidth
+                      allowHangul
                       value={userInput}
                       onChange={event => setUserInput(event.target.value)}
                       onKeyDown={e => e.key === 'Enter' && handleSearch()}

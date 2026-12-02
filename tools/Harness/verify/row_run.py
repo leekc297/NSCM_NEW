@@ -95,9 +95,51 @@ def _rx_ok(rx):
         return False
 
 
-def pick_tests(rows, res, own):
-    """E2E 행 → (시험 제목 집합, 시나리오 이름 집합, 스냅샷 필요, smoke 종류, 대응표 없이 고른 행)"""
+SPEC_FILES = [os.path.join(ROOT, 'Doc', 'e2e', 'specs', n) for n in ('_verify.spec.ts', '_trace.spec.ts')]
+
+
+def no_result_hist(vd, spec_files=None):
+    """2026-12-02 20261202070656_SELF(SSP0005 V-e4f681b2 1행에 시험 6개 5분 10초): 앞 row_run 에서 그 행과 같이 돌았는데 그 행 결과를 남기지 못한 시험.
+    row_run_runs.jsonl(돈 시험) + row_run.jsonl(그 실행 뒤 행 상태 열림, ERROR 또는 미측정). 시험 스펙이 그 실행 시작 뒤 바뀌었으면 넣지 않음(검사기 보완 뒤 재측정 = 종전처럼 다시 돎).
+    반환 {행 ID: {시험 제목}}"""
+    try:
+        spec_t = max(os.path.getmtime(p) for p in (spec_files or SPEC_FILES) if os.path.exists(p))
+    except ValueError:
+        return {}
+    try:
+        runs = [json.loads(l) for l in open(os.path.join(vd, 'row_run_runs.jsonl'), encoding='utf-8') if l.strip()]
+        recs = [json.loads(l) for l in open(os.path.join(vd, 'row_run.jsonl'), encoding='utf-8') if l.strip()]
+    except (OSError, ValueError):
+        return {}
+    after = {(x.get('run'), x.get('row_id')): x for x in recs}
+    out = {}
+    for ru in runs:
+        try:
+            t0 = time.mktime(time.strptime(str(ru.get('run') or '')[2:], '%Y%m%d%H%M%S'))
+        except ValueError:
+            continue
+        if t0 < spec_t:
+            continue
+        for rid in ru.get('rows') or []:
+            a = after.get((ru.get('run'), rid)) or {}
+            if a.get('state') == '열림' and (str(a.get('after') or '').startswith('ERROR') or '미측정' in str(a.get('after') or '')):
+                out.setdefault(rid, set()).update(ru.get('titles') or [])
+    return out
+
+
+def pick_tests(rows, res, own, hist=None, skipped=None):
+    """E2E 행 → (시험 제목 집합, 시나리오 이름 집합, 스냅샷 필요, smoke 종류, 대응표 없이 고른 행)
+    hist = no_result_hist 결과. 규칙 소유·대상 정규식으로 더하는 시험 중 앞 실행에서 그 행 결과를 남기지 못한 시험은 뺀다(다 빠지면 종전 목록). 뺀 시험은 skipped[행 ID] 에 담음"""
     titles, scn, snap, kinds, guessed = set(), set(), False, set(), []
+    hist = hist or {}
+
+    def add_extra(rid, extra):
+        keep = {x for x in extra if x not in hist.get(rid, set())}
+        if not keep:   # 처음 재는 행, 또는 다 빠지는 행 = 종전 목록
+            keep = set(extra)
+        if skipped is not None and extra - keep:
+            skipped.setdefault(rid, set()).update(extra - keep)
+        titles.update(keep)
     for r in rows:
         rid = r['row_id']; rule = (r.get('rule_id') or '').upper(); tg = r.get('target') or ''
         if rule in SMOKE_RULES:
@@ -112,9 +154,24 @@ def pick_tests(rows, res, own):
         m_dead = re.search(r"\[검증엔진 미기동\] 검증엔진 테스트 '(.+?)' 이 측정 전에 실패", str(r.get('evidence') or ''))
         if m_dead:   # T815 실패한 시험 제목이 증거에 있음
             titles.add(m_dead.group(1))
+            # 20261202070656_SELF: 결과 항목에 그 행 결과를 남긴 시험이 기록돼 있으면(측정 전 실패, 측정 코드 없음 아님) 그 시험만 더하고 대상 정규식 시험은 뺀다
+            r0 = res.get(rid) or {}; ev_r = str(r0.get('evidence') or '')
+            if r0.get('test') and not ENGINE_DEAD.search(ev_r) and not re.match(r'\s*\[측정 (코드|경로) 없음\]', ev_r):
+                titles.add(r0['test'])
+                extra = {k[1] for k, v in own.items() if isinstance(k, tuple) and any(re.search(rx, tg) for rx in (v.get('target_res') or []) if _rx_ok(rx))} - {r0['test'], m_dead.group(1)}
+                if skipped is not None and extra:
+                    skipped.setdefault(rid, set()).update(extra)
+                continue
+            extra = set()
             for k, v in own.items():   # 실제로 이 대상을 고르는 시험(대상 정규식)도 같이. 증거의 제목은 규칙으로 귀속한 것이라 다를 수 있음(V-e4f681b2 '2행 동시 저장')
                 if isinstance(k, tuple) and any(re.search(rx, tg) for rx in (v.get('target_res') or []) if _rx_ok(rx)):
-                    titles.add(k[1])
+                    extra.add(k[1])
+            extra.discard(m_dead.group(1))
+            if extra:
+                keep = {x for x in extra if x not in hist.get(rid, set())}   # 증거의 제목은 남으므로 대상 정규식 시험은 다 빠져도 됨
+                if skipped is not None and extra - keep:
+                    skipped.setdefault(rid, set()).update(extra - keep)
+                titles.update(keep)
             continue
         t = (res.get(rid) or {}).get('test') or ''
         # 2026-11-25 T634(SCP0005 V-a32c8abf: 기록된 시험 'W4d 잔여 판정필요 실측' 이 '[측정 코드 없음]' 고정 문구만 남김 → 측정은 다른 시험으로 옮겨짐):
@@ -125,7 +182,7 @@ def pick_tests(rows, res, own):
             if not re.match(r'\s*\[측정 (코드|경로) 없음\]', ev0):
                 continue
         # 대응표 없음(2026-11-25 이전 결과) = 규칙 소유 분석(run_verify --only 와 같은 근거) + 대상 정규식
-        guessed.append(rid); src = r.get('source') or ''
+        guessed.append(rid); src = r.get('source') or ''; extra = set()
         for k, v in own.items():
             if not isinstance(k, tuple):
                 continue
@@ -140,10 +197,14 @@ def pick_tests(rows, res, own):
                     except re.error:
                         continue
             if hit:
-                titles.add(k[1])
+                extra.add(k[1])
         for _rn, pre, _suf, v in own.get('_tmpl', []):
             if rule in (v.get('rules') or set()) and pre:
-                titles.add(pre)
+                extra.add(pre)
+        if t:   # T634 기록된 시험은 위에서 더함(빼지 않음)
+            extra.discard(t)
+        if extra:
+            add_extra(rid, extra)
     return titles, scn, snap, kinds, guessed
 
 
@@ -269,7 +330,12 @@ def main(argv):
                 own = J.test_ownership([os.path.join(ROOT, 'Doc', 'e2e', 'specs', '_verify.spec.ts'), os.path.join(ROOT, 'Doc', 'e2e', 'specs', '_trace.spec.ts')])
             except Exception as e:
                 print(f'[WARN] 규칙 소유 분석 실패({type(e).__name__}) · 대응표 있는 행만', flush=True)
-            titles, scn, snap, kinds, guessed = pick_tests(groups['e2e'], res, own)
+            skipped = {}
+            titles, scn, snap, kinds, guessed = pick_tests(groups['e2e'], res, own, hist=no_result_hist(vd), skipped=skipped)
+            for _rid, _ts in sorted(skipped.items()):   # 20261202070656_SELF 뺀 시험 이름(다른 행 때문에 도는 시험은 빼고 적음)
+                _ts = _ts - titles
+                if _ts:
+                    print(f"[INFO] {_rid} 뺀 시험 {len(_ts)}(앞 실행에서 이 행 결과 없음 또는 결과 남긴 시험 있음): " + ' | '.join(sorted(_ts))[:400], flush=True)
             if guessed:
                 print(f"[INFO] 시험 대응표 없는 행 {len(guessed)}(2026-11-25 이전 결과) → 규칙 소유 분석으로 고름: {', '.join(guessed[:6])}", flush=True)
             for k in ('smoke', 'auth', 'authcrud'):
@@ -457,6 +523,35 @@ def selftest():
     chk('T823 원장 출처는 시험, 결과 항목 없음 = 시험으로', kind_of({'row_id': 'V-l', 'rule_id': 'G1', 'source': 'RULE_SCREEN', 'result': 'NA', 'tobe_ref': 'E2E @verify @12-02 03:29'}, {}) == 'e2e' and kind_of({'row_id': 'V-l', 'rule_id': 'G1', 'source': 'RULE_SCREEN', 'result': 'NA', 'tobe_ref': 'STATIC x'}, {}) == 'static')
     sl = [{'row_id': 'EG-x', 'target': 'S EG271 Div 선택 후보 전체', 'result': 'PASS'}, {'row_id': 'EG-y', 'target': 'S EG275 조건 집합 a', 'result': 'PASS'}, {'row_id': 'V-z', 'target': 'S EG271 Div 선택 x', 'result': 'PASS'}]
     chk('T792 사라진 EG 행 = 같은 검사 새 행', [r['row_id'] for r in eg_successor('S EG271 Div 선택 40,82', sl)] == ['EG-x'] and not eg_successor('S EG999 Div 선택 40', sl) and not eg_successor('S 저장 감사', sl))
+    # 20261202070656_SELF 앞 실행에서 그 행 결과를 남기지 못한 시험 빼기
+    import tempfile
+    own3 = {('verify', 'CRUD 저장(F1)'): {'rules': {'F1'}, 'sources': set(), 'target_res': ['동시 저장']}, ('verify', '저장 세부(F1)'): {'rules': {'F1'}, 'sources': set(), 'target_res': []},
+            ('verify', '월 합계(F1)'): {'rules': {'F1'}, 'sources': set(), 'target_res': []}, '_tmpl': []}
+    g = {'row_id': 'V-g', 'rule_id': 'F1', 'source': 'RULE_SCREEN', 'target': 'S 2행 동시 저장', 'evidence': ''}
+    base = pick_tests([g], {}, own3)[0]
+    sk = {}
+    chk('처음 재는 행 = 종전 목록', pick_tests([g], {}, own3, hist={}, skipped=sk)[0] == base == {'CRUD 저장(F1)', '저장 세부(F1)', '월 합계(F1)'} and not sk)
+    sk = {}
+    chk('앞 실행에서 결과 없던 시험 = 뺌, 이름 기록', pick_tests([g], {}, own3, hist={'V-g': {'CRUD 저장(F1)', '월 합계(F1)'}}, skipped=sk)[0] == {'저장 세부(F1)'} and sk == {'V-g': {'CRUD 저장(F1)', '월 합계(F1)'}})
+    chk('다 빠지면 종전 목록', pick_tests([g], {}, own3, hist={'V-g': set(base)})[0] == base)
+    dg = dict(g, evidence="[검증엔진 미기동] 검증엔진 테스트 'W4 E4' 이 측정 전에 실패")
+    sk = {}
+    chk('측정 전 실패 행: 결과 없던 대상 정규식 시험 뺌, 증거 제목은 남김', pick_tests([dg], {}, own3, hist={'V-g': {'CRUD 저장(F1)', 'W4 E4'}}, skipped=sk)[0] == {'W4 E4'} and sk == {'V-g': {'CRUD 저장(F1)'}})
+    chk('측정 전 실패 행: 처음 재면 종전(증거 제목 + 대상 정규식 시험)', pick_tests([dg], {}, own3)[0] == {'W4 E4', 'CRUD 저장(F1)'})
+    sk = {}
+    chk('측정 전 실패 행: 결과 남긴 시험 기록 있음 = 그 시험만, 나머지 뺌', pick_tests([dg], {'V-g': {'test': '저장 세부(F1)', 'evidence': '저장 1회 OK'}}, own3, skipped=sk)[0] == {'W4 E4', '저장 세부(F1)'} and sk == {'V-g': {'CRUD 저장(F1)'}})
+    with tempfile.TemporaryDirectory() as td:
+        spec = os.path.join(td, 'x.spec.ts'); open(spec, 'w').close()
+        os.utime(spec, (time.mktime((2026, 12, 2, 3, 0, 0, 0, 0, -1)),) * 2)
+        with open(os.path.join(td, 'row_run_runs.jsonl'), 'w', encoding='utf-8') as f:
+            f.write(json.dumps({'run': 'RR20261202025034', 'titles': ['A', 'B'], 'rows': ['V-1']}) + '\n' + json.dumps({'run': 'RR20261202033133', 'titles': ['C'], 'rows': ['V-1', 'V-2']}) + '\n'
+                    + json.dumps({'run': 'RR20261202034040', 'titles': ['D'], 'rows': ['V-3']}) + '\n')
+        with open(os.path.join(td, 'row_run.jsonl'), 'w', encoding='utf-8') as f:
+            for o in ({'run': 'RR20261202025034', 'row_id': 'V-1', 'after': 'ERROR', 'state': '열림'}, {'run': 'RR20261202033133', 'row_id': 'V-1', 'after': 'ERROR(이번 실행 미측정)', 'state': '열림'},
+                      {'run': 'RR20261202033133', 'row_id': 'V-2', 'after': 'PASS', 'state': '닫힘'}, {'run': 'RR20261202034040', 'row_id': 'V-3', 'after': 'FAIL', 'state': '닫힘'}):
+                f.write(json.dumps(o, ensure_ascii=False) + '\n')
+        h = no_result_hist(td, [spec])
+        chk('결과 없던 시험 기록 = 스펙이 그 실행 전 그대로일 때만, 닫힌 행 제외', h == {'V-1': {'C'}})
     print('selftest', 'OK' if ok else 'FAIL'); return 0 if ok else 1
 
 

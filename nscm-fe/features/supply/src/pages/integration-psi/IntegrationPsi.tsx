@@ -218,6 +218,8 @@ export const IntegrationPsi = ({ tabId, title }: PageProps<MENU_ID>) => {
   const isSystemAdmin = (sessionGroups ?? []).includes(ADMIN_GROUP_NAME);
   // Admin Edit 모드 활성 상태(기본 OFF). isSystemAdmin 이 아니면 토글이 노출되지 않아 항상 false 로 남는다.
   const [adminMode, setAdminMode] = useState(false);
+  // 편집 자격 = SAVE 버튼 권한(AS-IS 그룹 U 권한 등가). 없으면 기간셀·BOH 편집/노랑 표시 안 함.
+  const canSave = hasButton('SAVE');
   const auth = useMemo<AuthContext>(
     () => ({
       // auth.isAdmin = "지금 관리자편집 중"의 유효 플래그 — 권한 보유(isSystemAdmin) && 모드 활성(adminMode).
@@ -226,8 +228,9 @@ export const IntegrationPsi = ({ tabId, title }: PageProps<MENU_ID>) => {
       isAdmin: isSystemAdmin && adminMode,
       isPiAdmin: (sessionGroups ?? []).includes(PI_ADMIN_GROUP_NAME),
       isPlanner: (sessionGroups ?? []).includes(PLANNER_GROUP_NAME),
+      canSave,
     }),
-    [sessionGroups, isSystemAdmin, adminMode]
+    [sessionGroups, isSystemAdmin, adminMode, canSave]
   );
 
   // MULTI_CHILD_ITEM lookup NAME 목록(design 03 §1-L / L7 모듈 반제품 편집 예외).

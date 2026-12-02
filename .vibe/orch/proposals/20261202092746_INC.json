@@ -1,0 +1,41 @@
+{
+  "id": "20261202092746_INC",
+  "at": "2026-12-02T09:27:46+09:00",
+  "ms": 1796171266284,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n_self dmfn 지난 월 칸 잠금 차이 확인 를 fe 반영 대기 대신 화면별 보완 판정 항목으로 옮김",
+  "title": "20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반영 대기 대신 화면별 보완 판정 항목으로 옮김",
+  "evidence": "제목, before_after 가 차이 판정('TO-BE 룰인지 결함인지 판정')이고 verify 도 AS-IS 비교임. 그런데 targets 가 FE 파일 2개라 DB MODE 에서 무기한 반영 대기(orch-improve.js:572)",
+  "targets": [
+    "nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx",
+    "nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx"
+  ],
+  "before_after": "전: FE 수정 대기 안으로 남음. 후: DMF0020 화면별 보완 판정 대상(결정 목록)으로 옮기고 이 안은 정리",
+  "verify": "DMF0020 Monthly 조회 뒤 지난 달 칸 편집 가능 여부 AS-IS, TO-BE 비교 결과가 판정 기록에 남음",
+  "rollback": "안 상태를 pending 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261202_000107_R12_ALL",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T10:45:20+09:00",
+      "by": "VMO",
+      "what": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx). 반영 전 사본 안 만듦 · 승인 유지"
+    }
+  ],
+  "kind": "fix",
+  "approvedWait": {
+    "by": "사용자",
+    "ms": 1796175920910,
+    "why": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx)",
+    "nextMs": 1796175935910,
+    "tries": 1
+  },
+  "lastBlock": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src/pages/sales-future-price/SalesFuturePrice.tsx)",
+  "userHold": true,
+  "needsApproval": "DB MODE 에서 FE·BE 수정 금지 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx(작업 모드를 따름 · 가이드만)",
+  "waitNote": "반영 대기(작업 모드)"
+}

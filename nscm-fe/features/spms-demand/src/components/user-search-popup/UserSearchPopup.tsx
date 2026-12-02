@@ -207,6 +207,7 @@ export const UserSearchPopup = ({ open, onClose, onSelect }: UserSearchPopupProp
             <div className={styles.userSearch}>
               <span>{t('LBL00339', '_User ID(Name)')}</span>
               <InputField
+                allowHangul
                 value={userKeyword}
                 onChange={event => setUserKeyword(event.target.value)}
                 onKeyDown={event => {

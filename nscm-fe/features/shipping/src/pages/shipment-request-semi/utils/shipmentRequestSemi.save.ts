@@ -133,6 +133,8 @@ export const findNegativeCells = (cells: readonly SaveCell[]): SaveCell[] =>
  * 자릿수 초과 셀 전수 탐지 — 저장 테이블 `DM_PLN_SHIPMENT_REQ(_H).QTY` 가 NUMBER(20,10) 이라 정수부
  *   10자리(±9,999,999,999)를 넘으면 SP 가 ORA-01438 로 실패하고 화면엔 "저장에 실패하였습니다"만 뜬다.
  *   타이핑은 그리드 `clampQtyOnCommit` 이 막지만 붙여넣기 등 다른 경로로 들어온 값의 최종 방어선이다.
+ *   판정 상한은 `PIVOT_QTY_MAX`(9자리, ±999,999,999)를 따른다 — 10자리는 저장은 되지만 이후 오류가 나서
+ *   더 좁혔다(사용자 지시 2026-11-30).
  */
 export const findOverMaxCells = (cells: readonly SaveCell[]): SaveCell[] =>
   cells.filter(cell => {

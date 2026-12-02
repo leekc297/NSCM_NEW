@@ -1,0 +1,33 @@
+{
+  "id": "20261202100407_REVIEW",
+  "at": "2026-12-02T10:04:07+09:00",
+  "ms": 1796173447351,
+  "source": "review",
+  "status": "pending",
+  "sig": "rowregress after gate unverified",
+  "title": "퇴행 확인에서 판정 행이 미검증으로 바뀌어도 체인이 정상으로 끝남: 바뀐 행을 해소 원장 열린 행으로 올리고 작업 카드 사유에 행 수를 적음",
+  "evidence": "events.jsonl 2026-12-01T22:11:08 step.end S8.rowRegress SSP0014 exit 2 WARN, why '[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분'. 같은 체인 chain.end 22:11:44 ok true, 11단계 S8.unverifiedGate OK(퇴행 확인 전에 끝남). Doc/verify/SSP0014/regress_rows.json 5행(V-62f2170d, V-3bb51520, T-d1bd8978, T-bab6f023, T-f5883fbb 모두 판정필요 → ERROR). Doc/verify/SSP0014/unverified_worklist.json 22:04:31 open 0 이후 갱신 없음. verify_ledger.csv 22:11 기준 ERROR 6행. .vibe/jobs/J20261201_200901/job.json SSP0014 status warn, why 빈 값, summary '경고 1'만 있고 행 목록 없음. 집계 S8.rowRegress:--regress n 3, warn 2. 원인: quick.json 286~301줄 S8.rowRegress 가 optional true 라 exit 2 가 경고로 바뀌고, row_run.py regress()(449~489줄)는 regress_rows.json 만 쓰고 해소 원장에 행을 올리지 않음",
+  "targets": [
+    "tools/Harness/verify/row_run.py",
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/test/t_chain_loop.js"
+  ],
+  "before_after": "퇴행 행 5건 → regress_rows.json 에만 남고 체인 ok, 작업 카드 사유 빈 값 → row_run.py regress() 가 퇴행 행을 unverified_worklist.json 열린 행(사유 '퇴행 확인')으로 더하고 open 을 늘림. quick.json 두 체인(286줄, 436줄)의 8. 퇴행 확인 뒤에 '7. 미검증 해소 게이트'를 ifJsonGt(unverified_worklist.json open > 0)로 1번 더 둬서 체인이 남은 행과 함께 오류로 끝남. 9. 문서 갱신은 지금처럼 돎",
+  "verify": "python tools/Harness/verify/row_run.py --selftest 에 표본 1건 추가(판정필요 2행이 ERROR 로 바뀌는 원장 사본): 반영 전 미측정 → 반영 뒤 반환 2, 사본 worklist open 0 → 2. node tools/VibeManager/test/t_chain_loop.js 에 퇴행 exit 2 표본 추가: 반영 전 체인 ok true(SSP0014 22:11:44 기록과 같음) → 반영 뒤 체인 ok false, 실패 단계 = 두 번째 미검증 해소 게이트",
+  "rollback": "row_run.py, quick.json, t_chain_loop.js 를 반영 전 사본(.bak_<시각>)으로 되돌림",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "체인 순서가 미검증 해소 게이트(7단계) 다음에 퇴행 확인(8단계)을 두어, 퇴행으로 생긴 미검증 행을 거르는 단계가 없음. CheckList 판정 흐름을 바꾸므로 core",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "다시 재기 확인에서 이미 판정이 난 행이 확인 못 함으로 바뀌면 그 행을 다음 보완 대상에 넣고, 화면 작업을 완료가 아닌 남은 행 있음으로 끝냄",
+    "risk": "잘못되면 퇴행이 없는 화면도 미검증 해소 단계에서 오류로 멈춰 작업 목록에 실패가 늘어 보임",
+    "undo": "바꾼 체인 정의와 점검 도구를 반영 전 사본으로 되돌리면 지금처럼 경고로만 끝남"
+  },
+  "kind": "fix",
+  "autoWaitMs": 1796177192009,
+  "batchWait": "B20261202_100507",
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행"
+}

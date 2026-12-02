@@ -25,8 +25,6 @@ import { MktFcst01Form } from './components/MktFcst01Form';
 import { MktFcst01Grid, PRDN_CTRY_MODAL_KEY } from './components/MktFcst01Grid';
 import {
   ModelPopupModal,
-  PRDN_CTRY_NA,
-  PRDN_CTRY_OPT_NA,
   PrdnCtryModal,
   SspSyncCompareModal,
   type SspSyncCompareParams,
@@ -50,7 +48,7 @@ import {
 import type { MktFcst01Row, SpreadTitleRow } from './mkt-fcst-01.types';
 import type { BucketInfo, CurrentWeekInfo } from './useMktFcst01Store';
 import { useMktFcst01Store } from './useMktFcst01Store';
-import { toCellStr } from './utils/mkt-fcst-01.cell';
+import { prdnCtryOptAfterChange, toCellStr } from './utils/mkt-fcst-01.cell';
 import { isEditableDivision } from './utils/mkt-fcst-01.division';
 import { applyCascadeClear, buildWsSupportComboFilters } from './utils/mkt-fcst-01.gridCombos';
 import { groupKeyBindings, type GroupKeyColumn } from './utils/mkt-fcst-01.merge';
@@ -755,7 +753,7 @@ export const MktFcst01 = ({ tabId, title }: PageProps<MENU_ID>) => {
       scpGroup ||
       useSessionStore.getState().session.userId ||
       '';
-    // [DMF0003_01] 82 Prod. Country · Option 필수 (요건 14) — 서버 검사와 같은 대상을 저장 전에 막는다.
+    // [DMF0003_01] 82 Prod. Country · Option 필수 (요건 14) — 2026-11-27 요청으로 다시 막는다(save.ts findMissingPrdnCtry).
     const missingPrdn = findMissingPrdnCtry(unfoldRows);
     if (missingPrdn) {
       const label =
@@ -1078,13 +1076,14 @@ export const MktFcst01 = ({ tabId, title }: PageProps<MENU_ID>) => {
         modalClose={() => setOpenPrdnCtry(false)}
         divisionId={rowValue('DIVISION_ID', sc.divisionId)}
         value={rowValue('PRDN_CTRY', '')}
-        onConfirm={({ prdnCtry, skip }) => {
+        onConfirm={({ prdnCtry }) => {
           if (!popupRow) return;
           const rec = popupRow as Record<string, unknown>;
           const next: Record<string, string> = { PRDN_CTRY: prdnCtry };
-          // Skip 이나 99(N/A) 하나만 고르면 Option 도 N/A 로 맞춘다(사용자 요청 2026-11-06).
-          //   99 와 다른 번호를 함께 고른 경우는 저장 프로시저가 막는다 — Option 은 건드리지 않는다.
-          if (skip || prdnCtry === PRDN_CTRY_NA) next.PRDN_CTRY_OPT = PRDN_CTRY_OPT_NA;
+          // Prod. Country 가 바뀌면 Option 을 초기화한다(2026-11-27 요청) - 99(N/A) 하나면 N/A, 아니면 빈 값.
+          //   Skip 은 99 를 넘기므로 같은 규칙으로 N/A 가 된다(사용자 요청 2026-11-06). 셀 직접 입력 · 붙여넣기와 같은 함수.
+          const nextOpt = prdnCtryOptAfterChange(rec.PRDN_CTRY, prdnCtry, rec.PRDN_CTRY_OPT);
+          if (nextOpt !== null) next.PRDN_CTRY_OPT = nextOpt;
           const isInsert = popupRow.CRUD_TYPE === CRUD_TYPE.INSERT;
           for (const [binding, value] of Object.entries(next)) {
             const original = rec[binding];

@@ -1,7 +1,7 @@
 import { ACTION_PRESENTATION, resolveActionCode } from '../demand-as-dashboard.rules';
 import type { ActionCode, ActionTone, StatusDot } from '../demand-as-dashboard.rules';
 
-// 제품별 현황 — P_DMD0001_GET_PRODUCT_STATUS 의 o_rc1 을 그리드 뷰모델로.
+// 제품별 현황 — P_DMF0084_GET_PRODUCT_STATUS 의 o_rc1 을 그리드 뷰모델로.
 //   컬럼: NICK_NAME·END_CUSTOMER·BIZ_TYPE·STOCK·COVER·SHORTAGE_MONTH·ACTION_CODE.
 //   ACTION_CODE(비즈니스 분류)는 SP 소유. FE 는 코드 기준 톤/신호등(표시)만 매핑하고,
 //   라벨 텍스트는 컴포넌트가 i18n(t)으로 해석한다(FE 하드코딩 금지 — 사용자 결정 2026-11-23).

@@ -22,5 +22,6 @@
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202070655_SELF",
-  "kind": "fix"
+  "kind": "fix",
+  "waitNote": ""
 }

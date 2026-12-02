@@ -296,6 +296,7 @@ export const VersionCutoffModal = ({ open, modalClose, divisionId, mainPeriod }:
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                         placeholder='Version description'

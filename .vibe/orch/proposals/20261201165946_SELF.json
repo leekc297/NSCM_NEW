@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:59:46+09:00",
   "ms": 1796111986050,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "속도 점검 일괄 파일에 끝난 블록 건너뛰기",
   "title": "속도 점검 일괄 파일에 끝난 블록 건너뛰기",
   "evidence": "R315 규칙의 '멈춘 뒤 다시 실행하면 끝난 케이스는 건너뜀' 중 이 부분은 before_after 에 없어 반영하지 않음. gen_run.py 의 F_DONE 은 원장 테이블을 쓰므로 조회 전용 점검 파일에는 방식 결정이 필요함",
@@ -18,12 +18,108 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T10:48:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T10:49:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:45:39), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self1048"
+    },
+    {
+      "at": "2026-12-02T10:49:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 10:52:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202105219_SELF"
+    },
+    {
+      "at": "2026-12-02T10:57:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T10:57:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 10:50:17 반영 전 node tools/VibeManager/test/t_perf_job.js = ALL PASS(19건), python perf_check.py --selftest = ALL PASS(12건) → 10:51:55 반영 뒤 t_perf_job.js = ALL PASS(19건), --selftest = ALL PASS(17건, 추가 5건: '끊긴 파일: 이어서 실행 파일 = 끝난 블록 건너뜀, 스키마 고정 다시 실행, 같은 결과 파일·표지' PASS, '끊긴 파일 2: U1 건너뜀, U2 부터 · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-02T10-49-19_20261201165946SELF_claude_orch.log",
+      "sec": 178,
+      "costUsd": 1.5259426000000003,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/CommonSync/common_sync.py",
+        "tools/E2E/fixtures/test.ts",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/CommonSync/test_fetch_lock.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225442_SELF_2",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796170446062,
-  "batchWait": "B20261202_065542"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796176079071,
+  "autoFp": "6fc26e7216",
+  "applyStartMs": 1796176159070,
+  "verifyJudge": {
+    "at": "2026-12-02T10:52:20+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self1048",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796176653225,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_perf_job.js : 반영 전 10:50:17 PASS 19건 ALL PASS → 반영 뒤 10:51:55 PASS 19건 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py"
+    ],
+    "verify_result": "2026-12-02 10:50:17 반영 전 node tools/VibeManager/test/t_perf_job.js = ALL PASS(19건), python perf_check.py --selftest = ALL PASS(12건) → 10:51:55 반영 뒤 t_perf_job.js = ALL PASS(19건), --selftest = ALL PASS(17건, 추가 5건: '끊긴 파일: 이어서 실행 파일 = 끝난 블록 건너뜀, 스키마 고정 다시 실행, 같은 결과 파일·표지' PASS, '끊긴 파일 2: U1 건너뜀, U2 부터' PASS, '이어 쓴 2회차: 남은 블록 없음 = 이어서 실행 파일 지움' PASS 등), 10:51:57 python -m py_compile 통과, git diff 74줄 추가 6줄 삭제",
+    "note": "건너뛰기 방식 = DB 에 쓰지 않고 회신 결과 파일 기준. reply 가 _RESULT.log 에서 끝 표지까지 저장된 블록(정상, 오류)을 끝난 블록으로 보고 <base>_일괄_이어서.sql 을 만듦. 스키마 고정, COMMIT 막기 블록은 이어서 실행에도 넣음. 같은 SPOOL 파일, 같은 표지에 이어 쓰고 reply 는 키마다 끝까지 저장된 늦은 회차를 씀. 남은 블록이 없거나 끝난 블록이 없으면 이어서 실행 파일을 만들지 않고 예전 파일을 지움. sent_files 가 _일괄_이어서.sql 을 보낸 쿼리 파일로 세지 않게 함. 전체 시험(run_all.js)은 지시대로 실행 안 함(VMO 게이트 몫). followups 1건: 오류로 끝난 블록도 건너뜀으로 정함(결정 목록 미기록)",
+    "followups": [
+      {
+        "title": "이어서 실행 때 오류 블록 다시 실행 여부 결정",
+        "evidence": "perf_check.py done_keys 가 끝 표지까지 저장된 오류 블록도 끝난 블록으로 봄(권장안으로 진행). 사용자 취소(ORA-01013)로 끝난 블록도 건너뛰게 됨",
+        "targets": [
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+          "tools/Analysis/perf_check/perf_check.py"
+        ],
+        "before_after": "결정 목록에 항목 추가(선택: 오류 블록 건너뜀 / ORA-01013 만 다시 실행). 되돌리기 = done_keys 조건에서 '오류' 제외",
+        "verify": "python tools/Analysis/perf_check/perf_check.py --selftest",
+        "rollback": "결정 목록 항목 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201165946_SELF"
 }

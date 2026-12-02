@@ -1,7 +1,7 @@
 import { computeExcessEa } from '../demand-as-dashboard.rules';
 import type { ExcessRow } from '../demand-as-dashboard.types';
 
-// Excess / 과재고 — P_DMD0001_GET_EXCESS 의 o_rc1(NICK_NAME·STOCK·DEMAND_12M·EXCESS_AMOUNT)을
+// Excess / 과재고 — P_DMF0084_GET_EXCESS 의 o_rc1(NICK_NAME·STOCK·DEMAND_12M·EXCESS_AMOUNT)을
 //   그리드 행 + 합계행 + 위험금액으로. Excess(EA)·합계·위험금액은 FE 산출(handoff §5).
 //   EXCESS_AMOUNT 는 SP 가 억원 금액으로 직접 내려준다(단가 아님 — 업무확정 #4/#5 해소).
 

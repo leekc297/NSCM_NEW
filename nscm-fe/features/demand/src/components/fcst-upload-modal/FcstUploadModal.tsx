@@ -38,6 +38,8 @@ interface FcstUploadModalProps {
   //   DMF0014 만 false (저장 피드백 표준화 2026-08-24 — 저장은 confirm 없이 바로 실행하고
   //   결과만 Toast/Alert 로 알린다). ForecastPrice/MetalLinkPrice 는 기존대로 confirm 을 띄운다.
   confirmBeforeSave?: boolean;
+  // CustomDialog 배율(기본 1.5×) 끄기 — 미지정 시 기존 동작 유지(타 호출부 불변).
+  disableScale?: boolean;
 }
 
 // DMF0014 HEADER_CONTENT 기본값 (사내 SCM_ADM_EXCEL_COLUMNS 실측 — AS-IS 원본 보존분)
@@ -77,6 +79,7 @@ export const FcstUploadModal = ({
   attributeHeaders = DMF0014_HEADERS,
   onSave,
   confirmBeforeSave = true,
+  disableScale,
 }: FcstUploadModalProps) => {
   const { t } = useTranslation();
   const setAlert = useMessageStore.getState().setAlert;
@@ -296,6 +299,7 @@ export const FcstUploadModal = ({
       size={1000}
       type='modaless'
       position='basic'
+      disableScale={disableScale}
       open={open}
       handleClose={() => void handleClose()}
       customHeaderTitle={

@@ -30,18 +30,23 @@ const isFail = (res: { status: number; data?: { code?: unknown } }): boolean => 
 
 // SSP0003 승인/반려/자기반려 액션 서버체크 (design 01 §2-E/§2-F, AS-IS 가드 헬퍼 L1511/1536/1574).
 export const useShipmentChangeRequestConfirmSsp0003Actions = () => {
-  // G3/G8/G14 ERP 차단 게이트 — SSPBlockCheckIF_SCP(@segment1='SSP0003'), BLOCK_YN='Y'면 차단(MSG00267->MSG01395).
+  // G3/G8/G14 ERP 차단 게이트 — SSPBlockCheckIF_SCP(@segment1='SSP0003'), BLOCK_YN='Y'면 차단(MSG00267->MSG01275, {0}=PERIOD).
   //   조회 실패 시 false(차단 안 함) — false-block 방지, 서버 SAVE SP 가 최종 방어(AS-IS chkERPIFBlockYn L1511).
-  const checkErpBlock = async (divisionId: string): Promise<boolean> => {
+  const checkErpBlock = async (
+    divisionId: string
+  ): Promise<{ blocked: boolean; period: string }> => {
     try {
       const rows = await apiClient.getCombo({
         comboId: ERP_BLOCK_COMBO,
         divisionId,
         segment1: MENU_ID,
       });
-      return (rows ?? []).some(r => str(r.BLOCK_YN ?? (r as Record<string, unknown>).CODE) === 'Y');
+      const hit = (rows ?? []).find(
+        r => str(r.BLOCK_YN ?? (r as Record<string, unknown>).CODE) === 'Y'
+      );
+      return { blocked: !!hit, period: hit ? str((hit as Record<string, unknown>).PERIOD) : '' };
     } catch {
-      return false;
+      return { blocked: false, period: '' };
     }
   };
 

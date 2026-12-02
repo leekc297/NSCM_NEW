@@ -8,6 +8,7 @@ import {
   BUCKET_WORD,
   // DIVISION, // 미사용 (divisionId 초기값을 '' 로 변경하며 제거)
   MENU_ID,
+  META_PROGRAM_ID,
   SHEETS,
   TITLESET_COLUMN_TYPE,
 } from './sales-plan-01.constants';
@@ -413,7 +414,7 @@ export const useSalesPlan01Store = createPersistedStoreWithTab<State & Action>(
         if (get().userColumnLayout === null) await get().fetchUserColumnLayout();
 
         const result = await apiClient.post<RawFlexGridColumnConfig[]>(
-          `/admin/menu/${MENU_ID}/column`,
+          `/admin/menu/${META_PROGRAM_ID}/column`,
           {
             sheetNm: SHEETS.MAIN, // 'Sales Plan' — 등록명 그대로 (룰 #91)
             divisionId: get().searchCondition.divisionId,
@@ -455,7 +456,7 @@ export const useSalesPlan01Store = createPersistedStoreWithTab<State & Action>(
     // ⭐ master hook §5 — Measure 동적 fetch (SHEET_MEASURE 31건 — Measure Select 팝업 대상)
     fetchStaticMeasures: async () => {
       try {
-        const result = await apiClient.post<MeasureMeta[]>(`/admin/menu/${MENU_ID}/measure`, {
+        const result = await apiClient.post<MeasureMeta[]>(`/admin/menu/${META_PROGRAM_ID}/measure`, {
           sheetNm: SHEETS.MAIN,
           divisionId: get().searchCondition.divisionId,
         });
@@ -498,7 +499,7 @@ export const useSalesPlan01Store = createPersistedStoreWithTab<State & Action>(
         const res = await apiClient.post<{ o_rc1?: Record<string, string>[] }>(
           `${MENU_ID}/titleSet/SEARCH/call-proc`,
           {
-            programId: MENU_ID,
+            programId: META_PROGRAM_ID,
             sheetName: SHEETS.MAIN,
             columnType: TITLESET_COLUMN_TYPE,
             divisionId: get().searchCondition.divisionId,

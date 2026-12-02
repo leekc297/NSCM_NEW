@@ -14,7 +14,7 @@ import { NoticeSetupDialog } from './components/NoticeSetupDialog';
 import { NoticeSetupForm } from './components/NoticeSetupForm';
 import { NoticeSetupGrid } from './components/NoticeSetupGrid';
 import { MENU_ID, type RESPONSE_SET, SHEETS } from './notice-setup.constants';
-import type { NoticeSetupRow } from './notice-setup.types';
+import type { NoticeAttachment, NoticeSetupRow } from './notice-setup.types';
 import { sanitizeNoticeHtml } from './notice-setup.util';
 import { useSaveNoticeAttachments } from './useNoticeAttachments';
 import { useNoticeSetupStore } from './useNoticeSetupStore';
@@ -68,8 +68,18 @@ export const NoticeSetup = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   const persistAttachments = async (noticeId: string) => {
     if (!noticeId) return;
+    const currentFileIds = attachments.map(a => a.fileId);
+    // 편집 시 열 때 로드한 서버 원본 첨부 집합(쿼리 캐시)과 순서까지 같으면(추가/삭제 없음)
+    // 저장 호출을 건너뛴다 — 불필요한 왕복이자, 미변경인데 뜨던 "첨부 저장 실패"를 없앤다.
+    const baselineFileIds = (
+      queryClient.getQueryData<NoticeAttachment[]>(['notice-attachments', noticeId]) ?? []
+    ).map(a => a.fileId);
+    const unchanged =
+      currentFileIds.length === baselineFileIds.length &&
+      currentFileIds.every((id, idx) => id === baselineFileIds[idx]);
+    if (unchanged) return;
     try {
-      await saveAttachments({ noticeId, fileIds: attachments.map(a => a.fileId) });
+      await saveAttachments({ noticeId, fileIds: currentFileIds });
       // 같은 공지를 다시 열 때 방금 저장한 첨부가 보이도록 캐시를 무효화한다.
       await queryClient.invalidateQueries({ queryKey: ['notice-attachments', noticeId] });
     } catch {

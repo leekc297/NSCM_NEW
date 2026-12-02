@@ -1,5 +1,5 @@
 import { CommunicationBookmarkIcon } from '@lges/design-system/icon';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 import type { Menu } from '@foundation/models';
 import { useClearAppData } from '@shared/hooks';
@@ -46,6 +46,49 @@ const collectFavorites = (menus: Menu[]): FavoriteEntry[] => {
   return result;
 };
 
+// ── 홈 자동 공지 팝업 바둑판식 배열 스타일 ──────────────────────────────
+// 데모/비교 용도라 공유 SCSS 대신 인라인으로 자기완결하게 둔다.
+const popupArrangeOverlayStyle: CSSProperties = { position: 'fixed', inset: 0, zIndex: 1000 };
+
+const popupArrangeBackdropStyle: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  padding: 0,
+  border: 'none',
+  backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  cursor: 'default',
+};
+
+const popupTiledAreaStyle: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 2,
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 16,
+  alignContent: 'center',
+  justifyContent: 'center',
+  padding: 24,
+  overflow: 'auto',
+};
+
+// 바둑판식 — 개수에 맞춰 열·높이를 자동 계산해 전부 한 화면에 들어오게(스크롤 없이) 한다.
+//   1개=1열 전체높이 / 2개=2열 1행 / 3~4개=2열 2행 / 그 이상=2열 N행(이때만 스크롤).
+//   폭은 뷰포트 비율(열 수 기준)로 유지해 많이 줄지 않고, 높이만 행 수로 나눈다.
+//   영역 패딩 = 상하 각 24 = 48, 창 사이 gap = 16.
+const tiledWindowStyle = (count: number): CSSProperties => {
+  const cols = count <= 1 ? 1 : 2;
+  const rows = Math.ceil(count / cols);
+  return {
+    position: 'static',
+    // 1~2개처럼 여유가 많아도 원래 단일 팝업 크기(750)를 넘기지 않게 상한을 둔다.
+    width: `calc(${100 / cols}% - ${((cols - 1) * 16) / cols}px)`,
+    maxWidth: 750,
+    height: `calc((100vh - 48px - ${(rows - 1) * 16}px) / ${rows})`,
+    maxHeight: 750,
+  };
+};
+
 export const HomeNscm = () => {
   const { t } = useTranslation();
   const [id, setId] = useState('minyonglee1');
@@ -78,7 +121,6 @@ export const HomeNscm = () => {
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   // 로드 시 자동 팝업 대상(POPUP_YN='Y' + 게시기간 내 + 당일 미차단)과 현재 노출 위치
   const [popupNotices, setPopupNotices] = useState<HomeNotice[]>([]);
-  const [popupIndex, setPopupIndex] = useState(0);
   const popupSeededRef = useRef(false);
 
   const today = getTodayKey();
@@ -305,23 +347,35 @@ export const HomeNscm = () => {
         />
       )}
 
-      {/* 로드 시 자동 팝업 — POPUP_YN='Y', "오늘 하루 열지 않기" 지원 (한 건씩 순차 노출). 게스트는 제외 */}
-      {!session?.guest && popupNotices[popupIndex] && (
-        <NoticePreviewModal
-          notice={popupNotices[popupIndex]}
-          showHideToday
-          onPrev={popupIndex > 0 ? () => setPopupIndex(popupIndex - 1) : undefined}
-          onNext={
-            popupIndex < popupNotices.length - 1 ? () => setPopupIndex(popupIndex + 1) : undefined
-          }
-          // 닫기: 체크 시 당일 차단하고 다음 건으로. 마지막이면 팝업 종료
-          onClose={hideToday => {
-            const current = popupNotices[popupIndex];
-            if (hideToday) dismissPopupForToday(current.NOTICE_ID, today);
-            if (popupIndex < popupNotices.length - 1) setPopupIndex(popupIndex + 1);
-            else setPopupNotices([]);
-          }}
-        />
+      {/* 로드 시 자동 팝업 — POPUP_YN='Y', "오늘 하루 열지 않기" 지원. 여러 건을 바둑판식으로 한 화면에
+          배열한다(배경 1장 공유). 게스트는 제외. */}
+      {!session?.guest && popupNotices.length > 0 && (
+        <div style={popupArrangeOverlayStyle} role='dialog' aria-modal='true' aria-label='공지 팝업'>
+          {/* 공유 반투명 배경 — 클릭 시 전체 닫기 */}
+          <button
+            type='button'
+            aria-label='Close all'
+            style={popupArrangeBackdropStyle}
+            onClick={() => setPopupNotices([])}
+          />
+          {/* 창 영역 — 바둑판식 */}
+          <div style={popupTiledAreaStyle}>
+            {popupNotices.map(notice => (
+              <NoticePreviewModal
+                key={notice.NOTICE_ID}
+                notice={notice}
+                bare
+                showHideToday
+                windowStyle={tiledWindowStyle(popupNotices.length)}
+                // 닫기: 체크 시 당일 차단. 해당 창만 목록에서 제거(나머지는 유지)
+                onClose={hideToday => {
+                  if (hideToday) dismissPopupForToday(notice.NOTICE_ID, today);
+                  setPopupNotices(prev => prev.filter(n => n.NOTICE_ID !== notice.NOTICE_ID));
+                }}
+              />
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

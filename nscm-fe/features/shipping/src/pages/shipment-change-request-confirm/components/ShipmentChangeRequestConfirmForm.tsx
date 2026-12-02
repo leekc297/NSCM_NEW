@@ -155,6 +155,7 @@ export const ShipmentChangeRequestConfirmForm = ({ onSearch, onRequestorSearch, 
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   className={commonStyles.popupSearchField}
                   value={sc.requestId}
                   InputProps={{

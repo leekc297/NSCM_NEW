@@ -122,10 +122,17 @@ export const measureDrilldownOf = (measure: string): SHEETS | undefined => {
 //     · MES_FCS_RELEASE → Hold stock(shtBolckStock, GET_BLOCK_STOCK) — L8111
 //     · WH_STOCK·BALANCE → Stock Detail(shtMesStock=MES, FindData_mes_stock) — L8134·8155
 //   기간셀(measureDrilldownOf)과 다른 열·다른 대상이라 별도 함수로 둔다(사용자 요구 2026-10-08).
+//   BOH TYPE 'oWMS' 행(= MES_FCS_HOLD measure, PKG_SSP0015 의 TYPE CASE)도 Stock Detail 로 보낸다 — AS-IS 에는
+//     없는 드릴이다(AS-IS 는 위 세 measure 만). Stock Detail 의 'oWMS Stock Qty' 열로 이 수량의 Lot 내역을
+//     보려는 용도로 통합테스트에서 추가 요청(사용자 지시 2026-11-26).
+//     주의: 두 값은 출처가 달라 항상 같지는 않다 — Figure 는 SSP_ANL_WH_STOCK_V 의 AVAILABLE_QTY 합,
+//     'oWMS Stock Qty' 는 SSP_ANL_OWMS_STOCK_C 의 STOCK_QTY 합이다(PKG_SSP0015). 또 oWMS Lot 이 MES Lot 과
+//     같으면 MES 행에 합쳐 보여서, 조회 결과는 oWMS 전용 목록이 아니라 그 모델의 전체 Lot 목록이다.
 export const figureDrilldownOf = (measure: string): SHEETS | undefined => {
   switch (measure) {
     case 'MES_FCS_RELEASE':
       return SHEETS.HOLD_STOCK;
+    case 'MES_FCS_HOLD':
     case 'WH_STOCK':
     case 'BALANCE':
       return SHEETS.MES_STOCK;

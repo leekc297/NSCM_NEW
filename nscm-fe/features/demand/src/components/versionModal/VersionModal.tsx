@@ -489,6 +489,7 @@ export const VersionModal = ({
                     labelAlign='right'
                     render={() => (
                       <InputField
+                        allowHangul
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                       />

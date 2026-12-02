@@ -2,6 +2,7 @@
 """SSP 통합테스트 사전점검 단계 SQL 파일 3종 생성 + 검증(2026-11-25 사용자 지시)
   ① 검증쿼리 Oracle(TO-BE) 한 파일 ② 검증쿼리 MSSQL(AS-IS) 한 파일 ③ 단위별 데이터 산출 실행 명령 Oracle 한 파일
   ④ 검증쿼리 Oracle 일괄 실행 한 파일(SQL*Plus · 쿼리별 SPOOL 결과 파일 · 오류여도 다음 쿼리 진행)
+  ⑤ 배치 수행시간 조회 Oracle · MSSQL 각 한 파일(③ 실행 블록 프로그램의 START · END 짝 소요시간 · 2026-12-01 사용자 지시)
   python -u gen_sql_files.py <시험일 YYYYMMDD> <V10 xlsx> <scn JSON> <출력 폴더> [--no-db]
   형태 : DBeaver 에서 그대로 실행(바인드 변수 · DECLARE(MSSQL) · SQL*Plus 명령 · 단독 / 없음). 쿼리마다 위에 주석으로 내용 표기"""
 import sys, os, re, io, json, time, datetime, warnings
@@ -89,10 +90,11 @@ def exec_file():
          '--   [4]   전극',
          '--   [5-1] 공통 : 통합 스냅샷 · [5-2] 공통 : 일 마감 지연 문자',
          '--   [9]   실행 로그 조회', '']
-    B = []
+    B = []; PG = []   # PG : 실행 블록 프로그램 (블록 태그, 프로그램) 순서대로 → 수행시간 조회 파일이 씀
 
     def blk(tag, title, lines, body):
         B.extend([BAR, f'-- [{tag}] {title}'] + ['-- ' + x for x in lines] + [BAR, body, '', '/', ''])   # 블록 끝 / : 스크립트 실행(SQL Developer · SQLcl · SQL*Plus)에 필요(2026-11-25 PLS-00103 발생)
+        PG.extend((tag, p) for p in re.findall(r'\b(PR_[A-Z0-9_]+)\s*[(;]', body))
 
     # 2026-11-25 원문 확인 : 일 계획 ID 는 전일 행(월요일은 전주 월요일 행)을 복사해 만든다 → 빠진 날이 있으면 시험일만 실행해도 0건.
     #   40 출하계획 생성(PR_SSP_ANL_SHIP_PLAN_40)은 시험일 ID 가 없으면 SCM_MST_PLAN_DETAIL.PLAN_ID(NOT NULL) 에 빈 값을 넣다가 오류로 끝남
@@ -150,8 +152,85 @@ def exec_file():
             "     , SUBSTR(L.DESCRIPTION, 1, 200) AS DESCRIPTION\n     , L.SQL_ERR_CODE\n     , SUBSTR(L.SQL_ERR_MSG, 1, 300) AS SQL_ERR_MSG\n     , L.EVENT_DATE\n  FROM SCM_SYS_LOG_BATCH L\n     , PRM\n"
             " WHERE L.EVENT_DATE >= TO_DATE(PRM.P_TEST_DATE, 'YYYYMMDD')\n   AND L.EVENT_DATE < TO_DATE(PRM.P_TEST_DATE, 'YYYYMMDD') + 1\n"
             "   AND (   L.PROGRAM_NAME LIKE 'PR_SSP%'\n        OR L.PROGRAM_NAME IN ('PR_SCM_MST_PLAN', 'PR_SCM_DNM_STOCK_V'))\n ORDER BY L.EVENT_DATE\n        , L.PROGRAM_NAME")
-    B.extend([BAR, '-- [9] 실행 로그 조회(조회 문장) : 시험일에 남은 SSP 산출 · 수신 프로그램 로그', '-- 확인 : 프로그램마다 START 와 END 가 짝으로 있고 ERROR 행 · SQL_ERR_CODE 가 없음. 로그가 없으면 진입 조건 미충족으로 건너뛴 것', BAR, logq + ';', ''])
-    return '\n'.join(H + B), logq
+    B.extend([BAR, '-- [9] 실행 로그 조회(조회 문장) : 시험일에 남은 SSP 산출 · 수신 프로그램 로그', '-- 확인 : 프로그램마다 START 와 END 가 짝으로 있고 ERROR 행 · SQL_ERR_CODE 가 없음. 로그가 없으면 진입 조건 미충족으로 건너뛴 것',
+              f'-- 프로그램별 시작 · 종료 · 소요시간 : SSP_배치_수행시간_조회_ORACLE_{T}.sql(TO-BE) · SSP_배치_수행시간_조회_MSSQL_{T}.sql(AS-IS)', BAR, logq + ';', ''])
+    return '\n'.join(H + B), logq, PG
+
+
+# 수행시간 조회(2026-12-01 사용자 지시 · 틀 = Doc/통합테스트_SSP/SSP_40_배치_수행시간_조회_*_20261201.sql, SSP_81_82_EE_PACKER_배치_수행시간_조회_*_20261201.sql)
+#   열 이름 · 순서 · 소요시간 표기(MM:SS, 100분 이상은 MMM:SS)는 틀 그대로. 사업부 표기 = 틀의 40 · 81/82 · PACKER · EE, 수신 · 통합 · 문자는 공통
+RT_DIV = (('0-', '공통'), ('1-', '40'), ('2', '81/82'), ('3', 'PACKER'), ('4', 'EE'), ('5-', '공통'))
+RT_CO40 = 'PR_SSP_ANL_SHIP_CONFIRM_BATCH_40'   # 40 법인 순번을 세는 프로그램(확정 반영)
+
+
+def runtime_pgm(PG):
+    """실행 블록 프로그램 → [(사업부, 사업부 순번, 프로그램, 사업부 안 순번)] · 같은 프로그램은 처음 나온 블록 기준 1건"""
+    divs, seen, out = [], set(), []
+    for tag, p in PG:
+        if p in seen: continue
+        seen.add(p); d = next(v for k, v in RT_DIV if tag == k or (k.endswith('-') and tag.startswith(k)))
+        if d not in divs: divs.append(d)
+        out.append((d, divs.index(d) + 1, p, sum(1 for x in out if x[0] == d) + 1))
+    return out
+
+
+def runtime_file(PG, ora, co40):
+    pg = runtime_pgm(PG); side = 'TO-BE Oracle' if ora else 'AS-IS MSSQL'
+    lit = (lambda s: f"'{s}'") if ora else (lambda s: f"N'{s}'" if re.search(r'[^\x00-\x7f]', s) else f"'{s}'")
+    d1 = f'{T[:4]}-{T[4:6]}-{T[6:]}'
+    head = [f'-- SSP 배치 수행 시간 조회 ({side}, 조회 전용) · 시험일 {T} · 대상 = 단위별 데이터산출 실행명령 파일의 실행 블록 프로그램 {len(pg)}개',
+            '-- 실행 : 쿼리 1개. 조회 기간을 바꿀 때는 맨 위 WITH PRM 의 두 값만 고침',
+            '-- 소요시간 = 같은 프로그램의 START 와 그 뒤 END(또는 ERROR) 를 짝지은 시간(분 : 초). END, ERROR 가 없으면 상태 = 종료 로그 없음',
+            '-- 사업부 : 실행 블록 기준(0 수신 · 5 통합 · 문자 = 공통, 1 = 40, 2 = 81/82, 3 = PACKER, 4 = EE). 사업부 안 첫 프로그램의 START 마다 새 묶음, 사업부는 묶음 첫 행에만 표기',
+            f'-- COMPANY_ID 채운 방식 : 로그에 법인 열이 없음. 40 = 묶음 안 확정 반영({RT_CO40}) 실행 순서로 표기(1번째 {co40[0]}, 2번째 {co40[1]}, 3번째 {co40[2]}, 그 뒤 확인 필요). 실행 블록 [1-1] ~ [1-3] 을 차례로 실행한 경우 기준',
+            '--   EE = END 로그 DESCRIPTION 끝 [ ] 안의 법인 목록. 81/82 · PACKER · 공통 = 법인 인자 없이 실행해 로그에 법인이 없으므로 비움',
+            f'-- 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} · tools/Analysis/ssp_it_precheck/gen_sql_files.py']
+    if ora:
+        prm = (f"WITH PRM AS (\n    SELECT TO_DATE('{d1} 00:00:00', 'YYYY-MM-DD HH24:MI:SS') AS P_FROM   /* 조회 시작 일시 */\n"
+               f"         , TO_DATE('{d1} 23:59:59', 'YYYY-MM-DD HH24:MI:SS') AS P_TO     /* 조회 종료 일시 */\n      FROM DUAL\n)")
+        pgm = ', PGM AS (\n' + '\n    UNION ALL\n'.join(f"    SELECT {lit(d)} AS DIV, {n} AS DIV_NO, '{p}' AS PROGRAM_NAME, {s} AS STEP_NO FROM DUAL" for d, n, p, s in pg) + '\n)'
+        frm, sec = '      FROM SCM_SYS_LOG_BATCH L\n         , PGM P\n         , PRM\n     WHERE L.PROGRAM_NAME = P.PROGRAM_NAME\n       AND', 'ROUND((END_DT - START_DT) * 86400)'
+        ordr, co_n = "DECODE(L.LOG_TYPE, 'START', 1, 2)", 'GREATEST({x}, 1)'
+        co40_sel = 'DECODE(CO_NO, ' + ', '.join(f"{i}, '{c}'" for i, c in enumerate(co40, 1)) + ", '확인 필요')"
+        ee_sel = "REGEXP_SUBSTR(END_DESC, '\\[([^]]*)\\]$', 1, 1, NULL, 1)"
+        tm = lambda c: f"TO_CHAR({c}, 'YYYY-MM-DD HH24:MI:SS')"
+        dur = "CASE WHEN SEC IS NOT NULL THEN TO_CHAR(TRUNC(SEC / 60), 'FM9900') || ':' || TO_CHAR(MOD(SEC, 60), 'FM00') END"
+        q = lambda s: f'"{s}"'; ok_s = "'OK'"; nolog = "'종료 로그 없음'"
+    else:
+        prm = (f"WITH PRM AS (\n    SELECT CONVERT(DATETIME, '{d1} 00:00:00', 120) AS P_FROM   /* 조회 시작 일시 */\n"
+               f"         , CONVERT(DATETIME, '{d1} 23:59:59', 120) AS P_TO     /* 조회 종료 일시 */\n)")
+        pgm = (', PGM AS (\n    SELECT V.DIV, V.DIV_NO, V.PROGRAM_NAME, V.STEP_NO\n      FROM (VALUES ' + '\n                 , '.join(f"({lit(d)}, {n}, '{p}', {s})" for d, n, p, s in pg)
+               + ') V (DIV, DIV_NO, PROGRAM_NAME, STEP_NO)\n)')
+        frm, sec = '      FROM dbo.SCM_SYS_LOG_BATCH L WITH (NOLOCK)\n     INNER JOIN PGM P\n        ON P.PROGRAM_NAME = L.PROGRAM_NAME\n     CROSS JOIN PRM\n     WHERE', 'DATEDIFF(SECOND, START_DT, END_DT)'
+        ordr, co_n = "CASE L.LOG_TYPE WHEN 'START' THEN 1 ELSE 2 END", 'CASE WHEN {x} = 0 THEN 1 ELSE {x} END'
+        co40_sel = 'CASE CO_NO ' + ' '.join(f"WHEN {i} THEN N'{c}'" for i, c in enumerate(co40, 1)) + " ELSE N'확인 필요' END"
+        ee_sel = "CASE WHEN END_DESC LIKE N'%]' AND CHARINDEX(N'[', END_DESC) > 0\n                                       THEN REPLACE(RIGHT(END_DESC, CHARINDEX(N'[', REVERSE(END_DESC)) - 1), N']', N'') END"
+        tm = lambda c: f'CONVERT(VARCHAR(19), {c}, 120)'
+        dur = ("CASE WHEN SEC < 6000 THEN RIGHT('0' + CONVERT(VARCHAR(5), SEC / 60), 2) ELSE CONVERT(VARCHAR(5), SEC / 60) END\n"
+               "       + ':' + RIGHT('0' + CONVERT(VARCHAR(2), SEC % 60), 2)")
+        q = lambda s: f'[{s}]'; ok_s = "N'OK'"; nolog = "N'종료 로그 없음'"
+    cnt40 = 'COUNT(CASE WHEN PROGRAM_NAME = ' + f"'{RT_CO40}'" + ' THEN 1 END) OVER (PARTITION BY DIV, BATCH_NO ORDER BY START_DT, STEP_NO ROWS UNBOUNDED PRECEDING)'
+    body = (prm + '\n' + pgm + '\n'
+            ', LOG0 AS (\n    SELECT P.DIV\n         , P.DIV_NO\n         , L.PROGRAM_NAME\n         , P.STEP_NO\n         , L.LOG_TYPE\n         , L.EVENT_DATE\n         , L.DESCRIPTION\n'
+            '         , COUNT(CASE WHEN L.LOG_TYPE = \'START\' THEN 1 END)\n             OVER (PARTITION BY L.PROGRAM_NAME\n'
+            f'                       ORDER BY L.EVENT_DATE, {ordr}\n                        ROWS UNBOUNDED PRECEDING) AS EXEC_NO\n'
+            f"{frm} L.EVENT_DATE BETWEEN PRM.P_FROM AND PRM.P_TO\n       AND L.LOG_TYPE IN ('START', 'END', 'ERROR')\n)\n"
+            ', RUN AS (\n    SELECT DIV\n         , DIV_NO\n         , PROGRAM_NAME\n         , STEP_NO\n         , EXEC_NO\n'
+            "         , MIN(CASE WHEN LOG_TYPE = 'START' THEN EVENT_DATE END) AS START_DT\n         , MAX(CASE WHEN LOG_TYPE <> 'START' THEN EVENT_DATE END) AS END_DT\n"
+            "         , MAX(CASE WHEN LOG_TYPE = 'ERROR' THEN 'ERROR' END) AS ERR\n         , MAX(CASE WHEN LOG_TYPE = 'END' THEN DESCRIPTION END) AS END_DESC\n"
+            '      FROM LOG0\n     WHERE EXEC_NO > 0\n     GROUP BY DIV\n            , DIV_NO\n            , PROGRAM_NAME\n            , STEP_NO\n            , EXEC_NO\n)\n'
+            f', SEQ1 AS (\n    SELECT R.*\n         , {sec} AS SEC\n'
+            '         , COUNT(CASE WHEN STEP_NO = 1 THEN 1 END) OVER (PARTITION BY DIV ORDER BY START_DT, STEP_NO ROWS UNBOUNDED PRECEDING) AS BATCH_NO\n      FROM RUN R\n)\n'
+            f', SEQ2 AS (\n    SELECT S.*\n         , {cnt40} AS CO_CNT\n      FROM SEQ1 S\n)\n'
+            f", SEQ3 AS (\n    SELECT S.*\n         , {co_n.format(x='CO_CNT')} AS CO_NO\n      FROM SEQ2 S\n)\n"
+            ', FIN AS (\n    SELECT S.*\n         , ROW_NUMBER() OVER (PARTITION BY DIV, BATCH_NO, CO_NO ORDER BY START_DT, STEP_NO) AS RN\n'
+            '         , ROW_NUMBER() OVER (PARTITION BY DIV, BATCH_NO ORDER BY START_DT, STEP_NO) AS RN_ALL\n      FROM SEQ3 S\n)\n'
+            f'SELECT CASE WHEN RN_ALL = 1 THEN DIV END AS {q("사업부")}\n'
+            f"     , CASE WHEN DIV = '40' THEN CASE WHEN RN = 1 THEN {co40_sel} END\n            WHEN DIV = 'EE' THEN {ee_sel} END AS COMPANY_ID\n"
+            f'     , PROGRAM_NAME\n     , {tm("START_DT")} AS {q("시작")}\n     , {tm("END_DT")} AS {q("종료")}\n     , {dur} AS {q("소요시간")}\n'
+            f"     , CASE WHEN ERR IS NOT NULL THEN ERR\n            WHEN END_DT IS NULL THEN {nolog}\n            ELSE {ok_s} END AS {q('상태')}\n"
+            '  FROM FIN\n ORDER BY DIV_NO\n        , BATCH_NO\n        , START_DT\n        , STEP_NO')
+    return '\n'.join(head) + '\n' + body + ';\n', body, pg
 
 
 def file_lint(text, mssql=False, allow_slash=False):
@@ -166,7 +245,7 @@ def file_lint(text, mssql=False, allow_slash=False):
 
 
 os.makedirs(OUT, exist_ok=True)
-ora_txt, ora_rows = query_file(5); ms_txt, ms_rows = query_file(6); ex_txt, logq = exec_file()
+ora_txt, ora_rows = query_file(5); ms_txt, ms_rows = query_file(6); ex_txt, logq, ex_pg = exec_file()
 names = {'ora': f'SSP_사전점검_검증쿼리_ORACLE_{T}.sql', 'ms': f'SSP_사전점검_검증쿼리_MSSQL_{T}.sql', 'ex': f'SSP_단위별_데이터산출_실행명령_ORACLE_{T}.sql'}
 for k, txt in (('ora', ora_txt), ('ms', ms_txt), ('ex', ex_txt)):
     io.open(os.path.join(OUT, names[k]), 'w', encoding='utf-8', newline='\r\n').write(txt)
@@ -180,6 +259,17 @@ print(f'{bat_name} : 쿼리 {len(ora_rows)} · PROMPT', len(re.findall(r'(?m)^PR
 # 블록 안 빈 줄 검사(실행 명령 파일)
 blocks = re.findall(r'(?ms)^(?:DECLARE|BEGIN)\n.*?^END;', ex_txt)
 print('실행 블록', len(blocks), '· 블록 안 빈 줄', sum(1 for b in blocks if '\n\n' in b), '· 쿼리 안 빈 줄', sum(1 for r in ora_rows if '\n\n' in r[5]) + sum(1 for r in ms_rows if '\n\n' in r[6]))
+# 수행시간 조회 2파일 : 실행 블록 프로그램이 빠짐없이 들어갔는지, 금지 형태(문자열 안 시각 형식 :MI 는 제외), 빈 줄
+co40 = list(dict.fromkeys(re.findall(r"P_COMPANY_ID => '(\w+)'", ex_txt)))   # 블록 [1-1] ~ [1-3] 의 법인 순서
+rt = {}
+for k, ora in (('rt_ora', True), ('rt_ms', False)):
+    txt, rt[k], rt_pg = runtime_file(ex_pg, ora, co40)
+    names[k] = f'SSP_배치_수행시간_조회_{"ORACLE" if ora else "MSSQL"}_{T}.sql'
+    io.open(os.path.join(OUT, names[k]), 'w', encoding='utf-8', newline='\r\n').write(txt)
+    miss = sorted({p for _, p in ex_pg} - set(re.findall(r"'(PR_[A-Z0-9_]+)'", txt)))
+    bad = file_lint(re.sub(r"'[^']*'", "''", txt), mssql=not ora)[:3] or 0   # 문자열 안 시각 형식(HH24:MI:SS)은 변수 아님
+    print(f'{names[k]} : {txt.count(chr(10)) + 1}줄 · 프로그램 {len(rt_pg)}(실행 블록 {len({p for _, p in ex_pg})}) · 빠진 프로그램 {miss or 0}'
+          f' · 법인 순서 {co40} · 빈 줄 {int(chr(10) * 2 in rt[k])} · 금지 형태 {bad}')
 if NO_DB: sys.exit(0)
 import dbconn
 # ── 검증 1 : Oracle 파일에서 문장을 다시 잘라 ZIOUI1 에서 실행 ──
@@ -194,6 +284,9 @@ for s, r in zip(stmts, ora_rows):
 print(f'  파일에서 자른 문장 {len(stmts)} · 정상 {ok} · 오류 {ng}')
 try: tc.execute(logq); print('  [9] 로그 조회 OK rows=', len(tc.fetchmany(1000)))
 except Exception as e: print('  [9] 로그 조회 ERR', str(e)[:200])
+try:
+    tc.execute(rt['rt_ora']); rt_cols = [d[0].upper() for d in tc.description]; print('  수행시간 조회 OK 열', rt_cols, 'rows=', len(tc.fetchmany(5000)))
+except Exception as e: rt_cols = None; print('  수행시간 조회 ERR', str(e)[:200])
 # 실행 명령 : 블록 문법 확인(구문 분석만 · 실행하지 않음) + 조회 문장 실행
 pok = png = 0
 for b in blocks:
@@ -221,4 +314,8 @@ for s, r in zip(ms_stmts, ms_rows):
         ac.execute("EXEC sp_describe_first_result_set ?", s); cols = [x[2].upper() for x in ac.fetchall()]; aok += 1
         same = cols == tcols.get(r[0]); adif += 0 if same else 1; print(f'  {r[0]} 문법 OK · 열 {len(cols)}개 ' + ('TO-BE 와 같음' if same else '다름'))
     except Exception as e: ang += 1; print(f'  {r[0]} 문법 ERR {str(e)[:200]}')
+try:
+    ac.execute("EXEC sp_describe_first_result_set ?", rt['rt_ms']); c2 = [x[2].upper() for x in ac.fetchall()]
+    print('  수행시간 조회 문법 OK · 열', c2, '· TO-BE 와', '같음' if c2 == rt_cols else '다름')
+except Exception as e: print('  수행시간 조회 문법 ERR', str(e)[:200])
 ac.execute("SELECT CONVERT(VARCHAR(19), GETDATE(), 120)"); print('AS-IS 종료', ac.fetchone()[0], f'· 문장 {len(ms_stmts)} · 문법 정상 {aok} · 오류 {ang} · 열 이름 다름 {adif}')

@@ -1,0 +1,26 @@
+{
+  "id": "20261202092744_INC",
+  "at": "2026-12-02T09:27:44+09:00",
+  "ms": 1796171264159,
+  "source": "incident",
+  "status": "pending",
+  "sig": "같은 사유로 막힌 승인 안의 다음 시도 시각 갱신 기존 안 n_self 와 같음 새로 등록하지 않음",
+  "title": "같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새로 등록하지 않음)",
+  "evidence": "orch-improve.js:519, :522, :885 / orch-usercheck.js:186, :188, :190 / 20261201155212_SELF approvedWait.nextMs 1796133773930 < 사건 ms 1796137267877",
+  "targets": [
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "20261201193936_SELF 의 before_after 그대로. 이 사건은 근거 사례로 그 안 history 에 1줄 더함",
+  "verify": "위 verify 와 같음",
+  "rollback": "orch-improve.js 를 반영 전 백업 태그로 되돌림",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "결함 1건(사건 20261202_000107_R12_ALL). 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 해당 없음",
+  "incident": "20261202_000107_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796177192009,
+  "batchWait": "B20261202_100507"
+}

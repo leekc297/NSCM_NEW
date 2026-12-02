@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { mapExcess } from './excessStatus.map';
 
-// 실제 o_rc1 컬럼(P_DMD0001_GET_EXCESS): NICK_NAME·STOCK·DEMAND_12M·EXCESS_AMOUNT(억원, null 가능).
+// 실제 o_rc1 컬럼(P_DMF0084_GET_EXCESS): NICK_NAME·STOCK·DEMAND_12M·EXCESS_AMOUNT(억원, null 가능).
 //   Excess(EA)=STOCK−DEMAND_12M(0 이하 '–'), 합계행·위험금액은 FE 산출(handoff §5, rules.computeExcessEa).
 const ROWS = [
   { NICK_NAME: 'P39', STOCK: 2100, DEMAND_12M: 800, EXCESS_AMOUNT: 10.4 },

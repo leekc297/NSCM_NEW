@@ -1,76 +1,165 @@
 {
- "at": "2026-12-02T08:53:45+09:00",
- "ms": 1796169225464,
+ "at": "2026-12-02T10:58:25+09:00",
+ "ms": 1796176705965,
  "dueMin": 60,
  "items": [
-  {
-   "id": "20261202_042049_R1_SSP0005",
-   "kind": "incident",
-   "rule": "R1",
-   "title": "7. 미검증 해소 게이트 실패 (exit 1) — 🔎 CheckList 전체기능 재점검",
-   "status": "need-user",
-   "owner": "user",
-   "lastMs": 1796153275000,
-   "dueMs": 1796156875000,
-   "wait": "사용자 확인: SSP0005 의 8. 퇴행 확인(python tools/Harness/verify/row_run.py SSP0005 --regress auto",
-   "overdue": true,
-   "next": "SSP0005 의 8. 퇴행 확인(python tools/Harness/verify/row_run.py SSP0005 --regress auto)과 9. 문서 갱신(python tools/Harness/verify/checklist_run.py SSP0005 --docs)을 실행. 또는 CheckList 를 다시 실행. 결정 목록 R-01~R-04 회신(D",
-   "contract": "사용자 행동 기록 있음"
-  },
   {
    "id": "20261202_000107_R12_ALL",
    "kind": "incident",
    "rule": "R12",
    "title": "VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 1건",
-   "status": "open",
-   "owner": "selfdiag",
-   "lastMs": 1796156136000,
-   "dueMs": 1796159736000,
-   "wait": "",
-   "overdue": true,
-   "stuck": "다시 넘김 3번 뒤에도 시한 안 진척 없음"
-  },
-  {
-   "id": "20261201_215920_R4_SCP0028",
-   "kind": "incident",
-   "rule": "R4",
-   "title": "대기 지연. SCP0028 enginefix 10분째",
    "status": "acting",
    "owner": "vmo",
-   "lastMs": 1796134252000,
-   "dueMs": 1796137852000,
-   "wait": "개선안 20261201220608_INC 진행",
+   "lastMs": 1796171266000,
+   "dueMs": 1796174866000,
+   "wait": "개선안 20261202092744_INC 진행",
    "overdue": true,
-   "next": "개선안 20261201220608_INC 반영",
-   "contract": "개선안 20261201220608_INC 로 이어 감"
+   "next": "개선안 20261202092744_INC 반영",
+   "contract": "개선안 20261202092744_INC 로 이어 감"
   },
   {
-   "id": "20261201_202530_R4_SCP0028",
-   "kind": "incident",
-   "rule": "R4",
-   "title": "대기 지연. SCP0028 admit 10분째",
-   "status": "need-user",
-   "owner": "vmo",
-   "lastMs": 1796169188000,
-   "dueMs": 1796172788000,
-   "wait": "",
-   "overdue": false,
-   "next": "개선안 결과 확인 뒤 사건 닫기",
-   "contract": "개선안 20261201204531_INC applied"
+   "id": "20261202105219_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "이어서 실행 때 오류 블록 다시 실행 여부 결정",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796176339856,
+   "dueMs": 1796179939856,
+   "wait": "자동 반영 대기열",
+   "overdue": false
   },
   {
-   "id": "20261201_090105_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U8 VMO prop 화면 표시 누락",
-   "status": "need-user",
-   "owner": "vmo",
-   "lastMs": 1796137320000,
-   "dueMs": 1796140920000,
-   "wait": "개선안 20261201090516_SELF 진행",
-   "overdue": true,
-   "next": "개선안 20261201090516_SELF 반영",
-   "contract": "개선안 20261201090516_SELF 로 이어 감"
+   "id": "20261202100408_REVIEW",
+   "kind": "proposal",
+   "rule": "review",
+   "title": "측정 추가: 체인, 프롬프트 Claude 끝 기록에 결과 줄 여부, 마지막 줄 종류, 턴 수, 시간 초과를 남김",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796173448665,
+   "dueMs": 1796177048665,
+   "wait": "반영 대기(11:06)",
+   "overdue": false
+  },
+  {
+   "id": "20261202100407_REVIEW_2",
+   "kind": "proposal",
+   "rule": "review",
+   "title": "5173 이 몇 초 만에 다시 떠도 서버 꺼짐 사건이 VMO 차례가 올 때까지(620~1396초) 열려 VMW 작업이 멈춰 있음: 켜짐 감지 때 그 자리에서 사건을 닫음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796173447976,
+   "dueMs": 1796177047976,
+   "wait": "반영 대기(11:06)",
+   "overdue": false
+  },
+  {
+   "id": "20261202100407_REVIEW",
+   "kind": "proposal",
+   "rule": "review",
+   "title": "퇴행 확인에서 판정 행이 미검증으로 바뀌어도 체인이 정상으로 끝남: 바뀐 행을 해소 원장 열린 행으로 올리고 작업 카드 사유에 행 수를 적음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796173447351,
+   "dueMs": 1796177047351,
+   "wait": "반영 대기(11:06)",
+   "overdue": false
+  },
+  {
+   "id": "20261202093226_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "gen-e2e 단독 콤보 순회가 60초 상한 멈춤을 '후보 전부 0행'으로 적음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796171546899,
+   "dueMs": 1796175146899,
+   "wait": "반영 대기(11:06)",
+   "overdue": true
+  },
+  {
+   "id": "20261202092746_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반영 대기 대신 화면별 보완 판정 항목으로 옮김",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796175920000,
+   "dueMs": 1796179520000,
+   "wait": "승인됨. 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-fe/features/master/src/pages/sales-future-price/components/SalesFuturePriceGrid.tsx, nscm-fe/features/master/src",
+   "overdue": false
+  },
+  {
+   "id": "20261202092745_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796171265431,
+   "dueMs": 1796174865431,
+   "wait": "반영 대기(11:06)",
+   "overdue": true
+  },
+  {
+   "id": "20261202092744_INC",
+   "kind": "proposal",
+   "rule": "incident",
+   "title": "같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새로 등록하지 않음)",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796171264159,
+   "dueMs": 1796174864159,
+   "wait": "반영 대기(11:06)",
+   "overdue": true
+  },
+  {
+   "id": "20261202091931_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "조건 계획에 팝업 조회 조건 측정 추가",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796170771017,
+   "dueMs": 1796174371017,
+   "wait": "반영 대기(11:06)",
+   "overdue": true
+  },
+  {
+   "id": "20261202091417_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "U8 누락 기록에 누락 종류(잘려서 안 보냄, 보냈는데 시각이 다름)를 남겨 진단이 한쪽 유형만 고치지 않게 함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796170457531,
+   "dueMs": 1796174057531,
+   "wait": "반영 대기(11:06)",
+   "overdue": true
+  },
+  {
+   "id": "20261202091416_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "VMO 개선안, 사건 목록 보기 계약 단일화(보낼 행, 마지막 활동 시각을 호스트 한 함수로 정하고 화면과 감지기가 같은 값을 씀). 대기 중 20261201090516_SELF 를 넓혀 대체함",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796170456841,
+   "dueMs": 1796174056841,
+   "wait": "반영 대기(11:06)",
+   "overdue": true
+  },
+  {
+   "id": "20261202085920_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796169560851,
+   "dueMs": 1796173160851,
+   "wait": "자동 반영 대기열",
+   "overdue": true
   },
   {
    "id": "20261202084526_SELF",
@@ -82,7 +171,7 @@
    "lastMs": 1796168726089,
    "dueMs": 1796172326089,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261202084455_SELF",
@@ -93,8 +182,8 @@
    "owner": "autoapply",
    "lastMs": 1796168695032,
    "dueMs": 1796172295032,
-   "wait": "자동 반영 대기열",
-   "overdue": false
+   "wait": "반영 대기(11:06)",
+   "overdue": true
   },
   {
    "id": "20261202083153_SELF",
@@ -105,8 +194,8 @@
    "owner": "autoapply",
    "lastMs": 1796167913317,
    "dueMs": 1796171513317,
-   "wait": "반영 대기(09:02)",
-   "overdue": false
+   "wait": "반영 대기(11:06)",
+   "overdue": true
   },
   {
    "id": "20261202081936_SELF",
@@ -117,8 +206,8 @@
    "owner": "autoapply",
    "lastMs": 1796167176979,
    "dueMs": 1796170776979,
-   "wait": "자동 반영 대기열",
-   "overdue": false
+   "wait": "반영 대기(11:06)",
+   "overdue": true
   },
   {
    "id": "20261202081840_SELF",
@@ -129,8 +218,8 @@
    "owner": "autoapply",
    "lastMs": 1796167120741,
    "dueMs": 1796170720741,
-   "wait": "자동 반영 대기열",
-   "overdue": false
+   "wait": "반영 대기(11:06)",
+   "overdue": true
   },
   {
    "id": "20261202074647_SELF",
@@ -141,7 +230,7 @@
    "owner": "autoapply",
    "lastMs": 1796165207072,
    "dueMs": 1796168807072,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -153,7 +242,7 @@
    "owner": "autoapply",
    "lastMs": 1796165188653,
    "dueMs": 1796168788653,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -165,7 +254,7 @@
    "owner": "autoapply",
    "lastMs": 1796165187974,
    "dueMs": 1796168787974,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -177,7 +266,7 @@
    "owner": "autoapply",
    "lastMs": 1796165181831,
    "dueMs": 1796168781831,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -189,7 +278,7 @@
    "owner": "autoapply",
    "lastMs": 1796165180946,
    "dueMs": 1796168780946,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -201,7 +290,7 @@
    "owner": "autoapply",
    "lastMs": 1796164380203,
    "dueMs": 1796167980203,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -213,7 +302,7 @@
    "owner": "autoapply",
    "lastMs": 1796164291016,
    "dueMs": 1796167891016,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -225,7 +314,7 @@
    "owner": "autoapply",
    "lastMs": 1796164290357,
    "dueMs": 1796167890357,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -237,7 +326,7 @@
    "owner": "autoapply",
    "lastMs": 1796164280708,
    "dueMs": 1796167880708,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -249,7 +338,7 @@
    "owner": "autoapply",
    "lastMs": 1796164247495,
    "dueMs": 1796167847495,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -261,7 +350,7 @@
    "owner": "autoapply",
    "lastMs": 1796164202354,
    "dueMs": 1796167802354,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -273,7 +362,7 @@
    "owner": "autoapply",
    "lastMs": 1796163414931,
    "dueMs": 1796167014931,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -285,7 +374,7 @@
    "owner": "autoapply",
    "lastMs": 1796163414443,
    "dueMs": 1796167014443,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -297,7 +386,7 @@
    "owner": "autoapply",
    "lastMs": 1796163174697,
    "dueMs": 1796166774697,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -309,7 +398,7 @@
    "owner": "autoapply",
    "lastMs": 1796163174239,
    "dueMs": 1796166774239,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -321,67 +410,7 @@
    "owner": "autoapply",
    "lastMs": 1796163173783,
    "dueMs": 1796166773783,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261202070656_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "row_run 이 한 행을 다시 재려고 시험 6~9개를 같이 도는 범위 확인과 축소",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796164281000,
-   "dueMs": 1796167881000,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261202070655_SELF_2",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "조건 계획이 있는 화면에서 순회 상한을 두고 남은 것은 미측정으로 남김",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796162815996,
-   "dueMs": 1796166415996,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261202070655_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "탐지기 P8 추가: 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796162815378,
-   "dueMs": 1796166415378,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261202070652_SELF_2",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "조건 계획을 팝업, 권한, 저장 시험에도 적용(findRowAcrossDivisions, popk3run, 팝업 필수 콤보)",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796162812705,
-   "dueMs": 1796166412705,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261202070652_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "E2E 가 조건 계획부터 쓰고, 계획이 잰 0행 후보는 건너뛰고, 계획에 없는 조건만 순회",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796162812200,
-   "dueMs": 1796166412200,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -393,7 +422,7 @@
    "owner": "autoapply",
    "lastMs": 1796162279390,
    "dueMs": 1796165879390,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -405,7 +434,7 @@
    "owner": "autoapply",
    "lastMs": 1796162278832,
    "dueMs": 1796165878832,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -417,7 +446,7 @@
    "owner": "autoapply",
    "lastMs": 1796161644258,
    "dueMs": 1796165244258,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -429,7 +458,7 @@
    "owner": "autoapply",
    "lastMs": 1796161643780,
    "dueMs": 1796165243780,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -441,7 +470,7 @@
    "owner": "autoapply",
    "lastMs": 1796161404195,
    "dueMs": 1796165004195,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -453,7 +482,7 @@
    "owner": "autoapply",
    "lastMs": 1796161403704,
    "dueMs": 1796165003704,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -465,7 +494,7 @@
    "owner": "autoapply",
    "lastMs": 1796161403196,
    "dueMs": 1796165003196,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -477,7 +506,7 @@
    "owner": "autoapply",
    "lastMs": 1796161059786,
    "dueMs": 1796164659786,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -489,7 +518,7 @@
    "owner": "autoapply",
    "lastMs": 1796161059303,
    "dueMs": 1796164659303,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -501,7 +530,7 @@
    "owner": "autoapply",
    "lastMs": 1796158994572,
    "dueMs": 1796162594572,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -513,7 +542,7 @@
    "owner": "autoapply",
    "lastMs": 1796157871536,
    "dueMs": 1796161471536,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -525,7 +554,7 @@
    "owner": "autoapply",
    "lastMs": 1796157150255,
    "dueMs": 1796160750255,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -537,7 +566,7 @@
    "owner": "autoapply",
    "lastMs": 1796156135671,
    "dueMs": 1796159735671,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -549,7 +578,7 @@
    "owner": "autoapply",
    "lastMs": 1796153541545,
    "dueMs": 1796157141545,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -561,7 +590,7 @@
    "owner": "autoapply",
    "lastMs": 1796153541069,
    "dueMs": 1796157141069,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -573,19 +602,7 @@
    "owner": "autoapply",
    "lastMs": 1796153540150,
    "dueMs": 1796157140150,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261202043219_VISION_2",
-   "kind": "proposal",
-   "rule": "vision",
-   "title": "컨설팅: 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 하나씩 받게 하고, 잠금 충돌이면 다시 받음",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796153539678,
-   "dueMs": 1796157139678,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -597,7 +614,7 @@
    "owner": "autoapply",
    "lastMs": 1796153539196,
    "dueMs": 1796157139196,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -609,7 +626,7 @@
    "owner": "autoapply",
    "lastMs": 1796153274687,
    "dueMs": 1796156874687,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -621,7 +638,7 @@
    "owner": "autoapply",
    "lastMs": 1796153274053,
    "dueMs": 1796156874053,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -633,7 +650,7 @@
    "owner": "autoapply",
    "lastMs": 1796151494201,
    "dueMs": 1796155094201,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -645,7 +662,7 @@
    "owner": "autoapply",
    "lastMs": 1796151435503,
    "dueMs": 1796155035503,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -657,7 +674,7 @@
    "owner": "autoapply",
    "lastMs": 1796151434704,
    "dueMs": 1796155034704,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -669,7 +686,7 @@
    "owner": "autoapply",
    "lastMs": 1796148056898,
    "dueMs": 1796151656898,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -681,7 +698,7 @@
    "owner": "autoapply",
    "lastMs": 1796145614245,
    "dueMs": 1796149214245,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -693,7 +710,7 @@
    "owner": "autoapply",
    "lastMs": 1796144216805,
    "dueMs": 1796147816805,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -705,7 +722,7 @@
    "owner": "autoapply",
    "lastMs": 1796134458549,
    "dueMs": 1796138058549,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -717,7 +734,7 @@
    "owner": "autoapply",
    "lastMs": 1796134252099,
    "dueMs": 1796137852099,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -729,7 +746,7 @@
    "owner": "autoapply",
    "lastMs": 1796130368450,
    "dueMs": 1796133968450,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -741,7 +758,7 @@
    "owner": "autoapply",
    "lastMs": 1796127809900,
    "dueMs": 1796131409900,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -753,7 +770,7 @@
    "owner": "autoapply",
    "lastMs": 1796127777253,
    "dueMs": 1796131377253,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -765,7 +782,7 @@
    "owner": "autoapply",
    "lastMs": 1796125533444,
    "dueMs": 1796129133444,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -778,7 +795,7 @@
    "lastMs": 1796166834000,
    "dueMs": 1796170434000,
    "wait": "사용자 확인(자동 해결 중단)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261201195838_SELF",
@@ -789,7 +806,7 @@
    "owner": "autoapply",
    "lastMs": 1796122718355,
    "dueMs": 1796126318355,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -801,7 +818,7 @@
    "owner": "autoapply",
    "lastMs": 1796122717679,
    "dueMs": 1796126317679,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -813,7 +830,7 @@
    "owner": "autoapply",
    "lastMs": 1796122686015,
    "dueMs": 1796126286015,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -825,7 +842,7 @@
    "owner": "autoapply",
    "lastMs": 1796122638170,
    "dueMs": 1796126238170,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -837,7 +854,7 @@
    "owner": "autoapply",
    "lastMs": 1796121576547,
    "dueMs": 1796125176547,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -849,7 +866,7 @@
    "owner": "autoapply",
    "lastMs": 1796120312926,
    "dueMs": 1796123912926,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -861,7 +878,7 @@
    "owner": "autoapply",
    "lastMs": 1796120312085,
    "dueMs": 1796123912085,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -873,7 +890,7 @@
    "owner": "autoapply",
    "lastMs": 1796118679681,
    "dueMs": 1796122279681,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -885,7 +902,7 @@
    "owner": "autoapply",
    "lastMs": 1796117499437,
    "dueMs": 1796121099437,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -897,7 +914,7 @@
    "owner": "autoapply",
    "lastMs": 1796117498846,
    "dueMs": 1796121098846,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -909,7 +926,7 @@
    "owner": "autoapply",
    "lastMs": 1796117498282,
    "dueMs": 1796121098282,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -921,7 +938,7 @@
    "owner": "autoapply",
    "lastMs": 1796117497685,
    "dueMs": 1796121097685,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -933,7 +950,7 @@
    "owner": "autoapply",
    "lastMs": 1796117497164,
    "dueMs": 1796121097164,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -945,7 +962,7 @@
    "owner": "autoapply",
    "lastMs": 1796117496622,
    "dueMs": 1796121096622,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -957,7 +974,7 @@
    "owner": "autoapply",
    "lastMs": 1796117495889,
    "dueMs": 1796121095889,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -969,7 +986,7 @@
    "owner": "autoapply",
    "lastMs": 1796116920907,
    "dueMs": 1796120520907,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -981,7 +998,7 @@
    "owner": "autoapply",
    "lastMs": 1796116920217,
    "dueMs": 1796120520217,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -993,7 +1010,7 @@
    "owner": "autoapply",
    "lastMs": 1796116648552,
    "dueMs": 1796120248552,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1005,7 +1022,7 @@
    "owner": "autoapply",
    "lastMs": 1796116648052,
    "dueMs": 1796120248052,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1017,7 +1034,7 @@
    "owner": "autoapply",
    "lastMs": 1796116203662,
    "dueMs": 1796119803662,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1029,7 +1046,7 @@
    "owner": "autoapply",
    "lastMs": 1796116202975,
    "dueMs": 1796119802975,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1041,7 +1058,7 @@
    "owner": "autoapply",
    "lastMs": 1796116023316,
    "dueMs": 1796119623316,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1053,7 +1070,7 @@
    "owner": "autoapply",
    "lastMs": 1796115183755,
    "dueMs": 1796118783755,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1065,7 +1082,7 @@
    "owner": "autoapply",
    "lastMs": 1796115182147,
    "dueMs": 1796118782147,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1077,7 +1094,7 @@
    "owner": "autoapply",
    "lastMs": 1796114873168,
    "dueMs": 1796118473168,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1089,7 +1106,7 @@
    "owner": "autoapply",
    "lastMs": 1796114863682,
    "dueMs": 1796118463682,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1101,7 +1118,7 @@
    "owner": "autoapply",
    "lastMs": 1796114848550,
    "dueMs": 1796118448550,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1113,7 +1130,7 @@
    "owner": "autoapply",
    "lastMs": 1796114828898,
    "dueMs": 1796118428898,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1125,7 +1142,7 @@
    "owner": "autoapply",
    "lastMs": 1796114508333,
    "dueMs": 1796118108333,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1137,7 +1154,7 @@
    "owner": "autoapply",
    "lastMs": 1796114506796,
    "dueMs": 1796118106796,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1149,7 +1166,7 @@
    "owner": "autoapply",
    "lastMs": 1796113724610,
    "dueMs": 1796117324610,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1173,7 +1190,7 @@
    "owner": "autoapply",
    "lastMs": 1796113584121,
    "dueMs": 1796117184121,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1185,7 +1202,7 @@
    "owner": "autoapply",
    "lastMs": 1796113581656,
    "dueMs": 1796117181656,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1197,7 +1214,7 @@
    "owner": "autoapply",
    "lastMs": 1796113546791,
    "dueMs": 1796117146791,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1209,7 +1226,7 @@
    "owner": "autoapply",
    "lastMs": 1796113544914,
    "dueMs": 1796117144914,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1221,7 +1238,7 @@
    "owner": "autoapply",
    "lastMs": 1796113535469,
    "dueMs": 1796117135469,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1233,7 +1250,7 @@
    "owner": "autoapply",
    "lastMs": 1796113533334,
    "dueMs": 1796117133334,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1245,19 +1262,7 @@
    "owner": "autoapply",
    "lastMs": 1796111987478,
    "dueMs": 1796115587478,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261201165946_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "속도 점검 일괄 파일에 끝난 블록 건너뛰기",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796111986050,
-   "dueMs": 1796115586050,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1269,7 +1274,7 @@
    "owner": "autoapply",
    "lastMs": 1796111984301,
    "dueMs": 1796115584301,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1281,7 +1286,7 @@
    "owner": "autoapply",
    "lastMs": 1796111471362,
    "dueMs": 1796115071362,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1293,7 +1298,7 @@
    "owner": "autoapply",
    "lastMs": 1796111245691,
    "dueMs": 1796114845691,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1305,7 +1310,7 @@
    "owner": "autoapply",
    "lastMs": 1796110243805,
    "dueMs": 1796113843805,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1317,7 +1322,7 @@
    "owner": "autoapply",
    "lastMs": 1796110243083,
    "dueMs": 1796113843083,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1329,7 +1334,7 @@
    "owner": "autoapply",
    "lastMs": 1796110242380,
    "dueMs": 1796113842380,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1341,7 +1346,7 @@
    "owner": "autoapply",
    "lastMs": 1796110241637,
    "dueMs": 1796113841637,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1353,7 +1358,7 @@
    "owner": "autoapply",
    "lastMs": 1796110169080,
    "dueMs": 1796113769080,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1365,7 +1370,7 @@
    "owner": "autoapply",
    "lastMs": 1796110168529,
    "dueMs": 1796113768529,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1377,7 +1382,7 @@
    "owner": "autoapply",
    "lastMs": 1796110096826,
    "dueMs": 1796113696826,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1389,7 +1394,7 @@
    "owner": "autoapply",
    "lastMs": 1796110021880,
    "dueMs": 1796113621880,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1401,7 +1406,7 @@
    "owner": "autoapply",
    "lastMs": 1796109710238,
    "dueMs": 1796113310238,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1413,7 +1418,7 @@
    "owner": "autoapply",
    "lastMs": 1796109477281,
    "dueMs": 1796113077281,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1425,7 +1430,7 @@
    "owner": "autoapply",
    "lastMs": 1796109475499,
    "dueMs": 1796113075499,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1437,7 +1442,7 @@
    "owner": "autoapply",
    "lastMs": 1796108814320,
    "dueMs": 1796112414320,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1449,7 +1454,7 @@
    "owner": "autoapply",
    "lastMs": 1796108813777,
    "dueMs": 1796112413777,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1461,7 +1466,7 @@
    "owner": "autoapply",
    "lastMs": 1796108813253,
    "dueMs": 1796112413253,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1473,7 +1478,7 @@
    "owner": "autoapply",
    "lastMs": 1796108812713,
    "dueMs": 1796112412713,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1485,7 +1490,7 @@
    "owner": "autoapply",
    "lastMs": 1796108812251,
    "dueMs": 1796112412251,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1497,7 +1502,7 @@
    "owner": "autoapply",
    "lastMs": 1796107933302,
    "dueMs": 1796111533302,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1521,7 +1526,7 @@
    "owner": "autoapply",
    "lastMs": 1796107931976,
    "dueMs": 1796111531976,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1533,7 +1538,7 @@
    "owner": "autoapply",
    "lastMs": 1796107635437,
    "dueMs": 1796111235437,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1545,7 +1550,7 @@
    "owner": "autoapply",
    "lastMs": 1796107633804,
    "dueMs": 1796111233804,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1557,7 +1562,7 @@
    "owner": "autoapply",
    "lastMs": 1796107632033,
    "dueMs": 1796111232033,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1569,7 +1574,7 @@
    "owner": "autoapply",
    "lastMs": 1796107552066,
    "dueMs": 1796111152066,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1581,7 +1586,7 @@
    "owner": "autoapply",
    "lastMs": 1796107537995,
    "dueMs": 1796111137995,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1593,7 +1598,7 @@
    "owner": "autoapply",
    "lastMs": 1796106842592,
    "dueMs": 1796110442592,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1605,7 +1610,7 @@
    "owner": "autoapply",
    "lastMs": 1796104718911,
    "dueMs": 1796108318911,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1617,7 +1622,7 @@
    "owner": "autoapply",
    "lastMs": 1796104717212,
    "dueMs": 1796108317212,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1629,7 +1634,7 @@
    "owner": "autoapply",
    "lastMs": 1796102727300,
    "dueMs": 1796106327300,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1641,7 +1646,7 @@
    "owner": "autoapply",
    "lastMs": 1796102686977,
    "dueMs": 1796106286977,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1653,7 +1658,7 @@
    "owner": "autoapply",
    "lastMs": 1796102674930,
    "dueMs": 1796106274930,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1665,7 +1670,7 @@
    "owner": "autoapply",
    "lastMs": 1796102674172,
    "dueMs": 1796106274172,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1677,7 +1682,7 @@
    "owner": "autoapply",
    "lastMs": 1796101862947,
    "dueMs": 1796105462947,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1701,7 +1706,7 @@
    "owner": "autoapply",
    "lastMs": 1796101601178,
    "dueMs": 1796105201178,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1713,7 +1718,7 @@
    "owner": "autoapply",
    "lastMs": 1796101600749,
    "dueMs": 1796105200749,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1725,7 +1730,7 @@
    "owner": "autoapply",
    "lastMs": 1796101600275,
    "dueMs": 1796105200275,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1737,7 +1742,7 @@
    "owner": "autoapply",
    "lastMs": 1796100938575,
    "dueMs": 1796104538575,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1749,7 +1754,7 @@
    "owner": "autoapply",
    "lastMs": 1796099674265,
    "dueMs": 1796103274265,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1777,18 +1782,6 @@
    "overdue": true
   },
   {
-   "id": "20261201131048_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "사용자 지시 R331 같은 문제: tools/Analysis/ssp_it_precheck/gen_sql_files.py:128 단위별 데이터산출 실행명령 파일의 [9]가 로그 행만 나열하고 START, END를 짝지",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796098248308,
-   "dueMs": 1796101848308,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
    "id": "20261201131047_SELF",
    "kind": "proposal",
    "rule": "self",
@@ -1797,7 +1790,7 @@
    "owner": "autoapply",
    "lastMs": 1796098247693,
    "dueMs": 1796101847693,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1809,7 +1802,7 @@
    "owner": "autoapply",
    "lastMs": 1796097714454,
    "dueMs": 1796101314454,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1821,7 +1814,7 @@
    "owner": "autoapply",
    "lastMs": 1796097713944,
    "dueMs": 1796101313944,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1833,7 +1826,7 @@
    "owner": "autoapply",
    "lastMs": 1796097203767,
    "dueMs": 1796100803767,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1845,7 +1838,7 @@
    "owner": "autoapply",
    "lastMs": 1796097194835,
    "dueMs": 1796100794835,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1857,7 +1850,7 @@
    "owner": "autoapply",
    "lastMs": 1796094537610,
    "dueMs": 1796098137610,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1869,7 +1862,7 @@
    "owner": "autoapply",
    "lastMs": 1796094536218,
    "dueMs": 1796098136218,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1905,7 +1898,7 @@
    "owner": "autoapply",
    "lastMs": 1796092200928,
    "dueMs": 1796095800928,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1917,7 +1910,7 @@
    "owner": "autoapply",
    "lastMs": 1796092200457,
    "dueMs": 1796095800457,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1929,7 +1922,7 @@
    "owner": "autoapply",
    "lastMs": 1796092199977,
    "dueMs": 1796095799977,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1941,7 +1934,7 @@
    "owner": "autoapply",
    "lastMs": 1796092199537,
    "dueMs": 1796095799537,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1953,7 +1946,7 @@
    "owner": "autoapply",
    "lastMs": 1796092198907,
    "dueMs": 1796095798907,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1965,7 +1958,7 @@
    "owner": "autoapply",
    "lastMs": 1796092198335,
    "dueMs": 1796095798335,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1977,7 +1970,7 @@
    "owner": "autoapply",
    "lastMs": 1796092197748,
    "dueMs": 1796095797748,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -1989,7 +1982,7 @@
    "owner": "autoapply",
    "lastMs": 1796092197163,
    "dueMs": 1796095797163,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2001,7 +1994,7 @@
    "owner": "autoapply",
    "lastMs": 1796092196572,
    "dueMs": 1796095796572,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2013,7 +2006,7 @@
    "owner": "autoapply",
    "lastMs": 1796092195982,
    "dueMs": 1796095795982,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2025,7 +2018,7 @@
    "owner": "autoapply",
    "lastMs": 1796092195412,
    "dueMs": 1796095795412,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2037,7 +2030,7 @@
    "owner": "autoapply",
    "lastMs": 1796092194841,
    "dueMs": 1796095794841,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2049,7 +2042,7 @@
    "owner": "autoapply",
    "lastMs": 1796092193741,
    "dueMs": 1796095793741,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2061,7 +2054,7 @@
    "owner": "autoapply",
    "lastMs": 1796092193224,
    "dueMs": 1796095793224,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2073,7 +2066,7 @@
    "owner": "autoapply",
    "lastMs": 1796092192713,
    "dueMs": 1796095792713,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2085,7 +2078,7 @@
    "owner": "autoapply",
    "lastMs": 1796092192250,
    "dueMs": 1796095792250,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2097,7 +2090,7 @@
    "owner": "autoapply",
    "lastMs": 1796092191708,
    "dueMs": 1796095791708,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2109,7 +2102,7 @@
    "owner": "autoapply",
    "lastMs": 1796092190932,
    "dueMs": 1796095790932,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2121,7 +2114,7 @@
    "owner": "autoapply",
    "lastMs": 1796090438704,
    "dueMs": 1796094038704,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2145,7 +2138,7 @@
    "owner": "autoapply",
    "lastMs": 1796089357533,
    "dueMs": 1796092957533,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2157,7 +2150,7 @@
    "owner": "autoapply",
    "lastMs": 1796089355013,
    "dueMs": 1796092955013,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2169,7 +2162,7 @@
    "owner": "autoapply",
    "lastMs": 1796089353512,
    "dueMs": 1796092953512,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2181,7 +2174,7 @@
    "owner": "autoapply",
    "lastMs": 1796088646431,
    "dueMs": 1796092246431,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2193,7 +2186,7 @@
    "owner": "autoapply",
    "lastMs": 1796088644618,
    "dueMs": 1796092244618,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2205,7 +2198,7 @@
    "owner": "autoapply",
    "lastMs": 1796086263079,
    "dueMs": 1796089863079,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2217,7 +2210,7 @@
    "owner": "autoapply",
    "lastMs": 1796085667839,
    "dueMs": 1796089267839,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2229,7 +2222,7 @@
    "owner": "autoapply",
    "lastMs": 1796084665983,
    "dueMs": 1796088265983,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2241,7 +2234,7 @@
    "owner": "autoapply",
    "lastMs": 1796083516494,
    "dueMs": 1796087116494,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2253,7 +2246,7 @@
    "owner": "autoapply",
    "lastMs": 1796083358946,
    "dueMs": 1796086958946,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2265,7 +2258,7 @@
    "owner": "autoapply",
    "lastMs": 1796083358487,
    "dueMs": 1796086958487,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2277,7 +2270,7 @@
    "owner": "autoapply",
    "lastMs": 1796083358038,
    "dueMs": 1796086958038,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2289,7 +2282,7 @@
    "owner": "autoapply",
    "lastMs": 1796083357517,
    "dueMs": 1796086957517,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2301,7 +2294,7 @@
    "owner": "autoapply",
    "lastMs": 1796083357054,
    "dueMs": 1796086957054,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2313,7 +2306,7 @@
    "owner": "autoapply",
    "lastMs": 1796083356629,
    "dueMs": 1796086956629,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2325,7 +2318,7 @@
    "owner": "autoapply",
    "lastMs": 1796083356179,
    "dueMs": 1796086956179,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2337,7 +2330,7 @@
    "owner": "autoapply",
    "lastMs": 1796082198445,
    "dueMs": 1796085798445,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2349,7 +2342,7 @@
    "owner": "autoapply",
    "lastMs": 1796081689586,
    "dueMs": 1796085289586,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2361,7 +2354,7 @@
    "owner": "autoapply",
    "lastMs": 1796081678742,
    "dueMs": 1796085278742,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2373,7 +2366,7 @@
    "owner": "autoapply",
    "lastMs": 1796081441560,
    "dueMs": 1796085041560,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2385,7 +2378,7 @@
    "owner": "autoapply",
    "lastMs": 1796081440684,
    "dueMs": 1796085040684,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2397,7 +2390,7 @@
    "owner": "autoapply",
    "lastMs": 1796081227268,
    "dueMs": 1796084827268,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2409,7 +2402,7 @@
    "owner": "autoapply",
    "lastMs": 1796081223136,
    "dueMs": 1796084823136,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2421,7 +2414,7 @@
    "owner": "autoapply",
    "lastMs": 1796081216556,
    "dueMs": 1796084816556,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2433,7 +2426,7 @@
    "owner": "autoapply",
    "lastMs": 1796081209488,
    "dueMs": 1796084809488,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2445,7 +2438,7 @@
    "owner": "autoapply",
    "lastMs": 1796081144576,
    "dueMs": 1796084744576,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2457,7 +2450,7 @@
    "owner": "autoapply",
    "lastMs": 1796080460137,
    "dueMs": 1796084060137,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2469,7 +2462,7 @@
    "owner": "autoapply",
    "lastMs": 1796080459674,
    "dueMs": 1796084059674,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2481,7 +2474,7 @@
    "owner": "autoapply",
    "lastMs": 1796080459167,
    "dueMs": 1796084059167,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2493,7 +2486,7 @@
    "owner": "autoapply",
    "lastMs": 1796079954192,
    "dueMs": 1796083554192,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2505,7 +2498,7 @@
    "owner": "autoapply",
    "lastMs": 1796075808918,
    "dueMs": 1796079408918,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2517,7 +2510,7 @@
    "owner": "autoapply",
    "lastMs": 1796075808517,
    "dueMs": 1796079408517,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2541,7 +2534,7 @@
    "owner": "autoapply",
    "lastMs": 1796075807705,
    "dueMs": 1796079407705,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2553,7 +2546,7 @@
    "owner": "autoapply",
    "lastMs": 1796074962076,
    "dueMs": 1796078562076,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2565,7 +2558,7 @@
    "owner": "autoapply",
    "lastMs": 1796074877483,
    "dueMs": 1796078477483,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2577,7 +2570,7 @@
    "owner": "autoapply",
    "lastMs": 1796074130863,
    "dueMs": 1796077730863,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2589,7 +2582,7 @@
    "owner": "autoapply",
    "lastMs": 1796073470928,
    "dueMs": 1796077070928,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2601,7 +2594,7 @@
    "owner": "autoapply",
    "lastMs": 1796071902328,
    "dueMs": 1796075502328,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2613,7 +2606,7 @@
    "owner": "autoapply",
    "lastMs": 1796071901905,
    "dueMs": 1796075501905,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2625,7 +2618,7 @@
    "owner": "autoapply",
    "lastMs": 1796071901468,
    "dueMs": 1796075501468,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2637,7 +2630,7 @@
    "owner": "autoapply",
    "lastMs": 1796070528586,
    "dueMs": 1796074128586,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2649,7 +2642,7 @@
    "owner": "autoapply",
    "lastMs": 1796069986246,
    "dueMs": 1796073586246,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2661,7 +2654,7 @@
    "owner": "autoapply",
    "lastMs": 1796069985693,
    "dueMs": 1796073585693,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2673,7 +2666,7 @@
    "owner": "autoapply",
    "lastMs": 1796069985130,
    "dueMs": 1796073585130,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2685,19 +2678,7 @@
    "owner": "autoapply",
    "lastMs": 1796068682654,
    "dueMs": 1796072282654,
-   "wait": "자동 반영 대기열",
-   "overdue": true
-  },
-  {
-   "id": "20261201043355_SELF_2",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "VM 시험 전체 실행기(run_all.js)를 동시 실행으로 바꾸고, 실패한 시험은 혼자 다시 돌려 판정",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796067235884,
-   "dueMs": 1796070835884,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2709,7 +2690,7 @@
    "owner": "autoapply",
    "lastMs": 1796067235097,
    "dueMs": 1796070835097,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2721,7 +2702,7 @@
    "owner": "autoapply",
    "lastMs": 1796063820242,
    "dueMs": 1796067420242,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2733,7 +2714,7 @@
    "owner": "autoapply",
    "lastMs": 1796063819726,
    "dueMs": 1796067419726,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2745,7 +2726,7 @@
    "owner": "autoapply",
    "lastMs": 1796059280940,
    "dueMs": 1796062880940,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2757,7 +2738,7 @@
    "owner": "autoapply",
    "lastMs": 1796059280557,
    "dueMs": 1796062880557,
-   "wait": "자동 반영 대기열",
+   "wait": "반영 대기(11:06)",
    "overdue": true
   },
   {
@@ -2798,28 +2779,21 @@
   }
  ],
  "handoffs": {
-  "20261201_090105_R12_ALL": {
-   "n": 3,
-   "lastMs": 1796094258922,
-   "owner": "selfdiag"
-  },
   "20261202_000107_R12_ALL": {
    "n": 3,
    "lastMs": 1796155980780,
    "owner": "selfdiag"
-  },
-  "20261201_202530_R4_SCP0028": {
-   "n": 1,
-   "lastMs": 1796168505334,
-   "owner": "vmo"
   }
  },
  "counts": {
-  "open": 232,
-  "overdue": 225,
-  "waiting": 230,
+  "open": 231,
+  "overdue": 226,
+  "waiting": 231,
   "handed": 0,
-  "stuck": 1
+  "stuck": 0
  },
- "lastHand": "2026-12-02T08:41:45+09:00"
+ "lastHand": "2026-12-02T08:41:45+09:00",
+ "planItems": [],
+ "planHandoffs": {},
+ "planAt": "2026-12-02T11:01:29+09:00"
 }

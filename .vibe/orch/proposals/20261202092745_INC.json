@@ -1,0 +1,26 @@
+{
+  "id": "20261202092745_INC",
+  "at": "2026-12-02T09:27:45+09:00",
+  "ms": 1796171265431,
+  "source": "incident",
+  "status": "pending",
+  "sig": "작업 모드 대기 경로 holdpreflight 에서 사람 승인 이력 승인 줄을 남김",
+  "title": "작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김",
+  "evidence": "orch-improve.js:528~533 holdPreflight 는 noteWait 만 부르고 log(pr, by, '승인') 없음. 세션 대기 경로 :566 은 남김. 20261201155212_SELF history 에 승인 줄 없이 approvedWait.by '사용자'만 있음",
+  "targets": [
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "전: DB MODE 대기 승인은 이력에 승인자, 시각 없음. 후: 사람 승인이고 approvedWait 가 새로 생길 때 log(pr, by, '승인') 1줄",
+  "verify": "DB MODE 에서 FE 대상 안을 '사용자'로 approve 하면 history 에 승인 1줄, 'VMO 자동'이면 0줄",
+  "rollback": "추가한 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261202_000107_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796177192009,
+  "batchWait": "B20261202_100507"
+}

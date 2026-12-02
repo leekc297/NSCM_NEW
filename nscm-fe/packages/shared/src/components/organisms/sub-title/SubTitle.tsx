@@ -344,7 +344,16 @@ const SubTitleComp = ({
       // keep-alive MDI — 숨김(비활성) 탭의 SubTitle 리스너도 살아 있으므로, 화면이 보이지 않으면
       // 무시한다. (F5 가 포커스 검사를 우회해 열린 모든 탭에서 동시 실행되던 버그 방지)
       if (grid.current?.hostElement && !grid.current.hostElement.offsetParent) return;
-      if (!grid.current?.containsFocus() && keyboardEvent.key !== 'F5') return;
+      // F5(조회)·F6(조회조건 저장)·F10(조회조건 초기화)은 그리드 포커스를 요구하지 않는다 — 조회조건
+      //   영역(입력/콤보)에 포커스가 있어도 동작해야 한다(사용자 지시 2026-12-01). 활성 스코프·가시 탭
+      //   스코핑은 위 isActiveScope + offsetParent 가 이미 보장하므로 이 세 키는 containsFocus 를 우회한다.
+      //   F6/F10 은 그리드가 아니라 조회조건(searchParam)·menuId 로 동작하는 핫키라 포커스 위치와 무관하다.
+      //   나머지 F3/F4/F7/F8/F9 는 그리드 조작 핫키라 기존대로 그리드 포커스를 요구한다.
+      const focusExemptKey =
+        keyboardEvent.key === 'F5' ||
+        keyboardEvent.key === 'F6' ||
+        keyboardEvent.key === 'F10';
+      if (!grid.current?.containsFocus() && !focusExemptKey) return;
       // TODO: F4에서 wijmo 기본 동작인 datamap이 열리고 있음.. 일단 F4만 조치 (버블링 모드 -> 캡처링 모드) - 강민재
       if (keyboardEvent.key === 'F4') {
         keyboardEvent.preventDefault();

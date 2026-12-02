@@ -1,4 +1,8 @@
 // 콤보 원천 — 메인 조회조건(SEARCH_COMBO) · Price Batch Input 팝업 조회조건(PRICE_BATCH_COMBO).
+import type { ComboResponse } from '@foundation/models';
+
+import { BUCKET_TYPE, DIVISION } from '../sales-future-price-01.constants';
+import type { SearchCondition } from '../sales-future-price-01.types';
 
 // ===== 메인 조회조건 =====
 /**
@@ -36,6 +40,42 @@ export const SEARCH_COMBO = {
 
 // 좁히는 규칙은 화면마다 같으므로 공용 모듈에 있다 - components/searchFields/bigFilterCombo.
 export { buildComboOptions, toSelectedCodes } from '../../../components';
+
+/**
+ * 이 화면에서 조회할 수 있는 사업부 - 82만 조회한다(2026-11-26 요청, DMF0003_01 과 같은 방식).
+ *
+ * FilterMyDivision 은 여러 화면이 함께 쓰는 공용 콤보라 SQL 은 그대로 두고 여기서 거른다.
+ * 사용자 권한으로 40·81 이 있어도 이 화면 목록에는 나오지 않고, 다른 화면은 영향이 없다.
+ * 82 권한이 없으면 목록이 비어 Division 이 공란으로 남고, 조회 시 MSG00097 로 막힌다.
+ */
+export const SEARCHABLE_DIVISIONS: readonly string[] = [DIVISION.POWER];
+
+/** Division 콤보 응답에서 이 화면이 조회할 수 있는 사업부만 남긴다. */
+export const filterSearchableDivisions = (rows: ComboResponse[] | undefined): ComboResponse[] =>
+  (rows ?? []).filter(row => SEARCHABLE_DIVISIONS.includes(String(row.CODE ?? '').trim()));
+
+/**
+ * Division(또는 Team)을 바꿀 때 함께 비우는 하위 조회조건. 목록이 다시 만들어지므로 안 풀면
+ * 옵션에서 사라진 값이 조회조건에 남아 그대로 서버로 나간다. popup 계열까지 비우는 것은
+ * AS-IS clbDivisions_SelectedIndexChanged 정합이다. 콤보 onChange(Form)와 복원값 교정
+ * (SalesFuturePrice01.tsx)이 같이 쓴다.
+ */
+export const RESET_BELOW_DIVISION: Partial<SearchCondition> = {
+  deptIds: [],
+  endCustomers: [],
+  scmSiteIds: [],
+  plantSiteIds: [],
+  bizTypes: [],
+  projectCodes: [],
+  itemIds: [],
+  owners: [],
+  bucketType: BUCKET_TYPE.WEEKLY,
+  versionId: 'Current',
+  // Search over range 는 기본값 unchecked - division/team 변경 시 함께 해제한다
+  //   (사용자 요구 2026-08-25). 종전 true 는 division 만 바꿔도 조회기간이 52주로
+  //   자동 확장된 것처럼 보이게 했다.
+  searchOverRange: false,
+};
 
 // ===== Price Batch Input 팝업 조회조건 =====
 /**

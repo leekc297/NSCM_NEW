@@ -186,6 +186,7 @@ export const SalesPriceModelGroupForm = ({ onSearch, hasInsertRows }: Props) => 
             scmSiteIds={searchParams.scmSiteIds}
             projectCodes={searchParams.projectCodes}
             disabled={!division}
+            popupModelLabel={`${t('LBL01092', '_Model Group')}/\n${t('LBL00618', '_Model/Nickname')}`}
           />
           <BucketField
             gridSize={3}

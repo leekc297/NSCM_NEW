@@ -1,0 +1,29 @@
+{
+  "id": "20261202091931_SELF",
+  "at": "2026-12-02T09:19:31+09:00",
+  "ms": 1796170771017,
+  "source": "self",
+  "status": "pending",
+  "sig": "조건 계획에 팝업 조회 조건 측정 추가",
+  "title": "조건 계획에 팝업 조회 조건 측정 추가",
+  "evidence": "tools/Harness/verify/cond_plan.py 에 팝업 측정 코드 없음(grep 'pop' 결과 무관 줄만). SSP0005 cond_plan.json sheets = Shipment Working Day, calendar 2개",
+  "targets": [
+    "tools/Harness/verify/cond_plan.py"
+  ],
+  "before_after": "전: 메인 조회 PROC 만 재서 popk3run 의 계획 순서가 쓰일 값이 없음. 후: AS-IS 팝업 호출 사실(E02 facts)의 팝업 조회 PROC 도 콤보 값별로 재서 sheets[팝업 조회 시트].by_cond 에 남김",
+  "verify": "python tools/Harness/verify/cond_plan.py --selftest 와 node tools/E2E/lib/condplan.selftest.js",
+  "rollback": "cond_plan.py 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070652_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796177192009,
+  "batchWait": "B20261202_100507"
+}

@@ -1,7 +1,7 @@
 import { DataType } from '@mescius/wijmo';
 import { CellType, DataMap, type FlexGrid as FlexGridType } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
-import { type MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
+import { type MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { RawFlexGridColumnConfig } from '@foundation/models';
 import { GridUtils, type EditTracker } from '@foundation/utils';
@@ -18,7 +18,6 @@ import {
   MENU_ID,
   NUMBER_CELL_MAX,
   SHEETS,
-  SOP_EOP_TYPE_CANDIDATES,
   type GridSheet,
 } from '../opt-capa.constants';
 import type {
@@ -179,6 +178,83 @@ export const OptCapaGrid = ({
   const weekDblClickRef = useRef(onWeekCellDblClick);
   weekDblClickRef.current = onWeekCellDblClick;
 
+  /**
+   * (c) 셀 콤보 후보 — AS-IS `SpdMain_CellClick`(cs:3780-3828) `SetComboDataRow` 이식.
+   *
+   * 후보가 조회조건 division·선택 Plant·활성 시트·그 행 상위 셀에 동시에 종속되므로
+   * `SCM_ADM_CMBO_SQL_M` 메타 콤보로는 등가가 안 된다(design 03 §6 Q6, 04 D-2). 그래서 FE 가
+   * 후보를 계산하되, 과거처럼 `beginningEdit` 때만 주입하지 않고 **컬럼에 dataMap 을 상주**시켜
+   * (아래 `cellDataMaps`) wijmo 가 비편집 셀에도 드롭다운 화살표를 그리게 한다(Type/VALID_YN 과
+   * 동일). 공용 선례: `customer-model-mapping` `buildTeamDataMap`(상주 superset + getDisplayValues
+   * 행 후보 좁힘). 셀 드롭다운은 **CODE 표시**다(AS-IS `NAME:=CODE`). `Daily Capa` 는 제외(cs:3780).
+   */
+  const cellCandidatesFor = useCallback(
+    (binding: string, row: GridRow | undefined): string[] | undefined => {
+      if (sheet === SHEETS.DAILY_CAPA) return undefined;
+      const sources = sourcesRef.current;
+      const division = divisionIdRef.current;
+      switch (binding) {
+        case COLUMN.PLANT_ID:
+          return buildPlantCellCandidates(
+            sources.plantAll,
+            division,
+            sources.selectedPlantCodes,
+            sheet
+          );
+        case COLUMN.LINE_ID:
+          // 그 행의 `PLANT_ID` 로 좁힌다 — 조회조건 Plant 선택이 아니다(R-20).
+          return buildLineCellCandidates(sources.lineAll, division, rowPlantIdOf(row));
+        case COLUMN.OPERATION_ID:
+          return buildOperationCellCandidates(sources.operationAll, division, sheet);
+        case COLUMN.LINE_TYPE:
+          // `EE_UC` 한정이다(R-07, cs:3809-3817) — 그 외에는 후보가 없다(그 division 은 컬럼이 잠김).
+          if (!canInjectLineTypeCombo(division)) return undefined;
+          return buildLineTypeCellCandidates(sources.lineTypeAll, str(row?.[COLUMN.OPERATION_ID]));
+        case COLUMN.FIX:
+          // AS-IS 클라 리터럴 2행(공백/`Y`, cs:253-265). No Work 에만 있는 컬럼이다.
+          return [...FIX_CANDIDATES];
+        default:
+          return undefined;
+      }
+    },
+    [sheet]
+  );
+
+  // 콤보 컬럼별 상주 DataMap — superset(표시·역매핑용 전체 CODE) + getDisplayValues(행별 후보 좁힘).
+  //   superset 내용은 표시 항등(CODE→CODE)이라 길이 시그니처로만 재생성한다(후보는 getDisplayValues
+  //   가 ref 에서 실시간으로 읽으므로 division/선택Plant 변경에 재생성 불필요). Daily Capa 는 제외.
+  const masterSig = [
+    comboSources.plantAll.length,
+    comboSources.lineAll.length,
+    comboSources.operationAll.length,
+    comboSources.lineTypeAll.length,
+  ].join('|');
+  const cellDataMaps = useMemo<Record<string, DataMap>>(() => {
+    if (sheet === SHEETS.DAILY_CAPA) return {};
+    const sources = sourcesRef.current;
+    const superset: Record<string, string[]> = {
+      [COLUMN.PLANT_ID]: sources.plantAll.map(r => str(r.CODE)),
+      [COLUMN.LINE_ID]: sources.lineAll.map(r => str(r.CODE)),
+      [COLUMN.OPERATION_ID]: sources.operationAll.map(r => str(r.CODE)),
+      [COLUMN.LINE_TYPE]: sources.lineTypeAll.map(r => str(r.CODE)),
+      [COLUMN.FIX]: [...FIX_CANDIDATES],
+    };
+    const maps: Record<string, DataMap> = {};
+    for (const [binding, codes] of Object.entries(superset)) {
+      const map = new DataMap(
+        [...new Set(codes)].map(value => ({ value })),
+        'value',
+        'value'
+      );
+      // wijmo 는 편집 드롭다운 목록을 getDisplayValues(행)로 만든다 — 행 컨텍스트로 후보를 좁힌다.
+      map.getDisplayValues = (rowItem?: unknown): string[] =>
+        cellCandidatesFor(binding, (rowItem ?? undefined) as GridRow | undefined) ?? [];
+      maps[binding] = map;
+    }
+    return maps;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheet, masterSig, cellCandidatesFor]);
+
   // 그리드 인스턴스 준비 신호 — 아래 핸들러 effect 가 deps 로 들고 있다.
   //   Wijmo React wrapper 는 initialized 를 setTimeout 으로 미뤄 부르고 공용 DataGrid 는 그 콜백
   //   (`handleInitialized`)에서만 gridRef.current 를 채운다. 마운트 커밋의 effect 는 gridRef.current
@@ -201,6 +277,32 @@ export const OptCapaGrid = ({
     timer = window.setTimeout(poll, 0);
     return () => window.clearTimeout(timer);
   });
+
+  // 상주 DataMap 적용 — `updatedLayout` 마다 재적용한다(columnGroups 재생성으로 col.dataMap 이
+  //   지워져도 복구. 공용 선례 customer-model-mapping 과 동일). 비편집 셀 드롭다운 화살표가 이
+  //   상주 dataMap 으로 그려진다. 메타 콤보(VALID_YN/TYPE 등)는 CBO 가 있어 공용 경로가 담당하므로
+  //   여기 bindings 에 없다 — 서로 덮지 않는다.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const applyCellDataMaps = () => {
+      for (const binding of Object.keys(cellDataMaps)) {
+        const column = grid.getColumn(binding);
+        if (column && column.dataMap !== cellDataMaps[binding]) {
+          column.dataMap = cellDataMaps[binding];
+        }
+      }
+    };
+    grid.updatedLayout.addHandler(applyCellDataMaps);
+    applyCellDataMaps();
+    return () => {
+      try {
+        grid.updatedLayout?.removeHandler(applyCellDataMaps);
+      } catch {
+        /* unmount race */
+      }
+    };
+  }, [gridRef, gridEpoch, cellDataMaps]);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -258,59 +360,9 @@ export const OptCapaGrid = ({
       });
     };
 
-    /**
-     * (c) 셀 콤보 후보 — AS-IS `SpdMain_CellClick`(cs:3780-3828)의 `SetComboDataRow` 이식.
-     *
-     * 후보가 조회조건 division·선택 Plant·활성 시트·**그 행의 상위 셀** 에 동시에 종속되므로
-     * `SCM_ADM_CMBO_SQL_M` + `comboParams` 로는 등가가 되지 않는다(design 03 §6 Q6). 그래서
-     * 자매 `capa-line-assign` 선례대로 FE 주입으로 재현한다 → CMBO_SQL 신규 등록 0건.
-     * 셀 드롭다운은 **CODE 를 표시**한다(AS-IS 가 `NAME:=CODE` 로 덮어쓴다, design 03 §1.9 규약).
-     *
-     * `Daily Capa` 는 셀 콤보 자체가 제외 대상이다(cs:3780 `!= shtDailyCapa`).
-     */
-    const candidatesFor = (binding: string, row: GridRow | undefined): string[] | undefined => {
-      if (sheet === SHEETS.DAILY_CAPA) return undefined;
-      const sources = sourcesRef.current;
-      const division = divisionIdRef.current;
-      switch (binding) {
-        case COLUMN.PLANT_ID:
-          return buildPlantCellCandidates(
-            sources.plantAll,
-            division,
-            sources.selectedPlantCodes,
-            sheet
-          );
-        case COLUMN.LINE_ID:
-          // 그 행의 `PLANT_ID` 로 좁힌다 — 조회조건 Plant 선택이 아니다(R-20).
-          return buildLineCellCandidates(sources.lineAll, division, rowPlantIdOf(row));
-        case COLUMN.OPERATION_ID:
-          return buildOperationCellCandidates(sources.operationAll, division, sheet);
-        case COLUMN.LINE_TYPE:
-          // 주입 자체가 `EE_UC` 한정이다(R-07, cs:3809-3817) — 그 외에는 드롭다운이 없다.
-          if (!canInjectLineTypeCombo(division)) return undefined;
-          return buildLineTypeCellCandidates(
-            sources.lineTypeAll,
-            str(row?.[COLUMN.OPERATION_ID])
-          );
-        case COLUMN.FIX:
-          // AS-IS 클라 리터럴 2행(공백/`Y`, cs:253-265). No Work 에만 있는 컬럼이다.
-          return [...FIX_CANDIDATES];
-        case COLUMN.TYPE:
-          // `SOP/EOP` 시트 한정(cs:3822-3828). 다른 시트의 `TYPE` 은 없다.
-          if (sheet !== SHEETS.SOP_EOP) return undefined;
-          return [...SOP_EOP_TYPE_CANDIDATES];
-        case COLUMN.NO_WORK_TYPE:
-          // No Work 시트 한정. lookup 은 CODE 와 NAME 이 같은 값이라 CODE 를 표시·저장한다.
-          if (sheet !== SHEETS.NO_WORK) return undefined;
-          return sources.noWorkTypeAll.map(row => str(row.CODE)).filter(Boolean);
-        case COLUMN.WEEK_NAME:
-          // AS-IS(`SCP0126_SingleDatePopup`)는 더블클릭 달력 팝업만 있고 셀 드롭다운이 없다 — 콤보를
-          //   주입하지 않는다(dblClickHandler 의 `NoWorkWeekModal` 팝업으로만 값을 설정).
-          return undefined;
-        default:
-          return undefined;
-      }
-    };
+    // 셀 콤보 후보(`cellCandidatesFor`)와 상주 DataMap(`cellDataMaps`)은 컴포넌트 스코프로 옮겼다
+    //   — 편집시 주입이 아니라 컬럼 상주 dataMap 이라야 비편집 셀에도 드롭다운 화살표가 뜬다.
+    //   SOP/EOP TYPE·No Work NO_WORK_TYPE 는 메타 콤보(LookupCommon), WEEK_NAME 은 더블클릭 달력 팝업.
 
     /**
      * (b) 셀 배경 3색 — hook #95 §0/§3.3.
@@ -368,25 +420,11 @@ export const OptCapaGrid = ({
      * 뒤(2026-09-26 iter-2)로는 되돌릴 이유도 없다 — 화면은 추가로 잠그는 역할만 한다.
      */
     const beginningEditHandler = (
-      sender: FlexGridType,
+      _sender: FlexGridType,
       e: { cancel: boolean; row: number; col: number }
     ) => {
-      const column = sender.columns[e.col];
-      const binding = column?.binding ?? '';
-      if (!editableAt(e.col, e.row)) {
-        e.cancel = true;
-        return;
-      }
-      if (e.cancel) return; // 공용 게이트가 이미 막은 셀(예: MODAL 컨트롤)은 그대로 둔다
-      if (!column) return;
-      const candidates = candidatesFor(binding, rowOf(e.row));
-      if (!candidates) return;
-      // 후보 0건도 의미가 있다 — `LINE_TYPE` 은 Operation 이 매칭되지 않으면 0건이 정답이다.
-      column.dataMap = new DataMap(
-        candidates.map(value => ({ value })),
-        'value',
-        'value'
-      );
+      // 셀 콤보 후보는 상주 dataMap(getDisplayValues)이 행별로 공급한다 — 여기선 편집 잠금만 강제한다.
+      if (!editableAt(e.col, e.row)) e.cancel = true;
     };
     grid.beginningEdit.addHandler(beginningEditHandler);
 
@@ -452,11 +490,8 @@ export const OptCapaGrid = ({
      *   · `NO_WORK_DATE` 변경 → `DAY_OF_WEEK`(R-13, 영문 3글자 대문자)
      */
     const cellEditEndedHandler = (sender: FlexGridType, e: { row: number; col: number }) => {
-      const column = sender.columns[e.col];
-      const binding = column?.binding ?? '';
+      const binding = sender.columns[e.col]?.binding ?? '';
       const row = rowOf(e.row);
-      // 다음 행 진입 시 후보가 섞이지 않게 주입한 dataMap 을 되돌린다(메타 콤보는 여기 오지 않는다).
-      if (column?.dataMap && candidatesFor(binding, row)) column.dataMap = null;
       if (!row) return;
       const sources = sourcesRef.current;
       const division = divisionIdRef.current;

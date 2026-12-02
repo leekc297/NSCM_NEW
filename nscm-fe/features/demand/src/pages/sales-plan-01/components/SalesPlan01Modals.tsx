@@ -13,7 +13,7 @@ import { useMessageStore } from '@shared/stores';
 import {
   DEPT_CASCADE_CLEAR_NON40,
   ITEM_CLEAR_FIELDS,
-  MENU_ID,
+  META_PROGRAM_ID,
   PROJECT_POPUP_CANCEL_CLEAR,
   SHEETS,
   TITLESET_COLUMN_TYPE,
@@ -210,7 +210,7 @@ export const SalesPlan01Modals = ({
       <ColumnLayoutModal
         open={openColumnSetting}
         modalClose={() => onClose('COLUMN')}
-        menuId={MENU_ID}
+        menuId={META_PROGRAM_ID}
         sheetName={SHEETS.MAIN}
         // ⚠️ 저장·복원과 반드시 같은 값 — 상수 한 곳에서만 가져온다.
         //   2026-07-29 교정: 조회는 SHEETS.MAIN('Sales Plan'), 저장은 'C' 로 서로 달라
@@ -247,7 +247,7 @@ export const SalesPlan01Modals = ({
           // (2) titleSet 'C' 영구 저장 — 표시 column + 순서 + 폭/색.
           const visible = settings.filter(s => s.USER_FLAG === 'Y');
           void saveTitleSet({
-            menuId: MENU_ID,
+            menuId: META_PROGRAM_ID,
             sheetName: SHEETS.MAIN,
             columnType: TITLESET_COLUMN_TYPE,
             rows: visible.map((s, i) => ({
@@ -265,7 +265,7 @@ export const SalesPlan01Modals = ({
             // ⭐ 팝업 titleSet 조회 캐시 무효화 (필수). 전역 staleTime=Infinity 라 invalidate 없이는
             //   재조회가 안 일어나고, buildInitialRows 는 BE 응답을 화면 상태보다 우선하므로
             //   저장 전 값이 그대로 이겨서 재진입 시 원복된 것처럼 보인다.
-            void queryClient.invalidateQueries({ queryKey: [MENU_ID] });
+            void queryClient.invalidateQueries({ queryKey: [META_PROGRAM_ID] });
             void fetchStaticColumns();
           });
         }}
@@ -285,7 +285,7 @@ export const SalesPlan01Modals = ({
           const all = staticMeasures.map(m => m.colNm);
           const selected = codes ?? all;
           void saveTitleSet({
-            menuId: MENU_ID,
+            menuId: META_PROGRAM_ID,
             sheetName: SHEETS.MAIN,
             // Measure 개인화 — 폭/색은 대상이 아니라 미전달(빈 값으로 저장됨).
             columnType: TITLESET_MEASURE_TYPE,

@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:06:52+09:00",
   "ms": 1796162812200,
   "source": "self",
-  "status": "applying",
+  "status": "applied",
   "sig": "ene 가 조건 계획부터 쓰고 계획이 잰 n행 후보는 건너뛰고 계획에 없는 조건만 순회",
   "title": "E2E 가 조건 계획부터 쓰고, 계획이 잰 0행 후보는 건너뛰고, 계획에 없는 조건만 순회",
   "evidence": "smoke-extra.ts:725 ensureRows 는 Division, 단일 콤보 20개, 기간 2년과 5년, 필수 후보를 차례로 조회. SSP0005 시험 260건 조회 1117회, 대기 23522초(rows 사유). sheetDataDivs 는 Division 만 먼저 씀",
@@ -35,6 +35,26 @@
       "at": "2026-12-02T08:56:59+09:00",
       "by": "VMO",
       "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T09:11:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T09:11:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 반영 전 08:59:25 → 반영 뒤 09:03:27~09:03:37. condplan.selftest.js: 없음 → ALL PASS(22/22, SSP0005 실제 계획 읽기만: minRows 2 후보 026 HQ00, 028 MI00, 029 NA00 각 3행, 0행 후보 17개). condmemo.selftest.js: ALL PASS → ALL PASS(25/25). smoke-extra.ts 구문 오류 0 → 0. tools/E2E tsc --noEmit 오류 0 → 0. smoke-extra.ts 줄 · 변경 5개 파일 · 대상 목록 밖 변경 2개: tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/condplan.ts",
+      "log": ".vibe\\logs\\2026-12-02T08-57-00_20261202070652SELF_claude_orch.log",
+      "sec": 435,
+      "costUsd": 2.5837732,
+      "files": [
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/prompts/vmo_work_chkspeed.md",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/condplan.ts"
+      ]
     }
   ],
   "self": true,
@@ -47,5 +67,42 @@
   "autoTries": 1,
   "autoMs": 1796169338574,
   "autoFp": "b84070459d",
-  "applyStartMs": 1796169419914
+  "applyStartMs": 1796169419914,
+  "verifyJudge": {
+    "at": "2026-12-02T09:04:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0855",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796170313759,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전(08:59:25): node tools/E2E/lib/condplan.selftest.js = 파일 없음(node 오류), node tools/E2E/lib/condmemo.selftest.js = ALL PASS, smoke-extra.ts transpileModule reportDiagnostics 구문 오류 0, tsc -p tools/E2E/tsconfig.json --noEmit 오류 0. 반영 뒤(09:03:27~09:03:37): condplan.selftest.js 22건 PASS 'ALL PASS'(계획 파일 없음 = tryPlan 화면 동작 0건, 시도 기록 0건으로 종전 경로와 호출 순서 같음, smoke-extra 연결 조건 3건 포함), condmemo.selftest.js 'ALL PASS', smoke-extra.ts, condplan.ts 구문 오류 0, tsc 오류 0(--listFiles 에 condplan.ts, smoke-extra.ts 포함 확인)"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/condplan.ts",
+      "tools/E2E/lib/condplan.selftest.js",
+      "tools/E2E/lib/smoke-extra.ts"
+    ],
+    "verify_result": "2026-12-02 반영 전 08:59:25 → 반영 뒤 09:03:27~09:03:37. condplan.selftest.js: 없음 → ALL PASS(22/22, SSP0005 실제 계획 읽기만: minRows 2 후보 026 HQ00, 028 MI00, 029 NA00 각 3행, 0행 후보 17개). condmemo.selftest.js: ALL PASS → ALL PASS(25/25). smoke-extra.ts 구문 오류 0 → 0. tools/E2E tsc --noEmit 오류 0 → 0. smoke-extra.ts 줄 끝 CRLF 1175/1175, 0x08 0건.",
+    "note": "ensureRows: 메모, 앞 시험 조건 다음에 cond_plan.json 의 minRows 이상 조건(Division 1개, 콤보 1칸, 기간 시작 확대만)을 최대 3개 적용하고 재조회해 minRows 이상만 채택, setMemo 로 condmemo 에도 남김. 미달이면 바꾼 칸 되돌림(콤보 condRestore, Division setMulti 또는 setDivision, 기간 원래 값). 같은 계정, 24시간 안 계획의 0행 Division(div:<코드>:0)과 콤보 후보(화면 후보 글자로 대조)는 메모 미적용 기본 조건이고 되돌리기가 된 때만 순회에서 뺌. 기간 2년, 5년 확대는 앞 순회가 콤보를 바꾼 채 하므로 계획 기준과 달라 건너뛰기에서 뺌. widenAll 의 기간 칸 표시 코드를 markPeriods 로 분리(동작 같음). 전체 시험 run_all.js 는 지시대로 실행 안 함(VMO 게이트). 실제 E2E 조회 횟수 감소는 미측정, 다음 CheckList 로그의 '계획 0xx', '(조회조건 계획)' 기록 수로 확인.",
+    "followups": []
+  },
+  "snap": "prop_20261202070652_SELF"
 }

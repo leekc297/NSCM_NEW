@@ -290,6 +290,7 @@ export const VersionPopupModal = ({ open, modalClose, onSelect }: Props) => {
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                       />

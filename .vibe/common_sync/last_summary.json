@@ -1,37 +1,38 @@
 {
  "ok": true,
  "mode": "apply",
- "stamp": "20261126_100718",
+ "stamp": "20261202_091025",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
- "tip_info": "6f99270c0 2026-11-26 09:30 Jungwon Ha fix(SSP0003): ERP 전송 실패 시 승인이 저장되지 않도록 AS-IS 순서로 변경",
- "base": "2e27252dba3f3f64e74dff86c485f39285b7439d",
+ "tip": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
+ "tip_info": "1b0e34c7f 2026-12-01 17:55 eunjoo_hwang fix(MessageModal): Message Popup 검색 입력에 allowHangul 추가",
+ "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
  "ancestor": true,
- "commits": 28,
- "changed": 79,
+ "commits": 111,
+ "changed": 182,
  "counts": {
-  "동일": 2735,
-  "공통 변경분 — 공통 원문 적용(로컬 보호 안 함)": 78,
-  "공통 삭제 — 로컬 삭제(로컬 보호 안 함)": 1,
+  "동일": 2658,
+  "공통 변경분 — 공통 원문 적용(로컬 보호 안 함)": 153,
+  "공통 파일 — 로컬 부재": 27,
+  "공통 삭제 — 로컬 삭제(로컬 보호 안 함)": 2,
   "로컬 전용(공통에 없음) — 유지": 102
  },
  "actions": {
-  "none": 2735,
-  "write": 78,
-  "delete": 1,
+  "none": 2658,
+  "write": 180,
+  "delete": 2,
   "keep": 102,
   "merge": 0
  },
  "pending": 0,
  "areas": {
   "fe": {
-   "base": "2e27252dba3f3f64e74dff86c485f39285b7439d",
-   "changed": 79,
+   "base": "6f99270c01ed7c3b2f42b1379d9922ea42f75342",
+   "changed": 182,
    "actions": {
-    "none": 2735,
-    "write": 78,
-    "delete": 1,
+    "none": 2658,
+    "write": 180,
+    "delete": 2,
     "keep": 102
    },
    "pending": 0,
@@ -41,12 +42,12 @@
  },
  "overwrite_local": true,
  "local_only": 102,
- "report": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261126\\README.md",
- "backup": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261126",
+ "report": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261202\\README.md",
+ "backup": "C:\\Projects\\NSCM\\_artifacts\\_backup\\NSCMFE_PRE_COMMON_20261202",
  "verify": [
-  "공통 원문 적용 78건 — 개행 정규화 후 공통 원문과 불일치 0건",
+  "공통 원문 적용 180건 — 개행 정규화 후 공통 원문과 불일치 0건",
   "적용 파일 충돌 마커 잔존 0건",
-  "삭제 1건 — 잔존 0",
+  "삭제 2건 — 잔존 0",
   "procedures.d.ts `declare global` 1건(기대 1)"
  ]
 }

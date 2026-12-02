@@ -194,8 +194,8 @@ export const DAILY_CAPA_SAVE_DEFAULT = {
   WIDE_YN: 'Y',
 } as const;
 
-/** `SOP/EOP` 의 `TYPE` 셀 콤보 후보 — AS-IS 클라 리터럴 2행(cs:233-245). */
-export const SOP_EOP_TYPE_CANDIDATES: readonly string[] = ['SOP', 'EOP'];
+// `SOP/EOP` 의 `TYPE` 은 메타 콤보(FPComboBox + LookupCommon SOP_EOP_TYPE)로 전환해(2026-11-27)
+//   클라 리터럴 후보(SOP_EOP_TYPE_CANDIDATES)를 걷어냈다 — 값은 DB 룩업 SOP_EOP_TYPE 가 공급한다.
 /** `No Work` 의 `FIX` 셀 콤보 후보 — AS-IS 클라 리터럴 2행(공백/`Y`, cs:253-265). */
 export const FIX_CANDIDATES: readonly string[] = ['', 'Y'];
 

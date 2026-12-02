@@ -11,11 +11,14 @@ interface Props {
   value: string;
   onChange: (v: string) => void;
   onOpen: () => void;
+  /** 한글 입력 허용(기본 false). 요청자명처럼 한글로 검색하는 칸에만 켠다. */
+  allowHangul?: boolean;
 }
 
-export const PopupInput = ({ value, onChange, onOpen }: Props) => (
+export const PopupInput = ({ value, onChange, onOpen, allowHangul = false }: Props) => (
   <InputField
     fullWidth
+    allowHangul={allowHangul}
     className={commonStyles.popupSearchField}
     value={value}
     InputProps={{

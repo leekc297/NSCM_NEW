@@ -67,11 +67,50 @@ const run = async () => {
   chk('적용 실패 = 조회 안 함, 되돌림', h2 === null && log.join('>') === 'snap:1>req:Company:XX>undo' && /적용 실패/.test(t2[0]));
   log.length = 0; rowsQ = [1]; const h3 = await c.tryPlan([{ id: '026', rows: 3, steps: [{ kind: 'req', label: 'Company', code: 'HQ00', text: 'x' }] }], 1, ops, []);
   chk('콤보 채택 메모 = 후보 번호', h3 && h3.memo.req.label === 'Company' && h3.memo.req.idx === 4);
+  // 2026-12-02 20261202070652_SELF_2: 행 찾기 Division 순서, 팝업 필수 콤보 순서
+  const bd = { by_div: { '81': { rows: 1 }, '40': { rows: 5 }, '82': { rows: 0 }, '81_UC': { rows: null } } };
+  const d1 = c.divOrder(bd, ['81', '40', '82', '81_UC', '90']);
+  chk('Division 순서 = 계획 행 많은 순 → 미측정·계획 없음(화면 순서) → 계획 0행 · 후보 수 같음', d1.codes.join(',') === '40,81,81_UC,90,82' && d1.planned.join(',') === '40,81' && d1.rows['40'] === 5);
+  const d0 = c.divOrder(null, ['81', '40']); chk('계획 없음 = 화면 순서 그대로', d0.codes.join(',') === '81,40' && d0.planned.length === 0);
+  const pplan = { menu_id: 'SSP0005', at: fmt(new Date()), sheets: { 'Popup Item': { user: 'u1', tried: [], by_cond: { Plant: { arg: 'plantId', items: [{ code: 'P1', text: 'Plant One', rows: 0 }, { code: 'P7', text: 'Plant Seven', rows: 4 }, { code: 'P3', text: 'Plant Three', rows: 9 }, { code: 'PX', text: 'Gone', rows: 5 }, { code: 'P2', text: 'Plant Two', rows: null }] } } } } };
+  const it = c.popCondItems(pplan, ['', 'popup  item'], '* Plant');
+  chk('팝업 계획 = 팝업 조회 시트 이름으로 찾고 콤보 라벨(별표 무시)로 값 목록', it.length === 5 && c.popCondItems(pplan, ['Other'], 'Plant').length === 0 && c.popCondItems(pplan, ['Popup Item'], 'plantId').length === 5 && c.popCondItems(null, ['Popup Item'], 'Plant').length === 0);
+  const tx = ['SELECT ALL', 'Plant One', 'Plant Two', 'Plant Three', 'Plant Four', 'Plant Five', 'Plant Six', 'Plant Seven'];
+  const po = c.popOrder(it, tx, [1, 2, 3, 4, 5, 6], true);
+  chk('팝업 순서 = 계획 행 많은 순(목록 밖 6번 너머 값 포함, 목록에 없는 값 뺌) → 종전 순서 → 계획 0행 끝 · 종전 후보 빠짐 없음', po.order.join(',') === '3,7,2,4,5,6,1' && po.planned.join(',') === '3,7' && [1, 2, 3, 4, 5, 6].every(k => po.order.includes(k)));
+  chk('팝업 SELECT ALL 0번은 계획 값과 같아도 고르지 않음', c.popOrder([{ code: 'ALL', text: 'SELECT ALL', rows: 3 }], tx, [1, 2], true).order.join(',') === '1,2');
+  chk('팝업 계획 없음 = 종전 순서 그대로', c.popOrder([], tx, [2, 1, 3], true).order.join(',') === '2,1,3');
+  const pk = fs.readFileSync(path.join(__dirname, 'popk3run.ts'), 'utf8');
+  chk('popk3run: 계획 순서는 계획 값이 있을 때만 · 계획 없으면 6개 상한 유지', /if \(pItems\.length\) \{ const po = popOrder\(pItems, o\.texts, order, o\.hasAll\)/.test(pk) && /if \(!order && i >= 6\) break;/.test(pk) && /rows <= 0; i\+\+\)/.test(pk));
+  chk('smoke-extra: findRowAcrossDivisions 가 계획 Division 순서를 씀', /const dor = divOrder\(planSheet\(loadPlan\(\), ls\.sheets\), codes0\); const codes = dor\.codes;/.test(se));
+  // 2026-12-02 20261202070655_SELF_2: 계획 밖 순회 상한(미측정 있으면 상한 없음, 없으면 60초)
+  { const full = { sheets: { A: { unmeasured: 0, tried: [{ rows: 0 }, { rows: 3 }], by_div: { '81': { rows: 0 } }, by_cond: { Company: { items: [{ code: 'X', rows: 1 }] } } }, B: { unmeasured: 0, tried: [] } } };
+    const cp = (o) => JSON.parse(JSON.stringify(o));
+    const m1 = cp(full); m1.sheets.A.unmeasured = 1; const m2 = cp(full); m2.sheets.A.tried[0].rows = null; const m3 = cp(full); m3.sheets.A.by_div['81'].rows = null;
+    const m4 = cp(full); m4.sheets.A.by_cond.Company.items[0].rows = null; const m5 = cp(full); delete m5.sheets.B.unmeasured;
+    chk('미측정 0 판정: 시트 전부 unmeasured 0, tried·by_div·by_cond rows null 없음일 때만', c.planComplete(full) && ![null, { sheets: {} }, m1, m2, m3, m4, m5].some(x => c.planComplete(x)));
+    chk('상한 값 = 60초, 표시 문구', c.SWEEP_CAP_MS === 60_000 && c.SWEEP_CAP_TAG === '[조건 계획 밖 순회 60초 초과]');
+    const o0 = {}; const b0 = c.sweepBudget(o0, null, 0); chk('계획 없음 = 상한 없음(3600초 지나도 over false)', !b0.capped && !b0.over(3_600_000));
+    const b1 = c.sweepBudget({}, m1, 0); chk('미측정 있음 = 상한 없음', !b1.capped && !b1.over(3_600_000));
+    const o2 = {}; const b2 = c.sweepBudget(o2, full, 1000);
+    chk('미측정 0 = 60초 상한(59.999초 false, 60초 true)', b2.capped && !b2.over(60_999) && b2.over(61_000));
+    const n2 = c.sweepBudget(o2, full, 5000); n2.end(50_000); chk('겹친 호출(ensureRows 안 sweepCondCombos)은 바깥 시간만 셈', !b2.over(60_999) && b2.over(61_000));
+    b2.end(31_000); b2.end(99_000);
+    const b3 = c.sweepBudget(o2, full, 500_000); chk('같은 시험 다음 순회 = 쓴 30초 이어서 셈(순회 사이 시간 안 셈), end 두 번 불러도 한 번만', !b3.over(529_999) && b3.over(530_000));
+    b3.end(510_000); const b4 = c.sweepBudget({}, full, 0); chk('다른 시험 = 새로 60초', !b4.over(59_999)); b4.end(1);
+    chk('smoke-extra: sweepCondCombos 칸 후보마다 상한 확인, 넘으면 표시 남기고 null, finally 에서 end',
+      /const bud = sweepBudget\(nscm, loadPlan\(\)\);/.test(se) && /if \(bud\.over\(\)\) \{ tried\.push\(`\$\{SWEEP_CAP_TAG\} \$\{label\} \$\{idx \+ 1\}번째부터 순회 안 함`\); return null; \}/.test(se) && /\.\.\.before\);[^\n]*\n\s*bud\.end\(\);/.test(se));
+    const er = se.slice(se.indexOf('export async function ensureRows'), se.indexOf('/** 화면 안 탭(시트) 클릭'));
+    const ia = er.indexOf('const hit = await tryPlan('), ib = er.indexOf('const bud = sweepBudget(nscm, plan);');
+    chk('smoke-extra: ensureRows 상한은 조건 계획 적용 뒤, 순회 단계 앞마다 확인(7곳), 대안 없음 메모 안 남김, finally end', ia > 0 && ib > ia && (er.match(/if \(bud\.over\(\)\) return (capOut\(\)|null);/g) || []).length === 7 && /\} finally \{ bud\.end\(\); \}/.test(er) && !/capOut[^\n]*none: true/.test(er)); }
   // 실제 계획 파일(읽기만): SSP0005 가 있으면 후보가 나오는지
   const real = path.join(ROOT, 'Doc', 'verify', 'SSP0005', 'cond_plan.json');
   if (fs.existsSync(real)) { process.env.COND_PLAN_FILE = real; c = load(); const rp = c.loadPlan(); const rs = c.planSheet(rp, ['Shipment Working Day']); const rc = c.planCands(rs, 2); const rz = c.planZero(rp, rs, rs && rs.user || '', Date.parse(String(rp.at).replace(' ', 'T')) + 60_000);
     console.log(`  SSP0005 실제 계획: minRows 2 후보 ${rc.map(x => `${x.id}:${x.rows}행:${x.steps.map(s => s.code || s.years).join('+')}`).join(', ')} · 0행 후보 ${rz.size}개`);
-    chk('SSP0005 실제 계획 minRows 2 후보 있음, 0행 후보 있음', rc.length > 0 && rz.size > 0); }
+    chk('SSP0005 실제 계획 minRows 2 후보 있음, 0행 후보 있음', rc.length > 0 && rz.size > 0);
+    const un = Object.values(rp.sheets).reduce((a, s) => a + (s.unmeasured || 0), 0);
+    console.log(`  SSP0005 실제 계획: 미측정 ${un}건 · 계획 밖 순회 상한 ${c.planComplete(rp) ? '60초' : '없음'}`);
+    chk('SSP0005 실제 계획 미측정 수와 상한 판정이 맞음', c.planComplete(rp) === (un === 0)); }
   fs.rmSync(dir, { recursive: true, force: true }); console.log(fail ? `SOME FAIL ${fail}` : 'ALL PASS'); process.exit(fail ? 1 : 0);
 };
 run().catch(e => { console.log('FAIL 예외', e && e.stack || e); process.exit(1); });

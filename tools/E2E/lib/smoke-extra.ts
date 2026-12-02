@@ -11,7 +11,8 @@
 //  결과는 test.info().annotations 에 cond:/common: 한 줄씩 + condsum:/commonsum: 요약(report.js · recon.js 가 대조표 열로 집계)
 import { multiState, setMulti } from './multisel';
 import { findMemo, noteZero, saveMemo, serverZero, zeroSet, type CondMemo } from './condmemo';
-import { hasZeroReq, loadPlan, planCands, planSheet, planZero, reqCands, reqIndex, tryPlan, zeroReq, type PlanStep } from './condplan';  // 2026-12-02 20261202070652_SELF 조회조건 계획
+import { divOrder, hasZeroReq, loadPlan, planCands, planSheet, planZero, reqCands, reqIndex, tryPlan, zeroReq, type PlanStep } from './condplan';  // 2026-12-02 20261202070652_SELF 조회조건 계획
+import { SWEEP_CAP_TAG, sweepBudget } from './condplan';  // 2026-12-02 20261202070655_SELF_2 계획 밖 순회 상한
 import * as fs from 'node:fs';
 import type { Locator, TestInfo } from '@playwright/test';
 import type { Nscm, ProcCall } from './nscm';
@@ -729,13 +730,16 @@ export async function findRowAcrossDivisions(nscm: Nscm, pick: () => Promise<num
   await combo.click({ timeout: 3_000 }).catch(() => undefined);
   const opts = await p.getByRole('option').allInnerTexts().catch(() => [] as string[]);
   await p.keyboard.press('Escape').catch(() => undefined);
-  const codes = [...new Set(opts.map(o => (o.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z0-9_]/g, '')).filter(c => c && !/^all$/i.test(c)))];
+  const codes0 = [...new Set(opts.map(o => (o.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z0-9_]/g, '')).filter(c => c && !/^all$/i.test(c)))];
+  // 2026-12-02 20261202070652_SELF_2: 조회조건 계획(cond_plan.json by_div)에서 행이 있는 Division 을 먼저(행 많은 순), 계획 0행 Division 은 끝으로. 후보는 빼지 않는다. 계획 파일이 없으면 화면 순서 그대로
+  const dor = divOrder(planSheet(loadPlan(), ls.sheets), codes0); const codes = dor.codes;
   for (const code of codes) {
     const cand = `div:${code}:0`; if (zero.has(cand)) { tried.push(`Div ${code}:0행(앞 시험)`); continue; }
     if (!(await nscm.setDivision(code).catch(() => false))) { tried.push(`Div ${code}:선택 실패`); continue; }
     const { n, b0 } = await query(); if (candZero(nscm, b0, n)) noteZero(mKey, cand, nscm.curUser);
-    const r = n > 0 ? await pick() : -1; tried.push(`Div ${code}:${n}행${r >= 0 ? `·r${r}` : '·해당 행 없음'}`);
-    if (r >= 0) { const via = `Division '${code}' 순회(${tried.join(' · ')})`; saveMemo(mKey, { via: via.slice(0, 300), div: code }); return { row: r, via }; }
+    const pl = dor.planned.includes(code) ? `(계획 ${dor.rows[code]}행)` : '';
+    const r = n > 0 ? await pick() : -1; tried.push(`Div ${code}${pl}:${n}행${r >= 0 ? `·r${r}` : '·해당 행 없음'}`);
+    if (r >= 0) { const via = `Division '${code}' ${pl ? '조회조건 계획 순서' : '순회'}(${tried.join(' · ')})`; saveMemo(mKey, { via: via.slice(0, 300), div: code }); return { row: r, via }; }
   }
   return { row: -1, via: `Division 후보 ${codes.length}개 순회 · ${tried.join(' · ') || '시도 없음'}` };
 }
@@ -758,6 +762,8 @@ export async function sweepCondCombos(nscm: Nscm, minRows = 1, tried: string[] =
     return out;
   }).catch(() => [] as string[]);
   const before = [...nscm.requiredFilled];
+  // 2026-12-02 20261202070655_SELF_2: 조건 계획을 다 잰 화면(미측정 0)만 시험당 계획 밖 순회 60초. 넘으면 tried 에 표시를 남기고 null(호출부가 미검증으로 남김). 계획 없음, 미측정 있음 = 상한 없음
+  const bud = sweepBudget(nscm, loadPlan());
   // 2026-12-02 20261202011202_SELF_2(R333): 단독 호출(memo 없음)은 화면, 시트, Division 별로 남긴다. ensureRows 안의 호출은 종전처럼 ensureRows 가 남긴다
   let save: ((m: CondMemo) => void) | null = null; let noteOk = true;
   try {
@@ -784,6 +790,7 @@ export async function sweepCondCombos(nscm: Nscm, minRows = 1, tried: string[] =
       if (memo?.pz && hasZeroReq(memo.pz.zero, label)) { const tx = reqCands(await condOptTexts(nscm, label)); pzTexts = tx.length ? tx : null; }
       for (let idx = 0; idx < 20; idx++) {  // 2026-12-01: 8 → 20(SSP0005 Company 후보 14개 중 앞 8개는 최대 1행이라 2행, 3행이 필요한 시험이 조건을 찾지 못함)
         if (pzTexts && idx >= pzTexts.length) break;
+        if (bud.over()) { tried.push(`${SWEEP_CAP_TAG} ${label} ${idx + 1}번째부터 순회 안 함`); return null; }
         if (pzTexts && memo?.pz && zeroReq(memo.pz.zero, label, pzTexts[idx], memo.pz.sh)) { tried.push(`${label} '${pzTexts[idx].slice(0, 30)}':0행(조회조건 계획)`); continue; }
         const cand = `req:${label}:${idx}`; if (memo?.zero.has(cand)) { tried.push(`${label} ${idx + 1}번째:0행(앞 시험)`); continue; }
         const note = await nscm.fillRequired(label, idx).catch(() => '');
@@ -800,6 +807,7 @@ export async function sweepCondCombos(nscm: Nscm, minRows = 1, tried: string[] =
     }
   } finally {
     nscm.requiredFilled.splice(0, nscm.requiredFilled.length, ...before);  // 필수 칸 목록(③ 단계 대상)을 바꾸지 않는다
+    bud.end();
   }
   return null;
 }
@@ -899,9 +907,15 @@ export async function ensureRows(nscm: Nscm, maxDiv = 3, key = 'default', minRow
     } }
   const pZero = pzOk ? planZero(plan, psh, nscm.curUser) : new Set<string>();
   const zero = new Set([...zeroSet(mKeys, nscm.curUser), ...[...pZero].filter(z => z.startsWith('div:'))]);
+  // 2026-12-02 20261202070655_SELF_2: 조건 계획을 다 잰 화면(미측정 0)만 아래 계획 밖 순회를 시험당 60초로 막는다. 넘으면 메모(대안 없음)를 남기지 않고 행 수 미달로 돌려준다(미검증).
+  //   계획이 없거나 미측정이 있으면 bud.over() 가 늘 false 라 종전 순회와 같다
+  const bud = sweepBudget(nscm, plan);
+  const capOut = () => ({ rows, via: `${SWEEP_CAP_TAG} 기본 조회 ${minRows > 1 ? `${minRows}행 미만` : '0행'} · 남은 후보 미측정 · 시도 ${tried.join(' · ') || '없음'}` });
+  try {
   // ⓪ 2026-11-17 시트별 데이터 조건(Doc/verify/<ID>/sheet_data_cond.json · tools/Harness/verify/sheet_data_cond.py 가 조회 SP 재실행으로 센 결과):
   //    이 시트에서 행이 나온 Division 을 먼저 시도한다(SCP0104 SOP_ELTR·SOP_ASSEMBLY = 81_HG·81_ST 에만 행)
   for (const code of sheetDataDivs(key.split('|')[0] === 'default' ? (process.env.VERIFY_ID || nscm.curMenu || '') : key.split('|')[0], curSheet)) {
+    if (bud.over()) return capOut();
     if (!(await nscm.setDivision(code).catch(() => false))) { tried.push(`데이터 조건 Div ${code}:선택 실패`); continue; }
     rows = await searchCount(); tried.push(`데이터 조건 Div ${code}:${rows}행`);
     if (rows >= minRows) { const via = `시트 데이터 조건 Division '${code}' 조회(sheet_data_cond.json · ${tried.join(' · ')})`; setMemo(key, { via, div: code }); return { rows, via }; }
@@ -923,6 +937,7 @@ export async function ensureRows(nscm: Nscm, maxDiv = 3, key = 'default', minRow
       for (const o of opts) {
         const code = (o.trim().split(/\s+/)[0] || '').replace(/[^A-Za-z0-9_]/g, '');
         if (!code || /^all$/i.test(code) || /^\s*(select\s*)?all\s*$|^\s*전체/i.test(o)) continue;  // T792 'SELECT ALL' 은 후보가 아님(종전 Div SELECT 로 셌음)
+        if (bud.over()) return null;  // 20261202070655_SELF_2 계획 밖 순회 60초(호출부가 capOut)
         const cand = `div:${code}:${wd}`; if (zero.has(cand)) { tried.push(`Div ${code}${wd ? '+기간' : ''}:0행(앞 시험)`); continue; }
         if (!(await nscm.setDivision(code))) continue;
         if (wd) await widenAll(wd);  // Division 변경이 기간을 기본값으로 되돌리는 화면(C1 연쇄) — 확대 기간 재적용(2026-10-31 SCP0041 r7)
@@ -938,21 +953,26 @@ export async function ensureRows(nscm: Nscm, maxDiv = 3, key = 'default', minRow
   const divWas = divItem ? await multiState(p, divItem).catch(() => null) : null;
   { const r0 = await divSweep(0); if (r0) return r0; }
   if (divItem && divWas) await setMulti(p, divItem, divWas).catch(() => false);
+  if (bud.over()) return capOut();
   // ②' 2026-11-20 T475(SSP0005 Company 기본값 AA00 = SSP_MST_SHIP_CALENDAR 0행 · 데이터는 HQ00 등 8개 Company): Division·기간 외 단일 선택 조회조건 후보 순회.
   //    기간 확대 전에 한다(기간을 넓히면 일자 피벗 화면이 컬럼 한도에 걸린다 — 위 ② 주석)
   { const r2 = await sweepCondCombos(nscm, minRows, tried, pZero.size ? { key, zero, pz: { zero: pZero, sh: psh } } : { key, zero }); if (r2) { setMemo(key, { via: r2.via, req: r2.req }); return { rows: r2.rows, via: r2.via }; } }
+  if (bud.over()) return capOut();
   // ① 모든 기간 칸의 시작을 2년 → 5년 앞으로(현재 Division 유지)
   let widened = 0;
   for (const years of [2, 5]) {
+    if (bud.over()) return capOut();
     const did = await widenAll(years).catch(() => [] as string[]);
     if (!did.length) break;
     widened = years; rows = await searchCount(); tried.push(`기간 ${years}년 확대(${did.join(',')}~):${rows}행`);
     if (rows >= minRows) { const via = `기간 ${years}년 확대 대안 조회(${tried.join(' · ')})`; setMemo(key, { via, years }); return { rows, via }; }
   }
   { const r1 = widened ? await divSweep(widened) : null; if (r1) return r1; }
+  if (bud.over()) return capOut();
   // ③ 2026-11-06 T59: 필수 조회조건을 search() 가 첫 후보로 채웠는데 0행 — 같은 칸의 다음 화면 후보 2개(다중선택이면 추가 체크)
   for (const label of [...nscm.requiredFilled]) {
     for (const idx of [1, 2]) {
+      if (bud.over()) return capOut();
       const note = await nscm.fillRequired(label, idx).catch(() => '');
       if (!note.startsWith('선택')) break;
       rows = await searchCount(); tried.push(`필수 ${label} ${idx + 1}번째 후보:${rows}행`);
@@ -967,6 +987,7 @@ export async function ensureRows(nscm: Nscm, maxDiv = 3, key = 'default', minRow
   //   (SCP0028 11-19 05:27Z 'E4·B3·B4·G4' 테스트가 입력 팝업의 From Site 필수 알림 중 '대안 없음'을 메모 → 뒤 '문서 시나리오' 7행이 재시도 생략)
   if (beOk && tried.length && !(nscm.serverErrors || []).length) ENSURE_MEMO.set(key, { via, none: true });
   return { rows, via: beOk ? via : `${via} · [BE 응답 없음] BE 포트 닫힘, 메모하지 않음(재실행 대상)` };
+  } finally { bud.end(); }  // 20261202070655_SELF_2 계획 밖 순회 시간 누적
 }
 
 /** 화면 안 탭(시트) 클릭 — role=tab → button → 텍스트 순. 전환 못 하면 false(측정 경로 없음 → 호출부가 ERROR) */

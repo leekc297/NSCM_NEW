@@ -84,6 +84,7 @@ export const MailReceiverPanel = ({
             labelAlign='right'
             render={() => (
               <InputField
+                allowHangul
                 value={receiverSearchParams.dept}
                 onChange={event => setReceiverSearchParams({ dept: event.target.value })}
               />
@@ -94,6 +95,7 @@ export const MailReceiverPanel = ({
             labelAlign='right'
             render={() => (
               <InputField
+                allowHangul
                 value={receiverSearchParams.user}
                 onChange={event => setReceiverSearchParams({ user: event.target.value })}
               />

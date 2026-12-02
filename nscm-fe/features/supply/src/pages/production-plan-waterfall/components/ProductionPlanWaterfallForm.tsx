@@ -5,7 +5,7 @@ import type { ComboResponse } from '@foundation/models';
 import commonStyles from '@foundation/styles/common-styles.module.scss';
 import { CustomDropdown, SearchArea } from '@shared/components';
 import { useTabComboQueries, useTabLookupQueries } from '@shared/hooks';
-import { Button, FormItem, InputField } from '@shared/lges';
+import { Button, Checkbox, FormItem, InputField } from '@shared/lges';
 import { FunctionSearchIcon } from '@shared/lges-icons';
 import { Grid } from '@shared/mui';
 import { confirmIfDirtyKey, tabDirtyKey, useMessageStore, useTabid } from '@shared/stores';
@@ -50,6 +50,7 @@ export const ProductionPlanWaterfallForm = ({ onSearch, onModelSearch, onNickNam
 
   const sc = useProductionPlanWaterfallStore(s => s.searchParams);
   const set = useProductionPlanWaterfallStore(s => s.setSearchParams);
+  const setChkAll = useProductionPlanWaterfallStore(s => s.setChkAll);
   const setDivision = useProductionPlanWaterfallStore(s => s.setDivision);
   const setOperationGroup = useProductionPlanWaterfallStore(s => s.setOperationGroup);
   const setVersions = useProductionPlanWaterfallStore(s => s.setVersions);
@@ -339,12 +340,8 @@ export const ProductionPlanWaterfallForm = ({ onSearch, onModelSearch, onNickNam
             v => set({ electrodeTypes: v }),
             !isEe
           )}
-        </>
-      }
-      extraConditions={
-        <>
-          {/* [4] Period — 기간·집계 그룹. 표준 2줄(상시 8필드) 초과분이라 접기 영역에 배치(설계 02 §231 /
-              01 §3 근거). 주의: Period 는 필수값이나 Version 선택 시 자동 산정되어 접힌 상태로도 조회 가능. */}
+          {/* [4] Period — 기간·집계 그룹. 접기 없이 3단으로 상시 노출한다(사용자 지시 2026-11-27 —
+              종전 2단+extraConditions 접기 결정을 뒤집음). Version 선택 시 자동 산정된다. */}
           <PeriodField
             gridSize={3}
             start={sc.fromYyyymmdd}
@@ -357,9 +354,22 @@ export const ProductionPlanWaterfallForm = ({ onSearch, onModelSearch, onNickNam
           {single(t(LBL.BUCKET, '_Bucket'), sc.bucket, bucketOptions, v =>
             setBucket(v as BUCKET_TYPE)
           )}
-          {/* [5] Sum·All·Gap 체크박스는 그리드 건수 오른쪽(SubTitle afterCount)으로 이동(사용자 지시 2026-11-18,
-              SCP0013 동형). All 토글의 그리드 비움(재조회 요구)은 setChkAll 그대로 유지. */}
-
+          {/* [5] All·Gap 체크박스 — 조회영역으로 이동(사용자 지시 2026-11-27, 종전 afterCount 에서 전환).
+              All 토글의 그리드 비움(재조회 요구)은 setChkAll 그대로 유지. Sum 은 그리드 건수 옆(afterCount) 유지. */}
+          <Grid size={3}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, height: 32 }}>
+              <Checkbox
+                labelText={t(LBL.ALL, '_All')}
+                checked={sc.chkAll}
+                onChange={checked => setChkAll(checked)}
+              />
+              <Checkbox
+                labelText={t(LBL.GAP, '_Gap')}
+                checked={sc.chkGap}
+                onChange={checked => set({ chkGap: checked })}
+              />
+            </div>
+          </Grid>
           {/* [5] UOM(조건부) — AS-IS RefreshUOM: EE Division + OperationGroup='E' 일 때만 노출(lciUOM.Visibility).
               clbUOM(CheckedListBox 단일선택) → single 콤보. 선택값은 조회결과 UOM 컬럼 클라 필터(ApplyUOM, 재조회 없음). */}
           {uomVisible &&

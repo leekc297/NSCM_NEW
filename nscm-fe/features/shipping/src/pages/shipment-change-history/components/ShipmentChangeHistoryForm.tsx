@@ -220,23 +220,28 @@ export const ShipmentChangeHistoryForm = ({ onSearch, onOpenModelPopup }: Props)
             />
           </Grid>
 
-          {/* Current (체크박스 — design 02 §1 #11 / 03 §3 SetCheckRow. 그리드 행표시 토글, 서버 재조회 없음). LBL01065.
-              조회 조건이 아니라 표시 토글(체크=LAST_SEQ='C' 현재값 행만, 해제=전행). AS-IS 는 1번째 줄 Incoterms 뒤
-              맨 오른쪽에 위치 — 그 순서에 맞춰 Incoterms 바로 뒤(5번째 칸, Div 아래 열)로 배치(사용자 지시 2026-11-02).
-              정렬: 공통 라벨 열(140px)을 모사해 '☐ Current' 를 라벨 열 안에서 우측 정렬 → 'Current' 글자가 윗줄 'Div'
-              라벨과 같은 x 에서 끝난다(사용자 지시 2026-11-02 "들여쓰기 더, Div 아래 정렬"). 체크박스는 라벨 왼쪽으로
-              돌출(박스 앞·라벨 뒤 = AS-IS 캡션 우측 모양 유지). styles.currentField/currentLabelSlot 참조. */}
+          {/* Confirm ID (텍스트 콤마 다중 — design 02 §1 #10). LBL01063.
+              조회조건 5번째 칸(Incoterms 뒤, 종전 Current 자리)으로 이동(사용자 지시 2026-12-01). */}
           <Grid size={3}>
-            <div className={styles.currentField}>
-              <div className={styles.currentLabelSlot}>
-                <Checkbox
-                  labelText={t(LBL.CURRENT, '_Current')}
+            <FormItem
+              className={commonStyles.formItem}
+              label={t(LBL.CONFIRM_ID, '_Confirm ID')}
+              labelAlign='right'
+              render={() => (
+                <InputField
+                  fullWidth
                   disabled={noDivisionAuth}
-                  checked={sc.chkCurrent}
-                  onChange={checked => set({ chkCurrent: checked })}
+                  value={sc.confirmId}
+                  inputProps={{
+                    onPaste: createMultilinePasteHandler(
+                      () => sc.confirmId,
+                      next => set({ confirmId: next }),
+                    ),
+                  }}
+                  onChange={e => set({ confirmId: e.target.value })}
                 />
-              </div>
-            </div>
+              )}
+            />
           </Grid>
 
           {/* Shipment Date (기간 range — design 02 §1 #6 / §4. 기본 1개월은 page 가 mount 시 세팅).
@@ -350,32 +355,8 @@ export const ShipmentChangeHistoryForm = ({ onSearch, onOpenModelPopup }: Props)
       }
       extraConditions={
         <>
-          {/* Confirm ID (텍스트 콤마 다중 — design 02 §1 #10). LBL01063. */}
-          <Grid size={3}>
-            <FormItem
-              className={commonStyles.formItem}
-              label={t(LBL.CONFIRM_ID, '_Confirm ID')}
-              labelAlign='right'
-              render={() => (
-                <InputField
-                  fullWidth
-                  disabled={noDivisionAuth}
-                  value={sc.confirmId}
-                  inputProps={{
-                    onPaste: createMultilinePasteHandler(
-                      () => sc.confirmId,
-                      next => set({ confirmId: next }),
-                    ),
-                  }}
-                  onChange={e => set({ confirmId: e.target.value })}
-                />
-              )}
-            />
-          </Grid>
-
-          {/* Trans Mode (다중, ssp0019_TransportMode_SCP — design 02 §1 #5). AS-IS 는 조회조건 맨 끝(Confirm ID
-              뒤, 2번째 줄 우측)에 위치 — 그 순서에 맞춰 조회조건 마지막으로 이동(사용자 지시 2026-11-02).
-              라벨 LBL01221('TransportMode', KO/EN/CN 전건 등록) — AS-IS 표시문구 일치(사용자 지시 2026-11-02). */}
+          {/* Trans Mode (다중, ssp0019_TransportMode_SCP — design 02 §1 #5). LBL01221('TransportMode',
+              KO/EN/CN 전건 등록, AS-IS 표시문구 일치). extra 영역 첫 칸(종전 Confirm ID 자리)으로 이동(사용자 지시 2026-12-01). */}
           <Grid size={3}>
             <FormItem
               className={commonStyles.formItem}
@@ -393,6 +374,18 @@ export const ShipmentChangeHistoryForm = ({ onSearch, onOpenModelPopup }: Props)
                   onChange={(_, picked) => set({ transModes: splitMulti(picked) })}
                 />
               )}
+            />
+          </Grid>
+
+          {/* Current (체크박스 — design 02 §1 #11 / 03 §3 SetCheckRow. 그리드 행표시 토글, 서버 재조회 없음). LBL01065.
+              조회 조건이 아니라 표시 토글(체크=LAST_SEQ='C' 현재값 행만, 해제=전행). extra 영역 끝(종전 Trans Mode
+              자리). 일반 체크박스 — 특수 정렬 래퍼(currentField/currentLabelSlot) 제거(사용자 지시 2026-12-01). */}
+          <Grid size={3}>
+            <Checkbox
+              labelText={t(LBL.CURRENT, '_Current')}
+              disabled={noDivisionAuth}
+              checked={sc.chkCurrent}
+              onChange={checked => set({ chkCurrent: checked })}
             />
           </Grid>
         </>

@@ -10,6 +10,7 @@
 //     · p_as_from_site L2262  : ',' → '^' 치환.
 //   SP body 실측: 모든 IN(P_CREATED_BY 포함)을 '^' split → row 별 처리. 단일값 P_BUCKET 도 split 후 첫 토큰.
 //   BE call-proc 경로(getRetrieveParam)는 createdBy 미주입 → ^delim 다건 유지 (collapse 없음).
+import { PRDN_CTRY_MEASURE } from './mkt-fcst-01.cell';
 import { dynKindOf, thisWeekMondayYmd } from './mkt-fcst-01.editLock';
 
 // [DMF0003_01] Prod. Country · Option 칸 — 기존 행에서 이 둘만 바꿔도 저장해야 한다(사용자 결정 2026-11-06).
@@ -214,12 +215,13 @@ export const buildSavePayload = (
   };
 };
 
-// [DMF0003_01] Prod. Country · Option 필수 (요건 14) — 저장 프로시저 검사와 같은 대상을 화면에서 먼저 막는다.
-//   대상 = 82 의 MKT FCST[R+P] 저장 행 중 수량이 0 이 아닌 행(프로시저는 룩업 DMF0003_01_PRDN_CTRY_RULE
-//   ATTRIBUTE4 = Y 사업부를 본다 — 지금 82 한 줄. 이 화면은 82 만 입력한다, 사용자 결정 2026-11-06).
+// [DMF0003_01] Prod. Country · Option 필수 (요건 14) — 2026-11-27 요청으로 화면 검사를 되살렸다.
+//   저장 프로시저의 같은 검사는 2026-11-26 주석 처리돼 있어, 지금은 이 화면 검사만 막는다.
+//   칸 설정 입력 구분(IM/M)은 이 화면에서 검사에 쓰이지 않는다(공용 useSaveWithValidation 미사용).
+//   대상 = 82 의 MKT FCST[R+P] 저장 행 중 수량이 0 이 아닌 행. 다른 Measure 는 99 · N/A 가 자동으로 들어간다.
 //   보낼 행(unfold) 기준으로 보므로 프로시저가 받는 것과 정확히 같은 행을 검사한다.
 const PRDN_CTRY_REQUIRED_DIVISION = '82';
-const PRDN_CTRY_REQUIRED_MEASURE = 'MKT_FCST_RP';
+const PRDN_CTRY_REQUIRED_MEASURE = PRDN_CTRY_MEASURE; // 화면 편집 허용 Measure 와 같은 값(mkt-fcst-01.cell)
 
 export const findMissingPrdnCtry = (
   rows: SaveUnfoldRow[]

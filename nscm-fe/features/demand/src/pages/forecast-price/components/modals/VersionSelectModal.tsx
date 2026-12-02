@@ -296,6 +296,7 @@ export const VersionSelectModal = ({
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setSearchParams({ description: e.target.value })}
                       />

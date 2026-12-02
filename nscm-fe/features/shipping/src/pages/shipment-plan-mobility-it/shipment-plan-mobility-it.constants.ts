@@ -342,4 +342,11 @@ export const MSG_ERP = {
   ISSUE: 'MSG01208', // AS-IS MSG00197 — RtFlag 'E'/'S_E', {0}=ReErrorMsg
   SYSTEM_ERROR: 'MSG01215', // AS-IS MSG00204 — RtFlag 'F', {0}=Request No
   PI_FAIL: 'MSG01309', // AS-IS MSG00306 — RtFlag 'C_E'
+  // AS-IS chkERPIFBlockYn(SSP0015.cs L7376) — FUNCTION_BLOCK 룩업의 중단기간 안이면 하단 저장 차단.
+  //   AS-IS MSG00267({0}=PERIOD) 의 TO-BE 등가(자매 SSP0060·0021·0023·0200 과 같은 메시지).
+  BLOCK_PERIOD: 'MSG01275',
 } as const;
+
+// ERP 중단기간 판정 콤보 — AS-IS Data_SCP.Common(SSPBlockCheckIF, false, "SSP0015"). segment1 = 화면 ID.
+//   반환 BLOCK_YN('Y' = 지금 중단기간 안)·PERIOD('시작 ~ 끝'). 자매 화면과 같은 콤보.
+export const ERP_BLOCK_COMBO = 'SSPBlockCheckIF_SCP';

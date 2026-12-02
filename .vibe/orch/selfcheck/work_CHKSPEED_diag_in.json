@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02 06:50:56",
+ "at": "2026-12-02 10:05:07",
  "area": {
   "area": "CHKSPEED",
   "name": "CheckList 속도 저하",
@@ -11,183 +11,92 @@
   "note": "2026-11-30 사용자 지시 '탐지기 넣기'. 종전: CheckList 시간 목적(목적 원장)만 봄, VMO 개선안 20261130092536_SELF",
   "since": "2026-11-30 09:55"
  },
- "scanAt": "2026-12-02 01:10:37",
+ "scanAt": "2026-12-02 09:12:10",
  "totals": {
   "P1": 3,
   "P2": 1,
   "P3": 3,
-  "P5": 3,
-  "P6": 1
+  "P5": 1,
+  "P6": 1,
+  "P8": 3
  },
  "ignored": {
-  "마지막 전체 실행이 10일보다 앞": 24
+  "마지막 전체 실행이 10일보다 앞": 24,
+  "입장 대기(admit) 초": 1096
  },
  "items": [
   {
-   "key": "P6|SSP0005|26-12-01 20:09|serial",
-   "what": "차례로 돈 읽기 시험: SSP0005 차례 시험 중 쓰기 요청 없던 시험 17개 106.9분",
-   "kind": "P6",
-   "count": 6414,
+   "key": "P8|SSP0005|26-12-01 20:09|cond",
+   "what": "조회조건 순회: SSP0005 조회조건 순회 대기 20468초, 조회 712회(앞 중앙값 111회), 빠짐 15건",
+   "kind": "P8",
+   "count": 20468,
    "screens": [
     "SSP0005"
    ],
    "run_at": "2026-12-01 20:09:04",
    "refs": [
-    "Doc/verify/SSP0005/e2e_test_kind.jsonl",
-    "Doc/verify/SSP0005/_test_timing.jsonl"
+    "Doc/verify/SSP0005/_test_timing.jsonl",
+    "Doc/verify/SSP0005/cond_plan.json"
    ],
    "samples": [
-    "CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정 903초",
-    "Sort(F3)·Filter(F4) 버튼·단축키(K1) — 정렬 3단 토글·필터 UI·적용 602초",
-    "그리드 조작(K3) — Ctrl+클릭 다중선택·헤더 클릭 열 선택·Copy(Ctrl+C·우 602초",
-    "문서 시나리오 2/4 519초",
-    "병합 셀 입력·Delete·원값 복원(H3·F5·D1·F3) 422초",
-    "Excel 다운로드 내용(H7) 422초",
-    "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3) 382초",
-    "합계 값(A3) 303초"
-   ]
+    "조회 712회(앞 5회 중앙값 111회), cond_plan.json 있음, 빠짐 15건",
+    "SSP0005 저장 세부(F1·F6) — 컬럼별 왕복·0 값 저장 rows 1108초 합 1108초",
+    "SSP0005 CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정 rows 772초 합 772초",
+    "SSP0005 Insert — 그룹 차단 · Sort 유지 · 선택 행 위 · 병합 그룹 위 rows 661초 합 661초",
+    "SSP0005 W4c 정밀 판정 — 판정필요 해소 rows 658초 합 658초",
+    "SSP0005 Division 컬럼(A5) rows 608초 합 608초",
+    "SSP0005 Division별 조회 오류·콤보 이름(F4·A2) rows 602초 합 602초",
+    "SSP0005 CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정 rows 570초 합 570초"
+   ],
+   "cond_plan": true,
+   "wait_drop": 15
   },
   {
-   "key": "P1|SCP0028|26-12-01 20:09|diff_verify.py",
-   "what": "단계 증가: SCP0028 diff diff_verify.py 24.4분 (앞 5회 중앙값 6.5분)",
-   "kind": "P1",
-   "count": 1071,
+   "key": "P8|DMF0042|26-11-26 17:39|cond",
+   "what": "조회조건 순회: DMF0042 조회조건 순회 대기 3643초, 조회 403회, 빠짐 6건",
+   "kind": "P8",
+   "count": 3643,
+   "screens": [
+    "DMF0042"
+   ],
+   "run_at": "2026-11-26 17:39:50",
+   "refs": [
+    "Doc/verify/DMF0042/_test_timing.jsonl"
+   ],
+   "samples": [
+    "조회 403회(앞 실행 기록 없음), cond_plan.json 없음, 빠짐 6건",
+    "DMF0042 계정 순회 — 메뉴 트리 · 직접 접근 · Div 후보·자동 선택 · 조회 전 버튼 · 행 rows 1016초 합 1016초",
+    "DMF0042 Division 컬럼(A5) rows 534초 합 534초",
+    "DMF0042 그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 rows 482초 합 482초",
+    "DMF0042 Division별 조회 오류·콤보 이름(F4·A2) rows 421초 합 421초",
+    "DMF0042 @eg-popup MAIN DMF0042 #6 SCM0002_ProjectbyDivisio rows 236초 합 236초",
+    "DMF0042 @eg-popup PICK DMF0042 #6 SCM0002_ProjectbyDivisio rows 212초 합 212초",
+    "DMF0042 @eg-popup MAIN DMF0042 #7 SCM0002_ProjectbyDivisio rows 178초 합 178초"
+   ],
+   "cond_plan": false,
+   "wait_drop": 6
+  },
+  {
+   "key": "P8|SCP0028|26-12-01 20:09|cond",
+   "what": "조회조건 순회: SCP0028 조회조건 순회 대기 392초, 조회 194회(앞 중앙값 185회)",
+   "kind": "P8",
+   "count": 392,
    "screens": [
     "SCP0028"
    ],
    "run_at": "2026-12-01 20:09:04",
    "refs": [
-    "Doc/verify/SCP0028/_timing.csv 2026-12-01 20:09:04"
+    "Doc/verify/SCP0028/_test_timing.jsonl"
    ],
    "samples": [
-    "2026-11-20 20:46:20 390초",
-    "2026-11-20 22:16:59 392초",
-    "2026-11-20 23:48:17 391초",
-    "2026-11-21 01:01:39 394초",
-    "2026-11-25 00:56:02 48초"
-   ]
-  },
-  {
-   "key": "P5|SCP0028|26-12-01 20:09|gap",
-   "what": "도구 밖 빈 시간: SCP0028 기록 없는 구간 합 1037초",
-   "kind": "P5",
-   "count": 1037,
-   "screens": [
-    "SCP0028"
+    "조회 194회(앞 5회 중앙값 185회), cond_plan.json 없음",
+    "SCP0028 Division별 조회 오류·콤보 이름(F4·A2) rows 121초 합 121초",
+    "SCP0028 버튼 경로 메시지·모달 조건(E4·B3·B4·G4) noResp 120초 합 120초",
+    "SCP0028 필터 항목·연속 조회 본문(K1·G6) rows 90초 합 90초",
+    "SCP0028 @eg-popup PICK SCP0028 #2 SCM0002_ItembyDivisionPo rows 60초 합 60초"
    ],
-   "run_at": "2026-12-01 20:09:04",
-   "refs": [
-    "Doc/verify/SCP0028/_timing.csv 2026-12-01 20:09:04",
-    ".vibe/logs(같은 시각 실행 로그)"
-   ],
-   "samples": [
-    "mapping_trace.py → e2e_shard (E2E 나눠 실행) 1037초"
-   ]
-  },
-  {
-   "key": "P1|SSP0005|26-12-01 20:09|eg_chain.py",
-   "what": "단계 증가: SSP0005 eg eg_chain.py 21.2분 (앞 5회 중앙값 11.1분)",
-   "kind": "P1",
-   "count": 609,
-   "screens": [
-    "SSP0005"
-   ],
-   "run_at": "2026-12-01 20:09:04",
-   "refs": [
-    "Doc/verify/SSP0005/_timing.csv 2026-12-01 20:09:04"
-   ],
-   "samples": [
-    "2026-11-10 10:24:57 654초",
-    "2026-11-12 06:24:21 656초",
-    "2026-11-13 04:30:06 665초",
-    "2026-11-14 19:46:41 696초",
-    "2026-11-20 06:07:32 698초"
-   ]
-  },
-  {
-   "key": "P1|SSP0014|26-12-01 20:09|diff_verify.py",
-   "what": "단계 증가: SSP0014 diff diff_verify.py 4.4분 (앞 5회 중앙값 0.3분)",
-   "kind": "P1",
-   "count": 246,
-   "screens": [
-    "SSP0014"
-   ],
-   "run_at": "2026-12-01 20:09:04",
-   "refs": [
-    "Doc/verify/SSP0014/_timing.csv 2026-12-01 20:09:04"
-   ],
-   "samples": [
-    "2026-11-13 07:23:48 325초",
-    "2026-11-14 20:11:45 19초",
-    "2026-11-19 13:49:48 14초",
-    "2026-11-20 06:07:32 18초",
-    "2026-11-20 08:38:17 26초"
-   ]
-  },
-  {
-   "key": "P5|SSP0014|26-12-01 20:09|gap",
-   "what": "도구 밖 빈 시간: SSP0014 기록 없는 구간 합 70초",
-   "kind": "P5",
-   "count": 70,
-   "screens": [
-    "SSP0014"
-   ],
-   "run_at": "2026-12-01 20:09:04",
-   "refs": [
-    "Doc/verify/SSP0014/_timing.csv 2026-12-01 20:09:04",
-    ".vibe/logs(같은 시각 실행 로그)"
-   ],
-   "samples": [
-    "mapping_trace.py → e2e_shard (E2E 나눠 실행) 70초"
-   ]
-  },
-  {
-   "key": "P3|SSP0014|26-12-01 20:09|workers",
-   "what": "작업자를 못 늘림: SSP0014 최대 작업자 2/10, 유지 58회(메모리 58, CPU 0)",
-   "kind": "P3",
-   "count": 58,
-   "screens": [
-    "SSP0014"
-   ],
-   "run_at": "2026-12-01 20:09:04",
-   "refs": [
-    "Doc/verify/SSP0014/run_timing.json",
-    "Doc/verify/SSP0014/e2e/load_samples.csv"
-   ],
-   "samples": [
-    "cpu 최소 21.3 중앙 39.8 최대 66.6",
-    "mem_free_mb 최소 585 중앙 1944 최대 3614",
-    "claude_mb 최소 1792 중앙 2115 최대 2179",
-    "node_mb 최소 3664 중앙 5227 최대 6691",
-    "browser_mb 최소 7453 중앙 9771 최대 11782",
-    "java_mb 최소 1444 중앙 1628 최대 1909",
-    "작업자 1개당 MB 3468(node 1422, 브라우저 2046, 작업자 2개 행 9개, 기준 2026-12-01 20:16:02)",
-    "4종 밖 사용 MB 중앙 11600 최대 14257(총 32327), 상위 프로그램 중앙 MB Code 3255, svchost 1400, pwsh 508, sqldeveloper64W 725, tail 404"
-   ]
-  },
-  {
-   "key": "P3|SCP0028|26-12-01 20:09|workers",
-   "what": "작업자를 못 늘림: SCP0028 최대 작업자 3/10, 유지 34회(메모리 32, CPU 6)",
-   "kind": "P3",
-   "count": 34,
-   "screens": [
-    "SCP0028"
-   ],
-   "run_at": "2026-12-01 20:09:04",
-   "refs": [
-    "Doc/verify/SCP0028/run_timing.json",
-    "Doc/verify/SCP0028/e2e/load_samples.csv"
-   ],
-   "samples": [
-    "cpu 최소 21.9 중앙 54.7 최대 85",
-    "mem_free_mb 최소 519 중앙 2630 최대 9452",
-    "claude_mb 최소 1135 중앙 1399 최대 2099",
-    "node_mb 최소 2265 중앙 5676 최대 6949",
-    "browser_mb 최소 3701 중앙 10508 최대 12750",
-    "java_mb 최소 1218 중앙 1684 최대 3023",
-    "작업자 1개당 MB 453(node 122, 브라우저 330, 작업자 3개 행 9개, 기준 2026-12-01 20:32:04)",
-    "4종 밖 사용 MB 중앙 9999 최대 13130(총 32327), 상위 프로그램 중앙 MB Code 2792, svchost 1263, pwsh 508, tail 404, Memory Compression 380.5"
-   ]
+   "cond_plan": false,
+   "wait_drop": 0
   }
  ]
 }

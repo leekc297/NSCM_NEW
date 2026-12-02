@@ -56,6 +56,11 @@ import {
   isExchangeTargetMeasure,
 } from './salesPriceExchange';
 import { normalizeVersionIds, useSalesFuturePrice01Store } from './useSalesFuturePrice01Store';
+import {
+  filterSearchableDivisions,
+  RESET_BELOW_DIVISION,
+  SEARCH_COMBO,
+} from './utils/combo.util';
 import { groupKeyOf, isEditableDivision, originalGroupKeyOf, toStr } from './utils/grid.util';
 import {
   type PeriodAxisRow,
@@ -152,10 +157,21 @@ export const SalesFuturePrice01 = ({ tabId, title }: PageProps<MENU_ID>) => {
   const session = useSessionStore(s => s.session);
 
   // Division 기본 선택 (DMF0003/DMF0040/DMF0053 정본 통일). 비어 있을 때만 채움 - 기존 값은 유지.
-  const [myDivisions] = useTabComboQueries({ filters: ['MyDivision'] });
+  //   목록은 이 화면 조회 가능 사업부(82)로 거른 뒤 쓴다(Form 콤보와 같은 원천·기준, DMF0003_01 과 같은 방식).
+  //   주의: 복원값이 목록 밖(예: 82 제한 전에 고른 40)이면 그대로 두지 않는다 - 목록 첫 행으로 바꾸고
+  //   하위 조회조건도 콤보 변경과 똑같이 되돌린다. 목록이 비면 공란으로 두어 조회 시 MSG00097 로 막는다.
+  //   콤보 응답 전(undefined)에는 판단하지 않는다.
+  const [myDivisions] = useTabComboQueries({ filters: [SEARCH_COMBO.division] });
   useEffect(() => {
-    if (sc.divisionId) return;
-    const codes = (myDivisions ?? []).map(r => String(r.CODE ?? '')).filter(Boolean);
+    if (!myDivisions) return;
+    const codes = filterSearchableDivisions(myDivisions)
+      .map(r => String(r.CODE ?? '').trim())
+      .filter(Boolean);
+    if (sc.divisionId) {
+      if (codes.includes(sc.divisionId.trim())) return;
+      setSearchCondition({ divisionId: codes[0] ?? '', ...RESET_BELOW_DIVISION });
+      return;
+    }
     if (codes.length === 0) return;
     const sessionDiv = String(session.div ?? '');
     setSearchCondition({ divisionId: codes.includes(sessionDiv) ? sessionDiv : codes[0] });

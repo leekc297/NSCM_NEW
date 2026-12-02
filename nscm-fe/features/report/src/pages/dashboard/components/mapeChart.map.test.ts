@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { mapMape } from './mapeChart.map';
 
-// 실제 o_rc1 컬럼(P_DMD0001_GET_MAPE): NICK_NAME·MAPE(제품 오차율%)·OVERALL_ACCURACY(행마다 동일).
+// 실제 o_rc1 컬럼(P_DMF0084_GET_MAPE): NICK_NAME·MAPE(제품 오차율%)·OVERALL_ACCURACY(행마다 동일).
 //   전체 정확도는 막대 평균이 아니라 SP 가 내려주는 별개 값(100−평균오차율 아님, handoff §6).
 const ROWS = [
   { NICK_NAME: 'P30B', MAPE: 18, OVERALL_ACCURACY: 82 },

@@ -216,6 +216,7 @@ export const NoticeSetupDialog = ({ onSave, onDelete, isSaving }: NoticeSetupDia
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={draft.NOTICE}
                         placeholder={t('LBL00397', '_Enter a notice identifier')}
                         onChange={(event: ChangeEvent<HTMLInputElement>) =>
@@ -339,6 +340,7 @@ export const NoticeSetupDialog = ({ onSave, onDelete, isSaving }: NoticeSetupDia
                   render={() => (
                     <InputField
                       fullWidth
+                      allowHangul
                       value={draft.NOTICE_TITLE}
                       placeholder={t('LBL00404', '_Title displayed at the top of the popup')}
                       onChange={(event: ChangeEvent<HTMLInputElement>) =>

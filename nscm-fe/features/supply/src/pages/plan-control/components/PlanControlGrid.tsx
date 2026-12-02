@@ -149,18 +149,12 @@ export const PlanControlGrid = ({
       planIdBeforeEditRef.current = row ? str(row.OPMZ_PLAN_ID) : undefined;
       if (!row || str(row.OPMZ_PLAN_ID_INDP_YN) === 'Y') {
         e.cancel = true;
-        return;
       }
-      // E09 — 편집 진입 즉시 콤보 드롭다운을 연다. Wijmo 매핑 셀은 첫 진입엔 입력창만 열고 목록은
-      //   다시 클릭/F4 해야 떠서 "Plan ID 를 여러 번 눌러야 리스트가 나온다"는 조작 불편이 있었다
-      //   (AS-IS 콤보는 셀 진입 시 바로 목록이 펼쳐짐). Wijmo 공식 권장대로 beginningEdit 에서
-      //   toggleDropDownList()로 목록을 띄운다(index.d.ts 예제). 에디터 생성 직후에 열려야 하므로
-      //   setTimeout 으로 한 틱 미루고, 그 사이 편집 대상이 바뀌지 않은 경우(editRange 동일)에만 연다.
-      setTimeout(() => {
-        if (grid.editRange?.row === e.row && grid.editRange?.col === e.col) {
-          grid.toggleDropDownList();
-        }
-      });
+      // E09 — 콤보 드롭다운 자동 오픈은 여기서 하지 않는다. 공유 DataGrid 의 openComboDropDownOnClick
+      //   (2026-11-19 사용자 지시, 전역)이 콤보 셀 한 번 클릭에 편집 진입 + 드롭다운 오픈을 담당한다.
+      //   예전엔 이 화면이 beginningEdit 에서 setTimeout 으로 toggleDropDownList() 를 했는데(2026-11-16,
+      //   전역 핸들러 도입 전), 전역 핸들러가 이미 연 목록을 이 토글이 한 틱 뒤 닫아 "화살표를 두 번
+      //   눌러야 목록이 뜬다"는 실사고가 났다(2026-11-27). 여는 주체를 전역 핸들러 하나로 둔다.
     },
     []
   );

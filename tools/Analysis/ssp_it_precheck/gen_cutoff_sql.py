@@ -3,8 +3,10 @@
   python gen_cutoff_sql.py <실행일 YYYYMMDD> <사전점검 검증쿼리 ORACLE .sql> <출력 .sql>
   점검 쿼리 = 사전점검 검증쿼리 파일의 VQ 블록 그대로(ZIOUI1 시험 끝난 쿼리) + 일마감 현황표 · JOB 상태 · 실행 로그 쿼리
   실행 블록 = 사내 ZIOUI1 ALL_SCHEDULER_JOBS 의 JOB_ACTION 을 실행 때 새로 읽어 그대로 씀(끝에 / 줄)
-  일마감 기준 = PR_SSP_DAILY_PLAN_CUTOFF_CHECK_SMS_SEND 원문(81·82 · 전극 = 스케줄 CURRENT_PLAN_DATE_YN, 40 = 당일 SHIP_CONFIRM 행, 법인별 기준 시각)"""
-import sys, io, re, datetime
+  일마감 기준 = PR_SSP_DAILY_PLAN_CUTOFF_CHECK_SMS_SEND 원문(81·82 · 전극 = 스케줄 CURRENT_PLAN_DATE_YN, 40 = 당일 SHIP_CONFIRM 행, 법인별 기준 시각)
+  3부 [L2] 수행시간 조회(사업부, COMPANY_ID, PROGRAM_NAME, 시작, 종료, 소요시간, 상태) = gen_sql_files.py 의 runtime_file 을 그대로 씀(2026-12-01 사용자 지시)
+    Oracle 판은 출력 .sql 3부, MSSQL(AS-IS) 판은 같은 폴더 SSP_사업부별_일마감_수행시간_조회_MSSQL_<실행일>.sql"""
+import sys, io, re, os, ast, datetime
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
 import dbconn
@@ -145,6 +147,51 @@ SELECT L.EVENT_DATE
    AND L.PROGRAM_NAME IN (%s)
  ORDER BY L.EVENT_DATE DESC""" % (DAY, ',\n                          '.join("'%s'" % p for p in PROGS))
 
+
+def load_runtime():
+    """gen_sql_files.py 의 수행시간 조회문 생성 정의(RT_DIV, RT_CO40, runtime_pgm, runtime_file)를 그대로 씀.
+    그 파일은 모듈 수준에서 명령 인자를 읽으므로 import 하지 않고 정의만 꺼내 실행함"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen_sql_files.py')
+    tree = ast.parse(io.open(path, encoding='utf-8').read())
+    want = {'RT_DIV', 'RT_CO40', 'runtime_pgm', 'runtime_file'}
+    keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in want)
+            or (isinstance(n, ast.Assign) and len(n.targets) == 1 and getattr(n.targets[0], 'id', '') in want)]
+    got = {n.name if isinstance(n, ast.FunctionDef) else n.targets[0].id for n in keep}
+    if got != want:
+        sys.exit('gen_sql_files.py 수행시간 조회 정의 없음 : %s' % sorted(want - got))
+    ns = {'T': DAY, 're': re, 'datetime': datetime}
+    exec(compile(ast.Module(body=keep, type_ignores=[]), path, 'exec'), ns)
+    return ns
+
+
+# 수행시간 조회 사업부 태그(gen_sql_files.py RT_DIV 기준 : 1- = 40, 2 = 81/82, 3 = PACKER, 4 = EE, 5- = 공통). 사업부 안 첫 프로그램의 START 마다 새 묶음
+PROG_TAG = {'1-1': ['PR_SSP_ANL_SHIP_PLAN_40_BALANCE', 'PR_SSP_ANL_SHIP_CONFIRM_BATCH_40', 'PR_SSP_ANL_SHIP_PLAN_40', 'PR_SSP_ANL_INVENTORY_RAW', 'PR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40'],
+            '2': ['PR_SSP_PLN_SHIP_PLAN_CUTOFF', 'PR_SSP_ANL_SHIP_PLAN_CUTOFF', 'PR_SSP_ANL_SHIP_PLAN_CUTOFF_FP_AUTO', 'PR_SSP_ANL_SHIP_CONFIRM_BATCH_N', 'PR_SSP_ANL_SHIP_CONFIRM_BATCH_N_FP_AUTO'],
+            '3': ['PR_SSP_ANL_SHIP_PLAN_P', 'PR_SSP_ANL_SHIP_CONFIRM_P'],
+            '4': ['PR_SSP_ANL_SHIP_PLAN_EE'],
+            '5-1': ['PR_SSP_ANL_SHIP_PLAN_ALL', 'PR_SSP_DAILY_PLAN_CUTOFF_CHECK_SMS_SEND']}
+tag_of = {p: k for k, ps in PROG_TAG.items() for p in ps}
+if sorted(tag_of) != sorted(PROGS) or len(tag_of) != sum(len(ps) for ps in PROG_TAG.values()):
+    sys.exit('PROG_TAG 와 PROGS 불일치 : %s' % sorted(set(tag_of) ^ set(PROGS)))
+job_pg = {p for j in JOBS for p in re.findall(r'\b(PR_[A-Z0-9_]+)\s*[(;]', re.sub(r'(?s)/\*.*?\*/', '', act[j]))}
+if job_pg - set(PROGS):
+    sys.exit('JOB 실행문 프로그램이 PROGS 에 없음 : %s' % sorted(job_pg - set(PROGS)))
+PG = [(tag_of[p], p) for p in PROGS]
+co40 = list(dict.fromkeys(re.findall(r"P_COMPANY_ID\s*=>\s*'(\w+)'", '\n'.join(re.sub(r'(?s)/\*.*?\*/', '', act[j]) for _, _, j, *_ in RUN[:3]))))
+if not co40:
+    sys.exit('40 JOB 실행문에서 법인(P_COMPANY_ID) 순서를 찾지 못함')
+RT = load_runtime()
+_, L2, rt_pg = RT['runtime_file'](PG, True, co40)
+_, L2_MS, _ = RT['runtime_file'](PG, False, co40)
+CO_NOTE = ['COMPANY_ID 채운 방식 : 로그(SCM_SYS_LOG_BATCH)에 법인 열이 없음',
+           '  40 = 묶음(잔량 정리 START 부터) 안 확정 반영(%s) 실행 순서로 표기. 1번째 %s, 그 뒤 차례로 %s, 넘으면 확인 필요' % (RT['RT_CO40'], co40[0], ', '.join(co40[1:]) or '없음'),
+           '       운영 순서 R1 → R2 → R3(JOB 실행문의 P_COMPANY_ID 순서) 기준. 순서를 바꿔 실행하면 표기가 어긋남',
+           '  EE = END 로그 DESCRIPTION 끝 [ ] 안의 법인 목록. 81/82 · PACKER · 공통 = 법인 인자 없이 실행해 로그에 법인이 없으므로 비움']
+RT_NOTE = ['열 : 사업부, COMPANY_ID, PROGRAM_NAME, 시작, 종료, 소요시간(분 : 초, 100분 이상은 MMM:SS), 상태(OK, ERROR, 종료 로그 없음)',
+           '소요시간 = 같은 프로그램의 START 와 그 뒤 END(또는 ERROR) 를 짝지은 시간. 조회 기간은 맨 위 WITH PRM 의 두 값만 고침',
+           '대상 프로그램 %d개 = [L1] 과 같음. 사업부 = 40, 81/82, PACKER, EE, 공통(통합 스냅샷 · 마감 지연 문자). 사업부는 묶음 첫 행에만 표기' % len(rt_pg)] + CO_NOTE
+MS_OUT = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'SSP_사업부별_일마감_수행시간_조회_MSSQL_%s.sql' % DAY)
+
 def blk(key, title, notes, sql, plsql=False):
     body = sql.rstrip().rstrip(';') + ';'
     tail = '\n\n/' if plsql else ''
@@ -177,7 +224,13 @@ parts += [LINE, '-- 2부 실행(변경 문장) : 사업부 블록 하나씩. 실
 for key, name, job, when, pre, post in RUN:
     parts.append(blk(key, name, ['JOB : %s(운영 %s)' % (job, when), '실행 전 확인 : %s · 실행 뒤 확인 : %s' % (pre, post),
                                  '실행문 = JOB 실행문 그대로(사내 ZIOUI1 %s 조회)' % at], act[job], plsql=True))
-parts += [LINE, '-- 3부 실행 뒤 확인 : [C0] [C1] [VQ-54] [VQ-57] 다시 실행 + 아래 [L1]', LINE, '', '',
-          blk('L1', '실행일 일마감 프로그램 로그', ['확인 : 프로그램마다 START 뒤 END. ERROR 면 LOG_MESSAGE · SQL_ERR_MSG 회신'], L1)]
+parts += [LINE, '-- 3부 실행 뒤 확인 : [C0] [C1] [VQ-54] [VQ-57] 다시 실행 + 아래 [L1] [L2]', LINE, '', '',
+          blk('L1', '실행일 일마감 프로그램 로그', ['확인 : 프로그램마다 START 뒤 END. ERROR 면 LOG_MESSAGE · SQL_ERR_MSG 회신'], L1),
+          blk('L2', '실행일 일마감 프로그램 수행시간(TO-BE Oracle)', RT_NOTE + ['AS-IS 같은 열 조회 = %s' % os.path.basename(MS_OUT)], L2)]
 io.open(OUT, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(parts).rstrip() + '\n')
-print('written', OUT, '· ZIOUI1', at, '· 실행 블록', len(RUN), '· 점검', 2 + len(VQ_KEEP), '+ L1')
+ms_head = [LINE, '-- SSP 사업부별 일마감 프로그램 수행시간 조회 · AS-IS MSSQL(조회 전용) · 실행일 %s' % DAY,
+           '-- 실행 : 쿼리 1개. AS-IS 운영 DB 에서 실행. TO-BE 같은 열 조회 = %s 3부 [L2]' % os.path.basename(OUT)] + ['-- ' + n for n in RT_NOTE] + [
+           '-- 생성 %s · tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py(조회문 = gen_sql_files.py runtime_file)' % gen, LINE]
+io.open(MS_OUT, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(ms_head) + '\n' + L2_MS + ';\n')
+print('written', OUT, '· ZIOUI1', at, '· 실행 블록', len(RUN), '· 점검', 2 + len(VQ_KEEP), '+ L1 + L2(프로그램 %d · 40 법인 순서 %s)' % (len(rt_pg), co40))
+print('written', MS_OUT)

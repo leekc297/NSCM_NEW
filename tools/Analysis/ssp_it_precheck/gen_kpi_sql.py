@@ -129,6 +129,56 @@ SELECT L.EVENT_DATE
    AND L.PROGRAM_NAME IN ('PR_SSP_KPI_BR_BOD_REGISTRATION', 'PR_SSP_KPI_SHIPMENT_PSI_DW')
  ORDER BY L.EVENT_DATE DESC""", False))
 
+# 수행시간 조회(2026-12-01 사용자 지시 R331 · 틀 = gen_sql_files.py runtime_file 의 열 이름 · 순서 · 소요시간 표기)
+#   열 : 사업부, COMPANY_ID, PROGRAM_NAME, 시작, 종료, 소요시간, 상태. 소요시간 = MM:SS(100분 이상은 MMM:SS)
+RT_PGM = ('PR_SSP_KPI_BR_BOD_REGISTRATION', 'PR_SSP_KPI_SHIPMENT_PSI_DW')
+RT_FILL = ['사업부 채운 방식 : 로그에 사업부 열이 없고 두 프로그램은 사업부 인자 없이 전 사업부를 한 번에 집계하므로 공통으로 표기',
+           'COMPANY_ID 채운 방식 : 로그에 법인 열이 없고 법인 인자 없이 실행하므로 비움',
+           '소요시간 = 같은 프로그램의 START 와 그 뒤 END(또는 ERROR) 를 짝지은 시간(분 : 초). END, ERROR 가 없으면 상태 = 종료 로그 없음']
+
+
+def runtime_sql(ora):
+    pin = ', '.join("'%s'" % p for p in RT_PGM)
+    if ora:
+        prm = PRM
+        frm = ("      FROM SCM_SYS_LOG_BATCH L\n         , PRM\n     WHERE L.EVENT_DATE >= TO_DATE(PRM.P_DAY, 'YYYYMMDD')\n"
+               "       AND L.EVENT_DATE <  TO_DATE(PRM.P_DAY, 'YYYYMMDD') + 1")
+        ordr, sec = "DECODE(L.LOG_TYPE, 'START', 1, 2)", 'ROUND((END_DT - START_DT) * 86400)'
+        tm = lambda x: "TO_CHAR(%s, 'YYYY-MM-DD HH24:MI:SS')" % x
+        dur = "CASE WHEN SEC IS NOT NULL THEN TO_CHAR(TRUNC(SEC / 60), 'FM9900') || ':' || TO_CHAR(MOD(SEC, 60), 'FM00') END"
+        q = lambda s: '"%s"' % s; div, co, ok_s, nolog = "'공통'", 'CAST(NULL AS VARCHAR2(10))', "'OK'", "'종료 로그 없음'"
+    else:
+        prm = "WITH PRM AS (SELECT CONVERT(DATETIME, '%s', 112) AS P_DAY)   /* 실행일. 이 줄의 값만 바꿔 실행 */" % DAY
+        frm = ("      FROM dbo.SCM_SYS_LOG_BATCH L WITH (NOLOCK)\n     CROSS JOIN PRM\n     WHERE L.EVENT_DATE >= PRM.P_DAY\n"
+               "       AND L.EVENT_DATE <  DATEADD(DAY, 1, PRM.P_DAY)")
+        ordr, sec = "CASE L.LOG_TYPE WHEN 'START' THEN 1 ELSE 2 END", 'DATEDIFF(SECOND, START_DT, END_DT)'
+        tm = lambda x: 'CONVERT(VARCHAR(19), %s, 120)' % x
+        dur = ("CASE WHEN SEC < 6000 THEN RIGHT('0' + CONVERT(VARCHAR(5), SEC / 60), 2) ELSE CONVERT(VARCHAR(5), SEC / 60) END\n"
+               "       + ':' + RIGHT('0' + CONVERT(VARCHAR(2), SEC % 60), 2)")
+        q = lambda s: '[%s]' % s; div, co, ok_s, nolog = "N'공통'", 'CAST(NULL AS VARCHAR(10))', "N'OK'", "N'종료 로그 없음'"
+    return (prm + '\n'
+            ', LOG0 AS (\n    SELECT L.PROGRAM_NAME\n         , L.LOG_TYPE\n         , L.EVENT_DATE\n'
+            "         , COUNT(CASE WHEN L.LOG_TYPE = 'START' THEN 1 END)\n             OVER (PARTITION BY L.PROGRAM_NAME\n"
+            '                       ORDER BY L.EVENT_DATE, %s\n                        ROWS UNBOUNDED PRECEDING) AS EXEC_NO\n' % ordr
+            + frm + '\n       AND L.PROGRAM_NAME IN (%s)\n' % pin
+            + "       AND L.LOG_TYPE IN ('START', 'END', 'ERROR')\n)\n"
+            ', RUN AS (\n    SELECT PROGRAM_NAME\n         , EXEC_NO\n'
+            "         , MIN(CASE WHEN LOG_TYPE = 'START' THEN EVENT_DATE END) AS START_DT\n"
+            "         , MAX(CASE WHEN LOG_TYPE <> 'START' THEN EVENT_DATE END) AS END_DT\n"
+            "         , MAX(CASE WHEN LOG_TYPE = 'ERROR' THEN 'ERROR' END) AS ERR\n"
+            '      FROM LOG0\n     WHERE EXEC_NO > 0\n     GROUP BY PROGRAM_NAME\n            , EXEC_NO\n)\n'
+            ', SEQ AS (\n    SELECT R.*\n         , %s AS SEC\n      FROM RUN R\n)\n' % sec
+            + 'SELECT %s AS %s\n     , %s AS COMPANY_ID\n     , PROGRAM_NAME\n' % (div, q('사업부'), co)
+            + '     , %s AS %s\n     , %s AS %s\n     , %s AS %s\n' % (tm('START_DT'), q('시작'), tm('END_DT'), q('종료'), dur, q('소요시간'))
+            + '     , CASE WHEN ERR IS NOT NULL THEN ERR\n            WHEN END_DT IS NULL THEN %s\n            ELSE %s END AS %s\n' % (nolog, ok_s, q('상태'))
+            + '  FROM SEQ\n ORDER BY START_DT\n        , PROGRAM_NAME')
+
+
+OUT_MS = re.sub(r'(\.sql)?$', '', OUT, count=1, flags=re.I) + '_수행시간_MSSQL.sql'
+S.append(('L2', 'KPI 프로그램 수행시간 조회(실행일 · 시작 · 종료 · 소요시간 · 상태)',
+          ['확인 : [R1] [R2] 실행 뒤 프로그램마다 1행. 상태 = OK 면 정상, ERROR 면 [L1] 의 LOG_MESSAGE · SQL_ERR_MSG 회신'] + RT_FILL
+          + ['같은 열의 MSSQL(AS-IS) 판 : %s' % OUT_MS.replace('\\', '/').split('/')[-1]], runtime_sql(True), False))
+
 if '--check' in sys.argv:
     c.callTimeout = 180000
     for k, title, notes, sql, pl in S:
@@ -152,7 +202,7 @@ def blk(k, title, notes, sql, pl):
 head = [LINE, '-- SSP KPI 배치 실행 · Oracle(클라우드) · 실행일 %s(%s)' % (DAY, wd),
         '-- 대상 : 일별 PR_SSP_KPI_BR_BOD_REGISTRATION(%s) · 주별 PR_SSP_KPI_SHIPMENT_PSI_DW(%s)' % (ddl['PR_SSP_KPI_BR_BOD_REGISTRATION'], ddl['PR_SSP_KPI_SHIPMENT_PSI_DW']),
         '-- 두 프로그램은 서로 이어지지 않음(쓰는 테이블이 다르고 서로의 결과를 읽지 않음). 시험 범위에 맞춰 [R1] · [R2] 를 따로 실행',
-        '-- 순서 : [K0] [K1] [K2] 확인 → [R1] 일별 → [R2] 주별(실행일 일마감 뒤) → [A1] [A2] [L1] 확인',
+        '-- 순서 : [K0] [K1] [K2] 확인 → [R1] 일별 → [R2] 주별(실행일 일마감 뒤) → [A1] [A2] [L1] [L2] 확인',
         '-- 실행 : DBeaver = 쿼리 · 블록 안에 커서를 두고 Ctrl+Enter(블록 아래 / 줄은 실행하지 않음). SQL Developer · SQLcl = 블록과 / 줄까지 선택해 실행',
         '--        파일 전체 실행(F5, Alt+X)은 하지 않음. [R1] [R2] 가 한꺼번에 돌아감',
         '-- 주의 : [R1] [R2] 는 프로그램 안에서 COMMIT 함. 되돌릴 수 없음. 날짜 인자가 없고 실행 시각(SYSDATE) 기준이라 실행일 당일에 실행',
@@ -160,3 +210,9 @@ head = [LINE, '-- SSP KPI 배치 실행 · Oracle(클라우드) · 실행일 %s(
         '-- 생성 %s · tools/Analysis/ssp_it_precheck/gen_kpi_sql.py' % datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), LINE, '', '']
 io.open(OUT, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(head) + ''.join(blk(*x) for x in S).rstrip() + '\n')
 print('written', OUT)
+ms_head = [LINE, '-- SSP KPI 배치 수행시간 조회 · MSSQL(AS-IS, 조회 전용) · 실행일 %s(%s)' % (DAY, wd),
+           '-- 대상 : %s · 열 = Oracle 판 [L2] 와 같음' % ' · '.join(RT_PGM), '-- 실행 : 쿼리 1개. 실행일은 맨 위 WITH PRM 줄의 값만 고침']
+ms_head += ['-- ' + n for n in RT_FILL]
+ms_head += ['-- 생성 %s · tools/Analysis/ssp_it_precheck/gen_kpi_sql.py' % datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), LINE, '']
+io.open(OUT_MS, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(ms_head) + runtime_sql(False) + ';\n')
+print('written', OUT_MS)

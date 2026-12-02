@@ -26,7 +26,7 @@ import {
   EDIT_MEASURE,
   GRID_CASCADE_CLEAR,
   INSERT_DEFAULT_FCST_TYPE,
-  MENU_ID,
+  META_PROGRAM_ID,
   MSG,
   SHEETS,
 } from '../sales-plan-01.constants';
@@ -1328,7 +1328,7 @@ export const SalesPlan01Grid = ({
       //   적을 자리가 없다(useRowParamCombos 주석). 미전달 시 BE makeComboQuery 가 @키 를 '' 로
       //   치환해 조용히 0건이 되고, 그러면 셀이 이름 대신 CODE 로 보인다.
       //   divisionId : Model/Sales Site 등 division 스코프 콤보 / mnuId : 'Measure'(= @mnuId 비관대형)
-      comboParams={{ divisionId: `'${division || 'ALL'}'`, mnuId: `'${MENU_ID}'` }}
+      comboParams={{ divisionId: `'${division || 'ALL'}'`, mnuId: `'${META_PROGRAM_ID}'` }}
       // 이 그리드의 셀 콤보에 시트 스코프 sheetName 을 함께 실어 @sheetName 을 해소한다(mnuId 와 짝).
       sheetName={SHEETS.MAIN}
       // 읽기전용 자동 잠금을 Sales Plan 시트 SAVE 권한으로 판정(메뉴 단위면 titleSet SAVE 와 섞임)

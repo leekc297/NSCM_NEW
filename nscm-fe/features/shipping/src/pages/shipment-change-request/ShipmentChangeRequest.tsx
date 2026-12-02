@@ -1,11 +1,12 @@
 import type { FlexGrid } from '@mescius/wijmo.grid';
 import type { FlexGridFilter } from '@mescius/wijmo.grid.filter';
 import { MaterialByDivisionModal, ProjectByDivisionModal } from 'features/master/src/components';
+import { ApprovalUserModal } from 'features/shipping/src/components';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { HotkeyConfig, PageProps } from '@foundation/models';
 import { GridAction, GridUtils, type EditTracker } from '@foundation/utils';
-import { MainTitle, SsoUserModal, SubTitle } from '@shared/components';
+import { MainTitle, SubTitle } from '@shared/components';
 import { useSaveWithValidation, useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';
 import { Panel, PanelGroup, PanelSeparator } from '@shared/panel';
 import { useMessageStore, useSessionStore } from '@shared/stores';
@@ -56,8 +57,9 @@ const str = (v: unknown): string =>
  *   렌더되는 문구**라 `__Cancel this request?` 처럼 밑줄이 노출된다(사용자 신고 2026-10-13).
  *   여러 자리가 한 문구를 공유해도 안 된다 — 어느 검증에 걸렸는지 알 수 없다.
  */
-// MSG00267(ERP 중단기간)은 TO-BE 등가 미등록이라 이 fallback 이 실제로 쓰인다 — 2곳 공용.
-const ERP_BLOCK_TEXT = 'ERP interface is blocked during the maintenance period.';
+// AS-IS MSG00267(ERP 중단기간) = TO-BE MSG01275. 아래는 카탈로그에서 못 찾았을 때만 쓰는 대체 문구 — 2곳 공용.
+const ERP_BLOCK_TEXT =
+  'The SCM system will be shut down due to server replacement during the following period.\n period:{0}';
 // MSG00672 EN 실문구. `{0}`=건수(호출부에서 수동 치환).
 const SAVED_TEXT = '{0} data saved.';
 
@@ -450,7 +452,7 @@ export const ShipmentChangeRequest = ({ tabId, title }: PageProps<MENU_ID>) => {
 
   // 승인자 팝업(SSP0002_UserInfoPopup) 선택 -> 요청정보 approval/appDept 채움(언어별 KO/EN, R7).
   //   AS-IS 는 4값(UserID/UserName·UserName_E/Dept_Name/Dept_ID)을 돌려준다(cs:2757~2765).
-  //   공용 SsoUserModal 도 deptNm/deptId 를 주므로(5-인자) 종전에 비어 있던 Approval Dept Name 을 채운다.
+  //   ApprovalUserModal 도 deptNm/deptId 를 주므로(5-인자) Approval Dept Name 을 채운다.
   //   deptId 는 저장 시 APPROVAL_DEPT 로 나가 자매 SSP0202 디테일의 승인부서명 조인을 성립시킨다.
   const handleApprovalSelected = (
     userId: string,
@@ -526,7 +528,14 @@ export const ShipmentChangeRequest = ({ tabId, title }: PageProps<MENU_ID>) => {
   const passErpBlockGate = async (): Promise<boolean> => {
     const block = await checkErpBlock();
     if (block.status === 'blocked') {
-      void setAlert({ type: 'alert', content: t(MSG.ERP_BLOCK, { defaultValue: ERP_BLOCK_TEXT }) });
+      // AS-IS chkERPIFBlockYn — MSG00267 의 {0} 에 PERIOD 를 넣는다(카탈로그 문구의 글자 '\n\r' 은 줄바꿈으로).
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.ERP_BLOCK, { defaultValue: ERP_BLOCK_TEXT })
+          .replace('{0}', block.period)
+          .replace(/\\r/g, '')
+          .replace(/\\n/g, '\n'),
+      });
       return false;
     }
     if (block.status === 'unknown') {
@@ -991,12 +1000,15 @@ export const ShipmentChangeRequest = ({ tabId, title }: PageProps<MENU_ID>) => {
         callFromCell={true}
       />
 
-      {/* 승인자 검색 — 공용 SsoUserModal(AS-IS SSP0002_UserInfoPopup, SingleSelectYn, R7). */}
-      <SsoUserModal
+      {/* 승인자 검색 — SSP 공용 ApprovalUserModal(AS-IS SSP0002_UserInfoPopup, SingleSelectYn, R7).
+          AS-IS 는 SSP0200 과 SSP0201 이 같은 팝업을 쓴다(SSP 권한 그룹 사용자만 조회). 종전 TO-BE 는 전사 공용
+          SsoUserModal 이라 권한 필터 없이 전체 사용자가 나왔다 — SSP0200 과 같은 팝업으로 맞춤(2026-11-27).
+          조회 경로 /SSP0201/main/USER_CHECK 는 DB 등록이 필요하다(_DB의뢰 24). */}
+      <ApprovalUserModal
+        menuId={MENU_ID}
         open={openApproval}
         modalClose={() => setOpenApproval(false)}
         setSelectedValue={handleApprovalSelected}
-        ssoUserYn='N'
       />
     </>
   );

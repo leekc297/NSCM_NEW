@@ -1,0 +1,4 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L29,용어,"PI·메타(call-proc, SCM_",call-proc → 서버 호출(규칙 19),"| NSCM TO-BE API·메타(call-proc, SCM_ADM_, SHEET_COLUMNS) | 286 | TO-BE 프레임워크 전용 |",문장
+,L83,용어,"타 구동, call-proc) | re",call-proc → 서버 호출(규칙 19),"| TO-BE FE | react18-nscm(메타 구동, call-proc) | react19-vite-tailwind | 그 밖 |",문장
+,L167,기호,있으면 막음 → 감시 멈춤,문장을 잇는 화살표 삭제 — 문장으로 풀어 쓰기(순서·변경 전후 표기 'A → B' 는 허용),- 바꾸면: 실행 중 체인·BATCH JOB 이 있으면 막음 → 감시 멈춤 → 맥락 교체 → 창 3종 다시 그림 → 그 프로젝트 감시 시작,문장

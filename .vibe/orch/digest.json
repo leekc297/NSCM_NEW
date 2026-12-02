@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T08:55:53+09:00",
+  "at": "2026-12-02T09:58:05+09:00",
   "days": 7,
   "code": {
     "loadedAt": "2026-12-02T06:54:05+09:00",
@@ -16,9 +16,9 @@
     "waitingReload": 1,
     "waitingOldestAt": "2026-12-02T07:40:33+09:00"
   },
-  "events": 9305,
-  "firstEventAt": "2026-11-25T08:56:10+09:00",
-  "lastEventAt": "2026-12-02T08:54:05+09:00",
+  "events": 9370,
+  "firstEventAt": "2026-11-25T10:04:26+09:00",
+  "lastEventAt": "2026-12-02T09:55:51+09:00",
   "steps": [
     {
       "key": "분석 내용 작성",
@@ -1047,6 +1047,16 @@
       ],
       "stops": 1,
       "cancelSec": 0
+    },
+    {
+      "at": "2026-12-02T09:03:58+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 1,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
     }
   ],
   "waitGoneDup": 0,
@@ -1058,7 +1068,7 @@
   "chainsNoEnd": 1,
   "chainsCutByReload": 0,
   "claude": {
-    "started": 845,
+    "started": 849,
     "unfinished": 2,
     "unfinishedRows": [
       {
@@ -1082,15 +1092,15 @@
     ],
     "cutByReload": 1,
     "runningNow": 0,
-    "calls": 842,
+    "calls": 847,
     "fail": 0,
     "timedOut": 2,
     "stopped": 12,
     "noResult": 0,
-    "totalSec": 278472.6,
-    "costUsd": 1422.508,
-    "costCounted": 838,
-    "costSessions": 777,
+    "totalSec": 278581.7,
+    "costUsd": 1431.165,
+    "costCounted": 843,
+    "costSessions": 782,
     "sessionRetry": 0,
     "waitedSec": 47534.1,
     "byPurpose": [
@@ -1098,8 +1108,8 @@
         "key": "orch 개선안 반영",
         "source": "orch",
         "purpose": "개선안 반영",
-        "n": 438,
-        "sec": 161715.1,
+        "n": 441,
+        "sec": 161616.7,
         "fail": 0,
         "timedOut": 2
       },
@@ -1116,8 +1126,8 @@
         "key": "orch 진단",
         "source": "orch",
         "purpose": "진단",
-        "n": 134,
-        "sec": 24050.2,
+        "n": 136,
+        "sec": 24273.3,
         "fail": 0,
         "timedOut": 0
       },
@@ -1135,7 +1145,7 @@
         "source": "orch",
         "purpose": "사용자 지시",
         "n": 99,
-        "sec": 8048.7,
+        "sec": 8032.9,
         "fail": 0,
         "timedOut": 0
       },
@@ -1332,8 +1342,7 @@
         ],
         "title": "대기 지연. SCP0028 admit 10분째",
         "statuses": {
-          "need-user": 1,
-          "closed": 1
+          "closed": 2
         },
         "sig": "R4|admit|SCP0028"
       },

@@ -177,8 +177,7 @@ export const ShipmentChangeRequestConfirmSsp0003Form = ({
             />
           </Grid>
 
-          {/* Status — Row1 3열. CHANGE_REQ_STATUS, ALL 선두, 기본 D(Drafting) — AS-IS SelectedIndex=2 가
-              CODE정렬상 Drafting 에 떨어짐. */}
+          {/* Status — Row1 3열. CHANGE_REQ_STATUS, ALL 선두, 기본 Q(Requested) — constants DEFAULT_STATUS 주석. */}
           <Grid size={3}>
             <FormItem
               className={commonStyles.formItem}
@@ -219,6 +218,7 @@ export const ShipmentChangeRequestConfirmSsp0003Form = ({
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   className={commonStyles.popupSearchField}
                   value={sc.requestId}
                   InputProps={{

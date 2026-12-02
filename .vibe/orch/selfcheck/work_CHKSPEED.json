@@ -1,12 +1,13 @@
 {
- "at": "2026-12-02 08:53:59",
- "fingerprint": "67975d945f5024c3b0b957fdeb86fcc3225db163",
+ "at": "2026-12-02 11:00:38",
+ "fingerprint": "366b5c0bcca0692939f261360c4fe264a43842ba",
  "totals": {
   "P1": 3,
   "P2": 1,
   "P3": 3,
   "P5": 1,
-  "P6": 1
+  "P6": 1,
+  "P8": 3
  },
  "clusters": [
   {
@@ -26,6 +27,33 @@
     "#10 SCM0002_ProjectbyDivisionPopupEx",
     "#11 DM0002_ItembyDivisionPopupEx"
    ]
+  },
+  {
+   "key": "P8|SSP0005|26-12-01 20:09|cond",
+   "kind": "P8",
+   "what": "조회조건 순회: SSP0005 조회조건 순회 대기 20468초, 조회 712회(앞 중앙값 111회), 빠짐 15건",
+   "count": 20468,
+   "screens": [
+    "SSP0005"
+   ],
+   "run_at": "2026-12-01 20:09:04",
+   "refs": [
+    "Doc/verify/SSP0005/_test_timing.jsonl",
+    "Doc/verify/SSP0005/cond_plan.json"
+   ],
+   "samples": [
+    "조회 712회(앞 5회 중앙값 111회), cond_plan.json 있음(탐지 시각), 빠짐 15건",
+    "SSP0005 저장 세부(F1·F6) — 컬럼별 왕복·0 값 저장 rows 1108초 합 1108초",
+    "SSP0005 CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정 rows 772초 합 772초",
+    "SSP0005 Insert — 그룹 차단 · Sort 유지 · 선택 행 위 · 병합 그룹 위 rows 661초 합 661초",
+    "SSP0005 W4c 정밀 판정 — 판정필요 해소 rows 658초 합 658초",
+    "SSP0005 Division 컬럼(A5) rows 608초 합 608초",
+    "SSP0005 Division별 조회 오류·콤보 이름(F4·A2) rows 602초 합 602초",
+    "SSP0005 CRUD — 필수 공란 실제 저장 시도(E3) → 필수 채워 실제 저장·재조회·값 보존·정 rows 570초 합 570초"
+   ],
+   "cond_plan": true,
+   "cond_plan_src": "scan",
+   "wait_drop": 15
   },
   {
    "key": "P6|SSP0005|26-12-01 20:09|serial",
@@ -50,6 +78,32 @@
     "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3) 382초",
     "합계 값(A3) 303초"
    ]
+  },
+  {
+   "key": "P8|DMF0042|26-11-26 17:39|cond",
+   "kind": "P8",
+   "what": "조회조건 순회: DMF0042 조회조건 순회 대기 3643초, 조회 403회, 빠짐 6건",
+   "count": 3643,
+   "screens": [
+    "DMF0042"
+   ],
+   "run_at": "2026-11-26 17:39:50",
+   "refs": [
+    "Doc/verify/DMF0042/_test_timing.jsonl"
+   ],
+   "samples": [
+    "조회 403회(앞 실행 기록 없음), cond_plan.json 없음(탐지 시각), 빠짐 6건",
+    "DMF0042 계정 순회 — 메뉴 트리 · 직접 접근 · Div 후보·자동 선택 · 조회 전 버튼 · 행 rows 1016초 합 1016초",
+    "DMF0042 Division 컬럼(A5) rows 534초 합 534초",
+    "DMF0042 그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 rows 482초 합 482초",
+    "DMF0042 Division별 조회 오류·콤보 이름(F4·A2) rows 421초 합 421초",
+    "DMF0042 @eg-popup MAIN DMF0042 #6 SCM0002_ProjectbyDivisio rows 236초 합 236초",
+    "DMF0042 @eg-popup PICK DMF0042 #6 SCM0002_ProjectbyDivisio rows 212초 합 212초",
+    "DMF0042 @eg-popup MAIN DMF0042 #7 SCM0002_ProjectbyDivisio rows 178초 합 178초"
+   ],
+   "cond_plan": false,
+   "cond_plan_src": "scan",
+   "wait_drop": 6
   },
   {
    "key": "P1|SCP0028|26-12-01 20:09|diff_verify.py",
@@ -90,6 +144,29 @@
     "2026-11-14 19:46:41 696초",
     "2026-11-20 06:07:32 698초"
    ]
+  },
+  {
+   "key": "P8|SCP0028|26-12-01 20:09|cond",
+   "kind": "P8",
+   "what": "조회조건 순회: SCP0028 조회조건 순회 대기 392초, 조회 194회(앞 중앙값 185회)",
+   "count": 392,
+   "screens": [
+    "SCP0028"
+   ],
+   "run_at": "2026-12-01 20:09:04",
+   "refs": [
+    "Doc/verify/SCP0028/_test_timing.jsonl"
+   ],
+   "samples": [
+    "조회 194회(앞 5회 중앙값 185회), cond_plan.json 없음(탐지 시각)",
+    "SCP0028 Division별 조회 오류·콤보 이름(F4·A2) rows 121초 합 121초",
+    "SCP0028 버튼 경로 메시지·모달 조건(E4·B3·B4·G4) noResp 120초 합 120초",
+    "SCP0028 필터 항목·연속 조회 본문(K1·G6) rows 90초 합 90초",
+    "SCP0028 @eg-popup PICK SCP0028 #2 SCM0002_ItembyDivisionPo rows 60초 합 60초"
+   ],
+   "cond_plan": false,
+   "cond_plan_src": "scan",
+   "wait_drop": 0
   },
   {
    "key": "P1|SSP0014|26-12-01 20:09|diff_verify.py",
@@ -200,7 +277,7 @@
    ]
   }
  ],
- "cluster_count": 9,
+ "cluster_count": 12,
  "ignored": {
   "마지막 전체 실행이 10일보다 앞": 24,
   "입장 대기(admit) 초": 1096

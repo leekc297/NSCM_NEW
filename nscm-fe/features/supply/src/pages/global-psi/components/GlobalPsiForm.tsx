@@ -174,8 +174,8 @@ export const GlobalPsiForm = ({ onSearch, onItemSearch, onNickNameSearch }: Prop
   ];
 
   // Plan-date 선택(사용자·자동 프라이밍 공용) — Period 기본 W52 재계산(AS-IS GetDayRange). 조회는 명시 Search.
-  //   Plan Type 을 비워 재필터 후 effect 가 항상 첫 항목으로 리셋하게 한다(사용자 지시) — 기존 선택이 새 목록에
-  //   남아 있어도 유지하지 않는다. planType 공백 → PlanType/Seq effect 가 연쇄로 첫 항목 재도출.
+  //   Plan Type 을 비워 재필터 후 effect 가 항상 마지막 항목으로 리셋하게 한다(AS-IS) — 기존 선택이 새 목록에
+  //   남아 있어도 유지하지 않는다. planType 공백 → PlanType(마지막)/Seq(첫) effect 가 연쇄로 재도출.
   const selectPlanDate = (v: string) => {
     set({
       planStartYyyymmdd: v,
@@ -186,7 +186,7 @@ export const GlobalPsiForm = ({ onSearch, onItemSearch, onNickNameSearch }: Prop
   };
 
   // AS-IS SetChangedControl/SIC 기본선택 재현(design 02 §4.2) — 트리거 상태 기반(CLAUDE.local §6).
-  //   Division=첫 옵션 / PlanDate=첫 옵션 / PlanType=첫 항목 / Seq=index0. 현재값이 옵션에 없을 때만 교정(무한루프 방지).
+  //   Division=첫 옵션 / PlanDate=첫 옵션 / PlanType=마지막 항목 / Seq=index0. 현재값이 옵션에 없을 때만 교정(무한루프 방지).
   //   parent-ready 게이트(자매 SCP0013 ProductionPlanLineForm 규약) — division 변경 직후 cascade 초기화
   //   (planStart/type/seq='')에서 plandate 기본 effect 와 planType 기본 effect 가 같은 커밋에 함께 돌면,
   //   planType 기본이 아직 plandate 로 좁혀지지 않은 division 전체(union) 목록의 첫 항목을 집어 선택 plandate 에
@@ -209,13 +209,14 @@ export const GlobalPsiForm = ({ onSearch, onItemSearch, onNickNameSearch }: Prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [firstPlanDate, hasPlanDate]);
 
-  const firstPlanType = planTypeOptions[0]?.value ?? ''; // 기본=첫 항목(사용자 지시, AS-IS 마지막에서 변경)
+  // 기본=마지막 항목(AS-IS SetChangedControl/CboPlanDate_SelectedIndexChanged: SelectedIndex = Items.Count - 1)
+  const lastPlanType = planTypeOptions[planTypeOptions.length - 1]?.value ?? '';
   const hasPlanType = planTypeOptions.some(o => o.value === sc.planType);
   useEffect(() => {
     if (!sc.planStartYyyymmdd) return; // parent-ready: planDate 확정 후
-    if (firstPlanType && !hasPlanType) set({ planType: firstPlanType });
+    if (lastPlanType && !hasPlanType) set({ planType: lastPlanType });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [firstPlanType, hasPlanType, sc.planStartYyyymmdd]);
+  }, [lastPlanType, hasPlanType, sc.planStartYyyymmdd]);
 
   const firstPlanSeq = planSeqOptions[0]?.value ?? ''; // 기본=index0(design 02 §4.2)
   const hasPlanSeq = planSeqOptions.some(o => o.value === sc.planSeq);
@@ -378,7 +379,8 @@ export const GlobalPsiForm = ({ onSearch, onItemSearch, onNickNameSearch }: Prop
             v => set({ fromSite: v }),
             noDivisionAuth
           )}
-          {/* Row2 — To Site(다중) / Bucket / Sum (SEMI 배열 정렬, 사용자 지시 2026-10-19) */}
+          {/* Row2 — To Site(다중) / Plan Date/Type/Seq / Period / Bucket (2단 배열, 사용자 지시 2026-11-27).
+              Bucket 을 Period 뒤로 내리고 빈칸 스페이서를 없애 2행으로 압축한다. */}
           {multi(
             t(LBL.TO_SITE, '_To Site'),
             sc.toSite,
@@ -386,21 +388,9 @@ export const GlobalPsiForm = ({ onSearch, onItemSearch, onNickNameSearch }: Prop
             v => set({ toSite: v }),
             noDivisionAuth
           )}
-          {single(
-            t(LBL.BUCKET, '_Bucket'),
-            sc.bucket,
-            bucketOptions,
-            // Bucket 변경 = D_/W_/M_ pivot visible 토글(design 03 §2.2) — 서버 재조회 없는 클라 전환.
-            v => set({ bucket: v || BUCKET_CODE.DAILY }),
-            false,
-            noDivisionAuth
-          )}
-          {/* Row2 의 남은 6칸을 비워 그 줄을 유지한다. 아래 Plan 버전이 Bucket 옆으로 올라오지 않게 하는 칸이다. */}
-          <Grid size={6} />
 
-          {/* Row3 — Plan Date / Plan Type / Seq(cascade, 모두 필수) / Period(필수) / Sum. 접고펼침 없이 항상 보이게
+          {/* Plan Date / Plan Type / Seq(cascade, 모두 필수) — 접고펼침 없이 항상 보이게
               둔다(SCP0009·SCP0013 동일, 사용자 지시 2026-11-02). extraConditions 를 넘기지 않아 펼치기 버튼도 없다.
-              SEMI 배열 정렬(사용자 지시 2026-10-19).
               공용 CascadeDropdown(종속 콤보 트리) — 자매 SCP0013 과 동일. combined 단일 입력칸(기본) — 클릭하면
               date→type→seq 컬럼 팝업으로 경로 선택, 상위 변경 시 하위 초기화. 입력칸 고정폭을 주지 않아 같은
               commonStyles.formItem 필드 칼럼을 채우는 다른 조회조건과 가로폭을 맞춘다(사용자 지시 2026-10-30).
@@ -439,6 +429,15 @@ export const GlobalPsiForm = ({ onSearch, onItemSearch, onNickNameSearch }: Prop
             onChange={(start, end) => set({ fromYyyymmdd: start, toYyyymmdd: end })}
             label={t(LBL.PERIOD, '_Period')}
           />
+          {/* Bucket — D_/W_/M_ pivot visible 토글(design 03 §2.2, 서버 재조회 없는 클라 전환). 2단 배열로 Period 뒤에 둔다. */}
+          {single(
+            t(LBL.BUCKET, '_Bucket'),
+            sc.bucket,
+            bucketOptions,
+            v => set({ bucket: v || BUCKET_CODE.DAILY }),
+            false,
+            noDivisionAuth
+          )}
           {/* ALL 체크박스 숨김 — 조회 시 항상 chkAll='Y'(전체) 고정. store 기본값에서 처리(useGlobalPsiStore makeInitSearch) */}
           {/* {checkbox(t(LBL.ALL, '_All'), sc.chkAll, v => set({ chkAll: v }))} */}
           {/* Sum(chkSum)은 그리드 건수 오른쪽(SubTitle afterCount)으로 이동(사용자 지시 2026-11-18, SCP0013 동형). */}

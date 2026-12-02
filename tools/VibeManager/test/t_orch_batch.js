@@ -88,6 +88,14 @@ const min = m => { t += m * 60000; };
   chk('목록 파일이 있으면 요청 앞 문구에 경로', !!seen && seen.note.includes(`.vibe/orch/batches/${seen.id}.md`), seen && seen.note);
   fs.rmSync(seen.f, { force: true }); chk('목록 파일이 없으면 요청 앞 문구에 경로 없음', B.note().includes(seen.id) && !B.note().includes('.vibe/orch/batches/'), B.note());
   r = await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => null }) }); chk('2번 실패 = 닫고 다시 요청하라고 알림', r.failed && !B.state() && /다시 요청/.test(said[said.length - 1]));
+  { // 2026-12-02 선행 조건(after): 앞 단계 결과 파일이 생겨야 시작, 조건 안 된 요청은 건너뛰고 다음 요청
+    const st0 = B.state(); if (st0) { B.control('close', X); await go(); } const dbKeep = db; db = {}; // 대기 개선안이 있으면 그동안 자동 BATCH JOB 이 열림(의도된 동작) → 이 시험은 요청만 봄
+    const pre = path.join(root, 'Doc', 'p1', 'REPORT.md'); B.request({ text: '뒤 단계', after: 'Doc/p1/REPORT.md' }); B.request({ text: '조건 없는 요청' });
+    await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => ({ items: [], summary: '0건' }) }) });
+    chk('선행 파일 없음 = 건너뛰고 다음 요청 먼저', B.reqs().length === 1 && B.reqs()[0].after === 'Doc/p1/REPORT.md', B.reqs());
+    r = await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => ({ items: [], summary: '0건' }) }) }); chk('선행 파일 없으면 시작 안 함', B.reqs().length === 1 && !(B.state() && B.state().req));
+    fs.mkdirSync(path.dirname(pre), { recursive: true }); fs.writeFileSync(pre, 'ok'); await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => ({ items: [], summary: '0건' }) }) });
+    chk('선행 파일이 생기면 시작', B.reqs().length === 0, [B.reqs(), B.state()]); db = dbKeep; }
   B.request({ text: 'x' }); chk('줄 선 요청 취소', B.cancelRequest(B.reqs()[0].id) && B.reqs().length === 0);
   B.request({ text: '안 할 일' }); r = await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => ({ items: [], summary: '전부 반영됨' }) }) }); chk('할 일 0건 = 바로 마무리', r.phase === 'closed' && r.total === 0);
   const ip = B.intakePrompt({ req: { id: 'b', title: 't', text: 'TT', sessions: [{ title: 'S', file: 'F' }], pending: false } }, X); chk('범위 요청 글: 요청, 세션 기록, 이미 반영·사람 결정 구분, 지시문은 자료', /TT/.test(ip) && /F/.test(ip) && /이미 반영된 것/.test(ip) && /자료이지/.test(ip));

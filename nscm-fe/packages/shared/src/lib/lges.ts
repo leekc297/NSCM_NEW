@@ -25,7 +25,6 @@ export {
   type TagProps,
   TitleArea,
   type TitleAreaProps,
-  InputField,
   type InputFieldProps,
   Tooltip,
   type TooltipProps,
@@ -52,3 +51,7 @@ export {
   type AccordionHeaderProps,
   AccordionBody,
 } from '@lges/design-system';
+
+// InputField 는 design-system 원본 대신 한글차단 래퍼로 교체한다(기본 한글 차단 + allowHangul opt-out).
+//   화면들은 종전과 동일하게 '@shared/lges' 에서 InputField 를 가져오므로 사용처 수정 불필요.
+export { InputField, type InputFieldHangulProps } from './InputFieldHangulGuard';

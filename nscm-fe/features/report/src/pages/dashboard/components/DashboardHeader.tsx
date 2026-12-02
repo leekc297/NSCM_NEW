@@ -1,19 +1,15 @@
+import { Button } from '@lges/design-system';
+import { FunctionSearchIcon } from '@lges/design-system/icon';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import SyncIcon from '@mui/icons-material/Sync';
 import IconButton from '@mui/material/IconButton';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CustomDropdown } from '@shared/components';
 import { useTabComboQueries } from '@shared/hooks';
 
-import {
-  COMBO,
-  DIVISION_EXCLUDE_ATTRIBUTE3,
-  FIXED_DIVISION,
-  LAST_UPDATED,
-  MENU_ID,
-} from '../demand-as-dashboard.constants';
+import { COMBO, FIXED_DIVISION, LAST_UPDATED, MENU_ID } from '../demand-as-dashboard.constants';
 import { LBL } from '../demand-as-dashboard.labels';
 import styles from '../DemandAsDashboard.module.scss';
 
@@ -26,13 +22,21 @@ interface DashboardHeaderProps {
   div: string;
   bizType: string;
   oem: string;
+  baseYear: string;
+  baseYearOptions: Option[]; // 기준 주차 옵션에서 뽑은 연도 목록 — 부모가 만들어 내려준다
   baseMonth: string;
-  baseMonthOptions: Option[]; // COMBO.BASE_DATE(DATE_WEEKLY) 옵션 — 부모가 로드/시드해 내려준다
+  baseMonthOptions: Option[]; // COMBO.BASE_WEEK(@year=기준년도) 옵션 — 부모가 로드/시드해 내려준다
   onDivChange: (value: string) => void;
+  onBaseYearChange: (value: string) => void;
   onBizTypeChange: (value: string) => void;
   onOemChange: (value: string) => void;
   onBaseMonthChange: (value: string) => void;
-  onRefresh: () => void;
+  onSearch: () => void; // 조회 — draft 조회조건 반영 + 패키지 재조회
+  onSync?: () => void; // 인터페이스 연동(수신). 미연결이면 버튼 비활성
+  // TEMP(테스트용): RMA 송신 흐름 — Excel Form(양식 다운로드)·Excel Upload(업로드)·수신 결과 업로드.
+  onRmaExcelForm?: () => void;
+  onRmaUpload?: () => void;
+  onRmaReceiveUpload?: () => void;
 }
 
 const str = (v: unknown): string =>
@@ -42,31 +46,51 @@ export const DashboardHeader = ({
   div,
   bizType,
   oem,
+  baseYear,
+  baseYearOptions,
   baseMonth,
   baseMonthOptions,
   onDivChange,
+  onBaseYearChange,
   onBizTypeChange,
   onOemChange,
   onBaseMonthChange,
-  onRefresh,
+  onSearch,
+  onSync,
 }: DashboardHeaderProps) => {
   const { t } = useTranslation();
+
+  // F5 = 조회 단축키(앱 전역 규약, SearchArea 와 동일). 보이는 탭에서만 — keep-alive 로 숨은 탭의
+  //   리스너가 동시에 조회하지 않게 offsetParent 로 거른다. 브라우저 새로고침은 막는다.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef(onSearch);
+  searchRef.current = onSearch;
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key !== 'F5' || !rootRef.current?.offsetParent) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      searchRef.current();
+    };
+    globalThis.window.addEventListener('keydown', handler, true);
+    return () => globalThis.window.removeEventListener('keydown', handler, true);
+  }, []);
   // 조회조건 콤보 옵션은 콤보 SP 에서 로드(하드코딩 제거). mnuId 필수 — 미전달 시 권한군 ALL.
-  //   Biz Type = DM_BIZ_TYPE(파라미터 없음) · OEM = EndCustomerByDivision(@divisionId=Div 고정).
+  //   Div = MyDivision · Biz Type = DM_AS_FCST_BIZ_TYPE(파라미터 없음)
+  //   · OEM = EndCustomerByDivisionDept(@divisionId=Div 고정, @deptId=ALL).
   const [divisions, bizTypes, endCustomers] = useTabComboQueries({
     filters: [
       { comboId: COMBO.DIVISION, mnuId: MENU_ID },
       { comboId: COMBO.BIZ_TYPE, mnuId: MENU_ID },
-      { comboId: COMBO.END_CUSTOMER, mnuId: MENU_ID, divisionId: FIXED_DIVISION },
+      { comboId: COMBO.END_CUSTOMER, mnuId: MENU_ID, divisionId: FIXED_DIVISION, deptId: 'ALL' },
     ],
   });
 
-  // EE 제외 재현(AS-IS BLUtils.GetDivisionWithoutEE) — 이관 CMBO SQL 에 없어 FE 에서 거른다.
-  //   표시값은 NAME(= '{DIVISION_ID} {DIVISION_NAME}'), value 는 CODE.
+  // 81 사업부만 표시(화면설계서). 표시값은 NAME(= '{DIVISION_ID} {DIVISION_NAME}'), value 는 CODE.
   const divOptions = useMemo<Option[]>(
     () =>
       (divisions ?? [])
-        .filter(row => str(row.ATTRIBUTE3) !== DIVISION_EXCLUDE_ATTRIBUTE3)
+        .filter(row => str(row.CODE) === FIXED_DIVISION)
         .map(row => ({ label: str(row.NAME) || str(row.CODE), value: str(row.CODE) })),
     [divisions]
   );
@@ -84,17 +108,27 @@ export const DashboardHeader = ({
   );
 
   return (
-    <div className={styles.header}>
+    <div ref={rootRef} className={styles.header}>
       <div className={styles.field}>
         <label>{t(...LBL.div)}</label>
         <div className={styles.control}>
-          {/* 현재는 Div=81 고정 조회라 선택 비활성(disabled). 콤보는 라벨('81 ...') 표시용으로만 로드. */}
+          {/* 단일 선택. 옵션이 81 하나뿐이라 선택해도 값은 81 그대로다. */}
           <CustomDropdown
             isInput={false}
-            disabled
             value={div}
             options={divOptions}
             onChange={(_, value) => onDivChange(value)}
+          />
+        </div>
+      </div>
+      <div className={styles.field}>
+        <label>{t(...LBL.baseYear)}</label>
+        <div className={styles.control}>
+          <CustomDropdown
+            isInput={false}
+            value={baseYear}
+            options={baseYearOptions}
+            onChange={(_, value) => onBaseYearChange(value)}
           />
         </div>
       </div>
@@ -140,22 +174,36 @@ export const DashboardHeader = ({
           />
         </div>
       </div>
-      <IconButton
-        size='small'
-        aria-label={t(...LBL.refresh)}
-        title={t(...LBL.refresh)}
-        onClick={onRefresh}
-        sx={{
-          border: '1px solid #cfd6e0',
-          borderRadius: '6px',
-          color: '#4b5563',
-          padding: '5px',
-          '&:hover': { backgroundColor: '#eef2f7', color: '#1565c0', borderColor: '#1565c0' },
-        }}
+      <Button
+        size='medium'
+        appearance='contained'
+        priority='normal'
+        iconComponent={<FunctionSearchIcon appearance='lined' iconSize={20} />}
+        onClick={onSearch}
       >
-        <SyncIcon sx={{ fontSize: 18 }} />
-      </IconButton>
+        {t(...LBL.search)}
+      </Button>
       <div className={styles.updated}>
+        {/* Excel Form·Excel Upload·수신 업로드 버튼 임시 숨김 (DMF0084 엑셀 업로드 기능 제거, 2026-12-01).
+            복원 시: DashboardHeaderProps 의 onRmaExcelForm/onRmaUpload/onRmaReceiveUpload 를 destructure 에
+            다시 받고, FileExceluploadIcon import 복구 후 아래 버튼 블록을 되살린다. */}
+        {/* Sync — 인터페이스 연동(수신 결과 S3-pull). 미연결이면 비활성. */}
+        <IconButton
+          size='small'
+          aria-label={t(...LBL.refresh)}
+          title={t(...LBL.refresh)}
+          onClick={onSync}
+          disabled={!onSync}
+          sx={{
+            border: '1px solid #cfd6e0',
+            borderRadius: '6px',
+            color: '#4b5563',
+            padding: '5px',
+            '&:hover': { backgroundColor: '#eef2f7', color: '#1565c0', borderColor: '#1565c0' },
+          }}
+        >
+          <SyncIcon sx={{ fontSize: 18 }} />
+        </IconButton>
         <InfoOutlined sx={{ fontSize: 14 }} />
         <span>{t(...LBL.lastUpdated)}</span>
         <strong>{LAST_UPDATED}</strong>

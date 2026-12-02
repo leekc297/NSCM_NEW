@@ -18,7 +18,13 @@ import {
 import { useSalesFuturePrice01Validation } from '../hooks/useSalesFuturePrice01Validation';
 import { BUCKET_TYPE, DIVISION } from '../sales-future-price-01.constants';
 import { useSalesFuturePrice01Store } from '../useSalesFuturePrice01Store';
-import { SEARCH_COMBO, buildComboOptions, toSelectedCodes } from '../utils/combo.util';
+import {
+  RESET_BELOW_DIVISION,
+  SEARCH_COMBO,
+  buildComboOptions,
+  filterSearchableDivisions,
+  toSelectedCodes,
+} from '../utils/combo.util';
 import { thisWeekMonday, yyyymmddOf } from '../utils/period.util';
 
 interface Props {
@@ -114,27 +120,11 @@ export const SalesFuturePrice01Form = ({ onSearch, onVersionOpen, hasInsertRows 
    */
   const plantSiteOptions = buildComboOptions(plantSites, { division: sc.divisionId });
 
-  /**
-   * 한 단계를 바꾸면 그 아래 단계 선택을 전부 푼다. 목록이 다시 만들어지므로 안 풀면 옵션에서
-   * 사라진 값이 조회조건에 남아 그대로 서버로 나간다. Division / Team 변경 시 popup 계열까지
-   * 비우는 것은 AS-IS clbDivisions_SelectedIndexChanged 정합이다.
-   */
-  const resetBelowDivision = {
-    deptIds: [],
-    endCustomers: [],
-    scmSiteIds: [],
-    plantSiteIds: [],
-    bizTypes: [],
-    projectCodes: [],
-    itemIds: [],
-    owners: [],
-    bucketType: BUCKET_TYPE.WEEKLY,
-    versionId: 'Current',
-    // Search over range 는 기본값 unchecked - division/team 변경 시 함께 해제한다
-    //   (사용자 요구 2026-08-25). 종전 true 는 division 만 바꿔도 조회기간이 52주로
-    //   자동 확장된 것처럼 보이게 했다.
-    searchOverRange: false,
-  };
+  // 한 단계를 바꾸면 그 아래 단계 선택을 전부 푼다 - 대상은 utils/combo.util RESET_BELOW_DIVISION.
+  const resetBelowDivision = RESET_BELOW_DIVISION;
+
+  // 이 화면은 82 만 조회한다 - 권한상 다른 사업부가 있어도 목록에서 뺀다(SEARCHABLE_DIVISIONS).
+  const divisionOptions = buildComboOptions(filterSearchableDivisions(divisions));
 
   /**
    * 다중선택 드롭다운 한 벌. 이 화면 조회조건은 Division 만 빼고 모양이 같다.
@@ -196,7 +186,7 @@ export const SalesFuturePrice01Form = ({ onSearch, onVersionOpen, hasInsertRows 
               render={() => (
                 <CustomDropdown
                   value={sc.divisionId}
-                  options={buildComboOptions(divisions)}
+                  options={divisionOptions}
                   onChange={(_, picked) => {
                     void confirmIfDirtyKey(tabDirtyKey(tabId), 'search').then(ok => {
                       if (!ok) return;

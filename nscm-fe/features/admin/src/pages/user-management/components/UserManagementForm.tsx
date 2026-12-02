@@ -32,6 +32,7 @@ export const UserManagementForm = () => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={searchParams.user}
                   onChange={event => setSearchParams({ user: event.target.value })}
                 />
@@ -46,6 +47,7 @@ export const UserManagementForm = () => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={searchParams.department}
                   onChange={event => setSearchParams({ department: event.target.value })}
                 />

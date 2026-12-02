@@ -54,7 +54,7 @@
     "events": []
   },
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796170446062,
-  "batchWait": "B20261202_065542"
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796177192009,
+  "batchWait": "B20261202_100507"
 }

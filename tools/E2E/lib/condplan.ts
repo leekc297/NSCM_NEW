@@ -9,7 +9,8 @@ import path from 'path';
 
 type Ui = { label: string; arg: string; code: string; text: string };
 type Tried = { id: string; kind: string; changed?: string[]; ui?: Ui[]; ui_ok?: boolean; rows: number | null; capped?: boolean; user?: string };
-type PlanSheet = { user?: string; tried?: Tried[] };
+type CondItem = { code: string; text?: string; rows: number | null };
+type PlanSheet = { user?: string; tried?: Tried[]; by_div?: Record<string, { text?: string; rows: number | null }>; by_cond?: Record<string, { arg?: string; items?: CondItem[] }> };
 export type Plan = { menu_id?: string; at?: string; sheets?: Record<string, PlanSheet> };
 export type PlanStep = { kind: 'div'; code: string } | { kind: 'req'; label: string; code: string; text: string } | { kind: 'years'; years: number };
 export type PlanCand = { id: string; rows: number; steps: PlanStep[] };
@@ -124,4 +125,63 @@ export async function tryPlan(cands: PlanCand[], minRows: number, ops: PlanOps, 
     if (!(await undo().catch(() => false))) tried.push(`계획 ${c.id}:되돌리기 실패`);
   }
   return null;
+}
+
+// 2026-12-02 개선안 20261202070652_SELF_2: 행 찾기(findRowAcrossDivisions)와 팝업 필수 콤보(popk3run fillPopRows)도 계획 순서로 시도한다.
+//   후보를 빼지 않고 순서만 바꾼다(계획은 기본 조건에서 잰 값이라 화면 조건이 다르면 0행 후보에도 행이 있을 수 있음). 채택은 호출부가 다시 조회해 행이 나온 때만.
+/** Division 순회 순서: 계획 by_div 에서 행이 있는 Division(행 많은 순) → 미측정, 계획에 없는 Division(화면 순서) → 계획 0행. planned = 앞쪽 계획 Division */
+export function divOrder(sh: PlanSheet | null, codes: string[]): { codes: string[]; planned: string[]; rows: Record<string, number> } {
+  const bd = sh?.by_div || {}; const rows: Record<string, number> = {};
+  const get = (c: string) => { const k = Object.keys(bd).find(x => x.toUpperCase() === c.toUpperCase()); const r = k ? bd[k].rows : null; return typeof r === 'number' ? r : null; };
+  for (const c of codes) { const r = get(c); if (r !== null) rows[c] = r; }
+  const planned = codes.filter(c => (rows[c] || 0) > 0).sort((a, b) => rows[b] - rows[a]);
+  const zero = codes.filter(c => rows[c] === 0);
+  return { codes: [...planned, ...codes.filter(c => !planned.includes(c) && !zero.includes(c)), ...zero], planned, rows };
+}
+/** 팝업 조회 시트 이름, 팝업 제목 중 계획에 있는 시트에서 콤보 라벨의 값별 행 수 */
+export function popCondItems(plan: Plan | null, names: string[], label: string): CondItem[] {
+  const sh = planSheet(plan, names.filter(Boolean)); if (!sh?.by_cond) return [];
+  const k = Object.keys(sh.by_cond).find(x => nz(x) === nz(label) || nz(sh.by_cond?.[x]?.arg || '') === nz(label));
+  return k ? (sh.by_cond[k].items || []) : [];
+}
+/** 팝업 콤보 후보 순서. base = 종전 순서(목록 번호). 계획에서 행이 있는 값(행 많은 순, 최대 3개, base 밖 번호도 포함) → base 나머지 → 계획 0행 값 */
+export function popOrder(items: CondItem[], texts: string[], base: number[], skip0: boolean): { order: number[]; planned: number[] } {
+  const idx = (it: CondItem) => texts.findIndex((t, k) => !(skip0 && k === 0) && optMatch(t, it.code, it.text || ''));
+  const pos = items.filter(it => typeof it.rows === 'number' && it.rows > 0).sort((a, b) => (b.rows as number) - (a.rows as number));
+  const planned: number[] = []; for (const it of pos) { const k = idx(it); if (k >= 0 && !planned.includes(k)) planned.push(k); if (planned.length >= MAX_TRY) break; }
+  const zero = new Set(items.filter(it => it.rows === 0).map(idx).filter(k => k >= 0));
+  const rest = base.filter(k => !planned.includes(k));
+  return { order: [...planned, ...rest.filter(k => !zero.has(k)), ...rest.filter(k => zero.has(k))], planned };
+}
+
+// 2026-12-02 개선안 20261202070655_SELF_2: 조건 계획 밖 순회 상한. sweepCondCombos 가 칸마다 20개, 칸 수 제한 없이 돌아 SSP0005 시험 1건이 1802초(상한 600초)를 썼다.
+//   cond_plan.json 이 있고 화면 조건 전부를 잰 경우(시트마다 tried, by_div, by_cond 미측정 0)에만 시험(Nscm 1개)당 계획 밖 순회를 60초로 막는다.
+//   막히면 호출부가 '[조건 계획 밖 순회 60초 초과]' 를 남기고 행 수 미달로 돌려준다(미검증 ERROR, PASS 로 바꾸지 않음). 계획이 없거나 미측정이 있으면 상한 없음(종전 순회)
+export const SWEEP_CAP_MS = 60_000;
+export const SWEEP_CAP_TAG = '[조건 계획 밖 순회 60초 초과]';
+/** 계획의 시트 전부가 미측정 0 인가(시트 0개, unmeasured 숫자 아님, by_div·by_cond 의 rows null 이 하나라도 있으면 false) */
+export function planComplete(plan: Plan | null): boolean {
+  const shs = Object.values(plan?.sheets || {}); if (!shs.length) return false;
+  for (const sh of shs as (PlanSheet & { unmeasured?: number })[]) {
+    if (sh.unmeasured !== 0) return false;
+    if ((sh.tried || []).some(t => t.rows === null || t.rows === undefined)) return false;
+    if (Object.values(sh.by_div || {}).some(d => d.rows === null || d.rows === undefined)) return false;
+    if (Object.values(sh.by_cond || {}).some(c => (c.items || []).some(i => i.rows === null || i.rows === undefined))) return false;
+  }
+  return true;
+}
+type SweepAcc = { spent: number; depth: number; start: number };
+const _SWEEP = new WeakMap<object, SweepAcc>();
+export type SweepBudget = { capped: boolean; over: (now?: number) => boolean; end: (now?: number) => void };
+/** 시험(owner = Nscm)당 계획 밖 순회에 쓴 시간을 더한다. 순회 사이 다른 시험 단계 시간은 세지 않는다.
+ *  ensureRows 안에서 sweepCondCombos 를 부르는 것처럼 겹친 호출은 바깥 호출 시간만 센다. 상한 없음이면 over 는 늘 false */
+export function sweepBudget(owner: object, plan: Plan | null, now = Date.now(), cap = SWEEP_CAP_MS): SweepBudget {
+  if (!planComplete(plan)) return { capped: false, over: () => false, end: () => undefined };
+  let a = _SWEEP.get(owner); if (!a) { a = { spent: 0, depth: 0, start: 0 }; _SWEEP.set(owner, a); }
+  const acc = a; if (acc.depth++ === 0) acc.start = now; let done = false;
+  return {
+    capped: true,
+    over: (t = Date.now()) => acc.spent + (acc.depth > 0 ? t - acc.start : 0) >= cap,
+    end: (t = Date.now()) => { if (done) return; done = true; if (--acc.depth === 0) acc.spent += t - acc.start; },
+  };
 }

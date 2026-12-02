@@ -532,7 +532,7 @@ export const ShipmentRequestModal = ({ open, modalClose, tabId }: Props) => {
               labelAlign='right'
               sx={{ '& label': { whiteSpace: 'nowrap' } }}
               render={() => (
-                <InputField value={autoDetail} onChange={e => setAutoDetail(e.target.value)} />
+                <InputField allowHangul value={autoDetail} onChange={e => setAutoDetail(e.target.value)} />
               )}
             />
             <Button

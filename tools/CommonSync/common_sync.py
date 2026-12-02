@@ -407,6 +407,77 @@ def json_merge(local_b, base_b, common_b, upload=False):
     res = m(L, B, N, [])
     return json.dumps(res, indent=2, ensure_ascii=False).encode('utf-8'), dict(st), conflicts
 
+# ───────────────────────── 공통 소스 받기 잠금(2026-12-02 개선안 20261202043219_VISION_2) ─────────────────────────
+# 저장소 공용 잠금 파일. 시험은 환경변수 COMMON_SYNC_FETCH_LOCK 으로 다른 경로를 쓴다
+FETCH_LOCK = os.environ.get('COMMON_SYNC_FETCH_LOCK') or os.path.join(ROOT, '.vibe', 'common_sync', '_fetch.lock')
+FETCH_LOCK_WAIT = 600  # 초. 넘으면 잠금 없이 받고 잠금 충돌 처리에 맡긴다
+def pid_alive(pid):
+    """프로세스가 살아 있는지(Windows = OpenProcess + 종료 코드 259, 그 밖 = kill 0)"""
+    try: pid = int(pid)
+    except (TypeError, ValueError): return False
+    if pid <= 0: return False
+    if os.name == 'nt':
+        import ctypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h: return ctypes.GetLastError() == 5  # 접근 거부 = 다른 계정 프로세스가 살아 있음
+        try:
+            code = ctypes.c_ulong()
+            return bool(k.GetExitCodeProcess(h, ctypes.byref(code))) and code.value == 259
+        finally: k.CloseHandle(h)
+    try: os.kill(pid, 0); return True
+    except ProcessLookupError: return False
+    except PermissionError: return True
+def fetch_lock_acquire(path=None, wait=None, poll=0.3):
+    """잠금 파일을 원자적으로 만든다(O_CREAT|O_EXCL). 주인 프로세스가 없으면 지우고 다시 만든다 → True/False(시간 초과)"""
+    import time
+    path = path or FETCH_LOCK; wait = FETCH_LOCK_WAIT if wait is None else wait
+    os.makedirs(os.path.dirname(path), exist_ok=True); t0 = time.time(); said = False
+    while True:
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+                f.write(json.dumps({'pid': os.getpid(), 'at': datetime.datetime.now().isoformat(timespec='seconds')}))
+            return True
+        except FileExistsError:
+            try: own = json.load(open(path, encoding='utf-8'))
+            except Exception: own = None
+            if own is None:  # 쓰는 중이거나 깨진 파일 — 5초 넘게 그대로면 주인 없음으로 본다
+                try: stale = time.time() - os.path.getmtime(path) > 5
+                except OSError: stale = False
+            else: stale = not pid_alive(own.get('pid'))
+            if stale:
+                print(f'🔓 주인 없는 받기 잠금 해제({(own or {}).get("pid", "?")})', flush=True)
+                try: os.remove(path)
+                except OSError: pass
+                continue
+            if not said: print(f'⏳ 다른 프로세스({own.get("pid") if own else "?"})가 공통 소스를 받는 중 — 끝날 때까지 대기', flush=True); said = True
+            if time.time() - t0 > wait: print(f'⚠ 받기 잠금 대기 {wait}초 초과 — 잠금 없이 받음', flush=True); return False
+            time.sleep(poll)
+def fetch_lock_release(path=None):
+    path = path or FETCH_LOCK
+    try:
+        own = json.load(open(path, encoding='utf-8'))
+        if int(own.get('pid', -1)) == os.getpid(): os.remove(path)
+    except Exception: pass
+def fetch_locked(git, cred, furl, branch, remote, lock=None):
+    """잠금 안에서 fetch. 출력에 'cannot lock ref' 가 있으면 refs/remotes 값과 원격 최신 커밋을 대조해 같으면 성공, 다르면 1회만 다시 받음 → returncode"""
+    ref = f'refs/remotes/{remote}/{branch}'; spec = f'+refs/heads/{branch}:{ref}'
+    held = fetch_lock_acquire(lock)
+    try:
+        r = git.run(*cred, 'fetch', furl, spec, check=False); out = text(r.stdout + r.stderr).strip(); print(out, flush=True)
+        if r.returncode == 0 or 'cannot lock ref' not in out: return r.returncode
+        local = git.run('rev-parse', '--verify', '-q', ref, check=False).stdout.decode('utf-8', 'replace').strip()
+        lr = git.run(*cred, 'ls-remote', furl, f'refs/heads/{branch}', check=False)
+        tip = (lr.stdout.decode('utf-8', 'replace').split() or [''])[0] if lr.returncode == 0 else ''
+        if local and tip and local == tip:
+            print(f'↪ 잠금 충돌 — {ref} 가 원격 최신({tip[:9]})과 같아 받은 것으로 봄', flush=True); return 0
+        print(f'↻ 잠금 충돌 — {ref}({local[:9] or "없음"}) ≠ 원격 최신({tip[:9] or "미확인"}) · 1회 다시 받음', flush=True)
+        r = git.run(*cred, 'fetch', furl, spec, check=False); print(text(r.stdout + r.stderr).strip(), flush=True)
+        return r.returncode
+    finally:
+        if held: fetch_lock_release(lock)
+
 # ───────────────────────── 본체 ─────────────────────────
 def main():
     ap = argparse.ArgumentParser()
@@ -449,8 +520,9 @@ def main():
         if not furl: print(f'⛔ 공통 저장소 주소 없음(--url 또는 remote.{a.remote}.url)'); finish(2, error='fetch-url')
         cred = ['-c', f'credential.https://github.com.username={a.cred_user}'] if a.cred_user else []
         print(f'⬇️ git fetch {furl} (계정 {a.cred_user or "미지정"}) …', flush=True)
-        r = git.run(*cred, 'fetch', furl, f'+refs/heads/{a.branch}:refs/remotes/{a.remote}/{a.branch}', check=False); print(text(r.stdout + r.stderr).strip())
-        if r.returncode != 0: print('⛔ fetch 실패'); finish(2, error='fetch')
+        # 2026-12-02 개선안 20261202043219_VISION_2: 3화면 동시 시작 때 같은 refs/remotes 를 받다 'cannot lock ref' 로 실패 → 공용 잠금 안에서 받고, 잠금 충돌이면 원격 최신과 대조 후 1회 다시 받음
+        rc = fetch_locked(git, cred, furl, a.branch, a.remote)
+        if rc != 0: print('⛔ fetch 실패'); finish(2, error='fetch')
     tip_ref = a.tip or f'{a.remote}/{a.branch}'; tip = git.out('rev-parse', tip_ref).strip()
     if git.run('cat-file', '-e', base + '^{commit}', check=False).returncode != 0: print(f'⛔ 기준선 커밋 {base} 이 로컬에 없음'); finish(2, error='baseline-missing')
     base = git.out('rev-parse', base).strip()

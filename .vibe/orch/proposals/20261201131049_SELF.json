@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:10:49+09:00",
   "ms": 1796098249300,
   "source": "self",
-  "status": "pending",
+  "status": "applying",
   "sig": "userrule|rn|tools/analysis/ssp_it_precheck/gen_kpi_sql.py|kpi배치실행블록rnrn뒤로그행만나열하고소요시간은end의descripti",
   "title": "사용자 지시 R331 같은 문제: tools/Analysis/ssp_it_precheck/gen_kpi_sql.py:115 KPI 배치 실행 블록 R1, R2 뒤 로그 행만 나열하고 소요시간은 END의 DESCRIPTION 글자로만 안내. 시작, 종료, 소요시간 열 조회와 MSSQL ",
   "evidence": "규칙 R331 \"배치, SP 실행 명령을 주는 생성기는 실행 뒤 수행 시간 조회 쿼리(사업부, 법인, 프로그램, 시작, 종료, 소요시간, 상태)를 Oracle, MSSQL 판으로 함께 만들고, 사용자가 결과 양식을 주면 열 이름, 순서, 표기 형식을 그 양식대로 쓰며, 로그에 없는 값을 다른 기준으로 채우면 채운 방식을 머리 주석에 적음\" (원래 지시 2026-12-01 11:27 \"40 DIVISION 실행했습니다. 아래와 같이 수행 시간 조회 할 수 있도록 쿼리 제공해주세요 <pasted_content id=\"46fa\"> 사업부 기준 company id PROGRAM_NAME 시작 종료 소요시간 40 HQ00 PR_SSP_ANL_SHIP_PLAN_40_BALAN\") · tools/Analysis/ssp_it_precheck/gen_kpi_sql.py:115 S.append(('L1', 'KPI 프로그램 실행 로그(실행일)', ['확인 : START 뒤 END. ERROR 면 LOG_MESSAGE · SQL_ERR_MSG 회신. END 의 DESCRIPTION = 소요 시간'],",
@@ -18,7 +18,23 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T11:01:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T11:04:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self1101"
+    },
+    {
+      "at": "2026-12-02T11:04:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    }
+  ],
   "plain": {
     "what": "배치, SP 실행 명령을 주는 생성기는 실행 뒤 수행 시간 조회 쿼리(사업부, 법인, 프로그램, 시작, 종료, 소요시간, 상태)를 Oracle, MSSQL 판으로 함께 만들고, 사용자가 결과 양식을 주면 열 이름, 순서, 표기 형식을 그 양식대로 쓰며, 로그에 없는 값을 다른 기준으로 채우면 채운 방식을 머리 주석에 적음 규칙을 tools/Analysis/ssp_it_precheck/gen_kpi_sql.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,7 +44,12 @@
   "check": "S13",
   "selfKey": "S13|R331|tools/Analysis/ssp_it_precheck/gen_kpi_sql.py",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796170446062,
-  "batchWait": "B20261202_065542"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796176894844,
+  "autoFp": "6fc26e7216",
+  "applyStartMs": 1796177095352
 }

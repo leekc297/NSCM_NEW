@@ -37,6 +37,7 @@ export const DynamicQueryForm = ({ onSearch }: Props) => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={searchCondition.reportName}
                   onChange={e => setSearchCondition({ reportName: e.target.value })}
                 />
@@ -51,6 +52,7 @@ export const DynamicQueryForm = ({ onSearch }: Props) => {
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   value={searchCondition.description}
                   onChange={e => setSearchCondition({ description: e.target.value })}
                 />

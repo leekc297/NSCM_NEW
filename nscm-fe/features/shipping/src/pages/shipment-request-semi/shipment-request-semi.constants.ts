@@ -178,9 +178,15 @@ export const PIVOT_COLUMN_WIDTH = 70;
 //   프레임워크 4-인자 오버로드(`SpreadInfo.cs:11005-11018`)에서 `NumberCellType.MaximumValue = 9999999999`
 //   / `MinimumValue = lMinValue` 로 **셀 입력 자체를 클램프**한다. 소수자리 0(`DecimalPlaces`)은
 //   `format:'n0'` 이, 천단위 구분(`ShowSeparator`)은 `n` 포맷이 각각 담당한다.
-//   주의: 음수 자체는 입력을 허용한다(하한이 -9,999,999,999) — 저장 시 R13/V02 가 차단한다.
-export const PIVOT_QTY_MAX = 9_999_999_999;
-export const PIVOT_QTY_MIN = -9_999_999_999;
+//   주의: 음수 자체는 입력을 허용한다(하한이 -999,999,999) — 저장 시 R13/V02 가 차단한다.
+//   필수: 상·하한은 AS-IS 10자리가 아니라 **9자리(±999,999,999)** 로 둔다(사용자 지시 2026-11-30).
+//   저장 테이블 `DM_PLN_SHIPMENT_REQ.QTY` 는 NUMBER(20,10) 이라 10자리 저장은 되지만, 10자리 값이
+//   들어가면 이후 오류가 난다(사용자 보고). 원인 후보: 조회 SP 집계 임시테이블(`GT_SSP0045_*` QTY 도
+//   NUMBER(20,10))에서 SUM(M_/W_) 이 정수부 10자리를 넘는 ORA-01438 — 미확정.
+//   이 값 하나로 타이핑(cellEditEnding)·붙여넣기(pastedCell) 클램프와
+//   저장 게이트(`findOverMaxCells`)가 함께 9자리로 막힌다.
+export const PIVOT_QTY_MAX = 999_999_999;
+export const PIVOT_QTY_MIN = -999_999_999;
 
 // i18n LBL — SCM_ADM_MSG_M 문구 역조회 실측(design 02 §4.5 / 03 §5.3). AS-IS 번호 답습 금지(hook #114).
 //   `LBL00505`(공용 PeriodField 기본 라벨)는 SCM_ADM_MSG_M 에 없다 — Period 는 LBL00013 을 명시 전달한다.

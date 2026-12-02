@@ -3,7 +3,7 @@
   "at": "2026-12-01T04:33:55+09:00",
   "ms": 1796067235884,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "run_all 동시 실행 게이트 소요",
   "title": "VM 시험 전체 실행기(run_all.js)를 동시 실행으로 바꾸고, 실패한 시험은 혼자 다시 돌려 판정",
   "evidence": "result.json S2(12-01 04:29:35): 144개 파일, PASS 2864, FAIL 0, 359.8초. 상위 t_job_par.js 58.4초, t_chain_runner.js 41.4초, t_resume_inner.js 31.9초, t_orch_selfapply.js 21.9초, t_job_resume.js 18.6초. events.jsonl 게이트 S1·S2·S4 소요는 11-30 13:33~12-01 04:29 에 335~542초. 12-01 04:30 대기 개선안은 BATCH JOB 147개 중 137건(U3 문구). run_all.js:27 은 시험을 spawnSync 로 하나씩 돌림. 같은 PC 는 CPU 16개(os.cpu_count). 시험 폴더를 훑어 보면 쓰기 대상은 mkdtemp 임시 폴더이고, 고정 포트로 여는 시험은 listen(0)만 있음(t_orch_openfail.js, t_server_service.js). CHANGELOG 4850, 4907줄: 11-19 22:58, 23:57 run_all 2개 동시 실행 = 둘 다 18개 파일 PASS, 98.4초(파일 18개일 때). 동시 실행 4개의 소요는 이번에 미측정(명령이 권한 승인에 막힘)",
@@ -20,7 +20,45 @@
   "levelWhy": "개선안 1건마다 반영 뒤 게이트 시험을 한 번 돌고 전체 소요가 시험 실행에 걸림. 판정 기준은 바꾸지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T10:22:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T10:22:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:18:58), 정의 정합 통과 · 백업 태그 20261202_self1022"
+    },
+    {
+      "at": "2026-12-02T10:22:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T10:45:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T10:45:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-02. 반영 전: run_all 순차 153 파일, PASS 3537, 404.7s, t_run_all_par.js 없음 → 반영 뒤: t_run_all_par.js ALL PASS(PASS 17). run_all VM_TEST_PAR=1이면 425.8s, 기본 2회는 109.2s와 109.5s. 3회 모두 'ALL OK 파일 154/154 PASS 3554 FAIL 0', 파일별 결과 일치, parRerun 0건. --only 4개 파일 실행(t_run_all_par, t_run_all_changed, t_run_a · 변경 7개 파일 · 대상 목록 밖 변경 5개: tools/Harness/gate_baseline.tsv, tools/Harness/plan_state.json, Doc/VM_MULTI_PROJECT_PLAN_20261202.md, Doc/_doc_style/VM_MULTI_PROJECT_PLAN_20261202.md.style.csv, tools/VibeManager/test/t_run_all_par.js",
+      "log": ".vibe\\logs\\2026-12-02T10-22-18_claude_orch.log",
+      "sec": 1287,
+      "costUsd": 1.7966983000000007,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/test/run_all.js",
+        "tools/VibeManager/test/t_run_all_changed.js",
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/VM_MULTI_PROJECT_PLAN_20261202.md.style.csv",
+        "tools/VibeManager/test/t_run_all_par.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -30,7 +68,59 @@
   "check": "S13",
   "selfKey": "S13|U3|stuckProp",
   "kind": "detector",
-  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796170446062,
-  "batchWait": "B20261202_065542"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796174526400,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796174536813,
+  "verifyJudge": {
+    "at": "2026-12-02T10:43:48+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3554, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1022",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796175940275,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_run_all_par.js tools/VibeManager (10:31): 반영 전 파일 없음 → 반영 뒤 PASS 17 ALL PASS. (가) 순차와 동시 4의 files 이름순과 PASS 20 일치, 순차 7.9s, 동시 3.2s. (나) t_flaky.js ok true, parRerun 1건. (다) t_bad.js 실패, exit 1. (라) VM_TEST_PAR=1이면 parRerun 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager 3회 실행. VM_TEST_PAR=1(10:32~10:39) 154/154, PASS 3554, 425.8s, parRerun []. 기본 1회차(10:39~10:41) 154/154, PASS 3554, 109.2s, parRerun []. 기본 2회차(10:41~10:43) 154/154, PASS 3554, 109.5s, parRerun []. 파일별 ok와 pass 3회 일치. 반영 전 측정(10:23~10:29) 153/153, PASS 3537, 404.7s. 늘어난 1개 파일과 PASS 17은 신규 t_run_all_par.js 분"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "동시 109.2s, 109.5s < 순차 425.8s이고 파일별 결과 차이 0건이라 되돌리지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/run_all.js",
+      "tools/VibeManager/test/t_run_all_changed.js",
+      "tools/VibeManager/test/t_run_all_par.js"
+    ],
+    "verify_result": "2026-12-02. 반영 전: run_all 순차 153 파일, PASS 3537, 404.7s, t_run_all_par.js 없음 → 반영 뒤: t_run_all_par.js ALL PASS(PASS 17). run_all VM_TEST_PAR=1이면 425.8s, 기본 2회는 109.2s와 109.5s. 3회 모두 'ALL OK 파일 154/154 PASS 3554 FAIL 0', 파일별 결과 일치, parRerun 0건. --only 4개 파일 실행(t_run_all_par, t_run_all_changed, t_run_all_errtail, t_s2_slow) ALL OK PASS 32. node --check 3개 파일 통과, CR 0개 유지",
+    "note": "VM_TEST_PAR를 직접 주면 그 값을 쓰고, 남은 메모리 3072MB 미만이면 1로 낮추는 규칙은 기본값에만 적용함. 직전 파일별 소요는 os.tmpdir()/vm_run_all_ms_<폴더 해시>.json에 저장함(VM 폴더 변경 감지에서 빼려고). 동시 실행 실패를 혼자 다시 돌릴 때 그 시험 실행 중 소스가 바뀌었으면 종전 rerun으로, 바뀌지 않았으면 parRerun으로 적음. 시간 제한을 넘기면 종전 spawnSync와 같이 '오류 ETIMEDOUT'으로 판정함. 사람용 요약 줄 끝에 '동시 N 동시실패 단독통과 M'을 붙였고 기존 '재실행 N 삭제 N' 문구는 그대로임. 반영 전 측정 출력을 저장소 밖에 쓰는 것이 권한으로 막혀 .vibe/ 임시 파일에 썼고 검증 뒤 지웠음. 소요 10:23~10:43, 오래 걸린 단계는 v2 전체 시험 3회(약 11분)와 반영 전 순차 측정(약 7분)",
+    "followups": []
+  },
+  "snap": "prop_20261201043355_SELF_2"
 }

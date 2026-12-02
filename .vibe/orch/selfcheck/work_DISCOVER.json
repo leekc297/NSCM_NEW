@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02 08:53:58",
+ "at": "2026-12-02 11:00:36",
  "days": 3,
  "totals": {
   "D1": 2,
@@ -57,43 +57,40 @@
    "key": "D1|CHANGELOG",
    "kind": "D1",
    "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 9,
+   "count": 6,
    "screens": [],
    "refs": [
     "tools/VibeManager/CHANGELOG.md:5",
+    "tools/VibeManager/CHANGELOG.md:9",
     "tools/VibeManager/CHANGELOG.md:12",
-    "tools/VibeManager/CHANGELOG.md:19",
-    "tools/VibeManager/CHANGELOG.md:32",
-    "tools/VibeManager/CHANGELOG.md:39",
-    "tools/VibeManager/CHANGELOG.md:58",
-    "tools/VibeManager/CHANGELOG.md:62",
-    "tools/VibeManager/CHANGELOG.md:71",
-    "tools/VibeManager/CHANGELOG.md:79"
+    "tools/VibeManager/CHANGELOG.md:25",
+    "tools/VibeManager/CHANGELOG.md:68",
+    "tools/VibeManager/CHANGELOG.md:75"
    ],
    "samples": [
     {
      "ref": "tools/VibeManager/CHANGELOG.md:5",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 탐지기 P5 가 기록된 부하 입장 대기를 '도구 밖 빈 시간'으로 세지 ] 미확인: 반영 뒤 확인 1건: 1) --selftest 에 표본 추가: 대기와 겹친 간격 = 묶음 없음, 일부만 겹침 = 남은 초, 다른 화면 대기 = 빼지 않음, wait.end 없음 = 빼지 않음, events 파일 없음 = 종전과 같음. ALL PASS, engine_selfcheck.py PASS.."
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R331 같은 문제: tools/Analysis/ssp_it] 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:9",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 ] 사용자(2026-12-02 10:57): 개선안 20261202043219_VISION_2 승인(VM 자가진단  ). 근거 = SSP0005.log:21~29 와 SSP0014.log:26~29: 20:09~20:10 3화면이 같은 refs/remotes/common/main 을 받다 'cannot lock ref ... is at 1b0e34c7f but expected 651891b2f'"
     },
     {
      "ref": "tools/VibeManager/CHANGELOG.md:12",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 ] 미확인: 반영 뒤 확인 1건: 반영 뒤 확인: 3화면 동시 시작 다음 실행의 screen_sync.json state."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:25",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: cond_plan.json 유무를 실행 당시 기준으로 기록 (2026-1] 미확인: 반영 뒤 확인 1건: 다음 CheckList 뒤 P8 samples 확인."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:68",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 탐지기 P5 가 기록된 부하 입장 대기를 '도구 밖 빈 시간'으로 세지 ] 미확인: 반영 뒤 확인 1건: 1) --selftest 에 표본 추가: 대기와 겹친 간격 = 묶음 없음, 일부만 겹침 = 남은 초, 다른 화면 대기 = 빼지 않음, wait.end 없음 = 빼지 않음, events 파일 없음 = 종전과 같음. ALL PASS, engine_selfcheck.py PASS.."
+    },
+    {
+     "ref": "tools/VibeManager/CHANGELOG.md:75",
      "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: run_verify 가 E2E 전에 조건 계획을 만들고, 앞 실행 호출 ] 미확인: 반영 뒤 확인 1건: python tools/Harness/verify/run_verify.py --selftest 가 있으면 통과, node 없이 python -m py_compile, engine_selfcheck PASS, 실행 순서 확인용 grep 으로 cond_plan 이 E2E 단계 앞에 있음."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:19",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 다른 화면이 입장 대기 중이면 실행 중 화면이 읽기 작업자를 늘리지 않음] 미확인: 반영 뒤 확인 1건: 화면 3개 동시 실행의 화면별 소요를 적용 전후로 잼(사용자 실행).."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:32",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-e] 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:39",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: CheckList 부하 입장: 먼저 기다린 화면부터 입장, 입장 대기 중] 미확인: 반영 뒤 확인 1건: ⑥ lang_retry 의 busy 결과 종전과 같음. python tools/Harness/verify/run_verify.py --selftest 와 engine_selfcheck 실행."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:58",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/popk3ru] 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js."
     }
    ]
   },
@@ -503,17 +500,12 @@
    "key": "D7|session:0af975be",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
-   "count": 2,
+   "count": 1,
    "screens": [],
    "refs": [
-    "세션 0af975be 2026-11-30 09:37",
     "세션 0af975be 2026-11-30 10:36"
    ],
    "samples": [
-    {
-     "ref": "세션 0af975be 2026-11-30 09:37",
-     "text": "나눠 실행은 실제 화면에서 미확인입니다."
-    },
     {
      "ref": "세션 0af975be 2026-11-30 10:36",
      "text": "오류 때 그 파일을 잡은 프로세스는 미확인입니다."
@@ -576,10 +568,9 @@
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
   "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
   "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
-  "SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.m": 1,
-  "세션 0af975be 11-30 10:41 VMO 로 옮김, _ENGINE_MASTER.md:1991": 1,
-  "세션 d1e7f3cd 11-30 10:49 멈춤, B20261130_104034.md:26": 2,
   "세션 0af975be 11-30 10:41 옮김, _ENGINE_MASTER.md:1991": 1,
+  "세션 d1e7f3cd 11-30 10:49 멈춤, B20261130_104034.md:26": 1,
+  "SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.m": 1,
   "세션 8a8d6c8b 11-30 09:57 확인, _ENGINE_MASTER.md:1985": 1
  },
  "ignore_zero": [
@@ -626,6 +617,12 @@
    "why": "가린 건수 0"
   },
   {
+   "source": "^session:0af975be$",
+   "pattern": "세션에 남은 일 21건",
+   "reason": "세션 0af975be 11-30 10:41 VMO 로 옮김, _ENGINE_MASTER.md:1991",
+   "why": "가린 건수 0"
+  },
+  {
    "source": "^session:cb30e3d5$",
    "pattern": "exit 1의 원인은 미확인입니다",
    "reason": "events.jsonl 2026-11-30 21:50 claude.end stoppedBy VS Code 종료(로그 2026-11-30T21-48-36) · 새 창 로드 activations.jsonl:133 21:50:56 · 조치 경로 수정은 20261130215843_VISION",
@@ -634,5 +631,5 @@
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "3c553fb881f75e82f308d8807c33017e96446e89"
+ "fingerprint": "4c82716925147edc65c4d5c1cb8501cbcb0a8a74"
 }

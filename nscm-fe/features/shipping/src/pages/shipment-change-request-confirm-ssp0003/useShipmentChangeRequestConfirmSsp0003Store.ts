@@ -75,7 +75,7 @@ const ARRAY_KEYS = new Set<string>(['divisionIds', 'fromSiteIds']);
 const initSearch: SearchCondition = {
   divisionIds: [], // 미선택(ALL) — 권한범위 EE 제외 목록 표시
   fromSiteIds: [],
-  status: DEFAULT_STATUS, // 'D'(Drafting) — AS-IS index2 패리티
+  status: DEFAULT_STATUS, // 'Q'(Requested) — constants DEFAULT_STATUS 주석
   changeType: DEFAULT_CHANGE_TYPE, // 'ALL'
   requestId: '',
   itemId: '',

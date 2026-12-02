@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:06:56+09:00",
   "ms": 1796162816625,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "row_run 이 한 행을 다시 재려고 시험 n n개를 같이 도는 범위 확인과 축소",
   "title": "row_run 이 한 행을 다시 재려고 시험 6~9개를 같이 도는 범위 확인과 축소",
   "evidence": "SSP0005 row_run_runs.jsonl: 12-02 03:31 V-e4f681b2 1행에 시험 6개(5분 10초), 02:50 5행에 시험 9개(약 27분), 03:40 10개 안팎. pick_tests 의 m_dead 분기는 대상 정규식이 맞는 시험을 전부 더함(row_run.py:115)",
@@ -54,6 +54,37 @@
         "Doc/verify/SSP0005/sheet_data_cond.md",
         "Doc/verify/_REPORT_checklist_speed_20261202.md"
       ]
+    },
+    {
+      "at": "2026-12-02T09:41:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T09:42:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:39:21), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self0941"
+    },
+    {
+      "at": "2026-12-02T09:42:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T09:55:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T09:55:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 09:43:12 반영 전 --selftest 12건 PASS → 09:46:21 반영 뒤 19건 PASS 'selftest OK'. 과거 기록 집계(SCP0005, SCP0028, SSP0005, SSP0014 row_run_runs.jsonl 전체): 시험 171개 중 결과 없던 시험 27개, 이 중 6회차는 뺄 시험만 돌았는데 그 실행에서 행이 닫힘(검사기 보완 뒤 재측정) → 스펙 파일 수정 시각보다 늦게 시작한 실행 기록만 씀. 현재 기록 적용값 no_result_hist = 4화면 모두 {} (_veri · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-02T09-42-55_claude_orch.log",
+      "sec": 234,
+      "costUsd": 1.6599267000000002,
+      "files": [
+        "tools/Harness/verify/row_run.py"
+      ]
     }
   ],
   "self": true,
@@ -62,16 +93,44 @@
   "kind": "fix",
   "auto": true,
   "gated": true,
-  "autoTried": false,
-  "autoTries": 0,
-  "autoMs": 1796164087619,
-  "autoFp": "9da661bd6d",
-  "applyStartMs": 1796164119585,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796172081262,
+  "autoFp": "b84070459d",
+  "applyStartMs": 1796172173807,
   "verifyJudge": {
-    "at": "2026-12-02T07:31:21+09:00",
+    "at": "2026-12-02T09:46:51+09:00",
     "verified": true,
-    "text": "실행 못 함 1건",
+    "text": "실행 통과 1건",
     "why": ""
   },
-  "noWave": true
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 153/153개 파일 통과(PASS 3537, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self0941",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796172925226,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/row_run.py --selftest · 반영 전 09:43:12 PASS 12/12 selftest OK → 반영 뒤 09:46:21 PASS 19/19 selftest OK. 추가 시험: '처음 재는 행 = 종전 목록' PASS, '앞 실행에서 결과 없던 시험 = 뺌, 이름 기록' PASS, '다 빠지면 종전 목록' PASS, '측정 전 실패 행: 결과 남긴 시험 기록 있음 = 그 시험만, 나머지 뺌' PASS, '결과 없던 시험 기록 = 스펙이 그 실행 전 그대로일 때만, 닫힌 행 제외' PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/row_run.py"
+    ],
+    "verify_result": "2026-12-02 09:43:12 반영 전 --selftest 12건 PASS → 09:46:21 반영 뒤 19건 PASS 'selftest OK'. 과거 기록 집계(SCP0005, SCP0028, SSP0005, SSP0014 row_run_runs.jsonl 전체): 시험 171개 중 결과 없던 시험 27개, 이 중 6회차는 뺄 시험만 돌았는데 그 실행에서 행이 닫힘(검사기 보완 뒤 재측정) → 스펙 파일 수정 시각보다 늦게 시작한 실행 기록만 씀. 현재 기록 적용값 no_result_hist = 4화면 모두 {} (_verify.spec.ts 03:54 수정 뒤 실행은 SSP0005 04:17 1회, 행 닫힘). git diff --stat: 1 file, +102 -7",
+    "note": "증거의 03:31 1행 6개 시험은 m_dead 분기(115행)가 아니라 대응표 없는 행 경로(규칙 F1 소유 시험)에서 나옴. 그 시각 원장 증거가 ENGINE_DEAD 둘째 패턴이라 m_dead 정규식과 맞지 않았음. 두 경로 모두에 빼기 반영. 결정(권장안 진행): 시험 스펙을 고친 뒤 실행은 빼지 않음. 근거 = 과거 6회차에서 이력만 쓰면 재측정 누락. 되돌림 = no_result_hist 의 spec_t 비교 제거 또는 row_run.py 사본 복원. 단축 효과는 미측정이며 다음 row_run 의 '[INFO] … 뺀 시험' 줄과 [시간] playwright 값으로 잼. followups 없음"
+  },
+  "snap": "prop_20261202070656_SELF"
 }

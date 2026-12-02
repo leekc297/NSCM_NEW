@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { mapForecastInfo } from './forecastInfo.map';
 
-// 실제 o_rc1 컬럼(PKG_DMD0001.P_DMD0001_GET_FORECAST_INFO, DB 실측):
+// 실제 o_rc1 컬럼(PKG_DMF0084.P_DMF0084_GET_FORECAST_INFO, DB 실측):
 //   GBN('logic'|'info') · LABEL(logic 은 null) · VALUE. SORT_ORD 로 정렬된 순서로 내려온다.
 const ROWS = [
   { GBN: 'logic', LABEL: null, VALUE: '최근 24개월 판매 이력 기반 예측' },

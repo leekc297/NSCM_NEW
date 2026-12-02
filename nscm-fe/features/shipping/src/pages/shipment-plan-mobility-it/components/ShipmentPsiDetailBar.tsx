@@ -132,6 +132,7 @@ export const ShipmentPsiDetailBar = ({ onDetailSearch, onModelSearch, onRequesto
               render={() => (
                 <InputField
                   fullWidth
+                  allowHangul
                   className={commonStyles.popupSearchField}
                   value={sc.requestorName || sc.requestorId}
                   InputProps={{

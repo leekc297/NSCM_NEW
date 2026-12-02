@@ -319,6 +319,7 @@ export const ContributeVersionModal = ({ open, onClose, onSelect }: Props) => {
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                       />

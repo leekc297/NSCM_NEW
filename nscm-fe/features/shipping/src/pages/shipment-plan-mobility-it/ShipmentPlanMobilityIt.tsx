@@ -15,7 +15,14 @@ import type { HotkeyConfig, PageProps, RawFlexGridColumnConfig } from '@foundati
 import { useMutation, useQuery } from '@foundation/query-client';
 import type { EditTracker } from '@foundation/utils';
 import { GridAction, GridUtils, sessionTimeZone } from '@foundation/utils';
-import { MainTitle, saveTitleSet, SsoUserModal, SubTitle, TabItem, TabWrapper } from '@shared/components';
+import {
+  MainTitle,
+  saveTitleSet,
+  SsoUserModal,
+  SubTitle,
+  TabItem,
+  TabWrapper,
+} from '@shared/components';
 import {
   useProcMutation,
   useTabBtnPermissions,
@@ -65,6 +72,7 @@ import {
   MAX_PERIOD_LABEL_DAYS,
   MENU_ID,
   MSG,
+  ERP_BLOCK_COMBO,
   MSG_ERP,
   RESULT_TYPE_BY_SHEET,
   SHEETS,
@@ -74,7 +82,10 @@ import {
 import type { MainRow } from './shipment-plan-mobility-it.types';
 import styles from './ShipmentPlanMobilityIt.module.scss';
 import { useShipmentPlanMobilityItStore } from './useShipmentPlanMobilityItStore';
-import { figureDrilldownOf, measureDrilldownOf } from './utils/shipment-plan-mobility-it.detailSheets';
+import {
+  figureDrilldownOf,
+  measureDrilldownOf,
+} from './utils/shipment-plan-mobility-it.detailSheets';
 import {
   collectConfirmSaveRows,
   collectDraftingSaveRows,
@@ -197,7 +208,10 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
   const packerSearchedPlan = (filters[SHEETS.MAIN_PACKER] as Record<string, string> | undefined)
     ?.planStartYyyymmdd;
   const isPackerPast =
-    mainSheet === 'packer' && !!latestPlanDate && !!packerSearchedPlan && packerSearchedPlan !== latestPlanDate;
+    mainSheet === 'packer' &&
+    !!latestPlanDate &&
+    !!packerSearchedPlan &&
+    packerSearchedPlan !== latestPlanDate;
 
   // ── 모달 open state ──
   const [openItemMain, setOpenItemMain] = useState(false);
@@ -245,13 +259,15 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
     filters: filters[SHEETS.MAIN],
     enabled: !!filters[SHEETS.MAIN],
   });
-  const { data: packerData, refetch: refetchPacker } = useTabProcQuery<MENU_ID, SHEETS.MAIN_PACKER>({
-    menuId: MENU_ID,
-    sheetName: SHEETS.MAIN_PACKER,
-    tabId,
-    filters: filters[SHEETS.MAIN_PACKER],
-    enabled: !!filters[SHEETS.MAIN_PACKER] && !isPackerPast,
-  });
+  const { data: packerData, refetch: refetchPacker } = useTabProcQuery<MENU_ID, SHEETS.MAIN_PACKER>(
+    {
+      menuId: MENU_ID,
+      sheetName: SHEETS.MAIN_PACKER,
+      tabId,
+      filters: filters[SHEETS.MAIN_PACKER],
+      enabled: !!filters[SHEETS.MAIN_PACKER] && !isPackerPast,
+    }
+  );
   // Packer 과거 조회 — GET_SHIPMENT_PSI_PACKER_PAST (btn 매핑 shtNm='main'). filter 는 Packer 와 동일.
   //   비최신 Plan 일 때만 활성. useTabProcQuery 는 typed 라 커스텀 btnCd/시트 조합엔 apiClient 직결 사용.
   const { data: packerPastData, refetch: refetchPackerPast } = useQuery({
@@ -275,7 +291,10 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
   // Confirm Detail 은 상단 탭에 따라 데이터 SP 가 다르다(AS-IS FindData_Detail vs FindData_Detail_Packer):
   //   Mobility&IT → GET_SHIPMENT_CONFIRM_DETAIL, Packer → GET_SHIPMENT_CONFIRM_DETAIL_PACKER.
   //   시트(72열)는 공유 superset, IN 파라미터 17개 동일 — 라우팅만 분기한다.
-  const { data: confirmData, refetch: refetchConfirm } = useTabProcQuery<MENU_ID, SHEETS.CONFIRM_DETAIL>({
+  const { data: confirmData, refetch: refetchConfirm } = useTabProcQuery<
+    MENU_ID,
+    SHEETS.CONFIRM_DETAIL
+  >({
     menuId: MENU_ID,
     sheetName: SHEETS.CONFIRM_DETAIL,
     tabId,
@@ -301,14 +320,20 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
     filters: filters[SHEETS.WH_STOCK],
     enabled: !!filters[SHEETS.WH_STOCK],
   });
-  const { data: holdStockData, refetch: refetchHoldStock } = useTabProcQuery<MENU_ID, SHEETS.HOLD_STOCK>({
+  const { data: holdStockData, refetch: refetchHoldStock } = useTabProcQuery<
+    MENU_ID,
+    SHEETS.HOLD_STOCK
+  >({
     menuId: MENU_ID,
     sheetName: SHEETS.HOLD_STOCK,
     tabId,
     filters: filters[SHEETS.HOLD_STOCK],
     enabled: !!filters[SHEETS.HOLD_STOCK],
   });
-  const { data: mesStockData, refetch: refetchMesStock } = useTabProcQuery<MENU_ID, SHEETS.MES_STOCK>({
+  const { data: mesStockData, refetch: refetchMesStock } = useTabProcQuery<
+    MENU_ID,
+    SHEETS.MES_STOCK
+  >({
     menuId: MENU_ID,
     sheetName: SHEETS.MES_STOCK,
     tabId,
@@ -419,12 +444,11 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       [SHEETS.STOCK_LOCATION_DETAIL]: (stockLocData?.o_rc1 ?? []) as WijmoRowItem[],
       [SHEETS.SHIPMENT_RESULT]: (resultData?.o_rc1 ?? []) as WijmoRowItem[],
       // 서브 detail — 부모 SP 2번째 커서(O_RC2). 전용 GET SP 없음(AS-IS도 동일, .cs L3820).
-      [SHEETS.WH_STOCK_DETAIL]:
-        (whStockData as unknown as { o_rc2?: WijmoRowItem[] })?.o_rc2 ?? [],
+      [SHEETS.WH_STOCK_DETAIL]: (whStockData as unknown as { o_rc2?: WijmoRowItem[] })?.o_rc2 ?? [],
       [SHEETS.HOLD_STOCK_DETAIL]:
         (holdStockData as unknown as { o_rc2?: WijmoRowItem[] })?.o_rc2 ?? [],
       // WH In Plan Detail — GET_SHIPMENT_PSI_COMMENTS o_rc1 (AS-IS FindData_WHinPlanDetail_btnSearch 재사용).
-      [SHEETS.WH_IN_PLAN_DETAIL]: (whInPlanData?.o_rc1 ?? []),
+      [SHEETS.WH_IN_PLAN_DETAIL]: whInPlanData?.o_rc1 ?? [],
     }),
     [
       mainSheet,
@@ -501,9 +525,36 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       else void refetchMain();
     },
     onError: (error: Error) => {
-      void setAlert({ type: 'alert', content: error.message || t(MSG.SAVE_FAILED, '__Save failed.') });
+      void setAlert({
+        type: 'alert',
+        content: error.message || t(MSG.SAVE_FAILED, '__Save failed.'),
+      });
     },
   });
+
+  // ── 하단(Confirm Detail) 저장 연쇄 재진입 가드 + 공통 스피너 ──
+  //   연쇄 앞단(상태검사·SCS·초안·ERP 송신)은 apiClient.post 직호출이라 react-query 밖이다. 그래서 마지막
+  //   ④ 확정 mutation 전까지 스피너가 안 떴고, 그 사이 Save 를 다시 누르면 연쇄가 두 번 돌았다
+  //   (SSP 통합테스트 2026-11-26 — 초안·ERP 송신 2회). detailSavingRef 로 진입 즉시 잠그고(동기),
+  //   연쇄 전체를 mutation 으로 감싸 useIsBusy([tabId]) 스피너가 처음부터 뜨게 한다.
+  //   retry 0 필수 — 기본값(retry 1)이면 연쇄가 실패했을 때 한 번 더 돈다.
+  const detailSavingRef = useRef(false);
+  const { mutateAsync: runDetailBusy } = useMutation({
+    mutationKey: [tabId, SHEETS.CONFIRM_DETAIL, 'SAVE_CHAIN'],
+    mutationFn: (task: () => Promise<void>) => task(),
+    retry: 0,
+    // 오프라인이면 mutation 이 멈췄다가 연결이 돌아올 때 연쇄를 저절로 돌린다 — 종전처럼 즉시 실패하게 둔다.
+    networkMode: 'always',
+  });
+  const runDetailExclusive = (task: () => Promise<void>) => {
+    if (detailSavingRef.current) return;
+    detailSavingRef.current = true;
+    void runDetailBusy(task)
+      .catch(() => undefined)
+      .finally(() => {
+        detailSavingRef.current = false;
+      });
+  };
 
   // ── 저장 mutation (Confirm Detail — SAVE_SHIPMENT_REQUEST_CONFIRM_40) ──
   //   proc 가 '^'-폴딩 단일 객체를 받는 특수형태(파라미터 전건 VARCHAR → BE 미폴딩)라 useProcMutation
@@ -553,7 +604,10 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       if (mainSheet !== 'packer' && filters[SHEETS.MAIN]) void refetchMain();
     },
     onError: (error: Error) => {
-      void setAlert({ type: 'alert', content: error.message || t(MSG.SAVE_FAILED, '__Save failed.') });
+      void setAlert({
+        type: 'alert',
+        content: error.message || t(MSG.SAVE_FAILED, '__Save failed.'),
+      });
     },
   });
   // Hold stock 저장 (SAVE_BLOCK_STOCK_DATA — SP 배포 확인, 03 §4 / iter-1 I03) ──
@@ -582,7 +636,9 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       };
       const resultCode = str(result?.o_rc1?.[0]?.RESULT_CODE);
       if (resultCode && resultCode !== 'S') {
-        throw new Error(str(result?.o_rc2?.[0]?.ERR_MESSAGE) || t(MSG.SAVE_FAILED, '__Save failed.'));
+        throw new Error(
+          str(result?.o_rc2?.[0]?.ERR_MESSAGE) || t(MSG.SAVE_FAILED, '__Save failed.')
+        );
       }
       return res.data;
     },
@@ -594,15 +650,19 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       else setDetailFilter(SHEETS.HOLD_STOCK, 'N');
       // AS-IS SaveData_Detail(Block Stock): 저장 성공 시 상단 master 그리드도 재조회(FindData_Main(true), cs L5981).
       if (mainSheet === 'packer') {
-        if (filters[SHEETS.MAIN_PACKER]) void (isPackerPast ? refetchPackerPast() : refetchPacker());
+        if (filters[SHEETS.MAIN_PACKER])
+          void (isPackerPast ? refetchPackerPast() : refetchPacker());
       } else if (filters[SHEETS.MAIN]) void refetchMain();
     },
     onError: (error: Error) => {
-      void setAlert({ type: 'alert', content: error.message || t(MSG.SAVE_FAILED, '__Save failed.') });
+      void setAlert({
+        type: 'alert',
+        content: error.message || t(MSG.SAVE_FAILED, '__Save failed.'),
+      });
     },
   });
   // MES Stock 저장 (SAVE_MES_STOCK — SP 배포 확인, 03 §4 / iter-1 I03) ──
-  const { mutate: mutateMes } = useProcMutation<MENU_ID, SHEETS.MES_STOCK>({
+  const { mutate: mutateMes, isPending: mesSaving } = useProcMutation<MENU_ID, SHEETS.MES_STOCK>({
     menuId: MENU_ID,
     sheetName: SHEETS.MES_STOCK,
     tabId,
@@ -615,7 +675,8 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       else setDetailFilter(SHEETS.MES_STOCK, 'N');
       // AS-IS SaveData_Detail(MES Stock): 저장 성공 시 상단 master 그리드도 재조회(FindData_Main(true), cs L6083).
       if (mainSheet === 'packer') {
-        if (filters[SHEETS.MAIN_PACKER]) void (isPackerPast ? refetchPackerPast() : refetchPacker());
+        if (filters[SHEETS.MAIN_PACKER])
+          void (isPackerPast ? refetchPackerPast() : refetchPacker());
       } else if (filters[SHEETS.MAIN]) void refetchMain();
     },
   });
@@ -673,11 +734,17 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
   //   관대, AS-IS DateUtil.cs:122~140 동일). 메시지 인자 {0} 만 AS-IS 문구대로 371 유지. true=통과.
   const validatePeriodRange = (from: string, to: string): boolean => {
     if (!from || !to) {
-      void setAlert({ type: 'alert', content: t(MSG.PERIOD_EMPTY, '__Please enter the search period.') });
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.PERIOD_EMPTY, '__Please enter the search period.'),
+      });
       return false;
     }
     if (from > to) {
-      void setAlert({ type: 'alert', content: t(MSG.PERIOD_ORDER, '__Invalid period (start > end).') });
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.PERIOD_ORDER, '__Invalid period (start > end).'),
+      });
       return false;
     }
     const toDayYmd = (ymd: string) =>
@@ -882,16 +949,13 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       await compensate(parsed.map(e => e.confirmId));
       if (parsed.length > 0) {
         try {
-          await apiClient.post(
-            `/${MENU_ID}/${SHEETS.MAIN}/${BTN_ERP_ERROR_CONFIRM}/call-proc`,
-            {
-              changeRequestNo: parsed.map(() => changeReqNo).join('^'),
-              confirmId: parsed.map(e => e.confirmId).join('^'),
-              eType: ERP_ERROR_E_TYPE,
-              eMessage: parsed.map(e => e.message).join('^'),
-              userId: session.userId ?? '', // PROC 메타 키는 userId 다(lastUpdatedBy 는 SP 에 안 닿아 NULL → ORA-01407 롤백, 결함 D-1).
-            }
-          );
+          await apiClient.post(`/${MENU_ID}/${SHEETS.MAIN}/${BTN_ERP_ERROR_CONFIRM}/call-proc`, {
+            changeRequestNo: parsed.map(() => changeReqNo).join('^'),
+            confirmId: parsed.map(e => e.confirmId).join('^'),
+            eType: ERP_ERROR_E_TYPE,
+            eMessage: parsed.map(e => e.message).join('^'),
+            userId: session.userId ?? '', // PROC 메타 키는 userId 다(lastUpdatedBy 는 SP 에 안 닿아 NULL → ORA-01407 롤백, 결함 D-1).
+          });
         } catch {
           /* 적재 실패는 안내로 대체 */
         }
@@ -925,17 +989,22 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
     return false;
   };
 
-  const handleSave = async () => {
+  const handleSave = () => {
     // R7b — 비최신(이전) Plan 이면 저장 차단 + MSG01185 (AS-IS EditButton MSG00170 cs L1767). canEdit=false(R7a/권한)
     //   인 경우는 이미 읽기전용 + MSG01261 안내라 여기선 old-plan 만 명시 안내한다(셀 편집은 읽기전용으로 조용히 차단).
     if (canEdit && !isLatestPlan) {
-      void setAlert({ type: 'alert', content: t(MSG.OLD_PLAN_EDIT_BLOCK, '__A previous Plan cannot be edited.') });
+      void setAlert({
+        type: 'alert',
+        content: t(MSG.OLD_PLAN_EDIT_BLOCK, '__A previous Plan cannot be edited.'),
+      });
       return;
     }
     if (activeGrid === 'main') {
       if (!canEditPlan) return; // 이전 Plan(비최신)·EDIT 권한 없음 → master 저장 차단(R7b)
-      const rows = (mainGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
+      const rows = (mainGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+        string,
+        unknown
+      >[];
       const dayCols = calendarRows
         .map(r => str(r.COLUMN_NAME))
         .filter(b => b.startsWith('D_'))
@@ -976,8 +1045,10 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
 
     // Detail 저장 — 활성 sheet 분기
     if (activeDetailSheet === SHEETS.CONFIRM_DETAIL) {
-      const rows = (confirmGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
+      const rows = (confirmGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+        string,
+        unknown
+      >[];
       const dirty = rows.filter(r => str(r.EDIT_MAIN) === 'Y' || str(r.CRUD_TYPE));
       if (dirty.length === 0) {
         setToast({
@@ -994,10 +1065,15 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
         if (str(row.CRUD_TYPE) === 'D') continue; // 삭제행은 필수검증 제외
         // Shipment Qty* — 빈값/비숫자 차단 (라벨 * 필수)
         const qtyRaw = row.SHIPMENT_CONFIRM_QTY;
-        if (qtyRaw === '' || qtyRaw === null || qtyRaw === undefined || Number.isNaN(Number(qtyRaw))) {
+        if (
+          qtyRaw === '' ||
+          qtyRaw === null ||
+          qtyRaw === undefined ||
+          Number.isNaN(Number(qtyRaw))
+        ) {
           void setAlert({
             type: 'alert',
-            content: t(MSG.REQUIRED_VALUE, '__{0} value is required.\', 0: \'Shipment Qty'),
+            content: t(MSG.REQUIRED_VALUE, "__{0} value is required.', 0: 'Shipment Qty"),
           });
           return;
         }
@@ -1005,7 +1081,7 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
         if (str(row.SHIPMENT_DATE).trim() === '') {
           void setAlert({
             type: 'alert',
-            content: t(MSG.REQUIRED_VALUE, '__{0} value is required.\', 0: \'Shipment Date'),
+            content: t(MSG.REQUIRED_VALUE, "__{0} value is required.', 0: 'Shipment Date"),
           });
           return;
         }
@@ -1021,14 +1097,16 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
         if (str(row.TRANSPORT_MODE).trim() === '') {
           void setAlert({
             type: 'alert',
-            content: t(MSG.REQUIRED_VALUE, '__{0} value is required.\', 0: \'Trans Mode'),
+            content: t(MSG.REQUIRED_VALUE, "__{0} value is required.', 0: 'Trans Mode"),
           });
           return;
         }
         // 출하일 입력 가능 기간 (AS-IS Validation_Check L6300~6312, M/I 행) — 범위 밖이면 저장 차단
         if (shipDateRange) {
           const ymd = toValidYmd(row.SHIPMENT_DATE);
-          const d = ymd ? dayjs(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`) : undefined;
+          const d = ymd
+            ? dayjs(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`)
+            : undefined;
           if (d && (d.isAfter(shipDateRange.max, 'day') || d.isBefore(shipDateRange.min, 'day'))) {
             void setAlert({
               type: 'alert',
@@ -1057,230 +1135,268 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
         setToast({ type: 'error', message: t(MSG.NO_CHANGES, '_수정한 내용이 없습니다.') });
         return;
       }
-      // AS-IS GetERPInterface 첫 게이트 — GetShipmentStatusChk(SSP0015.cs L6541). 변경행의 기존 CONFIRM_ID
-      //   (신규 'I'/'-' 제외)와 DIVISION 을 '^'-폴딩해 GET_SHIPMENT_STATUS 호출(SP 양 파라미터 FN_STRING_SPLIT '^',
-      //   1회 배치). 3 커서 중 하나라도 있으면 저장 차단(AS-IS 002xx → TO-BE 012xx 역매핑, SCM_ADM_MSG_M 실측):
-      //   o_rc1=다른 사용자 변경요청(MSG01258)·o_rc2=삭제 Qty:0(MSG01259)·o_rc3=ERP DO 생성 ERP_STATUS='C'(MSG01202).
-      const statusRows = dirty.filter(r => {
-        const id = str(r.CONFIRM_ID).trim();
-        return id !== '' && id !== '-';
-      });
-      if (statusRows.length > 0) {
-        const statusConfirmIds = Array.from(new Set(statusRows.map(r => str(r.CONFIRM_ID).trim())));
-        const statusDivisions = Array.from(
-          new Set(statusRows.map(r => str(r.DIVISION_ID).trim()).filter(Boolean))
-        );
-        const idList = (cur?: { CONFIRM_ID?: unknown }[]) =>
-          Array.from(new Set((cur ?? []).map(c => str(c.CONFIRM_ID).trim()).filter(Boolean))).join(', ');
+      // 여기부터 서버 연쇄 — 재진입 가드 + 스피너로 감싼다(runDetailExclusive 주석 참고).
+      runDetailExclusive(async () => {
+        // ERP 중단기간 — AS-IS chkERPIFBlockYn(SSP0015.cs L5430 Packer·L5652 Mobility&IT, 본체 L7376).
+        //   FUNCTION_BLOCK 룩업의 이 화면 행이 지금 중단기간 안이면(BLOCK_YN 'Y') MSG00267(→MSG01275) 안내 후
+        //   저장을 하지 않는다 — 초안·ERP 송신·확정 어느 것도 나가지 않는다. 종전 TO-BE 는 이 검사가 없어
+        //   중단기간에도 저장·ERP 송신이 됐다(SSP 통합테스트 2026-11-26).
+        //   0행·조회 실패는 AS-IS(테이블 null → 통과)처럼 통과시킨다.
         try {
-          const st = await apiClient.post(
-            `/${MENU_ID}/${SHEETS.MAIN}/GET_SHIPMENT_STATUS/call-proc`,
-            { divisionId: statusDivisions.join('^'), confirmId: statusConfirmIds.join('^') }
-          );
-          // 비정상 응답(403 권한·5xx 등)은 업무차단이 아니라 시스템 오류 — 저장실패로 구분.
-          if (st.status >= 400 || Number(st.data?.code)) {
-            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-            return;
-          }
-          const sr = st.data?.result as
-            | {
-                o_rc1?: { CONFIRM_ID?: unknown }[];
-                o_rc2?: { CONFIRM_ID?: unknown }[];
-                o_rc3?: { CONFIRM_ID?: unknown }[];
-              }
-            | undefined;
-          if (sr?.o_rc1?.length) {
+          const block = (await apiClient.getCombo({ comboId: ERP_BLOCK_COMBO, segment1: MENU_ID }))?.[0];
+          if (block && str(block.BLOCK_YN ?? block.CODE) === 'Y') {
             void setAlert({
               type: 'alert',
-              content: t(
-                MSG.STATUS_OTHER_USER_REQUEST,
-                '__A Confirm ID for which another user requested a shipment plan change exists.'
-              ).replace('{0}', idList(sr.o_rc1)),
-            });
-            return;
-          }
-          if (sr?.o_rc2?.length) {
-            void setAlert({
-              type: 'alert',
-              content: t(
-                MSG.STATUS_DELETED_QTY0,
-                '__A deleted (Qty:0) Confirm ID exists. Please re-search for the latest information and try again.'
-              ).replace('{0}', idList(sr.o_rc2)),
-            });
-            return;
-          }
-          if (sr?.o_rc3?.length) {
-            void setAlert({
-              type: 'alert',
-              content: t(
-                MSG.STATUS_ERP_DO_CREATED,
-                '__In ERP, a DO has been created and the change cannot be requested.'
-              ).replace('{0}', idList(sr.o_rc3)),
+              content: t(MSG_ERP.BLOCK_PERIOD, '__The SCM system will be shut down due to server replacement during the following period.\n period:{0}')
+                .replace('{0}', str(block.PERIOD ?? block.NAME))
+                .replace(/\\r/g, '')
+                .replace(/\\n/g, '\n'),
             });
             return;
           }
         } catch {
-          void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-          return;
+          // 판정 불가 — 통과(위 주석)
         }
-      }
-      // AS-IS GetERPInterface(SSP0015.cs L6478~6495) ERP SO No 건수 체크 — 변경행에 ERP_SO_NO 가 있으면
-      //   DB 건수(GET_ERP_SO_NO_CNT) 와 화면에 조회된 동일 SO 행수가 같아야 한다(같은 SO 는 전건이 한 화면에
-      //   조회돼야 SO 단위 일괄변경 가능). 다르면 MSG00247 로 차단. (ERP outbound 호출은 제외 — I02.)
-      const confirmRows = (confirmGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
-      const dirtyErpSoNos = Array.from(
-        new Set(dirty.map(r => str(r.ERP_SO_NO).trim()).filter(Boolean))
-      );
-      for (const soNo of dirtyErpSoNos) {
-        const divisionId = str(dirty.find(r => str(r.ERP_SO_NO).trim() === soNo)?.DIVISION_ID);
-        let dbCnt = -1;
-        try {
-          const r = await apiClient.post(
-            `/${MENU_ID}/${SHEETS.MAIN}/GET_ERP_SO_NO_CNT/call-proc`,
-            { divisionId, erpSoNo: soNo }
+        // AS-IS GetERPInterface 첫 게이트 — GetShipmentStatusChk(SSP0015.cs L6541). 변경행의 기존 CONFIRM_ID
+        //   (신규 'I'/'-' 제외)와 DIVISION 을 '^'-폴딩해 GET_SHIPMENT_STATUS 호출(SP 양 파라미터 FN_STRING_SPLIT '^',
+        //   1회 배치). 3 커서 중 하나라도 있으면 저장 차단(AS-IS 002xx → TO-BE 012xx 역매핑, SCM_ADM_MSG_M 실측):
+        //   o_rc1=다른 사용자 변경요청(MSG01258)·o_rc2=삭제 Qty:0(MSG01259)·o_rc3=ERP DO 생성 ERP_STATUS='C'(MSG01202).
+        const statusRows = dirty.filter(r => {
+          const id = str(r.CONFIRM_ID).trim();
+          return id !== '' && id !== '-';
+        });
+        if (statusRows.length > 0) {
+          const statusConfirmIds = Array.from(
+            new Set(statusRows.map(r => str(r.CONFIRM_ID).trim()))
           );
-          if (r.status >= 400 || Number(r.data?.code)) {
-            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-            return;
-          }
-          dbCnt = Number(
-            (r.data?.result as { o_rc1?: { CNT?: unknown }[] })?.o_rc1?.[0]?.CNT ?? -1
+          const statusDivisions = Array.from(
+            new Set(statusRows.map(r => str(r.DIVISION_ID).trim()).filter(Boolean))
           );
-        } catch {
-          void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-          return;
-        }
-        const sheetCnt = confirmRows.filter(r => str(r.ERP_SO_NO).trim() === soNo).length;
-        if (dbCnt !== sheetCnt) {
-          void setAlert({ type: 'alert', content: t(MSG.SO_NO_COUNT_MISMATCH, '__Another item created with the same SO number exists.') });
-          return;
-        }
-      }
-      // AS-IS GetERPInterface(SSP0015.cs L6509~) 저장 전 Confirm 변경시각 체크 — 변경행의 기존 CONFIRM_ID
-      //   (신규 'I'/'-' 제외)를 '^'-폴딩해 SCM_SSP_CHECK_CONFIRM_CHANGETIME 호출. 'S' 만 통과, 그 외(X: 최근
-      //   2분 이내 변경 / F: 에러)는 MSG01395 로 저장 차단(AS-IS isResult!='S' → MSG00404 동치). 양 탭 공통.
-      const confirmIds = Array.from(
-        new Set(dirty.map(r => str(r.CONFIRM_ID).trim()).filter(id => id !== '' && id !== '-'))
-      );
-      if (confirmIds.length > 0) {
-        let changeTimeCode = '';
-        try {
-          const chk = await apiClient.post(
-            `/${MENU_ID}/${SHEETS.MAIN}/CHECK_CONFIRM_CHANGETIME/call-proc`,
-            { confirmId: confirmIds.join('^') }
-          );
-          // 비정상 응답(403 권한·5xx 등)은 lock 이 아니라 시스템 오류 — MSG01395 오인 방지(저장실패로 구분).
-          if (chk.status >= 400 || Number(chk.data?.code)) {
-            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-            return;
-          }
-          changeTimeCode = str(
-            (chk.data?.result as { o_rc1?: { RESULT_CODE?: unknown }[] })?.o_rc1?.[0]?.RESULT_CODE
-          );
-        } catch {
-          void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-          return;
-        }
-        if (changeTimeCode !== 'S') {
-          void setAlert({
-            type: 'alert',
-            content: t(MSG.CONFIRM_CHANGETIME_LOCK, '__Due to ERP I/F, changes can be made after 2 minutes of previous work.'),
-          });
-          return;
-        }
-      }
-      // ── 수정행 저장: AS-IS 순서를 그대로 따른다(cs:7005~7077) ─────────────────────────
-      //   ① DRAFTING → 변경요청 초안 INSERT + XIF 'C' 적재 + CHANGE_REQ_NO 채번
-      //   ② ERP 송신(REQ_NO, 'C', '')
-      //   ③ (미배선) CHG_BATCH('B', REQ_NO) 2차 적재 + 2차 송신 — 아래 TODO
-      //   ④ 성공일 때만 CONFIRM_40 → SSP_ANL_SHIP_CONFIRM UPDATE·PLAN_40·이력·메일
-      //   ⑤ 실패면 보상 후 ④ 를 하지 않는다
-      //   종전 TO-BE 는 ④ 만 불렀다. CONFIRM_40 의 O_RC1 은 V_CHANGE_REQ_NO 를 돌려주는데 그 변수는
-      //   선언(BODY 6074)만 있고 대입이 0건이라 **항상 NULL** 이다 → 요청번호를 못 받아 송신이 아예
-      //   일어나지 않았다. 요청번호를 채번·반환하는 쪽은 DRAFTING 이다(BODY L9679 `V_MAX_REQ_NO AS REQUEST_NO`).
-      //   두 proc 은 쓰는 표가 달라 중복 저장이 아니다 —
-      //     DRAFTING    : CHG_REQ, CHG_REQ_DE, XIF_ERP_SHIP_PLAN_CONFIRM_S_SN (BODY L9667 CHG_BATCH('C'))
-      //     CONFIRM_40  : SSP_ANL_SHIP_CONFIRM, SSP_ANL_SHIP_PLAN_40, 이력, 메일 (XIF INSERT 없음)
-      //   Insert(F8) 로 만든 행(CRUD_TYPE 'I')은 ①~③ 에서 뺀다 — AS-IS GetERPInterface(cs:6537
-      //   `if (action != FlagI)`)와 같다. 신규 행은 아직 확정이 없고 CONFIRM_ID 칸에 복사 원본 ID 가 들어
-      //   있을 뿐이라, DRAFTING 에 보내면 CHG_REQ_DE(CHANGE_REQ_NO, CONFIRM_ID, NEW_YN='N') 에 원본 ID 로
-      //   적재된다 → 같은 확정에서 Insert 2행 또는 Insert 1행+수정 1행이면 ORA-00001 로 저장 전체 실패
-      //   (dev 11-10 13:47 I^M, 11-13 10:53·11:08·13:02 I^I 실측). 신규 행은 ④ CONFIRM_40 의 'I' 분기가
-      //   새 CONFIRM_ID 를 발급하고 'New Adjustment' 요청(NEW_YN 'Y')을 따로 만든다(BODY L6422~7414).
-      //   수정·삭제 행이 하나도 없으면 ①~③ 을 건너뛰고 ④ 만 호출한다(AS-IS iCount==0 동치).
-      const erpRows = dirty.filter(r => str(r.CRUD_TYPE) !== 'I');
-      const draftingPayload =
-        erpRows.length > 0
-          ? collectDraftingSaveRows(erpRows, {
-              userId: session.userId ?? '',
-              // AS-IS 는 UserInfoContext[Dept_ID] 를 보낸다(cs:6943). TO-BE 세션에 부서가 없어 공란이다(잔여).
-              userDeptId: '',
-              title: activeDetailSheet,
-              programId: MENU_ID,
-            })
-          : null;
-
-      if (draftingPayload) {
-        // ① 초안 저장 — 상단 시트에 따라 proc 분기(AS-IS cs:7011/7015). 신규 행만이면 ①~③ 건너뜀.
-        let changeReqNo = '';
-        try {
-          const draftBtn = mainSheet === 'packer' ? BTN_SAVE_DRAFTING_PACKER : BTN_SAVE_DRAFTING;
-          const resDraft = await apiClient.post(
-            `/${MENU_ID}/${SHEETS.MAIN}/${draftBtn}/call-proc`,
-            draftingPayload
-          );
-          if (resDraft.status >= 400 || Number(resDraft.data?.code)) {
-            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
-            return;
-          }
-          const d1 = (
-            resDraft.data?.result as {
-              o_rc1?: { RESULT_CODE?: unknown; REQUEST_NO?: unknown; ERR_MESSAGE?: unknown }[];
+          const idList = (cur?: { CONFIRM_ID?: unknown }[]) =>
+            Array.from(
+              new Set((cur ?? []).map(c => str(c.CONFIRM_ID).trim()).filter(Boolean))
+            ).join(', ');
+          try {
+            const st = await apiClient.post(
+              `/${MENU_ID}/${SHEETS.MAIN}/GET_SHIPMENT_STATUS/call-proc`,
+              { divisionId: statusDivisions.join('^'), confirmId: statusConfirmIds.join('^') }
+            );
+            // 비정상 응답(403 권한·5xx 등)은 업무차단이 아니라 시스템 오류 — 저장실패로 구분.
+            if (st.status >= 400 || Number(st.data?.code)) {
+              void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+              return;
             }
-          )?.o_rc1?.[0];
-          // AS-IS cs:7059 `ds.Tables[0].Rows[0][0] == "S"` · cs:7061 `[0][1]` = sRequestNo
-          if (str(d1?.RESULT_CODE) !== 'S') {
+            const sr = st.data?.result as
+              | {
+                  o_rc1?: { CONFIRM_ID?: unknown }[];
+                  o_rc2?: { CONFIRM_ID?: unknown }[];
+                  o_rc3?: { CONFIRM_ID?: unknown }[];
+                }
+              | undefined;
+            if (sr?.o_rc1?.length) {
+              void setAlert({
+                type: 'alert',
+                content: t(
+                  MSG.STATUS_OTHER_USER_REQUEST,
+                  '__A Confirm ID for which another user requested a shipment plan change exists.'
+                ).replace('{0}', idList(sr.o_rc1)),
+              });
+              return;
+            }
+            if (sr?.o_rc2?.length) {
+              void setAlert({
+                type: 'alert',
+                content: t(
+                  MSG.STATUS_DELETED_QTY0,
+                  '__A deleted (Qty:0) Confirm ID exists. Please re-search for the latest information and try again.'
+                ).replace('{0}', idList(sr.o_rc2)),
+              });
+              return;
+            }
+            if (sr?.o_rc3?.length) {
+              void setAlert({
+                type: 'alert',
+                content: t(
+                  MSG.STATUS_ERP_DO_CREATED,
+                  '__In ERP, a DO has been created and the change cannot be requested.'
+                ).replace('{0}', idList(sr.o_rc3)),
+              });
+              return;
+            }
+          } catch {
+            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+            return;
+          }
+        }
+        // AS-IS GetERPInterface(SSP0015.cs L6478~6495) ERP SO No 건수 체크 — 변경행에 ERP_SO_NO 가 있으면
+        //   DB 건수(GET_ERP_SO_NO_CNT) 와 화면에 조회된 동일 SO 행수가 같아야 한다(같은 SO 는 전건이 한 화면에
+        //   조회돼야 SO 단위 일괄변경 가능). 다르면 MSG00247 로 차단. (ERP outbound 호출은 제외 — I02.)
+        const confirmRows = (confirmGridRef.current?.collectionView?.sourceCollection ??
+          []) as Record<string, unknown>[];
+        const dirtyErpSoNos = Array.from(
+          new Set(dirty.map(r => str(r.ERP_SO_NO).trim()).filter(Boolean))
+        );
+        for (const soNo of dirtyErpSoNos) {
+          const divisionId = str(dirty.find(r => str(r.ERP_SO_NO).trim() === soNo)?.DIVISION_ID);
+          let dbCnt = -1;
+          try {
+            const r = await apiClient.post(
+              `/${MENU_ID}/${SHEETS.MAIN}/GET_ERP_SO_NO_CNT/call-proc`,
+              { divisionId, erpSoNo: soNo }
+            );
+            if (r.status >= 400 || Number(r.data?.code)) {
+              void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+              return;
+            }
+            dbCnt = Number(
+              (r.data?.result as { o_rc1?: { CNT?: unknown }[] })?.o_rc1?.[0]?.CNT ?? -1
+            );
+          } catch {
+            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+            return;
+          }
+          const sheetCnt = confirmRows.filter(r => str(r.ERP_SO_NO).trim() === soNo).length;
+          if (dbCnt !== sheetCnt) {
             void setAlert({
               type: 'alert',
-              content: str(d1?.ERR_MESSAGE) || t(MSG.SAVE_FAILED, '__Save failed.'),
+              content: t(
+                MSG.SO_NO_COUNT_MISMATCH,
+                '__Another item created with the same SO number exists.'
+              ),
             });
             return;
           }
-          changeReqNo = str(d1?.REQUEST_NO);
+        }
+        // AS-IS GetERPInterface(SSP0015.cs L6509~) 저장 전 Confirm 변경시각 체크 — 변경행의 기존 CONFIRM_ID
+        //   (신규 'I'/'-' 제외)를 '^'-폴딩해 SCM_SSP_CHECK_CONFIRM_CHANGETIME 호출. 'S' 만 통과, 그 외(X: 최근
+        //   2분 이내 변경 / F: 에러)는 MSG01395 로 저장 차단(AS-IS isResult!='S' → MSG00404 동치). 양 탭 공통.
+        const confirmIds = Array.from(
+          new Set(dirty.map(r => str(r.CONFIRM_ID).trim()).filter(id => id !== '' && id !== '-'))
+        );
+        if (confirmIds.length > 0) {
+          let changeTimeCode = '';
+          try {
+            const chk = await apiClient.post(
+              `/${MENU_ID}/${SHEETS.MAIN}/CHECK_CONFIRM_CHANGETIME/call-proc`,
+              { confirmId: confirmIds.join('^') }
+            );
+            // 비정상 응답(403 권한·5xx 등)은 lock 이 아니라 시스템 오류 — MSG01395 오인 방지(저장실패로 구분).
+            if (chk.status >= 400 || Number(chk.data?.code)) {
+              void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+              return;
+            }
+            changeTimeCode = str(
+              (chk.data?.result as { o_rc1?: { RESULT_CODE?: unknown }[] })?.o_rc1?.[0]?.RESULT_CODE
+            );
+          } catch {
+            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+            return;
+          }
+          if (changeTimeCode !== 'S') {
+            void setAlert({
+              type: 'alert',
+              content: t(
+                MSG.CONFIRM_CHANGETIME_LOCK,
+                '__Due to ERP I/F, changes can be made after 2 minutes of previous work.'
+              ),
+            });
+            return;
+          }
+        }
+        // ── 수정행 저장: AS-IS 순서를 그대로 따른다(cs:7005~7077) ─────────────────────────
+        //   ① DRAFTING → 변경요청 초안 INSERT + XIF 'C' 적재 + CHANGE_REQ_NO 채번
+        //   ② ERP 송신(REQ_NO, 'C', '')
+        //   ③ (미배선) CHG_BATCH('B', REQ_NO) 2차 적재 + 2차 송신 — 아래 TODO
+        //   ④ 성공일 때만 CONFIRM_40 → SSP_ANL_SHIP_CONFIRM UPDATE·PLAN_40·이력·메일
+        //   ⑤ 실패면 보상 후 ④ 를 하지 않는다
+        //   종전 TO-BE 는 ④ 만 불렀다. CONFIRM_40 의 O_RC1 은 V_CHANGE_REQ_NO 를 돌려주는데 그 변수는
+        //   선언(BODY 6074)만 있고 대입이 0건이라 **항상 NULL** 이다 → 요청번호를 못 받아 송신이 아예
+        //   일어나지 않았다. 요청번호를 채번·반환하는 쪽은 DRAFTING 이다(BODY L9679 `V_MAX_REQ_NO AS REQUEST_NO`).
+        //   두 proc 은 쓰는 표가 달라 중복 저장이 아니다 —
+        //     DRAFTING    : CHG_REQ, CHG_REQ_DE, XIF_ERP_SHIP_PLAN_CONFIRM_S_SN (BODY L9667 CHG_BATCH('C'))
+        //     CONFIRM_40  : SSP_ANL_SHIP_CONFIRM, SSP_ANL_SHIP_PLAN_40, 이력, 메일 (XIF INSERT 없음)
+        //   Insert(F8) 로 만든 행(CRUD_TYPE 'I')은 ①~③ 에서 뺀다 — AS-IS GetERPInterface(cs:6537
+        //   `if (action != FlagI)`)와 같다. 신규 행은 아직 확정이 없고 CONFIRM_ID 칸에 복사 원본 ID 가 들어
+        //   있을 뿐이라, DRAFTING 에 보내면 CHG_REQ_DE(CHANGE_REQ_NO, CONFIRM_ID, NEW_YN='N') 에 원본 ID 로
+        //   적재된다 → 같은 확정에서 Insert 2행 또는 Insert 1행+수정 1행이면 ORA-00001 로 저장 전체 실패
+        //   (dev 11-10 13:47 I^M, 11-13 10:53·11:08·13:02 I^I 실측). 신규 행은 ④ CONFIRM_40 의 'I' 분기가
+        //   새 CONFIRM_ID 를 발급하고 'New Adjustment' 요청(NEW_YN 'Y')을 따로 만든다(BODY L6422~7414).
+        //   수정·삭제 행이 하나도 없으면 ①~③ 을 건너뛰고 ④ 만 호출한다(AS-IS iCount==0 동치).
+        const erpRows = dirty.filter(r => str(r.CRUD_TYPE) !== 'I');
+        const draftingPayload =
+          erpRows.length > 0
+            ? collectDraftingSaveRows(erpRows, {
+                userId: session.userId ?? '',
+                // AS-IS 는 UserInfoContext[Dept_ID] 를 보낸다(cs:6943). TO-BE 세션에 부서가 없어 공란이다(잔여).
+                userDeptId: '',
+                title: activeDetailSheet,
+                programId: MENU_ID,
+              })
+            : null;
+
+        if (draftingPayload) {
+          // ① 초안 저장 — 상단 시트에 따라 proc 분기(AS-IS cs:7011/7015). 신규 행만이면 ①~③ 건너뜀.
+          let changeReqNo = '';
+          try {
+            const draftBtn = mainSheet === 'packer' ? BTN_SAVE_DRAFTING_PACKER : BTN_SAVE_DRAFTING;
+            const resDraft = await apiClient.post(
+              `/${MENU_ID}/${SHEETS.MAIN}/${draftBtn}/call-proc`,
+              draftingPayload
+            );
+            if (resDraft.status >= 400 || Number(resDraft.data?.code)) {
+              void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+              return;
+            }
+            const d1 = (
+              resDraft.data?.result as {
+                o_rc1?: { RESULT_CODE?: unknown; REQUEST_NO?: unknown; ERR_MESSAGE?: unknown }[];
+              }
+            )?.o_rc1?.[0];
+            // AS-IS cs:7059 `ds.Tables[0].Rows[0][0] == "S"` · cs:7061 `[0][1]` = sRequestNo
+            if (str(d1?.RESULT_CODE) !== 'S') {
+              void setAlert({
+                type: 'alert',
+                content: str(d1?.ERR_MESSAGE) || t(MSG.SAVE_FAILED, '__Save failed.'),
+              });
+              return;
+            }
+            changeReqNo = str(d1?.REQUEST_NO);
+          } catch {
+            void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
+            return;
+          }
+          // AS-IS cs:7063 — 요청번호가 비면 송신하지 않는다(대체값 없음).
+          if (!changeReqNo) return;
+
+          // ② ERP 송신. Packer 시트는 AS-IS 가 송신하지 않고 통과시킨다(cs:7072~7075).
+          let erpOk = true;
+          if (mainSheet !== 'packer') {
+            erpOk = await sendErpAndCompensate(changeReqNo, erpRows);
+          }
+          // ③·③' 2차 적재(CHG_BATCH('B'))와 2차 송신은 sendErpAndCompensate 안에서 끝낸다 —
+          //    S 면 바로, S_E 면 실패분을 뺀 뒤 성공분으로. 상세는 그 함수 주석 참고.
+          if (!erpOk) return; // ⑤ 실패 — 보상은 sendErpAndCompensate 안에서 끝냈다. ④ 를 하지 않는다.
+        }
+
+        // ④ 확정 반영
+        try {
+          const saveData = await mutateConfirmAsync(confirmPayload); // 실패 시 throw → onError alert
+          const o1 = (saveData as { result?: { o_rc1?: { RESULT_CODE?: unknown }[] } })?.result
+            ?.o_rc1?.[0];
+          if (str(o1?.RESULT_CODE) === 'X') return; // 업무 실패
         } catch {
-          void setAlert({ type: 'alert', content: t(MSG.SAVE_FAILED, '__Save failed.') });
           return;
         }
-        // AS-IS cs:7063 — 요청번호가 비면 송신하지 않는다(대체값 없음).
-        if (!changeReqNo) return;
-
-        // ② ERP 송신. Packer 시트는 AS-IS 가 송신하지 않고 통과시킨다(cs:7072~7075).
-        let erpOk = true;
-        if (mainSheet !== 'packer') {
-          erpOk = await sendErpAndCompensate(changeReqNo, erpRows);
-        }
-        // ③·③' 2차 적재(CHG_BATCH('B'))와 2차 송신은 sendErpAndCompensate 안에서 끝낸다 —
-        //    S 면 바로, S_E 면 실패분을 뺀 뒤 성공분으로. 상세는 그 함수 주석 참고.
-        if (!erpOk) return; // ⑤ 실패 — 보상은 sendErpAndCompensate 안에서 끝냈다. ④ 를 하지 않는다.
-      }
-
-      // ④ 확정 반영
-      try {
-        const saveData = await mutateConfirmAsync(confirmPayload); // 실패 시 throw → onError alert
-        const o1 = (saveData as { result?: { o_rc1?: { RESULT_CODE?: unknown }[] } })?.result
-          ?.o_rc1?.[0];
-        if (str(o1?.RESULT_CODE) === 'X') return; // 업무 실패
-      } catch {
-        return;
-      }
+      });
       return;
     }
 
     // Hold stock 저장 (SAVE_BLOCK_STOCK_DATA — iter-1 I03) ──
     if (activeDetailSheet === SHEETS.HOLD_STOCK) {
-      const rows = (holdStockGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
+      const rows = (holdStockGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+        string,
+        unknown
+      >[];
       const dirty = rows.filter(r => str(r.CRUD_TYPE));
       if (dirty.length === 0) {
         setToast({
@@ -1329,8 +1445,10 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
 
     // MES Stock 저장 (SAVE_MES_STOCK — iter-1 I03) ──
     if (activeDetailSheet === SHEETS.MES_STOCK) {
-      const rows = (mesStockGridRef.current?.collectionView?.sourceCollection ??
-        []) as Record<string, unknown>[];
+      const rows = (mesStockGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+        string,
+        unknown
+      >[];
       const dirty = rows.filter(r => str(r.EDIT_MAIN) === 'Y' || str(r.CRUD_TYPE));
       if (dirty.length === 0) {
         setToast({
@@ -1340,6 +1458,7 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
         });
         return;
       }
+      if (mesSaving) return; // 중복 제출 방지
       mutateMes(dirty as unknown as ResponseData<MENU_ID, SHEETS.MES_STOCK, 'o_rc1'>[]);
       return;
     }
@@ -1383,7 +1502,9 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
     // 신규행 값 원본 = siMain 활성행 (Detail 자신 아님 — design 03 §3.A L7645). 활성행 없으면 조용히 중단
     //   (복사원본 없이 빈 행 생성 금지, convert-core §2.4 — 미조회 상태 삽입 결함).
     const g = mainGridRef.current;
-    const mainRow = g ? (GridUtils.getRow(g, g.selection?.row ?? -1) as MainRow | undefined) : undefined;
+    const mainRow = g
+      ? (GridUtils.getRow(g, g.selection?.row ?? -1) as MainRow | undefined)
+      : undefined;
     if (!mainRow) return;
     const target = holdStockGridRef.current;
     if (!target) return;
@@ -1445,7 +1566,11 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
     excel: () => {
       const g = mainGridRef.current;
       if (g)
-        void GridAction.excelDownload(g, 'ShipmentPlanMobilityIt', useUIStore.getState().setProgress);
+        void GridAction.excelDownload(
+          g,
+          'ShipmentPlanMobilityIt',
+          useUIStore.getState().setProgress
+        );
     },
     manual: false,
     upload: false,
@@ -1512,8 +1637,7 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
   //   데이터 원천 = master SP(GET_SHIPMENT_PSI)의 3번째 커서 o_rc3(=AS-IS dtPROD_Note, PRODUCT_QTY).
   //   WH_IN 코멘트(별도 GET_SHIPMENT_PSI_COMMENTS)와 달리 별도 조회 없이 master 응답에 함께 온다.
   const prodNotes = useMemo<Record<string, unknown>[]>(() => {
-    const d =
-      mainSheet === 'packer' ? (isPackerPast ? packerPastData : packerData) : mainData;
+    const d = mainSheet === 'packer' ? (isPackerPast ? packerPastData : packerData) : mainData;
     return (d as unknown as { o_rc3?: Record<string, unknown>[] })?.o_rc3 ?? [];
   }, [mainSheet, isPackerPast, mainData, packerData, packerPastData]);
   const prodNoteMap = useMemo(() => {
@@ -1532,7 +1656,12 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
   const prodNoteOf = useCallback(
     (row: MainRow, binding: string): string | undefined => {
       const q = prodNoteMap.get(
-        memoKey(str(row.DIVISION_ID) || FIXED_DIVISION, str(row.FROM_SITE), str(row.ITEM_ID), binding.slice(2))
+        memoKey(
+          str(row.DIVISION_ID) || FIXED_DIVISION,
+          str(row.FROM_SITE),
+          str(row.ITEM_ID),
+          binding.slice(2)
+        )
       );
       return q ? q : undefined;
     },
@@ -1589,7 +1718,7 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
   );
 
   // Memo 저장 — SAVE_SHIPMENT_PSI_COMMENTS(13 IN 단일 객체, '^' 폴딩 없음). 성공 시 코멘트·master 재조회.
-  const { mutate: mutateMemo } = useMutation({
+  const { mutate: mutateMemo, isPending: memoSaving } = useMutation({
     mutationKey: [tabId, SHEETS.MAIN, COMMENTS_BTN.SAVE],
     mutationFn: async (payload: Record<string, string>) => {
       const res = await apiClient.post(
@@ -1608,12 +1737,16 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
       else void refetchMain();
     },
     onError: (error: Error) => {
-      void setAlert({ type: 'alert', content: error.message || t(MSG.SAVE_FAILED, '__Save failed.') });
+      void setAlert({
+        type: 'alert',
+        content: error.message || t(MSG.SAVE_FAILED, '__Save failed.'),
+      });
     },
   });
 
   const handleMemoSave = (input: MemoSaveInput) => {
     if (!memoCtx) return;
+    if (memoSaving) return; // 중복 제출 방지
     mutateMemo({
       changeFlag: input.changed ? 'Y' : 'N',
       divisionId: memoCtx.divisionId,
@@ -1823,7 +1956,8 @@ export const ShipmentPlanMobilityIt = ({ tabId, title }: PageProps<MENU_ID>) => 
               return;
             }
             void fetchStaticMeasures(activeMainSheet);
-            if (mainSheet === 'packer' && filters[SHEETS.MAIN_PACKER]) void (isPackerPast ? refetchPackerPast() : refetchPacker());
+            if (mainSheet === 'packer' && filters[SHEETS.MAIN_PACKER])
+              void (isPackerPast ? refetchPackerPast() : refetchPacker());
             else if (filters[SHEETS.MAIN]) void refetchMain();
           });
         }}

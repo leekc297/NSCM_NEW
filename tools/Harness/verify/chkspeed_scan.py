@@ -23,12 +23,12 @@
   P6 차례로 돈 읽기 시험: 마지막 실행의 차례 시험 중 쓰기 요청이 없던 시험 소요 합 300초 이상
   P7 실패한 도구에 쓴 시간: 결과 없이 끝난 도구(rc 0, 1, 2 밖. 1 = 시험 실패 있음, 2 = 확인할 것 있음은 정상 종료라 뺌) 소요 합 60초 이상
   P8 조회조건 순회: 같은 실행 시험의 waitWhy(rows, noResp) 초 합 300초 이상, 또는 조회 횟수(n.search 합)가 앞 전체 실행(최대 5회, 0 제외) 중앙값의 2배 이상
-     (2026-12-02 VMO 20261202070655_SELF) samples = 첫 줄 조회 횟수, cond_plan.json 유무, waitWhyDrop 합('빠짐 n건') + 시험별 화면, 제목, 사유별 초, 합
+     (2026-12-02 VMO 20261202070655_SELF) samples = 첫 줄 조회 횟수, cond_plan.json 유무(12-02 20261202085921_SELF: 시험 기록 condPlan = 실행 당시 값, 칸 없는 옛 기록만 탐지 시각 값 + '(탐지 시각)'), waitWhyDrop 합('빠짐 n건') + 시험별 화면, 제목, 사유별 초, 합
 
   python tools/Harness/verify/chkspeed_scan.py [--out <json>] [--if-changed] [--top N] [--base <Doc/verify>]
   python tools/Harness/verify/chkspeed_scan.py --selftest
 """
-import collections, csv, datetime, glob, hashlib, json, os, re, shutil, statistics, sys, tempfile
+import collections, csv, datetime, glob, hashlib, json, os, re, shutil, statistics, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -219,8 +219,15 @@ def event_time(s):
 
 
 def load_waits(p):
-    """{화면: [(시작, 끝)]} 끝난 부하 입장 대기(2026-12-02 VMO 20261202065119_SELF). 같은 화면, kind, pid 의 wait.start 와 wait.end 짝만. 파일이 없으면 {}"""
+    """{화면: [(시작, 끝)]} 끝난 부하 입장 대기(2026-12-02 VMO 20261202065119_SELF). 같은 화면, kind, pid 의 wait.start 와 wait.end 짝만. 파일이 없으면 {}
+    p = 파일 1개 또는 시각 순 목록(2026-12-02 VMO 20261202084526_SELF: 순환 파일 끝의 wait.start 와 다음 파일의 wait.end 도 짝지음)"""
     out, op = {}, {}
+    for q in ([p] if isinstance(p, str) else p):
+        _read_waits(q, out, op)
+    return out
+
+
+def _read_waits(p, out, op):
     try:
         with open(p, encoding='utf-8', errors='replace') as f:
             for ln in f:
@@ -241,7 +248,6 @@ def load_waits(p):
                         out.setdefault(x['screen'], []).append((a, b))
     except OSError:
         pass
-    return out
 
 
 def overlap(a, b, wins):
@@ -293,7 +299,8 @@ def tests_in(d, run_at, rows):
 
 
 def cond_waits(d, run_at, rows):
-    """P8 이 실행 구간 시험별 조회조건 순회 기록 [(파일, 제목, {사유: 초}, 조회 횟수, waitWhyDrop)]. 시험 파일은 가리지 않음(_open.spec.ts 포함)"""
+    """P8 이 실행 구간 시험별 조회조건 순회 기록 [(파일, 제목, {사유: 초}, 조회 횟수, waitWhyDrop, condPlan)]. 시험 파일은 가리지 않음(_open.spec.ts 포함)
+    condPlan = 시험 시작 때 cond_plan.json 유무(True/False), 칸 없는 옛 기록 = None(2026-12-02 VMO 20261202085921_SELF)"""
     t0, end = span(run_at, rows)
     out = []
     for x in rjl(os.path.join(d, '_test_timing.jsonl')):
@@ -305,7 +312,8 @@ def cond_waits(d, run_at, rows):
             if isinstance(w, dict) and w.get('why') in P8_WHY:
                 why[w['why']] += num(w.get('sec'))
         n = x.get('n') if isinstance(x.get('n'), dict) else {}
-        out.append((x.get('file') or '', x.get('title') or '', why, int(num(n.get('search'))), int(num(x.get('waitWhyDrop')))))
+        cpv = x.get('condPlan')
+        out.append((x.get('file') or '', x.get('title') or '', why, int(num(n.get('search'))), int(num(x.get('waitWhyDrop'))), cpv if isinstance(cpv, bool) else None))
     return out
 
 
@@ -430,15 +438,20 @@ def screen(mid, d, facts_dir, ign, lock_csv='', waits=None):
         add('P7', 'rc', f'결과 없이 끝난 도구 {len(bad)}개 {round(sum(x[1] for x in bad))}초', sum(x[1] for x in bad), [ref], [f'{t} {s}초 rc={rc}' for t, s, rc in sorted(bad, key=lambda x: -x[1])])
     # P8 조회조건 순회(2026-12-02 VMO 20261202070655_SELF)
     cw = cond_waits(d, run_at, rows)
-    wsec = sum(sum(w.values()) for _, _, w, _, _ in cw); sn = sum(x[3] for x in cw); drop = sum(x[4] for x in cw)
+    wsec = sum(sum(w.values()) for _, _, w, _, _, _ in cw); sn = sum(x[3] for x in cw); drop = sum(x[4] for x in cw)
     prev_n = [v for v in (sum(x[3] for x in cond_waits(d, a, r)) for a, r in rs[-6:-1]) if v > 0]
     mn = statistics.median(prev_n) if prev_n else 0
     if cw and (wsec >= 300 or (mn and sn >= mn * 2)):
-        cp = '있음' if os.path.exists(os.path.join(d, 'cond_plan.json')) else '없음'
-        head = f'조회 {sn}회' + (f'(앞 {len(prev_n)}회 중앙값 {mn:g}회)' if prev_n else '(앞 실행 기록 없음)') + f', cond_plan.json {cp}' + (f', 빠짐 {drop}건' if drop else '')
+        # 2026-12-02 VMO 20261202085921_SELF: 시험 기록의 condPlan(실행 당시 유무)을 쓴다. 칸 있는 기록이 없으면 종전처럼 탐지 시각 유무 + '(탐지 시각)'
+        known = [x[5] for x in cw if x[5] is not None]
+        if known:
+            k = sum(1 for v in known if v); cp = '있음' if k == len(known) else '없음' if k == 0 else f'시험 {len(known)}개 중 {k}개 있음'; cps = 'run'
+        else:
+            cp = '있음' if os.path.exists(os.path.join(d, 'cond_plan.json')) else '없음'; cps = 'scan'
+        head = f'조회 {sn}회' + (f'(앞 {len(prev_n)}회 중앙값 {mn:g}회)' if prev_n else '(앞 실행 기록 없음)') + f', cond_plan.json {cp}' + ('(탐지 시각)' if cps == 'scan' else '') + (f', 빠짐 {drop}건' if drop else '')
         top = sorted((x for x in cw if x[2]), key=lambda x: -sum(x[2].values()))
-        add('P8', 'cond', f'조회조건 순회 대기 {round(wsec)}초, 조회 {sn}회' + (f'(앞 중앙값 {mn:g}회)' if prev_n else '') + (f', 빠짐 {drop}건' if drop else ''), round(wsec), [f'Doc/verify/{mid}/_test_timing.jsonl'] + ([f'Doc/verify/{mid}/cond_plan.json'] if cp == '있음' else []),
-            [head] + [f"{mid} {t[:50]} " + ', '.join(f'{k} {round(v)}초' for k, v in sorted(w.items())) + f' 합 {round(sum(w.values()))}초' for _, t, w, _, _ in top], cond_plan=cp == '있음', wait_drop=drop)
+        add('P8', 'cond', f'조회조건 순회 대기 {round(wsec)}초, 조회 {sn}회' + (f'(앞 중앙값 {mn:g}회)' if prev_n else '') + (f', 빠짐 {drop}건' if drop else ''), round(wsec), [f'Doc/verify/{mid}/_test_timing.jsonl'] + ([f'Doc/verify/{mid}/cond_plan.json'] if cp != '없음' else []),
+            [head] + [f"{mid} {t[:50]} " + ', '.join(f'{k} {round(v)}초' for k, v in sorted(w.items())) + f' 합 {round(sum(w.values()))}초' for _, t, w, _, _, _ in top], cond_plan=cp == '있음', cond_plan_src=cps, wait_drop=drop)
     return out
 
 
@@ -461,6 +474,18 @@ def event_file(base):
     return os.path.join(ROOT, '.vibe', 'orch', 'events.jsonl') if os.path.abspath(base) == os.path.abspath(BASE) else os.path.join(base, '_events.jsonl')
 
 
+def event_files(base):
+    """순환된 <이름>_<yyyymmdd_hhmmss>.jsonl(수정 시각이 RECENT_DAYS 안) 을 이름(= 시각) 순으로, 지금 파일을 끝에(2026-12-02 VMO 20261202084526_SELF, orch-events.js rotate)"""
+    p = event_file(base); stem = os.path.splitext(p)[0]; lim = time.time() - RECENT_DAYS * 86400; old = []
+    for q in sorted(glob.glob(stem + '_*.jsonl')):
+        try:
+            if re.fullmatch(r'\d{8}_\d{6}', os.path.basename(q)[len(os.path.basename(stem)) + 1:-6]) and os.path.getmtime(q) >= lim:
+                old.append(q)
+        except OSError:
+            pass
+    return old + [p]
+
+
 def fingerprint(base=BASE):
     h = hashlib.sha1()
     for p in files(base) + [lock_file(base)]:
@@ -476,7 +501,7 @@ def fingerprint(base=BASE):
 
 def scan(base=BASE, top=0, facts_dir=None):
     ign = collections.Counter(); cl = []
-    facts_dir = facts_dir or os.path.join(base, '_parallel', 'E02', 'facts'); waits = load_waits(event_file(base))
+    facts_dir = facts_dir or os.path.join(base, '_parallel', 'E02', 'facts'); waits = load_waits(event_files(base))
     for p in sorted(glob.glob(os.path.join(base, '*', '_timing.csv'))):
         d = os.path.dirname(p); mid = os.path.basename(d)
         if mid.startswith('_'):
@@ -621,23 +646,60 @@ def selftest():
         for nm, evs in (('다른 화면 대기', W(3, 1034, screen='JJJ0001')), ('wait.end 없음', [(3, 'wait.start', {})]), ('wait.start 없음', [(1034, 'wait.end', {'sec_wait': 1031})]), ('다른 pid 의 끝', [(3, 'wait.start', {}), (1034, 'wait.end', {'pid': 8})]),
                         ('사라진 대기', [(3, 'wait.start', {}), (500, 'wait.gone', {'pid': 1, 'waiter_pid': 7}), (1034, 'wait.end', {})]), ('kind lock', W(3, 1034, kind='lock'))):
             c5, w5 = p5(evs); chk(f'P5 {nm} = 빼지 않음', (c5, w5) == (e0, 0))
+        # 2026-12-02 VMO 20261202084526_SELF: 순환된 _events_<yyyymmdd_hhmmss>.jsonl 도 시각 순으로 읽음
+        def rot(tag, evs, age=0):
+            q = os.path.join(tmp, f'_events_{tag}.jsonl')
+            with open(q, 'w', encoding='utf-8') as f:
+                f.write(''.join(json.dumps(dict({'at': (g0 + datetime.timedelta(seconds=o)).astimezone().isoformat(timespec='seconds'), 'type': ty, 'kind': 'admit', 'screen': 'III0001', 'pid': 7}, **kw)) + '\n' for o, ty, kw in evs))
+            if age:
+                t_ = time.time() - age * 86400; os.utime(q, (t_, t_))
+            return q
+        rq = [rot('20261201_120000', W(3, 1034))]; c5, w5 = p5([]); chk('P5 순환 파일의 대기도 뺌(지금 파일 비어 있음, ignored 1031초)', c5 is None and w5 == 1031)
+        for q in rq:
+            os.remove(q)
+        rq = [rot('20261201_120000', [(3, 'wait.start', {})]), rot('20261201_130000', [(500, 'wait.start', {'screen': 'JJJ0001'})])]; c5, w5 = p5([(1034, 'wait.end', {})])
+        chk('P5 앞 순환 파일 wait.start + 지금 파일 wait.end = 짝(파일 3개 시각 순)', c5 is None and w5 == 1031)
+        for q in rq:
+            os.remove(q)
+        rq = [rot('20261201_120000', W(3, 1034), age=RECENT_DAYS + 1)]; c5, w5 = p5([]); chk(f'P5 수정 시각 {RECENT_DAYS}일보다 앞 순환 파일 = 읽지 않음', (c5, w5) == (e0, 0))
+        for q in rq:
+            os.remove(q)
+        rq = [rot('bak', W(3, 1034))]; c5, w5 = p5([]); chk('P5 이름이 <시각> 형식 아닌 파일(_events_bak.jsonl) = 읽지 않음', (c5, w5) == (e0, 0))
+        for q in rq:
+            os.remove(q)
+        chk('event_files: 순환 파일 이름 순 + 지금 파일 끝', [os.path.basename(x) for x in (lambda r_: (event_files(tmp), [os.remove(q) for q in r_])[0])([rot('20261202_010000', []), rot('20261130_235959', [])])] == ['_events_20261130_235959.jsonl', '_events_20261202_010000.jsonl', '_events.jsonl'])
         os.remove(ev)
         # 2026-12-02 VMO 20261202070655_SELF
         kd = timing('KKK0001', [(day_(n), live(50, 0)) for n in (3, 2)] + [(at2, live(50, 0))])
 
         def p8(recs, plan=False):
             with open(os.path.join(kd, '_test_timing.jsonl'), 'w', encoding='utf-8') as f:
-                for t, ti, why, sn, dr in recs:
-                    f.write(json.dumps({'at': iso(t + datetime.timedelta(seconds=60)), 'file': '_verify.spec.ts' if ti != 'o' else '_open.spec.ts', 'title': ti, 'status': 'passed', 'n': {'search': sn}, 'waitWhy': [{'why': w, 'sec': s} for w, s in why], 'waitWhyDrop': dr}) + '\n')
+                for rec in recs:
+                    t, ti, why, sn, dr = rec[:5]
+                    row = {'at': iso(t + datetime.timedelta(seconds=60)), 'file': '_verify.spec.ts' if ti != 'o' else '_open.spec.ts', 'title': ti, 'status': 'passed', 'n': {'search': sn}, 'waitWhy': [{'why': w, 'sec': s} for w, s in why], 'waitWhyDrop': dr}
+                    if len(rec) > 5:
+                        row['condPlan'] = rec[5]   # 2026-12-02 VMO 20261202085921_SELF: 시험 시작 때 유무
+                    f.write(json.dumps(row) + '\n')
+            cpf = os.path.join(kd, 'cond_plan.json')
             if plan:
-                open(os.path.join(kd, 'cond_plan.json'), 'w').write('{}')
+                open(cpf, 'w').write('{}')
+            elif os.path.exists(cpf):
+                os.remove(cpf)
             return next((c for c in scan(tmp)['clusters'] if c['kind'] == 'P8' and c['screens'] == ['KKK0001']), None)
         old_ = [(day_(n), 'a', [], 10, 0) for n in (3, 2)]
         c8 = p8(old_ + [(at2, '조회 순회', [('rows', 120.4), ('rows', 25.3), ('noResp', 100), ('empty', 500), ('knownEmpty', 90)], 12, 3), (at2, 'o', [('rows', 60)], 1, 0), (at2, 'b', [('noResp', 9.9)], 1, 2)])
-        chk('P8 waitWhy rows, noResp 합 316초(empty, knownEmpty 제외) = 묶음, 빠짐 5건, cond_plan 없음, 시험별 줄', c8 and c8['count'] == 316 and c8['samples'][0] == '조회 14회(앞 2회 중앙값 10회), cond_plan.json 없음, 빠짐 5건'
+        chk('P8 waitWhy rows, noResp 합 316초(empty, knownEmpty 제외) = 묶음, 빠짐 5건, cond_plan 없음, 시험별 줄', c8 and c8['count'] == 316 and c8['samples'][0] == '조회 14회(앞 2회 중앙값 10회), cond_plan.json 없음(탐지 시각), 빠짐 5건'
             and c8['samples'][1] == 'KKK0001 조회 순회 noResp 100초, rows 146초 합 246초' and c8['samples'][2] == 'KKK0001 o rows 60초 합 60초' and c8['cond_plan'] is False and c8['wait_drop'] == 5)
         c8 = p8(old_ + [(at2, 'a', [('rows', 200)], 20, 0)], plan=True); c8b = p8(old_ + [(at2, 'a', [('rows', 200)], 19, 0)]); c8c = p8([(at2, 'a', [('rows', 299)], 40, 0)])
-        chk('P8 조회 20회 = 앞 중앙값 10회 2배 = 묶음(cond_plan 있음), 19회 = 없음, 앞 기록 없음 + 299초 = 없음', c8 and c8['count'] == 200 and 'cond_plan.json 있음' in c8['samples'][0] and c8['cond_plan'] is True and c8b is None and c8c is None)
+        chk('P8 조회 20회 = 앞 중앙값 10회 2배 = 묶음(cond_plan 있음), 19회 = 없음, 앞 기록 없음 + 299초 = 없음', c8 and c8['count'] == 200 and 'cond_plan.json 있음(탐지 시각)' in c8['samples'][0] and c8['cond_plan'] is True and c8['cond_plan_src'] == 'scan' and c8b is None and c8c is None)
+        # 2026-12-02 VMO 20261202085921_SELF: 시험 기록 condPlan 이 탐지 시각 파일 유무보다 앞섬
+        c8 = p8(old_ + [(at2, 'a', [('rows', 200)], 20, 0, True)], plan=False)
+        c8b = p8(old_ + [(at2, 'a', [('rows', 200)], 20, 0, False)], plan=True)
+        c8c = p8(old_ + [(at2, 'a', [('rows', 200)], 10, 0, True), (at2, 'b', [('rows', 100)], 10, 0, False), (at2, 'c', [('rows', 10)], 1, 0)], plan=False)
+        chk('P8 condPlan 기록 사용: 기록 있음 + 파일 없음 = 있음, 기록 없음 + 파일 있음 = 없음, 섞이면 시험 2개 중 1개 있음(칸 없는 기록 제외)',
+            c8 and c8['samples'][0] == '조회 20회(앞 2회 중앙값 10회), cond_plan.json 있음' and c8['cond_plan'] is True and c8['cond_plan_src'] == 'run' and 'Doc/verify/KKK0001/cond_plan.json' in c8['refs']
+            and c8b and c8b['samples'][0] == '조회 20회(앞 2회 중앙값 10회), cond_plan.json 없음' and c8b['cond_plan'] is False and c8b['cond_plan_src'] == 'run' and 'Doc/verify/KKK0001/cond_plan.json' not in c8b['refs']
+            and c8c and 'cond_plan.json 시험 2개 중 1개 있음' in c8c['samples'][0] and c8c['cond_plan'] is False and c8c['cond_plan_src'] == 'run')
         for x in ('DDD0001', 'EEE0001', 'FFF0001', 'GGG0001', 'HHH0001', 'III0001', 'KKK0001'):
             shutil.rmtree(os.path.join(tmp, x))
         chk('결과 누락(P2)이 맨 앞', r['clusters'][0]['kind'] == 'P2')

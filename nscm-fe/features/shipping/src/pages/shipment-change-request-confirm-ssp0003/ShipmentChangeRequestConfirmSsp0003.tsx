@@ -8,9 +8,10 @@ import type { HotkeyConfig, PageProps } from '@foundation/models';
 import { sessionTimeZone } from '@foundation/utils';
 import { MainTitle, SsoUserModal, SubTitle } from '@shared/components';
 import { useTabBtnPermissions, useTabProcQuery } from '@shared/hooks';
-import { ProgressIndicator } from '@shared/lges';
 import { Panel, PanelGroup, PanelSeparator } from '@shared/panel';
 import { useMessageStore, useSessionStore } from '@shared/stores';
+
+import { useTabBusyHold } from '../../hooks/useTabBusyHold';
 
 import { ConfirmDetailPanel } from './components/ConfirmDetailPanel';
 import { ShipmentChangeRequestConfirmSsp0003Form } from './components/ShipmentChangeRequestConfirmSsp0003Form';
@@ -87,9 +88,10 @@ export const ShipmentChangeRequestConfirmSsp0003 = ({ tabId, title }: PageProps<
   const setToast = useMessageStore.getState().setToast;
   const setAlert = useMessageStore.getState().setAlert;
   // 액션(승인/반려) 진행 표시 — 수동 apiClient.post 경로라 react-query 스피너(useIsBusy)가 안 잡힌다.
-  //   전역 progress 바는 determinate(값 고정)라 50%에서 "멈춘 것"처럼 보여 오류로 오인될 수 있어,
-  //   애니메이션 indeterminate 인디케이터(ProgressIndicator infinite)를 로컬로 띄운다(사용자 보고 2026-10-01).
-  const [actionLoading, setActionLoading] = useState(false);
+  //   종전엔 화면이 자체 오버레이(딤 + 원형)를 따로 그렸다(사용자 보고 2026-10-01). 그런데 승인·반려 뒤
+  //   재조회(refetchMain)가 전역 스피너를 켜면서 스피너가 두 번 보인다 — 자매 SSP0200 과 같은 현상
+  //   (SSP 통합테스트 2026-11-27). 자체 오버레이를 없애고 전역 스피너 하나로 통일한다(useTabBusyHold).
+  const setActionLoading = useTabBusyHold(tabId, 'ssp0003');
   const sesUserId = useSessionStore(s => s.session.userId) ?? '';
   const tmzCd = useSessionStore(s => s.session.tmzCd);
   const { checkErpBlock, checkEngProcessing, checkShipmentStatus } =
@@ -578,10 +580,15 @@ export const ShipmentChangeRequestConfirmSsp0003 = ({ tabId, title }: PageProps<
         }
 
         // G3/G8/G14: ERP I/F 차단구간(SSPBlockCheckIF_SCP) — BLOCK_YN='Y'면 차단.
-        if (await checkErpBlock(checkDiv)) {
+        //   안내는 AS-IS MSG00267(→MSG01275), {0} 에 중단기간(PERIOD).
+        const erpBlock = await checkErpBlock(checkDiv);
+        if (erpBlock.blocked) {
           void setAlert({
             type: 'alert',
-            content: t(MSG.ERP_BLOCK, '__ERP interface is blocked.'),
+            content: t(MSG.ERP_BLOCK, '__The SCM system will be shut down due to server replacement during the following period.\n period:{0}')
+              .replace('{0}', erpBlock.period)
+              .replace(/\\r/g, '')
+              .replace(/\\n/g, '\n'),
           });
           return;
         }
@@ -689,13 +696,6 @@ export const ShipmentChangeRequestConfirmSsp0003 = ({ tabId, title }: PageProps<
 
   return (
     <>
-      {/* 액션(승인/반려) 진행 표시 — 조회 로딩(전역 useIsBusy 스피너)과 동일한 딤 오버레이 + 중앙 원형
-          스피너로 통일한다(사용자 지시 2026-10-01). 수동 apiClient 경로라 전역 스피너가 안 잡혀 로컬로 렌더. */}
-      {actionLoading && (
-        <div className={styles.actionSpinner}>
-          <ProgressIndicator shape='circular' open />
-        </div>
-      )}
       <MainTitle
         title={title}
         menuId={MENU_ID}

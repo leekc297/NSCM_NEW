@@ -43,10 +43,12 @@ export const LBL = {
   more: ['LBL01321', '_더보기'],
   // 조회조건 헤더 필드
   div: ['LBL00001', '_Div'], // 재사용(기존 코드)
-  baseMonth: ['LBL01322', '_기준월'],
+  baseYear: ['LBL00086', '_Year'], // 재사용(기존 코드)
+  baseMonth: ['LBL00853', '_Week'], // 기준 주차. 재사용(기존 코드)
   bizType: ['LBL01323', '_Biz Type'],
   oem: ['LBL01324', '_OEM'],
   lastUpdated: ['LBL01325', '_최근 업데이트'],
   all: ['LBL01326', '_전체'], // 콤보 선두 '전체'(ALL) 옵션
   refresh: ['LBL01327', '_새로고침'], // 조회조건 새로고침 버튼 aria-label
+  search: ['LBL00112', '_Search(F5)'], // 조회 버튼(표준 SearchArea 와 동일 라벨)
 } as const satisfies Record<string, readonly [string, string]>;

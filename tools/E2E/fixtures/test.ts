@@ -36,6 +36,10 @@ function wrapLocatorWaitFor(page: import('@playwright/test').Page) {
 }
 function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
   const t0 = Date.now();
+  // 2026-12-02 VMO 20261202085921_SELF: 시험 시작 때 Doc/verify/<ID>/cond_plan.json 유무(VERIFY_ID 없으면 기록 안 함). chkspeed_scan.py P8 이 탐지 시각 대신 이 값을 씀
+  const vid0 = (process.env.VERIFY_ID || '').toUpperCase();
+  let condPlan: boolean | undefined;
+  try { condPlan = vid0 ? fs.existsSync(path.join(__dirname, '..', '..', '..', 'Doc', 'verify', vid0, 'cond_plan.json')) : undefined; } catch { condPlan = undefined; }
   const acc: Record<string, number> = { login: 0, open: 0, search: 0, wait: 0 };
   const cnt: Record<string, number> = { login: 0, open: 0, search: 0, wait: 0 };
   const add = (k: string, ms: number) => { acc[k] = (acc[k] || 0) + ms; cnt[k] = (cnt[k] || 0) + 1; };
@@ -76,7 +80,7 @@ function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
           err, phase: process.env.E2E_PHASE || 'serial', wblocked: !!(fin && fin.guard && fin.guard.blocked.length), ann: testInfo.annotations.map(a => ({ type: a.type, description: a.description })),
           ms: { total, login: acc.login, open: acc.open, search: acc.search, wait: acc.wait, miss: acc.miss || 0, body }, n: cnt,
           share: SHARE_NOTE.page === n.page ? SHARE_NOTE.row : undefined,
-          parts: n.tparts, reqs: n.reqs, waitWhy: pageReg.get(n.page)?.waitWhy || [], waitWhyDrop: pageReg.get(n.page)?.waitWhyDrop || 0,
+          parts: n.tparts, reqs: n.reqs, waitWhy: pageReg.get(n.page)?.waitWhy || [], waitWhyDrop: pageReg.get(n.page)?.waitWhyDrop || 0, condPlan,
           sites: Object.fromEntries(Object.entries(sites).sort((x, y) => y[1] - x[1]).slice(0, 15)) };
         fs.appendFileSync(path.join(dir, '_test_timing.jsonl'), JSON.stringify(row) + '\n', 'utf8');
       } catch { /* 계측 실패는 판정에 영향 없음 */ }

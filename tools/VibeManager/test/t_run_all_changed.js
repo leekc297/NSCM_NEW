@@ -16,7 +16,9 @@ fs.writeFileSync(path.join(vm, 'test', 't_b.js'), "console.log('FAIL 늘 실패'
 // t_c: 통과
 fs.writeFileSync(path.join(vm, 'test', 't_c.js'), "console.log('PASS 통과'); console.log('ALL PASS');\n");
 { const past = new Date(Date.now() - 600000); for (const f of ['lib.js', 'test/run_all.js', 'test/t_a.js', 'test/t_b.js', 'test/t_c.js']) fs.utimesSync(path.join(vm, f), past, past); } // 준비 파일은 실행 전에 있던 소스로 둠
-const r = cp.spawnSync(process.execPath, [path.join(vm, 'test', 'run_all.js'), vm], { encoding: 'utf8' });
+// 2026-12-02 개선안 20261201043355_SELF_2: 동시 실행에서는 t_a 가 고친 lib.js 가 t_b 실행 중 변경으로 잡힘. 이 시험은 종전 순차 조건(VM_TEST_PAR=1)으로 돌림
+const SEQ = { ...process.env, VM_TEST_PAR: '1' };
+const r = cp.spawnSync(process.execPath, [path.join(vm, 'test', 'run_all.js'), vm], { encoding: 'utf8', env: SEQ });
 const ln = String(r.stdout).split(/\r?\n/).find(l => l.startsWith('RESULT ')); const j = ln ? JSON.parse(ln.slice(7)) : null;
 chk('RESULT 있음', !!j, String(r.stdout).slice(-300));
 if (j) {
@@ -32,7 +34,7 @@ if (j) {
   fs.copyFileSync(path.join(dir, 'test', 'run_all.js'), path.join(vm2, 'test', 'run_all.js'));
   fs.writeFileSync(path.join(vm2, 'test', 't_d.js'), "require('fs').unlinkSync(__filename); console.log('FAIL 지워짐'); process.exit(1);\n"); // 자기 자신을 지우고 실패(다른 세션이 지운 상황)
   fs.writeFileSync(path.join(vm2, 'test', 't_e.js'), "console.log('PASS 통과'); console.log('ALL PASS');\n");
-  const r2 = cp.spawnSync(process.execPath, [path.join(vm2, 'test', 'run_all.js'), vm2], { encoding: 'utf8' });
+  const r2 = cp.spawnSync(process.execPath, [path.join(vm2, 'test', 'run_all.js'), vm2], { encoding: 'utf8', env: SEQ });
   const ln2 = String(r2.stdout).split(/\r?\n/).find(l => l.startsWith('RESULT ')); const j2 = ln2 ? JSON.parse(ln2.slice(7)) : null;
   const d = j2 && j2.files.find(x => x.file === 't_d.js');
   chk('실행 중 지워진 시험 = 통과로 두고 removed 에 적음', j2 && d && d.ok === true && d.removed === '실행 중 삭제' && j2.removed.includes('t_d.js'), JSON.stringify(d));

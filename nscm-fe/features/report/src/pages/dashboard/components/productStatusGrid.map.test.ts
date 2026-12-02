@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { mapProductStatus } from './productStatusGrid.map';
 
-// 실제 o_rc1 컬럼(P_DMD0001_GET_PRODUCT_STATUS):
+// 실제 o_rc1 컬럼(P_DMF0084_GET_PRODUCT_STATUS):
 //   NICK_NAME·END_CUSTOMER·BIZ_TYPE·STOCK(숫자)·COVER(숫자)·SHORTAGE_MONTH(null 가능)·ACTION_CODE.
 const ROWS = [
   { NICK_NAME: 'P30B', END_CUSTOMER: 'Volvo', BIZ_TYPE: 'Module', STOCK: 1200, COVER: 18, SHORTAGE_MONTH: null, ACTION_CODE: 'KEEP' },

@@ -1,4 +1,4 @@
-// Cover Month 추이 — P_DMD0001_GET_COVER_TREND 의 Long o_rc1(CATEGORY·SERIES·VALUE)을
+// Cover Month 추이 — P_DMF0084_GET_COVER_TREND 의 Long o_rc1(CATEGORY·SERIES·VALUE)을
 //   멀티라인 Wide 로 피벗한다. SERIES = 모델코드(동적). 바인딩 키는 인덱스(v0·v1…)를 쓰고
 //   표시명만 모델코드로 둔다('N2.2A' 처럼 점 포함 코드가 wijmo 바인딩 경로로 분해되는 것을 피함).
 

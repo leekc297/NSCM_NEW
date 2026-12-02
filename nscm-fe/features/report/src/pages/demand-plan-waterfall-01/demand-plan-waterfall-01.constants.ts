@@ -1,5 +1,9 @@
-export const MENU_ID = 'DMF0035_01' as const;
+// 2026-11-26 메뉴 ID DMF0035_01 -> DMF0035. 메뉴 · 버튼 권한 · call-proc · 조회조건 저장은 MENU_ID,
+//   컬럼 · Measure · 개인화(titleset) 메타와 Measure 콤보는 META_PROGRAM_ID - PKG_DMF0035_01 · PKG_DMF0022_01 · PKG_DMF0051 의 PROGRAM_ID 와 같아야 한다.
+//   2026-11-27 메타 PROGRAM_ID 도 DMF0035_01 -> DMF0035 로 옮겼다(원본 메타는 DMF0035_ORG). UI Category Setup 에서 DMF0035 로 보인다.
+export const MENU_ID = 'DMF0035' as const;
 export type MENU_ID = typeof MENU_ID;
+export const META_PROGRAM_ID = 'DMF0035' as const;
 
 // DMF0035_01 Demand Plan Waterfall_01 — Demand Plan Waterfall(DMF0035, features/report/src/pages/demand-plan-waterfall) 복제 화면.
 //   메뉴 ID 와 호출 패키지(MKT = PKG_DMF0035_01, SALES = PKG_DMF0022_01, BIZ 는 원본과 같은 PKG_DMF0051)만 다르고 조회 조건 · 버튼 · 동작은 원본과 같다.
@@ -72,19 +76,19 @@ export const GUBUN_META: Record<
   // 시트명 통일: gubun 별로 컬럼(sheetNm)·measure 조회(measureSheetNm)·measure 저장(titleSetSheetNm)을
   //   한 시트명으로 맞춘다(컬럼 fetch=저장 방식과 동일).
   [GUBUN.MKT_FCST]: {
-    programId: MENU_ID,
+    programId: META_PROGRAM_ID,
     sheetNm: 'Mkt Fcst Waterfall',
     measureSheetNm: 'Mkt Fcst Waterfall',
     titleSetSheetNm: 'Mkt Fcst Waterfall',
   },
   [GUBUN.SALES_PLAN]: {
-    programId: MENU_ID,
+    programId: META_PROGRAM_ID,
     sheetNm: 'Sales Plan Waterfall',
     measureSheetNm: 'Sales Plan Waterfall',
     titleSetSheetNm: 'Sales Plan Waterfall',
   },
   [GUBUN.BIZ_PLAN]: {
-    programId: MENU_ID,
+    programId: META_PROGRAM_ID,
     sheetNm: 'Biz Plan Waterfall',
     measureSheetNm: 'Biz Plan Waterfall',
     titleSetSheetNm: 'Biz Plan Waterfall',

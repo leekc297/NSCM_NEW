@@ -293,7 +293,6 @@ export const StockOspForm = ({ onSearch, onItemSearch, onDivisionAuth }: Props) 
                   allOption
                   useClearIcon
                   limitTags={1}
-                  sortBy='label'
                   disabled={noDivisionAuth}
                   value={sc.plantSiteIds.join(',')}
                   options={plantSiteOptions}

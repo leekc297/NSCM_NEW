@@ -1,4 +1,4 @@
-// 예측 정확도(MAPE) — P_DMD0001_GET_MAPE 의 o_rc1(NICK_NAME·MAPE·OVERALL_ACCURACY)을
+// 예측 정확도(MAPE) — P_DMF0084_GET_MAPE 의 o_rc1(NICK_NAME·MAPE·OVERALL_ACCURACY)을
 //   { bars: 제품별 오차율, avg: 전체 정확도 }로. 전체 정확도는 SP 가 내려주는 별개 값(막대 평균 아님).
 
 export type MapeApiRow = Record<string, string | number | null | undefined>;

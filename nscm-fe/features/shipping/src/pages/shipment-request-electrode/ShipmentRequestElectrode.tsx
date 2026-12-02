@@ -126,7 +126,9 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
     state => state.restoreSearchConditions
   );
   const filters = useShipmentRequestElectrodeStore(state => state.filters);
-  const requestDetailFilters = useShipmentRequestElectrodeStore(state => state.requestDetailFilters);
+  const requestDetailFilters = useShipmentRequestElectrodeStore(
+    state => state.requestDetailFilters
+  );
   const stockDetailFilters = useShipmentRequestElectrodeStore(state => state.stockDetailFilters);
   const spreadTitleFilters = useShipmentRequestElectrodeStore(state => state.spreadTitleFilters);
   const isOpenSearchArea = useShipmentRequestElectrodeStore(state => state.isOpenSearchArea);
@@ -145,7 +147,9 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
   const activeGrid = useShipmentRequestElectrodeStore(state => state.activeGrid);
   const staticMeasures = useShipmentRequestElectrodeStore(state => state.staticMeasures);
   const visibleMeasures = useShipmentRequestElectrodeStore(state => state.visibleMeasures);
-  const applyVisibleMeasures = useShipmentRequestElectrodeStore(state => state.applyVisibleMeasures);
+  const applyVisibleMeasures = useShipmentRequestElectrodeStore(
+    state => state.applyVisibleMeasures
+  );
 
   // 조회조건 검색 모달 — 공용 MaterialByDivisionModal(COM0013, SSP0023 동일). 상단 Material/Model·Nickname,
   //   하단 2차 Material. Division 단일이라 multiDivision 불요. 빈 반환 시 기존값 유지.
@@ -223,12 +227,17 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
     enabled: spreadTitleFilters !== undefined,
   });
 
-  const mainRows = useMemo(() => (mainData as { o_rc1?: ShipmentPsiRow[] })?.o_rc1 ?? [], [mainData]);
+  const mainRows = useMemo(
+    () => (mainData as { o_rc1?: ShipmentPsiRow[] })?.o_rc1 ?? [],
+    [mainData]
+  );
   // Measure 설정(btnMeasure) 반영 — 표시 measure 코드(null=전체)로 메인 행(MEASURE) 필터. 그리드 표시·건수용.
   const mainRowsShown = useMemo(() => {
     const vis = visibleMeasures;
     return vis
-      ? mainRows.filter(r => vis.includes(String((r as { MEASURE?: string | number }).MEASURE ?? '')))
+      ? mainRows.filter(r =>
+          vis.includes(String((r as { MEASURE?: string | number }).MEASURE ?? ''))
+        )
       : mainRows;
   }, [mainRows, visibleMeasures]);
 
@@ -427,6 +436,7 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
   // 요청상세 저장 mutation — call-proc 이 '^'-폴딩 단일 객체를 받는 특수형태라 useMutation 으로 직접 배선하고
   //   mutationKey 를 [tabId,...] 로 둬 공통 로딩 스피너(MDIContainer useIsBusy)가 저장 중 뜨게 한다(자매 SSP0021 동일).
   //   성공 판정은 SP 반환코드(o_rc1 RESULT_CODE)까지 본다 — HTTP 200·code:0 이어도 'S' 가 아니면 미저장이다.
+  const savingRef = useRef(false);
   const { mutate: mutateSave } = useMutation({
     mutationKey: [tabId, SHEETS.REQUEST_DETAIL, 'SAVE'],
     mutationFn: (rows: SaveRow[]) =>
@@ -448,7 +458,10 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
       if (result.code === 'X') {
         void setAlert({
           type: 'confirm',
-          content: t(MSG.STANDARD_INFO, 'Standard information is not registered. Would you like to view the reference?'),
+          content: t(
+            MSG.STANDARD_INFO,
+            'Standard information is not registered. Would you like to view the reference?'
+          ),
           onConfirm: () => window.open(STANDARD_MANUAL_URL, '_blank', 'noopener,noreferrer'),
         });
         return;
@@ -458,11 +471,17 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
         type: 'alert',
         content:
           result.message ||
-          t(MSG.SYSTEM_ERROR, 'A system error occurred. Capture the screen and contact the administrator.'),
+          t(
+            MSG.SYSTEM_ERROR,
+            'A system error occurred. Capture the screen and contact the administrator.'
+          ),
       });
     },
     onError: () => {
-      void setAlert({ type: 'alert', content: t(CRUD_MSG.SAVE_FAIL.id, CRUD_MSG.SAVE_FAIL.fallback) });
+      void setAlert({
+        type: 'alert',
+        content: t(CRUD_MSG.SAVE_FAIL.id, CRUD_MSG.SAVE_FAIL.fallback),
+      });
     },
   });
 
@@ -476,7 +495,10 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
     const source = (grid.collectionView?.sourceCollection ?? []) as SaveRow[];
     const changed = collectChangedRows(source);
     if (changed.length === 0) {
-      void setAlert({ type: 'alert', content: t(CRUD_MSG.NO_CHANGES.id, CRUD_MSG.NO_CHANGES.fallback) });
+      void setAlert({
+        type: 'alert',
+        content: t(CRUD_MSG.NO_CHANGES.id, CRUD_MSG.NO_CHANGES.fallback),
+      });
       return;
     }
     // S1 필수(메타 INPUT_TP_CD M/IM OR 라벨 '*')은 공용 훅이 먼저 검사(MSG00429) 후 콜백 실행 — 하드코딩 금지(convert-core hook#130).
@@ -487,7 +509,10 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
         void (async () => {
           // S3 출하일 날짜형식
           if (findInvalidShipmentDate(rows)) {
-            void setAlert({ type: 'alert', content: t(MSG.INVALID_DATE, 'Invalid date format. (YYYYMMDD)') });
+            void setAlert({
+              type: 'alert',
+              content: t(MSG.INVALID_DATE, 'Invalid date format. (YYYYMMDD)'),
+            });
             return;
           }
           // S4 출하일 < 확정일(ConfirmDay)
@@ -495,16 +520,19 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
           if (cdViolation) {
             void setAlert({
               type: 'alert',
-              content: t(MSG.CONFIRM_DAY_BEFORE, 'Shipment date cannot be entered before {0}').replace(
-                '{0}',
-                cdViolation.confirmDay
-              ),
+              content: t(
+                MSG.CONFIRM_DAY_BEFORE,
+                'Shipment date cannot be entered before {0}'
+              ).replace('{0}', cdViolation.confirmDay),
             });
             return;
           }
           // S2 입력 중복(신규행 6키) — AS-IS 는 전 행을 훑으므로 source 전체로 판정한다.
           if (hasDuplicate(source)) {
-            void setAlert({ type: 'alert', content: t(CRUD_MSG.DUPLICATE.id, CRUD_MSG.DUPLICATE.fallback) });
+            void setAlert({
+              type: 'alert',
+              content: t(CRUD_MSG.DUPLICATE.id, CRUD_MSG.DUPLICATE.fallback),
+            });
             return;
           }
           // S5 저장확인(Yes/No) — AS-IS MSG00012 는 TO-BE "Maximum of 10 tabs allowed." 라 공용 SAVE_CONFIRM 사용.
@@ -513,7 +541,14 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
             content: t(CRUD_MSG.SAVE_CONFIRM.id, CRUD_MSG.SAVE_CONFIRM.fallback),
           });
           if (!confirmed) return;
-          mutateSave(rows);
+          // 저장 진행 중 재진입 차단 — mutate 는 진행 중에 다시 부르면 한 번 더 실행된다(2026-11-26).
+          if (savingRef.current) return;
+          savingRef.current = true;
+          mutateSave(rows, {
+            onSettled: () => {
+              savingRef.current = false;
+            },
+          });
         })();
       },
       changed as never
@@ -523,7 +558,11 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
   // R8/R12: Save(메인 pivot = spdMain) — AS-IS SaveData(cs:2729-2924). **확인창 없이** 변경 X_D_ 셀을 즉시 저장한다
   //   (요청상세 SaveData_Detail 과 달리 Yes/No 확인창 없음 — 통일 금지, design 01 R12). 변경 0건이면 MSG00005.
   //   수집 단위는 셀(= R_SHIP_REQ_ETA 행 × 변경된 X_D_ 일 셀, EditTracker 변경맵). 결과 S/X/else 분기는 요청상세와 동형.
+  // 저장 전송 중 재진입 차단 — 확인창이 없어 응답 전에 Save 를 다시 누르면 같은 셀이 두 번 전송됐다(2026-11-26).
+  //   전송 구간(submitMainSave)만 잠근다. 그 뒤 안내는 기다리지 않는 알림이라 잠금과 무관하다.
+  const mainSavingRef = useRef(false);
   const handleMainSave = () => {
+    if (mainSavingRef.current) return;
     const grid = gridRefMain.current;
     if (!grid) return;
     grid.finishEditing();
@@ -533,9 +572,12 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
       Record<string, unknown>
     >;
     void (async () => {
+      mainSavingRef.current = true;
       const { result, count } = await submitMainSave(source, changed, {
         companyId: searchParams.companyId,
         userId: str(session.userId),
+      }).finally(() => {
+        mainSavingRef.current = false;
       });
       // 변경 셀 0건 — AS-IS iCount==0 → MSG00005(cs:2905-2908).
       if (count === 0) {
@@ -564,7 +606,10 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
       if (result.code === 'X') {
         void setAlert({
           type: 'confirm',
-          content: t(MSG.STANDARD_INFO, 'Standard information is not registered. Would you like to view the reference?'),
+          content: t(
+            MSG.STANDARD_INFO,
+            'Standard information is not registered. Would you like to view the reference?'
+          ),
           onConfirm: () => window.open(STANDARD_MANUAL_URL, '_blank', 'noopener,noreferrer'),
         });
         return;
@@ -574,7 +619,10 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
         type: 'alert',
         content:
           result.message ||
-          t(MSG.SYSTEM_ERROR, 'A system error occurred. Capture the screen and contact the administrator.'),
+          t(
+            MSG.SYSTEM_ERROR,
+            'A system error occurred. Capture the screen and contact the administrator.'
+          ),
       });
     })();
   };
@@ -624,9 +672,11 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
         }
       );
       const code = Number((res.data as { code?: string })?.code ?? 0);
-      const inner = (res.data?.result as {
-        o_result_cursor?: { RESULT_CODE?: string; result_code?: string; MSG?: string }[];
-      })?.o_result_cursor?.[0];
+      const inner = (
+        res.data?.result as {
+          o_result_cursor?: { RESULT_CODE?: string; result_code?: string; MSG?: string }[];
+        }
+      )?.o_result_cursor?.[0];
       // 적재 proc 은 o_result_cursor 에 RESULT_CODE('S' 성공)를 준다(PKG_SSP0022 실측). 종전 inner.CODE 는
       //   존재하지 않는 컬럼이라 undefined !== '0' = 항상 실패 → 적재 성공도 미반영됐다(#202-2). sibling
       //   저장(save.ts readCode)과 동일하게 RESULT_CODE 를 대/소문자 폴백으로 읽고 'S' 로 판정한다.
@@ -669,8 +719,7 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
   //   `grid={focusedSheet===MAIN?…}`, SalesSite `grid={gridRefs[activeTab]}`). 상단 메인 pivot 은 그 자체로
   //   툴바를 쓰고, 하단 상세(Stock/Request)는 전용 툴바가 없어 종전엔 sort/filter 가 닿지 않았다. activeGrid
   //   (각 그리드 onFocus 가 세팅)이 spdDetail 이면 현재 활성 상세 탭(activeDetailTab)의 그리드로 라우팅한다.
-  const activeDetailGridRef =
-    activeDetailTab === 'stockDetail' ? gridRefStock : gridRefRequest;
+  const activeDetailGridRef = activeDetailTab === 'stockDetail' ? gridRefStock : gridRefRequest;
   const activeDetailFilterRef =
     activeDetailTab === 'stockDetail' ? gridFilterRefStock : gridFilterRefRequest;
   const toolbarGridRef = activeGrid === 'spdDetail' ? activeDetailGridRef : gridRefMain;
@@ -678,9 +727,9 @@ export const ShipmentRequestElectrode = ({ tabId, title }: PageProps<MENU_ID>) =
 
   const hotkeyConfig: HotkeyConfig = {
     search: () => handleSearch(),
-    insert: hasButton('INSERT') ? handleInsert : (() => undefined),
+    insert: hasButton('INSERT') ? handleInsert : () => undefined,
     delete: hasButton('DELETE') ? handleDelete : false,
-    save: hasButton('SAVE') ? handleSaveRouted : (() => undefined),
+    save: hasButton('SAVE') ? handleSaveRouted : () => undefined,
     manual: false,
     upload: false,
   };

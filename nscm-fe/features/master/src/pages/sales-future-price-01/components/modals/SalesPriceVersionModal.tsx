@@ -259,6 +259,7 @@ export const SalesPriceVersionModal = ({ open, modalClose, defaultDivision, onAp
                     render={() => (
                       <InputField
                         fullWidth
+                        allowHangul
                         value={description}
                         onChange={e => setSearchParams({ description: e.target.value })}
                       />

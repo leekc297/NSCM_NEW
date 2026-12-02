@@ -248,15 +248,18 @@ export const ShipmentChangeRequestConfirm = ({ tabId, title }: PageProps<MENU_ID
           }
         }
         // E2/E6/E12: ERP I/F 차단구간(SSPBlockCheckIF_SCP) — BLOCK_YN='Y'면 차단. 안내에 차단 기간(PERIOD)을
-        //   {0} 에 넣어 AS-IS MSG00267 파리티(신규 MSG01498, 사용자 신고 2026-11-06 — 종전 '2분' 오매핑 교체).
+        //   {0} 에 넣어 AS-IS MSG00267 파리티(TO-BE MSG01275 — constants MSG.ERP_BLOCK 주석).
         const erp = await checkErpBlock(sc.divisionId);
         if (erp.blocked) {
           void setAlert({
             type: 'alert',
             content: t(MSG.ERP_BLOCK, {
               defaultValue:
-                'The SSP shipment request change and approval screen cannot be used due to ERP system interruption during the following period.\n\r period:{0}',
-            }).replace('{0}', erp.period),
+                'The SCM system will be shut down due to server replacement during the following period.\n period:{0}',
+            })
+              .replace('{0}', erp.period)
+              .replace(/\\r/g, '')
+              .replace(/\\n/g, '\n'),
           });
           return;
         }

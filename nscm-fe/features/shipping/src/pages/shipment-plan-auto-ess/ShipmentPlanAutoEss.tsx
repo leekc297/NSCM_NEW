@@ -58,7 +58,7 @@ import {
   DETAIL_SHEETS,
   measureDrilldownOf,
 } from './utils/shipment-plan-auto-ess.detailSheets';
-import { runErpChain } from './utils/shipment-plan-auto-ess.erpChain';
+import { type ErpChainDeps, runErpChain } from './utils/shipment-plan-auto-ess.erpChain';
 import {
   collectConfirmSaveRows,
   type ConfirmSaveFolded,
@@ -373,12 +373,18 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
     if (error.message === SAVE_RESULT_X) {
       void setAlert({
         type: 'confirm',
-        content: t(MSG.STD_INFO_NOT_REGISTERED, '_기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?'),
+        content: t(
+          MSG.STD_INFO_NOT_REGISTERED,
+          '_기준정보가 등록되어 있지 않습니다. 참고자료를 열람하시겠습니까?'
+        ),
         onConfirm: openStandardManual,
       });
       return;
     }
-    void setAlert({ type: 'alert', content: error.message || t(MSG.SAVE_FAILED, '__Save failed.') });
+    void setAlert({
+      type: 'alert',
+      content: error.message || t(MSG.SAVE_FAILED, '__Save failed.'),
+    });
   };
   // 연쇄의 마지막 단계(④ CONFIRM)라 await 할 수 있게 mutateAsync 로 쓴다. 성공·실패 처리(onSuccess 재조회 B7,
   //   onError 알림)는 그대로다.
@@ -530,7 +536,9 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
       return;
     }
     const sheet =
-      binding === 'BOH_QTY' ? BOH_DRILLDOWN[str(row.BOH_TYPE)] : measureDrilldownOf(str(row.MEASURE));
+      binding === 'BOH_QTY'
+        ? BOH_DRILLDOWN[str(row.BOH_TYPE)]
+        : measureDrilldownOf(str(row.MEASURE));
     if (!sheet) return;
     setActiveDetailSheet(sheet);
     if (sheet === SHEETS.PLAN_DETAIL) {
@@ -557,14 +565,29 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
   //   2분 잠금 → 단위별 DRAFTING·erpIf·IF_CHECK → 보상·안내). 이 함수는 의존성(API·알림·세션)을 넘기고,
   //   연쇄가 돌려준 행으로 CONFIRM(planDetail/SAVE, cs L2602~2700) 을 부른다.
   const savingRef = useRef(false);
+  // 연쇄의 서버 호출(deps.post)마다 공통 스피너(useIsBusy([tabId]))가 뜨게 한다 — 연쇄 앞단(상태검사·초안·ERP
+  //   송신)은 apiClient.post 직호출이라 종전엔 마지막 확정 저장 전까지 스피너가 없었다(SSP 통합테스트 2026-11-26).
+  //   연쇄 전체가 아니라 호출 단위로 감싼다: 연쇄는 중간에 안내창을 await 하는데, 공용 알림은 한 칸이라 다른
+  //   알림이 덮으면 앞 Promise 가 안 풀린다. 전체를 감싸면 그때 스피너가 영영 남아 탭을 못 쓴다.
+  //   retry 0(기본 1 이면 실패한 호출을 한 번 더 보낸다) · networkMode always(오프라인이면 멈췄다가 나중에 저절로
+  //   전송되는 것을 막는다 — 종전처럼 즉시 실패).
+  const { mutateAsync: runBusyPost } = useMutation({
+    mutationKey: [tabId, SHEETS.PLAN_DETAIL, 'SAVE_CHAIN'],
+    mutationFn: (task: () => Promise<unknown>) => task(),
+    retry: 0,
+    networkMode: 'always',
+  });
 
   const runDetailSaveChain = async (dirty: Record<string, unknown>[]): Promise<void> => {
     const userId = session.userId ?? '';
-    const gridRows = (planDetailGridRef.current?.collectionView?.sourceCollection ??
-      []) as Record<string, unknown>[];
+    const gridRows = (planDetailGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+      string,
+      unknown
+    >[];
     const outcome = await runErpChain(
       {
-        post: (url, body) => apiClient.post(url, body),
+        post: (url, body) =>
+          runBusyPost(() => apiClient.post(url, body)) as ReturnType<ErpChainDeps['post']>,
         getCombo: params => apiClient.getCombo(params),
         t: (key, fallback) => t(key, fallback),
         alert: content => setAlert({ type: 'alert', content }),
@@ -593,8 +616,10 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
   const handleSave = () => {
     // 활성 탭과 무관하게 Shipment Plan Detail 편집분을 Confirm 저장(AS-IS SaveData_Detail 은 shtPlanDetail 대상).
     if (!detailEditable) return; // 편집 불가면 조용히 무시 (AS-IS IsLock 가드)
-    const rows = (planDetailGridRef.current?.collectionView?.sourceCollection ??
-      []) as Record<string, unknown>[];
+    const rows = (planDetailGridRef.current?.collectionView?.sourceCollection ?? []) as Record<
+      string,
+      unknown
+    >[];
     const dirty = rows.filter(r => str(r.EDIT_MAIN) === 'Y' || str(r.CRUD_TYPE));
     if (dirty.length === 0) {
       // 변경 0건 저장 = toast(error) — modal alert 금지 (NSCM 표준)
@@ -611,8 +636,14 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
       // 출하일 입력 가능 기간 (AS-IS SSP0021_ShipmentPlan.cs L2961~2984, M/I 행) — 범위 밖이면 저장 차단(결함 E1).
       if (shipDateRange) {
         const digits = str(row.SHIPMENT_DATE).replace(/\D/g, '').slice(0, 8);
-        const d = digits.length === 8 ? dayjs(`${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`) : undefined;
-        if (d?.isValid() && (d.isAfter(shipDateRange.max, 'day') || d.isBefore(shipDateRange.min, 'day'))) {
+        const d =
+          digits.length === 8
+            ? dayjs(`${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`)
+            : undefined;
+        if (
+          d?.isValid() &&
+          (d.isAfter(shipDateRange.max, 'day') || d.isBefore(shipDateRange.min, 'day'))
+        ) {
           void setAlert({
             type: 'alert',
             content: t(
@@ -632,7 +663,9 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
         return;
       }
       const reason = str(row.CHANGE_REASON_CODE).trim();
-      const original = planDetailEditTrackerRef.current?.getOriginalValues().get(row as WijmoRowItem);
+      const original = planDetailEditTrackerRef.current
+        ?.getOriginalValues()
+        .get(row as WijmoRowItem);
       if ((reason === '' || reason === '-') && needsChangeReason(row, original)) {
         // MSG01289 — {0}=행번호 치환 + 이스케이프 개행 정규화(종전 { defaultValue } 는 카탈로그 값이
         //   우선돼 '{0}'·'\n' 이 글자로 노출됐다 — 사용자 신고 2026-10-20).
@@ -706,7 +739,9 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
     const fromSite = str(row.FROM_SITE);
     const toSite = str(row.TO_SITE);
     const required =
-      kind === 'item' ? [division, fromSite, toSite] : [division, fromSite, toSite, str(row.ITEM_ID)];
+      kind === 'item'
+        ? [division, fromSite, toSite]
+        : [division, fromSite, toSite, str(row.ITEM_ID)];
     if (required.some(v => v.trim() === '')) {
       void setAlert({
         type: 'alert',
@@ -743,7 +778,8 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
   };
   const focusedGridRef = (
     activeGrid === 'detail'
-      ? (detailGridRefBySheet[activeDetailSheet as keyof typeof detailGridRefBySheet] ?? mainGridRef)
+      ? (detailGridRefBySheet[activeDetailSheet as keyof typeof detailGridRefBySheet] ??
+        mainGridRef)
       : mainGridRef
   ) as RefObject<FlexGridType | undefined>;
   const focusedGridFilterRef = (
@@ -872,20 +908,20 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
               onModelSearch={() => setOpenItemDetailBar(true)}
               onRequestorSearch={() => setOpenRequestor(true)}
             />
-          <ShipmentPlanAutoEssDetailGrid
-            onOrderDetail={setOrderDetail}
-            onConfirmDetail={setConfirmDetailNo}
-            rowsBySheet={rowsBySheet}
-            gridRefs={detailGridRefBySheet}
-            gridFilterRefs={detailGridFilterRefBySheet}
-            editTrackerRefs={{
-              [SHEETS.PLAN_DETAIL]: planDetailEditTrackerRef,
-            }}
-            staticColumns={staticColumns}
-            editable={detailEditable}
-            onItemCellSearch={row => openCellPopup('item', row)}
-            onProjectCellSearch={row => openCellPopup('project', row)}
-          />
+            <ShipmentPlanAutoEssDetailGrid
+              onOrderDetail={setOrderDetail}
+              onConfirmDetail={setConfirmDetailNo}
+              rowsBySheet={rowsBySheet}
+              gridRefs={detailGridRefBySheet}
+              gridFilterRefs={detailGridFilterRefBySheet}
+              editTrackerRefs={{
+                [SHEETS.PLAN_DETAIL]: planDetailEditTrackerRef,
+              }}
+              staticColumns={staticColumns}
+              editable={detailEditable}
+              onItemCellSearch={row => openCellPopup('item', row)}
+              onProjectCellSearch={row => openCellPopup('project', row)}
+            />
           </div>
         </Panel>
       </PanelGroup>
@@ -950,7 +986,10 @@ export const ShipmentPlanAutoEss = ({ tabId, title }: PageProps<MENU_ID>) => {
             planDetailGridRef.current?.collectionView?.refresh();
           }
         }}
-        preSearchParams={{ divisionId: cellPopupDivision, projectCode: str(cellPopupRow?.PROJECT_CODE) }}
+        preSearchParams={{
+          divisionId: cellPopupDivision,
+          projectCode: str(cellPopupRow?.PROJECT_CODE),
+        }}
         callFromCell={true}
       />
 

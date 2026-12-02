@@ -81,8 +81,11 @@ const trimOrEmpty = (v: string): string => (v && v.trim() ? v.trim() : '');
 
 // 개인화 조건 복원 시 역직렬화 키 — SubTitle F6 저장(gridAction.personalizeCondition)은 배열=콤마join·
 //   불리언=String('true'/'false') 로 평문화한다. 복원은 그 역: 배열은 split(','), 불리언은 ==='true'.
-//   그 외(itemId/soNo/confirmId/fromDate/toDate 등 문자열)는 그대로 patch. 날짜키 fromDate/toDate 는
-//   gridAction EXCLUDED_DATE_PARAM 정규식(…yyyymmdd/period…)에 안 걸려 저장·복원 대상(평문 문자열).
+//   그 외(itemId/soNo/confirmId 등 문자열)는 그대로 patch.
+//   날짜키(fromDate/toDate)는 저장·복원 모두에서 제외한다(사용자 지시 2026-12-01 "F6 저장 시 Shipment Date 제외").
+//   저장 제외는 Page 가 SubTitle 에 넘기는 searchParam 에서 두 키를 떼어 처리하고(공통 EXCLUDED_DATE_PARAM
+//   정규식은 fromYyyymmdd 형식만 걸러 이 화면 fromDate/toDate 는 못 거른다), 복원 제외는 아래 DATE_KEYS 로
+//   건너뛴다 — 재진입 시 기본 조회기간(오늘 기준 1개월)이 유지되고 구버전 저장분도 되살아나지 않는다.
 const ARRAY_KEYS = new Set<string>([
   'divisionIds',
   'fromSiteIds',
@@ -91,6 +94,8 @@ const ARRAY_KEYS = new Set<string>([
   'transModes',
 ]);
 const BOOL_KEYS = new Set<string>(['chkCurrent']);
+// 날짜 조회조건 — 개인화 복원에서 제외(저장 제외와 대칭, 위 주석 참조).
+const DATE_KEYS = new Set<string>(['fromDate', 'toDate']);
 
 export const useShipmentChangeHistoryStore = createPersistedStoreWithTab<State & Action>(
   (set, get) => ({
@@ -177,6 +182,7 @@ export const useShipmentChangeHistoryStore = createPersistedStoreWithTab<State &
         const patch: Record<string, unknown> = {};
         for (const { paramNm, paramCtn } of rows) {
           if (!(paramNm in initSearch)) continue; // 모르는 키(구버전 잔재) 제외
+          if (DATE_KEYS.has(paramNm)) continue; // 날짜는 개인화 복원 제외(저장 제외와 대칭, 2026-12-01)
           const val = paramCtn ?? '';
           if (ARRAY_KEYS.has(paramNm)) patch[paramNm] = val ? val.split(',').filter(Boolean) : [];
           else if (BOOL_KEYS.has(paramNm)) patch[paramNm] = val === 'true';

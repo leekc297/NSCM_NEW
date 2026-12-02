@@ -30,7 +30,7 @@ import styles from './ModelCodeChangeModal.module.scss';
 //   P_USER_ID 규약이라 { data: [{ ITEM_ID_BEFORE, ITEM_ID_AFTER }] } 로 보낸다(사용자 ID 는 BE 세션 주입).
 //   코드 형식 검증(12자리 / 앞 11자리 동일 / 'MP' 시작 / 전후 동일 / Division 40 Model 존재)은 SP 가 한다.
 
-type ModelChangeRow = ResponseData<'DMF0005', typeof MODEL_CHANGE_SHEET, 'modelChange'>;
+type ModelChangeRow = ResponseData<MENU_ID, typeof MODEL_CHANGE_SHEET, 'modelChange'>;
 
 interface Props {
   open: boolean;

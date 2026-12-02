@@ -6,8 +6,8 @@ import { FIXED_DIVISION } from './demand-as-dashboard.constants';
 
 // 화면 조회조건(표시값). division 은 FIXED_DIVISION 고정이라 미포함.
 export interface DashboardSearchParams {
-  baseMonth: string; // 기준 주차 시작일 'YYYYMMDD'(COMBO.BASE_DATE CODE — 라벨만 '기준월')
-  bizType: string; // '전체' | 'Cell' | 'Pack' | 'Module'
+  baseMonth: string; // 기준 주차 월요일 'YYYYMMDD'(COMBO.BASE_WEEK CODE)
+  bizType: string; // 'ALL' | COMBO.BIZ_TYPE CODE 콤마 나열(MA01 Cell · MA02 Pack · MA03 Module)
   oem: string; // '전체' | End Customer
 }
 
@@ -31,7 +31,7 @@ export const toEndCustomerToken = (label: string): string =>
 
 export const buildBaseFilters = (sp: DashboardSearchParams): DashboardBaseFilters => ({
   divisionId: FIXED_DIVISION,
-  yyyymmdd: sp.baseMonth, // COMBO.BASE_DATE CODE 가 이미 8자리 YYYYMMDD — 그대로 P_YYYYMMDD 로 넘긴다
+  yyyymmdd: sp.baseMonth, // COMBO.BASE_WEEK CODE 가 이미 8자리 YYYYMMDD — 그대로 P_YYYYMMDD 로 넘긴다
   bizType: toBizTypeToken(sp.bizType),
   endCustomer: toEndCustomerToken(sp.oem),
 });

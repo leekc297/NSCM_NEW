@@ -16,8 +16,9 @@ export const styleLineLegend = (chart: FlexChart): void => {
       el.setAttribute('display', 'none');
     });
     const lines = host.querySelectorAll<SVGLineElement>('.wj-legend line');
-    chart.series.forEach((s, i) => {
-      const dashed = Boolean((s.style as { strokeDasharray?: string } | undefined)?.strokeDasharray);
+    chart.series.forEach((s: unknown, i: number) => {
+      const style = (s as { style?: { strokeDasharray?: string } }).style;
+      const dashed = Boolean(style?.strokeDasharray);
       const line = lines[i];
       if (!line) return;
       // 범례 선은 기본 1px 라 같은 색이어도 플롯 선(2px)보다 얇아 톤다운돼 보인다. 두께를 플롯과

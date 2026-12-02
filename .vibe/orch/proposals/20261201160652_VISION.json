@@ -29,7 +29,7 @@
     "undo": "orch-agent.js 사본으로 되돌리면 종전처럼 반영이 끝난 뒤 시작함"
   },
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_065542 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796170446062,
-  "batchWait": "B20261202_065542"
+  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796177192009,
+  "batchWait": "B20261202_100507"
 }

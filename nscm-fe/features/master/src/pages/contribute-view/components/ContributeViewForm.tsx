@@ -212,6 +212,7 @@ export const ContributeViewForm = ({ onSearch, onOpenVersionPopup }: Props) => {
               render={() => (
                 <InputField
                   style={{ width: '100%' }}
+                  allowHangul
                   value={searchParams.endCustReport}
                   onChange={e => setSearchParams({ endCustReport: e.target.value })}
                 />

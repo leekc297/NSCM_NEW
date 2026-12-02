@@ -1,8 +1,8 @@
 {
- "at": "2026-12-02 08:56:55",
+ "at": "2026-12-02 11:04:35",
  "mode": "full",
- "seconds": 60.9,
- "fingerprint": "be32e94059c0d972ffa0685898199519921fc7fd",
+ "seconds": 51.1,
+ "fingerprint": "9e66405593c20e38ab1a71a3e96209e2ba278346",
  "result": "PASS",
  "counts": {
   "PY_COMPILE": {
@@ -59,7 +59,7 @@
   "GEN_SMOKE": []
  },
  "meta": {
-  "selftest_js_ran": 47,
+  "selftest_js_ran": 48,
   "selftest_py_ran": 96,
   "selftest_py_skipped_db": [
    "gen_param_map.py",
@@ -68,9 +68,9 @@
    "toolhealth_scan.py"
   ],
   "gen_smoke": {
-   "at": "2026-12-02 08:56:55",
+   "at": "2026-12-02 11:04:35",
    "result": "PASS",
-   "seconds": 4.3
+   "seconds": 2.9
   }
  },
  "sizes": {
@@ -84,5 +84,5 @@
   "tools/E2E/lib/nscm.ts": 113825,
   "tools/E2E/lib/probe.ts": 56261
  },
- "full_pass_fingerprint": "be32e94059c0d972ffa0685898199519921fc7fd"
+ "full_pass_fingerprint": "9e66405593c20e38ab1a71a3e96209e2ba278346"
 }

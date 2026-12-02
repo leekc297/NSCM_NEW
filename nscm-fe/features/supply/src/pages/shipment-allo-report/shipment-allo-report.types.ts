@@ -76,8 +76,10 @@ export interface ShipmentAlloRow {
   DEPT_ID: string;
   TEAM_NAME: string; // = TeamRow.DEPT_NAME
   NOTE: string;
-  SUBTOTAL: number;
-  GAP?: number; // Main 탭에만 존재(Main.SUBTOTAL - Gap.SUBTOTAL)
+  // Gap 전용으로 Main 에 삽입된 행은 AS-IS 처럼 소계가 빈 칸(undefined)이다(MergeGrid cs:667-669).
+  SUBTOTAL?: number;
+  // Main 탭에만 존재(Main.SUBTOTAL - Gap.SUBTOTAL). Gap 시트에 같은 키 행이 없으면 빈 칸(undefined).
+  GAP?: number;
   IS_SUMMARY?: boolean;
   IS_TEAM_BLANK?: boolean; // TEAM_NAME 공백 행 — 비고 배경 LightGray(시각효과만, design 03 §3 #29-부속)
   [key: string]: string | number | boolean | undefined;

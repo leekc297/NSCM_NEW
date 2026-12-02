@@ -125,8 +125,15 @@ export const computeIsEditable = (rows: PlanStatusRow[], curPlanType: string, cu
   //   AS-IS 주석 L3560 "FN 모두 수정불가" 의도대로 바로 다음뿐 아니라 이후 단계 전체를 본다(사용자 지시).
   if (rows.some(r => str(r.PLAN_TYPE_SEQ) !== '' && Number(r.PLAN_TYPE_SEQ) >= Number(nextSeq))) return false;
 
-  // 다음 단계 미생성 — PR/SE 는 무조건 Y(190604 PR 확인, SE 는 원래부터 confirm_yn 체크 없음).
+  // 다음 단계 미생성 — SE 는 무조건 Y(원래부터 confirm_yn 체크 없음).
+  //   PR 은 AS-IS 가 차수 무관 Y(190604 Confirm 조건 제외, L3585-3601)지만, PI 요청사항으로 최종(최대 PLAN_SEQ)
+  //   차수만 편집 가능하게 한다(AS-IS 의도적 차이, 2026-11-27). PLAN_STATUS 는 보지 않는다 — 최종 차수가
+  //   에러종료(-1)여도 그 차수를 편집한다(PI 확인).
   //   MA 만 현재(planType=MA, planSeq=curPlanSeq) 행의 CONFIRM_YN 을 본다(L3622-3631).
+  if (curPlanType === 'PR') {
+    const prSeqs = rows.filter(r => r.PLAN_TYPE === 'PR').map(r => Number(str(r.PLAN_SEQ)));
+    return prSeqs.length > 0 && Number(curPlanSeq) === Math.max(...prSeqs);
+  }
   if (curPlanType !== 'MA') return true;
   const current = rows.find(r => r.PLAN_TYPE === 'MA' && str(r.PLAN_SEQ) === curPlanSeq);
   return current?.CONFIRM_YN === 'Y';

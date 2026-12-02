@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { mapRiskHeatmap } from './riskHeatMap.map';
 
-// 실제 o_rc1 컬럼(P_DMD0001_GET_RISK_HEATMAP): NICK_NAME·M3·M6·M12 (값 low|medium|high).
+// 실제 o_rc1 컬럼(P_DMF0084_GET_RISK_HEATMAP): NICK_NAME·M3·M6·M12 (값 low|medium|high).
 //   구간은 SP 가 3/6/12 로 확정(현재 화면과 동일).
 const ROWS = [
   { NICK_NAME: 'P30B', M3: 'low', M6: 'low', M12: 'medium' },

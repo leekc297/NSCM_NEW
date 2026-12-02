@@ -4,7 +4,8 @@ import {
   type ItemModalCondition,
 } from '../../components/itemByDivisionModal/item-by-division-modal.constants';
 
-export const MENU_ID = 'DMF0005' as const;
+// 2026-11-26 원본 화면 비활성: 메뉴 ID DMF0005 -> DMF0005_ORG (DMF0005 는 sales-site-project-model-01 이 사용).
+export const MENU_ID = 'DMF0005_ORG' as const;
 export type MENU_ID = typeof MENU_ID;
 
 export enum SHEETS {

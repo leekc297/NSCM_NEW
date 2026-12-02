@@ -13,6 +13,7 @@ import {
   GUBUN,
   GUBUN_SHEET,
   MENU_ID,
+  META_PROGRAM_ID,
   SHEETS,
   type Gubun,
 } from './demand-plan-waterfall-01.constants';
@@ -324,7 +325,7 @@ export const useDemandPlanWaterfall01Store = createPersistedStoreWithTab<
     //   programId 미지정 시 기존 동작(MENU_ID) 유지.
     fetchStaticColumns: async ({ divisionId, sheetNm, programId, gubun, reseed }) => {
       const result = await apiClient.post<RawFlexGridColumnConfig[]>(
-        `/admin/menu/${programId ?? MENU_ID}/column`,
+        `/admin/menu/${programId ?? META_PROGRAM_ID}/column`,
         { sheetNm, divisionId }
       );
       set(state => {

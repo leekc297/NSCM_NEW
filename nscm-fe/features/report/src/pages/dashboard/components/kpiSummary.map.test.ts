@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { mapKpi } from './kpiSummary.map';
 
-// 실제 o_rc1 컬럼(P_DMD0001_GET_KPI, DB 실측): KPI_KEY·KPI_VALUE·UNIT·DELTA_VALUE·DELTA_DIR.
+// 실제 o_rc1 컬럼(P_DMF0084_GET_KPI, DB 실측): KPI_KEY·KPI_VALUE·UNIT·DELTA_VALUE·DELTA_DIR.
 //   라벨/아이콘/accent 는 FE 고정(KPI_KEY 로 조인). deltaLabel='전월대비' 고정.
 const ROWS = [
   { KPI_KEY: 'managed', KPI_VALUE: '4', UNIT: 'EA', DELTA_VALUE: null, DELTA_DIR: 'none' },

@@ -302,6 +302,10 @@ export const IntegrationPsiGrid = ({
   // 잠금/색 핸들러가 최신값을 stale 없이 참조 (핸들러는 mount 후 등록).
   const lockCtxRef = useRef(lockCtx);
   lockCtxRef.current = lockCtx;
+  // 버튼권한(canSave)은 비동기로 늦게 도착한다 — 도착/변경 시 셀 색을 다시 칠한다.
+  useEffect(() => {
+    gridRef.current?.invalidate();
+  }, [auth.canSave, gridRef]);
   const fixedBindingsRef = useRef(fixedBindings);
   fixedBindingsRef.current = fixedBindings;
   const divisionRef = useRef(division);
@@ -368,6 +372,9 @@ export const IntegrationPsiGrid = ({
       if (binding === 'LINE_ID') return false;
       // pivot(YYYYMM) 기간셀 — AS-IS EditButton 권한 2-분기(SCP0111_IntegrationPSI.cs 실측).
       if (!isPivotColumn(binding, fixedBindingsRef.current)) return false;
+      // 편집모드 진입 자격(AS-IS 그룹 U 권한 = TO-BE SAVE) 없으면 measure 규칙과 무관하게 잠금 — AS-IS 는
+      //   SCM Viewer·SCP Tester 가 Edit 버튼 자체를 못 눌러 기간셀이 전부 잠겨 있었다(MSG00096).
+      if (!lockCtxRef.current.auth.canSave) return false;
       // ① ADMIN(System Administrator, cs:573-589): 측정값 제한 없이 값(공백 아님) 셀 편집. 측정값 행
       //    잠금(isPivotCellLocked)을 건너뛴다 — "Admin 권한의 경우 전체 컬럼 edit"(2024-07-31).
       // ② 그 외(일반/PI Admin/Planner, cs:603-739): 측정값/seqFlag/division 행 잠금 적용.
@@ -576,7 +583,12 @@ export const IntegrationPsiGrid = ({
       //   AS-IS 는 C1/C2 행의 **기간 전체**를 연두로 칠한 뒤(757/782) 빈 월 셀만 잠그므로(801-805) 빈 셀도
       //   연두가 유지된다 → 아래 잠금/빈값 노랑·흰색 판정보다 먼저 적용해 행 범위 전체를 연두로 둔다.
       //   ADMIN 은 AS-IS 에서 연두 분기(cs:597 else)를 타지 않으므로 제외 — ADMIN 편집셀은 종전처럼 노랑.
-      if (!ctx.auth.isAdmin && isEssGreenCell(row, ctx.division, prodPlanItemIdsRef.current)) {
+      //   편집 자격(canSave)이 없으면 연두도 칠하지 않는다 — AS-IS 비편집모드는 흰색(252,252,252, cs:752).
+      if (
+        ctx.auth.canSave &&
+        !ctx.auth.isAdmin &&
+        isEssGreenCell(row, ctx.division, prodPlanItemIdsRef.current)
+      ) {
         setClass(ev.cell, 'wj-cell-editable', false); // 공용이 입힌 노랑 제거
         setStyle(ev.cell, 'backgroundColor', ESS_EDIT_GREEN); // 연두(140,240,60)
         return;
@@ -585,7 +597,9 @@ export const IntegrationPsiGrid = ({
       //   AS-IS EditButton 권한 2-분기와 동일 기준으로 노랑/흰색 결정(isCellEditable 과 1:1):
       //   ① ADMIN(System Administrator): 측정값 제한 없이 값(공백 아님)이면 노랑(cs:573-589).
       //   ② 그 외: 측정값 행 잠금(isPivotCellLocked) + 공통 빈값 잠금(cs:587/662/703).
+      //   편집 자격(canSave = AS-IS U 권한)이 없으면 전부 흰색(테스트 이슈 2026-11-27).
       const locked =
+        !ctx.auth.canSave ||
         (!ctx.auth.isAdmin && isPivotCellLocked(row, ctx)) ||
         isPivotCellValueEmpty(row, binding);
       if (locked) {

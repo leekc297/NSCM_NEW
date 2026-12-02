@@ -1,6 +1,6 @@
 import type { RiskLevel, RiskRow } from '../demand-as-dashboard.types';
 
-// 리스크 Heat Map — P_DMD0001_GET_RISK_HEATMAP 의 o_rc1(NICK_NAME·M3·M6·M12)을 RiskRow[]로.
+// 리스크 Heat Map — P_DMF0084_GET_RISK_HEATMAP 의 o_rc1(NICK_NAME·M3·M6·M12)을 RiskRow[]로.
 //   구간은 SP 가 3/6/12 개월로 내려준다. 등급값은 low|medium|high.
 
 export type RiskHeatmapRow = Record<string, string | number | null | undefined>;

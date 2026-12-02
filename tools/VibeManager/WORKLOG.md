@@ -1,32 +1,32 @@
 # Vibe_Manager 작업 이력
 
-생성 2026-12-02T07:07:11+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
+생성 2026-12-02T10:09:14+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
 
 ## 건수
 
 | 구분 | 건수 |
 |---|---|
-| 변경 | 972 |
-| 세션 | 1339 |
-| VM 실행 | 963 |
-| Claude 호출 | 1419 |
+| 변경 | 996 |
+| 세션 | 1375 |
+| VM 실행 | 965 |
+| Claude 호출 | 1454 |
 | 사건 | 485 |
-| 개선안 | 1032 |
+| 개선안 | 1065 |
 | 검사기 결함 | 38 |
 | 룰 변경 | 87 |
-| 세션 중 VM 관련 | 1037 |
-| 세션의 VM 파일 수정(Edit, Write) | 3537 |
-| 변경 기록의 미확인 항목 | 1007 |
-| 백업 파일(저장소 / 설치 폴더) | 4927 / 1402 |
+| 세션 중 VM 관련 | 1054 |
+| 세션의 VM 파일 수정(Edit, Write) | 3546 |
+| 변경 기록의 미확인 항목 | 1017 |
+| 백업 파일(저장소 / 설치 폴더) | 4972 / 1411 |
 | 기간 | 2026-07-03 ~ 2026-12-02 |
 
 ## 영역별(변경, VM 세션)
 
 | 영역 | 건수 |
 |---|---|
-| VMO | 1215 |
-| VM 기타 | 294 |
-| CheckList 엔진 | 163 |
+| VMO | 1245 |
+| VM 기타 | 302 |
+| CheckList 엔진 | 166 |
 | Workbench | 133 |
 | 체인·메뉴 | 91 |
 | 업무 작업창 | 34 |
@@ -48,10 +48,12 @@
 | session_work_scan.py | 10 | 3 | 0 | 2026-11-26 | 10(2026-11-27) | 13 | 0 |
 | orch-improve.js | 10 | 28 | 1 | 2026-11-26 | 12(2026-11-20) | 77 | 257 |
 | vmo_work_areas.csv | 9 | 5 | 0 | 2026-11-26 | 9(2026-11-27) | 14 | 0 |
+| orch-watch.js | 8 | 9 | 0 | 2026-11-26 | 12(2026-11-20) | 45 | 130 |
 | improve_discover.py | 8 | 3 | 0 | 2026-11-26 | 8(2026-11-29) | 12 | 0 |
 | lockfacts_scan.py | 8 | 2 | 0 | 2026-11-26 | 8(2026-11-27) | 10 | 0 |
-| orch-watch.js | 8 | 8 | 0 | 2026-11-26 | 12(2026-11-20) | 44 | 123 |
 | orch-ladder.js | 8 | 7 | 2 | 2026-11-26 | 9(2026-11-20) | 32 | 99 |
+| chkspeed_scan.py | 6 | 1 | 0 | 2026-11-26 | 6(2026-11-30) | 7 | 0 |
+| run_verify.py | 6 | 9 | 0 | 2026-11-26 | 6(2026-11-30) | 40 | 0 |
 | orch-batch.js | 6 | 3 | 1 | 2026-11-26 | 6(2026-11-30) | 10 | 16 |
 | orch-vision.js | 6 | 10 | 2 | 2026-11-26 | 6(2026-11-26) | 25 | 36 |
 | orch-agent.js | 5 | 6 | 0 | 2026-11-26 | 5(2026-11-28) | 34 | 76 |
@@ -77,8 +79,88 @@
 
 ## 2026-12-02
 
-변경 19, 세션 43, VM 실행 10, Claude 호출 44, 사건 7, 개선안 49
+변경 43, 세션 79, VM 실행 12, Claude 호출 79, 사건 7, 개선안 82
 
+- 09:55 [VMO] VMO 자가 보완: row_run 이 한 행을 다시 재려고 시험 6~9개를 같이 도는 범위 확인과 축소
+  - 파일 1개: tools/Harness/verify/row_run.py
+  - 되돌리기 태그: 20261202_self0941
+- 09:39 [VMO] VMO 자가 보완: 조건 계획이 있는 화면에서 순회 상한을 두고 남은 것은 미측정으로 남김
+  - 파일 3개: tools/E2E/lib/smoke-extra.ts, tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/condplan.ts
+  - 되돌리기 태그: 20261202_self0928
+- 09:26 [VMO] VMO 자가 보완: 조건 계획을 팝업, 권한, 저장 시험에도 적용(findRowAcrossDivisions, popk3run, 팝업 필수 콤보)
+  - 파일 4개: tools/E2E/lib/popk3run.ts, tools/E2E/lib/smoke-extra.ts, tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/condplan.ts
+  - 되돌리기 태그: 20261202_self0916
+- 09:11 [VMO] VMO 자가 보완: E2E 가 조건 계획부터 쓰고, 계획이 잰 0행 후보는 건너뛰고, 계획에 없는 조건만 순회
+  - 파일 3개: tools/E2E/lib/smoke-extra.ts, tools/E2E/lib/condplan.selftest.js, tools/E2E/lib/condplan.ts
+  - 되돌리기 태그: 20261202_self0855
+- 09:11 [VMO] VMO 자가 보완: 탐지기 P8 추가: 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림
+  - 파일 2개: tools/Harness/verify/chkspeed_scan.py, tools/Harness/prompts/vmo_work_chkspeed.md
+  - 되돌리기 태그: 20261202_self0855
+- 08:53 [VMO] VMO 자가 보완: 탐지기 P5 가 기록된 부하 입장 대기를 '도구 밖 빈 시간'으로 세지 않게 함
+  - 파일 1개: tools/Harness/verify/chkspeed_scan.py
+  - 미확인 1건: 반영 뒤 확인 1건: 1) --selftest 에 표본 추가: 대기와 겹친 간격 = 묶음 없음, 일부만 겹침 = 남은 초, 다른 화면 대기 = 빼지 않음, wait.end 없음 = 빼지 않음, events 파일 없음 = 종전과 같음. ALL PASS, engine_selfcheck.py PASS..
+  - 되돌리기 태그: 20261202_self0842
+- 08:53 [VMO] VMO 자가 보완: run_verify 가 E2E 전에 조건 계획을 만들고, 앞 실행 호출 로그도 쓰게 함
+  - 파일 1개: tools/Harness/verify/run_verify.py
+  - 미확인 1건: 반영 뒤 확인 1건: python tools/Harness/verify/run_verify.py --selftest 가 있으면 통과, node 없이 python -m py_compile, engine_selfcheck PASS, 실행 순서 확인용 grep 으로 cond_plan 이 E2E 단계 앞에 있음.
+  - 되돌리기 태그: 20261202_self0842
+- 08:41 [VMO] VMO 자가 보완: 다른 화면이 입장 대기 중이면 실행 중 화면이 읽기 작업자를 늘리지 않음
+  - 파일 1개: tools/Harness/verify/e2e_shard.py
+  - 미확인 1건: 반영 뒤 확인 1건: 화면 3개 동시 실행의 화면별 소요를 적용 전후로 잼(사용자 실행)..
+  - 되돌리기 태그: 20261202_self0829
+- 08:41 [VMO] VMO 자가 보완: 입장 대기 초를 sleep 횟수 합 대신 경과 시간으로 기록
+  - 파일 1개: tools/Harness/verify/run_verify.py
+  - 되돌리기 태그: 20261202_self0829
+- 08:27 [VMO] VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:661 findRowAcrossDivisions 가 찾은 Division 을 파일에 남기지 않고 0행 후보도 건너뛰지 않음(fin
+  - 파일 1개: tools/E2E/lib/smoke-extra.ts
+  - 되돌리기 태그: 20261202_self0814
+- 08:27 [VMO] VMO 자가 보완: CheckList 부하 입장: 먼저 기다린 화면부터 입장, 입장 대기 중인 화면은 실행 중으로 세지 않음
+  - 파일 1개: tools/Harness/verify/run_verify.py
+  - 미확인 1건: 반영 뒤 확인 1건: ⑥ lang_retry 의 busy 결과 종전과 같음. python tools/Harness/verify/run_verify.py --selftest 와 engine_selfcheck 실행.
+  - 되돌리기 태그: 20261202_self0814
+- 07:59 [VMO] VMO 자가 보완: 사전 데이터 분석으로 조회조건 계획과 시험 시나리오를 만드는 생성기 cond_plan.py 신설
+  - 파일 2개: tools/Harness/README.md, tools/Harness/verify/cond_plan.py
+  - 되돌리기 태그: 20261202_self0742
+- 07:59 [VMO] VMO 자가 보완: 같은 AS-IS SP, 같은 인자의 시간 초과를 원문 지문이 같으면 다시 300초 기다리지 않음
+  - 파일 1개: tools/Harness/verify/diff_verify.py
+  - 되돌리기 태그: 20261202_self0742
+- 07:59 [VMO] VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/popk3run.ts:107 fillPopRows 가 팝업 필수 콤보 후보를 최대 6개까지 골라 팝업 Search(응답 대기 최대 90초)를 하는데 행이 나
+  - 파일 1개: tools/E2E/lib/popk3run.ts
+  - 되돌리기 태그: 20261202_self0742
+- 07:59 [VMO] VMO 자가 보완: SCP0028 버튼 시험의 noResp 120초 대기 원인 확인과 알림창이 떠 조회가 나가지 않은 때의 조기 종료
+  - 파일 3개: tools/E2E/lib/pagereg.ts, tools/E2E/lib/probe.ts, tools/E2E/lib/pagereg.selftest.js
+  - 되돌리기 태그: 20261202_self0742
+- 07:59 [VMO] VMO 자가 보완: 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:752 ensureRows 가 프로세스 안 메모(ENSURE_MEMO)를 다시 쓴 뒤 행 수가 minRows 미만이어도 순회 없이
+  - 파일 1개: tools/E2E/lib/smoke-extra.ts
+  - 되돌리기 태그: 20261202_self0742
+- 07:40 [VMO] VMO 자가 보완: 컨설팅: 시험 시간 초과 연쇄를 실행 중에 알림(R17): 같은 위치에서 서로 다른 시험 3개 이상 시간 초과
+  - 파일 2개: tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_timeout_burst.js
+  - 미확인 2건: VS Code 실화면(창 다시 로드 필요). / 반영 뒤 확인 2건: 반영 뒤 확인: 다음 CheckList 에서 알림 시각과 첫 시간 초과 시각의 차이 / 반영할 때: node tools/VibeManager/test/t_orch_timeout_burst.js(SSP0005 로그 조각 = 1건, 흩어진 위치 5개 = 0건, 재시도로 같은 시험 중복 = 1개로 셈, 4개 = 0건), node tools/VibeManager/test/run_.
+  - 되돌리기 태그: 20261202_self0728
+  - 세션: 8761fb10
+- 07:40 [VMO] VMO 자가 보완: sheet_data_cond.py 가 camelCase 인자와 시트 이름 없는 호출을 읽지 못해 시트 0개로 끝나는 결함
+  - 파일 1개: tools/Harness/verify/sheet_data_cond.py
+  - 되돌리기 태그: 20261202_self0728
+- 07:40 [VMO] VMO 자가 보완: 차등 검증(diff_verify)에 호출별 AS-IS, TO-BE, 비교 소요를 남기고 탐지기 P1 표본에 오래 걸린 호출을 표시
+  - 파일 2개: tools/Harness/verify/diff_verify.py, tools/Harness/verify/chkspeed_scan.py
+  - 미확인 1건: 반영 뒤 확인 3건: 3) 다음 CheckList 뒤 diff_timing.csv 로 SSP0014 #2, SCP0028 #25 의 구간을 읽음. / 1) diff_verify.py 구문 확인, chkspeed_scan.py --selftest 에 표본(기록 있음 = 줄 1개, 없음 = 줄 없음, 다른 실행 행 제외)을 더해 ALL PASS, engine_selfcheck.py PASS. / 그 전에는 미측정..
+  - 되돌리기 태그: 20261202_self0728
+- 07:40 [VMO] VMO 자가 보완: 4개 화면 CheckList 속도 분석과 적용 전 기준값 문서
+- 07:40 [VMO] VMO 자가 보완: 검사기 보완 잠금을 한 화면만 잡도록 만들기를 원자적으로 바꿈
+  - 파일 1개: tools/Harness/verify/engine_gate.py
+  - 미확인 1건: 반영 뒤 확인 1건: python tools/Harness/verify/engine_gate.py --selftest, engine_selfcheck.py.
+  - 되돌리기 태그: 20261202_self0723
+- 07:40 [VMO] VMO 자가 보완: 조회 응답이 0행인데 앞 조회의 행 때문에 waitRows 가 상한(30~120초)까지 기다리는 결함
+  - 파일 3개: tools/E2E/lib/pagereg.ts, tools/E2E/lib/probe.ts, tools/E2E/lib/pagereg.selftest.js
+  - 되돌리기 태그: 20261202_self0724
+- 07:40 [VMO] VMO 자가 보완: 팝업·권한 검사기(eg_chain) 단계에도 찾은 조회조건 메모(condmemo)가 켜지게 실행 번호를 넘김
+  - 파일 3개: tools/Harness/verify/run_verify.py, tools/E2E/lib/condmemo.ts, tools/E2E/lib/condmemo.selftest.js
+  - 미확인 1건: 반영 뒤 확인 3건: 3) 다음 SSP0005 CheckList 뒤 P1 eg_chain 묶음이 없어졌는지, 권한 검사 결과를 12-01 23:37 결과(EG271~EG395 건수)와 대조. / 1) condmemo.selftest.js 에 'COND_RUN_ID 만 있음 = 켜짐, 둘 다 없음 = 꺼짐, VERIFY_RUN_ID 우선' 을 더하고 ALL PASS, run_verify.py --selftest ALL PASS,
+  - 되돌리기 태그: 20261202_self0723
+- 07:40 [VMO] VMO 자가 보완: E2E 결과 파일(results.json) 쓰기 일시 실패 때 다시 시도: Playwright 보고서가 쓰는 fs.promises.writeFile 에 재시도가 없음
+  - 파일 1개: tools/E2E/playwright.config.ts
+  - 미확인 1건: 반영 뒤 확인 1건: 다음 CheckList 확인: results.json 쓰기 UNKNOWN 뒤 [파일 쓰기 재시도] 줄이 남음(반영 전 5건 중 0건).
+  - 되돌리기 태그: 20261202_self0723
 - 06:32 [VMO] VMO 자가 보완: 재추출 대기열이 Doc/asisfacts 대상 안을 받고 facts_scan.py INPUT_* 값을 확인 항목으로 재게 함
   - 파일 2개: tools/VibeManager/orch-longrun.js, tools/VibeManager/test/t_orch_longrun.js
   - 미확인 1건: VS Code 실화면(창 다시 로드 필요).
@@ -214,32 +296,101 @@
 - 세션 f261b1ec "VERIFY 도구 결함 진단" 06:53~06:55, 지시 1건
 - 세션 f0bf9a70 "orch-selfcheck.js 결함 묶음 구조 개선안" 06:55~06:57, 지시 1건
 - 세션 b385f7fd "BATCH JOB B20261202_065542 범위 확정" 07:02~07:06, 지시 1건, 화면 DMF0082, DMF0049, DMF0043, SSP0020, DMF0045, DMF0003
-- 세션 2beab5dc "CheckList 속도개선 플랜 B20261202_065542" 07:06~07:07, 지시 1건, 화면 SCP0005, SCP0028, SSP0005, SSP0014, DMF0042, SCP0104
-- VM 실행 10건: SSP0005 S8.engineGate 4, SSP0005 S8.wlRound 2, SSP0005 claude 2, SSP0005 S8.unverifiedGate 1, SSP0005 S8.checklistRun 1
+- 세션 2beab5dc "CheckList 속도개선 플랜 B20261202_065542" 07:06~07:08, 지시 1건, 화면 SCP0005, SCP0028, SSP0005, SSP0014, DMF0042, SCP0104
+- 세션 0a91775f "VERIFY 도구 결함 진단 배치" 07:08~07:12, 지시 1건
+- 세션 ad19580f "session_work_scan 사람 세션 이어받기" 07:12~07:16, 지시 1건
+- 세션 0a88e918 "eg_chain 조회조건 메모 실행 번호 전달" 07:25~07:27, 지시 1건, 화면 SSP0005
+- 세션 2f1d3e3f "CheckList 속도 분석 보고서 BATCH B20261202_065542" 07:25~07:29, 지시 1건, 화면 SCP0005, SCP0028, SSP0005, SSP0014
+- 세션 817fcf08 "E2E 결과 파일 쓰기 재시도" 07:25~07:27, 지시 1건, 화면 SSP0005, SCP0028, SSP0014, SCP0005
+- 세션 93cca0c0 "검사기 보완 잠금 원자적 변경" 07:25~07:28, 지시 1건
+- 세션 3d522117 "pagereg waitRows 빈 결과 대기 개선" 07:26~07:28, 지시 1건, 화면 SCP0005, SCP0028, SSP0014, SSP0005
+- 세션 37eedbce "sheet_data_cond.py 시트 0개 결함 반영" 07:28~07:31, 지시 1건, 화면 SSP0005, SCP0104, SCP0005, SCP0028, SSP0014, DMF0042
+- 세션 61e90a52 "diff_verify 호출별 소요 기록과 오래 걸린 호출 표시" 07:28~07:30, 지시 1건, 화면 SSP0014, SCP0028
+- 세션 8761fb10 "VMO 개선안 반영 R17 시간 초과 연쇄 알림" 07:28~07:32, 지시 1건, VM 파일 수정 9건(orch-watch.js 7, t_orch_timeout_burst.js 2), 화면 SSP0005
+- 세션 d0d9b498 "row_run 시험 중복 재실행 축소" 07:28~07:31, 지시 1건, 화면 SSP0005
+- 세션 0275d4e4 "smoke-extra ensureRows 메모 재적용 수정" 07:43~07:46, 지시 1건, 화면 SCP0028
+- 세션 0920110d "VMO 반영 recurSig R4 제거" 07:43~07:46, 지시 1건, 화면 SCP0028, SSP0014
+- 세션 0aa9863c "SCP0028 버튼 시험 noResp 대기 조기 종료" 07:43~07:46, 지시 1건, 화면 SCP0028, SSP0005
+- 세션 322fccba "cond_plan.py 조회조건 계획 생성기 신설" 07:43~07:52, 지시 1건, 화면 SSP0005, SCP0028
+- 세션 a6fb8bd8 "popk3run 팝업 콤보 후보 메모 저장" 07:43~07:46, 지시 1건, 화면 SCP0028
+- 세션 6e02c20c "diff_verify 시간 초과 재사용 반영" 07:44~07:47, 지시 1건, 화면 SCP0028
+- 세션 05eaa347 "VMO 반영 recurSig R4 제거" 08:09~08:10, 지시 1건, 화면 SCP0028, SSP0014
+- 세션 cfb90c04 "BATCH B20261202_065542 실패 원인 진단" 08:10~08:13, 지시 1건
+- 세션 0fe720a1 "CheckList 부하 입장 대기 순서 보완" 08:16~08:18, 지시 1건, 화면 SCP0028, SSP0014, SSP0005
+- 세션 41afcf44 "smoke-extra.ts Division 조건 저장 반영" 08:16~08:19, 지시 1건
+- 세션 4e2a6082 "run_verify.py 입장 대기 초 기록" 08:30~08:31, 지시 1건, 화면 SCP0028
+- 세션 bf35c20e "e2e_shard 입장 대기 시 증원 중단" 08:30~08:33, 지시 1건, 화면 SCP0028, SSP0005
+- 세션 8d17bd0d "chkspeed_scan 입장 대기 제외" 08:43~08:45, 지시 1건, 화면 SCP0028, SSP0014
+- 세션 9fdbe49e "run_verify 조건 계획 실행 순서 개선" 08:43~08:44, 지시 1건, 화면 SSP0005
+- 세션 12524ee9 "E2E 조건 계획과 0행 후보 건너뛰기" 08:57~09:04, 지시 1건, 화면 SSP0005
+- 세션 881f5819 "chkspeed_scan P8 탐지기 추가" 08:57~08:59, 지시 1건, 화면 SSP0005
+- 세션 9fa164c6 "VMO U8 사용자 지적 재발 진단" 09:11~09:14, 지시 1건
+- 세션 12652681 "조건 계획 팝업 권한 저장 시험 적용" 09:16~09:19, 지시 1건, 화면 SSP0005
+- 세션 ec97f8f7 "B20261202_065542 배치 잡 개선안" 09:26~09:27, 지시 1건, 화면 DMF0020
+- 세션 e7c95371 "SSP0005 조건 계획 순회 상한 반영" 09:28~09:32, 지시 1건, 화면 SSP0005
+- 세션 fc3bf285 "row_run 시험 묶음 축소" 09:42~09:46, 지시 1건, 화면 SSP0005
+- 세션 b00b7562 "SSP WEEKLY 계획 수립 방식" 09:47~10:00, 지시 2건
+- 세션 11e3a80d "SSP WEEKLY 계획 수립 방식" 09:55~09:55, 지시 1건, 화면 SCP0028, SCP0005
+- 세션 9b7a78f6 "Vibe_Manager 최근 7일 실행 집계 개선안 분석" 09:58~10:04, 지시 1건, 화면 SCP0005, DMF0081, SCP0028, SSP0014, SSP0005, DMF0022
+- 세션 b88bbb9f "CHKSPEED CheckList 속도 저하 진단" 10:05~10:07, 지시 1건
+- VM 실행 12건: SSP0005 S8.engineGate 4, SSP0005 S8.wlRound 2, SSP0005 claude 2, 공통 menu_git-common-sync 1, 공통 menu_git-upload 1, SSP0005 S8.unverifiedGate 1, SSP0005 S8.checklistRun 1
 - 사건: 사건 R5 창 다시 로드로 끊긴 실행 1건(알림) (resolved)
-- 사건: 사건 R1 7. 미검증 해소 게이트 실패 (exit 1) — 🔎 CheckList 전체기능 재점검 (need-user)
+- 사건: 사건 R1 7. 미검증 해소 게이트 실패 (exit 1) — 🔎 CheckList 전체기능 재점검 (closed)
 - 사건: 사건 R12 VM 자가진단 S7 VMO 자기 상태: CheckList 시작 막힘: 엔진 점검 CTRL_CHARS 신규 실패 1건 (resolved)
 - 사건: 사건 R12 VM 자가진단 S1 구문: history.js 정의 안 된 이름 'MutationObserver' (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 1건 (resolved)
 - 사건: 사건 R6 체인 실행 중 서버 꺼짐. 포트 5173 (resolved)
-- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 1건 (open)
-- 개선안: 개선안 sheet_data_cond.py 가 camelCase 인자와 시트 이름 없는 호출을 읽지 못해 시트 0개로 끝나는 결함 (pending)
-- 개선안: 개선안 사전 데이터 분석으로 조회조건 계획과 시험 시나리오를 만드는 생성기 cond_plan.py 신설 (pending)
-- 개선안: 개선안 run_verify 가 E2E 전에 조건 계획을 만들고, 앞 실행 호출 로그도 쓰게 함 (pending)
-- 개선안: 개선안 E2E 가 조건 계획부터 쓰고, 계획이 잰 0행 후보는 건너뛰고, 계획에 없는 조건만 순회 (pending)
-- 개선안: 개선안 조건 계획을 팝업, 권한, 저장 시험에도 적용(findRowAcrossDivisions, popk3run, 팝업 필수 콤보) (pending)
-- 개선안: 개선안 조회 응답이 0행인데 앞 조회의 행 때문에 waitRows 가 상한(30~120초)까지 기다리는 결함 (pending)
-- 개선안: 개선안 SCP0028 버튼 시험의 noResp 120초 대기 원인 확인과 알림창이 떠 조회가 나가지 않은 때의 조기 종료 (pending)
-- 개선안: 개선안 같은 AS-IS SP, 같은 인자의 시간 초과를 원문 지문이 같으면 다시 300초 기다리지 않음 (pending)
-- 개선안: 개선안 탐지기 P8 추가: 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림 (pending)
-- 개선안: 개선안 조건 계획이 있는 화면에서 순회 상한을 두고 남은 것은 미측정으로 남김 (pending)
-- 개선안: 개선안 row_run 이 한 행을 다시 재려고 시험 6~9개를 같이 도는 범위 확인과 축소 (pending)
-- 개선안: 개선안 4개 화면 CheckList 속도 분석과 적용 전 기준값 문서 (pending)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 1건 (acting)
+- 개선안: 개선안 퇴행 확인에서 판정 행이 미검증으로 바뀌어도 체인이 정상으로 끝남: 바뀐 행을 해소 원장 열린 행으로 올리고 작업 카드 사유에 행 수를 적음 (pending)
+- 개선안: 개선안 5173 이 몇 초 만에 다시 떠도 서버 꺼짐 사건이 VMO 차례가 올 때까지(620~1396초) 열려 VMW 작업이 멈춰 있음: 켜짐 감지 때 그 자리에서 사건을 닫음 (pending)
+- 개선안: 개선안 측정 추가: 체인, 프롬프트 Claude 끝 기록에 결과 줄 여부, 마지막 줄 종류, 턴 수, 시간 초과를 남김 (pending)
+- 개선안: 개선안 gen-e2e 단독 콤보 순회가 60초 상한 멈춤을 '후보 전부 0행'으로 적음 (pending)
+- 개선안: 개선안 같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새로 등록하지 않음) (pending)
+- 개선안: 개선안 작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김 (pending)
+- 개선안: 개선안 20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반영 대기 대신 화면별 보완 판정 항목으로 옮김 (pending)
+- 개선안: 개선안 조건 계획에 팝업 조회 조건 측정 추가 (pending)
+- 개선안: 개선안 VMO 개선안, 사건 목록 보기 계약 단일화(보낼 행, 마지막 활동 시각을 호스트 한 함수로 정하고 화면과 감지기가 같은 값을 씀). 대기 중 20261201090516_SELF 를 넓혀 대체함 (pending)
+- 개선안: 개선안 U8 누락 기록에 누락 종류(잘려서 안 보냄, 보냈는데 시각이 다름)를 남겨 진단이 한쪽 유형만 고치지 않게 함 (pending)
+- 개선안: 개선안 P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인 (pending)
+- 개선안: 개선안 cond_plan.json 유무를 실행 당시 기준으로 기록 (pending)
+- 개선안: 개선안 chkspeed_scan 이 순환된 events_<시각>.jsonl 의 입장 대기도 읽게 함 (pending)
+- 개선안: 개선안 README 도구 등록부의 cond_plan.py 진입점 표기를 run_verify 연결로 고침 (pending)
+- 개선안: 개선안 잠금, 슬롯, 시험 데이터 구간 대기 초도 경과 시간으로 기록 (pending)
+- 개선안: 개선안 findRowAcrossDivisions 호출부 3곳에 key(화면 ID + '#row:' + 찾는 칸)를 넘김 (pending)
+- 개선안: 개선안 입장 잠금을 잡은 채 중단되면 내용 없는 _run.admit.lock 이 남는 경로 확인 (pending)
+- 개선안: 개선안 메모 재적용만 하고 순회를 하나도 못 한 때 none 메모가 남음 (pending)
+- 개선안: 개선안 key 하나를 다른 minRows 로 부르면 큰 minRows 실패가 작은 minRows 의 메모를 none 으로 바꿈 (pending)
+- 개선안: 개선안 팝업이 열린 채 search() 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴 (pending)
+- 개선안: 개선안 eg_popup.spec.ts 643줄 인자 수 오류 (pending)
+- 개선안: 개선안 eg_popup.spec.ts 의 fillPopRows 호출에 nscm.curUser 를 넘김 (pending)
+- 개선안: 개선안 Dictionary 탭에 R17 설명 추가, R17 을 orch-watch.js TITLE 로 옮김 (pending)
+- 개선안: 개선안 row_run 이 시험별 완료 여부와 검사기 지문을 row_run_runs.jsonl 에 남김 (pending)
+- 개선안: 개선안 sheet_data_cond.py 기록 인자 앞 12묶음만 실행하고 Company 등 Division 외 조건을 고르게 뽑지 않음 (pending)
+- 개선안: 개선안 sheet_data_cond.json 의 div 에 다중 선택 값(쉼표로 이은 코드)이 들어감 (pending)
+- 개선안: 개선안 4화면 적용 전후 비교 집계를 timing_report.py 에 추가 (pending)
+- 개선안: 개선안 diff_verify --procs 실행 때 호출 목록이 앞 전체 실행과 다르면 call_no 가 중복되고 옛 번호 행이 섞임 (pending)
+- 개선안: 개선안 session_work_scan.py: 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 0, 풀지 못한 쓰기 0으로 사라지는 결함 (pending)
+- 개선안: 개선안 사용자 지적 학습의 고친 파일(fixedIn)이 패치 스크립트 편집을 못 읽어 빈 값: session_work_state.json 의 명령 편집을 함께 씀 (pending)
+- 개선안: 개선안 asis_live_scen_run.py: 사용법에 없는 옵션이면 런처를 띄우지 않고 사용법만 출력 (pending)
+- 개선안: 개선안 tools/DbConn 5개 도구: 사용법에 없는 옵션이면 DB 접속과 쓰기 전에 사용법만 출력 (pending)
+- 개선안: 개선안 tools/Docs 4개 도구: 사용법에 없는 옵션이면 문서와 보고 csv 를 만들지 않고 사용법만 출력 (pending)
+- 개선안: 개선안 sheet_data_cond.py 가 camelCase 인자와 시트 이름 없는 호출을 읽지 못해 시트 0개로 끝나는 결함 (applied)
+- 개선안: 개선안 사전 데이터 분석으로 조회조건 계획과 시험 시나리오를 만드는 생성기 cond_plan.py 신설 (applied)
+- 개선안: 개선안 run_verify 가 E2E 전에 조건 계획을 만들고, 앞 실행 호출 로그도 쓰게 함 (applied)
+- 개선안: 개선안 E2E 가 조건 계획부터 쓰고, 계획이 잰 0행 후보는 건너뛰고, 계획에 없는 조건만 순회 (applied)
+- 개선안: 개선안 조건 계획을 팝업, 권한, 저장 시험에도 적용(findRowAcrossDivisions, popk3run, 팝업 필수 콤보) (applied)
+- 개선안: 개선안 조회 응답이 0행인데 앞 조회의 행 때문에 waitRows 가 상한(30~120초)까지 기다리는 결함 (applied)
+- 개선안: 개선안 SCP0028 버튼 시험의 noResp 120초 대기 원인 확인과 알림창이 떠 조회가 나가지 않은 때의 조기 종료 (applied)
+- 개선안: 개선안 같은 AS-IS SP, 같은 인자의 시간 초과를 원문 지문이 같으면 다시 300초 기다리지 않음 (applied)
+- 개선안: 개선안 탐지기 P8 추가: 조회조건 순회에 쓴 시간과 시도 횟수를 화면별로 기록하고 올림 (applied)
+- 개선안: 개선안 조건 계획이 있는 화면에서 순회 상한을 두고 남은 것은 미측정으로 남김 (applied)
+- 개선안: 개선안 row_run 이 한 행을 다시 재려고 시험 6~9개를 같이 도는 범위 확인과 축소 (applied)
+- 개선안: 개선안 4개 화면 CheckList 속도 분석과 적용 전 기준값 문서 (applied)
 - 개선안: 개선안 반복 수정 묶음 재진단 기준을 앞선 구조 개선안의 효력 시각으로 맞춤(L4 판정과 같은 시각) (pending)
 - 개선안: 개선안 재발 서명에 셀 조건이 없으면 '서명 재발 0건' 대신 '재발 미측정'으로 적고, 서명 양식에 셀 조건 1개 이상을 요구 (pending)
-- 개선안: 개선안 팝업·권한 검사기(eg_chain) 단계에도 찾은 조회조건 메모(condmemo)가 켜지게 실행 번호를 넘김 (pending)
-- 개선안: 개선안 차등 검증(diff_verify)에 호출별 AS-IS, TO-BE, 비교 소요를 남기고 탐지기 P1 표본에 오래 걸린 호출을 표시 (pending)
-- 개선안: 개선안 탐지기 P5 가 기록된 부하 입장 대기를 '도구 밖 빈 시간'으로 세지 않게 함 (pending)
+- 개선안: 개선안 팝업·권한 검사기(eg_chain) 단계에도 찾은 조회조건 메모(condmemo)가 켜지게 실행 번호를 넘김 (applied)
+- 개선안: 개선안 차등 검증(diff_verify)에 호출별 AS-IS, TO-BE, 비교 소요를 남기고 탐지기 P1 표본에 오래 걸린 호출을 표시 (applied)
+- 개선안: 개선안 탐지기 P5 가 기록된 부하 입장 대기를 '도구 밖 빈 시간'으로 세지 않게 함 (applied)
 - 개선안: 개선안 끝난 근거가 있는 남은 일 문장 7건 정리(예외 6행, 진행 기록 1곳) (pending)
 - 개선안: 개선안 D2 가 E2E 시험 시간 초과를 시험별 마지막 결과로 세고, 시간 초과 뒤 화면 닫힘 줄은 JS 오류로 세지 않음 (pending)
 - 개선안: 개선안 DMF0043 EditButton:198, 204 의 usrHis.Checked == false 를 조회 파라미터 값(his) 비교로 해석 (pending)
@@ -255,7 +406,7 @@
 - 개선안: 개선안 컨설팅: 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함 (pending)
 - 개선안: 개선안 컨설팅: 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 하나씩 받게 하고, 잠금 충돌이면 다시 받음 (pending)
 - 개선안: 개선안 컨설팅: 실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청(resume) 추가 (pending)
-- 개선안: 개선안 컨설팅: 시험 시간 초과 연쇄를 실행 중에 알림(R17): 같은 위치에서 서로 다른 시험 3개 이상 시간 초과 (pending)
+- 개선안: 개선안 컨설팅: 시험 시간 초과 연쇄를 실행 중에 알림(R17): 같은 위치에서 서로 다른 시험 3개 이상 시간 초과 (applied)
 - 개선안: 개선안 컨설팅: FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일 (pending)
 - 개선안: 개선안 컨설팅: CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시 (pending)
 - 개선안: 개선안 대조표 상태 '해당 없음'(띄어쓰기)을 제외 행으로 인식 (pending)
@@ -269,9 +420,9 @@
 - 개선안: 개선안 VMW 에서 입장 대기(admit, busy) 중인 화면도 Workbench 상단에 대기 사유 표시 (pending)
 - 개선안: 개선안 run_verify.py 사후 검사 단계: 빠진 else 를 되살리고 되풀이 판정 횟수를 예정 세부 수에 더함 (applied)
 - 개선안: 개선안 개입 장부(orch-ledger.js) 저장을 임시 파일 쓰고 바꾸기로 하고, 저장 실패한 판정은 기록과 오판 처리를 다음 차례로 미룸 (pending)
-- 개선안: 개선안 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:752 ensureRows 가 프로세스 안 메모(ENSURE_MEMO)를 다시 쓴 뒤 행 수가 minRows 미만이어도 순회 없이 끝냄. 파일 메모(762줄)는 minR (pending)
-- 개선안: 개선안 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:661 findRowAcrossDivisions 가 찾은 Division 을 파일에 남기지 않고 0행 후보도 건너뛰지 않음(findMemo, saveMemo, zeroS (pending)
-- 개선안: 개선안 사용자 지시 R333 같은 문제: tools/E2E/lib/popk3run.ts:107 fillPopRows 가 팝업 필수 콤보 후보를 최대 6개까지 골라 팝업 Search(응답 대기 최대 90초)를 하는데 행이 나온 후보를 남기지 않음. measu (pending)
+- 개선안: 개선안 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:752 ensureRows 가 프로세스 안 메모(ENSURE_MEMO)를 다시 쓴 뒤 행 수가 minRows 미만이어도 순회 없이 끝냄. 파일 메모(762줄)는 minR (applied)
+- 개선안: 개선안 사용자 지시 R333 같은 문제: tools/E2E/lib/smoke-extra.ts:661 findRowAcrossDivisions 가 찾은 Division 을 파일에 남기지 않고 0행 후보도 건너뛰지 않음(findMemo, saveMemo, zeroS (applied)
+- 개선안: 개선안 사용자 지시 R333 같은 문제: tools/E2E/lib/popk3run.ts:107 fillPopRows 가 팝업 필수 콤보 후보를 최대 6개까지 골라 팝업 Search(응답 대기 최대 90초)를 하는데 행이 나온 후보를 남기지 않음. measu (applied)
 
 ## 2026-12-01
 
@@ -1075,10 +1226,10 @@
 - 세션 f7d9033a "SSP0005 CheckList 작업 현황" 23:18~23:18, 지시 1건, 화면 SCP0028, SCP0005
 - 세션 da6cf282 "workbench.js 단계 경과 시간 갱신" 23:26~23:53, 지시 1건, VM 파일 수정 3건(workbench.js 2, t_webview_syntax.js 1)
 - VM 실행 34건: SCP0028 S8.checklistRun 5, SSP0014 S8.checklistRun 5, SCP0028 chain_checklist 3, SSP0005 chain_checklist 3, SSP0005 S8.checklistRun 3, SSP0014 chain_checklist 3, SCP0028 S8.engineGate 2, SSP0014 S8.engineGate 2, SCP0028 S8.wlRound 1, SCP0028 S8.unverifiedGate 1
-- 사건: 사건 R4 대기 지연. SCP0028 enginefix 10분째 (acting)
+- 사건: 사건 R4 대기 지연. SCP0028 enginefix 10분째 (closed)
 - 사건: 사건 R6 체인 실행 중 서버 꺼짐. 포트 5173 (resolved)
 - 사건: 사건 R12 VM 자가진단 S5 실행 오류: orch-ledger.writeAll 오류 1회(새 서명) (resolved)
-- 사건: 사건 R4 대기 지연. SCP0028 admit 10분째 (acting)
+- 사건: 사건 R4 대기 지연. SCP0028 admit 10분째 (closed)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U28 VMO 상황판이 그린 AI 주간 한도 값이 마지막 정상 조회보다 10분 오래됨 (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U28 VMO 상황판이 그린 AI 주간 한도 값이 마지막 정상 조회보다 30분 오래됨 (resolved)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_spawn_logcap.js 실패 (resolved)
@@ -1100,7 +1251,7 @@
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_agent.js 실패 (resolved)
 - 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U28 VMO 상황판이 그린 AI 주간 한도 값이 마지막 정상 조회보다 20분 오래됨 (resolved)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_agent.js 실패 (resolved)
-- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U8 VMO prop 화면 표시 누락 (need-user)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U8 VMO prop 화면 표시 누락 (resolved)
 - 사건: 사건 R4 대기 지연. SCP0028 admit 10분째 (closed)
 - 사건: 사건 R12 VM 자가진단 S2 시험: t_orch_agent.js 실패 (resolved)
 - 사건: 사건 R1 1. CheckList 측정 실패 (exit 6) — 🔎 CheckList 전체기능 재점검 (closed)
@@ -1111,13 +1262,13 @@
 - 개선안: 개선안 재발 서명이 읽지 못한 이벤트 조건을 버리지 않고 남기고, 입장 추월 조건을 셀 수 있게 함 (pending)
 - 개선안: 개선안 사건 조치의 범위 밖 변경 판정에서 실행 중 체인과 E2E 가 쓰는 실행 기록 파일을 에이전트 변경으로 세지 않음 (pending)
 - 개선안: 개선안 검사기 보완 순서 대기는 잠금 주인 화면이 진행 중이고 잠금이 60분 이내면 대기 지연 사건을 올리지 않음 (pending)
-- 개선안: 개선안 검사기 보완 잠금을 한 화면만 잡도록 만들기를 원자적으로 바꿈 (pending)
+- 개선안: 개선안 검사기 보완 잠금을 한 화면만 잡도록 만들기를 원자적으로 바꿈 (applied)
 - 개선안: 개선안 U34 생산자: jobs.js paintRunBar 가 줄에 그린 작업 ID(barIds)를 uiStat job 보고에 실음 (pending)
 - 개선안: 개선안 R311 나머지: job-runner.js 에서 입장 대기(admit), 다른 곳에서 실행 중(busy) 시작 시각 waitAt 을 남김 (pending)
-- 개선안: 개선안 다른 화면이 입장 대기 중이면 실행 중 화면이 읽기 작업자를 늘리지 않음 (pending)
-- 개선안: 개선안 20261201072653_INC 의 recurSig 에서 규칙 R4 를 뺌(입장 순서만 바꾸면 R4 는 남음) (pending)
+- 개선안: 개선안 다른 화면이 입장 대기 중이면 실행 중 화면이 읽기 작업자를 늘리지 않음 (applied)
+- 개선안: 개선안 20261201072653_INC 의 recurSig 에서 규칙 R4 를 뺌(입장 순서만 바꾸면 R4 는 남음) (apply-failed)
 - 개선안: 개선안 대기 지연(R4) 사건에 첫 대기 사유 대신 마지막 사유를 표시 (pending)
-- 개선안: 개선안 입장 대기 초를 sleep 횟수 합 대신 경과 시간으로 기록 (pending)
+- 개선안: 개선안 입장 대기 초를 sleep 횟수 합 대신 경과 시간으로 기록 (applied)
 - 개선안: 개선안 메뉴 대조에 ui_design_split.csv meta_id 적용 (pending)
 - 개선안: 개선안 orch-state.js snapshot 에 시작 시각 t0 추가 (pending)
 - 개선안: 개선안 대기 목록 경과 1초 갱신, BATCH JOB 전체 목록에서 실행 중 행으로 스크롤 (pending)
@@ -1265,8 +1416,8 @@
 - 개선안: 개선안 사용자 지시 R318 같은 문제: tools/VibeManager/orch-selfcheck.js:1090 실행 쪽 부하 상한 waveCap 의 시작값을 10 으로 따로 적음. 부하를 못 읽을 때(orch-state 없음, 오류) 이 값이 그대로 쓰여 PAR_MAX 를 (pending)
 - 개선안: 개선안 사용자 지시 R318 같은 문제: tools/VibeManager/orch-batch.js:151 10건보다 적게 묶인 사유 중 noPar(단독 대상, noWave, L4, 폴더 대상, 공용 파일, 삭제)와 부하(capInfo)만 카드로 보냄. waveMax( (pending)
 - 개선안: 개선안 반영 전 사본(backupTargets)도 orch-proptarget.js norm 경로를 씀 (pending)
-- 개선안: 개선안 E2E 결과 파일(results.json) 쓰기 일시 실패 때 다시 시도: Playwright 보고서가 쓰는 fs.promises.writeFile 에 재시도가 없음 (pending)
-- 개선안: 개선안 CheckList 부하 입장: 먼저 기다린 화면부터 입장, 입장 대기 중인 화면은 실행 중으로 세지 않음 (pending)
+- 개선안: 개선안 E2E 결과 파일(results.json) 쓰기 일시 실패 때 다시 시도: Playwright 보고서가 쓰는 fs.promises.writeFile 에 재시도가 없음 (applied)
+- 개선안: 개선안 CheckList 부하 입장: 먼저 기다린 화면부터 입장, 입장 대기 중인 화면은 실행 중으로 세지 않음 (applied)
 - 개선안: 개선안 반영 전 게이트가 실행 중인 정기 점검을 기다린 뒤 같은 파일 상태의 시험을 다시 도는 결함과, 정기 점검이 게이트가 막 통과시킨 시험을 다시 도는 결함 (pending)
 - 개선안: 개선안 AI 단계 소요에 AI 자리 대기 시간이 섞여 실제 작업 시간과 지연 판정이 틀리는 결함 (pending)
 - 개선안: 개선안 측정 추가: 개선안 반영 게이트와 자가진단의 실행 시간, 재사용 횟수를 7일 집계에 넣음 (pending)

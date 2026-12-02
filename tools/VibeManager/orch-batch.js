@@ -63,7 +63,7 @@ const uniq = a => [...new Set(a)];
 function request(o) {
   o = o || {}; const text = String(o.text || '').trim(); const ses = (o.sessions || []).filter(s => s && s.id).slice(0, 8); if (!text && !ses.length && !o.pending) return { error: '요청 글, 세션, 대기 개선안 중 하나는 있어야 함' };
   const a = reqs(); const d = new Date(); let id = `BQ${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; while (a.some(r => r.id === id)) id += 'x';
-  a.push({ id, at: nowLocal(), title: String(o.title || text.split('\n')[0] || (ses[0] && ses[0].title) || '대기 개선안').slice(0, 80), text: text.slice(0, 12000), sessions: ses, pending: !!o.pending, confirm: !!o.confirm }); writeJson(reqF(), a);
+  a.push({ id, at: nowLocal(), after: String(o.after || '').trim(), title: String(o.title || text.split('\n')[0] || (ses[0] && ses[0].title) || '대기 개선안').slice(0, 80), text: text.slice(0, 12000), sessions: ses, pending: !!o.pending, confirm: !!o.confirm }); writeJson(reqF(), a);
   const st = state(); if (st && st.phase === 'scope' && !st.req) { for (const f of [stF(), mdF(st.id)]) try { fs.unlinkSync(f); } catch { /* 없음 */ } }
   return { id, queued: !!(state()) };
 }
@@ -153,7 +153,7 @@ function view(x) {
   const c = cfg(); const scopeTo = st && st.phase === 'scope' ? Math.min(Number(st.newMs) + c.batchSettleMin * 60000, Number(st.ms) + c.batchScopeMaxMin * 60000) : 0;
   const drow = id => { const p = x.get(id); return { id, title: (p && p.title) || '' }; };
   const prog = st ? { total: rows.length, done: fin, applied: rows.filter(r => r.ended === '반영').length, other: fin - rows.filter(r => r.ended === '반영').length, failed: rows.filter(r => !r.ended && r.status === 'apply-failed').length, pct: rows.length ? Math.floor(fin / rows.length * 100) : 0, stages: order, stage: pi, cur, next, eta: st.phase === 'run' && !st.paused ? etaOf(rows, list, now, turns) : null, par: parInfo, curs: rows.filter(r => !r.ended && r.step), since: Number(st.ms) || 0, scopeTo, deferredRows: [...(st.deferred || []).map(drow), ...skipped(st.id).map(k => ({ id: k.from, title: `${k.title} (등록 안 함: ${k.why})` }))], now } : null;
-  return { on: on(), par: par(), parMax: PAR_MAX, parNote: parNote && now - parNote.ms < 600000 ? parNote.text : '', prog, st: st ? { id: st.id, topic: st.topic, phase: st.phase, at: st.at, fixedAt: st.fixedAt || '', title: (st.req && st.req.title) || '', paused: !!st.paused, scopeNote: st.scopeNote || '', planNote: st.planNote || '', rows, deferred: (st.deferred || []).length, human: st.human || [], done: (st.done || []).length, file: `.vibe/orch/batches/${st.id}.md` } : null, reqs: reqs().map(r => ({ id: r.id, title: r.title, at: r.at })), hist };
+  return { on: on(), par: par(), parMax: PAR_MAX, parNote: parNote && now - parNote.ms < 600000 ? parNote.text : '', prog, st: st ? { id: st.id, topic: st.topic, phase: st.phase, at: st.at, fixedAt: st.fixedAt || '', title: (st.req && st.req.title) || '', paused: !!st.paused, scopeNote: st.scopeNote || '', planNote: st.planNote || '', rows, deferred: (st.deferred || []).length, human: st.human || [], done: (st.done || []).length, file: `.vibe/orch/batches/${st.id}.md` } : null, reqs: reqs().map(r => ({ id: r.id, title: r.title, at: r.at, after: r.after || '', ready: !r.after || fs.existsSync(path.resolve(P().root, r.after)) })), hist };
 }
 /** BATCH JOB을 한 단계 진행한다. x = { list(), get(id), save(p), eligible(p), agent, detect?() → {more}, say?, now? } 반환 { phase, id, … } */
 let running = false;
@@ -162,8 +162,10 @@ async function tick(x0) {
   try {
     const x = Object.assign({ say() { } }, x0); x.now = x.now || Date.now(); const c = cfg(); const all = x.list(); let st = state();
     const free = () => all.filter(p => waiting(p, x) && !urgent(p));
-    if (!st && reqs().length) {
-      const a = reqs(); const r = a.shift(); writeJson(reqF(), a); st = { id: r.id.replace(/^BQ/, 'B'), topic: '요청', phase: 'intake', at: nowLocal(x.now), ms: x.now, newMs: x.now, ids: [], deferred: [], planTries: 0, req: r };
+    // 2026-12-02 사용자 지시('설치와 상관없이 진행할 수 있는 부분은 전체 진행'): 요청 after = 저장소 기준 파일. 그 파일이 생겨야 시작(앞 단계 결과). 줄 순서는 그대로, 조건이 안 된 요청은 건너뜀
+    const readyIdx = () => reqs().findIndex(r => !r.after || fs.existsSync(path.resolve(P().root, r.after)));
+    if (!st && readyIdx() >= 0) {
+      const a = reqs(); const r = a.splice(readyIdx(), 1)[0]; writeJson(reqF(), a); st = { id: r.id.replace(/^BQ/, 'B'), topic: '요청', phase: 'intake', at: nowLocal(x.now), ms: x.now, newMs: x.now, ids: [], deferred: [], planTries: 0, req: r };
       writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB 시작: ${r.title}. 전체 범위 확정 중`);
     }
     if (st && st.paused) return { phase: st.phase, paused: true, id: st.id };

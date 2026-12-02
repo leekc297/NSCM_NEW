@@ -116,6 +116,11 @@
         "Doc/verify/_REPORT_checklist_speed_20261202.md",
         "tools/VibeManager/test/t_orch_timeout_burst.js"
       ]
+    },
+    {
+      "at": "2026-12-02T10:12:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T10:11:19+09:00"
     }
   ],
   "newFiles": [
@@ -245,5 +250,7 @@
       }
     ]
   },
-  "snap": "prop_20261202043220_VISION_2"
+  "snap": "prop_20261202043220_VISION_2",
+  "effectiveMs": 1796173879443,
+  "effectiveAt": "2026-12-02T10:11:19+09:00"
 }
